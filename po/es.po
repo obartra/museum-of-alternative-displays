@@ -603,7 +603,7 @@ msgstr "Recuento e intervalos de tiempo"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.braille-display.class.work.pupil"
 msgid "Can you fit a start and finish time side by side on the 20 cells of a VersaBraille? Leave 1 blank between them. Follow this model. Each pair of digits needs a number sign first. Each sign, digit and colon takes 1 cell. Try 09:12:45 and 09:13:05. What if only the finish shows seconds?"
-msgstr "¿Caben las horas de inicio y fin juntas en las 20 celdas de un VersaBraille? Deja 1 en blanco entre ellas. Sigue este modelo. Cada par de cifras lleva delante un signo de número. Cada signo, cifra o par de puntos ocupa 1 celda. Prueba con 09:12:45 y 09:13:05. ¿Y si solo das los segundos al final?"
+msgstr "¿Caben las horas de inicio y fin juntas en las 20 celdas de un VersaBraille? Deja 1 en blanco entre ellas. Sigue este modelo. Cada par de cifras lleva delante un signo de número. Cada signo, cifra o separador de dos puntos ocupa 1 celda. Prueba con 09:12:45 y 09:13:05. ¿Y si solo das los segundos al final?"
 
 #: piece/braille-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1143,7 +1143,7 @@ msgstr "Teclea 8888. Cubre media pantalla con el filtro. Busca la posición más
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
 msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
-msgstr "Prueba otra calculadora si apenas cambia el contraste. La calculadora ya lleva un filtro delantero. Girar otro filtro puede bloquear la luz que sale de la pantalla. La pantalla del museo carece de ese filtro delantero. En ella, el filtro suelto revela una imagen sobre fondo blanco. Otro cuarto de vuelta la invierte."
+msgstr "Prueba otra calculadora si apenas cambia el contraste. La calculadora ya lleva un filtro delantero. Girar otro filtro puede bloquear la luz que sale de la pantalla. La pantalla del museo carece de ese filtro delantero. En ella, el filtro suelto revela una imagen sobre fondo blanco. Otro cuarto de vuelta invierte el contraste."
 
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
@@ -1431,7 +1431,7 @@ msgstr "Graba un homenaje mudo a Valerie Thomas en 1 plano. ¿Dónde colocarías
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.illusion-transmitter.class.argue.teacher"
 msgid "The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see."
-msgstr "El primer plano hace convincente la imagen real y muestra qué suscitó su pregunta en 1976. Podría atribuirle la ilusión de la bombilla que vio en una exposición. Un plano más amplio muestra cómo un cambio llega a otra caja. Permite atribuirle la transmisión de la imagen, aunque cueste más ver el casquillo vacío."
+msgstr "El primer plano hace convincente la imagen real y muestra qué suscitó su pregunta en 1976. Podría atribuirle la ilusión de la bombilla que vio en una exposición. Un plano más amplio muestra cómo un cambio llega a otra caja. Permite atribuirle la transmisión de la imagen, aunque cueste más ver el portalámparas vacío."
 
 #: piece/fog-screen/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1563,7 +1563,7 @@ msgstr "Recorrer 30 mm en 5 milisegundos supone una media de 0,03 ÷ 0,005 = 6 m
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.laser-plasma.class.work.hook"
 msgid "Would counting each corner once save enough sparks?"
-msgstr "¿Bastaría con contar cada esquina una sola vez para ahorrar chispas?"
+msgstr "¿Alcanzarán las chispas si cuentas cada vértice una sola vez?"
 
 #: piece/laser-plasma/
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
@@ -1725,7 +1725,7 @@ msgstr "Al restar 3 de 9 quedan 6 franjas. Reparte 3 a cada lado. Con una mirada
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.integral-imaging.class.work.hook"
 msgid "Why does a row of thousands yield only 296 picture points?"
-msgstr "¿Por qué una fila de miles da solo 296 puntos de imagen?"
+msgstr "¿Por qué una fila de miles de píxeles da solo 296 puntos de imagen?"
 
 #: piece/integral-imaging/
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
@@ -2103,7 +2103,7 @@ msgstr "1 demostración del docente"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.pairs"
 msgid "Work in pairs. Take turns in larger groups. If a pupil is left over, join in or make a group of 3."
-msgstr "Trabajad por parejas. En grupos más grandes, haced turnos. Si queda alguien sin pareja, participa o forma un grupo de 3."
+msgstr "Organiza al alumnado por parejas. En grupos más grandes, establece turnos. Si alguien se queda sin pareja, participa o forma un grupo de 3."
 
 #: interface
 #. On the piece and teacher pages.

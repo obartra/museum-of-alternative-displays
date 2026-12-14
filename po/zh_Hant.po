@@ -801,7 +801,7 @@ msgstr "90張植物照片，每張都要有原圖、標出葉子的圖和標出�
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.plasma-panel.class.work.teacher"
 msgid "Photographing each version needs 90 × 3 = 270 frames. That leaves 14 without a place. Putting only the bare pictures on film uses 90 frames and leaves 166 free. The terminal can draw either label in glowing orange over the same photograph. The letters have to line up with the projected image."
-msgstr "每個版本都拍下來需要90 × 3 = 270格，有14格放不下。只拍原圖用90格，還剩166格。終端可以在同一張照片上用橙色亮點寫出任一標注。文字要對準投影中的位置。"
+msgstr "每個版本都拍下來需要90 × 3 = 270格，有14格放不下。只拍原圖用90格，還剩166格。終端可以在同一張照片上用橙色亮點寫出任一標註。文字要對準投影中的位置。"
 
 #: piece/news-zipper/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -819,7 +819,7 @@ msgstr "根據證據判斷發明歸屬"
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.news-zipper.class.argue.pupil"
 msgid "You can save just 1 object for a case called Moving News. Would you take a strip of punched paper from Bickley’s earlier machine or a metal letter from the Times sign? Choose the name to put beside it. What claim about Reilly would you be willing to print?"
-msgstr "「流動的新聞」展櫃只能留1件物品。你選Bickley早期機器的打孔紙帶，還是《紐約時報》招牌上的金屬字母？旁邊寫誰的名字？關於Reilly，你敢在展簽上寫下什麼？"
+msgstr "「流動的新聞」展櫃只能留1件物品。你選Bickley早期機器的打孔紙帶，還是《紐約時報》招牌上的金屬字母？旁邊寫誰的名字？關於Reilly，你敢在展品標籤上寫下什麼？"
 
 #: piece/news-zipper/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
@@ -993,7 +993,7 @@ msgstr "周長與百分比變化"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.flexible-display.class.work.pupil"
 msgid "Sony rolled a screen 0.08 mm thick round a cylinder of radius 4 mm. Trace 1 turn with your finger. How much longer is the path along the outside than along the inside? Give the difference in millimetres and as a percentage of the inside path."
-msgstr "Sony把厚0.08毫米的螢幕卷在半徑4毫米的圓柱上。用手指沿著繞1圈。外側路徑比內側長多少？用毫米表示差值，再算它佔內側長度的百分比。"
+msgstr "Sony把厚0.08毫米的螢幕捲在半徑4毫米的圓柱上。用手指沿著螢幕繞1圈。外側路徑比內側長多少？用毫米表示差值，再算它佔內側長度的百分比。"
 
 #: piece/flexible-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1239,13 +1239,13 @@ msgstr "電場與轉動"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.gyricon.class.work.pupil"
 msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
-msgstr "Sheridon在一塊邊長約2公分的Gyricon上寫了個X。開始時白麵朝你。用X形電極讓這些小球翻出黑面。提起電極，再反轉電場把它放回去。畫出兩個階段。X裡的每顆小球一共轉了多少度？"
+msgstr "Sheridon在一塊邊長約2公分的Gyricon上寫了個X。開始時讓白色的一面朝向你。用X形電極讓這些小球翻出黑面。提起電極，再反轉電場把它放回去。畫出兩個階段。X裡的每顆小球一共轉了多少度？"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.gyricon.class.work.teacher"
 msgid "The X stays black when the electrode lifts. A field turns the differently charged halves of each bead. Removing the field leaves them in place. Reversing it brings white back to the front and erases the X. Each complete flip takes half a turn. The total travel is 2 × 180 = 360 degrees, even if a bead turns back along the same path. The beads outside the X stay still."
-msgstr "提起電極，X仍是黑色。每顆球的兩半帶不同的電荷，電場使球轉動。撤去電場，球停在原位。反轉電場，白麵重新朝前，X被擦掉。每次翻面轉半圈。即使沿原路轉回，總路程也是2 × 180 = 360度。X外的小球不動。"
+msgstr "提起電極，X仍是黑色。每顆球的兩半帶不同的電荷，電場使球轉動。撤去電場，球停在原位。反轉電場，白色的一面重新朝前，X被擦掉。每次翻面轉半圈。即使沿原路轉回，總路程也是2 × 180 = 360度。X外的小球不動。"
 
 #: piece/electrophoretic-ink/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -1341,13 +1341,13 @@ msgstr "安排信號切換的時機"
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.electrochromic.class.argue.pupil"
 msgid "Sketch a 2 and a 5 using the 7 printed bars. Your label has to change from 2 to 5. The bars take seconds to clear or darken. Would you start both changes together or wait for the old sides to clear first? What might a passing reader see?"
-msgstr "用印好的7根條畫出2和5。標籤要從2變成5。各條變淺或變深都要幾秒。你會讓兩種變化同時開始，還是先等舊的豎條變淺？路過的人可能讀到什麼？"
+msgstr "用印好的7條線段畫出2和5。標籤要從2變成5。各條變淺或變深都要幾秒。你會讓兩種變化同時開始，還是先等舊的豎條變淺？路過的人可能讀到什麼？"
 
 #: piece/electrochromic/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.electrochromic.class.argue.teacher"
 msgid "Changing together saves time. If the old sides are still dark when the new ones appear, all 7 bars may show an 8. Clearing the old sides first leaves just the horizontal bars. That takes longer but gives a reader a reason to wait. The 8 is a possible reading during a change, not a promised frame of the model."
-msgstr "同時變化省時間。若新豎條出現時舊的還很深，7根條可能一起組成8。先清掉舊豎條，就只剩橫條。這樣慢一些，卻能提醒讀者等一等。8是切換中可能讀到的數字，模型未必會顯示這一影格。"
+msgstr "同時變化省時間。若新豎條出現時舊的還很深，7條線段可能一起組成8。先清掉舊豎條，就只剩橫條。這樣慢一些，卻能提醒讀者等一等。8是切換中可能讀到的數字，模型未必會顯示這一影格。"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1419,7 +1419,7 @@ msgstr "說明發明的歸屬"
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.illusion-transmitter.class.argue.pupil"
 msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
-msgstr "只用1個鏡頭拍一段無聲短片，向Valerie Thomas致敬。燈熄滅時，你會把攝影機放在哪裡？要體現她的貢獻，畫面裡必須保留什麼？觀眾可能誤以為她發明瞭什麼？"
+msgstr "只用1個鏡頭拍一段無聲短片，向Valerie Thomas致敬。燈熄滅時，你會把攝影機放在哪裡？要體現她的貢獻，畫面裡必須保留什麼？觀眾可能誤以為她發明了什麼？"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
@@ -1635,7 +1635,7 @@ msgstr "變暗的鏡片應該換邊。同伴保持面對你，兩片鏡片都不
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.stereo-glasses.class.try.kit"
 msgid "2 pairs of matching RealD cinema glasses"
-msgstr "2副相同的RealD電電影院眼鏡"
+msgstr "2副相同的RealD電影院眼鏡"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -1683,7 +1683,7 @@ msgstr "閉上右眼。豎起一根手指，像擋板上的豎條一樣遮住一
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.parallax-barrier.class.try.teacher"
 msgid "The nearer the finger, the further it seems to jump against the writing. A long line of writing and a finger at arm’s length give room for the jump. The finger blocks a different patch for each eye. The display repeats that trick with many bars and alternating strips of 2 pictures. The board has only 1 message."
-msgstr "手指越近，相對文字看起來跳得越遠。寫一長行字，伸直手臂，給跳動留出空間。手指為每隻眼擋住不同的區域。顯示器用許多豎條和2幅圖交替排列的條帶重復這個辦法。黑板上只有1條資訊。"
+msgstr "手指越近，相對文字看起來跳得越遠。寫一長行字，伸直手臂，給跳動留出空間。手指為每隻眼擋住不同的區域。顯示器用許多豎條和2幅圖交替排列的條帶重複這個辦法。黑板上只有1條資訊。"
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
@@ -1707,13 +1707,13 @@ msgstr "比例與序列"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.lenticular.class.work.pupil"
 msgid "Each rib shows 9 strips in turn as you walk past. Repeat the straight stare on the middle 3 strips. Give each other strip a different look. How many looks fit? What fraction of the steps now show the stare?"
-msgstr "走過卡片時，每道凸稜依次顯示9條圖帶。把直視的眼神重復印在中間3條上，其餘各條的眼神都不同。總共能有幾種眼神？現在直視佔全部步數的幾分之幾？"
+msgstr "走過卡片時，每道凸稜依次顯示9條圖帶。把直視的眼神重複印在中間3條上，其餘各條的眼神都不同。總共能有幾種眼神？現在直視佔全部步數的幾分之幾？"
 
 #: piece/lenticular/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.lenticular.class.work.teacher"
 msgid "9 less 3 leaves 6 strips. Give 3 to each side. With a different look on each side strip and 1 repeated stare, that makes 7 looks. The stare lasts 3 of the 9 steps, or a third. Repeat this order under every rib so all parts of the eye turn together."
-msgstr "9減3剩6條，兩側各分3條。側面每條一種眼神，加上重復的1種直視，共7種。直視持續9步中的3步，即三分之一。每道凸稜下都重復這個順序，眼睛的各部分才會一起轉動。"
+msgstr "9減3剩6條，兩側各分3條。側面每條一種眼神，加上重複的1種直視，共7種。直視持續9步中的3步，即三分之一。每道凸稜下都重複這個順序，眼睛的各部分才會一起轉動。"
 
 #: piece/integral-imaging/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1743,7 +1743,7 @@ msgstr "計算125 ÷ 9可知一個透鏡橫跨約14個像素。在每個透鏡�
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
 msgctxt "piece.holography.class.argue.hook"
 msgid "What can a broken hologram tell us about hidden wheels?"
-msgstr "破碎的全像片能告訴我們哪些車輪被擋住了？"
+msgstr "從一塊全像片碎片裡，能看出被擋住的車輪是怎麼排列的嗎？"
 
 #: piece/holography/
 #. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.

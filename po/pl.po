@@ -1755,13 +1755,13 @@ msgstr "Zapis prążków interferencyjnych"
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.holography.class.argue.pupil"
 msgid "A museum has a clear photograph of the engine and a corner of its hologram. The engine was lit through a diffuser when recorded. The corner still holds enough of the interference pattern to work. Which would you exhibit to settle how the wheels sit behind the front of the engine?"
-msgstr "Muzeum ma wyraźne zdjęcie silnika i narożnik jego hologramu. Podczas zapisu silnik oświetlono przez rozpraszacz. W narożniku zachowało się dość prążków interferencyjnych, żeby hologram działał. Co wystawisz, żeby ustalić, jak ułożone są koła za przednią częścią silnika?"
+msgstr "Muzeum ma wyraźne zdjęcie lokomotywy i narożnik jej hologramu. Podczas zapisu lokomotywę oświetlono przez rozpraszacz. W narożniku zachowało się dość prążków interferencyjnych, żeby hologram działał. Co wystawisz, żeby ustalić, jak ułożone są koła za przednią częścią lokomotywy?"
 
 #: piece/holography/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.holography.class.argue.teacher"
 msgid "A photograph can show small details clearly if the photographer chose a revealing angle. It fixes that angle. A working fragment can reconstruct the whole engine and retain depth, though with more noise. That can help separate parts that overlap in the photograph. It cannot promise a clear view of every wheel."
-msgstr "Zdjęcie może wyraźnie pokazać szczegóły, jeśli fotograf wybrał dobry kąt. Ten kąt jest ustalony. Działający fragment może odtworzyć cały silnik z zachowaniem głębi, choć z większym szumem. Pomaga rozróżnić części nakładające się na zdjęciu. Nie gwarantuje wyraźnego widoku każdego koła."
+msgstr "Zdjęcie może wyraźnie pokazać szczegóły, jeśli fotograf wybrał dobry kąt. Ten kąt jest ustalony. Działający fragment może odtworzyć całą lokomotywę z zachowaniem głębi, choć z większym szumem. Pomaga rozróżnić części nakładające się na zdjęciu. Nie gwarantuje wyraźnego widoku każdego koła."
 
 #: piece/head-mounted/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -2097,7 +2097,7 @@ msgstr "1 pokaz nauczyciela"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.pairs"
 msgid "Work in pairs. Take turns in larger groups. If a pupil is left over, join in or make a group of 3."
-msgstr "Pracujcie w parach. W większych grupach próbujcie na zmianę. Jeśli ktoś zostanie bez pary, dołącz do niego lub utwórz grupę 3 osób."
+msgstr "Podziel klasę na pary. W większych grupach ustal kolejność. Jeśli ktoś zostanie bez pary, dołącz do niego lub utwórz grupę 3 osób."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2157,7 +2157,7 @@ msgstr "Dostępny czas"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.any"
 msgid "Any"
-msgstr "Dowolny"
+msgstr "Bez filtra"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.

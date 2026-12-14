@@ -993,7 +993,7 @@ msgstr "周长与百分比变化"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.flexible-display.class.work.pupil"
 msgid "Sony rolled a screen 0.08 mm thick round a cylinder of radius 4 mm. Trace 1 turn with your finger. How much longer is the path along the outside than along the inside? Give the difference in millimetres and as a percentage of the inside path."
-msgstr "索尼把厚0.08毫米的屏幕卷在半径4毫米的圆柱上。用手指沿着绕1圈。外侧路径比内侧长多少？用毫米表示差值，再算它占内侧长度的百分比。"
+msgstr "索尼把厚0.08毫米的屏幕卷在半径4毫米的圆柱上。用手指沿着屏幕绕1圈。外侧路径比内侧长多少？用毫米表示差值，再算它占内侧长度的百分比。"
 
 #: piece/flexible-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1341,13 +1341,13 @@ msgstr "安排信号切换的时机"
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.electrochromic.class.argue.pupil"
 msgid "Sketch a 2 and a 5 using the 7 printed bars. Your label has to change from 2 to 5. The bars take seconds to clear or darken. Would you start both changes together or wait for the old sides to clear first? What might a passing reader see?"
-msgstr "用印好的7根条画出2和5。标签要从2变成5。各条变浅或变深都要几秒。你会让两种变化同时开始，还是先等旧的竖条变浅？路过的人可能读到什么？"
+msgstr "用印好的7条线段画出2和5。标签要从2变成5。各条变浅或变深都要几秒。你会让两种变化同时开始，还是先等旧的竖条变浅？路过的人可能读到什么？"
 
 #: piece/electrochromic/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.electrochromic.class.argue.teacher"
 msgid "Changing together saves time. If the old sides are still dark when the new ones appear, all 7 bars may show an 8. Clearing the old sides first leaves just the horizontal bars. That takes longer but gives a reader a reason to wait. The 8 is a possible reading during a change, not a promised frame of the model."
-msgstr "同时变化省时间。若新竖条出现时旧的还很深，7根条可能一起组成8。先清掉旧竖条，就只剩横条。这样慢一些，却能提醒读者等一等。8是切换中可能读到的数字，模型未必会显示这一帧。"
+msgstr "同时变化省时间。若新竖条出现时旧的还很深，7条线段可能一起组成8。先清掉旧竖条，就只剩横条。这样慢一些，却能提醒读者等一等。8是切换中可能读到的数字，模型未必会显示这一帧。"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1743,7 +1743,7 @@ msgstr "计算125 ÷ 9可知一个透镜横跨约14个像素。在每个透镜�
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
 msgctxt "piece.holography.class.argue.hook"
 msgid "What can a broken hologram tell us about hidden wheels?"
-msgstr "破碎的全息图能告诉我们哪些车轮被挡住了？"
+msgstr "从一块全息图碎片里，能看出被挡住的车轮是怎么排列的吗？"
 
 #: piece/holography/
 #. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.

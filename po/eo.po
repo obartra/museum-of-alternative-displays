@@ -189,7 +189,7 @@ msgstr "Subtaso"
 #. One unit of equipment or a shared supply for the room.
 msgctxt "prep.item.soap"
 msgid "Washing up liquid"
-msgstr "Likva vazlavilo"
+msgstr "Likvaĵo por lavi telerojn"
 
 #: teach/
 #. One unit of equipment or a shared supply for the room.
@@ -381,7 +381,7 @@ msgstr "Se vi ne trovas la ritmon, movu la pinton flanken je 1 cm kaj liberigu �
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.interferometric-modulator.before"
 msgid "Find bright light. Use 1 part washing up liquid to 10 parts water. Keep it away from eyes. Allow time to wash hands."
-msgstr "Trovu helan lumon. Uzu 1 parton da likva vazlavilo por 10 partoj da akvo. Tenu la miksaĵon for de okuloj. Lasu tempon por lavi la manojn."
+msgstr "Trovu helan lumon. Uzu 1 parton da likvaĵo por lavi telerojn por 10 partoj da akvo. Tenu la miksaĵon for de okuloj. Lasu tempon por lavi la manojn."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -1317,7 +1317,7 @@ msgstr "Interfero de lumo"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.interferometric-modulator.class.try.pupil"
 msgid "In the saucer mix 1 part liquid with 10 parts water for a thin film. Dip the rim. Turn the opening sideways above brightly lit paper. Where do you see colour fade first? Keep liquid away from eyes. Wash hands afterwards."
-msgstr "En la subtaso miksu 1 parton da vazlavilo kun 10 partoj da akvo por fari maldikan filmon. Trempu la randon. Turnu la aperturon flanken super hele lumigita papero. Kie la koloro paliĝas unue? Tenu la likvaĵon for de okuloj. Lavu la manojn poste."
+msgstr "En la subtaso miksu 1 parton da likvaĵo por lavi telerojn kun 10 partoj da akvo por fari maldikan filmon. Trempu la randon. Turnu la aperturon flanken super hele lumigita papero. Kie la koloro paliĝas unue? Tenu la likvaĵon for de okuloj. Lavu la manojn poste."
 
 #: piece/interferometric-modulator/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1329,7 +1329,7 @@ msgstr "Serĉu moviĝantajn bendojn kaj malhelan makulon supre dum la likvaĵo f
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.interferometric-modulator.class.try.kit"
 msgid "Small black plastic pot with a smooth rim, saucer, white paper, washing up liquid, water"
-msgstr "Nigra plasta poteto kun glata rando, subtaso, blanka papero, likva vazlavilo kaj akvo"
+msgstr "Nigra plasta poteto kun glata rando, subtaso, blanka papero, likvaĵo por lavi telerojn kaj akvo"
 
 #: piece/electrochromic/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -1725,7 +1725,7 @@ msgstr "El 9 forprenu 3 kaj restas 6 strioj. Donu 3 al ĉiu flanko. Kun malsama 
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.integral-imaging.class.work.hook"
 msgid "Why does a row of thousands yield only 296 picture points?"
-msgstr "Kial el vico de miloj restas nur 296 bildopunktoj?"
+msgstr "Kial el vico de miloj da bilderoj restas nur 296 bildopunktoj?"
 
 #: piece/integral-imaging/
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
@@ -1761,13 +1761,13 @@ msgstr "Registri interferajn desegnojn"
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.holography.class.argue.pupil"
 msgid "A museum has a clear photograph of the engine and a corner of its hologram. The engine was lit through a diffuser when recorded. The corner still holds enough of the interference pattern to work. Which would you exhibit to settle how the wheels sit behind the front of the engine?"
-msgstr "Muzeo havas klaran foton de la motoro kaj angulon de ĝia hologramo. Dum registrado oni lumigis la motoron tra disvastigilo. La angulo ankoraŭ enhavas sufiĉe da la interfera desegno por funkcii. Kion vi ekspozicius por klarigi kiel la radoj situas malantaŭ la antaŭa parto de la motoro?"
+msgstr "Muzeo havas klaran foton de la lokomotivo kaj angulon de ĝia hologramo. Dum registrado oni lumigis la lokomotivon tra disvastigilo. La angulo ankoraŭ enhavas sufiĉe da la interfera desegno por funkcii. Kion vi ekspozicius por klarigi kiel la radoj situas malantaŭ la antaŭa parto de la lokomotivo?"
 
 #: piece/holography/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.holography.class.argue.teacher"
 msgid "A photograph can show small details clearly if the photographer chose a revealing angle. It fixes that angle. A working fragment can reconstruct the whole engine and retain depth, though with more noise. That can help separate parts that overlap in the photograph. It cannot promise a clear view of every wheel."
-msgstr "Foto povas klare montri detaletojn se la fotisto elektis taŭgan angulon. Ĝi fiksas tiun angulon. Funkcianta fragmento povas rekonstrui la tutan motoron kaj konservi profundon, kvankam kun pli da bruo. Tio helpas distingi partojn kiuj interkovriĝas en la foto. Ĝi ne garantias klaran vidon de ĉiu rado."
+msgstr "Foto povas klare montri detaletojn se la fotisto elektis taŭgan angulon. Ĝi fiksas tiun angulon. Funkcianta fragmento povas rekonstrui la tutan lokomotivon kaj konservi profundon, kvankam kun pli da bruo. Tio helpas distingi partojn kiuj interkovriĝas en la foto. Ĝi ne garantias klaran vidon de ĉiu rado."
 
 #: piece/head-mounted/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
