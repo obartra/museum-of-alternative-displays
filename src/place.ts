@@ -107,10 +107,17 @@ export function goTo(href: string): void {
     if (nameNow() === 'teach' && key.startsWith('class.')) continue;
     if (key !== 'view' && key !== 'lights' && !url.searchParams.has(key)) url.searchParams.set(key, value);
   }
-  if (url.href === location.href) {
-    if (url.searchParams.has('view')) window.scrollTo(0, 0);
+  // The prediction can point back to the current view from a classroom anchor.
+  // No redraw will move the visitor back to the model in that case.
+  if (url.searchParams.has('view') && !url.hash && (!location.hash || location.hash.startsWith('#in-class-')) &&
+      url.origin === location.origin &&
+      url.pathname === location.pathname && url.search === location.search) {
+    if (location.hash) history.replaceState(history.state, '', url);
+    document.getElementById('main')?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
     return;
   }
+  if (url.href === location.href) return;
   history.pushState(null, '', url);
   changed();
 }

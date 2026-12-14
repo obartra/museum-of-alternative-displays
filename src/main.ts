@@ -76,7 +76,7 @@ document.addEventListener('click', (e) => {
   const into = t.closest<HTMLAnchorElement>('a[href*="#tour-"]');
   if (into && !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) greet(into.hash);
   // the skip link moves the keyboard and leaves the address alone
-  if (t.closest('a[href="#main"]')) { e.preventDefault(); document.getElementById('main')?.focus(); }
+  if (t.closest('a.skip')) { e.preventDefault(); document.getElementById('main')?.focus(); }
 });
 
 // ---------- low power: no room behind the page, and a model waits to be asked for ----------
@@ -168,8 +168,6 @@ function shell(inner: string, hall?: number, current?: string): void {
 <main id="main" class="frame" tabindex="-1"${hall ? ` data-hall="${hall}"` : ''}>${inner}
 <footer class="foot"><a href="${link('people')}">${tx('nav.people')}</a><a href="${link('about')}">${tx('foot.sourced')}</a><a href="${REPO}/issues">${tx('foot.repo')}</a><button type="button" class="foot__keys" data-keys>${tx('keys.title')}</button><button type="button" class="foot__calm" data-calm aria-pressed="${lowPower()}" title="${tx('foot.calm.says')}">${tx('foot.calm')}</button>${current === 'about' ? '' : appFoot()}</footer>
 </main>`;
-  const skip = document.querySelector('body > a.vh');
-  if (skip) skip.textContent = t('site.skip');
   document.querySelector('meta[name="description"]')?.setAttribute('content', saying || t('site.description'));
   saying = '';
 }
@@ -1153,7 +1151,7 @@ function route(): void {
       const words = school();
       document.title = titled(words.piece(pieceById(id)!).name + ' · ' + t(`class.${n.kind}`));
       says(words.classroom(`piece.${id}.class.${kind}.hook`) ?? n.hook);
-      app.innerHTML = `<main id="main">${pupilPage(words, id, n)}</main>`;
+      app.innerHTML = `<main id="main" tabindex="-1">${pupilPage(words, id, n)}</main>`;
       const screen = app.querySelector<HTMLButtonElement>('[data-screen]')!;
       screen.hidden = !document.fullscreenEnabled;
       screen.onclick = () => {
@@ -1178,6 +1176,11 @@ function route(): void {
   const place = name === 'depot' ? 'index' : name;
   if (shown?.startsWith('pupil-') && !activity) document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
   settle(lost ? null : place);
+  const skip = document.querySelector<HTMLAnchorElement>('a.skip');
+  if (skip) {
+    skip.href = new URL('#main', location.href).href;
+    skip.textContent = t('site.skip');
+  }
   // A place with words of its own has a page of its own on the server. That is the address a search engine should
   // take for it. The walk, a tour under way and the short visit are states of the entrance.
   const own = !lost && !link(place).includes('#');

@@ -65,12 +65,17 @@
   if (link) document.head.appendChild(link);
   // A visitor who reads in another language needs its words before a page can be shown. They are asked for now,
   // beside the script of the pages, and not after it: the language is chosen here the way the pages choose it.
-  var lang = named;
+  // Classroom links without a language always open in English, as in main.ts.
+  var lang = named || (folders[0] === 'teach' || location.hash.startsWith('#in-class-') ? 'en' : '');
   if (!lang) try { lang = localStorage.getItem('lang') || ''; } catch (e) {}
   if (lang !== 'en' && !words[lang]) {
     lang = '';
     var tags = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < tags.length && !lang; i++) { var code = tags[i].toLowerCase().split('-')[0]; if (code === 'en' || words[code]) lang = code; }
+    for (var i = 0; i < tags.length && !lang; i++) {
+      var tag = tags[i].toLowerCase(), code = tag.split('-')[0];
+      if (code === 'zh' && /hant|-tw|-hk|-mo/.test(tag) && words['zh-hant']) code = 'zh-hant';
+      if (code === 'en' || words[code]) lang = code;
+    }
   }
   if (words[lang]) { var hint = document.createElement('link'); hint.rel = 'modulepreload'; hint.crossOrigin = ''; hint.href = './' + words[lang]; document.head.appendChild(hint); }
 })();
@@ -78,7 +83,7 @@
     <link rel="alternate" type="application/atom+xml" title="Museum of Alternative Displays: what is new" href="./feed.xml">
 </head>
 <body>
-<a class="vh" href="#main">Skip to content</a>
+<a class="vh skip" href="#main">Skip to content</a>
 <div id="app"></div>
 <noscript><p style="padding:24px;font-family:sans-serif">The models, the walk through the halls and the guided tours need JavaScript. The labels can be read without it.</p></noscript>
 <script>

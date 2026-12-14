@@ -327,7 +327,7 @@ function missing(page: string, site: string): string {
   html = swap(html, /<link rel="canonical" href="[^"]*">/, '');
   // the browser looks ahead for the page's own files before the base is set, so those are written from the museum's folder
   html = html.replace(/(href|src)="\.\/(assets|fonts|icons|favicon)/g, `$1="${new URL(site).pathname}$2`);
-  return swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px"><h1>${esc(en['missing.title'])}</h1><p><a href="${site}">${esc(en['site.name'])}</a></p></main></div>`);
+  return swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" tabindex="-1" data-plain class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px"><h1>${esc(en['missing.title'])}</h1><p><a href="${site}">${esc(en['site.name'])}</a></p></main></div>`);
 }
 
 /**
@@ -372,6 +372,8 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       };
       let html = swap(page, /<html lang="en"/, `<html lang="${w.tag}"`);
       html = swap(html, /<base href="\.\/">/, `<base href="${up}">`);
+      // With a base at the museum entrance, a bare #main would leave the current label without JavaScript.
+      html = swap(html, /<a class="vh skip" href="#main">[^<]*<\/a>/, `<a class="vh skip" href="${folder || './'}#main">${esc(w.ui('site.skip'))}</a>`);
       html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(o.title)}</title>`);
       html = swap(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(o.says)}">`);
       html = swap(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">\n${alternates}`);
@@ -391,7 +393,7 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       html = swap(html, /<\/head>/, `<script type="application/ld+json" data-place="${w.code === 'en' ? '' : w.code} ${o.name}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n</head>`);
       // the same place in the other languages, each under its own name
       const tongues = o.name.startsWith('pupil-') ? '' : `<p>${same.map((x) => `<a href="${x.w.pre + x.path || './'}" hreflang="${x.w.tag}" lang="${x.w.tag}">${esc(LANGS.find((l) => l.code === x.w.code)!.name)}</a>`).join(' / ')}</p>`;
-      html = swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px">\n${o.body}\n${tongues}\n</main></div>`);
+      html = swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" tabindex="-1" data-plain class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px">\n${o.body}\n${tongues}\n</main></div>`);
       // Pupil links are handouts. Keep search results on the museum labels.
       if (o.name.startsWith('pupil-')) html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
       else listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });

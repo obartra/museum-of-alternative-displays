@@ -81,7 +81,7 @@ and items for each group.
 
 The empty entries in each PO file are the list still owed. Look for `subject.*`, the
 piece groups above, `prep.*`, `ui.class.*` and `ui.teach.*`. The check reports the number outstanding
-for each language. No translation was added for the English trial.
+for each language.
 
 ## For maintainers
 

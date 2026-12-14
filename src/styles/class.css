@@ -80,7 +80,8 @@
 .pupil header, .pupil footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
 .pupil header { border-bottom: 2px solid; padding-bottom: 12px; }
 .pupil-body { margin-block: 4vh; font: 500 clamp(1.3rem, min(3.1vw,4.6vh),3rem)/1.28 var(--text); }
-.pupil-body h1 { hyphens: auto; overflow-wrap: anywhere; font: 800 clamp(2.5rem, min(6vw,8vh),5rem)/1 var(--display); text-transform: uppercase; }
+.pupil-body h1, main[data-plain] > h1 { hyphens: auto; overflow-wrap: anywhere; }
+.pupil-body h1 { font: 800 clamp(2.5rem, min(6vw,8vh),5rem)/1 var(--display); text-transform: uppercase; }
 .pupil-body p { margin-top: .6em; }
 .pupil footer { padding-top: 16px; border-top: 1px solid var(--line); }
 .pupil footer p { width: 100%; }
@@ -89,22 +90,25 @@
 
 @media print {
   @page { margin: 16mm; }
-  body:has(.print-picture) { background: white; color: black; font: 12pt/1.4 var(--text); }
-  body:has(.print-picture) > :not(#app),
-  #app:has(.print-picture) > :not(main),
-  main:has(.print-picture) > :not(.piece, h1, .lead, .print-picture, .lesson, .print-prep),
-  .piece > :not(.stack, .plate), .piece > .stack > :not(h1, .lead, .print-picture, .lesson, .print-prep),
-  .piece .plate__sub, .piece .plate::before, .piece .plate::after, .prompt a { display: none !important; }
-  main:has(.print-picture), .piece, .piece > .stack {
+  /* Every exhibit has a poster. Only those with a lesson print as worksheets. */
+  body:has(.lesson) { background: white; color: black; font: 12pt/1.4 var(--text); }
+  body:has(.lesson) > :not(#app),
+  #app:has(.lesson) > :not(main),
+  main:has(.lesson) > :not(.piece, h1, .lead, .print-picture, .lesson, .print-prep),
+  .piece:has(.lesson) > :not(.stack, .plate),
+  .piece:has(.lesson) > .stack > :not(h1, .lead, .print-picture, .lesson, .print-prep),
+  .piece:has(.lesson) .plate__sub, .piece:has(.lesson) .plate::before, .piece:has(.lesson) .plate::after,
+  .prompt a { display: none !important; }
+  main:has(.lesson), main:has(.lesson) .piece, main:has(.lesson) .piece > .stack {
     display: block; margin: 0; max-width: none !important; padding: 0 !important;
   }
-  main:has(.print-picture) :is(h1, .plate__title, .lead, .lesson, .answers) {
+  main:has(.lesson) :is(h1, .plate__title, .lead, .lesson, .answers) {
     background: none; border: 0; color: black; padding: 0; box-shadow: none; max-width: none; margin: 0;
   }
-  main:has(.print-picture) :is(h1, .plate__title) { font: 800 25pt/1.1 var(--display); }
-  main:has(.print-picture) .lead { font: 14pt/1.3 var(--text); margin-bottom: 6mm; }
-  .on-paper { display: inline; }
-  .print-picture, .print-picture img { display: block; width: 85mm; height: auto; margin: 3mm auto; }
+  main:has(.lesson) :is(h1, .plate__title) { font: 800 25pt/1.1 var(--display); }
+  main:has(.lesson) .lead { font: 14pt/1.3 var(--text); margin-bottom: 6mm; }
+  .lesson .on-paper { display: inline; }
+  main:has(.lesson) :is(.print-picture, .print-picture img) { display: block; width: 85mm; height: auto; margin: 3mm auto; }
   .lesson:has(.prompt + .prompt) { font-size: 11pt; }
   main:has(.prompt + .prompt) :is(.print-picture, .print-picture img) { width: 56mm; }
   .lesson .answers { break-before: page; }
@@ -114,7 +118,7 @@
   .lesson .prompt { margin-top: 3mm; }
   .lesson h3 { font-size: 13pt; }
   .answers p { font-size: 13pt; margin-top: 5mm; }
-  .muted { color: #333; }
+  :is(.lesson, .pupil) .muted { color: #333; }
   body:has(.teacher-print, .pupil) { background: white; color: black; }
   body:has(.teacher-print, .pupil) > :not(#app),
   #app:has(.teacher-print) > :not(.teacher-print), .pupil button, .pupil footer { display: none !important; }
