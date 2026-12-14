@@ -1,0 +1,153 @@
+# Where a class could start
+
+## Topics
+
+Speed and time · Storing information · Image resolution · Light and shadows · Seeing depth with 2 eyes · Mixing colours · Reflection · Interference of waves · Electric and magnetic fields · Properties of materials · Perspective · Polarised light · Seeing movement · Lenses and focus · Electric circuits · Light from gases
+
+## The walk
+
+65 pieces in catalogue order. A row is a research lead. Only the 10 named below have been through selection. Each column allows 1 idea. **None** gives the obstacle. A reference to another piece sends the desk activity there. Only topics with a published note appear on the teacher page. Count topic use across this plan, including pieces waiting for research.
+
+### Hall 1
+
+Piece | Topic | Try it | Guess first | Work it out | Argue it
+---|---|---|---|---|---
+split-flap | Storing information | Paired leaves for a numeral change | Which half drops | Drum steps for a missed letter | Preserve station clatter as a signal
+flip-disc | Electric and magnetic fields | Reversing a coil beside a compass | None, pulse invisible | Pulses for a minute rollover | Stale destination after a power cut
+water-curtain | Speed and time | None, valves needed | Which end of a falling digit stretches | Valve delay for even row spacing | Readable words or a falling picture
+mechanical-television | Speed and time | None, spinning disc | None, label gives scan direction | Drift by a hole | Extra lines or a bigger window
+kinetic-mirror | Reflection | Folded paper facets under a lamp | Which tiles show a dark coat | Motors per portrait row | Keep the wood grain in a likeness
+shape-display | Seeing movement | Sliding bump in a row of rulers | Does a pin follow the ball | Travel per wave | Spend motors on height or finer steps
+braille-display | Storing information | None, avoid imitation reading | How many cells change at a colon | Pin cost of a second line in place of extra width | Line length or page layout
+drone-show | Perspective | None, flight | Does the time survive a side view | Spare aircraft after a digit fails | Serve people under the grid or across the field
+
+### Hall 2
+
+Piece | Topic | Try it | Guess first | Work it out | Argue it
+---|---|---|---|---|---
+cathode-ray-tube | Electric and magnetic fields | None, high voltage | Which part of a frame is oldest | Return time per line | Overscan or a visible border
+neon-sign | Light from gases | None, discharge | Where the tube doubles back | Tube sections for a changing price | Continuous lettering or replaceable strokes
+colour-wheel-television | Mixing colours | Colour sectors and a moving edge | Shade behind the wheel | Filter passages per colour picture | Add a wheel to an existing receiver
+vector-display | Speed and time | None, drawing skips lack timing | Trail at the ball turn | Redraw cost of a crowded outline | Choose an outline or a shaded map
+storage-tube | Storing information | None, ink cannot flash clear | None, flash explained | None, address count alone | Correct a point while plotting
+nixie-tube | Light from gases | None, high voltage | Which digit hides its neighbour | None, stack spacing unknown | Put the most used numeral nearest the mesh
+vacuum-fluorescent | Electric circuits | None, hot wires | Do wires run behind the bars | None, no filament rating | Which Philips date belongs on a single indicator
+numitron | Electric circuits | Paper circuit for shared strokes | None, fixed segments | Pairs of digits confused by a failed bar | Legibility or fewer hot filaments
+plasma-panel | Light from gases | None, sealed cells | Position of the touch frame | Coordinate pairs from crossing beams | Keep PLATO orange for text
+field-emission | Electric and magnetic fields | None, vacuum | None, enlarged tips already identified | None, no reliable yield here | None, would repeat flat tube comparison
+news-zipper | Seeing movement | Stepping a message past fixed holes | Direction of the carrier behind the lamps | Time to read a headline twice | Repeat a short result or run the full count
+eggcrate | Image resolution | Card baffles between lights | Can a dark cell borrow light | How many lamp failures make scores ambiguous | Stock spare bulbs or duplicate a digit
+
+### Hall 3
+
+Piece | Topic | Try it | Guess first | Work it out | Argue it
+---|---|---|---|---|---
+led-display | Mixing colours | None, use shadow play for overlap | Amber from which lamps | Chips per stadium letter | Reading distance or smoother colour
+oled | Electric circuits | None, sealed film | Does black still mark a border | None, no current trace | Move a fixed score to limit wear
+microled | Image resolution | None, microscopic assembly | Can a square tile go back upside down | Testing early arrays | Credit the lamp or the addressable array
+quantum-dot | Mixing colours | None, specialist crystals | Which light escapes unchanged | Size ratio for 2 colours if measured | Convert blue or supply separate lamps
+thin-film-el | Electric circuits | None, high voltage | Instrument edge at a slant | Strip count for a matrix | Keep a single instrument colour
+transparent-display | Light and shadows | None, use shadow play for blocking | Which clock obscures the other | None, no luminance scale | Choose lettering for a changing shop window
+flexible-display | Properties of materials | Slide layers round a pencil | Which layer has further to travel | Length difference round a roller | Roll tightly or protect the joins
+
+### Hall 4
+
+Piece | Topic | Try it | Guess first | Work it out | Argue it
+---|---|---|---|---|---
+camera-obscura | Light and shadows | Card hole facing a lit letter | Which edge moves left | Image height for a deeper box | Widen a hole at dusk
+shadow-play | Light and shadows | Twin shadows with 2 torches | None, bird size given | None, no distances | What survives a switch from hide to card
+magic-lantern | Lenses and focus | Lens and tracing paper | Which edge of slide enters first | Throw for a larger image | Paint the words or speak them
+liquid-crystal | Polarised light | Crossed filter scraps | Which layer stays bright apart | None, no angular data | Read through polarised glasses in portrait
+hidden-lcd | Polarised light | None, see liquid crystal | None, reversal given | None, no transmission data | Is a loose filter enough for privacy
+switchable-glass | Properties of materials | Tracing paper near a clock | Which details survive frosting | None, no scatter curve | Privacy when the wiring fails
+micromirror | Reflection | Mirror spots on adjacent cards | Where rejected light goes | Bright time for a grey step | Lose brightness to gain grey steps
+lcos | Polarised light | None, see liquid crystal | Which face of the cube is the exit | None, no loss figures | None, needs comparison outside piece
+eidophor | Light and shadows | None, oil and vacuum | Where flat oil sends the light | None, oil thickness insufficient | Keep a projectionist for a large live relay
+scanned-laser | Seeing movement | None, laser | Which mirror gets white light | Travel between disconnected strokes | Join outlines or hide the return
+scanning-fiber | Speed and time | Different free lengths of ruler | Where spiral lines crowd | Cycles per spiral | Faster scan or wider spiral
+projection-mapping | Perspective | Register a grid on folded card | Where a stripe misses a corner | Offset after moving the projector | Repaint the object or keep a fixed viewpoint
+
+### Hall 5
+
+Piece | Topic | Try it | Guess first | Work it out | Argue it
+---|---|---|---|---|---
+gyricon | Electric and magnetic fields | None, hand turning misses charge | Intermediate shade during rotation | None, bead packing unknown | How to date an invention recalled later
+electrophoretic-ink | Storing information | None, sealed capsules | None, night result given | None, no energy per update | Blank a shelf price before rewriting
+cholesteric-lcd | Reflection | None, special film | Does the stylus leave a raised mark | None, reset energy missing | Give up local erasure for a lasting stroke
+electrowetting | Properties of materials | None, wet circuit | Which corners collect oil | Fraction still covered in an open cell | Hide the corner or use the full aperture
+interferometric-modulator | Interference of waves | Colours in a clear thin film | Which gap gives red | Gap change for a different wavelength | Keep a pigment free colour at an angle
+electrochromic | Properties of materials | None, chemicals | Which bars darken together | None, no reaction curve | Record a past event or show current state
+
+### Hall 6
+
+Piece | Topic | Try it | Guess first | Work it out | Argue it
+---|---|---|---|---|---
+peppers-ghost | Reflection | Clear folder over a bright drawing | Which way the hidden actor lies | Mirror position for a seat change | Name Dircks or Pepper on a theatre bill
+lancework | Light from gases | None, fire | Which end fades first | Burn time against fuse delay | A single reveal or separate letters
+illusion-transmitter | Lenses and focus | Concave mirror and a paper target | Which socket contains the bulb | None, focus distance unknown | Where to credit the transmitted image
+fog-screen | Light and shadows | None, moving air needed | Which side gives a silhouette | None, no flow readings | Put a doorway through the picture
+persistence-of-vision | Seeing movement | Moving battery light against dark card | Where the circle breaks up | Lamp flashes for a rim | Cover the rotor or keep the floating effect
+swept-volume | Seeing movement | None, rotating screen | Which turns of the helix overlap | Slices per rotation | Show the back of a solid as well
+static-volume | Image resolution | None, clear sheets cannot switch | None, glow hides the active slice | None, model has fewer layers | Hide a crossing for a photograph
+optical-trap | Speed and time | None, laser | None, path is given | None, spot width is no speed | None, small path repeats bead constraint
+acoustic-levitation | Speed and time | None, ultrasound array | None, touch absent | Turn a stroke upright | Split the speakers between sound and touch
+laser-plasma | Image resolution | None, hazardous | None, focus given | Share cube corners within a spark limit | None, safety takes priority
+
+### Hall 7
+
+Piece | Topic | Try it | Guess first | Work it out | Argue it
+---|---|---|---|---|---
+stereoscope | Seeing depth with 2 eyes | None, see parallax barrier | Which factory edge shifts most | None, no camera spacing | Card for a group or a single viewer
+stereo-glasses | Polarised light | None, see liquid crystal | Which cube edge survives each filter | Light lost in alternate shutters | Save colour or use paper glasses
+parallax-barrier | Seeing depth with 2 eyes | Hide a letter behind a finger | None, letters given | Columns per eye after enabling depth | Switch the barrier off for text
+lenticular | Perspective | Accordion fold 2 drawings | Which rib changes the eye first | Strips per view of the print | More views or a sharper eye
+integral-imaging | Perspective | None, lens array | Does a layer shift vertically | Samples under each round lens | Spend pixels on vertical movement
+holography | Interference of waves | None, recording laser | Which part of the engine a corner reveals | None, no fringe spacing | Restore the recording light or change the exhibit
+head-mounted | Seeing depth with 2 eyes | None, see parallax barrier | Distance from screen to lens | None, no prescription | Keep the headset light or widen the view
+cave | Perspective | None, see parallax barrier for viewpoint | None, corner bend given | None, eye rate repeats shutter glasses | Check a crooked doorway as a group
+retinal-display | Lenses and focus | None, beam near eye | Which way a scan travels on the retina | None, no pupil tracking tolerance | None, real alignment absent
+head-up | Reflection | None, see Pepper’s ghost | What stays aligned above the dashboard | None, no focal scale | How much of the road to cover with symbols
+
+## Pilot
+
+The 7 ways in through familiar problems cover 6 halls. The 3 harder cases bring in hall 6. Each has to earn its place without asking the school to reproduce a laboratory.
+
+* **Mechanical television.** A small error in revolutions becomes a visible error in lines. Pupils have to locate the fault.
+* **Storage tube.** A single bad reading forces different decisions in a live experiment and a public graph.
+* **MicroLED.** A square part with an asymmetric connection rewards looking closely. The makers also report 2 array sizes that expose a mistake in scaling.
+* **Shadow play.** Adding a second lamp gives a puppeteer another character. Removing the left lamp tests which side each shadow belongs to.
+* **Electrophoretic ink.** The advantage of keeping a price becomes a liability at the till. The order of operations matters.
+* **Parallax barrier.** A finger makes an obstruction into a way of sending different information to each eye.
+* **CAVE.** A group can disagree about the same door frame. They have to decide whose evidence to trust.
+
+The harder cases follow.
+
+* **Static volume.** A photograph can hide a crossing by sacrificing part of a slice. The trick can fail when the audience moves. The model shows 12 sheets and the historical DepthCube used 20. No count passes between them.
+* **Acoustic levitation.** A peak speed can disprove a claim without proving the converse. The paper reports separate limits along different axes.
+* **Laser plasma.** A sketch of a cube is enough to challenge a design budget. The class never handles a laser.
+
+## Cuts during selection
+
+These are discarded prompts, distinct from the untested leads in the walk. The desk tests below apply even to an idea the teacher could improvise.
+
+Piece | Rejected idea | Failed test and reason
+---|---|---
+Mechanical television | Count the holes to get the number of lines | Copy. Both counts are on the label.
+Mechanical television | Run a punched disc on a classroom motor | Desk. An exposed spinning disc is unnecessary.
+Storage tube | Guess whether the rest of the graph survives erasure | Copy. The flash and redraw are explicit.
+Storage tube | Find the price per addressable position | True. A terminal price buys more than storage and the result invites a false cost comparison.
+MicroLED | Count magnets in the socket | Copy. The view caption supplies 4.
+MicroLED | Turn 18 days into a factory output forecast | Source. No production schedule or parallel capacity established.
+Shadow play | Predict whether the bird grows | Copy. The label describes its flight.
+Shadow play | Recreate the oil lamp theatre | Desk. An open flame adds risk.
+Electrophoretic ink | Switch off Daylight to prove that the power is off | True. The switch controls the room.
+Electrophoretic ink | Price a year of page changes | Source. The label gives an interval in the model, no energy per change.
+Static volume | Sketch the parts that brighten on the middle sheet at night | Model. Glow obscured the distinction and reduced motion can hold a single frame.
+Static volume | Count sheets to recover the DepthCube specification | True. The counts differ.
+Acoustic levitation | Predict where pressure can be felt | Model. The browser cannot deliver the sensation.
+Acoustic levitation | Divide the top speed by a wing length to get an actual repeat rate | True. Turns and changes of speed matter.
+Laser plasma | Make a glowing point at a desk | Desk. The actual apparatus uses Class 4 lasers.
+Laser plasma | Ask which part of the narrowing beam lights up | Copy. The focus is named.
+Parallax barrier | Guess whether L changes to R | Copy. The label names both letters.
+CAVE | Repeat the finger demonstration to introduce viewpoint | Once. The finger is a bar in the mask in hall 7.
+CAVE | Work out pictures per eye from the shutter rate | Swap. The same sum works for the shutter glasses.

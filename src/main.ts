@@ -2,6 +2,9 @@ import { brief } from './brief';
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/class.css';
+import { classSources } from './data/class';
+import { inClass, teach } from './classroom';
 import { halls, hallById } from './data/halls';
 import { inHall, inv, pieceById, pieces } from './data/pieces';
 import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL, type Need, type Piece, type Principle, type SourceKind, type Status } from './data/schema';
@@ -20,7 +23,7 @@ import { trailById, trails, type Trail } from './data/trails';
 import { tourById, tourStops, type Tour } from './data/tours';
 import { visit } from './data/visit';
 import { findKept, greet, hush, justAsked, keepTrail, preview, resumed, spokenMinutes, tourAt, tourName, tourPageHtml, toursNow } from './tour';
-import { goTo, langOfAddress, leaveAsSent, link, nameNow, settle, typedPath, wirePlaces } from './place';
+import { goTo, langOfAddress, leaveAsSent, pictureAddress, link, nameNow, settle, typedPath, wirePlaces } from './place';
 import { viewsOf } from './data/views';
 import { archiveCount, archiveSection, creditsList, wireArchive } from './archive';
 import { elsewhereItem, lifeOf, portraitCredit, sourceItems } from './profile';
@@ -524,9 +527,13 @@ function visitEnd(): void {
 
 /** The hall whose pieces are about depth. Only there does a piece offer red and cyan glasses. */
 const DEPTH = 7;
+const school = () => ({ ...said, ui: t, pre: langNow().code === 'en' ? '' : langNow().code + '/' });
 function pieceView(id: string, step?: number): void {
   const p = pieceById(id);
   if (!p) return notFound();
+  const params = new URLSearchParams(location.search);
+  const light = params.get('lights');
+  if (light === 'off' || light === 'on') setLights(light === 'on');
   const hall = hallById(p.hall), x = said.piece(p);
   const all = pieces, i = all.indexOf(p), prev = all[i - 1], next = all[i + 1];
   // a piece made to be looked into or sat in front of gets a button that puts the visitor there, in place of the plain front view
@@ -539,7 +546,7 @@ function pieceView(id: string, step?: number): void {
   // the people behind the piece, and the sources that name them
   const credit = people[p.id], told = credit ? said.credit(p.id, credit) : undefined;
   const sources = [...p.sources];
-  for (const extra of [...(fact ? [fact.source] : []), ...(credit?.sources ?? [])]) if (!sources.some((src) => src.url === extra.url)) sources.push(extra);
+  for (const extra of [...(fact ? [fact.source] : []), ...classSources(id), ...(credit?.sources ?? [])]) if (!sources.some((src) => src.url === extra.url)) sources.push(extra);
   const row = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   shell(`
 ${step === undefined ? '' : visitBand(step)}
@@ -558,7 +565,9 @@ ${step === undefined ? '' : visitBand(step)}
     <p class="crumbs"><a class="crumb" href="${link(`hall-${hall.id}`)}"><b>${hall.id}</b><span>${esc(said.hall(hall).name)}</span></a><a class="crumbs__walk" href="${link(`walk-${p.id}`)}">${tx('walk.piece')}</a><button type="button" class="btn crumbs__share" data-share="${link(`piece-${p.id}`)}" data-title="${esc(x.name)}">${tx('piece.share')}</button><button type="button" class="btn crumbs__share" data-embed="${p.id}" data-title="${esc(x.name)}" aria-expanded="false" aria-controls="embed-code">${tx('embed.button')}</button></p>
     <div class="embed-code" id="embed-code" hidden><p>${tx('embed.says')}</p><textarea readonly rows="3" aria-label="${tx('embed.button')}"></textarea><button type="button" class="btn" data-embed-copy>${tx('embed.copy')}</button></div>
     <h1 class="plate" style="display:block"><span class="plate__title">${esc(x.name)}</span>${x.aka ? `<span class="plate__sub">${tx('piece.aka', { names: x.aka })}</span>` : ''}</h1>
+    <img class="on-paper print-picture" src="${poster(id, 760)}" srcset="${posterSet(id)}" sizes="(min-width: 900px) 50vw, 100vw" data-poster="${id}" alt="">
     <p class="lead">${esc(x.lead)}</p>
+    ${root.classList.contains('embedded') ? '' : inClass(school(), p)}
     <section class="stack" style="--gap: 10px"><h2 class="h-sec">${tx('piece.look')}</h2><p class="prose">${esc(x.look)}</p><div id="surface"></div></section>
     ${soundSection(sounds[p.id])}
     ${fact ? `<section class="fact stack" style="--gap: 8px"><h2 class="h-sec">${tx('piece.fact')}</h2><p class="fact__text"${standIn.fact(p.id)}>${esc(said.fact(p.id, fact.text))}</p><p class="small muted">${rich('piece.fact.source', { a: fact.source.url }, { label: fact.source.label })}</p></section>` : ''}
@@ -597,14 +606,28 @@ ${step === undefined ? '' : visitBand(step)}
     note.textContent = !on && d === 'vanishes' ? t('stage.note.vanishes') : on && d === 'better' ? t('stage.note.better') : '';
   };
   /** Look from one of the piece's own places. The same button again, or null, goes back to the whole piece. */
+  let selected = places.find(v => v.id === params.get('view'))?.id ?? null;
+  const share = app.querySelector<HTMLElement>('[data-share]')!;
+  const syncPicture = (update = true) => { share.dataset.share = pictureAddress(id, selected, lightsOn, update); };
+  syncPicture(false);
   let darkened = false;
-  const setView = (id: string | null) => {
+  const setView = (id: string | null, explicitLight = false) => {
     if (!stage || !live) return;
     const v = id && stage.inView !== id ? places.find((x) => x.id === id) : undefined;
     if (v) stage.goView(v.id, v.kind === 'detail'); else stage.goHome();
     // a view meant for the dark switches the daylight off, and leaving it puts the daylight back if it took it away
-    if (v?.dark && lightsOn) { setLights(false); darkened = true; } else if (!v?.dark && darkened) { darkened = false; if (!lightsOn) setLights(true); }
-    for (const b of views.querySelectorAll<HTMLElement>('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === v?.id));
+    selected = v?.id ?? null;
+    if (v?.dark && lightsOn && !explicitLight) { setLights(false); darkened = true; } else if (!v?.dark && darkened) { darkened = false; if (!lightsOn) setLights(true); }
+    syncPicture();
+    for (const b of views.querySelectorAll<HTMLElement>('[data-view]')) {
+      const active = b.dataset.view === v?.id;
+      b.setAttribute('aria-pressed', String(active));
+      // A link can select a button beyond the right edge of the phone.
+      if (active && views.scrollWidth > views.clientWidth) {
+        const edge = b.getBoundingClientRect(), row = views.getBoundingClientRect();
+        if (edge.right > row.right || edge.left < row.left) views.scrollLeft += edge.left - row.left;
+      }
+    }
     // how to move goes over the picture and fades at the first touch. What the view shows stays, under the buttons
     tell(v ? HINT[v.kind] : HINT.turn);
     caption.textContent = v?.hint ?? '';
@@ -664,7 +687,7 @@ ${step === undefined ? '' : visitBand(step)}
   // without the model there is nowhere to look from, so the row of places goes too
   const fail = (why: string) => { hint.textContent = ''; note.textContent = why; startBtn.hidden = true; views.hidden = true; caption.textContent = ''; };
   /** A place the visitor asked for before the model was running. It is taken up as soon as the model is. */
-  let askedFor: string | null = null;
+  let askedFor: string | null = selected;
 
   /** Bring the model to life over its still picture. Only this needs three.js. */
   let unspread: (() => void) | null = null;
@@ -710,7 +733,7 @@ ${step === undefined ? '' : visitBand(step)}
       stereoBtn.setAttribute('aria-pressed', String(stage.isStereo));
       tell(HINT.turn);
       say(lightsOn);
-      if (askedFor === '@front') stage.goFront(); else if (askedFor && stage.hasView(askedFor)) setView(askedFor);
+      if (askedFor === '@front') stage.goFront(); else if (askedFor && stage.hasView(askedFor)) setView(askedFor, askedFor === selected && light === 'on');
       askedFor = null;
       if (owedTurn) { stage.nudge(...owedTurn); owedTurn = null; }
       // a press that began on the still picture is still down: the drag it began turns the model from here on
@@ -759,7 +782,7 @@ ${step === undefined ? '' : visitBand(step)}
   document.addEventListener('keydown', onKey);
   const onBack = () => setFull(false, true);
   window.addEventListener('popstate', onBack);
-  const relight = (on: boolean) => { if (live) stage?.setLights(on); say(on); };
+  const relight = (on: boolean) => { if (live) stage?.setLights(on); say(on); syncPicture(); };
   lightListeners.add(relight);
   // nothing is drawn while the stage is scrolled out of the window
   const watch = new IntersectionObserver(([e]) => {
@@ -792,7 +815,8 @@ ${step === undefined ? '' : visitBand(step)}
 
   // The still picture comes first. The model follows by itself where the device draws 3D with its graphics chip
   // and the visitor has not asked to save data. Anywhere else it waits for the button.
-  if (stage) void go();
+  // Following a named view asks for the model just as pressing its button does.
+  if (stage || (askedFor && params.get('gl') !== 'off')) void go();
   else afterPicture(still, () => whenIdle(() => { if (!alive) return; if (wants3d()) void go(); else startBtn.hidden = false; }));
 
   const unwire = wireArchive(app, p.id, x.name);
@@ -879,7 +903,8 @@ function about(): void {
   const kinds = new Map<SourceKind, number>();
   for (const p of pieces) {
     const own = facts[p.id]?.source;
-    for (const src of own && !p.sources.some((q) => q.url === own.url) ? [...p.sources, own] : p.sources) kinds.set(src.kind, (kinds.get(src.kind) ?? 0) + 1);
+    const all = [...p.sources, ...(own ? [own] : []), ...classSources(p.id)];
+    for (const src of new Map(all.map(s => [s.url, s])).values()) kinds.set(src.kind, (kinds.get(src.kind) ?? 0) + 1);
   }
   const total = [...kinds.values()].reduce((a, b) => a + b, 0);
   const byKind = [...kinds.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${said.sourceKind(k)}`).join(comma());
@@ -1094,6 +1119,11 @@ function route(): void {
   else if (hall) hallView(Number(hall[1]));
   else if (piece) pieceView(piece[1]);
   else if (name === 'index' || name === 'depot') depot();
+  else if (name === 'teach') {
+    document.title = titled(t('teach.title'));
+    says(t('teach.intro'));
+    shell(teach(school()));
+  }
   else if (name === 'about') about();
   else if (name === 'people') peopleView();
   else if (person) personView(person[1]);

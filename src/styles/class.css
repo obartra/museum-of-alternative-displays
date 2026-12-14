@@ -1,0 +1,42 @@
+.lesson, .teach { max-width: var(--measure); }
+.lesson { border-block: 1px solid var(--line); padding-block: 20px; }
+.lesson p, .lesson a { margin-top: 6px; }
+.lesson h3 { font-size: var(--t-m); }
+.prompt, .answers { margin-top: 18px; }
+.prompt span.small { display: inline-block; font-weight: 500; margin-left: .6em; }
+.prompt a { display: inline-block; }
+.answers { border-left: 3px solid var(--line); padding-left: 14px; }
+.answers p { font-size: var(--t-s); }
+.teach { margin: 32px auto; --gap: 18px; }
+.teach h1 { font: 800 var(--sign-l)/1 var(--display); text-transform: uppercase; }
+.teach h2 { margin-top: 36px; }
+.teach dl > div { padding: 12px 0; border-top: 1px solid var(--line); }
+.teach dt { font-weight: 700; }
+.teach dd { margin: 4px 0 0; }
+.on-paper { display: none; }
+
+@media print {
+  @page { margin: 16mm; }
+  body:has(.print-picture) { background: white; color: black; font: 12pt/1.4 var(--text); }
+  body:has(.print-picture) > :not(#app),
+  #app:has(.print-picture) > :not(main),
+  main:has(.print-picture) > :not(.piece, h1, .lead, .print-picture, .lesson),
+  .piece > :not(.stack), .piece > .stack > :not(h1, .lead, .print-picture, .lesson),
+  .piece .plate__sub, .piece .plate::before, .piece .plate::after, .prompt a { display: none !important; }
+  main:has(.print-picture), .piece, .piece > .stack {
+    display: block; margin: 0; max-width: none !important; padding: 0 !important;
+  }
+  main:has(.print-picture) :is(h1, .plate__title, .lead, .lesson, .answers) {
+    background: none; border: 0; color: black; padding: 0; box-shadow: none; max-width: none; margin: 0;
+  }
+  main:has(.print-picture) :is(h1, .plate__title) { font: 800 25pt/1.1 var(--display); }
+  main:has(.print-picture) .lead { font: 14pt/1.3 var(--text); margin-bottom: 6mm; }
+  .on-paper { display: inline; }
+  .print-picture, .print-picture img { display: block; width: 85mm; height: auto; margin: 3mm auto; }
+  .lesson:has(.prompt + .prompt) { font-size: 11pt; }
+  main:has(.prompt + .prompt) :is(.print-picture, .print-picture img) { width: 56mm; }
+  .lesson .answers { break-before: page; }
+  .answers h3 { font-size: 18pt; }
+  .answers p { font-size: 13pt; margin-top: 5mm; }
+  .muted { color: #333; }
+}

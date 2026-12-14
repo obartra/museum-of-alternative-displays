@@ -7,6 +7,7 @@
  * through the same list, so the two directions cannot drift apart.
  */
 import { en, type UiKey } from '../../src/i18n/en';
+import { lessons, topics } from '../../src/data/class';
 import { facts } from '../../src/data/facts';
 import { halls } from '../../src/data/halls';
 import { media } from '../../src/data/media';
@@ -35,7 +36,15 @@ export interface Slot {
 }
 
 const MARKS = 'Keep the words in curly brackets as they are.';
+const guidance = {
+  try: 'Desk experiment. Keep the equipment and the warning.',
+  guess: 'Prediction before looking. Use the wording of the model button.',
+  work: 'Calculation. Keep units, figures and assumptions.',
+  argue: 'Discussion with two defensible positions. Leave the question open.',
+};
 const UI_NOTE: [RegExp, string][] = [
+  ...Object.entries(guidance).map(([k, note]): [RegExp, string] => [new RegExp('^class\\.' + k + '$'), note]),
+  [/^(class|teach)\./, 'On the piece and teacher pages.'],
   [/^site\./, 'Name and description of the site.'], [/^title\./, 'Title of the browser tab.'], [/^nav\./, 'Menu at the top.'],
   [/^switch\./, 'Switch at the top that turns day into night in the halls.'], [/^lang\./, 'Language menu.'], [/^foot\./, 'Foot of the page.'],
   [/^keys\./, 'List of keyboard shortcuts.'], [/^entrance\./, 'Entrance page.'], [/^board\./, 'Board at the entrance that lists the halls.'],
@@ -52,9 +61,27 @@ export const changePattern = (changes: string): { pattern: string; n: string } =
 const changePatterns = (): string[] => [...new Set(Object.values(media).flat().map((m) => changePattern(m.credit.changes).pattern))];
 const ABOUT = 'about {n}', YEAR = '{n}';
 
+function classroom(): Slot[] {
+  const entries: Slot[] = Object.entries(topics).map(([id, en]) => ({
+    key: 'topic.' + id, en, note: 'School topic a teacher might search for.', where: 'teach/',
+  }));
+  for (const [id, lesson] of Object.entries(lessons)) {
+    const where = 'piece/' + id + '/', base = 'piece.' + id + '.class.';
+    entries.push({ key: base + 'link', en: lesson.link, where, note: 'How the model shows the topic.' });
+    for (const n of lesson.notes) {
+      for (const field of ['pupil', 'teacher', 'kit'] as const) {
+        const en = n[field];
+        if (en) entries.push({ key: base + n.kind + '.' + field, en, where, note: guidance[n.kind] + ' ' +
+          ({ pupil: 'Speak to pupils directly.', teacher: 'Answer for the teacher.', kit: 'Materials for the group.' })[field] });
+      }
+    }
+  }
+  return entries;
+}
+
 /** The whole list, in the order of the PO files. */
 export function slots(): Slot[] {
-  const out: Slot[] = [];
+  const out: Slot[] = classroom();
   for (const k of Object.keys(en) as UiKey[]) {
     const note = UI_NOTE.find(([test]) => test.test(k))?.[1] ?? 'Interface.';
     if (k === 'count.pieces.other') continue;
@@ -132,6 +159,7 @@ export function fromLocale(loc: Locale, code: string): { said: Said; notes: stri
   const said: Said = new Map(), notes: string[] = [];
   const put = (key: string, text: string | undefined) => { if (text?.trim()) said.set(key, [text]); };
   for (const k of Object.keys(en) as UiKey[]) if (!k.startsWith('count.pieces.')) put(`ui.${k}`, loc.ui?.[k]);
+  for (const { key } of classroom()) put(key, loc.classroom?.[key]);
   const one = loc.ui?.['count.pieces.one'], other = loc.ui?.['count.pieces.other'];
   if (one?.trim() && other?.trim()) {
     const n = plurals(code).forms.length;
@@ -255,6 +283,11 @@ export function toLocale(said: Said, code: string): { locale: Locale; english: s
     const k = `person.${slugOf(name)}`, about = bio.about.map((_, i) => get(`${k}.about.${i + 1}`));
     if (about.every(Boolean)) (locale.bios ??= {})[slugOf(name)] = about as string[];
     else english.push(k);
+  }
+  for (const { key } of classroom()) {
+    const value = get(key);
+    if (value) (locale.classroom ??= {})[key] = value;
+    else english.push(key);
   }
   return { locale, english };
 }

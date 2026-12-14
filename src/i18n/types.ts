@@ -48,6 +48,8 @@ export interface Locale {
   sourceKind: Record<SourceKind, string>;
   halls: Record<number, HallText>;
   pieces: Record<string, PieceText>;
+  /** Translated topics and class notes by catalogue key. */
+  classroom?: Record<string, string>;
   /** The "Worth knowing" fact of each piece. */
   facts: Record<string, string>;
   views: Record<string, Record<string, ViewText>>;

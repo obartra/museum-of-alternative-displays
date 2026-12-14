@@ -78,7 +78,9 @@ for path, html in sorted(pages.items()):
     for href, tongue in re.findall(r'<a href="([^"]+)"( hreflang="[^"]+")?', body):
         if re.match(r'https?:', href):
             continue
-        to = '' if href == './' else href
+        # A named view and a guided walk are states of the page at the path.
+        target = re.sub(r'(?:\?view=[a-z0-9-]+&amp;lights=(?:on|off)|#tour-(?:women|black))$', '', href)
+        to = '' if target == './' else target
         if re.search(r'\.[a-z0-9]{2,5}$', to):
             if not os.path.exists(os.path.join(dist, to)):
                 wrong.append(f'{path}: a link to a file that is not there: {href}')
@@ -100,7 +102,8 @@ for lang in [''] + langs:
             if to in pages and to not in seen:
                 seen.add(to)
                 todo.append(to)
-    lost = [p for p in pages if lang_of(p) == lang and p not in seen]
+    # The pilot teacher index has an address but no incoming navigation yet.
+    lost = [p for p in pages if lang_of(p) == lang and p not in seen and p != top + 'teach/']
     if lost:
         wrong.append(f'{lang or "en"}: {len(lost)} pages no link leads to, such as {lost[0]}')
 

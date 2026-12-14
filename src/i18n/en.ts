@@ -4,6 +4,19 @@
  * A key ending in `.one` or `.other` is chosen by number.
  */
 export const en = {
+  'class.title': 'In class',
+  'class.try': 'Try it',
+  'class.guess': 'Guess first',
+  'class.argue': 'Argue it',
+  'class.work': 'Work it out',
+  'class.teacher': 'For the teacher',
+  'class.time': 'Ages {min} to {max} · {minutes} min',
+  'teach.title': 'For teachers',
+  'teach.intro': 'Project a piece or send its link to the phones in the room. Choose a view and set Daylight before you share to give everyone the same starting point. Print a piece with class notes and the answers come out on a separate sheet.',
+  'teach.topics': 'Find a topic',
+  'teach.tours': 'Who gets the credit?',
+  'teach.credit': 'Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?',
+  'teach.reuse': 'You may print and change the texts. Credit Os Bartra and the Museum of Alternative Displays with a link, say what you changed and share under the same licence.',
   'site.name': 'Museum of Alternative Displays',
   'site.skip': 'Skip to content',
   'site.description': 'A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture.',

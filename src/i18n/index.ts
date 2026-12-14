@@ -78,6 +78,7 @@ export const byName = (a: string, b: string): number => a.localeCompare(b, langN
 export const said = {
   piece: (p: Piece): PieceText => loc?.pieces[p.id] ?? p,
   hall: (hall: Hall): HallText => loc?.halls[hall.id] ?? hall,
+  classroom: (key: string) => loc?.classroom?.[key],
   fact: (pieceId: string, text: string): string => loc?.facts?.[pieceId] ?? text,
   view: (pieceId: string, v: ViewInfo): ViewText => loc?.views[pieceId]?.[v.id] ?? v,
   media: <M extends Media>(pieceId: string, m: M): M => {

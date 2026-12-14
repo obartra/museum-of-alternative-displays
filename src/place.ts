@@ -20,9 +20,9 @@ import { langNow, offered, type Lang } from './i18n';
 /** The museum's folder, as a full address. */
 const HOME = new URL(document.baseURI);
 /** The places that are a single page with a plain name. */
-const PAGES = ['index', 'about', 'people'];
+const PAGES = ['index', 'about', 'people', 'teach'];
 /** What may follow a # and name a place: the older addresses of the pages, and the states of the building. */
-const NAMED = /^(?:hall-\d+|piece-[a-z0-9-]+|person-[a-z0-9-]+|words-[a-z0-9-]+|embed-[a-z0-9-]+|index|depot|about|people|walk(?:-[a-z0-9-]+)?|tour-[a-z0-9-]+|visit(?:-[a-z0-9-]+)?|missing|sheet(?:\?.*)?|vista|cutouts)$/;
+const NAMED = /^(?:hall-\d+|piece-[a-z0-9-]+|person-[a-z0-9-]+|words-[a-z0-9-]+|embed-[a-z0-9-]+|index|depot|teach|about|people|walk(?:-[a-z0-9-]+)?|tour-[a-z0-9-]+|visit(?:-[a-z0-9-]+)?|missing|sheet(?:\?.*)?|vista|cutouts)$/;
 
 /** The language at the front of a path, if it names one the museum speaks, and the rest of the path. */
 function split(path: string): { lang: Lang | ''; rest: string } {
@@ -78,7 +78,7 @@ let draw: () => void = () => undefined;
 const before: (() => boolean)[] = [];
 /** The place that was last drawn, with its language. A change of address that leaves it as it is draws nothing. */
 let last = '';
-const key = (): string => { const p = placeOf(); return p ? `${p.lang} ${p.name}` : location.href; };
+const key = (): string => { const p = placeOf(); return p ? `${p.lang} ${p.name} ${p.name.startsWith('piece-') ? location.search : ''}` : location.href; };
 
 /** Ask `fn` before a new place is drawn. If it answers true it has taken over, and nothing is drawn. */
 export const beforePlace = (fn: () => boolean): void => { before.push(fn); };
@@ -99,10 +99,32 @@ function changed(): void {
 export function goTo(href: string): void {
   const url = new URL(href, document.baseURI);
   // what a visitor has asked of this visit in the address, such as `?gl=off`, stays with them
-  if (!url.search) url.search = location.search;
-  if (url.href === location.href) return;
+  for (const [key, value] of new URLSearchParams(location.search)) {
+    if (key !== 'view' && key !== 'lights' && !url.searchParams.has(key)) url.searchParams.set(key, value);
+  }
+  if (url.href === location.href) {
+    if (url.searchParams.has('view')) window.scrollTo(0, 0);
+    return;
+  }
   history.pushState(null, '', url);
   changed();
+}
+
+// View and daylight belong to this piece only. Keep rendering switches out of shared links.
+export function pictureAddress(id: string, view: string | null, on: boolean, update: boolean): string {
+  const path = link('piece-' + id);
+  const params = new URLSearchParams();
+  if (view) params.set('view', view);
+  params.set('lights', on ? 'on' : 'off');
+  if (update && nameNow() === 'piece-' + id) {
+    const url = new URL(location.href);
+    url.searchParams.delete('view');
+    url.searchParams.delete('lights');
+    params.forEach((value, key) => url.searchParams.set(key, value));
+    try { history.replaceState(history.state, '', url); } catch { /* Share still works without the address bar */ }
+    last = key();
+  }
+  return path + '?' + params;
 }
 
 /** Bring the address to that of a place without drawing anything and without a step in the history: the walk does this as the visitor moves. */

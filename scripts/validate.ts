@@ -7,7 +7,7 @@ import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL } from '../src/data/schema';
 import { en, type UiKey } from '../src/i18n/en';
 import { LANGS, SOURCE_KIND, type Locale } from '../src/i18n/types';
 import { pieces } from '../src/data/pieces';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { facts } from '../src/data/facts';
 import { people } from '../src/data/people';
 import { portraits } from '../src/data/portraits';
@@ -21,6 +21,9 @@ import { media } from '../src/data/media';
 import { views } from '../src/data/views';
 import { builders } from '../src/three/models';
 
+import { lessons, topics } from '../src/data/class';
+
+const LOUD = /\b(pioneer\w*|legend\w*|genius|visionar\w*|revolution\w*|father of|mother of|iconic|famous\w*|renowned|brilliant|ground-?breaking|world-class|greatest|best known|celebrated|remarkable|extraordinar\w*)\b/i;
 const errors: string[] = [];
 const fail = (id: string, msg: string) => errors.push(`${id}: ${msg}`);
 
@@ -153,7 +156,7 @@ for (const tour of tours) {
     folders.set(who.slug, who.name);
   }
   // the accounts of people are held to one voice: docs/people/VOICE.md says why each rule is there
-  const LOUD = /\b(pioneer\w*|legend\w*|genius|visionar\w*|revolution\w*|father of|mother of|iconic|famous\w*|renowned|brilliant|ground-?breaking|world-class|greatest|best known|celebrated|remarkable|extraordinar\w*)\b/i;
+
   const VOUCHED = /\b(credit\w*|says|said|dates|according to|records?|calls?|names?|account|wrote|writes|recall\w*|report\w*)\b/i;
   for (const [name, bio] of Object.entries(bios)) {
     const at = `account of ${name}`;
@@ -187,6 +190,63 @@ for (const tour of tours) {
       // a study names every page its photographs are on, and who published each
       if (!pic.study.length || pic.study.some((x) => !x.by.trim() || !/^https?:\/\//.test(x.source))) errors.push(`portrait of ${name}: a study needs the page of each photograph and who published it`);
     } else if (!pic.licence.trim() || !/^https?:\/\//.test(pic.source)) errors.push(`portrait of ${name}: needs its licence and the address of its source page`);
+  }
+}
+
+// In class. Count the first two words regardless of punctuation or case.
+const openings = new Map<string, number>();
+const activities = new Set<string>();
+function classStyle(id: string, text: string, limit: number, questions = false) {
+  if (!text.trim() || text.trim().split(/\s+/).length > limit) fail(id, 'needs 1 to ' + limit + ' words');
+  if (/[!;\p{Pd}]/u.test(text) || (!questions && text.includes('?')) || LOUD.test(text) ||
+      /\b(amazing|awesome|wonderful|incredible|spectacular|color\w*|center|meter[s]?|polariz\w*|two|three|four|five|six|seven|eight|nine|ten)\b/i.test(text)) {
+    fail(id, 'class notes house style: ' + text);
+  }
+}
+if (Object.keys(topics).length >= 25) errors.push('keep fewer than 25 school topics');
+for (const title of Object.values(topics)) classStyle(title, title, 8);
+// During the pilot some topics have only one published example. Count the full collection in the plan.
+const plan = readFileSync(new URL('../docs/class/PLAN.md', import.meta.url), 'utf8');
+const rows = plan.split('\n').filter(line => /^[a-z0-9-]+ \| /.test(line)).map(line => line.split(' | '));
+const planned = new Map(rows.map(([id, title]) => [id, title]));
+if (rows.length !== pieces.length || planned.size !== rows.length) errors.push('class plan needs one row per piece');
+for (const p of pieces) {
+  const title = planned.get(p.id);
+  if (!title || !Object.values(topics).includes(title)) fail(p.id, 'missing topic in class plan');
+}
+for (const title of Object.values(topics)) {
+  if (rows.filter(row => row[1] === title).length < 2) errors.push('merge or drop class topic: ' + title);
+}
+for (const [id, lesson] of Object.entries(lessons)) {
+  if (!seen.has(id) || !Object.hasOwn(topics, lesson.topic)) fail(id, 'unknown piece or school topic');
+  if (planned.get(id) !== topics[lesson.topic]) fail(id, 'topic differs from class plan');
+  if (!/^[^.!?]+\.$/.test(lesson.link)) fail(id, 'connect the model to the topic in 1 sentence');
+  classStyle(id, lesson.link, 60);
+  if (!lesson.notes.length || lesson.notes.length > 3 || new Set(lesson.notes.map(n => n.kind)).size !== lesson.notes.length)
+    fail(id, 'use 1 to 3 different kinds of note');
+  for (const n of lesson.notes) {
+    const at = id + ' ' + n.kind;
+    classStyle(at, [n.kit, n.pupil].filter(Boolean).join(' '), 60, true);
+    classStyle(at, n.teacher, 80);
+    if (!/\byou(r)?\b/i.test(n.pupil) || !n.teacher.endsWith('.')) fail(at, 'address the pupil and give the teacher a statement');
+    const start = n.pupil.toLowerCase().match(/[a-z0-9]+/g)?.slice(0, 2).join(' ') ?? '';
+    openings.set(start, (openings.get(start) ?? 0) + 1);
+    if (openings.get(start)! > 3) fail(at, 'opening used too often: ' + start);
+    const [lo, hi] = n.ages;
+    if (![lo, hi, n.minutes].every(Number.isInteger) || lo < 9 || hi > 18 || hi < lo || n.minutes < 1)
+      fail(at, 'check ages and time');
+    if (n.kind === 'guess' && !views[id]?.some(v => v.id === n.view)) fail(at, 'missing model view');
+    if (n.kind === 'try') {
+      classStyle(at, n.kit ?? '', 60);
+      if (n.minutes > 15 || activities.has(n.pupil)) fail(at, 'long or repeated desk activity');
+      activities.add(n.pupil);
+    }
+    if (['try', 'work'].includes(n.kind) && !n.source) fail(at, 'needs a source');
+    if (n.source) {
+      const url = URL.canParse(n.source.url) ? new URL(n.source.url) : null;
+      if (!url || !/^https?:$/.test(url.protocol) || BANNED_HOSTS.test(url.hostname) || !n.source.label.trim())
+        fail(at, 'check class source');
+    }
   }
 }
 
