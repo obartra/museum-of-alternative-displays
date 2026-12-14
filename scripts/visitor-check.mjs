@@ -64,6 +64,17 @@ try {
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !history.state?.full);
     assert.ok(await page.locator('.stage__tools :focus').count());
+    if (width < 400) {
+      const prints = page.locator('.mount__open');
+      await prints.first().focus();
+      for (let step = 0; step < 8 && !await prints.nth(1).evaluate((el) => el.matches(':focus')); step++) {
+        await page.keyboard.press('Tab');
+      }
+      await prints.nth(1).evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        if (!el.matches(':focus') || box.left < 0 || box.right > innerWidth) throw Error('Focused print is clipped');
+      });
+    }
     await page.goBack();
     await search.waitFor();
     await page.waitForSelector('.row:focus');
