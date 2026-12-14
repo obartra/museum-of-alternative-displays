@@ -78,6 +78,7 @@ export const byName = (a: string, b: string): number => a.localeCompare(b, langN
 export const said = {
   piece: (p: Piece): PieceText => loc?.pieces[p.id] ?? p,
   hall: (hall: Hall): HallText => loc?.halls[hall.id] ?? hall,
+  weekly: (id: string): string | undefined => loc?.weekly[id],
   fact: (pieceId: string, text: string): string => loc?.facts?.[pieceId] ?? text,
   view: (pieceId: string, v: ViewInfo): ViewText => loc?.views[pieceId]?.[v.id] ?? v,
   media: <M extends Media>(pieceId: string, m: M): M => {
@@ -104,6 +105,7 @@ export const said = {
  * It goes on the element that holds the text, so that a screen reader reads the English as English.
  */
 export const standIn = {
+  weekly: (id: string): string => (loc && !loc.weekly[id] ? ' lang="en"' : ''),
   fact: (pieceId: string): string => (loc && !loc.facts?.[pieceId] ? ' lang="en"' : ''),
   people: (pieceId: string): string => (loc && !loc.people?.[pieceId] ? ' lang="en"' : ''),
   bio: (slug: string, about: string[]): string => (loc && loc.bios?.[slug]?.length !== about.length ? ' lang="en"' : ''),

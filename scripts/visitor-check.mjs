@@ -13,10 +13,14 @@ try {
     const mobile = width < 900;
     const page = await browser.newPage({ viewport: { width, height }, isMobile: mobile, hasTouch: mobile,
       locale: 'en', reducedMotion: 'reduce', serviceWorkers: 'block' });
+    await page.clock.setFixedTime(new Date('2026-12-14T12:00:00Z'));
     page.setDefaultTimeout(8000);
     page.on('pageerror', (e) => errors.push(e.message));
-    const scripts = [];
-    page.on('request', (r) => { if (r.resourceType() === 'script') scripts.push(r.url()); });
+    const scripts = [], images = [];
+    page.on('request', (r) => {
+      if (r.resourceType() === 'script') scripts.push(r.url());
+      if (r.resourceType() === 'image') images.push(r.url());
+    });
     const open = async (path) => {
       await page.goto(home + path);
       await page.waitForSelector('body[data-ready]');
@@ -38,16 +42,34 @@ try {
       const rect = await button.boundingBox();
       assert.ok(rect.y + rect.height <= height, 'Entrance action below first screen at ' + width);
     }
-    assert.equal(await page.evaluate(() => performance.getEntriesByType('resource')
-      .some((entry) => entry.name.includes('/posters/'))), false);
-    const halls = new Set();
-    for (let i = 0; i < 7; i++) {
-      halls.add(await feature.getAttribute('data-hall'));
+    assert.equal(images.filter((url) => url.includes('/room-')).length, 1);
+    assert.equal(images.some((url) => url.includes('/posters/')), false);
+    const halls = new Set(), exhibits = new Set(), facts = new Set();
+    const reset = page.locator('.showcase__back');
+    let previous;
+    for (let i = 0; i < 65; i++) {
+      const hall = await feature.getAttribute('data-hall');
+      assert.notEqual(hall, previous);
+      previous = hall;
+      halls.add(hall);
+      exhibits.add(await feature.getAttribute('href'));
+      const fact = (await feature.locator('.showcase__fact').innerText()).trim();
+      assert.ok(fact);
+      facts.add(fact);
+      assert.equal(await feature.locator('.showcase__badge').isVisible(), i === 0);
+      assert.equal(await reset.isVisible(), i !== 0);
       await keys.last().press('Enter');
       assert.ok(await keys.last().evaluate((button) => button === document.activeElement));
       await fits();
     }
     assert.equal(halls.size, 7);
+    assert.equal(exhibits.size, 65);
+    assert.equal(facts.size, exhibits.size);
+    assert.notEqual(await feature.getAttribute('data-hall'), previous);
+    assert.equal(await feature.getAttribute('href'), 'piece/nixie-tube/');
+    await keys.last().press('Enter');
+    await reset.press('Enter');
+    assert.ok(await feature.evaluate((el) => el === document.activeElement));
     assert.equal(await feature.getAttribute('href'), 'piece/nixie-tube/');
     await keys.first().click();
     assert.equal(await feature.getAttribute('href'), 'piece/split-flap/');
@@ -135,6 +157,36 @@ try {
     await page.close();
     console.log('Passed at', width, 'x', height);
   }
+
+  // Sunday night in California is already Monday UTC. A restored tab and a fresh
+  // visit in another language should show the same picture, even without a rebuild.
+  const late = await browser.newPage({ timezoneId: 'America/Los_Angeles', serviceWorkers: 'block' });
+  await late.clock.setFixedTime(new Date('2026-12-20T23:59:59.999Z'));
+  await late.goto(home + 'es/');
+  const chosen = late.locator('.showcase__link');
+  assert.equal(await chosen.getAttribute('href'), 'es/piece/nixie-tube/');
+  await chosen.focus();
+  await late.clock.setFixedTime(new Date('2026-12-21T00:00:00Z'));
+  await late.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  assert.equal(await chosen.getAttribute('href'), 'es/piece/flexible-display/');
+  assert.ok(await chosen.evaluate((el) => el === document.activeElement));
+  const spanish = await chosen.locator('.showcase__fact').innerText();
+  await late.close();
+
+  const fresh = await browser.newPage({ timezoneId: 'Asia/Tokyo', serviceWorkers: 'block' });
+  await fresh.clock.setFixedTime(new Date('2026-12-21T00:00:00Z'));
+  const photos = [];
+  fresh.on('request', (r) => {
+    if (/\/(posters\/|room-)/.test(r.url())) photos.push(r.url());
+  });
+  await fresh.goto(home + 'ca/');
+  const catalan = fresh.locator('.showcase__link');
+  assert.equal(await catalan.getAttribute('href'), 'ca/piece/flexible-display/');
+  assert.notEqual(await catalan.locator('.showcase__fact').innerText(), spanish);
+  await catalan.locator('img').evaluate((el) => el.decode());
+  assert.equal(photos.length, 1, photos.join(', '));
+  assert.match(photos[0], /posters\/flexible-display-/);
+  await fresh.close();
 
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(home + 'person/kenyon-taylor/');

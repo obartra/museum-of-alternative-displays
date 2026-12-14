@@ -8,6 +8,7 @@ import { halls } from './src/data/halls';
 import recorded from './src/data/tour-audio.json';
 import { staticPages } from './scripts/static-pages';
 import { inHall } from './src/data/pieces';
+import { firstMonday, rotation, weekMs } from './src/data/week';
 import type { Locale } from './src/i18n/types';
 
 /**
@@ -46,7 +47,13 @@ function inlineCss(): Plugin {
  */
 function firstInHall(): Plugin {
   const first = Object.fromEntries(halls.map((h) => [h.id, inHall(h.id)[0]?.id ?? '']));
-  return { name: 'first-in-hall', transformIndexHtml: (html, ctx) => html.replace('__FIRST_IN_HALL__', JSON.stringify(first)).replace('<base href="./">', ctx.server ? '<base href="/">' : '<base href="./">') };
+  return {
+    name: 'first-in-hall',
+    transformIndexHtml: (html, ctx) => html
+      .replace('__FIRST_IN_HALL__', JSON.stringify(first))
+      .replace('__WEEKLY__', JSON.stringify({ firstMonday, rotation, weekMs }))
+      .replace('<base href="./">', ctx.server ? '<base href="/">' : '<base href="./">'),
+  };
 }
 
 /**

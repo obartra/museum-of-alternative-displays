@@ -49,17 +49,25 @@
   var piece = /^piece-([a-z0-9-]+)/.exec(place), hall = /^hall-(\d)/.exec(place);
   var first = __FIRST_IN_HALL__;
   var id = piece ? piece[1] : hall ? first[hall[1]] : '';
+  // Match the UTC rotation before the app loads, including an opening from an offline copy.
+  var entranceSizes = '(min-width: 900px) 56vw, 100vw';
+  if (!place) {
+    var weekly = __WEEKLY__, n = weekly.rotation.length;
+    var week = Math.floor((Date.now() - weekly.firstMonday) / weekly.weekMs);
+    var exhibit = weekly.rotation[((week % n) + n) % n];
+    if (exhibit !== 'nixie-tube') id = exhibit;
+  }
   var when = day ? '-day-' : '-night-', link = document.createElement('link');
   link.rel = 'preload'; link.as = 'image'; link.fetchPriority = 'high';
   // the same sizes as the picture itself declares, or the browser would fetch a second file
   if (id) {
     link.imageSrcset = './posters/' + id + when + '380.webp 380w, ./posters/' + id + when + '760.webp 760w';
-    link.imageSizes = piece ? '(min-width: 900px) 50vw, 100vw' : '(max-width: 359px) 92vw, (max-width: 900px) 46vw, 300px';
+    link.imageSizes = !place ? entranceSizes : piece ? '(min-width: 900px) 50vw, 100vw' : '(max-width: 359px) 92vw, (max-width: 900px) 46vw, 300px';
     link.href = './posters/' + id + when + '760.webp';
   } else if (!place) {
-    // the entrance opens on the room, on a phone as on a desk
+    // The Nixie tube has a wide photograph of its own.
     link.imageSrcset = './room' + when + '600.webp 600w, ./room' + when + '1200.webp 1200w';
-    link.imageSizes = '(min-width: 900px) 56vw, 100vw';
+    link.imageSizes = entranceSizes;
     link.href = './room' + when + '1200.webp';
   } else link = null;
   if (link) document.head.appendChild(link);

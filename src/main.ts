@@ -9,6 +9,7 @@ import { esc } from './html';
 import { byName, comma, count, langNow, rich, said, standIn, t, tx, useLang, wanted } from './i18n';
 import { langMenu, wireLangMenu } from './langmenu';
 import { facts } from './data/facts';
+import { exhibitAt, weekAt, weeklyFacts } from './data/week';
 import { sounds } from './data/sounds';
 import { soundSection, wireSounds } from './sound';
 import { people, type Entry } from './data/people';
@@ -159,8 +160,8 @@ function shell(inner: string, hall?: number, current?: string): void {
   // that a piece's stage draws behind its page. Not in low power, and not for a visitor saving data
   const still = !/id="(stage|walk)"/.test(inner) && !lowPower() && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   // At the entrance share the hero's selected file. Elsewhere only the small backdrop is needed.
-  const backdrop = current === 'entrance' ? `srcset="${roomSet()}" sizes="${ROOM_SIZES}"` : '';
-  app.innerHTML = `${still ? `<img class="beyond beyond--still is-on" alt="" src="${room(600)}" ${backdrop} decoding="async">` : ''}
+  const backdrop = current === 'entrance' ? entrancePhoto(highlight()) : `src="${room(600)}"`;
+  app.innerHTML = `${still ? `<img class="beyond beyond--still is-on" alt="" ${backdrop} decoding="async">` : ''}
 <header class="top">
   <a class="top__name" href="${link('')}">${markSvg('top__mark')}<span>${tx('site.name')}</span></a>
   <div class="top__tools">${menu}${switchHtml()}</div>
@@ -178,28 +179,33 @@ const chip = (s: Status) => `<span class="chip chip--${s}">${esc(said.status(s))
 const yearOf = (p: Piece) => esc(p.year < 1500 ? said.piece(p).yearText ?? String(p.year) : String(p.year));
 
 // ---------- entrance ----------
-// One piece per hall, starting with the room in the original entrance photograph.
-// Keep the selection for Back and language changes. Only fetch a new picture on request.
-const highlights = ['split-flap', 'nixie-tube', 'flexible-display', 'magic-lantern', 'electrophoretic-ink', 'swept-volume', 'stereoscope'];
-let featured = highlights.indexOf('nixie-tube');
-const atHighlight = (offset: number) => (featured + offset + highlights.length) % highlights.length;
-const highlight = (offset = 0) => pieceById(highlights[atHighlight(offset)])!;
+// Keep a visitor's choice across Back and language changes, but start each new week
+// at the same piece worldwide. A full cycle in either direction comes back to this week.
+let week = weekAt(Date.now()), featured = week;
+const highlight = (offset = 0) => pieceById(exhibitAt(featured + offset))!;
+const entrancePhoto = (p: Piece) => p.id === 'nixie-tube'
+  ? `src="${room(1200)}" srcset="${roomSet()}" sizes="${ROOM_SIZES}"`
+  : `data-poster="${p.id}" src="${poster(p.id, 760)}" srcset="${posterSet(p.id)}" sizes="${ROOM_SIZES}"`;
 
 function showcase(): string {
-  const p = highlight(), name = said.piece(p).name;
+  const p = highlight(), name = said.piece(p).name, chosen = p.id === exhibitAt(week);
   const image = p.id === 'nixie-tube'
-    ? `data-room src="${room(1200)}" srcset="${roomSet()}" width="1200" height="800" alt="${tx('entrance.room.alt')}"`
-    : `data-poster="${p.id}" src="${poster(p.id, 760)}" srcset="${posterSet(p.id)}" width="760" height="760" alt=""`;
+    ? `data-room width="1200" height="800" alt="${tx('entrance.room.alt')}"`
+    : 'width="760" height="760" alt=""';
   return `<a class="showcase__link" href="${link(`piece-${p.id}`)}" data-hall="${p.hall}">
-    <img ${image} sizes="${ROOM_SIZES}" fetchpriority="high" decoding="async">
+    <img ${image} ${entrancePhoto(p)} fetchpriority="high" decoding="async">
+    ${chosen ? `<span class="showcase__badge">${tx('entrance.week')}</span>` : ''}
     <span class="showcase__label">
       <span class="showcase__meta"><b>${tx('tile.no', { no: inv(p) })}</b> ${yearOf(p)}</span>
       <strong>${esc(name)} ${RIGHT}</strong>
+      <span class="showcase__fact"${standIn.weekly(p.id)}>${esc(said.weekly(p.id) ?? weeklyFacts[p.id])}</span>
     </span>
   </a>`;
 }
 
 function entrance(): void {
+  const now = weekAt(Date.now());
+  if (now !== week) featured = week = now;
   document.title = t('site.title');
   const cell = (ch: string, cls = '') => `<span class="flap ${cls}" data-ch="${esc(ch)}">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`;
   const word = (text: string, n: number) => [...text.toLocaleUpperCase(langNow().tag).padEnd(n, ' ')].slice(0, n).map((c) => cell(c)).join('');
@@ -214,6 +220,7 @@ function entrance(): void {
   <div class="hero">
     <div class="showcase" role="group" aria-label="${tx('board.pieces')}">
       <div class="showcase__current" aria-live="polite" aria-atomic="true">${showcase()}</div>
+      <button type="button" class="showcase__back" hidden>${RESET}${tx('entrance.thisWeek')}</button>
       <div class="showcase__keys"><button type="button" class="btn btn--icon">${LEFT}</button><button type="button" class="btn btn--icon">${RIGHT}</button></div>
     </div>
     <div class="hero__words">
@@ -248,23 +255,37 @@ function entrance(): void {
   // The two keys stay in place (and keep focus) while the link and its caption change.
   const current = app.querySelector<HTMLElement>('.showcase__current')!;
   const [prev, next] = app.querySelectorAll<HTMLButtonElement>('.showcase__keys button');
+  const back = app.querySelector<HTMLButtonElement>('.showcase__back')!;
   const labelKeys = () => {
+    back.hidden = highlight().id === exhibitAt(week);
     prev.setAttribute('aria-label', t('pager.back', { name: said.piece(highlight(-1)).name }));
     next.setAttribute('aria-label', t('pager.next', { name: said.piece(highlight(1)).name }));
   };
-  const turn = (delta: number) => {
-    featured = atHighlight(delta);
+  const show = (index: number) => {
+    const refocus = current.contains(document.activeElement) || back === document.activeElement;
+    featured = index;
     current.innerHTML = showcase();
     labelKeys();
+    if (refocus) current.querySelector('a')!.focus({ preventScroll: true });
   };
   labelKeys();
-  prev.addEventListener('click', () => turn(-1));
-  next.addEventListener('click', () => turn(1));
+  prev.addEventListener('click', () => show(featured - 1));
+  next.addEventListener('click', () => show(featured + 1));
+  back.addEventListener('click', () => show(week));
+  const refreshWeek = () => {
+    const now = weekAt(Date.now());
+    if (week !== now && !document.hidden) {
+      week = now;
+      show(week);
+    }
+  };
+  document.addEventListener('visibilitychange', refreshWeek);
 
   // the board settles into place the way a real one does, one flap at a time
   const clock = document.getElementById('clock')!;
   let timer = 0;
   const tick = () => {
+    refreshWeek();
     const d = new Date();
     clock.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     timer = window.setTimeout(tick, 60_000 - d.getSeconds() * 1000 - d.getMilliseconds());
@@ -292,7 +313,7 @@ function entrance(): void {
     }, 95);
   });
   if (!waitsForInput()) document.querySelectorAll('.board__row').forEach((row) => board.observe(row));
-  leave = () => { clearTimeout(timer); clearInterval(flipper); board.disconnect(); };
+  leave = () => { clearTimeout(timer); clearInterval(flipper); board.disconnect(); document.removeEventListener('visibilitychange', refreshWeek); };
 }
 
 // ---------- hall ----------
@@ -309,7 +330,7 @@ const hallPic = (w: 800 | 1600, on = lightsOn) => `./walk-${on ? 'day' : 'night'
 const hallPicSet = (on = lightsOn) => `${hallPic(800, on)} 800w, ${hallPic(1600, on)} 1600w`;
 lightListeners.add((on) => {
   const backdrop = document.querySelector<HTMLImageElement>('img.beyond--still');
-  if (backdrop) {
+  if (backdrop && !backdrop.dataset.poster) {
     if (backdrop.srcset) backdrop.srcset = roomSet(on);
     backdrop.src = room(600, on);
   }
