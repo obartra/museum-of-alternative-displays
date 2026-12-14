@@ -398,6 +398,10 @@ export function cave(): Built {
   const pivot = new THREE.Vector3();
   for (const sx of [-1, 1]) {
     pivot.set(sx * 0.41, 0, 0.35).applyMatrix4(fp.matrix);
+    // Carry the pivot across the gap to the projector sidewall.
+    root.add(stub(0.063, 0.018, frameMat, [sx * 0.386, pivot.y, pivot.z], 20).rotateZ(Math.PI / 2),
+      stub(0.03, 0.018, steel, [sx * 0.441, pivot.y, pivot.z], 16).rotateZ(Math.PI / 2),
+      stub(0.019, 0.016, black, [sx * 0.455, pivot.y, pivot.z], 6).rotateZ(Math.PI / 2));
     root.add(G.rod([sx * 0.41, TOP + 0.12, O], [pivot.x, pivot.y, pivot.z], 0.022, frameMat, 8), G.rod([sx * 0.41, TOP + 0.12, O - 0.3], [pivot.x, pivot.y, pivot.z], 0.018, frameMat, 8), stub(0.04, 0.05, M.dark(), [pivot.x, pivot.y, pivot.z], 14).rotateZ(Math.PI / 2));
   }
   const fLens = new THREE.Vector3(0, -0.03, -0.1).applyMatrix4(fp.matrix);

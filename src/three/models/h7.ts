@@ -224,6 +224,14 @@ export function stereoscope(): Built {
   const handle = G.lathe(turned, M.wood(0x5d3a20, 1), 24, true);
   handle.position.set(0, -0.385, 0.22);
   v.add(handle, stub(0.036, 0.03, brass, [0, -0.4, 0.22], 16, 0.033), G.box(0.06, 0.008, 0.13, brass, [0, -0.3865, 0.22], 0));
+  // The handle pivots across the tongue, captured by the two cheeks of the hinge.
+  for (const side of [-1, 1]) {
+    v.add(G.box(0.009, 0.043, 0.048, brass, [side * 0.04, -0.407, 0.22], 0),
+      stub(0.014, 0.006, brass, [side * 0.047, -0.41, 0.22], 14).rotateZ(T),
+      G.box(0.002, 0.018, 0.003, walnut, [side * 0.05, -0.41, 0.22], 0));
+  }
+  v.add(stub(0.009, 0.094, brass, [0, -0.41, 0.22], 12).rotateZ(T),
+    G.box(0.09, 0.008, 0.07, brass, [0, -0.387, 0.22], 0));
   // where the viewer rests on the post: a brass saddle that grips the tongue, with a thumbscrew
   v.add(G.box(0.13, 0.014, 0.2, brass, [0, -0.39, 0], 0), G.box(0.014, 0.07, 0.2, brass, [-0.049, -0.362, 0], 0), G.box(0.014, 0.07, 0.2, brass, [0.049, -0.362, 0], 0), stub(0.02, 0.03, brass, [0.07, -0.362, 0]).rotateZ(T));
   // wood keeps its grain along the part: the parts are joined while the viewer still lies square
@@ -308,10 +316,14 @@ export function parallaxBarrier(): Built {
   const W = 1.8, H = 1.12, y = 0.9;
   const dark = M.dark(), black = M.black(), steel = M.steel(), shell = M.plastic(0x1d1f22, 0.5), T = Math.PI / 2;
   root.add(G.rbox(W + 0.14, H + 0.14, 0.07, 0.02, dark, [0, y, -0.04]), G.plane(W, H, M.lit(s, 1.3, 0.2), [0, y, 0]), G.plane(W, H, maskMat, [0, y, gap]), G.pane(W + 0.06, H + 0.06, 0.012, [0, y, 0.093]));
-  // the mask and its glass stand off the screen on four pillars, each with a spacer behind the glass and a thumb nut in front
+  // The mask and its glass stand off the screen on four pillars.
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
     const x = sx * (W / 2 + 0.01), yy = y + sy * (H / 2 + 0.01);
     root.add(G.rod([x, yy, -0.01], [x, yy, 0.112], 0.014, M.steel(2), 10), hush(stub(0.024, 0.08, steel, [x, yy, 0.044], 10).rotateX(T)), hush(stub(0.03, 0.016, steel, [x, yy, 0.108], 10).rotateX(T)));
+    // Insulating seats keep the mask glass off the metal shoulders.
+    for (const z of [0.085, 0.099]) root.add(hush(stub(0.028, 0.003, black, [x, yy, z], 16).rotateX(T)));
+    root.add(hush(stub(0.012, 0.005, black, [x, yy, 0.117], 6).rotateX(T)),
+      hush(G.box(0.012, 0.002, 0.002, steel, [x, yy, 0.12], 0)));
   }
   // behind the panel: a cover over the electronics, with louvres, a screw at each corner and a plain plate
   const louvres = vents(0.8, 0.3, 8, [0, y + 0.12, -0.1065]); louvres.userData.noShadow = true;
@@ -357,7 +369,12 @@ export function lenticular(): Built {
     hush(G.box(0.05, 0.043, 0.006, brass, [0, 1.04, -0.281], 0).rotateX(0.36)),
     hush(stub(0.007, 0.08, brass, [0, 1.024, -0.289], 12).rotateZ(T)),
     hush(screws([[-0.5, 1, -0.239], [0.5, 1, -0.239], [-0.5, bottom - 0.02, -0.02], [0.5, bottom - 0.02, -0.02]], 0.011, 'z', brass)));
-  root.add(hush(G.wire([[0, bottom - 0.02, -0.17], [0, 0.21, -0.3], [0, 0.2, -0.4], [0, 0.255, -0.52], [0, 0.33, -0.57]], 0.005, M.plastic(0xd8cfb8, 0.9), false, 4)));
+  // Screw eyes anchor the spreader cord to the ledge and rear leg.
+  for (const [cy, cz, side] of [[bottom - 0.02, -0.19, 1], [0.33, -0.516, -1]]) {
+    root.add(hush(new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.003, 6, 18).rotateY(T).translate(0, cy, cz), brass)),
+      hush(G.rod([0, cy, cz + side * 0.012], [0, cy, cz + side * 0.043], 0.004, brass, 8)));
+  }
+  root.add(hush(G.wire([[0, bottom - 0.033, -0.19], [0, 0.21, -0.3], [0, 0.2, -0.4], [0, 0.255, -0.49], [0, 0.317, -0.516]], 0.005, M.plastic(0xd8cfb8, 0.9), false, 4)));
   fuse(root);
   let shown = -99;
   return {
@@ -419,6 +436,12 @@ export function integral(): Built {
   root.add(hush(G.box(0.1, 0.035, 0.02, black, [-0.4, y - 0.34, -0.155], 0)), hush(stub(0.022, 0.02, black, [-0.22, y - 0.34, -0.158], 10).rotateX(T)), hush(G.wire([[-0.22, y - 0.34, -0.165], [-0.22, y - 0.4, -0.2], [-0.12, 0.3, -0.16], [-0.06, 0.1, -0.13], [-0.1, 0.06, -0.2], [-0.3, 0.06, -0.28]], 0.011, M.rubber(), false, 5)));
   // the stand: a slab on four feet, a column, and a bracket with a pivot that takes the back of the panel
   root.add(G.rbox(1.2, 0.05, 0.6, 0.02, dark, [0, 0.025, 0]), G.cyl(0.045, 0.34, M.steel(1), [0, 0.19, -0.13], 20), stub(0.09, 0.02, dark, [0, 0.06, -0.13], 20), G.box(0.2, 0.12, 0.05, dark, [0, 0.34, -0.128], 0.008), stub(0.03, 0.26, steel, [0, 0.34, -0.13], 12).rotateZ(T), hush(stub(0.04, 0.03, black, [0.14, 0.34, -0.13], 10).rotateZ(T)));
+  // Clevis cheeks carry the two exposed ends of the tilt axle.
+  for (const sign of [-1, 1]) {
+    root.add(G.box(0.02, 0.108, 0.052, dark, [sign * 0.114, 0.362, -0.13], 0.004),
+      hush(stub(0.036, 0.008, steel, [sign * 0.124, 0.34, -0.13], 16).rotateZ(T)));
+  }
+  root.add(hush(stub(0.022, 0.012, black, [-0.136, 0.34, -0.13], 6).rotateZ(T)));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(hush(stub(0.04, 0.012, M.rubber(), [sx * 0.5, -0.006, sz * 0.22], 10)));
   fuse(root);
   let key = '';
@@ -530,6 +553,14 @@ export function hologram(): Built {
       G.box(0.14, 0.08, 0.26, dark, [0, 0.085, 0]), stub(0.03, 0.035, black, [0, 0.085, 0.147]).rotateX(T),
       stub(0.042, 0.13, dark, [0, 0.19, 0], 16), stub(0.012, 0.035, brass, [0, 0.22, 0.055]).rotateX(T), G.rod([0, 0.14, 0], [0, top, 0], r, steel, 12),
     );
+    // A narrow pointer over the scale gives the saddle a repeatable reading edge.
+    g.add(G.box(0.008, 0.006, 0.085, brass, [0.074, 0.082, 0.063], 0),
+      G.box(0.032, 0.006, 0.009, brass, [0.062, 0.082, 0.106], 0),
+      stub(0.012, 0.005, steel, [0, 0.085, 0.166], 6).rotateX(T));
+    for (let i = 0; i < 14; i++) {
+      const a = i * Math.PI / 7;
+      g.add(G.box(0.005, 0.005, 0.029, black, [0.03 * Math.cos(a), 0.085 + 0.03 * Math.sin(a), 0.147], 0).rotateZ(a));
+    }
     g.position.set(on(s)[0], 0, on(s)[1]); g.rotation.y = -A;
     return g;
   };
@@ -602,6 +633,13 @@ export function hmd(): Built {
   for (const sx of [-1, 1]) root.add(G.rbox(0.022, 0.075, 0.6, 0.01, shell, [sx * 0.452, EY + 0.02, 0.24]), stub(0.05, 0.036, shell, [sx * 0.437, EY + 0.02, FZ + 0.1], 20).rotateZ(T), stub(0.02, 0.04, steel, [sx * 0.437, EY + 0.02, FZ + 0.1], 12).rotateZ(T));
   root.add(band(0.45, 0.475, 0.012, 0.07, 0.1, Math.PI - 0.1, 36, webbing), band(0.468, 0.497, 0.022, 0.16, 1.0, Math.PI - 1.0, 14, shell), band(0.446, 0.475, 0.016, 0.14, 1.05, Math.PI - 1.05, 14, M.rubber()));
   root.add(G.cyl(0.062, 0.034, shell, [0, EY + 0.02, -0.512], 24).rotateX(T), stub(0.03, 0.006, steel, [0, EY + 0.02, -0.531], 16).rotateX(T));
+  // Give the rear tension wheel a grip and an index on its face.
+  for (let i = 0; i < 24; i++) {
+    const a = i * Math.PI / 12;
+    root.add(hush(G.box(0.007, 0.009, 0.029, shell, [0.062 * Math.cos(a), EY + 0.02 + 0.062 * Math.sin(a), -0.513], 0).rotateZ(a)));
+  }
+  root.add(hush(G.box(0.005, 0.021, 0.003, steel, [0, EY + 0.064, -0.53], 0)),
+    hush(stub(0.012, 0.005, dark, [0, EY + 0.02, -0.536], 6).rotateX(T)));
   // the strap over the top of the head takes the weight off the face
   const arc = new THREE.Shape();
   arc.absarc(0, 0, 0.474, 0.2, Math.PI, false); arc.absarc(0, 0, 0.464, Math.PI, 0.2, true);
@@ -741,9 +779,20 @@ export function retinal(): Built {
   }
   const limbus = hush(new THREE.Mesh(new THREE.TorusGeometry(R * Math.sin(0.42), 0.014, 6, 48), white)); limbus.position.z = R * Math.cos(0.42);
   // the picture lands on the back wall, upside down, as every image in an eye does
-  const retina = G.dish(0.42, -0.13, M.lit(s, 1.3, 0), [0, 0, -R + 0.17]); retina.rotation.z = Math.PI;
+  const radius = 0.42, sag = -0.13, rimZ = -R + 0.17;
+  const retina = G.dish(radius, sag, M.lit(s, 1.3, 0), [0, 0, rimZ]); retina.rotation.z = Math.PI;
   // the nerve leaves at the back, a little to one side. Its cut end shows the artery and the vein that run up its middle
   const nerve = G.group(G.cyl(0.1, 0.36, M.plastic(0xd9c47a, 0.6), undefined, 24), hush(stub(0.112, 0.05, M.plastic(0xcdb56a, 0.6), [0, 0.13, 0], 20)), hush(stub(0.02, 0.006, M.plastic(0xb8322a, 0.5), [-0.03, -0.181, 0], 10)), hush(stub(0.02, 0.006, M.plastic(0x3a5fa8, 0.5), [0.03, -0.181, 0], 10)));
+  // The central retinal vessels emerge inside the pale sheath at the cut end.
+  const sheath = M.plastic(0xf4dfa5, 0.65);
+  nerve.add(hush(new THREE.Mesh(new THREE.TorusGeometry(0.093, 0.007, 6, 28)
+    .rotateX(T).translate(0, -0.18, 0), sheath)));
+  for (const sign of [-1, 1]) nerve.add(hush(stub(sign < 0 ? 0.011 : 0.015, 0.003,
+    M.plastic(sign < 0 ? 0x671717 : 0x202445, 0.6), [sign * 0.03, -0.184, 0], 12)));
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6;
+    nerve.add(hush(stub(0.012, 0.003, sheath, [0.066 * Math.cos(a), -0.181, 0.066 * Math.sin(a)], 9)));
+  }
   nerve.position.set(0.22, -0.04, -R - 0.1); nerve.rotation.x = T - 0.25;
   eye.add(cornea, iris, crystalline, ciliary, limbus, retina, nerve);
   eye.position.y = y;
@@ -753,18 +802,26 @@ export function retinal(): Built {
   // the projector: a laser and a mirror the size of a pinhead, worn at the temple. The mirror sits in a window in its face
   const bezel = G.lathe([[0.075, 0], [0.075, 0.012], [0.062, 0.02], [0.052, 0.006]], dark, 20); bezel.rotation.x = -T; bezel.position.set(-0.12, 0, -0.15);
   const mod = G.group(G.rbox(0.42, 0.24, 0.3, 0.035, shell), bezel, hush(stub(0.05, 0.004, M.chrome(), [-0.12, 0, -0.153], 20).rotateX(T)), hush(screws([[0.16, 0.08, 0.151], [0.16, -0.08, 0.151], [-0.16, 0.08, 0.151], [-0.16, -0.08, 0.151]], 0.014)), hush(G.box(0.34, 0.004, 0.22, black, [0, 0.121, 0], 0)), hush(stub(0.022, 0.03, black, [0.1, -0.04, 0.16], 10).rotateX(T)));
-  mod.position.set(-0.8, y - 0.12, 1.5); mod.rotation.y = 0.5; mod.scale.x = -1;
+  // Aim the offset mirror through the pupil. Work out the two connections
+  // in the projector's local coordinates before baking the case into the stand.
+  const pupil: V3 = [0, y, iris.position.z];
+  mod.position.set(-0.8, y - 0.12, 1.5); mod.scale.x = -1;
+  const dz = mod.position.z - pupil[2], distance = Math.hypot(0.8, dz);
+  mod.rotation.y = Math.asin(0.12 / distance) - Math.atan2(0.8, dz);
+  const port = (x: number, y: number, z: number): V3 => mod.localToWorld(new THREE.Vector3(x, y, z)).toArray();
+  const origin = port(-0.12, 0, -0.155);
   root.add(mod, post([-0.8, y - 0.25, 1.5], 0, 0.022), G.rbox(0.5, 0.04, 0.4, 0.015, dark, [-0.8, 0.02, 1.5]), stub(0.04, 0.05, dark, [-0.8, y - 0.25, 1.5], 12));
-  root.add(hush(G.wire([[-0.81, y - 0.16, 1.69], [-0.8, y - 0.2, 1.73], [-0.82, 0.5, 1.6], [-0.83, 0.12, 1.56], [-0.75, 0.05, 1.62], [-0.62, 0.05, 1.65]], 0.011, M.rubber(), false, 5)));
+  root.add(hush(G.wire([port(0.1, -0.04, 0.17), port(0.1, -0.08, 0.23), [-0.82, 0.5, 1.6], [-0.83, 0.12, 1.56], [-0.75, 0.05, 1.62], [-0.62, 0.05, 1.65]], 0.011, M.rubber(), false, 5)));
   fuse(root);
   const b1 = beam(0xff4030, 0.9), b2 = beam(0xff4030, 0.7);
   root.add(b1.line, b2.line);
+  b2.line.name = 'Retinal scan';
   let lastRow = -1;
   return {
     root, views: { retina: { at: [1.25, 1.35, 0.95], to: [0, 1.05, -0.5], fov: 30 } }, inDark: 'glows', glow: 0xff5040, view: [38, 10], zoom: 1.05, surface: s.canvas,
     update: ({ t }) => {
       const n = now(), c = s.ctx;
-      const row = Math.floor((t * 22) % 32), u = (t * 9) % 1;
+      const scan = t * 22, row = Math.floor(scan) % 32, u = scan % 1;
       if (row !== lastRow) {
         lastRow = row;
         // one line of the raster at a time; what was drawn a moment ago is still fading
@@ -773,10 +830,14 @@ export function retinal(): Built {
         c.fillStyle = '#3a1410'; c.fillRect(48, 48, 160, 160);
         bigTime(c, 256, 256, n.hhmm, '#ffd9c8', 800, 0.3);
         c.restore();
+        s.tex.needsUpdate = true;
       }
-      s.tex.needsUpdate = true;
-      const hit: V3 = [-(0.5 - u) * 0.52, y - (0.5 - row / 32) * 0.52, -R + 0.07];
-      b1.aim([-0.74, y - 0.12, 1.37], [0, y, R - 0.08]); b2.aim([0, y, R - 0.08], hit);
+      // Undo the half-turn of the retinal image and use the same parabolic
+      // profile as G.dish. Aim at the middle of the current five-pixel row.
+      const x = (80 - 160 * u) * radius / 128;
+      const dy = ((row + 0.5) * 5 - 80) * radius / 128;
+      const z = rimZ + sag * (1 - (x * x + dy * dy) / (radius * radius));
+      b1.aim(origin, pupil); b2.aim(pupil, [x, y + dy, z]);
     },
   };
 }
@@ -794,6 +855,17 @@ export function hud(): Built {
   // on the face towards the pilot, the brightness knob and three keys
   root.add(hush(G.box(0.42, 0.11, 0.006, steel, [0, 0.765, 0.182], 0)), stub(0.032, 0.03, black, [-0.13, 0.765, 0.198], 14).rotateX(T), hush(G.box(0.004, 0.024, 0.004, M.paper(), [-0.13, 0.782, 0.214], 0)));
   for (let i = 0; i < 3; i++) root.add(hush(G.box(0.05, 0.036, 0.012, M.plastic(0x2e3136, 0.4), [0.02 + i * 0.07, 0.765, 0.188], 0)));
+  // Space the graduations around the knob, leaving the bottom sector blank.
+  for (let i = -5; i <= 5; i++) {
+    const a = i * Math.PI / 6, r = 0.044;
+    root.add(hush(G.box(0.003, i % 5 ? 0.007 : 0.012, 0.002, black,
+      [-0.13 + r * Math.sin(a), 0.765 + r * Math.cos(a), 0.186], 0).rotateZ(-a)));
+  }
+  for (let i = 0; i < 18; i++) {
+    const a = i * Math.PI / 9;
+    root.add(hush(G.box(0.004, 0.005, 0.025, black,
+      [-0.13 + 0.032 * Math.sin(a), 0.765 + 0.032 * Math.cos(a), 0.199], 0).rotateZ(-a)));
+  }
   // an instrument or two, for scale: a dial behind glass in a bezel, held by four screws
   const dial = screen(128, 128), dc = dial.ctx;
   dc.fillStyle = '#0b0c0d'; dc.fillRect(0, 0, 128, 128); dc.translate(64, 64); dc.strokeStyle = dc.fillStyle = '#e8e6dc';
@@ -889,6 +961,13 @@ export function stereoGlasses(): Built {
   // on top of the bezel, the box that tells the shutter glasses when to switch, its dark red window facing the room
   const sync = M.glow(0xff3040, 0.1);
   root.add(G.rbox(0.16, 0.05, 0.06, 0.01, shell, [0, y + H / 2 + 0.085, -0.03]), G.box(0.1, 0.026, 0.006, sync, [0, y + H / 2 + 0.085, 0.001], 0), G.box(0.05, 0.03, 0.04, dark, [0, y + H / 2 + 0.05, -0.04]));
+  // A bank of infrared emitters behind a smoked red window synchronises the shutters.
+  sync.transparent = true; sync.opacity = 0.5; sync.depthWrite = false;
+  for (let i = -2; i <= 2; i++) {
+    const x = i * 0.018, cy = y + H / 2 + 0.085;
+    root.add(hush(stub(0.008, 0.003, black, [x, cy, 0.001], 12).rotateX(T)),
+      hush(stub(0.0055, 0.002, steel, [x, cy, 0.002], 12).rotateX(T)));
+  }
   // the stand: a slab on rubber feet, two uprights bolted to it and to the back of the panel
   const up = y - H / 2 - 0.05;
   root.add(G.rbox(W + 0.2, 0.05, 0.56, 0.02, dark, [0, 0.025, -0.06]));

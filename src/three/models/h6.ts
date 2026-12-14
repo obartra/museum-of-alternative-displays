@@ -190,9 +190,15 @@ export function peppersGhost(): Built {
   const barrel = G.lathe([[0.07, 0], [0.07, 0.05], [0.078, 0.054], [0.078, 0.075], [0.066, 0.075], [0.06, 0.056], [0, 0.05]], tin, 24); barrel.rotation.x = T; barrel.position.z = 0.085;
   const cowl = G.lathe([[0.04, 0.1], [0.04, 0.17], [0.062, 0.176], [0.05, 0.196], [0, 0.206]], tin, 16); cowl.position.z = -0.02;
   const lime = G.group(G.rbox(0.2, 0.22, 0.17, 0.012, tin), barrel, cowl, stub(0.06, 0.004, M.glow(0xfff2d0, 2.2), [0, 0, 0.143], 20).rotateX(T), stub(0.012, 0.03, brass, [-0.04, -0.06, -0.1], 8).rotateX(T), stub(0.012, 0.03, brass, [0.04, -0.06, -0.1], 8).rotateX(T));
+  // A fork cradles the tilted limelight on its vertical stand.
+  lime.add(G.box(0.25, 0.016, 0.032, steel, [0, -0.136, 0], 0));
+  for (const side of [-1, 1]) lime.add(G.box(0.016, 0.158, 0.032, steel, [side * 0.117, -0.065, 0], 0),
+    stub(0.011, 0.034, steel, [side * 0.115, 0, 0], 10).rotateZ(T),
+    stub(0.019, 0.012, brass, [side * 0.132, 0, 0], 8).rotateZ(T));
   lime.position.set(0.82, 0.5, APRON - 0.12); lime.lookAt(-0.2, 0.2, 0.55); lime.updateMatrixWorld(true);
   const from = (x: number, y: number, z: number): V3 => { const q = lime.localToWorld(new THREE.Vector3(x, y, z)); return [q.x, q.y, q.z]; };
-  root.add(lime, halo(0xfff2d0, 0.5, from(0, 0, 0.17), 0.6), G.rod([0.82, 0.04, APRON - 0.12], [0.82, 0.4, APRON - 0.12], 0.014, steel, 8), stub(0.09, 0.02, tin, [0.82, 0.04, APRON - 0.12], 16));
+  root.add(G.rod([0.82, 0.358, APRON - 0.12], from(0, -0.136, 0), 0.018, steel, 10));
+  root.add(lime, halo(0xfff2d0, 0.5, from(0, 0, 0.17), 0.6), G.rod([0.82, 0.04, APRON - 0.12], [0.82, 0.364, APRON - 0.12], 0.014, steel, 8), stub(0.09, 0.02, tin, [0.82, 0.04, APRON - 0.12], 16));
   for (const [sx, hue] of [[-1, 0x7a2a22], [1, 0x16181a]]) root.add(G.wire([from(sx * 0.04, -0.06, -0.115), from(sx * 0.04, -0.09, -0.16), [1.0 + sx * 0.02, 0.2, APRON - 0.06], [1.08 + sx * 0.02, 0.045, APRON - 0.16], [1.14, 0.045, 0.9 + sx * 0.03]], 0.011, M.plastic(hue, 0.8), false, 5));
   const geo = shroud();
   const actor = new THREE.Mesh(geo, limelit(false));
@@ -293,6 +299,11 @@ export function fogScreen(): Built {
   }
   // two stands: a tube that slides in a wider one and is pinned, on a weighted foot
   for (const sx of [-1, 1]) {
+    // The height pin has a pull ring and a row of indexing holes in the inner tube.
+    for (let i = 1; i <= 7; i++) root.add(hush(stub(0.009, 0.004, black,
+      [sx * 1.19, 0.93 + i * 0.068, 0], 10).rotateZ(T)));
+    root.add(hush(new THREE.Mesh(new THREE.TorusGeometry(0.028, 0.004, 6, 20)
+      .translate(sx * 1.266, 0.93, 0), steel)));
     root.add(G.cyl(0.04, TOP, M.steel(1), [sx * 1.15, TOP / 2, 0], 20), G.cyl(0.3, 0.04, dark, [sx * 1.15, 0.02, 0], 40));
     root.add(stub(0.05, 0.9, dark, [sx * 1.15, 0.49, 0], 16), hush(stub(0.06, 0.05, black, [sx * 1.15, 0.93, 0], 16)), hush(stub(0.018, 0.05, black, [sx * 1.22, 0.93, 0], 8).rotateZ(T)), hush(stub(0.075, 0.02, dark, [sx * 1.15, TOP - 0.01, 0], 16)), hush(stub(0.09, 0.03, dark, [sx * 1.15, 0.055, 0], 16)));
   }
@@ -389,21 +400,36 @@ export function pov(): Built {
   // the rear and the cut edges, including the tips of the blade.
   const laminate = M.plastic(0x20262b, 0.52);
   laminate.transparent = true;
-  const ledMat = M.glow(0x9fe0ff, 2);
+  const s = screen(512, 512);
+  const ledMat = M.glow(0xffffff, 2);
+  ledMat.color.setHex(0x686e72);
+  ledMat.emissiveMap = s.tex;
   // the hub that carries the blade, with the cap that clamps it
   rotor.add(G.cyl(0.09, 0.04, dark, undefined, 24).rotateX(T), stub(0.05, 0.012, steel, [0, 0, 0.026], 16).rotateX(T), hush(screws([[0.03, 0.03, 0.03], [-0.03, 0.03, 0.03], [0.03, -0.03, 0.03], [-0.03, -0.03, 0.03]], 0.009)));
+  const drivers: THREE.BufferGeometry[] = [];
+  const chip = M.plastic(0x101114, 0.5); chip.transparent = true;
   const bulbs: THREE.BufferGeometry[] = [];
-  for (const s of [1, -1]) {
-    const arm = G.rbox(0.075, 0.98, 0.016, 0.002, laminate, [0, s * 0.5, 0]);
+  for (const sign of [1, -1]) {
+    const arm = G.rbox(0.075, 0.98, 0.016, 0.002, laminate, [0, sign * 0.5, 0]);
     arm.add(G.plane(0.071, 0.976, armMat, [0, 0, 0.0083]));
-    arm.rotation.z = s > 0 ? 0 : Math.PI;
+    arm.rotation.z = sign > 0 ? 0 : Math.PI;
     rotor.add(arm);
+    // Carry the six driver packages above their printed footprints as the arms rotate.
+    for (let i = 2; i < count; i += 6) drivers.push(new THREE.BoxGeometry(0.013, 0.02, 0.005)
+      .translate(sign * 0.022, sign * (first + i * pitch - 0.026), 0.0109));
     // eighteen lamps each side of the hub, all one piece of light
-    for (let i = 0; i < count; i++) bulbs.push(new THREE.BoxGeometry(0.026, 0.024, 0.006).translate(0, s * (first + i * pitch), 0.0113));
+    for (let i = 0; i < count; i++) bulbs.push(new THREE.BoxGeometry(0.026, 0.024, 0.006).translate(0, sign * (first + i * pitch), 0.0113));
   }
-  rotor.add(hush(new THREE.Mesh(G.merge(bulbs), ledMat)));
+  // Each package samples the artwork at its own instantaneous position.
+  // Keep the texture on the GPU, shared with the persistence disc.
+  const packages = G.merge(bulbs);
+  const uv = packages.attributes.uv as THREE.BufferAttribute;
+  uv.setUsage(THREE.DynamicDrawUsage);
+  const verticesPerLamp = uv.count / bulbs.length;
+  const lights = hush(new THREE.Mesh(packages, ledMat));
+  lights.name = 'Rotor emitters';
+  rotor.add(lights, hush(new THREE.Mesh(G.merge(drivers), chip)));
   fuse(root, [rotor]);
-  const s = screen(512, 512);
   const imgMat = M.add(s, 0xffffff, 0);
   // A single row of forward-facing emitters cannot write a mirrored
   // duplicate in the air behind the motor.
@@ -416,7 +442,7 @@ export function pov(): Built {
   return {
     root, views: { spin: { at: [0, 1.35, 3.4], to: [0, 1.25, 0], fov: 34, play: 0.15 }, bar: { at: [0.85, 1.6, 1.6], to: [0.25, 1.35, 0.05], fov: 32 } }, inDark: 'glows', glow: 0x7fd0ff, view: [16, 6], surface: s.canvas,
     update: ({ t, view }) => {
-      const dt = Math.min(0.1, t - last); last = t;
+      const dt = THREE.MathUtils.clamp(t - last, 0, 0.1); last = t;
       // spin up, hold, spin down: at low speed you can see it is only a bar. A view can hold it fast or slow
       const u = (t + 3.2) % 14;
       const cycle = u < 2 ? 0.12 : u < 4 ? 0.12 + ((u - 2) / 2) * 0.88 : u < 12 ? 1 : 1 - ((u - 12) / 2) * 0.88;
@@ -424,8 +450,14 @@ export function pov(): Built {
       held = !view ? cycle : held < 0 ? want : held + (want - held) * Math.min(1, dt * 1.5);
       const speed = held;
       angle += dt * speed * 42; rotor.rotation.z = angle;
+      const dx = -0.5 * Math.sin(angle), dy = 0.5 * Math.cos(angle);
+      for (let i = 0; i < bulbs.length; i++) {
+        const r = (i < count ? 1 : -1) * (first + (i % count) * pitch);
+        for (let v = 0; v < verticesPerLamp; v++) uv.setXY(i * verticesPerLamp + v, 0.5 + dx * r, 0.5 + dy * r);
+      }
+      uv.needsUpdate = true;
       const k = Math.max(0, (speed - 0.35) / 0.65);
-      imgMat.opacity = k; armMat.opacity = laminate.opacity = 1 - 0.8 * k;
+      imgMat.opacity = k; chip.opacity = armMat.opacity = laminate.opacity = 1 - 0.8 * k;
       c.fillStyle = '#000'; c.fillRect(0, 0, 512, 512);
       c.strokeStyle = '#59c8ff'; c.lineWidth = 6;
       for (const r of [236, 150]) { c.beginPath(); c.arc(256, 256, r, t * 0.5, t * 0.5 + 5.2); c.stroke(); }
@@ -486,6 +518,12 @@ export function sweptVolume(): Built {
     spin.add(G.box(0.78, 0.04, 0.012, steel, [0, 0.409, 0.016 * side], 0));
     for (let i = -2; i <= 2; i++) spin.add(stub(0.011, 0.01, black,
       [i * 0.17, 0.409, 0.026 * side], 8).rotateX(T));
+  }
+  // The folding mirror tilts on a cross shaft carried by the rear support.
+  spin.add(G.rod([-0.044, 0.5, 0.716], [0.044, 0.5, 0.716], 0.011, steel, 12));
+  for (const sign of [-1, 1]) {
+    glassy.add(G.box(0.014, 0.039, 0.023, dark, [sign * 0.033, 0, -0.018], 0));
+    spin.add(stub(0.014, 0.01, black, [sign * 0.045, 0.5, 0.716], 6).rotateZ(T));
   }
   fuse(spin);
   spin.add(scr);
@@ -560,7 +598,12 @@ export function staticVolume(): Built {
   // the whole stands on a welded frame with levelling feet
   for (const sx of [-1, 1]) {
     root.add(G.box(0.05, 0.05, 2.19, fr, [sx * 0.63, 0.245, -0.45], 0.006));
-    for (const z of [0.62, -1.52]) root.add(G.box(0.06, 0.25, 0.06, fr, [sx * 0.63, 0.125, z], 0.006), stub(0.05, 0.02, rubber, [sx * 0.63, 0.01, z]));
+    for (const z of [0.62, -1.52]) {
+      const x = sx * 0.63;
+      root.add(G.box(0.06, 0.19, 0.06, fr, [x, 0.155, z], 0.006),
+        stub(0.05, 0.02, rubber, [x, 0.01, z]), stub(0.037, 0.008, steel, [x, 0.024, z], 16),
+        stub(0.011, 0.042, steel, [x, 0.048, z]), stub(0.02, 0.012, steel, [x, 0.054, z], 6));
+    }
   }
   for (const z of [0.62, -1.52]) root.add(G.box(1.21, 0.05, 0.05, fr, [0, 0.245, z], 0.006));
 
@@ -683,6 +726,14 @@ export function opticalTrap(): Built {
   // the supply that drives the lasers, with its key switch, and the leads
   const supply = G.group(G.rbox(0.42, 0.17, 0.3, 0.02, shell, [0, 0.085, 0]), hush(G.box(0.36, 0.12, 0.004, steel, [0, 0.085, 0.151], 0)), pilot(0x40d070, 0.012, [0.13, 0.11, 0.153]).rotateX(T), hush(stub(0.024, 0.02, black, [-0.1, 0.085, 0.16], 12).rotateX(T)), hush(stub(0.018, 0.016, steel, [0.03, 0.085, 0.158], 10).rotateX(T)));
   const louvres = vents(0.3, 0.2, 7, [0, 0.1705, 0], true); louvres.rotation.x = -T; louvres.userData.noShadow = true;
+  // Complete the recessed key switch and the pointer on the neighbouring dial.
+  supply.add(stub(0.016, 0.005, steel, [-0.1, 0.085, 0.172], 18).rotateX(T),
+    G.box(0.004, 0.019, 0.002, black, [-0.1, 0.085, 0.175], 0),
+    G.box(0.003, 0.012, 0.002, dark, [0.03, 0.093, 0.167], 0));
+  for (let i = -4; i <= 4; i++) {
+    const a = i * Math.PI / 5;
+    supply.add(G.box(0.002, 0.008, 0.001, black, [0.03 + 0.029 * Math.sin(a), 0.085 + 0.029 * Math.cos(a), 0.154], 0).rotateZ(-a));
+  }
   supply.add(louvres);
   supply.position.set(-0.82, 0.08, -0.46);
   root.add(supply, hush(G.wire([[-1.08, Y, 0], [-1.13, Y - 0.02, -0.02], [-1.12, 0.2, -0.2], [-1.06, 0.1, -0.4], [-1.03, 0.16, -0.46]], 0.012, rubber, false, 5)), hush(G.wire([[-0.34, 0.56, -0.64], [-0.36, 0.5, -0.7], [-0.45, 0.14, -0.66], [-0.55, 0.1, -0.56], [-0.61, 0.16, -0.5]], 0.012, rubber, false, 5)));
@@ -755,6 +806,11 @@ export function acousticLev(): Built {
   // a flat cable carries the timing up the back to the upper array, at the corner where it is not behind the picture
   const flat = M.plastic(0x6a6e74, 0.7);
   root.add(hush(G.box(0.09, 1.44, 0.004, flat, [0.57, 0.99, -0.712], 0)), hush(G.box(0.09, 0.004, 0.03, flat, [0.57, 1.712, -0.699], 0)), hush(G.box(0.09, 0.004, 0.03, flat, [0.57, 0.268, -0.699], 0)), hush(G.box(0.12, 0.03, 0.03, black, [0.57, 1.715, -0.675], 0)), hush(G.box(0.12, 0.03, 0.03, black, [0.57, 0.265, -0.675], 0)));
+  // Draw the conductors into latched sockets at both ends of the timing ribbon.
+  for (let i = 0; i < 12; i++) root.add(hush(G.box(0.003, 1.44, 0.001, steel,
+    [0.57 + (i - 5.5) * 0.007, 0.99, -0.714], 0)));
+  for (const y of [1.715, 0.265]) for (const sign of [-1, 1]) root.add(
+    hush(G.box(0.014, 0.038, 0.035, flat, [0.57 + sign * 0.055, y, -0.683], 0)));
   // the coloured light that shines on the bead: a small head on two of the posts, each with a red, a green and a blue lamp
   for (const [x, z] of [[-half, half], [half, -half]]) {
     const head = G.group(G.box(0.12, 0.07, 0.06, dark, undefined, 0.006), hush(G.box(0.05, 0.05, 0.05, dark, [0, 0, -0.05], 0)));
@@ -801,6 +857,16 @@ export function laserPlasma(): Built {
   // its umbilical: power and cooling water in one ribbed hose, out of the back and off the table
   const hose = G.wire([[-1.045, 0.25, 0], [-1.1, 0.25, 0], [-1.14, 0.2, -0.06], [-1.13, 0.13, -0.3], [-1.1, 0.115, -0.56]], 0.034, rubber, false, 8);
   root.add(hose, stub(0.045, 0.04, dark, [-1.06, 0.25, 0], 12).rotateZ(T));
+  // Index the ribs by distance along the hose so they stay normal to the bends.
+  const path = (hose.geometry as THREE.TubeGeometry).parameters.path;
+  const ribs = new Swarm(new THREE.TorusGeometry(0.034, 0.004, 5, 14), rubber, 22);
+  const forward = new THREE.Vector3(0, 0, 1);
+  for (let i = 0; i < 22; i++) {
+    const u = 0.08 + i * 0.042;
+    const q = new THREE.Quaternion().setFromUnitVectors(forward, path.getTangentAt(u));
+    ribs.mesh.setMatrixAt(i, new THREE.Matrix4().makeRotationFromQuaternion(q).setPosition(path.getPointAt(u)));
+  }
+  ribs.done(); root.add(ribs.mesh);
   // scanner: two mirrors steer the beam, a lens that changes focus sets the height. The two motors that turn the mirrors stand out of the case
   root.add(G.rbox(0.38, 0.38, 0.38, 0.04, dark, [0.48, 0.31, 0]), hush(screws([[0.34, 0.44, 0.191], [0.62, 0.44, 0.191], [0.34, 0.18, 0.191], [0.62, 0.18, 0.191]], 0.016)));
   root.add(stub(0.055, 0.12, black, [0.73, 0.33, 0], 16).rotateZ(T), hush(stub(0.03, 0.03, steel, [0.8, 0.33, 0], 10).rotateZ(T)), stub(0.055, 0.12, black, [0.48, 0.25, -0.25], 16).rotateX(T), hush(stub(0.03, 0.03, steel, [0.48, 0.25, -0.32], 10).rotateX(T)));
@@ -941,6 +1007,16 @@ export function illusionTransmitter(): Built {
   // The lower socket holds the bulb. The upper one is empty: a brass screw shell with nothing in it
   const holder = G.lathe([[0, -0.03], [0.05, -0.03], [0.052, -0.112], [0.058, -0.12], [0.07, -0.12], [0.078, -0.105], [0.078, -0.07], [0.068, -0.05], [0.068, 0.05], [0.078, 0.07], [0.078, 0.105], [0.07, 0.12], [0.058, 0.12], [0.052, 0.112], [0.05, 0.03], [0, 0.03]], china, 32);
   const liner = G.lathe([[0.049, 0.108], [0.049, 0.034], [0, 0.034]], brass, 24);
+  // The open porcelain socket reveals the helical thread and insulated centre contact.
+  const thread: V3[] = [];
+  for (let i = 0; i <= 96; i++) {
+    const a = i * Math.PI / 12;
+    thread.push([LEFT + 0.047 * Math.cos(a), AX + 0.041 + i * 0.00065, C - 0.047 * Math.sin(a)]);
+  }
+  const helix = new THREE.CatmullRomCurve3(thread.map(p => new THREE.Vector3(...p)));
+  root.add(new THREE.Mesh(new THREE.TubeGeometry(helix, 96, 0.0035, 6), brass),
+    stub(0.031, 0.004, black, [LEFT, AX + 0.036, C], 18),
+    stub(0.014, 0.006, brass, [LEFT, AX + 0.04, C], 12));
   holder.position.set(LEFT, AX, C); liner.position.set(LEFT, AX, C);
   root.add(holder, liner, stub(0.072, 0.03, steel, [LEFT, AX, C], 24), G.box(0.45, 0.012, 0.04, steel, [LEFT - 0.295, AX, C], 0), G.box(0.012, 0.1, 0.06, steel, [LEFT - 0.508, AX, C], 0));
   heads.push([LEFT - 0.502, AX + 0.032, C, 0, -Math.PI / 2, 0.009], [LEFT - 0.502, AX - 0.032, C, 0, -Math.PI / 2, 0.009]);
@@ -1026,6 +1102,12 @@ export function lancework(): Built {
   const wood = M.wood(0x8a6a44), woodUp = M.wood(0x8a6a44, 1), cane = M.wood(0xc9a46a, 0), paper = M.paper(0xd9cdb0), fuseMat = M.plastic(0x3a2f26, 0.9);
   // the frame: two posts driven into a base, rails top and bottom, and thin battens for the cane strips
   for (const sx of [-1, 1]) root.add(G.box(0.07, Y + 0.5, 0.07, woodUp, [sx * 1.12, (Y + 0.5) / 2, -0.04]), G.box(0.32, 0.06, 0.4, wood, [sx * 1.12, 0.03, -0.04], 0.006));
+  // Brace both faces of each upright down to the foot.
+  for (const x of [-1.12, 1.12]) for (const side of [-1, 1]) {
+    const brace = G.box(0.04, 0.28, 0.034, woodUp, [x, 0.176, -0.04 + side * 0.095], 0.002);
+    brace.rotation.x = -side * 0.51;
+    root.add(brace, G.rod([x - 0.038, 0.288, -0.04], [x + 0.038, 0.288, -0.04], 0.009, fuseMat, 8));
+  }
   for (const y of [Y - 0.42, Y + 0.42]) root.add(G.box(2.3, 0.05, 0.04, wood, [0, y, -0.04], 0.004));
   for (const x of xs) root.add(G.box(0.025, 0.84, 0.025, wood, [x, Y, -0.05], 0.003));
   root.add(G.box(0.025, 0.84, 0.025, wood, [0, Y, -0.05], 0.003));
