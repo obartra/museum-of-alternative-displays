@@ -1,4 +1,5 @@
 import { t } from './i18n';
+import { keyTaken } from './hands';
 
 /**
  * Picture only. One key clears everything off a 3D picture, and in full view the bands round it as well, so that only
@@ -26,8 +27,6 @@ export interface BareOptions {
   show?(): void;
 }
 
-const EDITABLE = 'input, select, textarea, [contenteditable="true"], dialog[open] *';
-
 export function openBare(o: BareOptions): Bare {
   let on = false, fade = 0;
   const say = () => {
@@ -53,9 +52,7 @@ export function openBare(o: BareOptions): Bare {
     }
   };
   const onKey = (e: KeyboardEvent) => {
-    if (e.altKey || e.ctrlKey || e.metaKey || !o.active()) return;
-    const inField = (e.target as Element | null)?.closest?.(EDITABLE);
-    if (inField) return;
+    if (!o.active() || keyTaken(e)) return;
     const k = e.key;
     // Escape anywhere. Space and Enter only where they would do nothing else: on the picture or the page itself,
     // not on a link or a key, which keep their own work

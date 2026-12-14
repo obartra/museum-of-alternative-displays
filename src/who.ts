@@ -1,6 +1,5 @@
 import { people } from './data/people';
-import { bios, personSources } from './data/person-bios';
-import { personLinks } from './data/person-links';
+import { bios, personLinks, personSources } from './data/profiles';
 import { personByName, personBySlug } from './data/persons';
 import { pieceById } from './data/pieces';
 import { portraits } from './data/portraits';

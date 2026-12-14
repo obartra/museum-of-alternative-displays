@@ -7,6 +7,7 @@
  * through the same list, so the two directions cannot drift apart.
  */
 import { en, type UiKey } from '../../src/i18n/en';
+import { weeklyFacts } from '../../src/data/week';
 import { facts } from '../../src/data/facts';
 import { halls } from '../../src/data/halls';
 import { media } from '../../src/data/media';
@@ -85,6 +86,7 @@ export function slots(): Slot[] {
     p.good.forEach((t, i) => add(`good.${i + 1}`, t, `What it is good at, point ${i + 1} of ${p.good.length}. No full stop at the end.`));
     p.bad.forEach((t, i) => add(`bad.${i + 1}`, t, `Where it fails, point ${i + 1} of ${p.bad.length}. No full stop at the end.`));
     add('look', p.look, 'What to look for in the 3D model. Where it names a button, use the words you gave that button.');
+    add('weekly', weeklyFacts[p.id], 'A one-line fact for Exhibit of the Week, shown with the name of the piece.', 120);
     add('fact', facts[p.id]?.text, 'A short story about the piece, under the heading Worth knowing.');
     const c = people[p.id];
     c?.people.forEach((e, i) => add(`people.${i + 1}`, e.did, `People section: what ${e.who.join(', ')} did. The names stand above this line.`));
@@ -147,6 +149,7 @@ export function fromLocale(loc: Locale, code: string): { said: Said; notes: stri
       put(`${k}.name`, x.name); put(`${k}.aka`, x.aka); put(`${k}.yearText`, x.yearText); put(`${k}.origin`, x.origin); put(`${k}.statusNote`, x.statusNote); put(`${k}.lead`, x.lead); put(`${k}.look`, x.look);
       for (const f of ['how', 'good', 'bad'] as const) x[f]?.forEach((t, i) => put(`${k}.${f}.${i + 1}`, t));
     }
+    put(`${k}.weekly`, loc.weekly?.[p.id]);
     put(`${k}.fact`, loc.facts?.[p.id]);
     loc.people?.[p.id]?.did.forEach((t, i) => put(`${k}.people.${i + 1}`, t));
     put(`${k}.note`, loc.people?.[p.id]?.note);
@@ -206,7 +209,7 @@ export function toLocale(said: Said, code: string): { locale: Locale; english: s
   const locale: Locale = {
     ui, status: set('status', STATUS_LABEL), principle: set('principle', PRINCIPLE_LABEL), need: set('need', NEED_LABEL), sourceKind: set('sourceKind', SOURCE_KIND),
     halls: Object.fromEntries(halls.map((h) => [h.id, { name: or(`hall.${h.id}.name`, h.name), intro: or(`hall.${h.id}.intro`, h.intro) }])),
-    pieces: {}, facts: {}, views: {}, media: {}, people: {},
+    pieces: {}, facts: {}, weekly: {}, views: {}, media: {}, people: {},
   };
   if (forms.length > 2) locale.plural = plural;
   const patterns = changePatterns();
@@ -219,6 +222,8 @@ export function toLocale(said: Said, code: string): { locale: Locale; english: s
       look: or(`${k}.look`, p.look),
     };
     locale.pieces[p.id] = text;
+    const line = get(`${k}.weekly`);
+    if (line) locale.weekly[p.id] = line; else english.push(`${k}.weekly`);
     if (facts[p.id]) { const f = get(`${k}.fact`); if (f) locale.facts[p.id] = f; else english.push(`${k}.fact`); }
     const c = people[p.id];
     if (c) {

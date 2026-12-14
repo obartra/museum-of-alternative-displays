@@ -50,6 +50,8 @@ export interface Locale {
   pieces: Record<string, PieceText>;
   /** The "Worth knowing" fact of each piece. */
   facts: Record<string, string>;
+  /** A one-line fact for the entrance. */
+  weekly: Record<string, string>;
   views: Record<string, Record<string, ViewText>>;
   media: Record<string, Record<string, MediaText>>;
   /** The People section of each piece: what each line says, in the order of the English, and the note under them. */

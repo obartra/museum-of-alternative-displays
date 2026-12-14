@@ -35,6 +35,8 @@ export const en = {
 
   'entrance.lead': 'Welcome to the Museum of Alternative Displays',
   'entrance.intro': 'The collection fills seven halls, from the split-flap board to the hologram. Every piece in the museum is running. Turn each one around, look inside it, and switch the daylight off to see which of them still show a picture at night.',
+  'entrance.week': 'Exhibit of the Week',
+  'entrance.thisWeek': 'This week',
   'entrance.start': 'Start in hall 1',
   'entrance.browse': 'Look through the index',
   'board.label': 'Directory of halls',

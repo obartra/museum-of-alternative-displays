@@ -57,6 +57,7 @@ latest missing-portrait list. The repository now connects 128 of 143 people, inc
 | Path | What |
 | --- | --- |
 | `src/data/pieces/h1.ts` to `h7.ts` | The catalogue, one file per hall. Text, dates, sources. |
+| `src/data/week.ts` | The weekly rotation and the short caption for each exhibit. |
 | `src/data/halls.ts`, `schema.ts` | Halls and the shape of a piece. |
 | `src/data/views.ts` | The words for each piece's own places to look from: the button and a line about what to notice. |
 | `src/data/media.ts`, `public/media/` | Archive photographs, engravings and films, most from Wikimedia Commons, with captions and full credits. |
@@ -90,12 +91,25 @@ latest missing-portrait list. The repository now connects 128 of 143 people, inc
 | [`docs/mechanisms/`](docs/mechanisms/) | Matched close-ups of all 65 models, with draw calls and triangle counts for the opening views. |
 | `docs/design-review.md` | A review of the interface on phone and desktop: what was looked at, what was changed, what was left. |
 
+## Exhibit of the Week
+
+The entrance changes at midnight UTC every Monday, even if the page stays open.
+The browser counts weeks from 14 December 2026 and follows the order in
+`src/data/week.ts`. All languages share one rotation. The arrows let visitors browse
+the whole cycle and a button takes them back to this week.
+
+Give each new exhibit one short detail from its label or Worth knowing note.
+Keep neighbouring exhibits in different halls, including the last and first.
+Changing the order or length changes the calendar. Run `npm run i18n:sync`
+after editing the captions and `npm run check` to check the cycle.
+
 ## Languages
 
-English is the source and lives with the data. Every other language is one file in `po/`,
-in the gettext PO format that translation tools share: `po/es.po`, `po/ja.po` and so on.
+English is the source and lives with the data. Each translation uses gettext PO files.
+The weekly captions live in a small companion file, for example `po/weekly/es.po`
+alongside `po/es.po`. Both go into the same language download.
 Each entry holds a sentence in English, its translation, and a note that says where it
-shows. `po/museum.pot` is the same list with no translation, for starting a new language.
+shows. Both directories have a `museum.pot` template for starting a new language.
 `TRANSLATING.md` says how to add or improve one.
 
 `npm run i18n` turns the PO files into what the site loads, `src/i18n/locales/<code>.ts`,
@@ -105,7 +119,7 @@ site when its file is named in `po/LINGUAS` and it has a line in `src/i18n/types
 gives the menu its name. A language loads only when a visitor picks it. A sentence that is
 not translated yet shows in English.
 
-After a change to the English, `npm run i18n:sync` writes `po/museum.pot` again and brings
+After a change to the English, `npm run i18n:sync` writes both templates again and brings
 every PO file up to date. A sentence whose English changed is marked fuzzy, which
 translation tools show as "needs review", and keeps its old translation until someone
 looks at it.
@@ -216,7 +230,9 @@ says which of those things was done to it.
 ## Adding a piece
 
 1. Add an entry to the right `src/data/pieces/hN.ts`. Write the limits before the strengths.
-   List the sources you actually read.
+   List the sources you actually read. Add the same id and a short caption to
+   [Exhibit of the Week](#exhibit-of-the-week) in `src/data/week.ts`, then run
+   `npm run i18n:sync` and translate the caption in `po/weekly/`.
 2. Add a builder to `src/three/models/hN.ts` and register it under the same id in
    `src/three/models/index.ts`. A builder returns a `Built`: a group, an optional per-frame
    `update`, and how the piece behaves when day turns to night. If the piece was made to

@@ -301,7 +301,7 @@ function missing(page: string, site: string): string {
   html = swap(html, /<link rel="canonical" href="[^"]*">/, '');
   // the browser looks ahead for the page's own files before the base is set, so those are written from the museum's folder
   html = html.replace(/(href|src)="\.\/(assets|fonts|icons|favicon)/g, `$1="${new URL(site).pathname}$2`);
-  return swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px"><h1>${esc(en['missing.title'])}</h1><p><a href="${site}">${esc(en['site.name'])}</a></p></main></div>`);
+  return swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain tabindex="-1" class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px"><h1>${esc(en['missing.title'])}</h1><p><a href="${site}">${esc(en['site.name'])}</a></p></main></div>`);
 }
 
 /**
@@ -315,7 +315,7 @@ function missing(page: string, site: string): string {
 const faceSizes = JSON.parse(readFileSync(new URL('../public/og/people/sizes.json', import.meta.url), 'utf8')) as Record<string, [number, number]>;
 const faceSize = (file?: string): [number, number] | undefined => (file ? faceSizes[file.replace(/\.webp$/, '')] : undefined);
 
-export function staticPages(page: string, locales: Record<string, Locale>, changed: string): { root: string; files: { fileName: string; source: string }[] } {
+export function staticPages(page: string, locales: Record<string, Locale>, changed: string, profiles?: string): { root: string; files: { fileName: string; source: string }[] } {
   const site = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];
   if (!site) throw new Error('static pages: the page names no canonical address');
   const speeches = [speech('en'), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
@@ -346,6 +346,10 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       };
       let html = swap(page, /<html lang="en"/, `<html lang="${w.tag}"`);
       html = swap(html, /<base href="\.\/">/, `<base href="${up}">`);
+      // A direct visit to a person can fetch the accounts alongside the opening script.
+      if (profiles && o.name.startsWith('person-')) html = swap(html, /<\/head>/, `<link rel="modulepreload" crossorigin href="./${profiles}">\n</head>`);
+      // With a base at the museum entrance, a bare #main would leave the current label without JavaScript.
+      html = swap(html, /<a class="vh skip" href="#main">[^<]*<\/a>/, `<a class="vh skip" href="${folder || './'}#main">${esc(w.ui('site.skip'))}</a>`);
       html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(o.title)}</title>`);
       html = swap(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(o.says)}">`);
       html = swap(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">\n${alternates}`);
@@ -365,7 +369,7 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       html = swap(html, /<\/head>/, `<script type="application/ld+json" data-place="${w.code === 'en' ? '' : w.code} ${o.name}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n</head>`);
       // the same place in the other languages, each under its own name
       const tongues = `<p>${same.map((x) => `<a href="${x.w.pre + x.path || './'}" hreflang="${x.w.tag}" lang="${x.w.tag}">${esc(LANGS.find((l) => l.code === x.w.code)!.name)}</a>`).join(' / ')}</p>`;
-      html = swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px">\n${o.body}\n${tongues}\n</main></div>`);
+      html = swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain tabindex="-1" class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px">\n${o.body}\n${tongues}\n</main></div>`);
       listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
       if (folder === '') root = html; else files.push({ fileName: `${folder}index.html`, source: html });
     }

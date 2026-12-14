@@ -8,6 +8,7 @@ import { halls } from './src/data/halls';
 import recorded from './src/data/tour-audio.json';
 import { staticPages } from './scripts/static-pages';
 import { inHall } from './src/data/pieces';
+import { firstMonday, rotation, weekMs } from './src/data/week';
 import type { Locale } from './src/i18n/types';
 
 /**
@@ -46,7 +47,13 @@ function inlineCss(): Plugin {
  */
 function firstInHall(): Plugin {
   const first = Object.fromEntries(halls.map((h) => [h.id, inHall(h.id)[0]?.id ?? '']));
-  return { name: 'first-in-hall', transformIndexHtml: (html, ctx) => html.replace('__FIRST_IN_HALL__', JSON.stringify(first)).replace('<base href="./">', ctx.server ? '<base href="/">' : '<base href="./">') };
+  return {
+    name: 'first-in-hall',
+    transformIndexHtml: (html, ctx) => html
+      .replace('__FIRST_IN_HALL__', JSON.stringify(first))
+      .replace('__WEEKLY__', JSON.stringify({ firstMonday, rotation, weekMs }))
+      .replace('<base href="./">', ctx.server ? '<base href="/">' : '<base href="./">'),
+  };
 }
 
 /**
@@ -122,7 +129,8 @@ function keeper(): Plugin {
         const loaded = (await tsImport(tongues + file, import.meta.url)) as { default: Locale | { default: Locale } };
         locales[file.slice(0, -3)] = 'ui' in loaded.default ? loaded.default : loaded.default.default;
       }
-      const pages = staticPages(String(page.source), locales, changed);
+      const profiles = built.find((file) => file.type === 'chunk' && file.moduleIds.some((id) => id.endsWith('/src/data/person-bios.ts')));
+      const pages = staticPages(String(page.source), locales, changed, profiles?.fileName);
       page.source = pages.root;
       for (const file of pages.files) this.emitFile({ type: 'asset', ...file });
     },
