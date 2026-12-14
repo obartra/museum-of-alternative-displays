@@ -7,6 +7,8 @@ is for sale.
 
 Live at https://altdisplays.com/
 
+[For teachers](https://altdisplays.com/teach/) has activities in English for ages 9 to 18. You can choose by subject, age, time and equipment, then print the activity or show the question on a projector.
+
 Every piece is shown in the same room. It has a polished concrete floor that mirrors what
 stands on it, white walls, a cast concrete block for a stand, and tall windows that look
 across a town to a mountain. Nothing lights it but those windows. One switch turns

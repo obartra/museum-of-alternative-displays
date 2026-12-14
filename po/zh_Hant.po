@@ -11,6 +11,2298 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.physics"
+msgid "Physics"
+msgstr "物理"
+
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.maths"
+msgid "Maths"
+msgstr "數學"
+
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.design"
+msgid "Design and technology"
+msgstr "設計與技術"
+
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.history"
+msgid "History and credit"
+msgstr "歷史與發明歸屬"
+
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.art"
+msgid "Art"
+msgstr "藝術"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.book"
+msgid "Hardback book"
+msgstr "精裝書"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.tube"
+msgid "Empty cardboard tube"
+msgstr "空紙筒"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.sleeve"
+msgid "Clear sleeve"
+msgstr "透明文件套"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.pen"
+msgid "Washable pen"
+msgstr "可擦洗的筆"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.paper"
+msgid "Sheet of white paper"
+msgstr "白紙一張"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.phone"
+msgid "Phone"
+msgstr "手機"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.bag"
+msgid "Sealable clear bag"
+msgstr "可密封的透明袋"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.plastic"
+msgid "Stiff clear plastic sheet"
+msgstr "透明硬塑膠片"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.water"
+msgid "Water"
+msgstr "水"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.dropper"
+msgid "Dropper"
+msgstr "滴管"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.shortTube"
+msgid "Cardboard tube, 10 cm long and 5 to 8 cm across"
+msgstr "長10公分、直徑5到8公分的紙筒"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.foil"
+msgid "Piece of foil with a pinhole"
+msgstr "帶針孔的鋁箔一片"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.wax"
+msgid "Piece of wax paper"
+msgstr "蠟紙一片"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.band"
+msgid "Elastic band"
+msgstr "橡皮筋"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.torch"
+msgid "Battery torch"
+msgstr "電池手電筒"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.pencil"
+msgid "Pencil"
+msgstr "鉛筆"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.filter"
+msgid "Polarising sheet"
+msgstr "偏振片"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.tape"
+msgid "Clear packing tape"
+msgstr "透明封箱膠帶"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.calculator"
+msgid "LCD calculator"
+msgstr "液晶計算機"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.strand"
+msgid "Strand of dry spaghetti"
+msgstr "一根乾義大利麵"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.clay"
+msgid "Pea sized ball of modelling clay"
+msgstr "一顆豌豆大小的黏土球"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.pot"
+msgid "Small black plastic pot with a smooth rim"
+msgstr "邊緣光滑的黑色塑膠小杯"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.saucer"
+msgid "Saucer"
+msgstr "淺碟"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.soap"
+msgid "Washing up liquid"
+msgstr "洗碗精"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.toy"
+msgid "Small toy"
+msgstr "小玩具"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.longTube"
+msgid "Cardboard tube, 60 cm long"
+msgstr "長60公分的紙筒"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.black"
+msgid "Piece of black paper"
+msgstr "一張黑紙"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.poster"
+msgid "Poster"
+msgstr "海報"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.pair"
+msgid "Printed stereo pair"
+msgstr "列印好的一對立體圖"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.card"
+msgid "Postcard"
+msgstr "明信片"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.glasses"
+msgid "Pair of matching RealD cinema glasses"
+msgstr "一副同款RealD電影院眼鏡"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.board"
+msgid "Board with a line of writing"
+msgstr "寫有一行字的黑板"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.lens"
+msgid "Magnifying glass"
+msgstr "放大鏡"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.ruler"
+msgid "Ruler marked to 30 cm"
+msgstr "刻度到30公分的直尺"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.page"
+msgid "Printed page with a small letter p"
+msgstr "印有小寫字母p的紙"
+
+#: teach/
+#. How much preparation the teacher needs.
+msgctxt "prep.level.ready"
+msgid "Ready now"
+msgstr "隨時可做"
+
+#: teach/
+#. How much preparation the teacher needs.
+msgctxt "prep.level.gather"
+msgid "Gather materials"
+msgstr "備齊材料"
+
+#: teach/
+#. How much preparation the teacher needs.
+msgctxt "prep.level.test"
+msgid "Test equipment first"
+msgstr "先測試器材"
+
+#: teach/
+#. How much preparation the teacher needs.
+msgctxt "prep.level.print"
+msgid "Print first"
+msgstr "提前列印"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.shape-display.before"
+msgid "Clear the desk. Check that both tubes roll without catching. Leave space to stop them."
+msgstr "清空桌面。檢查兩根紙筒能否順暢滾動。留出接住它們的空間。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.shape-display.fallback"
+msgid "Replace dented tubes. If you have just 1 set, let pupils predict the paths before you tilt the book."
+msgstr "換掉有凹痕的紙筒。如果只有1套材料，先請學生預測滾動路線，再傾斜書本。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.drone-show.before"
+msgid "Seat partners facing each other. Check the ink wipes off the sleeve."
+msgstr "讓學生兩人一組面對面坐好。確認文件套上的墨跡能擦掉。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.drone-show.fallback"
+msgid "Use a single sleeve at the front. Show each side in turn with the top edge up."
+msgstr "在全班面前用一個文件套演示。保持上邊朝上，依次展示正反兩面。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.led-display.before"
+msgid "Seal the phone in the bag. Join 2 drops on a separate sheet away from the phone. Check that you can resolve coloured dots before handing out water."
+msgstr "把手機密封在袋裡。另取一片塑膠，遠離手機，讓2滴水合在一起。先確認能看清彩色小點，再給學生發水。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.led-display.fallback"
+msgid "If the dots stay blurred, put the water away and inspect the lamps in the model instead."
+msgstr "如果小點還是模糊，收好水，改看模型裡的燈。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.camera-obscura.before"
+msgid "Make the pinholes in advance. Dim the room. Test the torch at 1 metre. Keep beams away from eyes and never aim at the sun."
+msgstr "提前扎好針孔。調暗房間，在1公尺外測試手電筒。不要把光照進眼睛，絕不要對準太陽。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.camera-obscura.fallback"
+msgid "Shade the paper and bring the torch closer. With just 1 torch, take turns at a single station."
+msgstr "給紙面遮光，把手電筒移近。只有1支手電筒時，讓學生在同一個位置輪流試。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.shadow-play.before"
+msgid "Dim the room. Check for 2 distinct shadows. Aim both beams at the paper and away from eyes."
+msgstr "調暗房間。確認能看到2個分開的影子。兩束光都要對準紙面，避開眼睛。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.shadow-play.fallback"
+msgid "With 2 torches for the room, demonstrate once at the front. Ask everyone to predict which shadow will vanish."
+msgstr "如果全班只有2支手電筒，就在前面演示一次。請大家先猜哪個影子會消失。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.liquid-crystal.before"
+msgid "Try the sleeve and tape between crossed sheets in bright light. Check the bare sleeve stays dark."
+msgstr "光線充足時，把文件套和膠帶放在交叉的偏振片之間試試。確認文件套沒貼膠帶的部分仍然是暗的。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.liquid-crystal.fallback"
+msgid "Try another roll if the tape stays dark. Use the working set for a demonstration."
+msgstr "若膠帶仍然很暗，換一卷試試。用有效果的那套材料做演示。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.hidden-lcd.before"
+msgid "Turn the sheet over the calculator to check the contrast. Leave the calculator intact."
+msgstr "在計算機上方轉動偏振片，觀察明暗變化。不要拆開計算機。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.hidden-lcd.fallback"
+msgid "Try a second calculator. If only 1 works, pass it round with the filter."
+msgstr "換台計算機試試。如果只有1台有效，就和偏振片一起傳給大家輪流用。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
+msgctxt "prep.scanning-fiber.before"
+msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
+msgstr "檢查黏土能否黏牢在麵條上。在肩膀以下留出空間，遠離臉部。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.scanning-fiber.fallback"
+msgid "If the beat is hard to find, move the tip aside 1 cm and release. Copy its rhythm. Stop before the strand bends far."
+msgstr "如果找不到節奏，把頂端撥開1公分後放手，模仿它的節奏。麵條明顯彎曲前就要停下。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.interferometric-modulator.before"
+msgid "Find bright light. Use 1 part washing up liquid to 10 parts water. Keep it away from eyes. Allow time to wash hands."
+msgstr "找光線充足的地方。用1份洗碗精配10份水。避免接觸眼睛。留出洗手時間。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.interferometric-modulator.fallback"
+msgid "Dip again if the film breaks. Tilt the opening towards the light reflected by the paper."
+msgstr "膜破了就再蘸一下。讓杯口朝著紙面反射的光傾斜。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.peppers-ghost.before"
+msgid "Dim the room. Put a bright shape on a black phone screen. Test the reflection with the sheet at 45 degrees."
+msgstr "調暗房間。在手機黑色背景上顯示明亮的圖形。把塑膠片傾斜45度，檢查反射效果。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.peppers-ghost.fallback"
+msgid "Adjust the tilt. If the reflection is too faint, show the stage in the model and look for the chair through the ghost."
+msgstr "調整傾角。如果反光太弱，就展示模型裡的舞台，試著透過幽靈找椅子。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.persistence-of-vision.before"
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
+msgstr "把海報掛在室內。檢查3毫米寬的窄縫，騰出空間揮動紙筒，遠離他人。避開太陽。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.persistence-of-vision.fallback"
+msgid "Cover light leaks with a hand. If space is tight, let pupils try the sweep one at a time."
+msgstr "用手遮住漏進來的光。空間有限時，讓學生逐個試著掃過海報。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.stereoscope.before"
+msgid "Print the pupil page at actual size. Check the square centres are 5 cm apart. Let pupils take turns."
+msgstr "按原尺寸列印學生頁。檢查兩個方框的中心是否相距5公分。讓學生輪流嘗試。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.stereoscope.fallback"
+msgid "Stop on discomfort. If the views stay separate, compare the dots with each eye in turn."
+msgstr "感到不適就停止。如果兩幅圖仍然分開，輪流用單眼比較圓點。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
+msgctxt "prep.stereo-glasses.before"
+msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
+msgstr "確認兩副眼鏡型號相同。找同伴在明亮的房間裡試著交替遮住左右鏡片。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.stereo-glasses.fallback"
+msgid "If just 2 pairs work, let pupils take turns. Anyone who cannot see the change can record a partner’s observations."
+msgstr "如果只有2副眼鏡有效，就讓學生輪流試。看不到變化的人可以記錄同伴的觀察結果。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.parallax-barrier.before"
+msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
+msgstr "在大家都看得見的地方寫一長行字。確認伸直手臂後能用一根手指擋住一個字。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.parallax-barrier.fallback"
+msgid "Offer a partner role. Mark the letters another pupil reports as they change eyes."
+msgstr "也可以安排學生做記錄員。同伴交替用眼時，標出對方說的字。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.head-mounted.before"
+msgid "Try the lens above the letter at 10, 20 and 30 cm. Keep the lens away from sunlight."
+msgstr "把放大鏡放在字母上方10、20和30公分處試試。讓放大鏡遠離陽光。"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.head-mounted.fallback"
+msgid "If the image never turns over, try a stronger lens. Share a working lens between groups."
+msgstr "如果影像一直不倒轉，試試放大倍數更高的透鏡。讓各組共用有效的透鏡。"
+
+#: piece/split-flap/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.split-flap.class.argue.hook"
+msgid "What can a minute of silence at the station tell you?"
+msgstr "車站裡安靜了整整一分鐘，你能從中知道什麼？"
+
+#: piece/split-flap/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.split-flap.class.argue.practice"
+msgid "Designing a signal"
+msgstr "設計提示信號"
+
+#: piece/split-flap/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.split-flap.class.argue.pupil"
+msgid "Boston planned to play the old flap sound when its new electronic board changed. Imagine adding the seconds from this clock to the departures board. Which changes would you give a clatter? What could a passenger with their back to the board safely conclude from a minute of silence?"
+msgstr "波士頓打算讓新電子顯示板每次更新時都發出舊翻頁板的咔嗒聲。假如你把這座鐘的秒數加到發車資訊顯示板上，哪些變化該配上聲音？背對螢幕的旅客如果一分鐘沒聽到響聲，能肯定什麼？"
+
+#: piece/split-flap/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.split-flap.class.argue.teacher"
+msgid "Keeping the sound for every change gives a regular tick. Silence could warn that the clock has stopped updating. Saving the sound for changes to departures gives people a reason to turn round. A minute of silence then fits both an unchanged timetable and a broken board."
+msgstr "每次變化都響，就會有規律的滴答聲。突然安靜下來，可能是時鐘停止更新了。如果只有發車資訊變化才響，旅客聽到就知道該回頭看。這時，安靜一分鐘可能是時刻表沒變，也可能是螢幕壞了。"
+
+#: piece/flip-disc/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.flip-disc.class.work.hook"
+msgid "How many pulses does a magnetic sign need when power returns?"
+msgstr "重新通電後，磁力顯示板還需要幾個脈衝？"
+
+#: piece/flip-disc/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.flip-disc.class.work.practice"
+msgid "Magnetism and memory"
+msgstr "磁力與記憶"
+
+#: piece/flip-disc/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.flip-disc.class.work.pupil"
+msgid "Your sign has 7 rows of 28 discs. Only the top row is yellow. The rest are black. Move the yellow stripe to the bottom. A pulse flips 1 disc. How many pulses do you need? Power then fails. How many more pulses must you send when it returns?"
+msgstr "顯示板有7行圓片，每行28片。只有頂行是黃色，其餘都是黑色。把黃條移到底行。每個脈衝能翻轉1片。需要多少個脈衝？接著停電了。來電後還要再發多少個脈衝？"
+
+#: piece/flip-disc/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.flip-disc.class.work.teacher"
+msgid "Flip 28 discs to black at the top and 28 to yellow at the bottom. That takes 56 pulses. The 5 middle rows need none. Each magnet holds its disc in position without current. The stripe survives the cut, so you need 0 more pulses."
+msgstr "把頂行28片翻成黑色，底行28片翻成黃色，共需56個脈衝。中間5行無需翻動。斷電時，磁鐵仍能把圓片固定在原位。黃條還在，所以只需再發0個脈衝。"
+
+#: piece/water-curtain/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.water-curtain.class.work.hook"
+msgid "Why does a falling 3 stretch more at the bottom?"
+msgstr "下落的數字3為什麼越往下拉得越長？"
+
+#: piece/water-curtain/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.water-curtain.class.work.practice"
+msgid "Free fall"
+msgstr "自由落體"
+
+#: piece/water-curtain/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.water-curtain.class.work.pupil"
+msgid "Freeze a falling 3 in a photograph. Suppose its horizontal bars have fallen for 0.5, 0.3 and 0.1 seconds. From rest, ignoring air, a drop falls 490 × t² centimetres in t seconds. Are the bars equally spaced? To centre the middle bar in this photograph, would you release it earlier or later?"
+msgstr "拍下數字3下落的瞬間。假設三條橫線已分別下落0.5、0.3和0.1秒。忽略空氣阻力，水滴從靜止開始，t秒下落490 × t²公分。橫線間距相等嗎？要讓中間一橫在照片裡居中，該提早還是推遲放水？"
+
+#: piece/water-curtain/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.water-curtain.class.work.teacher"
+msgid "Half of 980 cm per second squared gives the factor 490. From rest the average speed is half the final speed. 490 × 0.5² gives 122.5 cm. The others fall 44.1 and 4.9 cm. The gaps are 78.4 and 39.2 cm. Halfway between the outer bars is 63.7 cm below the valves. The middle drops need longer to fall, so open their valves earlier. This centres the bar for just that instant."
+msgstr "重力加速度為980公分每秒平方，取一半就是系數490。從靜止開始，平均速度是末速度的一半。490 × 0.5²得122.5公分。另兩條橫線下落44.1和4.9公分。間距為78.4和39.2公分。最上和最下兩橫的中點在閥門下方63.7公分處。中間一橫的水滴需要多落一會兒，所以要早開閥門。它只在那一刻正好居中。"
+
+#: piece/mechanical-television/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.mechanical-television.class.work.hook"
+msgid "How fast can a television picture slip out of step?"
+msgstr "電視畫面多久會錯開一整行？"
+
+#: piece/mechanical-television/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.mechanical-television.class.work.practice"
+msgid "Rates and ratios"
+msgstr "速率與比值"
+
+#: piece/mechanical-television/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.mechanical-television.class.work.pupil"
+msgid "The camera and receiver discs start in step. Each has 30 holes at equal angles, 1 per line. The receiver steadily gains 1 turn per minute. How soon will it be a whole line ahead? If you bring them back into step every 10 seconds, how far out will it get just before each reset?"
+msgstr "攝影機和接收機的圓盤起初同步。每個盤上有30個等角度排列的小孔，每行對應1個孔。接收機每分鐘勻速多轉1圈。多久會領先整整一行？如果每10秒重新同步一次，每次校正前會差多少行？"
+
+#: piece/mechanical-television/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.mechanical-television.class.work.teacher"
+msgid "Each hole draws 1 line. A gain of 1 turn per minute means gaining 30 hole positions in 60 seconds. That is 1 line every 60 ÷ 30 = 2 seconds. Just before a reset the receiver is 10 ÷ 2 = 5 lines ahead. The discs drift apart again unless their speeds match."
+msgstr "每個孔畫1行。每分鐘多轉1圈，等於60秒多走30個孔位，也就是每60 ÷ 30 = 2秒領先1行。校正前接收機領先10 ÷ 2 = 5行。只要轉速不同，兩個圓盤就會再次錯開。"
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.shape-display.class.try.hook"
+msgid "Can 2 tubes roll downhill in opposite directions?"
+msgstr "2根紙筒能朝相反方向滾下坡嗎？"
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.shape-display.class.try.practice"
+msgid "Forces on a slope"
+msgstr "斜面上的力"
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.shape-display.class.try.pupil"
+msgid "Play the part of the pins. Rest both tubes parallel to the spine on the closed book. Lift the spine slightly. Can you start the tubes rolling in opposite directions from rest just by tilting the book? Work over the desk. Catch both tubes."
+msgstr "你來扮演升降桿。把兩根紙筒平放在合上的書上，與書脊平行。稍稍抬起書脊。只靠傾斜書本，能讓靜止的紙筒向相反方向滾動嗎？在桌上操作，接住兩根紙筒。"
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.shape-display.class.try.teacher"
+msgid "Both roll away from the raised edge. Use round tubes without dents and leave a gap between them. Tilting a flat book gives both the same downhill direction. The inFORM pins can make a slope under a ball. A ridge of taller pins between the tubes could give each its own downhill direction. Gravity does the rolling in both cases."
+msgstr "兩根紙筒都會滾離抬高的一邊。選沒有凹痕的圓筒，彼此留點空隙。傾斜平整的書面，兩根筒的下坡方向相同。inFORM的升降桿能在球下方形成斜坡。如果兩筒之間有一排更高的桿形成山脊，兩邊就各有一個下坡方向。兩種情況都是重力讓物體滾動。"
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.shape-display.class.try.kit"
+msgid "A hardback book and 2 empty cardboard tubes"
+msgstr "一本精裝書和2根空紙筒"
+
+#: piece/braille-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.braille-display.class.work.hook"
+msgid "Which seconds disappear when 2 times share a braille line?"
+msgstr "一行點字放下2個時刻，要捨去哪幾位秒數？"
+
+#: piece/braille-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.braille-display.class.work.practice"
+msgid "Counting and time intervals"
+msgstr "計數與時間間隔"
+
+#: piece/braille-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.braille-display.class.work.pupil"
+msgid "Can you fit a start and finish time side by side on the 20 cells of a VersaBraille? Leave 1 blank between them. Follow this model. Each pair of digits needs a number sign first. Each sign, digit and colon takes 1 cell. Try 09:12:45 and 09:13:05. What if only the finish shows seconds?"
+msgstr "VersaBraille的20個點字方能同時寫下開始和結束時刻嗎？中間留1個空方。按模型的寫法，每兩位數字前加一個數字標誌。每個標誌、數字和冒號各佔1方。試試09:12:45和09:13:05。如果只有結束時刻保留秒數呢？"
+
+#: piece/braille-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.braille-display.class.work.teacher"
+msgid "Each full time takes 6 digits, 3 signs and 2 colons. Together they need 11 + 1 + 11 = 23 cells. Dropping the starting seconds saves 4 cells including a sign and a colon. The 19 cells fit but a reader can no longer tell that the event lasted just 20 seconds. The code here follows the museum clock."
+msgstr "每個完整時刻有6位數字、3個標誌和2個冒號。合計11 + 1 + 11 = 23方。省略開始時刻的秒數能省4方，包括一個標誌和一個冒號。19方放得下，但讀者無法知道全程只有20秒。這裡沿用館內時鐘的編碼。"
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.drone-show.class.try.hook"
+msgid "Read a clock from the other side of the field."
+msgstr "到場地另一邊讀讀鐘面。"
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.drone-show.class.try.practice"
+msgid "Reflection symmetry"
+msgstr "軸對稱"
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.drone-show.class.try.pupil"
+msgid "Write 21:05 on the sleeve against the paper. Keep the top edge up. Lift away the paper and face a partner across the sleeve. Can you find a time that both of you could read the same way? Try straight strokes for 1."
+msgstr "把紙墊在透明文件套裡，在套上寫21:05。保持上邊朝上，抽出紙，和同伴隔著文件套面對面。能找到一個從兩面讀起來都一樣的時刻嗎？試著把1寫成一豎。"
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.drone-show.class.try.teacher"
+msgid "The order reverses and each shape flips. With upright strokes and round zeros, 10:01 works. Both the ink and the clock of lights make a flat pattern seen from opposite sides. The aircraft can also form a globe. The ink cannot leave the sheet."
+msgstr "數字順序顛倒，每個字形也左右翻轉。用豎線和圓形的零，10:01就行。墨跡和燈光時鐘都是從正反兩面看的平面圖案。無人機還能組成球體，墨跡卻離不開紙面。"
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.drone-show.class.try.kit"
+msgid "Clear sleeve, washable pen and white paper"
+msgstr "透明文件套、可擦洗的筆和白紙"
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.drone-show.class.argue.hook"
+msgid "Who sees the start time backwards?"
+msgstr "誰看到的開賽時間是反的？"
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.drone-show.class.argue.practice"
+msgid "Designing for different viewpoints"
+msgstr "為不同視角做設計"
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.drone-show.class.argue.pupil"
+msgid "Crowds face each other across a field. A camera looks over one stand. You have 300 flying lights and 1 formation to open a night race. Defend the race director’s clock reading 21:05 against the artist’s turning globe. Now argue for the other audience."
+msgstr "兩邊看台隔場相對，攝影機從一側看台上方拍攝。你有300盞飛燈，只能為夜賽開幕排出1個造型。賽事主管要顯示21:05的鐘面，藝術家要旋轉的地球。先為鐘面辯護，再站在另一群觀眾的角度說說。"
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.drone-show.class.argue.teacher"
+msgid "The clock can give the broadcast a precise time if the digits face the camera. Across the field the digits appear in reverse order and the shapes are reflected too. The globe gives both stands a round outline at the same moment but leaves viewers to find the time elsewhere."
+msgstr "數字朝向攝影機，轉播觀眾就能看到準確的時間。對面看台看到的數字順序相反，字形也左右顛倒。地球能讓兩邊看台同時看到圓形輪廓，但觀眾得另找地方看時間。"
+
+#: piece/cathode-ray-tube/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.cathode-ray-tube.class.work.hook"
+msgid "Does a hole 20% wider let through 20% more beam?"
+msgstr "孔徑增加20%，通過的電子束也多20%嗎？"
+
+#: piece/cathode-ray-tube/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.cathode-ray-tube.class.work.practice"
+msgid "Areas of circles and percentages"
+msgstr "圓的面積與百分比"
+
+#: piece/cathode-ray-tube/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.cathode-ray-tube.class.work.pupil"
+msgid "RCA made round holes in a colour tube mask. They measured 0.010 inch across near the edge and 0.012 inch at the centre. You gain 20% in width. What percentage do you gain in open area? Can you tell how much brighter the centre looks?"
+msgstr "RCA在彩色顯像管的蔭罩上開圓孔。邊緣附近的孔徑為0.010英吋，中心為0.012英吋。直徑增加20%，開孔面積增加百分之幾？能由此判斷中心看起來亮了多少嗎？"
+
+#: piece/cathode-ray-tube/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.cathode-ray-tube.class.work.teacher"
+msgid "The diameter ratio is 0.012 ÷ 0.010 = 1.2. Area scales with the square of diameter. The central hole has 1.44 times the area, a gain of 44%. That gives the beam more room. Brightness also depends on how the beam meets the hole. RCA tapered the walls most at the edge where electrons arrived at a slant."
+msgstr "直徑之比為0.012 ÷ 0.010 = 1.2。面積與直徑的平方成正比。中心孔的面積是邊緣孔的1.44倍，增加44%。電子束通過的空間更大。亮度還取決於電子束進入小孔的角度。邊緣處的電子斜著入射，RCA把那裡的孔壁做得最斜。"
+
+#: piece/neon-sign/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.neon-sign.class.work.hook"
+msgid "How many tubes does a blinking neon face need?"
+msgstr "一張會眨眼的霓虹笑臉要幾根燈管？"
+
+#: piece/neon-sign/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.neon-sign.class.work.practice"
+msgid "Designing a switching sequence"
+msgstr "設計開關順序"
+
+#: piece/neon-sign/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.neon-sign.class.work.pupil"
+msgid "A bent neon tube lights along its whole length. Draw a face with 2 eyes. Each eye must wink alone. The outline and smile always glow together. You can hide bends behind the board. Each tube needs 2 electrodes. How few tubes and electrodes can you use?"
+msgstr "彎曲的霓虹燈管從頭亮到尾。畫一張有2隻眼睛的臉。每隻眼睛都要能單獨眨動。臉的輪廓和微笑總是一起亮。彎折處可以藏在板後。每根燈管要2個電極。最少需要幾根燈管、幾個電極？"
+
+#: piece/neon-sign/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.neon-sign.class.work.teacher"
+msgid "One bent tube can draw the outline and smile, with the joining stretch hidden. Each eye needs its own tube because the gas glows all the way between the electrodes. That makes 3 tubes with 2 ends each, so 6 electrodes. Switching both eye tubes off together makes a blink."
+msgstr "用一根彎管畫出輪廓和笑容，把連接段藏起來。兩電極之間的氣體都會發光，所以每隻眼睛都需要獨立的燈管。共3根管，每根2端，合計6個電極。兩眼的燈管一起熄滅，就是雙眼一眨。"
+
+#: piece/colour-wheel-television/
+#. Prediction before looking. Use the wording of the model button. One short invitation on the label and in the teacher list.
+msgctxt "piece.colour-wheel-television.class.guess.hook"
+msgid "How far must the wheel turn to bring back red?"
+msgstr "色輪轉多少，紅色才會回來？"
+
+#: piece/colour-wheel-television/
+#. Prediction before looking. Use the wording of the model button. What pupils practise in this note.
+msgctxt "piece.colour-wheel-television.class.guess.practice"
+msgid "Rotational symmetry"
+msgstr "旋轉對稱"
+
+#: piece/colour-wheel-television/
+#. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
+msgctxt "piece.colour-wheel-television.class.guess.pupil"
+msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
+msgstr "顯像管剛顯示完畫面的紅色部分。再轉幾分之一圈，下一片紅色濾光片才到螢幕前？先猜一猜。選擇「全速觀看」。沿一根輻條穿過輪心，看每片濾光片正對著什麼顏色。"
+
+#: piece/colour-wheel-television/
+#. Prediction before looking. Use the wording of the model button. Answer for the teacher.
+msgctxt "piece.colour-wheel-television.class.guess.teacher"
+msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
+msgstr "如果以為每種顏色只有1片濾光片，可能會猜一整圈。數數輻條之間的6個扇區。相對的扇區同色。轉半圈紅色就回來了，所以每圈有2輪完整的顏色序列。"
+
+#: piece/vector-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.vector-display.class.work.hook"
+msgid "How many strokes does a plastic goal save each second?"
+msgstr ""
+
+#: piece/vector-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.vector-display.class.work.practice"
+msgid "Rates and repeated drawing"
+msgstr ""
+
+#: piece/vector-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.vector-display.class.work.pupil"
+msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
+msgstr ""
+
+#: piece/vector-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.vector-display.class.work.teacher"
+msgid "Each post takes 1 stroke and the crossbar takes 1. That makes 3 × 50 = 150 strokes a second. The plastic saves all 150 for a fixed goal. If the goal moves, the printed lines stay behind. The beam can draw the goal in a new place each time. The programming guide suggests about 50 redraws a second to avoid flicker."
+msgstr ""
+
+#: piece/storage-tube/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.storage-tube.class.argue.hook"
+msgid "When is it better to leave a wrong point visible?"
+msgstr "什麼時候應該把錯點留在圖上？"
+
+#: piece/storage-tube/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.storage-tube.class.argue.practice"
+msgid "Correcting a record"
+msgstr "修正記錄"
+
+#: piece/storage-tube/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.storage-tube.class.argue.pupil"
+msgid "The last point on your graph is wrong. You can draw a ring round the mistake and add the right point, or flash the screen and plot the lot again. Which would you do while taking readings? Would you make the same choice before showing the graph to someone else?"
+msgstr "圖上最後一個點畫錯了。你可以圈出錯點，補上正確的點，也可以讓螢幕閃一下，擦掉整張圖重畫。記錄讀數時你會怎麼做？給別人看之前還會這樣選嗎？"
+
+#: piece/storage-tube/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.storage-tube.class.argue.teacher"
+msgid "A ring uses the one edit the tube allows, adding a mark. It keeps the earlier readings in sight. Clearing the charge and plotting again costs time but leaves no stray point for a new reader to count. The decision turns on who knows what the ring means."
+msgstr "這種管子只允許往圖上添筆畫，畫圈正好用上這一點。先前的讀數也還看得見。清除電荷再重畫需要時間，但新讀者不會把錯點也算進去。關鍵是誰知道圓圈代表什麼。"
+
+#: piece/plasma-panel/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.plasma-panel.class.work.hook"
+msgid "How can 270 views of plants fit on 256 frames?"
+msgstr "270幅植物圖怎樣放進256格底片？"
+
+#: piece/plasma-panel/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.plasma-panel.class.work.practice"
+msgid "Counting combinations"
+msgstr "計算組合數"
+
+#: piece/plasma-panel/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+#, fuzzy
+#| msgid "For each of 90 plant photographs you want a bare picture, one with a leaf labelled and one with a root labelled. The PLATO projector takes 256 pictures on 1 sheet of film. Can you fit the collection? What job would you give the orange dots on the glass?"
+msgctxt "piece.plasma-panel.class.work.pupil"
+msgid "A PLATO terminal projects photos from behind clear glass. Orange dots on the glass can spell words. You have 90 plant photos. Each needs 3 versions, plain, leaf labelled and root labelled. Will 256 film frames hold them all? How many can you leave free by using the dots?"
+msgstr "90張植物照片，每張都要有原圖、標出葉子的圖和標出根的圖。PLATO投影機的1張底片可容納256幅圖。裝得下嗎？玻璃上的橙色光點能派什麼用場？"
+
+#: piece/plasma-panel/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.plasma-panel.class.work.teacher"
+msgid "Photographing each version needs 90 × 3 = 270 frames. That leaves 14 without a place. Putting only the bare pictures on film uses 90 frames and leaves 166 free. The terminal can draw either label in glowing orange over the same photograph. The letters have to line up with the projected image."
+msgstr "每個版本都拍下來需要90 × 3 = 270格，有14格放不下。只拍原圖用90格，還剩166格。終端可以在同一張照片上用橙色亮點寫出任一標註。文字要對準投影中的位置。"
+
+#: piece/news-zipper/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.news-zipper.class.argue.hook"
+msgid "Who made news move round Times Square?"
+msgstr "誰讓新聞繞著時報廣場跑起來？"
+
+#: piece/news-zipper/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.news-zipper.class.argue.practice"
+msgid "Weighing evidence for credit"
+msgstr "根據證據判斷發明歸屬"
+
+#: piece/news-zipper/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.news-zipper.class.argue.pupil"
+msgid "You can save just 1 object for a case called Moving News. Would you take a strip of punched paper from Bickley’s earlier machine or a metal letter from the Times sign? Choose the name to put beside it. What claim about Reilly would you be willing to print?"
+msgstr "「流動的新聞」展櫃只能留1件物品。你選Bickley早期機器的打孔紙帶，還是《紐約時報》招牌上的金屬字母？旁邊寫誰的名字？關於Reilly，你敢在展品標籤上寫下什麼？"
+
+#: piece/news-zipper/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.news-zipper.class.argue.teacher"
+msgid "The strip gives Bickley a place for an earlier way of switching a moving sign. A metal letter singles out the method Cressman attributes to Wilde. The newspaper credited Reilly. Reporting that credit is defensible even if the case gives another person the lead. Neither object alone establishes who invented the whole sign."
+msgstr "紙帶說明Bickley較早就有控制滾動招牌燈光的方法。金屬字母突出的是Cressman歸功於Wilde的方法。報紙把功勞歸給了Reilly。即使展櫃主推別人，也可以如實轉述報紙的說法。單憑其中一件物品，都無法證明整塊招牌是誰發明的。"
+
+#: piece/eggcrate/
+#. Prediction before looking. Use the wording of the model button. One short invitation on the label and in the teacher list.
+msgctxt "piece.eggcrate.class.guess.hook"
+msgid "Do round bulbs need round holes?"
+msgstr "圓燈泡一定要配圓孔嗎？"
+
+#: piece/eggcrate/
+#. Prediction before looking. Use the wording of the model button. What pupils practise in this note.
+msgctxt "piece.eggcrate.class.guess.practice"
+msgid "Shapes that tile a plane"
+msgstr "能鋪滿平面的圖形"
+
+#: piece/eggcrate/
+#. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
+msgctxt "piece.eggcrate.class.guess.pupil"
+msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
+msgstr "想像蛋托裡的圓燈泡周圍會有怎樣的開口，畫下來。選擇「湊近看燈泡」。用手指沿1個開口描一圈。相鄰燈泡共用幾堵隔牆？"
+
+#: piece/eggcrate/
+#. Prediction before looking. Use the wording of the model button. Answer for the teacher.
+#, fuzzy
+#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
+msgctxt "piece.eggcrate.class.guess.teacher"
+msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
+msgstr "名字讓人想到彼此留有空隙的圓窩，實際開口的邊卻是直的。順著暗線找到4格相交的地方。每對相鄰格子共用1堵牆。正方形網格用上了每個角落，還能把各燈泡的光隔開。"
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.led-display.class.try.hook"
+msgid "Find the colours hiding in a white phone screen."
+msgstr "找出手機白色螢幕裡藏著的顏色。"
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.led-display.class.try.practice"
+msgid "Adding coloured light"
+msgstr "彩色光的疊加"
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.led-display.class.try.pupil"
+msgid "Away from the phone let 2 drops join on the plastic. Hold it level above a white part of the screen. Look down through the drop. Can you separate the colours by lifting the plastic slightly? Keep openings dry."
+msgstr "離手機遠一些，讓2滴水在塑膠片上合成一滴。把塑膠片水平舉在螢幕白色區域上方。透過水滴往下看。把塑膠片稍稍抬高，能分辨出不同顏色嗎？讓手機的開口保持乾燥。"
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.led-display.class.try.teacher"
+msgid "A curved drop magnifies the pattern of coloured dots or bars. Try a smaller drop, a different height or a coarser screen. Some dots stay too fine to resolve. White combines several colours. The stadium model uses separate lamps large enough to see up close. The phone may use filters over a backlight."
+msgstr "彎曲的水滴表面會放大彩色小點或條紋。試試更小的水滴、不同的高度或像素較粗的螢幕。有些點仍然太小，看不清。白色由多種顏色合成。體育場模型裡的燈足夠大，靠近就能分辨。手機可能在背光前加了濾色片。"
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.led-display.class.try.kit"
+msgid "Phone in a sealed clear bag, stiff clear plastic, water, dropper"
+msgstr "裝在密封透明袋裡的手機、透明硬塑膠片、水和滴管"
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.led-display.class.work.hook"
+msgid "Could every blue lamp fail without changing the amber score?"
+msgstr "藍燈全壞了，琥珀色的比分還能照常顯示嗎？"
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.led-display.class.work.practice"
+msgid "Fractions of a set"
+msgstr "整體中的分數"
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.led-display.class.work.pupil"
+msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
+msgstr "琥珀色比分看起來正常。每個亮起的像素都有紅、綠、藍三盞燈。其中可能有幾分之幾壞了？怎麼檢查？"
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.led-display.class.work.teacher"
+msgid "Amber needs red and green. Every blue lamp could be dead, 1 in every 3. Light the whole board blue to check them. A score alone also leaves unlit spaces untested, so even more faults could hide there."
+msgstr "琥珀色只需要紅光和綠光。所有藍燈都可能壞了，也就是每3盞中有1盞。讓整塊板顯示藍色就能檢查。只看比分也檢查不到沒點亮的地方，那裡可能還藏著更多故障。"
+
+#: piece/oled/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.oled.class.argue.hook"
+msgid "Does moving a blue square by 1 pixel protect it?"
+msgstr "移動1個像素就能保護藍色方塊嗎？"
+
+#: piece/oled/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.oled.class.argue.practice"
+msgid "Reducing uneven wear"
+msgstr "減少不均勻老化"
+
+#: piece/oled/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.oled.class.argue.pupil"
+msgid "A blue recording light is a square 8 pixels wide on a black OLED. You can move it sideways and back at regular intervals. Compare a jump of 1 pixel with a jump of 8. How far would you let it jump before the movement became distracting?"
+msgstr "黑色OLED螢幕上，藍色錄影指示燈是一個寬8個像素的方塊。你可以讓它定時橫移再移回。比較跳動1個像素和8個像素的效果。最多能讓它跳多遠才不至於分心？"
+
+#: piece/oled/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.oled.class.argue.teacher"
+msgid "A tiny shift keeps the signal almost still but leaves 7 columns lit in both positions. Swapping with a whole empty square gives every blue pixel a rest for half the time if the intervals match. The signal now jumps its full width. Blue is the colour that wears first on this panel."
+msgstr "微移時指示燈看似不動，但有7列在兩個位置都亮著。若與旁邊整個空方塊交換位置，且兩邊停留時間相等，每個藍色像素就能休息一半時間。此時指示燈每次跳過自身的整個寬度。這塊螢幕上藍色最先老化。"
+
+#: piece/quantum-dot/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.quantum-dot.class.work.hook"
+msgid "Cut a crystal smaller. Which way does its colour shift?"
+msgstr "晶體切小後，發光顏色往哪邊變？"
+
+#: piece/quantum-dot/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.quantum-dot.class.work.practice"
+msgid "Volume and scale"
+msgstr "體積與比例"
+
+#: piece/quantum-dot/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.quantum-dot.class.work.pupil"
+msgid "Yekimov studied crystals about 2 to 30 nanometres across. Imagine a cube of side 30 nanometres. How many cubes of side 2 nanometres could you cut from it? In the display, which way does the light shift as the crystals get smaller?"
+msgstr "Yekimov研究的晶體寬約2到30奈米。想像一個邊長30奈米的立方體。能切出多少個邊長2奈米的小立方體？顯示器裡的晶體越小，光越偏向哪種顏色？"
+
+#: piece/quantum-dot/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.quantum-dot.class.work.teacher"
+msgid "30 ÷ 2 = 15 fit along each edge. That gives 15 × 15 × 15 = 3,375 small cubes with no waste. Smaller dots of the same material give bluer light. The sizes come from crystals in glass. They are not measurements of the display wells."
+msgstr "每條邊可排30 ÷ 2 = 15個。沒有損耗時共得15 × 15 × 15 = 3,375個小立方體。同種材料的量子點越小，發出的光越偏藍。這些尺寸來自玻璃裡的晶體，並非顯示器上凹槽的測量值。"
+
+#: piece/transparent-display/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.transparent-display.class.argue.hook"
+msgid "Can a window write in black by day and glow tonight?"
+msgstr "櫥窗能白天寫黑字，晚上發亮嗎？"
+
+#: piece/transparent-display/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.transparent-display.class.argue.practice"
+msgid "Designing for changing light"
+msgstr "為變化的光線做設計"
+
+#: piece/transparent-display/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.transparent-display.class.argue.pupil"
+msgid "A shop wants a black price on the glass in front of a white clock by day and a glowing price after closing. You may fit 1 pane and leave the shop dark at night. Which half of the brief would you give up? Explain what a black pixel would do to the clock."
+msgstr "商店想白天在白鐘前的玻璃上標黑色價格，打烊後讓價格發光。只能裝1塊面板，店裡夜間不開燈。你會放棄哪一半要求？解釋黑色像素對看到的鐘面有什麼影響。"
+
+#: piece/transparent-display/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.transparent-display.class.argue.teacher"
+msgid "A pane that blocks light can draw dark numbers over the white clock by day. It needs light behind it. A pane that adds light serves the night audience. Sending black just switches off its lamps and the white clock shows through. A shop that values an unobstructed view might choose the second pane even during the day."
+msgstr "擋光的面板白天能在白鐘上顯示深色數字，前提是背後有光。發光的面板適合夜晚。給它發送黑色，只會讓燈熄滅，白鐘仍透得出來。希望顧客看清店內的商家，白天也可能選第二種面板。"
+
+#: piece/flexible-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.flexible-display.class.work.hook"
+msgid "How much further round is the outside of a rolled screen?"
+msgstr "螢幕捲起來，外側一圈比內側長多少？"
+
+#: piece/flexible-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.flexible-display.class.work.practice"
+msgid "Circumference and percentage change"
+msgstr "周長與百分比變化"
+
+#: piece/flexible-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.flexible-display.class.work.pupil"
+msgid "Sony rolled a screen 0.08 mm thick round a cylinder of radius 4 mm. Trace 1 turn with your finger. How much longer is the path along the outside than along the inside? Give the difference in millimetres and as a percentage of the inside path."
+msgstr "Sony把厚0.08毫米的螢幕捲在半徑4毫米的圓柱上。用手指沿著螢幕繞1圈。外側路徑比內側長多少？用毫米表示差值，再算它佔內側長度的百分比。"
+
+#: piece/flexible-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.flexible-display.class.work.teacher"
+msgid "The inner path is 2 × π × 4, about 25.13 mm. The outer radius is 4.08 mm. The extra distance is 2 × π × 0.08, about 0.50 mm. The paths differ by 0.08 ÷ 4 × 100 = 2%. The outside must go further. This compares paths, without telling us how much any layer stretches from flat."
+msgstr "內側一圈為2 × π × 4，約25.13毫米。外半徑為4.08毫米。多出的距離為2 × π × 0.08，約0.50毫米。兩者相差0.08 ÷ 4 × 100 = 2%。外側要多走一段。這只比較路徑，無法說明各層比平放時伸長了多少。"
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.camera-obscura.class.try.hook"
+msgid "Raise a torch and watch its image fall."
+msgstr "舉高手電筒，看它的像往下落。"
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.camera-obscura.class.try.practice"
+msgid "Light travelling in straight lines"
+msgstr "光沿直線傳播"
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.camera-obscura.class.try.pupil"
+msgid "Fix foil over one end and paper over the other. Aim the hole at a torch 1 metre away in a dim room. Watch the paper as your partner raises the torch. Keep light out of eyes. Never aim at the sun."
+msgstr "一端蒙鋁箔，另一端蒙紙，分別固定。在較暗的房間裡，把小孔對準1公尺外的手電筒。同伴舉高手電筒時，觀察紙面。不要把光照進眼睛。絕不要對準太陽。"
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.camera-obscura.class.try.teacher"
+msgid "Prepare a pinhole in the foil. Use a tube 5 to 8 cm across. The patch moves down. A line from the raised lamp through the hole reaches the lower part of the paper. Keep both ends taut. Shade the paper. Bring the torch closer if the patch is faint. This little chamber follows 1 light in place of a town and has no lens setting."
+msgstr "先在鋁箔上扎個針孔。用直徑5到8公分的筒。光斑向下移動。從舉高的燈沿直線穿過小孔，光會落在紙面下方。兩端都要繃緊。給紙面遮光。光斑太暗就把燈移近。這間小暗箱只看1盞燈，沒拍整座城，也沒有鏡頭可調。"
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.camera-obscura.class.try.kit"
+msgid "Cardboard tube 10 cm long, pierced foil, wax paper, 2 bands, battery torch"
+msgstr "長10公分的紙筒、帶針孔的鋁箔、蠟紙、2根橡皮筋和電池手電筒"
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.shadow-play.class.try.hook"
+msgid "Give a shadow bird a twin, then make one disappear."
+msgstr "給影子鳥找個雙胞胎，再讓其中一隻消失。"
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.shadow-play.class.try.practice"
+msgid "Light and shadows"
+msgstr "光與影"
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.shadow-play.class.try.pupil"
+msgid "Can you give the bird a twin? Aim both torches at the paper, away from eyes. Hold the pencil upright between the lights and paper. Spread the torches apart until you see 2 shadows. From behind the torches, cover the left torch. Which shadow disappears?"
+msgstr "能讓小鳥一變二嗎？兩支手電筒都對準紙，避開眼睛。把鉛筆豎在燈和紙之間。拉開兩燈的距離，直到看到2個影子。站在燈後，遮住左邊的燈。哪個影子消失了？"
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.shadow-play.class.try.teacher"
+msgid "In a dim room, a partner can hold the paper upright. The pencil plays the bird. The pencil blocks light from the left torch on its way to the right of the paper. Covering that torch therefore removes the right shadow. If the shadows merge, moving the pencil slightly away from the paper helps. The audience watches through cloth lit by 1 flame. Here pupils face the paper from the lamp side."
+msgstr "在較暗的房間裡，讓同伴把紙豎起來。鉛筆扮演小鳥，擋住了左燈射向紙面右側的光。遮住左燈，右邊的影子就沒了。若影子重合，可把筆稍稍移離紙面。看影戲時，觀眾隔著由1簇火焰照亮的幕布觀看。這裡學生和燈在紙的同一側。"
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.shadow-play.class.try.kit"
+msgid "2 battery torches, white paper and a pencil"
+msgstr "2支電池手電筒、白紙和一支鉛筆"
+
+#: piece/magic-lantern/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.magic-lantern.class.argue.hook"
+msgid "How would you make a skeleton take off its skull?"
+msgstr "怎樣讓骷髏摘下自己的頭骨？"
+
+#: piece/magic-lantern/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.magic-lantern.class.argue.practice"
+msgid "Movement and dissolving images"
+msgstr "動作與畫面疊化"
+
+#: piece/magic-lantern/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.magic-lantern.class.argue.pupil"
+msgid "Huygens drew a skeleton taking off its skull. You can give the skull a lever on a moving slide or fade between 2 lanterns, one showing the skull on the neck and one showing it in the hand. Which would you use to make the audience gasp? What happens halfway through?"
+msgstr "Huygens畫過一副摘下頭骨的骷髏。你可以用活動幻燈片上的槓桿移動頭骨，也可以讓2台幻燈機的畫面交替淡入淡出，一台顯示頭骨在頸上，另一台顯示它在手裡。怎樣讓觀眾驚呼？變化到一半時會看到什麼？"
+
+#: piece/magic-lantern/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.magic-lantern.class.argue.teacher"
+msgid "A lever can carry a single solid skull through the air. A fade can put a pale skull in both places at once. That suits a ghost story. To keep the ribs still during the fade the projectionist must line up the enlarged skeletons from both lenses."
+msgstr "槓桿能帶著一個實實在在的頭骨在空中移動。疊化時兩處可以同時出現淡淡的頭骨，適合講鬼故事。要讓肋骨在疊化時保持不動，放映員得把兩個鏡頭放大的骨架對齊。"
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.liquid-crystal.class.try.hook"
+msgid "Make a strip of clear tape light up."
+msgstr "讓一條透明膠帶亮起來。"
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.liquid-crystal.class.try.practice"
+msgid "Polarised light"
+msgstr "偏振光"
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.liquid-crystal.class.try.pupil"
+msgid "Overlap the filters above bright white paper. Turn one until the paper looks dark. Stick a diagonal strip of tape on the sleeve. Slide it between the filters. Can you light up just the strip? Turn the sleeve slowly."
+msgstr "在明亮的白紙上方疊放兩片偏振片。轉動其中一片，直到紙面變暗。在透明文件套上斜貼一條膠帶。把文件套插進兩片之間。能讓膠帶單獨亮起來嗎？慢慢轉動文件套。"
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.liquid-crystal.class.try.teacher"
+msgid "Light can get through where the tape changes its polarisation. The strip can brighten or show colours against a dark field. Test the tape first as some brands give little change. Try another roll and check that the bare sleeve stays dark. Turning the sleeve moves the whole pattern. In the panel a voltage changes the liquid crystal between fixed filters."
+msgstr "膠帶改變偏振狀態的地方，光就可能通過。暗背景上的膠帶可能變亮或顯出顏色。有些牌子變化很小，先試一下。換卷膠帶，並確認沒貼膠帶的文件套仍是暗的。轉動文件套，整個圖案會跟著轉。面板則靠電壓改變兩片固定偏振片之間的液晶狀態。"
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.liquid-crystal.class.try.kit"
+msgid "2 polarising sheets, clear packing tape, clear sleeve, white paper"
+msgstr "2片偏振片、透明封箱膠帶、透明文件套和白紙"
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.hidden-lcd.class.try.hook"
+msgid "Make a calculator display disappear with a turn of your wrist."
+msgstr "轉一下手腕，讓計算機的顯示消失。"
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.hidden-lcd.class.try.practice"
+msgid "Polarised light"
+msgstr "偏振光"
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.hidden-lcd.class.try.pupil"
+msgid "Enter 8888. Cover half the display with the filter. Find the brightest position. Turn it slowly through 90 degrees. Can you make the covered half go dark while the uncovered digits stay clear? Keep the calculator intact."
+msgstr "輸入8888。用偏振片遮住半邊螢幕。找到最亮的位置，慢慢轉動90度。能讓遮住的一半變暗，露出的數字依舊清晰嗎？不要拆開計算機。"
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.hidden-lcd.class.try.teacher"
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
+msgstr "如果明暗幾乎沒變，換台計算機試試。計算機前面已有偏振片，轉動額外的一片能擋住螢幕射出的光。館內的螢幕缺少前面那一片。把活動的偏振片放上去，白底上就會顯出影像。再轉四分之一圈，明暗就會顛倒。"
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.hidden-lcd.class.try.kit"
+msgid "LCD calculator and a polarising filter"
+msgstr "液晶計算機和一片偏振片"
+
+#: piece/micromirror/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.micromirror.class.work.hook"
+msgid "Get 8 shades from a mirror with just 2 positions."
+msgstr "只有2個位置的鏡子，怎樣調出8級明暗？"
+
+#: piece/micromirror/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.micromirror.class.work.practice"
+msgid "Binary numbers"
+msgstr "二進制數"
+
+#: piece/micromirror/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.micromirror.class.work.pupil"
+msgid "You can give a mirror 3 instructions per picture. Each sends light into the lens or away from it. Try 3 equal time slots. How many different totals of light reach the screen? Can you make more shades, including black, by giving the slots lengths of 1, 2 and 4 ticks?"
+msgstr "每幅畫面能給鏡子3次指令，每次讓光射入鏡頭或偏離鏡頭。先試3個等長時段。螢幕收到的光量有幾種？如果各時段分別長1、2、4拍，能得到更多明暗層次嗎？別忘了黑色。"
+
+#: piece/micromirror/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.micromirror.class.work.teacher"
+msgid "Equal slots give 4 totals, with 0, 1, 2 or 3 slots lit. Unequal slots give every total from 0 to 7 ticks. For 5 ticks send light to the lens for 4 and 1, and to the absorber for 2. That gives 8 levels with the same number of choices. Assume steady light, the same total picture time and instant flips."
+msgstr "等長時段有4種總量，對應亮0、1、2或3段。不等長時段可以組合出0到7拍的所有總量。要亮5拍，就讓4拍和1拍的光進入鏡頭，另2拍射向吸光器。選擇次數相同，能得到8級明暗。假設光強恆定，每幅畫面總時間相同，鏡子瞬間翻轉。"
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.scanning-fiber.class.try.hook"
+msgid "Find the beat that makes spaghetti swing furthest."
+msgstr "找出讓義大利麵擺幅最大的節奏。"
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.scanning-fiber.class.try.practice"
+msgid "Resonance"
+msgstr "共振"
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.scanning-fiber.class.try.pupil"
+msgid "Stand a strand upright in your hand with clay on top. Keep it below shoulder height and away from faces. Move your hand a tiny distance sideways and back. Slowly change the beat. When does the tip swing widest? Stop before the strand bends far."
+msgstr "手持一根乾麵條，豎直向上，頂端黏上黏土。保持在肩膀以下，遠離臉部。把手輕輕左右來回移動，慢慢改變節奏。什麼時候頂端擺動幅度最大？在麵條明顯彎曲前停下。"
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.scanning-fiber.class.try.teacher"
+msgid "A small regular movement near the natural frequency builds a larger swing at the tip. If the beat is hard to find, gently move the tip aside 1 cm, let go and copy its rhythm. The clay makes the motion easy to follow. The display drives a bare fibre in 2 directions to make a spiral. Here the tip swings along a line."
+msgstr "規律的小幅運動接近固有頻率時，頂端的擺幅會變大。如果找不到節奏，把頂端輕輕撥開1公分，放手，模仿它的節奏。黏土便於觀察。顯示器沿2個方向驅動裸光纖，畫出螺旋線。這裡的頂端沿直線擺動。"
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.scanning-fiber.class.try.kit"
+msgid "Dry spaghetti and a pea sized ball of modelling clay"
+msgstr "乾義大利麵和一顆豌豆大小的黏土球"
+
+#: piece/projection-mapping/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.projection-mapping.class.argue.hook"
+msgid "What happens when a filmed chair moves but its screen stays?"
+msgstr "影片裡的椅子移走了，充當銀幕的椅子卻沒動，會怎樣？"
+
+#: piece/projection-mapping/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.projection-mapping.class.argue.practice"
+msgid "Matching a projection to an object"
+msgstr "讓投影對準實物"
+
+#: piece/projection-mapping/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.projection-mapping.class.argue.pupil"
+msgid "Imagine a white chair in Naimark’s filmed room. In the film someone pulls it out from the table. For the replay you have 1 real chair. Where would you fix it? Describe the moment when the projected pattern leaves the chair and say why you would keep that moment."
+msgstr "想像Naimark拍的房間裡有把白椅子。片中有人把它從桌邊拉開。放映時你有1把真椅子。你會把它固定在哪裡？描述投影圖案離開椅子的那一刻，說說為什麼要保留這一幕。"
+
+#: piece/projection-mapping/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.projection-mapping.class.argue.teacher"
+msgid "Start with the chair tucked in and the picture fits until the person moves it. The pattern then falls on whatever lies behind the missing chair. Put the chair at the final position and the film can end with the pattern settling into place. The same recorded movement can make an object seem to come apart or come together."
+msgstr "椅子放在桌邊，畫面會一直吻合，直到片中人移動椅子。圖案隨後落到原來被椅子擋住的東西上。如果把椅子放在最後的位置，影片結尾時圖案就會歸位。同一段動作能讓物體看似散開，也能讓它看似拼合。"
+
+#: piece/gyricon/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.gyricon.class.work.hook"
+msgid "Can you erase a letter by switching off the power?"
+msgstr "斷電就能擦掉一個字母嗎？"
+
+#: piece/gyricon/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.gyricon.class.work.practice"
+msgid "Electric fields and rotation"
+msgstr "電場與轉動"
+
+#: piece/gyricon/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+#, fuzzy
+#| msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
+msgctxt "piece.gyricon.class.work.pupil"
+msgid "A Gyricon sheet starts white. An electric field flips beads to show a black X. You lift the electrode. What stays on the sheet and why? Now reverse the field to erase the X. Trace the path of a black half. How far has the bead turned in all?"
+msgstr "Sheridon在一塊邊長約2公分的Gyricon上寫了個X。開始時讓白色的一面朝向你。用X形電極讓這些小球翻出黑面。提起電極，再反轉電場把它放回去。畫出兩個階段。X裡的每顆小球一共轉了多少度？"
+
+#: piece/gyricon/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.gyricon.class.work.teacher"
+msgid "The X stays black when the electrode lifts. A field turns the differently charged halves of each bead. Removing the field leaves them in place. Reversing it brings white back to the front and erases the X. Each complete flip takes half a turn. The total travel is 2 × 180 = 360 degrees, even if a bead turns back along the same path. The beads outside the X stay still."
+msgstr "提起電極，X仍是黑色。每顆球的兩半帶不同的電荷，電場使球轉動。撤去電場，球停在原位。反轉電場，白色的一面重新朝前，X被擦掉。每次翻面轉半圈。即使沿原路轉回，總路程也是2 × 180 = 360度。X外的小球不動。"
+
+#: piece/electrophoretic-ink/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.electrophoretic-ink.class.argue.hook"
+msgid "What price stays on the shelf if the battery dies?"
+msgstr "電池耗盡時，貨架上會留下哪個價格？"
+
+#: piece/electrophoretic-ink/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.electrophoretic-ink.class.argue.practice"
+msgid "Planning for a power failure"
+msgstr "規劃斷電時的應對辦法"
+
+#: piece/electrophoretic-ink/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.electrophoretic-ink.class.argue.pupil"
+msgid "Your shelf label must change from £8 to £5. You can send the new price straight away or first send a blank page that brings white pigment to the top of every capsule. Suppose the battery fails. Which order would you choose? Name a moment when your choice could go wrong."
+msgstr "貨架標籤要從8英鎊改成5英鎊。可以直接發新價格，也可以先發一張空白頁，讓所有膠囊裡的白色顏料浮到最上面。假如電池會沒電，你選哪種順序？說出一個可能讓你的方案失效的時刻。"
+
+#: piece/electrophoretic-ink/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.electrophoretic-ink.class.argue.teacher"
+msgid "If the battery dies after a blank page, the shelf shows no price. That avoids displaying £8 but leaves the shopper guessing. Sending £5 directly needs only 1 message and avoids a deliberate blank page. If power fails before that message arrives, the particles stay put and £8 still looks valid. Neither choice helps if the battery dies before either message."
+msgstr "若清空後斷電，標籤上沒有價格。這樣避免了顯示8英鎊，顧客卻只能猜。直接發5英鎊只需1條消息，也不用特意清空。若消息到達前就斷電，顆粒停在原位，8英鎊看起來仍然有效。若在任何消息送達前就沒電，兩種方案都無濟於事。"
+
+#: piece/electrowetting/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.electrowetting.class.work.hook"
+msgid "Does a faster voltage rise move the oil twice as fast?"
+msgstr "電壓上升快一倍，油也會移動快一倍嗎？"
+
+#: piece/electrowetting/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.electrowetting.class.work.practice"
+msgid "Testing proportionality"
+msgstr "檢驗比例關係"
+
+#: piece/electrowetting/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.electrowetting.class.work.pupil"
+msgid "Water pushes oil aside in a pixel 150 micrometres across. A test doubled the rate of voltage rise. The response time fell from 1.73 to 0.96 milliseconds. Would you promise that doubling the rate halves the time?"
+msgstr "在寬150微米的像素中，水把油推到一邊。一次實驗把電壓上升速率加倍，反應時間從1.73毫秒降到0.96毫秒。你能保證速率加倍，時間就減半嗎？"
+
+#: piece/electrowetting/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.electrowetting.class.work.teacher"
+msgid "Half of 1.73 is 0.865 milliseconds. The oil took 0.095 milliseconds longer than that. The researchers raised the voltage by 0.2 then 0.4 volts per millisecond in separate tests. Even faster rises of 0.9 and 1.4 both gave 0.58 milliseconds. A faster rise did not always buy a faster response."
+msgstr "1.73的一半是0.865毫秒。油實際多用了0.095毫秒。研究人員在兩次測試中讓電壓分別以每毫秒0.2伏和0.4伏的速率上升。再加快到0.9和1.4時，反應時間都是0.58毫秒。電壓升得更快，反應未必更快。"
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.interferometric-modulator.class.try.hook"
+msgid "Watch colours move as a soap film gets thinner."
+msgstr "看看肥皂膜變薄時顏色怎樣移動。"
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.interferometric-modulator.class.try.practice"
+msgid "Interference of light"
+msgstr "光的干涉"
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.interferometric-modulator.class.try.pupil"
+msgid "In the saucer mix 1 part liquid with 10 parts water for a thin film. Dip the rim. Turn the opening sideways above brightly lit paper. Where do you see colour fade first? Keep liquid away from eyes. Wash hands afterwards."
+msgstr "在碟裡把1份洗碗精和10份水混合，用來做薄膜。把小杯邊緣浸一下，放在光線充足的白紙上方，讓杯口朝向側面。哪裡最先褪色？別讓液體進入眼睛。做完洗手。"
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.interferometric-modulator.class.try.teacher"
+msgid "Look for moving bands and a dark patch near the top as the film drains. Dip again if it bursts. Tilt it to catch light from the paper. Reflections from the 2 faces of the film interfere. Here gravity changes the thickness. The display moves a mirror electrically and its smallest gap favours ultraviolet light."
+msgstr "液體下流時，留意移動的色帶和靠近頂部的暗斑。膜破了就再蘸一次。傾斜杯口，讓膜反射紙面的光。膜的2個表面反射的光相互干涉。這裡是重力改變膜厚。顯示器用電移動鏡子，間隙最小時有利於反射紫外光。"
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.interferometric-modulator.class.try.kit"
+msgid "Small black plastic pot with a smooth rim, saucer, white paper, washing up liquid, water"
+msgstr "邊緣光滑的黑色塑膠小杯、淺碟、白紙、洗碗精和水"
+
+#: piece/electrochromic/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.electrochromic.class.argue.hook"
+msgid "Can a slow change from 2 to 5 accidentally show 8?"
+msgstr "從2慢慢變到5，會意外顯示8嗎？"
+
+#: piece/electrochromic/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.electrochromic.class.argue.practice"
+msgid "Timing a change of signal"
+msgstr "安排信號切換的時機"
+
+#: piece/electrochromic/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.electrochromic.class.argue.pupil"
+msgid "Sketch a 2 and a 5 using the 7 printed bars. Your label has to change from 2 to 5. The bars take seconds to clear or darken. Would you start both changes together or wait for the old sides to clear first? What might a passing reader see?"
+msgstr "用印好的7條線段畫出2和5。標籤要從2變成5。各條變淺或變深都要幾秒。你會讓兩種變化同時開始，還是先等舊的豎條變淺？路過的人可能讀到什麼？"
+
+#: piece/electrochromic/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.electrochromic.class.argue.teacher"
+msgid "Changing together saves time. If the old sides are still dark when the new ones appear, all 7 bars may show an 8. Clearing the old sides first leaves just the horizontal bars. That takes longer but gives a reader a reason to wait. The 8 is a possible reading during a change, not a promised frame of the model."
+msgstr "同時變化省時間。若新豎條出現時舊的還很深，7條線段可能一起組成8。先清掉舊豎條，就只剩橫條。這樣慢一些，卻能提醒讀者等一等。8是切換中可能讀到的數字，模型未必會顯示這一影格。"
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.peppers-ghost.class.try.hook"
+msgid "Stand a ghost above a phone with clear plastic."
+msgstr "用透明塑膠片在手機上方立起一個幽靈。"
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.peppers-ghost.class.try.practice"
+msgid "Partial reflection"
+msgstr "部分反射"
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+#, fuzzy
+#| msgid "Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?"
+msgctxt "piece.peppers-ghost.class.try.pupil"
+msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
+msgstr "平放手機，讓螢幕在黑底上顯示明亮的圖形。把玩具放在手機遠端。在兩者之間舉起塑膠片，讓它向你傾斜，與螢幕成45度。視線越過手機，透過塑膠片看。能讓圖形浮在玩具旁嗎？"
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.peppers-ghost.class.try.teacher"
+msgid "Dim the room and adjust the tilt until the shape appears upright. The plastic reflects the bright shape and lets light from the toy through. The black background adds little light. One sheet does the work of one side of Science World’s pyramid. The theatre model reflects a figure lit in a pit instead of a phone."
+msgstr "調暗房間，調整傾角直到圖形直立。塑膠片反射明亮的圖形，也讓玩具的光透過來。黑色背景幾乎不增加光。一片塑膠就相當於Science World金字塔的一面。館內的劇場模型反射的是台下凹坑裡被照亮的人物，用它代替手機上的圖形。"
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.peppers-ghost.class.try.kit"
+msgid "Phone, stiff clear plastic sheet and a small toy"
+msgstr "手機、透明硬塑膠片和一個小玩具"
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.peppers-ghost.class.argue.hook"
+msgid "Make a chair give away the ghost’s secret."
+msgstr "讓椅子洩露幽靈的秘密。"
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.peppers-ghost.class.argue.practice"
+msgid "Lighting a stage"
+msgstr "舞台照明"
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.peppers-ghost.class.argue.pupil"
+msgid "Your theatre can light the chair or leave it in shadow while the ghost walks across it. Should the audience be able to see the seat through the ghost? Make a choice for a play where the audience must decide whether a visitor is alive."
+msgstr "當幽靈穿過椅子時，你可以照亮椅子，也可以讓它留在陰影裡。觀眾應該能透過幽靈看到椅面嗎？這出戲要讓觀眾判斷來客是不是活人。你會怎麼選？"
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.peppers-ghost.class.argue.teacher"
+msgid "A lit chair sends light through the glass even where the figure appears. Seeing the seat through a coat can give the secret away on purpose. Keeping the chair dark removes that clue and makes the reflected visitor easier to mistake for an actor standing on stage."
+msgstr "椅子被照亮，光就能穿過玻璃，連人影出現的地方也一樣。讓觀眾隔著外套看到椅面，就能故意露出破綻。讓椅子處在暗處會抹去這條線索，觀眾更容易把反射出的來客當成站在台上的演員。"
+
+#: piece/illusion-transmitter/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+#, fuzzy
+#| msgid "How could a close shot give Thomas the wrong credit?"
+msgctxt "piece.illusion-transmitter.class.argue.hook"
+msgid "What did Valerie Thomas add to a trick with a lamp?"
+msgstr "一個特寫怎樣把別人的發明算到Thomas頭上？"
+
+#: piece/illusion-transmitter/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.illusion-transmitter.class.argue.practice"
+msgid "Giving credit for an invention"
+msgstr "說明發明的歸屬"
+
+#: piece/illusion-transmitter/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+#, fuzzy
+#| msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
+msgctxt "piece.illusion-transmitter.class.argue.pupil"
+msgid "Valerie Thomas saw a bulb appear to glow in an empty socket in 1976. Her device sent an image from one box to another. You have 12 words for a museum caption. What should it credit her with? Defend the detail you leave out."
+msgstr "只用1個鏡頭拍一段無聲短片，向Valerie Thomas致敬。燈熄滅時，你會把攝影機放在哪裡？要體現她的貢獻，畫面裡必須保留什麼？觀眾可能誤以為她發明了什麼？"
+
+#: piece/illusion-transmitter/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+#, fuzzy
+#| msgid "The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see."
+msgctxt "piece.illusion-transmitter.class.argue.teacher"
+msgid "One caption can credit Thomas with transmitting a real image between 2 boxes. Another can credit her with using curved mirrors to recreate the image at the receiving end. The first explains the purpose. The second explains how it works. The bulb illusion itself was the starting point."
+msgstr "特寫能讓實像顯得可信，也能展示1976年引起她好奇的現象。風險是把她在展會上看到的燈泡幻象算成她的發明。拉遠鏡頭能看到一個盒子的變化傳到了另一個盒子。這樣能說明她的貢獻是傳送影像，儘管空燈座可能較難看清。"
+
+#: piece/fog-screen/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.fog-screen.class.work.hook"
+msgid "Will the end seats see the picture in the fog?"
+msgstr "坐在最邊上能看到霧裡的影像嗎？"
+
+#: piece/fog-screen/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.fog-screen.class.work.practice"
+msgid "Angles and trigonometry"
+msgstr "角度與三角函數"
+
+#: piece/fog-screen/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.fog-screen.class.work.pupil"
+msgid "A row of seats faces the fog. Each end seat is 4 m sideways from the centre. The useful view reaches about 60 degrees either side of straight ahead. Would you put the row 2 m or 3 m in front of the fog so everyone can see its centre?"
+msgstr "一排座位正對霧幕。兩端的座位各離中點4公尺。正前方兩側各約60度內能看清影像。讓所有人都能看到霧幕中心，該把這一排放在霧幕前2公尺還是3公尺？"
+
+#: piece/fog-screen/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.fog-screen.class.work.teacher"
+msgid "At a distance of 2 m the angle to the end seat is arctan(4 ÷ 2), about 63 degrees. At 3 m it is arctan(4 ÷ 3), about 53 degrees. Choose 3 m. That leaves a little room for the picture to blur towards the sides. Air currents can spoil the sheet even within that angle."
+msgstr "相距2公尺時，最邊上的座位對應的角度是arctan(4 ÷ 2)，約63度。相距3公尺時是arctan(4 ÷ 3)，約53度。選3公尺。即使影像越靠邊越模糊，也還有一點餘量。就算在這個角度內，氣流也可能吹散霧幕。"
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.persistence-of-vision.class.try.hook"
+msgid "Sweep a narrow slit across a poster to see more."
+msgstr "讓窄縫掃過海報，多看一點。"
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.persistence-of-vision.class.try.practice"
+msgid "Seeing movement"
+msgstr "感知運動"
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.persistence-of-vision.class.try.pupil"
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
+msgstr "用膠帶把紙貼在筒的一端，留出寬3毫米的豎縫。清空周圍的空間。用手攏住筒和眼睛之間的空隙。閉上另一隻眼，透過窄縫看海報。把筒的遠端左右移動，先慢後快。避開太陽。"
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.persistence-of-vision.class.try.teacher"
+msgid "At rest only a strip shows. During a quick sweep more of the poster appears together. Keep your head still and seal light leaks with your hand. The slit admits successive strips of an existing picture. The rotor makes its own strips of light by switching the lamps as the bar turns."
+msgstr "靜止時只能看到一條。快速掃過時，能同時看到更多海報內容。頭別動，用手擋住漏進來的光。窄縫讓現成影像的一條條區域依次可見。轉子則在橫桿轉動時開關燈，自己造出一道道光帶。"
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.persistence-of-vision.class.try.kit"
+msgid "60 cm cardboard tube, 2 pieces of black paper, tape"
+msgstr "長60公分的紙筒、2張黑紙和膠帶"
+
+#: piece/swept-volume/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.swept-volume.class.work.hook"
+msgid "How can 15 turns paint 30 whole volumes?"
+msgstr "轉15圈怎麼能畫出30個完整的立體影像？"
+
+#: piece/swept-volume/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.swept-volume.class.work.practice"
+msgid "Rates and rotation"
+msgstr "速率與旋轉"
+
+#: piece/swept-volume/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.swept-volume.class.work.pupil"
+msgid "Perspecta spun at 900 turns per minute yet showed 30 whole volumes per second. How can both figures be right? Picture a flat screen turning about its centre line. If you project 6,000 slices a second, how many can go into each fresh volume?"
+msgstr "Perspecta每分鐘轉900圈，每秒卻能顯示30個完整的立體影像。兩個數字怎麼都對？想像一塊平面屏繞中線轉動。每秒投射6,000個切面，每個新立體影像能分到幾個？"
+
+#: piece/swept-volume/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.swept-volume.class.work.teacher"
+msgid "900 ÷ 60 = 15 turns per second. A half turn sweeps the whole space because the screen extends on both sides of its axis. That gives 30 sweeps per second. Each allows 6,000 ÷ 30 = 200 slices. Counting a full turn would give 400 but would include a second visit to the same planes."
+msgstr "900 ÷ 60 = 15圈每秒。螢幕伸向轉軸兩邊，轉半圈就能掃過整個空間。因此每秒掃30次，每次可用6,000 ÷ 30 = 200個切面。按整圈計算會得到400，但那樣會把相同的平面掃兩次。"
+
+#: piece/static-volume/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.static-volume.class.argue.hook"
+msgid "When does rounding a distance untie a knot?"
+msgstr "距離一取整，繩結怎麼就解開了？"
+
+#: piece/static-volume/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.static-volume.class.argue.practice"
+msgid "Showing depth on separate layers"
+msgstr "分層表示深度"
+
+#: piece/static-volume/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.static-volume.class.argue.pupil"
+msgid "You are drawing a knot on the 20 sheets of a DepthCube. At a crossing both strands are closest to sheet 8. A knot maker needs to see which goes over which. When would you move a strand back to sheet 9? What would that get wrong?"
+msgstr "你要在DepthCube的20層螢幕上畫一個繩結。交叉處的兩股繩都最靠近第8層。打結的人要看清哪股壓在哪股上面。你會在什麼情況下把一股往後移到第9層？這樣會畫錯什麼？"
+
+#: piece/static-volume/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.static-volume.class.argue.teacher"
+msgid "Sheet 8 gives the closest position for each strand but loses which goes over which. Moving the further strand back a sheet preserves the order and exaggerates the gap. A knot maker following the thread may prefer that. Someone measuring the knot might prefer the nearest sheet with a warning about the crossing. DepthCube had 20 sheets. The museum model has 12."
+msgstr "第8層最接近兩股繩的實際位置，卻丟了上下關係。把較遠的一股後移一層，能保留順序，卻誇大了間距。跟著繩子打結的人也許更喜歡這樣。測量繩結的人可能更想選最近的一層，另加交叉提示。DepthCube有20層，館內模型有12層。"
+
+#: piece/acoustic-levitation/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.acoustic-levitation.class.work.hook"
+msgid "Can a trapped bead draw faster upwards than sideways?"
+msgstr "被困住的小球向上畫比橫著畫快嗎？"
+
+#: piece/acoustic-levitation/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.acoustic-levitation.class.work.practice"
+msgid "Average and maximum speed"
+msgstr "平均速度與最高速度"
+
+#: piece/acoustic-levitation/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.acoustic-levitation.class.work.pupil"
+msgid "Replace a butterfly wing with a straight stroke. You want the trapped bead to travel 30 mm in 5 milliseconds. The team measured top speeds of 8.75 metres per second vertically and 3.75 horizontally. Can you rule out either direction? Can you promise the other?"
+msgstr "把蝴蝶翅膀換成一條直線。你希望被困住的小球在5毫秒內移動30毫米。研究團隊測得豎直方向的最高速度為每秒8.75公尺，水平方向為每秒3.75公尺。能排除哪個方向？能保證另一個方向一定行嗎？"
+
+#: piece/acoustic-levitation/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.acoustic-levitation.class.work.teacher"
+msgid "30 mm in 5 milliseconds is 0.03 ÷ 0.005 = 6 metres per second on average. Even at full horizontal speed the bead covers only 18.75 mm in that time. Turning the stroke upright puts 6 below the peak. A peak alone tells us too little about speeding up and slowing down to promise the stroke."
+msgstr "5毫秒走30毫米，平均速度為0.03 ÷ 0.005 = 每秒6公尺。即使橫向全速移動，小球在這段時間裡也只能走18.75毫米。把線豎起來，6就低於最高速度了。光知道最高速度，還不清楚加減速的情況，無法保證畫得完。"
+
+#: piece/laser-plasma/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.laser-plasma.class.work.hook"
+msgid "Would counting each corner once save enough sparks?"
+msgstr "每個頂點只算一次，省下的火花夠用嗎？"
+
+#: piece/laser-plasma/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.laser-plasma.class.work.practice"
+msgid "Counting shared corners"
+msgstr "數清共用的頂點"
+
+#: piece/laser-plasma/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.laser-plasma.class.work.pupil"
+msgid "You have up to 200,000 sparks a second to draw the cube 20 times a second. A designer wants 1,000 dots along each edge, including both ends. Can you afford it if you light each corner only once per cube? What would you change?"
+msgstr "每秒最多有200,000個火花，要每秒畫20次立方體。設計師希望每條稜上有1,000個點，包括兩端。每個立方體的每個頂點只點亮一次，夠用嗎？你會改什麼？"
+
+#: piece/laser-plasma/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.laser-plasma.class.work.teacher"
+msgid "The limit is 200,000 ÷ 20 = 10,000 sparks per cube. Each of 12 edges needs 998 inner dots. With 8 shared corners that makes 11,984 sparks. Sharing corners saves only 16. With 800 dots per edge the count falls to 9,584. This is a budget at the reported maximum, with no time allowed for moving between edges."
+msgstr "每個立方體限用200,000 ÷ 20 = 10,000個火花。12條稜各需998個內部點，加上8個共用頂點，共11,984個火花。共用頂點只省下16個。每條稜改為800個點，總數降到9,584。這裡按公佈的最大值計算，沒有預留從一條稜移到另一條稜的時間。"
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.stereoscope.class.try.hook"
+msgid "Can a flat dot stand in front of a square?"
+msgstr "紙上的圓點能浮在正方形前面嗎？"
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.stereoscope.class.try.practice"
+msgid "Seeing depth with 2 eyes"
+msgstr "用2隻眼睛看出深度"
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.stereoscope.class.try.pupil"
+msgid "Hold the card edge on between your eyes, pointing towards the gap between the squares. Check each eye sees just its own square. Relax your gaze as if looking beyond the paper. Where is the dot? Stop if uncomfortable."
+msgstr "把明信片豎在兩眼之間，邊緣對著兩個正方形的間隙。確認每隻眼只看到自己的正方形。放鬆目光，像在看紙後方。圓點在哪裡？感到不適就停止。"
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.stereoscope.class.try.teacher"
+msgid "Print at actual size. The centres are 5 cm apart, below the suggested 7 cm limit. Some pupils see a dot in front of the frame. Its copies are closer together than the frames. Try moving the paper slowly away. If the views stay separate, compare the dots with each eye in turn. The card divides the views. The museum viewer also uses lenses to help the eyes focus."
+msgstr "按原尺寸列印。兩中心相距5公分，小於建議的7公分上限。有些學生會看到圓點浮在方框前，因為兩個圓點比兩個方框靠得更近。試著把紙慢慢移遠。若兩幅圖仍分開，輪流用單眼比較圓點。卡片隔開左右視圖。館內的立體鏡還用透鏡幫助眼睛對焦。"
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.stereoscope.class.try.kit"
+msgid "Printed pair below and a postcard"
+msgstr "下方列印出來的一對圖和一張明信片"
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.stereo-glasses.class.try.hook"
+msgid "Why does one lens on your partner’s face go dark?"
+msgstr "為什麼同伴的眼鏡有一邊變黑了？"
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.stereo-glasses.class.try.practice"
+msgid "Polarised light"
+msgstr "偏振光"
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.stereo-glasses.class.try.pupil"
+msgid "Face a partner in a bright room. Both wear the glasses. Cover your left lens with your hand. Look at your partner’s lenses. Now cover just your right lens. Which of their lenses goes dark?"
+msgstr "在明亮的房間裡和同伴面對面，兩人都戴上眼鏡。用手遮住自己的左鏡片，觀察同伴的鏡片。現在只遮住自己的右鏡片。對方哪片鏡片變暗了？"
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.stereo-glasses.class.try.teacher"
+msgid "The dark lens should swap sides. Keep your partner facing you with both lenses uncovered. Use matching passive glasses. Each eye gets a different filter. These glasses separate circular polarisations. The museum also shows glasses that separate pictures by colour and shutters that take turns."
+msgstr "變暗的鏡片應該換邊。同伴保持面對你，兩片鏡片都不要遮。用相同的被動式眼鏡。每隻眼前的濾光片不同。這種眼鏡分開兩種圓偏振光。館內還展示了靠顏色分開影像的眼鏡和輪流開合的快門。"
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.stereo-glasses.class.try.kit"
+msgid "2 pairs of matching RealD cinema glasses"
+msgstr "2副相同的RealD電影院眼鏡"
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.stereo-glasses.class.argue.hook"
+msgid "Can you keep the colours when the audience leans sideways?"
+msgstr "觀眾歪頭時，還能保留原來的顏色嗎？"
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.stereo-glasses.class.argue.practice"
+msgid "Colour and viewing angle"
+msgstr "顏色與觀看角度"
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.stereo-glasses.class.argue.pupil"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
+msgstr "藝術家把立方體塗成紅色和青色，希望兩種顏色都能看見。觀眾會把頭傾斜45度。你有紅青眼鏡和一對偏振方向互相垂直的線偏振片。你會跟藝術家商量改什麼？"
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.stereo-glasses.class.argue.teacher"
+msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "可以保留顏色，請觀眾坐直。線偏振片傾斜45度時，每片鏡片都讓兩幅偏振影像各通過一半，畫面就混在一起。也可以保留動作，把顏色線索改成圖案。紅青濾光片傾斜時仍能按顏色分開影像，但會改變藝術家選的顏色。分開影像並不保證立體視覺舒適。"
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.parallax-barrier.class.try.hook"
+msgid "Hide a different letter from each eye with one finger."
+msgstr "用一根手指，讓兩眼各看不到一個不同的字。"
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.parallax-barrier.class.try.practice"
+msgid "Parallax"
+msgstr "視差"
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.parallax-barrier.class.try.pupil"
+msgid "Close your right eye. Hold up a finger like a bar of the mask until it hides a letter. Keep still and swap eyes. What is hidden now? Can you hide letters further apart by changing how close the finger is to your face?"
+msgstr "閉上右眼。豎起一根手指，像擋板上的豎條一樣遮住一個字。保持不動，換隻眼睛看。現在擋住了什麼？改變手指和臉的距離，能讓兩眼被擋住的字相距更遠嗎？"
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.parallax-barrier.class.try.teacher"
+msgid "The nearer the finger, the further it seems to jump against the writing. A long line of writing and a finger at arm’s length give room for the jump. The finger blocks a different patch for each eye. The display repeats that trick with many bars and alternating strips of 2 pictures. The board has only 1 message."
+msgstr "手指越近，相對文字看起來跳得越遠。寫一長行字，伸直手臂，給跳動留出空間。手指為每隻眼擋住不同的區域。顯示器用許多豎條和2幅圖交替排列的條帶重複這個辦法。黑板上只有1條資訊。"
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.parallax-barrier.class.try.kit"
+msgid "A finger and a line of writing on the board"
+msgstr "一根手指和黑板上的一行字"
+
+#: piece/lenticular/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.lenticular.class.work.hook"
+msgid "How long can a printed eye stare straight at you?"
+msgstr "印出來的眼睛能直視你多久？"
+
+#: piece/lenticular/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.lenticular.class.work.practice"
+msgid "Ratios and sequences"
+msgstr "比例與序列"
+
+#: piece/lenticular/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.lenticular.class.work.pupil"
+msgid "Each rib shows 9 strips in turn as you walk past. Repeat the straight stare on the middle 3 strips. Give each other strip a different look. How many looks fit? What fraction of the steps now show the stare?"
+msgstr "走過卡片時，每道凸稜依次顯示9條圖帶。把直視的眼神重複印在中間3條上，其餘各條的眼神都不同。總共能有幾種眼神？現在直視佔全部步數的幾分之幾？"
+
+#: piece/lenticular/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.lenticular.class.work.teacher"
+msgid "9 less 3 leaves 6 strips. Give 3 to each side. With a different look on each side strip and 1 repeated stare, that makes 7 looks. The stare lasts 3 of the 9 steps, or a third. Repeat this order under every rib so all parts of the eye turn together."
+msgstr "9減3剩6條，兩側各分3條。側面每條一種眼神，加上重複的1種直視，共7種。直視持續9步中的3步，即三分之一。每道凸稜下都重複這個順序，眼睛的各部分才會一起轉動。"
+
+#: piece/integral-imaging/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.integral-imaging.class.work.hook"
+msgid "Why does a row of thousands yield only 296 picture points?"
+msgstr "一行有幾千個像素，為什麼只得到296個影像點？"
+
+#: piece/integral-imaging/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.integral-imaging.class.work.practice"
+msgid "Sampling and resolution"
+msgstr "取樣與解析度"
+
+#: piece/integral-imaging/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.integral-imaging.class.work.pupil"
+msgid "Stanford’s camera captured views through tiny lenses. Each lens was 125 micrometres wide. Each sensor pixel was 9 micrometres wide. About how many pixels lay across a lens? If you use 1 pixel under each lens for a straight ahead view, how wide is that view on a row of 296 lenses?"
+msgstr "史丹佛的相機透過微小的透鏡取景。每個透鏡寬125微米，每個感測器像素寬9微米。一個透鏡橫跨約多少個像素？若從每個透鏡下取1個像素組成正前方的視圖，一行296個透鏡能得到多寬的視圖？"
+
+#: piece/integral-imaging/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.integral-imaging.class.work.teacher"
+msgid "125 ÷ 9 is about 14 pixels across each lens. Taking the same position under every lens gives a row just 296 pixels wide. The other pixels record different directions. They are what let the camera change focus afterwards. The camera records rays through square lenses. The display sends rays out through round ones."
+msgstr "計算125 ÷ 9可知一個透鏡橫跨約14個像素。在每個透鏡下取相同位置，一行只有296個像素。其他像素記錄不同方向，讓相機能在拍攝後改變焦點。相機透過方形透鏡記錄光線，顯示器透過圓形透鏡發出光線。"
+
+#: piece/holography/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.holography.class.argue.hook"
+msgid "What can a broken hologram tell us about hidden wheels?"
+msgstr "從一塊全像片碎片裡，能看出被擋住的車輪是怎麼排列的嗎？"
+
+#: piece/holography/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.holography.class.argue.practice"
+msgid "Recording interference patterns"
+msgstr "記錄干涉圖樣"
+
+#: piece/holography/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.holography.class.argue.pupil"
+msgid "A museum has a clear photograph of the engine and a corner of its hologram. The engine was lit through a diffuser when recorded. The corner still holds enough of the interference pattern to work. Which would you exhibit to settle how the wheels sit behind the front of the engine?"
+msgstr "博物館有一張清晰的火車頭照片和它的全像片的一角。拍攝全像片時，光通過漫射片照亮了火車頭。碎片保留了足夠的干涉圖樣，仍能成像。要弄清車頭前部後面的車輪怎樣排列，你會展出哪一件？"
+
+#: piece/holography/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.holography.class.argue.teacher"
+msgid "A photograph can show small details clearly if the photographer chose a revealing angle. It fixes that angle. A working fragment can reconstruct the whole engine and retain depth, though with more noise. That can help separate parts that overlap in the photograph. It cannot promise a clear view of every wheel."
+msgstr "拍攝角度選得好，照片能清楚顯示細節，但角度固定。能成像的碎片可以重現整個火車頭並保留深度，儘管雜訊更多。這有助於分辨照片裡重疊的零件，卻不能保證每個車輪都看得清。"
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.head-mounted.class.try.hook"
+msgid "Move a lens until a tiny letter turns upside down."
+msgstr "移動透鏡，讓小小的字母倒過來。"
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.head-mounted.class.try.practice"
+msgid "Magnification and focus"
+msgstr "放大與對焦"
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.head-mounted.class.try.pupil"
+msgid "Hold the lens just above a printed p. Look from an arm’s length away. Raise the lens towards you. Pause at 10, 20 and 30 cm. Can you find a large upright letter and then an upside down one? Keep the lens away from sunlight."
+msgstr "把透鏡放在印刷體小寫字母p的正上方，緊貼紙面。從一臂遠處看，把透鏡朝自己抬起。在10、20和30公分處停下。能先看到放大的正立字母，再看到倒立的字母嗎？讓透鏡遠離陽光。"
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.head-mounted.class.try.teacher"
+msgid "Start close to the page for a large upright letter. As the distance grows the letter blurs and can reappear upside down. Try a stronger lens if there is too little room. A headset keeps the little screen close to its lens for the upright view. Here you vary the gap for 1 eye."
+msgstr "從靠近紙面處開始，能看到放大的正立字母。距離增大，字母會變模糊，隨後可能倒立著重新出現。空間不夠就試試放大倍數更高的透鏡。頭戴式顯示器讓小螢幕靠近透鏡以得到正立影像。這裡你為1隻眼睛改變間距。"
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.head-mounted.class.try.kit"
+msgid "Magnifying glass, ruler and a printed page"
+msgstr "放大鏡、直尺和一頁印刷品"
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.head-mounted.class.argue.hook"
+msgid "When should a straight wall look bent on a screen?"
+msgstr "什麼時候直牆在螢幕上就該是彎的？"
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.head-mounted.class.argue.practice"
+msgid "Testing a design"
+msgstr "檢驗設計"
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.head-mounted.class.argue.pupil"
+msgid "A visitor says the wall marked N looks curved. You have the picture sent to the screen and a photograph through the headset lens. Where would a straight wall be evidence of a fault? Explain what each picture can tell you."
+msgstr "一位觀眾說標有N的牆看起來是彎的。你有送到螢幕的影像和透過頭戴式顯示器鏡片拍的照片。在哪一幅裡，牆是直的反而說明出了問題？解釋每幅圖能告訴你什麼。"
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.head-mounted.class.argue.teacher"
+msgid "A photograph through the lens tests what reaches one eye. A copy from the screen tests whether the computer allowed for the lens. A straight line near the edge of the screen can mean the computer left out the bulge needed to cancel the bend. Comparing the images helps separate the drawing from the effect of the lens."
+msgstr "透過鏡片拍的照片能檢驗一隻眼實際看到什麼。螢幕影像能檢驗電腦是否考慮了鏡片的影響。螢幕邊緣附近的直線可能說明電腦漏掉了抵消鏡片彎曲效果所需的預變形。對比兩圖有助於分清繪圖和鏡片各自的作用。"
+
+#: piece/cave/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.cave.class.argue.hook"
+msgid "Whose eyes should you trust when a doorway looks crooked?"
+msgstr "門框看起來歪了，該相信誰的眼睛？"
+
+#: piece/cave/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.cave.class.argue.practice"
+msgid "Testing a shared view"
+msgstr "檢驗多人共看的畫面"
+
+#: piece/cave/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.cave.class.argue.pupil"
+msgid "You have time for 1 change before a design review ends. In the CAVE, 6 visitors see a crooked doorway across a corner. The guide wearing the tracked glasses sees a straight frame. Would you move the doorway onto a single wall or give the glasses to a visitor who saw the bend? What would each test tell you?"
+msgstr "設計評審結束前只夠做1次改動。在CAVE裡，6位觀眾都覺得橫跨牆角的門框歪了，戴著追蹤眼鏡的導覽員卻看到筆直的門框。你會把門移到一面牆上，還是把眼鏡交給看到彎曲的觀眾？兩種測試各能說明什麼？"
+
+#: piece/cave/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.cave.class.argue.teacher"
+msgid "Moving the doorway lets everyone check whether the bend follows the join, but changes the scene. Passing the glasses keeps the scene fixed and tests whether the bend disappears for the same visitor when the room tracks their head. The walls show the view for just 1 head. Even 6 people can share the same error. A bend that a tracked visitor still sees merits a closer look."
+msgstr "移動門能讓大家檢查變形是否跟著牆縫走，卻改變了場景。換人戴眼鏡可以保持場景不變，檢驗系統追蹤同一位觀眾的頭部時彎曲是否消失。牆面只顯示適合1個頭部位置的視圖。即使6個人也可能看到同樣的偏差。如果被追蹤的觀眾仍看到彎曲，就值得仔細檢查。"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.class.title"
+msgid "In class"
+msgstr "課堂活動"
+
+#: interface
+#. Desk experiment. Keep the equipment and the warning.
+msgctxt "ui.class.try"
+msgid "Try it"
+msgstr "動手試試"
+
+#: interface
+#. Prediction before looking. Use the wording of the model button.
+msgctxt "ui.class.guess"
+msgid "Guess first"
+msgstr "先猜一猜"
+
+#: interface
+#. Discussion with two defensible positions. Leave the question open.
+msgctxt "ui.class.argue"
+msgid "Argue it"
+msgstr "說說理由"
+
+#: interface
+#. Calculation. Keep units, figures and assumptions.
+msgctxt "ui.class.work"
+msgid "Work it out"
+msgstr "算一算"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.class.teacher"
+msgid "For the teacher"
+msgstr "給老師的參考"
+
+#: interface
+#. On the piece and teacher pages. Keep the words in curly brackets as they are.
+#, fuzzy
+#| msgid "Ages {min} to {max} · {minutes} min"
+msgctxt "ui.class.time"
+msgid "Ages {min} to {max} · {minutes} min estimated"
+msgstr "{min}至{max}歲 · {minutes}分鐘"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.class.filter"
+msgid "With a class note"
+msgstr "有課堂活動"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.nav"
+msgid "For teachers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.about"
+msgid "Find activities by age, time and subject, then share the question with your class."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.scan"
+msgid "Scan to open the pupil page"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.title"
+msgid "Classroom activities with light and displays"
+msgstr "光與顯示技術課堂活動"
+
+#: interface
+#. On the piece and teacher pages.
+#, fuzzy
+#| msgid "Explore light, colour and moving images with short activities for ages 9 to 18. Share a model on phones or a projector and print the questions with answers on a separate sheet."
+msgctxt "ui.teach.intro"
+msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
+msgstr "通過適合9至18歲學生的短活動，探索光、顏色和運動的影像。用手機或投影機分享模型，列印問題，把答案另印一頁。"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.trial"
+msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.shape"
+msgid "Open a bright shape on black"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.start"
+msgid "Where to start"
+msgstr "從哪裡開始"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.list"
+msgid "Activities"
+msgstr "活動"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.subject"
+msgid "Subject"
+msgstr "學科"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.kind"
+msgid "Kind"
+msgstr "類型"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.age"
+msgid "Youngest age"
+msgstr "最小年齡"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.oldest"
+msgid "Oldest age"
+msgstr "最大年齡"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.single"
+msgid "Same age"
+msgstr "同齡"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.equipment"
+msgid "Preparation"
+msgstr "準備工作"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.allKit"
+msgid "Can gather, print and test"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.gather"
+msgid "Can gather materials"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printKit"
+msgid "Can gather and print"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.testKit"
+msgid "Can gather and test"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.noneNeeded"
+msgid "No experiment kit"
+msgstr "無需實驗器材"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printAll"
+msgid "Print class notes and answers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.ageKind"
+msgid "No activity of this kind covers these ages. Try another kind."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages. Keep the words in curly brackets as they are.
+msgctxt "ui.teach.setup"
+msgid "Setup time in class trials · {minutes} min"
+msgstr "課堂試用時的佈置時間 · {minutes}分鐘"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.before"
+msgid "Before class"
+msgstr "課前準備"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.fallback"
+msgid "If it gets tricky"
+msgstr "遇到困難時"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.group"
+msgid "For each group"
+msgstr "每組所需"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.shared"
+msgid "For the room"
+msgstr "全班共用"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.preview"
+msgid "Preview activity"
+msgstr "預覽活動"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.project"
+msgid "Project"
+msgstr "投影"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.copy"
+msgid "Copy pupil link"
+msgstr "複製學生連結"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.copied"
+msgid "Link copied"
+msgstr "連結已複製"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.print"
+msgid "Print activity and answer"
+msgstr "列印活動和答案"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.sheet"
+msgid "Print pupil page"
+msgstr "列印學生頁"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.full"
+msgid "Full screen"
+msgstr "全螢幕"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.model"
+msgid "Open the model"
+msgstr "打開模型"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.predict"
+msgid "Make your prediction before opening the model."
+msgstr "打開模型前，請先做出預測。"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.plan"
+msgid "Class materials"
+msgstr "課堂材料"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.add"
+msgid "Add to checklist"
+msgstr "加入清單"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.remove"
+msgid "Remove"
+msgstr "移除"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.empty"
+msgid "Add desk activities from their previews to make a single checklist."
+msgstr "在桌面實驗的預覽中添加活動，合成一份清單。"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printList"
+msgid "Print checklist"
+msgstr "列印清單"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.count"
+msgid "Pupils"
+msgstr "學生人數"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.size"
+msgid "Pupils per group"
+msgstr "每組人數"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.groups"
+msgid "Groups to equip"
+msgstr "需配備材料的組數"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.demo"
+msgid "1 teacher demonstration"
+msgstr "教師演示1次"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.pairs"
+msgid "Work in pairs. Take turns in larger groups. If a pupil is left over, join in or make a group of 3."
+msgstr "兩人一組。較大的組輪流進行。若多出一位學生，老師可以加入，或組成3人小組。"
+
+#: interface
+#. On the piece and teacher pages.
+#, fuzzy
+#| msgid "Supplies for all selected activities at once. Allow extra time to gather and test them."
+msgctxt "ui.teach.total"
+msgid "Run the activities in turn. Reuse torches, phones and polarising sheets. Allow time to gather and test the kit."
+msgstr "這是同時開展所有選定活動所需的材料。請另留收集和測試材料的時間。"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.minPair"
+msgid "This activity needs a partner. Set at least 2 pupils per group."
+msgstr "此活動需要同伴。請將每組人數設為至少2人。"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.check"
+msgid "Check the class size and group size. Use whole numbers from 1 to 999."
+msgstr "請檢查全班人數和每組人數，填寫1到999之間的整數。"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.relax"
+msgid "Keep ages and clear other filters"
+msgstr "保留年齡，清除其他篩選條件"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.browse"
+msgid "Skip to results"
+msgstr "跳到結果"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.return"
+msgid "Back to filters"
+msgstr "返回篩選條件"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.answer"
+msgid "Check the answer"
+msgstr "查看答案"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.prepTime"
+msgid "Times are estimates for the activity. Allow extra time to gather materials."
+msgstr "所列時間為活動本身的估計用時。請另留收集材料的時間。"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.minutes"
+msgid "Time available"
+msgstr "可用時間"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.any"
+msgid "Any"
+msgstr "不限"
+
+#: interface
+#. On the piece and teacher pages. Keep the words in curly brackets as they are.
+msgctxt "ui.teach.limit"
+msgid "Up to {minutes} min"
+msgstr "最多{minutes}分鐘"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.clear"
+msgid "Clear filters"
+msgstr "清除篩選條件"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.matches"
+msgid "Matches"
+msgstr "符合條件的活動"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.narrow"
+msgid "No activity covers all these ages. Try a narrower age range."
+msgstr "沒有活動涵蓋所有這些年齡。請縮小年齡範圍。"
+
+#: interface
+#. On the piece and teacher pages.
+#, fuzzy
+#| msgid "No exact matches. Try allowing more time or changing the equipment."
+msgctxt "ui.teach.none"
+msgid "No match. Clear a filter or allow more time."
+msgstr "沒有完全符合的活動。試試增加時間或更換器材。"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.tours"
+msgid "Who gets the credit?"
+msgstr "功勞歸誰？"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.credit"
+msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
+msgstr "兩條導覽路線都能用來上課。每到一站，比較展台上的姓名和導覽員描述的工作。你會把誰的名字寫在展台上？"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.reuse"
+msgid "You may print and change the texts. Credit Os Bartra and the Museum of Alternative Displays with a link, say what you changed and share under the same licence."
+msgstr "你可以列印和修改這些文字。請註明Os Bartra和另類顯示博物館，附上連結，說明改動，並按相同授權條款分享。"
+
 #: interface
 #. Name and description of the site.
 msgctxt "ui.site.name"
@@ -2325,8 +4617,8 @@ msgstr "一排閥門讓水一滴滴落下，時間算得正好，讓水滴拼出
 #: hall-1/water-curtain
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.water-curtain.how.1"
-msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first and each row above leaves a moment later, so the drops keep their places and the picture falls whole."
-msgstr "一根橫桿懸在水池上方，每隔幾公分有一個噴嘴，每個噴嘴後面有一個快速電磁閥。電腦逐行讀取圖像，每遇到一個暗點就打開一個閥門。最下面一行最先落下，上面每一行都晚一瞬間，所以水滴各守其位，整幅圖完整地落下。"
+msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first. In this model each row above it leaves a moment later. The lower drops have been falling for longer and are moving faster. The gaps between rows grow and the picture stretches."
+msgstr "一根橫桿懸在水池上方，每隔幾公分有一個噴嘴，每個噴嘴後面有一個快速電磁閥。電腦逐行讀取圖像，每遇到一個暗點就打開一個閥門。最下面一行最先落下。在這個模型中，往上每一行都比下面一行晚一點開始落下。下方的水滴已經落了較長的時間，速度也較快。行與行之間的距離越來越大，圖像也被拉長了。"
 
 #: hall-1/water-curtain
 #. How it works, paragraph 2 of 3.
@@ -2397,8 +4689,8 @@ msgstr "站到房間另一頭"
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
 msgctxt "piece.water-curtain.view.across.hint"
-msgid "From here the drops read as a picture: the time, falling whole into the basin. Each lasts about a second."
-msgstr "從這裡看，水滴讀起來是一幅圖：時間，完整地落進水池。每幅圖大約持續一秒。"
+msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
+msgstr "讀出落下的水滴顯示的時間。看看數字在接近水池時如何逐漸變長。"
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -2409,8 +4701,8 @@ msgstr "抬頭看閥門"
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
 msgctxt "piece.water-curtain.view.under.hint"
-msgid "The bottom row of the picture leaves first. Each row above it leaves a moment later, so the shape holds as it falls."
-msgstr "圖的最下面一行最先落下。上面每一行晚一瞬間，所以形狀在下落時保持不散。"
+msgid "The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen."
+msgstr "最下面一行最先落下，往上每一行都稍晚一點落下。看看行與行之間的距離如何逐漸變大。"
 
 #: hall-1/mechanical-television
 #. Name of a piece.

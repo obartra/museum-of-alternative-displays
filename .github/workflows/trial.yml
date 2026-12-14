@@ -1,0 +1,37 @@
+name: Classroom trial
+
+on:
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: python3 scripts/crawl.py dist
+      - name: Install print and browser test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check teacher workflows, pupil links and PDFs
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          export SITE=http://127.0.0.1:4173/
+          curl -fsS --retry 5 --retry-connrefused "${SITE}teach/" -o /dev/null
+          PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs" node --import tsx scripts/classroom.mjs

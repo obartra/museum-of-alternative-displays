@@ -1,9 +1,12 @@
+import { classUi } from './class-ui';
+
 /**
  * Every word of the interface, in English. This is the list a translation has to cover: the build fails if a
  * language in ./locales lacks one of these keys. `{name}` marks a value put in by the page. `{a}...{/a}` marks a link.
  * A key ending in `.one` or `.other` is chosen by number.
  */
 export const en = {
+  ...classUi,
   'site.name': 'Museum of Alternative Displays',
   'site.skip': 'Skip to content',
   'site.description': 'A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture.',

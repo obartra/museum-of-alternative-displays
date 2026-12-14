@@ -28,10 +28,13 @@ import type { ViewInfo } from '../src/data/views';
 import { tours, type Tour } from '../src/data/tours';
 import { en, type UiKey } from '../src/i18n/en';
 import { LANGS, SOURCE_KIND, type CreditText, type HallText, type Lang, type Locale, type PieceText, type TourText, type ViewText } from '../src/i18n/types';
-import { AUTHOR, LICENCE, REPO } from '../src/site';
+import { AUTHOR, LICENCE, REPO, SITE } from '../src/site';
 import { personByName, persons } from '../src/data/persons';
 import { bios, personSources } from '../src/data/person-bios';
 import { portraits } from '../src/data/portraits';
+import { activities, teach } from '../src/teaching';
+import { hasTeaching, inClass, notesFor, pupilPage, pupilPath } from '../src/classroom';
+import { classSources } from '../src/data/class';
 import { facts } from '../src/data/facts';
 import { STATUS_LABEL } from '../src/data/schema';
 
@@ -50,6 +53,8 @@ const personName = (name: string, pre = ''): string => {
 
 /** The words of one language, as the museum's own pages find them: where a language lacks something, the English stands in. */
 interface Speech {
+  trial: boolean;
+  classroom: (key: string) => string | undefined;
   code: Lang;
   /** The language as a page declares it: `ca`, `pt-BR`, `zh-Hans`. */
   tag: string;
@@ -68,10 +73,11 @@ interface Speech {
   principle: (p: Principle) => string;
   kind: (k: SourceKind) => string;
 }
-function speech(code: Lang, loc?: Locale): Speech {
+function speech(code: Lang, loc?: Locale, trial = false): Speech {
   const put = (s: string, vars?: Record<string, string | number>) => (vars ? s.replace(/\{(\w+)\}/g, (all, k: string) => (k in vars ? String(vars[k]) : all)) : s);
   return {
-    code, tag: LANGS.find((l) => l.code === code)!.tag, pre: code === 'en' ? '' : `${code}/`,
+    trial, code, tag: LANGS.find((l) => l.code === code)!.tag, pre: code === 'en' ? '' : `${code}/`,
+    classroom: key => loc?.classroom?.[key],
     ui: (key, vars) => put(loc?.ui[key] ?? en[key], vars),
     piece: (p) => loc?.pieces[p.id] ?? p,
     hall: (hall) => loc?.halls[hall.id] ?? hall,
@@ -126,8 +132,25 @@ function pagesOf(w: Speech, site: string): Own[] {
   const list = (items: string[]) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const told = tours.filter((tour) => !tour.draft && w.tour(tour));
   // the way on from every page, for a reader and for a search engine that follows links
-  const ways = `<p><a href="${w.pre || './'}">${esc(w.ui('site.name'))}</a> / <a href="${w.pre}index/">${esc(w.ui('nav.depot'))}</a> / <a href="${w.pre}people/">${esc(w.ui('nav.people'))}</a> / <a href="${w.pre}about/">${esc(w.ui('nav.about'))}</a>${told.map((tour) => ` / <a href="${w.pre}tour/${tour.id}/">${esc(w.tour(tour)!.title)}</a>`).join('')}</p>`;
+  const teacherLink = w.trial ? `<a href="teach/">${esc(w.ui('teach.nav'))}</a>` : '';
+  const ways = `<p>${teacherLink ? teacherLink + ' / ' : ''}<a href="${w.pre || './'}">${esc(w.ui('site.name'))}</a> / <a href="${w.pre}index/">${esc(w.ui('nav.depot'))}</a> / <a href="${w.pre}people/">${esc(w.ui('nav.people'))}</a> / <a href="${w.pre}about/">${esc(w.ui('nav.about'))}</a>${told.map((tour) => ` / <a href="${w.pre}tour/${tour.id}/">${esc(w.tour(tour)!.title)}</a>`).join('')}</p>`;
   const home: [string, string] = [w.ui('site.name'), ''];
+
+  if (hasTeaching(w)) {
+    out.push({
+      name: 'teach', path: 'teach/', title: titled(w.ui('teach.title')), short: w.ui('teach.title'),
+      says: w.ui('teach.intro'), kind: 'CollectionPage', crumbs: [home, [w.ui('teach.title'), 'teach/']],
+      body: teach(w) + ways,
+    });
+    for (const { id, n } of activities(w)) {
+      const short = w.piece(pieces.find(p => p.id === id)!).name + ' · ' + w.ui(`class.${n.kind}`);
+      out.push({
+        name: `pupil-${id}-${n.kind}`, path: pupilPath(id, n), title: titled(short), short,
+        says: w.classroom(`piece.${id}.class.${n.kind}.hook`) ?? n.hook,
+        kind: 'WebPage', crumbs: [], body: pupilPage(w, id, n),
+      });
+    }
+  }
 
   // the entrance
   out.push({
@@ -156,7 +179,10 @@ ${ways}`,
   for (const p of pieces) {
     const words = (text: string) => text.replace(/^Public domain$/, w.ui('credit.pd')).replace(/\bUnknown artist\b/, w.ui('credit.unknown'));
     const x = w.piece(p), hall = halls.find((h) => h.id === p.hall)!, credit = people[p.id], did = credit ? w.credit(p.id, credit) : undefined;
-    const sources = [...p.sources, ...(credit?.sources ?? []).filter((s) => !p.sources.some((own) => own.url === s.url))];
+    const fact = facts[p.id];
+    const notes = notesFor(w, p.id);
+    const all = [...p.sources, ...(fact ? [fact.source] : []), ...classSources(notes), ...(credit?.sources ?? [])];
+    const sources = [...new Map(all.map(s => [s.url, s])).values()];
     const i = pieces.indexOf(p), near = [pieces[i - 1], pieces[i + 1]].filter((q) => !!q);
     const alt = w.ui('stage.poster', { name: x.name });
     // From the archive: real photographs, drawings and films, each with its credit and its licence
@@ -178,12 +204,13 @@ ${ways}`,
 <h1>${esc(x.name)}</h1>
 <p>${esc(year(p))}. ${esc(x.origin)}.</p>
 ${x.aka ? `<p>${esc(w.ui('piece.aka', { names: x.aka }))}</p>` : ''}
-<p><img src="posters/${p.id}-day-760.webp" width="760" height="760" alt="${esc(alt)}" style="max-width: 100%; height: auto"></p>
-<p>${esc(x.lead)}</p>
+<p class="print-picture"><img src="posters/${p.id}-day-760.webp" width="760" height="760" alt="${esc(alt)}" style="max-width: 100%; height: auto"></p>
+<p class="lead">${esc(x.lead)}</p>
 <h2>${esc(w.ui('piece.how'))}</h2>${x.how.map((line) => `<p>${esc(line)}</p>`).join('')}
 <h2>${esc(w.ui('piece.look'))}</h2><p>${esc(x.look)}</p>
 <h2>${esc(w.ui('piece.good'))}</h2>${list(x.good)}
 <h2>${esc(w.ui('piece.bad'))}</h2>${list(x.bad)}
+${inClass(w, p, notes)}
 <p>${esc(x.statusNote)}</p>
 ${credit && did ? `<h2>${esc(w.ui('piece.people'))}</h2>${credit.people.map((e, k) => `<p><strong>${e.who.map((n) => personName(n, w.pre)).join(', ')}.</strong> ${esc(did.did[k])}</p>`).join('')}${did.note ? `<p>${esc(did.note)}</p>` : ''}` : ''}
 ${held.length ? `<h2>${esc(w.ui('archive.title'))}</h2><ul>${held.map(({ m, own, file }) => `<li><a href="${esc(file)}">${esc(own.caption)}</a>${own.year ? ` ${esc(own.year)}.` : ''} ${esc(w.ui(`archive.kind.${m.kind}`))}, ${esc(w.ui('archive.by', { author: words(m.credit.author) }))}. ${esc(words(m.credit.licence))}. <a href="${esc(m.credit.source)}" rel="noopener">${esc(m.credit.archive ?? w.ui('archive.commons'))}</a></li>`).join('')}</ul>` : ''}
@@ -251,6 +278,7 @@ ${ways}`,
     name: 'about', path: 'about/', title: titled(w.ui('nav.about')), short: w.ui('nav.about'), says: w.ui('about.says'), kind: 'AboutPage', crumbs: [home, [w.ui('nav.about'), 'about/']],
     body: `<h1>${esc(w.ui('nav.about'))}</h1>
 <p>${esc(w.ui('about.lead'))}</p>
+${teacherLink ? `<p>${teacherLink} · ${esc(w.ui('teach.about'))}</p>` : ''}
 <h2>${esc(w.ui('about.piece'))}</h2><p>${esc(w.ui('about.piece.1'))}</p>
 <h2>${esc(w.ui('about.sourced'))}</h2><p>${esc(w.ui('about.sourced.1'))}</p><p>${esc(w.ui('about.sourced.3'))}</p>
 <h2>${esc(w.ui('about.pictures'))}</h2><p>${esc(w.ui('about.pictures.1'))}</p><p>${esc(w.ui('about.pictures.2'))}</p><p>${esc(w.ui('about.pictures.archive'))}</p>
@@ -317,14 +345,21 @@ function missing(page: string, site: string): string {
 const faceSizes = JSON.parse(readFileSync(new URL('../public/og/people/sizes.json', import.meta.url), 'utf8')) as Record<string, [number, number]>;
 const faceSize = (file?: string): [number, number] | undefined => (file ? faceSizes[file.replace(/\.webp$/, '')] : undefined);
 
-export function staticPages(page: string, locales: Record<string, Locale>, changed: string, profiles?: string): { root: string; files: { fileName: string; source: string }[] } {
+export function staticPages(page: string, locales: Record<string, Locale>, changed: string, profiles: string | undefined, classCss: string): { root: string; files: { fileName: string; source: string }[] } {
   const site = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];
-  if (!site) throw new Error('static pages: the page names no canonical address');
-  const speeches = [speech('en'), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
+  if (site !== SITE) throw new Error('The canonical address in index.html must match the print address in src/site.ts');
+  const speeches = [speech('en', undefined, true), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
   const all = speeches.map((w) => ({ w, pages: pagesOf(w, site) }));
   // the same place in the other languages: only those that have a page for it, since a tour is not told in all of them
   const others = (name: string) => all.filter(({ pages }) => pages.some((o) => o.name === name)).map(({ w, pages }) => ({ w, path: pages.find((o) => o.name === name)!.path }));
   const files: { fileName: string; source: string }[] = [];
+  files.push({
+    fileName: 'teach/shape.svg',
+    source: `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100" style="background:black">
+      <title>White star on black</title>
+      <path fill="white" d="M50 24 L57 42 L77 43 L61 55 L66 75 L50 63 L34 75 L39 55 L23 43 L43 42Z"/>
+    </svg>`,
+  });
   const listed: { url: string; pictures: string[] }[] = [];
   let root = '';
   for (const { w, pages } of all) {
@@ -370,9 +405,18 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       // the name of the place and its language go with the data, so that the museum can tell when it has drawn another place over it
       html = swap(html, /<\/head>/, `<script type="application/ld+json" data-place="${w.code === 'en' ? '' : w.code} ${o.name}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n</head>`);
       // the same place in the other languages, each under its own name
-      const tongues = `<p>${same.map((x) => `<a href="${x.w.pre + x.path || './'}" hreflang="${x.w.tag}" lang="${x.w.tag}">${esc(LANGS.find((l) => l.code === x.w.code)!.name)}</a>`).join(' / ')}</p>`;
+      const tongues = o.name.startsWith('pupil-') ? '' : `<p>${same.map((x) => `<a href="${x.w.pre + x.path || './'}" hreflang="${x.w.tag}" lang="${x.w.tag}">${esc(LANGS.find((l) => l.code === x.w.code)!.name)}</a>`).join(' / ')}</p>`;
       html = swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain tabindex="-1" class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px">\n${o.body}\n${tongues}\n</main></div>`);
-      listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
+      // Pupil links are handouts. Keep search results on the museum labels.
+      if (o.name === 'teach' || o.name.startsWith('pupil-')) {
+        if (o.name.startsWith('pupil-')) html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
+        html = swap(html, /<\/head>/, `<link rel="stylesheet" href="${classCss}"></head>`);
+      }
+      if (!o.name.startsWith('pupil-')) listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
+      // On an ordinary label the plain reader sees no assignment. An
+      // activity anchor opens its section even with scripting disabled.
+      if (o.body.includes('class="lesson"')) html = swap(html, /<\/head>/,
+        '<style>[data-plain] .lesson:not(:has(.prompt:target)),[data-plain] .on-paper,[data-plain] .lesson .pupil-code{display:none}[data-plain] .lesson .prompt{margin-top:1em;scroll-margin-top:1em}</style></head>');
       if (folder === '') root = html; else files.push({ fileName: `${folder}index.html`, source: html });
     }
   }

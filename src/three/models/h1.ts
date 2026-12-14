@@ -1232,7 +1232,7 @@ export function waterCurtain(): Built {
         const t = env.t + 0.65, start = (Math.floor(t / EVERY) - back) * EVERY, age = t - start;
         if (age < 0 || age > LAND + SPREAD + ROWS * 0.09) continue;
         for (const [c, r] of pattern) {
-          // the bottom row leaves first; each row above leaves a moment later, so the picture keeps its shape
+          // the bottom row leaves first; each row above leaves a moment later, so the gaps grow as the drops accelerate
           const tau = age - (ROWS - 1 - r) * 0.09, x = (c - (COLS - 1) / 2) * PITCH;
           if (tau < 0) continue;
           if (tau < LAND && k < MAX) drops.put(k++, x, TOP - 0.04 - 0.5 * G2 * tau * tau, 0, 0, 0, 0, 0.85, 1 + Math.min(1.6, tau * 2.2), 0.85);

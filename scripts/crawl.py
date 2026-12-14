@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 from collections import defaultdict
 
 dist = (sys.argv[1] if len(sys.argv) > 1 else 'dist').rstrip('/')
@@ -78,7 +79,19 @@ for path, html in sorted(pages.items()):
     for href, tongue in re.findall(r'<a href="([^"]+)"( hreflang="[^"]+")?', body):
         if re.match(r'https?:', href):
             continue
-        to = '' if href == './' else href
+        # A named view and a guided walk are states of the page at the path.
+        target = re.sub(r'(?:\?view=[a-z0-9-]+&amp;lights=(?:on|off)|#tour-(?:women|black))$', '', href)
+        if '?embed&amp;pupil' in target:
+            embed = re.fullmatch(r'([a-z-]+/)?\?embed&amp;pupil(?:&amp;view=[a-z0-9-]+&amp;lights=(?:on|off))?#embed-([a-z0-9-]+)', target)
+            if not embed or not path.startswith(f"{embed[1] or ''}teach/{embed[2]}/"):
+                wrong.append(f'{path}: incorrect pupil model {href}')
+            else:
+                target = f"{embed[1] or ''}piece/{embed[2]}/"
+        if '#in-class-' in target:
+            target, anchor = target.split('#', 1)
+            if f'id="{anchor}"' not in plain(pages.get(target, '')):
+                wrong.append(f'{path}: missing class note at {href}')
+        to = '' if target == './' else target
         if re.search(r'\.[a-z0-9]{2,5}$', to):
             if not os.path.exists(os.path.join(dist, to)):
                 wrong.append(f'{path}: a link to a file that is not there: {href}')
@@ -105,8 +118,36 @@ for lang in [''] + langs:
         wrong.append(f'{lang or "en"}: {len(lost)} pages no link leads to, such as {lost[0]}')
 
 listed = {u[len(site):] for u in re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(dist, 'sitemap.xml'), encoding='utf-8').read())}
-if listed != set(pages):
-    wrong.append(f'sitemap: {len(listed - set(pages))} addresses listed and not there, {len(set(pages) - listed)} pages not listed')
+handouts = {p for p in pages if re.fullmatch(r'(?:[a-z-]+/)?teach/[a-z0-9-]+/(try|guess|work|argue)/', p)}
+for path in handouts:
+    prefix, activity = path.split('teach/')
+    piece, kind, _ = activity.split('/')
+    label = plain(pages.get(f'{prefix}piece/{piece}/', ''))
+    block = one(f'id="in-class-{kind}"[^>]*>.*?</div>(.*?)</div>', label) or ''
+    questions = re.findall(r'<p>.*?</p>', block, re.S)
+    if not questions or questions != re.findall(r'<p>.*?</p>', plain(pages[path]).split('<footer>')[0], re.S):
+        wrong.append(f'{path}: missing class prompt from the label')
+    if '<meta name="robots" content="noindex">' not in pages[path] or 'class="pupil"' not in plain(pages[path]) or 'class="answers"' in plain(pages[path]):
+        wrong.append(f'{path}: check pupil page, indexing and answers')
+for path in ('', 'about/'):
+    if 'href="teach/"' not in plain(pages[path]):
+        wrong.append(f'{path}: missing teacher entrance')
+if 'noindex' in pages.get('teach/', ''):
+    wrong.append('teacher index should be discoverable')
+expected = set(pages) - handouts
+if listed != expected:
+    wrong.append(f'sitemap: {len(listed - expected)} unexpected addresses, {len(expected - listed)} pages not listed')
+# Teacher pages live on the same host but are never an entrance dependency.
+if 'teach/' not in pages or not handouts:
+    wrong.append('missing teacher page or pupil handouts')
+if '.desk-guide' in pages['']:
+    wrong.append('the ordinary entrance includes classroom styles')
+for bundle in (Path(dist) / 'assets').glob('*.js'):
+    if bundle.name.startswith(('classroom-', 'teaching-')):
+        continue
+    data = bundle.read_text()
+    if any(marker in data for marker in ('Boston planned', 'ui.class.teacher', 'piece.split-flap.class.', 'teach.allKit')):
+        wrong.append(f'{bundle}: museum bundle contains classroom data')
 # The files for AI agents are written from the same data as the pages. Hold them to it: every link in the map
 # leads to a page, every piece page is on the map and has its label in the full file, under its own name and
 # with the sentence its page opens with.

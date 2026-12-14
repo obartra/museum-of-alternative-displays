@@ -46,9 +46,15 @@ jobs:
         with:
           path: dist
 
+  classroom:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/trial.yml
+
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
+    needs: [build, classroom]
     runs-on: ubuntu-latest
     environment:
       name: github-pages

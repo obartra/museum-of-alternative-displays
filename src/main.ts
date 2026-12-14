@@ -2,6 +2,7 @@ import { brief } from './brief';
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
+import { en } from './i18n/en';
 import { halls, hallById } from './data/halls';
 import { inHall, inv, pieceById, pieces } from './data/pieces';
 import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL, type Need, type Piece, type Principle, type SourceKind, type Status } from './data/schema';
@@ -19,7 +20,7 @@ import { trailById, trails, type Trail } from './data/trails';
 import { tourById, tourStops, type Tour } from './data/tours';
 import { visit } from './data/visit';
 import { findKept, greet, hush, justAsked, keepTrail, preview, resumed, spokenMinutes, tourAt, tourName, tourPageHtml, toursNow } from './tour';
-import { goTo, langOfAddress, leaveAsSent, link, nameNow, settle, typedPath, wirePlaces } from './place';
+import { classVisit, goTo, langOfAddress, leaveAsSent, pictureAddress, link, nameNow, settle, typedPath, wirePlaces } from './place';
 import { viewsOf } from './data/views';
 import { archiveCount, archiveSection, creditsList, wireArchive } from './archive';
 import { elsewhereItem, lifeOf, portraitCredit, sourceItems } from './profile';
@@ -53,14 +54,18 @@ const hallColour = (n: number) => getComputedStyle(root).getPropertyValue(`--h${
 // ---------- daylight: one switch for the whole building, day or night ----------
 let lightsOn = true;
 try { lightsOn = localStorage.getItem('lights') !== 'off'; } catch { /* storage is optional */ }
-const lightListeners = new Set<(on: boolean) => void>();
-function setLights(on: boolean): void {
+const lightListeners = new Set<(on: boolean, remember: boolean) => void>();
+let preferredLights = lightsOn;
+function setLights(on: boolean, remember = true): void {
   lightsOn = on;
   root.dataset.lights = on ? 'on' : 'off';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#e8e9e3' : '#08101a');
-  try { localStorage.setItem('lights', on ? 'on' : 'off'); } catch { /* fine */ }
+  if (remember) {
+    preferredLights = on;
+    try { localStorage.setItem('lights', on ? 'on' : 'off'); } catch { /* fine */ }
+  }
   for (const sw of document.querySelectorAll<HTMLElement>('[data-lights-switch]')) sw.setAttribute('aria-checked', String(on));
-  for (const fn of lightListeners) fn(on);
+  for (const fn of lightListeners) fn(on, remember);
 }
 // a place to look from that is meant to be seen in the dark asks for the daylight off, from here or from the walk
 document.addEventListener('museum:lights', (e) => setLights((e as CustomEvent<boolean>).detail));
@@ -175,7 +180,7 @@ function shell(inner: string, hall?: number, current?: string): void {
   <nav class="tabs" aria-label="${tx('nav.halls')}">${halls.map((x) => tab(x.id)).join('')}<a class="tabs__word" href="${link('index')}"${current === 'depot' ? ' aria-current="true"' : ''}>${SEARCH}${tx('nav.depot')}</a><a class="tabs__word tabs__about" href="${link('people')}"${current === 'people' ? ' aria-current="true"' : ''}>${tx('nav.people')}</a><a class="tabs__word tabs__about" href="${link('about')}"${current === 'about' ? ' aria-current="true"' : ''}>${tx('nav.about')}</a></nav>
 </header>
 <main id="main" class="frame" tabindex="-1"${hall ? ` data-hall="${hall}"` : ''}>${inner}
-<footer class="foot"><a href="${link('people')}">${tx('nav.people')}</a><a href="${link('about')}">${tx('foot.sourced')}</a><a href="${REPO}/issues">${tx('foot.repo')}</a><button type="button" class="foot__keys" data-keys>${tx('keys.title')}</button><button type="button" class="foot__calm" data-calm aria-pressed="${lowPower()}" title="${tx('foot.calm.says')}">${tx('foot.calm')}</button>${current === 'about' ? '' : appFoot()}</footer>
+<footer class="foot">${langNow().code === 'en' ? `<a href="teach/" data-reload>${tx('teach.nav')}</a>` : ''}<a href="${link('people')}">${tx('nav.people')}</a><a href="${link('about')}">${tx('foot.sourced')}</a><a href="${REPO}/issues">${tx('foot.repo')}</a><button type="button" class="foot__keys" data-keys>${tx('keys.title')}</button><button type="button" class="foot__calm" data-calm aria-pressed="${lowPower()}" title="${tx('foot.calm.says')}">${tx('foot.calm')}</button>${current === 'about' ? '' : appFoot()}</footer>
 </main>`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', saying || t('site.description'));
   saying = '';
@@ -653,9 +658,17 @@ function visitEnd(): void {
 
 /** The hall whose pieces are about depth. Only there does a piece offer red and cyan glasses. */
 const DEPTH = 7;
+// Ordinary visits do not load the activities. A class address works in a new tab.
+let trial = classVisit() || nameNow().startsWith('pupil-') || new URLSearchParams(location.search).has('pupil');
+let classroom: typeof import('./classroom') | undefined;
+const school = () => ({ trial: trial && langNow().code === 'en', ...said, ui: t, pre: langNow().code === 'en' ? '' : langNow().code + '/' });
 function pieceView(id: string, step?: number): void {
   const p = pieceById(id);
   if (!p) return notFound();
+  const params = new URLSearchParams(location.search);
+  const light = params.get('lights');
+  let shareLight = light === 'off' || light === 'on';
+  if (shareLight) setLights(light === 'on', false);
   const hall = hallById(p.hall), x = said.piece(p);
   const all = pieces, i = all.indexOf(p), prev = all[i - 1], next = all[i + 1];
   // a piece made to be looked into or sat in front of gets a button that puts the visitor there, in place of the plain front view
@@ -667,8 +680,9 @@ function pieceView(id: string, step?: number): void {
   const fact = facts[p.id];
   // the people behind the piece, and the sources that name them
   const credit = people[p.id], told = credit ? said.credit(p.id, credit) : undefined;
+  const notes = !trial || root.classList.contains('embedded') ? [] : classroom!.notesFor(school(), id);
   const sources = [...p.sources];
-  for (const extra of [...(fact ? [fact.source] : []), ...(credit?.sources ?? [])]) if (!sources.some((src) => src.url === extra.url)) sources.push(extra);
+  for (const extra of [...(fact ? [fact.source] : []), ...(trial ? classroom!.classSources(notes) : []), ...(credit?.sources ?? [])]) if (!sources.some((src) => src.url === extra.url)) sources.push(extra);
   const row = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   shell(`
 ${step === undefined ? '' : visitBand(step)}
@@ -686,7 +700,9 @@ ${step === undefined ? '' : visitBand(step)}
   </div>
   <div class="stack">
     <p class="crumbs"><a class="crumb" href="${link(`hall-${hall.id}`)}"><b>${hall.id}</b><span>${esc(said.hall(hall).name)}</span></a><a class="crumbs__walk" href="${link(`walk-${p.id}`)}">${WALK}${tx('walk.piece')}</a></p>
+    ${notes.length ? `<img class="on-paper print-picture" src="${poster(id, 760)}" srcset="${posterSet(id)}" sizes="(min-width: 900px) 50vw, 100vw" data-poster="${id}" alt="">` : ''}
     <p class="lead">${esc(x.lead)}</p>
+    ${trial ? classroom!.classLine(school(), id, notes) : ''}
     ${x.aka ? `<p class="alias muted">${tx('piece.aka', { names: x.aka })}</p>` : ''}
     <div class="crumbs__actions"><button type="button" class="btn crumbs__share" data-share="${link(`piece-${p.id}`)}" data-title="${esc(x.name)}">${tx('piece.share')}</button><button type="button" class="btn crumbs__share" data-embed="${p.id}" data-title="${esc(x.name)}" aria-expanded="false" aria-controls="embed-code">${tx('embed.button')}</button></div>
     <div class="embed-code" id="embed-code" hidden><p>${tx('embed.says')}</p><textarea readonly rows="3" aria-label="${tx('embed.button')}"></textarea><button type="button" class="btn" data-embed-copy>${tx('embed.copy')}</button></div>
@@ -708,6 +724,8 @@ ${step === undefined ? '' : visitBand(step)}
       <section><h3>${tx('piece.good')}</h3><ul>${x.good.map((li) => `<li>${esc(li)}</li>`).join('')}</ul></section>
       <section><h3>${tx('piece.bad')}</h3><ul>${x.bad.map((li) => `<li>${esc(li)}</li>`).join('')}</ul></section>
     </div>
+    ${trial ? classroom!.inClass(school(), p, notes) : ''}
+    ${notes.length ? `<button class="btn" type="button" data-print-notes>${tx('teach.printAll')}</button>` : ''}
     <section class="stack" style="--gap: 6px"><h2 class="h-sec">${tx('piece.sources')}</h2><ol class="sources">${sources.map((src) => `<li><span class="kind">${esc(said.sourceKind(src.kind))}</span><a href="${esc(src.url)}" rel="noopener">${esc(src.label)}</a></li>`).join('')}</ol></section>
     <nav class="pager" aria-label="${tx('pager.pieces')}">
       ${prev ? pagerLink(`piece-${prev.id}`, tx('pager.back', { name: said.piece(prev).name }), esc(said.piece(prev).name)) : backToEntrance()}
@@ -716,6 +734,12 @@ ${step === undefined ? '' : visitBand(step)}
   </div>
 </article>`, p.hall);
 
+  app.querySelector('[data-print-notes]')?.addEventListener('click', () => {
+    const label = app.querySelector('main')!;
+    label.classList.add('print-notes');
+    window.addEventListener('afterprint', () => label.classList.remove('print-notes'), { once: true });
+    window.print();
+  });
   const box = document.getElementById('stage-box')!, wrap = document.getElementById('stage')!;
   const note = document.getElementById('stage-note')!, hint = document.getElementById('stage-hint')!;
   const views = document.getElementById('stage-views')!, still = document.getElementById('stage-poster') as HTMLImageElement;
@@ -731,14 +755,28 @@ ${step === undefined ? '' : visitBand(step)}
     note.textContent = !on && d === 'vanishes' ? t('stage.note.vanishes') : on && d === 'better' ? t('stage.note.better') : '';
   };
   /** Look from one of the piece's own places. The same button again, or null, goes back to the whole piece. */
+  let selected = places.find(v => v.id === params.get('view'))?.id ?? null;
+  const share = app.querySelector<HTMLElement>('[data-share]')!;
+  const syncPicture = (update = true) => { share.dataset.share = pictureAddress(id, selected, shareLight || selected ? lightsOn : null, update); };
+  syncPicture(false);
   let darkened = false;
-  const setView = (id: string | null) => {
+  const setView = (id: string | null, explicitLight = false) => {
     if (!stage || !live) return;
     const v = id && stage.inView !== id ? places.find((x) => x.id === id) : undefined;
     if (v) stage.goView(v.id, v.kind === 'detail'); else stage.goHome();
     // a view meant for the dark switches the daylight off, and leaving it puts the daylight back if it took it away
-    if (v?.dark && lightsOn) { setLights(false); darkened = true; } else if (!v?.dark && darkened) { darkened = false; if (!lightsOn) setLights(true); }
-    for (const b of views.querySelectorAll<HTMLElement>('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === v?.id));
+    selected = v?.id ?? null;
+    if (v?.dark && lightsOn && !explicitLight) { setLights(false, false); darkened = true; } else if (!v?.dark && darkened) { darkened = false; if (!lightsOn) setLights(true, false); }
+    syncPicture();
+    for (const b of views.querySelectorAll<HTMLElement>('[data-view]')) {
+      const active = b.dataset.view === v?.id;
+      b.setAttribute('aria-pressed', String(active));
+      // A link can select a button beyond the right edge of the phone.
+      if (active && views.scrollWidth > views.clientWidth) {
+        const edge = b.getBoundingClientRect(), row = views.getBoundingClientRect();
+        if (edge.right > row.right || edge.left < row.left) views.scrollLeft += edge.left - row.left;
+      }
+    }
     // how to move goes over the picture and fades at the first touch. What the view shows stays, under the buttons
     tell(v ? HINT[v.kind] : HINT.turn);
     caption.textContent = v?.hint ?? '';
@@ -805,7 +843,7 @@ ${step === undefined ? '' : visitBand(step)}
   // without the model there is nowhere to look from, so the row of places goes too
   const fail = (why: string) => { hint.textContent = ''; note.textContent = why; startBtn.hidden = true; views.hidden = true; caption.textContent = ''; };
   /** A place the visitor asked for before the model was running. It is taken up as soon as the model is. */
-  let askedFor: string | null = null;
+  let askedFor: string | null = selected;
 
   /** Bring the model to life over its still picture. Only this needs three.js. */
   let unspread: (() => void) | null = null;
@@ -869,7 +907,7 @@ ${step === undefined ? '' : visitBand(step)}
       stereoBtn.setAttribute('aria-pressed', String(stage.isStereo));
       tell(HINT.turn);
       say(lightsOn);
-      if (askedFor === '@front') stage.goFront(); else if (askedFor && stage.hasView(askedFor)) setView(askedFor);
+      if (askedFor === '@front') stage.goFront(); else if (askedFor && stage.hasView(askedFor)) setView(askedFor, askedFor === selected && light === 'on');
       askedFor = null;
       if (owedTurn) { stage.nudge(...owedTurn); owedTurn = null; }
       // a press that began on the still picture is still down: the drag it began turns the model from here on
@@ -918,7 +956,7 @@ ${step === undefined ? '' : visitBand(step)}
   document.addEventListener('keydown', onKey);
   const onBack = () => setFull(false, true);
   window.addEventListener('popstate', onBack);
-  const relight = (on: boolean) => { if (live) stage?.setLights(on); say(on); };
+  const relight = (on: boolean, remember: boolean) => { if (remember) shareLight = true; if (live) stage?.setLights(on); say(on); syncPicture(); };
   lightListeners.add(relight);
   // An automatic start waits for the poster, an idle turn and an actual view of the piece.
   // Returning to a scrolled label or switching tabs should not build a model nobody can see.
@@ -927,7 +965,9 @@ ${step === undefined ? '' : visitBand(step)}
     if (!alive) return;
     if (live) { if (visible()) stage?.start(); else stage?.stop(); }
     else if (visible() && ready && !begun) {
-      if (wants3d()) void go(true); else startBtn.hidden = false;
+      // A named view is an explicit request. Still wait for the stage to be visible.
+      if (askedFor && params.get('gl') !== 'off') void go();
+      else if (wants3d()) void go(true); else startBtn.hidden = false;
     }
   };
   document.addEventListener('visibilitychange', syncStage);
@@ -995,6 +1035,7 @@ ${step === undefined ? '' : visitBand(step)}
     document.removeEventListener('visibilitychange', syncStage);
     document.removeEventListener('keydown', onKey);
     lightListeners.delete(relight);
+    if (lightsOn !== preferredLights) setLights(preferredLights, false);
     unspread?.(); unspread = null;
     if (stage) { stage.stop(); stage.onTouch = undefined; }
     stageCanvas?.remove();
@@ -1003,8 +1044,8 @@ ${step === undefined ? '' : visitBand(step)}
 
 // ---------- depot ----------
 type Sort = 'hall' | 'year' | 'name';
-type DepotState = { principle: Principle | ''; status: Status | ''; needs: Set<Need>; sort: Sort; query: string; open: boolean };
-let depotState: DepotState = { principle: '', status: '', needs: new Set(), sort: 'hall', query: '', open: false };
+type DepotState = { principle: Principle | ''; status: Status | ''; needs: Set<Need>; inClass: boolean; sort: Sort; query: string; open: boolean };
+let depotState: DepotState = { principle: '', status: '', needs: new Set(), inClass: false, sort: 'hall', query: '', open: false };
 const depotBySeat = new Map<number, DepotState>();
 
 // A name can be typed without its Latin accents or hyphens. Keep marks that change a letter in other scripts.
@@ -1021,6 +1062,8 @@ function depot(): void {
   const s = depotBySeat.get(seat) ?? { ...depotState, needs: new Set(depotState.needs) };
   depotBySeat.set(seat, s);
   depotState = s;
+  const words = school();
+  const withNotes = trial && classroom!.hasNotes(words) && (!words.pre || !!words.classroom('ui.class.filter'));
   shell(`
 <div class="stack">
   <div class="pagehead"><h1 class="title">${tx('depot.title')}</h1><p class="lead">${tx('depot.lead')}</p></div>
@@ -1033,7 +1076,7 @@ function depot(): void {
     </div>
     <div class="filters" id="choices"${s.open ? '' : ' hidden'}>
     <fieldset><legend>${tx('depot.light')}</legend><div class="filters__keys">${pill('principle', '', tx('depot.any'), 'radio', s.principle === '')}${(Object.keys(PRINCIPLE_LABEL) as Principle[]).map((k) => pill('principle', k, esc(said.principle(k)), 'radio', s.principle === k)).join('')}</div></fieldset>
-    <fieldset><legend>${tx('depot.must')}</legend><div class="filters__keys">${(Object.keys(NEED_LABEL) as Exclude<Need, 'dark'>[]).filter((k) => (k as Need) !== 'dark').map((k) => pill('needs', k, tx(`depot.must.${k}`), 'checkbox', s.needs.has(k))).join('')}</div></fieldset>
+    <fieldset><legend>${tx('depot.must')}</legend><div class="filters__keys">${(Object.keys(NEED_LABEL) as Exclude<Need, 'dark'>[]).filter((k) => (k as Need) !== 'dark').map((k) => pill('needs', k, tx(`depot.must.${k}`), 'checkbox', s.needs.has(k))).join('')}${withNotes ? pill('class', 'yes', tx('class.filter'), 'checkbox', s.inClass) : ''}</div></fieldset>
     <fieldset><legend>${tx('depot.status')}</legend><div class="filters__keys">${pill('status', '', tx('depot.any'), 'radio', s.status === '')}${(Object.keys(STATUS_LABEL) as Status[]).map((k) => pill('status', k, esc(said.status(k)), 'radio', s.status === k)).join('')}</div></fieldset>
     </div>
     <div class="results"><p class="count" id="count" role="status"></p><button type="button" id="reset" hidden>${RESET}${tx('depot.count.all')}</button></div>
@@ -1067,10 +1110,11 @@ function depot(): void {
     s.status = (f.get('status') as Status | '') ?? '';
     s.sort = (f.get('sort') as Sort) ?? 'hall';
     s.needs = new Set(f.getAll('needs') as Need[]);
+    s.inClass = withNotes && f.has('class');
     // Accept a pasted inventory number, without making "no" match every piece.
     const q = searchText(s.query), number = q.startsWith(prefix) ? q.slice(prefix.length).trimStart() : '';
     const needs = [...s.needs], terms = (/^\d/.test(number) ? number : q).split(' ').filter(Boolean);
-    const filters = Number(!!s.principle) + Number(!!s.status) + needs.length;
+    const filters = Number(!!s.principle) + Number(!!s.status) + needs.length + Number(s.inClass);
     applied.hidden = filters === 0;
     applied.textContent = String(filters);
     reset.hidden = !filters && !s.query && s.sort === 'hall';
@@ -1084,7 +1128,7 @@ function depot(): void {
     }
     let n = 0;
     for (const { p, text, row } of items) {
-      const show = (!s.principle || p.principle === s.principle) && (!s.status || p.status === s.status)
+      const show = (!trial || !s.inClass || classroom!.notesFor(words, p.id).length > 0) && (!s.principle || p.principle === s.principle) && (!s.status || p.status === s.status)
         && needs.every((need) => p.needs.includes(need)) && terms.every((term) => text.includes(term));
       if (show) n++;
       row.toggleAttribute('hidden', !show);
@@ -1121,7 +1165,8 @@ function about(): void {
   const kinds = new Map<SourceKind, number>();
   for (const p of pieces) {
     const own = facts[p.id]?.source;
-    for (const src of own && !p.sources.some((q) => q.url === own.url) ? [...p.sources, own] : p.sources) kinds.set(src.kind, (kinds.get(src.kind) ?? 0) + 1);
+    const all = [...p.sources, ...(own ? [own] : []), ...(trial ? classroom!.classSources(classroom!.notesFor(school(), p.id)) : [])];
+    for (const src of new Map(all.map(s => [s.url, s])).values()) kinds.set(src.kind, (kinds.get(src.kind) ?? 0) + 1);
   }
   const total = [...kinds.values()].reduce((a, b) => a + b, 0);
   const byKind = [...kinds.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${n} ${said.sourceKind(k)}`).join(comma());
@@ -1133,6 +1178,7 @@ function about(): void {
     <section class="stack prose" style="--gap: 12px">
       <h2 class="h-sec">${tx('about.piece')}</h2>
       <p>${tx('about.piece.1')}</p>
+      ${langNow().code === 'en' ? `<p><a href="teach/" data-reload>${tx('teach.nav')}</a> · ${tx('teach.about')}</p>` : ''}
       <h2 class="h-sec">${tx('about.sourced')}</h2>
       <p>${tx('about.sourced.1')}</p>
       <p>${tx('about.sourced.2', { links: total, kinds: byKind })}</p>
@@ -1181,7 +1227,10 @@ function embedView(id: string): void {
   const p = pieces.find((x) => x.id === id);
   if (!p) return notFound();
   document.documentElement.classList.add('embedded');
+  const pupil = trial && new URLSearchParams(location.search).has('pupil');
+  document.documentElement.classList.toggle('pupil-model', pupil);
   pieceView(id);
+  if (pupil) return;
   const own = new URL(link(`piece-${p.id}`), document.baseURI).href;
   document.getElementById('stage')?.insertAdjacentHTML('beforeend', `<a class="embed__name" href="${own}" target="_blank" rel="noopener">${esc(said.piece(p).name)}<span>${tx('site.name')}</span></a>`);
 }
@@ -1319,12 +1368,27 @@ const keptY = (n: number): number | undefined => { try { const v = sessionStorag
 
 /** Set by the page that says there is nothing at an address. */
 let lost = false;
+let teaching: typeof import('./teaching') | undefined;
 function route(): void {
+  // Equipment, checklists and filtering are only needed on the teachers' page.
+  if (trial && nameNow() === 'teach' && !teaching) {
+    void import('./teaching').then(module => {
+      teaching = module;
+      if (nameNow() === 'teach') route();
+    }, () => {
+      if (nameNow() === 'teach' && document.querySelector('[data-plain]')) {
+        document.documentElement.classList.remove('js');
+        leaveAsSent();
+      }
+    });
+    return;
+  }
   leave?.(); leave = null;
   // the place the address names: hall-2, piece-nixie-tube, index, about, walk, and nothing at all for the entrance
   const [name, query] = nameNow().split('?');
   lost = false;
   const hall = /^hall-(\d)$/.exec(name), piece = /^piece-([a-z0-9-]+)$/.exec(name), walk = /^walk(?:-([a-z0-9-]+))?$/.exec(name), words = /^words-([a-z0-9-]+)$/.exec(name), visited = /^visit(?:-([a-z0-9-]+))?$/.exec(name), toured = tourAt(name);
+  const activity = /^pupil-([a-z0-9-]+)-(try|work|guess|argue)$/.exec(name);
   const person = /^person-([a-z0-9-]+)$/.exec(name);
   if (name === 'sheet') { void sheet(new URLSearchParams(query ?? '')); return; }
   if (name === 'vista') { void import('./three/vista').then(({ landscape }) => landscape()).then(({ land, lights }) => { app.innerHTML = ''; for (const cv of [land, lights]) { cv.style.cssText = 'display:block;width:4096px;background:#cfd6dc;margin-bottom:8px'; app.append(cv); } lights.style.background = '#0a1020'; document.body.dataset.ready = '1'; }); return; }
@@ -1339,6 +1403,32 @@ function route(): void {
   else if (hall) hallView(Number(hall[1]));
   else if (piece) pieceView(piece[1]);
   else if (name === 'index' || name === 'depot') depot();
+  else if (trial && name === 'teach' && classroom!.hasTeaching(school())) {
+    document.title = titled(t('teach.title'));
+    says(t('teach.intro'));
+    shell(teaching!.teach(school()));
+    teaching!.wireTeach(school());
+  }
+  else if (trial && activity && classroom!.hasTeaching(school())) {
+    const [, id, kind] = activity;
+    const n = classroom!.notesFor(school(), id).find(n => n.kind === kind);
+    if (!n) notFound();
+    else {
+      const words = school();
+      document.title = titled(words.piece(pieceById(id)!).name + ' · ' + t(`class.${n.kind}`));
+      says(words.classroom(`piece.${id}.class.${kind}.hook`) ?? n.hook);
+      app.innerHTML = `<main id="main" tabindex="-1">${classroom!.pupilPage(words, id, n)}</main>`;
+      const screen = app.querySelector<HTMLButtonElement>('[data-screen]')!;
+      screen.hidden = !document.fullscreenEnabled;
+      screen.onclick = () => {
+        if (document.fullscreenElement) void document.exitFullscreen();
+        else void document.documentElement.requestFullscreen().catch(() => { screen.hidden = true; });
+      };
+      const paper = app.querySelector<HTMLButtonElement>('[data-paper]')!;
+      paper.hidden = false;
+      paper.onclick = () => window.print();
+    }
+  }
   else if (name === 'about') about();
   else if (name === 'people') peopleView();
   else if (person) personView(person[1]);
@@ -1350,6 +1440,7 @@ function route(): void {
   // The address bar is brought to the address this place is written with: an old address with a # becomes the
   // folder of the place, and the language in use stands in front. An address with nothing behind it is left alone.
   const place = name === 'depot' ? 'index' : name;
+  if (shown?.startsWith('pupil-') && !activity) document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
   settle(lost ? null : place);
   const skip = document.querySelector<HTMLAnchorElement>('a.skip');
   if (skip) {
@@ -1393,6 +1484,11 @@ function route(): void {
     if (back) requestAnimationFrame(() => {
       if (document.activeElement === back) back.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
+  }
+  if (piece && !st?.seat && location.hash.startsWith('#in-class-')) {
+    const prompt = document.getElementById(location.hash.slice(1));
+    prompt?.focus({ preventScroll: true });
+    prompt?.scrollIntoView();
   }
   document.body.dataset.ready = '1';
   shown = name;
@@ -1490,7 +1586,10 @@ wireLangMenu((code) => {
     // The visitor may already be typing by the time the language arrives.
     const y = window.scrollY, active = document.activeElement;
     const typing = active instanceof HTMLInputElement && active.type === 'search';
-    route(); window.scrollTo({ top: y, behavior: 'instant' });
+    const redirect = trial && nameNow() === 'teach' && !classroom!.hasTeaching(school());
+    if (redirect) goTo(link('index'));
+    else route();
+    window.scrollTo({ top: redirect ? 0 : y, behavior: 'instant' });
     if (active?.id === 'lang') document.getElementById('lang')?.focus({ preventScroll: true });
     if (typing) {
       const input = app.querySelector<HTMLInputElement>('input[type=search]');
@@ -1507,7 +1606,28 @@ const faces = () => Promise.all([document.fonts.load('800 40px "Sofia Sans Extra
 // up a slow phone.
 // the language the address names, and for an address that names none the visitor's own
 const named = langOfAddress(), sent = document.documentElement.lang;
-void Promise.all([useLang(named || wanted()), faces(), loadProfiles()]).then(([got]) => {
+async function loadClassroom() {
+  if (!trial) return;
+  try {
+    const [module] = await Promise.all([import('./classroom'), import('./styles/class.css')]);
+    Object.assign(en, module.classUi);
+    classroom = module;
+  } catch {
+    // The static teacher page and handouts also work without scripts.
+  }
+}
+void Promise.all([useLang(named || (trial ? 'en' : wanted())), faces(), loadProfiles(), loadClassroom()]).then(([got]) => {
+  if (trial && !classroom) {
+    // Offline the worker can only return the entrance on a first classroom
+    // visit. Render the requested museum label instead of that entrance.
+    if (nameNow().startsWith('piece-') && !document.querySelector('[data-plain] .lesson')) {
+      trial = false;
+    } else {
+      document.documentElement.classList.remove('js');
+      leaveAsSent();
+      return;
+    }
+  }
   // Keep the server's own translation or biography at its canonical address if its script failed.
   // Offline the worker sends the English entrance for every address. Draw the requested page over it.
   const place = nameNow();

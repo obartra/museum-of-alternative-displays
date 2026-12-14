@@ -20,9 +20,9 @@ import { langNow, offered, type Lang } from './i18n';
 /** The museum's folder, as a full address. */
 const HOME = new URL(document.baseURI);
 /** The places that are a single page with a plain name. */
-const PAGES = ['index', 'about', 'people'];
+const PAGES = ['index', 'about', 'people', 'teach'];
 /** What may follow a # and name a place: the older addresses of the pages, and the states of the building. */
-const NAMED = /^(?:hall-\d+|piece-[a-z0-9-]+|person-[a-z0-9-]+|words-[a-z0-9-]+|embed-[a-z0-9-]+|index|depot|about|people|walk(?:-[a-z0-9-]+)?|tour-[a-z0-9-]+|visit(?:-[a-z0-9-]+)?|missing|sheet(?:\?.*)?|vista|cutouts)$/;
+const NAMED = /^(?:hall-\d+|piece-[a-z0-9-]+|person-[a-z0-9-]+|words-[a-z0-9-]+|embed-[a-z0-9-]+|index|depot|teach|about|people|walk(?:-[a-z0-9-]+)?|tour-[a-z0-9-]+|visit(?:-[a-z0-9-]+)?|missing|sheet(?:\?.*)?|vista|cutouts)$/;
 
 /** The language at the front of a path, if it names one the museum speaks, and the rest of the path. */
 function split(path: string): { lang: Lang | ''; rest: string } {
@@ -34,6 +34,8 @@ function split(path: string): { lang: Lang | ''; rest: string } {
 function nameOfPath(rest: string): string | null {
   const path = rest.replace(/index\.html$/, '');
   if (path === '') return '';
+  const activity = /^teach\/([a-z0-9-]+)\/(try|work|guess|argue)\/?$/.exec(path);
+  if (activity) return `pupil-${activity[1]}-${activity[2]}`;
   const m = /^(hall|piece|person|tour)\/([a-z0-9-]+)\/?$/.exec(path);
   if (m) return `${m[1] === 'tour' ? 'words' : m[1]}-${m[2]}`;
   const page = /^([a-z]+)\/?$/.exec(path)?.[1];
@@ -70,16 +72,22 @@ export const typedPath = (): string =>
  */
 export function link(name: string): string {
   const code = langNow().code, pre = code === 'en' ? '' : `${code}/`;
+  const activity = /^pupil-([a-z0-9-]+)-(try|work|guess|argue)$/.exec(name);
+  if (activity) return `${pre}teach/${activity[1]}/${activity[2]}/`;
   const m = /^(hall|piece|person|words)-([a-z0-9-]+)$/.exec(name);
   const path = name === '' ? '' : m ? `${m[1] === 'words' ? 'tour' : m[1]}/${m[2]}/` : PAGES.includes(name) ? `${name}/` : null;
   return path === null ? `${pre || './'}#${name}` : pre + path || './';
 }
 
+// Carry the classroom visit, never the teacher's filters or checklist.
+export const classVisit = () => nameNow() === 'teach' || location.hash.startsWith('#in-class-') ||
+  new URLSearchParams(location.search).has('class');
+
 let draw: () => void = () => undefined;
 const before: (() => boolean)[] = [];
 /** The place that was last drawn, with its language. A change of address that leaves it as it is draws nothing. */
 let last = '';
-const key = (): string => { const p = placeOf(); return p ? `${p.lang} ${p.name}` : location.href; };
+const key = (): string => { const p = placeOf(); return p ? `${p.lang} ${p.name} ${p.name.startsWith('piece-') ? location.search : ''}` : location.href; };
 
 /** Ask `fn` before a new place is drawn. If it answers true it has taken over, and nothing is drawn. */
 export const beforePlace = (fn: () => boolean): void => { before.push(fn); };
@@ -100,10 +108,45 @@ function changed(): void {
 export function goTo(href: string): void {
   const url = new URL(href, document.baseURI);
   // what a visitor has asked of this visit in the address, such as `?gl=off`, stays with them
-  if (!url.search) url.search = location.search;
+  for (const [key, value] of new URLSearchParams(location.search)) {
+    if (key === 'class' || key.startsWith('class.')) continue;
+    if (key !== 'view' && key !== 'lights' && !url.searchParams.has(key)) url.searchParams.set(key, value);
+  }
+  const next = placeOf(url);
+  if (classVisit() && next && !next.lang && next.name !== 'teach' && !next.name.startsWith('pupil-') &&
+      !url.hash.startsWith('#in-class-')) url.searchParams.set('class', '1');
+  // The prediction can point back to the current view from a classroom anchor.
+  // No redraw will move the visitor back to the model in that case.
+  if (url.searchParams.has('view') && !url.hash && (!location.hash || location.hash.startsWith('#in-class-')) &&
+      url.origin === location.origin &&
+      url.pathname === location.pathname && url.search === location.search) {
+    if (location.hash) history.replaceState(history.state, '', url);
+    document.getElementById('main')?.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+    return;
+  }
   if (url.href === location.href) return;
   history.pushState(null, '', url);
   changed();
+}
+
+// View and daylight belong to this piece only. Keep rendering switches out of shared links.
+export function pictureAddress(id: string, view: string | null, on: boolean | null, update: boolean): string {
+  const path = link('piece-' + id);
+  const params = new URLSearchParams();
+  if (classVisit() && langNow().code === 'en') params.set('class', '1');
+  if (view) params.set('view', view);
+  if (on !== null) params.set('lights', on ? 'on' : 'off');
+  if (update && nameNow() === 'piece-' + id) {
+    const url = new URL(location.href);
+    url.searchParams.delete('view');
+    url.searchParams.delete('lights');
+    params.forEach((value, key) => url.searchParams.set(key, value));
+    try { history.replaceState(history.state, '', url); } catch { /* Share still works without the address bar */ }
+    last = key();
+  }
+  const anchor = location.hash.startsWith('#in-class-') && !view ? location.hash : '';
+  return (params.size ? path + '?' + params : path) + anchor;
 }
 
 /** Bring the address to that of a place without drawing anything and without a step in the history: the walk does this as the visitor moves. */
@@ -121,6 +164,7 @@ export function setAddress(name: string): void {
 export function settle(name: string | null): void {
   if (name !== null) {
     const to = new URL(link(name), document.baseURI);
+    if (location.hash.startsWith('#in-class-') && document.getElementById(location.hash.slice(1))) to.hash = location.hash;
     if (to.pathname !== location.pathname || to.hash !== location.hash) {
       try { history.replaceState(history.state, '', to.pathname + location.search + to.hash); } catch { /* the address is a courtesy */ }
     }
@@ -140,8 +184,13 @@ export function wirePlaces(fn: () => void): void {
   document.addEventListener('click', (e) => {
     if (asSent || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
-    if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || !placeOf(new URL(a.href))) return;
+    if (!a || a.hasAttribute('data-reload') || (a.target && a.target !== '_self') || a.hasAttribute('download') || !placeOf(new URL(a.href))) return;
     e.preventDefault();
-    goTo(a.href);
+    // A class link within this label must leave the stage and its selected view alone.
+    const prompt = a.hash.startsWith('#in-class-') && a.pathname === location.pathname && document.getElementById(a.hash.slice(1));
+    if (prompt) {
+      prompt.focus({ preventScroll: true });
+      prompt.scrollIntoView();
+    } else goTo(a.href);
   });
 }

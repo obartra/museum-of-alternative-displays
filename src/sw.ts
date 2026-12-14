@@ -34,7 +34,7 @@ declare const self: Keeper;
  * Written in by the build: its mark, the files of the building, the few of them that the first page cannot do
  * without, and the files of the languages, which are fetched when a visitor chooses one.
  */
-declare const __BUILD__: string, __SHELL__: string[], __CORE__: string[], __LANGUAGES__: string[];
+declare const __BUILD__: string, __SHELL__: string[], __CORE__: string[], __OPTIONAL__: string[];
 
 const BUILD = __BUILD__;
 /** The address of the museum, down to its last slash. Everything the worker keeps lies under it. */
@@ -45,7 +45,7 @@ const MINE = `museum ${new URL(HOME).pathname} `, SHELL = `${MINE}building ${BUI
 const SOUND = `${MINE}sound`;
 const PICTURE = /\.(?:webp|png|jpe?g|gif|svg|avif|ico)$/i;
 /** The folder of a place with words, with or without a language in front, as `src/place.ts` writes them. */
-const PLACE = /^(?:[a-z]{2}(?:-[a-z]+)?\/)?(?:(?:piece|hall|person|tour)\/[a-z0-9-]+\/|(?:index|people|about)\/)?(?:index\.html)?$/;
+const PLACE = /^(?:[a-z]{2}(?:-[a-z]+)?\/)?(?:(?:piece|hall|person|tour)\/[a-z0-9-]+\/|teach\/[a-z0-9-]+\/(?:try|work|guess|argue)\/|(?:index|people|about|teach)\/)?(?:index\.html)?$/;
 /** How long the network may take to hand over the page before the kept one is shown instead, in milliseconds. */
 const PATIENCE = 2500;
 /** The most pictures kept. The collection has far fewer today, so everything a visitor has seen or asked to keep stays. */
@@ -70,7 +70,7 @@ self.addEventListener('install', (e) => {
     for (const name of await caches.keys()) {
       if (name.startsWith(MINE) && name !== PICTURES && name !== SOUND) for (const file of await (await caches.open(name)).keys()) had.add(plain(file.url.slice(HOME.length)));
     }
-    const wanted = new Set([...(saving ? __CORE__ : __SHELL__), ...[...__SHELL__, ...__LANGUAGES__].filter((path) => had.has(plain(path)))]);
+    const wanted = new Set([...(saving ? __CORE__ : __SHELL__), ...[...__SHELL__, ...__OPTIONAL__].filter((path) => had.has(plain(path)))]);
     await Promise.all([...wanted].map(async (path) => {
       const url = HOME + path;
       if (await shell.match(url)) return;
@@ -126,7 +126,9 @@ self.addEventListener('fetch', (e) => {
   // Other sites, anything that is not a plain request, and anything asked for a part at a time are the network's affair.
   if (!req.url.startsWith(HOME) || req.method !== 'GET' || req.headers.has('range')) return;
   const path = req.url.slice(HOME.length).split(/[?#]/)[0];
-  if (req.mode === 'navigate') {
+  // The teacher page shows the same star that opens full screen on a phone.
+  if (path === 'teach/shape.svg') e.respondWith(picture(e));
+  else if (req.mode === 'navigate') {
     // Every place with words has a page of its own on the server, in a folder of its own, and each language has a
     // folder in front of those: `piece/nixie-tube/`, `ca/hall/2/`, `index/`, `tour/women/`.
     if (PLACE.test(path)) e.respondWith(page(e, path !== '' && path !== 'index.html'));

@@ -7,7 +7,7 @@ import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL } from '../src/data/schema';
 import { en, type UiKey } from '../src/i18n/en';
 import { LANGS, SOURCE_KIND, type Locale } from '../src/i18n/types';
 import { pieces } from '../src/data/pieces';
-import { existsSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { exhibitAt, firstMonday, rotation, weekAt, weeklyFacts, weekMs } from '../src/data/week';
 import { facts } from '../src/data/facts';
 import { people } from '../src/data/people';
@@ -22,6 +22,11 @@ import { media } from '../src/data/media';
 import { views } from '../src/data/views';
 import { builders } from '../src/three/models';
 
+import { classKey, slots } from './i18n/catalog';
+import { materials, preparation, levels, type Supply } from '../src/data/preparation';
+import { lessons, subjects, trialNotes } from '../src/data/class';
+
+const LOUD = /\b(pioneer\w*|legend\w*|genius|visionar\w*|revolution\w*|father of|mother of|iconic|famous\w*|renowned|brilliant|ground-?breaking|world-class|greatest|best known|celebrated|remarkable|extraordinar\w*)\b/i;
 const errors: string[] = [];
 const fail = (id: string, msg: string) => errors.push(`${id}: ${msg}`);
 
@@ -154,7 +159,7 @@ for (const tour of tours) {
     folders.set(who.slug, who.name);
   }
   // the accounts of people are held to one voice: docs/people/VOICE.md says why each rule is there
-  const LOUD = /\b(pioneer\w*|legend\w*|genius|visionar\w*|revolution\w*|father of|mother of|iconic|famous\w*|renowned|brilliant|ground-?breaking|world-class|greatest|best known|celebrated|remarkable|extraordinar\w*)\b/i;
+
   const VOUCHED = /\b(credit\w*|says|said|dates|according to|records?|calls?|names?|account|wrote|writes|recall\w*|report\w*)\b/i;
   for (const [name, bio] of Object.entries(bios)) {
     const at = `account of ${name}`;
@@ -190,6 +195,86 @@ for (const tour of tours) {
     } else if (!pic.licence.trim() || !/^https?:\/\//.test(pic.source)) errors.push(`portrait of ${name}: needs its licence and the address of its source page`);
   }
 }
+
+// In class. Count the first two words regardless of punctuation or case.
+const openings = new Map<string, number>();
+const activities = new Map<string, Set<string>>();
+const hooks = new Set<string>();
+let totalNotes = 0, debates = 0, orQuestions = 0, eitherNotes = 0;
+function classStyle(id: string, text: string, limit: number, questions = false) {
+  if (!text.trim() || text.trim().split(/\s+/).length > limit) fail(id, 'needs 1 to ' + limit + ' words');
+  if (/[!;\p{Pd}]/u.test(text) || (!questions && text.includes('?')) || LOUD.test(text) ||
+      /\b(amazing|awesome|wonderful|incredible|spectacular|color\w*|center|meter[s]?|polariz\w*|two|three|four|five|six|seven|eight|nine|ten)\b/i.test(text)) {
+    fail(id, 'class notes house style: ' + text);
+  }
+}
+const plan = readFileSync(new URL('../docs/class/PLAN.md', import.meta.url), 'utf8');
+const planned = plan.split('\n').filter(line => /^[a-z0-9-]+ \| /.test(line)).map(line => line.split(' | ')[0]);
+if (planned.length !== pieces.length || pieces.some(p => !planned.includes(p.id))) errors.push('class plan needs one row per piece');
+for (const [id, lesson] of Object.entries(lessons)) {
+  if (!seen.has(id)) fail(id, 'unknown piece for class notes');
+  if (!lesson.notes.length || lesson.notes.length > 3 || new Set(lesson.notes.map(n => n.kind)).size !== lesson.notes.length)
+    fail(id, 'use 1 to 3 different kinds of note');
+  for (const n of lesson.notes) {
+    const at = id + ' ' + n.kind;
+    totalNotes++;
+    if (n.kind === 'argue') debates++;
+    // Also count choices set up in a statement before the question.
+    orQuestions += (n.pupil.match(/[^.!?]*\bor\b[^.!?]*\?/gi) ?? []).length;
+    if (/\bor\b/i.test(n.pupil) && n.pupil.includes('?')) eitherNotes++;
+    if (!Object.hasOwn(subjects, n.subject)) fail(at, 'unknown school subject');
+    classStyle(at, n.practice, 10);
+    classStyle(at, n.hook, 12, true);
+    if (hooks.has(n.hook)) fail(at, 'repeated hook');
+    hooks.add(n.hook);
+    classStyle(at, [n.kit, n.pupil].filter(Boolean).join(' '), 60, true);
+    classStyle(at, n.teacher, 80);
+    if (!/\byou(r)?\b/i.test(n.pupil) || !n.teacher.endsWith('.')) fail(at, 'address the pupil and give the teacher a statement');
+    const start = n.pupil.toLowerCase().match(/[a-z0-9]+/g)?.slice(0, 2).join(' ') ?? '';
+    openings.set(start, (openings.get(start) ?? 0) + 1);
+    if (openings.get(start)! > 3) fail(at, 'opening used too often: ' + start);
+    const [lo, hi] = n.ages;
+    if (![lo, hi, n.minutes].every(Number.isInteger) || lo < 9 || hi > 18 || hi < lo || n.minutes < 1)
+      fail(at, 'check ages and time');
+    if (n.kind === 'guess') {
+      const view = views[id]?.find(v => v.id === n.view);
+      if (!view) fail(at, 'missing model view');
+      else if (!n.pupil.includes(view.label)) fail(at, 'name the view button in the prompt');
+    }
+    if (n.kind === 'try') {
+      classStyle(at, n.kit ?? '', 60);
+      if (!Object.hasOwn(preparation, id)) fail(at, 'needs equipment and preparation advice');
+      const activity = n.pupil.toLowerCase().trim();
+      const answers = activities.get(activity) ?? new Set<string>();
+      if (n.minutes > 15 || answers.size >= 2 || answers.has(n.teacher)) fail(at, 'long or repeated desk activity without a distinct explanation');
+      answers.add(n.teacher);
+      activities.set(activity, answers);
+    }
+    if (['try', 'work'].includes(n.kind) && !n.source) fail(at, 'needs a source');
+    for (const source of [n.source, n.also]) {
+      if (!source) continue;
+      const url = URL.canParse(source.url) ? new URL(source.url) : null;
+      if (!url || !/^https?:$/.test(url.protocol) || BANNED_HOSTS.test(url.hostname) || !source.label.trim())
+        fail(at, 'check class source');
+    }
+  }
+}
+
+for (const [id, prep] of Object.entries(preparation)) {
+  if (!lessons[id]?.notes.some(n => n.kind === 'try') || !Object.hasOwn(levels, prep.level)) fail(id, 'invalid preparation');
+  if (prep.setupMinutes !== undefined && (!Number.isInteger(prep.setupMinutes) || prep.setupMinutes < 0))
+    fail(id, 'check measured setup time');
+  classStyle(id, prep.before, 45);
+  classStyle(id, prep.fallback, 45);
+  const items = [...Object.keys(prep.perGroup), ...prep.shared ?? []] as Supply[];
+  if (!items.length || new Set(items).size !== items.length || items.some(k => !Object.hasOwn(materials, k)))
+    fail(id, 'check classroom equipment');
+  if (Object.values(prep.perGroup).some(n => !Number.isInteger(n) || n < 1)) fail(id, 'check quantity');
+}
+const trial = Object.keys(lessons).flatMap(trialNotes);
+if (trial.filter(n => n.kind === 'argue').length * 3 > trial.length) errors.push('at most a third of trial notes may be Argue it');
+if (debates * 3 > totalNotes) errors.push('at most a third of class notes may be Argue it');
+console.log(`Class notes: ${totalNotes}, ${debates} Argue it, ${orQuestions} questions containing "or", ${eitherNotes} prompts with "or" and a question`);
 
 // A complete Monday-to-Monday cycle, including both sides of the wrap.
 for (const p of pieces) {
@@ -318,7 +403,8 @@ const figures = (text: string, lang: string) => {
   for (const m of x.matchAll(/(\d{2})(?:\.|-[а-яё]{1,2})[\s\u00a0]+(?:(?:год[а-яё]*)[\s\u00a0]+)?([IVXL]+)[\s\u00a0]+(?:wieku|века)/g)) found.add(`${roman(m[2]!) - 1}${m[1]}`);
   return new Set([...found].filter((n) => n.length > 1));
 };
-/** What a language still shows in English: a fact, a view or an archive caption added after its translation. It is listed, and it does not stop the build. */
+/** Missing translations are listed without stopping the build. Classroom text stays hidden. */
+const classSlots = slots().filter(s => classKey(s.key));
 const owed: Record<string, string[]> = {};
 for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => f.endsWith('.ts')) : []) {
   const code = file.replace(/\.ts$/, '');
@@ -403,9 +489,17 @@ for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => 
       sameFigures(`tour ${tour.id}, ${part.id}`, part.text.join('\n'), x.text.join('\n'));
     }
   }
+  for (const slot of classSlots) {
+    const own = loc.classroom?.[slot.key];
+    if (!own?.trim()) later('classroom string ' + slot.key);
+    else {
+      clean(slot.key, own);
+      sameFigures(slot.key, slot.en, own);
+    }
+  }
   const wait = owed[code] ?? [];
-  const kindsOwed = ['weekly caption', 'fact', 'People section', 'view', 'archive picture', 'tour'].map((k) => [k, wait.filter((w) => w.startsWith(k + ' ')).length] as const).filter(([, n]) => n);
-  console.log(`language ${code}: ${Object.keys(loc.ui ?? {}).length} interface strings, ${Object.keys(loc.pieces ?? {}).length} pieces` + (wait.length ? `, still in English: ${kindsOwed.map(([k, n]) => `${n} ${k}${n > 1 ? 's' : ''}`).join(', ')}` : ''));
+  const kindsOwed = ['weekly caption', 'fact', 'People section', 'view', 'archive picture', 'tour', 'classroom string'].map((k) => [k, wait.filter((w) => w.startsWith(k + ' ')).length] as const).filter(([, n]) => n);
+  console.log(`language ${code}: ${Object.keys(loc.ui ?? {}).length} interface strings, ${Object.keys(loc.pieces ?? {}).length} pieces` + (wait.length ? `, owed: ${kindsOwed.map(([k, n]) => `${n} ${k}${n > 1 ? 's' : ''}`).join(', ')}` : ''));
 }
 if (doubts.length) console.log(`\n${doubts.length} figure(s) to look at in the translations:\n` + doubts.slice(0, 40).map((d) => '  ' + d).join('\n'));
 

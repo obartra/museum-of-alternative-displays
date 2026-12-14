@@ -39,7 +39,7 @@ export const h1: Piece[] = [
     principle: 'moves', needs: ['midair'],
     lead: 'A row of valves lets water fall in drops, timed so that the drops spell a picture, which lasts as long as it takes to fall.',
     how: [
-      'A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first and each row above leaves a moment later, so the drops keep their places and the picture falls whole.',
+      'A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first. In this model each row above it leaves a moment later. The lower drops have been falling for longer and are moving faster. The gaps between rows grow and the picture stretches.',
       'The picture can be read for about a second, and better from across the room than from close up. Lamps under the water or behind the curtain make the drops shine.',
       'A United States patent applied for in 1978 describes a fountain whose drops are released by computer and lit by a strobe, to show pictures in space. The artist Julius Popp began bit.fall in 2001 with eight nozzles. A version with 128 valves showed words taken from news websites at the Nuit Blanche in Paris in 2005.',
     ],

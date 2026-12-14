@@ -14,6 +14,2298 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.physics"
+msgid "Physics"
+msgstr "Physik"
+
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.maths"
+msgid "Maths"
+msgstr "Mathematik"
+
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.design"
+msgid "Design and technology"
+msgstr "Gestaltung und Technik"
+
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.history"
+msgid "History and credit"
+msgstr "Geschichte und Urheberschaft"
+
+#: teach/
+#. School subject in the teacher filters.
+msgctxt "subject.art"
+msgid "Art"
+msgstr "Kunst"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.book"
+msgid "Hardback book"
+msgstr "Gebundenes Buch"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.tube"
+msgid "Empty cardboard tube"
+msgstr "Leere Pappröhre"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.sleeve"
+msgid "Clear sleeve"
+msgstr "Klarsichthülle"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.pen"
+msgid "Washable pen"
+msgstr "Abwaschbarer Stift"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.paper"
+msgid "Sheet of white paper"
+msgstr "Blatt weißes Papier"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.phone"
+msgid "Phone"
+msgstr "Handy"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.bag"
+msgid "Sealable clear bag"
+msgstr "Verschließbarer Klarsichtbeutel"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.plastic"
+msgid "Stiff clear plastic sheet"
+msgstr "Feste durchsichtige Kunststoffplatte"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.water"
+msgid "Water"
+msgstr "Wasser"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.dropper"
+msgid "Dropper"
+msgstr "Pipette"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.shortTube"
+msgid "Cardboard tube, 10 cm long and 5 to 8 cm across"
+msgstr "Pappröhre, 10 cm lang und 5 bis 8 cm im Durchmesser"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.foil"
+msgid "Piece of foil with a pinhole"
+msgstr "Stück Alufolie mit Nadelloch"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.wax"
+msgid "Piece of wax paper"
+msgstr "Stück Wachspapier"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.band"
+msgid "Elastic band"
+msgstr "Gummiband"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.torch"
+msgid "Battery torch"
+msgstr "Batteriebetriebene Taschenlampe"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.pencil"
+msgid "Pencil"
+msgstr "Bleistift"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.filter"
+msgid "Polarising sheet"
+msgstr "Polarisationsfolie"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.tape"
+msgid "Clear packing tape"
+msgstr "Durchsichtiges Paketband"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.calculator"
+msgid "LCD calculator"
+msgstr "Taschenrechner mit LCD"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.strand"
+msgid "Strand of dry spaghetti"
+msgstr "Eine trockene Spaghettinudel"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.clay"
+msgid "Pea sized ball of modelling clay"
+msgstr "Erbsengroße Kugel Knete"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.pot"
+msgid "Small black plastic pot with a smooth rim"
+msgstr "Kleiner schwarzer Kunststoffbecher mit glattem Rand"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.saucer"
+msgid "Saucer"
+msgstr "Unterteller"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.soap"
+msgid "Washing up liquid"
+msgstr "Spülmittel"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.toy"
+msgid "Small toy"
+msgstr "Kleines Spielzeug"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.longTube"
+msgid "Cardboard tube, 60 cm long"
+msgstr "Pappröhre, 60 cm lang"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.black"
+msgid "Piece of black paper"
+msgstr "Stück schwarzes Papier"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.poster"
+msgid "Poster"
+msgstr "Plakat"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.pair"
+msgid "Printed stereo pair"
+msgstr "Gedrucktes Stereobildpaar"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.card"
+msgid "Postcard"
+msgstr "Postkarte"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.glasses"
+msgid "Pair of matching RealD cinema glasses"
+msgstr "RealD-Kinobrille desselben Typs"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.board"
+msgid "Board with a line of writing"
+msgstr "Tafel mit einer Zeile Schrift"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.lens"
+msgid "Magnifying glass"
+msgstr "Lupe"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.ruler"
+msgid "Ruler marked to 30 cm"
+msgstr "Lineal mit Skala bis 30 cm"
+
+#: teach/
+#. One unit of equipment or a shared supply for the room.
+msgctxt "prep.item.page"
+msgid "Printed page with a small letter p"
+msgstr "Bedruckte Seite mit kleinem p"
+
+#: teach/
+#. How much preparation the teacher needs.
+msgctxt "prep.level.ready"
+msgid "Ready now"
+msgstr "Sofort bereit"
+
+#: teach/
+#. How much preparation the teacher needs.
+msgctxt "prep.level.gather"
+msgid "Gather materials"
+msgstr "Material sammeln"
+
+#: teach/
+#. How much preparation the teacher needs.
+msgctxt "prep.level.test"
+msgid "Test equipment first"
+msgstr "Geräte vorher testen"
+
+#: teach/
+#. How much preparation the teacher needs.
+msgctxt "prep.level.print"
+msgid "Print first"
+msgstr "Vorher ausdrucken"
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.shape-display.before"
+msgid "Clear the desk. Check that both tubes roll without catching. Leave space to stop them."
+msgstr "Räumen Sie den Tisch frei. Prüfen Sie, ob beide Röhren ohne Stocken rollen. Lassen Sie Platz zum Anhalten."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.shape-display.fallback"
+msgid "Replace dented tubes. If you have just 1 set, let pupils predict the paths before you tilt the book."
+msgstr "Tauschen Sie verbeulte Röhren aus. Bei nur 1 Satz die Klasse vor dem Kippen des Buches die Wege vorhersagen lassen."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.drone-show.before"
+msgid "Seat partners facing each other. Check the ink wipes off the sleeve."
+msgstr "Setzen Sie die Paare einander gegenüber. Prüfen Sie, ob sich die Tinte von der Hülle abwischen lässt."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.drone-show.fallback"
+msgid "Use a single sleeve at the front. Show each side in turn with the top edge up."
+msgstr "Zeigen Sie der Klasse eine einzelne Hülle nacheinander von beiden Seiten. Die Oberkante bleibt oben."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.led-display.before"
+msgid "Seal the phone in the bag. Join 2 drops on a separate sheet away from the phone. Check that you can resolve coloured dots before handing out water."
+msgstr "Verschließen Sie das Handy im Beutel. Lassen Sie abseits davon 2 Tropfen auf einer separaten Platte zusammenlaufen. Prüfen Sie vor dem Austeilen des Wassers, ob Sie Farbpunkte unterscheiden können."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.led-display.fallback"
+msgid "If the dots stay blurred, put the water away and inspect the lamps in the model instead."
+msgstr "Bleiben die Punkte unscharf, stellen Sie das Wasser weg und untersuchen Sie die Lampen im Modell."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.camera-obscura.before"
+msgid "Make the pinholes in advance. Dim the room. Test the torch at 1 metre. Keep beams away from eyes and never aim at the sun."
+msgstr "Stechen Sie die Löcher vorher. Verdunkeln Sie den Raum. Testen Sie die Lampe aus 1 Meter Entfernung. Nicht in die Augen leuchten und niemals auf die Sonne richten."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.camera-obscura.fallback"
+msgid "Shade the paper and bring the torch closer. With just 1 torch, take turns at a single station."
+msgstr "Schirmen Sie das Papier ab und holen Sie die Lampe näher. Bei nur 1 Lampe wechseln sich alle an einer Station ab."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.shadow-play.before"
+msgid "Dim the room. Check for 2 distinct shadows. Aim both beams at the paper and away from eyes."
+msgstr "Dimmen Sie das Licht. Prüfen Sie, ob 2 getrennte Schatten entstehen. Richten Sie beide Lichtkegel auf das Papier, weg von den Augen."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.shadow-play.fallback"
+msgid "With 2 torches for the room, demonstrate once at the front. Ask everyone to predict which shadow will vanish."
+msgstr "Bei nur 2 Taschenlampen für den Raum führen Sie den Versuch vorn vor. Lassen Sie alle vorhersagen, welcher Schatten verschwindet."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.liquid-crystal.before"
+msgid "Try the sleeve and tape between crossed sheets in bright light. Check the bare sleeve stays dark."
+msgstr "Testen Sie Hülle und Klebeband bei hellem Licht zwischen gekreuzten Folien. Die Hülle allein sollte dunkel bleiben."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.liquid-crystal.fallback"
+msgid "Try another roll if the tape stays dark. Use the working set for a demonstration."
+msgstr "Bleibt das Band dunkel, probieren Sie eine andere Rolle. Führen Sie den Versuch mit dem funktionierenden Satz vor."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.hidden-lcd.before"
+msgid "Turn the sheet over the calculator to check the contrast. Leave the calculator intact."
+msgstr "Drehen Sie die Folie über dem Rechner, um den Kontrast zu prüfen. Lassen Sie den Rechner unversehrt."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.hidden-lcd.fallback"
+msgid "Try a second calculator. If only 1 works, pass it round with the filter."
+msgstr "Versuchen Sie einen zweiten Rechner. Funktioniert nur 1 Gerät, lassen Sie es mit dem Filter herumgehen."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
+msgctxt "prep.scanning-fiber.before"
+msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
+msgstr "Prüfen Sie den Halt der Knete auf der Nudel. Schaffen Sie Platz unter Schulterhöhe und fern von Gesichtern."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.scanning-fiber.fallback"
+msgid "If the beat is hard to find, move the tip aside 1 cm and release. Copy its rhythm. Stop before the strand bends far."
+msgstr "Ist der Takt schwer zu finden, bewegen Sie die Spitze 1 cm zur Seite und lassen Sie los. Folgen Sie dem Rhythmus. Stoppen Sie, bevor sich die Nudel stark biegt."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.interferometric-modulator.before"
+msgid "Find bright light. Use 1 part washing up liquid to 10 parts water. Keep it away from eyes. Allow time to wash hands."
+msgstr "Suchen Sie helles Licht. Nehmen Sie 1 Teil Spülmittel auf 10 Teile Wasser. Von den Augen fernhalten. Planen Sie Zeit zum Händewaschen ein."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.interferometric-modulator.fallback"
+msgid "Dip again if the film breaks. Tilt the opening towards the light reflected by the paper."
+msgstr "Wenn die Haut platzt, erneut eintauchen. Neigen Sie die Öffnung zum Licht, das das Papier reflektiert."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.peppers-ghost.before"
+msgid "Dim the room. Put a bright shape on a black phone screen. Test the reflection with the sheet at 45 degrees."
+msgstr "Dimmen Sie das Licht. Zeigen Sie auf dem Handy eine helle Form auf Schwarz. Testen Sie die Spiegelung mit der Platte bei 45 Grad."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.peppers-ghost.fallback"
+msgid "Adjust the tilt. If the reflection is too faint, show the stage in the model and look for the chair through the ghost."
+msgstr "Passen Sie die Neigung an. Ist das Spiegelbild zu schwach, zeigen Sie die Modellbühne und suchen Sie durch den Geist hindurch den Stuhl."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.persistence-of-vision.before"
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
+msgstr "Hängen Sie das Plakat drinnen auf. Prüfen Sie den 3 mm breiten Schlitz und schaffen Sie Platz, um die Röhre abseits anderer Personen zu schwenken. Meiden Sie die Sonne."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.persistence-of-vision.fallback"
+msgid "Cover light leaks with a hand. If space is tight, let pupils try the sweep one at a time."
+msgstr "Schirmen Sie Streulicht mit der Hand ab. Bei wenig Platz schwenken die Lernenden die Röhre nacheinander."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.stereoscope.before"
+msgid "Print the pupil page at actual size. Check the square centres are 5 cm apart. Let pupils take turns."
+msgstr "Drucken Sie das Aufgabenblatt in Originalgröße. Prüfen Sie, ob die Quadratmitten 5 cm auseinanderliegen. Lassen Sie die Klasse abwechselnd schauen."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.stereoscope.fallback"
+msgid "Stop on discomfort. If the views stay separate, compare the dots with each eye in turn."
+msgstr "Bei Beschwerden aufhören. Bleiben die Bilder getrennt, vergleichen Sie die Punkte mit jedem Auge einzeln."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
+msgctxt "prep.stereo-glasses.before"
+msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
+msgstr "Prüfen Sie, ob beide Brillen baugleich sind. Testen Sie zu zweit in einem hellen Raum das abwechselnde Abdecken der Gläser."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.stereo-glasses.fallback"
+msgid "If just 2 pairs work, let pupils take turns. Anyone who cannot see the change can record a partner’s observations."
+msgstr "Funktionieren nur 2 Brillen, wechseln sich die Lernenden ab. Wer keine Änderung sieht, kann die Beobachtungen der anderen Person notieren."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.parallax-barrier.before"
+msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
+msgstr "Schreiben Sie eine lange, für alle sichtbare Zeile. Prüfen Sie, ob ein Finger am ausgestreckten Arm einen Buchstaben verdecken kann."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.parallax-barrier.fallback"
+msgid "Offer a partner role. Mark the letters another pupil reports as they change eyes."
+msgstr "Bieten Sie eine Partnerrolle an. Markieren Sie die Buchstaben, die die andere Person beim Wechsel des Auges nennt."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.head-mounted.before"
+msgid "Try the lens above the letter at 10, 20 and 30 cm. Keep the lens away from sunlight."
+msgstr "Testen Sie die Linse 10, 20 und 30 cm über dem Buchstaben. Halten Sie sie aus dem Sonnenlicht."
+
+#: teach/
+#. Teacher preparation. Keep safety instructions and dimensions.
+msgctxt "prep.head-mounted.fallback"
+msgid "If the image never turns over, try a stronger lens. Share a working lens between groups."
+msgstr "Dreht sich das Bild nie um, versuchen Sie eine stärkere Linse. Lassen Sie die Gruppen eine geeignete Linse teilen."
+
+#: piece/split-flap/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.split-flap.class.argue.hook"
+msgid "What can a minute of silence at the station tell you?"
+msgstr "Was verrät eine Minute Stille am Bahnhof?"
+
+#: piece/split-flap/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.split-flap.class.argue.practice"
+msgid "Designing a signal"
+msgstr "Ein Signal gestalten"
+
+#: piece/split-flap/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.split-flap.class.argue.pupil"
+msgid "Boston planned to play the old flap sound when its new electronic board changed. Imagine adding the seconds from this clock to the departures board. Which changes would you give a clatter? What could a passenger with their back to the board safely conclude from a minute of silence?"
+msgstr "Boston plante, bei jeder Änderung auf der neuen elektronischen Tafel das alte Klappern der Fallblätter abzuspielen. Stellen Sie sich die Sekunden dieser Uhr auf der Abfahrtstafel vor. Welche Änderungen sollen klappern? Was weiß ein Fahrgast nach einer Minute Stille sicher, wenn er mit dem Rücken zur Tafel steht?"
+
+#: piece/split-flap/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.split-flap.class.argue.teacher"
+msgid "Keeping the sound for every change gives a regular tick. Silence could warn that the clock has stopped updating. Saving the sound for changes to departures gives people a reason to turn round. A minute of silence then fits both an unchanged timetable and a broken board."
+msgstr "Gibt jede Änderung einen Ton, entsteht ein regelmäßiges Ticken. Stille könnte vor einer stehen gebliebenen Uhr warnen. Klappert es nur bei geänderten Abfahrten, lohnt sich ein Blick zurück. Eine Minute Stille passt dann sowohl zu einem unveränderten Fahrplan als auch zu einer defekten Tafel."
+
+#: piece/flip-disc/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.flip-disc.class.work.hook"
+msgid "How many pulses does a magnetic sign need when power returns?"
+msgstr "Wie viele Impulse braucht eine Magnettafel, wenn der Strom wiederkommt?"
+
+#: piece/flip-disc/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.flip-disc.class.work.practice"
+msgid "Magnetism and memory"
+msgstr "Magnetismus und Gedächtnis"
+
+#: piece/flip-disc/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.flip-disc.class.work.pupil"
+msgid "Your sign has 7 rows of 28 discs. Only the top row is yellow. The rest are black. Move the yellow stripe to the bottom. A pulse flips 1 disc. How many pulses do you need? Power then fails. How many more pulses must you send when it returns?"
+msgstr "Ihre Tafel hat 7 Reihen mit je 28 Scheiben. Nur die oberste Reihe ist gelb, der Rest schwarz. Verschieben Sie den gelben Streifen ganz nach unten. Ein Impuls dreht 1 Scheibe um. Wie viele Impulse brauchen Sie? Der Strom fällt aus. Wie viele weitere Impulse sind nach seiner Rückkehr nötig?"
+
+#: piece/flip-disc/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.flip-disc.class.work.teacher"
+msgid "Flip 28 discs to black at the top and 28 to yellow at the bottom. That takes 56 pulses. The 5 middle rows need none. Each magnet holds its disc in position without current. The stripe survives the cut, so you need 0 more pulses."
+msgstr "Oben 28 Scheiben auf Schwarz und unten 28 auf Gelb drehen. Das kostet 56 Impulse. Die 5 mittleren Reihen brauchen keine. Jeder Magnet hält seine Scheibe ohne Strom in Stellung. Der Streifen bleibt erhalten. Es sind also 0 weitere Impulse nötig."
+
+#: piece/water-curtain/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.water-curtain.class.work.hook"
+msgid "Why does a falling 3 stretch more at the bottom?"
+msgstr "Warum zieht sich eine fallende 3 unten stärker in die Länge?"
+
+#: piece/water-curtain/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.water-curtain.class.work.practice"
+msgid "Free fall"
+msgstr "Freier Fall"
+
+#: piece/water-curtain/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.water-curtain.class.work.pupil"
+msgid "Freeze a falling 3 in a photograph. Suppose its horizontal bars have fallen for 0.5, 0.3 and 0.1 seconds. From rest, ignoring air, a drop falls 490 × t² centimetres in t seconds. Are the bars equally spaced? To centre the middle bar in this photograph, would you release it earlier or later?"
+msgstr "Fotografieren Sie eine fallende 3. Ihre Querstriche fallen seit 0,5, 0,3 und 0,1 Sekunden. Aus der Ruhe fällt ein Tropfen ohne Luftwiderstand in t Sekunden 490 × t² Zentimeter. Sind die Abstände gleich? Muss der mittlere Strich früher oder später fallen, damit er auf diesem Foto mittig sitzt?"
+
+#: piece/water-curtain/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.water-curtain.class.work.teacher"
+msgid "Half of 980 cm per second squared gives the factor 490. From rest the average speed is half the final speed. 490 × 0.5² gives 122.5 cm. The others fall 44.1 and 4.9 cm. The gaps are 78.4 and 39.2 cm. Halfway between the outer bars is 63.7 cm below the valves. The middle drops need longer to fall, so open their valves earlier. This centres the bar for just that instant."
+msgstr "Die Hälfte von 980 cm pro Sekunde zum Quadrat ergibt den Faktor 490. Aus der Ruhe ist die mittlere Geschwindigkeit halb so groß wie die Endgeschwindigkeit. 490 × 0,5² ergibt 122,5 cm. Die anderen Striche fallen 44,1 und 4,9 cm. Die Abstände betragen 78,4 und 39,2 cm. Die Mitte der äußeren Striche liegt 63,7 cm unter den Ventilen. Die mittleren Tropfen brauchen mehr Fallzeit. Öffnet man ihre Ventile früher, stimmt die Mitte nur in diesem Moment."
+
+#: piece/mechanical-television/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.mechanical-television.class.work.hook"
+msgid "How fast can a television picture slip out of step?"
+msgstr "Wie schnell gerät ein Fernsehbild aus dem Takt?"
+
+#: piece/mechanical-television/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.mechanical-television.class.work.practice"
+msgid "Rates and ratios"
+msgstr "Geschwindigkeiten und Verhältnisse"
+
+#: piece/mechanical-television/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.mechanical-television.class.work.pupil"
+msgid "The camera and receiver discs start in step. Each has 30 holes at equal angles, 1 per line. The receiver steadily gains 1 turn per minute. How soon will it be a whole line ahead? If you bring them back into step every 10 seconds, how far out will it get just before each reset?"
+msgstr "Die Scheiben von Kamera und Empfänger starten synchron. Jede hat 30 Löcher in gleichen Winkelabständen, 1 pro Zeile. Die Empfängerscheibe gewinnt gleichmäßig 1 Umdrehung pro Minute. Wann ist sie eine ganze Zeile voraus? Wenn Sie die Scheiben alle 10 Sekunden abgleichen, wie groß ist der Vorsprung kurz davor?"
+
+#: piece/mechanical-television/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.mechanical-television.class.work.teacher"
+msgid "Each hole draws 1 line. A gain of 1 turn per minute means gaining 30 hole positions in 60 seconds. That is 1 line every 60 ÷ 30 = 2 seconds. Just before a reset the receiver is 10 ÷ 2 = 5 lines ahead. The discs drift apart again unless their speeds match."
+msgstr "Jedes Loch zeichnet 1 Zeile. Ein Gewinn von 1 Umdrehung pro Minute entspricht 30 Lochabständen in 60 Sekunden. Das ist 1 Zeile alle 60 ÷ 30 = 2 Sekunden. Vor dem Abgleich liegt der Empfänger 10 ÷ 2 = 5 Zeilen vorn. Bei unterschiedlichen Drehzahlen laufen die Scheiben erneut auseinander."
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.shape-display.class.try.hook"
+msgid "Can 2 tubes roll downhill in opposite directions?"
+msgstr "Können 2 Röhren in entgegengesetzte Richtungen bergab rollen?"
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.shape-display.class.try.practice"
+msgid "Forces on a slope"
+msgstr "Kräfte an der schiefen Ebene"
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.shape-display.class.try.pupil"
+msgid "Play the part of the pins. Rest both tubes parallel to the spine on the closed book. Lift the spine slightly. Can you start the tubes rolling in opposite directions from rest just by tilting the book? Work over the desk. Catch both tubes."
+msgstr "Übernehmen Sie die Rolle der Stifte. Legen Sie die beiden Röhren parallel zum Buchrücken auf das geschlossene Buch. Heben Sie den Rücken etwas an. Können die ruhenden Röhren allein durch Kippen des Buches in entgegengesetzte Richtungen losrollen? Arbeiten Sie über dem Tisch. Fangen Sie beide Röhren auf."
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.shape-display.class.try.teacher"
+msgid "Both roll away from the raised edge. Use round tubes without dents and leave a gap between them. Tilting a flat book gives both the same downhill direction. The inFORM pins can make a slope under a ball. A ridge of taller pins between the tubes could give each its own downhill direction. Gravity does the rolling in both cases."
+msgstr "Beide rollen von der angehobenen Kante weg. Nehmen Sie runde Röhren ohne Dellen und lassen Sie Platz dazwischen. Ein gekipptes flaches Buch hat für beide dasselbe Gefälle. Die Stifte von inFORM können unter einem Ball eine Schräge bilden. Ein Grat höherer Stifte zwischen den Röhren könnte jeder ein eigenes Gefälle geben. In beiden Fällen sorgt die Schwerkraft fürs Rollen."
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.shape-display.class.try.kit"
+msgid "A hardback book and 2 empty cardboard tubes"
+msgstr "Ein gebundenes Buch und 2 leere Pappröhren"
+
+#: piece/braille-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.braille-display.class.work.hook"
+msgid "Which seconds disappear when 2 times share a braille line?"
+msgstr "Welche Sekunden entfallen, wenn 2 Uhrzeiten eine Braillezeile teilen?"
+
+#: piece/braille-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.braille-display.class.work.practice"
+msgid "Counting and time intervals"
+msgstr "Zählen und Zeitspannen"
+
+#: piece/braille-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.braille-display.class.work.pupil"
+msgid "Can you fit a start and finish time side by side on the 20 cells of a VersaBraille? Leave 1 blank between them. Follow this model. Each pair of digits needs a number sign first. Each sign, digit and colon takes 1 cell. Try 09:12:45 and 09:13:05. What if only the finish shows seconds?"
+msgstr "Passen Start und Ziel nebeneinander auf die 20 Zellen eines VersaBraille? Lassen Sie 1 Zelle dazwischen frei. Wie im Modell steht vor jedem Ziffernpaar ein Zahlzeichen. Jedes Zeichen, jede Ziffer und jeder Doppelpunkt belegt 1 Zelle. Versuchen Sie 09:12:45 und 09:13:05. Was, wenn nur die Zielzeit Sekunden zeigt?"
+
+#: piece/braille-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.braille-display.class.work.teacher"
+msgid "Each full time takes 6 digits, 3 signs and 2 colons. Together they need 11 + 1 + 11 = 23 cells. Dropping the starting seconds saves 4 cells including a sign and a colon. The 19 cells fit but a reader can no longer tell that the event lasted just 20 seconds. The code here follows the museum clock."
+msgstr "Jede volle Zeitangabe braucht 6 Ziffern, 3 Zahlzeichen und 2 Doppelpunkte. Zusammen sind das 11 + 1 + 11 = 23 Zellen. Ohne die Startsekunden entfallen 4 Zellen samt Zahlzeichen und Doppelpunkt. Die 19 Zellen passen, aber nun ist nicht mehr abzulesen, dass nur 20 Sekunden vergingen. Der Code folgt der Museumsuhr."
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.drone-show.class.try.hook"
+msgid "Read a clock from the other side of the field."
+msgstr "Lesen Sie die Uhr von der anderen Spielfeldseite ab."
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.drone-show.class.try.practice"
+msgid "Reflection symmetry"
+msgstr "Achsensymmetrie"
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.drone-show.class.try.pupil"
+msgid "Write 21:05 on the sleeve against the paper. Keep the top edge up. Lift away the paper and face a partner across the sleeve. Can you find a time that both of you could read the same way? Try straight strokes for 1."
+msgstr "Schreiben Sie 21:05 auf die Hülle mit dem Papier darin. Halten Sie die Oberkante oben. Ziehen Sie das Papier heraus und stellen Sie sich zu zweit auf gegenüberliegende Seiten der Hülle. Welche Uhrzeit lesen beide gleich? Versuchen Sie einen senkrechten Strich für die 1."
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.drone-show.class.try.teacher"
+msgid "The order reverses and each shape flips. With upright strokes and round zeros, 10:01 works. Both the ink and the clock of lights make a flat pattern seen from opposite sides. The aircraft can also form a globe. The ink cannot leave the sheet."
+msgstr "Die Reihenfolge kehrt sich um und jede Ziffer erscheint gespiegelt. Mit senkrechten Strichen und runden Nullen klappt 10:01. Tinte und Lichtuhr bilden flache Muster, die man von beiden Seiten sieht. Die Drohnen können auch eine Kugel bilden. Die Tinte bleibt in der Ebene."
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.drone-show.class.try.kit"
+msgid "Clear sleeve, washable pen and white paper"
+msgstr "Klarsichthülle, abwaschbarer Stift und weißes Papier"
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.drone-show.class.argue.hook"
+msgid "Who sees the start time backwards?"
+msgstr "Wer sieht die Startzeit spiegelverkehrt?"
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.drone-show.class.argue.practice"
+msgid "Designing for different viewpoints"
+msgstr "Für verschiedene Blickwinkel gestalten"
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.drone-show.class.argue.pupil"
+msgid "Crowds face each other across a field. A camera looks over one stand. You have 300 flying lights and 1 formation to open a night race. Defend the race director’s clock reading 21:05 against the artist’s turning globe. Now argue for the other audience."
+msgstr "Zwei Tribünen stehen sich gegenüber. Eine Kamera blickt über eine davon. Sie haben 300 fliegende Lichter und 1 Formation zur Eröffnung eines Nachtrennens. Verteidigen Sie die Uhr der Rennleitung mit der Zeit 21:05 gegen den drehenden Globus des Künstlers. Vertreten Sie nun das andere Publikum."
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.drone-show.class.argue.teacher"
+msgid "The clock can give the broadcast a precise time if the digits face the camera. Across the field the digits appear in reverse order and the shapes are reflected too. The globe gives both stands a round outline at the same moment but leaves viewers to find the time elsewhere."
+msgstr "Zeigen die Ziffern zur Kamera, überträgt das Fernsehen die genaue Uhrzeit. Gegenüber sieht man die Ziffern in umgekehrter Reihenfolge und gespiegelt. Beim Globus sehen beide Tribünen gleichzeitig einen runden Umriss, müssen aber anderswo nach der Uhrzeit suchen."
+
+#: piece/cathode-ray-tube/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.cathode-ray-tube.class.work.hook"
+msgid "Does a hole 20% wider let through 20% more beam?"
+msgstr "Lässt ein 20 % breiteres Loch 20 % mehr vom Strahl durch?"
+
+#: piece/cathode-ray-tube/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.cathode-ray-tube.class.work.practice"
+msgid "Areas of circles and percentages"
+msgstr "Kreisflächen und Prozente"
+
+#: piece/cathode-ray-tube/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.cathode-ray-tube.class.work.pupil"
+msgid "RCA made round holes in a colour tube mask. They measured 0.010 inch across near the edge and 0.012 inch at the centre. You gain 20% in width. What percentage do you gain in open area? Can you tell how much brighter the centre looks?"
+msgstr "RCA stanzte runde Löcher in die Maske einer Farbbildröhre. Ihr Durchmesser betrug am Rand 0,010 Zoll und in der Mitte 0,012 Zoll. Die Breite wächst um 20 %. Um wie viel Prozent wächst die offene Fläche? Lässt sich sagen, wie viel heller die Mitte aussieht?"
+
+#: piece/cathode-ray-tube/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.cathode-ray-tube.class.work.teacher"
+msgid "The diameter ratio is 0.012 ÷ 0.010 = 1.2. Area scales with the square of diameter. The central hole has 1.44 times the area, a gain of 44%. That gives the beam more room. Brightness also depends on how the beam meets the hole. RCA tapered the walls most at the edge where electrons arrived at a slant."
+msgstr "Das Verhältnis der Durchmesser ist 0,012 ÷ 0,010 = 1,2. Die Fläche wächst mit dem Quadrat des Durchmessers. Das mittlere Loch hat die 1,44-fache Fläche, ein Plus von 44 %. Das gibt dem Strahl mehr Platz. Die Helligkeit hängt auch vom Einfallswinkel ab. RCA schrägte die Lochwände am Rand am stärksten ab, wo die Elektronen schräg eintrafen."
+
+#: piece/neon-sign/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.neon-sign.class.work.hook"
+msgid "How many tubes does a blinking neon face need?"
+msgstr "Wie viele Neonröhren braucht ein blinzelndes Gesicht?"
+
+#: piece/neon-sign/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.neon-sign.class.work.practice"
+msgid "Designing a switching sequence"
+msgstr "Eine Schaltfolge entwerfen"
+
+#: piece/neon-sign/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.neon-sign.class.work.pupil"
+msgid "A bent neon tube lights along its whole length. Draw a face with 2 eyes. Each eye must wink alone. The outline and smile always glow together. You can hide bends behind the board. Each tube needs 2 electrodes. How few tubes and electrodes can you use?"
+msgstr "Eine gebogene Neonröhre leuchtet auf ganzer Länge. Zeichnen Sie ein Gesicht mit 2 Augen. Jedes soll einzeln zwinkern können. Umriss und Lächeln leuchten immer zusammen. Bögen dürfen hinter der Tafel liegen. Jede Röhre braucht 2 Elektroden. Wie viele Röhren und Elektroden sind mindestens nötig?"
+
+#: piece/neon-sign/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.neon-sign.class.work.teacher"
+msgid "One bent tube can draw the outline and smile, with the joining stretch hidden. Each eye needs its own tube because the gas glows all the way between the electrodes. That makes 3 tubes with 2 ends each, so 6 electrodes. Switching both eye tubes off together makes a blink."
+msgstr "Eine gebogene Röhre kann Umriss und Lächeln zeichnen, wenn die Verbindung verborgen bleibt. Jedes Auge braucht eine eigene Röhre, weil das Gas auf dem ganzen Weg zwischen den Elektroden leuchtet. Das ergibt 3 Röhren mit je 2 Enden, also 6 Elektroden. Schaltet man beide Augen zugleich aus, blinzelt das Gesicht."
+
+#: piece/colour-wheel-television/
+#. Prediction before looking. Use the wording of the model button. One short invitation on the label and in the teacher list.
+msgctxt "piece.colour-wheel-television.class.guess.hook"
+msgid "How far must the wheel turn to bring back red?"
+msgstr "Wie weit muss sich das Rad drehen, bis Rot wiederkommt?"
+
+#: piece/colour-wheel-television/
+#. Prediction before looking. Use the wording of the model button. What pupils practise in this note.
+msgctxt "piece.colour-wheel-television.class.guess.practice"
+msgid "Rotational symmetry"
+msgstr "Drehsymmetrie"
+
+#: piece/colour-wheel-television/
+#. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
+msgctxt "piece.colour-wheel-television.class.guess.pupil"
+msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
+msgstr "Die Röhre hat gerade den roten Bildanteil gezeigt. Welcher Bruchteil einer Umdrehung fehlt bis zum nächsten Rotfilter vor dem Bildschirm? Stellen Sie eine Vermutung auf. Wählen Sie „Mit voller Geschwindigkeit“. Folgen Sie einer Speiche über die Nabe hinweg. Welche Farbe liegt jedem Filter gegenüber?"
+
+#: piece/colour-wheel-television/
+#. Prediction before looking. Use the wording of the model button. Answer for the teacher.
+msgctxt "piece.colour-wheel-television.class.guess.teacher"
+msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
+msgstr "Wer sich 1 Filter pro Farbe vorstellt, erwartet vielleicht eine ganze Umdrehung. Zählen Sie die 6 Felder zwischen den Speichen. Gegenüberliegende Felder haben dieselbe Farbe. Nach einer halben Drehung ist Rot zurück. Pro Umdrehung gibt es also 2 vollständige Farbfolgen."
+
+#: piece/vector-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.vector-display.class.work.hook"
+msgid "How many strokes does a plastic goal save each second?"
+msgstr ""
+
+#: piece/vector-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.vector-display.class.work.practice"
+msgid "Rates and repeated drawing"
+msgstr ""
+
+#: piece/vector-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.vector-display.class.work.pupil"
+msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
+msgstr ""
+
+#: piece/vector-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.vector-display.class.work.teacher"
+msgid "Each post takes 1 stroke and the crossbar takes 1. That makes 3 × 50 = 150 strokes a second. The plastic saves all 150 for a fixed goal. If the goal moves, the printed lines stay behind. The beam can draw the goal in a new place each time. The programming guide suggests about 50 redraws a second to avoid flicker."
+msgstr ""
+
+#: piece/storage-tube/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.storage-tube.class.argue.hook"
+msgid "When is it better to leave a wrong point visible?"
+msgstr "Wann lässt man einen falschen Punkt besser stehen?"
+
+#: piece/storage-tube/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.storage-tube.class.argue.practice"
+msgid "Correcting a record"
+msgstr "Eine Aufzeichnung korrigieren"
+
+#: piece/storage-tube/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.storage-tube.class.argue.pupil"
+msgid "The last point on your graph is wrong. You can draw a ring round the mistake and add the right point, or flash the screen and plot the lot again. Which would you do while taking readings? Would you make the same choice before showing the graph to someone else?"
+msgstr "Der letzte Punkt im Diagramm ist falsch. Sie können ihn einkreisen und den richtigen ergänzen oder den Bildschirm mit einem Blitz löschen und alles neu zeichnen. Was tun Sie während der Messung? Entscheiden Sie genauso, bevor Sie das Diagramm jemand anderem zeigen?"
+
+#: piece/storage-tube/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.storage-tube.class.argue.teacher"
+msgid "A ring uses the one edit the tube allows, adding a mark. It keeps the earlier readings in sight. Clearing the charge and plotting again costs time but leaves no stray point for a new reader to count. The decision turns on who knows what the ring means."
+msgstr "Der Kreis nutzt die einzige mögliche Korrektur der Röhre, eine Markierung hinzuzufügen. Frühere Messwerte bleiben sichtbar. Die Ladung zu löschen und neu zu zeichnen kostet Zeit, aber niemand zählt später den falschen Punkt mit. Es kommt darauf an, wer die Bedeutung des Kreises kennt."
+
+#: piece/plasma-panel/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.plasma-panel.class.work.hook"
+msgid "How can 270 views of plants fit on 256 frames?"
+msgstr "Wie passen 270 Pflanzenansichten auf 256 Bildfelder?"
+
+#: piece/plasma-panel/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.plasma-panel.class.work.practice"
+msgid "Counting combinations"
+msgstr "Kombinationen zählen"
+
+#: piece/plasma-panel/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+#, fuzzy
+#| msgid "For each of 90 plant photographs you want a bare picture, one with a leaf labelled and one with a root labelled. The PLATO projector takes 256 pictures on 1 sheet of film. Can you fit the collection? What job would you give the orange dots on the glass?"
+msgctxt "piece.plasma-panel.class.work.pupil"
+msgid "A PLATO terminal projects photos from behind clear glass. Orange dots on the glass can spell words. You have 90 plant photos. Each needs 3 versions, plain, leaf labelled and root labelled. Will 256 film frames hold them all? How many can you leave free by using the dots?"
+msgstr "Zu jedem von 90 Pflanzenfotos brauchen Sie ein Bild ohne Text, eines mit beschriftetem Blatt und eines mit beschrifteter Wurzel. Der PLATO-Projektor fasst 256 Bilder auf 1 Filmbogen. Passt alles darauf? Welche Aufgabe bekommen die orangefarbenen Punkte auf dem Glas?"
+
+#: piece/plasma-panel/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.plasma-panel.class.work.teacher"
+msgid "Photographing each version needs 90 × 3 = 270 frames. That leaves 14 without a place. Putting only the bare pictures on film uses 90 frames and leaves 166 free. The terminal can draw either label in glowing orange over the same photograph. The letters have to line up with the projected image."
+msgstr "Jede Fassung zu fotografieren erfordert 90 × 3 = 270 Felder. Es fehlen 14. Nur die Fotos ohne Text belegen 90 Felder und lassen 166 frei. Das Terminal kann beide Beschriftungen einzeln in leuchtendem Orange über dasselbe Foto zeichnen. Die Buchstaben müssen genau zum projizierten Bild passen."
+
+#: piece/news-zipper/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.news-zipper.class.argue.hook"
+msgid "Who made news move round Times Square?"
+msgstr "Wer brachte die Nachrichten am Times Square zum Laufen?"
+
+#: piece/news-zipper/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.news-zipper.class.argue.practice"
+msgid "Weighing evidence for credit"
+msgstr "Belege für die Urheberschaft abwägen"
+
+#: piece/news-zipper/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.news-zipper.class.argue.pupil"
+msgid "You can save just 1 object for a case called Moving News. Would you take a strip of punched paper from Bickley’s earlier machine or a metal letter from the Times sign? Choose the name to put beside it. What claim about Reilly would you be willing to print?"
+msgstr "Für die Vitrine „Nachrichten in Bewegung“ dürfen Sie nur 1 Gegenstand retten. Wählen Sie einen Lochstreifen aus Bickleys früherer Maschine oder einen Metallbuchstaben der Times-Anzeige? Wessen Name kommt daneben? Was würden Sie über Reilly drucken lassen?"
+
+#: piece/news-zipper/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.news-zipper.class.argue.teacher"
+msgid "The strip gives Bickley a place for an earlier way of switching a moving sign. A metal letter singles out the method Cressman attributes to Wilde. The newspaper credited Reilly. Reporting that credit is defensible even if the case gives another person the lead. Neither object alone establishes who invented the whole sign."
+msgstr "Der Streifen würdigt Bickleys früheres Verfahren zum Schalten einer Laufschrift. Ein Metallbuchstabe hebt das Verfahren hervor, das Cressman Wilde zuschreibt. Die Zeitung nannte Reilly. Diese Zuschreibung lässt sich wiedergeben, auch wenn jemand anderes im Mittelpunkt der Vitrine steht. Keines der beiden Objekte allein belegt, wer die ganze Anzeige erfand."
+
+#: piece/eggcrate/
+#. Prediction before looking. Use the wording of the model button. One short invitation on the label and in the teacher list.
+msgctxt "piece.eggcrate.class.guess.hook"
+msgid "Do round bulbs need round holes?"
+msgstr "Brauchen runde Glühbirnen runde Löcher?"
+
+#: piece/eggcrate/
+#. Prediction before looking. Use the wording of the model button. What pupils practise in this note.
+msgctxt "piece.eggcrate.class.guess.practice"
+msgid "Shapes that tile a plane"
+msgstr "Formen, die eine Ebene lückenlos füllen"
+
+#: piece/eggcrate/
+#. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
+msgctxt "piece.eggcrate.class.guess.pupil"
+msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
+msgstr "Zeichnen Sie die Öffnung, die Sie um eine runde Glühbirne in einer Eierpalette erwarten. Wählen Sie „Nah an die Glühbirnen“. Fahren Sie 1 Öffnung mit dem Finger nach. Wie viele Wände teilen sich benachbarte Lampen?"
+
+#: piece/eggcrate/
+#. Prediction before looking. Use the wording of the model button. Answer for the teacher.
+#, fuzzy
+#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
+msgctxt "piece.eggcrate.class.guess.teacher"
+msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
+msgstr "Der Name lässt runde Mulden mit Lücken erwarten. Die Öffnungen haben gerade Seiten. Folgen Sie den dunklen Linien zu einer Kreuzung von 4 Zellen. Je zwei Nachbarn teilen sich 1 Wand. Ein Raster quadratischer Öffnungen nutzt jede Ecke und trennt trotzdem das Licht der einzelnen Lampen."
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.led-display.class.try.hook"
+msgid "Find the colours hiding in a white phone screen."
+msgstr "Finden Sie die Farben im weißen Handybildschirm."
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.led-display.class.try.practice"
+msgid "Adding coloured light"
+msgstr "Farbiges Licht addieren"
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.led-display.class.try.pupil"
+msgid "Away from the phone let 2 drops join on the plastic. Hold it level above a white part of the screen. Look down through the drop. Can you separate the colours by lifting the plastic slightly? Keep openings dry."
+msgstr "Lassen Sie abseits des Handys 2 Tropfen auf dem Kunststoff zusammenlaufen. Halten Sie ihn waagerecht über eine weiße Bildschirmstelle. Blicken Sie von oben durch den Tropfen. Können Sie die Farben trennen, wenn Sie den Kunststoff etwas anheben? Halten Sie Öffnungen trocken."
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.led-display.class.try.teacher"
+msgid "A curved drop magnifies the pattern of coloured dots or bars. Try a smaller drop, a different height or a coarser screen. Some dots stay too fine to resolve. White combines several colours. The stadium model uses separate lamps large enough to see up close. The phone may use filters over a backlight."
+msgstr "Der gewölbte Tropfen vergrößert das Muster aus farbigen Punkten oder Streifen. Versuchen Sie einen kleineren Tropfen, eine andere Höhe oder ein gröberes Display. Manche Punkte bleiben zu fein. Weiß vereint mehrere Farben. Die Lampen im Stadionmodell sind aus der Nähe einzeln zu sehen. Das Handy kann Farbfilter vor einer Hintergrundbeleuchtung nutzen."
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.led-display.class.try.kit"
+msgid "Phone in a sealed clear bag, stiff clear plastic, water, dropper"
+msgstr "Handy im dicht verschlossenen Klarsichtbeutel, feste durchsichtige Kunststoffplatte, Wasser und Pipette"
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.led-display.class.work.hook"
+msgid "Could every blue lamp fail without changing the amber score?"
+msgstr "Können alle blauen Lampen ausfallen, ohne die bernsteinfarbene Punktzahl zu verändern?"
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.led-display.class.work.practice"
+msgid "Fractions of a set"
+msgstr "Bruchteile einer Menge"
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.led-display.class.work.pupil"
+msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
+msgstr "Die bernsteinfarbene Punktzahl sieht richtig aus. Ein leuchtender Bildpunkt hat eine rote, eine grüne und eine blaue Lampe. Welcher Anteil könnte defekt sein? Wie prüfen Sie das?"
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.led-display.class.work.teacher"
+msgid "Amber needs red and green. Every blue lamp could be dead, 1 in every 3. Light the whole board blue to check them. A score alone also leaves unlit spaces untested, so even more faults could hide there."
+msgstr "Bernsteinfarbenes Licht braucht Rot und Grün. Alle blauen Lampen könnten ausfallen, also 1 von 3. Lassen Sie zur Prüfung die ganze Tafel blau leuchten. Der Spielstand allein prüft auch die dunklen Stellen nicht. Dort könnten weitere Fehler stecken."
+
+#: piece/oled/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.oled.class.argue.hook"
+msgid "Does moving a blue square by 1 pixel protect it?"
+msgstr "Schützt man ein blaues Quadrat durch Verschieben um 1 Pixel?"
+
+#: piece/oled/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.oled.class.argue.practice"
+msgid "Reducing uneven wear"
+msgstr "Ungleichen Verschleiß verringern"
+
+#: piece/oled/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.oled.class.argue.pupil"
+msgid "A blue recording light is a square 8 pixels wide on a black OLED. You can move it sideways and back at regular intervals. Compare a jump of 1 pixel with a jump of 8. How far would you let it jump before the movement became distracting?"
+msgstr "Auf einem schwarzen OLED ist die blaue Aufnahmeanzeige ein Quadrat von 8 Pixeln Breite. Sie können es regelmäßig seitlich versetzen und zurückholen. Vergleichen Sie Sprünge um 1 und um 8 Pixel. Wie weit darf es springen, bevor es ablenkt?"
+
+#: piece/oled/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.oled.class.argue.teacher"
+msgid "A tiny shift keeps the signal almost still but leaves 7 columns lit in both positions. Swapping with a whole empty square gives every blue pixel a rest for half the time if the intervals match. The signal now jumps its full width. Blue is the colour that wears first on this panel."
+msgstr "Eine kleine Verschiebung fällt kaum auf, lässt aber in beiden Stellungen 7 Spalten leuchten. Beim Wechsel mit einem ganzen leeren Quadrat in gleichen Zeitabständen ruht jedes blaue Pixel die halbe Zeit. Nun springt das Signal um seine volle Breite. Blau verschleißt bei diesem Display zuerst."
+
+#: piece/quantum-dot/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.quantum-dot.class.work.hook"
+msgid "Cut a crystal smaller. Which way does its colour shift?"
+msgstr "Der Kristall wird kleiner. In welche Richtung verschiebt sich die Farbe?"
+
+#: piece/quantum-dot/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.quantum-dot.class.work.practice"
+msgid "Volume and scale"
+msgstr "Volumen und Maßstab"
+
+#: piece/quantum-dot/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.quantum-dot.class.work.pupil"
+msgid "Yekimov studied crystals about 2 to 30 nanometres across. Imagine a cube of side 30 nanometres. How many cubes of side 2 nanometres could you cut from it? In the display, which way does the light shift as the crystals get smaller?"
+msgstr "Yekimov untersuchte etwa 2 bis 30 Nanometer breite Kristalle. Stellen Sie sich einen Würfel mit 30 Nanometern Kantenlänge vor. Wie viele Würfel mit 2 Nanometern Kantenlänge lassen sich daraus schneiden? Zu welcher Farbe verschiebt sich das Licht im Display bei kleineren Kristallen?"
+
+#: piece/quantum-dot/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.quantum-dot.class.work.teacher"
+msgid "30 ÷ 2 = 15 fit along each edge. That gives 15 × 15 × 15 = 3,375 small cubes with no waste. Smaller dots of the same material give bluer light. The sizes come from crystals in glass. They are not measurements of the display wells."
+msgstr "Auf jede Kante passen 30 ÷ 2 = 15. Das ergibt 15 × 15 × 15 = 3375 kleine Würfel ohne Verschnitt. Kleinere Punkte aus demselben Material liefern blaueres Licht. Die Größen stammen von Kristallen in Glas. Sie sind keine Messwerte der Vertiefungen im Display."
+
+#: piece/transparent-display/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.transparent-display.class.argue.hook"
+msgid "Can a window write in black by day and glow tonight?"
+msgstr "Kann ein Schaufenster tagsüber schwarz schreiben und nachts leuchten?"
+
+#: piece/transparent-display/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.transparent-display.class.argue.practice"
+msgid "Designing for changing light"
+msgstr "Für wechselndes Licht gestalten"
+
+#: piece/transparent-display/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.transparent-display.class.argue.pupil"
+msgid "A shop wants a black price on the glass in front of a white clock by day and a glowing price after closing. You may fit 1 pane and leave the shop dark at night. Which half of the brief would you give up? Explain what a black pixel would do to the clock."
+msgstr "Ein Laden will tagsüber einen schwarzen Preis auf dem Glas vor einer weißen Uhr und nach Ladenschluss einen leuchtenden Preis. Sie dürfen 1 Scheibe einsetzen. Nachts ist der Laden dunkel. Auf welche Hälfte des Auftrags verzichten Sie? Was macht ein schwarzes Pixel mit dem Blick auf die Uhr?"
+
+#: piece/transparent-display/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.transparent-display.class.argue.teacher"
+msgid "A pane that blocks light can draw dark numbers over the white clock by day. It needs light behind it. A pane that adds light serves the night audience. Sending black just switches off its lamps and the white clock shows through. A shop that values an unobstructed view might choose the second pane even during the day."
+msgstr "Eine Scheibe, die Licht sperrt, kann tagsüber dunkle Ziffern vor die weiße Uhr setzen. Sie braucht Licht von hinten. Eine leuchtende Scheibe hilft nachts. Der Befehl Schwarz schaltet nur die Lampen aus, die weiße Uhr bleibt sichtbar. Wer freie Sicht in den Laden möchte, wählt vielleicht auch tagsüber die zweite Scheibe."
+
+#: piece/flexible-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.flexible-display.class.work.hook"
+msgid "How much further round is the outside of a rolled screen?"
+msgstr "Wie viel länger ist eine Runde außen um ein aufgerolltes Display?"
+
+#: piece/flexible-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.flexible-display.class.work.practice"
+msgid "Circumference and percentage change"
+msgstr "Umfang und prozentuale Änderung"
+
+#: piece/flexible-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.flexible-display.class.work.pupil"
+msgid "Sony rolled a screen 0.08 mm thick round a cylinder of radius 4 mm. Trace 1 turn with your finger. How much longer is the path along the outside than along the inside? Give the difference in millimetres and as a percentage of the inside path."
+msgstr "Sony wickelte ein 0,08 mm dickes Display um einen Zylinder mit 4 mm Radius. Folgen Sie mit dem Finger 1 Windung. Wie viel länger ist der Weg außen als innen? Geben Sie die Differenz in Millimetern und in Prozent des inneren Wegs an."
+
+#: piece/flexible-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.flexible-display.class.work.teacher"
+msgid "The inner path is 2 × π × 4, about 25.13 mm. The outer radius is 4.08 mm. The extra distance is 2 × π × 0.08, about 0.50 mm. The paths differ by 0.08 ÷ 4 × 100 = 2%. The outside must go further. This compares paths, without telling us how much any layer stretches from flat."
+msgstr "Innen sind es 2 × π × 4, etwa 25,13 mm. Der Außenradius beträgt 4,08 mm. Der zusätzliche Weg ist 2 × π × 0,08, etwa 0,50 mm. Die Wege unterscheiden sich um 0,08 ÷ 4 × 100 = 2 %. Außen ist der Weg länger. Daraus folgt nicht, wie stark sich einzelne Schichten gegenüber dem flachen Zustand dehnen."
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.camera-obscura.class.try.hook"
+msgid "Raise a torch and watch its image fall."
+msgstr "Heben Sie eine Taschenlampe und beobachten Sie, wie ihr Bild sinkt."
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.camera-obscura.class.try.practice"
+msgid "Light travelling in straight lines"
+msgstr "Geradlinige Lichtausbreitung"
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.camera-obscura.class.try.pupil"
+msgid "Fix foil over one end and paper over the other. Aim the hole at a torch 1 metre away in a dim room. Watch the paper as your partner raises the torch. Keep light out of eyes. Never aim at the sun."
+msgstr "Spannen Sie Folie über ein Ende und Papier über das andere. Richten Sie das Loch im Halbdunkel auf eine 1 Meter entfernte Taschenlampe. Beobachten Sie das Papier, während jemand die Lampe hebt. Leuchten Sie niemandem in die Augen. Niemals auf die Sonne richten."
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.camera-obscura.class.try.teacher"
+msgid "Prepare a pinhole in the foil. Use a tube 5 to 8 cm across. The patch moves down. A line from the raised lamp through the hole reaches the lower part of the paper. Keep both ends taut. Shade the paper. Bring the torch closer if the patch is faint. This little chamber follows 1 light in place of a town and has no lens setting."
+msgstr "Vorab ein Nadelloch in die Folie stechen. Eine Röhre mit 5 bis 8 cm Durchmesser nehmen. Der Fleck sinkt. Eine Gerade von der angehobenen Lampe durch das Loch trifft den unteren Teil des Papiers. Beide Enden straff halten. Das Papier abschatten. Bei schwachem Fleck die Lampe näher holen. Diese kleine Kammer zeigt 1 Licht statt einer Stadt und hat keine einstellbare Linse."
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.camera-obscura.class.try.kit"
+msgid "Cardboard tube 10 cm long, pierced foil, wax paper, 2 bands, battery torch"
+msgstr "10 cm lange Pappröhre, gelochte Alufolie, Wachspapier, 2 Gummibänder und batteriebetriebene Taschenlampe"
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.shadow-play.class.try.hook"
+msgid "Give a shadow bird a twin, then make one disappear."
+msgstr "Verdoppeln Sie einen Schattenvogel und lassen Sie einen der beiden verschwinden."
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.shadow-play.class.try.practice"
+msgid "Light and shadows"
+msgstr "Licht und Schatten"
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.shadow-play.class.try.pupil"
+msgid "Can you give the bird a twin? Aim both torches at the paper, away from eyes. Hold the pencil upright between the lights and paper. Spread the torches apart until you see 2 shadows. From behind the torches, cover the left torch. Which shadow disappears?"
+msgstr "Können Sie dem Vogel einen Zwilling geben? Richten Sie beide Lampen aufs Papier, weg von den Augen. Halten Sie den Stift senkrecht zwischen Lampen und Papier. Rücken Sie die Lampen auseinander, bis Sie 2 Schatten sehen. Decken Sie von hinten die linke Lampe ab. Welcher Schatten verschwindet?"
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.shadow-play.class.try.teacher"
+msgid "In a dim room, a partner can hold the paper upright. The pencil plays the bird. The pencil blocks light from the left torch on its way to the right of the paper. Covering that torch therefore removes the right shadow. If the shadows merge, moving the pencil slightly away from the paper helps. The audience watches through cloth lit by 1 flame. Here pupils face the paper from the lamp side."
+msgstr "Im Halbdunkel kann jemand das Papier aufrecht halten. Der Stift spielt den Vogel. Er hält Licht der linken Lampe auf dem Weg zur rechten Papierseite auf. Deckt man diese Lampe ab, verschwindet der rechte Schatten. Verschmelzen die Schatten, hilft etwas mehr Abstand zwischen Stift und Papier. Das Publikum schaut durch Stoff, den 1 Flamme beleuchtet. Hier sieht die Klasse von der Lampenseite aufs Papier."
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.shadow-play.class.try.kit"
+msgid "2 battery torches, white paper and a pencil"
+msgstr "2 batteriebetriebene Taschenlampen, weißes Papier und ein Bleistift"
+
+#: piece/magic-lantern/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.magic-lantern.class.argue.hook"
+msgid "How would you make a skeleton take off its skull?"
+msgstr "Wie könnte ein Skelett seinen Schädel abnehmen?"
+
+#: piece/magic-lantern/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.magic-lantern.class.argue.practice"
+msgid "Movement and dissolving images"
+msgstr "Bewegung und Überblendung"
+
+#: piece/magic-lantern/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.magic-lantern.class.argue.pupil"
+msgid "Huygens drew a skeleton taking off its skull. You can give the skull a lever on a moving slide or fade between 2 lanterns, one showing the skull on the neck and one showing it in the hand. Which would you use to make the audience gasp? What happens halfway through?"
+msgstr "Huygens zeichnete ein Skelett, das seinen Schädel abnimmt. Sie können den Schädel mit einem Hebel auf einer beweglichen Platte führen oder zwischen 2 Laternen überblenden. Eine zeigt ihn auf dem Hals, die andere in der Hand. Wie überraschen Sie das Publikum? Was sieht man auf halbem Weg?"
+
+#: piece/magic-lantern/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.magic-lantern.class.argue.teacher"
+msgid "A lever can carry a single solid skull through the air. A fade can put a pale skull in both places at once. That suits a ghost story. To keep the ribs still during the fade the projectionist must line up the enlarged skeletons from both lenses."
+msgstr "Ein Hebel kann einen einzigen festen Schädel durch die Luft bewegen. Eine Überblendung kann an beiden Stellen zugleich einen blassen Schädel zeigen. Das passt zu einer Geistergeschichte. Damit die Rippen beim Überblenden stillstehen, muss man die vergrößerten Skelette aus beiden Objektiven genau zur Deckung bringen."
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.liquid-crystal.class.try.hook"
+msgid "Make a strip of clear tape light up."
+msgstr "Bringen Sie einen durchsichtigen Klebestreifen zum Leuchten."
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.liquid-crystal.class.try.practice"
+msgid "Polarised light"
+msgstr "Polarisiertes Licht"
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.liquid-crystal.class.try.pupil"
+msgid "Overlap the filters above bright white paper. Turn one until the paper looks dark. Stick a diagonal strip of tape on the sleeve. Slide it between the filters. Can you light up just the strip? Turn the sleeve slowly."
+msgstr "Legen Sie die Filter über hell beleuchtetem weißem Papier übereinander. Drehen Sie einen, bis das Papier dunkel erscheint. Kleben Sie einen Streifen schräg auf die Hülle. Schieben Sie die Hülle zwischen die Filter. Können Sie nur den Streifen aufhellen? Drehen Sie die Hülle langsam."
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.liquid-crystal.class.try.teacher"
+msgid "Light can get through where the tape changes its polarisation. The strip can brighten or show colours against a dark field. Test the tape first as some brands give little change. Try another roll and check that the bare sleeve stays dark. Turning the sleeve moves the whole pattern. In the panel a voltage changes the liquid crystal between fixed filters."
+msgstr "Wo das Klebeband die Polarisation verändert, kann Licht hindurchtreten. Der Streifen kann vor dunklem Hintergrund hell oder farbig erscheinen. Testen Sie das Band vorher, manche Sorten bewirken wenig. Probieren Sie eine andere Rolle und prüfen Sie, ob die Hülle allein dunkel bleibt. Beim Drehen bewegt sich das ganze Muster. Im Display verändert eine Spannung den Flüssigkristall zwischen festen Filtern."
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.liquid-crystal.class.try.kit"
+msgid "2 polarising sheets, clear packing tape, clear sleeve, white paper"
+msgstr "2 Polarisationsfolien, durchsichtiges Paketband, Klarsichthülle und weißes Papier"
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.hidden-lcd.class.try.hook"
+msgid "Make a calculator display disappear with a turn of your wrist."
+msgstr "Lassen Sie die Anzeige eines Taschenrechners mit einer Handbewegung verschwinden."
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.hidden-lcd.class.try.practice"
+msgid "Polarised light"
+msgstr "Polarisiertes Licht"
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.hidden-lcd.class.try.pupil"
+msgid "Enter 8888. Cover half the display with the filter. Find the brightest position. Turn it slowly through 90 degrees. Can you make the covered half go dark while the uncovered digits stay clear? Keep the calculator intact."
+msgstr "Geben Sie 8888 ein. Bedecken Sie die halbe Anzeige mit dem Filter. Suchen Sie die hellste Stellung. Drehen Sie ihn langsam um 90 Grad. Können Sie die bedeckte Hälfte verdunkeln, während die freien Ziffern deutlich bleiben? Lassen Sie den Rechner unversehrt."
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.hidden-lcd.class.try.teacher"
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
+msgstr "Testen Sie einen anderen Rechner, wenn der Kontrast kaum wechselt. Der Rechner hat schon einen vorderen Filter. Ein zusätzlicher gedrehter Filter kann das austretende Licht sperren. Dem Museumsbildschirm fehlt der vordere Filter. Dort macht der lose Filter ein Bild auf weißer Fläche sichtbar. Eine weitere Vierteldrehung kehrt den Kontrast um."
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.hidden-lcd.class.try.kit"
+msgid "LCD calculator and a polarising filter"
+msgstr "Taschenrechner mit LCD und ein Polarisationsfilter"
+
+#: piece/micromirror/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.micromirror.class.work.hook"
+msgid "Get 8 shades from a mirror with just 2 positions."
+msgstr "Erzeugen Sie 8 Helligkeitsstufen mit nur 2 Spiegelstellungen."
+
+#: piece/micromirror/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.micromirror.class.work.practice"
+msgid "Binary numbers"
+msgstr "Binärzahlen"
+
+#: piece/micromirror/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.micromirror.class.work.pupil"
+msgid "You can give a mirror 3 instructions per picture. Each sends light into the lens or away from it. Try 3 equal time slots. How many different totals of light reach the screen? Can you make more shades, including black, by giving the slots lengths of 1, 2 and 4 ticks?"
+msgstr "Sie können einem Spiegel pro Bild 3 Befehle geben. Jeder lenkt Licht ins Objektiv oder daran vorbei. Versuchen Sie 3 gleich lange Zeitfenster. Wie viele verschiedene Lichtmengen erreichen die Leinwand? Ergeben Fenster von 1, 2 und 4 Takten mehr Abstufungen einschließlich Schwarz?"
+
+#: piece/micromirror/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.micromirror.class.work.teacher"
+msgid "Equal slots give 4 totals, with 0, 1, 2 or 3 slots lit. Unequal slots give every total from 0 to 7 ticks. For 5 ticks send light to the lens for 4 and 1, and to the absorber for 2. That gives 8 levels with the same number of choices. Assume steady light, the same total picture time and instant flips."
+msgstr "Gleiche Fenster ergeben 4 Summen mit 0, 1, 2 oder 3 hellen Fenstern. Ungleiche ergeben jede Summe von 0 bis 7 Takten. Für 5 Takte Licht in den Fenstern für 4 und 1 zum Objektiv lenken, im Fenster für 2 zum Absorber. Das ergibt 8 Stufen bei gleich vielen Entscheidungen. Vorausgesetzt sind gleichmäßiges Licht, gleiche Gesamtbilddauer und sofortiges Umschalten."
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.scanning-fiber.class.try.hook"
+msgid "Find the beat that makes spaghetti swing furthest."
+msgstr "Bei welchem Takt schwingt eine Spaghettinudel am weitesten aus?"
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.scanning-fiber.class.try.practice"
+msgid "Resonance"
+msgstr "Resonanz"
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.scanning-fiber.class.try.pupil"
+msgid "Stand a strand upright in your hand with clay on top. Keep it below shoulder height and away from faces. Move your hand a tiny distance sideways and back. Slowly change the beat. When does the tip swing widest? Stop before the strand bends far."
+msgstr "Halten Sie eine einzelne Spaghettinudel mit der Knete oben senkrecht in der Hand. Bleiben Sie unter Schulterhöhe und fern von Gesichtern. Bewegen Sie die Hand ganz wenig seitwärts und zurück. Ändern Sie langsam den Takt. Wann schwingt die Spitze am weitesten? Hören Sie auf, bevor sich die Nudel stark biegt."
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.scanning-fiber.class.try.teacher"
+msgid "A small regular movement near the natural frequency builds a larger swing at the tip. If the beat is hard to find, gently move the tip aside 1 cm, let go and copy its rhythm. The clay makes the motion easy to follow. The display drives a bare fibre in 2 directions to make a spiral. Here the tip swings along a line."
+msgstr "Eine kleine regelmäßige Bewegung nahe der Eigenfrequenz verstärkt den Ausschlag der Spitze. Falls der Takt schwer zu finden ist, die Spitze vorsichtig 1 cm zur Seite bewegen, loslassen und den Rhythmus nachahmen. Die Knete macht die Bewegung gut sichtbar. Das Display bewegt eine blanke Faser in 2 Richtungen zu einer Spirale. Hier schwingt die Spitze entlang einer Linie."
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.scanning-fiber.class.try.kit"
+msgid "Dry spaghetti and a pea sized ball of modelling clay"
+msgstr "Eine trockene Spaghettinudel und eine erbsengroße Kugel Knete"
+
+#: piece/projection-mapping/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.projection-mapping.class.argue.hook"
+msgid "What happens when a filmed chair moves but its screen stays?"
+msgstr "Was passiert, wenn sich der gefilmte Stuhl bewegt, seine Leinwand aber stehen bleibt?"
+
+#: piece/projection-mapping/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.projection-mapping.class.argue.practice"
+msgid "Matching a projection to an object"
+msgstr "Eine Projektion an einen Gegenstand anpassen"
+
+#: piece/projection-mapping/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.projection-mapping.class.argue.pupil"
+msgid "Imagine a white chair in Naimark’s filmed room. In the film someone pulls it out from the table. For the replay you have 1 real chair. Where would you fix it? Describe the moment when the projected pattern leaves the chair and say why you would keep that moment."
+msgstr "Stellen Sie sich in Naimarks gefilmtem Zimmer einen weißen Stuhl vor. Jemand zieht ihn im Film vom Tisch weg. Zum Abspielen haben Sie 1 echten Stuhl. Wo befestigen Sie ihn? Beschreiben Sie den Moment, in dem sich das projizierte Muster vom Stuhl löst. Warum behalten Sie diesen Moment?"
+
+#: piece/projection-mapping/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.projection-mapping.class.argue.teacher"
+msgid "Start with the chair tucked in and the picture fits until the person moves it. The pattern then falls on whatever lies behind the missing chair. Put the chair at the final position and the film can end with the pattern settling into place. The same recorded movement can make an object seem to come apart or come together."
+msgstr "Steht der Stuhl am Tisch, passt das Bild, bis ihn jemand bewegt. Dann fällt das Muster auf das, was hinter dem fehlenden Stuhl liegt. Steht der Stuhl in der Endposition, kann der Film damit enden, dass das Muster seinen Platz findet. Dieselbe aufgezeichnete Bewegung kann ein Objekt scheinbar zerlegen oder zusammensetzen."
+
+#: piece/gyricon/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.gyricon.class.work.hook"
+msgid "Can you erase a letter by switching off the power?"
+msgstr "Lässt sich ein Buchstabe durch Abschalten des Stroms löschen?"
+
+#: piece/gyricon/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.gyricon.class.work.practice"
+msgid "Electric fields and rotation"
+msgstr "Elektrische Felder und Drehung"
+
+#: piece/gyricon/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+#, fuzzy
+#| msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
+msgctxt "piece.gyricon.class.work.pupil"
+msgid "A Gyricon sheet starts white. An electric field flips beads to show a black X. You lift the electrode. What stays on the sheet and why? Now reverse the field to erase the X. Trace the path of a black half. How far has the bead turned in all?"
+msgstr "Sheridon schrieb ein X auf ein etwa 2 cm breites Gyricon-Quadrat. Beginnen Sie mit Weiß nach vorn. Drehen Sie die entsprechenden Kügelchen mit einer X-förmigen Elektrode auf Schwarz. Heben Sie diese ab. Setzen Sie sie mit umgekehrtem Feld wieder auf. Skizzieren Sie beide Phasen. Wie weit hat sich jedes Kügelchen im X insgesamt gedreht?"
+
+#: piece/gyricon/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.gyricon.class.work.teacher"
+msgid "The X stays black when the electrode lifts. A field turns the differently charged halves of each bead. Removing the field leaves them in place. Reversing it brings white back to the front and erases the X. Each complete flip takes half a turn. The total travel is 2 × 180 = 360 degrees, even if a bead turns back along the same path. The beads outside the X stay still."
+msgstr "Beim Abheben bleibt das X schwarz. Ein Feld dreht die unterschiedlich geladenen Hälften jedes Kügelchens. Ohne Feld bleiben sie in Stellung. Das umgekehrte Feld bringt Weiß nach vorn und löscht das X. Jeder Wechsel braucht eine halbe Drehung. Der gesamte Weg beträgt 2 × 180 = 360 Grad, auch wenn ein Kügelchen auf demselben Weg zurückkehrt. Außerhalb des X bleiben die Kügelchen stehen."
+
+#: piece/electrophoretic-ink/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.electrophoretic-ink.class.argue.hook"
+msgid "What price stays on the shelf if the battery dies?"
+msgstr "Welcher Preis bleibt am Regal stehen, wenn die Batterie leer ist?"
+
+#: piece/electrophoretic-ink/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.electrophoretic-ink.class.argue.practice"
+msgid "Planning for a power failure"
+msgstr "Einen Stromausfall einplanen"
+
+#: piece/electrophoretic-ink/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.electrophoretic-ink.class.argue.pupil"
+msgid "Your shelf label must change from £8 to £5. You can send the new price straight away or first send a blank page that brings white pigment to the top of every capsule. Suppose the battery fails. Which order would you choose? Name a moment when your choice could go wrong."
+msgstr "Das Preisschild soll von 8 auf 5 Pfund wechseln. Sie können den neuen Preis direkt senden oder erst eine leere Seite, die weißes Pigment in jeder Kapsel nach oben bringt. Angenommen, die Batterie fällt aus. Welche Reihenfolge wählen Sie? Wann könnte Ihre Wahl schiefgehen?"
+
+#: piece/electrophoretic-ink/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.electrophoretic-ink.class.argue.teacher"
+msgid "If the battery dies after a blank page, the shelf shows no price. That avoids displaying £8 but leaves the shopper guessing. Sending £5 directly needs only 1 message and avoids a deliberate blank page. If power fails before that message arrives, the particles stay put and £8 still looks valid. Neither choice helps if the battery dies before either message."
+msgstr "Nach einer leeren Seite bleibt beim Ausfall kein Preis sichtbar. Das vermeidet die 8 Pfund, lässt aber die Kundschaft rätseln. Direkt 5 Pfund zu senden erfordert nur 1 Nachricht und vermeidet die absichtliche Leerseite. Fehlt vor dem Empfang der Strom, bleiben die Teilchen stehen und 8 Pfund scheinen noch gültig. Keine Wahl hilft, wenn die Batterie vor der ersten Nachricht ausfällt."
+
+#: piece/electrowetting/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.electrowetting.class.work.hook"
+msgid "Does a faster voltage rise move the oil twice as fast?"
+msgstr "Bewegt sich das Öl bei schnellerem Spannungsanstieg doppelt so schnell?"
+
+#: piece/electrowetting/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.electrowetting.class.work.practice"
+msgid "Testing proportionality"
+msgstr "Proportionalität prüfen"
+
+#: piece/electrowetting/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.electrowetting.class.work.pupil"
+msgid "Water pushes oil aside in a pixel 150 micrometres across. A test doubled the rate of voltage rise. The response time fell from 1.73 to 0.96 milliseconds. Would you promise that doubling the rate halves the time?"
+msgstr "Wasser drückt in einem 150 Mikrometer breiten Pixel Öl zur Seite. Ein Versuch verdoppelte die Anstiegsgeschwindigkeit der Spannung. Die Reaktionszeit sank von 1,73 auf 0,96 Millisekunden. Würden Sie versprechen, dass die doppelte Geschwindigkeit die Zeit halbiert?"
+
+#: piece/electrowetting/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.electrowetting.class.work.teacher"
+msgid "Half of 1.73 is 0.865 milliseconds. The oil took 0.095 milliseconds longer than that. The researchers raised the voltage by 0.2 then 0.4 volts per millisecond in separate tests. Even faster rises of 0.9 and 1.4 both gave 0.58 milliseconds. A faster rise did not always buy a faster response."
+msgstr "Die Hälfte von 1,73 ist 0,865 Millisekunden. Das Öl brauchte 0,095 Millisekunden länger. Die Forschenden erhöhten die Spannung in getrennten Versuchen um 0,2 und dann 0,4 Volt pro Millisekunde. Noch schnellere Anstiege von 0,9 und 1,4 ergaben beide 0,58 Millisekunden. Ein schnellerer Anstieg brachte nicht immer eine schnellere Reaktion."
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.interferometric-modulator.class.try.hook"
+msgid "Watch colours move as a soap film gets thinner."
+msgstr "Verfolgen Sie die Farben einer dünner werdenden Seifenhaut."
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.interferometric-modulator.class.try.practice"
+msgid "Interference of light"
+msgstr "Interferenz von Licht"
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.interferometric-modulator.class.try.pupil"
+msgid "In the saucer mix 1 part liquid with 10 parts water for a thin film. Dip the rim. Turn the opening sideways above brightly lit paper. Where do you see colour fade first? Keep liquid away from eyes. Wash hands afterwards."
+msgstr "Mischen Sie auf dem Unterteller 1 Teil Spülmittel mit 10 Teilen Wasser für eine dünne Haut. Tauchen Sie den Rand ein. Drehen Sie die Öffnung über hell beleuchtetem Papier zur Seite. Wo verblasst die Farbe zuerst? Halten Sie die Flüssigkeit von Augen fern. Waschen Sie danach die Hände."
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.interferometric-modulator.class.try.teacher"
+msgid "Look for moving bands and a dark patch near the top as the film drains. Dip again if it bursts. Tilt it to catch light from the paper. Reflections from the 2 faces of the film interfere. Here gravity changes the thickness. The display moves a mirror electrically and its smallest gap favours ultraviolet light."
+msgstr "Achten Sie beim Ablaufen auf wandernde Streifen und eine dunkle Stelle oben. Platzt die Haut, erneut eintauchen. Kippen Sie die Öffnung zum Licht vom Papier. Die Reflexionen an den 2 Seiten der Haut interferieren. Hier ändert die Schwerkraft die Dicke. Das Display bewegt einen Spiegel elektrisch. Der kleinste Abstand begünstigt ultraviolettes Licht."
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.interferometric-modulator.class.try.kit"
+msgid "Small black plastic pot with a smooth rim, saucer, white paper, washing up liquid, water"
+msgstr "Kleiner schwarzer Kunststoffbecher mit glattem Rand, Unterteller, weißes Papier, Spülmittel und Wasser"
+
+#: piece/electrochromic/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.electrochromic.class.argue.hook"
+msgid "Can a slow change from 2 to 5 accidentally show 8?"
+msgstr "Kann beim langsamen Wechsel von 2 auf 5 eine 8 erscheinen?"
+
+#: piece/electrochromic/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.electrochromic.class.argue.practice"
+msgid "Timing a change of signal"
+msgstr "Einen Signalwechsel zeitlich abstimmen"
+
+#: piece/electrochromic/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.electrochromic.class.argue.pupil"
+msgid "Sketch a 2 and a 5 using the 7 printed bars. Your label has to change from 2 to 5. The bars take seconds to clear or darken. Would you start both changes together or wait for the old sides to clear first? What might a passing reader see?"
+msgstr "Zeichnen Sie mit den 7 gedruckten Balken eine 2 und eine 5. Das Schild muss von 2 auf 5 wechseln. Die Balken brauchen Sekunden zum Aufhellen oder Abdunkeln. Starten Sie beides zugleich oder lassen Sie erst die alten Seiten verblassen? Was könnte man im Vorbeigehen lesen?"
+
+#: piece/electrochromic/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.electrochromic.class.argue.teacher"
+msgid "Changing together saves time. If the old sides are still dark when the new ones appear, all 7 bars may show an 8. Clearing the old sides first leaves just the horizontal bars. That takes longer but gives a reader a reason to wait. The 8 is a possible reading during a change, not a promised frame of the model."
+msgstr "Gleichzeitiges Umschalten spart Zeit. Sind die alten Seiten noch dunkel, wenn die neuen erscheinen, können alle 7 Balken eine 8 zeigen. Löscht man die alten Seiten zuerst, bleiben nur die Querbalken. Das dauert länger, lädt aber zum Warten ein. Die 8 ist eine mögliche Lesart beim Wechsel, kein garantiertes Bild im Modell."
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.peppers-ghost.class.try.hook"
+msgid "Stand a ghost above a phone with clear plastic."
+msgstr "Lassen Sie mit klarem Kunststoff einen Geist über dem Handy erscheinen."
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.peppers-ghost.class.try.practice"
+msgid "Partial reflection"
+msgstr "Teilreflexion"
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+#, fuzzy
+#| msgid "Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?"
+msgctxt "piece.peppers-ghost.class.try.pupil"
+msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
+msgstr "Legen Sie das Handy mit einer hellen Form auf Schwarz flach hin. Stellen Sie das Spielzeug dahinter. Halten Sie die Platte dazwischen, um 45 Grad über dem Bildschirm zu Ihnen geneigt. Schauen Sie über das Handy durch die Platte. Kann die Form neben dem Spielzeug schweben?"
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.peppers-ghost.class.try.teacher"
+msgid "Dim the room and adjust the tilt until the shape appears upright. The plastic reflects the bright shape and lets light from the toy through. The black background adds little light. One sheet does the work of one side of Science World’s pyramid. The theatre model reflects a figure lit in a pit instead of a phone."
+msgstr "Dimmen Sie das Licht und ändern Sie die Neigung, bis die Form aufrecht erscheint. Die Platte spiegelt die helle Form und lässt Licht vom Spielzeug durch. Der schwarze Hintergrund trägt kaum Licht bei. Eine Platte ersetzt eine Seite der Pyramide von Science World. Das Theatermodell spiegelt statt eines Handys eine in einer Grube beleuchtete Figur."
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.peppers-ghost.class.try.kit"
+msgid "Phone, stiff clear plastic sheet and a small toy"
+msgstr "Handy, feste durchsichtige Kunststoffplatte und kleines Spielzeug"
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.peppers-ghost.class.argue.hook"
+msgid "Make a chair give away the ghost’s secret."
+msgstr "Lassen Sie einen Stuhl das Geheimnis des Geistes verraten."
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.peppers-ghost.class.argue.practice"
+msgid "Lighting a stage"
+msgstr "Bühnenbeleuchtung"
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.peppers-ghost.class.argue.pupil"
+msgid "Your theatre can light the chair or leave it in shadow while the ghost walks across it. Should the audience be able to see the seat through the ghost? Make a choice for a play where the audience must decide whether a visitor is alive."
+msgstr "Im Theater können Sie den Stuhl beleuchten oder im Schatten lassen, während der Geist hindurchgeht. Soll das Publikum den Sitz durch den Geist sehen? Entscheiden Sie für ein Stück, in dem das Publikum herausfinden soll, ob ein Besucher lebt."
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.peppers-ghost.class.argue.teacher"
+msgid "A lit chair sends light through the glass even where the figure appears. Seeing the seat through a coat can give the secret away on purpose. Keeping the chair dark removes that clue and makes the reflected visitor easier to mistake for an actor standing on stage."
+msgstr "Ein beleuchteter Stuhl schickt auch dort Licht durch die Scheibe, wo die Figur erscheint. Ein durch den Mantel sichtbarer Sitz kann den Trick absichtlich verraten. Bleibt der Stuhl dunkel, fehlt dieser Hinweis. Dann hält man den gespiegelten Besucher leichter für einen Schauspieler auf der Bühne."
+
+#: piece/illusion-transmitter/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+#, fuzzy
+#| msgid "How could a close shot give Thomas the wrong credit?"
+msgctxt "piece.illusion-transmitter.class.argue.hook"
+msgid "What did Valerie Thomas add to a trick with a lamp?"
+msgstr "Wie könnte eine Nahaufnahme Thomas die falsche Erfindung zuschreiben?"
+
+#: piece/illusion-transmitter/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.illusion-transmitter.class.argue.practice"
+msgid "Giving credit for an invention"
+msgstr "Eine Erfindung richtig zuordnen"
+
+#: piece/illusion-transmitter/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+#, fuzzy
+#| msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
+msgctxt "piece.illusion-transmitter.class.argue.pupil"
+msgid "Valerie Thomas saw a bulb appear to glow in an empty socket in 1976. Her device sent an image from one box to another. You have 12 words for a museum caption. What should it credit her with? Defend the detail you leave out."
+msgstr "Drehen Sie eine stumme Hommage an Valerie Thomas in 1 Einstellung. Wo steht die Kamera, wenn das Licht ausgeht? Was muss im Bild bleiben, um ihren Beitrag zu würdigen? Was könnte das Publikum irrtümlich für ihre Erfindung halten?"
+
+#: piece/illusion-transmitter/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+#, fuzzy
+#| msgid "The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see."
+msgctxt "piece.illusion-transmitter.class.argue.teacher"
+msgid "One caption can credit Thomas with transmitting a real image between 2 boxes. Another can credit her with using curved mirrors to recreate the image at the receiving end. The first explains the purpose. The second explains how it works. The bulb illusion itself was the starting point."
+msgstr "Die Nahaufnahme macht das reelle Bild überzeugend und zeigt, was 1976 ihre Frage auslöste. Sie könnte ihr die Glühlampenillusion zuschreiben, die sie auf einer Ausstellung sah. Eine Totale zeigt, wie eine Änderung am anderen Kasten ankommt. Damit wird ihr Beitrag zur Bildübertragung klarer, auch wenn die leere Fassung schwerer zu sehen ist."
+
+#: piece/fog-screen/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.fog-screen.class.work.hook"
+msgid "Will the end seats see the picture in the fog?"
+msgstr "Sieht man das Nebelbild auch an den Enden der Sitzreihe?"
+
+#: piece/fog-screen/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.fog-screen.class.work.practice"
+msgid "Angles and trigonometry"
+msgstr "Winkel und Trigonometrie"
+
+#: piece/fog-screen/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.fog-screen.class.work.pupil"
+msgid "A row of seats faces the fog. Each end seat is 4 m sideways from the centre. The useful view reaches about 60 degrees either side of straight ahead. Would you put the row 2 m or 3 m in front of the fog so everyone can see its centre?"
+msgstr "Eine Sitzreihe steht vor dem Nebel. Die äußersten Plätze liegen je 4 m seitlich der Mitte. Das Bild ist auf beiden Seiten bis etwa 60 Grad zur Senkrechten auf den Nebel gut sichtbar. Stellen Sie die Reihe 2 m oder 3 m davor, damit alle die Mitte sehen?"
+
+#: piece/fog-screen/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.fog-screen.class.work.teacher"
+msgid "At a distance of 2 m the angle to the end seat is arctan(4 ÷ 2), about 63 degrees. At 3 m it is arctan(4 ÷ 3), about 53 degrees. Choose 3 m. That leaves a little room for the picture to blur towards the sides. Air currents can spoil the sheet even within that angle."
+msgstr "Bei 2 m Abstand beträgt der Winkel zum äußeren Platz arctan(4 ÷ 2), etwa 63 Grad. Bei 3 m sind es arctan(4 ÷ 3), etwa 53 Grad. Wählen Sie 3 m. Dann bleibt etwas Spielraum für Unschärfe am Rand. Luftzüge können den Nebelvorhang auch innerhalb dieses Winkels stören."
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.persistence-of-vision.class.try.hook"
+msgid "Sweep a narrow slit across a poster to see more."
+msgstr "Bewegen Sie einen schmalen Schlitz über ein Plakat, um mehr zu sehen."
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.persistence-of-vision.class.try.practice"
+msgid "Seeing movement"
+msgstr "Bewegung wahrnehmen"
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.persistence-of-vision.class.try.pupil"
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
+msgstr "Kleben Sie Papier über ein Ende und lassen Sie einen senkrechten Schlitz von 3 mm Breite. Schaffen Sie Platz um sich herum. Wölben Sie eine Hand zwischen Röhre und Auge. Schließen Sie das andere Auge. Betrachten Sie ein Plakat durch den Schlitz. Schwenken Sie das ferne Ende erst langsam, dann schneller seitwärts. Meiden Sie die Sonne."
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.persistence-of-vision.class.try.teacher"
+msgid "At rest only a strip shows. During a quick sweep more of the poster appears together. Keep your head still and seal light leaks with your hand. The slit admits successive strips of an existing picture. The rotor makes its own strips of light by switching the lamps as the bar turns."
+msgstr "In Ruhe sieht man nur einen Streifen. Beim schnellen Schwenk erscheint mehr vom Plakat auf einmal. Halten Sie den Kopf still und schirmen Sie Streulicht mit der Hand ab. Der Schlitz zeigt nacheinander Streifen eines vorhandenen Bildes. Der Rotor erzeugt eigene Lichtstreifen, indem er beim Drehen der Stange die Lampen schaltet."
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.persistence-of-vision.class.try.kit"
+msgid "60 cm cardboard tube, 2 pieces of black paper, tape"
+msgstr "60 cm lange Pappröhre, 2 Stücke schwarzes Papier und Klebeband"
+
+#: piece/swept-volume/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.swept-volume.class.work.hook"
+msgid "How can 15 turns paint 30 whole volumes?"
+msgstr "Wie zeichnen 15 Umdrehungen 30 vollständige Raumbilder?"
+
+#: piece/swept-volume/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.swept-volume.class.work.practice"
+msgid "Rates and rotation"
+msgstr "Drehzahl und Bildrate"
+
+#: piece/swept-volume/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.swept-volume.class.work.pupil"
+msgid "Perspecta spun at 900 turns per minute yet showed 30 whole volumes per second. How can both figures be right? Picture a flat screen turning about its centre line. If you project 6,000 slices a second, how many can go into each fresh volume?"
+msgstr "Perspecta drehte sich 900 Mal pro Minute und zeigte doch 30 vollständige Raumbilder pro Sekunde. Wie passt das zusammen? Stellen Sie sich einen flachen Schirm vor, der um seine Mittellinie rotiert. Bei 6000 projizierten Schnitten pro Sekunde, wie viele passen in jedes neue Raumbild?"
+
+#: piece/swept-volume/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.swept-volume.class.work.teacher"
+msgid "900 ÷ 60 = 15 turns per second. A half turn sweeps the whole space because the screen extends on both sides of its axis. That gives 30 sweeps per second. Each allows 6,000 ÷ 30 = 200 slices. Counting a full turn would give 400 but would include a second visit to the same planes."
+msgstr "900 ÷ 60 = 15 Umdrehungen pro Sekunde. Eine halbe Drehung erfasst den ganzen Raum, weil der Schirm zu beiden Seiten der Achse reicht. Das ergibt 30 Durchläufe pro Sekunde. Jeder erlaubt 6000 ÷ 30 = 200 Schnitte. Eine ganze Drehung ergäbe 400, würde aber jede Ebene zweimal erfassen."
+
+#: piece/static-volume/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.static-volume.class.argue.hook"
+msgid "When does rounding a distance untie a knot?"
+msgstr "Wann löst das Runden einer Entfernung einen Knoten?"
+
+#: piece/static-volume/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.static-volume.class.argue.practice"
+msgid "Showing depth on separate layers"
+msgstr "Tiefe auf getrennten Schichten darstellen"
+
+#: piece/static-volume/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.static-volume.class.argue.pupil"
+msgid "You are drawing a knot on the 20 sheets of a DepthCube. At a crossing both strands are closest to sheet 8. A knot maker needs to see which goes over which. When would you move a strand back to sheet 9? What would that get wrong?"
+msgstr "Sie zeichnen einen Knoten auf die 20 Schichten eines DepthCube. An einer Kreuzung liegen beide Fäden am nächsten an Schicht 8. Beim Knüpfen muss erkennbar sein, welcher oben liegt. Wann versetzen Sie einen Faden nach hinten auf Schicht 9? Was stimmt dann nicht mehr?"
+
+#: piece/static-volume/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.static-volume.class.argue.teacher"
+msgid "Sheet 8 gives the closest position for each strand but loses which goes over which. Moving the further strand back a sheet preserves the order and exaggerates the gap. A knot maker following the thread may prefer that. Someone measuring the knot might prefer the nearest sheet with a warning about the crossing. DepthCube had 20 sheets. The museum model has 12."
+msgstr "Schicht 8 trifft beide Positionen am besten, verliert aber die Reihenfolge. Rückt der hintere Faden eine Schicht zurück, bleibt die Reihenfolge erhalten und der Abstand wird übertrieben. Wer dem Faden folgt, bevorzugt vielleicht diese Lösung. Wer den Knoten vermisst, wählt vielleicht die nächste Schicht mit einem Hinweis zur Kreuzung. DepthCube hatte 20 Schichten. Das Museumsmodell hat 12."
+
+#: piece/acoustic-levitation/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.acoustic-levitation.class.work.hook"
+msgid "Can a trapped bead draw faster upwards than sideways?"
+msgstr "Zeichnet eine gefangene Kugel nach oben schneller als zur Seite?"
+
+#: piece/acoustic-levitation/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.acoustic-levitation.class.work.practice"
+msgid "Average and maximum speed"
+msgstr "Durchschnitts- und Höchstgeschwindigkeit"
+
+#: piece/acoustic-levitation/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.acoustic-levitation.class.work.pupil"
+msgid "Replace a butterfly wing with a straight stroke. You want the trapped bead to travel 30 mm in 5 milliseconds. The team measured top speeds of 8.75 metres per second vertically and 3.75 horizontally. Can you rule out either direction? Can you promise the other?"
+msgstr "Ersetzen Sie einen Schmetterlingsflügel durch einen geraden Strich. Die schwebende Kugel soll in 5 Millisekunden 30 mm zurücklegen. Das Team maß Höchstgeschwindigkeiten von 8,75 Metern pro Sekunde senkrecht und 3,75 waagerecht. Können Sie eine Richtung ausschließen? Können Sie die andere garantieren?"
+
+#: piece/acoustic-levitation/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.acoustic-levitation.class.work.teacher"
+msgid "30 mm in 5 milliseconds is 0.03 ÷ 0.005 = 6 metres per second on average. Even at full horizontal speed the bead covers only 18.75 mm in that time. Turning the stroke upright puts 6 below the peak. A peak alone tells us too little about speeding up and slowing down to promise the stroke."
+msgstr "30 mm in 5 Millisekunden sind im Mittel 0,03 ÷ 0,005 = 6 Meter pro Sekunde. Selbst mit waagerechter Höchstgeschwindigkeit schafft die Kugel nur 18,75 mm in dieser Zeit. Senkrecht liegt 6 unter dem Spitzenwert. Dieser allein verrät zu wenig über Beschleunigen und Bremsen, um den Strich zu garantieren."
+
+#: piece/laser-plasma/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.laser-plasma.class.work.hook"
+msgid "Would counting each corner once save enough sparks?"
+msgstr "Spart es genug Funken, jede Ecke nur einmal zu zählen?"
+
+#: piece/laser-plasma/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.laser-plasma.class.work.practice"
+msgid "Counting shared corners"
+msgstr "Gemeinsame Ecken zählen"
+
+#: piece/laser-plasma/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.laser-plasma.class.work.pupil"
+msgid "You have up to 200,000 sparks a second to draw the cube 20 times a second. A designer wants 1,000 dots along each edge, including both ends. Can you afford it if you light each corner only once per cube? What would you change?"
+msgstr "Sie haben bis zu 200.000 Funken pro Sekunde, um den Würfel 20 Mal pro Sekunde zu zeichnen. Gewünscht sind 1000 Punkte pro Kante einschließlich beider Enden. Reicht das, wenn jede Ecke pro Würfel nur einmal aufleuchtet? Was würden Sie ändern?"
+
+#: piece/laser-plasma/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.laser-plasma.class.work.teacher"
+msgid "The limit is 200,000 ÷ 20 = 10,000 sparks per cube. Each of 12 edges needs 998 inner dots. With 8 shared corners that makes 11,984 sparks. Sharing corners saves only 16. With 800 dots per edge the count falls to 9,584. This is a budget at the reported maximum, with no time allowed for moving between edges."
+msgstr "Die Grenze liegt bei 200.000 ÷ 20 = 10.000 Funken pro Würfel. Jede der 12 Kanten braucht 998 innere Punkte. Mit 8 gemeinsamen Ecken sind das 11.984 Funken. Gemeinsame Ecken sparen nur 16. Mit 800 Punkten pro Kante sinkt die Zahl auf 9584. Die Rechnung nutzt den angegebenen Höchstwert und lässt keine Zeit für den Wechsel zwischen Kanten."
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.stereoscope.class.try.hook"
+msgid "Can a flat dot stand in front of a square?"
+msgstr "Kann ein gedruckter Punkt vor einem Quadrat stehen?"
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.stereoscope.class.try.practice"
+msgid "Seeing depth with 2 eyes"
+msgstr "Tiefe mit 2 Augen sehen"
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.stereoscope.class.try.pupil"
+msgid "Hold the card edge on between your eyes, pointing towards the gap between the squares. Check each eye sees just its own square. Relax your gaze as if looking beyond the paper. Where is the dot? Stop if uncomfortable."
+msgstr "Halten Sie die Karte hochkant zwischen die Augen, mit der Kante zur Lücke zwischen den Quadraten. Prüfen Sie, ob jedes Auge nur sein Quadrat sieht. Schauen Sie entspannt, als blickten Sie hinter das Papier. Wo ist der Punkt? Bei Beschwerden aufhören."
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.stereoscope.class.try.teacher"
+msgid "Print at actual size. The centres are 5 cm apart, below the suggested 7 cm limit. Some pupils see a dot in front of the frame. Its copies are closer together than the frames. Try moving the paper slowly away. If the views stay separate, compare the dots with each eye in turn. The card divides the views. The museum viewer also uses lenses to help the eyes focus."
+msgstr "In Originalgröße drucken. Die Mittelpunkte liegen 5 cm auseinander, unter der empfohlenen Grenze von 7 cm. Manche sehen einen Punkt vor dem Rahmen. Seine beiden Kopien liegen näher beieinander als die Rahmen. Schieben Sie das Papier langsam weg. Bleiben die Bilder getrennt, vergleichen Sie die Punkte mit jedem Auge einzeln. Die Karte trennt die Ansichten. Das Museumsgerät nutzt zusätzlich Linsen zum Scharfstellen."
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.stereoscope.class.try.kit"
+msgid "Printed pair below and a postcard"
+msgstr "Das unten abgebildete Paar als Ausdruck und eine Postkarte"
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.stereo-glasses.class.try.hook"
+msgid "Why does one lens on your partner’s face go dark?"
+msgstr "Warum wird ein Brillenglas Ihres Gegenübers dunkel?"
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.stereo-glasses.class.try.practice"
+msgid "Polarised light"
+msgstr "Polarisiertes Licht"
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.stereo-glasses.class.try.pupil"
+msgid "Face a partner in a bright room. Both wear the glasses. Cover your left lens with your hand. Look at your partner’s lenses. Now cover just your right lens. Which of their lenses goes dark?"
+msgstr "Stellen Sie sich in einem hellen Raum zu zweit gegenüber. Setzen Sie beide die Brille auf. Decken Sie Ihr linkes Glas mit der Hand ab. Betrachten Sie die Gläser Ihres Gegenübers. Decken Sie jetzt nur Ihr rechtes Glas ab. Welches Glas gegenüber wird dunkel?"
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.stereo-glasses.class.try.teacher"
+msgid "The dark lens should swap sides. Keep your partner facing you with both lenses uncovered. Use matching passive glasses. Each eye gets a different filter. These glasses separate circular polarisations. The museum also shows glasses that separate pictures by colour and shutters that take turns."
+msgstr "Die dunkle Seite sollte wechseln. Ihr Gegenüber bleibt Ihnen mit beiden Gläsern frei zugewandt. Verwenden Sie baugleiche passive Brillen. Jedes Auge hat einen anderen Filter. Diese Brillen trennen zirkulare Polarisationen. Im Museum gibt es auch Brillen mit Farbtrennung und abwechselnd öffnende Verschlüsse."
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.stereo-glasses.class.try.kit"
+msgid "2 pairs of matching RealD cinema glasses"
+msgstr "2 baugleiche RealD-Kinobrillen"
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.stereo-glasses.class.argue.hook"
+msgid "Can you keep the colours when the audience leans sideways?"
+msgstr "Bleiben die Farben erhalten, wenn das Publikum den Kopf neigt?"
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.stereo-glasses.class.argue.practice"
+msgid "Colour and viewing angle"
+msgstr "Farbe und Blickwinkel"
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.stereo-glasses.class.argue.pupil"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
+msgstr "Eine Künstlerin bemalt einen Würfel rot und cyan und möchte beide Farben zeigen. Das Publikum neigt den Kopf um 45 Grad. Sie haben Rot-Cyan-Brillen und zwei rechtwinklig zueinander stehende lineare Polarisationsfilter. Welche Änderung handeln Sie mit der Künstlerin aus?"
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.stereo-glasses.class.argue.teacher"
+msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "Farben behalten und das Publikum bitten, aufrecht zu sitzen. Bei 45 Grad Neigung lässt jeder lineare Filter die Hälfte jedes polarisierten Bildes durch. Die Ansichten mischen sich. Oder die Bewegung beibehalten und Farbhinweise durch Muster ersetzen. Rot- und Cyanfilter trennen auch geneigt nach Farben, verändern aber die gewählten Farben. Bildtrennung allein garantiert noch kein angenehmes räumliches Sehen."
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.parallax-barrier.class.try.hook"
+msgid "Hide a different letter from each eye with one finger."
+msgstr "Verdecken Sie mit einem Finger für jedes Auge einen anderen Buchstaben."
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.parallax-barrier.class.try.practice"
+msgid "Parallax"
+msgstr "Parallaxe"
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.parallax-barrier.class.try.pupil"
+msgid "Close your right eye. Hold up a finger like a bar of the mask until it hides a letter. Keep still and swap eyes. What is hidden now? Can you hide letters further apart by changing how close the finger is to your face?"
+msgstr "Schließen Sie das rechte Auge. Halten Sie einen Finger wie einen Maskensteg hoch, bis er einen Buchstaben verdeckt. Bleiben Sie still und wechseln Sie das Auge. Was ist jetzt verdeckt? Können Sie durch Ändern des Abstands zum Gesicht weiter auseinanderliegende Buchstaben verdecken?"
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.parallax-barrier.class.try.teacher"
+msgid "The nearer the finger, the further it seems to jump against the writing. A long line of writing and a finger at arm’s length give room for the jump. The finger blocks a different patch for each eye. The display repeats that trick with many bars and alternating strips of 2 pictures. The board has only 1 message."
+msgstr "Je näher der Finger, desto weiter scheint er vor der Schrift zu springen. Eine lange Zeile und ein ausgestreckter Arm lassen Platz für den Sprung. Der Finger verdeckt für jedes Auge eine andere Stelle. Das Display wiederholt den Trick mit vielen Stegen und abwechselnden Streifen aus 2 Bildern. Die Tafel trägt nur 1 Botschaft."
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.parallax-barrier.class.try.kit"
+msgid "A finger and a line of writing on the board"
+msgstr "Ein Finger und eine Zeile Schrift an der Tafel"
+
+#: piece/lenticular/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.lenticular.class.work.hook"
+msgid "How long can a printed eye stare straight at you?"
+msgstr "Wie lange kann ein gedrucktes Auge Sie direkt ansehen?"
+
+#: piece/lenticular/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.lenticular.class.work.practice"
+msgid "Ratios and sequences"
+msgstr "Verhältnisse und Folgen"
+
+#: piece/lenticular/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.lenticular.class.work.pupil"
+msgid "Each rib shows 9 strips in turn as you walk past. Repeat the straight stare on the middle 3 strips. Give each other strip a different look. How many looks fit? What fraction of the steps now show the stare?"
+msgstr "Beim Vorbeigehen zeigt jede Rippe nacheinander 9 Streifen. Wiederholen Sie den Blick geradeaus auf den mittleren 3 Streifen. Geben Sie jedem anderen Streifen einen eigenen Blick. Wie viele Blicke passen? Bei welchem Anteil der Schritte schaut das Auge geradeaus?"
+
+#: piece/lenticular/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.lenticular.class.work.teacher"
+msgid "9 less 3 leaves 6 strips. Give 3 to each side. With a different look on each side strip and 1 repeated stare, that makes 7 looks. The stare lasts 3 of the 9 steps, or a third. Repeat this order under every rib so all parts of the eye turn together."
+msgstr "Von 9 bleiben nach Abzug von 3 noch 6 Streifen. Verteilen Sie 3 auf jede Seite. Mit einem eigenen Blick je Seitenstreifen und 1 wiederholten Blick sind es 7 Blicke. Der Blick geradeaus dauert 3 von 9 Schritten, ein Drittel. Wiederholen Sie die Folge unter jeder Rippe, damit sich alle Teile des Auges zusammen drehen."
+
+#: piece/integral-imaging/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.integral-imaging.class.work.hook"
+msgid "Why does a row of thousands yield only 296 picture points?"
+msgstr "Warum liefert eine Reihe aus Tausenden Pixeln nur 296 Bildpunkte?"
+
+#: piece/integral-imaging/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.integral-imaging.class.work.practice"
+msgid "Sampling and resolution"
+msgstr "Abtastung und Auflösung"
+
+#: piece/integral-imaging/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.integral-imaging.class.work.pupil"
+msgid "Stanford’s camera captured views through tiny lenses. Each lens was 125 micrometres wide. Each sensor pixel was 9 micrometres wide. About how many pixels lay across a lens? If you use 1 pixel under each lens for a straight ahead view, how wide is that view on a row of 296 lenses?"
+msgstr "Die Stanford-Kamera nahm Ansichten durch winzige Linsen auf. Jede Linse war 125 Mikrometer breit, jedes Sensorpixel 9 Mikrometer. Wie viele Pixel passten ungefähr nebeneinander unter eine Linse? Wenn Sie für den Blick geradeaus 1 Pixel je Linse nutzen, wie breit ist die Ansicht bei einer Reihe von 296 Linsen?"
+
+#: piece/integral-imaging/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.integral-imaging.class.work.teacher"
+msgid "125 ÷ 9 is about 14 pixels across each lens. Taking the same position under every lens gives a row just 296 pixels wide. The other pixels record different directions. They are what let the camera change focus afterwards. The camera records rays through square lenses. The display sends rays out through round ones."
+msgstr "125 ÷ 9 ergibt etwa 14 Pixel pro Linsenbreite. Dieselbe Position unter jeder Linse liefert eine nur 296 Pixel breite Reihe. Die anderen Pixel erfassen andere Richtungen. Damit kann die Kamera nachträglich scharfstellen. Die Kamera erfasst Strahlen durch quadratische Linsen. Das Display sendet sie durch runde aus."
+
+#: piece/holography/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.holography.class.argue.hook"
+msgid "What can a broken hologram tell us about hidden wheels?"
+msgstr "Was verrät ein zerbrochenes Hologramm über verdeckte Räder?"
+
+#: piece/holography/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.holography.class.argue.practice"
+msgid "Recording interference patterns"
+msgstr "Interferenzmuster aufzeichnen"
+
+#: piece/holography/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.holography.class.argue.pupil"
+msgid "A museum has a clear photograph of the engine and a corner of its hologram. The engine was lit through a diffuser when recorded. The corner still holds enough of the interference pattern to work. Which would you exhibit to settle how the wheels sit behind the front of the engine?"
+msgstr "Ein Museum besitzt ein scharfes Foto der Lok und eine Ecke ihres Hologramms. Bei der Aufnahme wurde die Lok durch eine Streuscheibe beleuchtet. Das Bruchstück enthält noch genug vom Interferenzmuster. Was stellen Sie aus, um die Lage der Räder hinter der Front der Lok zu klären?"
+
+#: piece/holography/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.holography.class.argue.teacher"
+msgid "A photograph can show small details clearly if the photographer chose a revealing angle. It fixes that angle. A working fragment can reconstruct the whole engine and retain depth, though with more noise. That can help separate parts that overlap in the photograph. It cannot promise a clear view of every wheel."
+msgstr "Ein Foto kann bei günstigem Aufnahmewinkel kleine Einzelheiten scharf zeigen. Es legt den Winkel fest. Ein brauchbares Bruchstück kann die ganze Lok mit Tiefenwirkung rekonstruieren, wenn auch mit mehr Rauschen. So lassen sich Teile unterscheiden, die sich auf dem Foto überlagern. Eine klare Sicht auf jedes Rad ist nicht garantiert."
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.head-mounted.class.try.hook"
+msgid "Move a lens until a tiny letter turns upside down."
+msgstr "Bewegen Sie eine Linse, bis ein kleiner Buchstabe kopfsteht."
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.head-mounted.class.try.practice"
+msgid "Magnification and focus"
+msgstr "Vergrößerung und Schärfe"
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.head-mounted.class.try.pupil"
+msgid "Hold the lens just above a printed p. Look from an arm’s length away. Raise the lens towards you. Pause at 10, 20 and 30 cm. Can you find a large upright letter and then an upside down one? Keep the lens away from sunlight."
+msgstr "Halten Sie die Lupe dicht über ein gedrucktes p. Schauen Sie aus einer Armlänge Entfernung darauf. Heben Sie die Lupe zu sich hin. Halten Sie bei 10, 20 und 30 cm an. Finden Sie erst einen großen aufrechten und dann einen umgekehrten Buchstaben? Halten Sie die Lupe vom Sonnenlicht fern."
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.head-mounted.class.try.teacher"
+msgid "Start close to the page for a large upright letter. As the distance grows the letter blurs and can reappear upside down. Try a stronger lens if there is too little room. A headset keeps the little screen close to its lens for the upright view. Here you vary the gap for 1 eye."
+msgstr "Nahe der Seite erscheint der Buchstabe groß und aufrecht. Mit zunehmendem Abstand verschwimmt er und kann kopfstehend wieder erscheinen. Bei Platzmangel eine stärkere Lupe versuchen. Eine Datenbrille hält den kleinen Bildschirm für das aufrechte Bild dicht an der Linse. Hier ändern Sie den Abstand für 1 Auge."
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.head-mounted.class.try.kit"
+msgid "Magnifying glass, ruler and a printed page"
+msgstr "Lupe, Lineal und eine bedruckte Seite"
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.head-mounted.class.argue.hook"
+msgid "When should a straight wall look bent on a screen?"
+msgstr "Wann sollte eine gerade Wand auf dem Bildschirm gebogen aussehen?"
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.head-mounted.class.argue.practice"
+msgid "Testing a design"
+msgstr "Einen Entwurf prüfen"
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.head-mounted.class.argue.pupil"
+msgid "A visitor says the wall marked N looks curved. You have the picture sent to the screen and a photograph through the headset lens. Where would a straight wall be evidence of a fault? Explain what each picture can tell you."
+msgstr "Ein Besucher meint, die Wand mit dem N sei gebogen. Sie haben das Bild für den Bildschirm und ein Foto durch die Linse der Brille. Wo wäre eine gerade Wand ein Hinweis auf einen Fehler? Erklären Sie, was jedes Bild verrät."
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.head-mounted.class.argue.teacher"
+msgid "A photograph through the lens tests what reaches one eye. A copy from the screen tests whether the computer allowed for the lens. A straight line near the edge of the screen can mean the computer left out the bulge needed to cancel the bend. Comparing the images helps separate the drawing from the effect of the lens."
+msgstr "Ein Foto durch die Linse prüft, was ein Auge erreicht. Die Bildschirmkopie zeigt, ob der Rechner die Linse berücksichtigt hat. Eine Gerade nahe dem Rand kann bedeuten, dass die nötige Gegenkrümmung fehlt. Der Vergleich hilft, die Zeichnung von der Wirkung der Linse zu trennen."
+
+#: piece/cave/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.cave.class.argue.hook"
+msgid "Whose eyes should you trust when a doorway looks crooked?"
+msgstr "Wem trauen Sie, wenn ein Türrahmen schief aussieht?"
+
+#: piece/cave/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.cave.class.argue.practice"
+msgid "Testing a shared view"
+msgstr "Eine gemeinsame Ansicht prüfen"
+
+#: piece/cave/
+#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
+msgctxt "piece.cave.class.argue.pupil"
+msgid "You have time for 1 change before a design review ends. In the CAVE, 6 visitors see a crooked doorway across a corner. The guide wearing the tracked glasses sees a straight frame. Would you move the doorway onto a single wall or give the glasses to a visitor who saw the bend? What would each test tell you?"
+msgstr "Vor Ende der Entwurfsprüfung bleibt Zeit für 1 Änderung. In der CAVE sehen 6 Gäste einen schiefen Türrahmen über Eck. Die Führerin mit der erfassten Brille sieht ihn gerade. Verschieben Sie die Tür auf eine Wand oder geben Sie die Brille jemandem, der den Knick sah? Was zeigt jeder Test?"
+
+#: piece/cave/
+#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
+msgctxt "piece.cave.class.argue.teacher"
+msgid "Moving the doorway lets everyone check whether the bend follows the join, but changes the scene. Passing the glasses keeps the scene fixed and tests whether the bend disappears for the same visitor when the room tracks their head. The walls show the view for just 1 head. Even 6 people can share the same error. A bend that a tracked visitor still sees merits a closer look."
+msgstr "Verschieben zeigt allen, ob der Knick der Naht folgt, verändert aber die Szene. Ein Brillenwechsel lässt die Szene gleich und prüft, ob der Knick für dieselbe Person verschwindet, sobald der Raum ihren Kopf erfasst. Die Wände zeigen die Ansicht für nur 1 Kopf. Auch 6 Menschen können denselben Fehler sehen. Bleibt der Knick bei erfasster Kopfposition sichtbar, lohnt eine genauere Prüfung."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.class.title"
+msgid "In class"
+msgstr "Im Unterricht"
+
+#: interface
+#. Desk experiment. Keep the equipment and the warning.
+msgctxt "ui.class.try"
+msgid "Try it"
+msgstr "Ausprobieren"
+
+#: interface
+#. Prediction before looking. Use the wording of the model button.
+msgctxt "ui.class.guess"
+msgid "Guess first"
+msgstr "Erst vermuten"
+
+#: interface
+#. Discussion with two defensible positions. Leave the question open.
+msgctxt "ui.class.argue"
+msgid "Argue it"
+msgstr "Begründen"
+
+#: interface
+#. Calculation. Keep units, figures and assumptions.
+msgctxt "ui.class.work"
+msgid "Work it out"
+msgstr "Ausrechnen"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.class.teacher"
+msgid "For the teacher"
+msgstr "Für Lehrkräfte"
+
+#: interface
+#. On the piece and teacher pages. Keep the words in curly brackets as they are.
+#, fuzzy
+#| msgid "Ages {min} to {max} · {minutes} min"
+msgctxt "ui.class.time"
+msgid "Ages {min} to {max} · {minutes} min estimated"
+msgstr "{min} bis {max} Jahre · {minutes} Min."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.class.filter"
+msgid "With a class note"
+msgstr "Mit Unterrichtsaufgabe"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.nav"
+msgid "For teachers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.about"
+msgid "Find activities by age, time and subject, then share the question with your class."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.scan"
+msgid "Scan to open the pupil page"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.title"
+msgid "Classroom activities with light and displays"
+msgstr "Unterrichtsideen zu Licht und Anzeigen"
+
+#: interface
+#. On the piece and teacher pages.
+#, fuzzy
+#| msgid "Explore light, colour and moving images with short activities for ages 9 to 18. Share a model on phones or a projector and print the questions with answers on a separate sheet."
+msgctxt "ui.teach.intro"
+msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
+msgstr "Erkunden Sie Licht, Farbe und bewegte Bilder mit kurzen Aufgaben für 9 bis 18 Jahre. Zeigen Sie ein Modell auf Handys oder per Projektor und drucken Sie die Fragen mit den Antworten auf einem eigenen Blatt aus."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.trial"
+msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.shape"
+msgid "Open a bright shape on black"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.start"
+msgid "Where to start"
+msgstr "Zum Einstieg"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.list"
+msgid "Activities"
+msgstr "Aufgaben"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.subject"
+msgid "Subject"
+msgstr "Fach"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.kind"
+msgid "Kind"
+msgstr "Art"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.age"
+msgid "Youngest age"
+msgstr "Mindestalter"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.oldest"
+msgid "Oldest age"
+msgstr "Höchstalter"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.single"
+msgid "Same age"
+msgstr "Gleiches Alter"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.equipment"
+msgid "Preparation"
+msgstr "Vorbereitung"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.allKit"
+msgid "Can gather, print and test"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.gather"
+msgid "Can gather materials"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printKit"
+msgid "Can gather and print"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.testKit"
+msgid "Can gather and test"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.noneNeeded"
+msgid "No experiment kit"
+msgstr "Kein Versuchsmaterial"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printAll"
+msgid "Print class notes and answers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.ageKind"
+msgid "No activity of this kind covers these ages. Try another kind."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages. Keep the words in curly brackets as they are.
+msgctxt "ui.teach.setup"
+msgid "Setup time in class trials · {minutes} min"
+msgstr "Aufbauzeit bei Unterrichtstests · {minutes} Min."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.before"
+msgid "Before class"
+msgstr "Vor dem Unterricht"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.fallback"
+msgid "If it gets tricky"
+msgstr "Bei Schwierigkeiten"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.group"
+msgid "For each group"
+msgstr "Pro Gruppe"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.shared"
+msgid "For the room"
+msgstr "Für den Raum"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.preview"
+msgid "Preview activity"
+msgstr "Aufgabenvorschau"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.project"
+msgid "Project"
+msgstr "Projizieren"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.copy"
+msgid "Copy pupil link"
+msgstr "Link für Lernende kopieren"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.copied"
+msgid "Link copied"
+msgstr "Link kopiert"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.print"
+msgid "Print activity and answer"
+msgstr "Aufgabe und Lösung drucken"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.sheet"
+msgid "Print pupil page"
+msgstr "Aufgabenblatt drucken"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.full"
+msgid "Full screen"
+msgstr "Vollbild"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.model"
+msgid "Open the model"
+msgstr "Modell öffnen"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.predict"
+msgid "Make your prediction before opening the model."
+msgstr "Stellen Sie vor dem Öffnen des Modells eine Vermutung auf."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.plan"
+msgid "Class materials"
+msgstr "Unterrichtsmaterial"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.add"
+msgid "Add to checklist"
+msgstr "Auf die Liste setzen"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.remove"
+msgid "Remove"
+msgstr "Entfernen"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.empty"
+msgid "Add desk activities from their previews to make a single checklist."
+msgstr "Fügen Sie Tischversuche aus der Vorschau zu einer gemeinsamen Materialliste hinzu."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printList"
+msgid "Print checklist"
+msgstr "Liste drucken"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.count"
+msgid "Pupils"
+msgstr "Lernende"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.size"
+msgid "Pupils per group"
+msgstr "Lernende pro Gruppe"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.groups"
+msgid "Groups to equip"
+msgstr "Auszustattende Gruppen"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.demo"
+msgid "1 teacher demonstration"
+msgstr "1 Vorführung durch die Lehrkraft"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.pairs"
+msgid "Work in pairs. Take turns in larger groups. If a pupil is left over, join in or make a group of 3."
+msgstr "Arbeiten Sie zu zweit. Wechseln Sie sich in größeren Gruppen ab. Bleibt jemand übrig, machen Sie mit oder bilden Sie eine Gruppe mit 3 Personen."
+
+#: interface
+#. On the piece and teacher pages.
+#, fuzzy
+#| msgid "Supplies for all selected activities at once. Allow extra time to gather and test them."
+msgctxt "ui.teach.total"
+msgid "Run the activities in turn. Reuse torches, phones and polarising sheets. Allow time to gather and test the kit."
+msgstr "Material für alle gewählten Aufgaben gleichzeitig. Planen Sie zusätzliche Zeit zum Sammeln und Testen ein."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.minPair"
+msgid "This activity needs a partner. Set at least 2 pupils per group."
+msgstr "Diese Aufgabe braucht ein Gegenüber. Wählen Sie mindestens 2 Lernende pro Gruppe."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.check"
+msgid "Check the class size and group size. Use whole numbers from 1 to 999."
+msgstr "Prüfen Sie Klassen- und Gruppengröße. Geben Sie ganze Zahlen von 1 bis 999 ein."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.relax"
+msgid "Keep ages and clear other filters"
+msgstr "Alter behalten, übrige Filter löschen"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.browse"
+msgid "Skip to results"
+msgstr "Zu den Ergebnissen"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.return"
+msgid "Back to filters"
+msgstr "Zurück zu den Filtern"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.answer"
+msgid "Check the answer"
+msgstr "Lösung ansehen"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.prepTime"
+msgid "Times are estimates for the activity. Allow extra time to gather materials."
+msgstr "Die Zeiten sind Schätzwerte für die Aufgabe. Planen Sie zusätzlich Zeit zum Sammeln des Materials ein."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.minutes"
+msgid "Time available"
+msgstr "Verfügbare Zeit"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.any"
+msgid "Any"
+msgstr "Beliebig"
+
+#: interface
+#. On the piece and teacher pages. Keep the words in curly brackets as they are.
+msgctxt "ui.teach.limit"
+msgid "Up to {minutes} min"
+msgstr "Bis {minutes} Min."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.clear"
+msgid "Clear filters"
+msgstr "Filter löschen"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.matches"
+msgid "Matches"
+msgstr "Treffer"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.narrow"
+msgid "No activity covers all these ages. Try a narrower age range."
+msgstr "Keine Aufgabe deckt alle Altersstufen ab. Wählen Sie eine kleinere Altersspanne."
+
+#: interface
+#. On the piece and teacher pages.
+#, fuzzy
+#| msgid "No exact matches. Try allowing more time or changing the equipment."
+msgctxt "ui.teach.none"
+msgid "No match. Clear a filter or allow more time."
+msgstr "Keine genauen Treffer. Planen Sie mehr Zeit ein oder ändern Sie die Materialauswahl."
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.tours"
+msgid "Who gets the credit?"
+msgstr "Wem gebührt die Anerkennung?"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.credit"
+msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
+msgstr "Nutzen Sie eine der beiden Führungen als Unterrichtsstunde. Vergleichen Sie an jeder Station den Namen auf dem Sockel mit der beschriebenen Arbeit. Wessen Namen würden Sie auf den Sockel setzen?"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.reuse"
+msgid "You may print and change the texts. Credit Os Bartra and the Museum of Alternative Displays with a link, say what you changed and share under the same licence."
+msgstr "Sie dürfen die Texte ausdrucken und ändern. Nennen Sie Os Bartra und das Museum der alternativen Displays mit einem Link, geben Sie Änderungen an und teilen Sie unter derselben Lizenz."
+
 #: interface
 #. Name and description of the site.
 msgctxt "ui.site.name"
@@ -2329,8 +4621,8 @@ msgstr "Eine Reihe Ventile lässt Wasser in Tropfen fallen, so getaktet, dass di
 #: hall-1/water-curtain
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.water-curtain.how.1"
-msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first and each row above leaves a moment later, so the drops keep their places and the picture falls whole."
-msgstr "Über einem Becken hängt ein Balken, alle paar Zentimeter eine Düse und hinter jeder ein schnelles Magnetventil. Ein Computer liest das Bild Zeile für Zeile und öffnet für jeden dunklen Punkt ein Ventil. Die unterste Zeile fällt zuerst, jede Zeile darüber einen Augenblick später, so behalten die Tropfen ihren Platz und das Bild fällt als Ganzes."
+msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first. In this model each row above it leaves a moment later. The lower drops have been falling for longer and are moving faster. The gaps between rows grow and the picture stretches."
+msgstr "Über einem Becken hängt ein Balken, alle paar Zentimeter eine Düse und hinter jeder ein schnelles Magnetventil. Ein Computer liest das Bild Zeile für Zeile und öffnet für jeden dunklen Punkt ein Ventil. Die unterste Zeile fällt zuerst. In diesem Modell folgt jede Zeile darüber einen Augenblick später. Die unteren Tropfen fallen schon länger und sind deshalb schneller. Die Abstände zwischen den Zeilen wachsen und das Bild dehnt sich in die Länge."
 
 #: hall-1/water-curtain
 #. How it works, paragraph 2 of 3.
@@ -2401,8 +4693,8 @@ msgstr "Ans andere Ende des Raums"
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
 msgctxt "piece.water-curtain.view.across.hint"
-msgid "From here the drops read as a picture: the time, falling whole into the basin. Each lasts about a second."
-msgstr "Von hier lesen sich die Tropfen als Bild: die Uhrzeit, die als Ganzes ins Becken fällt. Jedes hält etwa eine Sekunde."
+msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
+msgstr "Lies die Uhrzeit in den fallenden Tropfen ab. Sieh zu, wie die Ziffern auf dem Weg zum Becken länger werden."
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -2413,8 +4705,8 @@ msgstr "Hinauf zu den Ventilen"
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
 msgctxt "piece.water-curtain.view.under.hint"
-msgid "The bottom row of the picture leaves first. Each row above it leaves a moment later, so the shape holds as it falls."
-msgstr "Die unterste Zeile des Bildes fällt zuerst. Jede Zeile darüber folgt einen Augenblick später, so hält die Form beim Fallen."
+msgid "The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen."
+msgstr "Die unterste Zeile fällt zuerst. Jede weitere folgt kurz darauf. Achte auf die wachsenden Abstände."
 
 #: hall-1/mechanical-television
 #. Name of a piece.
