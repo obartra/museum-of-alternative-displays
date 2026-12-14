@@ -1,5 +1,11 @@
 # Where a class could start
 
+## Teacher trial
+
+The same 54 activities now have individual pupil links. All 15 desk activities have a preparation check and a fallback. The age filter keeps only activities that span the entire group. The current set covers ages 9 to 11 with 5 activities, 12 to 14 with 41, 15 to 16 with 41 and 16 to 18 with 12. These groups overlap. None of the 12 activities for the oldest group is a desk activity or takes 5 minutes or less. Keep that gap visible until there is evidence for changing the range.
+
+The [trial checks](WRITING.md#check-the-route-through-a-lesson) cover choosing, preparing, sharing and printing. The teacher page stays out of the navigation during the trial. The proposed links afterwards are in the footer and About. No activities were added or cut in this change.
+
 ## Round 2 decisions
 
 There are 54 English notes on 49 pieces. The tags now belong to the note. For example, the holes in the colour tube teach areas of circles, while the turning beads teach what reversing an electric field does. The topic headings and selection decisions below are the original planning record. This review supersedes them.

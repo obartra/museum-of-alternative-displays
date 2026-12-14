@@ -4,7 +4,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/class.css';
 import { classSources } from './data/class';
-import { classLine, hasNotes, hasTeaching, inClass, notesFor, teach, wireTeach } from './classroom';
+import { classLine, hasNotes, hasTeaching, inClass, notesFor, pupilPage } from './classroom';
 import { halls, hallById } from './data/halls';
 import { inHall, inv, pieceById, pieces } from './data/pieces';
 import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL, type Need, type Piece, type Principle, type SourceKind, type Status } from './data/schema';
@@ -1107,12 +1107,27 @@ const keptY = (n: number): number | undefined => { try { const v = sessionStorag
 
 /** Set by the page that says there is nothing at an address. */
 let lost = false;
+let teaching: typeof import('./teaching') | undefined;
 function route(): void {
+  // Equipment, checklists and filtering are only needed on the teachers' page.
+  if (nameNow() === 'teach' && !teaching) {
+    void import('./teaching').then(module => {
+      teaching = module;
+      if (nameNow() === 'teach') route();
+    }, () => {
+      if (nameNow() === 'teach' && document.querySelector('[data-plain]')) {
+        document.documentElement.classList.remove('js');
+        leaveAsSent();
+      }
+    });
+    return;
+  }
   leave?.(); leave = null;
   // the place the address names: hall-2, piece-nixie-tube, index, about, walk, and nothing at all for the entrance
   const [name, query] = nameNow().split('?');
   lost = false;
   const hall = /^hall-(\d)$/.exec(name), piece = /^piece-([a-z0-9-]+)$/.exec(name), walk = /^walk(?:-([a-z0-9-]+))?$/.exec(name), words = /^words-([a-z0-9-]+)$/.exec(name), visited = /^visit(?:-([a-z0-9-]+))?$/.exec(name), toured = tourAt(name);
+  const activity = /^pupil-([a-z0-9-]+)-(try|work|guess|argue)$/.exec(name);
   const person = /^person-([a-z0-9-]+)$/.exec(name);
   if (name === 'sheet') { void sheet(new URLSearchParams(query ?? '')); return; }
   if (name === 'vista') { void import('./three/vista').then(({ landscape }) => landscape()).then(({ land, lights }) => { app.innerHTML = ''; for (const cv of [land, lights]) { cv.style.cssText = 'display:block;width:4096px;background:#cfd6dc;margin-bottom:8px'; app.append(cv); } lights.style.background = '#0a1020'; document.body.dataset.ready = '1'; }); return; }
@@ -1127,8 +1142,28 @@ function route(): void {
   else if (name === 'teach' && hasTeaching(school())) {
     document.title = titled(t('teach.title'));
     says(t('teach.intro'));
-    shell(teach(school()));
-    wireTeach();
+    shell(teaching!.teach(school()));
+    teaching!.wireTeach(school());
+  }
+  else if (activity && hasTeaching(school())) {
+    const [, id, kind] = activity;
+    const n = notesFor(school(), id).find(n => n.kind === kind);
+    if (!n) notFound();
+    else {
+      const words = school();
+      document.title = titled(words.piece(pieceById(id)!).name + ' · ' + t(`class.${n.kind}`));
+      says(words.classroom(`piece.${id}.class.${kind}.hook`) ?? n.hook);
+      app.innerHTML = `<main id="main">${pupilPage(words, id, n)}</main>`;
+      const screen = app.querySelector<HTMLButtonElement>('[data-screen]')!;
+      screen.hidden = !document.fullscreenEnabled;
+      screen.onclick = () => {
+        if (document.fullscreenElement) void document.exitFullscreen();
+        else void document.documentElement.requestFullscreen().catch(() => { screen.hidden = true; });
+      };
+      const paper = app.querySelector<HTMLButtonElement>('[data-paper]')!;
+      paper.hidden = false;
+      paper.onclick = () => window.print();
+    }
   }
   else if (name === 'about') about();
   else if (name === 'people') peopleView();
@@ -1141,6 +1176,7 @@ function route(): void {
   // The address bar is brought to the address this place is written with: an old address with a # becomes the
   // folder of the place, and the language in use stands in front. An address with nothing behind it is left alone.
   const place = name === 'depot' ? 'index' : name;
+  if (shown.startsWith('pupil-') && !activity) document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
   settle(lost ? null : place);
   // A place with words of its own has a page of its own on the server. That is the address a search engine should
   // take for it. The walk, a tour under way and the short visit are states of the entrance.
@@ -1269,7 +1305,7 @@ const faces = () => Promise.all([document.fonts.load('800 40px "Sofia Sans Extra
 // up a slow phone.
 // the language the address names, and for an address that names none the visitor's own
 const named = langOfAddress(), sent = document.documentElement.lang;
-void Promise.all([useLang(named || (nameNow() === 'teach' || location.hash.startsWith('#in-class-') ? 'en' : wanted())), faces()]).then(([got]) => {
+void Promise.all([useLang(named || (nameNow() === 'teach' || nameNow().startsWith('pupil-') || location.hash.startsWith('#in-class-') ? 'en' : wanted())), faces()]).then(([got]) => {
   // The address names a language, and its words could not be fetched. The page the server sent is in that language
   // and came with its words, so it is left as it came, at its own address. Drawn in English it would take the
   // English address and name the English page as the one a search engine should keep: a search engine that could

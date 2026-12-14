@@ -72,10 +72,15 @@ Each note has a group of entries such as `piece.eggcrate.class.guess.*`. Transla
 hook, practice, pupil text, answer and any equipment together. Keep the warnings. A
 prediction should name the button exactly as the model does. A note waits for this group,
 its subject and its controls before it appears. Entries marked fuzzy still need review.
-The teacher list at `teach/` also waits for its own headings and filters.
+The teacher list at `teach/` also waits for its own headings and filters. Each
+pupil link uses the same translated question as the label. For desk activities,
+translate the preparation level, equipment names and both preparation paragraphs.
+The materials checklist omits any setup that lacks a paragraph or an item name.
+Keep quantities, units, safety advice and the difference between shared supplies
+and items for each group.
 
 The empty entries in each PO file are the list still owed. Look for `subject.*`, the
-piece groups above, `ui.class.*` and `ui.teach.*`. The check reports the number outstanding
+piece groups above, `prep.*`, `ui.class.*` and `ui.teach.*`. The check reports the number outstanding
 for each language. No translation was added for the English trial.
 
 ## For maintainers

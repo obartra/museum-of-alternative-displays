@@ -34,6 +34,8 @@ function split(path: string): { lang: Lang | ''; rest: string } {
 function nameOfPath(rest: string): string | null {
   const path = rest.replace(/index\.html$/, '');
   if (path === '') return '';
+  const activity = /^teach\/([a-z0-9-]+)\/(try|work|guess|argue)\/?$/.exec(path);
+  if (activity) return `pupil-${activity[1]}-${activity[2]}`;
   const m = /^(hall|piece|person|tour)\/([a-z0-9-]+)\/?$/.exec(path);
   if (m) return `${m[1] === 'tour' ? 'words' : m[1]}-${m[2]}`;
   const page = /^([a-z]+)\/?$/.exec(path)?.[1];
@@ -69,6 +71,8 @@ export const typedPath = (): string =>
  */
 export function link(name: string): string {
   const code = langNow().code, pre = code === 'en' ? '' : `${code}/`;
+  const activity = /^pupil-([a-z0-9-]+)-(try|work|guess|argue)$/.exec(name);
+  if (activity) return `${pre}teach/${activity[1]}/${activity[2]}/`;
   const m = /^(hall|piece|person|words)-([a-z0-9-]+)$/.exec(name);
   const path = name === '' ? '' : m ? `${m[1] === 'words' ? 'tour' : m[1]}/${m[2]}/` : PAGES.includes(name) ? `${name}/` : null;
   return path === null ? `${pre || './'}#${name}` : pre + path || './';
@@ -100,6 +104,7 @@ export function goTo(href: string): void {
   const url = new URL(href, document.baseURI);
   // what a visitor has asked of this visit in the address, such as `?gl=off`, stays with them
   for (const [key, value] of new URLSearchParams(location.search)) {
+    if (nameNow() === 'teach' && key.startsWith('class.')) continue;
     if (key !== 'view' && key !== 'lights' && !url.searchParams.has(key)) url.searchParams.set(key, value);
   }
   if (url.href === location.href) {

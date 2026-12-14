@@ -22,6 +22,7 @@ import { views } from '../src/data/views';
 import { builders } from '../src/three/models';
 
 import { classKey, slots } from './i18n/catalog';
+import { materials, preparation, levels, type Supply } from '../src/data/preparation';
 import { lessons, subjects } from '../src/data/class';
 
 const LOUD = /\b(pioneer\w*|legend\w*|genius|visionar\w*|revolution\w*|father of|mother of|iconic|famous\w*|renowned|brilliant|ground-?breaking|world-class|greatest|best known|celebrated|remarkable|extraordinar\w*)\b/i;
@@ -241,6 +242,7 @@ for (const [id, lesson] of Object.entries(lessons)) {
     }
     if (n.kind === 'try') {
       classStyle(at, n.kit ?? '', 60);
+      if (!Object.hasOwn(preparation, id)) fail(at, 'needs equipment and preparation advice');
       const activity = n.pupil.toLowerCase().trim();
       const answers = activities.get(activity) ?? new Set<string>();
       if (n.minutes > 15 || answers.size >= 2 || answers.has(n.teacher)) fail(at, 'long or repeated desk activity without a distinct explanation');
@@ -257,6 +259,17 @@ for (const [id, lesson] of Object.entries(lessons)) {
   }
 }
 
+for (const [id, prep] of Object.entries(preparation)) {
+  if (!lessons[id]?.notes.some(n => n.kind === 'try') || !Object.hasOwn(levels, prep.level)) fail(id, 'invalid preparation');
+  if (prep.setupMinutes !== undefined && (!Number.isInteger(prep.setupMinutes) || prep.setupMinutes < 0))
+    fail(id, 'check measured setup time');
+  classStyle(id, prep.before, 45);
+  classStyle(id, prep.fallback, 45);
+  const items = [...Object.keys(prep.perGroup), ...prep.shared ?? []] as Supply[];
+  if (!items.length || new Set(items).size !== items.length || items.some(k => !Object.hasOwn(materials, k)))
+    fail(id, 'check classroom equipment');
+  if (Object.values(prep.perGroup).some(n => !Number.isInteger(n) || n < 1)) fail(id, 'check quantity');
+}
 if (debates * 3 > totalNotes) errors.push('at most a third of class notes may be Argue it');
 console.log(`Class notes: ${totalNotes}, ${debates} Argue it, ${orQuestions} questions containing "or", ${eitherNotes} prompts with "or" and a question`);
 

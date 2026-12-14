@@ -106,14 +106,31 @@ for lang in [''] + langs:
             if to in pages and to not in seen:
                 seen.add(to)
                 todo.append(to)
-    # The pilot teacher index has an address but no incoming navigation yet.
-    lost = [p for p in pages if lang_of(p) == lang and p not in seen and p != top + 'teach/']
+    # The unlinked trial cannot provide the only path to a museum page.
+    teacher = top + 'teach/'
+    if teacher in pages:
+        seen.add(teacher)
+        seen.update(href for href in re.findall(r'<a href="([^"]+)"', plain(pages[teacher]))
+                    if href.startswith(teacher))
+    lost = [p for p in pages if lang_of(p) == lang and p not in seen]
     if lost:
         wrong.append(f'{lang or "en"}: {len(lost)} pages no link leads to, such as {lost[0]}')
 
 listed = {u[len(site):] for u in re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(dist, 'sitemap.xml'), encoding='utf-8').read())}
-if listed != set(pages):
-    wrong.append(f'sitemap: {len(listed - set(pages))} addresses listed and not there, {len(set(pages) - listed)} pages not listed')
+handouts = {p for p in pages if re.fullmatch(r'(?:[a-z-]+/)?teach/[a-z0-9-]+/(try|guess|work|argue)/', p)}
+for path in handouts:
+    prefix, activity = path.split('teach/')
+    piece, kind, _ = activity.split('/')
+    label = plain(pages.get(f'{prefix}piece/{piece}/', ''))
+    block = one(f'id="in-class-{kind}"[^>]*>.*?</div>(.*?)</div>', label) or ''
+    questions = re.findall(r'<p>.*?</p>', block, re.S)
+    if not questions or questions != re.findall(r'<p>.*?</p>', plain(pages[path]).split('<footer>')[0], re.S):
+        wrong.append(f'{path}: missing class prompt from the label')
+    if '<meta name="robots" content="noindex">' not in pages[path] or 'class="pupil"' not in plain(pages[path]) or 'class="answers"' in plain(pages[path]):
+        wrong.append(f'{path}: check pupil page, indexing and answers')
+expected = set(pages) - handouts
+if listed != expected:
+    wrong.append(f'sitemap: {len(listed - expected)} unexpected addresses, {len(expected - listed)} pages not listed')
 # The files for AI agents are written from the same data as the pages. Hold them to it: every link in the map
 # leads to a page, every piece page is on the map and has its label in the full file, under its own name and
 # with the sentence its page opens with.

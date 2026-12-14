@@ -32,7 +32,8 @@ import { AUTHOR, LICENCE, REPO } from '../src/site';
 import { personByName, persons } from '../src/data/persons';
 import { bios, personSources } from '../src/data/person-bios';
 import { portraits } from '../src/data/portraits';
-import { classLine, hasTeaching, inClass, notesFor, teach } from '../src/classroom';
+import { activities, teach } from '../src/teaching';
+import { classLine, hasTeaching, inClass, notesFor, pupilPage, pupilPath } from '../src/classroom';
 import { classSources } from '../src/data/class';
 import { facts } from '../src/data/facts';
 import { STATUS_LABEL } from '../src/data/schema';
@@ -133,11 +134,21 @@ function pagesOf(w: Speech, site: string): Own[] {
   const ways = `<p><a href="${w.pre || './'}">${esc(w.ui('site.name'))}</a> / <a href="${w.pre}index/">${esc(w.ui('nav.depot'))}</a> / <a href="${w.pre}people/">${esc(w.ui('nav.people'))}</a> / <a href="${w.pre}about/">${esc(w.ui('nav.about'))}</a>${told.map((tour) => ` / <a href="${w.pre}tour/${tour.id}/">${esc(w.tour(tour)!.title)}</a>`).join('')}</p>`;
   const home: [string, string] = [w.ui('site.name'), ''];
 
-  if (hasTeaching(w)) out.push({
-    name: 'teach', path: 'teach/', title: titled(w.ui('teach.title')), short: w.ui('teach.title'),
-    says: w.ui('teach.intro'), kind: 'CollectionPage', crumbs: [home, [w.ui('teach.title'), 'teach/']],
-    body: teach(w) + ways,
-  });
+  if (hasTeaching(w)) {
+    out.push({
+      name: 'teach', path: 'teach/', title: titled(w.ui('teach.title')), short: w.ui('teach.title'),
+      says: w.ui('teach.intro'), kind: 'CollectionPage', crumbs: [home, [w.ui('teach.title'), 'teach/']],
+      body: teach(w) + ways,
+    });
+    for (const { id, n } of activities(w)) {
+      const short = w.piece(pieces.find(p => p.id === id)!).name + ' · ' + w.ui(`class.${n.kind}`);
+      out.push({
+        name: `pupil-${id}-${n.kind}`, path: pupilPath(id, n), title: titled(short), short,
+        says: w.classroom(`piece.${id}.class.${n.kind}.hook`) ?? n.hook,
+        kind: 'WebPage', crumbs: [], body: pupilPage(w, id, n),
+      });
+    }
+  }
 
   // the entrance
   out.push({
@@ -379,9 +390,11 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       // the name of the place and its language go with the data, so that the museum can tell when it has drawn another place over it
       html = swap(html, /<\/head>/, `<script type="application/ld+json" data-place="${w.code === 'en' ? '' : w.code} ${o.name}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>\n</head>`);
       // the same place in the other languages, each under its own name
-      const tongues = `<p>${same.map((x) => `<a href="${x.w.pre + x.path || './'}" hreflang="${x.w.tag}" lang="${x.w.tag}">${esc(LANGS.find((l) => l.code === x.w.code)!.name)}</a>`).join(' / ')}</p>`;
+      const tongues = o.name.startsWith('pupil-') ? '' : `<p>${same.map((x) => `<a href="${x.w.pre + x.path || './'}" hreflang="${x.w.tag}" lang="${x.w.tag}">${esc(LANGS.find((l) => l.code === x.w.code)!.name)}</a>`).join(' / ')}</p>`;
       html = swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px">\n${o.body}\n${tongues}\n</main></div>`);
-      listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
+      // Pupil links are handouts. Keep search results on the museum labels.
+      if (o.name.startsWith('pupil-')) html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
+      else listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
       if (folder === '') root = html; else files.push({ fileName: `${folder}index.html`, source: html });
     }
   }

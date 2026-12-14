@@ -7,6 +7,7 @@
  * through the same list, so the two directions cannot drift apart.
  */
 import { en, type UiKey } from '../../src/i18n/en';
+import { levels, materials, preparation } from '../../src/data/preparation';
 import { lessons, noteFields, noteKey, subjects } from '../../src/data/class';
 import { facts } from '../../src/data/facts';
 import { halls } from '../../src/data/halls';
@@ -61,12 +62,20 @@ export const changePattern = (changes: string): { pattern: string; n: string } =
 const changePatterns = (): string[] => [...new Set(Object.values(media).flat().map((m) => changePattern(m.credit.changes).pattern))];
 const ABOUT = 'about {n}', YEAR = '{n}';
 
-export const classKey = (key: string) => /^(?:subject\.|piece\.[^.]+\.class\.|ui\.(?:class|teach)\.)/.test(key);
+export const classKey = (key: string) => /^(?:prep\.|subject\.|piece\.[^.]+\.class\.|ui\.(?:class|teach)\.)/.test(key);
 
 function classroom(): Slot[] {
   const entries: Slot[] = Object.entries(subjects).map(([id, en]) => ({
     key: 'subject.' + id, en, note: 'School subject in the teacher filters.', where: 'teach/',
   }));
+  for (const [id, en] of Object.entries(materials))
+    entries.push({ key: 'prep.item.' + id, en, note: 'One unit of equipment or a shared supply for the room.', where: 'teach/' });
+  for (const [id, en] of Object.entries(levels))
+    entries.push({ key: 'prep.level.' + id, en, note: 'How much preparation the teacher needs.', where: 'teach/' });
+  for (const [id, prep] of Object.entries(preparation)) {
+    for (const key of ['before', 'fallback'] as const)
+      entries.push({ key: 'prep.' + id + '.' + key, en: prep[key], note: 'Teacher preparation. Keep safety instructions and dimensions.', where: 'teach/' });
+  }
   for (const [id, lesson] of Object.entries(lessons)) {
     const where = 'piece/' + id + '/';
     for (const n of lesson.notes) {

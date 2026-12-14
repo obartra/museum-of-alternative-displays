@@ -11,35 +11,89 @@
 .answers summary { font-weight: 700; cursor: pointer; padding-block: 10px; }
 .answers p { font-size: var(--t-s); }
 
-.teach { margin: 32px auto; --gap: 16px; max-width: 64rem; }
-.teach h1 { font: 800 var(--sign-l)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.teach { margin: 24px auto; --gap: 16px; max-width: 64rem; }
+.teach h1 { font: 800 var(--sign-l)/.98 var(--display); text-transform: uppercase; text-wrap: balance; }
 .teach > p { max-width: var(--measure); }
-.teach h2 { margin-top: 36px; }
-.starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 12px; }
+.teach > h2, .teach .starting { margin-top: 28px; }
+.teach .text-key { background: transparent; border: 0; cursor: pointer; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; font: 600 var(--t-s) var(--text); }
+.teach summary, .teach input[type=checkbox] { cursor: pointer; }
+.teach summary { font-weight: 700; padding: 10px 0; }
+.teach input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); vertical-align: middle; }
+.teach .btn, .pupil .btn { min-height: 44px; text-decoration: none; white-space: normal; }
+.starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 12px; margin-top: 12px; }
 .starters a { display: grid; grid-template-columns: 30% auto; align-items: center; gap: 12px; background: var(--plate); }
 .starters img { width: 100%; height: auto; }
 .starters a > span { display: grid; padding: 10px 10px 10px 0; gap: 5px; line-height: 1.25; }
 .teach :is(.starters, .activities) a { text-decoration: none; }
 .teach :is(.starters, .activities) a:hover strong { text-decoration: underline; }
-.teach-filter { background: var(--wash-2); display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 14px; }
-.teach-filter label { flex: 1 1 9rem; min-width: 0; font-size: var(--t-s); font-weight: 700; }
-.teach-filter select { display: block; width: 100%; background: var(--plate); color: var(--ink); font: 500 1rem var(--text); border: 1px solid var(--line); margin-top: 4px; height: 44px; padding-inline: 6px; }
-.teach-filter output { align-self: center; }
-.teach-filter button { min-height: 44px; }
+.teach-filter { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; padding: 16px; background: var(--wash-2); border-top: 3px solid var(--ink); }
+.teach-filter label, .planner form label { font-size: var(--t-s); font-weight: 700; }
+.teach-filter select, .planner input[type=number], .class-actions input {
+  display: block; width: 100%; background: var(--plate); color: var(--ink); font: 500 1rem var(--text);
+  border: 1px solid var(--rim); margin-top: 4px; height: 44px; padding-inline: 6px;
+}
+.teach-filter select:disabled { opacity: .65; }
+.result-bar, .no-match, .class-actions, .planner form, .teach #results { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.result-bar, .no-match { grid-column: 1/-1; }
+.result-bar output { margin-right: auto; }
+.no-match { border-top: 1px solid var(--line); padding-top: 12px; }
+.teach .planner { margin-top: 0; border: 1px solid var(--line); background: var(--plate); padding-inline: 16px; }
+.planner[open] { padding-bottom: 16px; }
+.planner summary span:not(:empty) { background: var(--ink); color: var(--wash); padding: 1px 8px; margin-left: .35em; }
+.planner form label:has(input[type=number]) { flex: 0 1 9rem; }
+.shopping { margin: 12px 0; }
+.shopping p { max-width: var(--measure); margin-bottom: 8px; }
+.supplies { display: flex; gap: 16px 36px; flex-wrap: wrap; }
+.supplies li { break-inside: avoid; }
+.supplies label, .add-kit { display: block; padding: 8px 0; cursor: pointer; }
+.add-kit { display: inline-block; font-weight: 700; margin: 8px 8px 0 0; }
+#find, #results, #materials { scroll-margin-top: 12px; }
+.teach #results { justify-content: space-between; border-top: 2px solid var(--ink); padding-top: 6px; margin-top: 32px; }
+.teach #results + p { margin-top: 0; }
 .teach .activities { list-style: none; padding: 0; }
-.activities li { padding: 16px 0; border-top: 1px solid var(--line); }
-.activities a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.activities > li { padding: 16px 0 6px; border-top: 1px solid var(--line); }
+.activities > li > a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
 .activities strong { font-size: var(--t-l); }
 .activities p { margin-top: 6px; }
-.on-paper { display: none; }
+.activities .kit-line { font-size: var(--t-s); }
+.preview > summary { width: fit-content; font-size: var(--t-s); }
+.activity-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,24rem),1fr)); background: var(--plate); }
+.activity-panel > div { padding: 18px; max-width: var(--measure); }
+.activity-panel .preparation { font-size: var(--t-s); background: var(--wash-2); }
+.activity-panel .supplies { margin-bottom: 14px; }
+.activity-panel details { border-top: 1px solid var(--line); margin-top: 14px; }
+.class-actions { padding: 16px 0; }
+.class-actions .btn:first-child { background: var(--ink); color: var(--wash); }
+.class-actions output { max-width: 100%; }
+@media (max-width: 980px) { .teach-filter { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 610px) {
+  .teach { margin: 12px auto; --gap: 12px; }
+  .teach > .lead { font-size: var(--t-m); }
+  .teach-filter { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 12px; gap: 6px 10px; }
+  .result-bar { font-size: var(--t-s); gap: 6px; }
+  .result-bar .btn { width: 100%; }
+  .planner form label:has(input[type=number]) { flex: 1 1 40%; }
+  .activity-panel > div { padding: 12px; }
+  .class-actions { gap: 10px; }
+}
+.pupil { margin: auto; max-width: 70rem; padding: 3vh var(--gutter); }
+.pupil header, .pupil footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+.pupil header { border-bottom: 2px solid; padding-bottom: 12px; }
+.pupil-body { margin-block: 4vh; font: 500 clamp(1.3rem, min(3.1vw,4.6vh),3rem)/1.28 var(--text); }
+.pupil-body h1 { font: 800 clamp(2.5rem, min(6vw,8vh),5rem)/1 var(--display); text-transform: uppercase; }
+.pupil-body p { margin-top: .6em; }
+.pupil footer { padding-top: 16px; border-top: 1px solid var(--line); }
+.pupil footer p { width: 100%; }
+.pupil footer a { padding-block: 10px; font-size: var(--t-l); font-weight: 700; }
+.teacher-print, .on-paper { display: none; }
 
 @media print {
   @page { margin: 16mm; }
   body:has(.print-picture) { background: white; color: black; font: 12pt/1.4 var(--text); }
   body:has(.print-picture) > :not(#app),
   #app:has(.print-picture) > :not(main),
-  main:has(.print-picture) > :not(.piece, h1, .lead, .print-picture, .lesson),
-  .piece > :not(.stack), .piece > .stack > :not(h1, .lead, .print-picture, .lesson),
+  main:has(.print-picture) > :not(.piece, h1, .lead, .print-picture, .lesson, .print-prep),
+  .piece > :not(.stack), .piece > .stack > :not(h1, .lead, .print-picture, .lesson, .print-prep),
   .piece .plate__sub, .piece .plate::before, .piece .plate::after, .prompt a { display: none !important; }
   main:has(.print-picture), .piece, .piece > .stack {
     display: block; margin: 0; max-width: none !important; padding: 0 !important;
@@ -61,4 +115,17 @@
   .lesson h3 { font-size: 13pt; }
   .answers p { font-size: 13pt; margin-top: 5mm; }
   .muted { color: #333; }
+  body:has(.teacher-print, .pupil) { background: white; color: black; }
+  body:has(.teacher-print, .pupil) > :not(#app),
+  #app:has(.teacher-print) > :not(.teacher-print), .pupil button, .pupil footer { display: none !important; }
+  .teacher-print, .pupil { display: block; padding: 0; margin: 0; font: 12pt/1.35 var(--text); }
+  .teacher-print .supplies { display: block; }
+  .teacher-print .supplies ul { columns: 2; }
+  .teacher-print .supplies label { padding: 4px 0; }
+  .teacher-print > p, .teacher-print .supplies > div, .print-prep p { margin-top: 4mm; }
+  main:has(.pupil) { max-width: none !important; padding: 0 !important; }
+  .pupil-body { margin: 8mm 0; font-size: 15pt; }
+  .pupil h1 { font-size: 26pt; }
+  .pupil img { display: block; width: 66mm; height: auto; margin: 3mm auto; }
+  .pupil > .on-paper { display: block; font-size: 10pt; }
 }
