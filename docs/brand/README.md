@@ -47,6 +47,14 @@ letters sits close to that. So the mark is never shown without its letters. Wher
 the tab of a browser, the mark is its first plate alone: the M on red lead, which is what the tab showed
 before.
 
+## GitHub poster
+
+[The README poster](museum-poster.jpg) also fits the repository’s social preview at 1280 × 640 pixels.
+The illustration was generated with OpenAI image generation using the [app icon](../../public/icons/icon-192.png)
+and [night view of the Nixie tubes](../../public/posters/nixie-tube-night-380.webp) as references.
+The exhibit pictures in the [README](../../README.md) come directly from the museum’s 3D models.
+The website keeps its own share image in `public/og.jpg`.
+
 ## Making the boards again
 
 `marks.py` holds the marks as SVG. `board.py` writes the two boards as HTML; photograph them at
