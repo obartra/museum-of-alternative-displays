@@ -21,7 +21,8 @@ import { media } from '../src/data/media';
 import { views } from '../src/data/views';
 import { builders } from '../src/three/models';
 
-import { lessons, topics } from '../src/data/class';
+import { classKey, slots } from './i18n/catalog';
+import { lessons, subjects } from '../src/data/class';
 
 const LOUD = /\b(pioneer\w*|legend\w*|genius|visionar\w*|revolution\w*|father of|mother of|iconic|famous\w*|renowned|brilliant|ground-?breaking|world-class|greatest|best known|celebrated|remarkable|extraordinar\w*)\b/i;
 const errors: string[] = [];
@@ -195,7 +196,9 @@ for (const tour of tours) {
 
 // In class. Count the first two words regardless of punctuation or case.
 const openings = new Map<string, number>();
-const activities = new Set<string>();
+const activities = new Map<string, Set<string>>();
+const hooks = new Set<string>();
+let totalNotes = 0, debates = 0, orQuestions = 0, eitherNotes = 0;
 function classStyle(id: string, text: string, limit: number, questions = false) {
   if (!text.trim() || text.trim().split(/\s+/).length > limit) fail(id, 'needs 1 to ' + limit + ' words');
   if (/[!;\p{Pd}]/u.test(text) || (!questions && text.includes('?')) || LOUD.test(text) ||
@@ -203,29 +206,25 @@ function classStyle(id: string, text: string, limit: number, questions = false) 
     fail(id, 'class notes house style: ' + text);
   }
 }
-if (Object.keys(topics).length >= 25) errors.push('keep fewer than 25 school topics');
-for (const title of Object.values(topics)) classStyle(title, title, 8);
-// Count only examples a teacher can actually open.
 const plan = readFileSync(new URL('../docs/class/PLAN.md', import.meta.url), 'utf8');
-const rows = plan.split('\n').filter(line => /^[a-z0-9-]+ \| /.test(line)).map(line => line.split(' | '));
-const planned = new Map(rows.map(([id, title]) => [id, title]));
-if (rows.length !== pieces.length || planned.size !== rows.length) errors.push('class plan needs one row per piece');
-for (const p of pieces) {
-  const title = planned.get(p.id);
-  if (!title || !Object.values(topics).includes(title)) fail(p.id, 'missing topic in class plan');
-}
-for (const [key, title] of Object.entries(topics)) {
-  if (Object.values(lessons).filter(l => l.topic === key).length < 2) errors.push('merge or drop class topic: ' + title);
-}
+const planned = plan.split('\n').filter(line => /^[a-z0-9-]+ \| /.test(line)).map(line => line.split(' | ')[0]);
+if (planned.length !== pieces.length || pieces.some(p => !planned.includes(p.id))) errors.push('class plan needs one row per piece');
 for (const [id, lesson] of Object.entries(lessons)) {
-  if (!seen.has(id) || !Object.hasOwn(topics, lesson.topic)) fail(id, 'unknown piece or school topic');
-  if (planned.get(id) !== topics[lesson.topic]) fail(id, 'topic differs from class plan');
-  if (!/^[^.!?]+\.$/.test(lesson.link)) fail(id, 'connect the model to the topic in 1 sentence');
-  classStyle(id, lesson.link, 60);
+  if (!seen.has(id)) fail(id, 'unknown piece for class notes');
   if (!lesson.notes.length || lesson.notes.length > 3 || new Set(lesson.notes.map(n => n.kind)).size !== lesson.notes.length)
     fail(id, 'use 1 to 3 different kinds of note');
   for (const n of lesson.notes) {
     const at = id + ' ' + n.kind;
+    totalNotes++;
+    if (n.kind === 'argue') debates++;
+    // Also count choices set up in a statement before the question.
+    orQuestions += (n.pupil.match(/[^.!?]*\bor\b[^.!?]*\?/gi) ?? []).length;
+    if (/\bor\b/i.test(n.pupil) && n.pupil.includes('?')) eitherNotes++;
+    if (!Object.hasOwn(subjects, n.subject)) fail(at, 'unknown school subject');
+    classStyle(at, n.practice, 10);
+    classStyle(at, n.hook, 12, true);
+    if (hooks.has(n.hook)) fail(at, 'repeated hook');
+    hooks.add(n.hook);
     classStyle(at, [n.kit, n.pupil].filter(Boolean).join(' '), 60, true);
     classStyle(at, n.teacher, 80);
     if (!/\byou(r)?\b/i.test(n.pupil) || !n.teacher.endsWith('.')) fail(at, 'address the pupil and give the teacher a statement');
@@ -242,17 +241,24 @@ for (const [id, lesson] of Object.entries(lessons)) {
     }
     if (n.kind === 'try') {
       classStyle(at, n.kit ?? '', 60);
-      if (n.minutes > 15 || activities.has(n.pupil)) fail(at, 'long or repeated desk activity');
-      activities.add(n.pupil);
+      const activity = n.pupil.toLowerCase().trim();
+      const answers = activities.get(activity) ?? new Set<string>();
+      if (n.minutes > 15 || answers.size >= 2 || answers.has(n.teacher)) fail(at, 'long or repeated desk activity without a distinct explanation');
+      answers.add(n.teacher);
+      activities.set(activity, answers);
     }
     if (['try', 'work'].includes(n.kind) && !n.source) fail(at, 'needs a source');
-    if (n.source) {
-      const url = URL.canParse(n.source.url) ? new URL(n.source.url) : null;
-      if (!url || !/^https?:$/.test(url.protocol) || BANNED_HOSTS.test(url.hostname) || !n.source.label.trim())
+    for (const source of [n.source, n.also]) {
+      if (!source) continue;
+      const url = URL.canParse(source.url) ? new URL(source.url) : null;
+      if (!url || !/^https?:$/.test(url.protocol) || BANNED_HOSTS.test(url.hostname) || !source.label.trim())
         fail(at, 'check class source');
     }
   }
 }
+
+if (debates * 3 > totalNotes) errors.push('at most a third of class notes may be Argue it');
+console.log(`Class notes: ${totalNotes}, ${debates} Argue it, ${orQuestions} questions containing "or", ${eitherNotes} prompts with "or" and a question`);
 
 // worth knowing: one fact a piece, short, and resting on a source like everything else
 for (const [id, f] of Object.entries(facts)) {
@@ -366,7 +372,8 @@ const figures = (text: string, lang: string) => {
   for (const m of x.matchAll(/(\d{2})(?:\.|-[а-яё]{1,2})[\s\u00a0]+(?:(?:год[а-яё]*)[\s\u00a0]+)?([IVXL]+)[\s\u00a0]+(?:wieku|века)/g)) found.add(`${roman(m[2]!) - 1}${m[1]}`);
   return new Set([...found].filter((n) => n.length > 1));
 };
-/** What a language still shows in English: a fact, a view or an archive caption added after its translation. It is listed, and it does not stop the build. */
+/** Missing translations are listed without stopping the build. Classroom text stays hidden. */
+const classSlots = slots().filter(s => classKey(s.key));
 const owed: Record<string, string[]> = {};
 for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => f.endsWith('.ts')) : []) {
   const code = file.replace(/\.ts$/, '');
@@ -444,9 +451,17 @@ for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => 
       sameFigures(`tour ${tour.id}, ${part.id}`, part.text.join('\n'), x.text.join('\n'));
     }
   }
+  for (const slot of classSlots) {
+    const own = loc.classroom?.[slot.key];
+    if (!own?.trim()) later('classroom string ' + slot.key);
+    else {
+      clean(slot.key, own);
+      sameFigures(slot.key, slot.en, own);
+    }
+  }
   const wait = owed[code] ?? [];
-  const kindsOwed = ['fact', 'People section', 'view', 'archive picture', 'tour'].map((k) => [k, wait.filter((w) => w.startsWith(k + ' ')).length] as const).filter(([, n]) => n);
-  console.log(`language ${code}: ${Object.keys(loc.ui ?? {}).length} interface strings, ${Object.keys(loc.pieces ?? {}).length} pieces` + (wait.length ? `, still in English: ${kindsOwed.map(([k, n]) => `${n} ${k}${n > 1 ? 's' : ''}`).join(', ')}` : ''));
+  const kindsOwed = ['fact', 'People section', 'view', 'archive picture', 'tour', 'classroom string'].map((k) => [k, wait.filter((w) => w.startsWith(k + ' ')).length] as const).filter(([, n]) => n);
+  console.log(`language ${code}: ${Object.keys(loc.ui ?? {}).length} interface strings, ${Object.keys(loc.pieces ?? {}).length} pieces` + (wait.length ? `, owed: ${kindsOwed.map(([k, n]) => `${n} ${k}${n > 1 ? 's' : ''}`).join(', ')}` : ''));
 }
 if (doubts.length) console.log(`\n${doubts.length} figure(s) to look at in the translations:\n` + doubts.slice(0, 40).map((d) => '  ' + d).join('\n'));
 

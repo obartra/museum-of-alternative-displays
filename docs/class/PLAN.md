@@ -1,25 +1,46 @@
 # Where a class could start
 
-## Topics
+## Round 2 decisions
+
+There are 54 English notes on 49 pieces. The tags now belong to the note. For example, the holes in the colour tube teach areas of circles, while the turning beads teach what reversing an electric field does. The topic headings and selection decisions below are the original planning record. This review supersedes them.
+
+Piece | What failed | Decision
+---|---|---
+Flip disc | Swap. The progress bar fits a row of lamps. | Count pulses on a 7 by 28 board and restore its message after power fails.
+Neon | Swap. The old digit worked with any 7 bars. | Route whole tubes round a face that can wink.
+LED | The setup obscured the fault. | Count lamps in a lit pixel. Add a separate test with a drop lens.
+Quantum dot | The last question did not say what restoring colour meant. | End with the direction of the colour change.
+Gyricon | The date for a museum case left out the beads. | Reverse the field on the X that Sheridon made.
+Electrowetting | The setup took 2 readings. Source also rules out a guessed quarter of a cell. | Compare 2 measured times for the oil to move.
+Lenticular | The choice took 2 readings. | Spend 3 of the 9 strips on a single stare.
+Eggcrate | Copy. The caption supplied the answer. | Predict the shape of a cell and trace its shared walls.
+MicroLED | Swap. The socket test would work on other panels with the same mounting. | Cut the only note. Leave the label alone.
+Colour tube | Source. The 15% estimate did not establish beam transmission. | Use RCA hole diameters and distinguish area from brightness.
+Flexible display | Source. No test for the proposed 100 mm roller. | Use the reported 4 mm radius and 80 micrometre screen.
+Glasses | Source. The old reference alone was too weak for the tilt. | Use the 45 degree example for linear filters. The separate desk activity uses circular filters.
+
+The 7 new desk activities use a transparent clock for the drone show, a drop lens for LED, a calculator for hidden LCD, a clear sheet for Pepper’s ghost, a card divider for the stereoscope, matching glasses for the cinema and a magnifier for the headset. The divider replaces the earlier decision to send everyone to the parallax barrier. The phone experiment combines 2 teaching sources. Check that the drop resolves the dots on the available screens before using it. No pupil trials have been reported.
+
+## Original topics
 
 Speed and time · Storing information · Image resolution · Rotational symmetry · Light and shadows · Seeing depth with 2 eyes · Mixing colours · Reflection · Interference of waves · Electric and magnetic fields · Properties of materials · Perspective · Polarised light · Seeing movement · Lenses and focus · Electric circuits · Light from gases
 
 ## The walk
 
-All 65 pieces have been through selection. The original leads below are the starting points, including the ones that failed. **None** means there was no candidate for that kind. The [hall reviews](#hall-reviews) record the decisions and replacements. The 10 pilot notes are included in the totals.
+All 65 pieces have been through selection. The original leads below are the starting points, including the ones that failed. **None** means there was no candidate for that kind. The [hall reviews](#hall-reviews) record the decisions and replacements. The totals reflect round 2. The earlier pilot and hall reviews below retain their original verdicts.
 
 Hall | Pieces | With a note | Without a section
 ---|---|---|---
 Hall 1 | 8 | 7 | Kinetic mirror
 Hall 2 | 12 | 8 | Nixie, vacuum fluorescent, Numitron, field emission
-Hall 3 | 7 | 6 | Thin film
-Hall 4 | 12 | 7 | Hidden LCD, switchable glass, LCOS, Eidophor, scanned laser
+Hall 3 | 7 | 5 | Thin film, MicroLED
+Hall 4 | 12 | 8 | Switchable glass, LCOS, Eidophor, scanned laser
 Hall 5 | 6 | 5 | Cholesteric
 Hall 6 | 10 | 8 | Lancework, optical trap
-Hall 7 | 10 | 7 | Stereoscope, retinal, head up
-Total | 65 | 48 | 17
+Hall 7 | 10 | 8 | Retinal, head up
+Total | 65 | 49 | 16
 
-Each topic has at least 2 published examples. The colour wheel now joins MicroLED under rotational symmetry. The slow bars on the electrochromic label join OLED under electric circuits. References between rows send a teacher to the one place to try an activity.
+The following tables preserve the candidates considered for each piece. A topic here describes the initial search for an idea. Only the subject and practice on a published note appear on the site.
 
 ### Hall 1
 

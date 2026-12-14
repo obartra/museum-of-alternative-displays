@@ -32,7 +32,7 @@ import { AUTHOR, LICENCE, REPO } from '../src/site';
 import { personByName, persons } from '../src/data/persons';
 import { bios, personSources } from '../src/data/person-bios';
 import { portraits } from '../src/data/portraits';
-import { inClass, teach } from '../src/classroom';
+import { classLine, hasTeaching, inClass, notesFor, teach } from '../src/classroom';
 import { classSources } from '../src/data/class';
 import { facts } from '../src/data/facts';
 import { STATUS_LABEL } from '../src/data/schema';
@@ -133,7 +133,7 @@ function pagesOf(w: Speech, site: string): Own[] {
   const ways = `<p><a href="${w.pre || './'}">${esc(w.ui('site.name'))}</a> / <a href="${w.pre}index/">${esc(w.ui('nav.depot'))}</a> / <a href="${w.pre}people/">${esc(w.ui('nav.people'))}</a> / <a href="${w.pre}about/">${esc(w.ui('nav.about'))}</a>${told.map((tour) => ` / <a href="${w.pre}tour/${tour.id}/">${esc(w.tour(tour)!.title)}</a>`).join('')}</p>`;
   const home: [string, string] = [w.ui('site.name'), ''];
 
-  out.push({
+  if (hasTeaching(w)) out.push({
     name: 'teach', path: 'teach/', title: titled(w.ui('teach.title')), short: w.ui('teach.title'),
     says: w.ui('teach.intro'), kind: 'CollectionPage', crumbs: [home, [w.ui('teach.title'), 'teach/']],
     body: teach(w) + ways,
@@ -167,7 +167,8 @@ ${ways}`,
     const words = (text: string) => text.replace(/^Public domain$/, w.ui('credit.pd')).replace(/\bUnknown artist\b/, w.ui('credit.unknown'));
     const x = w.piece(p), hall = halls.find((h) => h.id === p.hall)!, credit = people[p.id], did = credit ? w.credit(p.id, credit) : undefined;
     const fact = facts[p.id];
-    const all = [...p.sources, ...(fact ? [fact.source] : []), ...classSources(p.id), ...(credit?.sources ?? [])];
+    const notes = notesFor(w, p.id);
+    const all = [...p.sources, ...(fact ? [fact.source] : []), ...classSources(notes), ...(credit?.sources ?? [])];
     const sources = [...new Map(all.map(s => [s.url, s])).values()];
     const i = pieces.indexOf(p), near = [pieces[i - 1], pieces[i + 1]].filter((q) => !!q);
     const alt = w.ui('stage.poster', { name: x.name });
@@ -192,11 +193,12 @@ ${ways}`,
 ${x.aka ? `<p>${esc(w.ui('piece.aka', { names: x.aka }))}</p>` : ''}
 <p class="print-picture"><img src="posters/${p.id}-day-760.webp" width="760" height="760" alt="${esc(alt)}" style="max-width: 100%; height: auto"></p>
 <p class="lead">${esc(x.lead)}</p>
-${inClass(w, p)}
+${classLine(w, p.id, notes)}
 <h2>${esc(w.ui('piece.how'))}</h2>${x.how.map((line) => `<p>${esc(line)}</p>`).join('')}
 <h2>${esc(w.ui('piece.look'))}</h2><p>${esc(x.look)}</p>
 <h2>${esc(w.ui('piece.good'))}</h2>${list(x.good)}
 <h2>${esc(w.ui('piece.bad'))}</h2>${list(x.bad)}
+${inClass(w, p, notes)}
 <p>${esc(x.statusNote)}</p>
 ${credit && did ? `<h2>${esc(w.ui('piece.people'))}</h2>${credit.people.map((e, k) => `<p><strong>${e.who.map((n) => personName(n, w.pre)).join(', ')}.</strong> ${esc(did.did[k])}</p>`).join('')}${did.note ? `<p>${esc(did.note)}</p>` : ''}` : ''}
 ${held.length ? `<h2>${esc(w.ui('archive.title'))}</h2><ul>${held.map(({ m, own, file }) => `<li><a href="${esc(file)}">${esc(own.caption)}</a>${own.year ? ` ${esc(own.year)}.` : ''} ${esc(w.ui(`archive.kind.${m.kind}`))}, ${esc(w.ui('archive.by', { author: words(m.credit.author) }))}. ${esc(words(m.credit.licence))}. <a href="${esc(m.credit.source)}" rel="noopener">${esc(m.credit.archive ?? w.ui('archive.commons'))}</a></li>`).join('')}</ul>` : ''}

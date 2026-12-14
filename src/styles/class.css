@@ -1,20 +1,36 @@
-.lesson, .teach { max-width: var(--measure); }
-.lesson { border-block: 1px solid var(--line); padding-block: 20px; }
+.class-line, .piece .class-line { margin-top: 10px; }
+.class-line a { display: block; padding-block: 4px; text-underline-offset: 3px; }
+.lesson { max-width: var(--measure); border-block: 1px solid var(--line); padding-block: 20px; }
 .lesson p, .lesson a { margin-top: 6px; }
-.lesson h3 { font-size: var(--t-m); }
+.lesson h3 { font-size: var(--t-l); }
 .prompt, .answers { margin-top: 18px; }
-.prompt span.small { display: inline-block; font-weight: 500; margin-left: .6em; }
+.prompt { scroll-margin-block-start: 5rem; }
 .prompt a { display: inline-block; }
+.stereo-pair { display: block; margin: 12px auto; max-width: 100%; }
 .answers { border-left: 3px solid var(--line); padding-left: 14px; }
+.answers summary { font-weight: 700; cursor: pointer; padding-block: 10px; }
 .answers p { font-size: var(--t-s); }
-.teach { margin: 32px auto; --gap: 18px; }
-.teach h1 { font: 800 var(--sign-l)/1 var(--display); text-transform: uppercase; }
+
+.teach { margin: 32px auto; --gap: 16px; max-width: 64rem; }
+.teach h1 { font: 800 var(--sign-l)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.teach > p { max-width: var(--measure); }
 .teach h2 { margin-top: 36px; }
-.teach dl > div { padding: 12px 0; border-top: 1px solid var(--line); }
-.teach dt { font-weight: 700; }
-.teach dd { margin: 4px 0 0; }
-.teach dd + dd { margin-top: 12px; }
-.teach dd > .small { display: block; }
+.starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 12px; }
+.starters a { display: grid; grid-template-columns: 30% auto; align-items: center; gap: 12px; background: var(--plate); }
+.starters img { width: 100%; height: auto; }
+.starters a > span { display: grid; padding: 10px 10px 10px 0; gap: 5px; line-height: 1.25; }
+.teach :is(.starters, .activities) a { text-decoration: none; }
+.teach :is(.starters, .activities) a:hover strong { text-decoration: underline; }
+.teach-filter { background: var(--wash-2); display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 14px; }
+.teach-filter label { flex: 1 1 9rem; min-width: 0; font-size: var(--t-s); font-weight: 700; }
+.teach-filter select { display: block; width: 100%; background: var(--plate); color: var(--ink); font: 500 1rem var(--text); border: 1px solid var(--line); margin-top: 4px; height: 44px; padding-inline: 6px; }
+.teach-filter output { align-self: center; }
+.teach-filter button { min-height: 44px; }
+.teach .activities { list-style: none; padding: 0; }
+.activities li { padding: 16px 0; border-top: 1px solid var(--line); }
+.activities a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.activities strong { font-size: var(--t-l); }
+.activities p { margin-top: 6px; }
 .on-paper { display: none; }
 
 @media print {
@@ -38,7 +54,11 @@
   .lesson:has(.prompt + .prompt) { font-size: 11pt; }
   main:has(.prompt + .prompt) :is(.print-picture, .print-picture img) { width: 56mm; }
   .lesson .answers { break-before: page; }
-  .answers h3 { font-size: 18pt; }
+  .answers summary { font-size: 18pt; display: block; }
+  .answers::details-content { display: block; content-visibility: visible; }
+  .lesson .imprint { display: block; margin-top: 6mm; padding-top: 2mm; border-top: 1px solid; font-size: 10pt; }
+  .lesson .prompt { margin-top: 3mm; }
+  .lesson h3 { font-size: 13pt; }
   .answers p { font-size: 13pt; margin-top: 5mm; }
   .muted { color: #333; }
 }

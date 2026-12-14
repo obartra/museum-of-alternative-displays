@@ -12,111 +12,45 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.speed"
-msgid "Speed and time"
+#. School subject in the teacher filters.
+msgctxt "subject.physics"
+msgid "Physics"
 msgstr ""
 
 #: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.memory"
-msgid "Storing information"
+#. School subject in the teacher filters.
+msgctxt "subject.maths"
+msgid "Maths"
 msgstr ""
 
 #: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.resolution"
-msgid "Image resolution"
+#. School subject in the teacher filters.
+msgctxt "subject.design"
+msgid "Design and technology"
 msgstr ""
 
 #: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.symmetry"
-msgid "Rotational symmetry"
+#. School subject in the teacher filters.
+msgctxt "subject.history"
+msgid "History and credit"
 msgstr ""
 
 #: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.shadow"
-msgid "Light and shadows"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.depth"
-msgid "Seeing depth with 2 eyes"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.colour"
-msgid "Mixing colours"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.reflection"
-msgid "Reflection"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.waves"
-msgid "Interference of waves"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.fields"
-msgid "Electric and magnetic fields"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.materials"
-msgid "Properties of materials"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.perspective"
-msgid "Perspective"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.polarisation"
-msgid "Polarised light"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.motion"
-msgid "Seeing movement"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.lenses"
-msgid "Lenses and focus"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.circuits"
-msgid "Electric circuits"
-msgstr ""
-
-#: teach/
-#. School topic a teacher might search for.
-msgctxt "topic.gas"
-msgid "Light from gases"
+#. School subject in the teacher filters.
+msgctxt "subject.art"
+msgid "Art"
 msgstr ""
 
 #: piece/split-flap/
-#. How the model shows the topic.
-msgctxt "piece.split-flap.class.link"
-msgid "The flaps hold the time in print, but you can hear a change without looking at the board."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.split-flap.class.argue.hook"
+msgid "What can a minute of silence at the station tell you?"
+msgstr ""
+
+#: piece/split-flap/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.split-flap.class.argue.practice"
+msgid "Designing a signal"
 msgstr ""
 
 #: piece/split-flap/
@@ -132,27 +66,39 @@ msgid "Keeping the sound for every change gives a regular tick. Silence could wa
 msgstr ""
 
 #: piece/flip-disc/
-#. How the model shows the topic.
-msgctxt "piece.flip-disc.class.link"
-msgid "Each yellow dot along the bottom stays put after the pulse that turned it over."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.flip-disc.class.work.hook"
+msgid "How many pulses does a magnetic sign need when power returns?"
 msgstr ""
 
 #: piece/flip-disc/
-#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-msgctxt "piece.flip-disc.class.argue.pupil"
-msgid "At the minute change the seconds row is all yellow. Would you flip the whole row back to black at once, or undo the last flip each second until the row is empty? A passenger arrives when only the left quarter is yellow. Can they tell how much of the minute is left?"
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.flip-disc.class.work.practice"
+msgid "Magnetism and memory"
 msgstr ""
 
 #: piece/flip-disc/
-#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-msgctxt "piece.flip-disc.class.argue.teacher"
-msgid "Clearing the row costs a pulse per disc on top of filling it. It gives a stranger a consistent scale. A quarter full means about 45 seconds left. Filling in one minute and emptying in the next saves the clearing pulses. The same pattern could then mean about 15 seconds left. Watching which way the boundary moves resolves the doubt."
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.flip-disc.class.work.pupil"
+msgid "Your sign has 7 rows of 28 discs. Only the top row is yellow. The rest are black. Move the yellow stripe to the bottom. A pulse flips 1 disc. How many pulses do you need? Power then fails. How many more pulses must you send when it returns?"
+msgstr ""
+
+#: piece/flip-disc/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.flip-disc.class.work.teacher"
+msgid "Flip 28 discs to black at the top and 28 to yellow at the bottom. That takes 56 pulses. The 5 middle rows need none. Each magnet holds its disc in position without current. The stripe survives the cut, so you need 0 more pulses."
 msgstr ""
 
 #: piece/water-curtain/
-#. How the model shows the topic.
-msgctxt "piece.water-curtain.class.link"
-msgid "The bottom row of a falling digit gets a head start as it leaves the valves."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.water-curtain.class.work.hook"
+msgid "Why does a falling 3 stretch more at the bottom?"
+msgstr ""
+
+#: piece/water-curtain/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.water-curtain.class.work.practice"
+msgid "Free fall"
 msgstr ""
 
 #: piece/water-curtain/
@@ -168,9 +114,15 @@ msgid "Half of 980 cm per second squared gives the factor 490. From rest the ave
 msgstr ""
 
 #: piece/mechanical-television/
-#. How the model shows the topic.
-msgctxt "piece.mechanical-television.class.link"
-msgid "Each hole in the spiral draws a different line as it passes the window."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.mechanical-television.class.work.hook"
+msgid "How fast can a television picture slip out of step?"
+msgstr ""
+
+#: piece/mechanical-television/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.mechanical-television.class.work.practice"
+msgid "Rates and ratios"
 msgstr ""
 
 #: piece/mechanical-television/
@@ -186,9 +138,15 @@ msgid "Each hole draws 1 line. A gain of 1 turn per minute means gaining 30 hole
 msgstr ""
 
 #: piece/shape-display/
-#. How the model shows the topic.
-msgctxt "piece.shape-display.class.link"
-msgid "The pins move up and down as the red ball travels sideways across the table."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.shape-display.class.try.hook"
+msgid "Can 2 tubes roll downhill in opposite directions?"
+msgstr ""
+
+#: piece/shape-display/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.shape-display.class.try.practice"
+msgid "Forces on a slope"
 msgstr ""
 
 #: piece/shape-display/
@@ -210,9 +168,15 @@ msgid "A hardback book and 2 empty cardboard tubes"
 msgstr ""
 
 #: piece/braille-display/
-#. How the model shows the topic.
-msgctxt "piece.braille-display.class.link"
-msgid "Several cells in the line of raised dots carry signs that are easy to miss when counting the digits of the time."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.braille-display.class.work.hook"
+msgid "Which seconds disappear when 2 times share a braille line?"
+msgstr ""
+
+#: piece/braille-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.braille-display.class.work.practice"
+msgid "Counting and time intervals"
 msgstr ""
 
 #: piece/braille-display/
@@ -228,15 +192,51 @@ msgid "Each full time takes 6 digits, 3 signs and 2 colons. Together they need 1
 msgstr ""
 
 #: piece/drone-show/
-#. How the model shows the topic.
-msgctxt "piece.drone-show.class.link"
-msgid "The same lights form a flat clock face and a globe with lights on the far side."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.drone-show.class.try.hook"
+msgid "Read a clock from the other side of the field."
+msgstr ""
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.drone-show.class.try.practice"
+msgid "Reflection symmetry"
+msgstr ""
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.drone-show.class.try.pupil"
+msgid "Write 21:05 on the sleeve against the paper. Keep the top edge up. Lift away the paper and face a partner across the sleeve. Can you find a time that both of you could read the same way? Try straight strokes for 1."
+msgstr ""
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.drone-show.class.try.teacher"
+msgid "The order reverses and each shape flips. With upright strokes and round zeros, 10:01 works. Both the ink and the clock of lights make a flat pattern seen from opposite sides. The aircraft can also form a globe. The ink cannot leave the sheet."
+msgstr ""
+
+#: piece/drone-show/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.drone-show.class.try.kit"
+msgid "Clear sleeve, washable pen and white paper"
+msgstr ""
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.drone-show.class.argue.hook"
+msgid "Who sees the start time backwards?"
+msgstr ""
+
+#: piece/drone-show/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.drone-show.class.argue.practice"
+msgid "Designing for different viewpoints"
 msgstr ""
 
 #: piece/drone-show/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.drone-show.class.argue.pupil"
-msgid "The crowd stands on opposite sides of the field. A television camera looks over one stand. You have time for just 1 formation at the opening of a night race. Will the 300 aircraft write the start time of 21:05 or make a turning globe? Decide who gets the better view."
+msgid "Crowds face each other across a field. A camera looks over one stand. You have 300 flying lights and 1 formation to open a night race. Defend the race director’s clock reading 21:05 against the artist’s turning globe. Now argue for the other audience."
 msgstr ""
 
 #: piece/drone-show/
@@ -246,45 +246,63 @@ msgid "The clock can give the broadcast a precise time if the digits face the ca
 msgstr ""
 
 #: piece/cathode-ray-tube/
-#. How the model shows the topic.
-msgctxt "piece.cathode-ray-tube.class.link"
-msgid "Coils steer the beam across the screen, but in a colour tube each beam also has to get through a metal mask."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.cathode-ray-tube.class.work.hook"
+msgid "Does a hole 20% wider let through 20% more beam?"
+msgstr ""
+
+#: piece/cathode-ray-tube/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.cathode-ray-tube.class.work.practice"
+msgid "Areas of circles and percentages"
 msgstr ""
 
 #: piece/cathode-ray-tube/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.cathode-ray-tube.class.work.pupil"
-msgid "Treat the 15% open mask as a sieve for an even shower of electrons. For every 300 electrons you want to reach the coloured dots, how many must arrive at the mask? Suppose you double the beam current. Does that improve the fraction getting through? Where does the extra energy go?"
+msgid "RCA made round holes in a colour tube mask. They measured 0.010 inch across near the edge and 0.012 inch at the centre. You gain 20% in width. What percentage do you gain in open area? Can you tell how much brighter the centre looks?"
 msgstr ""
 
 #: piece/cathode-ray-tube/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.cathode-ray-tube.class.work.teacher"
-msgid "300 ÷ 0.15 = 2,000 electrons arrive. The metal stops 1,700. At twice the current in the same time, 600 pass and 3,400 hit metal. The fraction stays at 15%. More energy reaches the screen and more heats the mask. This estimate assumes an even spread over holes and metal. Open area alone cannot tell us the exact current in a working tube."
+msgid "The diameter ratio is 0.012 ÷ 0.010 = 1.2. Area scales with the square of diameter. The central hole has 1.44 times the area, a gain of 44%. That gives the beam more room. Brightness also depends on how the beam meets the hole. RCA tapered the walls most at the edge where electrons arrived at a slant."
 msgstr ""
 
 #: piece/neon-sign/
-#. How the model shows the topic.
-msgctxt "piece.neon-sign.class.link"
-msgid "Each stroke of the clock is a separate glass tube that lights along its whole length."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.neon-sign.class.work.hook"
+msgid "How many tubes does a blinking neon face need?"
 msgstr ""
 
 #: piece/neon-sign/
-#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-msgctxt "piece.neon-sign.class.argue.pupil"
-msgid "A cinema needs a neon sign for screen 1 or 7. Both use the same right side. Only 7 needs the top. Would you order a long tube down the right and a short one across the top, or pay for all 7 tubes of a clock digit? What if screen 3 opens?"
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.neon-sign.class.work.practice"
+msgid "Designing a switching sequence"
 msgstr ""
 
 #: piece/neon-sign/
-#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-msgctxt "piece.neon-sign.class.argue.teacher"
-msgid "The pair gives exactly the choices the theatre needs today. Either way the right side stays lit while the top switches. A 3 needs the middle and bottom strokes as well. The full set can already do that. There is also a case for ordering just those extra strokes now if the theatre knows its plans."
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.neon-sign.class.work.pupil"
+msgid "A bent neon tube lights along its whole length. Draw a face with 2 eyes. Each eye must wink alone. The outline and smile always glow together. You can hide bends behind the board. Each tube needs 2 electrodes. How few tubes and electrodes can you use?"
+msgstr ""
+
+#: piece/neon-sign/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.neon-sign.class.work.teacher"
+msgid "One bent tube can draw the outline and smile, with the joining stretch hidden. Each eye needs its own tube because the gas glows all the way between the electrodes. That makes 3 tubes with 2 ends each, so 6 electrodes. Switching both eye tubes off together makes a blink."
 msgstr ""
 
 #: piece/colour-wheel-television/
-#. How the model shows the topic.
-msgctxt "piece.colour-wheel-television.class.link"
-msgid "The spokes divide the filter wheel into equal angles around its hub."
+#. Prediction before looking. Use the wording of the model button. One short invitation on the label and in the teacher list.
+msgctxt "piece.colour-wheel-television.class.guess.hook"
+msgid "How far must the wheel turn to bring back red?"
+msgstr ""
+
+#: piece/colour-wheel-television/
+#. Prediction before looking. Use the wording of the model button. What pupils practise in this note.
+msgctxt "piece.colour-wheel-television.class.guess.practice"
+msgid "Rotational symmetry"
 msgstr ""
 
 #: piece/colour-wheel-television/
@@ -300,15 +318,21 @@ msgid "A whole turn seems likely if you picture 1 filter of each colour. Count t
 msgstr ""
 
 #: piece/vector-display/
-#. How the model shows the topic.
-msgctxt "piece.vector-display.class.link"
-msgid "The ball leaves a trail on the clock face while the beam spends time drawing each stroke."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.vector-display.class.argue.hook"
+msgid "Can a white ball turn red without an extra stroke?"
+msgstr ""
+
+#: piece/vector-display/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.vector-display.class.argue.practice"
+msgid "Choosing how to show a goal"
 msgstr ""
 
 #: piece/vector-display/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.vector-display.class.argue.pupil"
-msgid "You want to mark a goal on a black and white Vectrex screen. Would you draw a net of bright lines with the beam or put a patch of red plastic over the goal? A white ball must cross the goal line. What would change about the ball itself?"
+msgid "You want to mark a goal on a black and white Vectrex. One designer draws a bright net with the beam. Another puts red plastic over the goal. Describe the ball crossing the line in each game. Which design would make a disputed goal easier to settle?"
 msgstr ""
 
 #: piece/vector-display/
@@ -318,9 +342,15 @@ msgid "A red patch colours the ball as soon as its light passes through the plas
 msgstr ""
 
 #: piece/storage-tube/
-#. How the model shows the topic.
-msgctxt "piece.storage-tube.class.link"
-msgid "When the graph vanishes in a flash, the tube loses every line of its memory at once."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.storage-tube.class.argue.hook"
+msgid "When is it better to leave a wrong point visible?"
+msgstr ""
+
+#: piece/storage-tube/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.storage-tube.class.argue.practice"
+msgid "Correcting a record"
 msgstr ""
 
 #: piece/storage-tube/
@@ -336,9 +366,15 @@ msgid "A ring uses the one edit the tube allows, adding a mark. It keeps the ear
 msgstr ""
 
 #: piece/plasma-panel/
-#. How the model shows the topic.
-msgctxt "piece.plasma-panel.class.link"
-msgid "The orange writing on the classroom panel is made of glowing gas cells on glass that can also show a photograph from behind."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.plasma-panel.class.work.hook"
+msgid "How can 270 views of plants fit on 256 frames?"
+msgstr ""
+
+#: piece/plasma-panel/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.plasma-panel.class.work.practice"
+msgid "Counting combinations"
 msgstr ""
 
 #: piece/plasma-panel/
@@ -354,9 +390,15 @@ msgid "Photographing each version needs 90 × 3 = 270 frames. That leaves 14 wit
 msgstr ""
 
 #: piece/news-zipper/
-#. How the model shows the topic.
-msgctxt "piece.news-zipper.class.link"
-msgid "Metal letters move past brushes indoors while a headline appears to travel round the building outside."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.news-zipper.class.argue.hook"
+msgid "Who made news move round Times Square?"
+msgstr ""
+
+#: piece/news-zipper/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.news-zipper.class.argue.practice"
+msgid "Weighing evidence for credit"
 msgstr ""
 
 #: piece/news-zipper/
@@ -372,51 +414,99 @@ msgid "The strip gives Bickley a place for an earlier way of switching a moving 
 msgstr ""
 
 #: piece/eggcrate/
-#. How the model shows the topic.
-msgctxt "piece.eggcrate.class.link"
-msgid "Black walls divide the scoreboard into separate points of light, each with a round bulb inside."
+#. Prediction before looking. Use the wording of the model button. One short invitation on the label and in the teacher list.
+msgctxt "piece.eggcrate.class.guess.hook"
+msgid "Do round bulbs need round holes?"
+msgstr ""
+
+#: piece/eggcrate/
+#. Prediction before looking. Use the wording of the model button. What pupils practise in this note.
+msgctxt "piece.eggcrate.class.guess.practice"
+msgid "Shapes that tile a plane"
 msgstr ""
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.eggcrate.class.guess.pupil"
-msgid "You are sitting well to one side of the scoreboard. Can you still see the whole round face of every bulb? Sketch the outline you expect for an unlit bulb. Choose Go close to the lamps. Look for a straight edge cutting across the glass."
+msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
 msgstr ""
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.eggcrate.class.guess.teacher"
-msgid "A common prediction is a full circle because the bulbs are round. Look at the bulbs on the left. A wall hides the right edge of the glass. The dividers that keep neighbouring dots separate also block part of the view from the side."
+msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgstr ""
 
 #: piece/led-display/
-#. How the model shows the topic.
-msgctxt "piece.led-display.class.link"
-msgid "The amber digits and the rainbow below them draw on different combinations of the same lamps."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.led-display.class.try.hook"
+msgid "Find the colours hiding in a white phone screen."
 msgstr ""
 
 #: piece/led-display/
-#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-msgctxt "piece.led-display.class.argue.pupil"
-msgid "Your stadium clock must show team colours at the final whistle. At half time you have 1 second to test the blue lamps. Would you turn the amber score blue or flash the whole tile blue? The score is 1 to 1. Where might a fault hide?"
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.led-display.class.try.practice"
+msgid "Adding coloured light"
 msgstr ""
 
 #: piece/led-display/
-#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-msgctxt "piece.led-display.class.argue.teacher"
-msgid "Turning the digits blue keeps the score visible. It tests only the narrow strokes of the 1s. A failed blue lamp elsewhere could go unnoticed all match because amber uses red and green. Lighting every blue lamp tests even the spaces between strokes but takes the score away for a second."
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.led-display.class.try.pupil"
+msgid "Away from the phone let 2 drops join on the plastic. Hold it level above a white part of the screen. Look down through the drop. Can you separate the colours by lifting the plastic slightly? Keep openings dry."
+msgstr ""
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.led-display.class.try.teacher"
+msgid "A curved drop magnifies the pattern of coloured dots or bars. Try a smaller drop, a different height or a coarser screen. Some dots stay too fine to resolve. White combines several colours. The stadium model uses separate lamps large enough to see up close. The phone may use filters over a backlight."
+msgstr ""
+
+#: piece/led-display/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.led-display.class.try.kit"
+msgid "Phone in a sealed clear bag, stiff clear plastic, water, dropper"
+msgstr ""
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.led-display.class.work.hook"
+msgid "Could every blue lamp fail without changing the amber score?"
+msgstr ""
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.led-display.class.work.practice"
+msgid "Fractions of a set"
+msgstr ""
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.led-display.class.work.pupil"
+msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
+msgstr ""
+
+#: piece/led-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.led-display.class.work.teacher"
+msgid "Amber needs red and green. Every blue lamp could be dead, 1 in every 3. Light the whole board blue to check them. A score alone also leaves unlit spaces untested, so even more faults could hide there."
 msgstr ""
 
 #: piece/oled/
-#. How the model shows the topic.
-msgctxt "piece.oled.class.link"
-msgid "Black parts of the picture disappear in the dark because those pixels stay off."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.oled.class.argue.hook"
+msgid "Does moving a blue square by 1 pixel protect it?"
+msgstr ""
+
+#: piece/oled/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.oled.class.argue.practice"
+msgid "Reducing uneven wear"
 msgstr ""
 
 #: piece/oled/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.oled.class.argue.pupil"
-msgid "A blue square marks a recording in progress. It is 8 pixels wide on a black OLED screen. To spread the wear you can move it 1 pixel sideways and back, or swap the blue square with the black space beside it. Which would you choose for someone watching for that signal?"
+msgid "A blue recording light is a square 8 pixels wide on a black OLED. You can move it sideways and back at regular intervals. Compare a jump of 1 pixel with a jump of 8. How far would you let it jump before the movement became distracting?"
 msgstr ""
 
 #: piece/oled/
@@ -425,46 +515,40 @@ msgctxt "piece.oled.class.argue.teacher"
 msgid "A tiny shift keeps the signal almost still but leaves 7 columns lit in both positions. Swapping with a whole empty square gives every blue pixel a rest for half the time if the intervals match. The signal now jumps its full width. Blue is the colour that wears first on this panel."
 msgstr ""
 
-#: piece/microled/
-#. How the model shows the topic.
-msgctxt "piece.microled.class.link"
-msgid "The square left by the missing tile frames a pattern of magnets and sockets."
-msgstr ""
-
-#: piece/microled/
-#. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-msgctxt "piece.microled.class.guess.pupil"
-msgid "The wall has a square gap with 4 corner magnets and a power socket. Imagine you trace those 5 positions. After half a turn would all 5 marks still match? Vote before you choose Look into the socket. Where would the mark for the white socket land?"
-msgstr ""
-
-#: piece/microled/
-#. Prediction before looking. Use the wording of the model button. Answer for the teacher.
-msgctxt "piece.microled.class.guess.teacher"
-msgid "The tempting answer is yes because the square fits itself after half a turn. Each magnet lands on the opposite magnet. The white mark moves from below the centre to above it, where there is no white socket. A tracing of just the magnets has rotational symmetry. Adding the socket breaks it."
+#: piece/quantum-dot/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.quantum-dot.class.work.hook"
+msgid "Cut a crystal smaller. Which way does its colour shift?"
 msgstr ""
 
 #: piece/quantum-dot/
-#. How the model shows the topic.
-msgctxt "piece.quantum-dot.class.link"
-msgid "The crystals in the red well are larger than those in the green well even though the lamps below both are blue."
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.quantum-dot.class.work.practice"
+msgid "Volume and scale"
 msgstr ""
 
 #: piece/quantum-dot/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.quantum-dot.class.work.pupil"
-msgid "Yekimov found crystals about 2 to 30 nanometres across in different glasses. Imagine growing them as cubes. You have enough material for 1 cube of side 30 nanometres. Could you make 100 of side 2 instead? If you used up all the material making tiny crystals, would that restore the original colour?"
+msgid "Yekimov studied crystals about 2 to 30 nanometres across. Imagine a cube of side 30 nanometres. How many cubes of side 2 nanometres could you cut from it? In the display, which way does the light shift as the crystals get smaller?"
 msgstr ""
 
 #: piece/quantum-dot/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.quantum-dot.class.work.teacher"
-msgid "30 ÷ 2 = 15 small cubes fit along each edge. There is material for 15 × 15 × 15 = 3,375, assuming none is lost. The size of each crystal matters. The same total amount in smaller crystals can give a different colour. These sizes come from the glass experiments. They are not measurements of the museum pixel."
+msgid "30 ÷ 2 = 15 fit along each edge. That gives 15 × 15 × 15 = 3,375 small cubes with no waste. Smaller dots of the same material give bluer light. The sizes come from crystals in glass. They are not measurements of the display wells."
 msgstr ""
 
 #: piece/transparent-display/
-#. How the model shows the topic.
-msgctxt "piece.transparent-display.class.link"
-msgid "The bright figures on the glass fade against the clock behind them when daylight enters the shop."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.transparent-display.class.argue.hook"
+msgid "Can a window write in black by day and glow tonight?"
+msgstr ""
+
+#: piece/transparent-display/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.transparent-display.class.argue.practice"
+msgid "Designing for changing light"
 msgstr ""
 
 #: piece/transparent-display/
@@ -480,51 +564,69 @@ msgid "A pane that blocks light can draw dark numbers over the white clock by da
 msgstr ""
 
 #: piece/flexible-display/
-#. How the model shows the topic.
-msgctxt "piece.flexible-display.class.link"
-msgid "The sheet curves in opposite directions on its way out of the roller, putting each face on the outside in turn."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.flexible-display.class.work.hook"
+msgid "How much further round is the outside of a rolled screen?"
+msgstr ""
+
+#: piece/flexible-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.flexible-display.class.work.practice"
+msgid "Circumference and percentage change"
 msgstr ""
 
 #: piece/flexible-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.flexible-display.class.work.pupil"
-msgid "AUO made electronic paper that could bend to a radius of 100 mm. Imagine you wrap a longer sheet once round that roller. Its outer face is 0.2 mm further from the axle. How much further must that face reach? Would doubling the roller radius halve the extra length or the percentage difference?"
+msgid "Sony rolled a screen 0.08 mm thick round a cylinder of radius 4 mm. Trace 1 turn with your finger. How much longer is the path along the outside than along the inside? Give the difference in millimetres and as a percentage of the inside path."
 msgstr ""
 
 #: piece/flexible-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.flexible-display.class.work.teacher"
-msgid "A circle measures 2 × π × radius. The extra length is 2 × π × 0.2, about 1.26 mm on either roller. Compared with the inner path of 628 mm or 1,257 mm that is about 0.2% or 0.1%. The percentage halves. This compares paths on an imaginary sheet. It gives no safe bend limit for the museum screen."
+msgid "The inner path is 2 × π × 4, about 25.13 mm. The outer radius is 4.08 mm. The extra distance is 2 × π × 0.08, about 0.50 mm. The paths differ by 0.08 ÷ 4 × 100 = 2%. The outside must go further. This compares paths, without telling us how much any layer stretches from flat."
 msgstr ""
 
 #: piece/camera-obscura/
-#. How the model shows the topic.
-msgctxt "piece.camera-obscura.class.link"
-msgid "The town appears above the sky on the paper wall opposite the hole."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.camera-obscura.class.try.hook"
+msgid "Raise a torch and watch its image fall."
+msgstr ""
+
+#: piece/camera-obscura/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.camera-obscura.class.try.practice"
+msgid "Light travelling in straight lines"
 msgstr ""
 
 #: piece/camera-obscura/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.camera-obscura.class.try.pupil"
-msgid "Secure foil over one end and paper over the other. In a dim room aim the hole at the torch a metre away. Watch the paper as your partner raises the torch. Keep the beam away from eyes. Never aim at the sun."
+msgid "Fix foil over one end and paper over the other. Aim the hole at a torch 1 metre away in a dim room. Watch the paper as your partner raises the torch. Keep light out of eyes. Never aim at the sun."
 msgstr ""
 
 #: piece/camera-obscura/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.camera-obscura.class.try.teacher"
-msgid "The bright patch moves down. A line from the raised lamp through the hole reaches the lower part of the paper. Keep both ends taut and cup your hands round the paper to shade it. Bring the torch closer if the patch is faint. This little chamber follows 1 light in place of a town and has no lens setting."
+msgid "Prepare a pinhole in the foil. Use a tube 5 to 8 cm across. The patch moves down. A line from the raised lamp through the hole reaches the lower part of the paper. Keep both ends taut. Shade the paper. Bring the torch closer if the patch is faint. This little chamber follows 1 light in place of a town and has no lens setting."
 msgstr ""
 
 #: piece/camera-obscura/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.camera-obscura.class.try.kit"
-msgid "Cardboard tube, foil pierced by a teacher, tracing paper, 2 elastic bands, battery torch"
+msgid "Cardboard tube 10 cm long, pierced foil, wax paper, 2 bands, battery torch"
 msgstr ""
 
 #: piece/shadow-play/
-#. How the model shows the topic.
-msgctxt "piece.shadow-play.class.link"
-msgid "The bird casts a single shadow as it moves between the flame and the cloth."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.shadow-play.class.try.hook"
+msgid "Give a shadow bird a twin, then make one disappear."
+msgstr ""
+
+#: piece/shadow-play/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.shadow-play.class.try.practice"
+msgid "Light and shadows"
 msgstr ""
 
 #: piece/shadow-play/
@@ -546,9 +648,15 @@ msgid "2 battery torches, white paper and a pencil"
 msgstr ""
 
 #: piece/magic-lantern/
-#. How the model shows the topic.
-msgctxt "piece.magic-lantern.class.link"
-msgid "The lantern lens turns the painted slide upside down again and enlarges the clock on the wall."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.magic-lantern.class.argue.hook"
+msgid "How would you make a skeleton take off its skull?"
+msgstr ""
+
+#: piece/magic-lantern/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.magic-lantern.class.argue.practice"
+msgid "Movement and dissolving images"
 msgstr ""
 
 #: piece/magic-lantern/
@@ -564,9 +672,15 @@ msgid "A lever can carry a single solid skull through the air. A fade can put a 
 msgstr ""
 
 #: piece/liquid-crystal/
-#. How the model shows the topic.
-msgctxt "piece.liquid-crystal.class.link"
-msgid "The panel pulls apart to show the filters on either side of the layer that controls which light gets through."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.liquid-crystal.class.try.hook"
+msgid "Make a strip of clear tape light up."
+msgstr ""
+
+#: piece/liquid-crystal/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.liquid-crystal.class.try.practice"
+msgid "Polarised light"
 msgstr ""
 
 #: piece/liquid-crystal/
@@ -587,10 +701,46 @@ msgctxt "piece.liquid-crystal.class.try.kit"
 msgid "2 polarising sheets, clear packing tape, clear sleeve, white paper"
 msgstr ""
 
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.hidden-lcd.class.try.hook"
+msgid "Make a calculator display disappear with a turn of your wrist."
+msgstr ""
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.hidden-lcd.class.try.practice"
+msgid "Polarised light"
+msgstr ""
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.hidden-lcd.class.try.pupil"
+msgid "Enter 8888. Cover half the display with the filter. Find the brightest position. Turn it slowly through 90 degrees. Can you make the covered half go dark while the uncovered digits stay clear? Keep the calculator intact."
+msgstr ""
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.hidden-lcd.class.try.teacher"
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
+msgstr ""
+
+#: piece/hidden-lcd/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.hidden-lcd.class.try.kit"
+msgid "LCD calculator and a polarising filter"
+msgstr ""
+
 #: piece/micromirror/
-#. How the model shows the topic.
-msgctxt "piece.micromirror.class.link"
-msgid "Each enlarged mirror in the seconds display tips to one of just 2 angles."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.micromirror.class.work.hook"
+msgid "Get 8 shades from a mirror with just 2 positions."
+msgstr ""
+
+#: piece/micromirror/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.micromirror.class.work.practice"
+msgid "Binary numbers"
 msgstr ""
 
 #: piece/micromirror/
@@ -606,9 +756,15 @@ msgid "Equal slots give 4 totals, with 0, 1, 2 or 3 slots lit. Unequal slots giv
 msgstr ""
 
 #: piece/scanning-fiber/
-#. How the model shows the topic.
-msgctxt "piece.scanning-fiber.class.link"
-msgid "The tip draws a widening spiral as its small support drives it at its natural rate of vibration."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.scanning-fiber.class.try.hook"
+msgid "Find the beat that makes spaghetti swing furthest."
+msgstr ""
+
+#: piece/scanning-fiber/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.scanning-fiber.class.try.practice"
+msgid "Resonance"
 msgstr ""
 
 #: piece/scanning-fiber/
@@ -620,7 +776,7 @@ msgstr ""
 #: piece/scanning-fiber/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.scanning-fiber.class.try.teacher"
-msgid "A small regular movement near the natural frequency builds a larger swing at the tip. If the beat is hard to find, gently move the tip aside a little, let go and copy its rhythm. The clay makes the motion easy to follow. The display drives a bare fibre in 2 directions to make a spiral. Here the tip swings along a line."
+msgid "A small regular movement near the natural frequency builds a larger swing at the tip. If the beat is hard to find, gently move the tip aside 1 cm, let go and copy its rhythm. The clay makes the motion easy to follow. The display drives a bare fibre in 2 directions to make a spiral. Here the tip swings along a line."
 msgstr ""
 
 #: piece/scanning-fiber/
@@ -630,9 +786,15 @@ msgid "Dry spaghetti and a pea sized ball of modelling clay"
 msgstr ""
 
 #: piece/projection-mapping/
-#. How the model shows the topic.
-msgctxt "piece.projection-mapping.class.link"
-msgid "The patches of colour fit the white solids when seen from the projector on its tripod."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.projection-mapping.class.argue.hook"
+msgid "What happens when a filmed chair moves but its screen stays?"
+msgstr ""
+
+#: piece/projection-mapping/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.projection-mapping.class.argue.practice"
+msgid "Matching a projection to an object"
 msgstr ""
 
 #: piece/projection-mapping/
@@ -648,27 +810,39 @@ msgid "Start with the chair tucked in and the picture fits until the person move
 msgstr ""
 
 #: piece/gyricon/
-#. How the model shows the topic.
-msgctxt "piece.gyricon.class.link"
-msgid "A field turns the black and white beads in their pockets of oil to write the seconds."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.gyricon.class.work.hook"
+msgid "Can you erase a letter by switching off the power?"
 msgstr ""
 
 #: piece/gyricon/
-#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-msgctxt "piece.gyricon.class.argue.pupil"
-msgid "Your case holds a sheet of Gyricon and a patent drawing of a spinning disc for making beads from black and white wax. The heading has room for 1 date. Would you choose the 1970s or 1993? Write a heading that gives credit without making the sheet and the drawing the same age."
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.gyricon.class.work.practice"
+msgid "Electric fields and rotation"
 msgstr ""
 
 #: piece/gyricon/
-#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-msgctxt "piece.gyricon.class.argue.teacher"
-msgid "The 1970s fit a heading about the turning sheet if it attributes the account to Sheridon. A heading about making the beads can use the 1993 patent and name Crowley, Richley and Sheridon. A dated method of making beads does not date the first sheet. Neither date alone establishes when the particular objects in the case were made."
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.gyricon.class.work.pupil"
+msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
+msgstr ""
+
+#: piece/gyricon/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.gyricon.class.work.teacher"
+msgid "The X stays black when the electrode lifts. A field turns the differently charged halves of each bead. Removing the field leaves them in place. Reversing it brings white back to the front and erases the X. Each complete flip takes half a turn. The total travel is 2 × 180 = 360 degrees, even if a bead turns back along the same path. The beads outside the X stay still."
 msgstr ""
 
 #: piece/electrophoretic-ink/
-#. How the model shows the topic.
-msgctxt "piece.electrophoretic-ink.class.link"
-msgid "The page flashes as charged pigment moves, then the print stays put between changes."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.electrophoretic-ink.class.argue.hook"
+msgid "What price stays on the shelf if the battery dies?"
+msgstr ""
+
+#: piece/electrophoretic-ink/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.electrophoretic-ink.class.argue.practice"
+msgid "Planning for a power failure"
 msgstr ""
 
 #: piece/electrophoretic-ink/
@@ -684,27 +858,39 @@ msgid "If the battery dies after a blank page, the shelf shows no price. That av
 msgstr ""
 
 #: piece/electrowetting/
-#. How the model shows the topic.
-msgctxt "piece.electrowetting.class.link"
-msgid "The oil that covered the white floor gathers in a corner when water spreads across the cell."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.electrowetting.class.work.hook"
+msgid "Does a faster voltage rise move the oil twice as fast?"
 msgstr ""
 
 #: piece/electrowetting/
-#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-msgctxt "piece.electrowetting.class.argue.pupil"
-msgid "Suppose the blue oil always gathers in the same corner of each cell. You can print a white triangle on the lid to hide it. Would you do that for a page of blue writing on white paper? Think about a triangle in the middle of a thick blue stroke."
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.electrowetting.class.work.practice"
+msgid "Testing proportionality"
 msgstr ""
 
 #: piece/electrowetting/
-#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-msgctxt "piece.electrowetting.class.argue.teacher"
-msgid "A small white cover can hide the blue drop when the cell should look white. That cleans up the spaces between letters. When the oil spreads again the triangle stays white. Leaving the corner uncovered gives the blue stroke its full area but leaves blue specks in the background."
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.electrowetting.class.work.pupil"
+msgid "Water pushes oil aside in a pixel 150 micrometres across. A test doubled the rate of voltage rise. The response time fell from 1.73 to 0.96 milliseconds. Would you promise that doubling the rate halves the time?"
+msgstr ""
+
+#: piece/electrowetting/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.electrowetting.class.work.teacher"
+msgid "Half of 1.73 is 0.865 milliseconds. The oil took 0.095 milliseconds longer than that. The researchers raised the voltage by 0.2 then 0.4 volts per millisecond in separate tests. Even faster rises of 0.9 and 1.4 both gave 0.58 milliseconds. A faster rise did not always buy a faster response."
 msgstr ""
 
 #: piece/interferometric-modulator/
-#. How the model shows the topic.
-msgctxt "piece.interferometric-modulator.class.link"
-msgid "The mirrors behind the glass move to change the gap between the surfaces that reflect light."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.interferometric-modulator.class.try.hook"
+msgid "Watch colours move as a soap film gets thinner."
+msgstr ""
+
+#: piece/interferometric-modulator/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.interferometric-modulator.class.try.practice"
+msgid "Interference of light"
 msgstr ""
 
 #: piece/interferometric-modulator/
@@ -726,9 +912,15 @@ msgid "Small black plastic pot with a smooth rim, saucer, white paper, washing u
 msgstr ""
 
 #: piece/electrochromic/
-#. How the model shows the topic.
-msgctxt "piece.electrochromic.class.link"
-msgid "Each printed bar takes time to gain or lose colour as the circuit moves ions into or out of the film."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.electrochromic.class.argue.hook"
+msgid "Can a slow change from 2 to 5 accidentally show 8?"
+msgstr ""
+
+#: piece/electrochromic/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.electrochromic.class.argue.practice"
+msgid "Timing a change of signal"
 msgstr ""
 
 #: piece/electrochromic/
@@ -744,9 +936,45 @@ msgid "Changing together saves time. If the old sides are still dark when the ne
 msgstr ""
 
 #: piece/peppers-ghost/
-#. How the model shows the topic.
-msgctxt "piece.peppers-ghost.class.link"
-msgid "The glass lets you see the chair through the reflected figure on stage."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.peppers-ghost.class.try.hook"
+msgid "Stand a ghost above a phone with clear plastic."
+msgstr ""
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.peppers-ghost.class.try.practice"
+msgid "Partial reflection"
+msgstr ""
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.peppers-ghost.class.try.pupil"
+msgid "Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?"
+msgstr ""
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.peppers-ghost.class.try.teacher"
+msgid "Dim the room and adjust the tilt until the shape appears upright. The plastic reflects the bright shape and lets light from the toy through. The black background adds little light. One sheet does the work of one side of Science World’s pyramid. The theatre model reflects a figure lit in a pit instead of a phone."
+msgstr ""
+
+#: piece/peppers-ghost/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.peppers-ghost.class.try.kit"
+msgid "Phone, stiff clear plastic sheet and a small toy"
+msgstr ""
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.peppers-ghost.class.argue.hook"
+msgid "Make a chair give away the ghost’s secret."
+msgstr ""
+
+#: piece/peppers-ghost/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.peppers-ghost.class.argue.practice"
+msgid "Lighting a stage"
 msgstr ""
 
 #: piece/peppers-ghost/
@@ -762,15 +990,21 @@ msgid "A lit chair sends light through the glass even where the figure appears. 
 msgstr ""
 
 #: piece/illusion-transmitter/
-#. How the model shows the topic.
-msgctxt "piece.illusion-transmitter.class.link"
-msgid "The bulb seems to sit in an empty socket on the left and a second image appears across the gap on the right."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.illusion-transmitter.class.argue.hook"
+msgid "How could a close shot give Thomas the wrong credit?"
+msgstr ""
+
+#: piece/illusion-transmitter/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.illusion-transmitter.class.argue.practice"
+msgid "Giving credit for an invention"
 msgstr ""
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.illusion-transmitter.class.argue.pupil"
-msgid "You are filming a silent tribute to Valerie Thomas. You can show the glowing empty socket in close view or pull back to show both boxes as the light goes out. Which shot gives her credit for the right thing? What might the audience wrongly think she invented?"
+msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
 msgstr ""
 
 #: piece/illusion-transmitter/
@@ -780,9 +1014,15 @@ msgid "The close view makes the real image convincing and shows what prompted he
 msgstr ""
 
 #: piece/fog-screen/
-#. How the model shows the topic.
-msgctxt "piece.fog-screen.class.link"
-msgid "The sheet of fog looks brightest when you look through it towards the projector."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.fog-screen.class.work.hook"
+msgid "Will the end seats see the picture in the fog?"
+msgstr ""
+
+#: piece/fog-screen/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.fog-screen.class.work.practice"
+msgid "Angles and trigonometry"
 msgstr ""
 
 #: piece/fog-screen/
@@ -798,9 +1038,15 @@ msgid "At a distance of 2 m the angle to the end seat is arctan(4 ÷ 2), about 6
 msgstr ""
 
 #: piece/persistence-of-vision/
-#. How the model shows the topic.
-msgctxt "piece.persistence-of-vision.class.link"
-msgid "As the bar speeds up, separate passes of the lamps fill a circle."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.persistence-of-vision.class.try.hook"
+msgid "Sweep a narrow slit across a poster to see more."
+msgstr ""
+
+#: piece/persistence-of-vision/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.persistence-of-vision.class.try.practice"
+msgid "Seeing movement"
 msgstr ""
 
 #: piece/persistence-of-vision/
@@ -822,9 +1068,15 @@ msgid "60 cm cardboard tube, 2 pieces of black paper, tape"
 msgstr ""
 
 #: piece/swept-volume/
-#. How the model shows the topic.
-msgctxt "piece.swept-volume.class.link"
-msgid "The turning screen crosses the same part of the spiral again with its opposite half."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.swept-volume.class.work.hook"
+msgid "How can 15 turns paint 30 whole volumes?"
+msgstr ""
+
+#: piece/swept-volume/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.swept-volume.class.work.practice"
+msgid "Rates and rotation"
 msgstr ""
 
 #: piece/swept-volume/
@@ -840,15 +1092,21 @@ msgid "900 ÷ 60 = 15 turns per second. A half turn sweeps the whole space becau
 msgstr ""
 
 #: piece/static-volume/
-#. How the model shows the topic.
-msgctxt "piece.static-volume.class.link"
-msgid "The stack breaks the knot into slices, with a separate sheet for each depth."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.static-volume.class.argue.hook"
+msgid "When does rounding a distance untie a knot?"
+msgstr ""
+
+#: piece/static-volume/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.static-volume.class.argue.practice"
+msgid "Showing depth on separate layers"
 msgstr ""
 
 #: piece/static-volume/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.static-volume.class.argue.pupil"
-msgid "Suppose you draw a knot on the 20 sheets of a DepthCube. Assume equal spacing. At a crossing, both strands are closest to sheet 8, although one passes behind the other. Would you put both on sheet 8 or move the further strand to sheet 9 behind it? Decide what a knot maker needs to see."
+msgid "You are drawing a knot on the 20 sheets of a DepthCube. At a crossing both strands are closest to sheet 8. A knot maker needs to see which goes over which. When would you move a strand back to sheet 9? What would that get wrong?"
 msgstr ""
 
 #: piece/static-volume/
@@ -858,9 +1116,15 @@ msgid "Sheet 8 gives the closest position for each strand but loses which goes o
 msgstr ""
 
 #: piece/acoustic-levitation/
-#. How the model shows the topic.
-msgctxt "piece.acoustic-levitation.class.link"
-msgid "The bright bead has to travel both across and up to trace a butterfly between the speaker grids."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.acoustic-levitation.class.work.hook"
+msgid "Can a trapped bead draw faster upwards than sideways?"
+msgstr ""
+
+#: piece/acoustic-levitation/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.acoustic-levitation.class.work.practice"
+msgid "Average and maximum speed"
 msgstr ""
 
 #: piece/acoustic-levitation/
@@ -876,9 +1140,15 @@ msgid "30 mm in 5 milliseconds is 0.03 ÷ 0.005 = 6 metres per second on average
 msgstr ""
 
 #: piece/laser-plasma/
-#. How the model shows the topic.
-msgctxt "piece.laser-plasma.class.link"
-msgid "A single spark marks a point, yet you see a cube made of edges."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.laser-plasma.class.work.hook"
+msgid "Would counting each corner once save enough sparks?"
+msgstr ""
+
+#: piece/laser-plasma/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.laser-plasma.class.work.practice"
+msgid "Counting shared corners"
 msgstr ""
 
 #: piece/laser-plasma/
@@ -893,28 +1163,100 @@ msgctxt "piece.laser-plasma.class.work.teacher"
 msgid "The limit is 200,000 ÷ 20 = 10,000 sparks per cube. Each of 12 edges needs 998 inner dots. With 8 shared corners that makes 11,984 sparks. Sharing corners saves only 16. With 800 dots per edge the count falls to 9,584. This is a budget at the reported maximum, with no time allowed for moving between edges."
 msgstr ""
 
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.stereoscope.class.try.hook"
+msgid "Can a flat dot stand in front of a square?"
+msgstr ""
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.stereoscope.class.try.practice"
+msgid "Seeing depth with 2 eyes"
+msgstr ""
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.stereoscope.class.try.pupil"
+msgid "Hold the card edge on between your eyes, pointing towards the gap between the squares. Check each eye sees just its own square. Relax your gaze as if looking beyond the paper. Where is the dot? Stop if uncomfortable."
+msgstr ""
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.stereoscope.class.try.teacher"
+msgid "Print at actual size. The centres are 5 cm apart, below the suggested 7 cm limit. Some pupils see a dot in front of the frame. Its copies are closer together than the frames. Try moving the paper slowly away. If the views stay separate, compare the dots with each eye in turn. The card divides the views. The museum viewer also uses lenses to help the eyes focus."
+msgstr ""
+
+#: piece/stereoscope/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.stereoscope.class.try.kit"
+msgid "Printed pair below and a postcard"
+msgstr ""
+
 #: piece/stereo-glasses/
-#. How the model shows the topic.
-msgctxt "piece.stereo-glasses.class.link"
-msgid "The cube stays on the screen while different pairs of glasses take turns separating its outlines for each eye."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.stereo-glasses.class.try.hook"
+msgid "Why does one lens on your partner’s face go dark?"
+msgstr ""
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.stereo-glasses.class.try.practice"
+msgid "Polarised light"
+msgstr ""
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.stereo-glasses.class.try.pupil"
+msgid "Face a partner in a bright room. Both wear the glasses. Cover your left lens with your hand. Look at your partner’s lenses. Now cover just your right lens. Which of their lenses goes dark?"
+msgstr ""
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.stereo-glasses.class.try.teacher"
+msgid "The dark lens should swap sides. Keep your partner facing you with both lenses uncovered. Use matching passive glasses. Each eye gets a different filter. These glasses separate circular polarisations. The museum also shows glasses that separate pictures by colour and shutters that take turns."
+msgstr ""
+
+#: piece/stereo-glasses/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.stereo-glasses.class.try.kit"
+msgid "2 pairs of matching RealD cinema glasses"
+msgstr ""
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.stereo-glasses.class.argue.hook"
+msgid "Can you keep the colours when the audience leans sideways?"
+msgstr ""
+
+#: piece/stereo-glasses/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.stereo-glasses.class.argue.practice"
+msgid "Colour and viewing angle"
 msgstr ""
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will lean sideways as part of the show. You have red and cyan glasses or straight polarising filters set at right angles. Which part of the show would you ask the artist to change?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
 msgstr ""
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. Tilting straight polarising filters lets some of the wrong picture reach each eye. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
 msgstr ""
 
 #: piece/parallax-barrier/
-#. How the model shows the topic.
-msgctxt "piece.parallax-barrier.class.link"
-msgid "The bars in front of the screen let you see an L from one side and an R from the other."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.parallax-barrier.class.try.hook"
+msgid "Hide a different letter from each eye with one finger."
+msgstr ""
+
+#: piece/parallax-barrier/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.parallax-barrier.class.try.practice"
+msgid "Parallax"
 msgstr ""
 
 #: piece/parallax-barrier/
@@ -936,27 +1278,39 @@ msgid "A finger and a line of writing on the board"
 msgstr ""
 
 #: piece/lenticular/
-#. How the model shows the topic.
-msgctxt "piece.lenticular.class.link"
-msgid "The printed eye jumps from one direction to another as the ribs bring different strips into view."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.lenticular.class.work.hook"
+msgid "How long can a printed eye stare straight at you?"
 msgstr ""
 
 #: piece/lenticular/
-#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-msgctxt "piece.lenticular.class.argue.pupil"
-msgid "The eye has room for 9 strips under every rib. You want it to stare straight at visitors as they pass the middle of the card. Would you print 9 different views or repeat the straight stare across the middle 3 strips? Describe the walk past each version."
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.lenticular.class.work.practice"
+msgid "Ratios and sequences"
 msgstr ""
 
 #: piece/lenticular/
-#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-msgctxt "piece.lenticular.class.argue.teacher"
-msgid "Repeating the middle strip of each group gives a wider stretch of the walk with the same stare. It leaves just 3 other views on either side. Keeping all 9 views gives the eye more steps to follow a visitor but only 1 position in the sequence for the straight stare."
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.lenticular.class.work.pupil"
+msgid "Each rib shows 9 strips in turn as you walk past. Repeat the straight stare on the middle 3 strips. Give each other strip a different look. How many looks fit? What fraction of the steps now show the stare?"
+msgstr ""
+
+#: piece/lenticular/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.lenticular.class.work.teacher"
+msgid "9 less 3 leaves 6 strips. Give 3 to each side. With a different look on each side strip and 1 repeated stare, that makes 7 looks. The stare lasts 3 of the 9 steps, or a third. Repeat this order under every rib so all parts of the eye turn together."
 msgstr ""
 
 #: piece/integral-imaging/
-#. How the model shows the topic.
-msgctxt "piece.integral-imaging.class.link"
-msgid "The layers shift when you look down on the sheet as well as when you move sideways."
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.integral-imaging.class.work.hook"
+msgid "Why does a row of thousands yield only 296 picture points?"
+msgstr ""
+
+#: piece/integral-imaging/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.integral-imaging.class.work.practice"
+msgid "Sampling and resolution"
 msgstr ""
 
 #: piece/integral-imaging/
@@ -972,9 +1326,15 @@ msgid "125 ÷ 9 is about 14 pixels across each lens. Taking the same position un
 msgstr ""
 
 #: piece/holography/
-#. How the model shows the topic.
-msgctxt "piece.holography.class.link"
-msgid "The plate sends light from the toy engine in different directions as you look round it."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.holography.class.argue.hook"
+msgid "What can a broken hologram tell us about hidden wheels?"
+msgstr ""
+
+#: piece/holography/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.holography.class.argue.practice"
+msgid "Recording interference patterns"
 msgstr ""
 
 #: piece/holography/
@@ -990,15 +1350,51 @@ msgid "A photograph can show small details clearly if the photographer chose a r
 msgstr ""
 
 #: piece/head-mounted/
-#. How the model shows the topic.
-msgctxt "piece.head-mounted.class.link"
-msgid "The picture on the little screen bulges so that it looks straight through the lens in front of each eye."
+#. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
+msgctxt "piece.head-mounted.class.try.hook"
+msgid "Move a lens until a tiny letter turns upside down."
+msgstr ""
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
+msgctxt "piece.head-mounted.class.try.practice"
+msgid "Magnification and focus"
+msgstr ""
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
+msgctxt "piece.head-mounted.class.try.pupil"
+msgid "Hold the lens just above a printed p. Look from an arm’s length away. Raise the lens towards you. Pause at 10, 20 and 30 cm. Can you find a large upright letter and then an upside down one? Keep the lens away from sunlight."
+msgstr ""
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
+msgctxt "piece.head-mounted.class.try.teacher"
+msgid "Start close to the page for a large upright letter. As the distance grows the letter blurs and can reappear upside down. Try a stronger lens if there is too little room. A headset keeps the little screen close to its lens for the upright view. Here you vary the gap for 1 eye."
+msgstr ""
+
+#: piece/head-mounted/
+#. Desk experiment. Keep the equipment and the warning. Materials for the group.
+msgctxt "piece.head-mounted.class.try.kit"
+msgid "Magnifying glass, ruler and a printed page"
+msgstr ""
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.head-mounted.class.argue.hook"
+msgid "When should a straight wall look bent on a screen?"
+msgstr ""
+
+#: piece/head-mounted/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.head-mounted.class.argue.practice"
+msgid "Testing a design"
 msgstr ""
 
 #: piece/head-mounted/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.head-mounted.class.argue.pupil"
-msgid "A visitor says the wall marked N in a virtual room looks curved. You can ask for a copy of the picture sent to one screen or a photograph through the headset lens. Which would you inspect first? When would a perfectly straight wall in the picture be evidence of a fault?"
+msgid "A visitor says the wall marked N looks curved. You have the picture sent to the screen and a photograph through the headset lens. Where would a straight wall be evidence of a fault? Explain what each picture can tell you."
 msgstr ""
 
 #: piece/head-mounted/
@@ -1008,9 +1404,15 @@ msgid "A photograph through the lens tests what reaches one eye. A copy from the
 msgstr ""
 
 #: piece/cave/
-#. How the model shows the topic.
-msgctxt "piece.cave.class.link"
-msgid "The walls meet at a corner where the same line can look straight to the guide and bent to a visitor."
+#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
+msgctxt "piece.cave.class.argue.hook"
+msgid "Whose eyes should you trust when a doorway looks crooked?"
+msgstr ""
+
+#: piece/cave/
+#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
+msgctxt "piece.cave.class.argue.practice"
+msgid "Testing a shared view"
 msgstr ""
 
 #: piece/cave/
@@ -1069,20 +1471,86 @@ msgstr ""
 
 #: interface
 #. On the piece and teacher pages.
+msgctxt "ui.class.filter"
+msgid "With a class note"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
 msgctxt "ui.teach.title"
-msgid "For teachers"
+msgid "Classroom activities with light and displays"
 msgstr ""
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.intro"
-msgid "Project a piece or send its link to the phones in the room. Choose a view and set Daylight before you share to give everyone the same starting point. Print a piece with class notes and the answers come out on a separate sheet."
+msgid "Explore light, colour and moving images with short activities for ages 9 to 18. Share a model on phones or a projector and print the questions with answers on a separate sheet."
 msgstr ""
 
 #: interface
 #. On the piece and teacher pages.
-msgctxt "ui.teach.topics"
-msgid "Find a topic"
+msgctxt "ui.teach.start"
+msgid "Where to start"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.list"
+msgid "All activities"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.subject"
+msgid "Subject"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.kind"
+msgid "Kind"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.age"
+msgid "Pupil age"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.minutes"
+msgid "Time available"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.any"
+msgid "Any"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages. Keep the words in curly brackets as they are.
+msgctxt "ui.teach.limit"
+msgid "Up to {minutes} min"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.clear"
+msgid "Clear filters"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.matches"
+msgid "Matches"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.none"
+msgid "No activities match these filters."
 msgstr ""
 
 #: interface

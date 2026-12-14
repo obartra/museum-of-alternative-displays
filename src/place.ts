@@ -142,6 +142,7 @@ export function setAddress(name: string): void {
 export function settle(name: string | null): void {
   if (name !== null) {
     const to = new URL(link(name), document.baseURI);
+    if (location.hash.startsWith('#in-class-') && document.getElementById(location.hash.slice(1))) to.hash = location.hash;
     if (to.pathname !== location.pathname || to.hash !== location.hash) {
       try { history.replaceState(history.state, '', to.pathname + location.search + to.hash); } catch { /* the address is a courtesy */ }
     }
@@ -163,6 +164,11 @@ export function wirePlaces(fn: () => void): void {
     const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
     if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || !placeOf(new URL(a.href))) return;
     e.preventDefault();
-    goTo(a.href);
+    // A class link within this label must leave the stage and its selected view alone.
+    const prompt = a.hash.startsWith('#in-class-') && a.pathname === location.pathname && document.getElementById(a.hash.slice(1));
+    if (prompt) {
+      prompt.focus({ preventScroll: true });
+      prompt.scrollIntoView();
+    } else goTo(a.href);
   });
 }

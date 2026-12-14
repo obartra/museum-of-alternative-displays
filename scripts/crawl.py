@@ -80,6 +80,10 @@ for path, html in sorted(pages.items()):
             continue
         # A named view and a guided walk are states of the page at the path.
         target = re.sub(r'(?:\?view=[a-z0-9-]+&amp;lights=(?:on|off)|#tour-(?:women|black))$', '', href)
+        if '#in-class-' in target:
+            target, anchor = target.split('#', 1)
+            if f'id="{anchor}"' not in plain(pages.get(target, '')):
+                wrong.append(f'{path}: missing class note at {href}')
         to = '' if target == './' else target
         if re.search(r'\.[a-z0-9]{2,5}$', to):
             if not os.path.exists(os.path.join(dist, to)):

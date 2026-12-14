@@ -4,7 +4,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/class.css';
 import { classSources } from './data/class';
-import { inClass, teach } from './classroom';
+import { classLine, hasNotes, hasTeaching, inClass, notesFor, teach, wireTeach } from './classroom';
 import { halls, hallById } from './data/halls';
 import { inHall, inv, pieceById, pieces } from './data/pieces';
 import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL, type Need, type Piece, type Principle, type SourceKind, type Status } from './data/schema';
@@ -545,8 +545,9 @@ function pieceView(id: string, step?: number): void {
   const fact = facts[p.id];
   // the people behind the piece, and the sources that name them
   const credit = people[p.id], told = credit ? said.credit(p.id, credit) : undefined;
+  const notes = root.classList.contains('embedded') ? [] : notesFor(school(), id);
   const sources = [...p.sources];
-  for (const extra of [...(fact ? [fact.source] : []), ...classSources(id), ...(credit?.sources ?? [])]) if (!sources.some((src) => src.url === extra.url)) sources.push(extra);
+  for (const extra of [...(fact ? [fact.source] : []), ...classSources(notes), ...(credit?.sources ?? [])]) if (!sources.some((src) => src.url === extra.url)) sources.push(extra);
   const row = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   shell(`
 ${step === undefined ? '' : visitBand(step)}
@@ -567,7 +568,7 @@ ${step === undefined ? '' : visitBand(step)}
     <h1 class="plate" style="display:block"><span class="plate__title">${esc(x.name)}</span>${x.aka ? `<span class="plate__sub">${tx('piece.aka', { names: x.aka })}</span>` : ''}</h1>
     <img class="on-paper print-picture" src="${poster(id, 760)}" srcset="${posterSet(id)}" sizes="(min-width: 900px) 50vw, 100vw" data-poster="${id}" alt="">
     <p class="lead">${esc(x.lead)}</p>
-    ${root.classList.contains('embedded') ? '' : inClass(school(), p)}
+    ${classLine(school(), id, notes)}
     <section class="stack" style="--gap: 10px"><h2 class="h-sec">${tx('piece.look')}</h2><p class="prose">${esc(x.look)}</p><div id="surface"></div></section>
     ${soundSection(sounds[p.id])}
     ${fact ? `<section class="fact stack" style="--gap: 8px"><h2 class="h-sec">${tx('piece.fact')}</h2><p class="fact__text"${standIn.fact(p.id)}>${esc(said.fact(p.id, fact.text))}</p><p class="small muted">${rich('piece.fact.source', { a: fact.source.url }, { label: fact.source.label })}</p></section>` : ''}
@@ -586,6 +587,7 @@ ${step === undefined ? '' : visitBand(step)}
       <section><h3>${tx('piece.good')}</h3><ul>${x.good.map((li) => `<li>${esc(li)}</li>`).join('')}</ul></section>
       <section><h3>${tx('piece.bad')}</h3><ul>${x.bad.map((li) => `<li>${esc(li)}</li>`).join('')}</ul></section>
     </div>
+    ${inClass(school(), p, notes)}
     <section class="stack" style="--gap: 6px"><h2 class="h-sec">${tx('piece.sources')}</h2><ol class="sources">${sources.map((src) => `<li><span class="kind">${esc(said.sourceKind(src.kind))}</span><a href="${esc(src.url)}" rel="noopener">${esc(src.label)}</a></li>`).join('')}</ol></section>
     <nav class="pager" aria-label="${tx('pager.pieces')}">${prev ? `<a href="${link(`piece-${prev.id}`)}">${tx('pager.back', { name: said.piece(prev).name })}</a>` : `<a href="${link('')}">${tx('pager.entrance')}</a>`}${next ? `<a href="${link(`piece-${next.id}`)}">${tx('pager.next', { name: said.piece(next).name })}</a>` : `<a href="${link('index')}">${tx('pager.depot')}</a>`}</nav>
   </div>
@@ -858,7 +860,7 @@ ${step === undefined ? '' : visitBand(step)}
 
 // ---------- depot ----------
 type Sort = 'hall' | 'year' | 'name';
-const depotState: { principle: Principle | ''; status: Status | ''; needs: Set<Need>; sort: Sort } = { principle: '', status: '', needs: new Set(), sort: 'hall' };
+const depotState: { principle: Principle | ''; status: Status | ''; needs: Set<Need>; inClass: boolean; sort: Sort } = { principle: '', status: '', needs: new Set(), inClass: false, sort: 'hall' };
 
 function depot(): void {
   document.title = titled(t('depot.head'));
@@ -866,12 +868,14 @@ function depot(): void {
   const pill = (group: string, value: string, label: string, type: 'radio' | 'checkbox', checked: boolean) =>
     `<label class="pill"><input type="${type}" name="${group}" value="${value}" id="f-${group}-${value || 'any'}"${checked ? ' checked' : ''}><span>${label}</span></label>`;
   const s = depotState;
+  const words = school();
+  const withNotes = hasNotes(words) && (!words.pre || words.classroom('ui.class.filter'));
   shell(`
 <div class="stack">
   <div class="pagehead"><h1 class="title">${tx('depot.title')}</h1><p class="lead">${tx('depot.lead')}</p></div>
   <form class="filters" id="filters">
     <fieldset><legend>${tx('depot.light')}</legend><div class="filters__keys">${pill('principle', '', tx('depot.any'), 'radio', s.principle === '')}${(Object.keys(PRINCIPLE_LABEL) as Principle[]).map((k) => pill('principle', k, esc(said.principle(k)), 'radio', s.principle === k)).join('')}</div></fieldset>
-    <fieldset><legend>${tx('depot.must')}</legend><div class="filters__keys">${(Object.keys(NEED_LABEL) as Exclude<Need, 'dark'>[]).filter((k) => (k as Need) !== 'dark').map((k) => pill('needs', k, tx(`depot.must.${k}`), 'checkbox', s.needs.has(k))).join('')}</div></fieldset>
+    <fieldset><legend>${tx('depot.must')}</legend><div class="filters__keys">${(Object.keys(NEED_LABEL) as Exclude<Need, 'dark'>[]).filter((k) => (k as Need) !== 'dark').map((k) => pill('needs', k, tx(`depot.must.${k}`), 'checkbox', s.needs.has(k))).join('')}${withNotes ? pill('class', 'yes', tx('class.filter'), 'checkbox', s.inClass) : ''}</div></fieldset>
     <fieldset><legend>${tx('depot.status')}</legend><div class="filters__keys">${pill('status', '', tx('depot.any'), 'radio', s.status === '')}${(Object.keys(STATUS_LABEL) as Status[]).map((k) => pill('status', k, esc(said.status(k)), 'radio', s.status === k)).join('')}</div></fieldset>
     <fieldset><legend>${tx('depot.order')}</legend><div class="filters__keys">${pill('sort', 'hall', tx('depot.sort.hall'), 'radio', s.sort === 'hall')}${pill('sort', 'year', tx('depot.sort.year'), 'radio', s.sort === 'year')}${pill('sort', 'name', tx('depot.sort.name'), 'radio', s.sort === 'name')}</div></fieldset>
   </form>
@@ -885,7 +889,8 @@ function depot(): void {
     s.status = (f.get('status') as Status | '') ?? '';
     s.sort = (f.get('sort') as Sort) ?? 'hall';
     s.needs = new Set(f.getAll('needs') as Need[]);
-    let list = pieces.filter((p) => (!s.principle || p.principle === s.principle) && (!s.status || p.status === s.status) && [...s.needs].every((n) => p.needs.includes(n)));
+    s.inClass = f.has('class');
+    let list = pieces.filter((p) => (!s.inClass || notesFor(words, p.id).length) && (!s.principle || p.principle === s.principle) && (!s.status || p.status === s.status) && [...s.needs].every((n) => p.needs.includes(n)));
     if (s.sort === 'year') list = [...list].sort((a, b) => a.year - b.year);
     if (s.sort === 'name') list = [...list].sort((a, b) => byName(said.piece(a).name, said.piece(b).name));
     document.getElementById('count')!.textContent = list.length === pieces.length ? t('depot.count.all') : list.length ? t('depot.count.some', { n: list.length, total: pieces.length }) : t('depot.count.none');
@@ -903,7 +908,7 @@ function about(): void {
   const kinds = new Map<SourceKind, number>();
   for (const p of pieces) {
     const own = facts[p.id]?.source;
-    const all = [...p.sources, ...(own ? [own] : []), ...classSources(p.id)];
+    const all = [...p.sources, ...(own ? [own] : []), ...classSources(notesFor(school(), p.id))];
     for (const src of new Map(all.map(s => [s.url, s])).values()) kinds.set(src.kind, (kinds.get(src.kind) ?? 0) + 1);
   }
   const total = [...kinds.values()].reduce((a, b) => a + b, 0);
@@ -1119,10 +1124,11 @@ function route(): void {
   else if (hall) hallView(Number(hall[1]));
   else if (piece) pieceView(piece[1]);
   else if (name === 'index' || name === 'depot') depot();
-  else if (name === 'teach') {
+  else if (name === 'teach' && hasTeaching(school())) {
     document.title = titled(t('teach.title'));
     says(t('teach.intro'));
     shell(teach(school()));
+    wireTeach();
   }
   else if (name === 'about') about();
   else if (name === 'people') peopleView();
@@ -1161,6 +1167,11 @@ function route(): void {
   if (shown !== '' && !walk && !toured && !visited && (!was || was === document.body || !was.isConnected)) {
     const h = app.querySelector<HTMLElement>('h1');
     if (h) { if (!h.hasAttribute('tabindex')) h.tabIndex = -1; h.focus({ preventScroll: true }); }
+  }
+  if (piece && !st?.seat && location.hash.startsWith('#in-class-')) {
+    const prompt = document.getElementById(location.hash.slice(1));
+    prompt?.focus({ preventScroll: true });
+    prompt?.scrollIntoView();
   }
   document.body.dataset.ready = '1';
   shown = name;
@@ -1244,7 +1255,10 @@ function note(text: string): void {
 wireLangMenu((code) => {
   const y = window.scrollY;
   void useLang(code, true).then((got) => {
-    route(); window.scrollTo({ top: y, behavior: 'instant' }); document.getElementById('lang')?.focus();
+    const redirect = nameNow() === 'teach' && !hasTeaching(school());
+    if (redirect) goTo(link('index'));
+    else route();
+    window.scrollTo({ top: redirect ? 0 : y, behavior: 'instant' }); document.getElementById('lang')?.focus();
     if (!got) note(t('lang.offline'));
   });
 });
@@ -1255,7 +1269,7 @@ const faces = () => Promise.all([document.fonts.load('800 40px "Sofia Sans Extra
 // up a slow phone.
 // the language the address names, and for an address that names none the visitor's own
 const named = langOfAddress(), sent = document.documentElement.lang;
-void Promise.all([useLang(named || wanted()), faces()]).then(([got]) => {
+void Promise.all([useLang(named || (nameNow() === 'teach' || location.hash.startsWith('#in-class-') ? 'en' : wanted())), faces()]).then(([got]) => {
   // The address names a language, and its words could not be fetched. The page the server sent is in that language
   // and came with its words, so it is left as it came, at its own address. Drawn in English it would take the
   // English address and name the English page as the one a search engine should keep: a search engine that could

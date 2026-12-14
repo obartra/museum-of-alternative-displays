@@ -7,7 +7,7 @@
  * through the same list, so the two directions cannot drift apart.
  */
 import { en, type UiKey } from '../../src/i18n/en';
-import { lessons, topics } from '../../src/data/class';
+import { lessons, noteFields, noteKey, subjects } from '../../src/data/class';
 import { facts } from '../../src/data/facts';
 import { halls } from '../../src/data/halls';
 import { media } from '../../src/data/media';
@@ -61,18 +61,19 @@ export const changePattern = (changes: string): { pattern: string; n: string } =
 const changePatterns = (): string[] => [...new Set(Object.values(media).flat().map((m) => changePattern(m.credit.changes).pattern))];
 const ABOUT = 'about {n}', YEAR = '{n}';
 
+export const classKey = (key: string) => /^(?:subject\.|piece\.[^.]+\.class\.|ui\.(?:class|teach)\.)/.test(key);
+
 function classroom(): Slot[] {
-  const entries: Slot[] = Object.entries(topics).map(([id, en]) => ({
-    key: 'topic.' + id, en, note: 'School topic a teacher might search for.', where: 'teach/',
+  const entries: Slot[] = Object.entries(subjects).map(([id, en]) => ({
+    key: 'subject.' + id, en, note: 'School subject in the teacher filters.', where: 'teach/',
   }));
   for (const [id, lesson] of Object.entries(lessons)) {
-    const where = 'piece/' + id + '/', base = 'piece.' + id + '.class.';
-    entries.push({ key: base + 'link', en: lesson.link, where, note: 'How the model shows the topic.' });
+    const where = 'piece/' + id + '/';
     for (const n of lesson.notes) {
-      for (const field of ['pupil', 'teacher', 'kit'] as const) {
+      for (const field of noteFields) {
         const en = n[field];
-        if (en) entries.push({ key: base + n.kind + '.' + field, en, where, note: guidance[n.kind] + ' ' +
-          ({ pupil: 'Speak to pupils directly.', teacher: 'Answer for the teacher.', kit: 'Materials for the group.' })[field] });
+        if (en) entries.push({ key: noteKey(id, n) + field, en, where, note: guidance[n.kind] + ' ' +
+          ({ hook: 'One short invitation on the label and in the teacher list.', practice: 'What pupils practise in this note.', pupil: 'Speak to pupils directly.', teacher: 'Answer for the teacher.', kit: 'Materials for the group.' })[field] });
       }
     }
   }
@@ -158,7 +159,7 @@ export function plurals(code: string): { forms: Intl.LDMLPluralRule[]; rule: str
 export function fromLocale(loc: Locale, code: string): { said: Said; notes: string[] } {
   const said: Said = new Map(), notes: string[] = [];
   const put = (key: string, text: string | undefined) => { if (text?.trim()) said.set(key, [text]); };
-  for (const k of Object.keys(en) as UiKey[]) if (!k.startsWith('count.pieces.')) put(`ui.${k}`, loc.ui?.[k]);
+  for (const k of Object.keys(en) as UiKey[]) if (!k.startsWith('count.pieces.')) put(`ui.${k}`, classKey(`ui.${k}`) ? loc.classroom?.[`ui.${k}`] : loc.ui?.[k]);
   for (const { key } of classroom()) put(key, loc.classroom?.[key]);
   const one = loc.ui?.['count.pieces.one'], other = loc.ui?.['count.pieces.other'];
   if (one?.trim() && other?.trim()) {
@@ -215,7 +216,7 @@ export function fromLocale(loc: Locale, code: string): { said: Said; notes: stri
 /**
  * Put a language together from its sentences. A sentence it lacks is left to the English: the interface and the label
  * of a piece take the English sentence in its place, and a fact, a People section, a view or an archive caption is
- * left out, which makes the site show the English one and mark it as English.
+ * left out, which makes the site show the English one and mark it as English. Unfinished class notes stay hidden.
  */
 export function toLocale(said: Said, code: string): { locale: Locale; english: string[] } {
   const english: string[] = [];
@@ -288,6 +289,13 @@ export function toLocale(said: Said, code: string): { locale: Locale; english: s
     const value = get(key);
     if (value) (locale.classroom ??= {})[key] = value;
     else english.push(key);
+  }
+  // The ordinary UI falls back to English. Keep track of which classroom controls
+  // actually have translations so that we can omit unfinished classroom sections.
+  for (const key of Object.keys(ui)) {
+    if (!/^(class|teach)\./.test(key)) continue;
+    const value = get('ui.' + key);
+    if (value) (locale.classroom ??= {})['ui.' + key] = value;
   }
   return { locale, english };
 }

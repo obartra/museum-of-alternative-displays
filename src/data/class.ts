@@ -2,46 +2,38 @@ import type { Source } from './schema';
 import { early } from './class-a';
 import { late } from './class-b';
 
-export const topics = {
-  speed: 'Speed and time',
-  memory: 'Storing information',
-  resolution: 'Image resolution',
-  symmetry: 'Rotational symmetry',
-  shadow: 'Light and shadows',
-  depth: 'Seeing depth with 2 eyes',
-  colour: 'Mixing colours',
-  reflection: 'Reflection',
-  waves: 'Interference of waves',
-  fields: 'Electric and magnetic fields',
-  materials: 'Properties of materials',
-  perspective: 'Perspective',
-  polarisation: 'Polarised light',
-  motion: 'Seeing movement',
-  lenses: 'Lenses and focus',
-  circuits: 'Electric circuits',
-  gas: 'Light from gases',
+export const subjects = {
+  physics: 'Physics',
+  maths: 'Maths',
+  design: 'Design and technology',
+  history: 'History and credit',
+  art: 'Art',
 };
 
 export interface Note {
   kind: 'try' | 'guess' | 'work' | 'argue';
   ages: [number, number];
   minutes: number;
+  subject: keyof typeof subjects;
+  practice: string;
+  hook: string;
   pupil: string;
   teacher: string;
   kit?: string;
   view?: string;
   night?: boolean;
   source?: Source;
+  also?: Source;
 }
 
 export interface Lesson {
-  topic: keyof typeof topics;
-  link: string;
   notes: Note[];
 }
 
 export const lessons: Record<string, Lesson> = { ...early, ...late };
+export const noteFields = ['hook', 'practice', 'pupil', 'teacher', 'kit'] as const;
+export const noteKey = (id: string, n: Note) => `piece.${id}.class.${n.kind}.`;
 
-export function classSources(id: string): Source[] {
-  return lessons[id]?.notes.flatMap(n => n.source ? [n.source] : []) ?? [];
+export function classSources(notes: Note[]): Source[] {
+  return notes.flatMap(n => [n.source, n.also].filter((s): s is Source => !!s));
 }

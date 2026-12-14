@@ -66,6 +66,18 @@ npm run check                 # the same check that runs on a pull request
 A language shows in the menu only if it has a line in `src/i18n/types.ts`. For a new one,
 add its code to the `Lang` type and a line to `LANGS` there.
 
+## Class notes
+
+Each note has a group of entries such as `piece.eggcrate.class.guess.*`. Translate the
+hook, practice, pupil text, answer and any equipment together. Keep the warnings. A
+prediction should name the button exactly as the model does. A note waits for this group,
+its subject and its controls before it appears. Entries marked fuzzy still need review.
+The teacher list at `teach/` also waits for its own headings and filters.
+
+The empty entries in each PO file are the list still owed. Look for `subject.*`, the
+piece groups above, `ui.class.*` and `ui.teach.*`. The check reports the number outstanding
+for each language. No translation was added for the English trial.
+
 ## For maintainers
 
 - After a change to the English, run `npm run i18n:sync`. It writes `po/museum.pot` again

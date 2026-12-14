@@ -17,7 +17,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync
 import { fileURLToPath } from 'node:url';
 import { po, type PoEntry } from 'gettext-parser';
 import { LANGS, type Locale } from '../src/i18n/types';
-import { fromLocale, plurals, slots, toLocale, type Said, type Slot } from './i18n/catalog';
+import { classKey, fromLocale, plurals, slots, toLocale, type Said, type Slot } from './i18n/catalog';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const PO = `${ROOT}po`, OUT = `${ROOT}src/i18n/locales`;
@@ -76,13 +76,16 @@ function build(drafts: boolean): void {
     for (const s of list) {
       const e = book.entries.get(s.key);
       if (!e || !e.str.some((x) => x.trim())) { missing++; continue; }
-      if (e.fuzzy || e.msgid !== s.en) review++;
+      if (e.fuzzy || e.msgid !== s.en) {
+        review++;
+        if (classKey(s.key)) continue;
+      }
       said.set(s.key, e.str);
     }
     const share = Math.floor(((list.length - missing) / list.length) * 100);
     const known = LANGS.some((l) => l.code === code);
     const goes = known && (listed.includes(stem) || drafts);
-    console.log(`  ${stem.padEnd(8)} ${String(share).padStart(3)}% of ${list.length} sentences` + (missing ? `, ${missing} still in English` : '') + (review ? `, ${review} to review` : '') + (goes ? '' : known ? '  (not in po/LINGUAS, so not on the site)' : '  (no entry in src/i18n/types.ts, so not on the site)'));
+    console.log(`  ${stem.padEnd(8)} ${String(share).padStart(3)}% of ${list.length} sentences` + (missing ? `, ${missing} untranslated` : '') + (review ? `, ${review} to review` : '') + (goes ? '' : known ? '  (not in po/LINGUAS, so not on the site)' : '  (no entry in src/i18n/types.ts, so not on the site)'));
     if (!goes) continue;
     const { locale } = toLocale(said, code);
     writeFileSync(`${OUT}/${code}.ts`, `// Written by scripts/i18n.ts from po/${stem}.po. Change that file, not this one.\nimport type { Locale } from '../types';\n\nconst locale: Locale = ${JSON.stringify(locale, null, 1)};\n\nexport default locale;\n`);
