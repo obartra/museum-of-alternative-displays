@@ -106,11 +106,11 @@ export function dotMatrix(ctx: CanvasRenderingContext2D, W: number, H: number, t
 }
 
 /** Big friendly numerals for full-colour panels. */
-export function bigTime(ctx: CanvasRenderingContext2D, W: number, H: number, text: string, color: string | CanvasGradient, weight = 800, size = 0.42): void {
+export function bigTime(ctx: CanvasRenderingContext2D, W: number, H: number, text: string, color: string | CanvasGradient, weight = 800, size = 0.42, maxWidth?: number): void {
   ctx.fillStyle = color;
   ctx.font = `${weight} ${Math.round(H * size)}px "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(text, W / 2, H / 2);
+  ctx.fillText(text, W / 2, H / 2, maxWidth);
 }
 
 export const hsl = (h: number, s: number, l: number) => `hsl(${((h % 360) + 360) % 360} ${s}% ${l}%)`;

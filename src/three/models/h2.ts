@@ -273,7 +273,16 @@ export function crt(): Built {
       const X = 82, Y = 126, W = 348, H = 260;
       c.save(); c.beginPath(); c.roundRect(X, Y, W, H, 30); c.clip();
       c.fillStyle = '#0a1016'; c.fillRect(X, Y, W, H);
-      c.save(); c.translate(X, Y); bigTime(c, W, H, n.hhmmss, '#e6f1ff', 800, 0.46); c.restore();
+      c.save(); c.translate(X, Y); bigTime(c, W, H, n.hhmmss, '#e6f1ff', 800, 0.46, W - 28); c.restore();
+      // A crosshatch and centre marks make the raster curvature and overscan visible.
+      c.strokeStyle = '#273947'; c.lineWidth = 0.8;
+      c.beginPath();
+      for (let i = -6; i <= 6; i++) {
+        const x = 256 + i * 27, y = 256 + i * 27;
+        c.moveTo(x, Y); c.lineTo(x, Y + H);
+        c.moveTo(X, y); c.lineTo(X + W, y);
+      }
+      c.stroke();
       // the raster: dark gaps between lines, and a band the beam has just refreshed
       c.fillStyle = 'rgba(0,0,0,.34)';
       for (let y = Y; y < Y + H; y += 4) c.fillRect(X, y + 2, W, 2);
@@ -281,9 +290,11 @@ export function crt(): Built {
       // whole face at the brightness the band leaves behind, with the faintest shimmer of the fields.
       if (view === 'speed') { c.fillStyle = `rgba(190,220,255,${0.05 + 0.015 * Math.sin(t * 40)})`; c.fillRect(X, Y, W, H); }
       else {
-        const by = Y + ((t * 0.8) % 1) * (H + 80) - 40;
+        // In slow motion the spot retraces at the end of each scan line.
+        const scan = (t * 0.8 % 1) * (H / 4);
+        const by = Y + 4 * Math.floor(scan);
         c.drawImage(wake, X, by - 70, W, 70);
-        c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(X + ((t * 37) % 1) * W, by, 26, 2);
+        c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(X + (scan % 1) * W - 14, by, 14, 2);
       }
       c.restore();
       face.tex.needsUpdate = true;
@@ -400,9 +411,19 @@ export function vector(): Built {
       c.fillStyle = 'rgba(1,6,2,.3)'; c.fillRect(0, 0, 512, 512);
       c.save(); c.beginPath(); c.arc(256, 256, 250, 0, 7); c.clip();
       c.strokeStyle = '#7dffa2'; c.lineWidth = 3.4; c.lineCap = 'round'; c.shadowColor = '#3cff7a'; c.shadowBlur = 10;
-      for (const [x0, y0, x1, y1] of clockStrokes(n)) { c.beginPath(); c.moveTo(256 + x0 * 210, 256 - y0 * 210); c.lineTo(256 + x1 * 210, 256 - y1 * 210); c.stroke(); }
+      // Draw the disconnected vectors as one path so the glow is filtered only once.
+      c.beginPath();
+      for (const [x0, y0, x1, y1] of clockStrokes(n)) { c.moveTo(256 + x0 * 189, 232 - y0 * 189); c.lineTo(256 + x1 * 189, 232 - y1 * 189); }
+      c.stroke();
       // a bouncing ball, after the first program most people saw on such a screen
-      const u = (t * 0.22) % 1, bx = 70 + u * 372, by = 440 - Math.abs(Math.sin(u * Math.PI * 4)) * 150 * (1 - u * 0.75);
+      // Flight times shorten after impact. A constant acceleration gives parabolic arcs.
+      const u = (t * 0.22) % 1, bx = 100 + u * 312;
+      const landings = [0, 0.4, 0.68, 0.87, 1];
+      const j = landings.findIndex(end => end > u);
+      const by = 428 - 3600 * (u - landings[j - 1]) * (landings[j] - u);
+      c.lineWidth = 1.8; c.beginPath(); c.moveTo(90, 434); c.lineTo(422, 434);
+      for (const x of landings) { c.moveTo(100 + x * 312, 434); c.lineTo(100 + x * 312, 443); }
+      c.stroke();
       c.fillStyle = '#c8ffd6'; c.beginPath(); c.arc(bx, by, 5, 0, 7); c.fill();
       c.restore();
       scope.tex.needsUpdate = true;
@@ -511,8 +532,16 @@ export function storageTube(): Built {
         if (done === 0) { c.fillStyle = BG; c.fillRect(0, 0, 512, 384); }
         c.strokeStyle = FG; c.fillStyle = FG; c.lineWidth = 2; c.shadowColor = FG; c.shadowBlur = 4;
         const want = Math.min(400, Math.floor((u - 0.5) * 70));
+        if (done === want) return;
         for (; done < want; done++) {
-          if (done === 0) { c.beginPath(); c.moveTo(40, 30); c.lineTo(40, 300); c.lineTo(480, 300); c.stroke(); }
+          if (done === 0) {
+            // The axes and reference level are written once, like the stored trace.
+            c.beginPath(); c.moveTo(40, 30); c.lineTo(40, 300); c.lineTo(480, 300);
+            for (let y = 70; y <= 270; y += 50) { c.moveTo(35, y); c.lineTo(45, y); }
+            for (let x = 48; x < 480; x += 12) { c.moveTo(x, 170); c.lineTo(x + 3, 170); }
+            c.stroke(); c.font = '16px monospace';
+            c.fillText('+1', 8, 76); c.fillText('0', 18, 176); c.fillText('-1', 8, 276);
+          }
           const x0 = 40 + done * 1.1, x1 = x0 + 1.1;
           const f = (x: number) => 170 - 100 * Math.sin((x - 40) / 44) * Math.exp(-(x - 40) / 520);
           c.beginPath(); c.moveTo(x0, f(x0)); c.lineTo(x1, f(x1)); c.stroke();
@@ -954,9 +983,14 @@ export function plasma(): Built {
   soft.push(G.bezel(1.62, 1.62, 1.42, 1.42, 0.02, 0.03, ink(0x141517), [0, 1.22, 0.335], 0.04, 0.008));
   const lamps: V3[] = [], cells: V3[] = [];
   for (let i = 0; i < 16; i++) { const o = (i - 7.5) * 0.086; lamps.push([o, 0.35, -(1.22 + 0.758)], [-0.758, 0.35, -(1.22 + o)]); cells.push([o, 0.35, -(1.22 - 0.758)], [0.758, 0.35, -(1.22 + o)]); }
+  // Recess each emitter and receiver in a dark bezel above the surface.
+  for (const [x, height, z] of [...lamps, ...cells]) {
+    soft.push(G.box(0.043, 0.043, 0.012, black, [x, -z, height + 0.005], 0));
+  }
   // built lying down, then stood to face the room
-  const eyes = G.group(studs(lamps, 0.011, ink(0x4c1010)), studs(cells, 0.011, ink(0x101014))); eyes.rotation.x = Q;
-  soft.push(eyes);
+  const eyes = G.group(studs(lamps, 0.018, ink(0x8a3021)), studs(cells, 0.018, ink(0x454956))); eyes.rotation.x = Q;
+  eyes.position.z = 0.012; soft.push(eyes);
+  let lastTick = '';
   for (let i = 0; i < 9; i++) {
     for (const sx of [-1, 1]) soft.push(G.box(0.012, 0.023, 0.9, black, [sx * 1.051, 1.6 + (i - 4) * 0.0556, -0.5], 0));
     if (i < 8) soft.push(G.box(1.1, 0.012, 0.024, black, [0, 2.201, -0.55 - i * 0.055], 0));
@@ -993,8 +1027,11 @@ export function plasma(): Built {
     },
     update: ({ t }) => {
       const c = s.ctx;
+      const time = now(), tick = time.hhmmss + (Math.floor(t * 2) % 2);
+      if (tick === lastTick) return;
+      lastTick = tick;
       c.fillStyle = '#070301'; c.fillRect(0, 0, 512, 512);
-      c.save(); c.translate(0, 110); dotMatrix(c, 512, 180, now().hhmmss, '#ff8a2a', '#2a1105', true, 0.74, 6); c.restore();
+      c.save(); c.translate(0, 110); dotMatrix(c, 512, 180, time.hhmmss, '#ff8a2a', '#2a1105', true, 0.74, 6); c.restore();
       c.fillStyle = '#ff8a2a';
       noise.forEach((row, r) => row.forEach((dot, col) => { if (dot && (r < 3 || r > 5)) { c.beginPath(); c.arc(52 + col * 14, 60 + r * 14 + (r > 5 ? 250 : 0), 4, 0, 7); c.fill(); } }));
       if (Math.floor(t * 2) % 2) c.fillRect(48, 448, 12, 16);
@@ -1268,6 +1305,11 @@ export function colourWheel(): Built {
     const spoke = G.box(R - 0.04, 0.022, 0.006, steel, [(c * (R + 0.04)) / 2, (sn * (R + 0.04)) / 2, 0], 0); spoke.rotation.z = a;
     // rivets hold the edges of the two filters that meet on each spoke. Built lying down, then stood to face the hall.
     const rivets = studs([0.16, 0.3, 0.44, 0.57].map((r): V3 => [c * r, 0.003, -sn * r]), 0.009, steel); rivets.rotation.x = Q;
+    // A pair of retaining straps sandwiches the filter edges against each spoke.
+    for (const sign of [-1, 1]) {
+      const strap = G.box(R - 0.09, 0.006, 0.004, steel, [c * 0.34 - sign * sn * 0.015, sn * 0.34 + sign * c * 0.015, 0.003], 0);
+      strap.rotation.z = a; frame.push(strap);
+    }
     frame.push(spoke, rivets);
   }
   const rim = G.lathe([[R - 0.012, -0.012], [R + 0.006, -0.012], [R + 0.006, 0.012], [R - 0.012, 0.012]], steel, 64); rim.rotation.x = Q;
@@ -1335,6 +1377,7 @@ export function neonSign(): Built {
   const offC = new THREE.Color(0x9a9590), dim = new THREE.Color(0x000000);
   /** Light a tube: its glass gives way to the colour of the gas glowing inside it. */
   const lightUp = (m: THREE.Mesh, v: number, gain = 3) => { const mat = m.material as THREE.MeshStandardMaterial; mat.color.lerpColors(offC, dim, v); mat.emissiveIntensity = v * gain; mat.opacity = 0.55 + 0.45 * v; };
+  const sleeves: THREE.Mesh[] = [];
   /** One tube along a path in the plane of the board, with its two ends bent back through the board to their electrodes. */
   const tube = (pts: [number, number][], tint: number, closed = false): THREE.Mesh => {
     const path: V3[] = [];
@@ -1343,7 +1386,7 @@ export function neonSign(): Built {
     for (const [x, y] of pts) path.push([x, y, ZT]);
     if (!closed) path.push([b[0], b[1], ZT * 0.7], [b[0], b[1], 0.03]);
     const m = G.wire(path, R, glassOff(tint), closed, 8);
-    if (!closed) for (const [x, y] of [a, b]) root.add(G.cyl(0.024, 0.03, black, [x, y, 0.045], 12).rotateX(Math.PI / 2));
+    if (!closed) for (const [x, y] of [a, b]) sleeves.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.027, 0.027, 12), black), x, y, 0.047).rotateX(Math.PI / 2));
     m.userData.noShadow = true;
     root.add(m);
     return m;
@@ -1365,11 +1408,14 @@ export function neonSign(): Built {
   // the border, in blue: mercury in the tube gives it its colour
   const bw = 1.06, bh = 0.5, br: [number, number][] = [];
   for (const [cx, cy, a0] of [[bw, bh, 0], [-bw, bh, 1], [-bw, -bh, 2], [bw, -bh, 3]] as const) for (let i = 0; i <= 4; i++) { const a = ((a0 + i / 4) * Math.PI) / 2; br.push([cx - Math.sign(cx) * 0.06 + Math.cos(a) * 0.06, Y + cy - Math.sign(cy) * 0.06 + Math.sin(a) * 0.06]); }
-  const border = tube(br, BLUE, true);
-  root.add(G.cyl(0.024, 0.03, black, [0, Y - bh, 0.045], 12).rotateX(Math.PI / 2));
+  // The perimeter is a discharge tube too. Both returns enter the board at the bottom.
+  const border = tube([[0.04, Y - bh], [0.6, Y - bh], ...br.slice(15), ...br.slice(0, 15), [-0.6, Y - bh], [-0.04, Y - bh]], BLUE);
+  root.add(fused(...sleeves));
   // little glass posts hold each tube off the board
   const posts: V3[] = segs.map((s) => [s.mid[0], s.mid[1], 0.055] as V3);
-  for (const p of posts) root.add(G.cyl(0.008, 0.04, M.glass(0xdfe6e4, 0.5), p, 8).rotateX(Math.PI / 2));
+  const mounts = new Swarm(new THREE.CylinderGeometry(0.009, 0.013, 0.032, 8), M.glass(0xdfe6e4, 0.5), posts.length);
+  posts.forEach(([x, y], i) => mounts.put(i, x, y, 0.05, Math.PI / 2));
+  mounts.done(); root.add(mounts.mesh);
   // light: a soft glow round every lit tube, and light thrown on the board around it
   const N = segs.length + 2 + 16;
   const halo = glows(N, 0.26);
@@ -1431,6 +1477,10 @@ export function newsZipper(): Built {
   // at street level a shop front and an awning, so that the band reads as a building's, not a screen's
   root.add(G.box(FA - 0.3, 0.55, 0.02, glassDark, [CX - FA / 2 - 0.1, 0.42, 0.006], 0.004), G.box(FA - 0.2, 0.04, 0.22, M.enamel(0x6b1f1a), [CX - FA / 2 - 0.1, 0.74, 0.1], 0.006));
   root.add(G.box(FA + 0.22, 0.1, 0.16, trim, [CX - FA / 2, H + 0.05, 0.02], 0.01), G.box(0.16, 0.1, FB + 0.2, trim, [CX + 0.14, H + 0.05, -FB / 2 - 0.06], 0.01));
+  // A dark lamp bed wraps the corner. Without it the transparent lamps add
+  // their light to brightly lit masonry and the moving letters wash out.
+  root.add(G.box(FA, ROWS * P + 0.03, 0.008, black, [CX - FA / 2, BY, 0.004], 0),
+    G.box(0.008, ROWS * P + 0.03, FB, black, [CX + D + 0.004, BY, -FB / 2 - D], 0));
   // where each lamp goes, column by column round the corner, and the lamps themselves in their sockets
   const at: V3[] = [];
   for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
@@ -1439,7 +1489,7 @@ export function newsZipper(): Built {
   }
   const N = at.length;
   const sockets = new Swarm(new THREE.CylinderGeometry(0.012, 0.012, 0.025, 8), black, N);
-  const light = lamps(new THREE.SphereGeometry(0.0145, 10, 8), N);
+  const light = lamps(new THREE.SphereGeometry(0.0145, 10, 6), N);
   at.forEach(([x, y, z], i) => {
     const side = i < colsA * ROWS;
     if (side) sockets.mesh.setMatrixAt(i, new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(x, y, z - 0.02));
@@ -1484,7 +1534,7 @@ export function newsZipper(): Built {
     const d = c.getImageData(0, 0, w, ROWS).data;
     message = Array.from({ length: w }, (_, x) => Array.from({ length: ROWS }, (_, y) => d[(y * w + x) * 4] > 110));
   };
-  const away = new THREE.Matrix4().makeTranslation(0, -10, 0);
+  let lastColumn = -1;
   const SPEED = 9;
   return {
     root, inDark: 'glows', glow: 0xffc26a, view: [-24, 6],
@@ -1494,15 +1544,23 @@ export function newsZipper(): Built {
     },
     update: (env) => {
       const n = now();
-      if (n.hhmm !== shown) { shown = n.hhmm; compose(`${n.hhmm}    •    `); }
+      if (n.hhmm !== shown) { lastColumn = -1; shown = n.hhmm; compose(`${n.hhmm}    •    `); }
       const L = message.length, off = env.t * SPEED;
       // the words come round the corner and run along the long face, so that they read from left to right
-      for (let c = 0; c < COLS; c++) {
-        const col = message[(((Math.floor(off) + c) % L) + L) % L];
-        for (let r = 0; r < ROWS; r++) { const v = col[r] ? 1 : 0.035, i = c * ROWS + r; light.tint(i, v, v * 0.78, v * 0.45); bloom.col.set([v * 0.9, v * 0.62, v * 0.28], i * 3); }
+      // The strip moves continuously but the lamps switch only at the next brush.
+      if (Math.floor(off) !== lastColumn) {
+        lastColumn = Math.floor(off);
+        for (let c = 0; c < COLS; c++) {
+          const col = message[(lastColumn + c) % L];
+          for (let r = 0; r < ROWS; r++) {
+            const v = col[r] ? 1 : 0.035, i = c * ROWS + r;
+            light.tint(i, v, v * 0.78, v * 0.45);
+            bloom.col[3 * i] = v * 0.9; bloom.col[3 * i + 1] = v * 0.62; bloom.col[3 * i + 2] = v * 0.28;
+          }
+        }
+        if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
+        bloom.flush();
       }
-      if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
-      bloom.flush();
       // on the track the letters ride towards the brushes at the same pace
       let k = 0;
       const pitch = 0.03, frac = off - Math.floor(off);
@@ -1512,7 +1570,7 @@ export function newsZipper(): Built {
         if (x < CX - FA + 0.15 || x > CX - 0.15) continue;
         for (let r = 0; r < ROWS && k < MAXL; r++) if (col[r]) metal.put(k++, x, TY + 0.018, TZ + (r - ROWS / 2 + 0.5) * 0.02);
       }
-      for (let i = k; i < MAXL; i++) metal.mesh.setMatrixAt(i, away);
+      metal.mesh.count = k;
       metal.done();
     },
   };

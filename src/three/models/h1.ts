@@ -233,6 +233,7 @@ export function splitFlap(): Built {
   const leaves = G.group();
   leaves.userData.loose = true;
   const up = flap('up'), down = flap('down'), behind = flap('behind');
+  const insulation = M.plastic(0xb43c21);
   const mods = xs.map((x, n) => {
     const tex = { top: half(), bot: half(), front: half(), back: half(), fan: atlas.tex.clone() };
     tex.fan.wrapS = tex.fan.wrapT = THREE.RepeatWrapping; tex.fan.needsUpdate = true;
@@ -252,6 +253,10 @@ export function splitFlap(): Built {
     root.add(G.box(0.022, 0.06, 0.016, pin, [x - 0.2, 0.427, 0.015], 0.004), G.box(0.022, 0.06, 0.016, pin, [x + 0.2, 0.427, 0.015], 0.004));
     const o = n % 2 ? 1 : -1, gx = x + o * 0.292;
     root.add(G.cyl(0.045, 0.19, pin, [x + o * 0.13, MOTOR[0], MOTOR[1]], 16).rotateZ(Math.PI / 2), G.cyl(0.047, 0.03, dark, [x + o * 0.03, MOTOR[0], MOTOR[1]], 16).rotateZ(Math.PI / 2), G.rod([x + o * 0.22, MOTOR[0], MOTOR[1]], [x + o * 0.305, MOTOR[0], MOTOR[1]], 0.01, pin, 8));
+    // Insulated tails loop from the brush terminals to the backplane.
+    for (const s of [-1, 1]) root.add(G.wire([[x + o * 0.01, MOTOR[0] + s * 0.02, MOTOR[1]],
+      [x - o * 0.045, MOTOR[0] + s * 0.026, MOTOR[1] - 0.04],
+      [x - o * 0.065, MOTOR[0] + s * 0.024, -0.35]], 0.006, s > 0 ? insulation : pin, false, 4));
     // the motor lies on a shelf folded out of the back, and the idler runs on a stub from the partition
     root.add(G.box(0.2, 0.012, MOTOR[1] + 0.385, dark, [x + o * 0.13, MOTOR[0] - 0.051, (MOTOR[1] - 0.305) / 2], 0), G.rod([gx - o * 0.02, IDLER[0], IDLER[1]], [x + o * 0.34, IDLER[0], IDLER[1]], 0.012, pin, 8));
     root.add(G.box(0.012, 0.03, 0.02, brass, [x + o * 0.01, MOTOR[0] + 0.02, MOTOR[1]], 0), G.box(0.012, 0.03, 0.02, brass, [x + o * 0.01, MOTOR[0] - 0.02, MOTOR[1]], 0));
@@ -357,6 +362,10 @@ export function flipDisc(): Built {
   const steel = M.steel(), dark = M.dark(), black = M.black(), rubber = M.rubber();
   const bare = (geo: THREE.BufferGeometry, mat: THREE.Material, p: V3) => { const m = new THREE.Mesh(geo, mat); m.position.set(p[0], p[1], p[2]); return m; };
   root.add(discs.mesh, works.mesh, G.box(BW + 0.06, BH + 0.06, 0.03, black, [0, 0, -0.03], 0.004));
+  // A rain hood over the moving discs, with a turned-down drip edge and end cheeks.
+  root.add(G.box(BW + 0.14, 0.018, 0.175, dark, [0, BH / 2 + 0.038, 0.16], 0),
+    G.box(BW + 0.14, 0.024, 0.012, rubber, [0, BH / 2 + 0.023, 0.242], 0));
+  for (const s of [-1, 1]) root.add(G.box(0.014, BH + 0.06, 0.14, dark, [s * (BW / 2 + 0.027), 0, 0.15], 0));
   // Weatherproof housing, as on the front of a bus: a frame of aluminium section screwed to a steel box.
   root.add(G.bezel(BW + 0.26, BH + 0.26, BW + 0.04, BH + 0.04, 0.012, 0.14, steel, [0, 0, 0.01], 0.04, 0.014), G.rbox(BW + 0.22, BH + 0.22, 0.2, 0.03, dark, [0, 0, -0.14]));
   for (const x of [-1.525, -0.55, 0.55, 1.525]) for (const y of [-0.525, 0.525]) root.add(bare(new THREE.CylinderGeometry(0.017, 0.017, 0.006, 10).rotateX(Math.PI / 2), dark, [x, y, 0.082]));
@@ -496,6 +505,12 @@ export function nipkow(): Built {
   // terminals for the signal and the supply. Flex runs from them to the motor, the coils and the lamp.
   const RX = -0.82, RZ = 0.2, flex = M.plastic(0x5b2019, 0.9);
   root.add(G.cyl(0.165, 0.05, bakelite, [RX, 0.145, RZ], 32), part(new THREE.TorusGeometry(0.13, 0.024, 6, 30, 5.2).rotateX(Math.PI / 2).rotateY(-0.54), steel, [RX, 0.176, RZ]));
+  // The exposed turns on the rheostat follow the same open arc as the former.
+  for (let i = 0; i <= 48; i++) {
+    const a = -0.54 + i * 5.2 / 48;
+    root.add(part(new THREE.TorusGeometry(0.025, 0.0026, 4, 10).rotateY(a), brass,
+      [RX + 0.13 * Math.cos(a), 0.176, RZ - 0.13 * Math.sin(a)]));
+  }
   root.add(G.box(0.14, 0.008, 0.026, brass, [RX + 0.05, 0.207, RZ + 0.045], 0).rotateY(-0.73), part(new THREE.LatheGeometry([[0.02, 0], [0.02, 0.05], [0.058, 0.05], [0.064, 0.06], [0.05, 0.1], [0.04, 0.108], [0, 0.11]].map(([r, y]) => new THREE.Vector2(r, y)), 20), bakelite, [RX, 0.17, RZ]));
   root.add(G.box(0.58, 0.035, 0.11, bakelite, [-0.15, 0.1375, 0.38], 0.006));
   for (let i = 0; i < 4; i++) root.add(part(new THREE.CylinderGeometry(0.015, 0.015, 0.075, 8), brass, [-0.36 + i * 0.14, 0.19, 0.38]), part(new THREE.CylinderGeometry(0.032, 0.032, 0.022, 10), brass, [-0.36 + i * 0.14, 0.2, 0.38]));
@@ -600,6 +615,9 @@ export function kineticMirror(): Built {
   }
   // the camera that watches the visitor looks out through the middle, on a stalk between four tiles
   root.add(G.rod([0, 0, -0.085], [0, 0, 0.032], 0.004, alu, 6), G.cyl(0.022, 0.026, black, [0, 0, 0.043], 20).rotateX(Math.PI / 2), G.cyl(0.013, 0.004, M.plastic(0x1a2a44, 0.1), [0, 0, 0.057], 16).rotateX(Math.PI / 2));
+  // A stepped lens barrel and retaining lip surround the recessed camera pupil.
+  root.add(new THREE.Mesh(new THREE.TorusGeometry(0.017, 0.003, 5, 24).translate(0, 0, 0.057), alu),
+    new THREE.Mesh(new THREE.CircleGeometry(0.008, 18).translate(0, 0, 0.0595), black));
   // The back comes off to reach the works: a hardboard panel on screws, slots to let the heat of five hundred
   // motors out, a plain plate, and the mains lead down to the foot.
   const hard = M.paper(0x5e4c3a), bolt = (p: V3) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.005, 8).rotateX(Math.PI / 2), alu); m.position.set(p[0], p[1], p[2]); return m; };
@@ -681,6 +699,12 @@ export function shapeDisplay(): Built {
   for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, r = k % 2 ? (S / 2 + 0.09) * Math.SQRT2 : S / 2 + 0.09; root.add(part(new THREE.CylinderGeometry(0.016, 0.016, 0.006, 10), black, [Math.cos(a) * r, 0.029, Math.sin(a) * r])); }
   root.add(G.box(2 * HALF - 0.12, DEEP - 0.1, 0.012, cab, [0, -DEEP / 2, -HALF + 0.02], 0), G.box(0.14, 0.09, 0.02, black, [0.62, -DEEP + 0.13, -HALF + 0.008], 0.004));
   for (let k = 0; k < 7; k++) root.add(G.box(S * 0.6, 0.018, 0.006, black, [-0.2, -0.2 - k * 0.042, -HALF + 0.013], 0));
+  // Graduations on the surround line up with the pin centres. Every fifth one is long.
+  for (let i = 0; i < N; i++) {
+    const p = (i + 0.5) * P - S / 2, len = i % 5 === 0 ? 0.075 : 0.038;
+    root.add(G.box(0.008, 0.002, len, black, [p, 0.0275, S / 2 + 0.025 + len / 2], 0),
+      G.box(len, 0.002, 0.008, black, [S / 2 + 0.025 + len / 2, 0.0275, p], 0));
+  }
   // the three sheets are one thing to draw: their edges are out of sight in the frame
   const sheet = () => new THREE.BoxGeometry(2 * HALF - 0.12, DEEP - 0.1, 0.012);
   root.add(part(G.merge([sheet().translate(0, 0, HALF - 0.02), sheet().rotateY(Math.PI / 2).translate(HALF - 0.02, 0, 0), sheet().rotateY(Math.PI / 2).translate(-HALF + 0.02, 0, 0)]), M.glass(0xb9c9c6, 0.08), [0, -DEEP / 2, 0]));
@@ -769,6 +793,9 @@ export function braille(): Built {
   // thumb keys on the slope, each in its own opening: a long bar to move along the text, and a key at either end
   const thumbs = G.group();
   for (const [x, w] of [[0, 1.1], [-1.2, 0.26], [1.2, 0.26]]) thumbs.add(G.rbox(w, 0.05, 0.15, 0.02, key, [x, 0.012, 0]), G.rbox(w + 0.04, 0.02, 0.19, 0.008, jet, [x, -0.006, 0]));
+  // Tactile chevrons distinguish the two panning directions without looking down.
+  for (const s of [-1, 1]) for (const z of [-1, 1]) thumbs.add(G.rod([1.25 * s, 0.038, 0], [1.18 * s, 0.038, 0.043 * z], 0.009, white, 8));
+  for (let i = -2; i <= 2; i++) thumbs.add(G.box(0.012, 0.011, 0.082, shell, [i * 0.046, 0.038, 0], 0));
   thumbs.position.set(0, 0.0825, 0.43); thumbs.rotation.x = 0.245;
   root.add(thumbs);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(G.cyl(0.06, 0.03, rubber, [sx * 1.45, -0.145, 0.01 + sz * 0.5], 20, 0.051));
@@ -948,7 +975,13 @@ export function droneShow(): Built {
   for (let i = 0; i < 1400; i++) { const r = rnd(i, 3.7); g.fillStyle = r < 0.5 ? 'rgba(8,14,8,.1)' : 'rgba(96,120,70,.07)'; g.beginPath(); g.ellipse(rnd(i, 12.9898) * 1024, rnd(i, 78.233) * 1024, 3 + r * 12, 2 + r * 6, r * 6, 0, 7); g.fill(); }
   g.fillStyle = 'rgba(88,82,60,.28)'; g.beginPath(); g.ellipse(px(-1.12), px(1.0), 48, 36, 0, 0, 7); g.fill();
   g.strokeStyle = 'rgba(214,211,196,.5)'; g.lineWidth = 2; g.strokeRect(px(-0.9), px(0.49), px(0.9) - px(-0.9), px(1.38) - px(0.49));
-  g.fillStyle = '#b9b6aa'; for (let i = 0; i < N; i++) { const p = padAt(i); g.fillRect(px(p[0]) - 4.5, px(p[2]) - 4.5, 9, 9); }
+  // Each launch pad has a heading stripe. Break the grid into banks of five.
+  for (let i = 0; i < N; i++) {
+    const p = padAt(i), x = px(p[0]), y = px(p[2]);
+    g.fillStyle = '#a8a79e'; g.fillRect(x - 7, y - 7, 14, 14);
+    g.fillStyle = '#292c31'; g.fillRect(x - 5, y - 5, 10, 10);
+    g.fillStyle = i % 5 ? '#dddcd4' : '#ffad31'; g.fillRect(x - 2, y - 8, 4, 7);
+  }
   g.strokeStyle = '#0b0c0d'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(px(-0.93), px(0.82)); g.quadraticCurveTo(px(-1.0), px(0.93), px(-1.1), px(0.98)); g.stroke();
   g.strokeStyle = '#111213'; g.lineWidth = 9; g.beginPath(); g.arc(512, 512, 508, 0, 7); g.stroke();
   turf.tex.needsUpdate = true;
@@ -1085,7 +1118,10 @@ export function waterCurtain(): Built {
   root.add(G.wire([[pumpX + 0.15, 0.2, -0.12], [pumpX + 0.17, 0.4, 0.0], [PX + 0.08, CY - 0.3, 0.09], [PX + 0.08, CY - 0.15, 0.09]], 0.007, rubber, false, 5));
   // the basin: a stainless trough with a rolled rim, water in it, a grating to break the fall, and lamps under the water
   const BW = W + 0.3, BD = 0.5;
-  root.add(G.rbox(BW, 0.13, BD, 0.02, dark, [0, 0.105, 0]));
+  // Leave the trough open above the submerged lamps.
+  root.add(G.box(BW, 0.018, BD, dark, [0, 0.049, 0], 0));
+  for (const s of [-1, 1]) root.add(G.box(BW, 0.112, 0.02, dark, [0, 0.114, s * (BD - 0.02) / 2], 0),
+    G.box(0.02, 0.112, BD - 0.04, dark, [s * (BW - 0.02) / 2, 0.114, 0], 0));
   root.add(G.box(BW + 0.02, 0.02, 0.025, steel, [0, FLOOR + 0.005, BD / 2]), G.box(BW + 0.02, 0.02, 0.025, steel, [0, FLOOR + 0.005, -BD / 2]));
   for (const sx of [-1, 1]) root.add(G.box(0.025, 0.02, BD, steel, [sx * BW / 2, FLOOR + 0.005, 0]));
   const pool = new THREE.MeshPhysicalMaterial({ color: 0x1f4152, roughness: 0.04, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02, transparent: true, opacity: 0.9 });
@@ -1118,7 +1154,7 @@ export function waterCurtain(): Built {
     return dots;
   };
   const EVERY = 2.5, FALL = 1.05, G2 = (2 * (TOP - FLOOR)) / (FALL * FALL), LAND = Math.sqrt((2 * (TOP - 0.04 - FLOOR)) / G2), SPREAD = 0.7;
-  const away = new THREE.Matrix4().makeTranslation(0, -10, 0);
+  let shownTime = '', pattern: [number, number][] = [];
   return {
     root, views: {
       across: { at: [0, 1.35, 4.2], to: [0, 1.15, 0], fov: 36, play: 0.25 },
@@ -1126,12 +1162,14 @@ export function waterCurtain(): Built {
     },
     inDark: 'glows', glow: 0xbfe6ff, view: [-14, 4],
     update: (env) => {
+      const time = now().hhmm;
+      if (time !== shownTime) { shownTime = time; pattern = bitmap(time); }
       let k = 0, n = 0;
       for (const back of [0, 1]) {
         // shifted so that a still, which is taken at 2.8 seconds, catches a picture halfway down
         const t = env.t + 0.65, start = (Math.floor(t / EVERY) - back) * EVERY, age = t - start;
         if (age < 0 || age > LAND + SPREAD + ROWS * 0.09) continue;
-        for (const [c, r] of bitmap(now().hhmm)) {
+        for (const [c, r] of pattern) {
           // the bottom row leaves first; each row above leaves a moment later, so the picture keeps its shape
           const tau = age - (ROWS - 1 - r) * 0.09, x = (c - (COLS - 1) / 2) * PITCH;
           if (tau < 0) continue;
@@ -1143,8 +1181,8 @@ export function waterCurtain(): Built {
           }
         }
       }
-      for (let i = k; i < MAX; i++) drops.mesh.setMatrixAt(i, away);
-      for (let i = n; i < RINGS; i++) rings.mesh.setMatrixAt(i, away);
+      // Only submit the drops and ripples alive in this frame.
+      drops.mesh.count = k; rings.mesh.count = n;
       drops.done(); rings.done();
     },
   };
