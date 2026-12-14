@@ -15,7 +15,7 @@
     "build": "npm run i18n && vite build",
     "crawl": "python3 scripts/crawl.py dist",
     "preview": "vite preview",
-    "build:trial": "npm run i18n && vite build --mode trial --outDir dist-trial",
+    "build:trial": "npm run i18n && vite build --outDir dist-trial",
     "preview:trial": "vite preview --outDir dist-trial",
     "posters": "node scripts/posters.mjs",
     "cutouts": "node scripts/cutouts.mjs"

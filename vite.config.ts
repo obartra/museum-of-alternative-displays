@@ -18,17 +18,15 @@ async function loadLocale(file: string): Promise<Locale> {
   return 'ui' in loaded.default ? loaded.default : loaded.default.default;
 }
 
-// Keep the full catalogues for validation and static generation. Only the trial
-// bundle needs the classroom stylesheet, English controls or translated notes.
+// Static generation and validation need complete catalogues. Browsers load
+// classroom controls on demand. No translated activities are released yet.
 function publicMuseum(): Plugin {
   const museumUi = (ui: Record<string, string>) =>
     Object.fromEntries(Object.entries(ui).filter(([key]) => !/^(class|teach)\./.test(key)));
   return {
     name: 'public-museum',
-    apply: (_, env) => env.mode !== 'trial',
     enforce: 'pre',
     async load(id) {
-      if (id.endsWith('/src/styles/class.css')) return '';
       if (id.endsWith('/src/i18n/en.ts')) return `export const en = ${JSON.stringify(museumUi(en))};`;
       if (id.startsWith(tongues) && id.endsWith('.ts')) {
         const { classroom, ui, ...rest } = await loadLocale(id);
@@ -114,10 +112,8 @@ function langFiles(): Plugin {
  * It comes last in the list of plugins, to read the page as it leaves the build.
  */
 function keeper(): Plugin {
-  let trial = false;
   return {
     name: 'keeper',
-    configResolved(config) { trial = config.mode === 'trial'; },
     apply: 'build',
     enforce: 'post',
     buildStart() { this.emitFile({ type: 'chunk', id: fileURLToPath(new URL('./src/sw.ts', import.meta.url)), fileName: 'sw.js' }); },
@@ -125,17 +121,20 @@ function keeper(): Plugin {
       const page = bundle['index.html'], worker = bundle['sw.js'];
       if (page?.type !== 'asset' || worker?.type !== 'chunk') return this.error('the page or its worker is missing from the build');
       const built = Object.values(bundle).filter((file) => file.fileName.startsWith('assets/') && !file.fileName.endsWith('.map'));
-      // a language is fetched when a visitor chooses it, and is listed apart from the building
-      const spoken = (file: (typeof built)[number]) => file.type === 'chunk' && !!file.facadeModuleId?.includes('/src/i18n/locales/');
+      // A language or classroom visit is a choice. Neither should be fetched
+      // in the background when a visitor opens an ordinary museum label.
+      const optional = (file: (typeof built)[number]) =>
+        (file.type === 'chunk' && !!file.facadeModuleId?.includes('/src/i18n/locales/')) ||
+        /^assets\/(classroom|teaching|class)-/.test(file.fileName);
       const names = (list: typeof built) => list.map((file) => file.fileName).sort();
-      const shell = names(built.filter((file) => !spoken(file))), languages = names(built.filter(spoken));
+      const shell = names(built.filter((file) => !optional(file))), onDemand = names(built.filter(optional));
       // what a page needs before anything is asked of it: its opening script, whatever that brings along, and the stylesheet
       const opening = built.find((file) => file.type === 'chunk' && file.isEntry);
       const core = shell.filter((name) => name.endsWith('.css') || (opening?.type === 'chunk' && (name === opening.fileName || opening.imports.includes(name))));
-      const build = createHash('sha256').update(String(page.source)).update([...shell, ...languages].join()).digest('hex').slice(0, 12);
+      const build = createHash('sha256').update(String(page.source)).update([...shell, ...onDemand].join()).digest('hex').slice(0, 12);
       page.source = String(page.source).replace('__BUILD__', build);
-      const write: Record<string, unknown> = { __BUILD__: build, __SHELL__: shell, __CORE__: core, __LANGUAGES__: languages };
-      worker.code = worker.code.replace(/__(?:BUILD|SHELL|CORE|LANGUAGES)__/g, (name) => JSON.stringify(write[name]));
+      const write: Record<string, unknown> = { __BUILD__: build, __SHELL__: shell, __CORE__: core, __OPTIONAL__: onDemand };
+      worker.code = worker.code.replace(/__(?:BUILD|SHELL|CORE|OPTIONAL)__/g, (name) => JSON.stringify(write[name]));
       // What a visitor can ask to keep on the device (`src/keep.ts`): every picture, and the recordings of each tour
       // in each language, with what they weigh. Only the recordings the list of them names: an older one may still lie in the folder.
       const pub = fileURLToPath(new URL('./public/', import.meta.url));
@@ -157,7 +156,9 @@ function keeper(): Plugin {
         locales[file.slice(0, -3)] = await loadLocale(tongues + file);
       }
       const profiles = built.find((file) => file.type === 'chunk' && file.moduleIds.some((id) => id.endsWith('/src/data/person-bios.ts')));
-      const pages = staticPages(String(page.source), locales, changed, profiles?.fileName, trial);
+      const classCss = onDemand.find(name => /^assets\/class-[^/]+\.css$/.test(name));
+      if (!classCss) return this.error('missing classroom stylesheet');
+      const pages = staticPages(String(page.source), locales, changed, profiles?.fileName, classCss);
       page.source = pages.root;
       for (const file of pages.files) this.emitFile({ type: 'asset', ...file });
     },

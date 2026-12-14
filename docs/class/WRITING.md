@@ -32,9 +32,11 @@ Read the set aloud. **Swap** in the nearest rival display. Cut anything that sur
 
 ## Building the English trial
 
-`npm run build` produces the public museum in `dist`. It includes no class sections, teacher index or pupil pages. For a separate local trial run `npm run build:trial`, `python3 scripts/crawl.py dist-trial` and `npm run preview:trial`. Open `teach/` on that preview. The output is in `dist-trial`. Keep it off the public deployment. The teacher and pupil pages carry `noindex` and stay out of both the sitemap and IndexNow. These measures do not restrict access to a URL.
+`npm run build` writes one museum to `dist`. Run `npm run preview` and open `teach/` under the museum address. The teacher page and pupil pages carry `noindex` and stay out of public navigation, the sitemap and IndexNow. Anyone with a link can open them. The older `build:trial` and `preview:trial` commands still work with the same site in `dist-trial`.
 
-The Classroom trial workflow builds and crawls the separate trial, then checks the pupil links and PDFs in Chromium. It has read access and no deployment step. A separate unlisted host may serve the trial for adult review. Keep its address out of public links, deployment jobs, feeds and the sitemap. Anyone with the link can pass it on. The teacher page warns that the setups are untested. Keep the trial in English until teachers have tested the activities.
+A teacher visit loads the classroom tools. Follow a hook to the corresponding note on its label. An activity anchor such as `piece/eggcrate/#in-class-guess` also works in a new tab or without scripts. To open the Index with its classroom filter available, use `index/?class`. Check that a fresh visit to a plain museum address omits these controls and downloads no classroom bundle. Keep the trial in English until teachers have tested the activities.
+
+The Classroom trial workflow builds and crawls the site and checks pupil links and PDFs in Chromium. It has read access and no deployment step. The museum’s main deployment handles the teacher pages along with the rest of the site.
 
 The same availability rules apply to the static pages and the live museum. Record any temporary exclusion in `trialNotes` and in [the plan](PLAN.md). Keep the catalogue entries for review. Check that at most a third of the available activities are debates.
 
@@ -53,4 +55,4 @@ In `before`, give the room conditions, what to prepare and a check using the act
 
 Before outreach, have 2 or 3 teachers try this on a phone and a shared projector. Record time to find, prepare and run each activity separately. Note missing materials, unexpected answers on screen, unclear words and pupils unable to take part. Report the ages and what actually worked before revising the estimates.
 
-For a repeatable print check, run `npm run preview:trial` after the trial build. With Playwright, Chromium and pdftotext available, run `node --import tsx scripts/classroom.mjs` in another terminal. Set `SITE` to the preview address including the final slash if it differs from the default. This checks the filters, Back, group quantities and every English print layout. It cannot tell you whether a pupil understands the question.
+For a repeatable print check, run `npm run preview` after the museum build. With Playwright, Chromium and pdftotext available, run `node --import tsx scripts/classroom.mjs` in another terminal. Set `SITE` to the preview address including the final slash if it differs from the default. This checks the filters, Back, group quantities and every English print layout. It cannot tell you whether a pupil understands the question.

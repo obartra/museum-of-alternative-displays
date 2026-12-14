@@ -2,7 +2,7 @@ import { brief } from './brief';
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
-import './styles/class.css';
+import { en } from './i18n/en';
 import { halls, hallById } from './data/halls';
 import { inHall, inv, pieceById, pieces } from './data/pieces';
 import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL, type Need, type Piece, type Principle, type SourceKind, type Status } from './data/schema';
@@ -658,7 +658,11 @@ function visitEnd(): void {
 
 /** The hall whose pieces are about depth. Only there does a piece offer red and cyan glasses. */
 const DEPTH = 7;
-const trial = import.meta.env.MODE === 'trial';
+// The unlisted teacher entrance and shared links opt this tab into the
+// classroom tools. Ordinary museum visits do not fetch them.
+const classroomLink = nameNow() === 'teach' || nameNow().startsWith('pupil-') ||
+  location.hash.startsWith('#in-class-') || new URLSearchParams(location.search).has('pupil');
+const trial = classroomLink || (nameNow() === 'index' && new URLSearchParams(location.search).has('class'));
 let classroom: typeof import('./classroom') | undefined;
 const school = () => ({ trial: trial && langNow().code === 'en', ...said, ui: t, pre: langNow().code === 'en' ? '' : langNow().code + '/' });
 function pieceView(id: string, step?: number): void {
@@ -1438,7 +1442,7 @@ function route(): void {
   // The address bar is brought to the address this place is written with: an old address with a # becomes the
   // folder of the place, and the language in use stands in front. An address with nothing behind it is left alone.
   const place = name === 'depot' ? 'index' : name;
-  if (shown?.startsWith('pupil-') && !activity) document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
+  if ((shown === 'teach' || shown?.startsWith('pupil-')) && !activity && name !== 'teach') document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
   settle(lost ? null : place);
   const skip = document.querySelector<HTMLAnchorElement>('a.skip');
   if (skip) {
@@ -1604,11 +1608,22 @@ const faces = () => Promise.all([document.fonts.load('800 40px "Sofia Sans Extra
 // up a slow phone.
 // the language the address names, and for an address that names none the visitor's own
 const named = langOfAddress(), sent = document.documentElement.lang;
-const classroomLink = trial && (nameNow() === 'teach' || nameNow().startsWith('pupil-') ||
-  location.hash.startsWith('#in-class-') || new URLSearchParams(location.search).has('pupil'));
-void Promise.all([useLang(named || (classroomLink ? 'en' : wanted())), faces(), loadProfiles(),
-  trial ? import('./classroom').then(module => { classroom = module; }) : undefined,
-]).then(([got]) => {
+async function loadClassroom() {
+  if (!trial) return;
+  try {
+    const [module] = await Promise.all([import('./classroom'), import('./styles/class.css')]);
+    Object.assign(en, module.classUi);
+    classroom = module;
+  } catch {
+    // The static teacher page and handouts also work without scripts.
+  }
+}
+void Promise.all([useLang(named || (trial ? 'en' : wanted())), faces(), loadProfiles(), loadClassroom()]).then(([got]) => {
+  if (trial && !classroom) {
+    document.documentElement.classList.remove('js');
+    leaveAsSent();
+    return;
+  }
   // Keep the server's own translation or biography at its canonical address if its script failed.
   // Offline the worker sends the English entrance for every address. Draw the requested page over it.
   const place = nameNow();

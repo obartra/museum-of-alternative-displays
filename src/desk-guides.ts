@@ -31,7 +31,7 @@ const setups: Record<string, string> = {
     path('M82 40L276 145V97Z M82 124L276 19V67Z', '#b8afa0') +
     place(31, 26, 16, torch) + place(31, 138, -16, torch) +
     box(276, 10, 10, 144) + box(276, 19, 10, 48, ink) + box(276, 97, 10, 48, ink) +
-    dot(186, 82, 11, gold) + dot(186, 82, 3) + label(187, 30, 'Pencil') + guide('M186 39V67') +
+    dot(186, 82, 11, gold) + dot(186, 82, 3) + label(187, 17, 'Pencil') + guide('M186 22V67') +
     label(318, 87, 'Paper'),
   'liquid-crystal':
     path('M65 122L170 101L254 125L148 148Z', sheet) + guide('M75 41V122M252 40V119') +

@@ -1,4 +1,4 @@
-// Against npm run preview:trial, with Playwright and pdftotext installed:
+// Against npm run preview, with Playwright and pdftotext installed:
 //   node --import tsx scripts/classroom.mjs
 // SITE, PLAYWRIGHT and CHROME work as in posters.mjs.
 import assert from 'node:assert/strict';
@@ -28,6 +28,20 @@ async function checkPrint(page, notes, pupilOnly = false) {
 try {
   const page = await browser.newPage(phone);
   const plain = await browser.newPage({ ...phone, javaScriptEnabled: false });
+  // Both entry points use the same build. Check a fresh ordinary visit
+  // before opting into the teacher tools.
+  const label = site + 'piece/eggcrate/?gl=off';
+  await page.goto(label);
+  await page.waitForSelector('body[data-ready]');
+  assert.equal(await page.locator('.lesson, .class-line, [data-print-notes]').count(), 0);
+  assert(!await page.evaluate(() => performance.getEntriesByType('resource')
+    .some(entry => /assets\/(classroom|teaching|class)-/.test(entry.name))));
+  await plain.goto(label);
+  assert(!await plain.locator('.lesson').isVisible());
+  await plain.goto(label + '#in-class-guess');
+  assert(await plain.locator('.lesson').isVisible());
+  assert(!await plain.locator('.answers p').first().isVisible());
+
   // Keep the print layout until the PDF has been captured.
   await page.addInitScript(() => { window.print = () => { window.printReady = true; }; });
   await page.goto(site + 'teach/?gl=off');
@@ -115,7 +129,7 @@ try {
     }
   }
   for (const [id, notes] of shown) {
-    await page.goto(site + 'piece/' + id + '/?gl=off');
+    await page.goto(site + 'piece/' + id + '/?gl=off#in-class-' + notes[0].kind);
     await page.waitForSelector('body[data-ready]');
     await page.evaluate(() => Promise.all([document.fonts.ready, document.querySelector('.print-picture').decode()]));
     const raw = execFileSync('pdftotext', ['-', '-'], { input: await page.pdf({ format: 'A4' }) }).toString();
@@ -127,7 +141,7 @@ try {
     assert.equal(await page.locator('.print-notes').count(), 0);
   }
   // The merged Index keeps its search and the trial filter together on Back.
-  await page.goto(site + 'index/?gl=off');
+  await page.goto(site + 'index/?gl=off&class');
   await page.waitForSelector('body[data-ready]');
   const filters = page.locator('#filters');
   await filters.locator('[name=query]').fill('eggcrate');

@@ -7,6 +7,7 @@ import { esc } from './html';
 import { en, type UiKey } from './i18n/en';
 import type { Piece } from './data/schema';
 
+export { classUi } from './i18n/class-ui';
 export { classSources } from './data/class';
 
 export interface Words {

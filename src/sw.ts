@@ -34,7 +34,7 @@ declare const self: Keeper;
  * Written in by the build: its mark, the files of the building, the few of them that the first page cannot do
  * without, and the files of the languages, which are fetched when a visitor chooses one.
  */
-declare const __BUILD__: string, __SHELL__: string[], __CORE__: string[], __LANGUAGES__: string[];
+declare const __BUILD__: string, __SHELL__: string[], __CORE__: string[], __OPTIONAL__: string[];
 
 const BUILD = __BUILD__;
 /** The address of the museum, down to its last slash. Everything the worker keeps lies under it. */
@@ -70,7 +70,7 @@ self.addEventListener('install', (e) => {
     for (const name of await caches.keys()) {
       if (name.startsWith(MINE) && name !== PICTURES && name !== SOUND) for (const file of await (await caches.open(name)).keys()) had.add(plain(file.url.slice(HOME.length)));
     }
-    const wanted = new Set([...(saving ? __CORE__ : __SHELL__), ...[...__SHELL__, ...__LANGUAGES__].filter((path) => had.has(plain(path)))]);
+    const wanted = new Set([...(saving ? __CORE__ : __SHELL__), ...[...__SHELL__, ...__OPTIONAL__].filter((path) => had.has(plain(path)))]);
     await Promise.all([...wanted].map(async (path) => {
       const url = HOME + path;
       if (await shell.match(url)) return;

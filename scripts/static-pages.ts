@@ -33,7 +33,7 @@ import { personByName, persons } from '../src/data/persons';
 import { bios, personSources } from '../src/data/person-bios';
 import { portraits } from '../src/data/portraits';
 import { activities, teach } from '../src/teaching';
-import { classLine, hasTeaching, inClass, notesFor, pupilPage, pupilPath } from '../src/classroom';
+import { hasTeaching, inClass, notesFor, pupilPage, pupilPath } from '../src/classroom';
 import { classSources } from '../src/data/class';
 import { facts } from '../src/data/facts';
 import { STATUS_LABEL } from '../src/data/schema';
@@ -205,7 +205,6 @@ ${ways}`,
 ${x.aka ? `<p>${esc(w.ui('piece.aka', { names: x.aka }))}</p>` : ''}
 <p class="print-picture"><img src="posters/${p.id}-day-760.webp" width="760" height="760" alt="${esc(alt)}" style="max-width: 100%; height: auto"></p>
 <p class="lead">${esc(x.lead)}</p>
-${classLine(w, p.id, notes)}
 <h2>${esc(w.ui('piece.how'))}</h2>${x.how.map((line) => `<p>${esc(line)}</p>`).join('')}
 <h2>${esc(w.ui('piece.look'))}</h2><p>${esc(x.look)}</p>
 <h2>${esc(w.ui('piece.good'))}</h2>${list(x.good)}
@@ -342,15 +341,15 @@ function missing(page: string, site: string): string {
 const faceSizes = JSON.parse(readFileSync(new URL('../public/og/people/sizes.json', import.meta.url), 'utf8')) as Record<string, [number, number]>;
 const faceSize = (file?: string): [number, number] | undefined => (file ? faceSizes[file.replace(/\.webp$/, '')] : undefined);
 
-export function staticPages(page: string, locales: Record<string, Locale>, changed: string, profiles?: string, trial = false): { root: string; files: { fileName: string; source: string }[] } {
+export function staticPages(page: string, locales: Record<string, Locale>, changed: string, profiles: string | undefined, classCss: string): { root: string; files: { fileName: string; source: string }[] } {
   const site = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];
   if (!site) throw new Error('static pages: the page names no canonical address');
-  const speeches = [speech('en', undefined, trial), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
+  const speeches = [speech('en', undefined, true), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
   const all = speeches.map((w) => ({ w, pages: pagesOf(w, site) }));
   // the same place in the other languages: only those that have a page for it, since a tour is not told in all of them
   const others = (name: string) => all.filter(({ pages }) => pages.some((o) => o.name === name)).map(({ w, pages }) => ({ w, path: pages.find((o) => o.name === name)!.path }));
   const files: { fileName: string; source: string }[] = [];
-  if (trial) files.push({
+  files.push({
     fileName: 'teach/shape.svg',
     source: `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100" style="background:black">
       <title>White star on black</title>
@@ -405,8 +404,15 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       const tongues = o.name.startsWith('pupil-') ? '' : `<p>${same.map((x) => `<a href="${x.w.pre + x.path || './'}" hreflang="${x.w.tag}" lang="${x.w.tag}">${esc(LANGS.find((l) => l.code === x.w.code)!.name)}</a>`).join(' / ')}</p>`;
       html = swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain tabindex="-1" class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px">\n${o.body}\n${tongues}\n</main></div>`);
       // Pupil links are handouts. Keep search results on the museum labels.
-      if (o.name === 'teach' || o.name.startsWith('pupil-')) html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
+      if (o.name === 'teach' || o.name.startsWith('pupil-')) {
+        html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
+        html = swap(html, /<\/head>/, `<link rel="stylesheet" href="${classCss}"></head>`);
+      }
       else listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
+      // On an ordinary label the plain reader sees no assignment. An
+      // activity anchor opens its section even with scripting disabled.
+      if (o.body.includes('class="lesson"')) html = swap(html, /<\/head>/,
+        '<style>[data-plain] .lesson:not(:has(.prompt:target)),[data-plain] .on-paper{display:none}</style></head>');
       if (folder === '') root = html; else files.push({ fileName: `${folder}index.html`, source: html });
     }
   }

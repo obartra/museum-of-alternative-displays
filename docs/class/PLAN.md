@@ -2,6 +2,8 @@
 
 ## Independent review and trial
 
+The teacher entrance is part of the museum at `teach/`. It has no public navigation link during review. A teacher can share a pupil page directly. The classroom tools load on a teacher visit and on direct activity links. A fresh visit to a museum label leaves them out. The [comparison table](review/trial/changes.md) records the changes after the second review.
+
 The 54 records and their catalogues remain in the repository. The English trial offers 50 activities on 47 pieces. There are 13 experiments, 2 predictions, 19 calculations and 16 discussions. The [illustrated guide](review/trial/illustrated-guide.pdf) groups the experiments by the preparation they need. Each desk activity now has a [setup drawing](review/trial/setups.png) next to the materials and on the teacher print. Other previews show the exhibit. All times are estimates. No physical or classroom trials have been reported.
 
 | Held back from the trial | Why | What would warrant another look |
