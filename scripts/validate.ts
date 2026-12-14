@@ -205,7 +205,7 @@ function classStyle(id: string, text: string, limit: number, questions = false) 
 }
 if (Object.keys(topics).length >= 25) errors.push('keep fewer than 25 school topics');
 for (const title of Object.values(topics)) classStyle(title, title, 8);
-// During the pilot some topics have only one published example. Count the full collection in the plan.
+// Count only examples a teacher can actually open.
 const plan = readFileSync(new URL('../docs/class/PLAN.md', import.meta.url), 'utf8');
 const rows = plan.split('\n').filter(line => /^[a-z0-9-]+ \| /.test(line)).map(line => line.split(' | '));
 const planned = new Map(rows.map(([id, title]) => [id, title]));
@@ -214,8 +214,8 @@ for (const p of pieces) {
   const title = planned.get(p.id);
   if (!title || !Object.values(topics).includes(title)) fail(p.id, 'missing topic in class plan');
 }
-for (const title of Object.values(topics)) {
-  if (rows.filter(row => row[1] === title).length < 2) errors.push('merge or drop class topic: ' + title);
+for (const [key, title] of Object.entries(topics)) {
+  if (Object.values(lessons).filter(l => l.topic === key).length < 2) errors.push('merge or drop class topic: ' + title);
 }
 for (const [id, lesson] of Object.entries(lessons)) {
   if (!seen.has(id) || !Object.hasOwn(topics, lesson.topic)) fail(id, 'unknown piece or school topic');
@@ -235,7 +235,11 @@ for (const [id, lesson] of Object.entries(lessons)) {
     const [lo, hi] = n.ages;
     if (![lo, hi, n.minutes].every(Number.isInteger) || lo < 9 || hi > 18 || hi < lo || n.minutes < 1)
       fail(at, 'check ages and time');
-    if (n.kind === 'guess' && !views[id]?.some(v => v.id === n.view)) fail(at, 'missing model view');
+    if (n.kind === 'guess') {
+      const view = views[id]?.find(v => v.id === n.view);
+      if (!view) fail(at, 'missing model view');
+      else if (!n.pupil.includes(view.label)) fail(at, 'name the view button in the prompt');
+    }
     if (n.kind === 'try') {
       classStyle(at, n.kit ?? '', 60);
       if (n.minutes > 15 || activities.has(n.pupil)) fail(at, 'long or repeated desk activity');

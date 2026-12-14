@@ -6,7 +6,20 @@ Speed and time · Storing information · Image resolution · Rotational symmetry
 
 ## The walk
 
-65 pieces in catalogue order. A row is a research lead. Only the 10 named below have been through selection. Each column allows 1 idea. **None** gives the obstacle. A reference to another piece sends the desk activity there. Only topics with a published note appear on the teacher page. Count topic use across this plan, including pieces waiting for research.
+All 65 pieces have been through selection. The original leads below are the starting points, including the ones that failed. **None** means there was no candidate for that kind. The [hall reviews](#hall-reviews) record the decisions and replacements. The 10 pilot notes are included in the totals.
+
+Hall | Pieces | With a note | Without a section
+---|---|---|---
+Hall 1 | 8 | 7 | Kinetic mirror
+Hall 2 | 12 | 8 | Nixie, vacuum fluorescent, Numitron, field emission
+Hall 3 | 7 | 6 | Thin film
+Hall 4 | 12 | 7 | Hidden LCD, switchable glass, LCOS, Eidophor, scanned laser
+Hall 5 | 6 | 5 | Cholesteric
+Hall 6 | 10 | 8 | Lancework, optical trap
+Hall 7 | 10 | 7 | Stereoscope, retinal, head up
+Total | 65 | 48 | 17
+
+Each topic has at least 2 published examples. The colour wheel now joins MicroLED under rotational symmetry. The slow bars on the electrochromic label join OLED under electric circuits. References between rows send a teacher to the one place to try an activity.
 
 ### Hall 1
 
@@ -27,7 +40,7 @@ Piece | Topic | Try it | Guess first | Work it out | Argue it
 ---|---|---|---|---|---
 cathode-ray-tube | Electric and magnetic fields | None, high voltage | Which part of a frame is oldest | Return time per line | Overscan or a visible border
 neon-sign | Light from gases | None, discharge | Where the tube doubles back | Tube sections for a changing price | Continuous lettering or replaceable strokes
-colour-wheel-television | Mixing colours | Colour sectors and a moving edge | Shade behind the wheel | Filter passages per colour picture | Add a wheel to an existing receiver
+colour-wheel-television | Rotational symmetry | Colour sectors and a moving edge | Shade behind the wheel | Filter passages per colour picture | Add a wheel to an existing receiver
 vector-display | Speed and time | None, drawing skips lack timing | Trail at the ball turn | Redraw cost of a crowded outline | Choose an outline or a shaded map
 storage-tube | Storing information | None, ink cannot flash clear | None, flash explained | None, address count alone | Correct a point while plotting
 nixie-tube | Light from gases | None, high voltage | Which digit hides its neighbour | None, stack spacing unknown | Put the most used numeral nearest the mesh
@@ -76,7 +89,7 @@ electrophoretic-ink | Storing information | None, sealed capsules | None, night 
 cholesteric-lcd | Reflection | None, special film | Does the stylus leave a raised mark | None, reset energy missing | Give up local erasure for a lasting stroke
 electrowetting | Properties of materials | None, wet circuit | Which corners collect oil | Fraction still covered in an open cell | Hide the corner or use the full aperture
 interferometric-modulator | Interference of waves | Colours in a clear thin film | Which gap gives red | Gap change for a different wavelength | Keep a pigment free colour at an angle
-electrochromic | Properties of materials | None, chemicals | Which bars darken together | None, no reaction curve | Record a past event or show current state
+electrochromic | Electric circuits | None, chemicals | Which bars darken together | None, no reaction curve | Record a past event or show current state
 
 ### Hall 6
 
@@ -128,7 +141,7 @@ The harder cases follow.
 
 ## Cuts during selection
 
-These are discarded prompts, distinct from the untested leads in the walk. The desk tests below apply even to an idea the teacher could improvise.
+The pilot cuts include the extra calculation removed in the [classroom review](REVIEW.md). Further decisions follow in catalogue order.
 
 Piece | Rejected idea | Failed test and reason
 ---|---|---
@@ -152,3 +165,107 @@ Parallax barrier | Guess whether L changes to R | Copy. The label names both let
 CAVE | Repeat the finger demonstration to introduce viewpoint | Once. The finger is a bar in the mask in hall 7.
 CAVE | Work out pictures per eye from the shutter rate | Swap. The same sum works for the shutter glasses.
 MicroLED | Scale testing time from a character array to a blue display | Swap. The same area calculation fits an eggcrate board and any rectangular grid.
+
+## Hall reviews
+
+Each row gives the surviving kind or None. The final column accounts for the discarded leads and any further cuts. Ages and times are estimates. The desk adaptations have been checked against their sources but still need a physical trial.
+
+### Hall 1 review
+
+Piece | Kept and why | Cuts by test
+---|---|---
+Split flap | Argue. The Boston proposal meets a ticking clock. Silence has different meanings. | Try paired leaves, Source. No verified classroom construction. Guess the falling half, Copy. The label identifies both halves. Work out missed steps, Source. No drum order for the letters.
+Flip disc | Argue. Saving a whole row of pulses costs a late arrival information. | Try a compass, Source. No verified safe coil design for this activity. Guess the axle angle, Model. The axle disappears behind the disc on a phone. Count pulses on rollover, True. The model rounds the seconds to fewer dots. A stale destination, Once. See the shelf price in hall 5.
+Water curtain | Work. Equal intervals give unequal gaps. NASA gives 9.8 metres per second squared and the relation to time. The photograph is hypothetical. | Guess stretch, Model. No way to choose a common instant. Words against pictures, Swap. Works on the zipper.
+Mechanical television | Keep the pilot drift calculation. | Extra lines or more window, Source. No fixed geometry connecting the choices.
+Kinetic mirror | None. A changing portrait alone cannot separate lighting from motor position. | Folded facets, Source. No verified teaching activity for the proposed lamp test. Dark coat, Model. The camera does not see pupils. Motors per row, True. An octagon has unequal rows. Keep the grain, Swap. The question works for any wooden portrait.
+Shape display | Try. The inFORM paper describes rolling by making an incline in the section on manipulating objects. A single book cannot send 2 tubes downhill in opposite directions. | Turn back 1 tube, Swap. Any slope works. Sliding rulers, Source. The paper supports the incline, not a travelling ruler wave. Follow a pin, Copy. The rising pins are described. Wave travel, Source. No measured speed. Height or detail, True. Extra motors need not give longer travel.
+Braille | Work. APH gives 20 cells. The model repeats its sign after each colon. Saving space loses a duration. | Guess cell changes, Model. A single cell view cannot show a rollover across the line. Price a second line, Source. No unit cost. Width or layout, Swap. Any text terminal faces that choice.
+Drone show | Argue. A flat figure has a back. A globe gives both stands an outline. | Side view, Model. The formation can change mid turn. Spare aircraft, Source. No failure policy. Under the grid, Desk. Avoid suggesting spectators under aircraft.
+
+### Hall 2 review
+
+Piece | Kept and why | Cuts by test
+---|---|---
+Cathode ray tube | Work. The shadow mask reference gives 15% open area. Only the assumed uniform shower makes that a transmission fraction. | Oldest line, Copy. Scan order is given. Return time, Source. No flyback interval. Overscan, Source. No border measurements.
+Neon | Argue. A maker can bend the whole right side into 1 tube but cannot switch part of it. | Where it bends, Copy. The caption says. Count strokes for a price, Swap. The sum also fits the Numitron.
+Colour wheel | Guess. The wheel has 6 sectors. A half turn brings the same colour back. | Spinning sectors, True. Reflected paint misses the separate pictures. Shade behind the wheel, Copy. The tube is described. Passages per picture, Once. The prediction already tests this cycle. Retrofit, Copy. The patent summary already makes the case.
+Vector | Argue. The Computer History Museum confirms the fixed Vectrex overlay. Moving the ball through it gives the colour a use. | Trail, Copy. The label explains it. Redraw sum, Source. No speed for the blank jumps. Shading a map, Copy. Filling is ruled out.
+Storage | Keep the pilot graph correction. | See the pilot cuts.
+Nixie | None. Choosing the front numeral needs evidence about both the font and the task. | Which hides which, Model. Superimposed outlines do not give a reliable reading order. Most used first, True. Frequency alone misses how much a shape hides.
+Vacuum fluorescent | None. The mechanism is clear but the proposed date question would test recall. | Wire order, Copy. Given in the caption. Philips dates, Source. No case for tying rival dates to this particular clock.
+Numitron | None. The proposed problems all depend on the same layout as the neon clock. | Trace bars, count rotations and distinguish 6 from 9, Swap. Each survives a change of light source.
+Plasma | Work. The PLATO report describes rear projection of any of 256 images. Separate the photograph and its labels. | Touch frame, Copy. The label locates it. Beam pairs, Source. No evidence for decoding simultaneous touches. Keep orange, Swap. Any single colour terminal fits.
+Field emission | None. No safe vacuum activity, hidden process to test, yield data or distinct choice beyond the comparison already on the label. | Flat tube comparison, Copy. The label already contrasts the electron sources.
+Zipper | Argue. Account for the different credits by choosing the object. | Paper strip, True. Sliding type alone loses the switching contacts. Direction, Model. No view of both sides at once. Repeat time, Source. No measured speed. Short result, Swap. Works on a ticker of any kind.
+Eggcrate | Guess. A wall cuts the outline of the round glass. | Make baffles, Source. No verified desk method. Borrow light, Copy. The label says why the walls are there. Count failures, Source. No standard score font specified. Spare bulbs, Swap. Any lamp board fits.
+
+### Hall 3 review
+
+Piece | Kept and why | Cuts by test
+---|---|---
+LED | Argue. A narrow score can hide a failed blue lamp. | Test the rainbow strip, True. A separate row cannot test the clock. Amber, Copy. The close view gives the mix. Chips per letter, Swap. Any grid. Distance against colour, Source. No viewing threshold.
+OLED | Argue. Most of a blue patch stays on through a small shift. | Black border, Copy. The label says it disappears.
+MicroLED | Keep the pilot socket prediction. | Credit lamp or array, True. A chip and an addressable wall are separate contributions. See pilot cuts for sums.
+Quantum dot | Work. The Nobel account gives 2 and 30 nm for crystals in glass. A volume budget cannot predict a colour. | Escaping light, Copy. The caption gives blue. Ratio for named colours, Source. No measured sizes for these wells. Separate lamps, Source. No matched efficiency test.
+Thin film | None. No way to test a wiring scheme here. | View at a slant, Copy. The button tells the result. Strip count, Swap. Any matrix. Single colour instruments, Swap. Works on the plasma terminal.
+Transparent | Argue. The black price needs light from behind and a way to remove it. | Clock visibility, Copy. The label gives both settings.
+Flexible | Work. The AUO example in the rollable display reference gives 100 mm radius. The thickness and full turn are assumptions. | Sliding sheets, True. Loose layers slip where a bonded screen must deform. Longer path, Model. Individual layers unresolved. Tight roll, Once. The calculation already tackles it.
+
+### Hall 4 review
+
+Piece | Kept and why | Cuts by test
+---|---|---
+Camera obscura | Try. Poking Fun at Light Rays gives the viewer and moving sources. Use a battery torch and a hole prepared by an adult. | Lit letter, Desk. Hard to light evenly at short notice. Edge direction, Copy. The crossing is given. Image height, Source. No box dimensions. Dusk aperture, Copy. Label gives both consequences.
+Shadow play | Keep the pilot twin shadows. | Hide against card, True. The model changes lighting too.
+Lantern | Argue. A lever and a dissolve give different intermediate images in the Huygens scene. | Lens and paper, Source. No verified slide method within the limit. Leading edge, Model. A timed change. Throw, Source. No focal length. Spoken captions, Swap. Any silent projection.
+Liquid crystal | Try. Exploratorium gives the tape test and the filter sandwich. Use a single strip. | Bright layer, Copy. Backlight identified. Glasses in portrait, Swap. See stereo glasses.
+Hidden LCD | None. Use the filter activity at liquid crystal. | Privacy, Copy. The label gives the sunglasses loophole.
+Switchable glass | None. A blurred clock is insufficient evidence of privacy. | Tracing paper, Source. No checked method for the spacing claim. Details, Copy. The label gives legibility. Power failure, Copy. The unpowered state is explicit.
+Micromirror | Work. ASME page 10 gives the 3 bit example and 8 levels. Compare equal intervals with binary weights. | Mirror spots, Desk. Stray reflections and setup. Rejected light, Model. The absorber is absent. Brightness against grey, True. More levels need not lower peak brightness.
+LCOS | None. Use the filter demonstration at liquid crystal. | Cube exit, Copy. The path is described.
+Eidophor | None. The proposed relay lacks a comparable alternative. | Smooth oil, Copy. Return to the bars is explicit. Staffing a relay, Source. No matched relay costs or quality.
+Scanned laser | None. No pupil laser activity. | White beam, Copy. The label gives its route. Travel, Source. No blanking times. Join strokes, Swap. Works on the vector tube.
+Scanning fibre | Try. Exploratorium gives a loaded strand and a changing beat. Stop well before the optional breaking test. | Loose ruler, Source. Use the documented strand. Spacing, Model. No dependable scale in the slowed spiral. Cycle budget and wider scan, Source. No matched drive and return timings.
+Mapping | Argue. One chair cannot receive both ends of a recorded movement. | Folded card, Desk. Would need a calibrated projector per group. Stripe error, Model. Tripod fixed. Offset sum, Source. No alignment distances. Repainting against viewpoint, True. The work needs both.
+
+### Hall 5 review
+
+Piece | Kept and why | Cuts by test
+---|---|---
+Gyricon | Argue. Sheridon describes the early work. The label cites a later patent for making the beads. | Half turn shade, Model. The intermediate angle is transient.
+Ink | Keep the pilot price decision. | See pilot cuts.
+Cholesteric | None. A mark is insufficient evidence of surface height. | Raised stroke, Model. No profile to measure. Local erasure, Once. See storage tube for correcting a persistent trace.
+Electrowetting | Argue. A white mask hides dye in either state. | Which corner, Copy. A corner is given and its name adds nothing. Fraction covered, Source. No verified area. The paper link did not open here.
+Interferometric | Try. Soap Film on a Can supplies the mixture, orientation and reflected colours. A small dark pot replaces the can. | Red gap, Model. Motion prevents a stable comparison. Wavelength sum, True. A bare path difference misses phase changes. Angle trade, Source. No measured colour shift.
+Electrochromic | Argue. Slow changes can create a third readable digit even without a power cut. | Simultaneous bars, Model. Depends on the minute. Record an event, Once. The ink note already asks when a persistent label misleads.
+
+### Hall 6 review
+
+Piece | Kept and why | Cuts by test
+---|---|---
+Pepper’s ghost | Argue. Control a clue by lighting the real chair. | Clear folder, Source. No verified setup with enough contrast. Actor position, Copy. The pit is described. Seat sum, True. The image stays put. Theatre names, Copy. The label already divides the work.
+Lancework | None. No classroom combustion. | Fade order, Model. A shared starting phase is unavailable. Timing, Source. No measured delay. Single reveal, Swap. Any timed sign can reveal letters.
+Illusion transmitter | Argue. A shot that shows the illusion can lose the transmission. Lemelson confirms the earlier bulb demonstration. | Mirror target, Desk. Alignment and focal distance unknown. Socket, Copy. Both described.
+Fog | Work. DiVerdi and colleagues give a field up to 120 degrees and describe degradation beyond 60 on either side. | Silhouette, Model. No visitor in the sheet. Doorway, Copy. The fact describes walking through.
+Persistence | Try. Exploratorium describes the taped paper option and scanning through a slit. | Moving torch, Once. Use the slit to isolate successive strips. Broken circle, Model. Speed is animated. Lamp count, Source. No angular sampling rate. Cover rotor, Desk. Protection is essential.
+Swept | Work. Favalora section 2 gives 900 rpm, 6,000 frames per second and 30 Hz. | Helix overlap, Model. Depends on angle. Hide the back, Swap. Applies to the static stack too.
+Static | Keep the pilot knot. | See pilot cuts.
+Optical trap | None. Spot width cannot establish a path rate. | Repeating the stroke limit, Once. See acoustic levitation.
+Acoustic | Keep the pilot speed bound. | Split speakers, Source. No evidence for a fixed allocation. See pilot cuts.
+Laser plasma | Keep the pilot shared corners. | See pilot cuts.
+
+### Hall 7 review
+
+Piece | Kept and why | Cuts by test
+---|---|---
+Stereoscope | None. Use the finger at the parallax barrier. | Chimney movement, True. Dragging adds motion absent from a real card. Group showing, Swap. Every single viewer has the same issue.
+Glasses | Argue. The polarised system reference describes leakage on tilting linear filters. The choice concerns those filters only. | Cube edges, Model. Timed cycle. Shutter loss, Source. No transmission measurements.
+Barrier | Keep the pilot finger. | Columns per eye and switching for text, Copy. The label gives the loss and the switch.
+Lenticular | Argue. Repeating a stare spends views on a pause. | Folded pictures, True. Occlusion replaces refraction. First rib, Copy. They switch together. Count strips, Copy. The views already give the count.
+Integral | Work. Ng and colleagues specify lens width, sensor pitch and lens count in the camera description. Select a single direction. | Vertical motion, Copy. The label names both axes. Pixel trade, Once. Included in the camera calculation.
+Holography | Argue. Gabor limits reconstruction to a diffuse recording and a fragment large enough for the pattern. | Corner view, Model. No plate mask. Change illumination, Source. No alternative recording geometry.
+Headset | Argue. A straight edge can be wrong before the lens. | Estimate spacing, Model. The parts are laid out for display. Weight against width, Source. No optical prescription.
+CAVE | Keep the pilot doorway. | See pilot cuts.
+Retinal | None. No safe beam exercise or alignment tolerance. | Scan direction, Copy. The label describes the inverted picture.
+Head up | None. A cockpit decision would need evidence beyond this demonstration. | Alignment, Copy. The label specifies it. Road symbols, Swap. Any overlay raises clutter.
