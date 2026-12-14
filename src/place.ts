@@ -83,8 +83,15 @@ const key = (): string => { const p = placeOf(); return p ? `${p.lang} ${p.name}
 /** Ask `fn` before a new place is drawn. If it answers true it has taken over, and nothing is drawn. */
 export const beforePlace = (fn: () => boolean): void => { before.push(fn); };
 
+/**
+ * The page stays as the server sent it, and nothing is drawn over it. Its links are then the browser's own: each
+ * one asks the server for a whole page, and that page starts the museum afresh.
+ */
+let asSent = false;
+export const leaveAsSent = (): void => { asSent = true; };
+
 function changed(): void {
-  if (key() === last || before.some((fn) => fn())) return;
+  if (asSent || key() === last || before.some((fn) => fn())) return;
   draw();
 }
 
@@ -130,7 +137,7 @@ export function wirePlaces(fn: () => void): void {
   window.addEventListener('popstate', changed);
   window.addEventListener('hashchange', changed);
   document.addEventListener('click', (e) => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (asSent || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
     if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download') || !placeOf(new URL(a.href))) return;
     e.preventDefault();

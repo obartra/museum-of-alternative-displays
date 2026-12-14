@@ -20,7 +20,7 @@ import { trailById, trails, type Trail } from './data/trails';
 import { tourById, tourStops, type Tour } from './data/tours';
 import { visit } from './data/visit';
 import { findKept, greet, hush, justAsked, keepTrail, preview, resumed, spokenMinutes, tourAt, tourName, tourPageHtml, toursNow } from './tour';
-import { goTo, langOfAddress, link, nameNow, settle, typedPath, wirePlaces } from './place';
+import { goTo, langOfAddress, leaveAsSent, link, nameNow, settle, typedPath, wirePlaces } from './place';
 import { viewsOf } from './data/views';
 import { archiveCount, archiveSection, creditsList, wireArchive } from './archive';
 import { elsewhereItem, lifeOf, portraitCredit, sourceItems } from './profile';
@@ -1223,4 +1223,17 @@ const faces = () => Promise.all([document.fonts.load('800 40px "Sofia Sans Extra
 // of its own, and not in the turn that read the script: two short pieces of work, where one long one would hold
 // up a slow phone.
 // the language the address names, and for an address that names none the visitor's own
-void Promise.all([useLang(langOfAddress() || wanted()), faces()]).then(breathe).then(route);
+const named = langOfAddress(), sent = document.documentElement.lang;
+void Promise.all([useLang(named || wanted()), faces()]).then(([got]) => {
+  // The address names a language, and its words could not be fetched. The page the server sent is in that language
+  // and came with its words, so it is left as it came, at its own address. Drawn in English it would take the
+  // English address and name the English page as the one a search engine should keep: a search engine that could
+  // not fetch the words would then count the page as one that only sends its readers on to another.
+  if (!got && named && document.querySelector('[data-plain]')) {
+    document.documentElement.lang = sent;
+    document.documentElement.classList.remove('js');
+    leaveAsSent();
+    return;
+  }
+  return breathe().then(route);
+});
