@@ -6,7 +6,7 @@ The [Nixie archive](../../public/media/nixie-tube/) shows the hexagonal mesh, ex
 
 ## Rendering cost
 
-With the dev server running, use `node scripts/glass-and-glow.mjs` with Playwright installed. The script also accepts `CHROME`, `PLAYWRIGHT` and `SITE` as described in the poster script. Run the same script in a checkout of `5e83c65` to repeat the baseline.
+With the dev server running, use `IDS=nixie-tube,numitron,vacuum-fluorescent,eggcrate,field-emission node scripts/model-review.mjs` with Playwright installed. The script also accepts `CHROME`, `PLAYWRIGHT` and `SITE` as described in the poster script. Run the same script in a checkout of `5e83c65` to repeat the baseline.
 
 Both runs used Chromium with SwiftShader, a touch viewport of 390 × 844 CSS pixels, a 740 × 650 drawing buffer and the same clock reading (12:38:56 UTC). Each count comes from a single render of the model alone at its opening angle. The close views below use the museum stage with the same camera on both sides.
 
