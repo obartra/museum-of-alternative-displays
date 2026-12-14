@@ -1,6 +1,6 @@
 # Museum of Alternative Displays
 
-A museum of fifty-six display technologies, from split-flap boards to holograms, in seven
+A museum of display technologies, from split-flap boards to holograms, in seven
 halls. Each one is a 3D model you can turn and zoom, with its lit surface running live, a
 plain account of how it works, what it is good at, where it fails, and the sources. Nothing
 is for sale.
@@ -47,10 +47,10 @@ npm run cutouts    # re-photograph the pieces for the walk, and the hall from it
 
 Node 22 or newer.
 
-The [round 6 portrait records](docs/portraits/v6/README.md) cover all 69 names from the
-latest missing-portrait list. The repository now connects 128 of 143 people, including
-54 added drawings. Its offline gallery opens from docs/portraits/v6/index.html;
-15 unresolved cases remain documented in PORTRAITS-TODO.md.
+The [round 6 portrait records](docs/portraits/v6/README.md) cover the names on the
+missing-portrait list of that round. Their offline gallery opens from
+docs/portraits/v6/index.html. The cases still unresolved are documented in
+PORTRAITS-TODO.md.
 
 ## Where things are
 
@@ -465,4 +465,4 @@ its credit, and the recordings in `public/sounds`, credited on the page of each 
 of the code is under the MIT License, in `LICENSE`. Typefaces are Sofia Sans and Sofia Sans
 Extra Condensed (Lettersoup) and PT Mono (ParaType), each under the SIL Open Font License.
 
-The People page and piece labels link each of 143 names to a checked biography, institutional profile or identifying record.
+The People page and piece labels link each name to a checked biography, institutional profile or identifying record.
