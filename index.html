@@ -111,14 +111,14 @@ try { document.fonts.load('800 1em "Sofia Sans Extra Condensed Variable"').catch
 </script>
 <script type="module" src="/src/main.ts"></script>
 <script>
-// Page views are counted by Cloudflare Web Analytics, as on the other sites at obartra.github.io: no cookie, nothing
+// Page views are counted by Cloudflare Web Analytics, as on the author's other sites: no cookie, nothing
 // kept on the device, nobody followed from page to page. About says so. Only the published museum asks for the
 // counter, so a copy on a desk, a test and a build send nothing, and it is asked for last, so nothing waits for it.
-if (location.hostname === 'obartra.github.io') {
+if (location.hostname === 'altdisplays.com') {
   var counter = document.createElement('script');
   counter.defer = true;
   counter.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-  counter.dataset.cfBeacon = '{"token": "ab1460a9f9524b638e5f0375c9395091"}';
+  counter.dataset.cfBeacon = '{"token": "dcd1bc8c824045bb85af23eab429ddd9"}';
   document.head.appendChild(counter);
 }
 </script>
