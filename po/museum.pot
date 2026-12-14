@@ -360,7 +360,7 @@ msgstr ""
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.scanning-fiber.before"
-msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
+msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
 msgstr ""
 
 #: teach/
@@ -420,7 +420,7 @@ msgstr ""
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.stereo-glasses.before"
-msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
+msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
 msgstr ""
 
 #: teach/
@@ -1885,6 +1885,24 @@ msgstr ""
 #. On the piece and teacher pages.
 msgctxt "ui.class.filter"
 msgid "With a class note"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.nav"
+msgid "For teachers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.about"
+msgid "Find activities by age, time and subject, then share the question with your class."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.scan"
+msgid "Scan to open the pupil page"
 msgstr ""
 
 #: interface

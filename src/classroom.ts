@@ -2,7 +2,8 @@ import { trialNotes, lessons, noteFields, noteKey, subjects, type Note } from '.
 import { pieceById } from './data/pieces';
 import type { Tour } from './data/tours';
 import { views, type ViewInfo } from './data/views';
-import { AUTHOR } from './site';
+import { renderSVG } from 'uqr';
+import { AUTHOR, SITE } from './site';
 import { esc } from './html';
 import { en, type UiKey } from './i18n/en';
 import type { Piece } from './data/schema';
@@ -67,8 +68,8 @@ export function inClass(w: Words, p: Piece, notes: Note[], preparation = ''): st
     <div class="small muted">${meta(w, n)}</div>
     ${promptText(w, p.id, n)}${modelLink(w, p.id, n)}
   </div>`);
-  const credit = `<p class="on-paper imprint">${AUTHOR} · ${esc(w.ui('site.name'))} · CC BY-SA 4.0<br>https://obartra.github.io/museum-of-alternative-displays/${w.pre}piece/${p.id}/</p>`;
-  const answers = notes.map(n => `<p><b>${esc(w.ui(`class.${n.kind}`))}</b> ${field(w, p.id, n, 'teacher')}</p>`).join('');
+  const credit = `<p class="on-paper imprint">${AUTHOR} · ${esc(w.ui('site.name'))} · CC BY-SA 4.0<br>${SITE}${w.pre}piece/${p.id}/</p>`;
+  const answers = notes.map(n => `<div class="answer-row">${pupilCode(w, p.id, n)}<p><b>${esc(w.ui(`class.${n.kind}`))}</b> ${field(w, p.id, n, 'teacher')}</p></div>`).join('');
   return `<section class="lesson">
     <h2 class="h-sec">${esc(w.ui('class.title'))}</h2>
     ${prompts.join('')}${credit}
@@ -91,6 +92,16 @@ function modelLink(w: Words, id: string, n: Note): string {
 
 export const pupilPath = (id: string, n: Note) => `teach/${id}/${n.kind}/`;
 
+// Encode a stable, answer-free URL locally. Never send a school visit or
+// a teacher's query parameters to an external QR service.
+function pupilCode(w: Words, id: string, n: Note) {
+  const url = SITE + w.pre + pupilPath(id, n);
+  return `<figure class="pupil-code">
+    <div aria-hidden="true">${renderSVG(url, { ecc: 'M', border: 4 })}</div>
+    <figcaption>${esc(w.ui('teach.scan'))}<br>${url.slice('https://'.length).split('/').map(esc).join('/<wbr>')}</figcaption>
+  </figure>`;
+}
+
 // Used both for phones and for projection. The answer never enters the page,
 // including the HTML sent to a browser with scripting disabled.
 export function pupilPage(w: Words, id: string, n: Note): string {
@@ -104,6 +115,7 @@ export function pupilPage(w: Words, id: string, n: Note): string {
     <header><b>${esc(w.ui('site.name'))}</b>
       <button class="btn" type="button" hidden data-screen>${esc(w.ui('teach.full'))}</button></header>
     <div class="pupil-body">
+      ${pupilCode(w, id, n)}
       <p class="small muted">${meta(w, n)}</p>
       <h1>${title}</h1>
       <p class="context">${esc(piece.lead)}</p>
@@ -115,6 +127,6 @@ export function pupilPage(w: Words, id: string, n: Note): string {
       <a href="${w.pre}?embed&amp;pupil${query}#embed-${id}" target="_blank" rel="noopener">${esc(label)}</a>
       <button class="btn" type="button" hidden data-paper>${esc(w.ui('teach.sheet'))}</button>
     </footer>
-    <p class="on-paper">${AUTHOR} · CC BY-SA 4.0<br>https://obartra.github.io/museum-of-alternative-displays/${model}</p>
+    <p class="on-paper">${AUTHOR} · CC BY-SA 4.0<br>${SITE}${model}</p>
   </article>`;
 }

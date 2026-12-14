@@ -367,8 +367,10 @@ msgstr "Provu duan kalkulilon. Se nur 1 funkcias, cirkuligu ĝin kun la filtrilo
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
 msgctxt "prep.scanning-fiber.before"
-msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
+msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
 msgstr "Kontrolu, ke la plastilino restas sur la spageto. Lasu spacon sub ŝultra alto kaj for de vizaĝoj."
 
 #: teach/
@@ -427,8 +429,10 @@ msgstr "Ĉesu ĉe malkomforto. Se la bildoj restas apartaj, komparu la punktojn 
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
 msgctxt "prep.stereo-glasses.before"
-msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
+msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
 msgstr "Kontrolu, ke ambaŭ paroj estas samtipaj. Kun kunulo en hela ĉambro provu kovri la lensojn alterne."
 
 #: teach/
@@ -1914,6 +1918,24 @@ msgstr "Aĝo de {min} ĝis {max} jaroj · {minutes} min"
 msgctxt "ui.class.filter"
 msgid "With a class note"
 msgstr "Kun klasnoto"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.nav"
+msgid "For teachers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.about"
+msgid "Find activities by age, time and subject, then share the question with your class."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.scan"
+msgid "Scan to open the pupil page"
+msgstr ""
 
 #: interface
 #. On the piece and teacher pages.
@@ -4601,11 +4623,9 @@ msgstr "Vico da valvoj lasas akvon fali gute, tiel tempigite ke la gutoj formas 
 
 #: hall-1/water-curtain
 #. How it works, paragraph 1 of 3.
-#, fuzzy
-#| msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first and each row above leaves a moment later, so the drops keep their places and the picture falls whole."
 msgctxt "piece.water-curtain.how.1"
 msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first. In this model each row above it leaves a moment later. The lower drops have been falling for longer and are moving faster. The gaps between rows grow and the picture stretches."
-msgstr "Trabo pendas super baseno, kun ajuto ĉiujn kelkajn centimetrojn kaj rapida magneta valvo malantaŭ ĉiu. Komputilo legas la bildon vicon post vico kaj malfermas valvon por ĉiu malhela punkto. La malsupra vico foriras unue kaj ĉiu vico supre momenton poste, do la gutoj tenas siajn lokojn kaj la bildo falas tuta."
+msgstr "Trabo pendas super baseno, kun ajuto ĉiujn kelkajn centimetrojn kaj rapida magneta valvo malantaŭ ĉiu. Komputilo legas la bildon vicon post vico kaj malfermas valvon por ĉiu malhela punkto. La plej malsupra vico ekfalas unue. En ĉi tiu modelo ĉiu vico super ĝi ekfalas momenton poste. La malsupraj gutoj jam falas pli longe kaj moviĝas pli rapide. La distancoj inter la vicoj kreskas kaj la bildo plilongiĝas."
 
 #: hall-1/water-curtain
 #. How it works, paragraph 2 of 3.
@@ -4675,11 +4695,9 @@ msgstr "Stari trans la ĉambro"
 
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
-#, fuzzy
-#| msgid "From here the drops read as a picture: the time, falling whole into the basin. Each lasts about a second."
 msgctxt "piece.water-curtain.view.across.hint"
 msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
-msgstr "De ĉi tie la gutoj legiĝas kiel bildo: la horo, falanta tuta en la basenon. Ĉiu daŭras ĉirkaŭ sekundon."
+msgstr "Legu la horon en la falantaj gutoj. Rigardu kiel la ciferoj plilongiĝas dum ili proksimiĝas al la baseno."
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4689,11 +4707,9 @@ msgstr "Rigardi supren al la valvoj"
 
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
-#, fuzzy
-#| msgid "The bottom row of the picture leaves first. Each row above it leaves a moment later, so the shape holds as it falls."
 msgctxt "piece.water-curtain.view.under.hint"
 msgid "The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen."
-msgstr "La malsupra vico de la bildo foriras unue. Ĉiu vico super ĝi foriras momenton poste, do la formo tenas dum ĝi falas."
+msgstr "La malsupra vico ekfalas unue. Ĉiu pli alta vico sekvas momenton poste. Rigardu kiel la vicoj disiĝas."
 
 #: hall-1/mechanical-television
 #. Name of a piece.

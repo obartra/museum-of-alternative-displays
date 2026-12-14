@@ -79,7 +79,7 @@ function preview(w: Words, id: string, n: Note) {
       ${prep ? `<div class="preparation">${equipment(w, [id])}
         ${prep.partners ? `<p>${esc(w.ui('teach.pairs'))}</p>` : ''}
         ${advice(w, id)}
-        ${id === 'peppers-ghost' ? `<p><a class="btn" href="teach/shape.svg" target="_blank" rel="noopener">${esc(w.ui('teach.shape'))}</a></p>` : ''}
+        ${id === 'peppers-ghost' ? `<p><a class="btn" href="teach/shape.svg" target="_blank" rel="noopener"><img src="teach/shape.svg" alt="" width="30" height="30"> ${esc(w.ui('teach.shape'))}</a></p>` : ''}
         <label class="add-kit" hidden><input type="checkbox" value="${id}"> ${esc(w.ui('teach.add'))}</label>
         <button hidden type="button" class="text-key" data-jump="materials">${esc(w.ui('teach.plan'))}</button>
       </div>` : ''}
@@ -110,7 +110,7 @@ function planner(w: Words) {
   </details>`;
 }
 
-const starts = ['peppers-ghost', 'parallax-barrier', 'stereoscope', 'flexible-display', 'colour-wheel-television', 'split-flap'];
+const starts = ['colour-wheel-television', 'flexible-display', 'split-flap', 'parallax-barrier', 'peppers-ghost', 'stereoscope'];
 
 function starters(w: Words, rows: ReturnType<typeof activities>) {
   const chosen = starts.flatMap(id => rows.filter(row => row.id === id).slice(0, 1));
@@ -141,8 +141,9 @@ export function teach(w: Words): string {
   return `<div class="teach stack">
     <h1>${esc(w.ui('teach.title'))}</h1><p class="lead">${esc(w.ui('teach.intro'))}</p>
     <p class="small"><b>${esc(w.ui('teach.trial'))}</b></p>
+    <button hidden type="button" class="text-key jump-start" data-jump="first-activities">${esc(w.ui('teach.start'))}</button>
     ${filters(w, all)}${planner(w)}
-    <section class="starting"><h2 class="h-sec">${esc(w.ui('teach.start'))}</h2>
+    <section class="starting" id="first-activities" tabindex="-1"><h2 class="h-sec">${esc(w.ui('teach.start'))}</h2>
       <div class="starters">${starters(w, all)}</div></section>
     <div id="results" tabindex="-1"><h2 class="h-sec">${esc(w.ui('teach.list'))}</h2>
       <button class="text-key" type="button" hidden data-jump="find">${esc(w.ui('teach.return'))}</button></div>

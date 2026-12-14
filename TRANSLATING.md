@@ -71,7 +71,7 @@ add its code to the `Lang` type and a line to `LANGS` there.
 
 ## Class notes
 
-The teacher pages at `teach/` are currently available only in English. Existing
+The English footer and About page link to `teach/`. Classroom activities, pupil links and the teacher index are currently available only in English. Existing
 translations are kept for review. An entry marked fuzzy keeps the prior wording
 until a translator checks it against the revised English. See the [trial
 instructions](docs/class/WRITING.md#building-the-english-trial).

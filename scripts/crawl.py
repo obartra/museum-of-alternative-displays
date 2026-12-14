@@ -113,12 +113,6 @@ for lang in [''] + langs:
             if to in pages and to not in seen:
                 seen.add(to)
                 todo.append(to)
-    # The unlinked trial cannot provide the only path to a museum page.
-    teacher = top + 'teach/'
-    if teacher in pages:
-        seen.add(teacher)
-        seen.update(href for href in re.findall(r'<a href="([^"]+)"', plain(pages[teacher]))
-                    if href.startswith(teacher))
     lost = [p for p in pages if lang_of(p) == lang and p not in seen]
     if lost:
         wrong.append(f'{lang or "en"}: {len(lost)} pages no link leads to, such as {lost[0]}')
@@ -135,17 +129,19 @@ for path in handouts:
         wrong.append(f'{path}: missing class prompt from the label')
     if '<meta name="robots" content="noindex">' not in pages[path] or 'class="pupil"' not in plain(pages[path]) or 'class="answers"' in plain(pages[path]):
         wrong.append(f'{path}: check pupil page, indexing and answers')
-for path in pages:
-    if path.endswith('teach/') and '<meta name="robots" content="noindex">' not in pages[path]:
-        wrong.append(f'{path}: the teacher trial is indexable')
-expected = set(pages) - handouts - {p for p in pages if p.endswith('teach/')}
+for path in ('', 'about/'):
+    if 'href="teach/"' not in plain(pages[path]):
+        wrong.append(f'{path}: missing teacher entrance')
+if 'noindex' in pages.get('teach/', ''):
+    wrong.append('teacher index should be discoverable')
+expected = set(pages) - handouts
 if listed != expected:
     wrong.append(f'sitemap: {len(listed - expected)} unexpected addresses, {len(expected - listed)} pages not listed')
 # Teacher pages live on the same host but are never an entrance dependency.
 if 'teach/' not in pages or not handouts:
     wrong.append('missing teacher page or pupil handouts')
-if '.desk-guide' in pages[''] or 'href="teach/"' in pages['']:
-    wrong.append('the ordinary entrance includes classroom styles or a trial link')
+if '.desk-guide' in pages['']:
+    wrong.append('the ordinary entrance includes classroom styles')
 for bundle in (Path(dist) / 'assets').glob('*.js'):
     if bundle.name.startswith(('classroom-', 'teaching-')):
         continue

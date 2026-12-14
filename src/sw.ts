@@ -126,7 +126,9 @@ self.addEventListener('fetch', (e) => {
   // Other sites, anything that is not a plain request, and anything asked for a part at a time are the network's affair.
   if (!req.url.startsWith(HOME) || req.method !== 'GET' || req.headers.has('range')) return;
   const path = req.url.slice(HOME.length).split(/[?#]/)[0];
-  if (req.mode === 'navigate') {
+  // The teacher page shows the same star that opens full screen on a phone.
+  if (path === 'teach/shape.svg') e.respondWith(picture(e));
+  else if (req.mode === 'navigate') {
     // Every place with words has a page of its own on the server, in a folder of its own, and each language has a
     // folder in front of those: `piece/nixie-tube/`, `ca/hall/2/`, `index/`, `tour/women/`.
     if (PLACE.test(path)) e.respondWith(page(e, path !== '' && path !== 'index.html'));

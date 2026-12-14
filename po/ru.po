@@ -361,8 +361,10 @@ msgstr "Попробуйте второй калькулятор. Если по�
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
 msgctxt "prep.scanning-fiber.before"
-msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
+msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
 msgstr "Проверьте, что пластилин держится на спагеттине. Оставьте место ниже уровня плеч и подальше от лиц."
 
 #: teach/
@@ -421,8 +423,10 @@ msgstr "При неприятных ощущениях остановитесь.
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
 msgctxt "prep.stereo-glasses.before"
-msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
+msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
 msgstr "Проверьте, что обе пары одинаковые. В светлой комнате попробуйте с напарником поочерёдно закрывать линзы."
 
 #: teach/
@@ -1908,6 +1912,24 @@ msgstr "Возраст от {min} до {max} лет · {minutes} мин"
 msgctxt "ui.class.filter"
 msgid "With a class note"
 msgstr "С заданием для класса"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.nav"
+msgid "For teachers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.about"
+msgid "Find activities by age, time and subject, then share the question with your class."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.scan"
+msgid "Scan to open the pupil page"
+msgstr ""
 
 #: interface
 #. On the piece and teacher pages.
@@ -4596,11 +4618,9 @@ msgstr "Ряд клапанов выпускает воду каплями та�
 
 #: hall-1/water-curtain
 #. How it works, paragraph 1 of 3.
-#, fuzzy
-#| msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first and each row above leaves a moment later, so the drops keep their places and the picture falls whole."
 msgctxt "piece.water-curtain.how.1"
 msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first. In this model each row above it leaves a moment later. The lower drops have been falling for longer and are moving faster. The gaps between rows grow and the picture stretches."
-msgstr "Над бассейном висит балка, через каждые несколько сантиметров сопло, а за каждым соплом быстрый электромагнитный клапан. Компьютер читает картинку строка за строкой и открывает клапан для каждой темной точки. Нижняя строка уходит первой, а каждая строка выше мгновением позже, так что капли держат свои места и картинка падает целиком."
+msgstr "Над бассейном висит балка, через каждые несколько сантиметров сопло, а за каждым соплом быстрый электромагнитный клапан. Компьютер читает картинку строка за строкой и открывает клапан для каждой темной точки. Первым падает нижний ряд. В этой модели каждый следующий ряд над ним начинает падать чуть позже. Нижние капли падают дольше и движутся быстрее. Расстояние между рядами растёт, и изображение вытягивается."
 
 #: hall-1/water-curtain
 #. How it works, paragraph 2 of 3.
@@ -4670,11 +4690,9 @@ msgstr "Отойдите в конец зала"
 
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
-#, fuzzy
-#| msgid "From here the drops read as a picture: the time, falling whole into the basin. Each lasts about a second."
 msgctxt "piece.water-curtain.view.across.hint"
 msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
-msgstr "Отсюда капли читаются как картинка: время, которое целиком падает в бассейн. Каждая живет примерно секунду."
+msgstr "Определите время по падающим каплям. Посмотрите, как вытягиваются цифры по мере приближения к бассейну."
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4684,11 +4702,9 @@ msgstr "Посмотрите вверх на клапаны"
 
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
-#, fuzzy
-#| msgid "The bottom row of the picture leaves first. Each row above it leaves a moment later, so the shape holds as it falls."
 msgctxt "piece.water-curtain.view.under.hint"
 msgid "The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen."
-msgstr "Нижняя строка картинки уходит первой. Каждая строка выше уходит мгновением позже, поэтому форма держится, пока падает."
+msgstr "Первым падает нижний ряд. Каждый ряд выше начинает падать чуть позже. Следите, как растут промежутки между рядами."
 
 #: hall-1/mechanical-television
 #. Name of a piece.

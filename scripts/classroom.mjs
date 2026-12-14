@@ -17,7 +17,7 @@ async function checkPrint(page, notes, pupilOnly = false) {
   const where = page.url() + ' ' + notes[0].kind;
   assert.equal(sheets.length, pupilOnly ? 1 : 2, where);
   const [first, second] = sheets;
-  assert(first.includes('ccbysa40') && first.includes('museumofalternativedisplays') && first.includes('githubio'), where);
+  assert(first.includes('ccbysa40') && first.includes('museumofalternativedisplays') && first.includes('altdisplayscompiece') && !first.includes('githubio'), where);
   for (const n of notes) {
     assert(first.includes(normal(n.pupil)), where);
     assert(!first.includes(normal(n.teacher).slice(0, 35)), where);
@@ -36,6 +36,29 @@ try {
   assert.equal(await page.locator('.lesson, .class-line, [data-print-notes]').count(), 0);
   assert(!await page.evaluate(() => performance.getEntriesByType('resource')
     .some(entry => /assets\/(classroom|teaching|class)-/.test(entry.name))));
+  assert.equal(await page.locator('.foot a[href="teach/"]').count(), 1);
+  assert.equal(await page.locator('.tabs a[href="teach/"]').count(), 0);
+  await page.locator('.foot a[href="teach/"]').click();
+  await page.waitForSelector('.teach-filter:visible');
+  assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 0);
+  await page.goto(site + 'about/?gl=off');
+  await page.waitForSelector('body[data-ready]');
+  assert.equal(await page.locator('main a[href="teach/"]').count(), 2);
+  await page.goto(site + 'ca/piece/eggcrate/?gl=off');
+  await page.waitForSelector('body[data-ready]');
+  assert.equal(await page.locator('.lesson, .foot a[href="teach/"]').count(), 0);
+  await page.goto(label + '#in-class-guess');
+  await page.waitForSelector('.lesson');
+  const share = page.locator('[data-share]').first();
+  const shared = new URL(await share.getAttribute('data-share'), site);
+  assert(shared.searchParams.has('class') && !shared.searchParams.has('gl'));
+  assert.equal(shared.hash, '#in-class-guess');
+  await page.locator('.pager a[href*="news-zipper"]').click();
+  await page.waitForURL('**/piece/news-zipper/**');
+  assert(new URL(page.url()).searchParams.has('class'));
+  await page.reload();
+  await page.waitForSelector('.lesson');
+  assert(new URL(await share.getAttribute('data-share'), site).searchParams.has('class'));
   await plain.goto(label);
   assert(!await plain.locator('.lesson').isVisible());
   await plain.goto(label + '#in-class-guess');
@@ -112,10 +135,15 @@ try {
       });
       await page.waitForFunction(() => window.printReady);
       assert.equal(await page.locator('.teacher-print .prompt').count(), 1);
+      const code = page.locator('.teacher-print .answers .pupil-code');
+      assert.equal(await code.locator('svg').count(), 1);
+      assert((await code.textContent()).includes(`altdisplays.com/teach/${id}/${n.kind}/`));
       await checkPrint(page, [n]);
       await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
 
       assert((await plain.goto(href)).ok(), href);
+      assert.equal(await plain.locator('.pupil-code svg').count(), 1);
+      assert((await plain.locator('.pupil-code').textContent()).includes(`altdisplays.com/teach/${id}/${n.kind}/`));
       const text = normal(await plain.textContent('body'));
       assert(text.includes(normal(n.pupil)) && !text.includes(normal(n.teacher).slice(0, 35)), href);
       assert(await plain.evaluate(() => document.body.scrollWidth <= innerWidth), href);

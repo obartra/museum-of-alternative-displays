@@ -28,7 +28,7 @@ const setups: Record<string, string> = {
     label(126, 145, '1 m') + label(230, 27, '10 cm') + label(158, 47, 'Foil', 13) + guide('M170 48L180 55') + label(278, 137, 'Paper', 12),
   'shadow-play':
     path('M82 40L276 145V12Z M82 124L276 19V152Z', '#ffedb9') +
-    path('M82 40L276 145V97Z M82 124L276 19V67Z', '#b8afa0') +
+    path('M180 92L276 145V97L189 71Z M180 72L276 19V67L189 93Z', '#b8afa0') +
     place(31, 26, 16, torch) + place(31, 138, -16, torch) +
     box(276, 10, 10, 144) + box(276, 19, 10, 48, ink) + box(276, 97, 10, 48, ink) +
     dot(186, 82, 11, gold) + dot(186, 82, 3) + label(187, 17, 'Pencil') + guide('M186 22V67') +

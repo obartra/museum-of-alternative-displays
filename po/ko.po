@@ -366,8 +366,10 @@ msgstr "다른 계산기로도 시험하세요. 1대에서만 효과가 나타�
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
 msgctxt "prep.scanning-fiber.before"
-msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
+msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
 msgstr "스파게티 면에 점토가 잘 붙어 있는지 확인하세요. 어깨보다 낮고 얼굴에서 떨어진 곳에 움직일 공간을 확보하세요."
 
 #: teach/
@@ -426,8 +428,10 @@ msgstr "불편하면 멈추세요. 두 그림이 계속 따로 보이면 왼눈�
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
 msgctxt "prep.stereo-glasses.before"
-msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
+msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
 msgstr "두 안경이 같은 종류인지 확인하세요. 밝은 교실에서 짝과 함께 양쪽 렌즈를 번갈아 가려 보세요."
 
 #: teach/
@@ -1913,6 +1917,24 @@ msgstr "{min}~{max}세 · {minutes}분"
 msgctxt "ui.class.filter"
 msgid "With a class note"
 msgstr "수업 활동이 있는 전시품"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.nav"
+msgid "For teachers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.about"
+msgid "Find activities by age, time and subject, then share the question with your class."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.scan"
+msgid "Scan to open the pupil page"
+msgstr ""
 
 #: interface
 #. On the piece and teacher pages.
@@ -4599,11 +4621,9 @@ msgstr "한 줄로 늘어선 밸브가 물을 방울로 떨어뜨리는데, 방�
 
 #: hall-1/water-curtain
 #. How it works, paragraph 1 of 3.
-#, fuzzy
-#| msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first and each row above leaves a moment later, so the drops keep their places and the picture falls whole."
 msgctxt "piece.water-curtain.how.1"
 msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first. In this model each row above it leaves a moment later. The lower drops have been falling for longer and are moving faster. The gaps between rows grow and the picture stretches."
-msgstr "수조 위에 막대가 매달려 있고, 몇 센티미터마다 노즐이, 노즐마다 뒤에 빠른 전자 밸브가 있습니다. 컴퓨터가 그림을 한 줄씩 읽고 어두운 점마다 밸브를 엽니다. 맨 아래 줄이 먼저 떨어지고 그 위의 줄은 한순간씩 늦게 떨어지므로, 방울들은 제자리를 지키고 그림은 통째로 떨어집니다."
+msgstr "수조 위에 막대가 매달려 있고, 몇 센티미터마다 노즐이, 노즐마다 뒤에 빠른 전자 밸브가 있습니다. 컴퓨터가 그림을 한 줄씩 읽고 어두운 점마다 밸브를 엽니다. 맨 아래 줄이 먼저 떨어집니다. 이 모형에서는 그 위의 줄이 차례로 조금씩 늦게 떨어지기 시작합니다. 아래쪽 물방울은 더 오래 떨어졌기 때문에 속도가 더 빠릅니다. 줄 사이가 벌어지면서 그림이 세로로 늘어납니다."
 
 #: hall-1/water-curtain
 #. How it works, paragraph 2 of 3.
@@ -4673,11 +4693,9 @@ msgstr "방 건너편에 서기"
 
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
-#, fuzzy
-#| msgid "From here the drops read as a picture: the time, falling whole into the basin. Each lasts about a second."
 msgctxt "piece.water-curtain.view.across.hint"
 msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
-msgstr "여기서 보면 방울들이 하나의 그림으로 읽힙니다. 시각이 통째로 수조에 떨어집니다. 그림마다 1초쯤 남습니다."
+msgstr "떨어지는 물방울이 가리키는 시각을 읽어 보세요. 수조에 가까워질수록 숫자가 세로로 길어지는 모습을 보세요."
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4687,11 +4705,9 @@ msgstr "밸브 올려다보기"
 
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
-#, fuzzy
-#| msgid "The bottom row of the picture leaves first. Each row above it leaves a moment later, so the shape holds as it falls."
 msgctxt "piece.water-curtain.view.under.hint"
 msgid "The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen."
-msgstr "그림의 맨 아래 줄이 먼저 떨어집니다. 그 위의 줄은 한순간씩 늦게 떨어져서, 떨어지는 동안에도 모양이 유지됩니다."
+msgstr "맨 아래 줄이 먼저 떨어지고 그 위의 줄은 차례로 조금씩 늦게 떨어집니다. 줄 사이가 벌어지는 모습을 보세요."
 
 #: hall-1/mechanical-television
 #. Name of a piece.

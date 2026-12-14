@@ -69,7 +69,7 @@ export const preparation: Record<string, Preparation> = {
   },
   'scanning-fiber': {
     level: 'gather', perGroup: { strand: 1, clay: 1 },
-    before: 'Check the clay stays on the strand. Leave space below shoulder height and away from faces.',
+    before: 'Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces.',
     fallback: 'If the beat is hard to find, move the tip aside 1 cm and release. Copy its rhythm. Stop before the strand bends far.',
   },
   'interferometric-modulator': {
@@ -94,7 +94,7 @@ export const preparation: Record<string, Preparation> = {
   },
   'stereo-glasses': {
     level: 'test', perGroup: { glasses: 2 }, partners: true,
-    before: 'Check both pairs match. Try covering alternate lenses with a partner in a bright room.',
+    before: 'Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room.',
     fallback: 'If just 2 pairs work, let pupils take turns. Anyone who cannot see the change can record a partner’s observations.',
   },
   'parallax-barrier': {

@@ -20,7 +20,7 @@ import { trailById, trails, type Trail } from './data/trails';
 import { tourById, tourStops, type Tour } from './data/tours';
 import { visit } from './data/visit';
 import { findKept, greet, hush, justAsked, keepTrail, preview, resumed, spokenMinutes, tourAt, tourName, tourPageHtml, toursNow } from './tour';
-import { goTo, langOfAddress, leaveAsSent, pictureAddress, link, nameNow, settle, typedPath, wirePlaces } from './place';
+import { classVisit, goTo, langOfAddress, leaveAsSent, pictureAddress, link, nameNow, settle, typedPath, wirePlaces } from './place';
 import { viewsOf } from './data/views';
 import { archiveCount, archiveSection, creditsList, wireArchive } from './archive';
 import { elsewhereItem, lifeOf, portraitCredit, sourceItems } from './profile';
@@ -180,7 +180,7 @@ function shell(inner: string, hall?: number, current?: string): void {
   <nav class="tabs" aria-label="${tx('nav.halls')}">${halls.map((x) => tab(x.id)).join('')}<a class="tabs__word" href="${link('index')}"${current === 'depot' ? ' aria-current="true"' : ''}>${SEARCH}${tx('nav.depot')}</a><a class="tabs__word tabs__about" href="${link('people')}"${current === 'people' ? ' aria-current="true"' : ''}>${tx('nav.people')}</a><a class="tabs__word tabs__about" href="${link('about')}"${current === 'about' ? ' aria-current="true"' : ''}>${tx('nav.about')}</a></nav>
 </header>
 <main id="main" class="frame" tabindex="-1"${hall ? ` data-hall="${hall}"` : ''}>${inner}
-<footer class="foot"><a href="${link('people')}">${tx('nav.people')}</a><a href="${link('about')}">${tx('foot.sourced')}</a><a href="${REPO}/issues">${tx('foot.repo')}</a><button type="button" class="foot__keys" data-keys>${tx('keys.title')}</button><button type="button" class="foot__calm" data-calm aria-pressed="${lowPower()}" title="${tx('foot.calm.says')}">${tx('foot.calm')}</button>${current === 'about' ? '' : appFoot()}</footer>
+<footer class="foot">${langNow().code === 'en' ? `<a href="teach/" data-reload>${tx('teach.nav')}</a>` : ''}<a href="${link('people')}">${tx('nav.people')}</a><a href="${link('about')}">${tx('foot.sourced')}</a><a href="${REPO}/issues">${tx('foot.repo')}</a><button type="button" class="foot__keys" data-keys>${tx('keys.title')}</button><button type="button" class="foot__calm" data-calm aria-pressed="${lowPower()}" title="${tx('foot.calm.says')}">${tx('foot.calm')}</button>${current === 'about' ? '' : appFoot()}</footer>
 </main>`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', saying || t('site.description'));
   saying = '';
@@ -658,11 +658,8 @@ function visitEnd(): void {
 
 /** The hall whose pieces are about depth. Only there does a piece offer red and cyan glasses. */
 const DEPTH = 7;
-// The unlisted teacher entrance and shared links opt this tab into the
-// classroom tools. Ordinary museum visits do not fetch them.
-const classroomLink = nameNow() === 'teach' || nameNow().startsWith('pupil-') ||
-  location.hash.startsWith('#in-class-') || new URLSearchParams(location.search).has('pupil');
-const trial = classroomLink || (nameNow() === 'index' && new URLSearchParams(location.search).has('class'));
+// Ordinary visits do not load the activities. A class address works in a new tab.
+let trial = classVisit() || nameNow().startsWith('pupil-') || new URLSearchParams(location.search).has('pupil');
 let classroom: typeof import('./classroom') | undefined;
 const school = () => ({ trial: trial && langNow().code === 'en', ...said, ui: t, pre: langNow().code === 'en' ? '' : langNow().code + '/' });
 function pieceView(id: string, step?: number): void {
@@ -1181,6 +1178,7 @@ function about(): void {
     <section class="stack prose" style="--gap: 12px">
       <h2 class="h-sec">${tx('about.piece')}</h2>
       <p>${tx('about.piece.1')}</p>
+      ${langNow().code === 'en' ? `<p><a href="teach/" data-reload>${tx('teach.nav')}</a> · ${tx('teach.about')}</p>` : ''}
       <h2 class="h-sec">${tx('about.sourced')}</h2>
       <p>${tx('about.sourced.1')}</p>
       <p>${tx('about.sourced.2', { links: total, kinds: byKind })}</p>
@@ -1442,7 +1440,7 @@ function route(): void {
   // The address bar is brought to the address this place is written with: an old address with a # becomes the
   // folder of the place, and the language in use stands in front. An address with nothing behind it is left alone.
   const place = name === 'depot' ? 'index' : name;
-  if ((shown === 'teach' || shown?.startsWith('pupil-')) && !activity && name !== 'teach') document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
+  if (shown?.startsWith('pupil-') && !activity) document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
   settle(lost ? null : place);
   const skip = document.querySelector<HTMLAnchorElement>('a.skip');
   if (skip) {
@@ -1620,9 +1618,15 @@ async function loadClassroom() {
 }
 void Promise.all([useLang(named || (trial ? 'en' : wanted())), faces(), loadProfiles(), loadClassroom()]).then(([got]) => {
   if (trial && !classroom) {
-    document.documentElement.classList.remove('js');
-    leaveAsSent();
-    return;
+    // Offline the worker can only return the entrance on a first classroom
+    // visit. Render the requested museum label instead of that entrance.
+    if (nameNow().startsWith('piece-') && !document.querySelector('[data-plain] .lesson')) {
+      trial = false;
+    } else {
+      document.documentElement.classList.remove('js');
+      leaveAsSent();
+      return;
+    }
   }
   // Keep the server's own translation or biography at its canonical address if its script failed.
   // Offline the worker sends the English entrance for every address. Draw the requested page over it.

@@ -361,8 +361,10 @@ msgstr "换台计算器试试。如果只有1台有效，就和偏振片一起�
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
 msgctxt "prep.scanning-fiber.before"
-msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
+msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
 msgstr "检查橡皮泥能否粘牢在面条上。在肩膀以下留出空间，远离脸部。"
 
 #: teach/
@@ -421,8 +423,10 @@ msgstr "感到不适就停止。如果两幅图仍然分开，轮流用单眼比
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
+#, fuzzy
+#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
 msgctxt "prep.stereo-glasses.before"
-msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
+msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
 msgstr "确认两副眼镜型号相同。找同伴在明亮的房间里试着交替遮住左右镜片。"
 
 #: teach/
@@ -1908,6 +1912,24 @@ msgstr "{min}至{max}岁 · {minutes}分钟"
 msgctxt "ui.class.filter"
 msgid "With a class note"
 msgstr "有课堂活动"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.nav"
+msgid "For teachers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.about"
+msgid "Find activities by age, time and subject, then share the question with your class."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.scan"
+msgid "Scan to open the pupil page"
+msgstr ""
 
 #: interface
 #. On the piece and teacher pages.
@@ -4594,11 +4616,9 @@ msgstr "一排阀门让水一滴滴落下，时间算得正好，让水滴拼出
 
 #: hall-1/water-curtain
 #. How it works, paragraph 1 of 3.
-#, fuzzy
-#| msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first and each row above leaves a moment later, so the drops keep their places and the picture falls whole."
 msgctxt "piece.water-curtain.how.1"
 msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first. In this model each row above it leaves a moment later. The lower drops have been falling for longer and are moving faster. The gaps between rows grow and the picture stretches."
-msgstr "一根横杆悬在水池上方，每隔几厘米有一个喷嘴，每个喷嘴后面有一个快速电磁阀。计算机逐行读取图像，每遇到一个暗点就打开一个阀门。最下面一行最先落下，上面每一行都晚一瞬间，所以水滴各守其位，整幅图完整地落下。"
+msgstr "一根横杆悬在水池上方，每隔几厘米有一个喷嘴，每个喷嘴后面有一个快速电磁阀。计算机逐行读取图像，每遇到一个暗点就打开一个阀门。最下面一行最先落下。在这个模型中，往上每一行都比下面一行晚一点开始下落。下方的水滴已经下落了更长时间，速度也更快。行与行之间的距离越来越大，图像也被拉长了。"
 
 #: hall-1/water-curtain
 #. How it works, paragraph 2 of 3.
@@ -4668,11 +4688,9 @@ msgstr "站到房间另一头"
 
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
-#, fuzzy
-#| msgid "From here the drops read as a picture: the time, falling whole into the basin. Each lasts about a second."
 msgctxt "piece.water-curtain.view.across.hint"
 msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
-msgstr "从这里看，水滴读起来是一幅图：时间，完整地落进水池。每幅图大约持续一秒。"
+msgstr "读出落下的水滴显示的时间。看看数字在接近水池时怎样逐渐变长。"
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4682,11 +4700,9 @@ msgstr "抬头看阀门"
 
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
-#, fuzzy
-#| msgid "The bottom row of the picture leaves first. Each row above it leaves a moment later, so the shape holds as it falls."
 msgctxt "piece.water-curtain.view.under.hint"
 msgid "The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen."
-msgstr "图的最下面一行最先落下。上面每一行晚一瞬间，所以形状在下落时保持不散。"
+msgstr "最下面一行最先落下，往上每一行都稍晚一点落下。看看行与行之间的距离怎样逐渐变大。"
 
 #: hall-1/mechanical-television
 #. Name of a piece.

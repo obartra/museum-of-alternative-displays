@@ -28,7 +28,7 @@ import type { ViewInfo } from '../src/data/views';
 import { tours, type Tour } from '../src/data/tours';
 import { en, type UiKey } from '../src/i18n/en';
 import { LANGS, SOURCE_KIND, type CreditText, type HallText, type Lang, type Locale, type PieceText, type TourText, type ViewText } from '../src/i18n/types';
-import { AUTHOR, LICENCE, REPO } from '../src/site';
+import { AUTHOR, LICENCE, REPO, SITE } from '../src/site';
 import { personByName, persons } from '../src/data/persons';
 import { bios, personSources } from '../src/data/person-bios';
 import { portraits } from '../src/data/portraits';
@@ -132,7 +132,8 @@ function pagesOf(w: Speech, site: string): Own[] {
   const list = (items: string[]) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const told = tours.filter((tour) => !tour.draft && w.tour(tour));
   // the way on from every page, for a reader and for a search engine that follows links
-  const ways = `<p><a href="${w.pre || './'}">${esc(w.ui('site.name'))}</a> / <a href="${w.pre}index/">${esc(w.ui('nav.depot'))}</a> / <a href="${w.pre}people/">${esc(w.ui('nav.people'))}</a> / <a href="${w.pre}about/">${esc(w.ui('nav.about'))}</a>${told.map((tour) => ` / <a href="${w.pre}tour/${tour.id}/">${esc(w.tour(tour)!.title)}</a>`).join('')}</p>`;
+  const teacherLink = w.trial ? `<a href="teach/">${esc(w.ui('teach.nav'))}</a>` : '';
+  const ways = `<p>${teacherLink ? teacherLink + ' / ' : ''}<a href="${w.pre || './'}">${esc(w.ui('site.name'))}</a> / <a href="${w.pre}index/">${esc(w.ui('nav.depot'))}</a> / <a href="${w.pre}people/">${esc(w.ui('nav.people'))}</a> / <a href="${w.pre}about/">${esc(w.ui('nav.about'))}</a>${told.map((tour) => ` / <a href="${w.pre}tour/${tour.id}/">${esc(w.tour(tour)!.title)}</a>`).join('')}</p>`;
   const home: [string, string] = [w.ui('site.name'), ''];
 
   if (hasTeaching(w)) {
@@ -277,6 +278,7 @@ ${ways}`,
     name: 'about', path: 'about/', title: titled(w.ui('nav.about')), short: w.ui('nav.about'), says: w.ui('about.says'), kind: 'AboutPage', crumbs: [home, [w.ui('nav.about'), 'about/']],
     body: `<h1>${esc(w.ui('nav.about'))}</h1>
 <p>${esc(w.ui('about.lead'))}</p>
+${teacherLink ? `<p>${teacherLink} · ${esc(w.ui('teach.about'))}</p>` : ''}
 <h2>${esc(w.ui('about.piece'))}</h2><p>${esc(w.ui('about.piece.1'))}</p>
 <h2>${esc(w.ui('about.sourced'))}</h2><p>${esc(w.ui('about.sourced.1'))}</p><p>${esc(w.ui('about.sourced.3'))}</p>
 <h2>${esc(w.ui('about.pictures'))}</h2><p>${esc(w.ui('about.pictures.1'))}</p><p>${esc(w.ui('about.pictures.2'))}</p><p>${esc(w.ui('about.pictures.archive'))}</p>
@@ -345,7 +347,7 @@ const faceSize = (file?: string): [number, number] | undefined => (file ? faceSi
 
 export function staticPages(page: string, locales: Record<string, Locale>, changed: string, profiles: string | undefined, classCss: string): { root: string; files: { fileName: string; source: string }[] } {
   const site = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];
-  if (!site) throw new Error('static pages: the page names no canonical address');
+  if (site !== SITE) throw new Error('The canonical address in index.html must match the print address in src/site.ts');
   const speeches = [speech('en', undefined, true), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
   const all = speeches.map((w) => ({ w, pages: pagesOf(w, site) }));
   // the same place in the other languages: only those that have a page for it, since a tour is not told in all of them
@@ -407,14 +409,14 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       html = swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain tabindex="-1" class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px">\n${o.body}\n${tongues}\n</main></div>`);
       // Pupil links are handouts. Keep search results on the museum labels.
       if (o.name === 'teach' || o.name.startsWith('pupil-')) {
-        html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
+        if (o.name.startsWith('pupil-')) html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
         html = swap(html, /<\/head>/, `<link rel="stylesheet" href="${classCss}"></head>`);
       }
-      else listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
+      if (!o.name.startsWith('pupil-')) listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
       // On an ordinary label the plain reader sees no assignment. An
       // activity anchor opens its section even with scripting disabled.
       if (o.body.includes('class="lesson"')) html = swap(html, /<\/head>/,
-        '<style>[data-plain] .lesson:not(:has(.prompt:target)),[data-plain] .on-paper{display:none}</style></head>');
+        '<style>[data-plain] .lesson:not(:has(.prompt:target)),[data-plain] .on-paper,[data-plain] .lesson .pupil-code{display:none}[data-plain] .lesson .prompt{margin-top:1em;scroll-margin-top:1em}</style></head>');
       if (folder === '') root = html; else files.push({ fileName: `${folder}index.html`, source: html });
     }
   }

@@ -22,7 +22,7 @@ async function loadLocale(file: string): Promise<Locale> {
 // classroom controls on demand. No translated activities are released yet.
 function publicMuseum(): Plugin {
   const museumUi = (ui: Record<string, string>) =>
-    Object.fromEntries(Object.entries(ui).filter(([key]) => !/^(class|teach)\./.test(key)));
+    Object.fromEntries(Object.entries(ui).filter(([key]) => !/^(class|teach)\./.test(key) || key === 'teach.nav' || key === 'teach.about'));
   return {
     name: 'public-museum',
     enforce: 'pre',
