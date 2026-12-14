@@ -323,11 +323,21 @@ export function cave(): Built {
   // the screen is one long sheet for the three walls, stretched over steel cable that makes the two back corners
   for (const sx of [-1, 1]) root.add(G.rod([sx * (H + 0.012), Y0, -H - 0.012], [sx * (H + 0.012), TOP, -H - 0.012], 0.008, steel, 6));
   for (const [a, b] of [[[-H, TOP + 0.01, -H - 0.01], [H, TOP + 0.01, -H - 0.01]], [[-H - 0.01, TOP + 0.01, -H], [-H - 0.01, TOP + 0.01, H]], [[H + 0.01, TOP + 0.01, -H], [H + 0.01, TOP + 0.01, H]]] as [V3, V3][]) root.add(G.rod(a, b, 0.008, steel, 6));
+  // Short tension straps carry the screen cables up to the three supporting rails.
+  // Keep every fastening behind the image planes, including at the two folded corners.
+  for (let i = -7; i <= 7; i++) {
+    const t = i * S / 16;
+    root.add(G.box(0.036, 0.056, 0.034, steel, [t, TOP + 0.025, -H - 0.017], 0));
+    for (const sx of [-1, 1]) root.add(G.box(0.034, 0.056, 0.036, steel,
+      [sx * (H + 0.017), TOP + 0.025, t], 0));
+  }
   // the infrared emitters that keep the shutters of the glasses in step with the screens, at the top of the back wall
   const eyes: THREE.BufferGeometry[] = [];
   for (const sx of [-1, 1]) {
     root.add(G.box(0.12, 0.07, 0.07, black, [sx * 0.9, TOP + 0.155, -O + 0.01], 0.01));
-    eyes.push(new THREE.PlaneGeometry(0.08, 0.035).rotateX(-0.3).translate(sx * 0.9, TOP + 0.155, -O + 0.046));
+    for (let i = -1; i <= 1; i++) for (const dy of [-0.012, 0.012]) {
+      eyes.push(new THREE.CircleGeometry(0.009, 8).translate(sx * 0.9 + i * 0.031, TOP + 0.155 + dy, -O + 0.047));
+    }
   }
   const ir = new THREE.Mesh(G.merge(eyes), M.glow(0x4a0808, 0.6)); ir.userData.noShadow = true; root.add(ir);
 

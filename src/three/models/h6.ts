@@ -159,6 +159,12 @@ export function peppersGhost(): Built {
     for (const y of [0.4, 1.1, 1.89]) root.add(G.box(0.022, 0.06, 1.16, dealZ, [sx * 1.231, y, 0.72], 0));
     root.add(G.box(0.022, 1.55, 0.06, dealUp, [sx * 1.231, 1.145, 0.17], 0));
   }
+  // Stage planks run from the sill to the backcloth. Stagger the end joints.
+  for (let k = -7; k <= 7; k++) {
+    const x = k * 0.15;
+    root.add(G.box(0.004, 0.002, 1.08, timber, [x, FLOOR, -0.45], 0),
+      G.box(0.15, 0.002, 0.004, timber, [x - 0.075, FLOOR, k % 2 ? -0.26 : -0.68], 0));
+  }
   // real furniture, so the ghost has a room to walk into
   const oak = M.wood(0x8a5a30), oakY = M.wood(0x8a5a30, 1);
   const table = G.group(G.rbox(0.52, 0.035, 0.36, 0.012, oak, [0, 0.42, 0]));
@@ -206,6 +212,12 @@ export function peppersGhost(): Built {
   // the plate stands in a sill on the edge of the stage, and a beam between the flats carries its top edge
   const head = G.box(2.36, 0.07, 0.045, timber, [0, FLOOR + (APRON - FRONT) + 0.008, APRON + 0.008], 0.006); head.rotation.x = Math.PI / 4;
   root.add(head, G.box(2.36, 0.035, 0.06, timber, [0, FLOOR + 0.0175, FRONT - 0.012], 0.006));
+  // The long unsupported edges of the plate sit in the side rebates.
+  for (const sx of [-1, 1]) {
+    root.add(G.box(0.038, L, 0.04, brass, [sx * 1.17, FLOOR + 0.6, 0.7], 0).rotateX(Math.PI / 4));
+    for (const z of [0.18, 0.7, 1.22]) root.add(G.box(0.065, 0.075, 0.05, black,
+      [sx * 1.164, FLOOR + z - FRONT, z], 0).rotateX(Math.PI / 4));
+  }
   // proscenium, curtains and float
   const plaster = M.enamel(0xd8d2c0), velvet = M.cloth(0x6e1616);
   for (const sx of [-1, 1]) {
@@ -260,12 +272,25 @@ export function fogScreen(): Built {
   const comb = screen(1024, 88), cc = comb.ctx;
   cc.fillStyle = '#5c6268'; cc.fillRect(0, 0, 1024, 88);
   cc.fillStyle = '#0c0d0e';
-  for (let row = 0; row < 11; row++) if (row < 4 || row > 6) for (let x = row % 2 ? 4 : 0; x < 1024; x += 8) { cc.beginPath(); cc.arc(x + 4, row * 8 + 4, 3.1, 0, 7); cc.fill(); }
+  for (let row = 0; row < 11; row++) if (row < 4 || row > 6) for (let x = row % 2 ? 4 : 0; x < 1024; x += 8) {
+    cc.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3;
+      cc.lineTo(x + 4 + 3.6 * Math.sin(a), row * 8 + 4 + 4 * Math.cos(a));
+    }
+    cc.fill();
+  }
   cc.fillStyle = '#18191b'; cc.fillRect(0, 32, 1024, 24); cc.fillStyle = '#000'; cc.fillRect(0, 38, 1024, 12);
   comb.tex.needsUpdate = true;
   const nozzle = G.plane(2.08, 0.18, new THREE.MeshStandardMaterial({ map: comb.tex, roughness: 0.6, metalness: 0.4 }), [0, TOP - 0.0285, 0]);
   nozzle.rotation.x = T; nozzle.userData.noShadow = true;
   root.add(grille, nozzle, G.box(2.12, 0.03, 0.2, dark, [0, TOP - 0.013, 0], 0.006), pilot(0x40d070, 0.012, [1.0, TOP + 0.08, 0.261]).rotateX(T));
+  // Recess the outlet between guide lips and space the banks of flow straighteners.
+  for (const side of [-1, 1]) {
+    root.add(G.box(2.08, 0.016, 0.006, steel, [0, TOP - 0.036, side * 0.023], 0));
+    for (let k = -4; k <= 4; k++) root.add(G.box(0.009, 0.008, 0.064, dark,
+      [k * 0.23, TOP - 0.032, side * 0.058], 0));
+  }
   // two stands: a tube that slides in a wider one and is pinned, on a weighted foot
   for (const sx of [-1, 1]) {
     root.add(G.cyl(0.04, TOP, M.steel(1), [sx * 1.15, TOP / 2, 0], 20), G.cyl(0.3, 0.04, dark, [sx * 1.15, 0.02, 0], 40));
@@ -319,7 +344,7 @@ export function fogScreen(): Built {
       uT.value = t;
       const c2 = img.ctx;
       c2.fillStyle = '#000'; c2.fillRect(0, 0, 512, 448);
-      bigTime(c2, 512, 448, now().hhmmss, '#dff1ff', 800, 0.36);
+      bigTime(c2, 512, 448, now().hhmmss, '#dff1ff', 800, 0.36, 472);
       // turbulence smears the picture more the further the fog has fallen
       c2.fillStyle = 'rgba(0,0,0,.5)';
       for (let x = 0; x < 512; x += 9) { const h = 40 + 30 * Math.sin(x * 0.2 + t * 3); c2.fillRect(x + 4 * Math.sin(t * 2 + x), 448 - h * 3, 3, h * 3); }
@@ -348,31 +373,41 @@ export function pov(): Built {
   root.add(hush(G.wire([[0, 1.19, -0.42], [0, 1.15, -0.45], [0, 1.0, -0.33], [0.02, 0.6, -0.31], [0, 0.2, -0.32], [0.05, 0.075, -0.42], [0.25, 0.068, -0.62], [0.42, 0.045, -0.74]], 0.011, M.rubber(), false, 5)));
   const rotor = G.group(); rotor.position.set(0, 1.25, 0.05);
   // the blade is a strip of circuit board: a pad under every lamp, a driver chip for each group of six, two supply tracks
+  const first = 0.11, pitch = 0.05, count = 18;
   const board = screen(64, 512), bc = board.ctx;
   bc.fillStyle = '#17191c'; bc.fillRect(0, 0, 64, 512);
   bc.fillStyle = '#2b3036'; bc.fillRect(8, 0, 2, 512); bc.fillRect(54, 0, 2, 512);
-  for (let i = 0; i < 18; i++) {
-    const y = 512 - ((0.07 + i * 0.051) / 0.98) * 512;
+  for (let i = 0; i < count; i++) {
+    const y = 512 - ((first + i * pitch - 0.01) / 0.98) * 512;
     bc.fillStyle = '#8f949a'; bc.fillRect(18, y - 9, 28, 18);
     bc.fillStyle = '#e9e6dc'; bc.fillRect(21, y - 7, 22, 14);
     if (i % 6 === 2) { bc.fillStyle = '#060607'; bc.fillRect(46, y + 8, 12, 11); bc.fillStyle = '#9aa0a6'; for (let k = 0; k < 4; k++) bc.fillRect(44, y + 9 + k * 3, 2, 1.5); }
   }
   board.tex.needsUpdate = true;
   const armMat = M.plastic(0xffffff, 0.5); armMat.map = board.tex; armMat.transparent = true;
+  // Only the populated side carries the pads. A dark laminate covers
+  // the rear and the cut edges, including the tips of the blade.
+  const laminate = M.plastic(0x20262b, 0.52);
+  laminate.transparent = true;
   const ledMat = M.glow(0x9fe0ff, 2);
   // the hub that carries the blade, with the cap that clamps it
   rotor.add(G.cyl(0.09, 0.04, dark, undefined, 24).rotateX(T), stub(0.05, 0.012, steel, [0, 0, 0.026], 16).rotateX(T), hush(screws([[0.03, 0.03, 0.03], [-0.03, 0.03, 0.03], [0.03, -0.03, 0.03], [-0.03, -0.03, 0.03]], 0.009)));
   const bulbs: THREE.BufferGeometry[] = [];
   for (const s of [1, -1]) {
-    const arm = G.rbox(0.075, 0.98, 0.016, 0.006, armMat, [0, s * 0.5, 0]); arm.rotation.z = s > 0 ? 0 : Math.PI;
+    const arm = G.rbox(0.075, 0.98, 0.016, 0.002, laminate, [0, s * 0.5, 0]);
+    arm.add(G.plane(0.071, 0.976, armMat, [0, 0, 0.0083]));
+    arm.rotation.z = s > 0 ? 0 : Math.PI;
     rotor.add(arm);
     // eighteen lamps each side of the hub, all one piece of light
-    for (let i = 0; i < 18; i++) bulbs.push(new THREE.SphereGeometry(0.016, 8, 6).translate(0, s * (0.08 + i * 0.051), 0.012));
+    for (let i = 0; i < count; i++) bulbs.push(new THREE.BoxGeometry(0.026, 0.024, 0.006).translate(0, s * (first + i * pitch), 0.0113));
   }
   rotor.add(hush(new THREE.Mesh(G.merge(bulbs), ledMat)));
   fuse(root, [rotor]);
   const s = screen(512, 512);
   const imgMat = M.add(s, 0xffffff, 0);
+  // A single row of forward-facing emitters cannot write a mirrored
+  // duplicate in the air behind the motor.
+  imgMat.side = THREE.FrontSide;
   const disc = new THREE.Mesh(new THREE.CircleGeometry(1.0, 72), imgMat); disc.position.set(0, 1.25, 0.062);
   root.add(rotor, disc);
   const c = s.ctx;
@@ -390,14 +425,20 @@ export function pov(): Built {
       const speed = held;
       angle += dt * speed * 42; rotor.rotation.z = angle;
       const k = Math.max(0, (speed - 0.35) / 0.65);
-      imgMat.opacity = k; armMat.opacity = 1 - 0.8 * k;
+      imgMat.opacity = k; armMat.opacity = laminate.opacity = 1 - 0.8 * k;
       c.fillStyle = '#000'; c.fillRect(0, 0, 512, 512);
       c.strokeStyle = '#59c8ff'; c.lineWidth = 6;
       for (const r of [236, 150]) { c.beginPath(); c.arc(256, 256, r, t * 0.5, t * 0.5 + 5.2); c.stroke(); }
       c.save(); c.translate(0, 176); dotMatrix(c, 512, 160, now().hhmm, '#e4f7ff', null, true, 0.8, 0); c.restore();
       // the picture is made of concentric tracks, one per LED
       c.strokeStyle = 'rgba(0,0,0,.55)'; c.lineWidth = 3;
-      for (let r = 14; r < 256; r += 13) { c.beginPath(); c.arc(256, 256, r, 0, 7); c.stroke(); }
+      // The hub cannot write light. Centre each luminous band on its package radius.
+      c.fillStyle = '#000'; c.beginPath(); c.arc(256, 256, (first - pitch / 2) * 256, 0, 7); c.fill();
+      c.lineWidth = 5;
+      for (let i = 0; i < count; i++) {
+        const r = (first + (i + 0.5) * pitch) * 256;
+        c.beginPath(); c.arc(256, 256, r, 0, 7); c.stroke();
+      }
       s.tex.needsUpdate = true;
     },
   };
@@ -414,7 +455,11 @@ for (let i = 0; i < 900; i++) {
 export function sweptVolume(): Built {
   const root = G.group();
   const vox = voxels(helix, 0.05);
-  const scr = new THREE.Mesh(new THREE.CircleGeometry(0.62, 56), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, roughness: 1, side: THREE.DoubleSide, depthWrite: false }));
+  // Cut the diffuser along the slot in the platter. A full disc passed through the motor.
+  const rim = new THREE.Shape(), stop = Math.asin((0.86 - 0.383) / 0.62);
+  rim.absarc(0, 0, 0.62, -stop, Math.PI + stop, false);
+  rim.closePath();
+  const scr = new THREE.Mesh(new THREE.ShapeGeometry(rim, 28), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, roughness: 1, side: THREE.DoubleSide, depthWrite: false }));
   scr.position.y = 0.86;
   const dome = G.lathe([[0.9, 0.34], [0.9, 0.7], [0.86, 1.0], [0.7, 1.28], [0.4, 1.46], [0, 1.52]], M.bulb(0x9fb1ae, 0.6), 80, true);
   const shell = M.plastic(0x1d1f22, 0.45), dark = M.dark(), black = M.black(), steel = M.steel(), T = Math.PI / 2;
@@ -437,6 +482,11 @@ export function sweptVolume(): Built {
     stub(0.062, 0.008, black, [0, 0.368, 0.7], 18), stub(0.05, 0.004, M.glow(0xcfe6ff, 1.3), [0, 0.373, 0.7], 18), glassy,
     G.rod([0, 0.36, 0.8], [0, 0.5, 0.8], 0.012, steel, 8), G.rod([0, 0.5, 0.8], [0, 0.5, 0.71], 0.009, steel, 6), G.box(0.22, 0.05, 0.1, steel, [0, 0.39, -0.72], 0.008),
   ));
+  for (const side of [-1, 1]) {
+    spin.add(G.box(0.78, 0.04, 0.012, steel, [0, 0.409, 0.016 * side], 0));
+    for (let i = -2; i <= 2; i++) spin.add(stub(0.011, 0.01, black,
+      [i * 0.17, 0.409, 0.026 * side], 8).rotateX(T));
+  }
   fuse(spin);
   spin.add(scr);
   for (const to of [[-0.32, 0.86, 0], [0.32, 0.86, 0], [0, 0.52, 0], [0, 1.2, 0], [0, 0.375, 0.7]] as V3[]) { const ray = beam(0xcfe6ff, 0.14); ray.aim([0, 0.5, 0.7], to); spin.add(ray.line); }
@@ -492,6 +542,9 @@ export function staticVolume(): Built {
   const edges = new Swarm(new THREE.BoxGeometry(0.004, S, 0.007), new THREE.MeshPhysicalMaterial({ color: 0x3f7f6e, roughness: 0.3, transparent: true, opacity: 0.34, depthWrite: false }), LAYERS * 2);
   for (let k = 0; k < LAYERS; k++) for (const s of [-1, 1]) {
     const i = k * 2 + (s + 1) / 2, z = (k / (LAYERS - 1) - 0.5) * S * 0.9;
+    // Individual contact fingers connect each switchable pane to a driver in the sill.
+    root.add(G.box(0.05, 0.032, 0.05, black, [s * 0.661, cy - S / 2 - 0.014, z], 0),
+      G.box(0.023, 0.082, 0.018, M.brass(), [s * 0.655, cy - S / 2 + 0.026, z], 0));
     rails.put(i, 0, cy + s * (S / 2 + 0.015), z); edges.put(i, s * S / 2, cy, z);
   }
   rails.done(); edges.done(); rails.mesh.userData.noShadow = true;
@@ -613,7 +666,8 @@ export function opticalTrap(): Built {
   for (const x of [-0.9, -0.46]) root.add(G.box(0.07, 0.07, 0.24, dark, [x, Y - 0.085, 0], 0.006), hush(new THREE.Mesh(new THREE.TorusGeometry(0.094, 0.012, 6, 24, Math.PI).rotateY(T), black)).translateX(x).translateY(Y), hush(screws([[x, Y - 0.048, 0.105], [x, Y - 0.048, -0.105]], 0.012, 'y')));
   // the mirror that folds the beam upward and steers it: glass in a mount that two small motors tip
   const fold = G.group(stub(0.11, 0.012, M.chrome(), undefined, 28), G.box(0.26, 0.03, 0.26, dark, [0, -0.022, 0], 0.006), stub(0.03, 0.09, black, [0.09, -0.08, 0.09], 10), stub(0.03, 0.09, black, [-0.09, -0.08, -0.09], 10), hush(stub(0.014, 0.02, steel, [0.09, -0.135, 0.09], 8)), hush(stub(0.014, 0.02, steel, [-0.09, -0.135, -0.09], 8)));
-  fold.rotation.z = -Math.PI / 4; fold.position.set(0.25, Y, 0);
+  // Incoming +x reflects into +y, so the working normal is (-x + y) / sqrt(2).
+  fold.rotation.z = Math.PI / 4; fold.position.set(0.25, Y, 0);
   // the lens that brings the beam to the point where the speck is held, in a ring on an arm
   const glass = G.sph(0.14, M.glass(0x9fb6b8, 0.07, 0.75), [0.25, 0.78, 0], 32); glass.scale.y = 0.32;
   root.add(laser, fold, glass, new THREE.Mesh(new THREE.TorusGeometry(0.143, 0.016, 8, 36).rotateX(T).translate(0.25, 0.78, 0), dark), hush(stub(0.014, 0.03, steel, [0.25, 0.78, 0.168], 8).rotateX(T)));
@@ -635,7 +689,9 @@ export function opticalTrap(): Built {
   const path = knot(0.25, 1.36, 0, 0.42);
   const trail = airTrail(520, 0.07, path, rainbow);
   const speck = halo(0xffffff, 0.2);
-  const b0 = beam(0xa070ff, 0.5), b1 = beam(0xa070ff, 0.5);
+  const b0 = beam(0xa070ff, 0.5), b1 = beam(0xa070ff, 0.5), vertical = beam(0xa070ff, 0.5);
+  vertical.aim([0.25, Y, 0], [0.25, 0.78, 0]);
+  root.add(vertical.line);
   b0.aim([-0.26, Y, 0], [0.25, Y, 0]);
   root.add(trail.points, speck, b0.line, b1.line);
   fuse(root);
@@ -646,7 +702,7 @@ export function opticalTrap(): Built {
       trail.trace(ph);
       const p = path(ph);
       speck.position.set(p[0], p[1], p[2]);
-      b1.aim([0.25, Y, 0], p);
+      b1.aim([0.25, 0.78, 0], p);
     },
   };
 }
@@ -655,10 +711,30 @@ export function opticalTrap(): Built {
 export function acousticLev(): Built {
   const root = G.group();
   const K = 12, N = K * K, P = 0.105;
+  // A single mipmapped grille covers both arrays. The backs of the cans sit flush on the PCB.
+  const mesh = screen(64, 64), ink = mesh.ctx;
+  ink.fillStyle = '#141719'; ink.fillRect(0, 0, 64, 64);
+  ink.strokeStyle = '#73777b'; ink.lineWidth = 1.6;
+  ink.beginPath();
+  for (let x = 2; x < 64; x += 6) {
+    ink.moveTo(x, 0); ink.lineTo(x, 64); ink.moveTo(0, x); ink.lineTo(64, x);
+  }
+  ink.stroke(); mesh.tex.needsUpdate = true;
+  const grille = M.printed(mesh, 0.7);
+  // Roll the can wall over the lip and down inside the opening. The mesh
+  // sits on the inner ledge, recessed even when viewed along the board.
+  const shellProfile = [[0.046, 0], [0.046, 0.086], [0.045, 0.089], [0.042, 0.09],
+    [0.038, 0.09], [0.036, 0.088], [0.036, 0.084], [0.034, 0.083]];
+  const housing = new THREE.LatheGeometry(shellProfile.map(([r, h]) => new THREE.Vector2(r, h)), 28);
+  const face = new THREE.CircleGeometry(0.035, 28).rotateX(-Math.PI / 2);
   for (const [y, flip] of [[0.22, 1], [1.76, -1]] as const) {
-    const can = new Swarm(new THREE.CylinderGeometry(0.046, 0.046, 0.09, 20), M.steel(1), N);
-    const tops = new Swarm(new THREE.CylinderGeometry(0.036, 0.036, 0.008, 20), M.plastic(0x0d0e0f, 0.7), N);
-    for (let i = 0; i < N; i++) { const x = ((i % K) - (K - 1) / 2) * P, z = (Math.floor(i / K) - (K - 1) / 2) * P; can.put(i, x, y + flip * 0.075, z); tops.put(i, x, y + flip * 0.122, z); }
+    const can = new Swarm(housing, M.steel(1), N), tops = new Swarm(face, grille, N);
+    const turn = flip === 1 ? 0 : Math.PI;
+    for (let i = 0; i < N; i++) {
+      const x = ((i % K) - (K - 1) / 2) * P, z = (Math.floor(i / K) - (K - 1) / 2) * P;
+      can.put(i, x, y + flip * 0.03, z, turn);
+      tops.put(i, x, y + flip * 0.113, z, turn);
+    }
     can.done(); tops.done();
     root.add(can.mesh, tops.mesh, G.box(K * P + 0.12, 0.03, K * P + 0.12, M.pcb(), [0, y + flip * 0.015, 0], 0.004), G.box(K * P + 0.18, 0.06, K * P + 0.18, M.dark(), [0, y - flip * 0.03, 0]));
   }
@@ -710,7 +786,7 @@ export function laserPlasma(): Built {
   root.add(breadboard(2.3, 1.2, 0.08), feet(2.3, 1.2, 0.06, 0.06, -0.06));
   const dark = M.dark(), black = M.black(), steel = M.steel(), rubber = M.rubber(), T = Math.PI / 2;
   // the laser head, with fins: nearly all of the power ends up as heat. It is bolted down by a foot at each corner
-  root.add(G.rbox(1.05, 0.3, 0.42, 0.04, M.plastic(0x2a2c30, 0.5), [-0.52, 0.27, 0]), G.lathe([[0.075, 0], [0.075, 0.02], [0.05, 0.03], [0.05, 0.075], [0.03, 0.075], [0.026, 0.04]], dark, 20).rotateZ(-T).translateY(0.005).translateX(-0.27));
+  root.add(G.rbox(1.05, 0.3, 0.42, 0.04, M.plastic(0x2a2c30, 0.5), [-0.52, 0.27, 0]), G.lathe([[0.075, 0], [0.075, 0.02], [0.05, 0.03], [0.05, 0.075], [0.03, 0.075], [0.026, 0.04]], dark, 20).rotateZ(-T).translateY(-0.005).translateX(-0.27));
   const fins = vents(0.9, 0.34, 14, [-0.52, 0.421, 0], true); fins.rotation.x = -T; fins.userData.noShadow = true;
   root.add(fins);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(G.box(0.1, 0.02, 0.07, steel, [-0.52 + sx * 0.4, 0.09, sz * 0.24], 0), hush(stub(0.018, 0.014, black, [-0.52 + sx * 0.4, 0.107, sz * 0.25], 8)));
@@ -730,11 +806,17 @@ export function laserPlasma(): Built {
   root.add(stub(0.055, 0.12, black, [0.73, 0.33, 0], 16).rotateZ(T), hush(stub(0.03, 0.03, steel, [0.8, 0.33, 0], 10).rotateZ(T)), stub(0.055, 0.12, black, [0.48, 0.25, -0.25], 16).rotateX(T), hush(stub(0.03, 0.03, steel, [0.48, 0.25, -0.32], 10).rotateX(T)));
   root.add(hush(G.wire([[0.81, 0.33, 0], [0.86, 0.3, -0.02], [0.86, 0.12, -0.2], [0.7, 0.095, -0.45], [0.5, 0.095, -0.52]], 0.011, rubber, false, 5)), hush(G.wire([[0.48, 0.25, -0.335], [0.48, 0.2, -0.38], [0.5, 0.1, -0.45], [0.5, 0.095, -0.52]], 0.011, rubber, false, 5)), G.box(0.2, 0.06, 0.12, M.plastic(0x2a2c30, 0.5), [0.42, 0.11, -0.52], 0.008));
   // between laser and scanner, the lens that changes focus, in a tube that shuts the beam in
-  root.add(G.lathe([[0.04, 0], [0.04, 0.05], [0.056, 0.055], [0.056, 0.115], [0.04, 0.12], [0.04, 0.175]], dark, 20).rotateZ(-T).translateY(0.115).translateX(-0.27), hush(stub(0.014, 0.03, steel, [0.2, 0.33, 0], 8)), G.rod([0.2, 0.08, 0], [0.2, 0.22, 0], 0.014, steel, 8));
+  root.add(G.lathe([[0.04, 0], [0.04, 0.095], [0.056, 0.10], [0.056, 0.16], [0.04, 0.165], [0.04, 0.22]], dark, 20).rotateZ(-T).translateY(0.07).translateX(-0.27), hush(stub(0.014, 0.03, steel, [0.2, 0.33, 0], 8)), G.rod([0.2, 0.08, 0], [0.2, 0.22, 0], 0.014, steel, 8));
   // the lens that brings the beam to a point above the table
   const glass = G.sph(0.2, M.glass(0x9fb6b8, 0.07, 0.75), [0.48, 0.64, 0], 32); glass.scale.y = 0.3;
   root.add(glass, G.lathe([[0.22, 0.5], [0.22, 0.585], [0.232, 0.59], [0.232, 0.635], [0.222, 0.65], [0.206, 0.65], [0.2, 0.636]], dark, 40).translateX(0.48));
-  const b = beam(0xff5050, 0.3); b.aim([0.12, 0.27, 0], [0.13, 0.27, 0]); root.add(b.line);
+  // A stepped retaining ring holds the focusing element clear of its curved centre.
+  const ring = G.lathe([[0.207, 0.65], [0.207, 0.665], [0.196, 0.669], [0.19, 0.667], [0.19, 0.65]], steel, 40);
+  root.add(ring.translateX(0.48));
+  for (let i = 0; i < 24; i++) {
+    const a = i * Math.PI / 12;
+    root.add(G.box(0.024, 0.043, 0.008, black, [0.48 + 0.233 * Math.sin(a), 0.612, 0.233 * Math.cos(a)], 0).rotateY(a));
+  }
   // the figure: a small cube drawn corner to corner in points of plasma
   const pts: V3[] = [];
   const corners: V3[] = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
@@ -844,6 +926,13 @@ export function illusionTransmitter(): Built {
       root.add(along(stub(0.05, 0.006, steel), [x, y, -0.563], true), along(stub(0.036, 0.03, brass, undefined, 12, 0.03), [x, y, -0.581], true));
     }
     for (const sx of [-1, 1]) for (const s of [-1, 1]) heads.push([cx + sx * 0.54, 1.46, s * 0.54, 0, 0, 0.012], [cx + sx * 0.49, 0.39 + s * 0.26, 0.56, Math.PI / 2, 0, 0.012]);
+    // Stepped black stops mask the bright end grain along the viewing aperture.
+    for (const side of [-1, 1]) {
+      root.add(G.box(0.05, 0.7, 0.055, black, [cx + side * 0.5, 1.07, 0.537], 0));
+      root.add(G.box(0.024, 0.7, 0.045, black, [cx + side * 0.466, 1.07, 0.497], 0));
+    }
+    root.add(G.box(1.04, 0.046, 0.09, black, [cx, 1.398, 0.52], 0),
+      G.box(1.04, 0.023, 0.082, black, [cx, AX - 0.036, 0.532], 0));
     // slots in the lid behind the mirror let the heat out and no light in
     const slots = vents(0.46, 0.1, 9, [cx, 1.4545, -0.42], true); slots.rotation.x = -Math.PI / 2; slots.userData.noShadow = true;
     root.add(slots);
@@ -951,7 +1040,15 @@ export function lancework(): Built {
       root.add(G.rod([X(ax), Yy(ay), -0.02], [X(bx), Yy(by), -0.02], 0.007, cane, 6));
     }
   });
+  // Each horizontal cane crosses a batten. Bind at the crossing, including unlit strokes.
+  for (const x of xs) for (const y of [Y - DH / 2, Y, Y + DH / 2]) {
+    for (const sign of [-1, 1]) {
+      root.add(G.rod([x - 0.018, y + sign * 0.013, -0.046], [x + 0.018, y - sign * 0.013, -0.01], 0.004, paper, 5));
+    }
+  }
+  for (const sign of [-1, 1]) root.add(G.rod([sign * 1.12, 0.69, -0.04], [sign * 0.8, 0.96, -0.057], 0.018, wood, 6));
   fuseLine(root, fuseMat, xs, Y - DH / 2 - 0.06);
+  fuse(root);
   // the lances, pinned where they will burn, and their flames: as many as the strokes of an eight could need
   const MAX = 4 * 7 * 8 + 2;
   const lances = new Swarm(new THREE.CylinderGeometry(0.011, 0.011, 1, 8).rotateX(Math.PI / 2).translate(0, 0, 0.5), paper, MAX);
