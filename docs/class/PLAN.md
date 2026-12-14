@@ -1,10 +1,20 @@
 # Where a class could start
 
-## Teacher trial
+## Independent review and trial
 
-The same 54 activities now have individual pupil links. All 15 desk activities have a preparation check and a fallback. The age filter keeps only activities that span the entire group. The current set covers ages 9 to 11 with 5 activities, 12 to 14 with 41, 15 to 16 with 41 and 16 to 18 with 12. These groups overlap. None of the 12 activities for the oldest group is a desk activity or takes 5 minutes or less. Keep that gap visible until there is evidence for changing the range.
+The 54 records and their catalogues remain in the repository. The English trial offers 51 activities on 48 pieces. There are 13 experiments, 2 predictions, 19 calculations and 17 discussions. The [illustrated guide](review/trial/illustrated-guide.pdf) groups the experiments by the preparation they need. Each desk activity now has a [setup drawing](review/trial/setups.png) next to the materials and on the teacher print. Other previews show the exhibit. All times are estimates. No physical or classroom trials have been reported.
 
-The [trial checks](WRITING.md#check-the-route-through-a-lesson) cover choosing, preparing, sharing and printing. The teacher page stays out of the navigation during the trial. The proposed links afterwards are in the footer and About. No activities were added or cut in this change.
+| Held back from the trial | Why | What would warrant another look |
+|---|---|---|
+| LED drop lens | Source and Desk. [Science Buddies](https://www.sciencebuddies.org/stem-activities/water-drop-lens) magnifies newspaper type. [Exploratorium](https://www.exploratorium.edu/snacks/pixels-pictures-phones) uses a microscope of at least 10× for phone pixels. The two sources do not establish that water near a pupil’s phone is worth the risk. | A supported dry alternative or evidence of safe and repeatable results on 3 different phones. The LED calculation stays. |
+| Shape display | Source. The [inFORM paper](https://trackr-media.tangiblemedia.org/publishedmedia/Papers/527-inFORM%20Dynamic%20Physical%20Affordances/Published/PDF) has a ball rolling down a slope. It does not teach the book and 2 tubes demonstration. | A teaching source for the apparatus and a class test that relates it to independent pin heights. |
+| Drone debate | Once. Both activities turn on the view from the opposite stand. | A different tradeoff that pupils can test. Keep the sleeve experiment. |
+
+The wheel prediction now uses the slow view with the entire disc in frame. The eggcrate prediction asks pupils to count sides without dragging the model. Pupil links open the stage without an answer or a link into the teacher section. Keep pictures off the prediction screen until pupils choose the model.
+
+The age filter requires the entire group to fit. There are 4 matches for ages 9 to 11, 38 for 12 to 14, 39 for 15 to 16 and 12 for 16 to 18. These ranges overlap. The oldest group still has no desk activity and nothing within 5 minutes. The subject counts are 18 maths, 16 physics, 12 design and technology, 3 art and 2 history and credit.
+
+See the [trial checks](WRITING.md#check-the-route-through-a-lesson). Before using the activities with pupils, an adult should run each desk setup with the actual materials and record setup time separately in the [desk trial log](review/trial/desk-trials.csv). The [preparation guide](review/trial/ghost.pdf) is an example of a teacher print. Stop if the effect is unreliable or a safety warning is missing. No outreach has taken place. The earlier decisions below describe earlier drafts.
 
 ## Round 2 decisions
 

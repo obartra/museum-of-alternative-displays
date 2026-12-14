@@ -80,8 +80,10 @@ function langFiles(): Plugin {
  * It comes last in the list of plugins, to read the page as it leaves the build.
  */
 function keeper(): Plugin {
+  let trial = false;
   return {
     name: 'keeper',
+    configResolved(config) { trial = config.mode === 'trial'; },
     apply: 'build',
     enforce: 'post',
     buildStart() { this.emitFile({ type: 'chunk', id: fileURLToPath(new URL('./src/sw.ts', import.meta.url)), fileName: 'sw.js' }); },
@@ -122,7 +124,7 @@ function keeper(): Plugin {
         const loaded = (await tsImport(tongues + file, import.meta.url)) as { default: Locale | { default: Locale } };
         locales[file.slice(0, -3)] = 'ui' in loaded.default ? loaded.default : loaded.default.default;
       }
-      const pages = staticPages(String(page.source), locales, changed);
+      const pages = staticPages(String(page.source), locales, changed, trial);
       page.source = pages.root;
       for (const file of pages.files) this.emitFile({ type: 'asset', ...file });
     },

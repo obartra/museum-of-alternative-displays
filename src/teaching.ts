@@ -4,6 +4,7 @@ import { pieceById } from './data/pieces';
 import { levels, materials, preparation, supplies, type Supply } from './data/preparation';
 import { tours } from './data/tours';
 import { esc } from './html';
+import { deskGuide } from './desk-guides';
 import { AUTHOR, LICENCE } from './site';
 
 export function activities(w: Words) {
@@ -28,11 +29,10 @@ function filters(w: Words, all: ReturnType<typeof activities>) {
   const select = (key: 'subject' | 'kind' | 'age' | 'oldest' | 'minutes' | 'equipment', options: string[]) =>
     `<label>${esc(w.ui(`teach.${key}`))}<select name="${key}">${option('', esc(w.ui(key === 'oldest' ? 'teach.single' : 'teach.any')))}${options.join('')}</select></label>`;
   const ages = Array.from({ length: 10 }, (_, i) => option(i + 9, String(i + 9)));
-  const kit = [option('none', esc(w.ui('teach.noneNeeded')))];
-  for (const [k, title] of Object.entries(levels)) {
-    const label = translated(w, 'level.' + k, title);
-    if (label) kit.push(option(k, esc(label)));
-  }
+  const kit = [
+    option('none', esc(w.ui('teach.noneNeeded'))), option('gather', esc(w.ui('teach.gather'))),
+    option('print', esc(w.ui('teach.printKit'))), option('test', esc(w.ui('teach.testKit'))),
+  ];
   return `<form hidden class="teach-filter" id="find">
     ${select('age', ages)}${select('oldest', ages)}
     ${select('minutes', [...new Set(all.map(({ n }) => n.minutes))].sort((a, b) => a - b).map(minutes => option(minutes, esc(w.ui('teach.limit', { minutes })))))}
@@ -82,7 +82,7 @@ function preview(w: Words, id: string, n: Note) {
         <label class="add-kit" hidden><input type="checkbox" value="${id}"> ${esc(w.ui('teach.add'))}</label>
         <button hidden type="button" class="text-key" data-jump="materials">${esc(w.ui('teach.plan'))}</button>
       </div>` : ''}
-      <div class="trial-prompt">${promptText(w, id, n)}
+      <div class="trial-prompt">${!prep ? `<img class="preview-piece" src="posters/${id}-day-380.webp" width="380" height="380" loading="lazy" alt="">` : ''}${promptText(w, id, n)}
         <details><summary>${esc(w.ui('teach.answer'))}</summary><p>${field(w, id, n, 'teacher')}</p></details>
       </div>
     </div>
@@ -124,6 +124,7 @@ export function teach(w: Words): string {
     const level = n.kind === 'try' ? preparation[id].level : 'none';
     const label = level === 'none' ? '' : translated(w, 'level.' + level, levels[level]);
     return `<li data-id="${id}" data-subject="${n.subject}" data-kind="${n.kind}" data-min="${n.ages[0]}" data-max="${n.ages[1]}" data-minutes="${n.minutes}" data-equipment="${level}">
+      ${n.kind === 'try' ? deskGuide(id) : ''}
       <span class="small muted">${subject(w, n.subject)} · ${field(w, id, n, 'practice')} · ${pieceName(w, id)}</span>
       <a href="${target(w, id, n)}"><strong>${field(w, id, n, 'hook')}</strong><span class="small">${meta(w, n)}</span></a>
       ${n.kit ? `<p class="kit-line">${label ? `<b>${esc(label)}</b> · ` : ''}${field(w, id, n, 'kit')}</p>` : ''}
@@ -164,7 +165,8 @@ function wireFilters(w: Words, root: HTMLElement) {
   const oldest = form.querySelector<HTMLSelectElement>('[name=oldest]')!;
   const url = new URL(location.href);
   for (const el of selects) {
-    const value = url.searchParams.get('class.' + el.name);
+    let value = url.searchParams.get('class.' + el.name);
+    if (el.name === 'equipment' && value === 'ready') value = 'none';
     if (value && [...el.options].some(o => o.value === value)) el.value = value;
   }
   function filter() {
@@ -183,6 +185,11 @@ function wireFilters(w: Words, root: HTMLElement) {
       row.hidden = selects.some(({ name, value }) => {
         if (!value || name === 'oldest') return false;
         if (name === 'age') return Number(value) < Number(d.min) || high > Number(d.max);
+        // Include simpler setups. Printing and testing are separate capabilities.
+        if (name === 'equipment') {
+          if (d.equipment === 'ready' || d.equipment === 'none') return false;
+          if (d.equipment === 'gather') return value === 'none';
+        }
         if (name === 'minutes') return Number(d.minutes) > Number(value);
         return d[name] !== value;
       });
@@ -195,9 +202,11 @@ function wireFilters(w: Words, root: HTMLElement) {
     const empty = form.querySelector<HTMLElement>('.no-match')!;
     empty.hidden = !!matches.length;
     if (!matches.length) {
-      const inRange = all.some(({ n }) => !age.value || (n.ages[0] <= Number(age.value) && n.ages[1] >= high));
-      empty.querySelector('p')!.textContent = w.ui(inRange ? 'teach.none' : 'teach.narrow');
-      empty.querySelector('button')!.hidden = !inRange;
+      const inRange = all.filter(({ n }) => !age.value || (n.ages[0] <= Number(age.value) && n.ages[1] >= high));
+      const kind = form.querySelector<HTMLSelectElement>('[name=kind]')!.value;
+      const noKind = kind && !inRange.some(({ n }) => n.kind === kind);
+      empty.querySelector('p')!.textContent = w.ui(!inRange.length ? 'teach.narrow' : noKind ? 'teach.ageKind' : 'teach.none');
+      empty.querySelector('button')!.hidden = !inRange.length;
     }
     remember({}, search);
   }
@@ -349,7 +358,7 @@ export function wireTeach(w: Words) {
       const { id, kind } = actions.closest('li')!.dataset;
       const n = notesFor(w, id!).find(n => n.kind === kind)!;
       const p = pieceById(id!)!;
-      const before = n.kind === 'try' && available(w, id!) ? advice(w, id!) : '';
+      const before = n.kind === 'try' && available(w, id!) ? deskGuide(id!) + advice(w, id!) : '';
       void printSheet(`<h1>${pieceName(w, id!)}</h1>
         <img class="print-picture" src="posters/${id}-day-760.webp" alt="">
         <p class="lead">${esc(w.piece(p).lead)}</p>

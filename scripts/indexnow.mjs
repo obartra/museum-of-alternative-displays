@@ -22,6 +22,7 @@ if (mode === 'hashes') {
       if (statSync(path).isDirectory()) walk(path, `${at}${name}/`);
       else if (name === 'index.html') {
         const said = readFileSync(path, 'utf8').replace(/<script\b[\s\S]*?<\/script>/g, '').replace(/<link\b[^>]*>/g, '').replace(/\.\/assets\/[^"')\s]+/g, '');
+        if (said.includes('<meta name="robots" content="noindex">')) continue;
         pages[at] = createHash('sha1').update(said).digest('hex').slice(0, 16);
       }
     }

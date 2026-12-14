@@ -53,6 +53,7 @@ const personName = (name: string, pre = ''): string => {
 
 /** The words of one language, as the museum's own pages find them: where a language lacks something, the English stands in. */
 interface Speech {
+  trial: boolean;
   classroom: (key: string) => string | undefined;
   code: Lang;
   /** The language as a page declares it: `ca`, `pt-BR`, `zh-Hans`. */
@@ -72,10 +73,10 @@ interface Speech {
   principle: (p: Principle) => string;
   kind: (k: SourceKind) => string;
 }
-function speech(code: Lang, loc?: Locale): Speech {
+function speech(code: Lang, loc?: Locale, trial = false): Speech {
   const put = (s: string, vars?: Record<string, string | number>) => (vars ? s.replace(/\{(\w+)\}/g, (all, k: string) => (k in vars ? String(vars[k]) : all)) : s);
   return {
-    code, tag: LANGS.find((l) => l.code === code)!.tag, pre: code === 'en' ? '' : `${code}/`,
+    trial, code, tag: LANGS.find((l) => l.code === code)!.tag, pre: code === 'en' ? '' : `${code}/`,
     classroom: key => loc?.classroom?.[key],
     ui: (key, vars) => put(loc?.ui[key] ?? en[key], vars),
     piece: (p) => loc?.pieces[p.id] ?? p,
@@ -341,10 +342,10 @@ function missing(page: string, site: string): string {
 const faceSizes = JSON.parse(readFileSync(new URL('../public/og/people/sizes.json', import.meta.url), 'utf8')) as Record<string, [number, number]>;
 const faceSize = (file?: string): [number, number] | undefined => (file ? faceSizes[file.replace(/\.webp$/, '')] : undefined);
 
-export function staticPages(page: string, locales: Record<string, Locale>, changed: string): { root: string; files: { fileName: string; source: string }[] } {
+export function staticPages(page: string, locales: Record<string, Locale>, changed: string, trial = false): { root: string; files: { fileName: string; source: string }[] } {
   const site = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];
   if (!site) throw new Error('static pages: the page names no canonical address');
-  const speeches = [speech('en'), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
+  const speeches = [speech('en', undefined, trial), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
   const all = speeches.map((w) => ({ w, pages: pagesOf(w, site) }));
   // the same place in the other languages: only those that have a page for it, since a tour is not told in all of them
   const others = (name: string) => all.filter(({ pages }) => pages.some((o) => o.name === name)).map(({ w, pages }) => ({ w, path: pages.find((o) => o.name === name)!.path }));
@@ -395,7 +396,7 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       const tongues = o.name.startsWith('pupil-') ? '' : `<p>${same.map((x) => `<a href="${x.w.pre + x.path || './'}" hreflang="${x.w.tag}" lang="${x.w.tag}">${esc(LANGS.find((l) => l.code === x.w.code)!.name)}</a>`).join(' / ')}</p>`;
       html = swap(html, /<div id="app"><\/div>/, `<div id="app"><main id="main" data-plain tabindex="-1" class="stack prose" style="max-width: 70ch; margin: 0 auto; padding: 24px 16px">\n${o.body}\n${tongues}\n</main></div>`);
       // Pupil links are handouts. Keep search results on the museum labels.
-      if (o.name.startsWith('pupil-')) html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
+      if (o.name === 'teach' || o.name.startsWith('pupil-')) html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
       else listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
       if (folder === '') root = html; else files.push({ fileName: `${folder}index.html`, source: html });
     }

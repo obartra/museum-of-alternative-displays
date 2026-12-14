@@ -31,6 +31,14 @@ export interface Lesson {
 }
 
 export const lessons: Record<string, Lesson> = { ...early, ...late };
+// Retain the reviewed copy and its translations while these activities are on hold.
+export function trialNotes(id: string): Note[] {
+  return (lessons[id]?.notes ?? []).filter(n =>
+    !(id === 'led-display' && n.kind === 'try') &&
+    !(id === 'shape-display' && n.kind === 'try') &&
+    !(id === 'drone-show' && n.kind === 'argue'));
+}
+
 export const noteFields = ['hook', 'practice', 'pupil', 'teacher', 'kit'] as const;
 export const noteKey = (id: string, n: Note) => `piece.${id}.class.${n.kind}.`;
 

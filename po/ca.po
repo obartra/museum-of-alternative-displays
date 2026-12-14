@@ -725,8 +725,10 @@ msgstr "Simetria de rotació"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
+msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
 msgstr "El tub acaba de mostrar la part vermella d’una imatge. Quina fracció de volta falta perquè arribi un altre filtre vermell a la pantalla? Fes la teva predicció. Tria «Mira-ho a tota velocitat». Segueix un radi més enllà del centre per veure quin color queda davant de cada filtre."
 
 #: piece/colour-wheel-television/
@@ -845,14 +847,18 @@ msgstr "Figures que recobreixen el pla"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
 msgctxt "piece.eggcrate.class.guess.pupil"
-msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
+msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
 msgstr "Dibuixa l’obertura que imagines al voltant d’una bombeta rodona en una ouera. Tria «Acosta't a les bombetes». Ressegueix amb el dit el contorn d’1 obertura. Quantes parets comparteixen dues bombetes veïnes?"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
+#, fuzzy
+#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgctxt "piece.eggcrate.class.guess.teacher"
-msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
+msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgstr "El nom suggereix cavitats rodones amb espais entre elles. Les obertures tenen costats rectes. Segueix les línies fosques fins a una cruïlla de 4 cel·les. Cada parell de veïnes comparteix 1 paret. Una quadrícula d’obertures quadrades aprofita tots els racons i manté separada la llum de cada bombeta."
 
 #: piece/led-display/
@@ -1883,8 +1889,10 @@ msgstr "Per al professorat"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
+#, fuzzy
+#| msgid "Ages {min} to {max} · {minutes} min"
 msgctxt "ui.class.time"
-msgid "Ages {min} to {max} · {minutes} min"
+msgid "Ages {min} to {max} · {minutes} min estimated"
 msgstr "De {min} a {max} anys · {minutes} min"
 
 #: interface
@@ -1955,9 +1963,39 @@ msgstr "Preparació"
 
 #: interface
 #. On the piece and teacher pages.
+msgctxt "ui.teach.gather"
+msgid "Can gather materials"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printKit"
+msgid "Can gather and print"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.testKit"
+msgid "Can gather and test"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
 msgctxt "ui.teach.noneNeeded"
 msgid "No experiment kit"
 msgstr "Sense material experimental"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printAll"
+msgid "Print class notes and answers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.ageKind"
+msgid "No activity of this kind covers these ages. Try another kind."
+msgstr ""
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2189,8 +2227,10 @@ msgstr "Cap activitat no cobreix totes aquestes edats. Prova un interval més cu
 
 #: interface
 #. On the piece and teacher pages.
+#, fuzzy
+#| msgid "No exact matches. Try allowing more time or changing the equipment."
 msgctxt "ui.teach.none"
-msgid "No exact matches. Try allowing more time or changing the equipment."
+msgid "No match. Clear a filter or allow more time."
 msgstr "No hi ha coincidències exactes. Prova de donar més temps o de canviar el material."
 
 #: interface

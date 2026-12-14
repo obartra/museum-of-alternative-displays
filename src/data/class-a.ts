@@ -105,10 +105,10 @@ export const early: Record<string, Lesson> = {
   },
   'colour-wheel-television': {
     notes: [{
-      kind: 'guess', ages: [10, 16], minutes: 4, view: 'set',
+      kind: 'guess', ages: [10, 16], minutes: 4, view: 'wheel',
       subject: 'maths', practice: 'Rotational symmetry',
       hook: 'How far must the wheel turn to bring back red?',
-      pupil: 'The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter.',
+      pupil: 'A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?',
       teacher: 'A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn.',
     }],
   },
@@ -154,8 +154,8 @@ export const early: Record<string, Lesson> = {
       kind: 'guess', ages: [9, 14], minutes: 4, view: 'lamps',
       subject: 'maths', practice: 'Shapes that tile a plane',
       hook: 'Do round bulbs need round holes?',
-      pupil: 'Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?',
-      teacher: 'The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate.',
+      pupil: 'Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?',
+      teacher: 'The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate.',
     }],
   },
 

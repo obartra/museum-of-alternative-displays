@@ -726,8 +726,10 @@ msgstr "회전 대칭"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
+msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
 msgstr "수상관이 방금 그림의 빨간 부분을 보여 주었습니다. 다음 빨간 필터가 화면 앞에 오려면 바퀴가 얼마나 더 돌아야 할까요? 먼저 예상해 보세요. ‘최고 속도로 보기’를 선택하세요. 바퀴살을 따라 중심을 지나 반대편까지 가면서 각 필터 맞은편에 어떤 색이 있는지 확인하세요."
 
 #: piece/colour-wheel-television/
@@ -846,14 +848,18 @@ msgstr "빈틈없이 평면을 채우는 도형"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
 msgctxt "piece.eggcrate.class.guess.pupil"
-msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
+msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
 msgstr "달걀판에 둥근 전구를 넣으면 그 둘레의 구멍은 어떤 모양일지 그려 보세요. ‘전구 가까이 가기’를 선택하세요. 손가락으로 구멍 1개의 테두리를 따라가 보세요. 이웃한 전구끼리 함께 쓰는 칸막이는 몇 개일까요?"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
+#, fuzzy
+#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgctxt "piece.eggcrate.class.guess.teacher"
-msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
+msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgstr "달걀판이라는 이름을 들으면 사이사이가 빈 둥근 홈이 떠오릅니다. 실제 구멍은 변이 곧습니다. 어두운 선을 따라 4칸이 만나는 지점까지 가 보세요. 이웃한 두 칸은 칸막이 1개를 함께 씁니다. 정사각형 구멍을 격자로 배열하면 모서리까지 다 쓰면서도 각 전구의 빛이 섞이지 않습니다."
 
 #: piece/led-display/
@@ -1884,8 +1890,10 @@ msgstr "교사용 해설"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
+#, fuzzy
+#| msgid "Ages {min} to {max} · {minutes} min"
 msgctxt "ui.class.time"
-msgid "Ages {min} to {max} · {minutes} min"
+msgid "Ages {min} to {max} · {minutes} min estimated"
 msgstr "{min}~{max}세 · {minutes}분"
 
 #: interface
@@ -1956,9 +1964,39 @@ msgstr "준비 사항"
 
 #: interface
 #. On the piece and teacher pages.
+msgctxt "ui.teach.gather"
+msgid "Can gather materials"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printKit"
+msgid "Can gather and print"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.testKit"
+msgid "Can gather and test"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
 msgctxt "ui.teach.noneNeeded"
 msgid "No experiment kit"
 msgstr "실험 도구 불필요"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printAll"
+msgid "Print class notes and answers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.ageKind"
+msgid "No activity of this kind covers these ages. Try another kind."
+msgstr ""
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2190,8 +2228,10 @@ msgstr "선택한 연령대 전체에 맞는 활동이 없습니다. 연령 범�
 
 #: interface
 #. On the piece and teacher pages.
+#, fuzzy
+#| msgid "No exact matches. Try allowing more time or changing the equipment."
 msgctxt "ui.teach.none"
-msgid "No exact matches. Try allowing more time or changing the equipment."
+msgid "No match. Clear a filter or allow more time."
 msgstr "조건에 꼭 맞는 활동이 없습니다. 시간을 더 늘리거나 준비물 조건을 바꿔 보세요."
 
 #: interface

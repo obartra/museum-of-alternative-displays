@@ -58,11 +58,15 @@ const hallColour = (n: number) => getComputedStyle(root).getPropertyValue(`--h${
 let lightsOn = true;
 try { lightsOn = localStorage.getItem('lights') !== 'off'; } catch { /* storage is optional */ }
 const lightListeners = new Set<(on: boolean) => void>();
-function setLights(on: boolean): void {
+let preferredLights = lightsOn;
+function setLights(on: boolean, remember = true): void {
   lightsOn = on;
   root.dataset.lights = on ? 'on' : 'off';
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#e8e9e3' : '#08101a');
-  try { localStorage.setItem('lights', on ? 'on' : 'off'); } catch { /* fine */ }
+  if (remember) {
+    preferredLights = on;
+    try { localStorage.setItem('lights', on ? 'on' : 'off'); } catch { /* fine */ }
+  }
   for (const sw of document.querySelectorAll<HTMLElement>('[data-lights-switch]')) sw.setAttribute('aria-checked', String(on));
   for (const fn of lightListeners) fn(on);
 }
@@ -525,13 +529,15 @@ function visitEnd(): void {
 
 /** The hall whose pieces are about depth. Only there does a piece offer red and cyan glasses. */
 const DEPTH = 7;
-const school = () => ({ ...said, ui: t, pre: langNow().code === 'en' ? '' : langNow().code + '/' });
+const trial = import.meta.env.MODE === 'trial';
+const school = () => ({ trial: trial && langNow().code === 'en', ...said, ui: t, pre: langNow().code === 'en' ? '' : langNow().code + '/' });
 function pieceView(id: string, step?: number): void {
   const p = pieceById(id);
   if (!p) return notFound();
   const params = new URLSearchParams(location.search);
   const light = params.get('lights');
-  if (light === 'off' || light === 'on') setLights(light === 'on');
+  let shareLight = light === 'off' || light === 'on';
+  if (shareLight) setLights(light === 'on', false);
   const hall = hallById(p.hall), x = said.piece(p);
   const all = pieces, i = all.indexOf(p), prev = all[i - 1], next = all[i + 1];
   // a piece made to be looked into or sat in front of gets a button that puts the visitor there, in place of the plain front view
@@ -586,11 +592,18 @@ ${step === undefined ? '' : visitBand(step)}
       <section><h3>${tx('piece.bad')}</h3><ul>${x.bad.map((li) => `<li>${esc(li)}</li>`).join('')}</ul></section>
     </div>
     ${inClass(school(), p, notes)}
+    ${notes.length ? `<button class="btn" type="button" data-print-notes>${tx('teach.printAll')}</button>` : ''}
     <section class="stack" style="--gap: 6px"><h2 class="h-sec">${tx('piece.sources')}</h2><ol class="sources">${sources.map((src) => `<li><span class="kind">${esc(said.sourceKind(src.kind))}</span><a href="${esc(src.url)}" rel="noopener">${esc(src.label)}</a></li>`).join('')}</ol></section>
     <nav class="pager" aria-label="${tx('pager.pieces')}">${prev ? `<a href="${link(`piece-${prev.id}`)}">${tx('pager.back', { name: said.piece(prev).name })}</a>` : `<a href="${link('')}">${tx('pager.entrance')}</a>`}${next ? `<a href="${link(`piece-${next.id}`)}">${tx('pager.next', { name: said.piece(next).name })}</a>` : `<a href="${link('index')}">${tx('pager.depot')}</a>`}</nav>
   </div>
 </article>`, p.hall);
 
+  app.querySelector('[data-print-notes]')?.addEventListener('click', () => {
+    const label = app.querySelector('main')!;
+    label.classList.add('print-notes');
+    window.addEventListener('afterprint', () => label.classList.remove('print-notes'), { once: true });
+    window.print();
+  });
   const box = document.getElementById('stage-box')!, wrap = document.getElementById('stage')!;
   const note = document.getElementById('stage-note')!, hint = document.getElementById('stage-hint')!;
   const views = document.getElementById('stage-views')!, still = document.getElementById('stage-poster') as HTMLImageElement;
@@ -608,7 +621,7 @@ ${step === undefined ? '' : visitBand(step)}
   /** Look from one of the piece's own places. The same button again, or null, goes back to the whole piece. */
   let selected = places.find(v => v.id === params.get('view'))?.id ?? null;
   const share = app.querySelector<HTMLElement>('[data-share]')!;
-  const syncPicture = (update = true) => { share.dataset.share = pictureAddress(id, selected, lightsOn, update); };
+  const syncPicture = (update = true) => { share.dataset.share = pictureAddress(id, selected, shareLight || selected ? lightsOn : null, update); };
   syncPicture(false);
   let darkened = false;
   const setView = (id: string | null, explicitLight = false) => {
@@ -617,7 +630,7 @@ ${step === undefined ? '' : visitBand(step)}
     if (v) stage.goView(v.id, v.kind === 'detail'); else stage.goHome();
     // a view meant for the dark switches the daylight off, and leaving it puts the daylight back if it took it away
     selected = v?.id ?? null;
-    if (v?.dark && lightsOn && !explicitLight) { setLights(false); darkened = true; } else if (!v?.dark && darkened) { darkened = false; if (!lightsOn) setLights(true); }
+    if (v?.dark && lightsOn && !explicitLight) { setLights(false, false); darkened = true; } else if (!v?.dark && darkened) { darkened = false; if (!lightsOn) setLights(true, false); }
     syncPicture();
     for (const b of views.querySelectorAll<HTMLElement>('[data-view]')) {
       const active = b.dataset.view === v?.id;
@@ -782,7 +795,7 @@ ${step === undefined ? '' : visitBand(step)}
   document.addEventListener('keydown', onKey);
   const onBack = () => setFull(false, true);
   window.addEventListener('popstate', onBack);
-  const relight = (on: boolean) => { if (live) stage?.setLights(on); say(on); syncPicture(); };
+  const relight = (on: boolean) => { shareLight = true; if (live) stage?.setLights(on); say(on); syncPicture(); };
   lightListeners.add(relight);
   // nothing is drawn while the stage is scrolled out of the window
   const watch = new IntersectionObserver(([e]) => {
@@ -850,6 +863,7 @@ ${step === undefined ? '' : visitBand(step)}
     watch.disconnect();
     document.removeEventListener('keydown', onKey);
     lightListeners.delete(relight);
+    if (lightsOn !== preferredLights) setLights(preferredLights, false);
     unspread?.(); unspread = null;
     stage?.stop();
     stageCanvas?.remove();
@@ -967,7 +981,10 @@ function embedView(id: string): void {
   const p = pieces.find((x) => x.id === id);
   if (!p) return notFound();
   document.documentElement.classList.add('embedded');
+  const pupil = trial && new URLSearchParams(location.search).has('pupil');
+  document.documentElement.classList.toggle('pupil-model', pupil);
   pieceView(id);
+  if (pupil) return;
   const own = new URL(link(`piece-${p.id}`), document.baseURI).href;
   document.getElementById('stage')?.insertAdjacentHTML('beforeend', `<a class="embed__name" href="${own}" target="_blank" rel="noopener">${esc(said.piece(p).name)}<span>${tx('site.name')}</span></a>`);
 }
@@ -1108,7 +1125,7 @@ let lost = false;
 let teaching: typeof import('./teaching') | undefined;
 function route(): void {
   // Equipment, checklists and filtering are only needed on the teachers' page.
-  if (nameNow() === 'teach' && !teaching) {
+  if (trial && nameNow() === 'teach' && !teaching) {
     void import('./teaching').then(module => {
       teaching = module;
       if (nameNow() === 'teach') route();
@@ -1308,7 +1325,7 @@ const faces = () => Promise.all([document.fonts.load('800 40px "Sofia Sans Extra
 // up a slow phone.
 // the language the address names, and for an address that names none the visitor's own
 const named = langOfAddress(), sent = document.documentElement.lang;
-void Promise.all([useLang(named || (nameNow() === 'teach' || nameNow().startsWith('pupil-') || location.hash.startsWith('#in-class-') ? 'en' : wanted())), faces()]).then(([got]) => {
+void Promise.all([useLang(named || (trial && (nameNow() === 'teach' || nameNow().startsWith('pupil-') || location.hash.startsWith('#in-class-') || new URLSearchParams(location.search).has('pupil')) ? 'en' : wanted())), faces()]).then(([got]) => {
   // The address names a language, and its words could not be fetched. The page the server sent is in that language
   // and came with its words, so it is left as it came, at its own address. Drawn in English it would take the
   // English address and name the English page as the one a search engine should keep: a search engine that could

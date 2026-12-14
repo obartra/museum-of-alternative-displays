@@ -123,11 +123,11 @@ export function goTo(href: string): void {
 }
 
 // View and daylight belong to this piece only. Keep rendering switches out of shared links.
-export function pictureAddress(id: string, view: string | null, on: boolean, update: boolean): string {
+export function pictureAddress(id: string, view: string | null, on: boolean | null, update: boolean): string {
   const path = link('piece-' + id);
   const params = new URLSearchParams();
   if (view) params.set('view', view);
-  params.set('lights', on ? 'on' : 'off');
+  if (on !== null) params.set('lights', on ? 'on' : 'off');
   if (update && nameNow() === 'piece-' + id) {
     const url = new URL(location.href);
     url.searchParams.delete('view');
@@ -136,7 +136,7 @@ export function pictureAddress(id: string, view: string | null, on: boolean, upd
     try { history.replaceState(history.state, '', url); } catch { /* Share still works without the address bar */ }
     last = key();
   }
-  return path + '?' + params;
+  return params.size ? path + '?' + params : path;
 }
 
 /** Bring the address to that of a place without drawing anything and without a step in the history: the walk does this as the visitor moves. */

@@ -80,6 +80,12 @@ for path, html in sorted(pages.items()):
             continue
         # A named view and a guided walk are states of the page at the path.
         target = re.sub(r'(?:\?view=[a-z0-9-]+&amp;lights=(?:on|off)|#tour-(?:women|black))$', '', href)
+        if '?embed&amp;pupil' in target:
+            embed = re.fullmatch(r'([a-z-]+/)?\?embed&amp;pupil(?:&amp;view=[a-z0-9-]+&amp;lights=(?:on|off))?#embed-([a-z0-9-]+)', target)
+            if not embed or not path.startswith(f"{embed[1] or ''}teach/{embed[2]}/"):
+                wrong.append(f'{path}: incorrect pupil model {href}')
+            else:
+                target = f"{embed[1] or ''}piece/{embed[2]}/"
         if '#in-class-' in target:
             target, anchor = target.split('#', 1)
             if f'id="{anchor}"' not in plain(pages.get(target, '')):
@@ -128,7 +134,10 @@ for path in handouts:
         wrong.append(f'{path}: missing class prompt from the label')
     if '<meta name="robots" content="noindex">' not in pages[path] or 'class="pupil"' not in plain(pages[path]) or 'class="answers"' in plain(pages[path]):
         wrong.append(f'{path}: check pupil page, indexing and answers')
-expected = set(pages) - handouts
+for path in pages:
+    if path.endswith('teach/') and '<meta name="robots" content="noindex">' not in pages[path]:
+        wrong.append(f'{path}: the teacher trial is indexable')
+expected = set(pages) - handouts - {p for p in pages if p.endswith('teach/')}
 if listed != expected:
     wrong.append(f'sitemap: {len(listed - expected)} unexpected addresses, {len(expected - listed)} pages not listed')
 # The files for AI agents are written from the same data as the pages. Hold them to it: every link in the map

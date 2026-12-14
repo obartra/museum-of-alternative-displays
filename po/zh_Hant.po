@@ -721,8 +721,10 @@ msgstr "旋轉對稱"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
+msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
 msgstr "顯像管剛顯示完畫面的紅色部分。再轉幾分之一圈，下一片紅色濾光片才到螢幕前？先猜一猜。選擇「全速觀看」。沿一根輻條穿過輪心，看每片濾光片正對著什麼顏色。"
 
 #: piece/colour-wheel-television/
@@ -841,14 +843,18 @@ msgstr "能鋪滿平面的圖形"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
+#, fuzzy
+#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
 msgctxt "piece.eggcrate.class.guess.pupil"
-msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
+msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
 msgstr "想像蛋托裡的圓燈泡周圍會有怎樣的開口，畫下來。選擇「湊近看燈泡」。用手指沿1個開口描一圈。相鄰燈泡共用幾堵隔牆？"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
+#, fuzzy
+#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgctxt "piece.eggcrate.class.guess.teacher"
-msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
+msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgstr "名字讓人想到彼此留有空隙的圓窩，實際開口的邊卻是直的。順著暗線找到4格相交的地方。每對相鄰格子共用1堵牆。正方形網格用上了每個角落，還能把各燈泡的光隔開。"
 
 #: piece/led-display/
@@ -1879,8 +1885,10 @@ msgstr "給老師的參考"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
+#, fuzzy
+#| msgid "Ages {min} to {max} · {minutes} min"
 msgctxt "ui.class.time"
-msgid "Ages {min} to {max} · {minutes} min"
+msgid "Ages {min} to {max} · {minutes} min estimated"
 msgstr "{min}至{max}歲 · {minutes}分鐘"
 
 #: interface
@@ -1951,9 +1959,39 @@ msgstr "準備工作"
 
 #: interface
 #. On the piece and teacher pages.
+msgctxt "ui.teach.gather"
+msgid "Can gather materials"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printKit"
+msgid "Can gather and print"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.testKit"
+msgid "Can gather and test"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
 msgctxt "ui.teach.noneNeeded"
 msgid "No experiment kit"
 msgstr "無需實驗器材"
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.printAll"
+msgid "Print class notes and answers"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.ageKind"
+msgid "No activity of this kind covers these ages. Try another kind."
+msgstr ""
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2185,8 +2223,10 @@ msgstr "沒有活動涵蓋所有這些年齡。請縮小年齡範圍。"
 
 #: interface
 #. On the piece and teacher pages.
+#, fuzzy
+#| msgid "No exact matches. Try allowing more time or changing the equipment."
 msgctxt "ui.teach.none"
-msgid "No exact matches. Try allowing more time or changing the equipment."
+msgid "No match. Clear a filter or allow more time."
 msgstr "沒有完全符合的活動。試試增加時間或更換器材。"
 
 #: interface

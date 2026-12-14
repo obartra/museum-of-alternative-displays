@@ -1,4 +1,4 @@
-import { lessons, noteFields, noteKey, subjects, type Note } from './data/class';
+import { trialNotes, lessons, noteFields, noteKey, subjects, type Note } from './data/class';
 import { pieceById } from './data/pieces';
 import type { Tour } from './data/tours';
 import { views, type ViewInfo } from './data/views';
@@ -8,6 +8,7 @@ import { en, type UiKey } from './i18n/en';
 import type { Piece } from './data/schema';
 
 export interface Words {
+  trial: boolean;
   ui: (key: UiKey, vars?: Record<string, number>) => string;
   classroom: (key: string) => string | undefined;
   pre: string;
@@ -18,7 +19,8 @@ export interface Words {
 
 // The normal UI falls back to English. A classroom link promises a complete activity.
 export function notesFor(w: Words, id: string): Note[] {
-  const notes = lessons[id]?.notes ?? [];
+  if (!w.trial) return [];
+  const notes = trialNotes(id);
   if (!w.pre) return notes;
   return notes.filter(n =>
     ['title', 'teacher', 'time', n.kind].every(k => w.classroom('ui.class.' + k)) &&
@@ -90,19 +92,24 @@ export const pupilPath = (id: string, n: Note) => `teach/${id}/${n.kind}/`;
 // including the HTML sent to a browser with scripting disabled.
 export function pupilPage(w: Words, id: string, n: Note): string {
   const model = `${w.pre}piece/${id}/`;
-  const title = esc(w.piece(pieceById(id)!).name);
+  const piece = w.piece(pieceById(id)!);
+  const title = esc(piece.name);
+  const view = views[id]?.find(v => v.id === n.view);
+  const query = view ? `&amp;view=${view.id}&amp;lights=${n.night ? 'off' : 'on'}` : '';
+  const label = view ? w.view(id, view).label : w.ui('teach.model');
   return `<article class="pupil">
     <header><b>${esc(w.ui('site.name'))}</b>
       <button class="btn" type="button" hidden data-screen>${esc(w.ui('teach.full'))}</button></header>
     <div class="pupil-body">
       <p class="small muted">${meta(w, n)}</p>
       <h1>${title}</h1>
-      ${n.kind === 'guess' ? '' : `<img class="on-paper" src="posters/${id}-day-380.webp" width="380" height="380" alt="">`}
+      <p class="context">${esc(piece.lead)}</p>
+      ${n.kind === 'guess' ? '' : `<img class="pupil-picture" src="posters/${id}-day-380.webp" width="380" height="380" alt="">`}
       ${promptText(w, id, n)}
     </div>
     <footer>
-      ${n.view ? `<p>${esc(w.ui('teach.predict'))}</p>${modelLink(w, id, n)}` :
-        `<a href="${model}">${esc(w.ui('teach.model'))}</a>`}
+      ${view ? `<p>${esc(w.ui('teach.predict'))}</p>` : ''}
+      <a href="${w.pre}?embed&amp;pupil${query}#embed-${id}" target="_blank" rel="noopener">${esc(label)}</a>
       <button class="btn" type="button" hidden data-paper>${esc(w.ui('teach.sheet'))}</button>
     </footer>
     <p class="on-paper">${AUTHOR} · CC BY-SA 4.0<br>https://obartra.github.io/museum-of-alternative-displays/${model}</p>

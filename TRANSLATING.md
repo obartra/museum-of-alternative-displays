@@ -68,6 +68,11 @@ add its code to the `Lang` type and a line to `LANGS` there.
 
 ## Class notes
 
+Class notes are currently available only in the English trial build. Existing
+translations are kept for review. An entry marked fuzzy keeps the prior wording
+until a translator checks it against the revised English. See the [trial
+instructions](docs/class/WRITING.md#building-the-english-trial).
+
 Each note has a group of entries such as `piece.eggcrate.class.guess.*`. Translate the
 hook, practice, pupil text, answer and any equipment together. Keep the warnings. A
 prediction should name the button exactly as the model does. A note waits for this group,

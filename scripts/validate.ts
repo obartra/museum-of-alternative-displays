@@ -23,7 +23,7 @@ import { builders } from '../src/three/models';
 
 import { classKey, slots } from './i18n/catalog';
 import { materials, preparation, levels, type Supply } from '../src/data/preparation';
-import { lessons, subjects } from '../src/data/class';
+import { lessons, subjects, trialNotes } from '../src/data/class';
 
 const LOUD = /\b(pioneer\w*|legend\w*|genius|visionar\w*|revolution\w*|father of|mother of|iconic|famous\w*|renowned|brilliant|ground-?breaking|world-class|greatest|best known|celebrated|remarkable|extraordinar\w*)\b/i;
 const errors: string[] = [];
@@ -270,6 +270,8 @@ for (const [id, prep] of Object.entries(preparation)) {
     fail(id, 'check classroom equipment');
   if (Object.values(prep.perGroup).some(n => !Number.isInteger(n) || n < 1)) fail(id, 'check quantity');
 }
+const trial = Object.keys(lessons).flatMap(trialNotes);
+if (trial.filter(n => n.kind === 'argue').length * 3 > trial.length) errors.push('at most a third of trial notes may be Argue it');
 if (debates * 3 > totalNotes) errors.push('at most a third of class notes may be Argue it');
 console.log(`Class notes: ${totalNotes}, ${debates} Argue it, ${orQuestions} questions containing "or", ${eitherNotes} prompts with "or" and a question`);
 
