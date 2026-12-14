@@ -116,7 +116,12 @@ export function captionAt(tour: Tour, partId: string, at: number): string {
 /** The recording of one part in the language in use, as a whole address, or nothing. */
 export function clipOf(tour: Tour, partId: string): string {
   const part = said.tour(tour)?.parts[partId], src = part ? recording(tour, partId, part.text) : '';
-  return src ? onDevice(new URL(src, document.baseURI).href) : '';
+  if (!src) return '';
+  const url = new URL(src, document.baseURI).href;
+  // The cache may finish opening mid sentence. The guide identifies its own
+  // track by URL, including when paused. Keep that identity until we move on.
+  if (player?.src === url && !player.error && (!player.paused || player.currentTime > 0)) return url;
+  return onDevice(url);
 }
 
 /**

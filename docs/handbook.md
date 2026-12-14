@@ -202,7 +202,8 @@ With each recording the script keeps the time at which each caption of its words
 sentences of a part, a long one in pieces that fit on two lines (`src/data/captions.ts`). The
 times come from where the script put the paragraphs and from the pauses of the voice inside
 them (`scripts/tour/cues.ts`). `npx tsx scripts/tour-cues.ts` works them out for recordings
-that are already there. It needs `ffmpeg` and no key.
+that are already there. It needs `ffmpeg` and no key. It skips Esperanto
+even with `--all`, to preserve the timings measured by the voice model.
 
 The site offers a recording only beside the very words it was made from. When a part is
 reworded it falls silent until the guide is recorded again, and only that part is recorded
@@ -226,8 +227,9 @@ lists the model under Apache 2.0. Only the finished MP3 files and caption
 times go to the site. Visitors have the same player and offline option as
 for the other guides.
 
-After `npm ci`, run `npm run tour:eo -- --check` to check the text, recording
-fingerprints and caption times without downloading the model. To record
+After `npm ci`, `npm run check` verifies the files and captions for recordings that
+match the current translation. Run `npm run tour:eo -- --check` to catch missing
+or outdated recordings too. Neither check needs the model. To record
 changes, install FFmpeg and Python 3.12. Keep the model outside the checkout.
 The script checks the SHA256 digest of each of the three downloads before use.
 
@@ -251,6 +253,7 @@ can carry between sentences. The recorder reads the duration of each sound
 from the model to locate sentence boundaries. It then adjusts the timings
 for trimming, pauses and any change of pace in the finished recording.
 
+Run `npm run tour:eo` to replace missing, stale or damaged parts.
 Set `EO_TAKES` to a directory outside the checkout to keep individual takes
 with their timings for review. Check names, dates and pauses by ear. Commit
 the finished MP3 files and `src/data/tour-audio.json` together.

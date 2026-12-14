@@ -322,6 +322,43 @@ try {
   assert.match(languages[0], /\/zh-hant-/);
   await traditional.close();
 
+  // A saved copy can appear after the opening words have begun over the network.
+  // Hold that lookup back until the first caption, then check the next caption
+  // and pause control still belong to the playing track.
+  const guide = await browser.newPage({ locale: 'eo', reducedMotion: 'reduce', serviceWorkers: 'block' });
+  await guide.goto(home + 'eo/tour/women/');
+  const opening = guide.locator('audio.tour__audio').first();
+  await opening.evaluate(async audio => {
+    const cache = await caches.open('museum ' + new URL('./', document.baseURI).pathname + ' sound');
+    await cache.add(audio.src);
+    localStorage.setItem('guide-captions', 'on');
+  });
+  await guide.addInitScript(() => {
+    const delayed = new Promise(resolve => { window.releaseSound = resolve; });
+    const match = Cache.prototype.match;
+    Cache.prototype.match = async function (...args) {
+      await delayed;
+      const result = await match.apply(this, args);
+      window.soundFound = !!result;
+      return result;
+    };
+  });
+  await guide.reload();
+  await guide.locator('a.btn--go[href*="#tour-women"]').first().click();
+  const caption = guide.locator('#walk-cc:not([hidden])');
+  await caption.waitFor();
+  const first = await caption.innerText();
+  await guide.evaluate(() => window.releaseSound());
+  await guide.waitForFunction(() => window.soundFound);
+  await guide.waitForFunction(previous => {
+    const line = document.getElementById('walk-cc');
+    return line && !line.hidden && line.textContent && line.textContent !== previous;
+  }, first);
+  await guide.locator('[data-guide="play"]').click();
+  assert.ok(await caption.isVisible());
+  assert.ok(await guide.locator('.guide__time').innerText());
+  await guide.close();
+
   // First visits to a deep link must cache root-level assets for offline reloads.
   const saved = await browser.newPage({ reducedMotion: 'reduce' });
   await saved.goto(home + 'es/person/kenyon-taylor/');

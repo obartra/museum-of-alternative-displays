@@ -11,7 +11,7 @@
     "i18n:sync": "tsx scripts/i18n.ts sync",
     "typecheck": "tsc --noEmit",
     "validate": "tsx scripts/validate.ts && tsx scripts/view-spots.ts",
-    "check": "npm run i18n && npm run typecheck && npm run validate",
+    "check": "npm run i18n && npm run typecheck && npm run validate && tsx scripts/tour-esperanto.ts --check-current",
     "build": "npm run i18n && vite build",
     "crawl": "python3 scripts/crawl.py dist",
     "preview": "vite preview",
