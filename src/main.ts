@@ -909,6 +909,7 @@ function about(): void {
       <p>${tx('about.licence.2')}</p>
       <p class="small muted">${rich('about.thanks', { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
       <p class="small muted">${tx('about.author', { name: AUTHOR })}</p>
+      <p class="small muted">${tx('about.counted')}</p>
       ${changedOn()}
     </section>
     <section class="stack prose" style="--gap: 12px">

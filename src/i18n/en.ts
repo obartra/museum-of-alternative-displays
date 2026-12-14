@@ -297,6 +297,7 @@ export const en = {
   'about.licence.2': 'The licence does not cover the portraits, the recordings of the tour or the archive pictures and films. Each archive picture keeps the licence named in its credit.',
   'about.changed': 'Last changed on {date}.',
   'about.author': 'Made by {name}.',
+  'about.counted': 'Page views are counted by Cloudflare Web Analytics, without cookies.',
 } as const;
 
 export type UiKey = keyof typeof en;
