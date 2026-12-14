@@ -7,6 +7,9 @@ const MOON = sign('<path d="M16.6 12.1A7 7 0 0 1 7.9 3.4a7 7 0 1 0 8.7 8.7Z"/>',
 const OPEN = sign('<path d="M7.6 2.6h-5v5M12.4 2.6h5v5M7.6 17.4h-5v-5M12.4 17.4h5v-5"/>', 'open');
 const SHUT = sign('<path d="M4.6 4.6l10.8 10.8M15.4 4.6L4.6 15.4"/>', 'shut');
 const EYE = sign('<path d="M1.8 10s3-5.6 8.2-5.6S18.2 10 18.2 10s-3 5.6-8.2 5.6S1.8 10 1.8 10Z"/><circle cx="10" cy="10" r="2.6"/>');
+export const SEARCH = sign('<circle cx="8" cy="8" r="5.8"/><path d="M12.2 12.2 18 18"/>');
+export const FILTER = sign('<path d="M2 3h16l-6.3 7.5v5.2L8.3 17v-6.5Z"/>');
+export const RESET = sign('<path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/>');
 
 /** Picture only: the key that clears the picture of every control, and says whether it has. */
 export const bareKey = (attr: string, word: string): string =>

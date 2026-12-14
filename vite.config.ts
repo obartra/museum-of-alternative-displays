@@ -122,7 +122,8 @@ function keeper(): Plugin {
         const loaded = (await tsImport(tongues + file, import.meta.url)) as { default: Locale | { default: Locale } };
         locales[file.slice(0, -3)] = 'ui' in loaded.default ? loaded.default : loaded.default.default;
       }
-      const pages = staticPages(String(page.source), locales, changed);
+      const profiles = built.find((file) => file.type === 'chunk' && file.moduleIds.some((id) => id.endsWith('/src/data/person-bios.ts')));
+      const pages = staticPages(String(page.source), locales, changed, profiles?.fileName);
       page.source = pages.root;
       for (const file of pages.files) this.emitFile({ type: 'asset', ...file });
     },

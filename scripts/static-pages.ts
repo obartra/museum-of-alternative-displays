@@ -315,7 +315,7 @@ function missing(page: string, site: string): string {
 const faceSizes = JSON.parse(readFileSync(new URL('../public/og/people/sizes.json', import.meta.url), 'utf8')) as Record<string, [number, number]>;
 const faceSize = (file?: string): [number, number] | undefined => (file ? faceSizes[file.replace(/\.webp$/, '')] : undefined);
 
-export function staticPages(page: string, locales: Record<string, Locale>, changed: string): { root: string; files: { fileName: string; source: string }[] } {
+export function staticPages(page: string, locales: Record<string, Locale>, changed: string, profiles?: string): { root: string; files: { fileName: string; source: string }[] } {
   const site = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];
   if (!site) throw new Error('static pages: the page names no canonical address');
   const speeches = [speech('en'), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
@@ -346,6 +346,10 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       };
       let html = swap(page, /<html lang="en"/, `<html lang="${w.tag}"`);
       html = swap(html, /<base href="\.\/">/, `<base href="${up}">`);
+      // A direct visit to a person can fetch the accounts alongside the opening script.
+      if (profiles && o.name.startsWith('person-')) html = swap(html, /<\/head>/, `<link rel="modulepreload" crossorigin href="./${profiles}">\n</head>`);
+      // With a base at the museum entrance, a bare #main would leave the current label without JavaScript.
+      html = swap(html, /<a class="vh skip" href="#main">[^<]*<\/a>/, `<a class="vh skip" href="${folder || './'}#main">${esc(w.ui('site.skip'))}</a>`);
       html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(o.title)}</title>`);
       html = swap(html, /<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(o.says)}">`);
       html = swap(html, /<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${url}">\n${alternates}`);

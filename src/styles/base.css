@@ -18,6 +18,8 @@ button { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; border-radius: 2px; }
 img, svg, canvas { max-width: 100%; }
 h1, h2, h3 { text-wrap: balance; }
+/* The language links on a plain label do not need extra font subsets before the app has even opened. */
+[data-plain] a[hreflang] { font-family: system-ui, sans-serif; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* the link that skips to the page shows itself while it has the focus */
 body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto; padding: 8px 14px; clip-path: none; background: var(--ink); color: var(--wash); border-radius: 4px; font-weight: 700; }
@@ -87,6 +89,7 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
   box-shadow: inset 0 0 0 2px var(--hall), inset 0 0 0 3px color-mix(in srgb, var(--hall-ink) 70%, transparent), 0 0 0 1px var(--rim);
 }
 .tabs a[aria-current="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
+.tabs a:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; z-index: 1; }
 .tabs a.tabs__word { font-family: var(--text); font-weight: 700; font-size: var(--t-xs); background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); flex: 0 0 auto; max-width: none; padding: 0 10px; }
 .tabs a.tabs__about { display: none; }
 @media (min-width: 520px) { .tabs a.tabs__about { display: grid; } }
@@ -275,8 +278,7 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
 :root[data-lights="off"] .beyond.is-on { opacity: .17; }
 body:has(.stage.is-full) .beyond { display: none; }
 /* the same room as a still picture, behind a page that has no model to draw it */
-.beyond--still { top: 0; height: min(100vh, 860px); background: var(--day) center 30% / cover no-repeat; }
-:root[data-lights="off"] .beyond--still { background-image: var(--night); }
+.beyond--still { top: 0; height: min(100vh, 860px); object-fit: cover; object-position: center 30%; }
 /* a sideways drag on the still picture is already the model's: it starts it and turns it. Up and down stay the page's,
    and so does a pinch for as long as there is only the picture */
 .stage__box { position: relative; aspect-ratio: 1 / 1; max-height: 74vh; width: 100%; background: var(--wash-2); touch-action: pan-y pinch-zoom; }
@@ -418,7 +420,7 @@ body:has(.stage.is-full) .beyond { display: none; }
 .hero__switch .switch__knob { width: 30px; height: 30px; }
 .hero__switch .switch[aria-checked="true"] .switch__knob { transform: translateX(32px); }
 .hero__switch .switch > span:last-child { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
-.hero__words { display: grid; gap: 12px; }
+.hero__words { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; overflow-wrap: anywhere; }
 .hero__line { font-weight: 700; font-size: var(--t-xl); line-height: 1.1; letter-spacing: -.012em; max-width: 21ch; }
 @media (min-width: 620px) and (max-width: 899px) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
@@ -441,7 +443,7 @@ body:has(.stage.is-full) .beyond { display: none; }
 /* the plain ways in, for a visitor who does not think of the board as a set of links */
 .ways { display: flex; flex-wrap: wrap; gap: 12px 10px; margin: 0; }
 .ways .btn { text-decoration: none; }
-/* at the door the board is the way in. Under it stands one key, and the other ways are plain links beside it */
+/* One key and the other ways in, before the directory of halls. */
 .hero .ways { align-items: center; gap: 4px 18px; }
 .hero .ways .btn:not(.btn--go) { min-height: 44px; padding: 0; background: none; box-shadow: none; translate: none; text-decoration: underline; text-decoration-thickness: 1px; }
 .hero .ways .btn:not(.btn--go):hover { text-decoration-thickness: 2px; }
@@ -469,21 +471,41 @@ body:has(.stage.is-full) .beyond { display: none; }
 
 /* ---------- index ---------- */
 .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.catalogue { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 18px; }
+.catalogue input, .order select {
+  background: var(--plate); color: var(--ink); font: inherit; font-size: 1rem;
+  min-height: 44px; min-width: 0; border: 1.5px solid var(--ink); border-radius: 5px; padding: 6px 12px;
+}
+.find { display: flex; position: relative; align-items: center; }
+.find .ico { position: absolute; left: 12px; pointer-events: none; }
+.find input { width: 100%; padding-left: 42px; }
+.find input::placeholder { color: var(--ink-2); opacity: 1; }
+.catalogue .btn { min-height: 44px; }
+.catalogue .btn::after { content: ""; width: 8px; height: 8px; margin: -3px 0 0 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.catalogue .btn[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: 4px; }
+#applied { background: var(--ink); color: var(--wash); border-radius: 3px; min-width: 1.4em; line-height: 1.4; }
+.order { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: var(--t-s); min-width: 0; }
+.order select { cursor: pointer; font-weight: 600; }
+#choices { padding-block: 14px; border-block: 1px solid var(--line); }
+.results { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+#reset { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; flex: none; max-width: 48%; padding: 0; border: 0; background: none; font-size: var(--t-s); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
+#filters + .rows { margin-top: 4px; }
+@media (max-width: 699px) {
+  .catalogue { grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
+  .find { grid-column: 1 / -1; }
+  .catalogue .btn { padding-inline: 10px; }
+  .order { justify-content: end; }
+  .order select { padding-inline: 6px; }
+  .order span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 .filters fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .filters legend { font-weight: 700; font-size: var(--t-s); padding: 0 0 6px; }
 .filters__keys { display: flex; flex-wrap: wrap; gap: 8px 6px; align-items: center; padding-bottom: 3px; }
 /* the box that a key stands for is kept inside its key, or in a row that scrolls it would lie out past the edge of the page */
-.pill { position: relative; cursor: pointer; flex: none; }
+.pill { position: relative; cursor: pointer; flex: none; max-width: 100%; }
 .pill input { position: absolute; opacity: 0; pointer-events: none; }
-.pill span { padding: 5px 12px; font-weight: 600; white-space: nowrap; }
+.pill span { padding: 5px 12px; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
 .pill input:focus-visible + span { outline: 3px solid var(--signal); outline-offset: 2px; }
-/* on a phone each question is one row of keys that runs out past the edge of the screen and scrolls sideways, as the
-   places to look from do on a piece: four rows, and the list begins on the first screen */
-@media (max-width: 699px) {
-  .filters { gap: 10px; }
-  .filters__keys { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) 5px; scroll-padding-inline: var(--gutter); }
-  .filters__keys::-webkit-scrollbar { display: none; }
-}
 .count { font-weight: 700; }
 .stack > .count { margin-top: 18px; }
 @media (pointer: coarse) { .pill span { display: inline-flex; align-items: center; min-height: 44px; } }
@@ -491,8 +513,13 @@ body:has(.stage.is-full) .beyond { display: none; }
 .row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 /* the name over its one line, and the year over the lamp: each pair set close, as two lines of one entry */
 .row > span { display: grid; gap: 2px; line-height: 1.35; }
-.row > span:last-child { justify-items: end; }
-.row br { display: none; }
+.row > span:last-child { justify-items: end; text-align: right; }
+.row .small { overflow-wrap: anywhere; }
+@media (max-width: 599px) {
+  .row { grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 6px 12px; padding-block: 14px; }
+  .row > span:last-child { grid-column: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; text-align: left; }
+  .row .small { font-size: var(--t-s); }
+}
 .row__name { font-weight: 700; overflow-wrap: anywhere; hyphens: auto; }
 .row:hover .row__name { text-decoration: underline; text-decoration-thickness: 2px; }
 .row__year { font-size: var(--t-s); font-variant-numeric: tabular-nums; color: var(--ink-2); }
@@ -506,6 +533,7 @@ body:has(.stage.is-full) .beyond { display: none; }
 /* on a phone the way to the next piece stays under the thumb, however long the page. Not on a phone on its side,
    which is too low to give a row of the screen away: see the end of this sheet */
 @media (max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 501px) {
+  html:has(.pager) { scroll-padding-bottom: calc(62px + var(--safe-b)); }
   .pager { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 4px var(--side-r) calc(4px + var(--safe-b)) var(--side-l); flex-wrap: nowrap; border-top: 1px solid var(--line); background: var(--plate); font-size: var(--t-s); }
   .pager a { display: block; flex: 0 1 auto; min-width: 0; line-height: 46px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pager a { line-height: 44px; min-height: 44px; }
@@ -556,16 +584,21 @@ body:has(.stage.is-full) .beyond { display: none; }
 /* ---------- piece page ---------- */
 .crumb { font-weight: 700; font-size: var(--t-s); display: inline-flex; gap: 9px; align-items: center; min-height: 44px; text-decoration: none; }
 .crumb:hover span { text-decoration: underline; }
-.crumbs { display: flex; align-items: center; justify-content: space-between; gap: 0 16px; flex-wrap: wrap; }
+.crumbs { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
+.crumbs__actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .crumbs__walk { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: var(--t-s); }
 .crumbs__share { min-height: max(36px, var(--key)); padding: 4px 12px; font-size: var(--t-xs); }
+@media (max-width: 480px) {
+  .piece .crumbs { column-gap: 8px; }
+  .crumbs__share { padding-inline: 7px; }
+}
 /* under a finger each of the two is 44px tall, as the key beside them is */
 @media (pointer: coarse) { .crumb, .crumbs__walk { display: inline-flex; align-items: center; min-height: 44px; } }
 /* the one column may shrink below its widest child, or a sideways-scrolling row would stretch the page */
 .piece { display: grid; gap: 14px 44px; grid-template-columns: minmax(0, 1fr); }
 /* on a phone the picture of the piece runs from edge to edge, as the room does at the door */
 @media (max-width: 899px) { .piece > .stage:not(.is-full) { margin-inline: calc(var(--gutter) * -1); border-radius: 0; } }
-.piece > .stack > .crumbs + .plate { margin-top: 4px; }
+.piece > .stack > .embed-code[hidden] + .plate { margin-top: 10px; }
 @media (min-width: 980px) {
   .piece { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; padding-top: 10px; }
   /* not in full view: there the stage is fixed over the whole window, and this rule used to win over that one,
@@ -917,6 +950,12 @@ details.tour__words > summary { cursor: pointer; font-weight: 600; margin-bottom
 .jump { align-items: center; gap: 6px; }
 .jump__word { margin-right: 4px; font-size: var(--t-s); font-weight: 700; }
 .jump .btn { min-width: var(--key); padding: 5px 8px; }
+@media (max-width: 520px) {
+  .jump { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 5px; }
+  .jump__word { grid-column: 1 / -1; }
+  .jump .btn { min-width: 0; padding-inline: 0; }
+}
+#who-rows a { scroll-margin-top: 4rem; }
 .tourcard__more { margin: -8px 0 0; font-size: var(--t-s); font-weight: 600; }
 .tourcard__more a { display: inline-flex; align-items: center; min-height: 44px; }
 :root[data-lights="off"] :is(.tourcard, .guide.is-on) { box-shadow: inset 0 0 0 1px var(--line); }
