@@ -34,6 +34,8 @@ Read the set aloud. **Swap** in the nearest rival display. Cut anything that sur
 
 `npm run build` produces the public museum in `dist`. It includes no class sections, teacher index or pupil pages. For a separate local trial run `npm run build:trial`, `python3 scripts/crawl.py dist-trial` and `npm run preview:trial`. Open `teach/` on that preview. The output is in `dist-trial`. Keep it off the public deployment. The teacher and pupil pages carry `noindex` and stay out of both the sitemap and IndexNow. These measures do not restrict access to a URL.
 
+The Classroom trial workflow builds and crawls the separate trial, then checks the pupil links and PDFs in Chromium. It has read access and no deployment step. A separate unlisted host may serve the trial for adult review. Keep its address out of public links, deployment jobs, feeds and the sitemap. Anyone with the link can pass it on. The teacher page warns that the setups are untested. Keep the trial in English until teachers have tested the activities.
+
 The same availability rules apply to the static pages and the live museum. Record any temporary exclusion in `trialNotes` and in [the plan](PLAN.md). Keep the catalogue entries for review. Check that at most a third of the available activities are debates.
 
 ## Getting a desk activity ready
@@ -45,7 +47,7 @@ In `before`, give the room conditions, what to prepare and a check using the act
 ## Check the route through a lesson
 
 * On a phone, set both ages. Every result and starting point must suit the whole group. Choose age 12, physics, Try it and up to 6 minutes. Open the Pepper’s ghost label and go Back. Check the same results, position, focus and any open previews.
-* Add shadow play to the checklist. Check that 31 pupils working in pairs get 16 sets and 32 torches. A demonstration takes 2 torches. Add a second activity. Check the totals for simultaneous use, the room supplies and the printout.
+* Add shadow play to the checklist. Check that 31 pupils working in pairs get 16 sets and 32 torches. A demonstration takes 2 torches. Add camera obscura. Check that the torch count stays the same for consecutive activities and that the printout includes the extra materials.
 * Open the pupil link in a fresh window. Check it contains just the chosen question and its equipment. Try it with scripts off. A prediction should open on the question and lead to the named view. Keep pupil pages out of the sitemap.
 * Print just the Pepper’s ghost experiment. Check the separate discussion stays out, the answer starts on page 2 and the address and licence appear. Print from the pupil link for 1 sheet without the answer. Use Print class notes and answers on the label for both activities. Browser print should keep the whole museum label including How it works and Sources. Measure the stereoscope pair on paper at actual size.
 

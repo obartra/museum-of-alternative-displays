@@ -16,10 +16,10 @@ const torch = box(0, -8, 41, 16, green) + path('M31 -8L43 -14H52V14H43L31 8Z', i
 const glasses = box(-51, -14, 45, 28, green, 9) + box(6, -14, 45, 28, green, 9) + path('M-6 -4Q0 -10 6 -4M-55 -10H55M-41 5L-34 -2M15 5L22 -2');
 const setups: Record<string, string> = {
   'drone-show':
-    box(78, 35, 136, 99) + box(112, 23, 143, 98, '#cae7e4') +
-    path('M112 39H255M123 30H167') + label(184, 90, '21:05', 34) +
-    place(36, 82, 0, eye) + place(323, 82, 0, eye) + guide('M57 82H78M255 82H302') +
-    arrow('M233 134H261L277 119M264 119H277V132'),
+    label(180, 19, 'View from above', 14) + box(176, 31, 8, 100, '#cae7e4') +
+    label(180, 150, 'Sleeve') + place(40, 81, 0, eye) + place(320, 81, 0, eye) +
+    guide('M63 81H174M186 81H297') + label(113, 66, '21:05', 22) +
+    `<g transform="translate(360 0) scale(-1 1)">${label(113, 66, '21:05', 22)}</g>`,
   'camera-obscura':
     place(18, 83, 0, torch) + guide('M71 83H182M188 83H262') +
     box(184, 53, 92, 60, '#dbba88') + box(180, 51, 10, 64, '#bac4c8') +
@@ -27,10 +27,12 @@ const setups: Record<string, string> = {
     place(322, 83, 0, eye) + path('M71 117V127M71 122H180M180 117V127M184 32V42M184 37H276M276 32V42') +
     label(126, 145, '1 m') + label(230, 27, '10 cm') + label(158, 47, 'Foil', 13) + guide('M170 48L180 55') + label(278, 137, 'Paper', 12),
   'shadow-play':
-    path('M276 18V146H285V18Z', sheet) + path('M83 41L276 64V144Z M83 123L276 100V20Z', '#ffedb9') +
+    path('M82 40L276 145V12Z M82 124L276 19V152Z', '#ffedb9') +
+    path('M82 40L276 145V97Z M82 124L276 19V67Z', '#b8afa0') +
     place(31, 26, 16, torch) + place(31, 138, -16, torch) +
+    box(276, 10, 10, 144) + box(276, 19, 10, 48, ink) + box(276, 97, 10, 48, ink) +
     dot(186, 82, 11, gold) + dot(186, 82, 3) + label(187, 30, 'Pencil') + guide('M186 39V67') +
-    label(316, 87, 'Paper') + arrow('M41 57V107M34 64L41 57L48 64M34 100L41 107L48 100'),
+    label(318, 87, 'Paper'),
   'liquid-crystal':
     path('M65 122L170 101L254 125L148 148Z', sheet) + guide('M75 41V122M252 40V119') +
     path('M75 96L180 75L261 99L156 120Z', '#85b3c2') +
@@ -57,11 +59,12 @@ const setups: Record<string, string> = {
     path('M252 50Q259 55 270 51M249 63Q261 67 273 64M250 74Q259 77 272 74') +
     label(86, 34, '1 : 10') + label(202, 139, 'Paper', 13),
   'peppers-ghost':
-    path('M56 130H327') + box(73, 115, 128, 14, ink, 6) + box(140, 110, 31, 5, gold) +
+    path('M56 130H327') + box(73, 115, 128, 14, ink, 6) + box(142, 110, 30, 5, gold) +
     path('M203 114L105 16L100 21L198 119Z', green) +
-    place(33, 70, 0, eye) + guide('M54 70H290M156 110V70') +
-    path('M266 116L292 66L318 116Z', flame) + box(266, 116, 52, 13, gold) +
-    path('M164 114Q165 103 173 92') + label(139, 102, '45°') + label(137, 149, 'Phone') + label(291, 60, 'Toy'),
+    place(33, 70, 0, eye) + guide('M54 70H204M151 110V70') +
+    path('M209 117L227 64L245 117Z', flame) + box(207, 117, 40, 12, gold) +
+    path('M164 114Q165 103 173 92') + label(118, 100, '45°') + label(137, 149, 'Phone') +
+    label(281, 49, 'Toy') + guide('M260 49L232 66'),
   'persistence-of-vision':
     place(35, 82, 0, eye) + box(60, 59, 170, 46, '#e3c18d') + box(222, 58, 11, 48, ink) +
     box(293, 24, 46, 118, sheet) + dot(316, 54, 13, gold) + path('M300 123L319 68L332 123Z', green) +

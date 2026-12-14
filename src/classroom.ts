@@ -7,6 +7,8 @@ import { esc } from './html';
 import { en, type UiKey } from './i18n/en';
 import type { Piece } from './data/schema';
 
+export { classSources } from './data/class';
+
 export interface Words {
   trial: boolean;
   ui: (key: UiKey, vars?: Record<string, number>) => string;
@@ -57,7 +59,7 @@ const pair = `<svg class="stereo-pair" viewBox="0 0 80 25" width="80mm" height="
   <g fill="currentColor"><circle cx="15.75" cy="12" r="1.5"/><circle cx="64.25" cy="12" r="1.5"/></g>
 </svg>`;
 
-export function inClass(w: Words, p: Piece, notes: Note[]): string {
+export function inClass(w: Words, p: Piece, notes: Note[], preparation = ''): string {
   if (!notes.length) return '';
   const prompts = notes.map(n => `<div class="prompt" id="in-class-${n.kind}" tabindex="-1">
     <h3>${field(w, p.id, n, 'practice')}</h3>
@@ -69,7 +71,7 @@ export function inClass(w: Words, p: Piece, notes: Note[]): string {
   return `<section class="lesson">
     <h2 class="h-sec">${esc(w.ui('class.title'))}</h2>
     ${prompts.join('')}${credit}
-    <details class="answers"><summary>${esc(w.ui('class.teacher'))}<span class="on-paper"> · ${esc(w.piece(p).name)}</span></summary>${answers}${credit}</details>
+    <details class="answers"><summary>${esc(w.ui('class.teacher'))}<span class="on-paper"> · ${esc(w.piece(p).name)}</span></summary>${answers}${preparation}${credit}</details>
   </section>`;
 }
 

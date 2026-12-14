@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+from pathlib import Path
 from collections import defaultdict
 
 dist = (sys.argv[1] if len(sys.argv) > 1 else 'dist').rstrip('/')
@@ -140,6 +141,16 @@ for path in pages:
 expected = set(pages) - handouts - {p for p in pages if p.endswith('teach/')}
 if listed != expected:
     wrong.append(f'sitemap: {len(listed - expected)} unexpected addresses, {len(expected - listed)} pages not listed')
+# Catch invisible payload as well as exposed routes in the public build.
+if Path(dist).name == 'dist':
+    if (Path(dist) / 'teach').exists() or any('class="lesson"' in page for page in pages.values()):
+        wrong.append('public build contains classroom pages or sections')
+    if '.desk-guide' in pages['']:
+        wrong.append('public build includes trial styles')
+    for bundle in (Path(dist) / 'assets').glob('*.js'):
+        data = bundle.read_text()
+        if any(marker in data for marker in ('Boston planned', 'ui.class.teacher', 'piece.split-flap.class.', 'teach.allKit')):
+            wrong.append(f'{bundle}: public bundle contains classroom data')
 # The files for AI agents are written from the same data as the pages. Hold them to it: every link in the map
 # leads to a page, every piece page is on the map and has its label in the full file, under its own name and
 # with the sentence its page opens with.

@@ -645,7 +645,7 @@ body:has(.stage.is-full) .beyond { display: none; }
 .pager a + a { justify-content: end; text-align: right; }
 /* on a phone the way to the next piece stays under the thumb, however long the page. Not on a phone on its side,
    which is too low to give a row of the screen away: see the end of this sheet */
-@media (max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 501px) {
+@media screen and (max-width: 899px) and (orientation: portrait), screen and (max-width: 899px) and (min-height: 501px) {
   html:has(.pager) { scroll-padding-bottom: calc(max(44px, 2.25rem) + 18px + var(--safe-b)); }
   .pager { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 5px var(--side-r) calc(5px + var(--safe-b)) var(--side-l); background: var(--plate); font-size: var(--t-s); }
   .pager span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

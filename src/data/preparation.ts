@@ -1,4 +1,4 @@
-// Stock for simultaneous setups. A unit is the named object or portion.
+// Stock for consecutive activities. A unit is the named object or portion.
 // Shared supplies are gathered once for the room. Never parse quantities out of the pupil copy.
 export const materials = {
   book: 'Hardback book', tube: 'Empty cardboard tube', sleeve: 'Clear sleeve',
@@ -109,13 +109,19 @@ export const preparation: Record<string, Preparation> = {
   },
 };
 
+// Reuse loose equipment across activities. Count fresh paper and anything
+// that needs to be cut or taped into a setup separately.
+const reusable = new Set<Supply>(['torch', 'filter', 'phone']);
+
 export function supplies(ids: string[], groups: number) {
   const counts = new Map<Supply, number>();
   const shared = new Set<Supply>();
   for (const id of new Set(ids)) {
     const prep = preparation[id];
     for (const item of Object.keys(prep.perGroup) as Supply[]) {
-      counts.set(item, (counts.get(item) ?? 0) + groups * prep.perGroup[item]!);
+      const needed = groups * prep.perGroup[item]!;
+      const stock = counts.get(item) ?? 0;
+      counts.set(item, reusable.has(item) ? Math.max(stock, needed) : stock + needed);
     }
     for (const item of prep.shared ?? []) shared.add(item);
   }

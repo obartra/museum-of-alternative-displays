@@ -730,27 +730,27 @@ msgid "A whole turn seems likely if you picture 1 filter of each colour. Count t
 msgstr ""
 
 #: piece/vector-display/
-#. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
-msgctxt "piece.vector-display.class.argue.hook"
-msgid "Can a white ball turn red without an extra stroke?"
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.vector-display.class.work.hook"
+msgid "How many strokes does a plastic goal save each second?"
 msgstr ""
 
 #: piece/vector-display/
-#. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
-msgctxt "piece.vector-display.class.argue.practice"
-msgid "Choosing how to show a goal"
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.vector-display.class.work.practice"
+msgid "Rates and repeated drawing"
 msgstr ""
 
 #: piece/vector-display/
-#. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-msgctxt "piece.vector-display.class.argue.pupil"
-msgid "You want to mark a goal on a black and white Vectrex. One designer draws a bright net with the beam. Another puts red plastic over the goal. Describe the ball crossing the line in each game. Which design would make a disputed goal easier to settle?"
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.vector-display.class.work.pupil"
+msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
 msgstr ""
 
 #: piece/vector-display/
-#. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-msgctxt "piece.vector-display.class.argue.teacher"
-msgid "A red patch colours the ball as soon as its light passes through the plastic. That can signal a goal without adding strokes to each redraw. A drawn net lets the ball stay white and the goal move, at the cost of more lines to trace. A crowded drawing can flicker."
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.vector-display.class.work.teacher"
+msgid "Each post takes 1 stroke and the crossbar takes 1. That makes 3 × 50 = 150 strokes a second. The plastic saves all 150 for a fixed goal. If the goal moves, the printed lines stay behind. The beam can draw the goal in a new place each time. The programming guide suggests about 50 redraws a second to avoid flicker."
 msgstr ""
 
 #: piece/storage-tube/
@@ -792,7 +792,7 @@ msgstr ""
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.plasma-panel.class.work.pupil"
-msgid "For each of 90 plant photographs you want a bare picture, one with a leaf labelled and one with a root labelled. The PLATO projector takes 256 pictures on 1 sheet of film. Can you fit the collection? What job would you give the orange dots on the glass?"
+msgid "A PLATO terminal projects photos from behind clear glass. Orange dots on the glass can spell words. You have 90 plant photos. Each needs 3 versions, plain, leaf labelled and root labelled. Will 256 film frames hold them all? How many can you leave free by using the dots?"
 msgstr ""
 
 #: piece/plasma-panel/
@@ -1236,7 +1236,7 @@ msgstr ""
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.gyricon.class.work.pupil"
-msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
+msgid "A Gyricon sheet starts white. An electric field flips beads to show a black X. You lift the electrode. What stays on the sheet and why? Now reverse the field to erase the X. Trace the path of a black half. How far has the bead turned in all?"
 msgstr ""
 
 #: piece/gyricon/
@@ -1362,7 +1362,7 @@ msgstr ""
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.peppers-ghost.class.try.pupil"
-msgid "Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?"
+msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
 msgstr ""
 
 #: piece/peppers-ghost/
@@ -1404,7 +1404,7 @@ msgstr ""
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
 msgctxt "piece.illusion-transmitter.class.argue.hook"
-msgid "How could a close shot give Thomas the wrong credit?"
+msgid "What did Valerie Thomas add to a trick with a lamp?"
 msgstr ""
 
 #: piece/illusion-transmitter/
@@ -1416,13 +1416,13 @@ msgstr ""
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.illusion-transmitter.class.argue.pupil"
-msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
+msgid "Valerie Thomas saw a bulb appear to glow in an empty socket in 1976. Her device sent an image from one box to another. You have 12 words for a museum caption. What should it credit her with? Defend the detail you leave out."
 msgstr ""
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.illusion-transmitter.class.argue.teacher"
-msgid "The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see."
+msgid "One caption can credit Thomas with transmitting a real image between 2 boxes. Another can credit her with using curved mirrors to recreate the image at the receiving end. The first explains the purpose. The second explains how it works. The bulb illusion itself was the starting point."
 msgstr ""
 
 #: piece/fog-screen/
@@ -1896,7 +1896,19 @@ msgstr ""
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.intro"
-msgid "Explore light, colour and moving images with short activities for ages 9 to 18. Share a model on phones or a projector and print the questions with answers on a separate sheet."
+msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.trial"
+msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.shape"
+msgid "Open a bright shape on black"
 msgstr ""
 
 #: interface
@@ -1945,6 +1957,12 @@ msgstr ""
 #. On the piece and teacher pages.
 msgctxt "ui.teach.equipment"
 msgid "Preparation"
+msgstr ""
+
+#: interface
+#. On the piece and teacher pages.
+msgctxt "ui.teach.allKit"
+msgid "Can gather, print and test"
 msgstr ""
 
 #: interface
@@ -2130,7 +2148,7 @@ msgstr ""
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.total"
-msgid "Supplies for all selected activities at once. Allow extra time to gather and test them."
+msgid "Run the activities in turn. Reuse torches, phones and polarising sheets. Allow time to gather and test the kit."
 msgstr ""
 
 #: interface
@@ -4550,7 +4568,7 @@ msgstr ""
 #: hall-1/water-curtain
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.water-curtain.how.1"
-msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first and each row above leaves a moment later, so the drops keep their places and the picture falls whole."
+msgid "A bar hangs over a basin, with a nozzle every few centimetres and a fast magnetic valve behind each. A computer reads the picture one row at a time and opens a valve for each dark dot. The bottom row leaves first. In this model each row above it leaves a moment later. The lower drops have been falling for longer and are moving faster. The gaps between rows grow and the picture stretches."
 msgstr ""
 
 #: hall-1/water-curtain
@@ -4622,7 +4640,7 @@ msgstr ""
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
 msgctxt "piece.water-curtain.view.across.hint"
-msgid "From here the drops read as a picture: the time, falling whole into the basin. Each lasts about a second."
+msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
 msgstr ""
 
 #: hall-1/water-curtain
@@ -4634,7 +4652,7 @@ msgstr ""
 #: hall-1/water-curtain
 #. Line shown while the visitor is at that place.
 msgctxt "piece.water-curtain.view.under.hint"
-msgid "The bottom row of the picture leaves first. Each row above it leaves a moment later, so the shape holds as it falls."
+msgid "The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen."
 msgstr ""
 
 #: hall-1/mechanical-television

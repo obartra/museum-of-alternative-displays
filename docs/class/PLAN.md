@@ -2,17 +2,22 @@
 
 ## Independent review and trial
 
-The 54 records and their catalogues remain in the repository. The English trial offers 51 activities on 48 pieces. There are 13 experiments, 2 predictions, 19 calculations and 17 discussions. The [illustrated guide](review/trial/illustrated-guide.pdf) groups the experiments by the preparation they need. Each desk activity now has a [setup drawing](review/trial/setups.png) next to the materials and on the teacher print. Other previews show the exhibit. All times are estimates. No physical or classroom trials have been reported.
+The 54 records and their catalogues remain in the repository. The English trial offers 50 activities on 47 pieces. There are 13 experiments, 2 predictions, 19 calculations and 16 discussions. The [illustrated guide](review/trial/illustrated-guide.pdf) groups the experiments by the preparation they need. Each desk activity now has a [setup drawing](review/trial/setups.png) next to the materials and on the teacher print. Other previews show the exhibit. All times are estimates. No physical or classroom trials have been reported.
 
 | Held back from the trial | Why | What would warrant another look |
 |---|---|---|
 | LED drop lens | Source and Desk. [Science Buddies](https://www.sciencebuddies.org/stem-activities/water-drop-lens) magnifies newspaper type. [Exploratorium](https://www.exploratorium.edu/snacks/pixels-pictures-phones) uses a microscope of at least 10× for phone pixels. The two sources do not establish that water near a pupil’s phone is worth the risk. | A supported dry alternative or evidence of safe and repeatable results on 3 different phones. The LED calculation stays. |
 | Shape display | Source. The [inFORM paper](https://trackr-media.tangiblemedia.org/publishedmedia/Papers/527-inFORM%20Dynamic%20Physical%20Affordances/Published/PDF) has a ball rolling down a slope. It does not teach the book and 2 tubes demonstration. | A teaching source for the apparatus and a class test that relates it to independent pin heights. |
+| Quantum dot volume | Copy and swap. The cube sum works for any material. The label already gives the direction of the colour change. | A measurement that connects size to colour without asking pupils to recite the label. |
 | Drone debate | Once. Both activities turn on the view from the opposite stand. | A different tradeoff that pupils can test. Keep the sleeve experiment. |
+
+The vector display question now counts strokes for a fixed goal, then asks what happens when the goal moves. [Vectrex Programming, Screen updates](https://www.playvectrex.com/designit/chrissalo/screenupdates.htm) suggests about 50 redraws a second to avoid flicker. This is a working rate, not a limit on the console. The plasma question now explains how the picture reaches the glass. The Gyricon question starts with what stays visible when the electrode lifts. The caption for Valerie Thomas asks what to credit her with. The water curtain label now describes the widening gaps in the model.
+
+The sleeve drawing looks down from above. Shadow play shows the shadows on the paper. The toy in Pepper’s ghost stands just behind the sheet, and teachers can open a white star on black for the reflection. The materials list assumes activities run in turn. It reuses torches, phones and polarising sheets.
 
 The wheel prediction now uses the slow view with the entire disc in frame. The eggcrate prediction asks pupils to count sides without dragging the model. Pupil links open the stage without an answer or a link into the teacher section. Keep pictures off the prediction screen until pupils choose the model.
 
-The age filter requires the entire group to fit. There are 4 matches for ages 9 to 11, 38 for 12 to 14, 39 for 15 to 16 and 12 for 16 to 18. These ranges overlap. The oldest group still has no desk activity and nothing within 5 minutes. The subject counts are 18 maths, 16 physics, 12 design and technology, 3 art and 2 history and credit.
+The age filter requires the entire group to fit. There are 4 matches for ages 9 to 11, 39 for 12 to 14, 37 for 15 to 16 and 10 for 16 to 18. These ranges overlap. The oldest group still has no desk activity and nothing within 5 minutes. The subject counts are 18 maths, 16 physics, 11 design and technology, 3 art and 2 history and credit.
 
 See the [trial checks](WRITING.md#check-the-route-through-a-lesson). Before using the activities with pupils, an adult should run each desk setup with the actual materials and record setup time separately in the [desk trial log](review/trial/desk-trials.csv). The [preparation guide](review/trial/ghost.pdf) is an example of a teacher print. Stop if the effect is unreliable or a safety warning is missing. No outreach has taken place. The earlier decisions below describe earlier drafts.
 

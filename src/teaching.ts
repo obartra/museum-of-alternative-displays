@@ -27,7 +27,7 @@ const option = (v: string | number, label: string) => `<option value="${v}">${la
 
 function filters(w: Words, all: ReturnType<typeof activities>) {
   const select = (key: 'subject' | 'kind' | 'age' | 'oldest' | 'minutes' | 'equipment', options: string[]) =>
-    `<label>${esc(w.ui(`teach.${key}`))}<select name="${key}">${option('', esc(w.ui(key === 'oldest' ? 'teach.single' : 'teach.any')))}${options.join('')}</select></label>`;
+    `<label>${esc(w.ui(`teach.${key}`))}<select name="${key}">${option('', esc(w.ui(key === 'oldest' ? 'teach.single' : key === 'equipment' ? 'teach.allKit' : 'teach.any')))}${options.join('')}</select></label>`;
   const ages = Array.from({ length: 10 }, (_, i) => option(i + 9, String(i + 9)));
   const kit = [
     option('none', esc(w.ui('teach.noneNeeded'))), option('gather', esc(w.ui('teach.gather'))),
@@ -79,6 +79,7 @@ function preview(w: Words, id: string, n: Note) {
       ${prep ? `<div class="preparation">${equipment(w, [id])}
         ${prep.partners ? `<p>${esc(w.ui('teach.pairs'))}</p>` : ''}
         ${advice(w, id)}
+        ${id === 'peppers-ghost' ? `<p><a class="btn" href="teach/shape.svg" target="_blank" rel="noopener">${esc(w.ui('teach.shape'))}</a></p>` : ''}
         <label class="add-kit" hidden><input type="checkbox" value="${id}"> ${esc(w.ui('teach.add'))}</label>
         <button hidden type="button" class="text-key" data-jump="materials">${esc(w.ui('teach.plan'))}</button>
       </div>` : ''}
@@ -139,6 +140,7 @@ export function teach(w: Words): string {
   });
   return `<div class="teach stack">
     <h1>${esc(w.ui('teach.title'))}</h1><p class="lead">${esc(w.ui('teach.intro'))}</p>
+    <p class="small"><b>${esc(w.ui('teach.trial'))}</b></p>
     ${filters(w, all)}${planner(w)}
     <section class="starting"><h2 class="h-sec">${esc(w.ui('teach.start'))}</h2>
       <div class="starters">${starters(w, all)}</div></section>
@@ -362,7 +364,7 @@ export function wireTeach(w: Words) {
       void printSheet(`<h1>${pieceName(w, id!)}</h1>
         <img class="print-picture" src="posters/${id}-day-760.webp" alt="">
         <p class="lead">${esc(w.piece(p).lead)}</p>
-        ${inClass(w, p, [n])}<div class="print-prep">${before}</div>`);
+        ${inClass(w, p, [n], before && `<div class="print-prep">${before}</div>`)}`);
     }
   });
 }

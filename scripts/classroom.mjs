@@ -72,6 +72,9 @@ try {
   const shadows = page.locator('.activities > [data-id="shadow-play"]');
   await shadows.locator('.preview > summary').click();
   await shadows.locator('.add-kit input').check();
+  const camera = page.locator('.activities > [data-id="camera-obscura"]');
+  await camera.locator('.preview > summary').click();
+  await camera.locator('.add-kit input').check();
   await shadows.locator('[data-jump=materials]').click();
   await page.fill('[name=count]', '31');
   assert((await page.innerText('.shopping')).includes('32 × Battery torch'));
@@ -123,6 +126,28 @@ try {
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     assert.equal(await page.locator('.print-notes').count(), 0);
   }
+  // The merged Index keeps its search and the trial filter together on Back.
+  await page.goto(site + 'index/?gl=off');
+  await page.waitForSelector('body[data-ready]');
+  const filters = page.locator('#filters');
+  await filters.locator('[name=query]').fill('eggcrate');
+  await filters.locator('[name=class]').evaluate(box => box.click());
+  await page.locator('a[href="piece/eggcrate/"]:visible').first().click();
+  await page.waitForSelector('.lesson');
+  await page.goBack();
+  await page.waitForSelector('#filters');
+  assert.equal(await filters.locator('[name=query]').inputValue(), 'eggcrate');
+  assert(await filters.locator('[name=class]').isChecked());
+
+  await page.goto(site + 'teach/?gl=off');
+  await page.waitForSelector('.teach-filter:visible');
+  await page.click('#lang');
+  await page.click('[data-lang=ca]');
+  await page.waitForURL('**/ca/index/**');
+  await page.waitForSelector('#filters');
+  assert.equal(await filters.locator('[name=class]').count(), 0);
+  assert.equal(await page.locator('.teach, .lesson').count(), 0);
+
   console.log(`Checked ${checked} pupil pages, ${checked} activity prints and ${shown.length} labels.`);
 } finally {
   await browser.close();

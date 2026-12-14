@@ -45,8 +45,8 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'flaps', kind: 'detail', label: 'Go close to the leaves', hint: 'Behind each numeral stands a sheaf of waiting leaves, hinged on pins round a drum. Two pips hold the top one up.' },
   ],
   'water-curtain': [
-    { id: 'across', kind: 'person', label: 'Stand across the room', hint: 'From here the drops read as a picture: the time, falling whole into the basin. Each lasts about a second.' },
-    { id: 'under', kind: 'detail', label: 'Look up at the valves', hint: 'The bottom row of the picture leaves first. Each row above it leaves a moment later, so the shape holds as it falls.' },
+    { id: 'across', kind: 'person', label: 'Stand across the room', hint: 'Read the time in the falling drops. Watch the figures grow taller as they approach the basin.' },
+    { id: 'under', kind: 'detail', label: 'Look up at the valves', hint: 'The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen.' },
   ],
   'flip-disc': [
     { id: 'night', kind: 'person', label: 'Wait after dark', hint: 'The discs still hold the time, but the board makes no light of its own, so after dark it cannot be read.', dark: true },

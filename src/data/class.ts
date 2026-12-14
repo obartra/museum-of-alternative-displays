@@ -34,6 +34,7 @@ export const lessons: Record<string, Lesson> = { ...early, ...late };
 // Retain the reviewed copy and its translations while these activities are on hold.
 export function trialNotes(id: string): Note[] {
   return (lessons[id]?.notes ?? []).filter(n =>
+    id !== 'quantum-dot' &&
     !(id === 'led-display' && n.kind === 'try') &&
     !(id === 'shape-display' && n.kind === 'try') &&
     !(id === 'drone-show' && n.kind === 'argue'));

@@ -350,6 +350,13 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
   // the same place in the other languages: only those that have a page for it, since a tour is not told in all of them
   const others = (name: string) => all.filter(({ pages }) => pages.some((o) => o.name === name)).map(({ w, pages }) => ({ w, path: pages.find((o) => o.name === name)!.path }));
   const files: { fileName: string; source: string }[] = [];
+  if (trial) files.push({
+    fileName: 'teach/shape.svg',
+    source: `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100" style="background:black">
+      <title>White star on black</title>
+      <path fill="white" d="M50 24 L57 42 L77 43 L61 55 L66 75 L50 63 L34 75 L39 55 L23 43 L43 42Z"/>
+    </svg>`,
+  });
   const listed: { url: string; pictures: string[] }[] = [];
   let root = '';
   for (const { w, pages } of all) {

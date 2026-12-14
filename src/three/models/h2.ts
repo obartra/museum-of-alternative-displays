@@ -1413,10 +1413,8 @@ export function colourWheel(): Built {
   return {
     views: {
       set: { at: [0, 0.85, 2.6], to: [0, 0.72, 0], fov: 34, play: 0.2 },
-      // The class compares diametrically opposite sectors. Frame the whole disc in the trial.
-      wheel: import.meta.env?.MODE === 'trial'
-        ? { at: [0, AXLE, 3.08], to: [0, AXLE, FACE], fov: 32, play: 0.1 }
-        : { at: [0.75, 1, 1.05], to: [0.1, 0.78, 0.25], fov: 32, play: 0.1 },
+      // Keep opposite sectors in view together.
+      wheel: { at: [0, AXLE, 3.08], to: [0, AXLE, FACE], fov: 32, play: 0.1 },
     },
     root, inDark: 'glows', glow: 0xcfd6ff, view: [20, 8], surface: s.canvas,
     update: ({ t, view }) => {

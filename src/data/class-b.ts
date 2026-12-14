@@ -9,7 +9,7 @@ export const late: Record<string, Lesson> = {
       subject: 'physics', practice: 'Partial reflection',
       hook: 'Stand a ghost above a phone with clear plastic.',
       kit: 'Phone, stiff clear plastic sheet and a small toy',
-      pupil: 'Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?',
+      pupil: 'Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?',
       teacher: 'Dim the room and adjust the tilt until the shape appears upright. The plastic reflects the bright shape and lets light from the toy through. The black background adds little light. One sheet does the work of one side of Science World’s pyramid. The theatre model reflects a figure lit in a pit instead of a phone.',
       source: { kind: 'archive', label: 'Pepper’s Ghost: Hologram Illusion, Science World', url: 'https://www.scienceworld.ca/resource/peppers-ghost-hologram-illusion/' },
     }, {
@@ -24,9 +24,9 @@ export const late: Record<string, Lesson> = {
     notes: [{
       kind: 'argue', ages: [12, 17], minutes: 6,
       subject: 'history', practice: 'Giving credit for an invention',
-      hook: 'How could a close shot give Thomas the wrong credit?',
-      pupil: 'Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?',
-      teacher: 'The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see.',
+      hook: 'What did Valerie Thomas add to a trick with a lamp?',
+      pupil: 'Valerie Thomas saw a bulb appear to glow in an empty socket in 1976. Her device sent an image from one box to another. You have 12 words for a museum caption. What should it credit her with? Defend the detail you leave out.',
+      teacher: 'One caption can credit Thomas with transmitting a real image between 2 boxes. Another can credit her with using curved mirrors to recreate the image at the receiving end. The first explains the purpose. The second explains how it works. The bulb illusion itself was the starting point.',
     }],
   },
   'fog-screen': {

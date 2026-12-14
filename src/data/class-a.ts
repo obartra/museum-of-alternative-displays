@@ -114,11 +114,12 @@ export const early: Record<string, Lesson> = {
   },
   'vector-display': {
     notes: [{
-      kind: 'argue', ages: [10, 15], minutes: 5,
-      subject: 'design', practice: 'Choosing how to show a goal',
-      hook: 'Can a white ball turn red without an extra stroke?',
-      pupil: 'You want to mark a goal on a black and white Vectrex. One designer draws a bright net with the beam. Another puts red plastic over the goal. Describe the ball crossing the line in each game. Which design would make a disputed goal easier to settle?',
-      teacher: 'A red patch colours the ball as soon as its light passes through the plastic. That can signal a goal without adding strokes to each redraw. A drawn net lets the ball stay white and the goal move, at the cost of more lines to trace. A crowded drawing can flicker.',
+      kind: 'work', ages: [10, 15], minutes: 5,
+      subject: 'maths', practice: 'Rates and repeated drawing',
+      hook: 'How many strokes does a plastic goal save each second?',
+      pupil: 'On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?',
+      teacher: 'Each post takes 1 stroke and the crossbar takes 1. That makes 3 × 50 = 150 strokes a second. The plastic saves all 150 for a fixed goal. If the goal moves, the printed lines stay behind. The beam can draw the goal in a new place each time. The programming guide suggests about 50 redraws a second to avoid flicker.',
+      source: { kind: 'reference', label: 'Vectrex Programming, Screen updates', url: 'https://www.playvectrex.com/designit/chrissalo/screenupdates.htm' },
     }],
   },
   'storage-tube': {
@@ -132,10 +133,10 @@ export const early: Record<string, Lesson> = {
   },
   'plasma-panel': {
     notes: [{
-      kind: 'work', ages: [10, 15], minutes: 6,
+      kind: 'work', ages: [12, 15], minutes: 6,
       subject: 'maths', practice: 'Counting combinations',
       hook: 'How can 270 views of plants fit on 256 frames?',
-      pupil: 'For each of 90 plant photographs you want a bare picture, one with a leaf labelled and one with a root labelled. The PLATO projector takes 256 pictures on 1 sheet of film. Can you fit the collection? What job would you give the orange dots on the glass?',
+      pupil: 'A PLATO terminal projects photos from behind clear glass. Orange dots on the glass can spell words. You have 90 plant photos. Each needs 3 versions, plain, leaf labelled and root labelled. Will 256 film frames hold them all? How many can you leave free by using the dots?',
       teacher: 'Photographing each version needs 90 × 3 = 270 frames. That leaves 14 without a place. Putting only the bare pictures on film uses 90 frames and leaves 166 free. The terminal can draw either label in glowing orange over the same photograph. The letters have to line up with the projected image.',
       source: { kind: 'paper', label: 'Kirby and others, Design of a Computer-Controlled, Random-Access Slide Projector Interface, Air Force Human Resources Laboratory (1975)', url: 'https://files.eric.ed.gov/fulltext/ED114073.pdf' },
     }],
@@ -307,10 +308,10 @@ export const early: Record<string, Lesson> = {
   // Hall 5
   gyricon: {
     notes: [{
-      kind: 'work', ages: [13, 18], minutes: 7,
+      kind: 'work', ages: [11, 14], minutes: 6,
       subject: 'physics', practice: 'Electric fields and rotation',
       hook: 'Can you erase a letter by switching off the power?',
-      pupil: 'Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?',
+      pupil: 'A Gyricon sheet starts white. An electric field flips beads to show a black X. You lift the electrode. What stays on the sheet and why? Now reverse the field to erase the X. Trace the path of a black half. How far has the bead turned in all?',
       teacher: 'The X stays black when the electrode lifts. A field turns the differently charged halves of each bead. Removing the field leaves them in place. Reversing it brings white back to the front and erases the X. Each complete flip takes half a turn. The total travel is 2 × 180 = 360 degrees, even if a bead turns back along the same path. The beads outside the X stay still.',
       source: { kind: 'press', label: 'The Future of Electronic Paper, interview with Nicholas Sheridon and photograph of the X', url: 'https://thefutureofthings.com/3081-the-future-of-electronic-paper/' },
       also: { kind: 'paper', label: 'Sheridon and colleagues, The Gyricon rotating ball display, abstract via Crossref', url: 'https://api.crossref.org/works/10.1889/1.1985284' },
