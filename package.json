@@ -17,6 +17,7 @@
     "preview": "vite preview",
     "build:trial": "npm run i18n && vite build --outDir dist-trial",
     "preview:trial": "vite preview --outDir dist-trial",
+    "tour:eo": "npm run i18n && tsx scripts/tour-esperanto.ts",
     "posters": "node scripts/posters.mjs",
     "cutouts": "node scripts/cutouts.mjs"
   },

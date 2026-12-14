@@ -138,6 +138,12 @@ export async function findKept(): Promise<void> {
       const got = await store.match(asked);
       if (got) copies.set(asked.url, URL.createObjectURL(await got.blob()));
     }
+    // A tour page can have drawn its players before the cache opened. Give those
+    // players their offline copies too, without interrupting a visitor mid track.
+    for (const player of document.querySelectorAll<HTMLAudioElement>('audio.tour__audio')) {
+      const saved = copies.get(player.src);
+      if (saved && player.paused && player.currentTime === 0) player.src = saved;
+    }
   } catch { /* the recordings come from the network, as before */ }
 }
 /**

@@ -2267,6 +2267,168 @@
     "cues": [0.1, 2.1, 4.97, 8.97, 12.29, 18.86, 23.7, 27.41, 30.59, 34.96],
     "rests": [7.97, 22.7, 36.72]
    }
+  },
+  "eo": {
+   "start": {
+    "file": "00-start.c0cda7d6.mp3",
+    "mark": "e5dba90c",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "4d4b3755",
+    "seconds": 28,
+    "cues": [0.1, 2.03, 5.84, 10.3, 14.56, 17.28, 21.86],
+    "rests": [13.56, 27.57]
+   },
+   "braille-display": {
+    "file": "01-braille-display.6b167958.mp3",
+    "mark": "b6f680ae",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "bee74714",
+    "seconds": 55.2,
+    "cues": [0.1, 2.9, 7.49, 9.99, 12.23, 16.4, 21.28, 26.38, 33.13, 40.6, 45.55, 49.2],
+    "rests": [14.5, 39.6, 54.77]
+   },
+   "cathode-ray-tube": {
+    "file": "02-cathode-ray-tube.593e1859.mp3",
+    "mark": "7c9d7d46",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "d8bae372",
+    "seconds": 78.1,
+    "cues": [0.1, 1.98, 6.23, 10.55, 14.21, 20.89, 24.25, 29.71, 32.81, 37.46, 41.94, 46.9, 48.8, 52.64, 57.3, 60.86, 64.94, 68.31, 71.16, 75.3],
+    "rests": [18.99, 63.94, 77.68]
+   },
+   "microled": {
+    "file": "03-microled.d85481a9.mp3",
+    "mark": "af11a82c",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "6ff92aa4",
+    "seconds": 53.8,
+    "cues": [0.1, 5.5, 9.88, 12.53, 17.3, 21.03, 22.96, 26.31, 30.26, 32.54, 34.64, 39.08, 43.57, 45.43, 49.14],
+    "rests": [15.4, 42.57, 53.34]
+   },
+   "quantum-dot": {
+    "file": "04-quantum-dot.b55b4715.mp3",
+    "mark": "aae8a0a9",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "99114beb",
+    "seconds": 71.4,
+    "cues": [0.1, 4.6, 7.85, 12.47, 16.24, 21.14, 26.57, 29.63, 33.61, 36.8, 43.37, 47.96, 53.58, 55.34, 59.7, 66.2],
+    "rests": [24.67, 52.58, 70.92]
+   },
+   "shadow-play": {
+    "file": "05-shadow-play.93af9d62.mp3",
+    "mark": "1f60562a",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "d8506602",
+    "seconds": 76.8,
+    "cues": [0.1, 1.83, 4.01, 10.2, 13.15, 14.96, 22.27, 25.05, 29.94, 32.76, 35.51, 39.15, 42.33, 46.05, 49.82, 53.92, 58.35, 63.96, 66.89, 69.07, 74.29],
+    "rests": [20.37, 62.96, 76.35]
+   },
+   "scanned-laser": {
+    "file": "06-scanned-laser.c881262a.mp3",
+    "mark": "ab74c159",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "29014de8",
+    "seconds": 70.6,
+    "cues": [0.1, 3.16, 6.73, 10.67, 17.14, 20.2, 25.41, 30.75, 32.51, 37.75, 43.64, 51.3, 55.91, 57.99, 63.01, 66.41],
+    "rests": [15.24, 50.3, 70.14]
+   },
+   "projection-mapping": {
+    "file": "07-projection-mapping.0984eb1b.mp3",
+    "mark": "dc61f52e",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "c011d443",
+    "seconds": 72.4,
+    "cues": [0.1, 4.17, 7.25, 10.48, 12.74, 17.03, 23.93, 30.13, 32.91, 37.7, 42.16, 46.3, 48.32, 52.37, 55.93, 59.54, 62.53, 67.69],
+    "rests": [22.03, 54.93, 71.92]
+   },
+   "electrophoretic-ink": {
+    "file": "08-electrophoretic-ink.503b9dd4.mp3",
+    "mark": "2eb9a665",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "042eb5c4",
+    "seconds": 73.8,
+    "cues": [0.1, 2.83, 4.74, 8.82, 11.38, 13.74, 19.4, 24.49, 29.22, 32.08, 35.76, 38.68, 43.19, 48.67, 51.44, 53.57, 58.67, 62.49, 68.05, 70.65],
+    "rests": [22.59, 57.67, 73.41]
+   },
+   "electrowetting": {
+    "file": "09-electrowetting.2586d759.mp3",
+    "mark": "d2b9760f",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "0a033b84",
+    "seconds": 73.2,
+    "cues": [0.1, 4.13, 7.73, 12.32, 16.07, 19.02, 21.01, 26.42, 31.02, 34.79, 38.27, 41.71, 44.57, 47.41, 50.4, 54.49, 57.43, 63.86, 67.18],
+    "rests": [24.52, 62.86, 72.72]
+   },
+   "electrochromic": {
+    "file": "10-electrochromic.2e987a49.mp3",
+    "mark": "854d69be",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "6b17e7eb",
+    "seconds": 85.2,
+    "cues": [0.1, 4.42, 8.89, 11.16, 17.05, 20.27, 25.5, 31.55, 33.7, 37.12, 43.24, 46.57, 50.04, 55, 58.58, 62.5, 67.17, 69.56, 73.41, 77.94, 80.4],
+    "rests": [29.65, 72.41, 84.73]
+   },
+   "illusion-transmitter": {
+    "file": "11-illusion-transmitter.feacabf4.mp3",
+    "mark": "92865c4c",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "4dc1b811",
+    "seconds": 64.2,
+    "cues": [0.1, 2.31, 6.08, 10.65, 16.91, 20.72, 24.53, 28.57, 33.6, 37.73, 40.62, 43.8, 46.87, 51.34, 57.29, 61.13],
+    "rests": [22.63, 56.29, 63.75]
+   },
+   "static-volume": {
+    "file": "12-static-volume.e6a98e25.mp3",
+    "mark": "441af26c",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "ee168a5c",
+    "seconds": 59.3,
+    "cues": [0.1, 2.95, 5.37, 10, 13.3, 17.21, 21.4, 23.82, 29.04, 35.49, 37.87, 40.84, 46.95, 51.11, 54.81],
+    "rests": [11.4, 34.49, 58.88]
+   },
+   "holography": {
+    "file": "13-holography.a1509ea6.mp3",
+    "mark": "94d840b5",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "9dd94dc4",
+    "seconds": 73.6,
+    "cues": [0.1, 2.37, 5.83, 9.99, 12.46, 15.14, 18.4, 20.98, 27.99, 36, 38.9, 41.83, 44.52, 47.77, 50.77, 56.14, 63.17, 66.5, 71.81],
+    "rests": [26.09, 62.17, 73.18]
+   },
+   "cave": {
+    "file": "14-cave.f4e57ee7.mp3",
+    "mark": "880d34fa",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "79f4a740",
+    "seconds": 64.5,
+    "cues": [0.1, 3.35, 6.39, 10.16, 13.46, 16.99, 22.84, 27.59, 30.66, 34.82, 37.06, 39.15, 45.07, 49.67, 55.79, 60.84],
+    "rests": [20.94, 48.67, 64.05]
+   },
+   "end": {
+    "file": "15-end.7a091f99.mp3",
+    "mark": "b74e855b",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "a5588ea5",
+    "seconds": 47,
+    "cues": [0.1, 2.81, 7.13, 12.05, 16.5, 21.24, 24.14, 29.48, 33.98, 38.49, 43.95],
+    "rests": [11.05, 28.48, 46.53]
+   }
   }
  },
  "black": {
@@ -3836,6 +3998,118 @@
     "seconds": 33.6,
     "cues": [0.1, 2.16, 5.05, 8.27, 10.89, 16.01, 20.21, 24.06, 28.5, 31.62],
     "rests": [7.27, 23.06, 33.22]
+   }
+  },
+  "eo": {
+   "start": {
+    "file": "00-start.d354cf57.mp3",
+    "mark": "bf5258cb",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "92ed43c6",
+    "seconds": 32.3,
+    "cues": [0.1, 3.75, 6.87, 12.11, 14.91, 18.61, 22.95, 26.96, 29.84],
+    "rests": [11.11, 25.96, 31.86]
+   },
+   "cathode-ray-tube": {
+    "file": "01-cathode-ray-tube.4f40407f.mp3",
+    "mark": "01d1d78b",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "09b0266a",
+    "seconds": 81.8,
+    "cues": [0.1, 1.98, 6.22, 10.54, 15.91, 19.27, 24.74, 28.59, 32.16, 35.9, 40.92, 44.56, 47.53, 53.25, 56.23, 61.16, 64.94, 68.13, 71.66, 76.57],
+    "rests": [14.01, 67.13, 81.32]
+   },
+   "numitron": {
+    "file": "02-numitron.1f7c7577.mp3",
+    "mark": "78984b96",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "96dafbdb",
+    "seconds": 53.5,
+    "cues": [0.1, 2.25, 5.18, 9.48, 15.93, 19.02, 24.95, 29.99, 33.22, 37.02, 40.78, 43.43, 47, 50.88],
+    "rests": [14.03, 39.78, 53.07]
+   },
+   "field-emission": {
+    "file": "03-field-emission.c6df5449.mp3",
+    "mark": "c1080194",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "b76c9092",
+    "seconds": 68.6,
+    "cues": [0.1, 5.83, 8, 12.83, 17.02, 21.86, 26.6, 30.06, 34.98, 39.36, 42.97, 46.52, 51.98, 55.48, 58.71, 64.49],
+    "rests": [19.96, 54.48, 68.16]
+   },
+   "projection-mapping": {
+    "file": "04-projection-mapping.acbe8623.mp3",
+    "mark": "673f4786",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "ef85498e",
+    "seconds": 56.1,
+    "cues": [0.1, 5.06, 10.22, 16.9, 23.7, 29.55, 31.96, 34.94, 38.19, 44.03, 49.38, 53.18],
+    "rests": [15, 43.03, 55.66]
+   },
+   "electrochromic": {
+    "file": "05-electrochromic.58858d5d.mp3",
+    "mark": "0bcb1c92",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "0051e569",
+    "seconds": 65,
+    "cues": [0.1, 5.25, 8.47, 13.14, 14.9, 21.57, 23.71, 28.97, 32.28, 36.72, 40.79, 44.37, 48.29, 53.77, 57.5, 60.6],
+    "rests": [19.67, 52.77, 64.55]
+   },
+   "illusion-transmitter": {
+    "file": "06-illusion-transmitter.6a8cd9e2.mp3",
+    "mark": "efc4af32",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "252e73ac",
+    "seconds": 60.8,
+    "cues": [0.1, 3.78, 7.03, 9.45, 13.28, 17.89, 22.51, 27.12, 31.63, 36.31, 38.85, 42, 49.03, 52.58, 58.62],
+    "rests": [15.99, 48.03, 60.31]
+   },
+   "stereoscope": {
+    "file": "07-stereoscope.9f54e477.mp3",
+    "mark": "0dee041c",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "a14bdd61",
+    "seconds": 84.2,
+    "cues": [0.1, 5.04, 9.4, 12.64, 19.64, 22.12, 26.69, 30.78, 34.5, 38.75, 44.05, 48.45, 53, 58.76, 62.85, 66.35, 73.3, 77.19, 79.77],
+    "rests": [17.74, 72.3, 83.72]
+   },
+   "lenticular": {
+    "file": "08-lenticular.0ee7d345.mp3",
+    "mark": "5e3daec9",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "34a6feb9",
+    "seconds": 56,
+    "cues": [0.1, 1.9, 5.22, 6.73, 13.3, 17.96, 22.45, 28, 31.43, 34.22, 37.04, 40.45, 45.25, 50.19, 53.3],
+    "rests": [11.4, 49.19, 55.5]
+   },
+   "head-mounted": {
+    "file": "09-head-mounted.24ea8360.mp3",
+    "mark": "dbc0996f",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "f15e6702",
+    "seconds": 58.8,
+    "cues": [0.1, 3.61, 6.64, 9.76, 16.13, 19.56, 22.14, 25.39, 28.96, 33.94, 35.76, 38.86, 41.98, 45.59, 49.3, 55.31],
+    "rests": [14.23, 54.31, 58.33]
+   },
+   "end": {
+    "file": "10-end.8c258eda.mp3",
+    "mark": "81c98cb3",
+    "voice": "eo-gosia-medium",
+    "model": "esperanto-voice-v0.2.1",
+    "recipe": "a02c19ab",
+    "seconds": 42,
+    "cues": [0.1, 2.74, 6.27, 10.31, 14.44, 20.19, 24.84, 28.96, 34.52, 39.34],
+    "rests": [9.31, 27.96, 41.57]
    }
   }
  }

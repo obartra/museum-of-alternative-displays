@@ -180,7 +180,7 @@ tour and that the model can speak. The workflow **Tour audio** runs it:
    voices of the account, each with a sample to listen to.
 3. Put the id of the voice in `tour/voices.json`: under `default` for one guide in every
    language, or under a language code for a voice of its own. `leaveOut` names the
-   languages that get no recording because the model does not speak them. `waiting` holds
+   languages skipped by ElevenLabs. Esperanto is recorded separately. `waiting` holds
    voices that are chosen and not yet in use. The script names them in its summary,
    records nothing with them, and passes over a language whose only voice waits. To use one, move its id up to `voices`: the next recording
    then speaks every part of that language again.
@@ -205,7 +205,7 @@ them (`scripts/tour/cues.ts`). `npx tsx scripts/tour-cues.ts` works them out for
 that are already there. It needs `ffmpeg` and no key.
 
 The site offers a recording only beside the very words it was made from. When a part is
-reworded it falls silent until the workflow is run again, and only that part is recorded
+reworded it falls silent until the guide is recorded again, and only that part is recorded
 again. A change to the voice, the model or the delivery records every part again. The words
 are always there to read, so the tour works without sound.
 
@@ -214,6 +214,37 @@ only from a click, and remembers it for the player the sound was started on. So 
 that takes up a tour, on a link or on a button, starts the opening words then and there,
 and the click that asks for a stop makes the guide ready, without a sound, so that she can
 begin by herself when the visitor has arrived.
+
+#### The Esperanto guide
+
+For Esperanto we use the Gosia voice from
+[esperanto-voice v0.2.1](https://github.com/LaPingvino/esperanto-voice/releases/tag/v0.2.1).
+The release lists the voice and its settings under CC0 1.0. It adapts a Polish
+Piper voice to Esperanto. It runs on the recorder's machine. Visitors get the
+same MP3 player, captions and offline option as for the other languages.
+
+After `npm ci`, run `npm run tour:eo -- --check` to check the text, recordings and
+caption times without a speech model. To record changes, install FFmpeg and
+Python 3.12. Download `eo-gosia-medium.onnx` and `eo-gosia-medium.onnx.json` from
+that release into the same directory outside the checkout. The script checks
+both files against their SHA256 digests.
+
+```sh
+python3 -m venv /tmp/guide-venv
+. /tmp/guide-venv/bin/activate
+python3 -m pip install piper-tts==1.9.1
+export EO_MODEL=/path/to/eo-gosia-medium.onnx
+npm run tour:eo
+```
+
+Edit pronunciation hints in `scripts/tour/eo-words.ts`. The captions keep the
+translator's spelling. The recorder speaks one sentence at a time and measures
+its length before putting the paragraphs together. The delivery settings for
+pauses, pace and volume are shared with the other guides. To keep individual
+takes for review, set `EO_TAKES` to a fresh directory outside the checkout.
+Use a new directory if the voice or settings change. Check names, dates and
+pauses by ear. Commit only the finished MP3 files and `src/data/tour-audio.json`
+for a new recording.
 
 ## Archive pictures
 
