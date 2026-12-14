@@ -1,7 +1,8 @@
 import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
+import { fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { SEG, SEG_LINES, bigTime, clockStrokes, dotMatrix, dots, now, segClock } from '../../sims/draw';
+import { SEG, SEG_LINES, bigTime, clockStrokes, dotMatrix, dots, now } from '../../sims/draw';
 
 const UP = new THREE.Vector3(0, 1, 0);
 
@@ -588,32 +589,38 @@ function sheetNumeral(d: number, z: number, w: number, foot: number): THREE.Buff
  */
 function envelopeGeo(r: number, h: number, seg = 52): THREE.BufferGeometry {
   const q = r - 0.024;
-  const outer = spline([[0, 0], [r * 0.93, 0, 1], [r, 0.03], [r, h * 0.8], [r * 0.94, h * 0.9], [r * 0.7, h * 0.975], [r * 0.3, h], [r * 0.16, h * 1.03], [r * 0.1, h * 1.09], [0, h * 1.1]], 4);
-  const inner = spline([[0, 0.05], [q * 0.9, 0.05, 1], [q, 0.085], [q, h * 0.8], [q * 0.93, h * 0.89], [q * 0.68, h * 0.957], [q * 0.3, h * 0.98], [0, h * 0.984]], 4);
-  return G.merge([outer, inner].map((p) => new THREE.LatheGeometry(p.map(([x, y]) => new THREE.Vector2(x, y)), seg)));
+  // Keep the long barrel straight. Splining across its full height bows the wall and
+  // magnifies the window reflection across the numeral. Return down the inside.
+  const shoulder = spline([[r, h * 0.8], [r * 0.94, h * 0.9], [r * 0.7, h * 0.975], [r * 0.3, h], [r * 0.16, h * 1.03], [r * 0.1, h * 1.09], [0, h * 1.1]], 3);
+  const inside = spline([[q, h * 0.8], [q * 0.93, h * 0.89], [q * 0.68, h * 0.957], [q * 0.3, h * 0.98], [0, h * 0.984]], 3);
+  const profile = [[0, 0], [r * 0.93, 0], [r, 0.03], [r, 0.06], ...shoulder, ...inside.reverse(), [q, 0.085], [q * 0.9, 0.05], [0, 0.05]];
+  return new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), seg);
 }
 
 /** Nixie tubes: ten shaped cathodes stacked in neon behind a mesh anode. The one that is energised glows. */
 export function nixie(): Built {
   const root = G.group();
   const on = M.glow(0xff6418, 3), aura = M.add(null, 0xff4a08, 0.3);
-  const sheet = new THREE.MeshStandardMaterial({ color: 0x6d7277, metalness: 0.5, roughness: 0.55, side: THREE.DoubleSide });
-  const gauze = meshMat(meshTexture(40, 26), 0.26), glass = M.bulb(0x9fb1ae, 0.72, 0x3a1200);
+  const sheet = new THREE.MeshStandardMaterial({ color: 0x94999b, metalness: 0.5, roughness: 0.55, side: THREE.DoubleSide });
+  const gauze = meshMat(meshTexture(28, 22), 0.45), glass = M.bulb(0x9fb1ae, 0.72, 0x3a1200);
+  glass.specularIntensity = 0.38;
   const mica = new THREE.MeshStandardMaterial({ color: 0xa89a7c, roughness: 0.5, transparent: true, opacity: 0.55 });
   const dark = new THREE.MeshStandardMaterial({ color: 0x1b1c1e, roughness: 0.7, metalness: 0.3, side: THREE.DoubleSide });
   const nickel = ink(0xb4b8bc), brass = ink(0xb08d4a);
   // From the front of the tube to the back. This is the usual order: it lets the numerals in front hide the lit one least.
   const ORDER = [6, 7, 5, 8, 4, 3, 9, 2, 0, 1], zOf = (d: number) => (4.5 - ORDER.indexOf(d)) * 0.03;
   // All six tubes are alike inside, so every shape is made once and shared.
-  const stack = G.merge(ORDER.map((d) => sheetNumeral(d, zOf(d), 0.009, 0.125)));
-  const glowing = (d: number, r: number) => G.merge(numeralCurves(d).map((c) => new THREE.TubeGeometry(c, Math.max(16, c.points.length * 6), r, 12, c.closed).translate(0, 0, zOf(d))));
-  const core = ORDER.map((_, d) => glowing(d, 0.021)), sheath = ORDER.map((_, d) => glowing(d, 0.05));
+  const stack = G.merge(ORDER.map((d) => sheetNumeral(d, zOf(d), 0.009, 0.115)));
+  const glowing = (d: number, r: number) => G.merge(numeralCurves(d).map((c) => new THREE.TubeGeometry(c, Math.max(16, c.points.length * 6), r, 10, c.closed).translate(0, 0, zOf(d))));
+  const core = ORDER.map((_, d) => glowing(d, 0.016)), sheath = ORDER.map((_, d) => glowing(d, 0.039));
   const shell = envelopeGeo(0.29, 1.3);
   const cage = new THREE.CylinderGeometry(0.235, 0.235, 0.98, 48, 1, true).translate(0, 0.62, 0);
   const back = new THREE.CylinderGeometry(0.228, 0.228, 0.96, 28, 1, true, Math.PI * 0.62, Math.PI * 0.76).translate(0, 0.62, 0);
   const micas = G.merge([0.12, 1.12].map((y) => new THREE.CylinderGeometry(0.25, 0.25, 0.01, 36).translate(0, y, 0)));
   const xs = [-1.78, -1.12, -0.33, 0.33, 1.12, 1.78];
   const metal: THREE.Object3D[] = [], sockets: THREE.Object3D[] = [];
+  // Side posts carry the anode past the mica discs. Ceramic collars keep the metalwork apart.
+  const ceramic = ink(0xd8cfb7);
   const tubes = xs.map((x) => {
     const g = G.group(); g.position.set(x, 0.36, 0);
     // the numerals themselves throw no shadow worth drawing through glass and gauze, and a glow throws none at all
@@ -628,11 +635,19 @@ export function nixie(): Built {
     // the frame of the anode: a hoop round each end of the gauze and a strip down each edge of the screen
     for (const y of [0.14, 1.1]) metal.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.238, 0.238, 0.024, 36, 1, true), nickel), x, 0.36 + y, 0));
     for (const s of [-1, 1]) metal.push(G.box(0.03, 0.98, 0.012, nickel, [x + s * 0.216, 0.98, -0.088], 0));
+    for (const sign of [-1, 1]) {
+      const px = x + sign * 0.222;
+      metal.push(G.rod([px, 0.39, -0.065], [px, 1.53, -0.065], 0.009, nickel, 8));
+      for (const y of [0.46, 1.50]) {
+        sockets.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.032, 12), ceramic), px, y, -0.065));
+        metal.push(studs([[px, y + 0.016, -0.065]], 0.014, nickel));
+      }
+    }
     // a lead for every numeral and one for the anode, up through the glass of the base
     for (let i = 0; i < 11; i++) { const a = (i / 11) * Math.PI * 2; metal.push(G.rod([x + Math.cos(a) * 0.17, 0.37, Math.sin(a) * 0.17], [x + Math.cos(a) * 0.17, 0.485, Math.sin(a) * 0.17], 0.006, nickel, 5)); }
     // the socket: a bakelite ring in a brass ferrule
     sockets.push(G.cyl(0.33, 0.1, ink(0x15130f), [x, 0.33, 0], 32, 0.31));
-    metal.push(G.cyl(0.345, 0.03, brass, [x, 0.324, 0], 32));
+    metal.push(G.cyl(0.328, 0.03, brass, [x, 0.324, 0], 32));
     return { hot, lit: -1 };
   });
   // A small neon lamp for each dot of the colons, on a brass stalk: two wires in a bulb, and the glow sits on them.
@@ -683,6 +698,28 @@ export function vfd(): Built {
     if (g < 2) { colons.push((px + dw * 0.14 - 384) * K); px += dw * 0.55; }
   }
 
+  // Cut ends leave a dark insulating gap at each junction. Use the very same masks for
+  // the phosphor in daylight and the light it gives off, including the two isolated dots.
+  const print = (ctx: CanvasRenderingContext2D, pattern: number[], dotsOn: boolean, colour: string) => {
+    ctx.fillStyle = colour;
+    const w = dw * 0.16, reach = (dw - w) / 2, rise = (dw * 1.85 - w) / 2;
+    for (const [i, x] of digits.entries()) {
+      for (const k of SEG[pattern[i]]) {
+        const [x0, y0, x1, y1] = SEG_LINES[k], vertical = x0 === x1;
+        const a = (vertical ? rise / 2 : reach) - 1.6, b = w / 2;
+        ctx.save();
+        ctx.translate(384 + x / K + (x0 + x1 - 1) * reach, 128 + (1 - (y0 + y1) / 2) * rise);
+        if (vertical) ctx.rotate(Q);
+        ctx.beginPath(); ctx.moveTo(-a, 0); ctx.lineTo(-a + b, -b); ctx.lineTo(a - b, -b);
+        ctx.lineTo(a, 0); ctx.lineTo(a - b, b); ctx.lineTo(-a + b, b); ctx.closePath(); ctx.fill();
+        ctx.restore();
+      }
+    }
+    if (dotsOn) for (const x of colons) for (const sg of [-1, 1]) {
+      ctx.beginPath(); ctx.arc(384 + x / K, 128 + sg * dw * 0.33, w / 2, 0, 2 * Math.PI); ctx.fill();
+    }
+  };
+
   // The envelope: a glass tray sealed face down on a glass plate with a line of frit. The inside of the tray is drawn
   // as well as the outside, which is what gives the glass its thickness.
   const glass = M.glass(0x8fa9a4, 0.04, 0.7);
@@ -699,7 +736,7 @@ export function vfd(): Built {
   dc.fillStyle = '#050606'; dc.fillRect(0, 0, 768, 256);
   dc.strokeStyle = '#232825'; dc.lineWidth = 1.5;
   for (const x of digits) for (let i = 0; i < 8; i++) { const px = x / K + 384 + (i - 3.5) * 9; dc.beginPath(); dc.moveTo(px, 216); dc.lineTo(px + (i - 3.5) * 2, 256); dc.stroke(); }
-  segClock(dc, 768, 256, { h: 0, m: 0, s: 0, ms: 0, hhmm: '', hhmmss: '', digits: [8, 8, 8, 8, 8, 8] }, '#3b443e', null, true, 0);
+  print(dc, digits.map(() => 8), true, '#606d62');
   day.tex.needsUpdate = true;
   const lit = M.lit(s, 1.7, 0.2); lit.color.set(0xffffff); lit.map = day.tex;
   const phosphor = G.plane(PW, PH, lit, [0, y, -0.088]); phosphor.userData.noShadow = true;
@@ -717,9 +754,9 @@ export function vfd(): Built {
       metal.push(G.box(0.014, 0.012, 0.06, steel, [x + sg * (w / 2 - 0.03), y - h / 2 - 0.006, -0.06], 0));
     }
   };
-  for (const x of digits) gridAt(x, 0.33, 0.6);
+  for (const x of digits) gridAt(x, 0.345, 0.60);
   for (const x of colons) gridAt(x, 0.1, 0.42);
-  root.add(put(new THREE.Mesh(G.merge(cells), meshMat(meshTexture(120, 36), 0.4)), 0, y, -0.03));
+  root.add(put(new THREE.Mesh(G.merge(cells), meshMat(meshTexture(90, 28, false), 0.5)), 0, y, -0.03));
 
   // Filaments: hair-thin wires stretched across the front between two pressed supports, one of which carries the
   // feather springs that keep them taut. They run too cool for their glow to be seen by day.
@@ -727,7 +764,7 @@ export function vfd(): Built {
   const wires: THREE.BufferGeometry[] = [];
   for (let i = 0; i < 4; i++) {
     const fy = y - 0.27 + i * 0.18;
-    wires.push(new THREE.CylinderGeometry(0.003, 0.003, 2.7, 5).rotateZ(Q).translate(0, fy, 0.05));
+    wires.push(new THREE.CylinderGeometry(0.003, 0.003, 2.625, 5).rotateZ(Q).translate(-0.026, fy, 0.05));
     const spring = G.box(0.075, 0.008, 0.022, steel, [1.322, fy + 0.012, 0.05], 0); spring.rotation.z = 0.33;
     metal.push(G.box(0.04, 0.014, 0.014, steel, [-1.338, fy, 0.05], 0), spring);
   }
@@ -780,14 +817,20 @@ export function vfd(): Built {
     metal.push(bolts([[sx * 1.46, 0.22, -0.1465]], 0.022, 'z'));
   }
   root.add(weld(M.steel(), ...metal), weld(M.plastic(0xffffff, 0.55), ...body));
+  let shown = '';
   return {
     root, inDark: 'glows', glow: 0x58ffd8, view: [18, 8], zoom: 1.08, surface: s.canvas,
     views: { grid: { at: [-1.75, 1, 0.75], to: [-0.95, 0.78, 0], play: 0.3 } },
     update: ({ lights }) => {
-      s.ctx.fillStyle = '#040807'; s.ctx.fillRect(0, 0, 768, 256);
-      segClock(s.ctx, 768, 256, now(), '#7dffe6', '#0d2a26', true, 14);
-      s.tex.needsUpdate = true;
       fil.emissiveIntensity = 0.03 + 0.22 * (1 - lights);
+      const time = now();
+      if (time.hhmmss === shown) return;
+      shown = time.hhmmss;
+      s.ctx.fillStyle = '#040807'; s.ctx.fillRect(0, 0, 768, 256);
+      s.ctx.shadowColor = '#43ffd2'; s.ctx.shadowBlur = 10;
+      print(s.ctx, time.digits, time.s % 2 === 0, '#7dffe6');
+      s.ctx.shadowBlur = 0;
+      s.tex.needsUpdate = true;
     },
   };
 }
@@ -807,35 +850,41 @@ export function numitron(): Built {
   const on = M.glow(0xffb45a, 3), off = new THREE.MeshStandardMaterial({ color: 0x5a5d61, metalness: 0.6, roughness: 0.5 });
   const haze = M.add(null, 0xff9236, 0.5); haze.vertexColors = true;
   const glass = M.bulb(0x9fb1ae, 0.72, 0x2a1500), shell = envelopeGeo(0.29, 0.98, 44);
+  glass.specularIntensity = 0.38;
   const nickel = ink(0xb9bdc1), steel = ink(0x9aa0a6), china = ink(0xe3dfd4);
   // One filament: a fine coil of tungsten wire. All twenty-eight are this one shape, lying along x or stood on end.
   const LEN = 0.19, Q = Math.PI / 2;
   const coil = new THREE.TubeGeometry(new Coil(LEN, 0.009, 10), 70, 0.0036, 4);
   // A lit filament is too bright to see as a wire from any distance: it reads as a soft bar of light. Three shells of
   // glow round the coil, each fainter than the one inside it.
-  const glare = G.merge([[0.015, 1], [0.025, 0.5], [0.037, 0.24]].map(([r, k]) => {
+  const glare = G.merge([[0.013, 0.9], [0.019, 0.36], [0.026, 0.15]].map(([r, k]) => {
     const geo = new THREE.CapsuleGeometry(r, LEN - 0.012, 2, 12).rotateZ(Q).toNonIndexed();
     geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(k), 3));
     return geo;
   }));
   const metal: THREE.Object3D[] = [], dull: THREE.Object3D[] = [], paint: THREE.Object3D[] = [];
   const Y0 = 0.42;
-  const tubes = [-1.14, -0.42, 0.42, 1.14].map((x) => {
-    const g = G.group(); g.position.set(x, Y0, 0);
-    const segs: Record<string, { wire: THREE.Mesh; bloom: THREE.Mesh }> = {};
-    const ends: [number, number][] = [];
+  // Only three draws for all the coils and their bloom. Repartition the fixed
+  // placements into hot and cold sets once a minute, even across a day change.
+  const poses: THREE.Matrix4[] = [];
+  const cold = new THREE.InstancedMesh(coil, off, 28), hot = new THREE.InstancedMesh(coil, on, 28);
+  const bloom = new THREE.InstancedMesh(glare, haze, 28);
+  for (const m of [cold, hot, bloom]) { m.userData.noShadow = true; m.count = 0; root.add(m); }
+  for (const x of [-1.14, -0.42, 0.42, 1.14]) {
     for (const k of 'abcdefg') {
       const [x0, y0, x1, y1] = SEG_LINES[k];
-      const ax = (x0 - 0.5) * 0.25, ay = 0.3 + y0 * 0.25, bx = (x1 - 0.5) * 0.25, by = 0.3 + y1 * 0.25;
-      const wire = put(new THREE.Mesh(coil, off), (ax + bx) / 2, (ay + by) / 2, 0.04), bloom = put(new THREE.Mesh(glare, haze), (ax + bx) / 2, (ay + by) / 2, 0.04);
-      if (x0 === x1) { wire.rotation.z = Q; bloom.rotation.z = Q; }
-      wire.userData.noShadow = true; bloom.visible = false;
-      segs[k] = { wire, bloom };
-      g.add(wire, bloom);
-      ends.push([ax, ay], [bx, by]);
+      const vertical = x0 === x1;
+      const cx = x + (x0 + x1 - 1) * 0.125, cy = Y0 + 0.3 + (y0 + y1) * 0.125;
+      poses.push(new THREE.Matrix4().makeRotationZ(vertical ? Q : 0).setPosition(cx, cy, 0.04));
+      // Both ends of the helix finish one coil radius off axis. Take each to its own
+      // staked terminal, with an insulating eyelet where it passes through the plate.
+      for (const sign of [-1, 1]) {
+        const px = cx + (vertical ? -0.009 : sign * LEN / 2);
+        const py = cy + (vertical ? sign * LEN / 2 : 0.009);
+        metal.push(G.rod([px, py, -0.06], [px, py, 0.046], 0.005, nickel, 6));
+        paint.push(G.rod([px, py, -0.056], [px, py, -0.044], 0.012, china, 8));
+      }
     }
-    // each filament is strung between its own two posts, which stand in a dark plate behind it
-    for (const [px, py] of ends) metal.push(G.rod([x + px, Y0 + py, -0.06], [x + px, Y0 + py, 0.047], 0.006, nickel, 6));
     dull.push(put(sheetOf(0.4, 0.68, 0.05, 0.02, ink(0x1f2123)), x, Y0 + 0.55, -0.066));
     // Behind the plate the posts are gathered to nine leads, which go down through the glass of the base to the pins:
     // one for each filament, one they all share, and one spare.
@@ -843,14 +892,12 @@ export function numitron(): Built {
       const a = ((i + 1) / 10) * Math.PI * 2 + Q, px = Math.cos(a) * 0.16;
       metal.push(G.rod([x + px, Y0 + 0.01, Math.sin(a) * 0.16 - 0.02], [x + px * 0.8, Y0 + 0.27 + 0.05 * Math.abs(Math.sin(a)), -0.082], 0.006, nickel, 5));
     }
-    g.add(new THREE.Mesh(shell, glass));
-    root.add(g);
+    root.add(put(new THREE.Mesh(shell, glass), x, Y0, 0));
     // the socket: a ceramic ring on a steel saddle held down by two screws
     paint.push(G.cyl(0.33, 0.09, china, [x, Y0 - 0.045, 0], 24, 0.31));
     const saddle = put(sheetOf(0.52, 0.88, 0.2, 0.012, steel, 6), x, 0.365, 0); saddle.rotation.x = -Q;
     metal.push(saddle, studs([[x, 0.371, 0.375], [x, 0.371, -0.375]], 0.022, nickel));
-    return { segs, shown: -1 };
-  });
+  }
   // A pair of pilot lamps for the colon, on a stalk that runs up behind them.
   const lampGlass: THREE.BufferGeometry[] = [], lampGlow: THREE.BufferGeometry[] = [];
   const bulbShape = spline([[0, -0.06], [0.036, -0.06, 1], [0.042, 0.01], [0.026, 0.055], [0, 0.066]], 4).map(([r, y]) => new THREE.Vector2(r, y));
@@ -866,17 +913,26 @@ export function numitron(): Built {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) dull.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.052, 0.04, 12), ink(0x151515)), sx * 1.45, -0.02, sz * 0.38));
   root.add(G.rbox(3.1, 0.36, 0.95, 0.04, M.steel(), [0, 0.18, 0]), vents(1.2, 0.16, 5, [0, 0.19, 0.476]));
   root.add(weld(M.steel(), ...metal), weld(M.plastic(0xffffff, 0.85), ...dull), weld(M.ceramic(), ...paint));
+  let shown = '';
   return {
     root, inDark: 'glows', glow: 0xffc98a, view: [20, 9], zoom: 1.1,
     // far enough back that a square frame holds the whole figure
     views: { filaments: { at: [1.82, 1.17, 1.08], to: [1.14, 0.97, 0.02] } },
     update: () => {
-      const d = now().digits;
-      tubes.forEach((tb, i) => {
-        if (tb.shown === d[i]) return;
-        tb.shown = d[i];
-        for (const k of 'abcdefg') { const hot = SEG[d[i]].includes(k); tb.segs[k].wire.material = hot ? on : off; tb.segs[k].bloom.visible = hot; }
+      const time = now();
+      if (time.hhmm === shown) return;
+      shown = time.hhmm;
+      cold.count = hot.count = bloom.count = 0;
+      poses.forEach((pose, i) => {
+        if (SEG[time.digits[Math.floor(i / 7)]].includes('abcdefg'[i % 7])) {
+          hot.setMatrixAt(hot.count++, pose);
+          bloom.setMatrixAt(bloom.count++, pose);
+        } else cold.setMatrixAt(cold.count++, pose);
       });
+      for (const m of [cold, hot, bloom]) {
+        m.instanceMatrix.needsUpdate = true;
+        m.computeBoundingBox(); m.computeBoundingSphere();
+      }
     },
   };
 }
@@ -951,41 +1007,69 @@ export function plasma(): Built {
 export function fed(): Built {
   const root = G.group();
   const COLS = 13, ROWS = 7, P = 0.15, W = COLS * P, D = ROWS * P, N = COLS * ROWS;
-  const xz = (i: number): [number, number] => [((i % COLS) - (COLS - 1) / 2) * P, (Math.floor(i / COLS) - (ROWS - 1) / 2) * P];
-  // The cathode plate, from the bottom up. Row lines of metal on a resistive layer. A tip on the line for every dot.
-  // An insulator with a well round each tip. Over that the gate: column lines of metal film, with a hole over every tip.
-  const metal: THREE.BufferGeometry[] = [];
-  for (let r = 0; r < ROWS; r++) metal.push(new THREE.BoxGeometry(W + 0.1, 0.006, P * 0.72).translate(-0.05, 0.075, (r - (ROWS - 1) / 2) * P));
-  const cone = new THREE.ConeGeometry(0.036, 0.11, 16);
-  for (let i = 0; i < N; i++) { const [x, z] = xz(i); metal.push(cone.clone().translate(x, 0.133, z)); }
-  for (let c = 0; c < COLS; c++) {
-    const strip = new THREE.Shape(), x = (c - (COLS - 1) / 2) * P, hw = P / 2 - 0.011;
-    strip.moveTo(x - hw, -D / 2); strip.lineTo(x + hw, -D / 2); strip.lineTo(x + hw, D / 2); strip.lineTo(x - hw, D / 2);
-    for (let r = 0; r < ROWS; r++) { const hole = new THREE.Path(); hole.absarc(x, (r - (ROWS - 1) / 2) * P, 0.042, 0, Math.PI * 2, true); strip.holes.push(hole); }
-    metal.push(new THREE.ExtrudeGeometry(strip, { depth: 0.012, bevelEnabled: false, curveSegments: 14 }).rotateX(Math.PI / 2).translate(0, 0.206, 0));
+  // Show one representative source under each phosphor stripe. All three beams
+  // carry electrons, not coloured light. It is the coating above that supplies RGB.
+  const pitch = P / 3;
+  const stripeX = (c: number) => (c - (COLS * 3 - 1) / 2) * pitch;
+  const rowZ = (r: number) => (r - (ROWS - 1) / 2) * P;
+  const rows: THREE.BufferGeometry[] = [];
+  for (let r = 0; r < ROWS; r++) rows.push(new THREE.BoxGeometry(W + 0.1, 0.006, P * 0.72).translate(-0.05, 0.075, rowZ(r)));
+  root.add(new THREE.Mesh(G.merge(rows), M.copper()));
+
+  // One continuous strip of gate foil per column. Cut its holes just once,
+  // then repeat the strip, the cold cathode and the wall of its well.
+  const half = pitch * 0.43, strip = new THREE.Shape();
+  strip.moveTo(-half, -D / 2); strip.lineTo(half, -D / 2);
+  strip.lineTo(half, D / 2); strip.lineTo(-half, D / 2);
+  for (let r = 0; r < ROWS; r++) {
+    const hole = new THREE.Path();
+    hole.absarc(0, rowZ(r), 0.017, 0, Math.PI * 2, true);
+    strip.holes.push(hole);
   }
-  root.add(new THREE.Mesh(G.merge(metal), new THREE.MeshStandardMaterial({ color: 0x8a8f96, metalness: 0.85, roughness: 0.3 })));
-  // the insulator is clear, so the tips show in their wells from the side where the panel has been cut open
-  const clear: THREE.BufferGeometry[] = [new THREE.CylinderGeometry(1, 1, 0.116, 4, 1, true).rotateY(Math.PI / 4).scale(W / Math.SQRT2, 1, D / Math.SQRT2).translate(0, 0.136, 0)];
-  for (let i = 0; i < N; i++) { const [x, z] = xz(i); clear.push(new THREE.CylinderGeometry(0.052, 0.052, 0.116, 14, 1, true).translate(x, 0.136, z)); }
-  root.add(new THREE.Mesh(G.merge(clear), M.glass(0xd8cba6, 0.08, 0.45)));
+  const foil = new THREE.ShapeGeometry(strip, 6).rotateX(-Math.PI / 2);
+  const edges = [-half, half].map(x => new THREE.PlaneGeometry(D, 0.004).rotateY(Math.PI / 2).translate(x, -0.002, 0));
+  const gate = new Swarm(G.merge([foil, ...edges]),
+    new THREE.MeshStandardMaterial({ color: 0x80939f, metalness: 0.65, roughness: 0.38, side: THREE.DoubleSide }), COLS * 3);
+  const tips = new Swarm(new THREE.ConeGeometry(0.014, 0.11, 10, 1, true), M.dark(), N * 3);
+  const insulator = M.glass(0xd8cba6, 0.06, 0.26);
+  insulator.specularIntensity = 0.1;
+  insulator.forceSinglePass = true;
+  const wells = new Swarm(new THREE.CylinderGeometry(0.019, 0.019, 0.116, 10, 1, true), insulator, N * 3);
+  const pos = new Float32Array(N * 3 * 6), col = new Float32Array(pos.length);
+  for (let c = 0; c < COLS * 3; c++) {
+    const x = stripeX(c);
+    gate.put(c, x, 0.194, 0);
+    for (let r = 0; r < ROWS; r++) {
+      const i = r * COLS * 3 + c, z = rowZ(r);
+      tips.put(i, x, 0.133, z);
+      wells.put(i, x, 0.136, z);
+      pos.set([x, 0.188, z, x, 0.94, z], i * 6);
+    }
+  }
+  for (const group of [gate, tips, wells]) {
+    group.done(); group.mesh.frustumCulled = true; root.add(group.mesh);
+  }
+  // A clear cut edge of the insulator exposes the wells and row conductors.
+  root.add(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.116, 4, 1, true).rotateY(Math.PI / 4)
+    .scale(W / Math.SQRT2, 1, D / Math.SQRT2).translate(0, 0.136, 0), insulator));
   // The face plate. By day its phosphor shows as pale stripes in a black surround, three to a dot. Lit, they glow.
   const ph = screen(832, 448);
   ph.ctx.setTransform(2, 0, 0, 2, 0, 0);
   const day = screen(832, 448), dc = day.ctx, HUES = ['#ff4a3a', '#4dff6a', '#4a7bff'];
   dc.setTransform(2, 0, 0, 2, 0, 0);
   dc.fillStyle = '#060608'; dc.fillRect(0, 0, 416, 224);
-  for (let i = 0; i < N; i++) ['#8f7d78', '#7f8f7b', '#7a8294'].forEach((tint, k) => { dc.fillStyle = tint; dc.fillRect(4 + (i % COLS) * 32 + k * 8.4, 5 + Math.floor(i / COLS) * 32, 6.4, 22); });
+  const stripe = (x: number, k: number) => x * 32 + (k + 0.5) * 32 / 3 - 4;
+  for (let i = 0; i < N; i++) ['#8f7d78', '#7f8f7b', '#7a8294'].forEach((tint, k) => { dc.fillStyle = tint; dc.fillRect(stripe(i % COLS, k), 5 + Math.floor(i / COLS) * 32, 8, 22); });
   day.tex.needsUpdate = true;
   const phMat = M.lit(ph, 1.7, 0); phMat.side = THREE.DoubleSide; phMat.color.set(0xffffff); phMat.map = day.tex;
   const phosphor = G.plane(W, D, phMat, [0, 0.94, 0]); phosphor.rotation.x = -Math.PI / 2; phosphor.userData.noShadow = true;
-  const face = G.pane(W + 0.24, D + 0.24, 0.09, [0, 0.99, 0]); face.rotation.x = -Math.PI / 2;
-  root.add(phosphor, face, weld(M.plastic(0xffffff, 0.45), G.box(W + 0.24, 0.06, D + 0.24, ink(0x101214), [0, 0.03, 0], 0.01), G.box(W, 0.012, D, ink(0x3a2f1c), [0, 0.066, 0], 0)));
+  const glass = M.glass(0xb9c9c6, 0.06), edge = groundEdge();
+  const face = sheetOfGlass(W + 0.24, D + 0.24, 0.09, glass, edge, [0, 0.985, 0]); face.rotation.x = -Math.PI / 2;
+  root.add(phosphor, weld(M.plastic(0xffffff, 0.45), G.box(W + 0.24, 0.06, D + 0.24, ink(0x101214), [0, 0.03, 0], 0.01), G.box(W, 0.012, D, ink(0x3a2f1c), [0, 0.066, 0], 0)));
   // glass ribs hold the plates apart against the air outside
-  for (const z of [-D / 2 - 0.06, D / 2 + 0.06]) root.add(G.pane(W + 0.2, 0.86, 0.03, [0, 0.5, z]));
+  const ribs = [-1, 1].map(sign => sheetOfGlass(W + 0.2, 0.88, 0.03, glass, edge, [0, 0.5, sign * (D / 2 + 0.06)]));
+  root.add(fused(face, ...ribs));
   // electron beams from tip to phosphor
-  const pos = new Float32Array(N * 6), col = new Float32Array(N * 6);
-  for (let i = 0; i < N; i++) { const [x, z] = xz(i); pos.set([x, 0.188, z, x, 0.935, z], i * 6); }
   const bg = new THREE.BufferGeometry();
   bg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); bg.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const beams = new THREE.LineSegments(bg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -1002,9 +1086,11 @@ export function fed(): Built {
       const c = ph.ctx; c.fillStyle = '#05060a'; c.fillRect(0, 0, 416, 224);
       for (let i = 0; i < N; i++) {
         const x = i % COLS, y = Math.floor(i / COLS), lit = d.on(x - 1, y);
-        for (let k = 0; k < 3; k++) { c.fillStyle = lit ? HUES[k] : '#11131a'; c.fillRect(4 + x * 32 + k * 8.4, 5 + y * 32, 6.4, 22); }
-        const v = lit ? 0.5 : 0, o = i * 6;
-        col[o] = col[o + 3] = v * 0.5; col[o + 1] = col[o + 4] = v * 0.6; col[o + 2] = col[o + 5] = v;
+        for (let k = 0; k < 3; k++) {
+          c.fillStyle = lit ? HUES[k] : '#11131a'; c.fillRect(stripe(x, k), 5 + y * 32, 8, 22);
+          const v = lit ? 0.34 : 0, o = (i * 3 + k) * 6;
+          col[o] = col[o + 3] = v * 0.5; col[o + 1] = col[o + 4] = v * 0.6; col[o + 2] = col[o + 5] = v;
+        }
       }
       ph.tex.needsUpdate = true; bg.attributes.color.needsUpdate = true;
     },
@@ -1021,19 +1107,25 @@ export function eggcrate(): Built {
   cx.forEach((x0) => { for (let i = 0; i < 35; i++) at.push([x0 + ((i % 5) - 2) * P, (3 - Math.floor(i / 5)) * P, 0]); });
   at.push([0, P, 0], [0, -P, 0]);
   // One lamp, screwed into its holder at the back of a cell: a clear glass globe, and inside it the filament on two
-  // wires that rise from a glass stem. All the lamps are welded into two meshes, the glass and the rest.
-  const globe = new THREE.LatheGeometry([[0.027, -0.052], [0.034, -0.04], [0.045, -0.024], [0.05, -0.004], [0.048, 0.014], [0.037, 0.034], [0.02, 0.046], [0, 0.05]].map(([r, y]) => new THREE.Vector2(r, y)), 20).rotateX(Q);
-  const brass = ink(0xb08d4a), wire = ink(0x6a6d71), stem = ink(0xd6d3c8);
-  const works = G.group(
-    new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.036, 12).rotateX(Q).translate(0, 0, -0.068), brass),
-    new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.01, 0.034, 10).rotateX(Q).translate(0, 0, -0.034), stem),
-    new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.003, 0.03).translate(-0.016, 0, -0.002), wire), new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.003, 0.03).translate(0.016, 0, -0.002), wire),
-    new THREE.Mesh(new THREE.BoxGeometry(0.036, 0.005, 0.005).translate(0, 0, 0.013), wire),
+  // wires that rise from a glass stem. Reuse one set of parts in all 142 sockets.
+  const globe = new THREE.LatheGeometry([[0.027, -0.052], [0.034, -0.04], [0.045, -0.024], [0.05, -0.004], [0.048, 0.014], [0.037, 0.034], [0.02, 0.046], [0, 0.05]].map(([r, y]) => new THREE.Vector2(r, y)), 16).rotateX(Q);
+  const brass = ink(0x886138), wire = ink(0xbab3a7), stem = ink(0x777a7c);
+  const works = weld(M.plastic(0xffffff, 0.43),
+    new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.031, 0.015, 16).rotateX(Q).translate(0, 0, -0.032), brass),
+    new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.024, 0.005, 14).rotateX(Q).translate(0, 0, -0.023), ink(0x302a26)),
+    new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.011, 0.026, 10).rotateX(Q).translate(0, 0, -0.016), stem),
+    G.rod([-0.004, 0, -0.012], [-0.019, 0.006, 0.016], 0.0017, wire, 5),
+    G.rod([0.004, 0, -0.012], [0.019, 0.006, 0.016], 0.0017, wire, 5),
+    cord([[-0.019, 0.006, 0.016], [-0.01, -0.008, 0.016], [0, 0.005, 0.016], [0.01, -0.008, 0.016], [0.019, 0.006, 0.016]], 0.0013, wire, 12, 4),
   );
-  const insides = at.map(([x, y]) => put(works.clone(), x, y, 0));
-  root.add(weld(M.brass(), ...insides), new THREE.Mesh(G.merge(at.map(([x, y]) => globe.clone().translate(x, y, 0))), M.bulb(0x9fb1ae, 0.7)));
-  // the light of each lamp, and the glare round it. The lamps stand still, so the floor's mirror may leave them out.
-  const light = lamps(new THREE.SphereGeometry(0.056, 22, 14), N);
+  const sockets = new Swarm(works.geometry, works.material, N), bulbs = new Swarm(globe, M.bulb(0x9fb1ae, 0.7), N);
+  for (const part of [sockets, bulbs]) {
+    at.forEach(([x, y], i) => part.put(i, x, y, 0));
+    part.done(); part.mesh.frustumCulled = true; part.mesh.userData.noShadow = true;
+    root.add(part.mesh);
+  }
+  // Two nested shells give the hot centre a whiter light than the globe around it.
+  const light = lamps(G.merge([new THREE.SphereGeometry(0.049, 20, 9), new THREE.SphereGeometry(0.029, 10, 5)]), N);
   const bloom = glows(N, 0.3);
   at.forEach(([x, y], i) => { light.put(i, x, y, 0.004); bloom.pos.set([x, y, 0.06], i * 3); });
   light.done(); bloom.flush(true);
@@ -1079,6 +1171,7 @@ export function eggcrate(): Built {
   for (const x of [-1.9, 1.9]) bright.push(G.cyl(0.04, 0.5, steel, [x, -CH / 2 - 0.4, -0.2], 14), G.cyl(0.24, 0.04, steel, [x, -CH / 2 - 0.66, -0.2], 24), G.cyl(0.075, 0.03, steel, [x, -CH / 2 - 0.175, -0.2], 14));
   root.add(weld(M.plastic(0xffffff, 0.75), ...dull), weld(M.dark(), ...box), weld(M.steel(), ...bright));
   const level = new Float32Array(N);
+  let first = true;
   // the pattern of each character, worked out again only when the minute changes
   let shown = '', shapes = [dots(' '), dots(' '), dots(' '), dots(' ')];
   const pc = pace();
@@ -1091,14 +1184,21 @@ export function eggcrate(): Built {
     update: (env) => { pc.at(env.t);
       const n = now();
       if (n.hhmm !== shown) { shown = n.hhmm; shapes = [...n.hhmm.replace(':', '')].map((ch) => dots(ch)); }
+      let changed = false;
+      const heat = pc.k(0.16), cool = pc.k(0.09);
       for (let i = 0; i < N; i++) {
         const lit = i >= 140 ? n.s % 2 === 0 : shapes[Math.floor(i / 35)].on(i % 5, Math.floor((i % 35) / 5));
         // filaments take a moment to heat and cool, which is the eggcrate's whole look
-        level[i] += ((lit ? 1 : 0) - level[i]) * pc.k(lit ? 0.16 : 0.09);
+        const target = lit ? 1 : 0;
+        if (!first && level[i] === target) continue;
+        changed = true;
+        level[i] = first || Math.abs(target - level[i]) < 0.001 ? target : level[i] + (target - level[i]) * (lit ? heat : cool);
         const v = level[i], o = i * 3;
-        light.tint(i, v, v * 0.74, v * 0.38);
+        light.tint(i, v * 0.94, v * 0.5, v * 0.18);
         bloom.col[o] = v * 0.9; bloom.col[o + 1] = v * 0.6; bloom.col[o + 2] = v * 0.26;
       }
+      first = false;
+      if (!changed) return;
       if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
       bloom.flush();
     },
