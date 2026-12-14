@@ -16,7 +16,7 @@ const eo = (await import(root + 'src/i18n/locales/eo.ts')).default as Locale;
 const listFile = root + 'src/data/tour-audio.json';
 type Recording = { file: string; mark: string; voice: string; model: string; recipe: string; seconds: number; cues: number[]; rests: number[] };
 const list: Record<string, Record<string, Record<string, Recording>>> = JSON.parse(readFileSync(listFile, 'utf8'));
-const voice = 'eo-gosia-medium', model = 'esperanto-voice-v0.2.1';
+const voice = 'if_sara', model = 'Kokoro-82M-v1.0';
 const check = process.argv.includes('--check');
 type Span = [number, number];
 const fingerprint = (path: string) => createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 8);
@@ -52,7 +52,7 @@ async function record(work: string) {
       }
       if (check) throw Error(`Missing or stale Esperanto recording for ${tour.id}/${id}. Run npm run tour:eo.`);
       const path = process.env.EO_MODEL;
-      if (!path) throw Error('Set EO_MODEL to the path of eo-gosia-medium.onnx. See docs/handbook.md.');
+      if (!path) throw Error('Set EO_MODEL to the directory containing the Kokoro files. See docs/handbook.md.');
       const args = [root + 'scripts/tour/speak-eo.py', path, work];
       if (process.env.EO_TAKES) args.push(process.env.EO_TAKES);
       writeFileSync(work + '/lines.json', JSON.stringify(lines));

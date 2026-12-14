@@ -217,34 +217,43 @@ begin by herself when the visitor has arrived.
 
 #### The Esperanto guide
 
-For Esperanto we use the Gosia voice from
-[esperanto-voice v0.2.1](https://github.com/LaPingvino/esperanto-voice/releases/tag/v0.2.1).
-The release lists the voice and its settings under CC0 1.0. It adapts a Polish
-Piper voice to Esperanto. It runs on the recorder's machine. Visitors get the
-same MP3 player, captions and offline option as for the other languages.
+The Esperanto tours use Sara, an Italian voice from
+[Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). Esperanto is an adaptation.
+We use the Esperanto pronunciation rules in eSpeak NG, through the Python
+Piper package, to give Sara the sounds of the words. The
+[ONNX release](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231)
+lists the model under Apache 2.0. Only the finished MP3 files and caption
+times go to the site. Visitors have the same player and offline option as
+for the other guides.
 
-After `npm ci`, run `npm run tour:eo -- --check` to check the text, recordings and
-caption times without a speech model. To record changes, install FFmpeg and
-Python 3.12. Download `eo-gosia-medium.onnx` and `eo-gosia-medium.onnx.json` from
-that release into the same directory outside the checkout. The script checks
-both files against their SHA256 digests.
+After `npm ci`, run `npm run tour:eo -- --check` to check the text, recording
+fingerprints and caption times without downloading the model. To record
+changes, install FFmpeg and Python 3.12. Keep the model outside the checkout.
+The script checks the SHA256 digest of each of the three downloads before use.
 
 ```sh
 python3 -m venv /tmp/guide-venv
 . /tmp/guide-venv/bin/activate
-python3 -m pip install piper-tts==1.9.1
-export EO_MODEL=/path/to/eo-gosia-medium.onnx
+python3 -m pip install piper-tts==1.9.1 onnx==1.23.2 onnxruntime==1.32.0
+export EO_MODEL="$HOME/kokoro-82m"
+mkdir -p "$EO_MODEL/onnx" "$EO_MODEL/voices"
+release=https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231
+for file in onnx/model.onnx tokenizer.json voices/if_sara.bin
+do
+  curl -fL "$release/$file" -o "$EO_MODEL/$file"
+done
 npm run tour:eo
 ```
 
 Edit pronunciation hints in `scripts/tour/eo-words.ts`. The captions keep the
-translator's spelling. The recorder speaks one sentence at a time and measures
-its length before putting the paragraphs together. The delivery settings for
-pauses, pace and volume are shared with the other guides. To keep individual
-takes for review, set `EO_TAKES` to a fresh directory outside the checkout.
-Use a new directory if the voice or settings change. Check names, dates and
-pauses by ear. Commit only the finished MP3 files and `src/data/tour-audio.json`
-for a new recording.
+translator's spelling. Sara reads short passages together so her intonation
+can carry between sentences. The recorder reads the duration of each sound
+from the model to locate sentence boundaries. It then adjusts the timings
+for trimming, pauses and any change of pace in the finished recording.
+
+Set `EO_TAKES` to a directory outside the checkout to keep individual takes
+with their timings for review. Check names, dates and pauses by ear. Commit
+the finished MP3 files and `src/data/tour-audio.json` together.
 
 ## Archive pictures
 
