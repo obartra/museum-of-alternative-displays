@@ -259,6 +259,7 @@ ${ways}`,
 <h2>${esc(w.ui('about.licence'))}</h2><p>${rich(w.ui('about.licence.1', { name: AUTHOR }), { a: LICENCE })}</p><p>${esc(w.ui('about.licence.2'))}</p>
 <p>${rich(w.ui('about.thanks'), { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
 <p>${esc(w.ui('about.author', { name: AUTHOR }))}</p>
+<p>${esc(w.ui('about.counted'))}</p>
 ${ways}`,
   });
 

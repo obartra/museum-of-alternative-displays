@@ -1718,6 +1718,12 @@ msgid "Made by {name}."
 msgstr "Hecho por {name}."
 
 #: interface
+#. About page.
+msgctxt "ui.about.counted"
+msgid "Page views are counted by Cloudflare Web Analytics, without cookies."
+msgstr "Las visitas a las páginas se cuentan con Cloudflare Web Analytics, sin cookies."
+
+#: interface
 #. Whether a kind of display is still made. Shown in the table of facts and in the index.
 msgctxt "status.production"
 msgid "In production"
