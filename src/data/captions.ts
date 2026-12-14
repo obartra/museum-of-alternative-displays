@@ -11,6 +11,9 @@ export interface Caption {
   opens: boolean;
 }
 
+// The player anticipates each cue and briefly holds the last line of a paragraph.
+export const cueLead = 0.08, restHold = 0.3;
+
 /** Scripts written without spaces, where a letter is twice as wide. */
 const WIDE = /[぀-ヿ㐀-鿿＀-￯]/;
 /** The most letters of a caption: two lines of a narrow phone. */
@@ -37,6 +40,22 @@ export function sentences(text: string): string[] {
 function pieces(sentence: string, room: number): string[] {
   if (sentence.length <= room) return [sentence];
   const wide = WIDE.test(sentence), mid = sentence.length / 2;
+  // A Japanese or Chinese sentence can contain a year or a name in Latin letters.
+  // Keep the nearest whole word on one side of the break.
+  const middle = (): number => {
+    const latin = /[\p{Script=Latin}\p{Number}]/u;
+    for (let offset = 0; offset < mid; offset++) {
+      for (const i of [Math.round(mid) + offset, Math.round(mid) - offset]) {
+        if (i < 8 || sentence.length - i < 8) continue;
+        if (latin.test(sentence[i - 1]) && latin.test(sentence[i])) continue;
+        if (/\d/.test(sentence[i - 1]) && sentence[i] === '年') continue;
+        if (/[」』）]/.test(sentence[i])) continue;
+        if (/[\p{Mark}\uDC00-\uDFFF]/u.test(sentence[i])) continue;
+        return i;
+      }
+    }
+    return -1;
+  };
   const best = (re: RegExp): number => {
     let at = -1;
     for (let m = re.exec(sentence); m; m = re.exec(sentence)) {
@@ -49,7 +68,7 @@ function pieces(sentence: string, room: number): string[] {
   let at = best(wide ? /[、，；：]/g : /[,;:]\s+/g);
   // a cut far from the middle leaves one piece too long to be worth it: then the words decide
   if (at < 0 || Math.abs(at - mid) > sentence.length * 0.3) {
-    const word = wide ? Math.round(mid) : best(/\s+/g);
+    const word = wide ? middle() : best(/\s+/g);
     if (at < 0 || (word > 0 && Math.max(word, sentence.length - word) <= room)) at = word > 0 ? word : at;
   }
   if (at <= 0 || at >= sentence.length) return [sentence];

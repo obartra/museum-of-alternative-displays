@@ -38,7 +38,14 @@ for (const tour of tours) for (const l of LANGS) {
     // Esperanto has measured phoneme durations. An estimate from pauses would
     // lose those, even with --all. The Esperanto recorder repairs its own cues.
     if (l.code === 'eo') { kept++; continue; }
-    const want = captions(text).length;
+    const lines = captions(text), want = lines.length;
+    // Keep timings checked against the voice, even with --all. A new split
+    // needs a fresh review, even if it gives the same number of captions.
+    if (rec.reviewed) {
+      if (rec.reviewed !== mark(lines.map(l => l.text).join('\n')))
+        throw new Error(`${rec.file}: review caption breaks and timings before replacing reviewed cues`);
+      kept++; continue;
+    }
     if (!every && rec.cues?.length === want && rec.rests?.length === text.length) { kept++; continue; }
     const got = await cuesOf(`${ROOT}public/tour/${tour.id}/${l.code}/${rec.file}`, text, rec.seconds);
     if (!got.whole) odd.push(`${l.code} ${part.id}: its silences do not match its paragraphs, so its captions go by their share of the letters`);
