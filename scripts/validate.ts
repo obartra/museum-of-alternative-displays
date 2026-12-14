@@ -353,7 +353,8 @@ for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => 
     }
     if (!!p.yearText !== !!x.yearText?.trim()) say(`${p.id}.yearText ${p.yearText ? 'is missing' : 'is not in the English'}`);
     const weekly = loc.weekly?.[p.id];
-    if (weekly) {
+    if (!weekly?.trim()) later(`weekly caption ${p.id}`);
+    else {
       if ([...weekly].length > 120) say(`${p.id}.weekly: keep the entrance fact to 120 characters`);
       clean(`${p.id}.weekly`, weekly);
       sameFigures(`${p.id}.weekly`, weeklyFacts[p.id], weekly);
@@ -403,7 +404,7 @@ for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => 
     }
   }
   const wait = owed[code] ?? [];
-  const kindsOwed = ['fact', 'People section', 'view', 'archive picture', 'tour'].map((k) => [k, wait.filter((w) => w.startsWith(k + ' ')).length] as const).filter(([, n]) => n);
+  const kindsOwed = ['weekly caption', 'fact', 'People section', 'view', 'archive picture', 'tour'].map((k) => [k, wait.filter((w) => w.startsWith(k + ' ')).length] as const).filter(([, n]) => n);
   console.log(`language ${code}: ${Object.keys(loc.ui ?? {}).length} interface strings, ${Object.keys(loc.pieces ?? {}).length} pieces` + (wait.length ? `, still in English: ${kindsOwed.map(([k, n]) => `${n} ${k}${n > 1 ? 's' : ''}`).join(', ')}` : ''));
 }
 if (doubts.length) console.log(`\n${doubts.length} figure(s) to look at in the translations:\n` + doubts.slice(0, 40).map((d) => '  ' + d).join('\n'));

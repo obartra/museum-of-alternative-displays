@@ -180,12 +180,28 @@ try {
     if (/\/(posters\/|room-)/.test(r.url())) photos.push(r.url());
   });
   await fresh.goto(home + 'ca/');
-  const catalan = fresh.locator('.showcase__link');
-  assert.equal(await catalan.getAttribute('href'), 'ca/piece/flexible-display/');
-  assert.notEqual(await catalan.locator('.showcase__fact').innerText(), spanish);
-  await catalan.locator('img').evaluate((el) => el.decode());
+  const featureLink = fresh.locator('.showcase__link');
+  assert.equal(await featureLink.getAttribute('href'), 'ca/piece/flexible-display/');
+  assert.notEqual(await featureLink.locator('.showcase__fact').innerText(), spanish);
+  await featureLink.locator('img').evaluate((el) => el.decode());
   assert.equal(photos.length, 1, photos.join(', '));
   assert.match(photos[0], /posters\/flexible-display-/);
+
+  // Changing languages while browsing keeps the selected exhibit and translates
+  // both the caption and the way back to this week's piece.
+  await fresh.locator('.showcase__keys button').last().click();
+  const next = await featureLink.getAttribute('href');
+  const back = fresh.locator('.showcase__back');
+  const otherCaption = await featureLink.locator('.showcase__fact').innerText();
+  const otherLabel = await back.innerText();
+  await fresh.locator('#lang').click();
+  await fresh.locator('[data-lang="es"]').click();
+  await fresh.waitForSelector('html[lang="es"] .showcase__back:visible');
+  assert.equal(await featureLink.getAttribute('href'), next.replace(/^ca\//, 'es/'));
+  assert.notEqual(await back.innerText(), otherLabel);
+  assert.notEqual(await featureLink.locator('.showcase__fact').innerText(), otherCaption);
+  await back.press('Enter');
+  assert.equal(await featureLink.locator('.showcase__fact').innerText(), spanish);
   await fresh.close();
 
   const plain = await browser.newPage({ javaScriptEnabled: false });
