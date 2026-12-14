@@ -32,6 +32,33 @@ try {
     await page.waitForSelector('[data-lang="en"]:focus');
     await page.keyboard.press('Escape');
     assert.equal(await focus(), 'lang');
+    const feature = page.locator('.showcase__link'), keys = page.locator('.showcase__keys button');
+    assert.equal(await feature.getAttribute('href'), 'piece/nixie-tube/');
+    for (const button of [keys.last(), page.locator('.hero .ways a').last()]) {
+      const rect = await button.boundingBox();
+      assert.ok(rect.y + rect.height <= height, 'Entrance action below first screen at ' + width);
+    }
+    assert.equal(await page.evaluate(() => performance.getEntriesByType('resource')
+      .some((entry) => entry.name.includes('/posters/'))), false);
+    const halls = new Set();
+    for (let i = 0; i < 7; i++) {
+      halls.add(await feature.getAttribute('data-hall'));
+      await keys.last().press('Enter');
+      assert.ok(await keys.last().evaluate((button) => button === document.activeElement));
+      await fits();
+    }
+    assert.equal(halls.size, 7);
+    assert.equal(await feature.getAttribute('href'), 'piece/nixie-tube/');
+    await keys.first().click();
+    assert.equal(await feature.getAttribute('href'), 'piece/split-flap/');
+    await page.locator('.top [role=switch]').click();
+    await page.waitForFunction(() => document.querySelector('.showcase img').currentSrc.includes('split-flap-night'));
+    await feature.click();
+    await page.waitForSelector('.stage__start');
+    await page.goBack();
+    await page.waitForSelector('.showcase__link:focus');
+    assert.equal(await feature.getAttribute('href'), 'piece/split-flap/');
+    await page.locator('.top [role=switch]').click();
     await page.locator('.hero .ways a').first().click();
     await page.waitForSelector('.hallhead h1:focus');
     assert.equal(await page.locator('.skip').evaluate((a) => a.href), home + 'hall/1/#main');
@@ -56,6 +83,13 @@ try {
     await page.keyboard.press('Enter');
     await page.waitForSelector('.stage__start');
     assert.equal(await focus(), 'main');
+    if (width < 400) {
+      const title = await page.locator('.piece h1').boundingBox();
+      assert.ok(title.y + title.height <= (await page.locator('#stage').boundingBox()).y);
+      assert.ok(await page.locator('.stage__views').evaluate((el) => el.scrollWidth <= el.clientWidth));
+      const start = await page.locator('.stage__start').boundingBox();
+      assert.ok(start.y + start.height <= (await page.locator('.pager').boundingBox()).y);
+    }
     await page.keyboard.press('Tab');
     assert.ok(await page.locator('.stage__tools :focus').count());
     await page.keyboard.press('f');

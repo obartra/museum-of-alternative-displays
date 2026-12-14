@@ -26,7 +26,7 @@ import { appFoot, appHtml, wireApp } from './app';
 import { keepHtml, showKeep, wireKeep } from './keep';
 import { AUTHOR, LICENCE, REPO } from './site';
 import { markSvg } from './mark';
-import { FILTER, GLASSES, RESET, SEARCH, bareKey, daylightKey, fullKey, nameFullKey } from './icons';
+import { CUBE, FILTER, GLASSES, LEFT, LIGHTS, RESET, RIGHT, SEARCH, WALK, bareKey, daylightKey, fullKey, nameFullKey } from './icons';
 import { openBare, onTap } from './bare';
 import { arrowScrolls, keyTaken, pressOn } from './hands';
 import { calm as lowPower, setCalm, spread, wantsBeyond } from './beyond';
@@ -63,7 +63,7 @@ function setLights(on: boolean): void {
 }
 // a place to look from that is meant to be seen in the dark asks for the daylight off, from here or from the walk
 document.addEventListener('museum:lights', (e) => setLights((e as CustomEvent<boolean>).detail));
-const switchHtml = () => `<button type="button" class="switch" role="switch" aria-checked="${lightsOn}" data-lights-switch><span class="switch__track" aria-hidden="true"><span class="switch__knob"></span></span><span>${tx('switch.daylight')}</span></button>`;
+const switchHtml = () => `<button type="button" class="switch" role="switch" aria-checked="${lightsOn}" data-lights-switch><span class="switch__track" aria-hidden="true">${LIGHTS}<span class="switch__knob"></span></span><span>${tx('switch.daylight')}</span></button>`;
 document.addEventListener('click', (e) => {
   const t = e.target as HTMLElement;
   if (t.closest('[data-lights-switch]')) setLights(!lightsOn);
@@ -164,7 +164,7 @@ function shell(inner: string, hall?: number, current?: string): void {
 <header class="top">
   <a class="top__name" href="${link('')}">${markSvg('top__mark')}<span>${tx('site.name')}</span></a>
   <div class="top__tools">${menu}${switchHtml()}</div>
-  <nav class="tabs" aria-label="${tx('nav.halls')}">${halls.map((x) => tab(x.id)).join('')}<a class="tabs__word" href="${link('index')}"${current === 'depot' ? ' aria-current="true"' : ''}>${tx('nav.depot')}</a><a class="tabs__word tabs__about" href="${link('people')}"${current === 'people' ? ' aria-current="true"' : ''}>${tx('nav.people')}</a><a class="tabs__word tabs__about" href="${link('about')}"${current === 'about' ? ' aria-current="true"' : ''}>${tx('nav.about')}</a></nav>
+  <nav class="tabs" aria-label="${tx('nav.halls')}">${halls.map((x) => tab(x.id)).join('')}<a class="tabs__word" href="${link('index')}"${current === 'depot' ? ' aria-current="true"' : ''}>${SEARCH}${tx('nav.depot')}</a><a class="tabs__word tabs__about" href="${link('people')}"${current === 'people' ? ' aria-current="true"' : ''}>${tx('nav.people')}</a><a class="tabs__word tabs__about" href="${link('about')}"${current === 'about' ? ' aria-current="true"' : ''}>${tx('nav.about')}</a></nav>
 </header>
 <main id="main" class="frame" tabindex="-1"${hall ? ` data-hall="${hall}"` : ''}>${inner}
 <footer class="foot"><a href="${link('people')}">${tx('nav.people')}</a><a href="${link('about')}">${tx('foot.sourced')}</a><a href="${REPO}/issues">${tx('foot.repo')}</a><button type="button" class="foot__keys" data-keys>${tx('keys.title')}</button><button type="button" class="foot__calm" data-calm aria-pressed="${lowPower()}" title="${tx('foot.calm.says')}">${tx('foot.calm')}</button>${current === 'about' ? '' : appFoot()}</footer>
@@ -178,6 +178,27 @@ const chip = (s: Status) => `<span class="chip chip--${s}">${esc(said.status(s))
 const yearOf = (p: Piece) => esc(p.year < 1500 ? said.piece(p).yearText ?? String(p.year) : String(p.year));
 
 // ---------- entrance ----------
+// One piece per hall, starting with the room in the original entrance photograph.
+// Keep the selection for Back and language changes. Only fetch a new picture on request.
+const highlights = ['split-flap', 'nixie-tube', 'flexible-display', 'magic-lantern', 'electrophoretic-ink', 'swept-volume', 'stereoscope'];
+let featured = highlights.indexOf('nixie-tube');
+const atHighlight = (offset: number) => (featured + offset + highlights.length) % highlights.length;
+const highlight = (offset = 0) => pieceById(highlights[atHighlight(offset)])!;
+
+function showcase(): string {
+  const p = highlight(), name = said.piece(p).name;
+  const image = p.id === 'nixie-tube'
+    ? `data-room src="${room(1200)}" srcset="${roomSet()}" width="1200" height="800" alt="${tx('entrance.room.alt')}"`
+    : `data-poster="${p.id}" src="${poster(p.id, 760)}" srcset="${posterSet(p.id)}" width="760" height="760" alt=""`;
+  return `<a class="showcase__link" href="${link(`piece-${p.id}`)}" data-hall="${p.hall}">
+    <img ${image} sizes="${ROOM_SIZES}" fetchpriority="high" decoding="async">
+    <span class="showcase__label">
+      <span class="showcase__meta"><b>${tx('tile.no', { no: inv(p) })}</b> ${yearOf(p)}</span>
+      <strong>${esc(name)} ${RIGHT}</strong>
+    </span>
+  </a>`;
+}
+
 function entrance(): void {
   document.title = t('site.title');
   const cell = (ch: string, cls = '') => `<span class="flap ${cls}" data-ch="${esc(ch)}">${ch === ' ' ? '&nbsp;' : esc(ch)}</span>`;
@@ -191,18 +212,25 @@ function entrance(): void {
   shell(`
 <div class="stack entrance">
   <div class="hero">
-    <figure class="roompic hero__pic"><img data-room src="${room(1200)}" srcset="${roomSet()}" sizes="${ROOM_SIZES}" width="1200" height="800" alt="${tx('entrance.room.alt')}" fetchpriority="high" decoding="async"><div class="hero__switch">${switchHtml()}</div></figure>
+    <div class="showcase" role="group" aria-label="${tx('board.pieces')}">
+      <div class="showcase__current" aria-live="polite" aria-atomic="true">${showcase()}</div>
+      <div class="showcase__keys"><button type="button" class="btn btn--icon">${LEFT}</button><button type="button" class="btn btn--icon">${RIGHT}</button></div>
+    </div>
     <div class="hero__words">
       <h1 class="hero__line">${tx('entrance.lead')}</h1>
       <p class="prose">${tx('entrance.intro')}</p>
+      <p class="ways"><a class="btn btn--go" href="${link('hall-1')}">${tx('entrance.start')}${RIGHT}</a><a class="btn" href="${link('walk')}">${WALK}${tx('walk.title')}</a></p>
     </div>
-    <p class="ways"><a class="btn btn--go" href="${link('hall-1')}">${tx('entrance.start')}</a><a class="btn" href="${link('walk')}">${tx('walk.title')}</a><a class="btn" href="${link('index')}">${tx('entrance.browse')}</a><a class="btn" href="${link('people')}">${tx('nav.people')}</a></p>
     <section class="board" aria-label="${tx('board.label')}" style="--cells: ${wide + 3}">
       <div class="board__head"><span>${tx('board.hall')}</span><span class="board__clock" id="clock" aria-label="${tx('board.clock')}"></span><span>${tx('board.pieces')}</span></div>
       <div class="board__rows">${rows}</div>
     </section>
+    <p class="hero__more"><a href="${link('index')}">${tx('entrance.browse')}</a><a href="${link('people')}">${tx('nav.people')}</a></p>
   </div>
-  <a class="visitcard" href="${link('visit')}"><span class="visitcard__kind">${tx('visit.kind')}</span><strong class="visitcard__title">${tx('visit.title')}</strong><span class="visitcard__lead">${tx('visit.lead')}</span></a>
+  <a class="visitcard" href="${link('visit')}"><span class="visitcard__route" aria-hidden="true">${visit.map((id) => {
+    const { hall } = pieceById(id)!;
+    return `<b data-hall="${hall}">${hall}</b>`;
+  }).join('')}</span><span class="visitcard__kind">${tx('visit.kind')}</span><strong class="visitcard__title">${tx('visit.title')}</strong><span class="visitcard__lead">${tx('visit.lead')}</span>${RIGHT}</a>
   ${toursNow().map(tourCard).join('')}
   <section class="hallpic">
     <a class="hallpic__img" href="${link('walk')}" tabindex="-1" aria-hidden="true"><img data-hallpic src="${hallPic(800)}" srcset="${hallPicSet()}" sizes="(min-width: 1240px) 720px, (min-width: 760px) 58vw, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></a>
@@ -217,6 +245,22 @@ function entrance(): void {
     <div class="prose"><p>${tx('entrance.room.1')}</p><p>${tx('entrance.room.2')}</p></div>
   </section>
 </div>`, undefined, 'entrance');
+  // The two keys stay in place (and keep focus) while the link and its caption change.
+  const current = app.querySelector<HTMLElement>('.showcase__current')!;
+  const [prev, next] = app.querySelectorAll<HTMLButtonElement>('.showcase__keys button');
+  const labelKeys = () => {
+    prev.setAttribute('aria-label', t('pager.back', { name: said.piece(highlight(-1)).name }));
+    next.setAttribute('aria-label', t('pager.next', { name: said.piece(highlight(1)).name }));
+  };
+  const turn = (delta: number) => {
+    featured = atHighlight(delta);
+    current.innerHTML = showcase();
+    labelKeys();
+  };
+  labelKeys();
+  prev.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
+
   // the board settles into place the way a real one does, one flap at a time
   const clock = document.getElementById('clock')!;
   let timer = 0;
@@ -296,8 +340,15 @@ function tile(p: Piece, i = 9): string {
   // as on the plate of its block in the halls: the first people named as its makers, and its date
   const who = people[p.id]?.people.find((e) => !e.aside)?.who ?? [];
   const by = [esc(who.length > 2 ? `${who.slice(0, 2).join(comma())} +${who.length - 2}` : who.join(comma())), yearOf(p)].filter(Boolean).join(esc(comma()));
-  return `<a class="tile" href="${link(`piece-${p.id}`)}" data-hall="${p.hall}"><div class="tile__img"><img alt="" data-poster="${p.id}" src="${poster(p.id, 760)}" srcset="${posterSet(p.id)}" sizes="${TILE_SIZES}" width="760" height="760" decoding="async" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}><span class="tile__no">${tx('tile.no', { no: inv(p) })}</span></div><div class="tile__name">${esc(said.piece(p).name)}</div><div class="tile__meta"><span>${by}</span>${chip(p.status)}</div></a>`;
+  return `<a class="tile" href="${link(`piece-${p.id}`)}" data-hall="${p.hall}"><div class="tile__img"><img alt="" data-poster="${p.id}" src="${poster(p.id, 760)}" srcset="${posterSet(p.id)}" sizes="${TILE_SIZES}" width="760" height="760" decoding="async" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}><span class="tile__no">${tx('tile.no', { no: inv(p) })}</span></div><div class="tile__name">${esc(said.piece(p).name)}</div><div class="tile__meta">${by}</div>${chip(p.status)}</a>`;
 }
+
+/** Leave room for the name on small screens. Keep the full direction for assistive technology. */
+function pagerLink(place: string, label: string, name: string, forward = false): string {
+  return `<a href="${link(place)}" aria-label="${label}" title="${label}">${forward ? '' : LEFT}<span>${name}</span>${forward ? RIGHT : ''}</a>`;
+}
+const backToEntrance = () => pagerLink('', tx('pager.entrance'), tx('pager.entrance'));
+const onToIndex = () => pagerLink('index', tx('pager.depot'), tx('pager.depot'), true);
 
 function hallView(n: number): void {
   const hall = hallById(n);
@@ -311,11 +362,15 @@ function hallView(n: number): void {
 <div class="stack">
   <div class="hallhead">
     <h1 class="plate"><span class="plate__no">${n}</span><span><span class="plate__title">${esc(words.name)}</span><span class="plate__sub" style="padding-left:0">${esc(count('count.pieces', list.length))}</span></span></h1>
-    <div class="stack" style="--gap: 16px"><p class="lead">${esc(words.intro)}</p>${list.length ? `<p class="ways"><a class="btn" href="${link(`walk-${list[0].id}`)}">${tx('walk.hall')}</a></p>` : ''}</div>
+    <div class="stack" style="--gap: 16px"><p class="lead">${esc(words.intro)}</p>${list.length ? `<p class="ways"><a class="btn btn--go" href="${link(`walk-${list[0].id}`)}">${WALK}${tx('walk.hall')}</a></p>` : ''}</div>
   </div>
   <div class="pieces">${list.map((x, i) => tile(x, i)).join('')}</div>
-  <nav class="pager" aria-label="${tx('pager.halls')}">${prev ? `<a href="${link(`hall-${prev.id}`)}">${tx('pager.backHall', named(prev))}</a>` : `<a href="${link('')}">${tx('pager.entrance')}</a>`}${next ? `<a href="${link(`hall-${next.id}`)}">${tx('pager.nextHall', named(next))}</a>` : `<a href="${link('index')}">${tx('pager.depot')}</a>`}</nav>
-</div>`, n);  const onKey = (e: KeyboardEvent) => {
+  <nav class="pager" aria-label="${tx('pager.halls')}">
+    ${prev ? pagerLink(`hall-${prev.id}`, tx('pager.backHall', named(prev)), esc(said.hall(prev).name)) : backToEntrance()}
+    ${next ? pagerLink(`hall-${next.id}`, tx('pager.nextHall', named(next)), esc(said.hall(next).name), true) : onToIndex()}
+  </nav>
+</div>`, n);
+  const onKey = (e: KeyboardEvent) => {
     if (keyTaken(e)) return;
     const key = e.key.toLowerCase();
     const to = key === 'arrowleft' || key === 'p' ? prev : key === 'arrowright' || key === 'n' ? next : undefined;
@@ -569,10 +624,11 @@ function pieceView(id: string, step?: number): void {
   shell(`
 ${step === undefined ? '' : visitBand(step)}
 <article class="piece">
+  <h1 class="plate"><span class="plate__title">${esc(x.name)}</span><span class="plate__sub">${tx('tile.no', { no: inv(p) })} · ${yearOf(p)}</span></h1>
   <div class="stage" id="stage">
     <!-- the keys over the picture come first, so the keyboard meets them in the order the eye does -->
     <div class="stage__tools">${daylightKey(lightsOn, tx('switch.daylight'))}<button type="button" class="btn btn--icon" data-act="stereo" aria-pressed="false" aria-label="${tx('stage.stereo')}" title="${tx('stage.stereo')}" disabled${p.hall === DEPTH ? '' : ' hidden'}>${GLASSES}</button>${bareKey('data-act="bare"', tx('stage.clear'))}${fullKey('data-act="full"', tx('stage.expand'))}</div>
-    <div class="stage__box" id="stage-box"><img class="stage__poster" id="stage-poster" data-poster="${p.id}" src="${poster(p.id, 760)}" srcset="${posterSet(p.id)}" sizes="(min-width: 900px) 50vw, 100vw" width="760" height="760" alt="${tx('stage.poster', { name: x.name })}" fetchpriority="high" decoding="async"><button type="button" class="btn stage__start" data-act="start" hidden>${tx('stage.start')}</button></div>
+    <div class="stage__box" id="stage-box"><img class="stage__poster" id="stage-poster" data-poster="${p.id}" src="${poster(p.id, 760)}" srcset="${posterSet(p.id)}" sizes="(min-width: 900px) 50vw, 100vw" width="760" height="760" alt="${tx('stage.poster', { name: x.name })}" fetchpriority="high" decoding="async"><button type="button" class="btn stage__start" data-act="start" hidden>${CUBE}${tx('stage.start')}</button></div>
     <p class="stage__hint" id="stage-hint"></p>
     <p class="stage__note" id="stage-note" role="status"></p>
     <div class="stage__views" id="stage-views" role="group" aria-label="${tx('stage.views')}"><button type="button" class="btn" data-act="home">${tx('stage.home')}</button>${places.some((v) => v.kind === 'person') ? '' : `<button type="button" class="btn" data-act="front">${tx('stage.front')}</button>`}${places.map((v) => `<button type="button" class="btn" data-view="${v.id}" aria-pressed="false">${esc(v.label)}</button>`).join('')}<button type="button" class="btn" data-act="ar" disabled hidden>${tx('stage.ar')}</button></div>
@@ -580,10 +636,11 @@ ${step === undefined ? '' : visitBand(step)}
     <p class="bare__hint" id="stage-bare" aria-live="polite"></p>
   </div>
   <div class="stack">
-    <p class="crumbs"><a class="crumb" href="${link(`hall-${hall.id}`)}"><b>${hall.id}</b><span>${esc(said.hall(hall).name)}</span></a><a class="crumbs__walk" href="${link(`walk-${p.id}`)}">${tx('walk.piece')}</a><span class="crumbs__actions"><button type="button" class="btn crumbs__share" data-share="${link(`piece-${p.id}`)}" data-title="${esc(x.name)}">${tx('piece.share')}</button><button type="button" class="btn crumbs__share" data-embed="${p.id}" data-title="${esc(x.name)}" aria-expanded="false" aria-controls="embed-code">${tx('embed.button')}</button></span></p>
-    <div class="embed-code" id="embed-code" hidden><p>${tx('embed.says')}</p><textarea readonly rows="3" aria-label="${tx('embed.button')}"></textarea><button type="button" class="btn" data-embed-copy>${tx('embed.copy')}</button></div>
-    <h1 class="plate" style="display:block"><span class="plate__title">${esc(x.name)}</span>${x.aka ? `<span class="plate__sub">${tx('piece.aka', { names: x.aka })}</span>` : ''}</h1>
+    <p class="crumbs"><a class="crumb" href="${link(`hall-${hall.id}`)}"><b>${hall.id}</b><span>${esc(said.hall(hall).name)}</span></a><a class="crumbs__walk" href="${link(`walk-${p.id}`)}">${WALK}${tx('walk.piece')}</a></p>
     <p class="lead">${esc(x.lead)}</p>
+    ${x.aka ? `<p class="alias muted">${tx('piece.aka', { names: x.aka })}</p>` : ''}
+    <div class="crumbs__actions"><button type="button" class="btn crumbs__share" data-share="${link(`piece-${p.id}`)}" data-title="${esc(x.name)}">${tx('piece.share')}</button><button type="button" class="btn crumbs__share" data-embed="${p.id}" data-title="${esc(x.name)}" aria-expanded="false" aria-controls="embed-code">${tx('embed.button')}</button></div>
+    <div class="embed-code" id="embed-code" hidden><p>${tx('embed.says')}</p><textarea readonly rows="3" aria-label="${tx('embed.button')}"></textarea><button type="button" class="btn" data-embed-copy>${tx('embed.copy')}</button></div>
     <section class="stack" style="--gap: 10px"><h2 class="h-sec">${tx('piece.look')}</h2><p class="prose">${esc(x.look)}</p><div id="surface"></div></section>
     ${soundSection(sounds[p.id])}
     ${fact ? `<section class="fact stack" style="--gap: 8px"><h2 class="h-sec">${tx('piece.fact')}</h2><p class="fact__text"${standIn.fact(p.id)}>${esc(said.fact(p.id, fact.text))}</p><p class="small muted">${rich('piece.fact.source', { a: fact.source.url }, { label: fact.source.label })}</p></section>` : ''}
@@ -603,7 +660,10 @@ ${step === undefined ? '' : visitBand(step)}
       <section><h3>${tx('piece.bad')}</h3><ul>${x.bad.map((li) => `<li>${esc(li)}</li>`).join('')}</ul></section>
     </div>
     <section class="stack" style="--gap: 6px"><h2 class="h-sec">${tx('piece.sources')}</h2><ol class="sources">${sources.map((src) => `<li><span class="kind">${esc(said.sourceKind(src.kind))}</span><a href="${esc(src.url)}" rel="noopener">${esc(src.label)}</a></li>`).join('')}</ol></section>
-    <nav class="pager" aria-label="${tx('pager.pieces')}">${prev ? `<a href="${link(`piece-${prev.id}`)}">${tx('pager.back', { name: said.piece(prev).name })}</a>` : `<a href="${link('')}">${tx('pager.entrance')}</a>`}${next ? `<a href="${link(`piece-${next.id}`)}">${tx('pager.next', { name: said.piece(next).name })}</a>` : `<a href="${link('index')}">${tx('pager.depot')}</a>`}</nav>
+    <nav class="pager" aria-label="${tx('pager.pieces')}">
+      ${prev ? pagerLink(`piece-${prev.id}`, tx('pager.back', { name: said.piece(prev).name }), esc(said.piece(prev).name)) : backToEntrance()}
+      ${next ? pagerLink(`piece-${next.id}`, tx('pager.next', { name: said.piece(next).name }), esc(said.piece(next).name), true) : onToIndex()}
+    </nav>
   </div>
 </article>`, p.hall);
 
@@ -896,7 +956,7 @@ function depot(): void {
   <div class="pagehead"><h1 class="title">${tx('depot.title')}</h1><p class="lead">${tx('depot.lead')}</p></div>
   <form class="filters" id="filters" role="search">
     <div class="catalogue">
-      <label class="find">${SEARCH}<span class="vh">${tx('entrance.browse')}</span><input type="search" name="query" value="${esc(s.query)}" placeholder="${esc(said.piece(pieces[0]).name)} · ${yearOf(pieces[0])}" autocomplete="off"></label>
+      <label class="find">${SEARCH}<span class="vh">${tx('entrance.browse')}</span><input type="search" name="query" value="${esc(s.query)}" placeholder="${tx('entrance.browse')}" autocomplete="off"></label>
       <button class="btn" type="button" id="filter-toggle" aria-controls="choices" aria-expanded="${s.open}" aria-describedby="filter-names">${FILTER}<span>${tx(s.open ? 'stage.close' : 'people.show')}</span><span id="applied" hidden></span></button>
       <span hidden id="filter-names">${tx('depot.light')} · ${tx('depot.must')} · ${tx('depot.status')}</span>
       <label class="order"><span>${tx('depot.order')}</span><select name="sort">${(['hall', 'year', 'name'] as const).map((k) => `<option value="${k}"${s.sort === k ? ' selected' : ''}>${tx(`depot.sort.${k}`)}</option>`).join('')}</select></label>
@@ -922,7 +982,7 @@ function depot(): void {
     row.className = 'row';
     row.href = link(`piece-${p.id}`);
     row.dataset.hall = String(p.hall);
-    row.innerHTML = `<span class="row__hall"><span class="vh">${tx('board.hall')} </span>${p.hall}</span><span><span class="row__name">${esc(x.name)}</span><span class="small muted">${esc(x.lead)}</span></span><span><span class="row__year">${yearOf(p)}</span>${chip(p.status)}</span>`;
+    row.innerHTML = `<span class="row__hall"><span class="vh">${tx('board.hall')} ${p.hall}, </span>${inv(p)}</span><span><span class="row__name">${esc(x.name)}</span><span class="small muted">${esc(x.lead)}</span></span><span><span class="row__year">${yearOf(p)}</span>${chip(p.status)}</span>`;
     const text = searchText([x.name, x.aka, p.name, p.aka, p.id, inv(p), x.yearText, p.year < 1500 ? '' : p.year].join(' '));
     return { p, text, row };
   });
@@ -953,7 +1013,7 @@ function depot(): void {
       if (show) n++;
       row.toggleAttribute('hidden', !show);
     }
-    document.getElementById('count')!.textContent = n === pieces.length ? t('depot.count.all')
+    document.getElementById('count')!.textContent = n === pieces.length ? count('count.pieces', n)
       : n || terms.length ? t('depot.count.some', { n, total: pieces.length }) : t('depot.count.none');
   };
   toggle.addEventListener('click', () => {
@@ -1236,13 +1296,13 @@ function route(): void {
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   // After a step inside the site the link that was pressed is gone, and focus with it. A screen reader or a
-  // keyboard starts at the new heading. On a piece the controls come before the heading, so start at main.
+  // keyboard starts at the new heading. A piece or a short visit starts at its labelled main region.
   const was = document.activeElement;
   if (shown !== null && (!was || was === document.body || !was.isConnected)) {
     const h = app.querySelector('h1'), main = document.getElementById('main')!;
-    // Returning from a piece restores the keyboard's place in a hall or the filtered index as well as the scroll.
+    // Returning from a piece restores the link as well as the scroll position.
     const back = st?.seat && /^piece-[a-z0-9-]+$/.test(shown)
-      ? app.querySelector<HTMLElement>(`a:is(.tile, .row):not([hidden])[href="${link(shown)}"]`) : null;
+      ? app.querySelector<HTMLElement>(`a:is(.tile, .row, .showcase__link):not([hidden])[href="${link(shown)}"]`) : null;
     const target = back ?? (h && !app.querySelector('.stage') ? h : main);
     if (target === main && h) { h.id ||= 'page-title'; main.setAttribute('aria-labelledby', h.id); }
     if (!back) target.tabIndex = -1;

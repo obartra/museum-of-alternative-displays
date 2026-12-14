@@ -42,15 +42,14 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
 /* the head of every page: the name of the museum with the two things a visitor sets once, and under them the doors */
 .top {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 12px;
-  padding: 10px var(--gutter); max-width: 1240px; margin: 0 auto;
-  padding: calc(14px + var(--safe-t)) var(--side-r) 14px var(--side-l); max-width: 1240px; margin: 0 auto;
+  padding: calc(10px + var(--safe-t)) var(--side-r) 12px var(--side-l); max-width: 1240px; margin: 0 auto;
 }
 .top .tabs { grid-column: 1 / -1; }
 .top__tools { display: flex; align-items: center; gap: 10px; position: relative; }
 /* On a desk the name, the tools and the doors stand in one row. German keeps two rows at every width: its words are
    the longest, and one row would break the name over three lines or push the last door out of the frame. */
 @media (min-width: 1100px) {
-  :root:not(:lang(de)) .top { grid-template-columns: auto 1fr auto; gap: 12px 28px; padding-block: 12px; }
+  :root:not(:lang(de)) .top { grid-template-columns: auto 1fr auto; gap: 12px 28px; padding-block: 16px; }
   :root:not(:lang(de)) .top .tabs { grid-column: auto; justify-self: end; order: 0; }
   /* where the one row is at its tightest the doors are a little narrower, so that the longest words (German) still fit */
   .top .tabs a { flex: 0 0 40px; }
@@ -67,6 +66,11 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
 /* the mark: MU over AD on four plates, one more plate of the family of the hall numbers. src/mark.ts draws it */
 .top__mark { flex: none; width: 36px; height: 36px; }
 @media (max-width: 389px) { .top__name { gap: 8px; } .top__mark { width: 32px; height: 32px; } }
+@media (max-width: 359px) {
+  .top { column-gap: 6px; }
+  .top__tools { gap: 4px; }
+  .top__name { font-size: 1.05rem; }
+}
 @media (min-width: 520px) { .top__mark { width: 40px; height: 40px; } }
 
 /* Japanese has no spaces, and a browser will break its lines inside a word. The museum's name breaks only at its
@@ -90,7 +94,16 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
 }
 .tabs a[aria-current="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
 .tabs a:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; z-index: 1; }
-.tabs a.tabs__word { font-family: var(--text); font-weight: 700; font-size: var(--t-xs); background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); flex: 0 0 auto; max-width: none; padding: 0 10px; }
+.tabs a.tabs__word { grid-auto-flow: column; gap: 6px; font: 700 var(--t-s)/1 var(--text); background: none; color: var(--ink); box-shadow: none; flex: 0 0 auto; max-width: none; padding: 0 8px; }
+.tabs__word .ico { width: 16px; }
+.tabs__word:hover { text-decoration: underline; }
+.tabs a[data-hall]:hover { box-shadow: inset 0 0 0 2px var(--hall), inset 0 0 0 4px var(--hall-ink), 0 0 0 1px var(--ink); }
+@media (max-width: 519px) {
+  .top .tabs a.tabs__word { font-size: var(--t-xs); background: var(--ink); color: var(--wash); }
+}
+@media (max-width: 599px), (min-width: 1100px) and (max-width: 1199px) {
+  .tabs__word .ico { display: none; }
+}
 .tabs a.tabs__about { display: none; }
 @media (min-width: 520px) { .tabs a.tabs__about { display: grid; } }
 /* under a finger, whatever is pressed is 44px tall: the plates of the halls and the name of the museum here, and
@@ -124,7 +137,9 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
    directory hangs from the right-hand end of the header and is as wide as a phone lets it be. */
 /* where the header is one row the key stands in the middle of it, and the list hangs from the key itself */
 @media (min-width: 1100px) { :root:not(:lang(de)) .lang { position: relative; } :root:not(:lang(de)) .lang__list { right: auto; left: 0; } }
-.lang__now { padding: 0 10px; font-size: var(--t-xs); line-height: 1; }
+.lang__now { padding: 0 8px; font-size: var(--t-s); line-height: 1; background: none; box-shadow: none; }
+.lang__now:hover { background: var(--plate); }
+@media (max-width: 719px) { .lang__now { padding-inline: 5px; font-size: var(--t-xs); } }
 .lang__now::after { content: ""; width: 6px; height: 6px; margin: 0 1px 3px 1px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .15s ease; }
 .lang__now[aria-expanded="true"]::after { transform: translateY(3px) rotate(225deg); }
 .lang__globe { flex: none; width: 15px; height: 15px; }
@@ -199,7 +214,9 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
 /* ---------- type ---------- */
 /* signs are lettered, labels are set: everything from here down is a label */
 .title { font-weight: 700; font-size: var(--t-xl); line-height: 1.08; letter-spacing: -.012em; }
-.pagehead { display: grid; gap: 8px; padding-top: 14px; max-width: var(--measure); }
+.pagehead { display: grid; gap: 8px; padding-top: 10px; max-width: var(--measure); }
+.pagehead .title:not(:lang(ja), :lang(ko), :lang(zh)) { font: 800 clamp(2.2rem, 7vw, 3.65rem)/1 var(--display); text-transform: uppercase; }
+.pagehead + .filters { margin-top: 18px; }
 .lead { font-size: var(--t-l); line-height: 1.35; max-width: 34ch; font-weight: 500; }
 .prose { max-width: var(--measure); }
 .prose p + p { margin-top: .8em; }
@@ -290,11 +307,21 @@ body:has(.stage.is-full) .beyond { display: none; }
 /* both sit on the picture, which may be bright or dark, so each brings its own ground */
 .stage__hint, .stage__note { padding: 3px 8px; border-radius: 4px; background: color-mix(in srgb, var(--plate) 86%, transparent); }
 .stage__hint:empty, .stage__note:empty { display: none; }
-/* places to look from: one row that never changes height, and scrolls sideways when a piece offers many */
+/* In a full view and in landscape the controls share a fixed height with the picture. */
 .stage__views { display: flex; gap: 8px; padding: 9px var(--pr) 9px var(--pl); overflow-x: auto; scrollbar-width: none; }
 .stage__views::-webkit-scrollbar { display: none; }
 .stage__views[hidden] { display: none; }
 .stage__views .btn { flex: none; white-space: nowrap; }
+/* On the page, show every viewpoint without having to discover a sideways scroll. */
+@media (orientation: portrait), (min-height: 501px) {
+  .stage:not(.is-full) .stage__views { flex-wrap: wrap; }
+  .stage:not(.is-full) .stage__views .btn { flex: 1 1 auto; padding-inline: 9px; white-space: normal; overflow-wrap: anywhere; }
+}
+@media (max-width: 359px) {
+  .stage:not(.is-full) .stage__views { gap: 6px; }
+  .stage:not(.is-full) .stage__views .btn { padding-inline: 6px; font-size: .875rem; }
+}
+.stage__views .btn:not([aria-pressed="true"]) { box-shadow: inset 0 0 0 1px var(--rim), 0 var(--edge) 0 var(--rim); }
 /* what the chosen view shows: it stays while the visitor looks, so it sits under the buttons and not over the picture */
 .stage__say { margin: 0; padding: 0 calc(var(--pr) + 2px) 10px calc(var(--pl) + 2px); font-size: var(--t-s); line-height: 1.4; color: var(--ink); max-width: 62ch; }
 .stage__say:empty { display: none; }
@@ -304,7 +331,7 @@ body:has(.stage.is-full) .beyond { display: none; }
 .stage__tools { position: absolute; top: var(--pt); right: var(--pr); z-index: 3; display: flex; gap: 6px; }
 .stage__tools [hidden] { display: none; }
 .btn--icon { width: var(--key); min-width: 40px; padding: 0; }
-.ico { display: block; }
+.ico { display: block; flex: none; }
 .btn--icon[aria-checked="true"] .ico--night, .btn--icon[aria-checked="false"] .ico--day, .btn--icon .ico--shut, .btn--icon.is-shut .ico--open { display: none; }
 .btn--icon.is-shut .ico--shut { display: block; }
 /* under a finger, a button is at least 44px tall, and so is the switch */
@@ -319,27 +346,40 @@ body:has(.stage.is-full) .beyond { display: none; }
 .stage.is-full canvas.gl, .stage.is-full .stage__box { touch-action: none; }
 .stage.is-full .stage__poster { object-fit: contain; }
 
-/* lights switch: a rocker with the 0 and I of a machine isolator */
+/* Leave the symbol for the current light visible on the rocker. */
 .switch { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; border: 0; background: none; padding: 4px 0; font-weight: 700; font-size: var(--t-xs); text-align: start; min-height: var(--key); -webkit-tap-highlight-color: transparent; }
-/* The knob covers the mark for the other state, so the mark left showing is the state: I with the daylight on, 0 with it off. */
-.switch__track { width: 52px; height: 28px; border-radius: 4px; background: #14171a; position: relative; flex: none; box-shadow: 0 0 0 1px var(--rim); }
-.switch__track::before { content: "I"; position: absolute; left: 11px; top: 5px; font: 800 .8rem/1.3 var(--text); color: #e8e9e3; }
-.switch__track::after { content: "0"; position: absolute; right: 8px; top: 5px; font: 800 .8rem/1.3 var(--text); color: #e8e9e3; }
+.switch__track { display: flex; justify-content: space-between; align-items: center; padding: 0 6px; color: #fff; width: 52px; height: 28px; border-radius: 4px; background: #14171a; position: relative; flex: none; box-shadow: 0 0 0 1px var(--rim); }
+.switch__track .ico { width: 16px; }
 .switch__knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 2px; background: var(--signal); transition: transform .18s ease; z-index: 1; }
 .switch[aria-checked="true"] .switch__knob { transform: translateX(24px); }
 
 /* ---------- lists of pieces ---------- */
 /* a hall on a phone is two pictures wide, so that its ten pieces are three screens and not six */
 .pieces { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 30px 18px; }
-@media (min-width: 360px) and (max-width: 559px) { .pieces { grid-template-columns: 1fr 1fr; gap: 24px 12px; } .tile__name { font-size: 1.375rem; } }
-.tile { display: block; text-decoration: none; }
-/* the picture stands on a strip of its hall's enamel */
-.tile__img { aspect-ratio: 1; background: var(--wash-2); border-radius: 4px; overflow: hidden; position: relative; border-bottom: 6px solid var(--hall); }
-.tile__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.tile__no { position: absolute; left: 6px; top: 6px; padding: 2px 7px; border-radius: 3px; background: color-mix(in srgb, var(--plate) 90%, transparent); font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
-.tile__name { font-family: var(--display); font-weight: 800; font-size: var(--sign-m); line-height: 1; text-transform: uppercase; margin-top: 10px; overflow-wrap: anywhere; }
-.tile:hover .tile__name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.tile__meta { display: grid; gap: 3px; font-size: var(--t-s); line-height: 1.3; color: var(--ink-2); margin-top: 5px; }
+/* The inventory tab and its caption stay with the photograph, like a mounted print.
+   Align the status lights even when one credit or name takes an extra line. */
+.tile {
+  --mount: 14px; display: flex; flex-direction: column; overflow: hidden; overflow-wrap: anywhere;
+  border-radius: 5px; background: var(--plate); box-shadow: 0 0 0 1px var(--rim); text-decoration: none;
+}
+.tile__img { aspect-ratio: 1.14; background: var(--wash-2); overflow: hidden; position: relative; border-bottom: 3px solid var(--hall); }
+.tile__img img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+.tile__no { position: absolute; left: 0; bottom: 0; padding: 4px 9px 1px; border-radius: 0 3px 0 0; background: var(--hall); color: var(--hall-ink); font-size: var(--t-xs); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .035em; }
+.tile__name { margin: var(--mount) var(--mount) 0; font: 800 var(--sign-m)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.tile__meta { margin: 6px var(--mount) 10px; font-size: var(--t-s); line-height: 1.25; color: var(--ink-2); }
+.tile .chip { margin: auto var(--mount) var(--mount); }
+.tile:is(:hover, :focus-visible) { box-shadow: 0 0 0 2px var(--ink); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile__img img { transition: transform .25s ease; }
+  .tile:hover img { transform: scale(1.045); }
+}
+@media (min-width: 360px) and (max-width: 559px) {
+  .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .tile { --mount: 10px; }
+  .tile__img { aspect-ratio: 1; }
+  .tile__name { font-size: 1.375rem; }
+  .tile__meta { font-size: .875rem; }
+}
 
 /* whether a piece is still made, as a pilot lamp and its words: lit for what is made, out for what is not */
 .chip { display: inline-flex; align-items: baseline; gap: 6px; font-size: var(--t-xs); font-weight: 600; line-height: 1.3; color: var(--ink-2); }
@@ -404,52 +444,81 @@ body:has(.stage.is-full) .beyond { display: none; }
 @media (pointer: coarse) { :is(.who__piece, .people > .small) a { display: inline-block; min-width: 44px; padding: 12px 0; margin: -12px 0; } }
 
 /* ---------- entrance ---------- */
-/* The door: the room itself with its one switch, the sentence that says what the museum is, and the board of halls.
-   On a phone the room comes first and runs from edge to edge. On a desk it stands beside the words. */
+/* One piece from each hall. The lettering sits on the dark base of the photograph.
+   Give the picture a minimum height so longer translations can grow the caption. */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
-.hero__pic { position: relative; margin-inline: calc(var(--gutter) * -1); background: var(--wash-2) 46% 50% / cover no-repeat; }
-.roompic img { display: block; width: 100%; height: auto; background: var(--wash-2); }
-/* on a phone held on its side the room keeps to the upper part of the screen, so that the words under it can be seen to be there */
-.hero__pic img { aspect-ratio: 3 / 2; max-height: 62vh; object-fit: cover; object-position: 46% 50%; transition: opacity .7s ease; }
-.hero__switch { position: absolute; right: 12px; bottom: 12px; }
-/* the switch of the building, on a plate of its own beside the room it lights */
-.hero__switch .switch { gap: 10px; min-height: 52px; padding: 7px 14px 7px 8px; border-radius: 6px; background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink), 0 2px 0 var(--ink); font-size: var(--t-s); }
-.hero__switch .switch__track { width: 68px; height: 36px; box-shadow: none; }
-.hero__switch .switch__track::before { left: 14px; top: 8px; font-size: .9rem; }
-.hero__switch .switch__track::after { right: 11px; top: 8px; font-size: .9rem; }
-.hero__switch .switch__knob { width: 30px; height: 30px; }
-.hero__switch .switch[aria-checked="true"] .switch__knob { transform: translateX(32px); }
-.hero__switch .switch > span:last-child { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
-.hero__words { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; overflow-wrap: anywhere; }
-.hero__line { font-weight: 700; font-size: var(--t-xl); line-height: 1.1; letter-spacing: -.012em; max-width: 21ch; }
+.showcase { --pad: clamp(16px, 2vw, 28px); display: grid; position: relative; margin-inline: calc(var(--gutter) * -1); }
+.showcase__current { display: grid; min-width: 0; }
+.showcase__link {
+  display: flex; align-items: end; position: relative; isolation: isolate; background: var(--block) 46% 50% / cover no-repeat;
+  min-height: clamp(268px, 76vw, 440px); padding-top: 78px; text-decoration: none; color: #fff;
+}
+.showcase__link img { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 46% 50%; transition: opacity .5s; }
+@media (max-width: 619px) {
+  .showcase__link { overflow: clip; }
+  .showcase__link:has(img[data-room]) { background-size: auto 128%; background-position: 48% 72%; }
+  .showcase__link img[data-room] { transform: scale(1.28); transform-origin: 50% 72%; }
+  .hero .ways { grid-row: 2; }
+}
+.showcase__link img[data-poster] { object-position: 50% 28%; }
+.showcase__link:focus-visible { outline-offset: -5px; }
+.showcase__label {
+  flex: 1; min-width: 0; padding: 80px calc(var(--pad) + 108px) var(--pad) var(--pad); overflow-wrap: anywhere;
+  background: linear-gradient(transparent, rgb(6 10 14 / .77) 80px, rgb(6 10 14 / .95));
+}
+.showcase__meta { display: flex; align-items: center; gap: 10px; font: 600 var(--t-xs)/1.15 var(--text); letter-spacing: .05em; }
+.showcase__meta b { background: var(--hall); color: var(--hall-ink); border-radius: 2px; padding: 4px 7px; }
+.showcase__label strong { display: block; margin-top: 6px; font: 800 clamp(1.85rem, 4vw, 3.5rem)/1 var(--display); text-transform: uppercase; text-wrap: balance; }
+.showcase__label .ico { display: inline; transform: rotate(-35deg); width: .7em; height: .7em; vertical-align: baseline; }
+.showcase__link:hover strong { text-decoration: underline; text-underline-offset: .09em; text-decoration-thickness: 2px; }
+.showcase__keys { position: absolute; right: var(--pad); bottom: var(--pad); display: flex; gap: 8px; }
+.showcase__keys .btn { width: 44px; min-height: 44px; color: #fff; background: transparent; box-shadow: inset 0 0 0 1px #fffa; }
+.showcase__keys .btn:is(:hover, :focus-visible) { color: #14171a; background: #fff; }
+.hero__words { display: grid; gap: 16px; overflow-wrap: anywhere; }
+.hero__line { font: 800 clamp(2rem, 10.5vw, 3.85rem)/.96 var(--display); text-transform: uppercase; letter-spacing: -.01em; }
+.hero__line:is(:lang(ja), :lang(ko), :lang(zh)) { font: 700 var(--t-xl)/1.2 var(--text); }
+.ways { display: flex; flex-wrap: wrap; gap: 12px 10px; margin: 0; }
+.hero .ways .btn { min-height: 46px; padding: 6px 18px; font-size: 1rem; }
+.hero__more { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-top: -12px; font-size: var(--t-s); font-weight: 700; }
+.hero__more a { display: flex; align-items: center; min-height: 44px; }
+@media (max-width: 519px) {
+  .hero .ways .btn { flex: 1 1 0; min-width: 0; padding: 8px 10px; font-size: var(--t-s); text-align: center; overflow-wrap: anywhere; }
+}
+@media (max-width: 359px) {
+  .hero { gap: 16px; }
+  .hero .ways .btn { padding-inline: 5px; gap: 4px; font-size: .875rem; }
+  .hero .ways .ico { width: 16px; }
+}
+@media (min-width: 520px) { .hero__more { display: none; } }
 @media (min-width: 620px) and (max-width: 899px) {
-  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 28px; }
-  .hero__pic { grid-column: 1 / -1; }
-  .hero__words { grid-column: 1; grid-row: 2; }
-  .hero .board { grid-column: 2; grid-row: 2 / span 2; align-self: start; }
-  .hero .ways { grid-column: 1; grid-row: 3; align-self: start; }
+  .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; column-gap: 28px; }
+  .showcase { grid-column: 1 / -1; }
+  .hero__line { font-size: clamp(2.25rem, 5.5vw, 3rem); }
+  .hero .ways .btn { padding-inline: 10px; }
 }
 @media (min-width: 900px) {
-  /* the room is as tall as the words, the board and the key beside it: no taller, so that what comes next shows under it */
-  .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: auto auto auto; gap: 22px 40px; padding-top: 10px; }
-  .hero__pic { grid-column: 2; grid-row: 1 / -1; margin: 0; border-radius: 6px; overflow: hidden; }
-  .hero__pic img { position: absolute; inset: 0; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; }
-  .hero__words, .hero .board, .hero .ways { grid-column: 1; }
-  .hero__words { padding-top: 14px; }
-  .hero .ways { align-self: start; }
-  .hero__switch { right: 16px; bottom: 16px; }
+  .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: auto auto; gap: 24px 40px; padding-top: 12px; }
+  .hero .ways { margin-top: 8px; }
+  .hero__line { font-size: clamp(2.9rem, 4.9vw, 3.85rem); }
+  .showcase { grid-column: 2; grid-row: 1 / -1; margin: 0; border-radius: 6px; overflow: hidden; }
+  .showcase__meta { font-size: var(--t-s); }
 }
-@media (prefers-reduced-motion: reduce) { .hero__pic img { transition: none; } }
-/* the plain ways in, for a visitor who does not think of the board as a set of links */
-.ways { display: flex; flex-wrap: wrap; gap: 12px 10px; margin: 0; }
-.ways .btn { text-decoration: none; }
-/* One key and the other ways in, before the directory of halls. */
-.hero .ways { align-items: center; gap: 4px 18px; }
-.hero .ways .btn:not(.btn--go) { min-height: 44px; padding: 0; background: none; box-shadow: none; translate: none; text-decoration: underline; text-decoration-thickness: 1px; }
-.hero .ways .btn:not(.btn--go):hover { text-decoration-thickness: 2px; }
+/* On a phone turned sideways keep the arrows and both ways in on the first screen. */
+@media (min-width: 620px) and (max-width: 979px) and (max-height: 500px) {
+  .hero { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
+  .showcase { grid-area: 1 / 1 / 3 / 2; align-self: stretch; margin: 0; border-radius: 5px; overflow: hidden; }
+  .showcase__link { min-height: clamp(200px, 100svh - 130px, 330px); padding-top: 40px; }
+  .showcase__label { padding-top: 54px; background: linear-gradient(transparent, rgb(6 10 14 / .8) 54px, #060a0e); }
+  .hero__words { display: contents; }
+  .hero__line { align-self: end; font-size: clamp(2rem, 5vw, 2.8rem); }
+  .hero .ways { grid-area: 2 / 2; align-self: start; margin: 0; }
+  .hero .ways .btn { flex: 1; padding: 6px; font-size: var(--t-s); text-align: center; }
+  .hero__words .prose { grid-area: 3 / 2; }
+}
+@media (prefers-reduced-motion: reduce) { .showcase__link img { transition: none; } }
 /* the board measures itself, so its flaps can be sized to fit a row whatever column the board is in */
 .board { --flap: #1d1f20; --flap-hi: #2c2f31; container-type: inline-size; background: #101112; color: #f1efe6; border-radius: 6px; padding: 12px 12px 10px; overflow-x: auto; box-shadow: inset 0 0 0 2px #2a2c2d; }
-.board__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; font-size: var(--t-xs); color: #b9bbb3; padding: 0 2px 7px; }
+.board__head { text-transform: uppercase; letter-spacing: .09em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 700; font-size: var(--t-xs); color: #b9bbb3; padding: 0 2px 7px; }
 .board__rows { display: grid; gap: 2px; min-width: max-content; }
 /* a row is a link as tall as a key, with its flaps in the middle of it */
 .board__row { display: flex; gap: 3px; min-height: var(--key); text-decoration: none; color: inherit; align-items: center; }
@@ -510,17 +579,19 @@ body:has(.stage.is-full) .beyond { display: none; }
 .stack > .count { margin-top: 18px; }
 @media (pointer: coarse) { .pill span { display: inline-flex; align-items: center; min-height: 44px; } }
 .rows { border-top: 1px solid var(--line); }
-.row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.row .row__hall { width: 44px; height: 36px; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 /* the name over its one line, and the year over the lamp: each pair set close, as two lines of one entry */
 .row > span { display: grid; gap: 2px; line-height: 1.35; }
 .row > span:last-child { justify-items: end; text-align: right; }
 .row .small { overflow-wrap: anywhere; }
 @media (max-width: 599px) {
-  .row { grid-template-columns: 30px minmax(0, 1fr); align-items: start; gap: 6px 12px; padding-block: 14px; }
+  .row { grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 6px 12px; padding-block: 14px; }
   .row > span:last-child { grid-column: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; text-align: left; }
   .row .small { font-size: var(--t-s); }
 }
-.row__name { font-weight: 700; overflow-wrap: anywhere; hyphens: auto; }
+.row__name { font-size: 1.125rem; font-weight: 700; overflow-wrap: anywhere; hyphens: auto; }
+.row:is(:hover, :focus-visible) { background: var(--plate); }
 .row:hover .row__name { text-decoration: underline; text-decoration-thickness: 2px; }
 .row__year { font-size: var(--t-s); font-variant-numeric: tabular-nums; color: var(--ink-2); }
 
@@ -528,15 +599,17 @@ body:has(.stage.is-full) .beyond { display: none; }
 /* the parts of a page keep one distance from each other, whatever distance each keeps inside itself */
 .entrance > * + * { margin-top: clamp(36px, 6vw, 56px); }
 .piece > .stack > :is(section, .duo, .card, .pager) { margin-top: 34px; }
-.piece > .stack > .lead { margin-top: 18px; }
-.pager { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 14px; font-weight: 700; }
+.piece > .stack > .lead { margin-top: 12px; }
+.pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); padding-top: 12px; font-weight: 700; }
+.pager a { display: flex; align-items: center; gap: 8px; min-height: 44px; line-height: 1.2; text-decoration: none; overflow-wrap: anywhere; }
+.pager a:hover { text-decoration: underline; }
+.pager a:last-child { justify-content: end; text-align: right; }
 /* on a phone the way to the next piece stays under the thumb, however long the page. Not on a phone on its side,
    which is too low to give a row of the screen away: see the end of this sheet */
 @media (max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 501px) {
   html:has(.pager) { scroll-padding-bottom: calc(62px + var(--safe-b)); }
-  .pager { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 4px var(--side-r) calc(4px + var(--safe-b)) var(--side-l); flex-wrap: nowrap; border-top: 1px solid var(--line); background: var(--plate); font-size: var(--t-s); }
-  .pager a { display: block; flex: 0 1 auto; min-width: 0; line-height: 46px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .pager a { line-height: 44px; min-height: 44px; }
+  .pager { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 5px var(--side-r) calc(5px + var(--safe-b)) var(--side-l); background: var(--plate); font-size: var(--t-s); }
+  .pager span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .frame { padding-bottom: calc(132px + var(--safe-b)); }
 }
 /* low power: a key that stays down. The small square is filled while it is on, so the sign needs no words */
@@ -585,34 +658,60 @@ body:has(.stage.is-full) .beyond { display: none; }
 .crumb { font-weight: 700; font-size: var(--t-s); display: inline-flex; gap: 9px; align-items: center; min-height: 44px; text-decoration: none; }
 .crumb:hover span { text-decoration: underline; }
 .crumbs { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
-.crumbs__actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.crumbs__walk { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: var(--t-s); }
-.crumbs__share { min-height: max(36px, var(--key)); padding: 4px 12px; font-size: var(--t-xs); }
+.piece .alias { font-size: var(--t-s); margin-top: 8px; }
+.crumbs__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.crumbs__walk { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; font-weight: 700; font-size: var(--t-s); }
+.crumbs__share { padding: 4px 12px; font-size: var(--t-s); box-shadow: inset 0 0 0 1px var(--rim); }
+.crumbs__share:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
 @media (max-width: 480px) {
   .piece .crumbs { column-gap: 8px; }
   .crumbs__share { padding-inline: 7px; }
 }
 /* under a finger each of the two is 44px tall, as the key beside them is */
-@media (pointer: coarse) { .crumb, .crumbs__walk { display: inline-flex; align-items: center; min-height: 44px; } }
+@media (pointer: coarse) { .crumb, .crumbs__walk { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; } }
 /* the one column may shrink below its widest child, or a sideways-scrolling row would stretch the page */
 .piece { display: grid; gap: 14px 44px; grid-template-columns: minmax(0, 1fr); }
 /* on a phone the picture of the piece runs from edge to edge, as the room does at the door */
 @media (max-width: 899px) { .piece > .stage:not(.is-full) { margin-inline: calc(var(--gutter) * -1); border-radius: 0; } }
-.piece > .stack > .embed-code[hidden] + .plate { margin-top: 10px; }
+/* Put the label above the picture on a phone and at the head of the reading column on a desk. */
+.piece > .plate { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+.piece > .plate .plate__title { min-width: 0; }
+.piece > .plate .plate__sub { padding-top: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 979px) {
+  .piece > .plate { padding: 14px; }
+  .piece > .plate .plate__title { font-size: clamp(2rem, 8.5vw, 3.1rem); }
+  .piece > .plate .plate__sub { font-size: var(--t-xs); padding-inline: 8px; }
+}
+@media (max-width: 359px) { .piece > .plate { column-gap: 0; } }
+@media (orientation: portrait) and (max-height: 700px) {
+  .piece .stage:not(.is-full) .stage__box { max-height: max(230px, 100svh - 306px - var(--safe-b)); }
+}
+@media (min-width: 980px), (orientation: landscape) and (max-height: 500px) {
+  .piece { grid-template-rows: auto 1fr; }
+  .piece > :is(.plate, .stack) { grid-column: 2; }
+  .piece > .stage { grid-area: 1 / 1 / 3 / 2; }
+}
 @media (min-width: 980px) {
   .piece { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; padding-top: 10px; }
-  /* not in full view: there the stage is fixed over the whole window, and this rule used to win over that one,
-     so that on a desk the key marked Expand folded the picture away */
   /* not in full view: there the stage is fixed over the page, and this rule would win and fold its picture away */
   .piece > .stage:not(.is-full) { position: sticky; top: 14px; }
   .piece .stage:not(.is-full) .stage__box { max-height: max(360px, calc(100vh - 160px)); }
 }
 .surface { background: #000; border-radius: 4px; padding: 10px; display: grid; place-items: center; }
 .surface canvas { display: block; max-width: 100%; max-height: 300px; height: auto; width: auto; image-rendering: auto; }
-.hallhead { display: grid; gap: 22px 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: end; padding-top: 10px; }
-.hallhead .plate { justify-self: start; display: flex; align-items: center; gap: 4px; padding-right: 30px; }
-.hallhead .plate__no { font-size: clamp(6rem, 26vw, 11rem); }
-.hallhead .plate__title { font-size: clamp(2rem, 8vw, 3.4rem); padding-left: 0; }
+.hallhead { display: grid; gap: 16px 40px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); align-items: center; padding-top: 12px; }
+.hallhead .plate { display: flex; align-items: center; gap: 10px; padding-right: 30px; }
+.hallhead .lead { max-width: 48ch; }
+.hallhead .plate__no { font-size: clamp(5rem, 15vw, 10rem); }
+.hallhead .plate > span:last-child { min-width: 0; }
+.hallhead .plate__title { font-size: clamp(2.25rem, 9vw, 3.5rem); padding-left: 0; }
+@media (max-width: 679px) {
+  .hallhead { padding-top: 0; }
+  .hallhead .plate { padding: 14px 26px 14px 14px; gap: 3px; }
+  .hallhead .plate__sub { padding-top: 3px; }
+  .hallhead .lead { font-size: var(--t-m); line-height: 1.4; }
+  .hallhead + .pieces { margin-top: 20px; }
+}
 .top .switch { margin-left: 2px; }
 
 /* ---------- from the archive ---------- */
@@ -961,11 +1060,19 @@ details.tour__words > summary { cursor: pointer; font-weight: 600; margin-bottom
 .tourcard__more a { display: inline-flex; align-items: center; min-height: 44px; }
 :root[data-lights="off"] :is(.tourcard, .guide.is-on) { box-shadow: inset 0 0 0 1px var(--line); }
 
-/* the short visit: its card on the entrance, and the band above a piece that is one of its stops */
-.visitcard { --edge: 2px; display: grid; gap: 2px; padding: 14px 16px 16px; border-radius: 6px; background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink), 0 var(--edge) 0 var(--ink); text-decoration: none; }
-.visitcard__kind { font-size: var(--t-xs); font-weight: 600; line-height: 1.3; }
-.visitcard__title { font-size: var(--t-l); font-weight: 700; line-height: 1.2; }
-.visitcard__lead { max-width: 60ch; margin-top: 4px; font-size: var(--t-s); line-height: 1.45; }
+/* The short visit traces its three stops using the same numbers as the directory. */
+.visitcard { --edge: 2px; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2px 28px; margin-top: 30px; padding: 18px 24px; border-radius: 6px; background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rim), 0 var(--edge) 0 var(--rim); text-decoration: none; }
+.visitcard__route { display: flex; gap: 16px; grid-row: 1 / 4; background: linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat; }
+.visitcard__route b { display: grid; place-items: center; width: 36px; height: 40px; background: var(--hall); color: var(--hall-ink); border: 1px solid var(--rim); border-radius: 3px; font: 800 var(--sign-s)/1 var(--display); }
+.visitcard__kind { font-size: var(--t-xs); font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: .08em; }
+.visitcard__title { font-size: var(--t-l); line-height: 1.2; }
+.visitcard__lead { font-size: var(--t-s); line-height: 1.45; }
+.visitcard > .ico { grid-column: 3; grid-row: 1 / 4; width: 28px; height: 28px; }
+@media (max-width: 650px) {
+  .visitcard { grid-template-columns: 1fr auto; gap: 6px 14px; margin-top: 18px; padding: 16px; }
+  .visitcard__route { display: none; }
+  .visitcard > .ico { grid-column: 2; }
+}
 @media (hover: hover) { .visitcard:hover { --edge: 3px; translate: 0 -1px; } }
 .visitcard:active { --edge: 0px; translate: 0 2px; }
 @media (prefers-reduced-motion: reduce) { .visitcard { translate: none !important; } }
@@ -1034,7 +1141,9 @@ details.tour__words > summary { cursor: pointer; font-weight: 600; margin-bottom
 .guide__more .switch { flex: 1000 1 min-content; max-width: max-content; }
 .guide .switch { color: inherit; }
 .guide .switch__track { background: var(--band-ink); box-shadow: none; }
-.guide .switch__track::before, .guide .switch__track::after { color: var(--band); }
+.guide .switch__track::before, .guide .switch__track::after { position: absolute; top: 5px; font: 800 .8rem/1.3 var(--text); color: var(--band); }
+.guide .switch__track::before { content: "I"; left: 11px; }
+.guide .switch__track::after { content: "0"; right: 8px; }
 .guide__leave { margin-left: auto; background: var(--band); color: inherit; box-shadow: inset 0 0 0 1.5px currentColor, 0 var(--edge) 0 color-mix(in srgb, var(--band-ink) 55%, var(--band)); }
 .guide .guide__leave:hover { background: var(--band-ink); color: var(--band); }
 .guide__words { margin-top: 6px; }
@@ -1254,14 +1363,14 @@ details.tour__words > summary { cursor: pointer; font-weight: 600; margin-bottom
   .piece > .stage:not(.is-full) :is(.stage__say, .stage__views) { z-index: 1; background: color-mix(in srgb, var(--wash) 84%, transparent); }
   .piece > .stage:not(.is-full) .stage__say { grid-row: 2; padding-top: 6px; padding-bottom: 0; max-width: none; color: var(--ink); }
   .piece > .stage:not(.is-full) .stage__views { grid-row: 3; border-top: 0; padding-top: 7px; padding-bottom: 8px; }
-  .piece > .stage:not(.is-full) .stage__start { bottom: 72px; }
+  .piece > .stage:not(.is-full) .stage__start { bottom: max(72px, 30%); }
   .piece .plate__title { font-size: clamp(2.2rem, 5.2vw, 2.9rem); }
   /* the column of the label is narrow: the card gives its second column the room, and a long word may break */
   .piece .card div { grid-template-columns: 6.2em minmax(0, 1fr); }
   .piece :is(.card dd, .sources a) { overflow-wrap: anywhere; }
   /* the way to the next piece stays under the thumb, at the foot of the label and not across the picture */
   .piece .pager { position: sticky; bottom: 0; z-index: 3; flex-wrap: nowrap; margin-top: 0; padding: 4px 0 calc(4px + var(--safe-b)); border-top: 1px solid var(--line); background: var(--wash); font-size: .88rem; }
-  .piece .pager a { flex: 0 1 auto; min-width: 0; line-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .piece .pager span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .frame:has(> .piece) { padding-bottom: 0; }
   .frame:has(> .piece) .foot { margin-top: 28px; padding-bottom: calc(12px + var(--safe-b)); }
 
@@ -1290,7 +1399,6 @@ details.tour__words > summary { cursor: pointer; font-weight: 600; margin-bottom
   .pieces { grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); gap: 18px 14px; }
   .hallhead { align-items: center; }
   /* the way to the next hall is at the end of the page, as on a desk, and each of the two is a key's height */
-  .pager a { display: block; line-height: 44px; min-height: 44px; }
   .hallhead .plate__no { font-size: clamp(5rem, 34vh, 9rem); }
   .lang__list { max-height: calc(100vh - 80px - var(--safe-b)); max-height: calc(100dvh - 80px - var(--safe-b)); }
 }
@@ -1330,7 +1438,7 @@ details.tour__words > summary { cursor: pointer; font-weight: 600; margin-bottom
 .embed-code .btn { justify-self: start; }
 /* a piece inside someone else's page: the stage alone, filling the frame */
 html.embedded body { margin: 0; overflow: hidden; }
-html.embedded .top, html.embedded .tabs, html.embedded .foot, html.embedded .guide, html.embedded .piece > .stack, html.embedded .visit, html.embedded body > a.vh { display: none !important; }
+html.embedded .top, html.embedded .tabs, html.embedded .foot, html.embedded .guide, html.embedded .piece > :not(.stage), html.embedded .visit, html.embedded body > a.vh { display: none !important; }
 html.embedded .piece { display: block; margin: 0; padding: 0; }
 html.embedded main, html.embedded #app { margin: 0; padding: 0; max-width: none; }
 html.embedded .stage { position: fixed; inset: 0; width: 100vw; height: 100vh; max-height: none; margin: 0; border-radius: 0; }

@@ -10,6 +10,11 @@ const EYE = sign('<path d="M1.8 10s3-5.6 8.2-5.6S18.2 10 18.2 10s-3 5.6-8.2 5.6S
 export const SEARCH = sign('<circle cx="8" cy="8" r="5.8"/><path d="M12.2 12.2 18 18"/>');
 export const FILTER = sign('<path d="M2 3h16l-6.3 7.5v5.2L8.3 17v-6.5Z"/>');
 export const RESET = sign('<path d="M3 3v5h5M3 8a7 7 0 1 1 1 6"/>');
+export const LEFT = sign('<path d="M17 10H3m6-6-6 6 6 6"/>');
+export const RIGHT = sign('<path d="M3 10h14m-6-6 6 6-6 6"/>');
+export const WALK = sign('<circle cx="12" cy="3" r="1.4"/><path d="m4 11 2-4 5-1 3 4 3 1M11 6l-2 6 4 2 1 4M9 12l-2 4-4 2"/>');
+export const CUBE = sign('<path d="m10 1 8 4.5v9L10 19l-8-4.5v-9zM2 5.5l8 4.6 8-4.6M10 10v9"/>');
+export const LIGHTS = SUN + MOON;
 
 /** Picture only: the key that clears the picture of every control, and says whether it has. */
 export const bareKey = (attr: string, word: string): string =>
