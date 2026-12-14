@@ -336,7 +336,7 @@ export function cave(): Built {
   for (const sx of [-1, 1]) {
     root.add(G.box(0.12, 0.07, 0.07, black, [sx * 0.9, TOP + 0.155, -O + 0.01], 0.01));
     for (let i = -1; i <= 1; i++) for (const dy of [-0.012, 0.012]) {
-      eyes.push(new THREE.CircleGeometry(0.009, 8).translate(sx * 0.9 + i * 0.031, TOP + 0.155 + dy, -O + 0.036));
+      eyes.push(new THREE.CircleGeometry(0.009, 8).translate(sx * 0.9 + i * 0.031, TOP + 0.155 + dy, -O + 0.047));
     }
   }
   const ir = new THREE.Mesh(G.merge(eyes), M.glow(0x4a0808, 0.6)); ir.userData.noShadow = true; root.add(ir);
