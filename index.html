@@ -5,7 +5,7 @@
 <!-- Every address in the museum is written from the museum's own folder. This page lies in that folder. A page in a folder further in has the way back out written here by the build. The address is then fixed in full, so that it still holds when the address bar changes. With scripts running, the plain words a page was sent with are hidden while the museum starts, so that they do not show for a moment first. -->
 <base href="./">
 <script>(function(){var b=document.querySelector('base');b.href=b.href;document.documentElement.classList.add('js')})()</script>
-<style>.js [data-plain]{visibility:hidden;animation:plain 0s 1.2s forwards}@keyframes plain{to{visibility:visible}}</style>
+<style>.js [data-plain]:not(:target){visibility:hidden;animation:plain 0s 1.2s forwards}@keyframes plain{to{visibility:visible}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Museum of Alternative Displays</title>
 <meta name="description" content="A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture.">
@@ -45,7 +45,8 @@
   // `ca/piece/nixie-tube/`. An older address says the place after a #.
   var words = __LANG_FILES__, folders = location.pathname.slice(new URL(document.baseURI).pathname.length).split('/');
   var named = words[folders[0]] ? folders.shift() : '';
-  var place = location.hash.replace(/^#\/?/, '') || (folders[0] === 'piece' || folders[0] === 'hall' ? folders[0] + '-' + folders[1] : folders[0] || '');
+  var hash = location.hash.replace(/^#\/?/, '');
+  var place = (hash === 'main' ? '' : hash) || (folders[0] === 'piece' || folders[0] === 'hall' ? folders[0] + '-' + folders[1] : folders[0] || '');
   var piece = /^piece-([a-z0-9-]+)/.exec(place), hall = /^hall-(\d)/.exec(place);
   var first = __FIRST_IN_HALL__;
   var id = piece ? piece[1] : hall ? first[hall[1]] : '';
@@ -78,7 +79,11 @@
   if (lang !== 'en' && !words[lang]) {
     lang = '';
     var tags = navigator.languages || [navigator.language || ''];
-    for (var i = 0; i < tags.length && !lang; i++) { var code = tags[i].toLowerCase().split('-')[0]; if (code === 'en' || words[code]) lang = code; }
+    for (var i = 0; i < tags.length && !lang; i++) {
+      var tag = tags[i].toLowerCase(), code = tag.split('-')[0];
+      if (code === 'zh' && /hant|-tw|-hk|-mo/.test(tag) && words['zh-hant']) code = 'zh-hant';
+      if (code === 'en' || words[code]) lang = code;
+    }
   }
   if (words[lang]) { var hint = document.createElement('link'); hint.rel = 'modulepreload'; hint.crossOrigin = ''; hint.href = './' + words[lang]; document.head.appendChild(hint); }
 })();

@@ -72,7 +72,12 @@ document.addEventListener('click', (e) => {
   const into = t.closest<HTMLAnchorElement>('a[href*="#tour-"]');
   if (into && !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) greet(into.hash);
   // the skip link moves the keyboard and leaves the address alone
-  if (t.closest('a.skip')) { e.preventDefault(); document.getElementById('main')?.focus(); }
+  if (t.closest('a.skip')) {
+    e.preventDefault();
+    const main = document.getElementById('main');
+    if (main?.hasAttribute('data-plain')) main.style.visibility = 'visible';
+    main?.focus();
+  }
 });
 
 // ---------- low power: no room behind the page, and a model waits to be asked for ----------
@@ -150,6 +155,8 @@ function wants3d(): boolean {
   return hardware;
 }
 
+const stillPhoto = (attrs: string) => `<img class="beyond beyond--still is-on" alt="" ${attrs} decoding="async">`;
+
 function shell(inner: string, hall?: number, current?: string): void {
   const tab = (n: number) => {
     const label = tx('nav.hall', { n, name: said.hall(hallById(n)).name });
@@ -161,7 +168,7 @@ function shell(inner: string, hall?: number, current?: string): void {
   const still = !/id="(stage|walk)"/.test(inner) && !lowPower() && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
   // At the entrance share the hero's selected file. Elsewhere only the small backdrop is needed.
   const backdrop = current === 'entrance' ? entrancePhoto(highlight()) : `src="${room(600)}"`;
-  app.innerHTML = `${still ? `<img class="beyond beyond--still is-on" alt="" ${backdrop} decoding="async">` : ''}
+  app.innerHTML = `${still ? stillPhoto(backdrop) : ''}
 <header class="top">
   <a class="top__name" href="${link('')}">${markSvg('top__mark')}<span>${tx('site.name')}</span></a>
   <div class="top__tools">${menu}${switchHtml()}</div>
@@ -265,9 +272,23 @@ function entrance(): void {
     const refocus = current.contains(document.activeElement) || back === document.activeElement;
     featured = index;
     current.innerHTML = showcase();
+    const backdrop = app.querySelector('img.beyond--still');
+    if (backdrop) backdrop.outerHTML = stillPhoto(entrancePhoto(highlight()));
     labelKeys();
     if (refocus) current.querySelector('a')!.focus({ preventScroll: true });
   };
+  // A new week or an arrow can reach a picture the offline cache hasn't seen.
+  // Leave the caption and link usable, then try the current exhibit on reconnect.
+  const picture = (e: Event) => {
+    if (!(e.target instanceof HTMLImageElement)) return;
+    e.target.hidden = e.type === 'error';
+    const backdrop = app.querySelector<HTMLImageElement>('img.beyond--still');
+    if (backdrop) backdrop.hidden = e.target.hidden;
+  };
+  current.addEventListener('error', picture, true);
+  current.addEventListener('load', picture, true);
+  const retry = () => { if (current.querySelector('img[hidden]')) show(featured); };
+  window.addEventListener('online', retry);
   labelKeys();
   prev.addEventListener('click', () => show(featured - 1));
   next.addEventListener('click', () => show(featured + 1));
@@ -313,7 +334,11 @@ function entrance(): void {
     }, 95);
   });
   if (!waitsForInput()) document.querySelectorAll('.board__row').forEach((row) => board.observe(row));
-  leave = () => { clearTimeout(timer); clearInterval(flipper); board.disconnect(); document.removeEventListener('visibilitychange', refreshWeek); };
+  leave = () => {
+    clearTimeout(timer); clearInterval(flipper); board.disconnect();
+    document.removeEventListener('visibilitychange', refreshWeek);
+    window.removeEventListener('online', retry);
+  };
 }
 
 // ---------- hall ----------
@@ -468,7 +493,10 @@ function personView(slug: string): void {
     ${lanes ? `<div class="pers__tours">${lanes}</div>` : ''}
     ${sources.length ? `<section class="pers__sec"><h2 class="h-sec">${tx('piece.sources')}</h2><ol class="sources">${sourceItems(sources)}</ol></section>` : ''}
     ${out ? `<section class="pers__sec"><h2 class="h-sec">${tx('person.elsewhere')}</h2><ol class="sources">${elsewhereItem(out)}</ol></section>` : ''}
-    <nav class="pager" aria-label="${tx('nav.people')}">${prev ? `<a href="${link(`person-${prev.slug}`)}">${tx('pager.back', { name: prev.name })}</a>` : `<a href="${link('people')}">${tx('people.more')}</a>`}${next ? `<a href="${link(`person-${next.slug}`)}">${tx('pager.next', { name: next.name })}</a>` : ''}</nav>
+    <nav class="pager" aria-label="${tx('nav.people')}">
+      ${prev ? pagerLink(`person-${prev.slug}`, tx('pager.back', { name: prev.name }), esc(prev.name)) : pagerLink('people', tx('people.more'), tx('people.more'))}
+      ${next ? pagerLink(`person-${next.slug}`, tx('pager.next', { name: next.name }), esc(next.name), true) : ''}
+    </nav>
   </div>
 </article>`, undefined, 'people');
 }
@@ -781,14 +809,27 @@ ${step === undefined ? '' : visitBand(step)}
 
   /** Bring the model to life over its still picture. Only this needs three.js. */
   let unspread: (() => void) | null = null;
-  const go = async () => {
+  const visible = () => seen && !document.hidden;
+  // The visitor may scroll past while the scripts load. Let the observer resume the work
+  // on return, unless a key, tap or view button has explicitly asked for it in the meantime.
+  let requested = false;
+  const deferBuild = () => {
+    if (!alive) return true;
+    if (requested || visible()) return false;
+    begun = false;
+    hint.textContent = '';
+    if (stageCanvas?.parentElement === box) stageCanvas.remove();
+    return true;
+  };
+  const go = async (automatic = false) => {
+    if (!automatic) requested = true;
     if (begun || !alive) return;
     begun = true;
     startBtn.hidden = true;
     tell(t('stage.loading'));
     try {
       const { Stage, builders } = await three();
-      if (!alive) return;
+      if (deferBuild()) return;
       if (!stageCanvas) { stageCanvas = document.createElement('canvas'); stageCanvas.className = 'gl'; stageCanvas.tabIndex = 0; }
       const cv = stageCanvas;
       cv.classList.remove('is-live');
@@ -801,9 +842,9 @@ ${step === undefined ? '' : visitBand(step)}
         return fail(t('stage.fail.graphics'));
       }
       stage.attach();
-      stage.onTouch = () => { hint.style.opacity = '0'; };
       await breathe();
-      if (!alive) return;
+      if (deferBuild()) return;
+      stage.onTouch = () => { hint.style.opacity = '0'; };
       stage.setPiece(builders[p.id](), hallColour(p.hall), p.hall);
       stage.setLights(lightsOn, true);
       await stage.warm();
@@ -812,7 +853,11 @@ ${step === undefined ? '' : visitBand(step)}
       syncStage();
       if (wantsBeyond(hardware === false)) { unspread?.(); unspread = spread(stage, box); }
       // the first frame is drawn: let it come up over the still picture, then take the picture away
-      requestAnimationFrame(() => { cv.classList.add('is-live'); window.setTimeout(() => { if (alive) still.hidden = true; }, 420); });
+      requestAnimationFrame(() => {
+        if (!alive) return;
+        cv.classList.add('is-live');
+        window.setTimeout(() => { if (alive) still.hidden = true; }, 420);
+      });
       for (const b of views.querySelectorAll<HTMLButtonElement>('button')) b.disabled = !!b.dataset.view && !stage.hasView(b.dataset.view);
       const ar = await canShowInRoom();
       if (!alive) return;
@@ -880,15 +925,14 @@ ${step === undefined ? '' : visitBand(step)}
   let ready = false;
   const syncStage = () => {
     if (!alive) return;
-    const visible = seen && !document.hidden;
-    if (live) { if (visible) stage?.start(); else stage?.stop(); }
-    else if (visible && ready && !begun) {
-      if (wants3d()) void go(); else startBtn.hidden = false;
+    if (live) { if (visible()) stage?.start(); else stage?.stop(); }
+    else if (visible() && ready && !begun) {
+      if (wants3d()) void go(true); else startBtn.hidden = false;
     }
   };
   document.addEventListener('visibilitychange', syncStage);
-  const watch = new IntersectionObserver(([e]) => {
-    seen = e.isIntersecting;
+  const watch = new IntersectionObserver((entries) => {
+    seen = entries[entries.length - 1].isIntersecting;
     syncStage();
   });
   watch.observe(box);
@@ -911,7 +955,7 @@ ${step === undefined ? '' : visitBand(step)}
   box.addEventListener('click', wake);
   box.addEventListener('pointerenter', (e) => {
     if (e.pointerType !== 'mouse' || begun || waitsForInput() || new URLSearchParams(location.search).get('gl') === 'off') return;
-    resting = window.setTimeout(() => { if (seen && !document.hidden) void go(); }, 160);
+    resting = window.setTimeout(() => { if (visible()) void go(true); }, 160);
   });
   box.addEventListener('pointerleave', () => window.clearTimeout(resting));
 
@@ -952,26 +996,31 @@ ${step === undefined ? '' : visitBand(step)}
     document.removeEventListener('keydown', onKey);
     lightListeners.delete(relight);
     unspread?.(); unspread = null;
-    stage?.stop();
+    if (stage) { stage.stop(); stage.onTouch = undefined; }
     stageCanvas?.remove();
   };
 }
 
 // ---------- depot ----------
 type Sort = 'hall' | 'year' | 'name';
-const depotState: { principle: Principle | ''; status: Status | ''; needs: Set<Need>; sort: Sort; query: string; open: boolean } =
-  { principle: '', status: '', needs: new Set(), sort: 'hall', query: '', open: false };
+type DepotState = { principle: Principle | ''; status: Status | ''; needs: Set<Need>; sort: Sort; query: string; open: boolean };
+let depotState: DepotState = { principle: '', status: '', needs: new Set(), sort: 'hall', query: '', open: false };
+const depotBySeat = new Map<number, DepotState>();
 
 // A name can be typed without its Latin accents or hyphens. Keep marks that change a letter in other scripts.
 const searchText = (text: string) => text.toLowerCase().normalize('NFKD')
-  .replace(/(\p{Script=Latin})\p{M}+/gu, '$1').replace(/[\s\p{Pd}·,，]+/gu, ' ').trim();
+  .replace(/(\p{Script=Latin})\p{M}+/gu, '$1').replace(/ł/g, 'l').replace(/['‘’ʼ]/g, '')
+  .replace(/[\s\p{Pd}·・,]+/gu, ' ').trim();
 
 function depot(): void {
   document.title = titled(t('depot.head'));
   says(t('depot.says'));
   const pill = (group: string, value: string, label: string, type: 'radio' | 'checkbox', checked: boolean) =>
     `<label class="pill"><input type="${type}" name="${group}" value="${value}" id="f-${group}-${value || 'any'}"${checked ? ' checked' : ''}><span>${label}</span></label>`;
-  const s = depotState;
+  // A new visit starts with the last choices, but changing them leaves earlier history entries intact.
+  const s = depotBySeat.get(seat) ?? { ...depotState, needs: new Set(depotState.needs) };
+  depotBySeat.set(seat, s);
+  depotState = s;
   shell(`
 <div class="stack">
   <div class="pagehead"><h1 class="title">${tx('depot.title')}</h1><p class="lead">${tx('depot.lead')}</p></div>
@@ -980,7 +1029,7 @@ function depot(): void {
       <label class="find">${SEARCH}<span class="vh">${tx('entrance.browse')}</span><input type="search" name="query" value="${esc(s.query)}" placeholder="${tx('entrance.browse')}" autocomplete="off"></label>
       <button class="btn" type="button" id="filter-toggle" aria-controls="choices" aria-expanded="${s.open}" aria-describedby="filter-names">${FILTER}<span>${tx(s.open ? 'stage.close' : 'people.show')}</span><span id="applied" hidden></span></button>
       <span hidden id="filter-names">${tx('depot.light')} · ${tx('depot.must')} · ${tx('depot.status')}</span>
-      <label class="order"><span>${tx('depot.order')}</span><select name="sort">${(['hall', 'year', 'name'] as const).map((k) => `<option value="${k}"${s.sort === k ? ' selected' : ''}>${tx(`depot.sort.${k}`)}</option>`).join('')}</select></label>
+      <label class="order"><span>${tx('depot.order')}</span><select name="sort">${(['hall', 'year', 'name'] as const).map((k) => `<option value="${k}"${s.sort === k ? ' selected' : ''}>${tx(`depot.sort.${k}`)}</option>`).join('')}</select><span class="order__value" aria-hidden="true"></span></label>
     </div>
     <div class="filters" id="choices"${s.open ? '' : ' hidden'}>
     <fieldset><legend>${tx('depot.light')}</legend><div class="filters__keys">${pill('principle', '', tx('depot.any'), 'radio', s.principle === '')}${(Object.keys(PRINCIPLE_LABEL) as Principle[]).map((k) => pill('principle', k, esc(said.principle(k)), 'radio', s.principle === k)).join('')}</div></fieldset>
@@ -1004,9 +1053,12 @@ function depot(): void {
     row.href = link(`piece-${p.id}`);
     row.dataset.hall = String(p.hall);
     row.innerHTML = `<span class="row__hall"><span class="vh">${tx('board.hall')} ${p.hall}, </span>${inv(p)}</span><span><span class="row__name">${esc(x.name)}</span><span class="small muted">${esc(x.lead)}</span></span><span><span class="row__year">${yearOf(p)}</span>${chip(p.status)}</span>`;
-    const text = searchText([x.name, x.aka, p.name, p.aka, p.id, inv(p), x.yearText, p.year < 1500 ? '' : p.year].join(' '));
+    // Join the words of a name for searches like "splitflap", keeping unrelated fields separate.
+    const text = [x.name, x.aka, p.name, p.aka, p.id, inv(p), x.yearText, p.year < 1500 ? '' : p.year]
+      .map((field) => searchText(String(field ?? '')).replaceAll(' ', '')).join(' ');
     return { p, text, row };
   });
+  const prefix = searchText(t('tile.no', { no: '' }));
   let order: Sort | undefined;
   const draw = () => {
     const f = new FormData(form);
@@ -1015,12 +1067,15 @@ function depot(): void {
     s.status = (f.get('status') as Status | '') ?? '';
     s.sort = (f.get('sort') as Sort) ?? 'hall';
     s.needs = new Set(f.getAll('needs') as Need[]);
-    const needs = [...s.needs], terms = searchText(s.query).split(' ').filter(Boolean);
+    // Accept a pasted inventory number, without making "no" match every piece.
+    const q = searchText(s.query), number = q.startsWith(prefix) ? q.slice(prefix.length).trimStart() : '';
+    const needs = [...s.needs], terms = (/^\d/.test(number) ? number : q).split(' ').filter(Boolean);
     const filters = Number(!!s.principle) + Number(!!s.status) + needs.length;
     applied.hidden = filters === 0;
     applied.textContent = String(filters);
     reset.hidden = !filters && !s.query && s.sort === 'hall';
     if (order !== s.sort) {
+      form.querySelector('.order__value')!.textContent = t(`depot.sort.${s.sort}`);
       const sorted = [...items];
       if (s.sort === 'year') sorted.sort((a, b) => a.p.year - b.p.year);
       if (s.sort === 'name') sorted.sort((a, b) => byName(said.piece(a.p).name, said.piece(b.p).name));
@@ -1277,6 +1332,9 @@ function route(): void {
   if (name === 'cutouts') { void import('./three/walk/photo').then(({ workshop }) => workshop(app)); return; }
   const embedded = /^embed-([a-z0-9-]+)$/.exec(name);
   if (embedded) { embedView(embedded[1]); return; }
+  // The index needs the history entry before drawing its results.
+  const st = history.state as { seat?: number } | null;
+  seat = typeof st?.seat === 'number' ? st.seat : ++newest;
   if (!name) entrance();
   else if (hall) hallView(Number(hall[1]));
   else if (piece) pieceView(piece[1]);
@@ -1308,11 +1366,9 @@ function route(): void {
   fitPlates();
   // A new place opens at its top. A place the visitor comes back to, with Back or Forward, or that is drawn again
   // in another language, opens where they left it.
-  const st = history.state as { seat?: number } | null;
   // a page reloaded into a newer build, or by the visitor, comes back where it was read: the place is kept for the tab
-  if (typeof st?.seat === 'number') { seat = st.seat; window.scrollTo({ top: places.get(seat) ?? keptY(seat) ?? 0, behavior: 'instant' }); }
+  if (typeof st?.seat === 'number') window.scrollTo({ top: places.get(seat) ?? keptY(seat) ?? 0, behavior: 'instant' });
   else {
-    seat = ++newest;
     try { history.replaceState({ ...(history.state as object | null ?? {}), seat }, ''); } catch { /* the place is not kept */ }
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -1321,13 +1377,22 @@ function route(): void {
   const was = document.activeElement;
   if (shown !== null && (!was || was === document.body || !was.isConnected)) {
     const h = app.querySelector('h1'), main = document.getElementById('main')!;
-    // Returning from a piece restores the link as well as the scroll position.
-    const back = st?.seat && /^piece-[a-z0-9-]+$/.test(shown)
-      ? app.querySelector<HTMLElement>(`a:is(.tile, .row, .showcase__link):not([hidden])[href="${link(shown)}"]`) : null;
+    // A person can be credited on several pieces. Prefer the link in the restored viewport.
+    const links = st?.seat && /^(piece|person)-[a-z0-9-]+$/.test(shown)
+      ? [...app.querySelectorAll<HTMLElement>(`a:is(.tile, .row, .showcase__link, .person__bio, .who__piece a):not([hidden])[href="${link(shown)}"]`)] : [];
+    const back = links.find((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < innerHeight;
+    }) ?? links[0];
     const target = back ?? (h && !app.querySelector('.stage') ? h : main);
     if (target === main && h) { h.id ||= 'page-title'; main.setAttribute('aria-labelledby', h.id); }
     if (!back) target.tabIndex = -1;
     target.focus({ preventScroll: true });
+    // The browser can restore its own scroll position after popstate. Once it has, account for
+    // a language change or resize that moved the link, unless the visitor has already moved on.
+    if (back) requestAnimationFrame(() => {
+      if (document.activeElement === back) back.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
   }
   document.body.dataset.ready = '1';
   shown = name;
@@ -1414,10 +1479,24 @@ function note(text: string): void {
   window.setTimeout(() => el.remove(), 7000);
 }
 // choosing a language draws the same page again in it, and leaves the keyboard where it was: on the menu
+let languageChange: AbortController | undefined;
 wireLangMenu((code) => {
-  const y = window.scrollY;
-  void useLang(code, true).then((got) => {
-    route(); window.scrollTo({ top: y, behavior: 'instant' }); document.getElementById('lang')?.focus();
+  languageChange?.abort();
+  if (code === langNow().code) return;
+  languageChange = new AbortController();
+  const { signal } = languageChange;
+  void useLang(code, true, signal).then((got) => {
+    if (signal.aborted) return;
+    // The visitor may already be typing by the time the language arrives.
+    const y = window.scrollY, active = document.activeElement;
+    const typing = active instanceof HTMLInputElement && active.type === 'search';
+    route(); window.scrollTo({ top: y, behavior: 'instant' });
+    if (active?.id === 'lang') document.getElementById('lang')?.focus({ preventScroll: true });
+    if (typing) {
+      const input = app.querySelector<HTMLInputElement>('input[type=search]');
+      input?.focus({ preventScroll: true });
+      input?.setSelectionRange(active.selectionStart, active.selectionEnd);
+    }
     if (!got) note(t('lang.offline'));
   });
 });
@@ -1429,16 +1508,21 @@ const faces = () => Promise.all([document.fonts.load('800 40px "Sofia Sans Extra
 // the language the address names, and for an address that names none the visitor's own
 const named = langOfAddress(), sent = document.documentElement.lang;
 void Promise.all([useLang(named || wanted()), faces(), loadProfiles()]).then(([got]) => {
-  // The address names a language, and its words could not be fetched. The page the server sent is in that language
-  // and came with its words, so it is left as it came, at its own address. Drawn in English it would take the
-  // English address and name the English page as the one a search engine should keep: a search engine that could
-  // not fetch the words would then count the page as one that only sends its readers on to another.
-  const plainProfile = !profiles && nameNow().startsWith('person-') && document.querySelector('script[data-place]')?.getAttribute('data-place') === `${named} ${nameNow()}`;
-  if (((!got && named) || plainProfile) && document.querySelector('[data-plain]')) {
+  // Keep the server's own translation or biography at its canonical address if its script failed.
+  // Offline the worker sends the English entrance for every address. Draw the requested page over it.
+  const place = nameNow();
+  const missingWords = (!got && named) || (!profiles && place.startsWith('person-'));
+  if (missingWords && document.querySelector('[data-plain]') &&
+      document.querySelector('script[data-place]')?.getAttribute('data-place') === `${named} ${place}`) {
     document.documentElement.lang = sent;
     document.documentElement.classList.remove('js');
     leaveAsSent();
     return;
   }
-  return breathe().then(route);
+  return breathe().then(() => {
+    // Keep a skip already made on the static page when the app replaces its main.
+    const skipped = document.activeElement?.id === 'main' || location.hash === '#main';
+    route();
+    if (skipped) document.getElementById('main')?.focus();
+  });
 });

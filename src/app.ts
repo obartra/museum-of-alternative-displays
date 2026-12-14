@@ -79,8 +79,8 @@ export function wireApp(): void {
 
 // ---------- the worker, and a newer build ----------
 function keepCurrent(sw: ServiceWorkerContainer): void {
-  /** The address of the museum, down to its last slash. */
-  const home = new URL('./', location.href).href;
+  // A first visit may start on a translated label several folders below the assets.
+  const home = new URL('./', document.baseURI).href;
   let reg: ServiceWorkerRegistration | undefined, checked = Date.now();
   /** Whether a worker stood behind this page when it opened, whether the visitor has touched the page, and whether a newer build has taken over since. */
   let had = !!sw.controller, touched = false, stale = false, going = false;

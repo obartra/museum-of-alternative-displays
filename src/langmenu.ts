@@ -20,9 +20,9 @@ export function langMenu(): string {
   // the plate is named by what is written on it: "Language", which only a screen reader is told, then the name in
   // full, then its short form where the plate is too small for the name. On a phone the full name is still told
   const rows = Math.ceil(langs.length / 2);
-  return `<div class="lang">
+  return `<div class="lang" data-own-keys>
 <button type="button" class="lang__now" id="lang" aria-expanded="false" aria-controls="lang-list">${GLOBE}<span class="vh">${tx('lang.label')}: </span><span class="lang__long" lang="${now.tag}">${esc(now.name)}</span>${now.short !== now.name ? `<span class="lang__short" lang="${now.tag}"> ${esc(now.short)}</span>` : ''}</button>
-<div class="lang__list" id="lang-list" data-own-keys hidden><p class="lang__title" id="lang-title">${tx('lang.label')}</p><ul aria-labelledby="lang-title" style="--rows:${rows}"></ul></div>
+<div class="lang__list" id="lang-list" hidden><p class="lang__title" id="lang-title">${tx('lang.label')}</p><ul aria-labelledby="lang-title" style="--rows:${rows}"></ul></div>
 </div>`;
 }
 
@@ -65,8 +65,8 @@ export function wireLangMenu(pick: (code: Lang) => void): void {
   };
   document.addEventListener('click', (e) => {
     const el = e.target as Element, choice = el.closest<HTMLElement>('[data-lang]');
-    if (choice) { set(false); if (!choice.hasAttribute('aria-current')) pick(choice.dataset.lang as Lang); else parts()?.btn.focus(); return; }
-    if (el.closest('#lang')) return set(!isOpen());
+    if (choice) { set(false, 'button'); pick(choice.dataset.lang as Lang); return; }
+    if (el.closest('#lang')) return set(!isOpen(), e.detail === 0 ? 'current' : undefined);
     if (isOpen() && !el.closest('#lang-list')) set(false);
   });
   // the keyboard walking on past the last language, or back before the plate, shuts it behind itself

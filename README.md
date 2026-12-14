@@ -229,7 +229,9 @@ says which of those things was done to it.
 ## Adding a piece
 
 1. Add an entry to the right `src/data/pieces/hN.ts`. Write the limits before the strengths.
-   List the sources you actually read.
+   List the sources you actually read. Add the same id and a short caption to
+   [Exhibit of the Week](#exhibit-of-the-week) in `src/data/week.ts`, then run
+   `npm run i18n:sync` and translate the caption in `po/weekly/`.
 2. Add a builder to `src/three/models/hN.ts` and register it under the same id in
    `src/three/models/index.ts`. A builder returns a `Built`: a group, an optional per-frame
    `update`, and how the piece behaves when day turns to night. If the piece was made to

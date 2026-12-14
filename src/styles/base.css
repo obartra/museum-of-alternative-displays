@@ -20,6 +20,7 @@ img, svg, canvas { max-width: 100%; }
 h1, h2, h3 { text-wrap: balance; }
 /* The language links on a plain label do not need extra font subsets before the app has even opened. */
 [data-plain] a[hreflang] { font-family: system-ui, sans-serif; }
+main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 /* the link that skips to the page shows itself while it has the focus */
 body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto; padding: 8px 14px; clip-path: none; background: var(--ink); color: var(--wash); border-radius: 4px; font-weight: 700; }
@@ -99,6 +100,12 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
 .tabs__word:hover { text-decoration: underline; }
 .tabs a[data-hall]:hover { box-shadow: inset 0 0 0 2px var(--hall), inset 0 0 0 4px var(--hall-ink), 0 0 0 1px var(--ink); }
 @media (max-width: 519px) {
+  /* At large text sizes, move the tools or index to their own line before the plates collide. */
+  .top { display: flex; flex-wrap: wrap; }
+  .top__name { flex: 1 1 8rem; min-width: 0; overflow-wrap: anywhere; }
+  .top__tools { margin-left: auto; }
+  .top .tabs { flex: 1 0 100%; flex-wrap: wrap; }
+  .tabs a { flex-basis: 1rem; height: max(44px, var(--sign-s)); }
   .top .tabs a.tabs__word { font-size: var(--t-xs); background: var(--ink); color: var(--wash); }
 }
 @media (max-width: 599px), (min-width: 1100px) and (max-width: 1199px) {
@@ -161,7 +168,7 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
   background: var(--plate); color: var(--ink); border-radius: 7px; box-shadow: inset 0 0 0 1.5px var(--ink), 0 3px 0 var(--ink), 0 18px 40px rgba(0, 0, 0, .24);
   animation: lang-in .16s ease-out;
 }
-@keyframes lang-in { from { opacity: 0; transform: translateY(-5px); } }
+@keyframes lang-in { from { transform: translateY(-5px); } }
 .lang__title { padding: 0 8px 9px; margin-bottom: 8px; border-bottom: 1px solid var(--line); font-weight: 700; font-size: var(--t-l); line-height: 1.2; }
 .lang__list ul { display: grid; grid-auto-flow: column; grid-template-rows: repeat(var(--rows), auto); grid-template-columns: 1fr 1fr; gap: 2px 8px; }
 .lang__pick {
@@ -214,7 +221,7 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
 /* ---------- type ---------- */
 /* signs are lettered, labels are set: everything from here down is a label */
 .title { font-weight: 700; font-size: var(--t-xl); line-height: 1.08; letter-spacing: -.012em; }
-.pagehead { display: grid; gap: 8px; padding-top: 10px; max-width: var(--measure); }
+.pagehead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 10px; max-width: var(--measure); overflow-wrap: anywhere; }
 .pagehead .title:not(:lang(ja), :lang(ko), :lang(zh)) { font: 800 clamp(2.2rem, 7vw, 3.65rem)/1 var(--display); text-transform: uppercase; }
 .pagehead + .filters { margin-top: 18px; }
 .lead { font-size: var(--t-l); line-height: 1.35; max-width: 34ch; font-weight: 500; }
@@ -444,7 +451,7 @@ body:has(.stage.is-full) .beyond { display: none; }
 @media (pointer: coarse) { :is(.who__piece, .people > .small) a { display: inline-block; min-width: 44px; padding: 12px 0; margin: -12px 0; } }
 
 /* ---------- entrance ---------- */
-/* One piece from each hall. The lettering sits on the dark base of the photograph.
+/* Exhibit of the Week. The lettering sits on the dark base of the photograph.
    Give the picture a minimum height so longer translations can grow the caption. */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .showcase { --pad: clamp(16px, 2vw, 28px); display: grid; position: relative; margin-inline: calc(var(--gutter) * -1); }
@@ -528,6 +535,10 @@ body:has(.stage.is-full) .beyond { display: none; }
   .hero .ways .btn { flex: 1; padding: 6px; font-size: var(--t-s); text-align: center; }
   .hero__words .prose { grid-area: 3 / 2; }
 }
+.showcase__link:has(img[hidden]) {
+  min-height: 0; padding-top: calc(44px + 2 * var(--pad));
+  background: linear-gradient(150deg, var(--hall), #101418 70%);
+}
 @media (prefers-reduced-motion: reduce) { .showcase__link img { transition: none; } }
 /* the board measures itself, so its flaps can be sized to fit a row whatever column the board is in */
 .board { --flap: #1d1f20; --flap-hi: #2c2f31; container-type: inline-size; background: #101112; color: #f1efe6; border-radius: 6px; padding: 12px 12px 10px; overflow-x: auto; box-shadow: inset 0 0 0 2px #2a2c2d; }
@@ -553,32 +564,47 @@ body:has(.stage.is-full) .beyond { display: none; }
 
 /* ---------- index ---------- */
 .filters { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
-.catalogue { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 18px; }
-.catalogue input, .order select {
+/* Wrap at the controls' own widths. The longest sort option varies by language, and the
+   filter count can appear while a visitor is typing. Leave room to read the query. */
+#filters { container: catalogue / inline-size; }
+.catalogue { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.catalogue input, .order select, .order__value {
   background: var(--plate); color: var(--ink); font: inherit; font-size: 1rem;
   min-height: 44px; min-width: 0; border: 1.5px solid var(--ink); border-radius: 5px; padding: 6px 12px;
 }
-.find { display: flex; position: relative; align-items: center; }
+.find { display: flex; flex: 1 1 14rem; min-width: 0; position: relative; align-items: center; }
 .find .ico { position: absolute; left: 12px; pointer-events: none; }
 .find input { width: 100%; padding-left: 42px; }
 .find input::placeholder { color: var(--ink-2); opacity: 1; }
-.catalogue .btn { min-height: 44px; }
+.catalogue .btn { min-height: 44px; max-width: 100%; overflow-wrap: anywhere; }
 .catalogue .btn::after { content: ""; width: 8px; height: 8px; margin: -3px 0 0 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .catalogue .btn[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: 4px; }
 #applied { background: var(--ink); color: var(--wash); border-radius: 3px; min-width: 1.4em; line-height: 1.4; }
-.order { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: var(--t-s); min-width: 0; }
-.order select { cursor: pointer; font-weight: 600; }
+.order { display: flex; align-items: center; justify-content: end; gap: 8px; margin-left: auto; max-width: 100%; font-weight: 700; font-size: var(--t-s); }
+.order select { cursor: pointer; font-weight: 600; max-width: 100%; }
+.order__value { display: none; }
 #choices { padding-block: 14px; border-block: 1px solid var(--line); }
-.results { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; }
+.results { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; overflow-wrap: anywhere; }
 #reset { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; flex: none; max-width: 48%; padding: 0; border: 0; background: none; font-size: var(--t-s); font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: .18em; }
 #filters + .rows { margin-top: 4px; }
 @media (max-width: 699px) {
-  .catalogue { grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
-  .find { grid-column: 1 / -1; }
-  .catalogue .btn { padding-inline: 10px; }
-  .order { justify-content: end; }
-  .order select { padding-inline: 6px; }
-  .order span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .catalogue { gap: 12px; }
+  .find { flex-basis: 100%; }
+  .catalogue .btn { flex-grow: 1; padding-inline: 10px; }
+  .order { flex-grow: 1; }
+  .order select { flex-grow: 1; padding-inline: 6px; }
+  .order span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* A native select can only show one line. Keep its picker and keyboard behaviour
+   while letting the selected option wrap when large text needs more room. */
+@container catalogue (max-width: 15rem) {
+  .order { position: relative; flex-basis: 100%; }
+  .order__value { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 10px; font-weight: 600; overflow-wrap: anywhere; }
+  .order__value::after { content: ""; flex: none; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .order select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  .order select:focus-visible + .order__value { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .results { flex-wrap: wrap; }
+  #reset { max-width: 100%; }
 }
 .filters fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .filters legend { font-weight: 700; font-size: var(--t-s); padding: 0 0 6px; }
@@ -592,14 +618,14 @@ body:has(.stage.is-full) .beyond { display: none; }
 .stack > .count { margin-top: 18px; }
 @media (pointer: coarse) { .pill span { display: inline-flex; align-items: center; min-height: 44px; } }
 .rows { border-top: 1px solid var(--line); }
-.row .row__hall { width: 44px; height: 36px; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
-.row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+.row .row__hall { width: 2.75rem; height: 2.25rem; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 9px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
 /* the name over its one line, and the year over the lamp: each pair set close, as two lines of one entry */
 .row > span { display: grid; gap: 2px; line-height: 1.35; }
-.row > span:last-child { justify-items: end; text-align: right; }
+.row > span:last-child { justify-items: end; text-align: right; overflow-wrap: anywhere; }
 .row .small { overflow-wrap: anywhere; }
 @media (max-width: 599px) {
-  .row { grid-template-columns: 44px minmax(0, 1fr); align-items: start; gap: 6px 12px; padding-block: 14px; }
+  .row { grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 6px 12px; padding-block: 14px; }
   .row > span:last-child { grid-column: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; text-align: left; }
   .row .small { font-size: var(--t-s); }
 }
@@ -616,11 +642,11 @@ body:has(.stage.is-full) .beyond { display: none; }
 .pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); padding-top: 12px; font-weight: 700; }
 .pager a { display: flex; align-items: center; gap: 8px; min-height: 44px; line-height: 1.2; text-decoration: none; overflow-wrap: anywhere; }
 .pager a:hover { text-decoration: underline; }
-.pager a:last-child { justify-content: end; text-align: right; }
+.pager a + a { justify-content: end; text-align: right; }
 /* on a phone the way to the next piece stays under the thumb, however long the page. Not on a phone on its side,
    which is too low to give a row of the screen away: see the end of this sheet */
 @media (max-width: 899px) and (orientation: portrait), (max-width: 899px) and (min-height: 501px) {
-  html:has(.pager) { scroll-padding-bottom: calc(62px + var(--safe-b)); }
+  html:has(.pager) { scroll-padding-bottom: calc(max(44px, 2.25rem) + 18px + var(--safe-b)); }
   .pager { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; margin: 0; padding: 5px var(--side-r) calc(5px + var(--safe-b)) var(--side-l); background: var(--plate); font-size: var(--t-s); }
   .pager span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
   .frame { padding-bottom: calc(132px + var(--safe-b)); }
@@ -709,6 +735,13 @@ body:has(.stage.is-full) .beyond { display: none; }
   /* not in full view: there the stage is fixed over the page, and this rule would win and fold its picture away */
   .piece > .stage:not(.is-full) { position: sticky; top: 14px; }
   .piece .stage:not(.is-full) .stage__box { max-height: max(360px, calc(100vh - 160px)); }
+}
+/* The sticky picture can give up height to wrapped keys and a translated caption.
+   At very large text sizes, let the stand itself scroll once the picture reaches its minimum. */
+@media (min-width: 980px) and (min-height: 501px) {
+  .piece > .stage:not(.is-full) { display: flex; flex-direction: column; max-height: calc(100svh - 28px); overflow-y: auto; }
+  .piece .stage:not(.is-full) .stage__box { min-height: min(250px, 40svh); }
+  .piece .stage:not(.is-full) .stage__views { flex: none; }
 }
 .surface { background: #000; border-radius: 4px; padding: 10px; display: grid; place-items: center; }
 .surface canvas { display: block; max-width: 100%; max-height: 300px; height: auto; width: auto; image-rendering: auto; }
@@ -1454,7 +1487,17 @@ html.embedded body { margin: 0; overflow: hidden; }
 html.embedded .top, html.embedded .tabs, html.embedded .foot, html.embedded .guide, html.embedded .piece > :not(.stage), html.embedded .visit, html.embedded body > a.vh { display: none !important; }
 html.embedded .piece { display: block; margin: 0; padding: 0; }
 html.embedded main, html.embedded #app { margin: 0; padding: 0; max-width: none; }
-html.embedded .stage { position: fixed; inset: 0; width: 100vw; height: 100vh; max-height: none; margin: 0; border-radius: 0; }
+html.embedded .piece > .stage { position: fixed; inset: 0; width: 100vw; height: 100vh; max-height: none; margin: 0; border-radius: 0; }
+@media (orientation: portrait), (min-height: 501px) {
+  html.embedded .stage:not(.is-full) { display: flex; flex-direction: column; overflow-y: auto; }
+  html.embedded .stage:not(.is-full) .stage__box { flex: 1; min-height: min(230px, 40svh); max-height: none; aspect-ratio: auto; }
+  html.embedded .stage:not(.is-full) .stage__views { flex: none; }
+}
 .embed__name { position: absolute; left: 10px; top: 10px; z-index: 4; display: grid; gap: 2px; padding: 6px 10px; border-radius: 6px; background: color-mix(in srgb, #0b0d0f 70%, transparent); color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; }
 .embed__name span { font-size: 11px; font-weight: 400; opacity: .8; }
+@media (max-width: 519px) {
+  .embed__name { max-width: calc(100% - 3 * max(40px, var(--key)) - 40px); overflow-wrap: anywhere; }
+  .stage:has([data-act="stereo"]:not([hidden])) .embed__name { max-width: calc(100% - 4 * max(40px, var(--key)) - 46px); }
+  .embed__name span { display: none; }
+}
 .embed__name:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }

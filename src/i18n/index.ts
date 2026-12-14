@@ -35,7 +35,7 @@ export function wanted(): Lang {
   return 'en';
 }
 
-export async function useLang(code: Lang, keep = false): Promise<boolean> {
+export async function useLang(code: Lang, keep = false, signal?: AbortSignal): Promise<boolean> {
   const load = code === 'en' ? undefined : fileOf(code);
   // A line that drops one request should not cost the visitor their language: the file is asked for three times,
   // a little further apart each time. A language that still cannot be fetched, offline and never read before,
@@ -43,7 +43,13 @@ export async function useLang(code: Lang, keep = false): Promise<boolean> {
   let got = false;
   for (const wait of [0, 300, 900]) {
     if (wait) await new Promise((done) => setTimeout(done, wait));
-    try { loc = load ? (await load()).default : null; lang = load ? code : 'en'; got = true; break; } catch { /* asked again, or given up */ }
+    if (signal?.aborted) return false;
+    try {
+      const locale = load ? (await load()).default : null;
+      // Another selection can finish while this language is still downloading.
+      if (signal?.aborted) return false;
+      loc = locale; lang = load ? code : 'en'; got = true; break;
+    } catch { /* asked again, or given up */ }
   }
   document.documentElement.lang = langNow().tag;
   words.homage = t('stage.homage');
