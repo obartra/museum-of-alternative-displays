@@ -1,6 +1,6 @@
 # Museum of Alternative Displays: journeys and product review
 
-> A review of the live site as it stood on the morning of 22 November 2026, kept as it was written. Several of its findings have been acted on since: a short visit, a page of its own for every piece with a picture a chat can show, the whole museum kept on request, an author and a licence on About. The pictures it names by file were taken for the review and are not in the repository.
+> A review of the live site as it stood on the morning of 22 November 2026, kept as it was written. Several of its findings have been acted on since: a short visit, a page of its own for every piece with a picture a chat can show, the whole museum kept on request, an author and a licence on About, and a cookieless counter of page views, named on About. That counter, Cloudflare Web Analytics, is the one request the published museum now makes to another host: where the review says there is none, a note in brackets says so. The pictures it names by file were taken for the review and are not in the repository.
 
 Reviewer "pm", 22 November 2026. Rests on the live site, walked with Playwright on a phone (390 x 844, touch) and a desk (1440 x 900), and on the source as cloned today. Pictures are in `shots/`. Numbers are in Appendix A.
 
@@ -137,7 +137,7 @@ Walked: hall 5 at night is a lesson in one picture (`j8-hall5-night-desk.png`). 
 
 **Speed.** Pages without 3D are light: Lighthouse mobile 97 to 98, main picture at about 2 s on a simulated slow phone. Keep this.
 
-**What is measured.** Nothing about visitors: no cookie, no request to another host. Keep that too. Worth knowing: which door is taken at the entrance, how long the first model takes on real phones, where the tour is abandoned. Ways to learn it without tracking people: Search Console once pages have addresses, three real phones and a stopwatch, five people watched on J1 and J2, counts of events with no visitor attached.
+**What is measured.** Nothing about visitors: no cookie, no request to another host. Keep that too. (Since 14 December 2026 there is one exception. The published site asks Cloudflare Web Analytics for a counter of page views. It sets no cookie, keeps nothing on the device and follows nobody, and About names it.) Worth knowing: which door is taken at the entrance, how long the first model takes on real phones, where the tour is abandoned. Ways to learn it without tracking people: Search Console once pages have addresses, three real phones and a stopwatch, five people watched on J1 and J2, counts of events with no visitor attached.
 
 **Cut.** Two of the four entrance buttons (the halls are offered three times there). The second telling of the building. "3D glasses" outside hall 7. Greyed buttons that cannot work yet.
 
@@ -184,7 +184,7 @@ Walked: hall 5 at night is a lesson in one picture (`j8-hall5-night-desk.png`). 
 | Decision | Choices |
 |:---|:---|
 | Addresses | Hash routes with one shared picture. A static page per piece (my choice). Path routes with a fallback page. |
-| Measuring | Nothing on the site. A cookieless counter named in About. Own event counts. |
+| Measuring | Nothing on the site. A cookieless counter named in About (chosen on 14 December 2026: Cloudflare Web Analytics). Own event counts. |
 | Licence | CC BY. CC BY-SA, like most archive pictures. All rights reserved, with leave for classrooms. |
 | Offline | What was seen, and say so. Or the whole museum on request. |
 | "3D glasses" | Every piece, or hall 7 only. |
@@ -248,7 +248,7 @@ A browser set to Japanese, Catalan or Portuguese opens in that language. Italian
 
 **Print:** no print rules in the stylesheet. A label is 4 sheets, the tour's words 7.
 
-**Kept on the device:** `lights`, `lang`, `trail`, `guide-voice`. No cookie. No request to another host on eight pages.
+**Kept on the device:** `lights`, `lang`, `trail`, `guide-voice`. No cookie. No request to another host on eight pages. (Since 14 December 2026, except for the counter of page views that the published site asks of Cloudflare Web Analytics.)
 
 **About:** no author, no date, no licence for the museum's own words. The README says none has been chosen.
 
