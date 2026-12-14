@@ -83,10 +83,21 @@ export function cameraObscura(): Built {
     spot(0.007, 0.09), spot(0.037, -0.09),
     new THREE.Mesh(new THREE.CircleGeometry(0.0072, 16), shade).translateY(0.09).translateZ(0.0144), new THREE.Mesh(new THREE.CircleGeometry(0.0372, 28), shade).translateY(-0.09).translateZ(0.0144),
   );
+  // A fixed index and two opposing witness marks show when each opening is centred.
+  const inlay = M.paper(0xf3e5c0);
+  turret.add(G.box(0.012, 0.025, 0.004, inlay, [0, 0.178, 0.021], 0));
+  for (const sign of [-1, 1]) disc.add(G.box(0.008, 0.021, 0.002, soot, [0, sign * 0.144, 0.021], 0));
+  disc.add(new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.003, 6, 24).translate(0, 0.09, 0.022), brass));
   // the face of the disc that looks into the chamber is blackened, like everything else in there
   const inner = new THREE.Shape().absarc(0, 0, 0.155, 0, Math.PI * 2);
   for (const [y, r] of [[0.09, 0.0075], [-0.09, 0.037]]) inner.holes.push(new THREE.Path().absarc(0, y, r, 0, Math.PI * 2, true));
   disc.add(new THREE.Mesh(new THREE.ShapeGeometry(inner, 32), soot).rotateY(Math.PI).translateZ(-0.0078));
+  // The retaining bezel turns with the lens. Two opposed holes take a pin spanner.
+  const bezel = G.lathe([[0.043, 0], [0.047, 0], [0.047, 0.01], [0.042, 0.012], [0.04, 0.012], [0.04, 0], [0.043, 0]], brass, 40)
+    .rotateX(Math.PI / 2);
+  bezel.position.set(0, -0.09, 0.019);
+  disc.add(bezel);
+  for (const sign of [-1, 1]) disc.add(G.cyl(0.0016, 0.002, soot, [sign * 0.043, -0.09, 0.0302], 8).rotateX(Math.PI / 2));
   turret.add(disc);
   root.add(turret);
 
@@ -369,6 +380,10 @@ export function shadowPlay(): Built {
   for (const sx of [-1, 1]) root.add(G.box(0.055, 1.47, 0.055, teak, [sx * (SW / 2 + 0.045), 0.735, 0]), G.box(0.075, 0.05, 0.88, sill, [sx * (SW / 2 + 0.045), 0.025, -0.14]));
   root.add(G.box(SW + 0.2, 0.05, 0.055, rail, [0, SY + SH / 2 + 0.025, 0]), G.box(SW + 0.04, 0.045, 0.05, rail, [0, SY - SH / 2 - 0.0225, 0]));
   root.add(G.box(0.05, 0.05, 0.74, sill, [0, SY + SH / 2 + 0.075, -0.33]), G.box(0.066, 0.058, 0.03, M.dark(), [0, SY + SH / 2 + 0.05, 0.0], 0.004));
+  // Loops lace both hems to the rails without crossing the picture.
+  const ties = new Swarm(new THREE.TorusGeometry(0.036, 0.003, 4, 16).scale(1, 1.35, 1).rotateY(Math.PI / 2), M.cloth(0xdbbd8a), 32);
+  for (let k = 0; k < 32; k++) ties.put(k, ((k % 16) - 7.5) * SW / 16, SY + (k < 16 ? -1 : 1) * (SH / 2 + 0.004), 0);
+  ties.done(); root.add(ties.mesh);
   // each joint of the frame is held by a peg, so that it can be knocked apart and carried
   root.add(screws([-1, 1].flatMap((sx) => [SY + SH / 2 + 0.025, SY - SH / 2 - 0.0225].map((y): [number, number, number] => [sx * (SW / 2 + 0.045), y, 0.0275])), 0.011, 'z', M.wood(0x3f2a18, 0)));
   // under the play, a box with the works in it. The figures held against the cloth stand in holes in its lid, and the bird's rod runs in a slot
@@ -439,7 +454,7 @@ export function shadowPlay(): Built {
         }
         // the title card between the acts, and the iris that opens and closes on each, as in a film of the 1920s
         lit = mix(lit, 1.0 - texture2D(tCard, vAt / uSize + 0.5).a, uCard);
-        lit *= smoothstep(uIris, uIris - 0.04, length(vAt) / (0.5 * uSize.x));
+        lit *= 1.0 - smoothstep(uIris - 0.04, uIris, length(vAt) / (0.5 * uSize.x));
         // the light falls off with the distance from the flame and with the slant it arrives at. Where the flame itself is behind the weave, it shows
         vec2 from = vAt - uLamp.xy; float far = dot(from, from) + uLamp.z * uLamp.z;
         totalEmissiveRadiance += uGlow * lit * (pow(uLamp.z * uLamp.z / far, 1.5) + 1.6 * exp(-dot(from, from) / 0.0035));
@@ -455,7 +470,20 @@ export function shadowPlay(): Built {
     G.cyl(0.03, 0.012, bronze, [0, -0.09, -0.075], 20), G.cyl(0.0045, 0.03, M.black(), [0, -0.034, 0.004], 8),
     G.torus(0.013, 0.003, M.dark(), [0, 0.428, -0.075]), G.rod([0, 0.438, -0.075], [0, 0.452, -0.075], 0.003, M.dark(), 6),
   );
-  for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2 + Math.PI / 2; lamp.add(G.rod([Math.cos(a) * 0.088, -0.04, -0.075 + Math.sin(a) * 0.088], [0, 0.416, -0.075], 0.0022, M.dark(), 5)); }
+  // Alternate the link planes and straddle the wick with the front two chains.
+  const links = 30, chain = new Swarm(new THREE.TorusGeometry(0.006, 0.0014, 6, 14).scale(1, 1.6, 1), bronze, links * 3);
+  const ring = new THREE.Vector3(0, 0.416, -0.075), up = new THREE.Vector3(0, 1, 0);
+  for (let k = 0; k < 3; k++) {
+    const a = k * 2 * Math.PI / 3 - Math.PI / 2;
+    const rim = new THREE.Vector3(Math.cos(a) * 0.088, -0.04, -0.075 + Math.sin(a) * 0.088);
+    const along = new THREE.Quaternion().setFromUnitVectors(up, ring.clone().sub(rim).normalize());
+    for (let j = 0; j < links; j++) {
+      const q = along.clone().multiply(new THREE.Quaternion().setFromAxisAngle(up, j % 2 * Math.PI / 2));
+      const centre = rim.clone().lerp(ring, (j + 0.5) / links);
+      chain.mesh.setMatrixAt(k * links + j, new THREE.Matrix4().makeRotationFromQuaternion(q).setPosition(centre));
+    }
+  }
+  chain.done(); lamp.add(chain.mesh);
   const fire = G.group(G.lathe([[0, -0.028], [0.011, -0.02], [0.016, -0.004], [0.012, 0.022], [0.005, 0.046], [0, 0.062]], M.glow(0xff9a3c, 2.2), 16, true), G.lathe([[0, -0.024], [0.006, -0.016], [0.008, -0.002], [0.004, 0.018], [0, 0.03]], M.glow(0xfff2c8, 3), 12, true));
   const aura = halo(0xffb060, 0.5, [0, 0, 0], 0.5);
   lamp.add(fire, aura);
@@ -548,7 +576,13 @@ export function magicLantern(): Built {
   // the lantern: a tin box on short legs, a chimney with a cap, a door at the side with a red window
   root.add(G.rbox(0.3, 0.3, 0.3, 0.02, tin, [0, LY, LZ]));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(G.cyl(0.012, 0.05, tin, [sx * 0.12, 0.345, LZ + sz * 0.12], 10));
-  root.add(G.cyl(0.05, 0.22, tin, [0, LY + 0.26, LZ + 0.03], 20), G.cyl(0.085, 0.03, tin, [0, LY + 0.39, LZ + 0.03], 24, 0.03));
+  root.add(G.lathe([[0.05, 0], [0.05, 0.2], [0.044, 0.2], [0.044, 0]], tin, 24).translateY(LY + 0.15).translateZ(LZ + 0.03), G.cyl(0.085, 0.03, tin, [0, LY + 0.39, LZ + 0.03], 24, 0.03));
+  const stays = new Swarm(new THREE.BoxGeometry(0.007, 0.041, 0.009), tin, 4);
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2;
+    stays.put(i, 0.047 * Math.cos(a), LY + 0.36, LZ + 0.03 + 0.047 * Math.sin(a), 0, -a, 0);
+  }
+  stays.done(); root.add(stays.mesh);
   for (const y of [LY + 0.2, LY + 0.3]) root.add(G.torus(0.052, 0.006, brass, [0, y, LZ + 0.03]).rotateX(Math.PI / 2));
   root.add(G.box(0.006, 0.2, 0.2, tin, [0.152, LY, LZ], 0), G.cyl(0.04, 0.01, brass, [0.158, LY, LZ], 20).rotateZ(Math.PI / 2));
   const ember = M.glow(0xff7a2a, 1.4);
@@ -559,6 +593,11 @@ export function magicLantern(): Built {
   const tubeZ = SZ - 0.15;
   root.add(G.cyl(0.07, 0.24, brass, [0, LY, tubeZ], 32).rotateX(Math.PI / 2), G.cyl(0.078, 0.03, brass, [0, LY, tubeZ - 0.12], 32).rotateX(Math.PI / 2), G.cyl(0.02, 0.04, black, [0.09, LY, tubeZ + 0.04], 12).rotateZ(Math.PI / 2));
   root.add(lens(0.065, [0, LY, tubeZ - 0.13], 0.3, brass));
+  // Rack along the barrel and a pinion on the focusing spindle.
+  const rack = new Swarm(new THREE.BoxGeometry(0.025, 0.009, 0.005), brass, 16);
+  for (let i = 0; i < 16; i++) rack.put(i, 0.064, LY - 0.023, tubeZ - 0.068 + i * 0.009);
+  rack.done(); root.add(rack.mesh, new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 16)
+    .rotateZ(Math.PI / 2).translate(0.075, LY, tubeZ + 0.04), brass));
   // the slide holder: a long wooden frame with two round pictures, pushed across through the stage
   const slideW = 256, slides = [screen(slideW, slideW), screen(slideW, slideW)];
   const holder = G.group(G.box(0.62, 0.17, 0.016, wood, [0, 0, 0], 0.004));

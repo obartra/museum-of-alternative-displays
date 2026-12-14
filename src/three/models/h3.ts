@@ -133,7 +133,7 @@ export function led(): Built {
   const COLS = 32, ROWS = 16, P = 0.07, N = COLS * ROWS;
   // A lamp is a bullet: a short barrel standing out of the mask and a domed end. Oval, taller than wide, which throws
   // its light wide to the sides and keeps it off the sky. Only what stands clear of the mask is built.
-  const bullet = (r: number) => new THREE.LatheGeometry([[1, 0], [1, 0.6], [0.8, 1.2], [0.42, 1.55], [0, 1.65]].map(([x, y]) => new THREE.Vector2(x * r, y * r)), 14).rotateX(Math.PI / 2).scale(1, 1.3, 1);
+  const bullet = (r: number) => new THREE.LatheGeometry([[1, 0], [1, 0.65], [0.951, 0.96], [0.809, 1.238], [0.588, 1.459], [0.309, 1.601], [0, 1.65]].map(([x, y]) => new THREE.Vector2(x * r, y * r)), 16).rotateX(Math.PI / 2).scale(1, 1.3, 1);
   // side by side, as on an outdoor tile: from across the hall the three merge into one colour
   const domes = new Swarm(bullet(0.0088), M.plastic(0xffffff, 0.25), N * 3);
   const light = lamps(bullet(0.0102), N * 3);
@@ -153,6 +153,8 @@ export function led(): Built {
   // the mask the lamps look through, black so that an unlit pixel is as dark as can be
   root.add(domes.mesh, light.mesh, bloom.points);
   made.add(G.box(W, H, 0.05, black, [0, 0, -0.005], 0.006));
+  // Vertical webs between RGB packages stop one pixel lighting the next.
+  for (let col = 0; col <= COLS; col++) made.add(G.box(0.004, ROWS * P, 0.019, black, [(col - COLS / 2) * P, 0, 0.029], 0));
   // a shade over every row keeps the sun off the lamps. It slopes down a little, to shed the rain
   for (let r = 0; r < ROWS; r++) { const fin = G.box(COLS * P, 0.005, 0.04, black, [0, ((ROWS - 1) / 2 - r) * P + P * 0.46 - 0.002, 0.036], 0); fin.rotation.x = 0.1; made.add(fin); }
   // the screws that hold the mask, between the pixels
@@ -160,7 +162,19 @@ export function led(): Built {
   // cabinet: sheet steel, with a door at the back on three hinges and two turn catches, and slots to lose heat
   made.add(G.rbox(W + 0.1, H + 0.1, 0.24, 0.02, tin, [0, 0, -0.14]), block(W - 0.3, H - 0.14, 0.014, tin, [0, 0, -0.262], 0.004));
   made.add(heads([[-W / 2, H / 2, -0.02], [W / 2, H / 2, -0.02], [-W / 2, -H / 2, -0.02], [W / 2, -H / 2, -0.02], [0, H / 2, -0.02], [0, -H / 2, -0.02]].map(([x, y, z]) => [x * 0.99, y * 0.97, z] as V3), 0.016, zinc));
-  for (const y of [-0.36, 0, 0.36]) made.add(can(0.013, 0.1, zinc, [-(W - 0.3) / 2 - 0.004, y, -0.268], 8));
+  // The hinge straddles the door reveal. The outer leaf sits one
+  // panel thickness further in than the moving one.
+  for (const y of [-0.36, 0, 0.36]) {
+    const x = -(W - 0.3) / 2 - 0.004;
+    made.add(can(0.008, 0.123, zinc, [x, y, -0.274], 16));
+    for (const side of [-1, 1]) {
+      const z = side < 0 ? -0.263 : -0.272;
+      made.add(G.box(0.068, 0.108, 0.006, zinc, [x + side * 0.037, y, z], 0));
+      for (const dy of [-0.031, 0.031]) made.add(G.rod([x + side * 0.048, y + dy, z],
+        [x + side * 0.048, y + dy, z - 0.007], 0.009, tin, 6));
+    }
+    for (let k = -1; k <= 1; k++) made.add(can(0.015, 0.036, zinc, [x, y + k * 0.038, -0.274], 18));
+  }
   for (const y of [-0.3, 0.3]) made.add(G.rod([(W - 0.3) / 2 - 0.07, y, -0.266], [(W - 0.3) / 2 - 0.07, y, -0.278], 0.03, zinc, 14), G.box(0.008, 0.04, 0.004, black, [(W - 0.3) / 2 - 0.07, y, -0.279], 0));
   for (let i = 0; i < 7; i++) for (const y of [0.3, -0.22]) made.add(G.box(1.1, 0.013, 0.008, black, [-0.2, y + i * 0.03, -0.268], 0));
   const plate = patch(0.3, 0.1125, typePlate('OUTDOOR TILE  32 × 16', ['1536 LAMPS  RED GREEN BLUE', '230 V ~  50 Hz  400 W']), [0.62, -0.44, -0.2695], 0, 0, 1, 1);
@@ -177,6 +191,7 @@ export function led(): Built {
   made.add(can(0.024, 0.03, zinc, [0.6, -H / 2 - 0.064, -0.2], 8), lead([[0.6, -H / 2 - 0.07, -0.2], [0.62, -H / 2 - 0.15, -0.2], [0.735, -H / 2 - 0.2, -0.165], [0.752, -H / 2 - 0.32, -0.16], [0.752, -H / 2 - 0.415, -0.16]], 0.013, rubber, 20));
   root.add(fused(made));
   const col = new THREE.Color(), eye = new THREE.Vector3(), mixed = new Float32Array(N * 3);
+  const placement = new THREE.Matrix4();
   let stamp = -1, merge = -1;
   return {
     root, inDark: 'glows', glow: 0xff9a4a, view: [20, 8], zoom: 1.05,
@@ -204,14 +219,25 @@ export function led(): Built {
           mixed[i * 3] = col.r; mixed[i * 3 + 1] = col.g; mixed[i * 3 + 2] = col.b;
         }
       }
+      // Keep the full tile bounds for culling, but only submit emitting caps.
+      // Camera motion changes intensities, while positions change only on a clock tick.
+      const changed = n.s !== stamp;
+      let lit = 0;
       stamp = n.s; merge = m;
       const lamp = 1.5 - 1.0 * m, halo = 0.42 + 0.76 * m;
       for (let i = 0; i < N * 3; i++) {
         // each lamp gives only its own colour, as much of it as the pixel's colour calls for
         const v = mixed[i] * lamp, k = i % 3;
-        light.tint(i, k === 0 ? v : 0, k === 1 ? v : 0, k === 2 ? v : 0);
         bloom.col[i] = mixed[i] * halo;
+        if (!v) continue;
+        if (changed) {
+          domes.mesh.getMatrixAt(i, placement);
+          light.mesh.setMatrixAt(lit, placement);
+        }
+        light.tint(lit++, k === 0 ? v : 0, k === 1 ? v : 0, k === 2 ? v : 0);
       }
+      light.mesh.count = lit;
+      if (changed) light.mesh.instanceMatrix.needsUpdate = true;
       if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
       bloom.flush();
     },
@@ -239,12 +265,25 @@ export function oled(): Built {
   // the sheet itself: glass in front, black right out to its rounded corners, and a skin of metal behind
   const glass = new THREE.MeshPhysicalMaterial({ color: 0x050505, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.05 });
   const panel = G.group(G.slab(2.26, 1.3, 0.03, 0.018, skin), G.slab(2.252, 1.292, 0.027, 0.0016, glass, [0, 0, 0.0098], 0));
+  // Expose the perimeter seal and the stepped metal backing at the sheet edge.
+  panel.add(G.slab(2.23, 1.27, 0.026, 0.003, zinc, [0, 0, -0.0105], 0));
+  for (const x of [-1.115, 1.115]) panel.add(G.box(0.005, 1.23, 0.002, steel, [x, 0, 0.0108], 0));
   // the electronics do not fit in a sheet this thin, so they ride in a shell low on the back, with slots along its top,
   // a bay of sockets, the label, and the plate that the stand is screwed to
   panel.add(G.rbox(1.5, 0.56, 0.07, 0.025, shell, [0, -0.33, -0.044]));
   for (let i = 0; i < 8; i++) for (const y of [-0.105, -0.135]) panel.add(G.box(0.13, 0.011, 0.006, black, [(i - 3.5) * 0.17, y, -0.0795], 0));
   panel.add(G.box(0.36, 0.17, 0.006, black, [0.5, -0.43, -0.0795], 0), G.rod([0.62, -0.4, -0.08], [0.62, -0.4, -0.094], 0.014, zinc, 10));
   for (let k = 0; k < 3; k++) panel.add(G.box(0.062, 0.022, 0.008, zinc, [0.39 + k * 0.085, -0.4, -0.083], 0), G.box(0.046, 0.01, 0.002, black, [0.39 + k * 0.085, -0.4, -0.0875], 0));
+  // Connector tongues sit inside their shields. The cable outlet has
+  // a stepped boot and a flange on the socket bay.
+  for (let k = 0; k < 3; k++) {
+    const x = 0.39 + k * 0.085;
+    panel.add(G.box(0.038, 0.003, 0.002, shell, [x, -0.4, -0.089], 0));
+    for (let i = -4; i <= 4; i++) panel.add(G.box(0.002, 0.003, 0.001, zinc, [x + i * 0.004, -0.4, -0.09], 0));
+  }
+  panel.add(G.rod([0.4, -0.47, -0.084], [0.4, -0.47, -0.107], 0.021, shell, 12));
+  for (let k = 0; k < 3; k++) panel.add(G.rod([0.4, -0.47, -0.091 - k * 0.007],
+    [0.4, -0.47, -0.095 - k * 0.007], 0.023, black, 16));
   panel.add(G.box(0.07, 0.05, 0.008, black, [0.4, -0.47, -0.083], 0));
   const label = patch(0.2, 0.1, new THREE.MeshStandardMaterial({ map: setLabel(), roughness: 0.7 }), [-0.5, -0.45, -0.0795], 0, 0, 1, 1);
   label.rotation.y = Math.PI;
@@ -259,7 +298,7 @@ export function oled(): Built {
   neck.position.copy(foot).lerp(head, 0.5); neck.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), head.clone().sub(foot).normalize());
   made.add(panel, neck, G.rbox(1.15, 0.035, 0.52, 0.016, steel, [0, 0.0175, -0.04]), block(0.24, 0.012, 0.1, steel, [0, 0.041, -0.15], 0.003));
   // the mains lead comes out of the socket bay, is clipped to the neck and leaves under the back of the plate
-  made.add(lead([[0.4, 0.95 - 0.48 * cs, 0.48 * sn - 0.085], [0.37, 0.4, -0.13], [0.11, 0.3, -0.135], [0.1, 0.07, -0.19], [0.14, 0.012, -0.27], [0.2, 0.012, -0.29]], 0.011, black, 24));
+  made.add(lead([[0.4, 0.95 - 0.47 * cs - 0.104 * sn, 0.47 * sn - 0.104 * cs], [0.37, 0.4, -0.13], [0.11, 0.3, -0.135], [0.1, 0.07, -0.19], [0.14, 0.012, -0.27], [0.2, 0.012, -0.29]], 0.011, black, 24));
   made.add(G.box(0.2, 0.03, 0.012, zinc, [0.02, 0.27, -0.14], 0));
   root.add(fused(made));
   return {
@@ -270,7 +309,12 @@ export function oled(): Built {
       c.fillStyle = '#000'; c.fillRect(0, 0, 640, 360);
       const g = c.createLinearGradient(120, 0, 520, 360);
       g.addColorStop(0, hsl(t * 20, 95, 62)); g.addColorStop(0.5, hsl(t * 20 + 70, 95, 60)); g.addColorStop(1, hsl(t * 20 + 150, 95, 62));
-      bigTime(c, 640, 360, n.hhmmss, g, 300, 0.58);
+      bigTime(c, 640, 360, n.hhmmss, g, 300, 0.58, 596);
+      // A near-black staircase beside unpowered pixels makes the black level legible.
+      for (let i = 0; i < 11; i++) {
+        const v = Math.round(255 * (i / 10) ** 2);
+        c.fillStyle = `rgb(${v},${v},${v})`; c.fillRect(162 + i * 29, 276, 25, 14);
+      }
       for (let i = 0; i < 5; i++) { const a = t * 0.7 + i * 1.26; c.fillStyle = hsl(i * 72 + t * 30, 100, 60); c.beginPath(); c.arc(320 + Math.cos(a) * 285, 180 + Math.sin(a) * 150, 5, 0, 7); c.fill(); }
       s.tex.needsUpdate = true;
     },
@@ -389,7 +433,21 @@ export function microled(): Built {
     // the power socket in white nylon with its eight cavities, and the data socket with two rows of gold contacts
     bay.add(block(0.17, 0.062, 0.036, nylon, [0, -0.2, ZB + 0.018], 0.004), G.box(0.05, 0.01, 0.024, nylon, [0, -0.164, ZB + 0.012], 0));
     for (let i = 0; i < 4; i++) for (const sy of [-1, 1]) bay.add(G.box(0.024, 0.018, 0.002, shell, [(i - 1.5) * 0.038, -0.2 + sy * 0.014, ZB + 0.0362], 0));
-    bay.add(block(0.16, 0.05, 0.03, shell, [0, -0.02, ZB + 0.015], 0.003), G.box(0.132, 0.008, 0.002, brass, [0, -0.012, ZB + 0.0302], 0), G.box(0.132, 0.008, 0.002, brass, [0, -0.028, ZB + 0.0302], 0));
+    bay.add(block(0.16, 0.05, 0.03, shell, [0, -0.02, ZB + 0.015], 0.003));
+    // Insulating gaps between contacts and the sprung ends of the power pins.
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < 10; i++) bay.add(G.box(0.007, 0.011, 0.005, brass, [(i - 4.5) * 0.014, -0.02 + side * 0.009, ZB + 0.032], 0));
+      for (let i = 0; i < 4; i++) bay.add(stud((i - 1.5) * 0.038, -0.2 + side * 0.014, ZB + 0.037, ZB + 0.043, 0.005, nickel, 6));
+    }
+    // The chip's leads leave the case, drop to board level and turn
+    // out onto the copper pads. Repeat the same pitch on all four sides.
+    for (let side = 0; side < 4; side++) for (let i = 0; i < 10; i++) {
+      const a = side * Math.PI / 2, u = (i - 4.5) * 0.0076;
+      const leg = G.group(G.box(0.0035, 0.006, 0.005, nickel, [u, 0.044, 0.003], 0),
+        G.box(0.0035, 0.008, 0.001, nickel, [u, 0.05, 0.0007], 0));
+      leg.rotation.z = a; leg.position.set(0, 0.17, ZB); bay.add(leg);
+    }
+    bay.add(stud(-0.03, 0.2, ZB + 0.009, ZB + 0.0095, 0.0035, nickel, 10));
     // the chip that drives the tile, two capacitors, and the screws that hold the board down
     bay.add(G.box(0.085, 0.085, 0.009, shell, [0, 0.17, ZB + 0.0045], 0), stud(-0.155, -0.245, ZB, ZB + 0.034, 0.017, al, 14), stud(0.155, -0.245, ZB, ZB + 0.034, 0.017, al, 14));
     bay.add(heads([[-0.14, 0.3, ZB], [0.14, 0.3, ZB], [-0.14, -0.3, ZB], [0.14, -0.3, ZB]], 0.012, nickel));
@@ -452,7 +510,8 @@ export function microled(): Built {
       const g = c.createLinearGradient(0, 0, 768, 512);
       g.addColorStop(0, hsl(330 + Math.sin(t * 0.3) * 30, 90, 52)); g.addColorStop(1, hsl(215 + Math.cos(t * 0.25) * 30, 95, 48));
       c.fillStyle = g; c.fillRect(0, 0, 768, 512);
-      c.save(); c.translate(-128, 0); bigTime(c, 768, 512, now().hhmm, '#ffffff', 800, 0.5); c.restore();
+      // Fit the clock to the two complete columns. The third has a missing tile.
+      bigTime(c, 512, 512, now().hhmm, '#ffffff', 800, 0.5, 490);
       s.tex.needsUpdate = true;
     },
   };
@@ -477,9 +536,21 @@ export function tfel(): Built {
   for (const x of [-0.92, 0.92]) for (const y of [-0.6, 0.6]) unit.add(heads([[x, y, 0.125]], 0.026, zinc), G.box(0.04, 0.007, 0.004, black, [x, y, 0.1385], 0).rotateZ(x * y > 0 ? 0.5 : -0.9));
   // one control: the brightness
   unit.add(G.rod([0.62, -0.605, 0.125], [0.62, -0.605, 0.137], 0.05, face, 20), can(0.042, 0.04, face, [0.62, -0.605, 0.157], 20, 0.036).rotateX(Math.PI / 2), G.box(0.008, 0.03, 0.003, zinc, [0.62, -0.587, 0.1775], 0));
+  // A scale around the brightness potentiometer, indexed to the pointer on its cap.
+  for (let i = -5; i <= 5; i++) {
+    const a = i * Math.PI * 0.15;
+    unit.add(G.box(0.004, i % 5 ? 0.01 : 0.018, 0.002, zinc, [0.62 - 0.061 * Math.sin(a), -0.605 + 0.061 * Math.cos(a), 0.126], 0).rotateZ(a));
+  }
   // at the back: slots, the round plug that brings supply and signals, a plate
   for (let i = 0; i < 6; i++) unit.add(G.box(1.4, 0.033, 0.01, black, [0, 0.06 + i * 0.078, -0.131], 0));
   unit.add(G.rod([0.55, -0.38, -0.13], [0.55, -0.38, -0.2], 0.085, zinc, 20), G.rod([0.55, -0.38, -0.165], [0.55, -0.38, -0.215], 0.1, black, 20), G.rod([0.55, -0.38, -0.215], [0.55, -0.38, -0.27], 0.066, zinc, 14));
+  // A hand-tightened coupling with straight knurling grips the plug.
+  for (let i = 0; i < 28; i++) {
+    const a = 2 * Math.PI * i / 28, x = 0.55 + Math.sin(a) * 0.1, y = -0.38 + Math.cos(a) * 0.1;
+    unit.add(G.rod([x, y, -0.17], [x, y, -0.212], 0.0055, face, 6));
+  }
+  unit.add(G.rod([0.55, -0.38, -0.216], [0.55, -0.38, -0.226], 0.086, zinc, 28),
+    G.rod([0.55, -0.38, -0.267], [0.55, -0.38, -0.295], 0.047, rubber, 16));
   const plate = patch(0.36, 0.135, typePlate('EL PANEL UNIT', ['ZINC SULPHIDE THIN FILM', '28 V =  12 W']), [-0.5, -0.42, -0.1306], 0, 0, 1, 1);
   plate.rotation.y = Math.PI;
   unit.add(plate);
@@ -511,7 +582,10 @@ export function tfel(): Built {
       for (let y = oy % cell; y < 400; y += cell) c.fillRect(0, y - 0.4, 640, 0.8);
       c.save(); c.translate(0, 30); dotMatrix(c, 640, 210, n.hhmmss, '#ffb21a', null, false, 0.86, 4); c.restore();
       c.strokeStyle = c.fillStyle = '#ffb21a'; c.lineWidth = 2;
-      c.strokeRect(30, 280, 580, 34); c.fillRect(34, 284, (572 * (n.s + n.ms / 1000)) / 60, 26);
+      // The seconds bar is addressed on the same column grid as the digits.
+      const count = Math.floor(37 * (n.s + n.ms / 1000) / 60);
+      c.strokeRect(30, 280, 580, 34);
+      for (let i = 0; i < count; i++) c.fillRect((i + 2.07) * cell, 284, cell * 0.86, 26);
       for (let i = 0; i <= 12; i++) c.fillRect(30 + (580 * i) / 12, 320, 2, i % 3 === 0 ? 16 : 8);
       s.tex.needsUpdate = true;
     },
@@ -537,7 +611,7 @@ export function transparent(): Built {
   const border = roundedRect(new THREE.Shape(), W - 0.04, H, 0.004);
   border.holes.push(roundedRect(new THREE.Path(), W - 0.07, H - 0.06, 0.004, 0, 0.012));
   made.add(sheetOfGlass(W - 0.04, H, 0.016, M.glass(0x8fa4b4, 0.12), ground, [0, y0 + H / 2, D / 2]), G.extruded(border, 0.002, black, [0, y0 + H / 2, D / 2 + 0.0092], 0));
-  root.add(G.plane(W - 0.08, H - 0.06, M.add(s), [0, y0 + H / 2, D / 2 + 0.0106]), G.box(W - 0.2, 0.02, 0.1, M.glow(0xfff4e0, 1.2), [0, y0 + H - 0.01, 0.2], 0));
+  root.add(G.plane(W - 0.08, H - 0.06, new THREE.MeshBasicMaterial({ map: s.tex, transparent: true, depthWrite: false, side: THREE.DoubleSide }), [0, y0 + H / 2, D / 2 + 0.0106]), G.box(W - 0.2, 0.02, 0.1, M.glow(0xfff4e0, 1.2), [0, y0 + H - 0.01, 0.2], 0));
   // the plinth holds what drives the pane: a door at the back with a lock and two hinges, slots for air on both ends,
   // a plate, and the mains lead
   made.add(block(1.0, 0.22, 0.012, paint, [0, 0.2, -D / 2 - 0.022], 0.004), G.rod([0.4, 0.2, -D / 2 - 0.026], [0.4, 0.2, -D / 2 - 0.038], 0.022, chrome, 12), G.box(0.006, 0.02, 0.003, black, [0.4, 0.2, -D / 2 - 0.039], 0));
@@ -561,7 +635,13 @@ export function transparent(): Built {
   // on the back: the cover, a key each for the going and the alarm, and a knob each to set the hands
   clock.add(G.rod([0, 0, -0.09], [0, 0, -0.098], 0.24, steel, 32));
   for (const sx of [-1, 1]) {
-    clock.add(G.rod([sx * 0.1, -0.06, -0.098], [sx * 0.1, -0.06, -0.128], 0.008, brass, 6), block(0.075, 0.034, 0.006, brass, [sx * 0.1, -0.06, -0.131], 0.003).rotateZ(sx * 0.6));
+    clock.add(G.rod([sx * 0.1, -0.06, -0.098], [sx * 0.1, -0.06, -0.128], 0.008, brass, 4), G.box(0.035, 0.014, 0.006, brass, [sx * 0.1, -0.06, -0.131], 0).rotateZ(sx * 0.6));
+    // Pierced butterfly keys on the two winding squares.
+    for (const sign of [-1, 1]) {
+      const wing = new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.0035, 8, 24), brass);
+      wing.position.set(sx * 0.1 + sign * 0.026 * Math.cos(0.6), -0.06 + sign * sx * 0.026 * Math.sin(0.6), -0.131);
+      clock.add(wing);
+    }
     clock.add(G.rod([sx * 0.07, 0.11, -0.098], [sx * 0.07, 0.11, -0.124], 0.016, brass, 10));
   }
   for (const sx of [-1, 1]) {
@@ -601,12 +681,28 @@ export function transparent(): Built {
         dial.tex.needsUpdate = true;
       }
       const c = s.ctx;
-      c.fillStyle = '#000'; c.fillRect(0, 0, 512, 448);
+      c.clearRect(0, 0, 512, 448);
+      // A tinted annulus keeps the scale legible even against a bright window.
+      c.strokeStyle = 'rgba(5,36,54,.58)'; c.lineWidth = 24;
+      c.beginPath(); c.arc(256, 296, 126, 0, 7); c.stroke();
+      c.fillStyle = 'rgba(5,36,54,.58)'; c.fillRect(32, 10, 448, 92);
       c.strokeStyle = '#8fe9ff'; c.fillStyle = '#e8fbff'; c.lineWidth = 3; c.shadowColor = '#4fd8ff'; c.shadowBlur = 12;
       // a ring that sits round the clock behind the glass, a leader line, and the same time in figures
       c.beginPath(); c.arc(256, 296, 118, t * 0.6, t * 0.6 + 4.9); c.stroke();
+      // Fixed minute marks on the transparent pane and a moving seconds index.
+      c.shadowBlur = 0;
+      c.beginPath();
+      for (let i = 0; i < 60; i++) {
+        const a = i * Math.PI / 30, r = i % 5 ? 126 : 134;
+        c.moveTo(256 + 122 * Math.sin(a), 296 - 122 * Math.cos(a));
+        c.lineTo(256 + r * Math.sin(a), 296 - r * Math.cos(a));
+      }
+      c.lineWidth = 1.5; c.stroke();
+      const angle = n.s * Math.PI / 30;
+      c.beginPath(); c.arc(256 + 128 * Math.sin(angle), 296 - 128 * Math.cos(angle), 6, 0, 7); c.fill();
+      c.lineWidth = 3;
       c.beginPath(); c.moveTo(340, 214); c.lineTo(404, 132); c.lineTo(470, 132); c.stroke();
-      c.save(); c.translate(0, -166); bigTime(c, 512, 448, n.hhmmss, '#e8fbff', 600, 0.2); c.restore();
+      c.save(); c.translate(0, -166); bigTime(c, 512, 448, n.hhmmss, '#e8fbff', 600, 0.2, 420); c.restore();
       c.font = '18px "PT Mono", monospace'; c.textAlign = 'right'; c.fillText('same time, two ways', 470, 122);
       c.shadowBlur = 0;
       s.tex.needsUpdate = true;
@@ -619,7 +715,7 @@ export function flexible(): Built {
   const root = G.group(), made = G.group();
   const s = screen(512, 448);
   // the drum, where the sheet leaves it (at the front, going straight up), and the bar that holds its free edge
-  const YC = 0.25, ZC = -0.06, R = 0.15, RS = R + 0.003, ZF = ZC + RS, TOP = 1.66, ZT = -0.243, WRAP = 1.0, ROWS = 72;
+  const YC = 0.25, ZC = -0.06, R = 0.15, RS = R + 0.0036, ZF = ZC + RS, TOP = 1.66, ZT = -0.243, WRAP = 1.0, ROWS = 72;
   // The line of the sheet seen from the side, in small steps: the last of a turn still on the drum, then up from the
   // front of the drum, forward in a belly, and back to the bar. It stands upright at both ends, which makes the S.
   const side: [number, number][] = [];
@@ -646,8 +742,42 @@ export function flexible(): Built {
   geo.computeVertexNormals();
   const front = new THREE.Mesh(geo, M.lit(s, 1.45, 0.5));
   const backMat = M.plastic(0x1c1d20, 0.5); backMat.side = THREE.BackSide;
-  const back = new THREE.Mesh(geo, backMat);
+  // Offset the backing along the local normal so that it follows the drum
+  // as well as the S bend. Close both long edges with folded metal seals.
+  const backing = geo.clone(), q = backing.attributes.position;
   const steel = M.steel(1), plate = M.steel(), dark = M.dark(), black = M.black(), rubber = M.rubber();
+  const seal: [number, number][] = [];
+  for (let i = 0; i < p.count; i++) {
+    const n = geo.attributes.normal;
+    q.setXYZ(i, p.getX(i), p.getY(i) - 0.0028 * n.getY(i), p.getZ(i) - 0.0028 * n.getZ(i));
+    if (i % 2 === 0) seal.push([p.getZ(i), p.getY(i)]);
+  }
+  for (let i = p.count - 2; i >= 0; i -= 2) seal.push([q.getZ(i), q.getY(i)]);
+  backing.computeVertexNormals();
+  const back = new THREE.Mesh(backing, backMat);
+  for (const sign of [-1, 1]) made.add(G.profile(seal, 0.014, plate, [sign * 0.857, 0, 0], 0));
+  // The clamp hides the upper cut. The lower cut is visible inside the roll.
+  // Capture the end against the drum with a thin curved clamp and
+  // flush fasteners. Its radius clears the inside of the outer housing.
+  const clamp: [number, number][] = [];
+  for (const r of [RS - 0.001, RS + 0.005]) for (let i = 0; i <= 6; i++) {
+    const a = -WRAP + (r < RS ? i : 6 - i) * 0.03;
+    clamp.push([ZC + r * Math.cos(a), YC + r * Math.sin(a)]);
+  }
+  made.add(G.profile(clamp, 1.75, dark, undefined, 0));
+  const a = -WRAP + 0.09;
+  for (let i = -4; i <= 4; i++) {
+    const onDrum = (r: number): V3 => [i * 0.21, YC + r * Math.sin(a), ZC + r * Math.cos(a)];
+    made.add(G.rod(onDrum(RS + 0.004), onDrum(RS + 0.008), 0.008, plate, 8));
+  }
+  const end = p.count - 2;
+  const lip = new THREE.PlaneGeometry(1.7, 0.0028);
+  for (let i = 0; i < 4; i++) {
+    const v = i < 2 ? p : q, j = end + i % 2;
+    lip.attributes.position.setXYZ(i, v.getX(j), v.getY(j), v.getZ(j));
+  }
+  lip.computeVertexNormals();
+  made.add(new THREE.Mesh(lip, plate));
   // the sheet winds on to a drum that lies in a housing open to the front and the top
   const drum = can(R, 1.98, M.plastic(0x0e0f10, 0.35), [0, YC, ZC], 40); drum.rotation.z = Math.PI / 2;
   const shell: [number, number][] = [];
@@ -662,8 +792,19 @@ export function flexible(): Built {
   // a knob on the right-hand end turns the drum, and the lead to the sheet goes in through the axle on the left
   made.add(can(0.07, 0.03, dark, [1.125, YC, ZC], 18).rotateZ(Math.PI / 2), can(0.022, 0.012, rubber, [-1.1, 0.056, ZC - 0.17], 8));
   made.add(lead([[-1.1, YC, ZC], [-1.13, YC - 0.03, ZC - 0.01], [-1.128, 0.13, ZC - 0.08], [-1.1, 0.062, ZC - 0.17]], 0.01, black, 14));
+  // The handwheel runs on an extension of the drum axle. Form
+  // finger grips around its rim and retain it with a screw and washer.
+  made.add(G.rod([1.07, YC, ZC], [1.12, YC, ZC], 0.032, steel, 20),
+    G.rod([1.14, YC, ZC], [1.146, YC, ZC], 0.028, plate, 24),
+    G.rod([1.146, YC, ZC], [1.152, YC, ZC], 0.016, dark, 6));
+  for (let i = 0; i < 18; i++) {
+    const a = i * Math.PI / 9, y = YC + 0.069 * Math.sin(a), z = ZC + 0.069 * Math.cos(a);
+    made.add(G.rod([1.11, y, z], [1.14, y, z], 0.006, rubber, 8));
+  }
   // a bar clamps the free edge and keeps it flat across the width. It hangs between two posts that stand beside the
   // sheet and not behind it
+  made.add(G.box(1.76, 0.057, 0.031, dark, [0, TOP - 0.018, ZT + 0.0145], 0));
+  made.add(heads(Array.from({ length: 9 }, (_, i): V3 => [(i - 4) * 0.21, TOP - 0.015, ZT + 0.031]), 0.012, plate, [0, 0, 1]));
   made.add(G.rbox(2.24, 0.05, 0.03, 0.012, plate, [0, TOP + 0.01, ZT]));
   for (const x of [-1.1, 1.1]) {
     made.add(G.rod([x, 0.05, ZT], [x, TOP + 0.01, ZT], 0.014, steel, 10), can(0.042, 0.014, plate, [x, 0.057, ZT], 14), block(0.06, 0.075, 0.056, dark, [x, TOP + 0.01, ZT], 0.006));
@@ -677,7 +818,7 @@ export function flexible(): Built {
     update: ({ t }) => {
       const c = s.ctx;
       for (let y = 0; y < 448; y += 8) { c.fillStyle = hsl(160 + 70 * Math.sin(y / 70 + t * 0.9), 85, 30 + 14 * Math.sin(y / 31 - t)); c.fillRect(0, y, 512, 8); }
-      bigTime(c, 512, 448, now().hhmm, '#ffffff', 800, 0.42);
+      bigTime(c, 512, 448, now().hhmm, '#ffffff', 800, 0.42, 476);
       s.tex.needsUpdate = true;
     },
   };
@@ -733,6 +874,14 @@ export function quantumDots(): Built {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) made.add(can(0.036, 0.02, brass, [sx * 0.95, 0.07, Z + sz * 0.18], 8), can(0.019, 0.225, brass, [sx * 1.0, 0.2725, Z + sz * 0.2], 6), can(0.032, 0.014, brass, [sx * 1.0, 0.167, Z + sz * 0.2], 6));
   const pane = M.glass(0xb9c9c6, 0.16), ground = groundEdge();
   for (const y of [FILM - 0.02, FILM + TALL + 0.015]) { const sheet = sheetOfGlass(2.1, 0.5, 0.03, pane, ground, [0, y, Z]); sheet.rotation.x = -Math.PI / 2; made.add(sheet); }
+  // Continue the stand-offs to the top cover, with a shoulder under each sheet.
+  // The short pillars below stop at the underside of the lower glass.
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const x = sx * 1.0, z = Z + sz * 0.2;
+    made.add(can(0.018, TALL + 0.005, brass, [x, FILM + TALL / 2 - 0.0025, z], 8),
+      can(0.033, 0.012, brass, [x, FILM + TALL - 0.006, z], 12),
+      can(0.03, 0.018, steel, [x, FILM + TALL + 0.039, z], 6));
+  }
   // the film: black walls with sloping sides stand round every well. The front one is cut away to show what is in them
   const wall = new THREE.Shape([new THREE.Vector2(-0.06, 0), new THREE.Vector2(0.06, 0), new THREE.Vector2(0.04, TALL), new THREE.Vector2(-0.04, TALL)]);
   for (const x of [-0.9, -0.3, 0.3, 0.9]) made.add(G.extruded(wall, 0.46, black, [x, FILM, Z], 0.004));
@@ -743,6 +892,11 @@ export function quantumDots(): Built {
     root.add(G.box(0.4, 0.026, 0.3, m, [x, 0.195, Z], 0));
     made.add(block(0.46, 0.022, 0.36, ceramic, [x, 0.171, Z], 0.004), G.box(0.34, 0.003, 0.014, brass, [x, 0.2094, Z - 0.125], 0), can(0.028, 0.004, brass, [x + 0.15, 0.2098, Z + 0.105], 10));
     for (const k of [-1, 0, 1]) made.add(G.box(0.012, 0.003, 0.2, brass, [x + k * 0.1, 0.2094, Z - 0.02], 0));
+    // Return the bond wire to a metallised land on the ceramic,
+    // and connect the circular pad to the comb across the die.
+    made.add(G.box(0.024, 0.004, 0.042, brass, [x + 0.214, 0.184, Z + 0.15], 0),
+      G.box(0.01, 0.003, 0.23, brass, [x + 0.15, 0.2094, Z - 0.01], 0),
+      G.sph(0.007, brass, [x + 0.214, 0.187, Z + 0.15], 12));
     made.add(lead([[x + 0.15, 0.211, Z + 0.105], [x + 0.185, 0.25, Z + 0.125], [x + 0.214, 0.186, Z + 0.15]], 0.004, brass, 8, 5));
     return m;
   });

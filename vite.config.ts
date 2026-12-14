@@ -8,7 +8,35 @@ import { halls } from './src/data/halls';
 import recorded from './src/data/tour-audio.json';
 import { staticPages } from './scripts/static-pages';
 import { inHall } from './src/data/pieces';
+import { firstMonday, rotation, weekMs } from './src/data/week';
+import { en } from './src/i18n/en';
 import type { Locale } from './src/i18n/types';
+
+const tongues = fileURLToPath(new URL('./src/i18n/locales/', import.meta.url));
+async function loadLocale(file: string): Promise<Locale> {
+  const loaded = (await tsImport(file, import.meta.url)) as { default: Locale | { default: Locale } };
+  return 'ui' in loaded.default ? loaded.default : loaded.default.default;
+}
+
+// Keep the full catalogues for validation and static generation. Only the trial
+// bundle needs the classroom stylesheet, English controls or translated notes.
+function publicMuseum(): Plugin {
+  const museumUi = (ui: Record<string, string>) =>
+    Object.fromEntries(Object.entries(ui).filter(([key]) => !/^(class|teach)\./.test(key)));
+  return {
+    name: 'public-museum',
+    apply: (_, env) => env.mode !== 'trial',
+    enforce: 'pre',
+    async load(id) {
+      if (id.endsWith('/src/styles/class.css')) return '';
+      if (id.endsWith('/src/i18n/en.ts')) return `export const en = ${JSON.stringify(museumUi(en))};`;
+      if (id.startsWith(tongues) && id.endsWith('.ts')) {
+        const { classroom, ui, ...rest } = await loadLocale(id);
+        return `export default ${JSON.stringify({ ui: museumUi(ui), ...rest })};`;
+      }
+    },
+  };
+}
 
 /**
  * The stylesheet is small, and every page needs all of it before it can paint anything.
@@ -46,7 +74,13 @@ function inlineCss(): Plugin {
  */
 function firstInHall(): Plugin {
   const first = Object.fromEntries(halls.map((h) => [h.id, inHall(h.id)[0]?.id ?? '']));
-  return { name: 'first-in-hall', transformIndexHtml: (html, ctx) => html.replace('__FIRST_IN_HALL__', JSON.stringify(first)).replace('<base href="./">', ctx.server ? '<base href="/">' : '<base href="./">') };
+  return {
+    name: 'first-in-hall',
+    transformIndexHtml: (html, ctx) => html
+      .replace('__FIRST_IN_HALL__', JSON.stringify(first))
+      .replace('__WEEKLY__', JSON.stringify({ firstMonday, rotation, weekMs }))
+      .replace('<base href="./">', ctx.server ? '<base href="/">' : '<base href="./">'),
+  };
 }
 
 /**
@@ -118,13 +152,12 @@ function keeper(): Plugin {
       this.emitFile({ type: 'asset', fileName: 'offline.json', source: JSON.stringify({ pictures, bytes: weight(pictures), sound }) });
       // A page for every place that has words, in every language, made from the page as it now is, and the sitemap.
       // The languages are the files `scripts/i18n.ts` has written from the translations.
-      const tongues = fileURLToPath(new URL('./src/i18n/locales/', import.meta.url));
       const locales: Record<string, Locale> = {};
       for (const file of readdirSync(tongues).filter((f) => f.endsWith('.ts')).sort()) {
-        const loaded = (await tsImport(tongues + file, import.meta.url)) as { default: Locale | { default: Locale } };
-        locales[file.slice(0, -3)] = 'ui' in loaded.default ? loaded.default : loaded.default.default;
+        locales[file.slice(0, -3)] = await loadLocale(tongues + file);
       }
-      const pages = staticPages(String(page.source), locales, changed, trial);
+      const profiles = built.find((file) => file.type === 'chunk' && file.moduleIds.some((id) => id.endsWith('/src/data/person-bios.ts')));
+      const pages = staticPages(String(page.source), locales, changed, profiles?.fileName, trial);
       page.source = pages.root;
       for (const file of pages.files) this.emitFile({ type: 'asset', ...file });
     },
@@ -141,5 +174,5 @@ export default defineConfig({
   base: './',
   define: { __CHANGED__: JSON.stringify(changed) },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  plugins: [firstInHall(), inlineCss(), langFiles(), keeper()],
+  plugins: [publicMuseum(), firstInHall(), inlineCss(), langFiles(), keeper()],
 });

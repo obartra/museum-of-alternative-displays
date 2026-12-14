@@ -124,15 +124,16 @@ export function pins(a: V3, b: V3, n: number, step: V3, r = 0.008, mat: THREE.Ma
   return s.mesh;
 }
 
-/** A fine metal mesh, as a texture with holes in it. `cell` is how many openings across. */
+/** A fine metal mesh, as a texture with holes in it. Hexagonal rows overlap by a quarter of their height. */
 export function meshTexture(cellsX: number, cellsY: number, hex = true): THREE.CanvasTexture {
-  const s = screen(cellsX * 12, cellsY * 12), c = s.ctx;
+  const pitch = hex ? 6 * Math.sqrt(3) : 12;
+  const s = screen(cellsX * 12, Math.round(cellsY * pitch)), c = s.ctx;
   c.clearRect(0, 0, s.canvas.width, s.canvas.height);
   c.strokeStyle = '#c9ccd0'; c.lineWidth = 1.6;
   for (let y = 0; y <= cellsY; y++) for (let x = 0; x <= cellsX; x++) {
     const ox = hex && y % 2 ? 6 : 0;
     c.beginPath();
-    if (hex) for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + Math.PI / 6; c.lineTo(x * 12 + ox + Math.cos(a) * 6.9, y * 12 * 0.87 + Math.sin(a) * 6.9); }
+    if (hex) for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2 + Math.PI / 6; c.lineTo(x * 12 + ox + Math.cos(a) * 6.9, y * pitch + Math.sin(a) * 6.9); }
     else c.rect(x * 12, y * 12, 12, 12);
     c.closePath(); c.stroke();
   }

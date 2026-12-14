@@ -38,6 +38,15 @@ export function wireArchive(root: HTMLElement, pieceId: string, pieceName: strin
   const list = archiveOf(pieceId);
   if (!list.length) return () => undefined;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A browser can leave just the edge of the next print showing when Tab reaches it.
+  // Keep the focused print or credit in view without changing how a finger scrolls the row.
+  const row = root.querySelector<HTMLElement>('.archive__row');
+  row?.addEventListener('focusin', (e) => {
+    const target = e.target as HTMLElement;
+    if (target.matches(':focus-visible') && row.scrollWidth > row.clientWidth) {
+      target.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' });
+    }
+  });
   const dialog = document.createElement('dialog');
   dialog.className = 'viewer';
   dialog.setAttribute('aria-label', t('archive.viewer', { name: pieceName }));

@@ -39,6 +39,24 @@ function read(file: string): Book {
   return { head: data.translations['']?.['']?.comments?.translator ?? '', entries };
 }
 
+// The entrance caption catalogue is edited separately. It still goes into the
+// same language chunk, so a visitor never waits for a second translation request.
+function readLanguage(stem: string): Book {
+  const book = read(`${PO}/${stem}.po`), file = `${PO}/weekly/${stem}.po`;
+  if (existsSync(file)) for (const [key, entry] of read(file).entries) book.entries.set(key, entry);
+  return book;
+}
+
+function writeLanguage(stem: string, code: string | null, list: Slot[], book: Book): void {
+  const weekly = (s: Slot) => s.key.endsWith('.weekly') || s.key === 'ui.entrance.week' || s.key === 'ui.entrance.thisWeek';
+  const file = `${stem}.${code ? 'po' : 'pot'}`;
+  write(`${PO}/${file}`, code, list.filter((s) => !weekly(s)), book);
+  mkdirSync(`${PO}/weekly`, { recursive: true });
+  const path = `${PO}/weekly/${file}`;
+  const head = existsSync(path) ? read(path).head : 'Exhibit of the Week. The captions at the museum entrance.';
+  write(path, code, list.filter(weekly), { head, entries: book.entries });
+}
+
 function write(file: string, code: string | null, list: Slot[], book: Book): void {
   const lang = code ? LANGS.find((l) => l.code === code) : undefined;
   const translations: Record<string, Record<string, PoEntry>> = { '': { '': { msgid: '', msgstr: [''], comments: { translator: book.head } } } };
@@ -71,7 +89,7 @@ function build(drafts: boolean): void {
   mkdirSync(OUT, { recursive: true });
   const made = new Set<string>();
   for (const stem of all) {
-    const code = codeOf(stem), book = read(`${PO}/${stem}.po`), said: Said = new Map();
+    const code = codeOf(stem), book = readLanguage(stem), said: Said = new Map();
     let review = 0, missing = 0;
     for (const s of list) {
       const e = book.entries.get(s.key);
@@ -88,7 +106,7 @@ function build(drafts: boolean): void {
     console.log(`  ${stem.padEnd(8)} ${String(share).padStart(3)}% of ${list.length} sentences` + (missing ? `, ${missing} untranslated` : '') + (review ? `, ${review} to review` : '') + (goes ? '' : known ? '  (not in po/LINGUAS, so not on the site)' : '  (no entry in src/i18n/types.ts, so not on the site)'));
     if (!goes) continue;
     const { locale } = toLocale(said, code);
-    writeFileSync(`${OUT}/${code}.ts`, `// Written by scripts/i18n.ts from po/${stem}.po. Change that file, not this one.\nimport type { Locale } from '../types';\n\nconst locale: Locale = ${JSON.stringify(locale, null, 1)};\n\nexport default locale;\n`);
+    writeFileSync(`${OUT}/${code}.ts`, `// Written by scripts/i18n.ts from po/${stem}.po and po/weekly/${stem}.po. Change those files, not this one.\nimport type { Locale } from '../types';\n\nconst locale: Locale = ${JSON.stringify(locale, null, 1)};\n\nexport default locale;\n`);
     made.add(`${code}.ts`);
   }
   for (const stem of listed) if (!all.includes(stem)) throw new Error(`po/LINGUAS names ${stem}, and there is no po/${stem}.po`);
@@ -98,9 +116,9 @@ function build(drafts: boolean): void {
 function sync(): void {
   const list = slots();
   mkdirSync(PO, { recursive: true });
-  write(`${PO}/museum.pot`, null, list, { head: 'Every sentence of the Museum of Alternative Displays, in English.\nTo start a language, copy this file to <code>.po and fill in the msgstr lines. TRANSLATING.md has the details.', entries: new Map() });
+  writeLanguage('museum', null, list, { head: 'Every sentence of the Museum of Alternative Displays, in English.\nTo start a language, copy this file to <code>.po and fill in the msgstr lines. TRANSLATING.md has the details.', entries: new Map() });
   for (const stem of stems()) {
-    const code = codeOf(stem), book = read(`${PO}/${stem}.po`);
+    const code = codeOf(stem), book = readLanguage(stem);
     let changed = 0, added = 0;
     for (const s of list) {
       const e = book.entries.get(s.key);
@@ -108,7 +126,7 @@ function sync(): void {
       if (e.msgid !== s.en && e.str.some((x) => x.trim())) { if (!e.fuzzy) changed++; e.previous = `msgid ${JSON.stringify(e.msgid)}`; e.fuzzy = true; }
     }
     const gone = [...book.entries.keys()].filter((k) => !list.some((s) => s.key === k)).length;
-    write(`${PO}/${stem}.po`, code, list, { head: book.head || HEAD(code), entries: book.entries });
+    writeLanguage(stem, code, list, { head: book.head || HEAD(code), entries: book.entries });
     console.log(`  ${stem.padEnd(8)} ${added} new, ${changed} changed in English and marked for review, ${gone} no longer used`);
   }
   console.log(`  museum.pot: ${list.length} sentences`);
@@ -123,14 +141,14 @@ async function take(code: string, from?: string): Promise<void> {
   const list = slots(), entries = new Map<string, Entry>();
   for (const s of list) { const str = said.get(s.key); if (str) entries.set(s.key, { msgid: s.en, str, fuzzy: false }); }
   mkdirSync(PO, { recursive: true });
-  write(`${PO}/${stemOf(code)}.po`, code, list, { head: [HEAD(code), lead].filter(Boolean).join('\n\n'), entries });
+  writeLanguage(stemOf(code), code, list, { head: [HEAD(code), lead].filter(Boolean).join('\n\n'), entries });
   console.log(`  ${code}: ${entries.size} of ${list.length} sentences into po/${stemOf(code)}.po`);
   for (const n of notes) console.log(`    note: ${n}`);
 }
 
 /** Takes what another PO file says into a language's own. A sentence whose English has changed since is left alone and named. */
 function merge(code: string, from: string): void {
-  const list = slots(), stem = stemOf(code), book = read(`${PO}/${stem}.po`), other = read(from);
+  const list = slots(), stem = stemOf(code), book = readLanguage(stem), other = read(from);
   const taken: string[] = [], stale: string[] = [], unknown: string[] = [];
   for (const [key, e] of other.entries) {
     const s = list.find((x) => x.key === key);
@@ -142,7 +160,7 @@ function merge(code: string, from: string): void {
     book.entries.set(key, { msgid: s.en, str: e.str, fuzzy: false, comment: was?.comment });
     taken.push(key);
   }
-  write(`${PO}/${stem}.po`, code, list, { head: book.head || HEAD(code), entries: book.entries });
+  writeLanguage(stem, code, list, { head: book.head || HEAD(code), entries: book.entries });
   console.log(`  ${stem}: ${taken.length} sentences taken from ${from}`);
   if (stale.length) console.log(`    left alone, because the English has changed since: ${stale.join(', ')}`);
   if (unknown.length) console.log(`    not sentences of the site: ${unknown.join(', ')}`);

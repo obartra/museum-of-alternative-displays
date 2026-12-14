@@ -323,11 +323,21 @@ export function cave(): Built {
   // the screen is one long sheet for the three walls, stretched over steel cable that makes the two back corners
   for (const sx of [-1, 1]) root.add(G.rod([sx * (H + 0.012), Y0, -H - 0.012], [sx * (H + 0.012), TOP, -H - 0.012], 0.008, steel, 6));
   for (const [a, b] of [[[-H, TOP + 0.01, -H - 0.01], [H, TOP + 0.01, -H - 0.01]], [[-H - 0.01, TOP + 0.01, -H], [-H - 0.01, TOP + 0.01, H]], [[H + 0.01, TOP + 0.01, -H], [H + 0.01, TOP + 0.01, H]]] as [V3, V3][]) root.add(G.rod(a, b, 0.008, steel, 6));
+  // Short tension straps carry the screen cables up to the three supporting rails.
+  // Keep every fastening behind the image planes, including at the two folded corners.
+  for (let i = -7; i <= 7; i++) {
+    const t = i * S / 16;
+    root.add(G.box(0.036, 0.056, 0.034, steel, [t, TOP + 0.025, -H - 0.017], 0));
+    for (const sx of [-1, 1]) root.add(G.box(0.034, 0.056, 0.036, steel,
+      [sx * (H + 0.017), TOP + 0.025, t], 0));
+  }
   // the infrared emitters that keep the shutters of the glasses in step with the screens, at the top of the back wall
   const eyes: THREE.BufferGeometry[] = [];
   for (const sx of [-1, 1]) {
     root.add(G.box(0.12, 0.07, 0.07, black, [sx * 0.9, TOP + 0.155, -O + 0.01], 0.01));
-    eyes.push(new THREE.PlaneGeometry(0.08, 0.035).rotateX(-0.3).translate(sx * 0.9, TOP + 0.155, -O + 0.046));
+    for (let i = -1; i <= 1; i++) for (const dy of [-0.012, 0.012]) {
+      eyes.push(new THREE.CircleGeometry(0.009, 8).translate(sx * 0.9 + i * 0.031, TOP + 0.155 + dy, -O + 0.047));
+    }
   }
   const ir = new THREE.Mesh(G.merge(eyes), M.glow(0x4a0808, 0.6)); ir.userData.noShadow = true; root.add(ir);
 
@@ -388,6 +398,10 @@ export function cave(): Built {
   const pivot = new THREE.Vector3();
   for (const sx of [-1, 1]) {
     pivot.set(sx * 0.41, 0, 0.35).applyMatrix4(fp.matrix);
+    // Carry the pivot across the gap to the projector sidewall.
+    root.add(stub(0.063, 0.018, frameMat, [sx * 0.386, pivot.y, pivot.z], 20).rotateZ(Math.PI / 2),
+      stub(0.03, 0.018, steel, [sx * 0.441, pivot.y, pivot.z], 16).rotateZ(Math.PI / 2),
+      stub(0.019, 0.016, black, [sx * 0.455, pivot.y, pivot.z], 6).rotateZ(Math.PI / 2));
     root.add(G.rod([sx * 0.41, TOP + 0.12, O], [pivot.x, pivot.y, pivot.z], 0.022, frameMat, 8), G.rod([sx * 0.41, TOP + 0.12, O - 0.3], [pivot.x, pivot.y, pivot.z], 0.018, frameMat, 8), stub(0.04, 0.05, M.dark(), [pivot.x, pivot.y, pivot.z], 14).rotateZ(Math.PI / 2));
   }
   const fLens = new THREE.Vector3(0, -0.03, -0.1).applyMatrix4(fp.matrix);

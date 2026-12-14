@@ -53,8 +53,9 @@ export function placeOf(url: URL | Location = location): { name: string; lang: L
   if (name === null) return null;
   // On the page of a place, a # that names nothing the museum knows is someone else's mark and is passed over.
   // At the entrance it is taken as an address, and the page says there is nothing at it.
+  // The static page's skip link can be followed before the router starts.
   const hash = url.hash.replace(/^#\/?/, '');
-  return { name: hash && (name === '' || NAMED.test(hash)) ? hash : name, lang };
+  return { name: hash && hash !== 'main' && (name === '' || NAMED.test(hash)) ? hash : name, lang };
 }
 /** The name of the place the address bar shows: `piece-nixie-tube`, `hall-2`, `index`, `walk`, and '' for the entrance. */
 export const nameNow = (): string => placeOf()?.name ?? 'missing';

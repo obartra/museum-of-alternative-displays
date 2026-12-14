@@ -5,7 +5,7 @@
 <!-- Every address in the museum is written from the museum's own folder. This page lies in that folder. A page in a folder further in has the way back out written here by the build. The address is then fixed in full, so that it still holds when the address bar changes. With scripts running, the plain words a page was sent with are hidden while the museum starts, so that they do not show for a moment first. -->
 <base href="./">
 <script>(function(){var b=document.querySelector('base');b.href=b.href;document.documentElement.classList.add('js')})()</script>
-<style>.js [data-plain]{visibility:hidden;animation:plain 0s 1.2s forwards}@keyframes plain{to{visibility:visible}}</style>
+<style>.js [data-plain]:not(:target){visibility:hidden;animation:plain 0s 1.2s forwards}@keyframes plain{to{visibility:visible}}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Museum of Alternative Displays</title>
 <meta name="description" content="A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture.">
@@ -45,21 +45,30 @@
   // `ca/piece/nixie-tube/`. An older address says the place after a #.
   var words = __LANG_FILES__, folders = location.pathname.slice(new URL(document.baseURI).pathname.length).split('/');
   var named = words[folders[0]] ? folders.shift() : '';
-  var place = location.hash.replace(/^#\/?/, '') || (folders[0] === 'piece' || folders[0] === 'hall' ? folders[0] + '-' + folders[1] : folders[0] || '');
+  var hash = location.hash.replace(/^#\/?/, '');
+  var place = (hash === 'main' ? '' : hash) || (folders[0] === 'piece' || folders[0] === 'hall' ? folders[0] + '-' + folders[1] : folders[0] || '');
   var piece = /^piece-([a-z0-9-]+)/.exec(place), hall = /^hall-(\d)/.exec(place);
   var first = __FIRST_IN_HALL__;
   var id = piece ? piece[1] : hall ? first[hall[1]] : '';
+  // Match the UTC rotation before the app loads, including an opening from an offline copy.
+  var entranceSizes = '(min-width: 900px) 56vw, 100vw';
+  if (!place) {
+    var weekly = __WEEKLY__, n = weekly.rotation.length;
+    var week = Math.floor((Date.now() - weekly.firstMonday) / weekly.weekMs);
+    var exhibit = weekly.rotation[((week % n) + n) % n];
+    if (exhibit !== 'nixie-tube') id = exhibit;
+  }
   var when = day ? '-day-' : '-night-', link = document.createElement('link');
   link.rel = 'preload'; link.as = 'image'; link.fetchPriority = 'high';
   // the same sizes as the picture itself declares, or the browser would fetch a second file
   if (id) {
     link.imageSrcset = './posters/' + id + when + '380.webp 380w, ./posters/' + id + when + '760.webp 760w';
-    link.imageSizes = piece ? '(min-width: 900px) 50vw, 100vw' : '(max-width: 359px) 92vw, (max-width: 900px) 46vw, 300px';
+    link.imageSizes = !place ? entranceSizes : piece ? '(min-width: 900px) 50vw, 100vw' : '(max-width: 359px) 92vw, (max-width: 900px) 46vw, 300px';
     link.href = './posters/' + id + when + '760.webp';
   } else if (!place) {
-    // the entrance opens on the room, on a phone as on a desk
+    // The Nixie tube has a wide photograph of its own.
     link.imageSrcset = './room' + when + '600.webp 600w, ./room' + when + '1200.webp 1200w';
-    link.imageSizes = '(min-width: 900px) 56vw, 100vw';
+    link.imageSizes = entranceSizes;
     link.href = './room' + when + '1200.webp';
   } else link = null;
   if (link) document.head.appendChild(link);

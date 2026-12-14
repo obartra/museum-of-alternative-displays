@@ -197,6 +197,9 @@ export function lcd(): Built {
     for (const sx of [-1, 1]) {
       // a saddle on each rail with its clamp screw, and black screws at the corners of the frame
       fixed.push(chunk(0.1, 0.16, 0.08, dark, [sx * 0.7, y - H / 2 - 0.12, z]), can(0.017, 0.034, brass, [sx * 0.766, RAIL, z], 8, 'x'));
+      fixed.push(can(0.024, 0.005, steel, [sx * 0.752, RAIL, z], 16, 'x'),
+        can(0.005, 0.094, steel, [sx * 0.775, RAIL, z], 8, 'z'));
+      for (const end of [-1, 1]) fixed.push(can(0.008, 0.012, brass, [sx * 0.775, RAIL, z + end * 0.047], 8, 'z'));
       for (const sy of [-1, 1]) fixed.push(can(0.011, 0.006, rubber, [sx * (W / 2 + 0.03), y + sy * (H / 2 + 0.03), z + 0.0165], 8, 'z'));
     }
   }
@@ -234,6 +237,11 @@ export function lcd(): Built {
   const pcb = M.pcb();
   fixed.push(G.box(1.62, 0.07, 0.012, pcb, [0, TOP + 0.1, Z[2] - 0.012], 0), G.box(0.1, 0.03, 0.022, rubber, [0.72, TOP + 0.1, Z[2] - 0.029], 0), G.box(0.09, 0.03, 0.03, rubber, [0.975, 0.065, Z[2] - 0.03], 0));
   for (let k = 0; k < 6; k++) fixed.push(G.box(0.17, 0.11, 0.003, flex, [(k - 2.5) * 0.24 - 0.12, TOP + 0.04, Z[2] - 0.02], 0), G.box(0.1, 0.014, 0.005, rubber, [(k - 2.5) * 0.24 - 0.12, TOP + 0.073, Z[2] - 0.024], 0));
+  // Copper fan-out from each driver to the wider row of glass contacts.
+  for (let k = 0; k < 6; k++) for (let j = -4; j <= 4; j++) {
+    const x = (k - 3) * 0.24;
+    fixed.push(G.rod([x + j * 0.01, TOP + 0.067, Z[2] - 0.022], [x + j * 0.019, TOP, Z[2] - 0.022], 0.002, brass, 4));
+  }
   const ribbon = M.plastic(0xdcdad2, 0.6);
   fixed.push(G.box(0.25, 0.036, 0.002, ribbon, [0.868, TOP + 0.1, Z[2] - 0.03], 0), G.box(0.036, TOP + 0.118 - 0.08, 0.002, ribbon, [0.975, (TOP + 0.118 + 0.08) / 2, Z[2] - 0.03], 0));
   // 4, the colour filter on its own sheet of glass
@@ -250,12 +258,12 @@ export function lcd(): Built {
       if (n.s === stamp) return; stamp = n.s;
       // the crystal layer only sets how much each cell twists the light: a grey map with no colour in it
       cell.ctx.fillStyle = '#c9ced6'; cell.ctx.fillRect(0, 0, 384, 240);
-      bigTime(cell.ctx, 384, 240, n.hhmmss, '#3b4048', 800, 0.5);
+      bigTime(cell.ctx, 384, 240, n.hhmmss, '#3b4048', 800, 0.5, 360);
       cell.tex.needsUpdate = true;
       const c = final.ctx;
       const g = c.createLinearGradient(0, 0, 384, 240); g.addColorStop(0, hsl(205 + t, 60, 30)); g.addColorStop(1, hsl(260 + t, 55, 22));
       c.fillStyle = g; c.fillRect(0, 0, 384, 240);
-      bigTime(c, 384, 240, n.hhmmss, '#ffe9a8', 800, 0.5);
+      bigTime(c, 384, 240, n.hhmmss, '#ffe9a8', 800, 0.5, 360);
       final.tex.needsUpdate = true;
     },
   };
@@ -292,6 +300,9 @@ export function dmd(): Built {
   const silver = M.chrome(); silver.vertexColors = true;
   const mirrors = new Swarm(rotor, silver, N);
   const under = mergeGeometries([
+    // Landing posts meet the tips of the yoke at the two 12-degree limits.
+    ...[-1, 1].map(sign => dyed(new THREE.BoxGeometry(0.009, 0.021, 0.009)
+      .translate(sign * 0.025, FLOOR + 0.0105, -sign * 0.025).toNonIndexed(), 0xa9adb1)),
     dyed(new THREE.BoxGeometry(0.014, -FLOOR, 0.014).translate(0.056, FLOOR / 2, 0.056).toNonIndexed(), 0x9aa0a6),
     dyed(new THREE.BoxGeometry(0.014, -FLOOR, 0.014).translate(-0.056, FLOOR / 2, -0.056).toNonIndexed(), 0x9aa0a6),
     dyed(new THREE.BoxGeometry(0.158, 0.003, 0.007).rotateY(-Math.PI / 4).toNonIndexed(), 0x9aa0a6),
@@ -308,6 +319,10 @@ export function dmd(): Built {
   // the slice of silicon they stand on, with the line that carries the common voltage along every row
   const slice = G.group(G.box(COLS * P + 0.08, 0.05, ROWS * P + 0.08, M.plastic(0x23262b, 0.4), [0, FLOOR - 0.025, 0], 0.006));
   for (let r = 0; r < ROWS; r++) slice.add(G.box(COLS * P + 0.02, 0.002, 0.012, brass, [0, FLOOR + 0.001, (r - (ROWS - 1) / 2) * P], 0));
+  // Terminate each bias line on a pair of bond pads at the edge of the die.
+  for (const sign of [-1, 1]) for (let r = 0; r < ROWS; r++) {
+    slice.add(G.box(0.032, 0.004, 0.055, brass, [sign * (COLS * P / 2 + 0.019), FLOOR + 0.002, (r - (ROWS - 1) / 2) * P], 0));
+  }
   const lifted = G.group(mirrors.mesh, works.mesh, weld(slice));
   lifted.position.set(0, 1.08, 0.05); lifted.rotation.x = 0.62;
   // the patch is held over the spot it was taken from: four rods spring from a small ring on the window
@@ -320,12 +335,14 @@ export function dmd(): Built {
   }
   root.add(weld(...fixed), win, lifted);
   const eye = new THREE.Vector3();
+  let seconds = '', d = dots('00');
   let first = true;
   const pc = pace();
   return {
     root, views: { chip: { at: [0.65, 0.75, 1.3], to: [0, 0.25, 0], fov: 32, play: 0.1 }, mirrors: { at: [0.6, 1.6, 1.1], to: [0, 1.1, 0.05], fov: 30 } }, inDark: 'vanishes', view: [24, 16],
     update: (env) => { const { camera } = env; pc.at(env.t);
-      const d = dots(now().hhmmss.slice(6));
+      const digits = now().hhmmss.slice(6);
+      if (digits !== seconds) { seconds = digits; d = dots(digits); }
       // from which side the patch is looked at, across its hinges. A mirror is bright when it tips towards the eye: from the far
       // side it is the other mirrors that tip that way, and the numeral turns into its negative
       lifted.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld)).normalize();
@@ -363,6 +380,12 @@ export function lcos(): Built {
   for (const [x, z] of [[-0.42, -0.27], [-0.3, -0.29], [0.2, -0.29], [-0.44, 0.1]]) fixed.push(G.box(0.07, 0.014, 0.05, rubber, [CX + x, B + 0.037, z], 0));
   const face = G.plane(0.54, 0.4, M.lit(s, 1.3, 0.9), [CX, B + 0.092, 0]); face.rotation.x = -Math.PI / 2;
   const cover = flat(sheet(0.58, 0.44, 0.014, M.glass(0xb9c9c6, 0.06), groundEdge(), [CX, B + 0.101, 0]));
+  // Bond wires loop from the ceramic carrier to the two rows of gold lands.
+  for (const sign of [-1, 1]) for (let i = 0; i < 14; i++) {
+    const x = CX + (i - 6.5) * 0.04;
+    fixed.push(G.rod([x, B + 0.09, sign * 0.225], [x, B + 0.095, sign * 0.254], 0.002, brass, 5),
+      G.rod([x, B + 0.095, sign * 0.254], [x, B + 0.032, sign * 0.275], 0.002, brass, 5));
+  }
   // the driver board the flex comes from, and the lead that brings it the picture
   fixed.push(G.box(0.44, 0.012, 0.3, pcb, [0.84, B + 0.056, 0.45], 0), G.box(0.03, 0.02, 0.14, rubber, [0.64, B + 0.072, 0.49], 0), G.box(0.03, 0.05, 0.1, flex, [0.622, B + 0.03, 0.49], 0));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) fixed.push(can(0.012, 0.05, brass, [0.84 + sx * 0.195, B + 0.025, 0.45 + sz * 0.125], 6), can(0.011, 0.006, steel, [0.84 + sx * 0.195, B + 0.065, 0.45 + sz * 0.125], 8));
@@ -372,6 +395,13 @@ export function lcos(): Built {
 
   // polarising beam splitter: two prisms cemented on the diagonal. The coating on the diagonal mirrors one polarisation and passes
   // the other, so it turns the lamp's light down, and lets what the chip has twisted straight through to the top
+  // L-shaped retaining shoes sit outside the clear aperture on the four posts.
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const x = CX + sx * 0.27, z = sz * 0.27;
+    fixed.push(G.box(0.038, 0.036, 0.096, dark, [x, AX - 0.232, z - sz * 0.029], 0),
+      G.box(0.058, 0.036, 0.038, dark, [x - sx * 0.048, AX - 0.232, z], 0),
+      can(0.013, 0.01, steel, [x, AX - 0.209, z], 6));
+  }
   const cube = G.box(0.5, 0.5, 0.5, M.glass(0x9fb6b8, 0.07, 0.5), [CX, AX, 0], 0.008);
   const coat = G.plane(0.7, 0.49, new THREE.MeshPhysicalMaterial({ color: 0x9fd0e8, transparent: true, opacity: 0.22, roughness: 0.05, side: THREE.DoubleSide, depthWrite: false }), [CX, AX, 0]);
   coat.rotation.order = 'ZXY'; coat.rotation.x = Math.PI / 2; coat.rotation.z = -Math.PI / 4;
@@ -408,8 +438,8 @@ export function lcos(): Built {
     root, views: { chip: { at: [0.35, 0.42, 0.6], to: [-0.08, 0.22, 0], fov: 36, play: 0.1 }, cube: { at: [0.62, 1.12, 1.15], to: [-0.08, 0.56, 0], fov: 36 } }, inDark: 'glows', glow: 0xffe2b0, view: [28, 16], zoom: 1.08, surface: s.canvas,
     update: ({ lights }) => {
       const hhmm = now().hhmm;
-      s.ctx.fillStyle = '#10131a'; s.ctx.fillRect(0, 0, 320, 240); bigTime(s.ctx, 320, 240, hhmm, '#ffd27a', 800, 0.6); s.tex.needsUpdate = true;
-      shot.ctx.fillStyle = '#000'; shot.ctx.fillRect(0, 0, 320, 240); bigTime(shot.ctx, 320, 240, hhmm, '#ffd27a', 800, 0.6); shot.tex.needsUpdate = true;
+      s.ctx.fillStyle = '#10131a'; s.ctx.fillRect(0, 0, 320, 240); bigTime(s.ctx, 320, 240, hhmm, '#ffd27a', 800, 0.6, 300); s.tex.needsUpdate = true;
+      shot.ctx.fillStyle = '#000'; shot.ctx.fillRect(0, 0, 320, 240); bigTime(shot.ctx, 320, 240, hhmm, '#ffd27a', 800, 0.6, 300); shot.tex.needsUpdate = true;
       thrown.opacity = 1 - 0.6 * lights;
     },
   };
@@ -474,6 +504,10 @@ export function eidophor(): Built {
   const bars = G.group();
   for (let i = 0; i < 7; i++) bars.add(G.box(0.016, 0.07, 0.5, chrome, [0, (i - 3) * 0.12, 0], 0));
   for (const s of [-1, 1]) bars.add(chunk(0.05, 0.86, 0.014, dark, [0, 0, s * 0.237], 0.004));
+  // Seat both ends of every Schlieren strip in the side cheeks.
+  for (const s of [-1, 1]) for (let i = 0; i < 7; i++) {
+    bars.add(can(0.014, 0.012, brass, [0, (i - 3) * 0.12, s * 0.255], 8, 'z'));
+  }
   bars.position.set(0, 1.2, 0); bars.rotation.z = Math.PI / 4;
   fixed.push(bars);
   for (const s of [-1, 1]) fixed.push(chunk(0.07, 0.075, 0.03, dark, [0.3, 0.8725, s * 0.237], 0.006), can(0.02, 0.016, brass, [0.3, 0.878, s * 0.26], 10, 'z'), G.box(0.03, 0.1, 0.014, dark, [-0.3, 1.54, s * 0.237], 0));
@@ -495,6 +529,15 @@ export function eidophor(): Built {
   for (let k = 0; k < 4; k++) fixed.push(G.box(0.24, 0.012, 0.006, rubber, [LX, 0.63 + k * 0.03, 0.181], 0));
   fixed.push(lead([[LX - 0.1, 0.93, -0.2], [LX - 0.13, 0.86, -0.22], [LX - 0.13, 0.8, -0.2], [LX - 0.1, 0.76, -0.17]], 0.012, rubber, 8));
   // the pump: a motor and a rotary pump on one bed, its intake piped through the side of the cabinet to the plate of the vessel
+  // Cooling fins follow the casing, leaving the terminal box and mounting feet clear.
+  for (const side of [-1, 1]) {
+    for (let i = -2; i <= 4; i++) {
+      const a = i * Math.PI / 12;
+      const fin = G.box(0.166, 0.005, 0.018, grey, [LX - 0.09, 0.09 + 0.088 * Math.sin(a), 0.02 + side * 0.088 * Math.cos(a)], 0);
+      fin.rotation.x = -side * a; fixed.push(fin);
+    }
+    fixed.push(G.box(0.16, 0.027, 0.035, grey, [LX - 0.09, 0.017, 0.02 + side * 0.046], 0));
+  }
   fixed.push(G.box(0.42, 0.02, 0.2, dark, [LX, -0.006, 0.02], 0), can(0.085, 0.2, grey, [LX - 0.09, 0.09, 0.02], 16, 'x'), can(0.062, 0.03, dark, [LX - 0.2, 0.09, 0.02], 12, 'x'), G.box(0.07, 0.04, 0.07, dark, [LX - 0.09, 0.19, 0.02], 0.006));
   fixed.push(chunk(0.17, 0.2, 0.19, dark, [LX + 0.12, 0.1, 0.02], 0.02), can(0.022, 0.006, brass, [LX + 0.12, 0.07, 0.117], 10, 'z'), can(0.035, 0.03, steel, [LX + 0.1, 0.212, -0.02], 10), can(0.024, 0.05, steel, [LX + 0.17, 0.22, 0.06], 8));
   fixed.push(lead([[LX + 0.1, 0.22, -0.02], [LX + 0.1, 0.3, -0.04], [-0.9, 0.34, -0.09], [-0.75, 0.27, -0.115], [-0.63, 0.2, -0.12], [-0.57, 0.15, -0.105], [-0.525, 0.12, -0.09]], 0.026, steel, 22, 6), can(0.032, 0.04, steel, [-0.538, 0.12, -0.092], 8, 'x'));
@@ -527,7 +570,7 @@ export function eidophor(): Built {
     update: ({ t, lights }) => {
       table.rotation.y = t * 0.25;
       s.ctx.fillStyle = '#000'; s.ctx.fillRect(0, 0, 320, 240);
-      bigTime(s.ctx, 320, 240, now().hhmmss, '#e9eef7', 800, 0.44);
+      bigTime(s.ctx, 320, 240, now().hhmmss, '#e9eef7', 800, 0.44, 300);
       s.ctx.fillStyle = 'rgba(0,0,0,.3)'; for (let yy = 0; yy < 240; yy += 3) s.ctx.fillRect(0, yy, 320, 1);
       s.tex.needsUpdate = true;
       picture.opacity = 1 - 0.6 * lights;
@@ -574,6 +617,9 @@ export function laserScan(): Built {
   cols.forEach((col, i) => {
     const z = zs[i], cx = -0.795;
     const head = G.group(turned(SINK, steel, 24), turned(BARREL, steel, 24), can(0.0685, 0.05, dark, [0, 0.1575, 0], 20), new THREE.Mesh(new THREE.CylinderGeometry(0.0628, 0.0628, 0.09, 6, 1, true, -Math.PI / 4 - 0.5, 1).translate(0, 0.08, 0), label));
+    // Colour bands identify the three optical channels even when the beam is blanked.
+    head.add(new THREE.Mesh(dyed(new THREE.CylinderGeometry(0.063, 0.063, 0.032, 24, 1, true)
+      .translate(0, 0.213, 0).toNonIndexed(), col), lamp));
     head.rotation.z = -Math.PI / 2; head.position.set(-0.78, y, z);
     fixed.push(head, new THREE.Mesh(dyed(new THREE.CircleGeometry(0.024, 12).rotateY(Math.PI / 2).translate(-0.5415, y, z), col, 2), lamp));
     fixed.push(G.box(0.09, 0.196, 0.18, dark, [cx, y - 0.012, z], 0.012), G.box(0.091, 0.03, 0.004, rubber, [cx, y + 0.0716, z], 0), can(0.012, 0.19, steel, [cx, y + 0.066, z + 0.004], 8, 'z'));
@@ -639,6 +685,12 @@ export function laserScan(): Built {
   fixed.push(G.box(0.44, 0.012, 0.32, pcb, [0.84, PT - 0.006, 0.66], 0), G.box(0.2, 0.014, 0.1, dark, [0.94, PT + 0.007, 0.755], 0), G.box(0.11, 0.032, 0.035, steel, [0.74, PT + 0.016, 0.808], 0), G.box(0.07, 0.014, 0.03, rubber, [0.94, PT + 0.007, 0.6], 0));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) fixed.push(can(0.012, 0.05, brass, [0.84 + sx * 0.195, B + 0.025, 0.66 + sz * 0.135], 6), can(0.011, 0.006, steel, [0.84 + sx * 0.195, PT + 0.003, 0.66 + sz * 0.135], 8));
   for (let k = 0; k < 6; k++) fixed.push(G.box(0.2, 0.05, 0.006, dark, [0.94, PT + 0.039, 0.712 + k * 0.0172], 0), G.box(0.03, 0.03, 0.03, blue, [0.665 + k * 0.045, PT + 0.015, 0.6], 0), can(0.006, 0.004, brass, [0.657 + k * 0.045, PT + 0.032, 0.592], 6));
+  for (let k = 0; k < 6; k++) {
+    const x = 0.657 + k * 0.045;
+    fixed.push(can(0.006, 0.002, brass, [x, PT + 0.035, 0.592], 12),
+      G.box(0.01, 0.001, 0.0016, dark, [x, PT + 0.036, 0.592], 0));
+    for (const side of [-1, 1]) fixed.push(G.box(0.006, 0.005, 0.009, steel, [x + 0.008, PT + 0.003, 0.6 + side * 0.016], 0));
+  }
   for (const x of [0.67, 0.73]) fixed.push(can(0.022, 0.055, rubber, [x, PT + 0.0275, 0.74], 10), can(0.019, 0.003, steel, [x, PT + 0.0565, 0.74], 10));
   for (const x of [0.97, 1.02]) fixed.push(G.box(0.04, 0.026, 0.03, rubber, [x, PT + 0.013, 0.52], 0));
   // the signal that says where the beam should be comes in from the computer, under the board
@@ -739,6 +791,12 @@ export function projectionMapping(): Built {
   for (let k = 0; k < 6; k++) proj.add(G.box(0.006, 0.012, 0.26, rubber, [-0.3805, -0.05 + k * 0.02, 0.34], 0));
   for (let k = 0; k < 4; k++) proj.add(can(0.012, 0.006, steel, [-0.2 + Math.cos(k * Math.PI / 2) * 0.04, 0.097, 0.4 + Math.sin(k * Math.PI / 2) * 0.04], 8));
   for (let k = 0; k < 3; k++) proj.add(G.box(0.05, 0.02, 0.008, rubber, [-0.23 + k * 0.075, 0, 0.5445], 0));
+  // Finger ribs on the focusing collar and a fixed witness mark on the housing.
+  for (let i = 0; i < 32; i++) {
+    const a = Math.PI * i / 16;
+    proj.add(G.box(0.005, 0.006, 0.038, rubber, [0.093 * Math.cos(a), 0.093 * Math.sin(a), 0.054], 0).rotateZ(a));
+  }
+  proj.add(G.box(0.005, 0.002, 0.03, steel, [0, 0.0955, 0.117], 0));
   proj.position.copy(eye); proj.quaternion.copy(cam.quaternion); proj.updateMatrixWorld(true);
   const from = (x: number, y: number, z: number): V3 => v3(proj.localToWorld(new THREE.Vector3(x, y, z)));
   // its stand: a tray on a tilting head, a column through the crown, three legs in two sections, and a spreader that keeps them from splaying
@@ -754,6 +812,11 @@ export function projectionMapping(): Built {
     const on = (u: number): V3 => v3(top.clone().lerp(foot, u));
     fixed.push(G.rod(on(0), on(0.56), 0.017, dark, 8), G.rod(on(0.5), on(0.58), 0.023, dark, 8), G.rod(on(0.56), on(1), 0.012, steel, 8), can(0.028, 0.03, rubber, [foot.x, 0.075, foot.z], 8));
     fixed.push(G.rod([hx + c * 0.03, hub, hz + s * 0.03], on(0.46), 0.006, steel, 6));
+    const [x, y, z] = on(0.54);
+    fixed.push(G.rod(on(0.565), on(0.578), 0.024, steel, 12),
+      G.rod([x, y, z], [x + c * 0.041, y, z + s * 0.041], 0.008, steel, 8));
+    const lever = G.box(0.014, 0.02, 0.063, dark, [x + c * 0.04, y, z + s * 0.04], 0);
+    lever.rotation.y = -a; fixed.push(lever);
     const cross = G.group(G.box(0.13, 0.002, 0.016, tape, undefined, 0), G.box(0.016, 0.002, 0.13, tape, undefined, 0));
     cross.position.set(foot.x, TAPE, foot.z); cross.rotation.y = -a;
     fixed.push(cross);
@@ -892,20 +955,55 @@ export function hiddenLcd(): Built {
   const film = new THREE.Mesh(new THREE.CircleGeometry(R, 64), new THREE.MeshPhysicalMaterial({ color: 0x40464b, transparent: true, opacity: 0.16, roughness: 0.08, clearcoat: 1 }));
   film.position.set(fx, fy, fz + 0.002);
   const annulus = (r0: number, r1: number) => { const sh = new THREE.Shape(); sh.absarc(0, 0, r1, 0, Math.PI * 2, false); const h = new THREE.Path(); h.absarc(0, 0, r0, 0, Math.PI * 2, true); sh.holes.push(h); return sh; };
-  const DIAL = R + 0.075;
-  root.add(disc, film, G.extruded(annulus(R + 0.03, DIAL), 0.02, black, [fx, fy, fz - 0.004], 0.004));
-  const ticks = new Swarm(new THREE.BoxGeometry(0.005, 1, 0.003), M.paper(0xe8e4da), 24);
-  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, long = i % 6 === 0 ? 0.03 : 0.016, rr = DIAL - 0.006 - long / 2; ticks.put(i, fx + Math.sin(a) * rr, fy + Math.cos(a) * rr, fz + 0.0075, 0, 0, -a, 1, long, 1); }
+  const DIAL = R + 0.075, rimRadius = R + 0.034, tyreRadius = 0.026;
+  // Leave the lower sector open for the drive. The knurls must also clear
+  // the inner edge of the fixed scale all the way around the dial.
+  const relief = 0.1, start = -Math.PI / 2 + relief, end = 3 * Math.PI / 2 - relief;
+  const dial = new THREE.Shape();
+  dial.absarc(0, 0, DIAL, start, end, false);
+  dial.absarc(0, 0, rimRadius + 0.003, end, start, true);
+  dial.closePath();
+  // At 45 degrees both orientations transmit half the light. Blend towards that
+  // neutral field rather than showing the unfiltered white panel through the disc.
+  const half = new THREE.Mesh(disc.geometry, new THREE.MeshBasicMaterial({ color: 0xbcbcbc }));
+  half.position.set(fx, fy, fz - 0.001);
+  root.add(half, disc, film, G.extruded(dial, 0.02, black, [fx, fy, fz - 0.004], 0.001));
+  const ticks = new Swarm(new THREE.BoxGeometry(0.005, 1, 0.003), M.paper(0xe8e4da), 23);
+  for (let i = 0, k = 0; i < 24; i++) {
+    if (i === 12) continue;
+    const a = i * Math.PI / 12, long = i % 6 === 0 ? 0.03 : 0.016, rr = DIAL - 0.006 - long / 2;
+    ticks.put(k++, fx + Math.sin(a) * rr, fy + Math.cos(a) * rr, fz + 0.0075, 0, 0, -a, 1, long, 1);
+  }
   ticks.done(); ticks.mesh.userData.noShadow = true; root.add(ticks.mesh);
   // the turning ring: knurled at its rim, with a lit mark that shows the angle of the filter against the dial
   const turner = G.group(G.extruded(annulus(R - 0.004, R + 0.028), 0.024, M.plastic(0x16181a, 0.35), [0, 0, 0], 0.004));
-  const knurl = new Swarm(new THREE.BoxGeometry(0.008, 0.008, 0.02), M.plastic(0x16181a, 0.35), 72);
-  for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2; knurl.put(i, Math.sin(a) * (R + 0.03), Math.cos(a) * (R + 0.03), 0, 0, 0, -a); }
-  knurl.done(); turner.add(knurl.mesh, G.box(0.008, 0.026, 0.004, M.glow(0xffd060, 1.3), [0, R + 0.014, 0.013], 0));
+  // The tyre rolls on a continuous shoulder behind the knurling.
+  const shoulder = G.lathe([[0.327, -0.01], [rimRadius, -0.01], [rimRadius, -0.003], [0.327, -0.003]], steel, 128);
+  shoulder.rotation.x = T;
+  turner.add(shoulder);
+  const knurl = new Swarm(new THREE.BoxGeometry(0.008, 0.008, 0.013), M.plastic(0x16181a, 0.35), 72);
+  for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2; knurl.put(i, Math.sin(a) * (R + 0.03), Math.cos(a) * (R + 0.03), 0.0035, 0, 0, -a); }
+  // The analyser has an axis, with the same transmission after a half turn.
+  const axisMark = M.glow(0xffd060, 1.3);
+  const neutral = new Swarm(new THREE.BoxGeometry(0.022, 0.022, 0.004), M.glow(0x51bbff, 1.2), 4);
+  for (let i = 0; i < 4; i++) {
+    const a = (i + 0.5) * T;
+    neutral.put(i, fx + 0.35 * Math.sin(a), fy + 0.35 * Math.cos(a), fz + 0.011, 0, 0, -a);
+  }
+  neutral.done(); root.add(neutral.mesh);
+  turner.add(G.box(0.008, 0.026, 0.004, axisMark, [0, -R - 0.014, 0.013], 0));
+  knurl.done(); turner.add(knurl.mesh, G.box(0.008, 0.026, 0.004, axisMark, [0, R + 0.014, 0.013], 0));
   turner.position.set(fx, fy, fz + 0.012); root.add(turner);
   // what turns it: a small geared motor under the dial, its rubber wheel against the knurled rim
-  const my = fy - R - 0.1;
-  root.add(G.rbox(0.12, 0.08, 0.07, 0.01, M.enamel(0x2a3a46), [fx, my, fz - 0.03]), G.cyl(0.026, 0.026, M.rubber(), [fx, fy - R - 0.056, fz + 0.012], 20).rotateX(T));
+  const driveY = fy - rimRadius - tyreRadius, my = driveY - 0.035;
+  const drive = weld(can(tyreRadius, 0.02, M.rubber(), [0, 0, 0], 32, 'z'),
+    can(0.014, 0.032, steel, [0, 0, -0.001], 20, 'z'),
+    can(0.008, 0.006, black, [0, 0, 0.018], 6, 'z'),
+    G.box(0.003, 0.009, 0.002, steel, [0, 0.019, 0.01], 0));
+  turner.name = 'Analyser ring';
+  drive.name = 'Drive wheel';
+  drive.position.set(fx, driveY, fz + 0.012);
+  root.add(drive, G.rbox(0.12, 0.08, 0.07, 0.01, M.enamel(0x2a3a46), [fx, my, fz - 0.03]));
   root.add(G.box(0.05, 0.06, 0.02, steel, [fx - 0.07, fy - R - 0.05, fz - 0.01]), G.box(0.05, 0.06, 0.02, steel, [fx + 0.07, fy - R - 0.05, fz - 0.01]));
   // the dial stands on a post in a heavy round foot, with a clamp where the two meet
   root.add(G.cyl(0.016, my - 0.06, M.steel(1), [fx, 0.03 + (my - 0.06) / 2, fz - 0.03], 16), G.cyl(0.03, 0.05, dark, [fx, my - 0.065, fz - 0.03], 20));
@@ -927,12 +1025,14 @@ export function hiddenLcd(): Built {
       // a full turn every twenty seconds: the picture is darkest-on-light at 0° and 180°, and reversed at 90° and 270° (set back a little, so a still taken at 2.8 seconds finds it nearly square)
       const a = ((env.t - 2.25) / 20) * Math.PI * 2, c2 = Math.cos(a) ** 2;
       turner.rotation.z = -a;
+      // External rolling contact reverses the rotation at equal surface speed.
+      drive.rotation.z = a * rimRadius / tyreRadius;
       const key = `${now().hhmm}${c2 > 0.5}`;
       if (key !== shown) { shown = key; draw(seen.ctx, c2 < 0.5); seen.tex.needsUpdate = true; }
       // the disc shows the part of the screen behind it, strongest when the filter is square to the panel
       const u = seen.tex;
       u.repeat.set((2 * R) / W, (2 * R) / H); u.offset.set(0.5 - R / W, 0.5 - R / H);
-      (disc.material as THREE.MeshBasicMaterial).opacity = 0.35 + 0.65 * Math.abs(c2 - 0.5) * 2;
+      (disc.material as THREE.MeshBasicMaterial).opacity = Math.abs(2 * c2 - 1);
     },
   };
 }
@@ -956,12 +1056,21 @@ export function switchableGlass(): Built {
     for (const sz of [-1, 1]) root.add(G.cyl(0.025, 0.02, M.rubber(), [sx * (W / 2 - 0.12), 0.01, sz * 0.19], 16));
   }
   // the pane: two sheets of glass with the liquid-crystal film between, and a copper bus bar along each side that feeds it
-  root.add(G.pane(W, H, 0.006, [0, y, 0.008]), G.pane(W, H, 0.006, [0, y, -0.008]));
+  const glass = M.glass(), ground = groundEdge();
+  root.add(weld(sheet(W, H, 0.006, glass, ground, [0, y, 0.008]), sheet(W, H, 0.006, glass, ground, [0, y, -0.008])));
   for (const sx of [-1, 1]) root.add(G.box(0.012, H - 0.02, 0.002, copper, [sx * (W / 2 - 0.02), y, 0.001], 0));
   // two leads leave the bottom corner through a gland and run to the driver on the plinth
   const DX = W / 2 + 0.3, DY = 0.09;
   root.add(G.cyl(0.016, 0.03, M.black(), [W / 2 - 0.05, y - H / 2 - 0.055, 0], 12));
-  root.add(G.wire([[W / 2 - 0.05, y - H / 2 - 0.07, 0], [W / 2 - 0.02, y - H / 2 - 0.2, 0.02], [W / 2 + 0.1, 0.3, 0.06], [DX - 0.1, DY + 0.02, 0.06]], 0.008, M.rubber(), false, 5));
+  root.add(G.wire([[W / 2 - 0.05, y - H / 2 - 0.07, 0], [W / 2 - 0.02, y - H / 2 - 0.2, 0.02], [W / 2 + 0.1, 0.3, 0.06], [DX - 0.17, DY + 0.02, 0.06], [DX - 0.13, DY + 0.02, 0.06]], 0.008, M.rubber(), false, 5));
+  // Paired conductors leave the gland together and terminate separately on the driver.
+  root.add(G.wire([[W / 2 - 0.056, y - H / 2 - 0.062, -0.007], [W / 2 - 0.025, 0.09, -0.01],
+    [W / 2 + 0.1, 0.27, 0.03], [DX - 0.17, DY + 0.02, 0.03], [DX - 0.13, DY + 0.02, 0.03]], 0.006, M.plastic(0xa23a27), false, 5));
+  const fittings: THREE.Object3D[] = [];
+  for (const z of [0.03, 0.06]) fittings.push(can(0.013, 0.013, metal, [DX - 0.125, DY + 0.02, z], 6, 'x'),
+    can(0.01, 0.019, dark, [DX - 0.138, DY + 0.02, z], 10, 'x'));
+  for (const x of [DX - 0.09, DX + 0.09]) for (const z of [0.01, 0.11]) fittings.push(can(0.014, 0.032, dark, [x, 0.016, z], 12));
+  root.add(weld(...fittings));
   // the driver: a box with louvres that turns mains into the alternating voltage the film needs, a switch, a pilot lamp
   root.add(G.rbox(0.24, 0.12, 0.16, 0.014, shell, [DX, DY, 0.06]), vents(0.12, 0.06, 5, [DX + 0.03, DY, 0.1405]));
   root.add(small(toggle([DX - 0.08, DY + 0.06, 0.06], true, 'y'), 0.6), screws([[DX - 0.105, DY + 0.045, 0.141], [DX + 0.105, DY + 0.045, 0.141], [DX - 0.105, DY - 0.045, 0.141], [DX + 0.105, DY - 0.045, 0.141]], 0.006));
@@ -1013,11 +1122,17 @@ export function scanningFiber(): Built {
   root.add(base);
   // the three lasers at the back, their fibres joined in a coupler box and running on as one
   const cols = [0xff3020, 0x30ff60, 0x3070ff];
+  const ports: THREE.Object3D[] = [];
   cols.forEach((c, i) => {
     const z = -0.3 + i * 0.16;
     root.add(G.rbox(0.26, 0.1, 0.1, 0.012, dark, [-0.85, B + 0.05, z]), G.box(0.006, 0.03, 0.03, M.glow(c, 1.4), [-0.718, B + 0.05, z], 0));
-    root.add(G.wire([[-0.715, B + 0.05, z], [-0.6, B + 0.06, z], [-0.5, B + 0.06, -0.14], [-0.44, B + 0.06, -0.14]], 0.006, M.plastic(c, 0.5), false, 6));
+    const port = -0.14 + (i - 1) * 0.028;
+    ports.push(can(0.012, 0.012, brass, [-0.445, B + 0.06, port], 6, 'x'),
+      can(0.009, 0.023, steel, [-0.462, B + 0.06, port], 10, 'x'));
+    root.add(G.wire([[-0.715, B + 0.05, z], [-0.6, B + 0.06, z], [-0.51, B + 0.06, port], [-0.45, B + 0.06, port]], 0.006, M.plastic(c, 0.5), false, 6));
   });
+  root.add(weld(...ports, can(0.014, 0.021, brass, [-0.311, B + 0.06, -0.14], 6, 'x'),
+    G.box(0.1, 0.022, 0.08, dark, [-0.38, B + 0.011, -0.14], 0)));
   root.add(G.rbox(0.12, 0.08, 0.1, 0.012, M.enamel(0x2a3a46), [-0.38, B + 0.06, -0.14]));
   root.add(G.wire([[-0.32, B + 0.06, -0.14], [-0.2, B + 0.08, -0.14], [-0.1, Y - 0.1, 0], [-0.52, Y, 0.1]], 0.007, M.plastic(0xe0c020, 0.5), false, 6));
   // the scanner: a clear housing on two posts, and inside it the ceramic tube with four gold electrodes
@@ -1027,7 +1142,15 @@ export function scanningFiber(): Built {
   root.add(G.cyl(0.04, TL, M.ceramic(), [AX + TL / 2, Y, 0.1], 24).rotateZ(Math.PI / 2));
   for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2; root.add(G.box(TL - 0.04, 0.004, 0.03, M.brass(0), [AX + TL / 2, Y + Math.cos(a) * 0.041, 0.1 + Math.sin(a) * 0.041], 0).rotateX(a)); }
   // the leads that carry the drive to the electrodes
-  root.add(G.wire([[AX + 0.15, Y + 0.05, 0.1], [AX + 0.1, Y + 0.25, 0.25], [AX - 0.1, B + 0.1, 0.45], [-0.9, B + 0.05, 0.45]], 0.008, rubber, false, 5));
+  // Separate feeds for the four quadrants of the piezoelectric tube.
+  const tails: THREE.Object3D[] = [];
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2, x = AX + 0.14 + i * 0.045;
+    const at = (r: number): V3 => [x, Y + r * Math.cos(a), 0.1 + r * Math.sin(a)];
+    tails.push(G.wire([at(0.041), at(0.12), [x - 0.04, Y + 0.2 - i * 0.075, 0.32],
+      [AX - 0.1, B + 0.1, 0.4 + i * 0.03], [-0.81, B + 0.09, 0.4 + i * 0.03]], 0.005, i % 2 ? rubber : brass, false, 5));
+  }
+  root.add(weld(...tails));
   root.add(G.rbox(0.3, 0.12, 0.2, 0.012, M.enamel(0x3a4148), [-0.92, B + 0.06, 0.45]), vents(0.18, 0.06, 4, [-0.92, B + 0.06, 0.551]));
   // the free end of the fibre: short pieces that bend as a beam held at one end bends
   const SEGS = 28, fib = new Swarm(new THREE.CylinderGeometry(0.0055, 0.0055, (FL / SEGS) * 1.4, 8).rotateZ(Math.PI / 2), M.glass(0xe8f4f4, 0.5, 0.7), SEGS);

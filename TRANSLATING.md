@@ -1,7 +1,7 @@
 # Translating the museum
 
-The museum is written in English and translated by hand. Every other language is one file
-in `po/`, in the gettext PO format. Each entry looks like this:
+The museum is written in English. Each language has a gettext PO file in `po/` and
+a companion file in `po/weekly/` for Exhibit of the Week. Each entry looks like this:
 
 ```po
 #: hall-1/split-flap
@@ -16,7 +16,7 @@ sentence is and where it shows. Leave `msgctxt` and `msgid` as they are.
 
 ## Fix or improve a sentence
 
-1. Open the file of the language: `po/es.po`, `po/ja.po` and so on. You can do it on
+1. Open the file for your language, such as `po/es.po` or `po/weekly/es.po`. You can do it on
    GitHub with the pencil button, in [Poedit](https://poedit.net), which is free, or in
    any text editor.
 2. Find the sentence and change its `msgstr`.
@@ -25,7 +25,7 @@ sentence is and where it shows. Leave `msgctxt` and `msgid` as they are.
 ## Start a new language
 
 1. Copy `po/museum.pot` to `po/<code>.po`. Use the usual code of the language: `it`, `nl`,
-   `pt_BR`.
+   `pt_BR`. Copy `po/weekly/museum.pot` to `po/weekly/<code>.po` too.
 2. Translate. You do not have to finish. A file that is partly done is welcome, and
    someone else can carry on from it.
 3. Send a pull request. When the interface and the labels are done, a maintainer names the
@@ -34,6 +34,9 @@ sentence is and where it shows. Leave `msgctxt` and `msgid` as they are.
 
 ## What to keep in mind
 
+- **Weekly captions.** The title already names the piece. Give the reader one concrete
+  detail to look for or a surprising fact, in at most 120 characters. Keep any
+  qualifications in the English, especially when recounting an anecdote.
 - **Curly brackets.** `{n}`, `{name}` and pairs like `{a}words{/a}` are filled in by the
   site. Keep them, and move them to where your sentence needs them.
 - **Length.** A button has room for 28 characters and the name of a hall for 16. The note
@@ -90,7 +93,7 @@ for each language.
 
 ## For maintainers
 
-- After a change to the English, run `npm run i18n:sync`. It writes `po/museum.pot` again
+- After a change to the English, run `npm run i18n:sync`. It writes both templates again
   and brings every PO file up to date. Sentences whose English changed are marked fuzzy.
 - `po/LINGUAS` names the files that are built into the site.
 - `npx tsx scripts/i18n.ts merge <code> <file.po>` takes the translations of another PO

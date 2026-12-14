@@ -22,4 +22,8 @@ your version under the same licence.
 - the archive pictures and films in `public/media`, each of which keeps the licence named in
   its credit on the About page
 - the typefaces, which are under the SIL Open Font License
-- the rest of the code, for which no licence has been chosen yet
+
+## Code
+
+The rest of the code is by Os Bartra, copyright 2026, and is under the MIT License. Its full
+text is in [`LICENSE`](LICENSE).

@@ -8,6 +8,7 @@ import { en, type UiKey } from '../src/i18n/en';
 import { LANGS, SOURCE_KIND, type Locale } from '../src/i18n/types';
 import { pieces } from '../src/data/pieces';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { exhibitAt, firstMonday, rotation, weekAt, weeklyFacts, weekMs } from '../src/data/week';
 import { facts } from '../src/data/facts';
 import { people } from '../src/data/people';
 import { portraits } from '../src/data/portraits';
@@ -275,6 +276,21 @@ if (trial.filter(n => n.kind === 'argue').length * 3 > trial.length) errors.push
 if (debates * 3 > totalNotes) errors.push('at most a third of class notes may be Argue it');
 console.log(`Class notes: ${totalNotes}, ${debates} Argue it, ${orQuestions} questions containing "or", ${eitherNotes} prompts with "or" and a question`);
 
+// A complete Monday-to-Monday cycle, including both sides of the wrap.
+for (const p of pieces) {
+  const line = weeklyFacts[p.id];
+  if (!line?.trim() || line.length > 100 || DASH.test(line)) fail(p.id, 'needs one short, plain weekly fact');
+}
+if (new Set(Object.values(weeklyFacts)).size !== pieces.length) errors.push('weekly facts must be unique and cover every piece');
+if (new Date(firstMonday).getUTCDay() !== 1 || new Date(firstMonday).getUTCHours() !== 0) errors.push('the rotation must begin on Monday at midnight UTC');
+for (const [i, id] of rotation.entries()) {
+  const at = firstMonday + i * weekMs;
+  if (!seen.has(id)) fail(id, 'a weekly fact for an unknown piece');
+  const prev = exhibitAt(weekAt(at - 1));
+  if (prev !== exhibitAt(i - 1) || exhibitAt(weekAt(at)) !== id || exhibitAt(i + rotation.length) !== id) fail(id, 'incorrect weekly changeover');
+  if (pieces.find((p) => p.id === id)?.hall === pieces.find((p) => p.id === prev)?.hall) fail(id, 'two weeks in a row in the same hall');
+}
+
 // worth knowing: one fact a piece, short, and resting on a source like everything else
 for (const [id, f] of Object.entries(facts)) {
   if (!seen.has(id)) errors.push(`${id}: a fact for a piece that is not in the data`);
@@ -422,6 +438,13 @@ for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => 
       if (x[f]?.length !== p[f].length || x[f].some((line) => !line?.trim())) say(`${p.id}.${f} should have ${p[f].length} entries, as the English has`);
     }
     if (!!p.yearText !== !!x.yearText?.trim()) say(`${p.id}.yearText ${p.yearText ? 'is missing' : 'is not in the English'}`);
+    const weekly = loc.weekly?.[p.id];
+    if (!weekly?.trim()) later(`weekly caption ${p.id}`);
+    else {
+      if ([...weekly].length > 120) say(`${p.id}.weekly: keep the entrance fact to 120 characters`);
+      clean(`${p.id}.weekly`, weekly);
+      sameFigures(`${p.id}.weekly`, weeklyFacts[p.id], weekly);
+    }
     const whole = (q: typeof x) => [q.name, q.aka ?? '', q.yearText ?? '', q.origin, q.statusNote, q.lead, ...(q.how ?? []), ...(q.good ?? []), ...(q.bad ?? []), q.look].join('\n');
     clean(p.id, whole(x));
     sameFigures(p.id, whole(p), whole(x));
@@ -475,7 +498,7 @@ for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => 
     }
   }
   const wait = owed[code] ?? [];
-  const kindsOwed = ['fact', 'People section', 'view', 'archive picture', 'tour', 'classroom string'].map((k) => [k, wait.filter((w) => w.startsWith(k + ' ')).length] as const).filter(([, n]) => n);
+  const kindsOwed = ['weekly caption', 'fact', 'People section', 'view', 'archive picture', 'tour', 'classroom string'].map((k) => [k, wait.filter((w) => w.startsWith(k + ' ')).length] as const).filter(([, n]) => n);
   console.log(`language ${code}: ${Object.keys(loc.ui ?? {}).length} interface strings, ${Object.keys(loc.pieces ?? {}).length} pieces` + (wait.length ? `, owed: ${kindsOwed.map(([k, n]) => `${n} ${k}${n > 1 ? 's' : ''}`).join(', ')}` : ''));
 }
 if (doubts.length) console.log(`\n${doubts.length} figure(s) to look at in the translations:\n` + doubts.slice(0, 40).map((d) => '  ' + d).join('\n'));
