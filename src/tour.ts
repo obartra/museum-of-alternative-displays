@@ -116,7 +116,12 @@ export function captionAt(tour: Tour, partId: string, at: number): string {
 /** The recording of one part in the language in use, as a whole address, or nothing. */
 export function clipOf(tour: Tour, partId: string): string {
   const part = said.tour(tour)?.parts[partId], src = part ? recording(tour, partId, part.text) : '';
-  return src ? onDevice(new URL(src, document.baseURI).href) : '';
+  if (!src) return '';
+  const url = new URL(src, document.baseURI).href;
+  // The cache may finish opening mid sentence. The guide identifies its own
+  // track by URL, including when paused. Keep that identity until we move on.
+  if (player?.src === url && !player.error && (!player.paused || player.currentTime > 0)) return url;
+  return onDevice(url);
 }
 
 /**
@@ -137,6 +142,12 @@ export async function findKept(): Promise<void> {
       if (copies.has(asked.url)) continue;
       const got = await store.match(asked);
       if (got) copies.set(asked.url, URL.createObjectURL(await got.blob()));
+    }
+    // A tour page can have drawn its players before the cache opened. Give those
+    // players their offline copies too, without interrupting a visitor mid track.
+    for (const player of document.querySelectorAll<HTMLAudioElement>('audio.tour__audio')) {
+      const saved = copies.get(player.src);
+      if (saved && player.paused && player.currentTime === 0) player.src = saved;
     }
   } catch { /* the recordings come from the network, as before */ }
 }

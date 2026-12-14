@@ -2,7 +2,7 @@
  * Gives the recordings of the guided tours the times of their captions.
  *
  *   tsx scripts/tour-cues.ts            the recordings that have no times yet. Needs ffmpeg, and no key.
- *   tsx scripts/tour-cues.ts --all      every recording again
+ *   tsx scripts/tour-cues.ts --all      every recording with estimated timings again
  *   tsx scripts/tour-cues.ts --report   say what would be written, and write nothing
  *
  * The times go into src/data/tour-audio.json, as "cues" and "rests" beside each recording. scripts/tour-audio.ts
@@ -35,6 +35,9 @@ for (const tour of tours) for (const l of LANGS) {
     const rec = recorded[part.id], text = own ? own.parts[part.id].text : part.text;
     if (!rec) continue;
     if (rec.mark !== mark(spoken(text))) { stale++; continue; }
+    // Esperanto has measured phoneme durations. An estimate from pauses would
+    // lose those, even with --all. The Esperanto recorder repairs its own cues.
+    if (l.code === 'eo') { kept++; continue; }
     const want = captions(text).length;
     if (!every && rec.cues?.length === want && rec.rests?.length === text.length) { kept++; continue; }
     const got = await cuesOf(`${ROOT}public/tour/${tour.id}/${l.code}/${rec.file}`, text, rec.seconds);

@@ -17,7 +17,7 @@ const WIDE = /[぀-ヿ㐀-鿿＀-￯]/;
 export const captionRoom = (text: string): number => (WIDE.test(text) ? 36 : 80);
 
 /** The sentences of a paragraph. An initial such as the D. of J. D. Albert ends none. */
-function sentences(text: string): string[] {
+export function sentences(text: string): string[] {
   const out: string[] = [];
   let from = 0;
   const re = /[.?!…]+["”’»)\]]*\s+|[。？！]+[」』”）]*/g;

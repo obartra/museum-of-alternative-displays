@@ -180,7 +180,7 @@ tour and that the model can speak. The workflow **Tour audio** runs it:
    voices of the account, each with a sample to listen to.
 3. Put the id of the voice in `tour/voices.json`: under `default` for one guide in every
    language, or under a language code for a voice of its own. `leaveOut` names the
-   languages that get no recording because the model does not speak them. `waiting` holds
+   languages skipped by ElevenLabs. Esperanto is recorded separately. `waiting` holds
    voices that are chosen and not yet in use. The script names them in its summary,
    records nothing with them, and passes over a language whose only voice waits. To use one, move its id up to `voices`: the next recording
    then speaks every part of that language again.
@@ -202,10 +202,11 @@ With each recording the script keeps the time at which each caption of its words
 sentences of a part, a long one in pieces that fit on two lines (`src/data/captions.ts`). The
 times come from where the script put the paragraphs and from the pauses of the voice inside
 them (`scripts/tour/cues.ts`). `npx tsx scripts/tour-cues.ts` works them out for recordings
-that are already there. It needs `ffmpeg` and no key.
+that are already there. It needs `ffmpeg` and no key. It skips Esperanto
+even with `--all`, to preserve the timings measured by the voice model.
 
 The site offers a recording only beside the very words it was made from. When a part is
-reworded it falls silent until the workflow is run again, and only that part is recorded
+reworded it falls silent until the guide is recorded again, and only that part is recorded
 again. A change to the voice, the model or the delivery records every part again. The words
 are always there to read, so the tour works without sound.
 
@@ -214,6 +215,48 @@ only from a click, and remembers it for the player the sound was started on. So 
 that takes up a tour, on a link or on a button, starts the opening words then and there,
 and the click that asks for a stop makes the guide ready, without a sound, so that she can
 begin by herself when the visitor has arrived.
+
+#### The Esperanto guide
+
+The Esperanto tours use Sara, an Italian voice from
+[Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). Esperanto is an adaptation.
+We use the Esperanto pronunciation rules in eSpeak NG, through the Python
+Piper package, to give Sara the sounds of the words. The
+[ONNX release](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/tree/1939ad2a8e416c0acfeecc08a694d14ef25f2231)
+lists the model under Apache 2.0. Only the finished MP3 files and caption
+times go to the site. Visitors have the same player and offline option as
+for the other guides.
+
+After `npm ci`, `npm run check` verifies the files and captions for recordings that
+match the current translation. Run `npm run tour:eo -- --check` to catch missing
+or outdated recordings too. Neither check needs the model. To record
+changes, install FFmpeg and Python 3.12. Keep the model outside the checkout.
+The script checks the SHA256 digest of each of the three downloads before use.
+
+```sh
+python3 -m venv /tmp/guide-venv
+. /tmp/guide-venv/bin/activate
+python3 -m pip install piper-tts==1.9.1 onnx==1.23.2 onnxruntime==1.32.0
+export EO_MODEL="$HOME/kokoro-82m"
+mkdir -p "$EO_MODEL/onnx" "$EO_MODEL/voices"
+release=https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231
+for file in onnx/model.onnx tokenizer.json voices/if_sara.bin
+do
+  curl -fL "$release/$file" -o "$EO_MODEL/$file"
+done
+npm run tour:eo
+```
+
+Edit pronunciation hints in `scripts/tour/eo-words.ts`. The captions keep the
+translator's spelling. Sara reads short passages together so her intonation
+can carry between sentences. The recorder reads the duration of each sound
+from the model to locate sentence boundaries. It then adjusts the timings
+for trimming, pauses and any change of pace in the finished recording.
+
+Run `npm run tour:eo` to replace missing, stale or damaged parts.
+Set `EO_TAKES` to a directory outside the checkout to keep individual takes
+with their timings for review. Check names, dates and pauses by ear. Commit
+the finished MP3 files and `src/data/tour-audio.json` together.
 
 ## Archive pictures
 
