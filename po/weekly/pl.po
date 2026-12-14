@@ -1,0 +1,413 @@
+# Exhibit of the Week. The captions at the museum entrance.
+msgid ""
+msgstr ""
+"Project-Id-Version: Museum of Alternative Displays\n"
+"Report-Msgid-Bugs-To: https://github.com/obartra/museum-of-alternative-displays/issues\n"
+"Language: pl\n"
+"Language-Team: Polski\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: interface
+#. Entrance page.
+msgctxt "ui.entrance.week"
+msgid "Exhibit of the Week"
+msgstr "Eksponat tygodnia"
+
+#: interface
+#. Entrance page.
+msgctxt "ui.entrance.thisWeek"
+msgid "This week"
+msgstr "W tym tygodniu"
+
+#: hall-1/split-flap
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.split-flap.weekly"
+msgid "Boston wanted its new electronic board to play the old board’s ticking sound."
+msgstr "Boston chciał, by nowa tablica elektroniczna odtwarzała stukot starej."
+
+#: hall-1/flip-disc
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.flip-disc.weekly"
+msgid "On some roads, your own headlights lit the message on the sign."
+msgstr "Na niektórych drogach to reflektory twojego auta oświetlały napis na znaku."
+
+#: hall-1/water-curtain
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.water-curtain.weekly"
+msgid "To draw a picture in falling water, the bottom row drops first."
+msgstr "Żeby narysować obraz spadającą wodą, trzeba najpierw wypuścić dolny rząd kropli."
+
+#: hall-1/mechanical-television
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.mechanical-television.weekly"
+msgid "Baird put a dummy on TV because the lights were too hot for a person."
+msgstr "Baird pokazał w telewizji manekina, bo lampy grzały zbyt mocno dla człowieka."
+
+#: hall-1/kinetic-mirror
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.kinetic-mirror.weekly"
+msgid "Daniel Rozin made a mirror out of 450 toy penguins."
+msgstr "Daniel Rozin zrobił lustro z 450 zabawkowych pingwinów."
+
+#: hall-1/shape-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.shape-display.weekly"
+msgid "A wave of rising pins rolls a real ball across the table."
+msgstr "Fala unoszących się prętów przetacza prawdziwą piłkę przez stół."
+
+#: hall-1/braille-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.braille-display.weekly"
+msgid "One line of moving dots can carry a whole book."
+msgstr "Jeden wiersz ruchomych punktów może pomieścić całą książkę."
+
+#: hall-1/drone-show
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.drone-show.weekly"
+msgid "The drone show at the opening of the 2018 Winter Olympics was prerecorded."
+msgstr "Pokaz dronów na otwarciu zimowych igrzysk w 2018 roku nagrano wcześniej."
+
+#: hall-2/cathode-ray-tube
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.cathode-ray-tube.weekly"
+msgid "A computer monitor could hold as much as 3.6 kg of lead."
+msgstr "Monitor komputerowy mógł zawierać nawet 3,6 kg ołowiu."
+
+#: hall-2/neon-sign
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.neon-sign.weekly"
+msgid "Pure neon glows red-orange. Argon glows purple."
+msgstr "Czysty neon świeci na pomarańczowoczerwono. Argon świeci na fioletowo."
+
+#: hall-2/colour-wheel-television
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.colour-wheel-television.weekly"
+msgid "A spinning wheel gave a black-and-white tube a colour picture."
+msgstr "Wirujące koło nadawało barwy obrazowi z czarno-białego kineskopu."
+
+#: hall-2/vector-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.vector-display.weekly"
+msgid "The Vectrex got its colours from plastic sheets laid over the screen."
+msgstr "Vectrex zawdzięczał kolory plastikowym nakładkom na ekran."
+
+#: hall-2/storage-tube
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.storage-tube.weekly"
+msgid "To erase one line, you had to erase the entire screen."
+msgstr "Żeby usunąć jedną linię, trzeba było wymazać cały ekran."
+
+#: hall-2/nixie-tube
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.nixie-tube.weekly"
+msgid "The first prototype lasted one night. Later tubes ran for over 200,000 hours."
+msgstr "Pierwszy prototyp przetrwał jedną noc. Późniejsze lampy działały ponad 200 000 godzin."
+
+#: hall-2/vacuum-fluorescent
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.vacuum-fluorescent.weekly"
+msgid "The parts that stay lit longest are the first to fade."
+msgstr "Najszybciej blakną te części, które świecą najdłużej."
+
+#: hall-2/numitron
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.numitron.weekly"
+msgid "One light bulb with seven filaments can show every digit from 0 to 9."
+msgstr "Jedna żarówka z siedmioma żarnikami może pokazać każdą cyfrę od 0 do 9."
+
+#: hall-2/plasma-panel
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.plasma-panel.weekly"
+msgid "A classroom terminal could project any of 256 film images through its screen."
+msgstr "Szkolny terminal mógł wyświetlić przez ekran dowolną z 256 klatek filmu."
+
+#: hall-2/field-emission
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.field-emission.weekly"
+msgid "Nobody sharpens the metal tips. Each grows inside a shrinking hole."
+msgstr "Nikt nie ostrzy metalowych szpiców. Każdy rośnie w coraz węższym otworze."
+
+#: hall-2/news-zipper
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.news-zipper.weekly"
+msgid "Moving metal letters behind the scenes lit 14,800 bulbs on Times Tower."
+msgstr "Za kulisami ruchome metalowe litery zapalały 14 800 żarówek na Times Tower."
+
+#: hall-2/eggcrate
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.eggcrate.weekly"
+msgid "A piece of foam shaped like an egg tray kept each bulb’s light in its own cell."
+msgstr "Pianka w kształcie wytłoczki na jajka oddzielała światło każdej żarówki od reszty."
+
+#: hall-3/led-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.led-display.weekly"
+msgid "In 1972 an LED watch cost about as much as a small car."
+msgstr "W 1972 roku zegarek LED kosztował mniej więcej tyle co mały samochód."
+
+#: hall-3/oled
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.oled.weekly"
+msgid "Ching Tang was trying to make solar cells when his materials lit up."
+msgstr "Ching Tang próbował zbudować ogniwa słoneczne, gdy jego materiały zaczęły świecić."
+
+#: hall-3/microled
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.microled.weekly"
+msgid "A couple came up with the idea of shrinking an LED over dinner."
+msgstr "Pewna para wpadła przy kolacji na pomysł zmniejszenia diody LED."
+
+#: hall-3/quantum-dot
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.quantum-dot.weekly"
+msgid "In this pixel, small crystals glow green and larger ones glow red."
+msgstr "W tym pikselu mniejsze kryształy świecą na zielono, a większe na czerwono."
+
+#: hall-3/thin-film-el
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.thin-film-el.weekly"
+msgid "A trace of manganese gives this screen its amber glow."
+msgstr "Odrobina manganu nadaje temu ekranowi bursztynowy blask."
+
+#: hall-3/transparent-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.transparent-display.weekly"
+msgid "In Beijing, passengers could read train times on the train windows."
+msgstr "W Pekinie pasażerowie mogli czytać rozkład jazdy metra na szybach wagonów."
+
+#: hall-3/flexible-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.flexible-display.weekly"
+msgid "A flexible OLED screen starts life on a rigid sheet of glass."
+msgstr "Elastyczny ekran OLED powstaje na sztywnej tafli szkła."
+
+#: hall-4/camera-obscura
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.camera-obscura.weekly"
+msgid "During a partial solar eclipse, gaps between leaves project tiny crescents."
+msgstr "Podczas częściowego zaćmienia Słońca prześwity między liśćmi rzucają małe sierpy światła."
+
+#: hall-4/shadow-play
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.shadow-play.weekly"
+msgid "In Java the lamp has its own name, the blencong, and its own keeper."
+msgstr "Na Jawie lampa ma własną nazwę, blencong, i własnego opiekuna."
+
+#: hall-4/magic-lantern
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.magic-lantern.weekly"
+msgid "In 1659 Huygens sketched a skeleton taking off its own skull."
+msgstr "W 1659 roku Huygens naszkicował szkielet zdejmujący własną czaszkę."
+
+#: hall-4/liquid-crystal
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.liquid-crystal.weekly"
+msgid "Rubbing a film on the glass tells the molecules which way to line up."
+msgstr "Pocieranie cienkiej warstwy na szkle wyznacza kierunek ułożenia cząsteczek."
+
+#: hall-4/hidden-lcd
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.hidden-lcd.weekly"
+msgid "The blank screen hides a clock. Look through the filter to see it."
+msgstr "Pusty ekran skrywa zegar. Spójrz przez filtr, żeby go zobaczyć."
+
+#: hall-4/switchable-glass
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.switchable-glass.weekly"
+msgid "Cut the power and the clock behind this window disappears."
+msgstr "Wyłącz prąd, a zegar za tą szybą zniknie."
+
+#: hall-4/micromirror
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.micromirror.weekly"
+msgid "The first product to use this chip printed airline tickets."
+msgstr "Pierwsze urządzenie z tym układem drukowało bilety lotnicze."
+
+#: hall-4/lcos
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.lcos.weekly"
+msgid "Light hits a tiny mirror and passes through the same pixel twice."
+msgstr "Światło odbija się od maleńkiego lustra i przechodzi przez ten sam piksel dwa razy."
+
+#: hall-4/eidophor
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.eidophor.weekly"
+msgid "At Apollo Mission Control, three projectors drew pictures in oil."
+msgstr "W centrum kontroli lotów Apollo trzy projektory rysowały obrazy w oleju."
+
+#: hall-4/scanned-laser
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.scanned-laser.weekly"
+msgid "Every line in the drawing is the path of a single moving dot."
+msgstr "Każda linia rysunku to ślad jednego poruszającego się punktu."
+
+#: hall-4/scanning-fiber
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.scanning-fiber.weekly"
+msgid "A glass fibre thinner than a hair draws the picture in a spiral."
+msgstr "Szklane włókno cieńsze od włosa rysuje obraz po spirali."
+
+#: hall-4/projection-mapping
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.projection-mapping.weekly"
+msgid "Michael Naimark painted an entire room white to turn it into a screen."
+msgstr "Michael Naimark pomalował cały pokój na biało, by zamienić go w ekran."
+
+#: hall-5/gyricon
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.gyricon.weekly"
+msgid "To change a letter on this paper, tiny beads turn over in oil."
+msgstr "Żeby zmienić literę na tym papierze, maleńkie kulki odwracają się w oleju."
+
+#: hall-5/electrophoretic-ink
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.electrophoretic-ink.weekly"
+msgid "Esquire planned to ship its electronic covers in refrigerated trucks to save battery life."
+msgstr "Esquire planował przewozić elektroniczne okładki chłodniami, by oszczędzać baterie."
+
+#: hall-5/cholesteric-lcd
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.cholesteric-lcd.weekly"
+msgid "A jewel beetle’s shell reflects green light much as this screen does."
+msgstr "Pancerz chrząszcza z rodziny bogatkowatych odbija zielone światło podobnie jak ten ekran."
+
+#: hall-5/electrowetting
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.electrowetting.weekly"
+msgid "Moving oil and water with electricity can refocus a lens in 10 milliseconds."
+msgstr "Poruszając olejem i wodą za pomocą prądu, można zmienić ostrość obiektywu w 10 milisekund."
+
+#: hall-5/interferometric-modulator
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.interferometric-modulator.weekly"
+msgid "A pixel that looks black can still reflect ultraviolet light."
+msgstr "Piksel, który wygląda na czarny, może odbijać ultrafiolet."
+
+#: hall-5/electrochromic
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.electrochromic.weekly"
+msgid "A pulse of electricity changes the colour of this film. It stays that way without power."
+msgstr "Impuls elektryczny zmienia kolor tej folii. Nowy kolor utrzymuje się bez prądu."
+
+#: hall-6/peppers-ghost
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.peppers-ghost.weekly"
+msgid "Pepper said Faraday only understood the ghost when he touched the glass."
+msgstr "Według Peppera Faraday zrozumiał sztuczkę z duchem dopiero po dotknięciu szyby."
+
+#: hall-6/lancework
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.lancework.weekly"
+msgid "London’s Crystal Palace showed portraits in fire in 1879."
+msgstr "W 1879 roku londyński Crystal Palace pokazał portrety z ognia."
+
+#: hall-6/illusion-transmitter
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.illusion-transmitter.weekly"
+msgid "Valerie Thomas saw a bulb that seemed to glow even after it left its socket."
+msgstr "Valerie Thomas zobaczyła żarówkę, która zdawała się świecić nawet po wyjęciu z oprawki."
+
+#: hall-6/fog-screen
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.fog-screen.weekly"
+msgid "You can walk through the picture and it forms again behind you."
+msgstr "Możesz przejść przez obraz. Za tobą znów się uformuje."
+
+#: hall-6/persistence-of-vision
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.persistence-of-vision.weekly"
+msgid "Newton described a circle of fire traced by a single glowing coal."
+msgstr "Newton opisał ognisty krąg zakreślony jednym rozżarzonym węgielkiem."
+
+#: hall-6/swept-volume
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.swept-volume.weekly"
+msgid "Inside the dome, the Perspecta screen spun 900 times a minute."
+msgstr "Pod kopułą ekran Perspecta wykonywał 900 obrotów na minutę."
+
+#: hall-6/static-volume
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.static-volume.weekly"
+msgid "In a glass cube, two invisible beams make a dot glow where they cross."
+msgstr "W szklanej kostce na przecięciu dwóch niewidzialnych wiązek rozbłyska punkt."
+
+#: hall-6/optical-trap
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.optical-trap.weekly"
+msgid "One moving speck of cellulose can draw a picture in mid-air."
+msgstr "Jedna poruszająca się drobina celulozy może narysować obraz w powietrzu."
+
+#: hall-6/acoustic-levitation
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.acoustic-levitation.weekly"
+msgid "A timer floated in mid-air. When you stopped it with a gesture, it tapped back."
+msgstr "Minutnik wisiał w powietrzu. Gdy zatrzymywało się go gestem, odpowiadał lekkim dotykiem."
+
+#: hall-6/laser-plasma
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.laser-plasma.weekly"
+msgid "The brighter a point of plasma glows, the louder it sounds."
+msgstr "Im jaśniej świeci punkt plazmy, tym głośniej brzmi."
+
+#: hall-7/stereoscope
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.stereoscope.weekly"
+msgid "People saw drawings in 3D before photography was announced."
+msgstr "Ludzie oglądali rysunki w 3D, zanim ogłoszono wynalezienie fotografii."
+
+#: hall-7/stereo-glasses
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.stereo-glasses.weekly"
+msgid "New York audiences watched films in 3D in 1922."
+msgstr "W 1922 roku nowojorska publiczność oglądała już filmy w 3D."
+
+#: hall-7/parallax-barrier
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.parallax-barrier.weekly"
+msgid "Move your head sideways and your eyes can swap pictures."
+msgstr "Przesuń głowę w bok, a każde oko może zobaczyć obraz przeznaczony dla drugiego."
+
+#: hall-7/lenticular
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.lenticular.weekly"
+msgid "In 1928 Kodak used tiny lenses on film to record colour home movies."
+msgstr "W 1928 roku Kodak umieścił na taśmie maleńkie soczewki, by kręcić domowe filmy w kolorze."
+
+#: hall-7/integral-imaging
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.integral-imaging.weekly"
+msgid "A camera with a sheet of tiny lenses can refocus a photo after the shot."
+msgstr "Aparat z płytką mikrosoczewek pozwala ustawić ostrość po zrobieniu zdjęcia."
+
+#: hall-7/holography
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.holography.weekly"
+msgid "A small fragment of a hologram can still show the whole scene."
+msgstr "Mały fragment hologramu może nadal pokazać całą scenę."
+
+#: hall-7/head-mounted
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.head-mounted.weekly"
+msgid "The headset distorts the picture so the lens can straighten it out."
+msgstr "Gogle zniekształcają obraz, żeby soczewka mogła go wyprostować."
+
+#: hall-7/cave
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.cave.weekly"
+msgid "Early tests left out green because its glow lasted too long."
+msgstr "W pierwszych próbach pominięto zieleń, bo zbyt długo świeciła po wyłączeniu."
+
+#: hall-7/retinal-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.retinal-display.weekly"
+msgid "The last lens in this display is the one inside your eye."
+msgstr "Ostatnia soczewka tego wyświetlacza znajduje się w twoim oku."
+
+#: hall-7/head-up
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.head-up.weekly"
+msgid "A pilot can read the numbers without shifting focus from the runway."
+msgstr "Pilot może odczytać liczby, cały czas widząc ostro pas startowy."

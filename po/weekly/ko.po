@@ -1,0 +1,413 @@
+# Exhibit of the Week. The captions at the museum entrance.
+msgid ""
+msgstr ""
+"Project-Id-Version: Museum of Alternative Displays\n"
+"Report-Msgid-Bugs-To: https://github.com/obartra/museum-of-alternative-displays/issues\n"
+"Language: ko\n"
+"Language-Team: 한국어\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: interface
+#. Entrance page.
+msgctxt "ui.entrance.week"
+msgid "Exhibit of the Week"
+msgstr "이번 주의 전시품"
+
+#: interface
+#. Entrance page.
+msgctxt "ui.entrance.thisWeek"
+msgid "This week"
+msgstr "이번 주로"
+
+#: hall-1/split-flap
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.split-flap.weekly"
+msgid "Boston wanted its new electronic board to play the old board’s ticking sound."
+msgstr "보스턴은 새 전광판에서도 예전 안내판의 딸깍거리는 소리가 나길 원했습니다."
+
+#: hall-1/flip-disc
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.flip-disc.weekly"
+msgid "On some roads, your own headlights lit the message on the sign."
+msgstr "어떤 도로에서는 운전자의 차에서 나오는 전조등이 표지판의 글자를 비췄습니다."
+
+#: hall-1/water-curtain
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.water-curtain.weekly"
+msgid "To draw a picture in falling water, the bottom row drops first."
+msgstr "떨어지는 물방울로 그림을 그리려면 맨 아래 줄부터 떨어뜨려야 합니다."
+
+#: hall-1/mechanical-television
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.mechanical-television.weekly"
+msgid "Baird put a dummy on TV because the lights were too hot for a person."
+msgstr "조명이 사람이 견디기에 너무 뜨거워 베어드는 인형을 TV에 내보냈습니다."
+
+#: hall-1/kinetic-mirror
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.kinetic-mirror.weekly"
+msgid "Daniel Rozin made a mirror out of 450 toy penguins."
+msgstr "다니엘 로진은 장난감 펭귄 450마리로 거울을 만들었습니다."
+
+#: hall-1/shape-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.shape-display.weekly"
+msgid "A wave of rising pins rolls a real ball across the table."
+msgstr "핀이 물결처럼 솟아오르며 진짜 공을 탁자 반대편으로 굴려 보냅니다."
+
+#: hall-1/braille-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.braille-display.weekly"
+msgid "One line of moving dots can carry a whole book."
+msgstr "움직이는 점 한 줄로 책 한 권을 다 읽을 수 있습니다."
+
+#: hall-1/drone-show
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.drone-show.weekly"
+msgid "The drone show at the opening of the 2018 Winter Olympics was prerecorded."
+msgstr "2018년 동계 올림픽 개막식에서 본 드론 공연은 미리 녹화한 영상이었습니다."
+
+#: hall-2/cathode-ray-tube
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.cathode-ray-tube.weekly"
+msgid "A computer monitor could hold as much as 3.6 kg of lead."
+msgstr "컴퓨터 모니터 한 대에 납이 최대 3.6kg이나 들어가기도 했습니다."
+
+#: hall-2/neon-sign
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.neon-sign.weekly"
+msgid "Pure neon glows red-orange. Argon glows purple."
+msgstr "순수한 네온은 주홍빛을, 아르곤은 보랏빛을 냅니다."
+
+#: hall-2/colour-wheel-television
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.colour-wheel-television.weekly"
+msgid "A spinning wheel gave a black-and-white tube a colour picture."
+msgstr "회전하는 바퀴가 흑백 브라운관의 영상에 색을 입혔습니다."
+
+#: hall-2/vector-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.vector-display.weekly"
+msgid "The Vectrex got its colours from plastic sheets laid over the screen."
+msgstr "벡트렉스 화면의 색은 그 위에 덧댄 플라스틱 시트에서 나왔습니다."
+
+#: hall-2/storage-tube
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.storage-tube.weekly"
+msgid "To erase one line, you had to erase the entire screen."
+msgstr "선 하나를 지우려 해도 화면 전체를 지워야 했습니다."
+
+#: hall-2/nixie-tube
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.nixie-tube.weekly"
+msgid "The first prototype lasted one night. Later tubes ran for over 200,000 hours."
+msgstr "첫 시제품은 하룻밤을 버텼습니다. 이후의 관은 200,000시간 넘게 작동했습니다."
+
+#: hall-2/vacuum-fluorescent
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.vacuum-fluorescent.weekly"
+msgid "The parts that stay lit longest are the first to fade."
+msgstr "가장 오래 켜져 있는 부분부터 빛이 흐려집니다."
+
+#: hall-2/numitron
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.numitron.weekly"
+msgid "One light bulb with seven filaments can show every digit from 0 to 9."
+msgstr "필라멘트 일곱 개가 든 전구 하나로 0부터 9까지 모든 숫자를 표시할 수 있습니다."
+
+#: hall-2/plasma-panel
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.plasma-panel.weekly"
+msgid "A classroom terminal could project any of 256 film images through its screen."
+msgstr "교실용 단말기는 필름에 담긴 256장의 이미지 중 하나를 골라 화면 뒤에서 비출 수 있었습니다."
+
+#: hall-2/field-emission
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.field-emission.weekly"
+msgid "Nobody sharpens the metal tips. Each grows inside a shrinking hole."
+msgstr "금속 끝을 깎는 사람은 없습니다. 점점 좁아지는 구멍 속에서 자라며 뾰족해집니다."
+
+#: hall-2/news-zipper
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.news-zipper.weekly"
+msgid "Moving metal letters behind the scenes lit 14,800 bulbs on Times Tower."
+msgstr "타임스 타워의 전구 14,800개를 켠 건 뒤에서 움직이는 금속 글자들이었습니다."
+
+#: hall-2/eggcrate
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.eggcrate.weekly"
+msgid "A piece of foam shaped like an egg tray kept each bulb’s light in its own cell."
+msgstr "달걀판 모양의 발포재가 전구의 빛이 옆 칸으로 새는 것을 막았습니다."
+
+#: hall-3/led-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.led-display.weekly"
+msgid "In 1972 an LED watch cost about as much as a small car."
+msgstr "1972년에 LED 손목시계 한 개의 값은 소형차 한 대와 맞먹었습니다."
+
+#: hall-3/oled
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.oled.weekly"
+msgid "Ching Tang was trying to make solar cells when his materials lit up."
+msgstr "칭 탕이 태양 전지를 만들려고 실험하던 중 재료가 빛을 내기 시작했습니다."
+
+#: hall-3/microled
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.microled.weekly"
+msgid "A couple came up with the idea of shrinking an LED over dinner."
+msgstr "한 부부가 저녁을 먹다가 LED를 작게 만들자는 생각을 떠올렸습니다."
+
+#: hall-3/quantum-dot
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.quantum-dot.weekly"
+msgid "In this pixel, small crystals glow green and larger ones glow red."
+msgstr "이 화소에서는 작은 결정이 초록빛을, 큰 결정이 붉은빛을 냅니다."
+
+#: hall-3/thin-film-el
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.thin-film-el.weekly"
+msgid "A trace of manganese gives this screen its amber glow."
+msgstr "이 화면에서 호박색 빛이 나는 건 아주 적은 양의 망가니즈 덕분입니다."
+
+#: hall-3/transparent-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.transparent-display.weekly"
+msgid "In Beijing, passengers could read train times on the train windows."
+msgstr "베이징 지하철에서는 열차 창문으로 운행 시간을 확인할 수 있었습니다."
+
+#: hall-3/flexible-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.flexible-display.weekly"
+msgid "A flexible OLED screen starts life on a rigid sheet of glass."
+msgstr "휘어지는 OLED 화면도 처음에는 단단한 유리판 위에서 만들어집니다."
+
+#: hall-4/camera-obscura
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.camera-obscura.weekly"
+msgid "During a partial solar eclipse, gaps between leaves project tiny crescents."
+msgstr "부분 일식 때는 나뭇잎 사이로 비친 햇빛이 작은 초승달 모양을 그립니다."
+
+#: hall-4/shadow-play
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.shadow-play.weekly"
+msgid "In Java the lamp has its own name, the blencong, and its own keeper."
+msgstr "자바에서는 등불에 블렌총이라는 이름도, 따로 돌보는 사람도 있습니다."
+
+#: hall-4/magic-lantern
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.magic-lantern.weekly"
+msgid "In 1659 Huygens sketched a skeleton taking off its own skull."
+msgstr "1659년 하위헌스는 자기 머리뼈를 벗는 해골을 그렸습니다."
+
+#: hall-4/liquid-crystal
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.liquid-crystal.weekly"
+msgid "Rubbing a film on the glass tells the molecules which way to line up."
+msgstr "유리 위의 얇은 막을 문지르면 그 방향을 따라 분자가 정렬됩니다."
+
+#: hall-4/hidden-lcd
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.hidden-lcd.weekly"
+msgid "The blank screen hides a clock. Look through the filter to see it."
+msgstr "하얀 화면에 시계가 숨어 있습니다. 필터를 통해 들여다보세요."
+
+#: hall-4/switchable-glass
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.switchable-glass.weekly"
+msgid "Cut the power and the clock behind this window disappears."
+msgstr "전원을 끄면 이 유리창 뒤의 시계가 사라집니다."
+
+#: hall-4/micromirror
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.micromirror.weekly"
+msgid "The first product to use this chip printed airline tickets."
+msgstr "이 칩을 처음 쓴 제품은 항공권을 인쇄했습니다."
+
+#: hall-4/lcos
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.lcos.weekly"
+msgid "Light hits a tiny mirror and passes through the same pixel twice."
+msgstr "빛은 작은 거울에 반사되어 같은 화소를 두 번 통과합니다."
+
+#: hall-4/eidophor
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.eidophor.weekly"
+msgid "At Apollo Mission Control, three projectors drew pictures in oil."
+msgstr "아폴로 관제 센터에서는 영사기 세 대가 기름 위에 그림을 그렸습니다."
+
+#: hall-4/scanned-laser
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.scanned-laser.weekly"
+msgid "Every line in the drawing is the path of a single moving dot."
+msgstr "그림의 모든 선은 움직이는 점 하나가 지나간 자취입니다."
+
+#: hall-4/scanning-fiber
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.scanning-fiber.weekly"
+msgid "A glass fibre thinner than a hair draws the picture in a spiral."
+msgstr "머리카락보다 가는 유리 섬유가 나선을 그리며 영상을 만듭니다."
+
+#: hall-4/projection-mapping
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.projection-mapping.weekly"
+msgid "Michael Naimark painted an entire room white to turn it into a screen."
+msgstr "마이클 나이마크는 방 전체를 흰색으로 칠해 스크린으로 만들었습니다."
+
+#: hall-5/gyricon
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.gyricon.weekly"
+msgid "To change a letter on this paper, tiny beads turn over in oil."
+msgstr "이 종이의 글자 하나가 바뀔 때 작은 구슬들이 기름 속에서 뒤집힙니다."
+
+#: hall-5/electrophoretic-ink
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.electrophoretic-ink.weekly"
+msgid "Esquire planned to ship its electronic covers in refrigerated trucks to save battery life."
+msgstr "에스콰이어는 전자 표지의 배터리를 아끼려고 잡지를 냉장 트럭으로 운송할 계획이었습니다."
+
+#: hall-5/cholesteric-lcd
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.cholesteric-lcd.weekly"
+msgid "A jewel beetle’s shell reflects green light much as this screen does."
+msgstr "비단벌레의 껍데기는 이 화면과 비슷한 방식으로 초록빛을 반사합니다."
+
+#: hall-5/electrowetting
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.electrowetting.weekly"
+msgid "Moving oil and water with electricity can refocus a lens in 10 milliseconds."
+msgstr "전기로 기름과 물을 움직이면 10밀리초 만에 렌즈 초점을 다시 맞출 수 있습니다."
+
+#: hall-5/interferometric-modulator
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.interferometric-modulator.weekly"
+msgid "A pixel that looks black can still reflect ultraviolet light."
+msgstr "검게 보이는 화소도 자외선을 반사할 수 있습니다."
+
+#: hall-5/electrochromic
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.electrochromic.weekly"
+msgid "A pulse of electricity changes the colour of this film. It stays that way without power."
+msgstr "전기를 잠깐 흘려보내면 이 막의 색이 바뀝니다. 전원을 꺼도 그 색이 유지됩니다."
+
+#: hall-6/peppers-ghost
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.peppers-ghost.weekly"
+msgid "Pepper said Faraday only understood the ghost when he touched the glass."
+msgstr "페퍼에 따르면 패러데이는 유리를 만지고 나서야 유령의 비밀을 알아챘습니다."
+
+#: hall-6/lancework
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.lancework.weekly"
+msgid "London’s Crystal Palace showed portraits in fire in 1879."
+msgstr "1879년 런던의 수정궁에서는 불로 그린 초상화를 선보였습니다."
+
+#: hall-6/illusion-transmitter
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.illusion-transmitter.weekly"
+msgid "Valerie Thomas saw a bulb that seemed to glow even after it left its socket."
+msgstr "밸러리 토머스는 소켓에서 빼낸 뒤에도 여전히 빛나는 듯한 전구를 봤습니다."
+
+#: hall-6/fog-screen
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.fog-screen.weekly"
+msgid "You can walk through the picture and it forms again behind you."
+msgstr "영상 속을 걸어서 통과할 수 있습니다. 지나가고 나면 등 뒤에서 영상이 다시 생깁니다."
+
+#: hall-6/persistence-of-vision
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.persistence-of-vision.weekly"
+msgid "Newton described a circle of fire traced by a single glowing coal."
+msgstr "뉴턴은 불붙은 숯 한 조각이 그리는 불의 원을 묘사했습니다."
+
+#: hall-6/swept-volume
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.swept-volume.weekly"
+msgid "Inside the dome, the Perspecta screen spun 900 times a minute."
+msgstr "돔 안에서 퍼스펙타의 화면은 분당 900번 회전했습니다."
+
+#: hall-6/static-volume
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.static-volume.weekly"
+msgid "In a glass cube, two invisible beams make a dot glow where they cross."
+msgstr "유리 정육면체 안에서 보이지 않는 두 광선이 만나는 점이 빛납니다."
+
+#: hall-6/optical-trap
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.optical-trap.weekly"
+msgid "One moving speck of cellulose can draw a picture in mid-air."
+msgstr "움직이는 셀룰로스 알갱이 하나로 허공에 그림을 그릴 수 있습니다."
+
+#: hall-6/acoustic-levitation
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.acoustic-levitation.weekly"
+msgid "A timer floated in mid-air. When you stopped it with a gesture, it tapped back."
+msgstr "공중에 떠 있는 타이머를 손짓으로 멈추면 손끝에 톡 건드리는 느낌이 돌아왔습니다."
+
+#: hall-6/laser-plasma
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.laser-plasma.weekly"
+msgid "The brighter a point of plasma glows, the louder it sounds."
+msgstr "플라스마 점은 밝게 빛날수록 더 큰 소리를 냅니다."
+
+#: hall-7/stereoscope
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.stereoscope.weekly"
+msgid "People saw drawings in 3D before photography was announced."
+msgstr "사진술이 발표되기 전부터 사람들은 그림을 입체로 봤습니다."
+
+#: hall-7/stereo-glasses
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.stereo-glasses.weekly"
+msgid "New York audiences watched films in 3D in 1922."
+msgstr "1922년 뉴욕 관객들은 이미 3D 영화를 봤습니다."
+
+#: hall-7/parallax-barrier
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.parallax-barrier.weekly"
+msgid "Move your head sideways and your eyes can swap pictures."
+msgstr "고개를 옆으로 옮기면 두 눈에 보이는 영상이 서로 바뀔 수 있습니다."
+
+#: hall-7/lenticular
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.lenticular.weekly"
+msgid "In 1928 Kodak used tiny lenses on film to record colour home movies."
+msgstr "1928년 코닥은 필름에 작은 렌즈를 달아 집에서도 컬러 영화를 찍을 수 있게 했습니다."
+
+#: hall-7/integral-imaging
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.integral-imaging.weekly"
+msgid "A camera with a sheet of tiny lenses can refocus a photo after the shot."
+msgstr "작은 렌즈가 늘어선 판을 쓰는 카메라는 촬영한 뒤에도 사진의 초점을 바꿀 수 있습니다."
+
+#: hall-7/holography
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.holography.weekly"
+msgid "A small fragment of a hologram can still show the whole scene."
+msgstr "홀로그램은 작은 조각만으로도 전체 장면을 보여 줄 수 있습니다."
+
+#: hall-7/head-mounted
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.head-mounted.weekly"
+msgid "The headset distorts the picture so the lens can straighten it out."
+msgstr "헤드셋은 렌즈를 거쳐 바로 보이도록 미리 영상을 일그러뜨립니다."
+
+#: hall-7/cave
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.cave.weekly"
+msgid "Early tests left out green because its glow lasted too long."
+msgstr "초기 실험에서는 초록빛이 꺼지는 데 너무 오래 걸려 초록색을 뺐습니다."
+
+#: hall-7/retinal-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.retinal-display.weekly"
+msgid "The last lens in this display is the one inside your eye."
+msgstr "이 화면의 마지막 렌즈는 여러분의 눈 속에 있습니다."
+
+#: hall-7/head-up
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.head-up.weekly"
+msgid "A pilot can read the numbers without shifting focus from the runway."
+msgstr "조종사는 활주로에 초점을 맞춘 채로 숫자를 읽을 수 있습니다."
