@@ -4,13 +4,17 @@ All 65 exhibits, shown before and after at the same angle. Each pair focuses on 
 
 [Mechanics](#hall-1) · [Glass and glow](#hall-2) · [Solid light](#hall-3) · [Light valves](#hall-4) · [Paper](#hall-5) · [Mid-air](#hall-6) · [Depth](#hall-7)
 
+[Inspect all 65 models from six angles](angles/). The additional 390 views show the backs, sides, tops and undersides under fixed lighting. Each gallery is separate from the website.
+
 ## How to read the measurements
 
 The left side uses `5e83c65`. Both sides use Chromium with SwiftShader, a 390 × 844 touch viewport and the same clock reading (12:38:56 UTC). The pictures show the museum stage. The counts measure a separate render of each model alone at its opening angle. They exclude the room, floor reflection and shadow passes. Counts can change with the time, view and animation phase.
 
-Adding one opening render per exhibit gives 1,768 → 1,548 draw calls and 2,356,263 → 1,945,444 triangles. Visitors load exhibits separately. These totals compare geometry and submission costs across the collection. They do not measure frame rate, texture bandwidth or thermal limits on a phone.
+Adding one opening render per exhibit gives 1,768 → 1,547 draw calls and 2,356,263 → 2,675,349 triangles. Visitors load exhibits separately. These totals compare geometry and submission costs across the collection. They do not measure frame rate, texture bandwidth or thermal limits on a phone.
 
-The [camera list and capture script](../../scripts/model-review.mjs) record the views, clock and timing. With the Vite server running, use `node scripts/model-review.mjs` to capture all exhibits or `IDS=oled,parallax-barrier node scripts/model-review.mjs` for a subset. Set `SITE` to the other revision’s dev server and `OUT` to a different directory to compare revisions. Run `node scripts/model-review.mjs --check` to exercise the animation cycles and all named views and check vertex data, indices, transforms and instance buffers. The script accepts the same `CHROME` and `PLAYWRIGHT` settings as the poster script.
+The denser curves, solid edges and recessed hardware increase geometry on some models. In particular, the LED tile retains nine draws while moving from 349,590 to 364,770 triangles. The models still batch stationary parts and skip inactive drops and lamps. There is no fixed triangle target.
+
+The [camera list and capture script](../../scripts/model-review.mjs) record the views, clock and timing. With the Vite server running, use `node scripts/model-review.mjs` to capture all exhibits or `IDS=oled,parallax-barrier node scripts/model-review.mjs` for a subset. Set `SITE` to the other revision’s dev server and `OUT` to a different directory to compare revisions. Run `node scripts/model-review.mjs --check` to exercise the animation cycles and all named views and check vertex data, indices, transforms and instance buffers. It also samples horizontal and vertical parallax and integrates the oil volume for all twelve cells across 90 animation steps. The script accepts the same `CHROME` and `PLAYWRIGHT` settings as the poster script.
 
 The five [glass and glow studies](../glass-and-glow/) use 740 × 650 crops and a longer warmup. The other images use 620 × 460 crops at 2.8 seconds. The rotating LED and head-up display use the dark room for visibility. These are working illustrations with enlarged details. Dimensions and hardware are illustrative. The [catalogue](../../src/data/pieces/) lists sources for each display.
 
@@ -76,11 +80,11 @@ Raised arrows and grip ridges distinguish the thumb controls by touch.
 
 ### Drone light show
 
-![Drone light show before and after. Each launch pad has a heading stripe, with colour marks every fifth column.](drone-show.webp)
+![Drone light show before and after. Heading stripes mark the launch pads. The motors and the underside of the field now have closed bases.](drone-show.webp)
 
-Each launch pad has a heading stripe, with colour marks every fifth column.
+Heading stripes mark the launch pads. The motors and the underside of the field now have closed bases.
 
-16 → 16 draw calls · 84,316 → 84,316 triangles
+16 → 16 draw calls · 84,316 → 93,088 triangles
 
 ## Hall 2
 
@@ -132,7 +136,7 @@ The stored plot retains its scale and dotted zero reference until erasure.
 
 A full-height mesh and ceramic collars surround the stacked cathodes.
 
-69 → 69 draw calls · 114,004 → 97,372 triangles
+69 → 69 draw calls · 114,004 → 108,172 triangles
 
 ### Vacuum fluorescent display
 
@@ -160,11 +164,11 @@ Individual housings surround the infrared emitters and receivers.
 
 ### Field emission display
 
-![Field emission display before and after. Each colour stripe has an aligned tip, gate aperture and electron path.](../glass-and-glow/field-emission.webp)
+![Field emission display before and after. Each colour stripe has a tip, a through-hole in the gate foil and an aligned electron path.](../glass-and-glow/field-emission.webp)
 
-Each colour stripe has an aligned tip, gate aperture and electron path.
+Each colour stripe has a tip, a through-hole in the gate foil and an aligned electron path.
 
-30 → 11 draw calls · 19,182 → 12,739 triangles
+30 → 11 draw calls · 19,182 → 51,154 triangles
 
 ### Moving-letter news sign
 
@@ -172,7 +176,7 @@ Each colour stripe has an aligned tip, gate aperture and electron path.
 
 A recessed black lamp bed keeps the lettering readable on both facades.
 
-35 → 37 draw calls · 167,996 → 125,180 triangles
+35 → 37 draw calls · 167,996 → 183,116 triangles
 
 ### Eggcrate display
 
@@ -180,7 +184,7 @@ A recessed black lamp bed keeps the lettering readable on both facades.
 
 Unlit bulbs reveal the filament, support wires and insulated stem.
 
-7 → 7 draw calls · 153,188 → 145,236 triangles
+7 → 7 draw calls · 153,188 → 233,844 triangles
 
 ## Hall 3
 
@@ -188,11 +192,11 @@ Unlit bulbs reveal the filament, support wires and insulated stem.
 
 ### LED display
 
-![LED display before and after. Vertical mask webs isolate neighbouring RGB packages under each shade.](led-display.webp)
+![LED display before and after. Each RGB package has a rounded lens and a vertical divider that shields it from its neighbours.](led-display.webp)
 
-Vertical mask webs isolate neighbouring RGB packages under each shade.
+Each RGB package has a rounded lens and a vertical divider that shields it from its neighbours.
 
-9 → 9 draw calls · 349,590 → 155,442 triangles
+9 → 9 draw calls · 349,590 → 364,770 triangles
 
 ### OLED
 
@@ -236,11 +240,11 @@ A seconds index moves around the transparent scale in front of the physical cloc
 
 ### Flexible display
 
-![Flexible display before and after. Edge seals trace the bend around the drum. A bolted pressure strip spreads tension across the free edge.](flexible-display.webp)
+![Flexible display before and after. Folded seals join the curved screen to its backing. The bolted clamp grips the free end.](flexible-display.webp)
 
-Edge seals trace the bend around the drum. A bolted pressure strip spreads tension across the free edge.
+Folded seals join the curved screen to its backing. The bolted clamp grips the free end.
 
-8 → 8 draw calls · 4,164 → 4,824 triangles
+8 → 8 draw calls · 4,164 → 5,698 triangles
 
 ## Hall 4
 
@@ -352,7 +356,7 @@ Grip ribs surround the focusing collar, indexed against the housing.
 
 Separated oil cavities sit inside a sealed perimeter with conductive edge strips.
 
-12 → 12 draw calls · 70,352 → 67,796 triangles
+12 → 12 draw calls · 70,352 → 135,864 triangles
 
 ### Electrophoretic ink
 
@@ -372,11 +376,11 @@ Open clips on short standoffs keep the parked pen clear of the case. The grip ha
 
 ### Electrowetting display
 
-![Electrowetting display before and after. The retracted drops are narrower and taller. The settled film and bead contain equal volumes of oil.](electrowetting.webp)
+![Electrowetting display before and after. The rounded drops conserve oil volume throughout the transition from film to bead.](electrowetting.webp)
 
-The retracted drops are narrower and taller. The settled film and bead contain equal volumes of oil.
+The rounded drops conserve oil volume throughout the transition from film to bead.
 
-13 → 13 draw calls · 10,974 → 10,974 triangles
+13 → 13 draw calls · 10,974 → 30,846 triangles
 
 ### Interferometric modulator
 
@@ -432,11 +436,11 @@ Two guide lips separate the fog slot from the hexagonal flow straighteners on ei
 
 ### Persistence of vision display
 
-![Persistence of vision display before and after. Flat LED packages follow the board pads. Each luminous track aligns with a lamp radius and leaves the hub dark.](persistence-of-vision.webp)
+![Persistence of vision display before and after. The LED packages follow the pads. Light tracks align with each lamp radius and are visible only from the front.](persistence-of-vision.webp)
 
-Flat LED packages follow the board pads. Each luminous track aligns with a lamp radius and leaves the hub dark.
+The LED packages follow the pads. Light tracks align with each lamp radius and are visible only from the front.
 
-15 → 15 draw calls · 10,508 → 8,060 triangles
+15 → 16 draw calls · 10,508 → 7,992 triangles
 
 ### Swept-volume display
 
@@ -464,11 +468,11 @@ The mirror now faces the incident light. The violet path passes through the lens
 
 ### Acoustic levitation display
 
-![Acoustic levitation display before and after. A fine mesh and metal rim replace each solid transducer cap. Open cans and instanced faces reduce the triangle count.](acoustic-levitation.webp)
+![Acoustic levitation display before and after. Each grille sits below a rolled metal lip. The two arrays face each other across the air gap.](acoustic-levitation.webp)
 
-A fine mesh and metal rim replace each solid transducer cap. Open cans and instanced faces reduce the triangle count.
+Each grille sits below a rolled metal lip. The two arrays face each other across the air gap.
 
-26 → 28 draw calls · 51,546 → 28,506 triangles
+26 → 26 draw calls · 51,546 → 126,426 triangles
 
 ### Laser plasma display
 
@@ -508,19 +512,19 @@ A slightly tighter slit pitch aligns the columns across the picture at the viewi
 
 ### Lenticular display
 
-![Lenticular display before and after. Half-round ribs sit against the print. The bottom strip registers one mark per rib, and the iris has radial detail.](lenticular.webp)
+![Lenticular display before and after. The registration marks line up with the half-round ribs. The card now rests on the ledge at the easel’s angle.](lenticular.webp)
 
-Half-round ribs sit against the print. The bottom strip registers one mark per rib, and the iris has radial detail.
+The registration marks line up with the half-round ribs. The card now rests on the ledge at the easel’s angle.
 
-9 → 9 draw calls · 5,902 → 5,422 triangles
+9 → 9 draw calls · 5,902 → 8,326 triangles
 
 ### Integral imaging
 
-![Integral imaging before and after. A black matrix separates the lens cells. Shallower tessellation preserves the circular outlines at lower cost.](integral-imaging.webp)
+![Integral imaging before and after. Rounded lenslets sit between black dividers. The three layers shift with viewing direction and distance.](integral-imaging.webp)
 
-A black matrix separates the lens cells. Shallower tessellation preserves the circular outlines at lower cost.
+Rounded lenslets sit between black dividers. The three layers shift with viewing direction and distance.
 
-12 → 13 draw calls · 83,330 → 48,278 triangles
+12 → 13 draw calls · 83,330 → 174,754 triangles
 
 ### Holography
 

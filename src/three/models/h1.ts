@@ -910,7 +910,7 @@ export function droneShow(): Built {
   // each with its propeller a haze above it, four legs to stand on, a stub of an aerial for the satellites, and under
   // the belly the dome of the lamp. They are too small to throw a shadow worth working out.
   const SHELL = 0xd5d8da, DARK = 0x1b1d20, MOTOR = 0x474a50, LENS = 0xf4f3ee, Q = 0.0106, FOUR = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
-  const can = (r: number, h: number, seg: number) => G.merge([new THREE.CylinderGeometry(r, r, h, seg, 1, true), new THREE.CircleGeometry(r, seg).rotateX(-Math.PI / 2).translate(0, h / 2, 0)]);
+  const can = (r: number, h: number, seg: number) => new THREE.CylinderGeometry(r, r, h, seg);
   const quad = G.merge([
     tinted(new THREE.BoxGeometry(0.03, 0.0013, 0.0019).rotateY(Math.PI / 4), DARK), tinted(new THREE.BoxGeometry(0.03, 0.0013, 0.0019).rotateY(-Math.PI / 4), DARK),
     tinted(new THREE.SphereGeometry(1, 8, 3).scale(0.0046, 0.0025, 0.0068).translate(0, 0.0006, 0), SHELL),
@@ -985,7 +985,10 @@ export function droneShow(): Built {
   g.strokeStyle = '#0b0c0d'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(px(-0.93), px(0.82)); g.quadraticCurveTo(px(-1.0), px(0.93), px(-1.1), px(0.98)); g.stroke();
   g.strokeStyle = '#111213'; g.lineWidth = 9; g.beginPath(); g.arc(512, 512, 508, 0, 7); g.stroke();
   turf.tex.needsUpdate = true;
-  root.add(part(new THREE.CircleGeometry(R, 72).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: turf.tex, roughness: 1 }), [0, 0, 0]), part(new THREE.CylinderGeometry(R, R, 0.05, 72, 1, true), M.plastic(0x141516, 0.6), [0, -0.025, 0]));
+  root.add(part(new THREE.CircleGeometry(R, 72).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: turf.tex, roughness: 1 }), [0, 0, 0]), part(G.merge([
+    new THREE.CylinderGeometry(R, R, 0.05, 72, 1, true),
+    new THREE.CircleGeometry(R, 72).rotateX(Math.PI / 2).translate(0, -0.025, 0),
+  ]), M.plastic(0x141516, 0.6), [0, -0.025, 0]));
   // The control point at the edge of the field: an open tent over the pilot's table and laptop, two flight cases and
   // a generator beside it, and on a tripod the base station. It listens to the same satellites as the aircraft from a
   // place that is known, and sends them the difference: that is the correction from the ground.

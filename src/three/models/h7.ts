@@ -87,21 +87,22 @@ function sawn(w: number, h: number, holes: [number, number, number][], t: number
   return new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: t, bevelEnabled: false, curveSegments: 14 }).translate(0, 0, -t / 2), mat);
 }
 
-/** Where the visitor's eye is, as seen from the piece: azimuth and elevation in radians. */
-function gaze(root: THREE.Object3D, env: Env, centreY = 0.9): [number, number] {
-  const p = root.worldToLocal(env.camera.position.clone());
-  p.y -= centreY;
-  return [Math.atan2(p.x, p.z), Math.atan2(p.y, Math.hypot(p.x, p.z))];
-}
-
-/** A small scene with depth, drawn for an eye that has moved sideways by `dx` and up by `dy`. Far things move least. */
-function depthScene(c: CanvasRenderingContext2D, W: number, H: number, dx: number, dy: number, ink: string, mono = false): void {
+/** Project three virtual layers onto the lens sheet through a sampled eye.
+ * Positive z is in front of the sheet, towards the observer. */
+function depthScene(c: CanvasRenderingContext2D, W: number, H: number, dx: number, dy: number, distance: number): void {
   const layers: [number, (x: number, y: number) => void][] = [
-    [-0.55, (x, y) => { c.strokeStyle = mono ? ink : '#6f8cff'; c.lineWidth = 3; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(x, y, 60 + i * 34, 0, 7); c.stroke(); } }],
-    [-0.2, (x, y) => { c.strokeStyle = mono ? ink : '#ffd166'; c.lineWidth = 5; c.strokeRect(x - 70, y - 70, 140, 140); c.beginPath(); c.moveTo(x - 70, y - 70); c.lineTo(x + 70, y + 70); c.moveTo(x + 70, y - 70); c.lineTo(x - 70, y + 70); c.stroke(); }],
-    [0.3, (x, y) => { c.fillStyle = mono ? ink : '#ff5d5d'; c.beginPath(); c.arc(x - 60, y + 30, 26, 0, 7); c.fill(); c.beginPath(); c.arc(x + 74, y - 44, 16, 0, 7); c.fill(); }],
+    [-0.55, (x, y) => { c.strokeStyle = '#6f8cff'; c.lineWidth = 3; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(x, y, 60 + i * 34, 0, 7); c.stroke(); } }],
+    [-0.2, (x, y) => { c.strokeStyle = '#ffd166'; c.lineWidth = 5; c.strokeRect(x - 70, y - 70, 140, 140); c.beginPath(); c.moveTo(x - 70, y - 70); c.lineTo(x + 70, y + 70); c.moveTo(x + 70, y - 70); c.lineTo(x - 70, y + 70); c.stroke(); }],
+    [0.3, (x, y) => { c.fillStyle = '#ff5d5d'; c.beginPath(); c.arc(x - 60, y + 30, 26, 0, 7); c.fill(); c.beginPath(); c.arc(x + 74, y - 44, 16, 0, 7); c.fill(); }],
   ];
-  for (const [z, draw] of layers) draw(W / 2 + dx * z * W * 0.55, H / 2 - dy * z * H * 0.55);
+  for (const [depth, draw] of layers) {
+    const z = depth * 0.55, scale = distance / (distance - z);
+    c.save();
+    c.translate(W / 2 - dx * z * scale * W, H / 2 + dy * z * scale * W);
+    c.scale(scale, scale);
+    draw(0, 0);
+    c.restore();
+  }
 }
 
 // ---------- the view on the stereo card: the works, as cut-out layers at five distances ----------
@@ -334,24 +335,36 @@ export function lenticular(): Built {
   const root = G.group();
   const s = screen(512, 340);
   const W = 1.8, H = 1.2, y = 0.92, RIBS = 60;
-  const ribs = new Swarm(new THREE.CylinderGeometry(W / RIBS / 2, W / RIBS / 2, H, 8, 1, false, -Math.PI / 2, Math.PI), M.bulb(0xb9c6c4, 0.22), RIBS);
-  for (let i = 0; i < RIBS; i++) ribs.put(i, (i - (RIBS - 1) / 2) * (W / RIBS), y, 0.002);
+  const ribs = new Swarm(new THREE.CylinderGeometry(W / RIBS / 2, W / RIBS / 2, H, 20, 1, false, -Math.PI / 2, Math.PI), M.bulb(0xb9c6c4, 0.22), RIBS);
+  for (let i = 0; i < RIBS; i++) ribs.put(i, (i - (RIBS - 1) / 2) * (W / RIBS), y, 0.001);
   ribs.done();
   // the print is mounted on card with rounded corners. The ribbed sheet covers the picture and leaves a white border
-  const tilt = G.group(G.slab(W + 0.1, H + 0.1, 0.035, 0.03, M.paper(0xf4f2ea), [0, y, -0.016], 0.006), G.plane(W, H, M.printed(s, 0.6), [0, y, 0.001]), ribs.mesh);
+  const tilt = G.group(G.slab(W + 0.1, H + 0.1, 0.035, 0.03, M.paper(0xf4f2ea), [0, y, -0.0144], 0.006), G.plane(W, H, M.printed(s, 0.6), [0, y, 0.001]), ribs.mesh);
   tilt.rotation.x = -0.16;
   // a small easel, as a print would stand on a shop counter: a ledge with a lip, two legs joined by a rail,
   // and a back leg on a brass hinge, held from sliding out by a cord
   const easel = M.wood(0x8a5a30, 1), rail = M.wood(0x8a5a30), brass = M.brass(), T = Math.PI / 2;
-  root.add(tilt, G.box(1.3, 0.04, 0.08, rail, [0, 0.3, 0.02]), G.box(1.3, 0.03, 0.014, rail, [0, 0.335, 0.053], 0.004), G.box(0.05, 1.3, 0.05, easel, [-0.5, 0.66, -0.22]).rotateX(-0.2), G.box(0.05, 1.3, 0.05, easel, [0.5, 0.66, -0.22]).rotateX(-0.2), G.box(0.05, 1.2, 0.05, easel, [0, 0.58, -0.52]).rotateX(0.36), G.box(1.1, 0.04, 0.05, rail, [0, 1.0, -0.3]));
-  root.add(hush(G.box(0.07, 0.05, 0.006, brass, [0, 1.0, -0.328], 0)), hush(G.box(0.05, 0.07, 0.006, brass, [0, 1.055, -0.345], 0).rotateX(0.36)), hush(stub(0.007, 0.08, brass, [0, 1.028, -0.332], 6).rotateZ(T)), hush(screws([[-0.5, 1.0, -0.274], [0.5, 1.0, -0.274], [-0.5, 0.3, 0.061], [0.5, 0.3, 0.061]], 0.011, 'z', brass)));
-  root.add(hush(G.wire([[0, 0.29, -0.02], [0, 0.24, -0.2], [0, 0.22, -0.4], [0, 0.27, -0.6], [0, 0.33, -0.625]], 0.005, M.plastic(0xd8cfb8, 0.9), false, 4)));
+  // Set the ledge from the lower edge of the inclined card. Both stiles
+  // follow the plane of its back and bear against the same cross rail.
+  const bottom = (y - (H + 0.1) / 2) * Math.cos(tilt.rotation.x);
+  const stileZ = (h: number) => h * Math.tan(tilt.rotation.x) - 0.054 / Math.cos(tilt.rotation.x);
+  root.add(tilt, G.box(1.3, 0.04, 0.15, rail, [0, bottom - 0.02, -0.096]),
+    G.box(1.3, 0.03, 0.014, rail, [0, bottom + 0.015, -0.033], 0.002),
+    G.box(1.1, 0.04, 0.05, rail, [0, 1, stileZ(1) - 0.048]),
+    G.box(0.05, 1.13, 0.05, easel, [0, 0.538, -0.493]).rotateX(0.36));
+  for (const x of [-0.5, 0.5]) root.add(G.box(0.05, 1.3, 0.05, easel, [x, 0.646, stileZ(0.646)]).rotateX(tilt.rotation.x));
+  root.add(hush(G.box(0.07, 0.05, 0.006, brass, [0, 1, -0.292], 0)),
+    hush(G.box(0.05, 0.043, 0.006, brass, [0, 1.04, -0.281], 0).rotateX(0.36)),
+    hush(stub(0.007, 0.08, brass, [0, 1.024, -0.289], 12).rotateZ(T)),
+    hush(screws([[-0.5, 1, -0.239], [0.5, 1, -0.239], [-0.5, bottom - 0.02, -0.02], [0.5, bottom - 0.02, -0.02]], 0.011, 'z', brass)));
+  root.add(hush(G.wire([[0, bottom - 0.02, -0.17], [0, 0.21, -0.3], [0, 0.2, -0.4], [0, 0.255, -0.52], [0, 0.33, -0.57]], 0.005, M.plastic(0xd8cfb8, 0.9), false, 4)));
   fuse(root);
   let shown = -99;
   return {
     root, views: { ribs: { at: [0.4, 1, 1.4], to: [0, 0.92, -0.12], fov: 30, play: 0.1 }, pass: { at: [0, 1.05, 3.0], to: [0, 0.92, 0], fov: 34, play: 0.45, sway: { rate: 4.2, reach: 0.28 } } }, inDark: 'vanishes', view: [-20, 8], surface: s.canvas,
     update: (env) => {
-      const [az] = gaze(root, env);
+      const eye = tilt.worldToLocal(env.camera.position.clone());
+      const az = Math.atan2(eye.x, eye.z - 0.001);
       const frame = Math.round(Math.max(-1, Math.min(1, az / 0.7)) * 4); // nine views behind every rib
       if (frame === shown) return; shown = frame;
       const c = s.ctx;
@@ -384,15 +397,20 @@ export function lenticular(): Built {
 /** Integral imaging: a sheet of tiny round lenses, each showing a slightly different view. Depth works up and down as well as sideways. */
 export function integral(): Built {
   const root = G.group();
-  const s = screen(512, 384);
+  // The lens close-up spans only a small patch of the panel. Sample the
+  // artwork at twice the design resolution, still only on a view change.
+  const s = screen(1024, 768);
+  s.ctx.scale(2, 2);
   const W = 1.7, H = 1.27, y = 0.9, NX = 26, NY = 19;
-  const lenslets = new Swarm(new THREE.SphereGeometry(W / NX / 2, 12, 4, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), M.bulb(0xb9c6c4, 0.2), NX * NY);
-  for (let i = 0; i < NX * NY; i++) lenslets.put(i, ((i % NX) - (NX - 1) / 2) * (W / NX), y + (Math.floor(i / NX) - (NY - 1) / 2) * (H / NY), 0.001);
+  const lenslets = new Swarm(new THREE.SphereGeometry((W / NX - 0.002) / 2, 20, 9, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), M.bulb(0xb9c6c4, 0.2), NX * NY);
+  for (let i = 0; i < NX * NY; i++) lenslets.put(i, ((i % NX) - (NX - 1) / 2) * (W / NX), y + (Math.floor(i / NX) - (NY - 1) / 2) * (H / NY), 0);
   lenslets.done();
   const dark = M.dark(), black = M.black(), steel = M.steel(), shell = M.plastic(0x1d1f22, 0.5), T = Math.PI / 2;
-  // The black matrix sits at the lens bases, separating the elemental images.
-  for (let i = 1; i < NX; i++) root.add(G.box(0.002, H, 0.002, black, [(i / NX - 0.5) * W, y, 0.002], 0));
-  for (let j = 1; j < NY; j++) root.add(G.box(W, 0.002, 0.002, black, [0, y + (j / NY - 0.5) * H, 0.002], 0));
+  // Fill the rebate behind the display. Each lens fits between the black
+  // dividers, whose front edges rise just above the picture plane.
+  root.add(G.box(W + 0.025, H + 0.025, 0.006, black, [0, y, -0.0035], 0));
+  for (let i = 1; i < NX; i++) root.add(G.box(0.002, H, 0.003, black, [(i / NX - 0.5) * W, y, 0.0005], 0));
+  for (let j = 1; j < NY; j++) root.add(G.box(W, 0.002, 0.0025, black, [0, y + (j / NY - 0.5) * H, 0.00025], 0));
   // the lens sheet lies in a rebate: a low rim round it, so that the lenses can still be seen from the side
   root.add(G.rbox(W + 0.14, H + 0.14, 0.1, 0.025, dark, [0, y, -0.055]), G.plane(W, H, M.lit(s, 1.3, 0), [0, y, 0]), lenslets.mesh, G.bezel(W + 0.14, H + 0.14, W + 0.012, H + 0.012, 0.012, 0.022, dark, [0, y, 0.004], 0.025, 0.005), pilot(0x40d070, 0.008, [W / 2 + 0.035, y - H / 2 - 0.035, 0.016]).rotateX(T));
   // behind, the electronics that draw a small picture under every lens: a deeper cover with louvres, screws and a plain plate
@@ -407,12 +425,17 @@ export function integral(): Built {
   return {
     root, views: { lenses: { at: [0.3, 1, 0.55], to: [0, 0.9, 0], fov: 30, play: 0.1 }, round: { at: [0, 0.98, 2.8], to: [0, 0.9, 0], fov: 34, play: 0.35, sway: { rate: 1.6, reach: 0.12, up: 0.8 } } }, inDark: 'glows', glow: 0xffd9a0, view: [-16, 10], surface: s.canvas,
     update: (env) => {
-      const [az, el] = gaze(root, env, y);
-      // a lens array gives a limited number of views, so the picture moves in small steps
-      const qa = Math.round(Math.max(-0.7, Math.min(0.7, az)) / 0.09), qe = Math.round(Math.max(-0.5, Math.min(0.5, el)) / 0.09);
-      if (`${qa},${qe}` === key) return; key = `${qa},${qe}`;
+      const eye = root.worldToLocal(env.camera.position.clone());
+      if (eye.z <= 0) return;
+      // Horizontal and vertical rays have the same denominator. Quantise
+      // their slopes independently, with distance in panel widths. Keep
+      // the nearest sample beyond the front layer even on a macro view.
+      const qa = Math.round(THREE.MathUtils.clamp(Math.atan2(eye.x, eye.z), -0.7, 0.7) / 0.09);
+      const qe = Math.round(THREE.MathUtils.clamp(Math.atan2(eye.y - y, eye.z), -0.5, 0.5) / 0.09);
+      const qd = Math.max(12, Math.round(eye.z / W * 32));
+      if (`${qa},${qe},${qd}` === key) return; key = `${qa},${qe},${qd}`;
       s.ctx.fillStyle = '#090a10'; s.ctx.fillRect(0, 0, 512, 384);
-      depthScene(s.ctx, 512, 384, Math.tan(qa * 0.09), Math.tan(qe * 0.09), '#fff');
+      depthScene(s.ctx, 512, 384, Math.tan(qa * 0.09), Math.tan(qe * 0.09), qd / 32);
       s.tex.needsUpdate = true;
     },
   };

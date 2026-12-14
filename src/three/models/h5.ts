@@ -11,12 +11,12 @@ export function gyricon(): Built {
   const two = screen(8, 32);
   two.ctx.fillStyle = '#f4f2ea'; two.ctx.fillRect(0, 0, 8, 16); two.ctx.fillStyle = '#0e0f10'; two.ctx.fillRect(0, 16, 8, 16);
   two.tex.needsUpdate = true;
-  const beads = new Swarm(new THREE.SphereGeometry(0.072, 20, 12), new THREE.MeshStandardMaterial({ map: two.tex, roughness: 0.5 }), N);
+  const beads = new Swarm(new THREE.SphereGeometry(0.072, 24, 16), new THREE.MeshStandardMaterial({ map: two.tex, roughness: 0.5 }), N);
   // every bead in its own pocket of oil: a round hollow in the rubber, a little wider than the bead, seen by its rim
   const hollow = M.bulb(0xb6ad90, 0.6);
   // oil and rubber bend light almost alike: the wall of a pocket shows where it turns away, and does not glint
   hollow.specularIntensity = 0;
-  const pockets = new THREE.InstancedMesh(new THREE.SphereGeometry(0.078, 14, 10), hollow, N), place = new THREE.Matrix4();
+  const pockets = new THREE.InstancedMesh(new THREE.SphereGeometry(0.078, 24, 16), hollow, N), place = new THREE.Matrix4();
   const ang = new Float32Array(N).fill(-Math.PI / 2);
   const xy = (i: number): [number, number] => [((i % COLS) - (COLS - 1) / 2) * P, y + ((ROWS - 1) / 2 - Math.floor(i / COLS)) * P];
   for (let i = 0; i < N; i++) { const [x, yy] = xy(i); beads.put(i, x, yy, 0, ang[i], 0, 0); pockets.setMatrixAt(i, place.makeTranslation(x, yy, 0)); }
@@ -263,17 +263,20 @@ function cellFloor(cols: number, rows: number): THREE.CanvasTexture {
  * The oil of one cell as a skin with two shapes: a film from wall to wall, and the same oil drawn up into a drop in
  * one corner. Every copy carries a number that says how far it has gathered, and the two shapes are blended by it.
  */
-function oilSkin(span: number, film: number, drop: number, tall: number): THREE.BufferGeometry {
-  const T = [0, 0.015, 0.04, 0.09, 0.18, 0.3, 0.42, 0.5, 0.58, 0.7, 0.82, 0.91, 0.96, 0.985, 1], n = T.length;
+function oilSkin(span: number, film: number, drop: number, tall: number) {
+  // Cosine spacing concentrates the samples along the curved contact line.
+  const n = 33, T = Array.from({ length: n }, (_, i) => (1 - Math.cos(Math.PI * i / (n - 1))) / 2);
   const flat = new Float32Array(n * n * 3), heap = new Float32Array(n * n * 3), index: number[] = [];
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const u = T[i], v = T[j], p = j * n + i;
     // the film: level, and rounded over where it meets the walls
     const rim = Math.min(1, Math.min(u, 1 - u, v, 1 - v) / 0.04);
     flat.set([u * span, film * Math.sqrt(1 - (1 - rim) ** 2), v * span], p * 3);
-    // the drop: the same square drawn in to a rounded heap that touches the two walls of its corner
-    const a = 2 * u - 1, b = 2 * v - 1, r = Math.max(Math.abs(a), Math.abs(b)), q = r > 0 ? 0.25 + (0.75 * r) / Math.hypot(a, b) : 1;
-    heap.set([drop * (1 + a * q), tall * (1 - r ** 2.4) ** 0.55, drop * (1 + b * q)], p * 3);
+    // Map the square to a disk without seams along the diagonals. The
+    // ellipsoid goes to zero height along all four former edges.
+    const a = 2 * u - 1, b = 2 * v - 1;
+    const x = a * Math.sqrt(1 - b * b / 2), z = b * Math.sqrt(1 - a * a / 2);
+    heap.set([drop * (1 + x), tall * Math.sqrt((1 - a * a) * (1 - b * b)), drop * (1 + z)], p * 3);
     if (i < n - 1 && j < n - 1) index.push(p, p + n, p + 1, p + n, p + n + 1, p + 1);
   }
   const shaped = (at: Float32Array) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(at, 3)); g.setIndex(index); g.computeVertexNormals(); return g; };
@@ -288,11 +291,24 @@ function oilSkin(span: number, film: number, drop: number, tall: number): THREE.
     }
     return sum;
   };
-  const gain = volume(flat) / volume(heap);
+  const target = volume(flat), gain = target / volume(heap);
   for (let i = 1; i < heap.length; i += 3) heap[i] *= gain;
   const geo = shaped(flat), gathered = shaped(heap);
   geo.setAttribute('aDrop', gathered.attributes.position); geo.setAttribute('aDropN', gathered.attributes.normal);
-  return geo;
+  // Triangle area is quadratic in the blend and mean height is linear.
+  // The excess volume is therefore cubic with roots at 0 and 1. Two
+  // intermediate samples determine the remaining linear factor exactly.
+  const excess = (t: number) => {
+    const mixed = flat.map((v, i) => v + t * (heap[i] - v));
+    return (volume(mixed) / target - 1) / (t * (1 - t));
+  };
+  const a = excess(1 / 3), b = excess(2 / 3);
+  const heightScale = (t: number) => 1 / (1 + t * (1 - t) * (a + (3 * t - 1) * (b - a)));
+  geo.computeBoundingBox();
+  gathered.computeBoundingBox();
+  geo.boundingBox!.union(gathered.boundingBox!);
+  geo.boundingSphere = geo.boundingBox!.getBoundingSphere(new THREE.Sphere());
+  return { geo, heightScale };
 }
 
 /** Electrowetting, magnified: a film of dyed oil covers each cell until a voltage makes the water push it into a corner. */
@@ -310,16 +326,16 @@ export function electrowetting(): Built {
   for (let i = 0; i <= COLS; i++) tray.add(G.box(0.03, 0.022, TD + 0.03, wall, [(i - COLS / 2) * C, 0.041, 0], 0));
   for (let j = 0; j <= ROWS; j++) tray.add(G.box(TW + 0.03, 0.022, 0.03, wall, [0, 0.041, (j - ROWS / 2) * C], 0));
   // the oil
-  const state = new Float32Array(N), gathered = new THREE.InstancedBufferAttribute(state, 1);
-  const skin = oilSkin(C - 0.034, 0.016, 0.098, 0.105);
+  const state = new Float32Array(2 * N), gathered = new THREE.InstancedBufferAttribute(state, 2);
+  const { geo: skin, heightScale } = oilSkin(C - 0.034, 0.016, 0.098, 0.105);
   skin.setAttribute('aState', gathered);
   const blend = (sh: { vertexShader: string }) => {
     sh.vertexShader = sh.vertexShader
-      .replace('#include <common>', '#include <common>\nattribute float aState;\nattribute vec3 aDrop;\nattribute vec3 aDropN;')
+      .replace('#include <common>', '#include <common>\nattribute vec2 aState;\nattribute vec3 aDrop;\nattribute vec3 aDropN;')
       // dye in a heap looks darker than the same dye spread thin
-      .replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n  vColor.rgb *= 1.0 - 0.3 * aState;\n#endif')
-      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = normalize(mix(objectNormal, aDropN, aState));')
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = mix(transformed, aDrop, aState);');
+      .replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n  vColor.rgb *= 1.0 - 0.3 * aState.x;\n#endif')
+      .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = normalize(mix(objectNormal, aDropN, aState.x) / vec3(1., aState.y, 1.));')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = mix(transformed, aDrop, aState.x); transformed.y *= aState.y;');
   };
   const dyed = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.16, clearcoat: 0.5, clearcoatRoughness: 0.08, shadowSide: THREE.FrontSide });
   dyed.onBeforeCompile = blend; dyed.customProgramCacheKey = () => 'oil';
@@ -332,6 +348,7 @@ export function electrowetting(): Built {
   const hue = [[0.0, 0.42, 0.6], [0.62, 0.03, 0.36], [0.74, 0.56, 0.0], [0.05, 0.05, 0.06]];
   for (let i = 0; i < N; i++) {
     const c = i % COLS, r = Math.floor(i / COLS);
+    state[2 * i + 1] = 1;
     oil.setMatrixAt(i, at.makeTranslation((c - COLS / 2) * C + 0.017, 0.031, (r - ROWS / 2) * C + 0.017));
     oil.setColorAt(i, dye.setRGB(hue[c][0], hue[c][1], hue[c][2]));
   }
@@ -379,7 +396,9 @@ export function electrowetting(): Built {
     update: (env) => { const { t } = env; pc.at(env.t);
       for (let i = 0; i < N; i++) {
         const want = Math.sin(t * 1.3 + (i % COLS) * 1.1 + Math.floor(i / COLS) * 2.3) > 0.1 ? 1 : 0;
-        state[i] += (want - state[i]) * (first ? 1 : pc.k(0.25)); // tens of milliseconds in the real thing: fast enough for video
+        const j = 2 * i;
+        state[j] += (want - state[j]) * (first ? 1 : pc.k(0.25));
+        state[j + 1] = heightScale(state[j]);
       }
       first = false;
       gathered.needsUpdate = true;

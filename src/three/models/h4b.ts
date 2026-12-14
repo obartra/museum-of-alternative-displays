@@ -448,7 +448,7 @@ export function shadowPlay(): Built {
         }
         // the title card between the acts, and the iris that opens and closes on each, as in a film of the 1920s
         lit = mix(lit, 1.0 - texture2D(tCard, vAt / uSize + 0.5).a, uCard);
-        lit *= smoothstep(uIris, uIris - 0.04, length(vAt) / (0.5 * uSize.x));
+        lit *= 1.0 - smoothstep(uIris - 0.04, uIris, length(vAt) / (0.5 * uSize.x));
         // the light falls off with the distance from the flame and with the slant it arrives at. Where the flame itself is behind the weave, it shows
         vec2 from = vAt - uLamp.xy; float far = dot(from, from) + uLamp.z * uLamp.z;
         totalEmissiveRadiance += uGlow * lit * (pow(uLamp.z * uLamp.z / far, 1.5) + 1.6 * exp(-dot(from, from) / 0.0035));

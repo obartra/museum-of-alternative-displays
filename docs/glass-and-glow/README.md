@@ -12,11 +12,11 @@ Both runs used Chromium with SwiftShader, a touch viewport of 390 × 844 CSS pix
 
 | Model | Draw calls before → after | Triangles before → after |
 | --- | ---: | ---: |
-| Nixie | 69 → 69 | 114,004 → 97,372 |
+| Nixie | 69 → 69 | 114,004 → 108,172 |
 | Numitron | 79 → 17 | 60,292 → 54,340 |
 | Vacuum fluorescent | 14 → 14 | 5,254 → 5,254 |
-| Eggcrate | 7 → 7 | 153,188 → 145,236 |
-| Field emission | 30 → 11 | 19,182 → 12,739 |
+| Eggcrate | 7 → 7 | 153,188 → 233,844 |
+| Field emission | 30 → 11 | 19,182 → 51,154 |
 
 These counts exclude the room, shadows and floor reflection. They vary with the digits shown. They measure submission and geometry costs only. Actual frame times depend on the device and include pixel shading, blending and other work. The field emission display now draws 273 line segments in place of 91. The VFD repaints its canvas once per second, and the eggcrate stops uploading lamp colours when the filaments have settled.
 

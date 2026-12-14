@@ -385,20 +385,29 @@ export function pov(): Built {
   }
   board.tex.needsUpdate = true;
   const armMat = M.plastic(0xffffff, 0.5); armMat.map = board.tex; armMat.transparent = true;
+  // Only the populated side carries the pads. A dark laminate covers
+  // the rear and the cut edges, including the tips of the blade.
+  const laminate = M.plastic(0x20262b, 0.52);
+  laminate.transparent = true;
   const ledMat = M.glow(0x9fe0ff, 2);
   // the hub that carries the blade, with the cap that clamps it
   rotor.add(G.cyl(0.09, 0.04, dark, undefined, 24).rotateX(T), stub(0.05, 0.012, steel, [0, 0, 0.026], 16).rotateX(T), hush(screws([[0.03, 0.03, 0.03], [-0.03, 0.03, 0.03], [0.03, -0.03, 0.03], [-0.03, -0.03, 0.03]], 0.009)));
   const bulbs: THREE.BufferGeometry[] = [];
   for (const s of [1, -1]) {
-    const arm = G.rbox(0.075, 0.98, 0.016, 0.006, armMat, [0, s * 0.5, 0]); arm.rotation.z = s > 0 ? 0 : Math.PI;
+    const arm = G.rbox(0.075, 0.98, 0.016, 0.002, laminate, [0, s * 0.5, 0]);
+    arm.add(G.plane(0.071, 0.976, armMat, [0, 0, 0.0083]));
+    arm.rotation.z = s > 0 ? 0 : Math.PI;
     rotor.add(arm);
     // eighteen lamps each side of the hub, all one piece of light
-    for (let i = 0; i < count; i++) bulbs.push(new THREE.BoxGeometry(0.026, 0.024, 0.006).translate(0, s * (first + i * pitch), 0.011));
+    for (let i = 0; i < count; i++) bulbs.push(new THREE.BoxGeometry(0.026, 0.024, 0.006).translate(0, s * (first + i * pitch), 0.0113));
   }
   rotor.add(hush(new THREE.Mesh(G.merge(bulbs), ledMat)));
   fuse(root, [rotor]);
   const s = screen(512, 512);
   const imgMat = M.add(s, 0xffffff, 0);
+  // A single row of forward-facing emitters cannot write a mirrored
+  // duplicate in the air behind the motor.
+  imgMat.side = THREE.FrontSide;
   const disc = new THREE.Mesh(new THREE.CircleGeometry(1.0, 72), imgMat); disc.position.set(0, 1.25, 0.062);
   root.add(rotor, disc);
   const c = s.ctx;
@@ -416,7 +425,7 @@ export function pov(): Built {
       const speed = held;
       angle += dt * speed * 42; rotor.rotation.z = angle;
       const k = Math.max(0, (speed - 0.35) / 0.65);
-      imgMat.opacity = k; armMat.opacity = 1 - 0.8 * k;
+      imgMat.opacity = k; armMat.opacity = laminate.opacity = 1 - 0.8 * k;
       c.fillStyle = '#000'; c.fillRect(0, 0, 512, 512);
       c.strokeStyle = '#59c8ff'; c.lineWidth = 6;
       for (const r of [236, 150]) { c.beginPath(); c.arc(256, 256, r, t * 0.5, t * 0.5 + 5.2); c.stroke(); }
@@ -712,15 +721,21 @@ export function acousticLev(): Built {
   }
   ink.stroke(); mesh.tex.needsUpdate = true;
   const grille = M.printed(mesh, 0.7);
+  // Roll the can wall over the lip and down inside the opening. The mesh
+  // sits on the inner ledge, recessed even when viewed along the board.
+  const shellProfile = [[0.046, 0], [0.046, 0.086], [0.045, 0.089], [0.042, 0.09],
+    [0.038, 0.09], [0.036, 0.088], [0.036, 0.084], [0.034, 0.083]];
+  const housing = new THREE.LatheGeometry(shellProfile.map(([r, h]) => new THREE.Vector2(r, h)), 28);
+  const face = new THREE.CircleGeometry(0.035, 28).rotateX(-Math.PI / 2);
   for (const [y, flip] of [[0.22, 1], [1.76, -1]] as const) {
-    const can = new Swarm(new THREE.CylinderGeometry(0.046, 0.046, 0.09, 16, 1, true), M.steel(1), N);
-    const tops = new Swarm(new THREE.CircleGeometry(0.036, 16).rotateX(-flip * Math.PI / 2), grille, N);
-    const rims = new Swarm(new THREE.RingGeometry(0.036, 0.046, 16).rotateX(-flip * Math.PI / 2), M.steel(), N);
-    for (let i = 0; i < N; i++) { const x = ((i % K) - (K - 1) / 2) * P, z = (Math.floor(i / K) - (K - 1) / 2) * P; can.put(i, x, y + flip * 0.075, z);
-      rims.put(i, x, y + flip * 0.12, z);
-      tops.put(i, x, y + flip * 0.12, z);
+    const can = new Swarm(housing, M.steel(1), N), tops = new Swarm(face, grille, N);
+    const turn = flip === 1 ? 0 : Math.PI;
+    for (let i = 0; i < N; i++) {
+      const x = ((i % K) - (K - 1) / 2) * P, z = (Math.floor(i / K) - (K - 1) / 2) * P;
+      can.put(i, x, y + flip * 0.03, z, turn);
+      tops.put(i, x, y + flip * 0.113, z, turn);
     }
-    can.done(); tops.done(); rims.done(); root.add(rims.mesh);
+    can.done(); tops.done();
     root.add(can.mesh, tops.mesh, G.box(K * P + 0.12, 0.03, K * P + 0.12, M.pcb(), [0, y + flip * 0.015, 0], 0.004), G.box(K * P + 0.18, 0.06, K * P + 0.18, M.dark(), [0, y - flip * 0.03, 0]));
   }
   const half = (K * P) / 2 + 0.04;

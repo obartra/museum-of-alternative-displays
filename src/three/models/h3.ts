@@ -133,7 +133,7 @@ export function led(): Built {
   const COLS = 32, ROWS = 16, P = 0.07, N = COLS * ROWS;
   // A lamp is a bullet: a short barrel standing out of the mask and a domed end. Oval, taller than wide, which throws
   // its light wide to the sides and keeps it off the sky. Only what stands clear of the mask is built.
-  const bullet = (r: number) => new THREE.LatheGeometry([[1, 0], [1, 0.6], [0.8, 1.2], [0.42, 1.55], [0, 1.65]].map(([x, y]) => new THREE.Vector2(x * r, y * r)), 10).rotateX(Math.PI / 2).scale(1, 1.3, 1);
+  const bullet = (r: number) => new THREE.LatheGeometry([[1, 0], [1, 0.65], [0.951, 0.96], [0.809, 1.238], [0.588, 1.459], [0.309, 1.601], [0, 1.65]].map(([x, y]) => new THREE.Vector2(x * r, y * r)), 16).rotateX(Math.PI / 2).scale(1, 1.3, 1);
   // side by side, as on an outdoor tile: from across the hall the three merge into one colour
   const domes = new Swarm(bullet(0.0088), M.plastic(0xffffff, 0.25), N * 3);
   const light = lamps(bullet(0.0102), N * 3);
@@ -698,15 +698,29 @@ export function flexible(): Built {
   geo.computeVertexNormals();
   const front = new THREE.Mesh(geo, M.lit(s, 1.45, 0.5));
   const backMat = M.plastic(0x1c1d20, 0.5); backMat.side = THREE.BackSide;
-  const back = new THREE.Mesh(geo, backMat);
+  // Offset the backing along the local normal so that it follows the drum
+  // as well as the S bend. Close both long edges with folded metal seals.
+  const backing = geo.clone(), q = backing.attributes.position;
   const steel = M.steel(1), plate = M.steel(), dark = M.dark(), black = M.black(), rubber = M.rubber();
-  // Non-emitting edge seals follow the sampled profile all the way round the drum.
-  for (const sign of [-1, 1]) {
-    const edge = new THREE.PlaneGeometry(0.014, 1, 1, ROWS);
-    for (let i = 0; i < p.count; i++) edge.attributes.position.setXYZ(i,
-      sign * 0.856 + edge.attributes.position.getX(i), p.getY(i), p.getZ(i));
-    edge.computeVertexNormals(); made.add(new THREE.Mesh(edge, plate));
+  const seal: [number, number][] = [];
+  for (let i = 0; i < p.count; i++) {
+    const n = geo.attributes.normal;
+    q.setXYZ(i, p.getX(i), p.getY(i) - 0.0028 * n.getY(i), p.getZ(i) - 0.0028 * n.getZ(i));
+    if (i % 2 === 0) seal.push([p.getZ(i), p.getY(i)]);
   }
+  for (let i = p.count - 2; i >= 0; i -= 2) seal.push([q.getZ(i), q.getY(i)]);
+  backing.computeVertexNormals();
+  const back = new THREE.Mesh(backing, backMat);
+  for (const sign of [-1, 1]) made.add(G.profile(seal, 0.014, plate, [sign * 0.857, 0, 0], 0));
+  // The clamp hides the upper cut. The lower cut is visible inside the roll.
+  const end = p.count - 2;
+  const lip = new THREE.PlaneGeometry(1.7, 0.0028);
+  for (let i = 0; i < 4; i++) {
+    const v = i < 2 ? p : q, j = end + i % 2;
+    lip.attributes.position.setXYZ(i, v.getX(j), v.getY(j), v.getZ(j));
+  }
+  lip.computeVertexNormals();
+  made.add(new THREE.Mesh(lip, plate));
   // the sheet winds on to a drum that lies in a housing open to the front and the top
   const drum = can(R, 1.98, M.plastic(0x0e0f10, 0.35), [0, YC, ZC], 40); drum.rotation.z = Math.PI / 2;
   const shell: [number, number][] = [];
@@ -723,7 +737,7 @@ export function flexible(): Built {
   made.add(lead([[-1.1, YC, ZC], [-1.13, YC - 0.03, ZC - 0.01], [-1.128, 0.13, ZC - 0.08], [-1.1, 0.062, ZC - 0.17]], 0.01, black, 14));
   // a bar clamps the free edge and keeps it flat across the width. It hangs between two posts that stand beside the
   // sheet and not behind it
-  made.add(G.box(1.76, 0.057, 0.018, dark, [0, TOP - 0.018, ZT + 0.021], 0));
+  made.add(G.box(1.76, 0.057, 0.031, dark, [0, TOP - 0.018, ZT + 0.0145], 0));
   made.add(heads(Array.from({ length: 9 }, (_, i): V3 => [(i - 4) * 0.21, TOP - 0.015, ZT + 0.031]), 0.012, plate, [0, 0, 1]));
   made.add(G.rbox(2.24, 0.05, 0.03, 0.012, plate, [0, TOP + 0.01, ZT]));
   for (const x of [-1.1, 1.1]) {

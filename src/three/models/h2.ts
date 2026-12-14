@@ -640,7 +640,7 @@ export function nixie(): Built {
   const ORDER = [6, 7, 5, 8, 4, 3, 9, 2, 0, 1], zOf = (d: number) => (4.5 - ORDER.indexOf(d)) * 0.03;
   // All six tubes are alike inside, so every shape is made once and shared.
   const stack = G.merge(ORDER.map((d) => sheetNumeral(d, zOf(d), 0.009, 0.115)));
-  const glowing = (d: number, r: number) => G.merge(numeralCurves(d).map((c) => new THREE.TubeGeometry(c, Math.max(16, c.points.length * 6), r, 10, c.closed).translate(0, 0, zOf(d))));
+  const glowing = (d: number, r: number) => G.merge(numeralCurves(d).map((c) => new THREE.TubeGeometry(c, Math.max(16, c.points.length * 6), r, 14, c.closed).translate(0, 0, zOf(d))));
   const core = ORDER.map((_, d) => glowing(d, 0.016)), sheath = ORDER.map((_, d) => glowing(d, 0.039));
   const shell = envelopeGeo(0.29, 1.3);
   const cage = new THREE.CylinderGeometry(0.235, 0.235, 0.98, 48, 1, true).translate(0, 0.62, 0);
@@ -1063,15 +1063,15 @@ export function fed(): Built {
     hole.absarc(0, rowZ(r), 0.017, 0, Math.PI * 2, true);
     strip.holes.push(hole);
   }
-  const foil = new THREE.ShapeGeometry(strip, 6).rotateX(-Math.PI / 2);
-  const edges = [-half, half].map(x => new THREE.PlaneGeometry(D, 0.004).rotateY(Math.PI / 2).translate(x, -0.002, 0));
-  const gate = new Swarm(G.merge([foil, ...edges]),
-    new THREE.MeshStandardMaterial({ color: 0x80939f, metalness: 0.65, roughness: 0.38, side: THREE.DoubleSide }), COLS * 3);
-  const tips = new Swarm(new THREE.ConeGeometry(0.014, 0.11, 10, 1, true), M.dark(), N * 3);
+  // A closed foil gives the cut ends, undersides and aperture walls the
+  // same thickness. Extrude towards +y from the top of the dielectric.
+  const foil = new THREE.ExtrudeGeometry(strip, { depth: 0.004, bevelEnabled: false, curveSegments: 12 }).rotateX(-Math.PI / 2);
+  const gate = new Swarm(foil, new THREE.MeshStandardMaterial({ color: 0x80939f, metalness: 0.65, roughness: 0.38 }), COLS * 3);
+  const tips = new Swarm(new THREE.ConeGeometry(0.014, 0.11, 18), M.dark(), N * 3);
   const insulator = M.glass(0xd8cba6, 0.06, 0.26);
   insulator.specularIntensity = 0.1;
   insulator.forceSinglePass = true;
-  const wells = new Swarm(new THREE.CylinderGeometry(0.019, 0.019, 0.116, 10, 1, true), insulator, N * 3);
+  const wells = new Swarm(new THREE.CylinderGeometry(0.019, 0.019, 0.116, 24, 1, true), insulator, N * 3);
   const pos = new Float32Array(N * 3 * 6), col = new Float32Array(pos.length);
   for (let c = 0; c < COLS * 3; c++) {
     const x = stripeX(c);
@@ -1145,7 +1145,7 @@ export function eggcrate(): Built {
   at.push([0, P, 0], [0, -P, 0]);
   // One lamp, screwed into its holder at the back of a cell: a clear glass globe, and inside it the filament on two
   // wires that rise from a glass stem. Reuse one set of parts in all 142 sockets.
-  const globe = new THREE.LatheGeometry([[0.027, -0.052], [0.034, -0.04], [0.045, -0.024], [0.05, -0.004], [0.048, 0.014], [0.037, 0.034], [0.02, 0.046], [0, 0.05]].map(([r, y]) => new THREE.Vector2(r, y)), 16).rotateX(Q);
+  const globe = new THREE.LatheGeometry([[0.027, -0.052], [0.034, -0.04], [0.045, -0.024], [0.05, -0.004], [0.048, 0.014], [0.037, 0.034], [0.02, 0.046], [0, 0.05]].map(([r, y]) => new THREE.Vector2(r, y)), 24).rotateX(Q);
   const brass = ink(0x886138), wire = ink(0xbab3a7), stem = ink(0x777a7c);
   const works = weld(M.plastic(0xffffff, 0.43),
     new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.031, 0.015, 16).rotateX(Q).translate(0, 0, -0.032), brass),
@@ -1162,7 +1162,7 @@ export function eggcrate(): Built {
     root.add(part.mesh);
   }
   // Two nested shells give the hot centre a whiter light than the globe around it.
-  const light = lamps(G.merge([new THREE.SphereGeometry(0.049, 20, 9), new THREE.SphereGeometry(0.029, 10, 5)]), N);
+  const light = lamps(G.merge([new THREE.SphereGeometry(0.046, 24, 14), new THREE.SphereGeometry(0.029, 16, 10)]), N);
   const bloom = glows(N, 0.3);
   at.forEach(([x, y], i) => { light.put(i, x, y, 0.004); bloom.pos.set([x, y, 0.06], i * 3); });
   light.done(); bloom.flush(true);
@@ -1489,7 +1489,7 @@ export function newsZipper(): Built {
   }
   const N = at.length;
   const sockets = new Swarm(new THREE.CylinderGeometry(0.012, 0.012, 0.025, 8), black, N);
-  const light = lamps(new THREE.SphereGeometry(0.0145, 10, 6), N);
+  const light = lamps(new THREE.SphereGeometry(0.0145, 12, 8), N);
   at.forEach(([x, y, z], i) => {
     const side = i < colsA * ROWS;
     if (side) sockets.mesh.setMatrixAt(i, new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(x, y, z - 0.02));

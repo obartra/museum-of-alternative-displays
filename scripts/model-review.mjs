@@ -83,12 +83,14 @@ async function checkModels(ids) {
   const { builders } = await import('/src/three/models/index.ts');
   const { THREE } = await import('/src/three/kit.ts');
   const camera = new THREE.PerspectiveCamera(40, 390 / 844, 0.01, 100);
-  camera.position.set(0.1, 1.3, 3);
-  camera.lookAt(0, 1, 0);
-  camera.updateMatrixWorld();
-  let views = 0, updates = 0;
+  let views = 0, updates = 0, maxOilError = 0;
   for (const id of ids) {
     const piece = builders[id]();
+    camera.position.set(0.1, 1.3, 3);
+    camera.lookAt(0, 1, 0);
+    camera.fov = 40;
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
     const geometries = new Set();
     const check = (ok, detail) => {
       if (!ok) throw new Error(id + ' has invalid ' + detail);
@@ -108,13 +110,84 @@ async function checkModels(ids) {
       });
     };
     for (const t of [0, 0.01, 1.6, 2.8, 4.75, 7.9, 13.99, 14, 20, 28, 39.99, 40, 41]) step(t, t < 10 ? 1 : 0);
-    for (const view of Object.keys(piece.views ?? {})) step(42 + views++ / 100, 1, view);
+    for (const [view, spot] of Object.entries(piece.views ?? {})) {
+      const root = piece.root;
+      camera.position.fromArray(spot.at);
+      if (spot.room) {
+        const box = new THREE.Box3().setFromObject(root);
+        const size = box.getSize(new THREE.Vector3());
+        const scale = Math.min(1.95 / Math.max(size.x, size.z), 1.5 / size.y);
+        const origin = box.getCenter(new THREE.Vector3());
+        origin.y = box.min.y;
+        camera.position.y -= 0.22;
+        camera.position.divideScalar(scale).add(origin);
+      } else root.localToWorld(camera.position);
+      camera.lookAt(root.localToWorld(new THREE.Vector3(...spot.to)));
+      camera.fov = spot.fov ?? 32;
+      camera.updateProjectionMatrix();
+      camera.updateMatrixWorld();
+      step(42 + views++ / 100, 1, view);
+    }
+
+    if (id === 'integral-imaging') {
+      // On the reconstructed picture a foreground dot moves left when
+      // the observer moves right and down (in canvas coordinates) on rising.
+      const centre = (x, y) => {
+        camera.position.set(x, y, 2);
+        camera.lookAt(0, 0.9, 0);
+        camera.updateMatrixWorld();
+        step(50, 1);
+        const canvas = piece.surface;
+        const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+        let sx = 0, sy = 0, n = 0;
+        for (let i = 0; i < pixels.length; i += 4) {
+          if (pixels[i] < 240 || pixels[i + 1] > 110) continue;
+          sx += (i / 4) % canvas.width;
+          sy += Math.floor(i / 4 / canvas.width);
+          n++;
+        }
+        check(n > 0, 'missing foreground');
+        return [sx / n, sy / n];
+      };
+      check(centre(-0.5, 0.9)[0] > centre(0.5, 0.9)[0], 'horizontal parallax');
+      check(centre(0, 0.4)[1] < centre(0, 1.4)[1], 'vertical parallax');
+    }
+    if (id === 'electrowetting') {
+      // Independently integrate the animated surface, including partially
+      // retracted cells. The sealed tray has 0.199 units of clearance.
+      const g = [...geometries].find(o => o.attributes.aDrop);
+      const { position, aDrop, aState } = g.attributes;
+      const points = Array.from({ length: position.count }, () => new THREE.Vector3());
+      const tmp = new THREE.Vector3();
+      let reference;
+      for (let frame = 0; frame < 90; frame++) {
+        step(50 + frame / 60, 1);
+        for (let cell = 0; cell < aState.count; cell++) {
+          points.forEach((p, i) => {
+            p.fromBufferAttribute(position, i).lerp(tmp.fromBufferAttribute(aDrop, i), aState.getX(cell));
+            p.y *= aState.getY(cell);
+            check(p.y >= 0 && p.y < 0.199, 'oil height');
+          });
+          let volume = 0;
+          const ix = g.index.array;
+          for (let j = 0; j < ix.length; j += 3) {
+            const a = points[ix[j]], b = points[ix[j + 1]], c = points[ix[j + 2]];
+            const area = (b.z - a.z) * (c.x - a.x) - (b.x - a.x) * (c.z - a.z);
+            check(area > 0, 'inverted oil surface');
+            volume += area * (a.y + b.y + c.y) / 6;
+          }
+          reference ??= volume;
+          maxOilError = Math.max(maxOilError, Math.abs(volume / reference - 1));
+        }
+      }
+      check(maxOilError < 1e-5, 'oil volume drift ' + maxOilError);
+    }
     for (const g of geometries) {
       for (const attr of Object.values(g.attributes)) check(attr.array.every(Number.isFinite), 'vertex data');
       if (g.index) check(g.index.array.every(i => i < g.attributes.position.count), 'triangle indices');
     }
   }
-  return { models: ids.length, views, updates };
+  return { models: ids.length, views, updates, maxOilError };
 }
 
 const checking = process.argv.includes('--check');
@@ -124,13 +197,18 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME, args
 ] });
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, timezoneId: 'UTC' });
+  const errors = [];
+  page.on('pageerror', err => errors.push(err.message));
+  page.on('console', msg => { if (msg.type() === 'error' && msg.text().includes('WebGL')) errors.push(msg.text()); });
   await page.clock.setFixedTime(new Date('2026-01-02T12:38:56Z'));
   await page.route(base, route => route.fulfill({ contentType: 'text/html', body: '<!doctype html><canvas></canvas>' }));
   await page.goto(base);
   const ids = selected ?? await page.evaluate(async () => Object.keys((await import('/src/three/models/index.ts')).builders));
   for (const id of ids) if (!shots[id]) throw new Error('Missing comparison camera for ' + id);
   if (checking) console.log(await page.evaluate(checkModels, ids));
+  else if (process.argv.includes('--angles')) await angles(page, ids);
   else await capture(page, ids);
+  if (errors.length) throw new Error(errors.join('\n'));
 } finally {
   await browser.close();
 }
@@ -183,5 +261,85 @@ async function capture(page, ids) {
     console.log(id, result.counts);
     writeFileSync(join(out, id + '.webp'), Buffer.from(result.image.split(',')[1], 'base64'));
     writeFileSync(join(out, id + '.json'), JSON.stringify(result.counts) + '\n');
+  }
+}
+
+// Neutral inspection lighting, no plinth or floor. Fit the same physical envelope
+// at every angle, ignoring virtual scenes behind windows as Stage.setPiece does.
+async function angles(page, ids) {
+  const studio = await page.evaluateHandle(async () => {
+    const { THREE } = await import('/src/three/kit.ts');
+    const { builders } = await import('/src/three/models/index.ts');
+    const { RoomEnvironment } = await import('/node_modules/three/examples/jsm/environments/RoomEnvironment.js');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true, preserveDrawingBuffer: true });
+    renderer.setSize(288, 240);
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xb0b7bd);
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const room = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(room).texture;
+    scene.environmentIntensity = 0.28;
+    room.dispose();
+    pmrem.dispose();
+    const key = new THREE.DirectionalLight(0xfff8ee, 1.5);
+    key.position.set(3, 5, 4);
+    scene.add(key, new THREE.HemisphereLight(0xffffff, 0xadc4dd, 0.65));
+    return { THREE, builders, renderer, scene };
+  });
+  for (const id of ids) {
+    const strip = await studio.evaluate(({ THREE, builders, renderer, scene }, id) => {
+      let seed = 42;
+      const random = Math.random;
+      Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+      const piece = builders[id]();
+      Math.random = random;
+      const root = piece.root;
+      const aside = [];
+      root.traverse(o => { if (o.userData.noFit && o.parent) aside.push([o, o.parent]); });
+      for (const [o] of aside) o.removeFromParent();
+      root.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(root);
+      for (const [o, parent] of aside) parent.add(o);
+      const centre = box.getCenter(new THREE.Vector3());
+      scene.add(root);
+      const views = [[0, 6], [64, 17], [162, 12], [-84, 4], [24, 70], [-135, -32]];
+      const canvas = document.createElement('canvas');
+      const { width, height } = renderer.domElement;
+      canvas.width = width * views.length;
+      canvas.height = height;
+      const ctx = canvas.getContext('2d');
+      const camera = new THREE.PerspectiveCamera(34, width / height, 0.005, 200);
+      const slope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      views.forEach(([az, el], index) => {
+        const dir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - el), THREE.MathUtils.degToRad(az));
+        camera.position.copy(centre).add(dir);
+        camera.lookAt(centre);
+        const inverse = camera.quaternion.clone().invert();
+        let distance = 0;
+        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+          const p = new THREE.Vector3(x, y, z).sub(centre).applyQuaternion(inverse);
+          distance = Math.max(distance, p.z + 1.08 * Math.max(Math.abs(p.x) / camera.aspect, Math.abs(p.y)) / slope);
+        }
+        camera.position.copy(centre).addScaledVector(dir, distance);
+        camera.updateMatrixWorld();
+        piece.update?.({ camera, lights: 1, t: 2.8 });
+        renderer.render(scene, camera);
+        if (!renderer.info.render.calls || renderer.getContext().isContextLost()) throw new Error('Empty render for ' + id);
+        ctx.drawImage(renderer.domElement, width * index, 0);
+      });
+      scene.remove(root);
+      root.traverse(o => {
+        o.geometry?.dispose();
+        if (o.isInstancedMesh) o.dispose();
+        for (const mat of [o.material].flat().filter(Boolean)) {
+          for (const v of Object.values(mat)) if (v?.isTexture) v.dispose();
+          mat.dispose();
+        }
+      });
+      return canvas.toDataURL('image/webp', 0.94);
+    }, id);
+    writeFileSync(join(out, id + '-angles.webp'), Buffer.from(strip.split(',')[1], 'base64'));
+    console.log(id);
   }
 }
