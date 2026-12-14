@@ -1585,9 +1585,10 @@ export function newsZipper(): Built {
   bloom.flush(true);
   root.add(bloom.points);
   // inside, behind the long face: the track, a row of brushes over it, and the holder of metal letters riding along
-  const TY = 0.62, TZ = -0.55, BX0 = CX - 0.9, BCOLS = 16;
+  const TY = 0.62, TZ = -0.55, BX0 = CX - 0.9, BCOLS = 16, pitch = 0.03;
+  const brushX = (c: number) => BX0 + (c - BCOLS / 2 + 0.5) * pitch;
   root.add(G.box(FA - 0.1, 0.05, 0.3, dark, [CX - FA / 2, TY - 0.06, TZ], 0.006));
-  for (const sz of [-1, 1]) root.add(G.box(FA - 0.1, 0.025, 0.02, M.steel(0), [CX - FA / 2, TY - 0.025, TZ + sz * 0.13], 0));
+  for (const sz of [-1, 1]) root.add(G.box(FA - 0.1, 0.031, 0.02, M.steel(0), [CX - FA / 2, TY - 0.0195, TZ + sz * 0.124], 0));
   for (const x of [CX - FA + 0.15, CX - 0.15]) root.add(G.box(0.05, TY - 0.08, 0.05, M.steel(1), [x, (TY - 0.08) / 2, TZ], 0.004));
   // the brush block: one brush to each lamp of a column, across sixteen columns, and the cable bundle up to the band
   root.add(G.box(BCOLS * 0.03 + 0.06, 0.06, 0.3, M.enamel(0x2f3a42), [BX0, TY + 0.17, TZ], 0.008));
@@ -1601,11 +1602,14 @@ export function newsZipper(): Built {
     new THREE.BoxGeometry(0.006, 0.104, 0.006).translate(0, -0.012, 0),
     new THREE.BoxGeometry(0.014, 0.008, 0.009).translate(0, -0.068, 0),
   ]), M.copper(), BCOLS * ROWS);
-  for (let c = 0; c < BCOLS; c++) for (let r = 0; r < ROWS; r++) brushes.put(c * ROWS + r, BX0 + (c - BCOLS / 2 + 0.5) * 0.03, TY + 0.1, TZ + (r - ROWS / 2 + 0.5) * 0.02);
+  for (let c = 0; c < BCOLS; c++) for (let r = 0; r < ROWS; r++) brushes.put(c * ROWS + r, brushX(c), TY + 0.1, TZ + (r - ROWS / 2 + 0.5) * 0.02);
   brushes.done(); brushes.mesh.userData.noShadow = true;
   root.add(brushes.mesh, G.wire([[BX0, TY + 0.2, TZ], [BX0, TY + 0.5, TZ + 0.1], [BX0 + 0.2, BY - 0.25, -0.15], [BX0 + 0.3, BY - 0.25, -0.13]], 0.03, M.rubber(), false, 8));
   // the letters: little raised blocks of metal on a Bakelite strip, one block where a lamp is to light
-  const MAXL = 900;
+  // Allow one extra column at each end as the carrier crosses a pitch.
+  const firstColumn = Math.floor((CX - FA + 0.15 - brushX(0)) / pitch);
+  const last = Math.ceil((CX - 0.15 - brushX(0)) / pitch) + 1;
+  const MAXL = (last - firstColumn + 1) * ROWS;
   const strip = G.box(FA - 0.2, 0.012, 0.26, M.plastic(0x3b2418, 0.4), [CX - FA / 2, TY + 0.002, TZ], 0);
   root.add(strip);
   const metal = new Swarm(new THREE.BoxGeometry(0.026, 0.02, 0.016), M.steel(0), MAXL);
@@ -1653,12 +1657,14 @@ export function newsZipper(): Built {
       }
       // on the track the letters ride towards the brushes at the same pace
       let k = 0;
-      const pitch = 0.03, frac = off - Math.floor(off);
-      for (let j = -28; j < 34 && k < MAXL; j++) {
-        const col = message[(((Math.floor(off) + j) % L) + L) % L];
-        const x = BX0 + (j - frac) * pitch;
+      // Centre the type under each shoe halfway through its lamp interval.
+      // At the transition the shoe spans the narrow gap to the next letter.
+      const frac = off - lastColumn;
+      for (let j = firstColumn; j <= last; j++) {
+        const col = message[((lastColumn + j) % L + L) % L];
+        const x = brushX(j) + (0.5 - frac) * pitch;
         if (x < CX - FA + 0.15 || x > CX - 0.15) continue;
-        for (let r = 0; r < ROWS && k < MAXL; r++) if (col[r]) metal.put(k++, x, TY + 0.018, TZ + (r - ROWS / 2 + 0.5) * 0.02);
+        for (let r = 0; r < ROWS; r++) if (col[r]) metal.put(k++, x, TY + 0.018, TZ + (r - ROWS / 2 + 0.5) * 0.02);
       }
       metal.mesh.count = k;
       metal.done();

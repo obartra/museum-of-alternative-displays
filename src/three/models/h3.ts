@@ -715,7 +715,7 @@ export function flexible(): Built {
   const root = G.group(), made = G.group();
   const s = screen(512, 448);
   // the drum, where the sheet leaves it (at the front, going straight up), and the bar that holds its free edge
-  const YC = 0.25, ZC = -0.06, R = 0.15, RS = R + 0.003, ZF = ZC + RS, TOP = 1.66, ZT = -0.243, WRAP = 1.0, ROWS = 72;
+  const YC = 0.25, ZC = -0.06, R = 0.15, RS = R + 0.0036, ZF = ZC + RS, TOP = 1.66, ZT = -0.243, WRAP = 1.0, ROWS = 72;
   // The line of the sheet seen from the side, in small steps: the last of a turn still on the drum, then up from the
   // front of the drum, forward in a belly, and back to the bar. It stands upright at both ends, which makes the S.
   const side: [number, number][] = [];
@@ -757,6 +757,19 @@ export function flexible(): Built {
   const back = new THREE.Mesh(backing, backMat);
   for (const sign of [-1, 1]) made.add(G.profile(seal, 0.014, plate, [sign * 0.857, 0, 0], 0));
   // The clamp hides the upper cut. The lower cut is visible inside the roll.
+  // Capture the end against the drum with a thin curved clamp and
+  // flush fasteners. Its radius clears the inside of the outer housing.
+  const clamp: [number, number][] = [];
+  for (const r of [RS - 0.001, RS + 0.005]) for (let i = 0; i <= 6; i++) {
+    const a = -WRAP + (r < RS ? i : 6 - i) * 0.03;
+    clamp.push([ZC + r * Math.cos(a), YC + r * Math.sin(a)]);
+  }
+  made.add(G.profile(clamp, 1.75, dark, undefined, 0));
+  const a = -WRAP + 0.09;
+  for (let i = -4; i <= 4; i++) {
+    const onDrum = (r: number): V3 => [i * 0.21, YC + r * Math.sin(a), ZC + r * Math.cos(a)];
+    made.add(G.rod(onDrum(RS + 0.004), onDrum(RS + 0.008), 0.008, plate, 8));
+  }
   const end = p.count - 2;
   const lip = new THREE.PlaneGeometry(1.7, 0.0028);
   for (let i = 0; i < 4; i++) {

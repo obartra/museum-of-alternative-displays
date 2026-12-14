@@ -400,26 +400,36 @@ export function pov(): Built {
   // the rear and the cut edges, including the tips of the blade.
   const laminate = M.plastic(0x20262b, 0.52);
   laminate.transparent = true;
-  const ledMat = M.glow(0x9fe0ff, 2);
+  const s = screen(512, 512);
+  const ledMat = M.glow(0xffffff, 2);
+  ledMat.color.setHex(0x686e72);
+  ledMat.emissiveMap = s.tex;
   // the hub that carries the blade, with the cap that clamps it
   rotor.add(G.cyl(0.09, 0.04, dark, undefined, 24).rotateX(T), stub(0.05, 0.012, steel, [0, 0, 0.026], 16).rotateX(T), hush(screws([[0.03, 0.03, 0.03], [-0.03, 0.03, 0.03], [0.03, -0.03, 0.03], [-0.03, -0.03, 0.03]], 0.009)));
   const drivers: THREE.BufferGeometry[] = [];
   const chip = M.plastic(0x101114, 0.5); chip.transparent = true;
   const bulbs: THREE.BufferGeometry[] = [];
-  for (const s of [1, -1]) {
-    const arm = G.rbox(0.075, 0.98, 0.016, 0.002, laminate, [0, s * 0.5, 0]);
+  for (const sign of [1, -1]) {
+    const arm = G.rbox(0.075, 0.98, 0.016, 0.002, laminate, [0, sign * 0.5, 0]);
     arm.add(G.plane(0.071, 0.976, armMat, [0, 0, 0.0083]));
-    arm.rotation.z = s > 0 ? 0 : Math.PI;
+    arm.rotation.z = sign > 0 ? 0 : Math.PI;
     rotor.add(arm);
     // Carry the six driver packages above their printed footprints as the arms rotate.
     for (let i = 2; i < count; i += 6) drivers.push(new THREE.BoxGeometry(0.013, 0.02, 0.005)
-      .translate(s * 0.022, s * (first + i * pitch - 0.026), 0.0109));
+      .translate(sign * 0.022, sign * (first + i * pitch - 0.026), 0.0109));
     // eighteen lamps each side of the hub, all one piece of light
-    for (let i = 0; i < count; i++) bulbs.push(new THREE.BoxGeometry(0.026, 0.024, 0.006).translate(0, s * (first + i * pitch), 0.0113));
+    for (let i = 0; i < count; i++) bulbs.push(new THREE.BoxGeometry(0.026, 0.024, 0.006).translate(0, sign * (first + i * pitch), 0.0113));
   }
-  rotor.add(hush(new THREE.Mesh(G.merge(bulbs), ledMat)), hush(new THREE.Mesh(G.merge(drivers), chip)));
+  // Each package samples the artwork at its own instantaneous position.
+  // Keep the texture on the GPU, shared with the persistence disc.
+  const packages = G.merge(bulbs);
+  const uv = packages.attributes.uv as THREE.BufferAttribute;
+  uv.setUsage(THREE.DynamicDrawUsage);
+  const verticesPerLamp = uv.count / bulbs.length;
+  const lights = hush(new THREE.Mesh(packages, ledMat));
+  lights.name = 'Rotor emitters';
+  rotor.add(lights, hush(new THREE.Mesh(G.merge(drivers), chip)));
   fuse(root, [rotor]);
-  const s = screen(512, 512);
   const imgMat = M.add(s, 0xffffff, 0);
   // A single row of forward-facing emitters cannot write a mirrored
   // duplicate in the air behind the motor.
@@ -432,7 +442,7 @@ export function pov(): Built {
   return {
     root, views: { spin: { at: [0, 1.35, 3.4], to: [0, 1.25, 0], fov: 34, play: 0.15 }, bar: { at: [0.85, 1.6, 1.6], to: [0.25, 1.35, 0.05], fov: 32 } }, inDark: 'glows', glow: 0x7fd0ff, view: [16, 6], surface: s.canvas,
     update: ({ t, view }) => {
-      const dt = Math.min(0.1, t - last); last = t;
+      const dt = THREE.MathUtils.clamp(t - last, 0, 0.1); last = t;
       // spin up, hold, spin down: at low speed you can see it is only a bar. A view can hold it fast or slow
       const u = (t + 3.2) % 14;
       const cycle = u < 2 ? 0.12 : u < 4 ? 0.12 + ((u - 2) / 2) * 0.88 : u < 12 ? 1 : 1 - ((u - 12) / 2) * 0.88;
@@ -440,6 +450,12 @@ export function pov(): Built {
       held = !view ? cycle : held < 0 ? want : held + (want - held) * Math.min(1, dt * 1.5);
       const speed = held;
       angle += dt * speed * 42; rotor.rotation.z = angle;
+      const dx = -0.5 * Math.sin(angle), dy = 0.5 * Math.cos(angle);
+      for (let i = 0; i < bulbs.length; i++) {
+        const r = (i < count ? 1 : -1) * (first + (i % count) * pitch);
+        for (let v = 0; v < verticesPerLamp; v++) uv.setXY(i * verticesPerLamp + v, 0.5 + dx * r, 0.5 + dy * r);
+      }
+      uv.needsUpdate = true;
       const k = Math.max(0, (speed - 0.35) / 0.65);
       imgMat.opacity = k; chip.opacity = armMat.opacity = laminate.opacity = 1 - 0.8 * k;
       c.fillStyle = '#000'; c.fillRect(0, 0, 512, 512);

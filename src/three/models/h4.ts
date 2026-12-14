@@ -955,19 +955,34 @@ export function hiddenLcd(): Built {
   const film = new THREE.Mesh(new THREE.CircleGeometry(R, 64), new THREE.MeshPhysicalMaterial({ color: 0x40464b, transparent: true, opacity: 0.16, roughness: 0.08, clearcoat: 1 }));
   film.position.set(fx, fy, fz + 0.002);
   const annulus = (r0: number, r1: number) => { const sh = new THREE.Shape(); sh.absarc(0, 0, r1, 0, Math.PI * 2, false); const h = new THREE.Path(); h.absarc(0, 0, r0, 0, Math.PI * 2, true); sh.holes.push(h); return sh; };
-  const DIAL = R + 0.075;
+  const DIAL = R + 0.075, rimRadius = R + 0.034, tyreRadius = 0.026;
+  // Leave the lower sector open for the drive. The knurls must also clear
+  // the inner edge of the fixed scale all the way around the dial.
+  const relief = 0.1, start = -Math.PI / 2 + relief, end = 3 * Math.PI / 2 - relief;
+  const dial = new THREE.Shape();
+  dial.absarc(0, 0, DIAL, start, end, false);
+  dial.absarc(0, 0, rimRadius + 0.003, end, start, true);
+  dial.closePath();
   // At 45 degrees both orientations transmit half the light. Blend towards that
   // neutral field rather than showing the unfiltered white panel through the disc.
   const half = new THREE.Mesh(disc.geometry, new THREE.MeshBasicMaterial({ color: 0xbcbcbc }));
   half.position.set(fx, fy, fz - 0.001);
-  root.add(half, disc, film, G.extruded(annulus(R + 0.03, DIAL), 0.02, black, [fx, fy, fz - 0.004], 0.004));
-  const ticks = new Swarm(new THREE.BoxGeometry(0.005, 1, 0.003), M.paper(0xe8e4da), 24);
-  for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, long = i % 6 === 0 ? 0.03 : 0.016, rr = DIAL - 0.006 - long / 2; ticks.put(i, fx + Math.sin(a) * rr, fy + Math.cos(a) * rr, fz + 0.0075, 0, 0, -a, 1, long, 1); }
+  root.add(half, disc, film, G.extruded(dial, 0.02, black, [fx, fy, fz - 0.004], 0.001));
+  const ticks = new Swarm(new THREE.BoxGeometry(0.005, 1, 0.003), M.paper(0xe8e4da), 23);
+  for (let i = 0, k = 0; i < 24; i++) {
+    if (i === 12) continue;
+    const a = i * Math.PI / 12, long = i % 6 === 0 ? 0.03 : 0.016, rr = DIAL - 0.006 - long / 2;
+    ticks.put(k++, fx + Math.sin(a) * rr, fy + Math.cos(a) * rr, fz + 0.0075, 0, 0, -a, 1, long, 1);
+  }
   ticks.done(); ticks.mesh.userData.noShadow = true; root.add(ticks.mesh);
   // the turning ring: knurled at its rim, with a lit mark that shows the angle of the filter against the dial
   const turner = G.group(G.extruded(annulus(R - 0.004, R + 0.028), 0.024, M.plastic(0x16181a, 0.35), [0, 0, 0], 0.004));
-  const knurl = new Swarm(new THREE.BoxGeometry(0.008, 0.008, 0.02), M.plastic(0x16181a, 0.35), 72);
-  for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2; knurl.put(i, Math.sin(a) * (R + 0.03), Math.cos(a) * (R + 0.03), 0, 0, 0, -a); }
+  // The tyre rolls on a continuous shoulder behind the knurling.
+  const shoulder = G.lathe([[0.327, -0.01], [rimRadius, -0.01], [rimRadius, -0.003], [0.327, -0.003]], steel, 128);
+  shoulder.rotation.x = T;
+  turner.add(shoulder);
+  const knurl = new Swarm(new THREE.BoxGeometry(0.008, 0.008, 0.013), M.plastic(0x16181a, 0.35), 72);
+  for (let i = 0; i < 72; i++) { const a = (i / 72) * Math.PI * 2; knurl.put(i, Math.sin(a) * (R + 0.03), Math.cos(a) * (R + 0.03), 0.0035, 0, 0, -a); }
   // The analyser has an axis, with the same transmission after a half turn.
   const axisMark = M.glow(0xffd060, 1.3);
   const neutral = new Swarm(new THREE.BoxGeometry(0.022, 0.022, 0.004), M.glow(0x51bbff, 1.2), 4);
@@ -980,12 +995,15 @@ export function hiddenLcd(): Built {
   knurl.done(); turner.add(knurl.mesh, G.box(0.008, 0.026, 0.004, axisMark, [0, R + 0.014, 0.013], 0));
   turner.position.set(fx, fy, fz + 0.012); root.add(turner);
   // what turns it: a small geared motor under the dial, its rubber wheel against the knurled rim
-  const my = fy - R - 0.1;
-  // Tangent to the outside of the knurls, with the axle seated in the gear case.
-  const driveY = fy - R - 0.034 - 0.026;
-  root.add(weld(can(0.014, 0.032, steel, [fx, driveY, fz + 0.013], 16, 'z'),
-    can(0.008, 0.006, black, [fx, driveY, fz + 0.032], 6, 'z')));
-  root.add(G.rbox(0.12, 0.08, 0.07, 0.01, M.enamel(0x2a3a46), [fx, my, fz - 0.03]), G.cyl(0.026, 0.026, M.rubber(), [fx, driveY, fz + 0.012], 20).rotateX(T));
+  const driveY = fy - rimRadius - tyreRadius, my = driveY - 0.035;
+  const drive = weld(can(tyreRadius, 0.02, M.rubber(), [0, 0, 0], 32, 'z'),
+    can(0.014, 0.032, steel, [0, 0, -0.001], 20, 'z'),
+    can(0.008, 0.006, black, [0, 0, 0.018], 6, 'z'),
+    G.box(0.003, 0.009, 0.002, steel, [0, 0.019, 0.01], 0));
+  turner.name = 'Analyser ring';
+  drive.name = 'Drive wheel';
+  drive.position.set(fx, driveY, fz + 0.012);
+  root.add(drive, G.rbox(0.12, 0.08, 0.07, 0.01, M.enamel(0x2a3a46), [fx, my, fz - 0.03]));
   root.add(G.box(0.05, 0.06, 0.02, steel, [fx - 0.07, fy - R - 0.05, fz - 0.01]), G.box(0.05, 0.06, 0.02, steel, [fx + 0.07, fy - R - 0.05, fz - 0.01]));
   // the dial stands on a post in a heavy round foot, with a clamp where the two meet
   root.add(G.cyl(0.016, my - 0.06, M.steel(1), [fx, 0.03 + (my - 0.06) / 2, fz - 0.03], 16), G.cyl(0.03, 0.05, dark, [fx, my - 0.065, fz - 0.03], 20));
@@ -1007,6 +1025,8 @@ export function hiddenLcd(): Built {
       // a full turn every twenty seconds: the picture is darkest-on-light at 0° and 180°, and reversed at 90° and 270° (set back a little, so a still taken at 2.8 seconds finds it nearly square)
       const a = ((env.t - 2.25) / 20) * Math.PI * 2, c2 = Math.cos(a) ** 2;
       turner.rotation.z = -a;
+      // External rolling contact reverses the rotation at equal surface speed.
+      drive.rotation.z = a * rimRadius / tyreRadius;
       const key = `${now().hhmm}${c2 > 0.5}`;
       if (key !== shown) { shown = key; draw(seen.ctx, c2 < 0.5); seen.tex.needsUpdate = true; }
       // the disc shows the part of the screen behind it, strongest when the filter is square to the panel

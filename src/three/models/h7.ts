@@ -779,7 +779,8 @@ export function retinal(): Built {
   }
   const limbus = hush(new THREE.Mesh(new THREE.TorusGeometry(R * Math.sin(0.42), 0.014, 6, 48), white)); limbus.position.z = R * Math.cos(0.42);
   // the picture lands on the back wall, upside down, as every image in an eye does
-  const retina = G.dish(0.42, -0.13, M.lit(s, 1.3, 0), [0, 0, -R + 0.17]); retina.rotation.z = Math.PI;
+  const radius = 0.42, sag = -0.13, rimZ = -R + 0.17;
+  const retina = G.dish(radius, sag, M.lit(s, 1.3, 0), [0, 0, rimZ]); retina.rotation.z = Math.PI;
   // the nerve leaves at the back, a little to one side. Its cut end shows the artery and the vein that run up its middle
   const nerve = G.group(G.cyl(0.1, 0.36, M.plastic(0xd9c47a, 0.6), undefined, 24), hush(stub(0.112, 0.05, M.plastic(0xcdb56a, 0.6), [0, 0.13, 0], 20)), hush(stub(0.02, 0.006, M.plastic(0xb8322a, 0.5), [-0.03, -0.181, 0], 10)), hush(stub(0.02, 0.006, M.plastic(0x3a5fa8, 0.5), [0.03, -0.181, 0], 10)));
   // The central retinal vessels emerge inside the pale sheath at the cut end.
@@ -801,18 +802,26 @@ export function retinal(): Built {
   // the projector: a laser and a mirror the size of a pinhead, worn at the temple. The mirror sits in a window in its face
   const bezel = G.lathe([[0.075, 0], [0.075, 0.012], [0.062, 0.02], [0.052, 0.006]], dark, 20); bezel.rotation.x = -T; bezel.position.set(-0.12, 0, -0.15);
   const mod = G.group(G.rbox(0.42, 0.24, 0.3, 0.035, shell), bezel, hush(stub(0.05, 0.004, M.chrome(), [-0.12, 0, -0.153], 20).rotateX(T)), hush(screws([[0.16, 0.08, 0.151], [0.16, -0.08, 0.151], [-0.16, 0.08, 0.151], [-0.16, -0.08, 0.151]], 0.014)), hush(G.box(0.34, 0.004, 0.22, black, [0, 0.121, 0], 0)), hush(stub(0.022, 0.03, black, [0.1, -0.04, 0.16], 10).rotateX(T)));
-  mod.position.set(-0.8, y - 0.12, 1.5); mod.rotation.y = 0.5; mod.scale.x = -1;
+  // Aim the offset mirror through the pupil. Work out the two connections
+  // in the projector's local coordinates before baking the case into the stand.
+  const pupil: V3 = [0, y, iris.position.z];
+  mod.position.set(-0.8, y - 0.12, 1.5); mod.scale.x = -1;
+  const dz = mod.position.z - pupil[2], distance = Math.hypot(0.8, dz);
+  mod.rotation.y = Math.asin(0.12 / distance) - Math.atan2(0.8, dz);
+  const port = (x: number, y: number, z: number): V3 => mod.localToWorld(new THREE.Vector3(x, y, z)).toArray();
+  const origin = port(-0.12, 0, -0.155);
   root.add(mod, post([-0.8, y - 0.25, 1.5], 0, 0.022), G.rbox(0.5, 0.04, 0.4, 0.015, dark, [-0.8, 0.02, 1.5]), stub(0.04, 0.05, dark, [-0.8, y - 0.25, 1.5], 12));
-  root.add(hush(G.wire([[-0.81, y - 0.16, 1.69], [-0.8, y - 0.2, 1.73], [-0.82, 0.5, 1.6], [-0.83, 0.12, 1.56], [-0.75, 0.05, 1.62], [-0.62, 0.05, 1.65]], 0.011, M.rubber(), false, 5)));
+  root.add(hush(G.wire([port(0.1, -0.04, 0.17), port(0.1, -0.08, 0.23), [-0.82, 0.5, 1.6], [-0.83, 0.12, 1.56], [-0.75, 0.05, 1.62], [-0.62, 0.05, 1.65]], 0.011, M.rubber(), false, 5)));
   fuse(root);
   const b1 = beam(0xff4030, 0.9), b2 = beam(0xff4030, 0.7);
   root.add(b1.line, b2.line);
+  b2.line.name = 'Retinal scan';
   let lastRow = -1;
   return {
     root, views: { retina: { at: [1.25, 1.35, 0.95], to: [0, 1.05, -0.5], fov: 30 } }, inDark: 'glows', glow: 0xff5040, view: [38, 10], zoom: 1.05, surface: s.canvas,
     update: ({ t }) => {
       const n = now(), c = s.ctx;
-      const row = Math.floor((t * 22) % 32), u = (t * 9) % 1;
+      const scan = t * 22, row = Math.floor(scan) % 32, u = scan % 1;
       if (row !== lastRow) {
         lastRow = row;
         // one line of the raster at a time; what was drawn a moment ago is still fading
@@ -821,10 +830,14 @@ export function retinal(): Built {
         c.fillStyle = '#3a1410'; c.fillRect(48, 48, 160, 160);
         bigTime(c, 256, 256, n.hhmm, '#ffd9c8', 800, 0.3);
         c.restore();
+        s.tex.needsUpdate = true;
       }
-      s.tex.needsUpdate = true;
-      const hit: V3 = [-(0.5 - u) * 0.52, y - (0.5 - row / 32) * 0.52, -R + 0.07];
-      b1.aim([-0.74, y - 0.12, 1.37], [0, y, R - 0.08]); b2.aim([0, y, R - 0.08], hit);
+      // Undo the half-turn of the retinal image and use the same parabolic
+      // profile as G.dish. Aim at the middle of the current five-pixel row.
+      const x = (80 - 160 * u) * radius / 128;
+      const dy = ((row + 0.5) * 5 - 80) * radius / 128;
+      const z = rimZ + sag * (1 - (x * x + dy * dy) / (radius * radius));
+      b1.aim(origin, pupil); b2.aim(pupil, [x, y + dy, z]);
     },
   };
 }

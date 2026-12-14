@@ -136,6 +136,55 @@ async function checkModels({ ids, details }) {
       step(42 + views++ / 100, 1, view);
     }
 
+    if (id === 'mechanical-television') {
+      // Each field must bring all thirty apertures past the hood in turn.
+      const disc = piece.root.getObjectByName('Nipkow disc');
+      for (let i = 0; i <= 30; i++) {
+        step(50 + i / (30 * 12.5), 1);
+        const phase = disc.rotation.z + i * Math.PI / 15;
+        check(Math.abs(Math.sin(phase / 2)) < 1e-6, 'disc phase at line ' + i);
+      }
+    }
+    if (id === 'hidden-lcd') {
+      const ring = piece.root.getObjectByName('Analyser ring');
+      const wheel = piece.root.getObjectByName('Drive wheel');
+      check(Math.abs(ring.position.distanceTo(wheel.position) - 0.36) < 1e-6, 'drive clearance');
+      step(50, 1);
+      const a = ring.rotation.z, b = wheel.rotation.z;
+      for (let i = 1; i <= 20; i++) {
+        step(50 + i, 1);
+        const travel = (ring.rotation.z - a) * 0.334 + (wheel.rotation.z - b) * 0.026;
+        check(Math.abs(travel) < 1e-6, 'slipping filter drive');
+      }
+      check(Math.abs(ring.rotation.z - a + 2 * Math.PI) < 1e-6, 'filter period');
+    }
+    if (id === 'retinal-display') {
+      const beam = piece.root.getObjectByName('Retinal scan');
+      const pos = beam.geometry.attributes.position;
+      for (let row = 0; row < 32; row++) for (const u of [0, 0.5, 0.99]) {
+        step(64 + (row + u + 1e-6) / 22, 1);
+        const x = pos.getX(1), y = pos.getY(1) - 1.05, z = pos.getZ(1);
+        check(Math.abs(x - (0.5 - u) * 0.525) < 1e-5, 'horizontal scan');
+        check(Math.abs(y - ((row + 0.5) / 32 - 0.5) * 0.525) < 1e-5, 'scan row');
+        check(Math.abs(z + 0.68 - 0.13 * (x * x + y * y) / (0.42 ** 2)) < 1e-5, 'retinal focus');
+      }
+    }
+    if (id === 'persistence-of-vision') {
+      const leds = piece.root.getObjectByName('Rotor emitters');
+      const { position, uv } = leds.geometry.attributes;
+      const centre = new THREE.Vector3(), v = new THREE.Vector3();
+      const stride = position.count / 36;
+      for (let frame = 0; frame < 12; frame++) {
+        step(50 + frame / 60, 1);
+        for (let i = 0; i < position.count; i += stride) {
+          centre.set(0, 0, 0);
+          for (let j = 0; j < stride; j++) centre.add(v.fromBufferAttribute(position, i + j));
+          centre.divideScalar(stride).applyQuaternion(leds.parent.quaternion);
+          check(Math.abs(2 * uv.getX(i) - 1 - centre.x) < 1e-5 &&
+            Math.abs(2 * uv.getY(i) - 1 - centre.y) < 1e-5, 'rotor sampling');
+        }
+      }
+    }
     if (id === 'integral-imaging') {
       // On the reconstructed picture a foreground dot moves left when
       // the observer moves right and down (in canvas coordinates) on rising.

@@ -443,7 +443,7 @@ export function imod(): Built {
   // toward the glass: the mirror goes all the way, an arm by as much as its distance from its post.
   const pull = { value: new Float32Array(N) }, works: THREE.BufferGeometry[] = [];
   const tagged = (geo: THREE.BufferGeometry, cell: number, moves: (x: number) => number, to: THREE.Matrix4) => {
-    const g = geo.toNonIndexed(), n = g.attributes.position.count, where = new Float32Array(n).fill(cell), far = new Float32Array(n);
+    const g = geo.index ? geo.toNonIndexed() : geo, n = g.attributes.position.count, where = new Float32Array(n).fill(cell), far = new Float32Array(n);
     for (let v = 0; v < n; v++) far[v] = moves(g.attributes.position.getX(v));
     g.setAttribute('aCell', new THREE.BufferAttribute(where, 1)); g.setAttribute('aMove', new THREE.BufferAttribute(far, 1));
     works.push(g.applyMatrix4(to));
@@ -456,7 +456,11 @@ export function imod(): Built {
     for (let k = 0; k < 4; k++) {
       to.makeTranslation(x, y, z).multiply(turn.makeRotationZ((k * Math.PI) / 2));
       // an arm from its post to the middle of the side, and the tab that joins its end to the mirror
-      tagged(new THREE.BoxGeometry(half + 0.004, 0.011, 0.004).translate(-(half - 0.004) / 2 - 0.002, -lane, 0), i, (px) => THREE.MathUtils.clamp((px + half - 0.012) / (half - 0.012), 0, 1), to);
+      // Both ends are clamped. Distribute the bend along the spring
+      // and keep the short overlaps at the collar and tab horizontal.
+      const arm = new THREE.BoxGeometry(half + 0.004, 0.011, 0.004, 8)
+        .translate(-half / 2, -lane, 0);
+      tagged(arm, i, px => THREE.MathUtils.smoothstep(px, -half + 0.016, -0.012), to);
       tagged(new THREE.BoxGeometry(0.014, lane - mirror + 0.012, 0.004).translate(-0.004, -(lane + mirror) / 2 + 0.002, 0), i, () => 1, to);
     }
   }
@@ -482,16 +486,18 @@ export function imod(): Built {
   // A collar on each support picks up the spring at its rest depth. The three
   // different rest gaps are easiest to compare across the top of the array.
   const brass = M.brass();
-  for (let i = 0; i < N; i++) {
-    const [x, yy] = xy(i);
+  // Adjacent rows share their collars. Include the lower ends of the
+  // bottom row too, so every spring is attached at its own rest depth.
+  for (let c = 0; c < COLS; c++) for (let r = 0; r <= ROWS; r++) {
+    const x = xy(c)[0], yy = (ROWS / 2 - r) * C;
     for (const sign of [-1, 1]) arr.add(G.box(0.032, 0.032, 0.009, brass,
-      [x + sign * half, yy + half, -0.012 - gaps[i % 3]], 0));
+      [x + sign * half, yy, -0.012 - gaps[c % 3]], 0));
   }
   // two saddles hold glass and plate by their lower edges
   for (const x of [-0.75, 0.75]) arr.add(block(0.14, 0.03, 0.42, steel, [x, -AH / 2 - 0.078, -0.135], 0.006), block(0.14, 0.09, 0.016, steel, [x, -AH / 2 - 0.02, 0.054], 0.005), block(0.14, 0.09, 0.016, steel, [x, -AH / 2 - 0.02, -0.325], 0.005), block(0.14, 0.023, 0.05, rubber, [x, -AH / 2 - 0.0515, 0.024], 0.004));
   for (const x of [-0.75, 0.75]) {
     // Seat the rear plate and isolate the front glass from the steel jaws.
-    arr.add(G.box(0.132, 0.024, 0.037, rubber, [x, -AH / 2 - 0.051, -0.3], 0),
+    arr.add(G.box(0.132, 0.004, 0.033, rubber, [x, -AH / 2 - 0.0615, -0.3], 0),
       G.box(0.132, 0.061, 0.003, rubber, [x, -AH / 2 - 0.01, 0.045], 0));
     for (const dx of [-0.04, 0.04]) arr.add(G.rod([x + dx, -AH / 2 - 0.012, 0.061],
       [x + dx, -AH / 2 - 0.012, 0.073], 0.013, dark, 6));

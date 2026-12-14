@@ -432,7 +432,8 @@ export function flipDisc(): Built {
 /** Mechanical television: a spinning disc with thirty holes in a spiral, a neon lamp behind it and a lens in front. */
 export function nipkow(): Built {
   const root = G.group();
-  const CY = 1.3;
+  const CY = 1.3, LX = 0.84, LZ = -0.27;
+  const lines = 30, windowWidth = 0.266, pitch = windowWidth / lines;
   const face = screen(1024, 1024);
   const g = face.ctx;
   g.fillStyle = '#a4aab0'; g.fillRect(0, 0, 1024, 1024);
@@ -442,16 +443,20 @@ export function nipkow(): Built {
   // The holes are cut through the sheet, so they stay square however close the visitor comes.
   // Thirty of them, each one hole's width nearer the centre than the last: one turn of the disc is one picture.
   const sheet = new THREE.Shape(); sheet.absarc(0, 0, 0.996, 0, Math.PI * 2, false);
-  for (let i = 0; i < 30; i++) {
-    const a = -(i / 30) * Math.PI * 2, r = (474 - i * 4.4) / 512, h = 4.4 / 512, hole = new THREE.Path();
+  for (let i = 0; i < lines; i++) {
+    // At the centreline of the hood, adjacent apertures scan contiguous strips.
+    const a = i * 2 * Math.PI / lines, r = LX + windowWidth / 2 - (i + 0.5) * pitch;
+    const h = pitch / 2, hole = new THREE.Path();
     // each hole is square to its own radius
     [[-h, -h], [h, -h], [h, h], [-h, h]].forEach(([u, v], n) => { const x = (r + u) * Math.cos(a) - v * Math.sin(a), y = (r + u) * Math.sin(a) + v * Math.cos(a); if (n) hole.lineTo(x, y); else hole.moveTo(x, y); });
     hole.closePath(); sheet.holes.push(hole);
   }
   for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2, hole = new THREE.Path(); hole.absarc(Math.cos(a) * 0.371, Math.sin(a) * 0.371, 0.121, 0, Math.PI * 2, true); sheet.holes.push(hole); }
-  const cut = new THREE.ShapeGeometry(sheet, 72), uv = cut.attributes.uv;
+  // Punch the holes through both faces, retaining the thin walls seen edge-on.
+  const cut = new THREE.ExtrudeGeometry(sheet, { depth: 0.003, bevelEnabled: false, curveSegments: 40 }).translate(0, 0, -0.0015);
+  const uv = cut.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.5 + 0.5, uv.getY(i) * 0.5 + 0.5);
-  const plate = new THREE.MeshStandardMaterial({ map: face.tex, metalness: 0.8, roughness: 0.34, side: THREE.DoubleSide });
+  const plate = new THREE.MeshStandardMaterial({ map: face.tex, metalness: 0.8, roughness: 0.34 });
   const steel = M.steel(), brass = M.brass(2), black = M.black(), japan = M.enamel(0x15171a), bakelite = M.plastic(0x2b1c14, 0.32), copper = M.copper(0), fibre = M.plastic(0x6b4a30, 0.8);
   const part = (geo: THREE.BufferGeometry, mat: THREE.Material, p?: V3) => { const m = new THREE.Mesh(geo, mat); if (p) m.position.set(p[0], p[1], p[2]); return m; };
   // a shape turned about the shaft, which runs front to back: [radius, distance along the shaft]
@@ -461,7 +466,7 @@ export function nipkow(): Built {
   const disc = G.group(
     new THREE.Mesh(cut, plate), part(new THREE.TorusGeometry(1.0, 0.006, 6, 72), steel),
     part(spun([[0.05, -0.075], [0.09, -0.075], [0.09, -0.012], [0.16, -0.012], [0.16, 0.012], [0.075, 0.012], [0.075, 0.035], [0.05, 0.045], [0.05, -0.075]], 32), brass),
-    part(gear(30, 0.2, 0.034, 0.03).rotateY(Math.PI / 2), steel, [0, 0, -0.13]),
+    part(gear(lines, 0.2, 0.034, 0.03).rotateY(Math.PI / 2), steel, [0, 0, -0.13]),
   );
   for (let k = 0; k < 6; k++) disc.add(part(new THREE.CylinderGeometry(0.013, 0.013, 0.011, 6).rotateX(Math.PI / 2), steel, [Math.cos(k * Math.PI / 3) * 0.125, Math.sin(k * Math.PI / 3) * 0.125, 0.0175]));
   // Bush the gap between the central bore and the narrower drive spindle.
@@ -469,8 +474,12 @@ export function nipkow(): Built {
     [0.059, 0.045], [0.03, 0.045], [0.03, -0.09]], 28), steel));
   for (let k = 0; k < 6; k++) disc.add(part(new THREE.CylinderGeometry(0.018, 0.018, 0.003, 18)
     .rotateX(Math.PI / 2), brass, [Math.cos(k * Math.PI / 3) * 0.125, Math.sin(k * Math.PI / 3) * 0.125, 0.0135]));
+  // The spindle and its retaining nut turn with the clamped sheet.
+  disc.add(G.rod([0, 0, -0.14], [0, 0, 0.07], 0.03, steel, 16),
+    part(spun([[0.03, 0.045], [0.05, 0.045], [0.05, 0.065], [0.035, 0.08], [0, 0.08]], 6), steel));
   fuse(disc);
   disc.userData.loose = true;
+  disc.name = 'Nipkow disc';
   disc.position.set(0, CY, 0);
   root.add(disc);
   // baseboard and feet
@@ -481,7 +490,7 @@ export function nipkow(): Built {
   // Its speed is set by hand. The toothed wheel on its shaft runs between two coils fed with the picture signal, which
   // pull it into step with the disc at the sending end: that is all that holds the picture still.
   const shell = part(spun([[0, -0.56], [0.1, -0.56], [0.165, -0.535], [0.185, -0.48], [0.185, -0.47], [0.2, -0.47], [0.2, -0.22], [0.185, -0.22], [0.185, -0.21], [0.165, -0.165], [0.1, -0.14], [0.06, -0.14], [0.06, -0.1], [0, -0.1]], 40), japan, [0, CY, 0]);
-  root.add(shell, G.rod([0, CY, -0.1], [0, CY, 0.07], 0.03, steel, 16), part(spun([[0.03, 0.045], [0.05, 0.045], [0.05, 0.065], [0.035, 0.08], [0, 0.08]], 6), steel, [0, CY, 0]));
+  root.add(shell);
   root.add(G.profile(eased([[-0.54, 0.17], [-0.14, 0.17], [-0.14, 0.21], [-0.22, 0.27], [-0.26, 0.9], [-0.21, CY - 0.13], [-0.47, CY - 0.13], [-0.42, 0.9], [-0.46, 0.27], [-0.54, 0.21]], [0.01, 0.01, 0.01, 0.05, 0.1, 0, 0, 0.1, 0.05, 0.01], 3), 0.26, japan, undefined, 0.02), G.box(0.5, 0.05, 0.46, japan, [0, 0.145, -0.34], 0.012));
   for (const sx of [-1, 1]) {
     for (const sz of [-1, 1]) root.add(part(new THREE.CylinderGeometry(0.024, 0.024, 0.02, 6), steel, [sx * 0.2, 0.18, -0.34 + sz * 0.18]));
@@ -496,7 +505,6 @@ export function nipkow(): Built {
   for (const sx of [-1, 1]) root.add(G.box(0.26, 0.05, 0.022, steel, [sx * 0.32, CY, -0.215], 0.004));
   // The neon lamp stands behind the right-hand edge of the disc. Its cathode is a flat plate that glows all over,
   // and the brightness of that glow is the picture signal. A wire frame in front of the plate is the anode.
-  const LX = 0.84, LZ = -0.27;
   const img = screen(120, 280);
   const bulb = G.lathe([[0.075, -0.56], [0.085, -0.5], [0.14, -0.42], [0.195, -0.33], [0.2, -0.2], [0.2, 0.3], [0.185, 0.39], [0.13, 0.46], [0.06, 0.495], [0, 0.5]], M.bulb(0xa9bab6, 0.75, 0x2a0e04), 40, true);
   bulb.position.set(LX, CY, LZ);
@@ -511,7 +519,7 @@ export function nipkow(): Built {
   // The viewing hood: a mask close to the disc, a tunnel to keep the room out, and a round reading lens in a brass
   // cell on the front board. The picture is the size of a postage stamp and the lens makes it worth looking at.
   const hood = M.wood(0x4a321d, 2), board = M.wood(0x4a321d, 1), HW = 0.72, HH = 0.9;
-  root.add(G.bezel(HW, HH, 0.266, 0.626, 0.012, 0.03, black, [LX, CY, 0.05], 0.02, 0.006));
+  root.add(G.bezel(HW, HH, windowWidth, 0.626, 0.012, 0.03, black, [LX, CY, 0.05], 0.02, 0.006));
   for (const s of [-1, 1]) root.add(G.box(0.035, HH, 0.44, hood, [LX + s * (HW / 2 - 0.0175), CY, 0.27]), G.box(HW - 0.07, 0.035, 0.44, hood, [LX, CY + s * (HH / 2 - 0.0175), 0.27]));
   const front = new THREE.Shape(eased([[-HW / 2, -HH / 2], [HW / 2, -HH / 2], [HW / 2, HH / 2], [-HW / 2, HH / 2]], 0.02, 2).map(([x, y]) => new THREE.Vector2(x, y)));
   const eye = new THREE.Path(); eye.absarc(0, 0, 0.3, 0, Math.PI * 2, true); front.holes.push(eye);
@@ -549,15 +557,17 @@ export function nipkow(): Built {
       disc: { at: [-1.3, 1.7, 1.3], to: [-0.35, 1.4, 0] },
     },
     update: ({ t }) => {
-      disc.rotation.z = -t * 9;
+      // One revolution writes a frame. The outer hole passes the right edge first.
+      const sweep = (t * 12.5) % 1;
+      disc.rotation.z = -sweep * 2 * Math.PI;
       const n = now();
       const c = img.ctx;
       c.fillStyle = '#060201'; c.fillRect(0, 0, 120, 280);
       // thirty vertical lines, about twelve pictures a second
       if (n.hhmm !== stamp) { stamp = n.hhmm; top = dots(stamp.slice(0, 2)); bottom = dots(stamp.slice(3)); }
-      const sweep = (t * 12.5) % 1;
-      for (let line = 0; line < 30; line++) {
-        const fresh = Math.round((1 - ((((line / 30 - sweep) % 1) + 1) % 1)) * 15);
+      for (let line = 0; line < lines; line++) {
+        const pass = (lines - 1 - line) / lines;
+        const fresh = Math.round((1 - ((sweep - pass + 1) % 1)) * 15);
         for (let y = 0; y < 70; y++) {
           const gx = Math.floor((line - 4) / 2), gy = y < 35 ? Math.floor((y - 6) / 3.4) : Math.floor((y - 41) / 3.4);
           c.fillStyle = ((y < 35 ? top : bottom).on(gx, gy) ? bright : dim)[fresh];

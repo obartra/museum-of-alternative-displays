@@ -19,7 +19,7 @@ node scripts/model-review.mjs --details
 node scripts/model-review.mjs --counts
 ```
 
-The checks exercise saved views and animation states. The angle sheets include the underside and back. The detail cameras, animation times and captions are in [detail-views.json](../../scripts/detail-views.json). The counts command writes a JSON file for each exhibit.
+The checks exercise saved views and animation states. They track the mechanical TV disc through 30 scan lines, check the LCD drive ratio through a full turn, sample the retinal beam across all 32 rows and verify the rotor LEDs at 12 angles. The angle sheets include the underside and back. The detail cameras, animation times and captions are in [detail-views.json](../../scripts/detail-views.json). The counts command writes a JSON file for each exhibit.
 
 ## Hall 1
 
@@ -45,9 +45,9 @@ The checks exercise saved views and animation states. The angle sheets include t
 
 ### Mechanical television
 
-![Mechanical television before and after. A concentric bush fills the gap round the shaft. Six washers spread the clamp load on the scanning disc.](mechanical-television.webp)
+![Mechanical television before and after. The spindle and retaining nut turn with the punched disc. Each revolution scans 30 lines.](mechanical-television.webp)
 
-22 → 22 draw calls · 28,725 → 29,493 triangles
+22 → 22 draw calls · 28,725 → 31,148 triangles
 
 ### Kinetic mirror
 
@@ -139,9 +139,9 @@ The checks exercise saved views and animation states. The angle sheets include t
 
 ### Moving-letter news sign
 
-![Moving-letter news sign before and after. Extended brush fingers meet the raised type. Their broad contact shoes clear the bare strip.](news-zipper.webp)
+![Moving-letter news sign before and after. The rails support the strip. Each contact shoe reads the same column of type as its lamps.](news-zipper.webp)
 
-37 → 38 draw calls · 183,116 → 185,468 triangles
+37 → 38 draw calls · 183,116 → 185,624 triangles
 
 ### Eggcrate display
 
@@ -191,9 +191,9 @@ The checks exercise saved views and animation states. The angle sheets include t
 
 ### Flexible display
 
-![Flexible display before and after. The handwheel now reaches the drum axle. A washer and hex fastener secure its ribbed rim.](flexible-display.webp)
+![Flexible display before and after. A curved clamp secures the sheet to the drum. A washer and hex fastener retain the ribbed handwheel.](flexible-display.webp)
 
-8 → 8 draw calls · 5,698 → 6,474 triangles
+8 → 8 draw calls · 5,698 → 6,814 triangles
 
 ## Hall 4
 
@@ -225,9 +225,9 @@ The checks exercise saved views and animation states. The angle sheets include t
 
 ### Hidden-image screen
 
-![Hidden-image screen before and after. The drive tyre meets the knurl tips tangentially. A steel hub and nut secure it to the motor.](hidden-lcd.webp)
+![Hidden-image screen before and after. The drive wheel clears the dial and turns against a continuous track at the knurled rim.](hidden-lcd.webp)
 
-34 → 36 draw calls · 14,146 → 14,234 triangles
+34 → 37 draw calls · 14,146 → 14,646 triangles
 
 ### Switchable glass
 
@@ -301,9 +301,9 @@ The checks exercise saved views and animation states. The angle sheets include t
 
 ### Interferometric modulator
 
-![Interferometric modulator before and after. Both support shoes have glass liners, a rear plate seat and paired jaw bolts.](interferometric-modulator.webp)
+![Interferometric modulator before and after. Springs curve between their collars and mirror tabs. Lower collars and padded jaws support the bottom row.](interferometric-modulator.webp)
 
-11 → 11 draw calls · 7,688 → 7,832 triangles
+11 → 11 draw calls · 7,688 → 12,008 triangles
 
 ### Electrochromic display
 
@@ -341,7 +341,7 @@ The checks exercise saved views and animation states. The angle sheets include t
 
 ### Persistence of vision display
 
-![Persistence of vision display before and after. Six raised driver packages rotate with the LED boards and fade with the blades at speed.](persistence-of-vision.webp)
+![Persistence of vision display before and after. The 36 LEDs sample the picture as they sweep past it. The six driver chips sit above the board.](persistence-of-vision.webp)
 
 16 → 17 draw calls · 7,992 → 8,064 triangles
 
@@ -429,7 +429,7 @@ The checks exercise saved views and animation states. The angle sheets include t
 
 ### Virtual retinal display
 
-![Virtual retinal display before and after. The optic nerve cross-section shows a surrounding sheath, fibre bundles and two vessel lumens.](retinal-display.webp)
+![Virtual retinal display before and after. The beam follows the curved retina one row at a time. The cut nerve shows the vessels and their sheath.](retinal-display.webp)
 
 28 → 31 draw calls · 25,172 → 26,036 triangles
 
