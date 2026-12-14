@@ -1298,7 +1298,7 @@ msgstr "너비가 150마이크로미터인 화소 안에서 물이 기름을 옆
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.electrowetting.class.work.teacher"
 msgid "Half of 1.73 is 0.865 milliseconds. The oil took 0.095 milliseconds longer than that. The researchers raised the voltage by 0.2 then 0.4 volts per millisecond in separate tests. Even faster rises of 0.9 and 1.4 both gave 0.58 milliseconds. A faster rise did not always buy a faster response."
-msgstr "1.73의 절반은 0.865밀리초입니다. 기름은 그보다 0.095밀리초 더 걸렸습니다. 연구진은 실험을 나누어 밀리초당 전압을 처음에는 0.2볼트, 다음에는 0.4볼트씩 올렸습니다. 그보다 빠른 0.9볼트와 1.4볼트에서는 모두 0.58밀리초가 걸렸습니다. 전압을 더 빨리 올려도 반응이 늘 빨라지지는 않았습니다."
+msgstr "1.73의 절반은 0.865밀리초입니다. 기름은 그보다 0.095밀리초 더 걸렸습니다. 연구진은 실험을 나누어 밀리초당 전압을 처음에는 0.2볼트, 다음에는 0.4볼트씩 올렸습니다. 전압을 밀리초당 0.9볼트와 1.4볼트씩 더 빠르게 올렸을 때는 두 경우 모두 0.58밀리초가 걸렸습니다. 전압을 더 빨리 올려도 반응이 늘 빨라지지는 않았습니다."
 
 #: piece/interferometric-modulator/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1712,13 +1712,13 @@ msgstr "비와 수열"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.lenticular.class.work.pupil"
 msgid "Each rib shows 9 strips in turn as you walk past. Repeat the straight stare on the middle 3 strips. Give each other strip a different look. How many looks fit? What fraction of the steps now show the stare?"
-msgstr "앞을 지나가면 렌즈의 골마다 띠 9개가 차례로 보입니다. 가운데 3개에는 정면을 바라보는 눈을 반복해서 넣으세요. 나머지 띠에는 시선의 방향을 저마다 다르게 하세요. 몇 가지 시선이 들어갈까요? 전체 걸음 중 그림 속 눈이 정면을 바라보는 비율은 얼마일까요?"
+msgstr "앞을 지나가면 볼록한 렌즈 줄마다 띠 9개가 차례로 보입니다. 가운데 3개에는 정면을 바라보는 눈을 반복해서 넣으세요. 나머지 띠에는 시선의 방향을 저마다 다르게 하세요. 몇 가지 시선이 들어갈까요? 전체 걸음 중 그림 속 눈이 정면을 바라보는 비율은 얼마일까요?"
 
 #: piece/lenticular/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.lenticular.class.work.teacher"
 msgid "9 less 3 leaves 6 strips. Give 3 to each side. With a different look on each side strip and 1 repeated stare, that makes 7 looks. The stare lasts 3 of the 9 steps, or a third. Repeat this order under every rib so all parts of the eye turn together."
-msgstr "띠 9개에서 3개를 빼면 6개가 남습니다. 양쪽에 3개씩 배정합니다. 양옆의 띠마다 시선이 다르고 반복되는 정면 시선은 1가지이므로 모두 7가지입니다. 정면을 바라보는 눈은 9걸음 중 3걸음, 곧 전체의 삼분의 일 동안 보입니다. 눈의 모든 부분이 함께 돌아가도록 골마다 이 순서를 반복합니다."
+msgstr "띠 9개에서 3개를 빼면 6개가 남습니다. 양쪽에 3개씩 배정합니다. 양옆의 띠마다 시선이 다르고 반복되는 정면 시선은 1가지이므로 모두 7가지입니다. 정면을 바라보는 눈은 9걸음 중 3걸음, 곧 전체의 삼분의 일 동안 보입니다. 눈의 모든 부분이 함께 돌아가도록 각 렌즈 아래에 이 순서를 반복합니다."
 
 #: piece/integral-imaging/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
