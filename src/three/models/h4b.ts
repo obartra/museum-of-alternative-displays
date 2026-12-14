@@ -92,6 +92,12 @@ export function cameraObscura(): Built {
   const inner = new THREE.Shape().absarc(0, 0, 0.155, 0, Math.PI * 2);
   for (const [y, r] of [[0.09, 0.0075], [-0.09, 0.037]]) inner.holes.push(new THREE.Path().absarc(0, y, r, 0, Math.PI * 2, true));
   disc.add(new THREE.Mesh(new THREE.ShapeGeometry(inner, 32), soot).rotateY(Math.PI).translateZ(-0.0078));
+  // The retaining bezel turns with the lens. Two opposed holes take a pin spanner.
+  const bezel = G.lathe([[0.043, 0], [0.047, 0], [0.047, 0.01], [0.042, 0.012], [0.04, 0.012], [0.04, 0], [0.043, 0]], brass, 40)
+    .rotateX(Math.PI / 2);
+  bezel.position.set(0, -0.09, 0.019);
+  disc.add(bezel);
+  for (const sign of [-1, 1]) disc.add(G.cyl(0.0016, 0.002, soot, [sign * 0.043, -0.09, 0.0302], 8).rotateX(Math.PI / 2));
   turret.add(disc);
   root.add(turret);
 
@@ -464,7 +470,20 @@ export function shadowPlay(): Built {
     G.cyl(0.03, 0.012, bronze, [0, -0.09, -0.075], 20), G.cyl(0.0045, 0.03, M.black(), [0, -0.034, 0.004], 8),
     G.torus(0.013, 0.003, M.dark(), [0, 0.428, -0.075]), G.rod([0, 0.438, -0.075], [0, 0.452, -0.075], 0.003, M.dark(), 6),
   );
-  for (let k = 0; k < 3; k++) { const a = (k / 3) * Math.PI * 2 + Math.PI / 2; lamp.add(G.rod([Math.cos(a) * 0.088, -0.04, -0.075 + Math.sin(a) * 0.088], [0, 0.416, -0.075], 0.0022, M.dark(), 5)); }
+  // Alternate the link planes and straddle the wick with the front two chains.
+  const links = 30, chain = new Swarm(new THREE.TorusGeometry(0.006, 0.0014, 6, 14).scale(1, 1.6, 1), bronze, links * 3);
+  const ring = new THREE.Vector3(0, 0.416, -0.075), up = new THREE.Vector3(0, 1, 0);
+  for (let k = 0; k < 3; k++) {
+    const a = k * 2 * Math.PI / 3 - Math.PI / 2;
+    const rim = new THREE.Vector3(Math.cos(a) * 0.088, -0.04, -0.075 + Math.sin(a) * 0.088);
+    const along = new THREE.Quaternion().setFromUnitVectors(up, ring.clone().sub(rim).normalize());
+    for (let j = 0; j < links; j++) {
+      const q = along.clone().multiply(new THREE.Quaternion().setFromAxisAngle(up, j % 2 * Math.PI / 2));
+      const centre = rim.clone().lerp(ring, (j + 0.5) / links);
+      chain.mesh.setMatrixAt(k * links + j, new THREE.Matrix4().makeRotationFromQuaternion(q).setPosition(centre));
+    }
+  }
+  chain.done(); lamp.add(chain.mesh);
   const fire = G.group(G.lathe([[0, -0.028], [0.011, -0.02], [0.016, -0.004], [0.012, 0.022], [0.005, 0.046], [0, 0.062]], M.glow(0xff9a3c, 2.2), 16, true), G.lathe([[0, -0.024], [0.006, -0.016], [0.008, -0.002], [0.004, 0.018], [0, 0.03]], M.glow(0xfff2c8, 3), 12, true));
   const aura = halo(0xffb060, 0.5, [0, 0, 0], 0.5);
   lamp.add(fire, aura);
@@ -557,7 +576,13 @@ export function magicLantern(): Built {
   // the lantern: a tin box on short legs, a chimney with a cap, a door at the side with a red window
   root.add(G.rbox(0.3, 0.3, 0.3, 0.02, tin, [0, LY, LZ]));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(G.cyl(0.012, 0.05, tin, [sx * 0.12, 0.345, LZ + sz * 0.12], 10));
-  root.add(G.cyl(0.05, 0.22, tin, [0, LY + 0.26, LZ + 0.03], 20), G.cyl(0.085, 0.03, tin, [0, LY + 0.39, LZ + 0.03], 24, 0.03));
+  root.add(G.lathe([[0.05, 0], [0.05, 0.2], [0.044, 0.2], [0.044, 0]], tin, 24).translateY(LY + 0.15).translateZ(LZ + 0.03), G.cyl(0.085, 0.03, tin, [0, LY + 0.39, LZ + 0.03], 24, 0.03));
+  const stays = new Swarm(new THREE.BoxGeometry(0.007, 0.041, 0.009), tin, 4);
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2;
+    stays.put(i, 0.047 * Math.cos(a), LY + 0.36, LZ + 0.03 + 0.047 * Math.sin(a), 0, -a, 0);
+  }
+  stays.done(); root.add(stays.mesh);
   for (const y of [LY + 0.2, LY + 0.3]) root.add(G.torus(0.052, 0.006, brass, [0, y, LZ + 0.03]).rotateX(Math.PI / 2));
   root.add(G.box(0.006, 0.2, 0.2, tin, [0.152, LY, LZ], 0), G.cyl(0.04, 0.01, brass, [0.158, LY, LZ], 20).rotateZ(Math.PI / 2));
   const ember = M.glow(0xff7a2a, 1.4);

@@ -1,6 +1,8 @@
 // With Vite running, capture the catalogue in a mobile viewport. Point SITE at the
 // other checkout and change OUT to repeat with the same cameras on a second revision.
-import { mkdirSync, writeFileSync } from 'node:fs';
+// --angles fits six views, --details uses the catalogue of close-ups and
+// --counts records model-only opening views at 390 × 844 CSS pixels.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
@@ -79,7 +81,7 @@ const shots = {
 
 // Exercise the animation and view code without rasterising every frame. Include
 // pauses, changes of light, erasures, and returns to the start of long cycles.
-async function checkModels(ids) {
+async function checkModels({ ids, details }) {
   const { builders } = await import('/src/three/models/index.ts');
   const { THREE } = await import('/src/three/kit.ts');
   const camera = new THREE.PerspectiveCamera(40, 390 / 844, 0.01, 100);
@@ -109,6 +111,11 @@ async function checkModels(ids) {
         }
       });
     };
+    const detail = details[id];
+    check(detail?.camera?.length === 7 && detail.camera.every(Number.isFinite), 'detail camera');
+    const [x, y, z, tx, ty, tz, fov] = detail.camera;
+    check(fov > 0 && fov < 180 && Math.hypot(x - tx, y - ty, z - tz) > 0.005, 'detail framing');
+    check(Number.isFinite(detail.time ?? 2.8) && detail.note?.trim(), 'detail caption or time');
     for (const t of [0, 0.01, 1.6, 2.8, 4.75, 7.9, 13.99, 14, 20, 28, 39.99, 40, 41]) step(t, t < 10 ? 1 : 0);
     for (const [view, spot] of Object.entries(piece.views ?? {})) {
       const root = piece.root;
@@ -205,8 +212,10 @@ try {
   await page.goto(base);
   const ids = selected ?? await page.evaluate(async () => Object.keys((await import('/src/three/models/index.ts')).builders));
   for (const id of ids) if (!shots[id]) throw new Error('Missing comparison camera for ' + id);
-  if (checking) console.log(await page.evaluate(checkModels, ids));
-  else if (process.argv.includes('--angles')) await angles(page, ids);
+  const details = checking || process.argv.includes('--details')
+    ? JSON.parse(readFileSync(new URL('./detail-views.json', import.meta.url), 'utf8')) : null;
+  if (checking) console.log(await page.evaluate(checkModels, { ids, details }));
+  else if (details || process.argv.includes('--angles')) await inspect(page, ids, details);
   else await capture(page, ids);
   if (errors.length) throw new Error(errors.join('\n'));
 } finally {
@@ -214,6 +223,7 @@ try {
 }
 
 async function capture(page, ids) {
+  const countsOnly = process.argv.includes('--counts');
   const studio = await page.evaluateHandle(async () => {
     const { Stage } = await import('/src/three/stage.ts');
     const { builders } = await import('/src/three/models/index.ts');
@@ -224,25 +234,31 @@ async function capture(page, ids) {
     return { stage, canvas, builders };
   });
   for (const id of ids) {
-    const result = await studio.evaluate(({ stage, canvas, builders }, { id, hall, view, night, warmup }) => {
+    const result = await studio.evaluate(({ stage, canvas, builders }, { id, hall, view, night, warmup, countsOnly }) => {
       const colours = ['', '#586067', '#d1481f', '#1f3fa6', '#dba51a', '#efe8d2', '#13827a', '#57409a'];
       let seed = 42;
       const random = Math.random;
       Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
       let piece;
       try { piece = builders[id](); } finally { Math.random = random; }
-      if (warmup) stage.resize(740, 650);
+      if (countsOnly) stage.resize(390, 844);
+      else if (warmup) stage.resize(740, 650);
       else stage.resize(760, 760);
       stage.setPiece(piece, warmup ? '#586067' : colours[hall], hall);
       stage.setLights(true, true);
       const update = t => piece.update?.({ t, lights: 1, camera: stage.camera });
       if (warmup) for (let i = 0; i < 50; i++) update(i / 30);
       else update(2.6);
-      stage.step(warmup ? 2 : 2.8);
+      if (countsOnly) {
+        stage.camera.updateMatrixWorld();
+        update(warmup ? 2 : 2.8);
+      } else stage.step(warmup ? 2 : 2.8);
 
       // A separate pass excludes the room, reflections and shadow maps.
       stage.renderer.render(piece.root, stage.camera);
       const { calls, triangles, lines, points } = stage.renderer.info.render;
+      if (!calls || stage.renderer.getContext().isContextLost()) throw new Error('Empty render for ' + id);
+      if (countsOnly) return { counts: { calls, triangles, lines, points } };
       if (!warmup) stage.resize(620, 460);
       stage.goHome();
       if (night) stage.setLights(false, true);
@@ -257,22 +273,23 @@ async function capture(page, ids) {
       stage.step(warmup ? 2.2 : 2.8);
       if (!calls || stage.renderer.getContext().isContextLost()) throw new Error('Empty render for ' + id);
       return { image: canvas.toDataURL('image/webp', warmup ? 0.96 : 0.92), counts: { calls, triangles, lines, points } };
-    }, { id, ...shots[id] });
+    }, { id, countsOnly, ...shots[id] });
     console.log(id, result.counts);
-    writeFileSync(join(out, id + '.webp'), Buffer.from(result.image.split(',')[1], 'base64'));
+    if (!countsOnly) writeFileSync(join(out, id + '.webp'), Buffer.from(result.image.split(',')[1], 'base64'));
     writeFileSync(join(out, id + '.json'), JSON.stringify(result.counts) + '\n');
   }
 }
 
 // Neutral inspection lighting, no plinth or floor. Fit the same physical envelope
 // at every angle, ignoring virtual scenes behind windows as Stage.setPiece does.
-async function angles(page, ids) {
-  const studio = await page.evaluateHandle(async () => {
+async function inspect(page, ids, details) {
+  const studio = await page.evaluateHandle(async details => {
     const { THREE } = await import('/src/three/kit.ts');
     const { builders } = await import('/src/three/models/index.ts');
     const { RoomEnvironment } = await import('/node_modules/three/examples/jsm/environments/RoomEnvironment.js');
     const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true, preserveDrawingBuffer: true });
-    renderer.setSize(288, 240);
+    if (details) renderer.setSize(600, 420);
+    else renderer.setSize(288, 240);
     renderer.toneMapping = THREE.NeutralToneMapping;
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xb0b7bd);
@@ -285,10 +302,17 @@ async function angles(page, ids) {
     const key = new THREE.DirectionalLight(0xfff8ee, 1.5);
     key.position.set(3, 5, 4);
     scene.add(key, new THREE.HemisphereLight(0xffffff, 0xadc4dd, 0.65));
+    if (details) {
+      // A fill opposite the key brings out detail on the backs of dark enclosures.
+      const fill = new THREE.DirectionalLight(0xf4f8ff, 1.3);
+      fill.position.set(-3, 2, -5);
+      scene.add(fill);
+    }
     return { THREE, builders, renderer, scene };
-  });
+  }, !!details);
   for (const id of ids) {
-    const strip = await studio.evaluate(({ THREE, builders, renderer, scene }, id) => {
+    if (details && !details[id]) throw new Error('Missing detail camera for ' + id);
+    const strip = await studio.evaluate(({ THREE, builders, renderer, scene }, { id, detail }) => {
       let seed = 42;
       const random = Math.random;
       Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
@@ -303,7 +327,7 @@ async function angles(page, ids) {
       for (const [o, parent] of aside) parent.add(o);
       const centre = box.getCenter(new THREE.Vector3());
       scene.add(root);
-      const views = [[0, 6], [64, 17], [162, 12], [-84, 4], [24, 70], [-135, -32]];
+      const views = detail ? [[0, 0]] : [[0, 6], [64, 17], [162, 12], [-84, 4], [24, 70], [-135, -32]];
       const canvas = document.createElement('canvas');
       const { width, height } = renderer.domElement;
       canvas.width = width * views.length;
@@ -312,18 +336,26 @@ async function angles(page, ids) {
       const camera = new THREE.PerspectiveCamera(34, width / height, 0.005, 200);
       const slope = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
       views.forEach(([az, el], index) => {
-        const dir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - el), THREE.MathUtils.degToRad(az));
-        camera.position.copy(centre).add(dir);
-        camera.lookAt(centre);
-        const inverse = camera.quaternion.clone().invert();
-        let distance = 0;
-        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
-          const p = new THREE.Vector3(x, y, z).sub(centre).applyQuaternion(inverse);
-          distance = Math.max(distance, p.z + 1.08 * Math.max(Math.abs(p.x) / camera.aspect, Math.abs(p.y)) / slope);
+        if (detail) {
+          const [x, y, z, tx, ty, tz, fov] = detail.camera;
+          camera.position.set(x, y, z);
+          camera.lookAt(tx, ty, tz);
+          camera.fov = fov;
+          camera.updateProjectionMatrix();
+        } else {
+          const dir = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - el), THREE.MathUtils.degToRad(az));
+          camera.position.copy(centre).add(dir);
+          camera.lookAt(centre);
+          const inverse = camera.quaternion.clone().invert();
+          let distance = 0;
+          for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+            const p = new THREE.Vector3(x, y, z).sub(centre).applyQuaternion(inverse);
+            distance = Math.max(distance, p.z + 1.08 * Math.max(Math.abs(p.x) / camera.aspect, Math.abs(p.y)) / slope);
+          }
+          camera.position.copy(centre).addScaledVector(dir, distance);
         }
-        camera.position.copy(centre).addScaledVector(dir, distance);
         camera.updateMatrixWorld();
-        piece.update?.({ camera, lights: 1, t: 2.8 });
+        piece.update?.({ camera, lights: 1, t: detail?.time ?? 2.8 });
         renderer.render(scene, camera);
         if (!renderer.info.render.calls || renderer.getContext().isContextLost()) throw new Error('Empty render for ' + id);
         ctx.drawImage(renderer.domElement, width * index, 0);
@@ -338,8 +370,8 @@ async function angles(page, ids) {
         }
       });
       return canvas.toDataURL('image/webp', 0.94);
-    }, id);
-    writeFileSync(join(out, id + '-angles.webp'), Buffer.from(strip.split(',')[1], 'base64'));
+    }, { id, detail: details?.[id] });
+    writeFileSync(join(out, id + (details ? '-detail.webp' : '-angles.webp')), Buffer.from(strip.split(',')[1], 'base64'));
     console.log(id);
   }
 }

@@ -38,6 +38,13 @@ export function gyricon(): Built {
   for (const x of [-0.8, 0.8]) {
     made.add(block(0.12, low - 0.08, 0.12, steel, [x, 0.06 + (low - 0.08) / 2, -0.01], 0.008), block(0.16, 0.03, 0.34, steel, [x, low - 0.035, -0.01], 0.006));
     made.add(block(0.16, 0.16, 0.028, steel, [x, low + 0.04, 0.13], 0.006), block(0.16, 0.16, 0.028, steel, [x, low + 0.04, -0.15], 0.006));
+    // The two resilient pads take up the clearance between the clamp and the plates.
+    made.add(G.box(0.13, 0.105, 0.006, rubber, [x, low + 0.055, 0.113], 0),
+      G.box(0.13, 0.105, 0.007, rubber, [x, low + 0.055, -0.133], 0));
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8;
+      made.add(G.box(0.004, 0.005, 0.024, dark, [x + 0.032 * Math.cos(a), low + 0.05 + 0.032 * Math.sin(a), 0.176], 0).rotateZ(a));
+    }
     made.add(G.rod([x, low + 0.05, 0.14], [x, low + 0.05, 0.162], 0.012, brass, 8), G.rod([x, low + 0.05, 0.162], [x, low + 0.05, 0.19], 0.032, dark, 12));
   }
   // the two leads that set the field across the sheet, each from a terminal on the base to a clip on its electrode
@@ -100,7 +107,9 @@ export function eink(): Built {
   );
   for (const k of [-1, 1]) dev.add(block(0.045, 0.36, 0.008, key, [k * 0.69, 0.32, 0.039], 0.003), block(0.045, 0.2, 0.008, key, [k * 0.69, -0.02, 0.039], 0.003));
   // the power slide on the top edge. On the back, the label and two groups of slots for the loudspeaker
-  dev.add(block(0.14, 0.014, 0.022, key, [0.42, 1.002, -0.004], 0.004));
+  dev.add(block(0.18, 0.004, 0.028, black, [0.42, 1, -0.004], 0.002),
+    block(0.112, 0.014, 0.022, key, [0.445, 1.007, -0.004], 0.004));
+  for (let i = -3; i <= 3; i++) dev.add(G.box(0.005, 0.003, 0.017, key, [0.445 + i * 0.012, 1.015, -0.004], 0));
   const label = patch(0.5, 0.25, new THREE.MeshStandardMaterial({ map: readerLabel(), roughness: 0.85 }), [0, -0.5, -0.0353], 0, 0, 1, 1);
   label.rotation.y = Math.PI;
   dev.add(label);
@@ -177,6 +186,14 @@ export function chlcd(): Built {
     clip.absarc(0, 0, 0.038, 0.78, 2 * Math.PI - 0.78, false);
     clip.absarc(0, 0, 0.029, 2 * Math.PI - 0.78, 0.78, true);
     clip.closePath();
+    // The upper clip meets the bare barrel, the lower one grips its rubber ribs.
+    const radius = y < 0 ? 0.026 : 0.024;
+    for (const a of [1.13, Math.PI, 2 * Math.PI - 1.13]) {
+      const r = (0.031 + radius) / 2;
+      tab.add(G.box(0.031 - radius, 0.052, 0.014, rubber,
+        [parkX + r * Math.cos(a), y, 0.004 + r * Math.sin(a)], 0).rotateY(-a));
+    }
+    for (const sign of [-1, 1]) tab.add(can(0.006, 0.062, shell, [parkX + 0.024, y, 0.004 + sign * 0.024], 12));
     tab.add(G.extruded(clip, 0.062, shell, [parkX, y, 0.004], 0).rotateX(Math.PI / 2),
       G.box(0.024, 0.062, 0.03, shell, [0.902, y, 0.004], 0));
   }
@@ -354,25 +371,29 @@ export function electrowetting(): Built {
   }
   tray.add(oil);
   // sealed under water: glass all round on a black seal, and a cover plate that carries the second electrode,
-  // clamped down by a steel frame on four studs
+  // clamped down by a steel frame on ten studs
   const glass = M.glass(0xb9c9c6, 0.08), ground = groundEdge();
-  const lid = sheetOfGlass(TW + 0.13, TD + 0.13, 0.024, glass, ground, [0, 0.03 + DEEP + 0.012, 0]); lid.rotation.x = -Math.PI / 2;
+  // Keep the studs outside the sealed cavity. The glass ends 0.038 past
+  // the active area, leaving clearance to the inner edge of each stud at 0.039.
+  const lid = sheetOfGlass(TW + 0.076, TD + 0.076, 0.024, glass, ground, [0, 0.03 + DEEP + 0.012, 0]); lid.rotation.x = -Math.PI / 2;
   tray.add(lid);
   for (const s of [-1, 1]) {
-    const pane = sheetOfGlass(TD + 0.1, DEEP, 0.014, glass, ground, [s * (TW / 2 + 0.057), 0.03 + DEEP / 2, 0]); pane.rotation.y = Math.PI / 2;
-    tray.add(pane, sheetOfGlass(TW + 0.128, DEEP, 0.014, glass, ground, [0, 0.03 + DEEP / 2, s * (TD / 2 + 0.057)]));
+    const pane = sheetOfGlass(TD + 0.042, DEEP, 0.014, glass, ground, [s * (TW / 2 + 0.028), 0.03 + DEEP / 2, 0]); pane.rotation.y = Math.PI / 2;
+    tray.add(pane, sheetOfGlass(TW + 0.07, DEEP, 0.014, glass, ground, [0, 0.03 + DEEP / 2, s * (TD / 2 + 0.028)]));
   }
-  const water = new THREE.Mesh(new THREE.BoxGeometry(TW + 0.09, DEEP - 0.004, TD + 0.09), new THREE.MeshLambertMaterial({ color: 0x8fd0de, transparent: true, opacity: 0.07, depthWrite: false }));
+  const water = new THREE.Mesh(new THREE.BoxGeometry(TW + 0.04, DEEP - 0.004, TD + 0.04), new THREE.MeshLambertMaterial({ color: 0x8fd0de, transparent: true, opacity: 0.07, depthWrite: false }));
   water.position.y = 0.03 + DEEP / 2;
   tray.add(water);
-  const seal = G.bezel(TW + 0.14, TD + 0.14, TW + 0.07, TD + 0.07, 0.004, 0.012, rubber, [0, 0.036, 0], 0.006, 0.003); seal.rotation.x = -Math.PI / 2;
+  const seal = G.bezel(TW + 0.076, TD + 0.076, TW + 0.034, TD + 0.034, 0.004, 0.012, rubber, [0, 0.036, 0], 0.006, 0.003); seal.rotation.x = -Math.PI / 2;
   const clamp = G.bezel(TW + 0.15, TD + 0.15, TW + 0.03, TD + 0.03, 0.008, 0.014, steel, [0, 0.03 + DEEP + 0.031, 0], 0.012, 0.004); clamp.rotation.x = -Math.PI / 2;
   tray.add(seal, clamp);
   const yTop = 0.03 + DEEP + 0.038;
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) tray.add(G.rod([sx * (TW / 2 + 0.048), 0.03, sz * (TD / 2 + 0.048)], [sx * (TW / 2 + 0.048), yTop, sz * (TD / 2 + 0.048)], 0.009, steel, 8));
   const bolts: V3[] = [];
   for (const s of [-1, 1]) { for (const k of [-1, 0, 1]) bolts.push([s * (TW / 2 + 0.048), yTop, k * (TD / 2 + 0.048)]); for (const x of [-0.5, 0.5]) bolts.push([x, yTop, s * (TD / 2 + 0.048)]); }
-  tray.add(heads(bolts, 0.013, dark, [0, 1, 0]));
+  // Every clamp screw needs a load path down to the tray, including the six along the sides.
+  for (const [x, y, z] of bolts) tray.add(G.rod([x, 0.03, z], [x, y, z], 0.009, steel, 10),
+    can(0.019, 0.005, steel, [x, y + 0.002, z], 16));
+  tray.add(heads(bolts.map(([x, y, z]): V3 => [x, y + 0.004, z]), 0.013, dark, [0, 1, 0]));
   tray.position.set(0, CY, 0); tray.rotation.x = TILT;
   // a point of the tray's side view, as [z, y] in the room: the console is cut to carry the tray at its lean
   const side = (z: number, y: number): [number, number] => [y * sn + z * cs, CY + y * cs - z * sn];
@@ -468,6 +489,13 @@ export function imod(): Built {
   }
   // two saddles hold glass and plate by their lower edges
   for (const x of [-0.75, 0.75]) arr.add(block(0.14, 0.03, 0.42, steel, [x, -AH / 2 - 0.078, -0.135], 0.006), block(0.14, 0.09, 0.016, steel, [x, -AH / 2 - 0.02, 0.054], 0.005), block(0.14, 0.09, 0.016, steel, [x, -AH / 2 - 0.02, -0.325], 0.005), block(0.14, 0.023, 0.05, rubber, [x, -AH / 2 - 0.0515, 0.024], 0.004));
+  for (const x of [-0.75, 0.75]) {
+    // Seat the rear plate and isolate the front glass from the steel jaws.
+    arr.add(G.box(0.132, 0.024, 0.037, rubber, [x, -AH / 2 - 0.051, -0.3], 0),
+      G.box(0.132, 0.061, 0.003, rubber, [x, -AH / 2 - 0.01, 0.045], 0));
+    for (const dx of [-0.04, 0.04]) arr.add(G.rod([x + dx, -AH / 2 - 0.012, 0.061],
+      [x + dx, -AH / 2 - 0.012, 0.073], 0.013, dark, 6));
+  }
   const hold = G.group(sprung, colour.mesh);
   for (const g of [arr, hold]) { g.position.set(0, 0.74, 0); g.rotation.x = -TILT; }
   // a point of the array as it stands in the room, from its own height and depth
@@ -539,6 +567,15 @@ export function electrochromic(): Built {
   const card = G.group(G.slab(1.5, 1.0, 0.04, 0.016, M.paper(0xf4f2ea)), G.plane(1.4, 0.92, print, [0, 0, 0.0087]), new THREE.Mesh(film, print));
   card.add(G.box(1.3, 0.04, 0.012, black, [0, 0.1, -0.0185], 0), G.rod([0.45, -0.1, -0.0125], [0.45, -0.1, -0.034], 0.085, zinc, 24), G.box(0.24, 0.03, 0.005, zinc, [0.45, -0.1, -0.0365], 0));
   for (const x of [0.39, 0.51]) card.add(G.box(0.014, 0.2, 0.002, zinc, [x, -0.01, -0.009], 0), G.box(0.03, 0.03, 0.03, black, [x + (x < 0.45 ? -0.075 : 0.075), -0.1, -0.022], 0));
+  // One trace reaches the underside of the cell. The other goes to the strap.
+  card.add(G.box(0.074, 0.014, 0.002, zinc, [0.352, -0.1, -0.009], 0),
+    G.box(0.04, 0.04, 0.004, zinc, [0.51, -0.1, -0.011], 0));
+  for (const sign of [-1, 1]) {
+    const x = 0.45 + sign * 0.135;
+    card.add(G.box(0.016, 0.03, 0.01, zinc, [x - sign * 0.008, -0.1, -0.034], 0),
+      G.box(0.014, 0.014, 0.003, zinc, [x, -0.1, -0.01], 0),
+      G.rod([x, -0.1, -0.032], [x, -0.1, -0.041], 0.008, zinc, 10));
+  }
   // A crimped rim and a stamped polarity mark on the exposed face of the cell.
   card.add(put(new THREE.Mesh(new THREE.TorusGeometry(0.077, 0.004, 5, 24), zinc), [0.45, -0.1, -0.034]),
     G.box(0.032, 0.005, 0.001, black, [0.45, -0.056, -0.0345], 0),

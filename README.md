@@ -87,6 +87,7 @@ latest missing-portrait list. The repository now connects 128 of 143 people, inc
 | `scripts/icons.ts` | Writes the app icon, the icon for a browser tab and the share picture from `src/mark.ts`. |
 | `scripts/validate.ts` | The collection's rules as code. |
 | `docs/model-review.md` | Every model rated for accuracy and fit, with what was changed. |
+| [`docs/mechanisms/`](docs/mechanisms/) | Matched close-ups of all 65 models, with draw calls and triangle counts for the opening views. |
 | `docs/design-review.md` | A review of the interface on phone and desktop: what was looked at, what was changed, what was left. |
 
 ## Languages
