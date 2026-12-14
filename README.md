@@ -5,7 +5,7 @@ halls. Each one is a 3D model you can turn and zoom, with its lit surface runnin
 plain account of how it works, what it is good at, where it fails, and the sources. Nothing
 is for sale.
 
-Live at https://obartra.github.io/museum-of-alternative-displays/
+Live at https://altdisplays.com/
 
 Every piece is shown in the same room. It has a polished concrete floor that mirrors what
 stands on it, white walls, a cast concrete block for a stand, and tall windows that look
@@ -331,9 +331,10 @@ scripts: its address, title and sentence, its languages and whether they point b
 and every link and picture in its plain words. The deploy stops if anything is wrong. `404.html` tells a search engine to leave it out. Without a network the
 worker answers any of these addresses from the page it kept.
 
-One thing the build cannot do: a `robots.txt` only counts at the top of a host, and this site
-lies in a folder of `obartra.github.io`. The sitemap has to be handed to a search engine by
-its owner, in Google Search Console or Bing Webmaster Tools.
+A `robots.txt` only counts at the top of a host. The museum has a host of its own,
+`altdisplays.com`, so its `robots.txt` is read there and names the sitemap. The sitemap can
+also be handed to a search engine by its owner, in Google Search Console or Bing Webmaster
+Tools.
 
 ## Sources that go away
 

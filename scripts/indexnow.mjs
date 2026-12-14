@@ -10,7 +10,7 @@ import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SITE = 'https://obartra.github.io/museum-of-alternative-displays/';
+const SITE = 'https://altdisplays.com/';
 const KEY = readdirSync(new URL('../public/', import.meta.url)).find((f) => /^[0-9a-f]{32}\.txt$/.test(f))?.slice(0, 32);
 const [mode, a, b] = process.argv.slice(2);
 
