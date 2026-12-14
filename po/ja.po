@@ -366,11 +366,9 @@ msgstr "別の電卓を試します。うまくいくのが1台だけなら、�
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
 msgctxt "prep.scanning-fiber.before"
 msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
-msgstr "粘土がスパゲッティの先から落ちないか確かめます。肩より低く、顔から離れた場所に、動かすための空間を確保します。"
+msgstr "スパゲッティに触れる前に、小麦アレルギーの人がいないか確認してください。粘土がスパゲッティから落ちないか確かめます。肩より低い位置で持ち、顔に近づけないでください。"
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -428,11 +426,9 @@ msgstr "違和感があればやめてください。像が重ならなければ
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
 msgctxt "prep.stereo-glasses.before"
 msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
-msgstr "両方の眼鏡が同じ型か確かめます。明るい部屋で相手と向かい合い、左右のレンズを交互に覆って試します。"
+msgstr "眼鏡が2つとも同じ種類か確認します。共用の眼鏡は人が替わるたびにきれいにしてください。明るい部屋でペアになり、左右のレンズを交互に覆ってみます。"
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -730,11 +726,9 @@ msgstr "回転対称"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
 msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "ブラウン管が映像の赤い部分を映したところです。次の赤いフィルターが画面に来るまで何回転するでしょう。予想してから「全速で見る」を選びます。スポークを中心の向こうまでたどり、各フィルターの向かいの色を確かめましょう。"
+msgstr "赤いフィルターが画面の前を通ります。次の赤いフィルターが来るまでに、円板は1回転の何分のいくつ回ると思いますか。「円板をゆっくり回す」を選びます。円板の中心を挟んで赤の反対側にあるのは何色ですか。"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
@@ -746,25 +740,25 @@ msgstr "各色のフィルターが1枚ずつなら、ひと回りが必要に�
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.vector-display.class.work.hook"
 msgid "How many strokes does a plastic goal save each second?"
-msgstr ""
+msgstr "プラスチックにゴールを印刷すると、1秒に何本の線を省けますか。"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
 msgctxt "piece.vector-display.class.work.practice"
 msgid "Rates and repeated drawing"
-msgstr ""
+msgstr "単位時間あたりの回数と描き直し"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
 msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr ""
+msgstr "ゲーム機のVectrexでは、ビームが画面の線を1本ずつ描きます。2本の柱と横棒でゴールを描き、毎秒50回描き直します。透明なプラスチックにゴールを印刷しておけば、毎秒何本の線を省けますか。ゴールが動く場合はどうでしょう。"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.vector-display.class.work.teacher"
 msgid "Each post takes 1 stroke and the crossbar takes 1. That makes 3 × 50 = 150 strokes a second. The plastic saves all 150 for a fixed goal. If the goal moves, the printed lines stay behind. The beam can draw the goal in a new place each time. The programming guide suggests about 50 redraws a second to avoid flicker."
-msgstr ""
+msgstr "柱はそれぞれ1本の線で描けます。横棒も1本です。毎秒3 × 50 = 150本になります。ゴールが固定なら印刷で150本すべてを省けます。ゴールが動いても印刷した線は元の位置に残ります。ビームなら毎回別の場所に描けます。プログラミングの手引きでは、ちらつきを防ぐために毎秒約50回描き直すよう勧めています。"
 
 #: piece/storage-tube/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -804,11 +798,9 @@ msgstr "組み合わせの数"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "For each of 90 plant photographs you want a bare picture, one with a leaf labelled and one with a root labelled. The PLATO projector takes 256 pictures on 1 sheet of film. Can you fit the collection? What job would you give the orange dots on the glass?"
 msgctxt "piece.plasma-panel.class.work.pupil"
 msgid "A PLATO terminal projects photos from behind clear glass. Orange dots on the glass can spell words. You have 90 plant photos. Each needs 3 versions, plain, leaf labelled and root labelled. Will 256 film frames hold them all? How many can you leave free by using the dots?"
-msgstr "植物の写真90枚それぞれに、写真だけ、葉に名前を付けたもの、根に名前を付けたものを用意します。PLATOの映写機はフィルム1枚に256枚の写真を収められます。全部入りますか。ガラスの上のオレンジ色の点には何をさせますか。"
+msgstr "PLATO端末は透明なガラスの後ろから写真を投影します。ガラスのオレンジ色の点で文字を作れます。植物の写真が90枚あります。各写真に、文字なし、葉に説明を付けたもの、根に説明を付けたものの3種類が必要です。フィルム256コマに収まりますか。点を使うと何コマ空けておけますか。"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -854,19 +846,15 @@ msgstr "平面を隙間なく埋める形"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
 msgctxt "piece.eggcrate.class.guess.pupil"
 msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
-msgstr "卵のトレーに丸い電球を入れるとしたら、周りの穴はどんな形でしょう。描いてから「電球に近づく」を選びます。穴を1つ指でなぞりましょう。隣り合う電球は壁を何枚共有していますか。"
+msgstr "丸い電球1個の周りにどんな穴があるか想像して描いてください。「電球に近づく」を選びます。穴1つの辺を数えてください。2つの穴の間の壁は何個の電球が共有していますか。"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
-#, fuzzy
-#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgctxt "piece.eggcrate.class.guess.teacher"
 msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
-msgstr "卵のトレーという名前からは丸いくぼみと隙間を想像しますが、穴の辺はまっすぐです。暗い線をたどると4つの区画が出会う交点があります。隣同士は壁を1枚共有します。正方形の穴を並べれば、隅まで使いながら各電球の光を分けられます。"
+msgstr "名前からは丸いくぼみが隙間を空けて並ぶ様子を想像しがちです。穴の辺は直線です。暗い線をたどると4つの区画が接する交点があります。内側の壁はどれも2個の電球が共有しています。正方形の穴を格子状に並べると、隅まで使いながら各電球の光を分けられます。"
 
 #: piece/led-display/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1254,11 +1242,9 @@ msgstr "電場と回転"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
 msgctxt "piece.gyricon.class.work.pupil"
 msgid "A Gyricon sheet starts white. An electric field flips beads to show a black X. You lift the electrode. What stays on the sheet and why? Now reverse the field to erase the X. Trace the path of a black half. How far has the bead turned in all?"
-msgstr "シェリドンは一辺約2 cmの正方形のジリコンにXを書きました。白い面を手前にして始めます。Xの形の電極で、その部分の球を黒い面が見えるように回します。電極を離し、電場の向きを逆にしてもう一度当てます。各段階を描きましょう。Xの中の球はそれぞれ合計何度回りましたか。"
+msgstr "ジリコンのシートは初めは白です。電場で粒が回転し、黒いXが現れます。電極を離すと何が残りますか。なぜですか。次に電場の向きを逆にしてXを消します。粒の黒い半分が通る道をたどってください。粒は合計でどれだけ回転しましたか。"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1382,11 +1368,9 @@ msgstr "光の部分反射"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
-#, fuzzy
-#| msgid "Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?"
 msgctxt "piece.peppers-ghost.class.try.pupil"
 msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
-msgstr "スマートフォンを平らに置き、黒い背景に明るい図形を表示します。向こう側におもちゃを置きます。間に板を立て、画面の上にかぶさるよう手前に45度傾けます。目の高さを下げ、スマートフォン越しに板を通しておもちゃを見ます。おもちゃの隣に図形を浮かべられますか。"
+msgstr "スマートフォンを平らに置き、黒い背景に明るい図形を表示します。画面の上に板を立て、手前に45度傾けます。板の下端のすぐ向こうに、少し横にずらしておもちゃを立てます。スマートフォンの上から板越しに見てください。おもちゃの隣に図形を浮かせられますか。"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1426,11 +1410,9 @@ msgstr "椅子を照らすと、人物が映る部分でも椅子からの光が
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
-#, fuzzy
-#| msgid "How could a close shot give Thomas the wrong credit?"
 msgctxt "piece.illusion-transmitter.class.argue.hook"
 msgid "What did Valerie Thomas add to a trick with a lamp?"
-msgstr "アップで撮ると、なぜトーマスの功績を取り違えるのでしょう。"
+msgstr "ヴァレリー・トーマスは電球の手品に何を加えましたか。"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
@@ -1440,19 +1422,15 @@ msgstr "誰の発明かを伝える"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-#, fuzzy
-#| msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
 msgctxt "piece.illusion-transmitter.class.argue.pupil"
 msgid "Valerie Thomas saw a bulb appear to glow in an empty socket in 1976. Her device sent an image from one box to another. You have 12 words for a museum caption. What should it credit her with? Defend the detail you leave out."
-msgstr "ヴァレリー・トーマスの功績をたたえる無声映画を1カットで撮ります。明かりが消えるとき、カメラをどこに置きますか。功績を伝えるには何を画面に残す必要がありますか。観客は何を彼女の発明だと誤解しそうですか。"
+msgstr "1976年、ヴァレリー・トーマスは空のソケットに電球が光って見える仕掛けを見ました。彼女の装置は箱から別の箱へ像を送りました。博物館の説明を12語で書きます。彼女のどんな功績を取り上げますか。ある細部を省いた理由も説明してください。"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-#, fuzzy
-#| msgid "The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see."
 msgctxt "piece.illusion-transmitter.class.argue.teacher"
 msgid "One caption can credit Thomas with transmitting a real image between 2 boxes. Another can credit her with using curved mirrors to recreate the image at the receiving end. The first explains the purpose. The second explains how it works. The bulb illusion itself was the starting point."
-msgstr "アップなら実像が本物らしく見え、1976年に彼女が疑問を抱いたきっかけも分かります。ただし、展示会で見た電球の錯覚まで彼女の発明に見えかねません。引いて撮ると、別の箱に変化が伝わる様子が見えます。空のソケットは見えにくくなっても、像を送る技術こそ彼女の功績だと分かります。"
+msgstr "トーマスが2つの箱の間で実像を送ったことを功績として書けます。受信側で曲面鏡を使って像を再現した点を取り上げることもできます。前者は目的を、後者は仕組みを説明します。電球の錯覚そのものは出発点でした。"
 
 #: piece/fog-screen/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1906,11 +1884,9 @@ msgstr "先生へ"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
-#, fuzzy
-#| msgid "Ages {min} to {max} · {minutes} min"
 msgctxt "ui.class.time"
 msgid "Ages {min} to {max} · {minutes} min estimated"
-msgstr "{min}〜{max}歳 · {minutes}分"
+msgstr "{min}〜{max}歳 · 約{minutes}分"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1922,19 +1898,19 @@ msgstr "授業用の課題あり"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.nav"
 msgid "For teachers"
-msgstr ""
+msgstr "先生方へ"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.about"
 msgid "Find activities by age, time and subject, then share the question with your class."
-msgstr ""
+msgstr "年齢、時間、教科で活動を探し、問いをクラスで共有できます。"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.scan"
 msgid "Scan to open the pupil page"
-msgstr ""
+msgstr "コードを読み取って児童・生徒用のページを開く"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1944,23 +1920,21 @@ msgstr "光とディスプレイを使った授業"
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Explore light, colour and moving images with short activities for ages 9 to 18. Share a model on phones or a projector and print the questions with answers on a separate sheet."
 msgctxt "ui.teach.intro"
 msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
-msgstr "9〜18歳を対象に、光や色、動く映像の仕組みを短い課題で探ります。スマートフォンやプロジェクターでモデルを見せられます。問題と解答は別々の用紙に印刷できます。"
+msgstr "活動の多くは11〜15歳向けです。それより年下や年上向けの活動も少しあります。スマートフォンやプロジェクターで模型を見せ、解答は別に印刷できます。"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.trial"
 msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
-msgstr ""
+msgstr "教員向けの試用版です。机上で行う実験はまだ検証していません。授業で使う前にご自身で組み立ててお試しください。"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.shape"
 msgid "Open a bright shape on black"
-msgstr ""
+msgstr "黒い背景に明るい図形を表示する"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2014,25 +1988,25 @@ msgstr "事前準備"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.allKit"
 msgid "Can gather, print and test"
-msgstr ""
+msgstr "材料の準備、印刷、動作確認ができる"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.gather"
 msgid "Can gather materials"
-msgstr ""
+msgstr "材料を準備できる"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printKit"
 msgid "Can gather and print"
-msgstr ""
+msgstr "材料の準備と印刷ができる"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.testKit"
 msgid "Can gather and test"
-msgstr ""
+msgstr "材料の準備と動作確認ができる"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2044,13 +2018,13 @@ msgstr "実験道具は不要"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr ""
+msgstr "授業用のメモと解答を印刷する"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.ageKind"
 msgid "No activity of this kind covers these ages. Try another kind."
-msgstr ""
+msgstr "この年齢に合う活動がこの種類にはありません。別の種類を選んでください。"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2198,11 +2172,9 @@ msgstr "ペアで取り組みます。人数が多い班では交代します。
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Supplies for all selected activities at once. Allow extra time to gather and test them."
 msgctxt "ui.teach.total"
 msgid "Run the activities in turn. Reuse torches, phones and polarising sheets. Allow time to gather and test the kit."
-msgstr "選んだ課題をすべて同時に行うのに必要なものです。道具をそろえて試す時間は別に取ってください。"
+msgstr "活動を順番に行います。懐中電灯、スマートフォン、偏光シートは繰り返し使えます。用具の準備と動作確認の時間も見込んでください。"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2284,11 +2256,9 @@ msgstr "全員の年齢に合う課題がありません。年齢の範囲を狭
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "No exact matches. Try allowing more time or changing the equipment."
 msgctxt "ui.teach.none"
 msgid "No match. Clear a filter or allow more time."
-msgstr "すべての条件に合う課題はありません。時間を長くするか、道具の条件を変えてみてください。"
+msgstr "該当する活動がありません。条件を1つ外すか、時間を長くしてください。"
 
 #: interface
 #. On the piece and teacher pages.

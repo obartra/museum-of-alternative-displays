@@ -366,11 +366,9 @@ msgstr "다른 계산기로도 시험하세요. 1대에서만 효과가 나타�
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
 msgctxt "prep.scanning-fiber.before"
 msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
-msgstr "스파게티 면에 점토가 잘 붙어 있는지 확인하세요. 어깨보다 낮고 얼굴에서 떨어진 곳에 움직일 공간을 확보하세요."
+msgstr "스파게티 면을 만지기 전에 밀 알레르기가 있는 사람이 있는지 확인하세요. 점토가 면에 잘 붙어 있는지 확인하세요. 면을 어깨보다 낮게 들고 얼굴에서 멀리 두세요."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -428,11 +426,9 @@ msgstr "불편하면 멈추세요. 두 그림이 계속 따로 보이면 왼눈�
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
 msgctxt "prep.stereo-glasses.before"
 msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
-msgstr "두 안경이 같은 종류인지 확인하세요. 밝은 교실에서 짝과 함께 양쪽 렌즈를 번갈아 가려 보세요."
+msgstr "두 안경이 같은 종류인지 확인하세요. 안경을 함께 쓸 때는 사용자가 바뀔 때마다 닦으세요. 밝은 방에서 짝과 함께 왼쪽과 오른쪽 렌즈를 번갈아 가려 보세요."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -730,11 +726,9 @@ msgstr "회전 대칭"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
 msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "수상관이 방금 그림의 빨간 부분을 보여 주었습니다. 다음 빨간 필터가 화면 앞에 오려면 바퀴가 얼마나 더 돌아야 할까요? 먼저 예상해 보세요. ‘최고 속도로 보기’를 선택하세요. 바퀴살을 따라 중심을 지나 반대편까지 가면서 각 필터 맞은편에 어떤 색이 있는지 확인하세요."
+msgstr "빨간 필터가 화면 앞을 지나갑니다. 다음 빨간 필터가 오려면 바퀴가 한 바퀴의 얼마만큼 돌아야 할까요? ‘바퀴 천천히 돌리기’를 선택하세요. 바퀴의 중심을 사이에 두고 빨간색의 정반대에는 어떤 색이 있나요?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
@@ -746,25 +740,25 @@ msgstr "색마다 필터가 1개씩 있다고 생각하면 한 바퀴를 돌아�
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.vector-display.class.work.hook"
 msgid "How many strokes does a plastic goal save each second?"
-msgstr ""
+msgstr "플라스틱에 골대를 인쇄하면 초당 선을 몇 개 덜 그릴까요?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
 msgctxt "piece.vector-display.class.work.practice"
 msgid "Rates and repeated drawing"
-msgstr ""
+msgstr "단위 시간당 횟수와 반복해서 그리기"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
 msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr ""
+msgstr "벡트렉스(Vectrex) 게임기에서는 빔이 화면에 선을 하나씩 그립니다. 기둥 2개와 가로대로 골대를 그리세요. 초당 50번씩 다시 그려 보세요. 투명한 플라스틱에 골대를 인쇄하면 초당 선을 몇 개 덜 그려도 될까요? 골대가 움직인다면 어떨까요?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.vector-display.class.work.teacher"
 msgid "Each post takes 1 stroke and the crossbar takes 1. That makes 3 × 50 = 150 strokes a second. The plastic saves all 150 for a fixed goal. If the goal moves, the printed lines stay behind. The beam can draw the goal in a new place each time. The programming guide suggests about 50 redraws a second to avoid flicker."
-msgstr ""
+msgstr "기둥마다 선이 1개씩 필요하고 가로대에도 1개가 필요합니다. 초당 3 × 50 = 150개입니다. 골대가 고정돼 있으면 인쇄로 선 150개를 모두 생략할 수 있습니다. 골대가 움직여도 인쇄된 선은 제자리에 남습니다. 빔은 매번 새 위치에 골대를 그릴 수 있습니다. 프로그래밍 안내서는 깜박임을 막기 위해 초당 약 50번 다시 그리도록 권합니다."
 
 #: piece/storage-tube/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -804,11 +798,9 @@ msgstr "조합의 수 세기"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "For each of 90 plant photographs you want a bare picture, one with a leaf labelled and one with a root labelled. The PLATO projector takes 256 pictures on 1 sheet of film. Can you fit the collection? What job would you give the orange dots on the glass?"
 msgctxt "piece.plasma-panel.class.work.pupil"
 msgid "A PLATO terminal projects photos from behind clear glass. Orange dots on the glass can spell words. You have 90 plant photos. Each needs 3 versions, plain, leaf labelled and root labelled. Will 256 film frames hold them all? How many can you leave free by using the dots?"
-msgstr "식물 사진이 90장 있습니다. 사진마다 원본과 잎에 이름을 붙인 것, 뿌리에 이름을 붙인 것이 필요합니다. PLATO 영사기는 필름 1장에 사진 256장을 담습니다. 모두 담을 수 있을까요? 유리 위에서 주황색으로 빛나는 점들에 어떤 일을 맡기겠어요?"
+msgstr "PLATO 단말기는 투명한 유리 뒤에서 사진을 투사합니다. 유리 위의 주황색 점으로 글자를 만들 수 있습니다. 식물 사진이 90장 있습니다. 사진마다 글자가 없는 것, 잎에 이름을 붙인 것, 뿌리에 이름을 붙인 것까지 3가지가 필요합니다. 필름 256칸에 다 들어갈까요? 점을 쓰면 몇 칸을 비워 둘 수 있을까요?"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -854,19 +846,15 @@ msgstr "빈틈없이 평면을 채우는 도형"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
 msgctxt "piece.eggcrate.class.guess.pupil"
 msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
-msgstr "달걀판에 둥근 전구를 넣으면 그 둘레의 구멍은 어떤 모양일지 그려 보세요. ‘전구 가까이 가기’를 선택하세요. 손가락으로 구멍 1개의 테두리를 따라가 보세요. 이웃한 전구끼리 함께 쓰는 칸막이는 몇 개일까요?"
+msgstr "둥근 전구 1개 둘레의 구멍이 어떤 모양일지 그려 보세요. ‘전구 가까이 가기’를 선택하세요. 구멍 1개의 변을 세어 보세요. 구멍 2개 사이의 벽을 전구 몇 개가 함께 쓰나요?"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
-#, fuzzy
-#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgctxt "piece.eggcrate.class.guess.teacher"
 msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
-msgstr "달걀판이라는 이름을 들으면 사이사이가 빈 둥근 홈이 떠오릅니다. 실제 구멍은 변이 곧습니다. 어두운 선을 따라 4칸이 만나는 지점까지 가 보세요. 이웃한 두 칸은 칸막이 1개를 함께 씁니다. 정사각형 구멍을 격자로 배열하면 모서리까지 다 쓰면서도 각 전구의 빛이 섞이지 않습니다."
+msgstr "이름을 들으면 둥근 홈 사이에 틈이 있을 듯합니다. 구멍의 변은 곧습니다. 어두운 선을 따라가면 칸 4개가 만나는 지점이 있습니다. 격자 안쪽의 벽은 각각 전구 2개가 함께 씁니다. 정사각형 구멍을 격자로 배열하면 구석까지 활용하면서 전구마다 빛을 분리할 수 있습니다."
 
 #: piece/led-display/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1254,11 +1242,9 @@ msgstr "전기장과 회전"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
 msgctxt "piece.gyricon.class.work.pupil"
 msgid "A Gyricon sheet starts white. An electric field flips beads to show a black X. You lift the electrode. What stays on the sheet and why? Now reverse the field to erase the X. Trace the path of a black half. How far has the bead turned in all?"
-msgstr "셰리던은 한 변이 약 2cm인 정사각형 자이리콘 판에 X를 썼습니다. 구슬의 흰 쪽이 앞을 향한 상태에서 시작하세요. X 모양의 전극으로 그 자리에 있는 구슬의 검은 쪽이 앞으로 오게 돌리세요. 전극을 떼었다가 전기장의 방향을 반대로 바꿔 다시 대세요. 두 단계를 그려 보세요. X 안의 구슬은 하나당 모두 몇 도를 돌았나요?"
+msgstr "자이리콘 시트는 처음에는 흰색입니다. 전기장이 구슬을 돌려 검은색 X가 나타납니다. 전극을 들어 올리면 시트에 무엇이 남나요? 왜 그럴까요? 이제 전기장의 방향을 바꿔 X를 지우세요. 구슬의 검은 쪽이 움직인 길을 따라가 보세요. 구슬은 모두 얼마나 돌았나요?"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1382,11 +1368,9 @@ msgstr "부분 반사"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
-#, fuzzy
-#| msgid "Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?"
 msgctxt "piece.peppers-ghost.class.try.pupil"
 msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
-msgstr "검은 바탕에 밝은 도형을 띄운 휴대 전화를 눕혀 놓으세요. 그 너머에 장난감을 놓으세요. 둘 사이에 투명판을 세우고 화면 위로 몸 쪽을 향해 45도 기울이세요. 휴대 전화 위로 시선을 옮겨 투명판 너머를 보세요. 도형이 장난감 옆에 떠 있는 것처럼 보이게 할 수 있나요?"
+msgstr "검은 바탕에 밝은 도형을 띄운 휴대 전화를 눕혀 놓으세요. 화면 위에서 투명판을 자신 쪽으로 45도 기울이세요. 판의 아래쪽 가장자리 바로 뒤에 장난감을 약간 옆으로 비켜 세우세요. 휴대 전화 너머로 판을 통해 보세요. 도형이 장난감 옆에 떠 보이게 할 수 있나요?"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1426,11 +1410,9 @@ msgstr "의자를 비추면 인물의 모습이 나타나는 곳에서도 의자
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
-#, fuzzy
-#| msgid "How could a close shot give Thomas the wrong credit?"
 msgctxt "piece.illusion-transmitter.class.argue.hook"
 msgid "What did Valerie Thomas add to a trick with a lamp?"
-msgstr "가까이 찍으면 왜 엉뚱한 발명이 토머스의 공으로 돌아갈까요?"
+msgstr "밸러리 토머스는 전구를 이용한 마술에 무엇을 더했나요?"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
@@ -1440,19 +1422,15 @@ msgstr "발명의 공을 누구에게 돌릴지 판단하기"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-#, fuzzy
-#| msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
 msgctxt "piece.illusion-transmitter.class.argue.pupil"
 msgid "Valerie Thomas saw a bulb appear to glow in an empty socket in 1976. Her device sent an image from one box to another. You have 12 words for a museum caption. What should it credit her with? Defend the detail you leave out."
-msgstr "밸러리 토머스의 업적을 기리는 무성 영상을 끊지 않고 1개의 장면으로 찍어 보세요. 불빛이 꺼질 때 카메라를 어디에 놓겠어요? 토머스의 공을 제대로 보여 주려면 화면에 무엇이 남아야 할지 말해 보세요. 관객은 무엇을 토머스가 발명했다고 오해할 수 있을까요?"
+msgstr "1976년 밸러리 토머스는 빈 소켓에서 전구가 빛나는 듯한 모습을 보았습니다. 토머스의 장치는 한 상자에서 다른 상자로 상을 보냈습니다. 박물관 설명에 12단어를 쓸 수 있습니다. 토머스의 어떤 공로를 적겠어요? 한 가지 세부 내용을 뺀 이유를 설명하세요."
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-#, fuzzy
-#| msgid "The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see."
 msgctxt "piece.illusion-transmitter.class.argue.teacher"
 msgid "One caption can credit Thomas with transmitting a real image between 2 boxes. Another can credit her with using curved mirrors to recreate the image at the receiving end. The first explains the purpose. The second explains how it works. The bulb illusion itself was the starting point."
-msgstr "가까이 찍으면 실상이 생생하게 보이고 1976년에 토머스가 왜 그런 의문을 품었는지 알 수 있습니다. 다만 전시회에서 본 전구의 착시 효과까지 토머스가 발명했다고 오해할 수 있습니다. 넓게 찍으면 한쪽의 변화가 다른 상자에 전달되는 모습이 보입니다. 빈 소켓은 잘 안 보일 수 있지만, 상을 전송한 공을 토머스에게 돌리는 이유가 드러납니다."
+msgstr "토머스가 상자 2개 사이에 실상을 전송한 점을 공로로 들 수 있습니다. 곡면 거울을 써서 수신 쪽에 상을 재현한 점을 들 수도 있습니다. 첫 설명은 목적을, 둘째 설명은 작동 원리를 알려 줍니다. 전구가 빛나는 듯한 착시는 출발점이었습니다."
 
 #: piece/fog-screen/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1906,11 +1884,9 @@ msgstr "교사용 해설"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
-#, fuzzy
-#| msgid "Ages {min} to {max} · {minutes} min"
 msgctxt "ui.class.time"
 msgid "Ages {min} to {max} · {minutes} min estimated"
-msgstr "{min}~{max}세 · {minutes}분"
+msgstr "{min}~{max}세 · 약 {minutes}분"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1922,19 +1898,19 @@ msgstr "수업 활동이 있는 전시품"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.nav"
 msgid "For teachers"
-msgstr ""
+msgstr "교사용 안내"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.about"
 msgid "Find activities by age, time and subject, then share the question with your class."
-msgstr ""
+msgstr "나이, 시간, 과목으로 활동을 찾고 학급과 질문을 공유하세요."
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.scan"
 msgid "Scan to open the pupil page"
-msgstr ""
+msgstr "코드를 스캔해 학생용 페이지 열기"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1944,23 +1920,21 @@ msgstr "빛과 디스플레이로 하는 수업 활동"
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Explore light, colour and moving images with short activities for ages 9 to 18. Share a model on phones or a projector and print the questions with answers on a separate sheet."
 msgctxt "ui.teach.intro"
 msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
-msgstr "9~18세 학생을 위한 짧은 활동으로 빛과 색, 움직이는 영상을 탐구해 보세요. 휴대 전화나 프로젝터로 모델을 함께 살펴보고, 문제와 해설은 각각 다른 종이에 인쇄하세요."
+msgstr "대부분의 활동은 11~15세 학생에게 적합합니다. 더 어리거나 나이가 많은 학생을 위한 활동도 일부 있습니다. 휴대 전화나 프로젝터로 모형을 함께 보고 해답은 따로 인쇄하세요."
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.trial"
 msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
-msgstr ""
+msgstr "교사용 미리 보기입니다. 책상에서 하는 실험은 아직 검증하지 않았습니다. 학생과 함께 하기 전에 직접 준비해서 시험해 보세요."
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.shape"
 msgid "Open a bright shape on black"
-msgstr ""
+msgstr "검은 바탕에 밝은 도형 열기"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2014,25 +1988,25 @@ msgstr "준비 사항"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.allKit"
 msgid "Can gather, print and test"
-msgstr ""
+msgstr "준비물 수집, 인쇄, 사전 실험 가능"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.gather"
 msgid "Can gather materials"
-msgstr ""
+msgstr "준비물 수집 가능"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printKit"
 msgid "Can gather and print"
-msgstr ""
+msgstr "준비물 수집과 인쇄 가능"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.testKit"
 msgid "Can gather and test"
-msgstr ""
+msgstr "준비물 수집과 사전 실험 가능"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2044,13 +2018,13 @@ msgstr "실험 도구 불필요"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr ""
+msgstr "수업 자료와 해답 인쇄하기"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.ageKind"
 msgid "No activity of this kind covers these ages. Try another kind."
-msgstr ""
+msgstr "이 유형에는 선택한 나이에 맞는 활동이 없습니다. 다른 유형을 선택하세요."
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2198,11 +2172,9 @@ msgstr "짝을 지어 활동하세요. 인원이 많은 모둠은 돌아가며 �
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Supplies for all selected activities at once. Allow extra time to gather and test them."
 msgctxt "ui.teach.total"
 msgid "Run the activities in turn. Reuse torches, phones and polarising sheets. Allow time to gather and test the kit."
-msgstr "선택한 활동을 모두 동시에 진행할 때 필요한 준비물입니다. 준비물을 모으고 시험할 시간도 따로 잡으세요."
+msgstr "활동을 차례로 진행하세요. 손전등, 휴대 전화, 편광 필름은 다시 쓰세요. 준비물을 모으고 시험할 시간도 잡아 두세요."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2284,11 +2256,9 @@ msgstr "선택한 연령대 전체에 맞는 활동이 없습니다. 연령 범�
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "No exact matches. Try allowing more time or changing the equipment."
 msgctxt "ui.teach.none"
 msgid "No match. Clear a filter or allow more time."
-msgstr "조건에 꼭 맞는 활동이 없습니다. 시간을 더 늘리거나 준비물 조건을 바꿔 보세요."
+msgstr "일치하는 활동이 없습니다. 필터를 하나 지우거나 시간을 늘려 보세요."
 
 #: interface
 #. On the piece and teacher pages.
