@@ -12,7 +12,7 @@ This covers:
 - the models in `src/three/models`
 
 To reuse them, credit Os Bartra and the Museum of Alternative Displays with a link to
-https://obartra.github.io/museum-of-alternative-displays/, say what you changed, and share
+https://altdisplays.com/, say what you changed, and share
 your version under the same licence.
 
 ## Not covered

@@ -289,13 +289,15 @@ function swap(page: string, find: RegExp, put: string): string {
 
 /**
  * The page the server sends for an address it does not have, at whatever depth that address lies. It finds the
- * museum's folder for itself: the address the museum is published at if the page is under it, and otherwise the
- * first folder of the address, where a project's pages live. Then it is the museum's own page, at the place that
- * says a page is missing. A reader without scripts gets one sentence and the way to the entrance, and a search
- * engine is told to keep the page out of its list.
+ * museum's folder for itself: the address the museum is published at if the page is under it. Anywhere else, such
+ * as a copy on a desk, that is the top of the host when the museum is published at the top of its own, and
+ * otherwise the first folder of the address, where a project's pages live. Then it is the museum's own page, at
+ * the place that says a page is missing. A reader without scripts gets one sentence and the way to the entrance,
+ * and a search engine is told to keep the page out of its list.
  */
 function missing(page: string, site: string): string {
-  const find = `<script>(function(){var site=${JSON.stringify(site)},root=location.href.indexOf(site)===0?site:location.origin+'/'+(location.pathname.split('/')[1]||'')+'/';if(root.slice(-2)==='//')root=location.origin+'/';document.write('<base href="'+root+'">');document.documentElement.classList.add('js')})()</script>`;
+  const elsewhere = new URL(site).pathname === '/' ? `location.origin+'/'` : `location.origin+'/'+(location.pathname.split('/')[1]||'')+'/'`;
+  const find = `<script>(function(){var site=${JSON.stringify(site)},root=location.href.indexOf(site)===0?site:${elsewhere};if(root.slice(-2)==='//')root=location.origin+'/';document.write('<base href="'+root+'">');document.documentElement.classList.add('js')})()</script>`;
   let html = swap(page, /<base href="\.\/">\s*<script>[^<]*<\/script>/, find);
   html = swap(html, /<title>[^<]*<\/title>/, `<title>${esc(en['title.page'].replace('{page}', en['missing.title']).replace('{site}', en['site.name']))}</title>\n<meta name="robots" content="noindex">`);
   html = swap(html, /<link rel="canonical" href="[^"]*">/, '');
