@@ -13,6 +13,8 @@
 .teach dl > div { padding: 12px 0; border-top: 1px solid var(--line); }
 .teach dt { font-weight: 700; }
 .teach dd { margin: 4px 0 0; }
+.teach dd + dd { margin-top: 12px; }
+.teach dd > .small { display: block; }
 .on-paper { display: none; }
 
 @media print {

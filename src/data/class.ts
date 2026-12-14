@@ -6,6 +6,7 @@ export const topics = {
   speed: 'Speed and time',
   memory: 'Storing information',
   resolution: 'Image resolution',
+  symmetry: 'Rotational symmetry',
   shadow: 'Light and shadows',
   depth: 'Seeing depth with 2 eyes',
   colour: 'Mixing colours',

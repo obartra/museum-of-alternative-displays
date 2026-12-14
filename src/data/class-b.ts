@@ -3,12 +3,11 @@ import type { Lesson } from './class';
 export const late: Record<string, Lesson> = {
   'static-volume': {
     topic: 'resolution',
-    link: 'The glowing knot has to fit on a fixed set of sheets from front to back.',
+    link: 'The stack breaks the knot into slices, with a separate sheet for each depth.',
     notes: [{
       kind: 'argue', ages: [12, 17], minutes: 6,
-      pupil: 'At a crossing in the knot, you can see both strands. A designer wants to leave a gap in the slice carrying the further strand so the nearer one looks solid. Would you accept that edit for a photograph? Would you keep it for visitors walking round the case?',
-      teacher: 'For a fixed camera the gap can show which strand passes over the other. From the side the strands may no longer overlap, but the missing piece stays missing. Keeping every slice intact preserves the path for moving visitors at the cost of seeing through the knot.',
-      source: { kind: 'press', label: 'Smalley and others, Volumetric Displays: Turning 3-D Inside-Out, Optics and Photonics News (2018)', url: 'https://www.optica-opn.org/home/articles/volume_29/june_2018/features/volumetric_displays_turning_3-d_inside-out/' },
+      pupil: 'Suppose you draw a knot on the 20 sheets of a DepthCube. Assume equal spacing. At a crossing, both strands are closest to sheet 8, although one passes behind the other. Would you put both on sheet 8 or move the further strand to sheet 9 behind it? Decide what a knot maker needs to see.',
+      teacher: 'Sheet 8 gives the closest position for each strand but loses which goes over which. Moving the further strand back a sheet preserves the order and exaggerates the gap. A knot maker following the thread may prefer that. Someone measuring the knot might prefer the nearest sheet with a warning about the crossing. DepthCube had 20 sheets. The museum model has 12.',
     }],
   },
   'acoustic-levitation': {
@@ -33,22 +32,22 @@ export const late: Record<string, Lesson> = {
   },
   'parallax-barrier': {
     topic: 'depth',
-    link: 'A small change of viewpoint makes a different letter show through the same set of slits.',
+    link: 'The bars in front of the screen let you see an L from one side and an R from the other.',
     notes: [{
       kind: 'try', ages: [9, 14], minutes: 5,
-      kit: 'A finger and a distant row of writing',
-      pupil: 'Hold your finger like a bar of the mask. Close 1 eye and hide a letter. Swap eyes with your head still. Which letter have you uncovered? Make the jump bigger by changing only the distance from your finger to your face.',
-      teacher: 'Your finger appears to jump further against the writing as it comes closer. A long row keeps letters in view after the jump. Each eye sees past a different side of the finger. Here you hide a patch of the same message. The screen uses many bars and puts strips of 2 different pictures behind them.',
+      kit: 'A finger and a line of writing on the board',
+      pupil: 'Close your right eye. Hold up a finger like a bar of the mask until it hides a letter. Keep still and swap eyes. What is hidden now? Can you hide letters further apart by changing how close the finger is to your face?',
+      teacher: 'The nearer the finger, the further it seems to jump against the writing. A long line of writing and a finger at arm’s length give room for the jump. The finger blocks a different patch for each eye. The display repeats that trick with many bars and alternating strips of 2 pictures. The board has only 1 message.',
       source: { kind: 'archive', label: 'Parallax, European Space Agency, Gaia', url: 'https://www.esa.int/Science_Exploration/Space_Science/Gaia/Parallax' },
     }],
   },
   cave: {
     topic: 'perspective',
-    link: 'Lines bend where the walls meet when you stand beside the person in the tracked glasses.',
+    link: 'The walls meet at a corner where the same line can look straight to the guide and bent to a visitor.',
     notes: [{
       kind: 'argue', ages: [12, 18], minutes: 6,
-      pupil: 'You are showing a proposed doorway across a corner of the CAVE. A visitor says the frame looks crooked. Would you give each visitor the tracked glasses in turn, or keep them on 1 guide and let the group argue about the design together? What evidence would change your mind?',
-      teacher: 'Taking turns lets each visitor check the join from the position the walls were drawn for. A shared visit lets people point out the same features at the same time. A kink reported only by people beside the guide is weak evidence against the design. A kink the tracked visitor sees too deserves another look.',
+      pupil: 'You have time for 1 change before a design review ends. In the CAVE, 6 visitors see a crooked doorway across a corner. The guide wearing the tracked glasses sees a straight frame. Would you move the doorway onto a single wall or give the glasses to a visitor who saw the bend? What would each test tell you?',
+      teacher: 'Moving the doorway lets everyone check whether the bend follows the join, but changes the scene. Passing the glasses keeps the scene fixed and tests whether the bend disappears for the same visitor when the room tracks their head. The walls show the view for just 1 head. Even 6 people can share the same error. A bend that a tracked visitor still sees merits a closer look.',
     }],
   },
 };

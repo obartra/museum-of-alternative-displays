@@ -3,11 +3,11 @@ import type { Lesson } from './class';
 export const early: Record<string, Lesson> = {
   'mechanical-television': {
     topic: 'speed',
-    link: 'Each hole that sweeps past the little window gives the lamp time to draw just 1 line.',
+    link: 'Each hole in the spiral draws a different line as it passes the window.',
     notes: [{
       kind: 'work', ages: [12, 16], minutes: 6,
-      pupil: 'Baird used 30 holes on each of 2 discs. Suppose both start together but the receiver gains 1 turn in 1 minute. How long have you got before it shows a line through the next hole along? Would you fix the lamp or the motor?',
-      teacher: 'With steady speeds and evenly spaced holes the receiver gains 30 hole positions in 60 seconds. It gets 1 position ahead in 60 ÷ 30 = 2 seconds. The lamp can still flash at exactly the right moment and send the line to the wrong place. The motors need to keep step.',
+      pupil: 'The camera and receiver discs start in step. Each has 30 holes at equal angles, 1 per line. The receiver steadily gains 1 turn per minute. How soon will it be a whole line ahead? If you bring them back into step every 10 seconds, how far out will it get just before each reset?',
+      teacher: 'Each hole draws 1 line. A gain of 1 turn per minute means gaining 30 hole positions in 60 seconds. That is 1 line every 60 ÷ 30 = 2 seconds. Just before a reset the receiver is 10 ÷ 2 = 5 lines ahead. The discs drift apart again unless their speeds match.',
       source: { kind: 'press', label: 'In 1926, TV Was Mechanical, IEEE Spectrum', url: 'https://spectrum.ieee.org/first-tv' },
     }],
   },
@@ -21,27 +21,22 @@ export const early: Record<string, Lesson> = {
     }],
   },
   microled: {
-    topic: 'resolution',
-    link: 'The missing square in the wall is a whole tile, though each dot on it needs its own tiny lamp.',
+    topic: 'symmetry',
+    link: 'The square left by the missing tile frames a pattern of magnets and sockets.',
     notes: [{
       kind: 'guess', ages: [10, 15], minutes: 4, view: 'socket',
-      pupil: 'The loose tile is square. You turn it upside down without turning its face away. Will the 4 corner magnets and the plug for power still line up? Vote before you choose Look into the socket. Find the white connector and imagine where it would land after half a turn.',
-      teacher: 'The likely guess is yes for both because the square still fits. Opposite magnets exchange places. The white power socket is near the bottom with no matching socket near the top. The outline and even the magnet positions can agree while the electrical connection fails.',
-    }, {
-      kind: 'work', ages: [13, 18], minutes: 7,
-      pupil: 'Jiang and Lin describe a 10 by 10 display for characters and later a blue one with 640 by 480 pixels. You can test 1 tiny lamp at a time. A colleague budgets 64 times as long for the blue display. What did they miss?',
-      teacher: 'The estimate assumes equal time per lamp. The old array has 100 sites. The blue array has 640 × 480 = 307,200. The width grew by a factor of 64 but the height grew by 48 too. Testing every site in turn takes 3,072 times as long. This estimate leaves out replacing faulty lamps.',
-      source: { kind: 'paper', label: 'Jiang and Lin, How we made the microLED, Nature Electronics (2023)', url: 'https://www.depts.ttu.edu/ece/Nanophotonics/papers/2023How%20we%20made%20the%20microLED_Nature%20electronics.pdf' },
+      pupil: 'The wall has a square gap with 4 corner magnets and a power socket. Imagine you trace those 5 positions. After half a turn would all 5 marks still match? Vote before you choose Look into the socket. Where would the mark for the white socket land?',
+      teacher: 'The tempting answer is yes because the square fits itself after half a turn. Each magnet lands on the opposite magnet. The white mark moves from below the centre to above it, where there is no white socket. A tracing of just the magnets has rotational symmetry. Adding the socket breaks it.',
     }],
   },
   'shadow-play': {
     topic: 'shadow',
-    link: 'The bird grows as it leaves the cloth while the deer stays the same size.',
+    link: 'The bird casts a single shadow as it moves between the flame and the cloth.',
     notes: [{
       kind: 'try', ages: [9, 13], minutes: 7,
       kit: '2 battery torches, white paper and a pencil',
-      pupil: 'Can you give the bird a twin with just 1 puppet? Aim both torches side by side at the same patch of paper. Hold the pencil upright across both beams. From behind the torches cover the left. Which shadow goes? Uncover it and move the pencil towards the paper.',
-      teacher: 'The pencil stands in for the bird in a dim room. The 2 shadows merge as the pencil approaches the paper. Wider torch spacing helps separate them. From the torch side, covering the left torch removes the right shadow. Where the shadows overlap neither torch lights the paper. In the model 1 flame lights the cloth from behind. Both beams must point at the paper, away from eyes.',
+      pupil: 'Can you give the bird a twin? Aim both torches at the paper, away from eyes. Hold the pencil upright between the lights and paper. Spread the torches apart until you see 2 shadows. From behind the torches, cover the left torch. Which shadow disappears?',
+      teacher: 'In a dim room, a partner can hold the paper upright. The pencil plays the bird. The pencil blocks light from the left torch on its way to the right of the paper. Covering that torch therefore removes the right shadow. If the shadows merge, moving the pencil slightly away from the paper helps. The audience watches through cloth lit by 1 flame. Here pupils face the paper from the lamp side.',
       source: { kind: 'archive', label: 'Colored Shadows, Exploratorium Teacher Institute', url: 'https://www.exploratorium.edu/snacks/colored-shadows' },
     }],
   },
@@ -50,8 +45,8 @@ export const early: Record<string, Lesson> = {
     link: 'The page flashes as charged pigment moves, then the print stays put between changes.',
     notes: [{
       kind: 'argue', ages: [10, 15], minutes: 7,
-      pupil: 'Your shop cuts prices. The till has the new prices but the shelf labels still show the old ones. You can pull white pigment to the top of every capsule before sending the new prices. Is that extra step worth taking if power might fail between messages? Which failure would you rather explain to a customer?',
-      teacher: 'If power fails after a separate clear, the blank shelf tells the shopper to ask. Keeping the old price until the update avoids a deliberate gap and saves a change, but a wrong price can look final. Clearing cannot help if power goes before the clear. The black and white particles stay where the last voltage left them.',
+      pupil: 'Your shelf label must change from £8 to £5. You can send the new price straight away or first send a blank page that brings white pigment to the top of every capsule. Suppose the battery fails. Which order would you choose? Name a moment when your choice could go wrong.',
+      teacher: 'If the battery dies after a blank page, the shelf shows no price. That avoids displaying £8 but leaves the shopper guessing. Sending £5 directly needs only 1 message and avoids a deliberate blank page. If power fails before that message arrives, the particles stay put and £8 still looks valid. Neither choice helps if the battery dies before either message.',
     }],
   },
 };

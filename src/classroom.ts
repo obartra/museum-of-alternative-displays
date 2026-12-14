@@ -52,7 +52,13 @@ export function teach(w: Words): string {
   const all = Object.entries(lessons);
   const rows = (Object.keys(topics) as (keyof typeof topics)[]).map(key => {
     const matches = all.filter(([, l]) => l.topic === key);
-    return matches.length ? `<div><dt>${topic(w, key)}</dt><dd>${matches.map(([id]) => link(id)).join(' · ')}</dd></div>` : '';
+    if (!matches.length) return '';
+    const options = matches.map(([id, lesson]) => {
+      const details = lesson.notes.map(n =>
+        `<span class="small muted">${esc(w.ui(`class.${n.kind}`))} · ${time(w, n)}</span>`);
+      return `<dd>${link(id)}${details.join('')}</dd>`;
+    });
+    return `<div><dt>${topic(w, key)}</dt>${options.join('')}</div>`;
   });
   const tries = all.flatMap(([id, l]) => l.notes.filter(n => n.kind === 'try').map(n =>
     `<div><dt>${link(id)}</dt><dd>${kit(w, id, n)}<br>${time(w, n)}</dd></div>`));

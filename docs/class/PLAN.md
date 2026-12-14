@@ -2,7 +2,7 @@
 
 ## Topics
 
-Speed and time · Storing information · Image resolution · Light and shadows · Seeing depth with 2 eyes · Mixing colours · Reflection · Interference of waves · Electric and magnetic fields · Properties of materials · Perspective · Polarised light · Seeing movement · Lenses and focus · Electric circuits · Light from gases
+Speed and time · Storing information · Image resolution · Rotational symmetry · Light and shadows · Seeing depth with 2 eyes · Mixing colours · Reflection · Interference of waves · Electric and magnetic fields · Properties of materials · Perspective · Polarised light · Seeing movement · Lenses and focus · Electric circuits · Light from gases
 
 ## The walk
 
@@ -32,7 +32,7 @@ vector-display | Speed and time | None, drawing skips lack timing | Trail at the
 storage-tube | Storing information | None, ink cannot flash clear | None, flash explained | None, address count alone | Correct a point while plotting
 nixie-tube | Light from gases | None, high voltage | Which digit hides its neighbour | None, stack spacing unknown | Put the most used numeral nearest the mesh
 vacuum-fluorescent | Electric circuits | None, hot wires | Do wires run behind the bars | None, no filament rating | Which Philips date belongs on a single indicator
-numitron | Electric circuits | Paper circuit for shared strokes | None, fixed segments | Pairs of digits confused by a failed bar | Legibility or fewer hot filaments
+numitron | Rotational symmetry | Paper tracing of the 7 bars | None, no fixed digit | Count digits that keep their value after a half turn | Mark the top to distinguish 6 and 9
 plasma-panel | Light from gases | None, sealed cells | Position of the touch frame | Coordinate pairs from crossing beams | Keep PLATO orange for text
 field-emission | Electric and magnetic fields | None, vacuum | None, enlarged tips already identified | None, no reliable yield here | None, would repeat flat tube comparison
 news-zipper | Seeing movement | Stepping a message past fixed holes | Direction of the carrier behind the lamps | Time to read a headline twice | Repeat a short result or run the full count
@@ -44,7 +44,7 @@ Piece | Topic | Try it | Guess first | Work it out | Argue it
 ---|---|---|---|---|---
 led-display | Mixing colours | None, use shadow play for overlap | Amber from which lamps | Chips per stadium letter | Reading distance or smoother colour
 oled | Electric circuits | None, sealed film | Does black still mark a border | None, no current trace | Move a fixed score to limit wear
-microled | Image resolution | None, microscopic assembly | Can a square tile go back upside down | Testing early arrays | Credit the lamp or the addressable array
+microled | Rotational symmetry | None, microscopic assembly | Which socket marks match after half a turn | None, same sum for any grid | Credit the lamp or the addressable array
 quantum-dot | Mixing colours | None, specialist crystals | Which light escapes unchanged | Size ratio for 2 colours if measured | Convert blue or supply separate lamps
 thin-film-el | Electric circuits | None, high voltage | Instrument edge at a slant | Strip count for a matrix | Keep a single instrument colour
 transparent-display | Light and shadows | None, use shadow play for blocking | Which clock obscures the other | None, no luminance scale | Choose lettering for a changing shop window
@@ -88,7 +88,7 @@ illusion-transmitter | Lenses and focus | Concave mirror and a paper target | Wh
 fog-screen | Light and shadows | None, moving air needed | Which side gives a silhouette | None, no flow readings | Put a doorway through the picture
 persistence-of-vision | Seeing movement | Moving battery light against dark card | Where the circle breaks up | Lamp flashes for a rim | Cover the rotor or keep the floating effect
 swept-volume | Seeing movement | None, rotating screen | Which turns of the helix overlap | Slices per rotation | Show the back of a solid as well
-static-volume | Image resolution | None, clear sheets cannot switch | None, glow hides the active slice | None, model has fewer layers | Hide a crossing for a photograph
+static-volume | Image resolution | None, clear sheets cannot switch | None, glow hides the active slice | None, model has fewer layers | Round both strands to the same sheet or separate them
 optical-trap | Speed and time | None, laser | None, path is given | None, spot width is no speed | None, small path repeats bead constraint
 acoustic-levitation | Speed and time | None, ultrasound array | None, touch absent | Turn a stroke upright | Split the speakers between sound and touch
 laser-plasma | Image resolution | None, hazardous | None, focus given | Share cube corners within a spark limit | None, safety takes priority
@@ -104,7 +104,7 @@ lenticular | Perspective | Accordion fold 2 drawings | Which rib changes the eye
 integral-imaging | Perspective | None, lens array | Does a layer shift vertically | Samples under each round lens | Spend pixels on vertical movement
 holography | Interference of waves | None, recording laser | Which part of the engine a corner reveals | None, no fringe spacing | Restore the recording light or change the exhibit
 head-mounted | Seeing depth with 2 eyes | None, see parallax barrier | Distance from screen to lens | None, no prescription | Keep the headset light or widen the view
-cave | Perspective | None, see parallax barrier for viewpoint | None, corner bend given | None, eye rate repeats shutter glasses | Check a crooked doorway as a group
+cave | Perspective | None, see parallax barrier for viewpoint | None, corner bend given | None, eye rate repeats shutter glasses | Move a doorway or pass the tracked glasses
 retinal-display | Lenses and focus | None, beam near eye | Which way a scan travels on the retina | None, no pupil tracking tolerance | None, real alignment absent
 head-up | Reflection | None, see Pepper’s ghost | What stays aligned above the dashboard | None, no focal scale | How much of the road to cover with symbols
 
@@ -112,9 +112,9 @@ head-up | Reflection | None, see Pepper’s ghost | What stays aligned above the
 
 The 7 ways in through familiar problems cover 6 halls. The 3 harder cases bring in hall 6. Each has to earn its place without asking the school to reproduce a laboratory.
 
-* **Mechanical television.** A small error in revolutions becomes a visible error in lines. Pupils have to locate the fault.
+* **Mechanical television.** A small error in revolutions becomes a visible error in lines. Pupils decide how much drift a periodic reset allows.
 * **Storage tube.** A single bad reading forces different decisions in a live experiment and a public graph.
-* **MicroLED.** A square part with an asymmetric connection rewards looking closely. The makers also report 2 array sizes that expose a mistake in scaling.
+* **MicroLED.** A tracing of the visible magnets fits after a half turn. Adding the socket breaks the symmetry.
 * **Shadow play.** Adding a second lamp gives a puppeteer another character. Removing the left lamp tests which side each shadow belongs to.
 * **Electrophoretic ink.** The advantage of keeping a price becomes a liability at the till. The order of operations matters.
 * **Parallax barrier.** A finger makes an obstruction into a way of sending different information to each eye.
@@ -122,7 +122,7 @@ The 7 ways in through familiar problems cover 6 halls. The 3 harder cases bring 
 
 The harder cases follow.
 
-* **Static volume.** A photograph can hide a crossing by sacrificing part of a slice. The trick can fail when the audience moves. The model shows 12 sheets and the historical DepthCube used 20. No count passes between them.
+* **Static volume.** Fitting 2 strands to the nearest sheet can erase the order of a crossing. Preserving that order can distort the gap. The model shows 12 sheets and the historical DepthCube used 20. The prompt names the historical device.
 * **Acoustic levitation.** A peak speed can disprove a claim without proving the converse. The paper reports separate limits along different axes.
 * **Laser plasma.** A sketch of a cube is enough to challenge a design budget. The class never handles a laser.
 
@@ -151,3 +151,4 @@ Laser plasma | Ask which part of the narrowing beam lights up | Copy. The focus 
 Parallax barrier | Guess whether L changes to R | Copy. The label names both letters.
 CAVE | Repeat the finger demonstration to introduce viewpoint | Once. The finger is a bar in the mask in hall 7.
 CAVE | Work out pictures per eye from the shutter rate | Swap. The same sum works for the shutter glasses.
+MicroLED | Scale testing time from a character array to a blue display | Swap. The same area calculation fits an eggcrate board and any rectangular grid.

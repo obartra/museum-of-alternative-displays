@@ -31,6 +31,12 @@ msgstr ""
 
 #: teach/
 #. School topic a teacher might search for.
+msgctxt "topic.symmetry"
+msgid "Rotational symmetry"
+msgstr ""
+
+#: teach/
+#. School topic a teacher might search for.
 msgctxt "topic.shadow"
 msgid "Light and shadows"
 msgstr ""
@@ -110,19 +116,19 @@ msgstr ""
 #: piece/mechanical-television/
 #. How the model shows the topic.
 msgctxt "piece.mechanical-television.class.link"
-msgid "Each hole that sweeps past the little window gives the lamp time to draw just 1 line."
+msgid "Each hole in the spiral draws a different line as it passes the window."
 msgstr ""
 
 #: piece/mechanical-television/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.mechanical-television.class.work.pupil"
-msgid "Baird used 30 holes on each of 2 discs. Suppose both start together but the receiver gains 1 turn in 1 minute. How long have you got before it shows a line through the next hole along? Would you fix the lamp or the motor?"
+msgid "The camera and receiver discs start in step. Each has 30 holes at equal angles, 1 per line. The receiver steadily gains 1 turn per minute. How soon will it be a whole line ahead? If you bring them back into step every 10 seconds, how far out will it get just before each reset?"
 msgstr ""
 
 #: piece/mechanical-television/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.mechanical-television.class.work.teacher"
-msgid "With steady speeds and evenly spaced holes the receiver gains 30 hole positions in 60 seconds. It gets 1 position ahead in 60 ÷ 30 = 2 seconds. The lamp can still flash at exactly the right moment and send the line to the wrong place. The motors need to keep step."
+msgid "Each hole draws 1 line. A gain of 1 turn per minute means gaining 30 hole positions in 60 seconds. That is 1 line every 60 ÷ 30 = 2 seconds. Just before a reset the receiver is 10 ÷ 2 = 5 lines ahead. The discs drift apart again unless their speeds match."
 msgstr ""
 
 #: piece/storage-tube/
@@ -146,49 +152,37 @@ msgstr ""
 #: piece/microled/
 #. How the model shows the topic.
 msgctxt "piece.microled.class.link"
-msgid "The missing square in the wall is a whole tile, though each dot on it needs its own tiny lamp."
+msgid "The square left by the missing tile frames a pattern of magnets and sockets."
 msgstr ""
 
 #: piece/microled/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.microled.class.guess.pupil"
-msgid "The loose tile is square. You turn it upside down without turning its face away. Will the 4 corner magnets and the plug for power still line up? Vote before you choose Look into the socket. Find the white connector and imagine where it would land after half a turn."
+msgid "The wall has a square gap with 4 corner magnets and a power socket. Imagine you trace those 5 positions. After half a turn would all 5 marks still match? Vote before you choose Look into the socket. Where would the mark for the white socket land?"
 msgstr ""
 
 #: piece/microled/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.microled.class.guess.teacher"
-msgid "The likely guess is yes for both because the square still fits. Opposite magnets exchange places. The white power socket is near the bottom with no matching socket near the top. The outline and even the magnet positions can agree while the electrical connection fails."
-msgstr ""
-
-#: piece/microled/
-#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-msgctxt "piece.microled.class.work.pupil"
-msgid "Jiang and Lin describe a 10 by 10 display for characters and later a blue one with 640 by 480 pixels. You can test 1 tiny lamp at a time. A colleague budgets 64 times as long for the blue display. What did they miss?"
-msgstr ""
-
-#: piece/microled/
-#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
-msgctxt "piece.microled.class.work.teacher"
-msgid "The estimate assumes equal time per lamp. The old array has 100 sites. The blue array has 640 × 480 = 307,200. The width grew by a factor of 64 but the height grew by 48 too. Testing every site in turn takes 3,072 times as long. This estimate leaves out replacing faulty lamps."
+msgid "The tempting answer is yes because the square fits itself after half a turn. Each magnet lands on the opposite magnet. The white mark moves from below the centre to above it, where there is no white socket. A tracing of just the magnets has rotational symmetry. Adding the socket breaks it."
 msgstr ""
 
 #: piece/shadow-play/
 #. How the model shows the topic.
 msgctxt "piece.shadow-play.class.link"
-msgid "The bird grows as it leaves the cloth while the deer stays the same size."
+msgid "The bird casts a single shadow as it moves between the flame and the cloth."
 msgstr ""
 
 #: piece/shadow-play/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.shadow-play.class.try.pupil"
-msgid "Can you give the bird a twin with just 1 puppet? Aim both torches side by side at the same patch of paper. Hold the pencil upright across both beams. From behind the torches cover the left. Which shadow goes? Uncover it and move the pencil towards the paper."
+msgid "Can you give the bird a twin? Aim both torches at the paper, away from eyes. Hold the pencil upright between the lights and paper. Spread the torches apart until you see 2 shadows. From behind the torches, cover the left torch. Which shadow disappears?"
 msgstr ""
 
 #: piece/shadow-play/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.shadow-play.class.try.teacher"
-msgid "The pencil stands in for the bird in a dim room. The 2 shadows merge as the pencil approaches the paper. Wider torch spacing helps separate them. From the torch side, covering the left torch removes the right shadow. Where the shadows overlap neither torch lights the paper. In the model 1 flame lights the cloth from behind. Both beams must point at the paper, away from eyes."
+msgid "In a dim room, a partner can hold the paper upright. The pencil plays the bird. The pencil blocks light from the left torch on its way to the right of the paper. Covering that torch therefore removes the right shadow. If the shadows merge, moving the pencil slightly away from the paper helps. The audience watches through cloth lit by 1 flame. Here pupils face the paper from the lamp side."
 msgstr ""
 
 #: piece/shadow-play/
@@ -206,31 +200,31 @@ msgstr ""
 #: piece/electrophoretic-ink/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.electrophoretic-ink.class.argue.pupil"
-msgid "Your shop cuts prices. The till has the new prices but the shelf labels still show the old ones. You can pull white pigment to the top of every capsule before sending the new prices. Is that extra step worth taking if power might fail between messages? Which failure would you rather explain to a customer?"
+msgid "Your shelf label must change from £8 to £5. You can send the new price straight away or first send a blank page that brings white pigment to the top of every capsule. Suppose the battery fails. Which order would you choose? Name a moment when your choice could go wrong."
 msgstr ""
 
 #: piece/electrophoretic-ink/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.electrophoretic-ink.class.argue.teacher"
-msgid "If power fails after a separate clear, the blank shelf tells the shopper to ask. Keeping the old price until the update avoids a deliberate gap and saves a change, but a wrong price can look final. Clearing cannot help if power goes before the clear. The black and white particles stay where the last voltage left them."
+msgid "If the battery dies after a blank page, the shelf shows no price. That avoids displaying £8 but leaves the shopper guessing. Sending £5 directly needs only 1 message and avoids a deliberate blank page. If power fails before that message arrives, the particles stay put and £8 still looks valid. Neither choice helps if the battery dies before either message."
 msgstr ""
 
 #: piece/static-volume/
 #. How the model shows the topic.
 msgctxt "piece.static-volume.class.link"
-msgid "The glowing knot has to fit on a fixed set of sheets from front to back."
+msgid "The stack breaks the knot into slices, with a separate sheet for each depth."
 msgstr ""
 
 #: piece/static-volume/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.static-volume.class.argue.pupil"
-msgid "At a crossing in the knot, you can see both strands. A designer wants to leave a gap in the slice carrying the further strand so the nearer one looks solid. Would you accept that edit for a photograph? Would you keep it for visitors walking round the case?"
+msgid "Suppose you draw a knot on the 20 sheets of a DepthCube. Assume equal spacing. At a crossing, both strands are closest to sheet 8, although one passes behind the other. Would you put both on sheet 8 or move the further strand to sheet 9 behind it? Decide what a knot maker needs to see."
 msgstr ""
 
 #: piece/static-volume/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.static-volume.class.argue.teacher"
-msgid "For a fixed camera the gap can show which strand passes over the other. From the side the strands may no longer overlap, but the missing piece stays missing. Keeping every slice intact preserves the path for moving visitors at the cost of seeing through the knot."
+msgid "Sheet 8 gives the closest position for each strand but loses which goes over which. Moving the further strand back a sheet preserves the order and exaggerates the gap. A knot maker following the thread may prefer that. Someone measuring the knot might prefer the nearest sheet with a warning about the crossing. DepthCube had 20 sheets. The museum model has 12."
 msgstr ""
 
 #: piece/acoustic-levitation/
@@ -272,43 +266,43 @@ msgstr ""
 #: piece/parallax-barrier/
 #. How the model shows the topic.
 msgctxt "piece.parallax-barrier.class.link"
-msgid "A small change of viewpoint makes a different letter show through the same set of slits."
+msgid "The bars in front of the screen let you see an L from one side and an R from the other."
 msgstr ""
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.parallax-barrier.class.try.pupil"
-msgid "Hold your finger like a bar of the mask. Close 1 eye and hide a letter. Swap eyes with your head still. Which letter have you uncovered? Make the jump bigger by changing only the distance from your finger to your face."
+msgid "Close your right eye. Hold up a finger like a bar of the mask until it hides a letter. Keep still and swap eyes. What is hidden now? Can you hide letters further apart by changing how close the finger is to your face?"
 msgstr ""
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.parallax-barrier.class.try.teacher"
-msgid "Your finger appears to jump further against the writing as it comes closer. A long row keeps letters in view after the jump. Each eye sees past a different side of the finger. Here you hide a patch of the same message. The screen uses many bars and puts strips of 2 different pictures behind them."
+msgid "The nearer the finger, the further it seems to jump against the writing. A long line of writing and a finger at arm’s length give room for the jump. The finger blocks a different patch for each eye. The display repeats that trick with many bars and alternating strips of 2 pictures. The board has only 1 message."
 msgstr ""
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.parallax-barrier.class.try.kit"
-msgid "A finger and a distant row of writing"
+msgid "A finger and a line of writing on the board"
 msgstr ""
 
 #: piece/cave/
 #. How the model shows the topic.
 msgctxt "piece.cave.class.link"
-msgid "Lines bend where the walls meet when you stand beside the person in the tracked glasses."
+msgid "The walls meet at a corner where the same line can look straight to the guide and bent to a visitor."
 msgstr ""
 
 #: piece/cave/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.cave.class.argue.pupil"
-msgid "You are showing a proposed doorway across a corner of the CAVE. A visitor says the frame looks crooked. Would you give each visitor the tracked glasses in turn, or keep them on 1 guide and let the group argue about the design together? What evidence would change your mind?"
+msgid "You have time for 1 change before a design review ends. In the CAVE, 6 visitors see a crooked doorway across a corner. The guide wearing the tracked glasses sees a straight frame. Would you move the doorway onto a single wall or give the glasses to a visitor who saw the bend? What would each test tell you?"
 msgstr ""
 
 #: piece/cave/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.cave.class.argue.teacher"
-msgid "Taking turns lets each visitor check the join from the position the walls were drawn for. A shared visit lets people point out the same features at the same time. A kink reported only by people beside the guide is weak evidence against the design. A kink the tracked visitor sees too deserves another look."
+msgid "Moving the doorway lets everyone check whether the bend follows the join, but changes the scene. Passing the glasses keeps the scene fixed and tests whether the bend disappears for the same visitor when the room tracks their head. The walls show the view for just 1 head. Even 6 people can share the same error. A bend that a tracked visitor still sees merits a closer look."
 msgstr ""
 
 #: interface
