@@ -43,8 +43,8 @@ msgstr "落ちる水滴で絵を描くには、一番下の列から先に落と
 #: hall-1/mechanical-television
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.mechanical-television.weekly"
-msgid "Baird put a dummy on TV because the lights were too hot for a person."
-msgstr "照明が人には熱すぎたため、ベアードは人形をテレビに映しました。"
+msgid "Baird put a dummy called Stooky Bill on TV. The lamps were too hot for a human face."
+msgstr "ベアードがテレビに映したのはストゥーキー・ビルという人形です。人の顔には照明が熱すぎたのです。"
 
 #: hall-1/kinetic-mirror
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -67,8 +67,8 @@ msgstr "上下する点が1行あれば、本を丸ごと1冊読めます。"
 #: hall-1/drone-show
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.drone-show.weekly"
-msgid "The drone show at the opening of the 2018 Winter Olympics was prerecorded."
-msgstr "2018年の冬季五輪開会式で流れたドローンの演技は、事前に撮影したものでした。"
+msgid "The drones had already landed when TV viewers saw them open the 2018 Winter Olympics."
+msgstr "2018年冬季五輪の開幕を飾ったドローンは、テレビに映ったときには既に着陸していました。"
 
 #: hall-2/cathode-ray-tube
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -121,8 +121,8 @@ msgstr "7本のフィラメントを入れた電球1個で、0から9までの�
 #: hall-2/plasma-panel
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.plasma-panel.weekly"
-msgid "A classroom terminal could project any of 256 film images through its screen."
-msgstr "教室の端末は、フィルムの256コマから好きな1コマを画面の裏から投影できました。"
+msgid "Behind the classroom screen, one sheet of film held up to 256 pictures."
+msgstr "教室の画面の裏には、最大256枚の画像を収めた1枚のフィルムがありました。"
 
 #: hall-2/field-emission
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -139,8 +139,8 @@ msgstr "タイムズタワーの電球14,800個を点灯させたのは、裏で
 #: hall-2/eggcrate
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.eggcrate.weekly"
-msgid "A piece of foam shaped like an egg tray kept each bulb’s light in its own cell."
-msgstr "卵のトレーの形をした発泡材が、隣のマスに電球の光が漏れるのを防ぎました。"
+msgid "Watch the colon blink. Each dot fades as the wire inside the bulb cools."
+msgstr "点滅するコロンに注目。電球のフィラメントが冷めるにつれて、二つの点が薄れていきます。"
 
 #: hall-3/led-display
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -157,8 +157,8 @@ msgstr "チン・タンが太陽電池を作ろうとしていたとき、材料
 #: hall-3/microled
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.microled.weekly"
-msgid "A couple came up with the idea of shrinking an LED over dinner."
-msgstr "LEDを小さくするという発想は、ある夫婦の夕食の席で生まれました。"
+msgid "The first microLED screens went on sale just as the inventors’ original patent expired."
+msgstr "最初のマイクロLED画面が発売されたのは、ちょうど発明者たちの最初の特許が切れる頃でした。"
 
 #: hall-3/quantum-dot
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -169,26 +169,26 @@ msgstr "この画素では小さな結晶は緑に、大きな結晶は赤に光
 #: hall-3/thin-film-el
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.thin-film-el.weekly"
-msgid "A trace of manganese gives this screen its amber glow."
-msgstr "この画面が琥珀色に光るのは、ごくわずかなマンガンのおかげです。"
+msgid "This screen works in bitter cold and in the heat of an engine compartment."
+msgstr "この画面は凍えるような寒さでも、エンジンルームの暑さでも動きます。"
 
 #: hall-3/transparent-display
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.transparent-display.weekly"
-msgid "In Beijing, passengers could read train times on the train windows."
-msgstr "北京の地下鉄では、車両の窓に列車の時刻が表示されました。"
+msgid "On one Beijing metro line, the windows doubled as timetables."
+msgstr "北京の地下鉄では、ある路線で車両の窓が時刻表も兼ねていました。"
 
 #: hall-3/flexible-display
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.flexible-display.weekly"
-msgid "A flexible OLED screen starts life on a rigid sheet of glass."
-msgstr "曲がる有機EL画面も、最初は硬いガラス板の上で作られます。"
+msgid "A flexible OLED is built on rigid glass. A laser lifts it off."
+msgstr "曲がる有機EL画面は硬いガラスの上で生まれます。最後にレーザーで切り離します。"
 
 #: hall-4/camera-obscura
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.camera-obscura.weekly"
-msgid "During a partial solar eclipse, gaps between leaves project tiny crescents."
-msgstr "部分日食のとき、木の葉の隙間を通る光は小さな三日月の形を映します。"
+msgid "During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun."
+msgstr "部分日食のとき、木の下に映る三日月形の光は、一つ一つが小さな太陽の像です。"
 
 #: hall-4/shadow-play
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -205,8 +205,8 @@ msgstr "1659年、ホイヘンスは自分の頭蓋骨を取り外す骸骨を�
 #: hall-4/liquid-crystal
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.liquid-crystal.weekly"
-msgid "Rubbing a film on the glass tells the molecules which way to line up."
-msgstr "ガラスの上の薄い膜をこすった方向に、分子が並びます。"
+msgid "Why does rubbing a thin film make molecules line up? Scientists debated it for decades."
+msgstr "薄い膜をこするとなぜ分子の向きがそろうのか。科学者たちは何十年も議論しました。"
 
 #: hall-4/hidden-lcd
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -217,14 +217,14 @@ msgstr "真っ白な画面に時計が隠れています。フィルターを通
 #: hall-4/switchable-glass
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.switchable-glass.weekly"
-msgid "Cut the power and the clock behind this window disappears."
-msgstr "電源を切ると、この窓の向こうの時計が見えなくなります。"
+msgid "Watch the clock vanish as the glass in front of it loses power."
+msgstr "時計の手前のガラスへの通電が止まると、時計が見えなくなります。"
 
 #: hall-4/micromirror
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.micromirror.weekly"
-msgid "The first product to use this chip printed airline tickets."
-msgstr "このチップを初めて使った製品は航空券の印刷機でした。"
+msgid "This chip’s first job was printing airline tickets with a row of 840 mirrors."
+msgstr "このチップの最初の仕事は、横一列に並ぶ840枚の鏡で航空券を印刷することでした。"
 
 #: hall-4/lcos
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -253,8 +253,8 @@ msgstr "髪の毛より細いガラス繊維が、らせんを描きながら絵
 #: hall-4/projection-mapping
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.projection-mapping.weekly"
-msgid "Michael Naimark painted an entire room white to turn it into a screen."
-msgstr "マイケル・ナイマークは部屋を丸ごと白く塗ってスクリーンにしました。"
+msgid "Michael Naimark filmed a room, painted it white, then projected the room onto itself."
+msgstr "マイケル・ナイマークは部屋を撮影し、白く塗ったその部屋に撮った映像を投影しました。"
 
 #: hall-5/gyricon
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -277,8 +277,8 @@ msgstr "タマムシの殻は、この画面とよく似た仕組みで緑の光
 #: hall-5/electrowetting
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.electrowetting.weekly"
-msgid "Moving oil and water with electricity can refocus a lens in 10 milliseconds."
-msgstr "電気で油と水を動かすと、わずか10ミリ秒でレンズのピントを合わせ直せます。"
+msgid "A lens made of oil and salt water changed focus in 10 milliseconds."
+msgstr "油と塩水でできたレンズが、わずか10ミリ秒でピントを変えました。"
 
 #: hall-5/interferometric-modulator
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -289,8 +289,8 @@ msgstr "黒く見える画素でも紫外線を反射することがあります
 #: hall-5/electrochromic
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.electrochromic.weekly"
-msgid "A pulse of electricity changes the colour of this film. It stays that way without power."
-msgstr "一瞬だけ電気を流すと膜の色が変わり、電源を切ってもその色が残ります。"
+msgid "This film needs power to change colour, but none to keep it."
+msgstr "この膜は色を変えるときに電気を使います。色を保つのに電気はいりません。"
 
 #: hall-6/peppers-ghost
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -325,8 +325,8 @@ msgstr "ニュートンは赤く燃える炭のかけらが描く火の輪につ
 #: hall-6/swept-volume
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.swept-volume.weekly"
-msgid "Inside the dome, the Perspecta screen spun 900 times a minute."
-msgstr "ドームの中でパースペクタのスクリーンは毎分900回転しました。"
+msgid "A flat screen spun 900 times a minute to make a picture you could walk around."
+msgstr "平らな画面が毎分900回転して、周りを歩いて見られる立体像を作りました。"
 
 #: hall-6/static-volume
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -361,26 +361,26 @@ msgstr "写真の発明が公表される前から、人々は絵を立体的に
 #: hall-7/stereo-glasses
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.stereo-glasses.weekly"
-msgid "New York audiences watched films in 3D in 1922."
-msgstr "1922年のニューヨークでは、すでに3D映画が上映されていました。"
+msgid "In 1922, a New York cinema used shutters to show 3D films one eye at a time."
+msgstr "1922年、ニューヨークの映画館ではシャッターを使って片目ずつ3D映画を見せました。"
 
 #: hall-7/parallax-barrier
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.parallax-barrier.weekly"
-msgid "Move your head sideways and your eyes can swap pictures."
-msgstr "頭を横に動かすと、左右の目に届く映像が入れ替わることがあります。"
+msgid "Turn the model a few degrees to switch between L and R."
+msgstr "模型を数度回すと、LとRが切り替わります。"
 
 #: hall-7/lenticular
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.lenticular.weekly"
-msgid "In 1928 Kodak used tiny lenses on film to record colour home movies."
-msgstr "1928年、コダックはフィルムに小さなレンズを並べ、家庭でカラー映画を撮れるようにしました。"
+msgid "The eye on this card follows you. It’s printed from nine different angles."
+msgstr "このカードの目があなたを追いかけます。9つの角度から見た目が印刷されています。"
 
 #: hall-7/integral-imaging
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.integral-imaging.weekly"
-msgid "A camera with a sheet of tiny lenses can refocus a photo after the shot."
-msgstr "小さなレンズが並ぶシートを使ったカメラなら、撮影後にピントを合わせ直せます。"
+msgid "A camera with 87,616 tiny lenses let researchers focus a photo after taking it."
+msgstr "研究者たちは87,616個の小さなレンズを備えたカメラで、撮影後にピントを合わせました。"
 
 #: hall-7/holography
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -397,8 +397,8 @@ msgstr "ヘッドセットはレンズを通すと正しく見えるように、
 #: hall-7/cave
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.cave.weekly"
-msgid "Early tests left out green because its glow lasted too long."
-msgstr "初期の実験では緑を使いませんでした。光が消えるまで時間がかかりすぎたのです。"
+msgid "Take the figure's place and the corners of the room disappear."
+msgstr "人形の位置に立つと、部屋の隅が消えます。"
 
 #: hall-7/retinal-display
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
