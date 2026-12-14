@@ -1176,7 +1176,7 @@ function route(): void {
   // The address bar is brought to the address this place is written with: an old address with a # becomes the
   // folder of the place, and the language in use stands in front. An address with nothing behind it is left alone.
   const place = name === 'depot' ? 'index' : name;
-  if (shown.startsWith('pupil-') && !activity) document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
+  if (shown?.startsWith('pupil-') && !activity) document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
   settle(lost ? null : place);
   // A place with words of its own has a page of its own on the server. That is the address a search engine should
   // take for it. The walk, a tour under way and the short visit are states of the entrance.

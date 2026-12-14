@@ -80,7 +80,7 @@
 .pupil header, .pupil footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
 .pupil header { border-bottom: 2px solid; padding-bottom: 12px; }
 .pupil-body { margin-block: 4vh; font: 500 clamp(1.3rem, min(3.1vw,4.6vh),3rem)/1.28 var(--text); }
-.pupil-body h1 { font: 800 clamp(2.5rem, min(6vw,8vh),5rem)/1 var(--display); text-transform: uppercase; }
+.pupil-body h1 { hyphens: auto; overflow-wrap: anywhere; font: 800 clamp(2.5rem, min(6vw,8vh),5rem)/1 var(--display); text-transform: uppercase; }
 .pupil-body p { margin-top: .6em; }
 .pupil footer { padding-top: 16px; border-top: 1px solid var(--line); }
 .pupil footer p { width: 100%; }
@@ -93,7 +93,7 @@
   body:has(.print-picture) > :not(#app),
   #app:has(.print-picture) > :not(main),
   main:has(.print-picture) > :not(.piece, h1, .lead, .print-picture, .lesson, .print-prep),
-  .piece > :not(.stack), .piece > .stack > :not(h1, .lead, .print-picture, .lesson, .print-prep),
+  .piece > :not(.stack, .plate), .piece > .stack > :not(h1, .lead, .print-picture, .lesson, .print-prep),
   .piece .plate__sub, .piece .plate::before, .piece .plate::after, .prompt a { display: none !important; }
   main:has(.print-picture), .piece, .piece > .stack {
     display: block; margin: 0; max-width: none !important; padding: 0 !important;
