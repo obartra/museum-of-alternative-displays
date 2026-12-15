@@ -151,13 +151,20 @@ async function checkModels({ ids, details }) {
           highest = Math.max(highest, pos.getZ(j));
         }
       }
-      check(lowest > 0.0075 && highest - lowest > 0.03, 'ribbon stroke or die clearance');
+      const electrodes = piece.root.getObjectByName('Lower electrodes');
+      check(electrodes?.count === 42, 'electrode count');
+      const bounds = new THREE.Box3().setFromObject(electrodes);
+      check(lowest > Math.max(0.0075, bounds.max.z) && highest - lowest > 0.03, 'ribbon stroke or electrode clearance');
     }
     if (id === 'photochromic-paint') {
       const indicator = piece.root.getObjectByName('Write indicator');
       const sample = t => {
         step(t, 1);
         check(indicator.visible === (t < 2.2), 'writer at ' + t);
+        const writer = piece.root.getObjectByName('Photochromic writer');
+        const aim = new THREE.Vector3(0,0,1).applyQuaternion(writer.quaternion);
+        const target = new THREE.Vector3(0,0.91,-0.036).sub(writer.position).normalize();
+        check(aim.dot(target) > 0.99999, 'projector optical axis');
         return piece.surface.toDataURL();
       };
       const blank = sample(0), writing = sample(1), held = sample(3);
@@ -166,6 +173,9 @@ async function checkModels({ ids, details }) {
     }
     if (id === 'ferrofluid-display') {
       const drops = piece.root.getObjectByName('Magnetic droplets');
+      const bars = piece.root.getObjectByName('Propagation bars');
+      const stems = piece.root.getObjectByName('Propagation stems');
+      check(bars?.count > 0 && stems?.count >= bars.count / 2 && stems.count <= bars.count / 2 + 4, 'T/I propagation element counts');
       const positions = () => Array.from({ length: drops.count }, (_, i) =>
         drops.instanceMatrix.array[16 * i + 12]).join(',');
       const Clock = globalThis.Date;
