@@ -679,7 +679,9 @@ export function photochromicPaint(): Built {
       for(let y=0;y<d.h;y++)for(let x=0;x<d.w;x++){
         if(!d.on(x,y))continue;
         const write=(x+0.5)/d.w;if(write>sweep)continue;
-        const age=Math.max(0,phase-8), strength=Math.max(0,1-age/5.4);
+        // Each column starts fading after its own exposure, not at one global instant.
+        // The seconds are an accelerated teaching cycle, not measured pigment kinetics.
+        const age=Math.max(0,phase-write*2.2-7), strength=Math.max(0,1-age/4.2);
         c.globalAlpha=strength*0.9;c.fillStyle='#583d83';
         c.beginPath();c.arc(ox+(x+0.5)*p,oy+(y+0.5)*p,p*0.44,0,Math.PI*2);c.fill();
       }
