@@ -11,6 +11,8 @@ export interface MediaCredit {
   attribution?: string;
   /** Short licence name: "Public domain", "CC0 1.0", "CC BY 4.0", "CC BY-SA 3.0", or "No known copyright restrictions" from an institution that says so. */
   licence: string;
+  /** The source establishes public domain status in the United States only. */
+  usOnly?: true;
   /** Link to the licence deed. Left out only for the public domain. */
   licenceUrl?: string;
   /** The page of this item at the archive that holds it. */
@@ -169,6 +171,7 @@ const pictures: Record<string, Media[]> = {
       credit: {
         author: 'C. G. B. Rowe',
         licence: 'Public domain',
+        usOnly: true,
         source: 'https://commons.wikimedia.org/wiki/File:Early_Television_System_Diagram.png',
         title: 'Early Television System Diagram.png',
         changes: 'Resized',
@@ -237,6 +240,7 @@ const pictures: Record<string, Media[]> = {
       credit: {
         author: 'Eugen Nesper',
         licence: 'Public domain',
+        usOnly: true,
         source: 'https://commons.wikimedia.org/wiki/File:Braun_cathode_ray_tube_on_stand.jpg',
         title: 'Braun cathode ray tube on stand.jpg',
         changes: 'Resized',
@@ -305,6 +309,7 @@ const pictures: Record<string, Media[]> = {
         author: 'NASA',
         creators: 'organisation',
         licence: 'Public domain',
+        usOnly: true,
         source: 'https://commons.wikimedia.org/wiki/File:Eidophor_display_Mission_Control_Center_Houston.jpg',
         title: 'Eidophor display Mission Control Center Houston.jpg',
         changes: 'Resized',

@@ -274,7 +274,8 @@ empty list only when the source says the artist or photographer is unknown. If t
 requires a particular credit line, put its exact wording in `attribution`.
 
 Keep the licence deed for Creative Commons work. For a public domain picture, the source
-page explains the terms. For patent drawings, see the [USPTO terms](https://www.uspto.gov/terms-use-uspto-websites)
+page explains the terms. Set `usOnly` when it establishes public domain status only in the
+United States. For patent drawings, see the [USPTO terms](https://www.uspto.gov/terms-use-uspto-websites)
 under Patent information. Portraits keep their own individual credits.
 
 The patent drawings are figures from United States patents, whose text and drawings are not

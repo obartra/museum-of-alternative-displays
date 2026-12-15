@@ -16,6 +16,8 @@ import os
 import re
 import sys
 from datetime import datetime
+from html import unescape
+from urllib.parse import urlsplit
 from pathlib import Path
 from collections import defaultdict
 
@@ -40,6 +42,56 @@ lang_of = lambda path: path.split('/')[0] if path.split('/')[0] in langs else ''
 plain = lambda html: one(r'<main id="main" data-plain[^>]*>(.*?)</main>', html) or ''
 
 wrong, titles = [], defaultdict(list)
+
+def check_images(path, node, body):
+    # A social card can fall back to a model even when the biography shows a portrait.
+    if re.fullmatch(r'(?:[a-z-]+/)?person/[^/]+/', path):
+        portrait = one(r'<img src="(people/[^"]+)"', body)
+        if node.get('image') != (site + portrait if portrait else None) or 'primaryImageOfPage' in node:
+            wrong.append(f'{path}: the biography must link only to its own portrait, without model rights')
+        return
+
+    images = node.get('image', [])
+    primary = node.get('primaryImageOfPage')
+    if node['@type'] == 'ItemPage':
+        poster = one(r'<img src="(posters/[^"]+)"', body)
+        if not poster or not primary or primary.get('contentUrl') != site + poster:
+            wrong.append(f'{path}: primary image does not match the visible poster')
+        archive = {site + name for name in re.findall(r'href="(media/[^"]+\.webp)"', body)}
+        if {picture['contentUrl'] for picture in images} != archive or len(images) != len(archive):
+            wrong.append(f'{path}: archive pictures and structured image credits disagree')
+        # The licence in the markup must be the one offered beside that particular image.
+        for picture in images:
+            item = body.partition(f'<li><a href="{picture["contentUrl"][len(site):]}">')[2].partition('</li>')[0]
+            terms = one(r'<a href="([^"]+)" rel="noopener license">', item)
+            if not terms or unescape(terms) != picture.get('license'):
+                wrong.append(f'{path}: licence differs from the visible credit for {picture["contentUrl"]}')
+
+    if primary:
+        images = [*images, primary]
+    for picture in images:
+        src = picture['contentUrl']
+        if not isinstance(src, str) or not src.startswith(site) or not (Path(dist) / src[len(site):]).is_file():
+            wrong.append(f'{path}: its data names a picture that is not there: {src}')
+            continue
+        if picture['@type'] != 'ImageObject' or src.startswith((site + 'og/people/', site + 'people/')):
+            wrong.append(f'{path}: unexpected image rights for {src}')
+        for field in ('creditText', 'copyrightNotice', 'license', 'acquireLicensePage'):
+            value = picture.get(field)
+            if not isinstance(value, str) or not value.strip() or (
+                    field in ('license', 'acquireLicensePage') and
+                    (not value.startswith('https://') or not urlsplit(value).hostname)):
+                wrong.append(f'{path}: missing or invalid {field} for {src}')
+        creators = picture.get('creator', [])
+        if not isinstance(creators, list):
+            creators = [creators]
+        named = not str(picture.get('creditText', '')).startswith('Unknown ')
+        if bool(creators) != named or any(
+                not isinstance(c, dict) or c.get('@type') not in ('Person', 'Organization')
+                or not isinstance(c.get('name'), str) or not c['name'].strip() for c in creators):
+            wrong.append(f'{path}: missing or incorrect creator for {src}')
+
+
 modified = {}
 for path, html in sorted(pages.items()):
     url = site + path
@@ -81,38 +133,7 @@ for path, html in sorted(pages.items()):
         for crumb in node.get('breadcrumb', {}).get('itemListElement', []):
             if crumb['item'][len(site):] not in pages:
                 wrong.append(f'{path}: a breadcrumb leads nowhere: {crumb["item"]}')
-        images = node.get('image', [])
-        if isinstance(images, str):
-            # A portrait is a link, never an offer to relicense the reference photographs.
-            if not images.startswith(site + 'og/people/') or not (Path(dist) / images[len(site):]).is_file():
-                wrong.append(f'{path}: invalid portrait URL {images}')
-            images = []
-        if node['@type'] == 'ItemPage':
-            archive = {site + name for name in re.findall(r'href="(media/[^"]+\.webp)"', html)}
-            if {picture['contentUrl'] for picture in images} != archive:
-                wrong.append(f'{path}: archive pictures and structured image credits disagree')
-        if 'primaryImageOfPage' in node:
-            images = [*images, node['primaryImageOfPage']]
-        for picture in images:
-            src = picture['contentUrl']
-            if not isinstance(src, str) or not src.startswith(site) or not (Path(dist) / src[len(site):]).is_file():
-                wrong.append(f'{path}: its data names a picture that is not there: {src}')
-                continue
-            if picture['@type'] != 'ImageObject' or src.startswith(site + 'og/people/'):
-                wrong.append(f'{path}: unexpected image rights for {src}')
-            for field in ('creditText', 'copyrightNotice', 'license', 'acquireLicensePage'):
-                value = picture.get(field)
-                if not isinstance(value, str) or not value.strip() or (
-                        field in ('license', 'acquireLicensePage') and not value.startswith('https://')):
-                    wrong.append(f'{path}: missing or invalid {field} for {src}')
-            creators = picture.get('creator', [])
-            if not isinstance(creators, list):
-                creators = [creators]
-            named = not str(picture.get('creditText', '')).startswith('Unknown ')
-            if bool(creators) != named or any(
-                    not isinstance(c, dict) or c.get('@type') not in ('Person', 'Organization')
-                    or not isinstance(c.get('name'), str) or not c['name'].strip() for c in creators):
-                wrong.append(f'{path}: missing or incorrect creator for {src}')
+        check_images(path, node, plain(html))
     except (TypeError, ValueError, KeyError, IndexError) as e:
         wrong.append(f'{path}: its data cannot be read: {e}')
     body = plain(html)
