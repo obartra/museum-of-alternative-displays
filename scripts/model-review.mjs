@@ -12,6 +12,8 @@ const selected = process.env.IDS?.split(',');
 const phase = process.env.REVIEW_PHASE === undefined ? null : Number(process.env.REVIEW_PHASE);
 const reviewLights = process.env.REVIEW_LIGHTS ?? null;
 const reviewHome = process.env.REVIEW_HOME === '1';
+const reviewMinuteChange = process.env.REVIEW_MINUTE_CHANGE === '1';
+if (reviewMinuteChange && (phase === null || phase < 12 || phase >= 24 || selected?.length !== 1 || selected[0] !== 'ferrofluid-display')) throw Error('REVIEW_MINUTE_CHANGE requires only ferrofluid-display and REVIEW_PHASE in [12,24)');
 if (phase !== null && (!Number.isFinite(phase) || phase < 0)) throw Error('Invalid REVIEW_PHASE');
 if (reviewLights !== null && !['day','night'].includes(reviewLights)) throw Error('Invalid REVIEW_LIGHTS');
 // Named view or [eye x, y, z, target x, y, z, field of view] in model coordinates.
@@ -389,7 +391,9 @@ async function capture(page, ids) {
     return { stage, canvas, builders };
   });
   for (const id of ids) {
-    const result = await studio.evaluate(({ stage, canvas, builders }, { id, hall, view, night, warmup, countsOnly, phase, reviewLights, reviewHome }) => {
+    const result = await studio.evaluate(({ stage, canvas, builders }, { id, hall, view, night, warmup, countsOnly, phase, reviewLights, reviewHome, reviewMinuteChange }) => {
+      const Clock = globalThis.Date;
+      try {
       const colours = ['', '#586067', '#d1481f', '#1f3fa6', '#dba51a', '#efe8d2', '#13827a', '#57409a'];
       let seed = 42;
       const random = Math.random;
@@ -402,7 +406,14 @@ async function capture(page, ids) {
       stage.setPiece(piece, warmup ? '#586067' : colours[hall], hall);
       stage.setLights(true, true);
       const update = t => piece.update?.({ t, lights: 1, camera: stage.camera });
-      if (phase !== null) update(0);
+      if (phase !== null) {
+        update(0);
+        // Latch the old minute before advancing the wall clock; the model shifts to the new minute during the next cycle.
+        if (reviewMinuteChange) globalThis.Date = class extends Clock {
+          constructor(...args) { super(...(args.length ? args : ['2026-01-02T12:39:00Z'])); }
+          static now() { return new Clock('2026-01-02T12:39:00Z').getTime(); }
+        };
+      }
       else if (warmup) for (let i = 0; i < 50; i++) update(i / 30);
       else update(2.6);
       if (countsOnly) {
@@ -430,7 +441,8 @@ async function capture(page, ids) {
       stage.step(phase ?? (warmup ? 2.2 : 2.8));
       if (!calls || stage.renderer.getContext().isContextLost()) throw new Error('Empty render for ' + id);
       return { image: canvas.toDataURL('image/webp', warmup ? 0.96 : 0.92), counts: { calls, triangles, lines, points } };
-    }, { id, countsOnly, ...shots[id], phase, reviewLights, reviewHome });
+      } finally { globalThis.Date = Clock; }
+    }, { id, countsOnly, ...shots[id], phase, reviewLights, reviewHome, reviewMinuteChange });
     console.log(id, result.counts);
     if (!countsOnly) writeFileSync(join(out, id + '.webp'), Buffer.from(result.image.split(',')[1], 'base64'));
     writeFileSync(join(out, id + '.json'), JSON.stringify(result.counts) + '\n');
