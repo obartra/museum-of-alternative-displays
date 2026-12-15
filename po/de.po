@@ -5191,8 +5191,8 @@ msgstr "Dieses Display wird ertastet: Reihen von Stiften heben und senken sich u
 #: hall-1/braille-display
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.braille-display.how.1"
-msgid "Under each dot is a piezo crystal, a crystal that bends under a voltage. A lever turns that small movement into the rise of a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line."
-msgstr "Unter jedem Punkt liegt ein Piezokristall, ein Kristall, der sich unter elektrischer Spannung verbiegt. Ein Hebel macht aus dieser kleinen Bewegung den Hub eines Stifts mit runder Spitze, der durch ein Loch nach oben tritt. Eine Zelle hat acht Stifte, und eine typische Braillezeile hat 40 oder 80 Zellen in einer einzigen Zeile."
+msgid "Under each dot is a thin piezoelectric reed that bends under a voltage. Its free end lifts a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line."
+msgstr "Unter jedem Punkt sitzt eine dünne piezoelektrische Zunge, die sich unter Spannung biegt. Ihr freies Ende hebt einen Stift mit abgerundeter Spitze durch ein Loch. Eine Zelle hat acht Stifte; ein typisches Display hat 40 oder 80 Zellen in einer Zeile."
 
 #: hall-1/braille-display
 #. How it works, paragraph 2 of 2.
@@ -5251,8 +5251,8 @@ msgstr "1985 beschäftigte die Steuerbehörde der USA bereits mehr als 100 blin
 #: hall-1/braille-display
 #. People section: what Oleg Tretiakoff, Andrée Tretiakoff did. The names stand above this line.
 msgctxt "piece.braille-display.people.1"
-msgid "Patented braille dots raised by bending piezoelectric reeds, in a United States patent filed in 1975 and granted in 1977. A later patent of theirs claims a French application of August 1974."
-msgstr "Ließen sich Braillepunkte patentieren, die von sich biegenden piezoelektrischen Zungen angehoben werden, in einem US-Patent, angemeldet 1975 und erteilt 1977. Ein späteres Patent der beiden beruft sich auf eine französische Anmeldung vom August 1974."
+msgid "Patented braille dots raised by bending piezoelectric reeds, in a United States patent filed in 1975 and granted in 1977. The patent claims priority from a French application of August 1974."
+msgstr "Patentierten Braillepunkte, die durch Biegung piezoelektrischer Zungen angehoben werden. Das US-Patent wurde 1975 angemeldet und 1977 erteilt. Es beansprucht die Priorität einer französischen Anmeldung vom August 1974."
 
 #: hall-1/braille-display
 #. People section: what Klaus Peter Schönherr did. The names stand above this line.
@@ -5515,8 +5515,8 @@ msgstr "Als Erfinder im Patent der Ferrofluidanzeige von 1976 genannt."
 #: hall-1/ferrofluid-display
 #. People section: what Sachiko Kodama, Minako Takeno did. The names stand above this line.
 msgctxt "piece.ferrofluid-display.people.2"
-msgid "Started work together on the ferrofluid sculpture project Protrude, Flow, in 2000."
-msgstr "Begannen 2000 gemeinsam mit der Arbeit am Ferrofluid-Skulpturenprojekt Protrude, Flow."
+msgid "Started work together on the interactive installation Protrude, Flow in 2000. Its magnetic liquid rises into shapes that respond to sound."
+msgstr "Begannen im Jahr 2000 gemeinsam mit der Arbeit an der interaktiven Installation Protrude, Flow. Ihre magnetische Flüssigkeit steigt zu Formen auf, die auf Geräusche reagieren."
 
 #: hall-1/ferrofluid-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -9499,8 +9499,8 @@ msgstr "Zeigte 1968 beim Adelaide Festival of Arts eine frühe Lasershow, Sound 
 #: hall-4/scanned-laser
 #. People section: what Elsa Garmire did. The names stand above this line.
 msgctxt "piece.scanned-laser.people.2"
-msgid "Physicist at the California Institute of Technology. Ivan Dryer filmed her laser images from late 1970, and the two started the company that made Laserium, with her as its president."
-msgstr "Physikerin am California Institute of Technology. Ivan Dryer filmte ihre Laserbilder ab Ende 1970, und die beiden gründeten die Firma, die Laserium produzierte, mit ihr als Präsidentin."
+msgid "Physicist at the California Institute of Technology. Ivan Dryer filmed her laser images from late 1970, and they helped start the company that made Laserium, with her as its first president."
+msgstr "Physikerin am California Institute of Technology. Ivan Dryer filmte ihre Laserbilder ab Ende 1970. Sie halfen bei der Gründung der Firma hinter Laserium, deren erste Präsidentin sie war."
 
 #: hall-4/scanned-laser
 #. People section: what Ivan Dryer did. The names stand above this line.
@@ -10369,8 +10369,8 @@ msgstr "Derselbe Effekt kann eine Kamera scharf stellen. 2004 beschrieben Forsch
 #: hall-5/electrowetting
 #. People section: what Gerardo Beni, Susan Hackwood did. The names stand above this line.
 msgctxt "piece.electrowetting.people.1"
-msgid "Proposed electrowetting displays at Bell Laboratories in a paper of 1981, the year they filed their patent. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect."
-msgstr "Schlugen Elektrobenetzungs-Displays an den Bell Laboratories in einem Aufsatz von 1981 vor, dem Jahr, in dem sie ihr Patent anmeldeten. Das Centre for Science and Policy in Cambridge schreibt Hackwood die Benennung des Effekts zu."
+msgid "Proposed electrowetting displays at Bell Laboratories in a paper of 1981, the year they filed their patent application. The patent was granted in 1983. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect."
+msgstr "Schlugen 1981 in einem Aufsatz der Bell Laboratories Elektrobenetzungs-Displays vor und meldeten im selben Jahr ihr Patent an. Es wurde 1983 erteilt. Das Centre for Science and Policy in Cambridge schreibt Hackwood die Benennung des Effekts zu."
 
 #: hall-5/electrowetting
 #. People section: what Robert Hayes, Johan Feenstra did. The names stand above this line.
@@ -10567,14 +10567,14 @@ msgstr "Verbreitet als abblendende Spiegel und Fenster. Als Display ist es ein g
 #: hall-5/electrochromic
 #. First sentence of the label.
 msgctxt "piece.electrochromic.lead"
-msgid "This film changes colour when a small voltage pushes charged atoms into it, and it keeps the new colour with the power off."
-msgstr "Diese Schicht ändert ihre Farbe, wenn eine kleine Spannung geladene Atome in sie hineindrückt, und sie behält die neue Farbe auch ohne Strom."
+msgid "This film changes colour when a small voltage moves ions into or out of it, and it keeps the new colour with the power off."
+msgstr "Diese Schicht ändert ihre Farbe, wenn eine kleine Spannung Ionen hinein- oder hinausbewegt, und behält die neue Farbe ohne Strom."
 
 #: hall-5/electrochromic
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.electrochromic.how.1"
-msgid "An electrochromic material darkens when a voltage pushes ions, electrically charged atoms, into it. It clears when the voltage pulls them out again. Tungsten oxide is the classic example. The film is closer to a battery than to a screen. Charging colours it, and it holds the colour when the circuit is open."
-msgstr "Ein elektrochromes Material wird dunkel, wenn eine Spannung Ionen, elektrisch geladene Atome, hineindrückt. Es wird wieder klar, wenn die Spannung sie herauszieht. Wolframoxid ist das klassische Beispiel. Die Schicht ist einer Batterie näher als einem Bildschirm. Laden färbt sie, und sie hält die Farbe, wenn der Stromkreis offen ist."
+msgid "In tungsten oxide, a classic electrochromic material, a voltage drives ions, electrically charged atoms or molecules, into the film and it darkens. Reversing the voltage pulls the ions out and clears it. The film is closer to a battery than to a screen. Charging colours it, and it holds the colour when the circuit is open."
+msgstr "Bei Wolframoxid, einem klassischen elektrochromen Material, treibt eine Spannung Ionen, elektrisch geladene Atome oder Moleküle, in die Schicht, und sie wird dunkel. Beim Umpolen verlassen die Ionen die Schicht, und sie wird wieder hell. Die Schicht ähnelt eher einer Batterie als einem Bildschirm. Beim Laden färbt sie sich und behält die Farbe bei offenem Stromkreis."
 
 #: hall-5/electrochromic
 #. How it works, paragraph 2 of 2.
@@ -10621,8 +10621,8 @@ msgstr "Bietet nur wenige Farben"
 #: hall-5/electrochromic
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.electrochromic.look"
-msgid "The model is a printed label that shows the minutes in printed bars. Wait for the minute to change: the old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label is the same film on glass."
-msgstr "Das Modell ist ein gedrucktes Etikett, das die Minuten in gedruckten Balken zeigt. Warten Sie, bis die Minute wechselt: Die alte Ziffer verblasst, und die neue wird langsam dunkel, über mehrere Sekunden. Die Fensterscheibe hinter dem Etikett ist dieselbe Schicht auf Glas."
+msgid "The model is a printed label that shows the minutes in printed bars. Wait for the minute to change: the old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label works on the same principle, controlling the light that passes through it."
+msgstr "Das Modell ist ein gedrucktes Etikett, das die Minuten mit gedruckten Balken anzeigt. Warten Sie, bis die Minute wechselt: Die alte Ziffer verblasst, und die neue wird über mehrere Sekunden langsam dunkel. Die Glasscheibe hinter dem Etikett nutzt dasselbe Prinzip, um das durchfallende Licht zu regeln."
 
 #: hall-5/electrochromic
 #. A short story about the piece, under the heading Worth knowing.
@@ -10639,8 +10639,8 @@ msgstr "Zeigte in Arbeiten, die in den 1960er-Jahren begannen, dass dünne Schic
 #: hall-5/electrochromic
 #. People section: what Paula Hammond, Dean DeLongchamp did. The names stand above this line.
 msgctxt "piece.electrochromic.people.2"
-msgid "At MIT, Hammond supervised DeLongchamp, who built electrochromic films one molecular layer at a time. His thesis of 2003 found them generally better in contrast and switching than films made otherwise."
-msgstr "Am MIT betreute Hammond DeLongchamp, der elektrochrome Schichten Moleküllage für Moleküllage aufbaute. Seine Doktorarbeit von 2003 kam zu dem Ergebnis, dass sie in Kontrast und Schaltverhalten im Allgemeinen besser waren als anders hergestellte Schichten."
+msgid "At MIT, Hammond supervised DeLongchamp, who built electrochromic films one molecular layer at a time. His thesis of 2003 found them generally better in contrast and switching than films made of the same materials by other methods. The two also published research on layer-by-layer electrochromic devices in 2001."
+msgstr "Am MIT betreute Hammond den Doktoranden DeLongchamp, der elektrochrome Schichten Moleküllage für Moleküllage aufbaute. Seine Arbeit von 2003 zeigte im Allgemeinen einen besseren Kontrast und ein besseres Schaltverhalten als bei Schichten aus denselben Materialien, die anders hergestellt wurden. Beide veröffentlichten 2001 auch gemeinsam Forschung zu schichtweise aufgebauten elektrochromen Bauelementen."
 
 #: hall-5/electrochromic
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10735,8 +10735,8 @@ msgstr "Beobachte, wie die Uhr auf der Farbe erscheint, nach dem Schreiben erhal
 #: hall-5/photochromic-paint
 #. People section: what Amani Alkayyali, Yasha Iravantchi, Jaylin Herskovitz, Alanson P. Sample did. The names stand above this line.
 msgctxt "piece.photochromic-paint.people.1"
-msgid "Presented the UbiChromics system in 2022."
-msgstr "Stellten 2022 das System UbiChromics vor."
+msgid "Presented the UbiChromics system at the University of Michigan in 2022, with Alkayyali as first author."
+msgstr "Stellten 2022 an der University of Michigan das System UbiChromics vor, mit Alkayyali als Erstautorin."
 
 #: hall-5/photochromic-paint
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -13633,14 +13633,14 @@ msgstr "Dieses Display wird mit den Fingern gelesen. Reihen von Stiften heben un
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.2"
-msgid "Under each dot is a thin piezoelectric reed that bends when a voltage reaches it. Its free end lifts the pin. Andrée and Oleg Tretiakoff applied for a United States patent in 1975, and it was granted in 1977."
-msgstr "Unter jedem Punkt sitzt eine dünne piezoelektrische Zunge, die sich biegt, wenn eine elektrische Spannung anliegt. Ihr freies Ende hebt den Stift an. Andrée und Oleg Tretiakoff meldeten 1975 in den USA ein Patent an, das 1977 erteilt wurde."
+msgid "Under each dot is a thin piezoelectric reed that bends when a voltage reaches it. Its free end lifts the pin. Andrée and Oleg Tretiakoff applied for a United States patent in 1975, and it was granted in 1977. It claims priority from a French filing of August 1974."
+msgstr "Unter jedem Punkt sitzt eine dünne piezoelektrische Zunge, die sich biegt, wenn eine elektrische Spannung anliegt. Ihr freies Ende hebt den Stift an. Andrée und Oleg Tretiakoff meldeten 1975 in den USA ein Patent an, das 1977 erteilt wurde. Das Patent beansprucht die Priorität einer französischen Anmeldung vom August 1974."
 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.3"
 msgid "It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture."
-msgstr "Dies ist das einzige Exponat im Museum, das ganz ohne Licht auskommt. Bleiben Sie in Saal 1 und gehen Sie zum Ferrofluid-Display, bei dem Tropfen einer Flüssigkeit das Bild formen."
+msgstr "Dies ist das einzige Exponat im Museum, das ganz ohne Licht auskommt. Bleiben Sie in Saal 1 und gehen Sie zur Ferrofluidanzeige, bei dem Tropfen einer Flüssigkeit das Bild formen."
 
 #: tour-women
 #. Guided tour, at the piece Ferrofluid display: the title of this part.
@@ -13777,8 +13777,8 @@ msgstr "Folgen Sie den Strahlen von links nach rechts. Drei Laser vereinen sich 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.2"
-msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. The two started the company that made Laserium, and Garmire was its first president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
-msgstr "Das Schild nennt Joseph Ostoja-Kotkowski, der 1968 in Adelaide eine frühe Lasershow zeigte. Elsa Garmire, Physikerin am California Institute of Technology, machte Bilder mit Lasern. Der Filmemacher Ivan Dryer filmte sie ab Ende 1970. Die beiden gründeten die Firma hinter Laserium, und Garmire war ihre erste Präsidentin. Laserium eröffnete 1973 im Griffith Observatory in Los Angeles."
+msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. They helped start the company that made Laserium, and Garmire was its first president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
+msgstr "Das Schild nennt Joseph Ostoja-Kotkowski, der 1968 in Adelaide eine frühe Lasershow zeigte. Elsa Garmire, Physikerin am California Institute of Technology, machte Bilder mit Lasern. Der Filmemacher Ivan Dryer filmte sie ab Ende 1970. Sie halfen, die Firma hinter Laserium zu gründen, und Garmire war ihre erste Präsidentin. Laserium eröffnete 1973 im Griffith Observatory in Los Angeles."
 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13849,8 +13849,8 @@ msgstr "Das sind 12 Zellen, stark vergrößert. Jede enthält einen Tropfen gef�
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.2"
-msgid "At the first stop a voltage bent a reed and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed displays based on this effect at Bell Laboratories in 1981. They published a paper and filed a patent with another colleague that year. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect itself, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made an oil-and-water display fast enough for video."
-msgstr "An der ersten Station verbog eine Spannung eine dünne Zunge und hob einen Stift. Hier sorgt eine Spannung dafür, dass Wasser Öl beiseiteschiebt. Susan Hackwood und Gerardo Beni schlugen 1981 in den Bell Laboratories Displays vor, die auf diesem Effekt beruhen. Im selben Jahr veröffentlichten sie einen Aufsatz und meldeten mit einem weiteren Kollegen ein Patent an. Das Centre for Science and Policy in Cambridge schreibt Hackwood den Namen des Effekts zu: Electrowetting, auf Deutsch Elektrobenetzung. Das Jahr auf dem Schild, 2003, ist das Jahr, in dem ein Labor in den Niederlanden ein Display mit Öl und Wasser schnell genug für Video machte."
+msgid "At the first stop a voltage bent a reed and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed displays based on this effect at Bell Laboratories in 1981. They published a paper and filed their patent application that year. The patent was granted in 1983. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect itself, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made an oil-and-water display fast enough for video."
+msgstr "An der ersten Station verbog eine Spannung eine dünne Zunge und hob einen Stift. Hier sorgt eine Spannung dafür, dass Wasser Öl beiseiteschiebt. Susan Hackwood und Gerardo Beni schlugen 1981 in den Bell Laboratories Displays vor, die auf diesem Effekt beruhen. Im selben Jahr veröffentlichten sie einen Aufsatz und meldeten ihr Patent an. Es wurde 1983 erteilt. Das Centre for Science and Policy in Cambridge schreibt Hackwood den Namen des Effekts zu: Electrowetting, auf Deutsch Elektrobenetzung. Das Jahr auf dem Schild, 2003, ist das Jahr, in dem ein Labor in den Niederlanden ein Display mit Öl und Wasser schnell genug für Video machte."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13867,14 +13867,14 @@ msgstr "Schicht für Schicht"
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.1"
-msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves ions, electrically charged atoms or molecules. Their movement changes the chemistry of the printed film, and it darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label uses the same principle to control how much light passes through."
-msgstr "Dieses gedruckte Etikett zeigt die Minuten nach der vollen Stunde. In diesem Saal hat eine Spannung Pigment bewegt und dann Öl. Hier bewegt sie Ionen, elektrisch geladene Atome oder Moleküle. Ihre Bewegung verändert die Chemie der gedruckten Schicht, und die Schicht wird dunkel. Warten Sie, bis die Minute wechselt. Die alte Ziffer verblasst, und die neue wird über mehrere Sekunden dunkel. Die Glasscheibe hinter dem Etikett nutzt dasselbe Prinzip, um zu regeln, wie viel Licht hindurchgeht."
+msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves ions, electrically charged atoms or molecules. Their movement changes the chemistry of the printed film, and it darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label uses the same principle to control how much light passes through. Think of a dimming car mirror or an aircraft window that darkens at the touch of a button."
+msgstr "Dieses gedruckte Etikett zeigt die Minuten nach der vollen Stunde. In diesem Saal hat eine Spannung Pigment bewegt und dann Öl. Hier bewegt sie Ionen, elektrisch geladene Atome oder Moleküle. Ihre Bewegung verändert die Chemie der gedruckten Schicht, und die Schicht wird dunkel. Warten Sie, bis die Minute wechselt. Die alte Ziffer verblasst, und die neue wird über mehrere Sekunden dunkel. Die Glasscheibe hinter dem Etikett nutzt dasselbe Prinzip, um zu regeln, wie viel Licht hindurchgeht. Denken Sie an einen abblendenden Autorückspiegel oder ein Flugzeugfenster, das auf Knopfdruck dunkel wird."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.2"
-msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built electrochromic films one molecular layer at a time. His 2003 thesis found generally better contrast and switching than in films of the same materials made by other methods. Paula Hammond is named on the thesis as his supervisor."
-msgstr "Das Schild nennt S. K. Deb. Mit seiner Arbeit über Schichten aus Wolframoxid, begonnen in den 1960er-Jahren, begannen diese Displays. Am Massachusetts Institute of Technology betreute Paula Hammond den Doktoranden Dean DeLongchamp, der elektrochrome Schichten Moleküllage für Moleküllage aufbaute. Seine Doktorarbeit von 2003 zeigte im Allgemeinen einen besseren Kontrast und ein besseres Schaltverhalten als bei Schichten aus denselben Materialien, die anders hergestellt wurden. Paula Hammond steht auf der Arbeit als Betreuerin."
+msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built electrochromic films one molecular layer at a time. His 2003 thesis found generally better contrast and switching than in films of the same materials made by other methods. They also published research together in 2001. Hammond is named on the thesis as his supervisor."
+msgstr "Das Schild nennt S. K. Deb. Mit seiner Arbeit über Schichten aus Wolframoxid, begonnen in den 1960er-Jahren, begannen diese Displays. Am Massachusetts Institute of Technology betreute Paula Hammond den Doktoranden Dean DeLongchamp, der elektrochrome Schichten Moleküllage für Moleküllage aufbaute. Seine Doktorarbeit von 2003 zeigte im Allgemeinen einen besseren Kontrast und ein besseres Schaltverhalten als bei Schichten aus denselben Materialien, die anders hergestellt wurden. 2001 veröffentlichten sie auch gemeinsam Forschungsergebnisse. Hammond steht auf der Arbeit als Betreuerin."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
