@@ -134,6 +134,7 @@ cholesteric-lcd | Reflection | None, special film | Does the stylus leave a rais
 electrowetting | Properties of materials | None, wet circuit | Which corners collect oil | Fraction still covered in an open cell | Hide the corner or use the full aperture
 interferometric-modulator | Interference of waves | Colours in a clear thin film | Which gap gives red | Gap change for a different wavelength | Keep a pigment free colour at an angle
 electrochromic | Electric circuits | None, chemicals | Which bars darken together | None, no reaction curve | Record a past event or show current state
+photochromic-paint | Properties of materials | None, unverified pigment and writing light | What remains after writing stops | Time to clear the picture | Contrast or duration
 
 ### Hall 6
 
@@ -283,6 +284,7 @@ Cholesteric | None. A mark is insufficient evidence of surface height. | Raised 
 Electrowetting | Argue. A white mask hides dye in either state. | Which corner, Copy. A corner is given and its name adds nothing. Fraction covered, Source. No verified area. The paper link did not open here.
 Interferometric | Try. Soap Film on a Can supplies the mixture, orientation and reflected colours. A small dark pot replaces the can. | Red gap, Model. Motion prevents a stable comparison. Wavelength sum, True. A bare path difference misses phase changes. Angle trade, Source. No measured colour shift.
 Electrochromic | Argue. Slow changes can create a third readable digit even without a power cut. | Simultaneous bars, Model. Depends on the minute. Record an event, Once. The ink note already asks when a persistent label misleads.
+Photochromic paint | None. No classroom note added. | Try, Desk. The classroom materials and appropriate light exposure have not been verified. Guess, Copy. The label says the image remains. Work, True. The model speeds up the fade, so its timing is not a measurement. Argue, Source. No measured contrast and duration tradeoff is supplied.
 
 ### Hall 6 review
 
