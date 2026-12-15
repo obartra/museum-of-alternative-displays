@@ -13600,8 +13600,8 @@ msgstr "Virinoj en la muzeo"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Fourteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "Gvidata vizito tra ĉiuj sep haloj. Dek kvar vidigiloj, de brajlaj stiftoj ĝis ĉambro el ekranoj, ĉiu kun almenaŭ unu virino sur sia etikedo."
+msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "Gvidata vizito tra ĉiuj sep haloj. Dek ses vidigiloj, de brajlaj stiftoj ĝis ĉambro el ekranoj, ĉiu kun almenaŭ unu virino sur sia etikedo."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13612,8 +13612,8 @@ msgstr "Antaŭ la unua haltejo"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at fourteen displays. Each has at least one woman on its label."
-msgstr "Bonvenon al la muzeo. Ĉi tiu vizito sekvas la verdan linion sur la planko. Ĝi iras tra ĉiuj sep haloj kaj haltas ĉe dek kvar vidigiloj. Ĉiu havas almenaŭ unu virinon sur sia etikedo."
+msgid "Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at sixteen displays. Each has at least one woman on its label."
+msgstr "Bonvenon al la muzeo. Ĉi tiu vizito sekvas la verdan linion sur la planko. Ĝi iras tra ĉiuj sep haloj kaj haltas ĉe dek ses vidigiloj. Ĉiu havas almenaŭ unu virinon sur sia etikedo."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13642,8 +13642,32 @@ msgstr "Sub ĉiu punkto estas kristalo, kiu fleksiĝas, kiam tensio atingas ĝin
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.3"
-msgid "It is the only piece in the museum that needs no light at all. The next is the cathode ray tube in hall 2. The woman there is on no patent: a news agency kept her part."
-msgstr "Ĝi estas la sola peco en la muzeo, kiu tute ne bezonas lumon. La sekva estas la katodradia tubo en halo 2. La virino tie estas sur neniu patento: novaĵagentejo konservis ŝian rolon."
+msgid "It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture."
+msgstr "Ĝi estas la sola peco en la muzeo, kiu tute ne bezonas lumon. Restu en halo 1 ĉe la ferofluida ekrano, kie gutoj da likvaĵo formas la bildon."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: title.
+msgctxt "tour.women.ferrofluid-display.title"
+msgid "A liquid that moves"
+msgstr "Likvaĵo kiu moviĝas"
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.1"
+msgid "Watch the dark drops of magnetic liquid. They hold a picture, then move along rows as the next picture enters."
+msgstr "Rigardu la malhelajn gutojn de magneta likvaĵo. Ili tenas bildon, poste moviĝas laŭ la vicoj dum la sekva bildo eniras."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.2"
+msgid "The plate names the inventors of an IBM patent of 1976. Sachiko Kodama and Minako Takeno took magnetic liquid into art. In 2000 they began work together on a sculpture project called Protrude, Flow. Their work is not the IBM display."
+msgstr "La plato nomas la inventintojn de patento de IBM el 1976. Sachiko Kodama kaj Minako Takeno portis magnetan likvaĵon en la arton. En 2000 ili eklaboris kune pri skulptaĵa projekto nomata Protrude, Flow. Ilia verko ne estas la vidigilo de IBM."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.3"
+msgid "The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture."
+msgstr "Kaj la stiftoj kaj la gutoj moviĝas. Sekvas la katodradia tubo en halo 2, kie fasko desegnas la bildon."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: the title of this part.
@@ -13834,8 +13858,8 @@ msgstr "Ĉe la unua haltejo tensio fleksis kristalon kaj levis stifton. Ĉi tie 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.3"
-msgid "There is one more stop in this hall. Go to the electrochromic display, a printed label that shows the minutes."
-msgstr "Restas unu plia haltejo en ĉi tiu halo. Iru al la elektrokroma vidigilo, presita etikedo, kiu montras la minutojn."
+msgid "There are two more stops in this hall. Go to the electrochromic display, a printed label that shows the minutes."
+msgstr "Restas du pliaj haltejoj en ĉi tiu halo. Iru al la elektrokroma vidigilo, presita etikedo, kiu montras la minutojn."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: the title of this part.
@@ -13858,6 +13882,30 @@ msgstr "La ŝildo nomas S. K. Deb. Lia laboro pri filmoj el volframa oksido, kom
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.3"
+msgid "Stay in hall 5 for photochromic paint. Here light, rather than a voltage, changes the colour."
+msgstr "Restu en halo 5 ĉe la fotokroma farbo. Ĉi tie lumo, ne elektra tensio, ŝanĝas la koloron."
+
+#: tour-women
+#. Guided tour, photochromic-paint: title.
+msgctxt "tour.women.photochromic-paint.title"
+msgid "Writing with light"
+msgstr "Skribi per lumo"
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.1"
+msgid "Watch the clock appear on the painted board. The writing light stops, but the picture stays for a while. Then it fades. The model speeds up this sequence."
+msgstr "Rigardu kiel la horloĝo aperas sur la farbita tabulo. La skriba lumo estingiĝas, sed la bildo restas dum iom da tempo. Poste ĝi paliĝas. La modelo akcelas ĉi tiun sinsekvon."
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.2"
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues presented a system called UbiChromics. A projector changes the colour of the paint. Room light lets you read the picture."
+msgstr "En 2022 Amani Alkayyali, Jaylin Herskovitz kaj du kolegoj prezentis sistemon nomatan UbiChromics. Projekciilo ŝanĝas la koloron de la farbo. La ĉirkaŭa lumo ebligas legi la bildon."
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.3"
 msgid "That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air."
 msgstr "Tio estis la lasta vidigilo, kiu funkcias kiel presaĵo. Sekvas halo 6, En la aero. Iru al la transsendilo de iluzioj, kie bildo pendas en la aero."
 
@@ -13972,8 +14020,8 @@ msgstr "Tio estas la fino de la verda linio. Ĝi komenciĝis per stiftoj, kiujn 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "Seventeen women are named at these fourteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "Dek sep virinoj estas nomataj ĉe ĉi tiuj dek kvar haltejoj. Kelkaj estas sur patentoj, kelkaj staras unuaj sur artikolo, kaj unu estas konata el novaĵraporto. Entute la etikedoj en ĉi tiuj haloj nomas pli ol cent homojn."
+msgid "Twenty-one women are named at these sixteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "Dudek unu virinoj estas nomataj ĉe ĉi tiuj dek ses haltejoj. Kelkaj estas sur patentoj, kelkaj staras unuaj sur artikolo, kaj unu estas konata el novaĵraporto. Entute la etikedoj en ĉi tiuj haloj nomas pli ol cent homojn."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
