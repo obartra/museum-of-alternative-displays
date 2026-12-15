@@ -6,6 +6,7 @@ import * as plan from './plan';
 import { Stands } from './stands';
 import { landing } from './aim';
 import { enterVR, type VR } from './vr';
+import { ROUTE_MS, WARMUP_MS, routePose, summarise } from './benchmark';
 
 /**
  * The hall and a visitor in it. One renderer, one loop, and a visitor who walks, turns, looks about and can be
@@ -118,6 +119,11 @@ export class Gallery {
   vr?: VR;
   /** Milliseconds the last picture took, for those who measure. */
   cost = 0;
+  private benchmark?: {
+    report: (json: string) => void; started?: number; previous?: number;
+    gaps: number[]; halls: number[]; ratios: number[]; maxLive: number;
+    width: number; height: number; lights: number;
+  };
 
   constructor(readonly canvas: HTMLCanvasElement, private o: GalleryOptions) {
     // the stencil buffer is what lets a reflection show only inside its pane, and a scene only through its lens
@@ -477,11 +483,63 @@ export class Gallery {
     return moved;
   }
 
+  /** Opt-in diagnostic. The ordinary renderer and its resolution adaptation stay in use. */
+  beginBenchmark(report: (json: string) => void): void {
+    const el = this.canvas.parentElement ?? this.canvas;
+    this.benchmark = {
+      report, gaps: [], halls: [], ratios: [], maxLive: 0,
+      width: el.clientWidth, height: el.clientHeight, lights: this.lightsTarget,
+    };
+    this.keys.clear(); this.held = { go: 0, turn: 0 };
+    this.zoomTo(1, true);
+    this.put(plan.DOOR); this.pose(); this.locate();
+  }
+
+  endBenchmark(reason: 'complete' | 'interrupted' | 'viewport-changed' | 'lighting-changed'): void {
+    const b = this.benchmark;
+    if (!b) return;
+    this.benchmark = undefined;
+    const halls = [...new Set(b.halls)].sort((a, c) => a - c);
+    b.report(JSON.stringify({
+      version: 1, status: reason === 'complete' && halls.length === plan.bays.length ? 'complete' : 'invalid',
+      reason, route_ms: ROUTE_MS, warmup_ms: WARMUP_MS,
+      metric: 'render-loop intervals, not GPU or display presentation timings',
+      mobile_quality: this.o.lite, reduced_motion: this.o.calm, daylight: b.lights > 0.5,
+      viewport: [b.width, b.height], device_pixel_ratio: window.devicePixelRatio,
+      render_pixel_ratios: [...new Set(b.ratios)], max_live_models: b.maxLive,
+      halls, overall: summarise(b.gaps),
+      user_agent: navigator.userAgent,
+    }, null, 2));
+  }
+
   private frame = (): void => {
     const now = performance.now(), gap = now - this.last;
     this.last = now;
     if (!this.o.fixed && !this.vr?.active && this.drew) this.economise(gap);
     this.drew = false;
+    const b = this.benchmark;
+    if (b) {
+      const el = this.canvas.parentElement ?? this.canvas;
+      if (document.hidden || this.vr?.active) this.endBenchmark('interrupted');
+      else if (el.clientWidth !== b.width || el.clientHeight !== b.height) this.endBenchmark('viewport-changed');
+      else if (this.lightsTarget !== b.lights) this.endBenchmark('lighting-changed');
+      else {
+        b.started ??= now;
+        const elapsed = now - b.started - WARMUP_MS;
+        this.put(routePose(elapsed, plan.DOOR.x, plan.LENGTH - plan.DOOR.x));
+        this.pose(); this.locate();
+        this.step(Math.min(0.1, gap / 1000), true);
+        if (elapsed >= 0) {
+          if (b.previous !== undefined) b.gaps.push(now - b.previous);
+          b.previous = now;
+          b.halls.push(this.where.hall);
+          b.ratios.push(this.renderer.getPixelRatio());
+          b.maxLive = Math.max(b.maxLive, this.stands.models.children.length);
+          if (elapsed >= ROUTE_MS) this.endBenchmark('complete');
+        }
+        return;
+      }
+    }
     this.step(Math.min(0.1, gap / 1000));
   };
 
@@ -562,6 +620,7 @@ export class Gallery {
     this.renderer.setAnimationLoop(this.frame);
   }
   stop(): void {
+    this.endBenchmark('interrupted');
     // a headset goes on drawing whatever the page behind it is doing
     if (this.vr?.active) return;
     this.running = false; this.keys.clear();
@@ -586,6 +645,7 @@ export class Gallery {
   }
 
   dispose(): void {
+    this.benchmark = undefined;
     this.vr?.end();
     this.running = false;
     this.renderer.setAnimationLoop(null);

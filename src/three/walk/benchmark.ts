@@ -1,0 +1,29 @@
+/** A wall-clock route through the centre aisle, with a steady sweep of the gaze. */
+export const WARMUP_MS = 5000;
+export const ROUTE_MS = 90000;
+
+export function routePose(elapsed: number, from: number, to: number) {
+  const t = Math.max(0, Math.min(1, elapsed / ROUTE_MS));
+  return {
+    x: from + (to - from) * t,
+    z: 0,
+    yaw: -Math.PI / 2 + 1.36 * Math.sin(t * 14 * Math.PI),
+  };
+}
+
+const round = (n: number) => Math.round(n * 100) / 100;
+export function summarise(gaps: number[]) {
+  if (!gaps.length) return null;
+  const sorted = [...gaps].sort((a, b) => a - b);
+  const total = gaps.reduce((a, b) => a + b, 0);
+  const percentile = (p: number) => round(sorted[Math.ceil(p * sorted.length) - 1]);
+  return {
+    intervals: gaps.length,
+    fps: total > 0 ? round(1000 * gaps.length / total) : null,
+    p50_ms: percentile(0.5),
+    p95_ms: percentile(0.95),
+    p99_ms: percentile(0.99),
+    max_ms: round(sorted[sorted.length - 1]),
+    over_50_ms: gaps.filter((n) => n > 50).length,
+  };
+}

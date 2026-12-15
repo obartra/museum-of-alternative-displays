@@ -63,6 +63,7 @@ const LOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7
 
 export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   let lightsOn = o.lights, closed = false;
+  const benchmark = !o.tour && new URLSearchParams(location.search).get('benchmark') === 'walk';
   const coarse = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const names = Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name]));
   // the second line of each plate: the first people named for the piece as its makers, and its year
@@ -75,7 +76,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   host.innerHTML = `
 <div class="walk__view" id="walk-view">
   <img class="walk__still" id="walk-still" src="${still(lightsOn, 800)}" srcset="${still(lightsOn, 800)} 800w, ${still(lightsOn, 1600)} 1600w" sizes="100vw" width="1600" height="900" alt="${tx('walk.still')}" fetchpriority="high" decoding="async">
-  <button type="button" class="btn walk__start" id="walk-start"${o.auto ? ' hidden' : ''}>${tx('walk.start')}</button>
+  <button type="button" class="btn walk__start" id="walk-start"${o.auto && !benchmark ? ' hidden' : ''}>${tx('walk.start')}</button>
   <p class="walk__hint" id="walk-hint"></p>
   <p class="walk__note" id="walk-note" role="status"></p>
   <div class="walk__who" id="walk-who" role="group" aria-label="${tx('walk.who')}" hidden></div>
@@ -160,6 +161,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
    * full view has to land on this very page: `anyway` is for the moment that step has been taken.
    */
   const mark = (anyway = false) => {
+    if (benchmark) return;
     if (guide.tour && !closed) keepStop(guide.tour, guide.part);
     const now = nameNow();
     if (closed || (!anyway && host.classList.contains('is-full')) || !/^(walk|tour)/.test(now)) return;
@@ -336,9 +338,32 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       if (waiting) { gallery.goPiece(waiting.piece, true, waiting.stand); waiting = undefined; }
       tell(gallery.where);
       gallery.follow(trailNow);
+      if (benchmark) {
+        // Keep the existing translated walk start control and show one copyable JSON report.
+        const abort = () => gallery?.endBenchmark('interrupted');
+        const events = ['pointerdown', 'keydown', 'change', 'wheel'] as const;
+        const release = () => { for (const event of events) host.removeEventListener(event, abort, true); };
+        gallery.beginBenchmark((json) => {
+          release();
+          if (closed) return;
+          const panel = document.createElement('section');
+          const result = document.createElement('textarea');
+          result.readOnly = true; result.rows = 12; result.style.width = '100%';
+          result.setAttribute('aria-label', 'JSON'); result.value = json;
+          const copy = document.createElement('button');
+          copy.type = 'button'; copy.className = 'btn'; copy.textContent = t('embed.copy');
+          copy.addEventListener('click', () => {
+            result.focus(); result.select();
+            void navigator.clipboard?.writeText(result.value).catch(() => {});
+          });
+          panel.append(result, copy); view.after(panel);
+          panel.scrollIntoView({ block: 'nearest' });
+        });
+        for (const event of events) host.addEventListener(event, abort, { capture: true, once: true });
+      }
       gallery.start();
       const held = hand.held();
-      if (held) gallery.grab(held);
+      if (held && !benchmark) gallery.grab(held);
       track();
       requestAnimationFrame(() => { canvas!.classList.add('is-live'); window.setTimeout(() => { if (!closed) stillImg.hidden = true; }, 500); });
       for (const b of host.querySelectorAll<HTMLButtonElement>('[data-walk]')) b.disabled = false;
@@ -527,7 +552,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   document.addEventListener('visibilitychange', onHide);
 
   tell({ hall: o.start ? pieceById(o.start)?.hall ?? 1 : 1 });
-  if (o.auto) { if (guide.tour && o.asked && small()) setFull(true); else void go(); }
+  if (o.auto && !benchmark) { if (guide.tour && o.asked && small()) setFull(true); else void go(); }
 
   return {
     setLights(on) {
