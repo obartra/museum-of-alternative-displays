@@ -90,6 +90,16 @@ export const late: Record<string, Lesson> = {
     }],
   },
 
+  'aerial-imaging-plate': {
+    notes: [{
+      kind: 'guess', ages: [12, 17], minutes: 5, view: 'mirrors',
+      subject: 'physics', practice: 'Reflection and real images',
+      hook: 'Where does the floating clock stand when you move sideways?',
+      pupil: 'Predict whether the floating clock sits behind the plate or above it in open air, and what happens if you turn far to the side. Choose Look at the mirrors. Count how many reflections a ray makes in 1 cell, and note what the simplified model leaves out.',
+      teacher: 'Each square cell holds 2 perpendicular mirrors, so light reflects twice and forms a real image in empty space on the opposite side with depth reversed. Turning past the viewing cone makes the image vanish. The enlarged grid and shader illustrate this geometry without modelling stray ghost reflections or wave optics.',
+    }],
+  },
+
   // Hall 7
   stereoscope: {
     notes: [{

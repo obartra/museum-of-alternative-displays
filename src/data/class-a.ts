@@ -82,6 +82,16 @@ export const early: Record<string, Lesson> = {
     }],
   },
 
+  'ferrofluid-display': {
+    notes: [{
+      kind: 'guess', ages: [11, 16], minutes: 5, view: 'drops',
+      subject: 'physics', practice: 'Magnetism and shift registers',
+      hook: 'Do the black dots jump to new places or march in rows?',
+      pupil: 'Wait for the clock to update. Do you expect a dot to appear in the middle without crossing the left edge? Choose Look at the droplets. Follow 1 dark drop across its row. How does this display differ from a magnetic liquid sculpture?',
+      teacher: 'Each drop enters from the left and marches along magnetisable shapes in a row, pausing together to hold a digit before returning to a reservoir. A shift register moves drops along fixed tracks to form characters, whereas artworks such as Protrude, Flow deform magnetic liquid freely in response to sound.',
+    }],
+  },
+
   // Hall 2
   'cathode-ray-tube': {
     notes: [{
@@ -305,6 +315,16 @@ export const early: Record<string, Lesson> = {
     }],
   },
 
+  'grating-light-valve': {
+    notes: [{
+      kind: 'guess', ages: [13, 18], minutes: 6, view: 'ribbons',
+      subject: 'physics', practice: 'Diffraction and wave interference',
+      hook: 'How can flat mirrors send light somewhere else without tilting?',
+      pupil: 'Do you expect every ribbon in a lit pixel to bend down or only alternate ones? Choose Look at the ribbons. Watch a pixel switch from dark to bright. Which outgoing beam grows bright when alternate ribbons bend down?',
+      teacher: 'Only alternate ribbons bend down while their ends stay fixed. Flat ribbons act as a plain mirror and send light into the straight reflection stop. Bending alternate ribbons creates steps that make reflected waves interfere, sending light into angled diffraction paths that optics steer onto the scanned screen.',
+    }],
+  },
+
   // Hall 5
   gyricon: {
     notes: [{
@@ -354,6 +374,15 @@ export const early: Record<string, Lesson> = {
       hook: 'Can a slow change from 2 to 5 accidentally show 8?',
       pupil: 'Sketch a 2 and a 5 using the 7 printed bars. Your label has to change from 2 to 5. The bars take seconds to clear or darken. Would you start both changes together or wait for the old sides to clear first? What might a passing reader see?',
       teacher: 'Changing together saves time. If the old sides are still dark when the new ones appear, all 7 bars may show an 8. Clearing the old sides first leaves just the horizontal bars. That takes longer but gives a reader a reason to wait. The 8 is a possible reading during a change, not a promised frame of the model.',
+    }],
+  },
+  'photochromic-paint': {
+    notes: [{
+      kind: 'guess', ages: [11, 16], minutes: 5, view: 'paint',
+      subject: 'physics', practice: 'Light and reversible materials',
+      hook: 'Does the painted clock need the projector to stay visible?',
+      pupil: 'Watch the purple dot on the writer switch off after drawing the time. What do you expect to happen to the digits on the board? Choose Look at the paint. Which column fades first, and how does this timescale compare with real paint?',
+      teacher: 'The digits remain readable in room light after the writer stops, because the writing light changed the pigment rather than projecting an image. Each column fades in the order it was exposed, left to right. The model speeds up writing, holding and fading into 14 seconds for teaching.',
     }],
   },
 };
