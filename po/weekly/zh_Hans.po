@@ -70,6 +70,12 @@ msgctxt "piece.drone-show.weekly"
 msgid "The drones had already landed when TV viewers saw them open the 2018 Winter Olympics."
 msgstr "电视观众看到无人机为2018年冬奥会揭幕时，这些无人机早已落地。"
 
+#: hall-1/ferrofluid-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.ferrofluid-display.weekly"
+msgid "A dark dot is a tiny drop of magnetic liquid."
+msgstr "一个暗点就是一小滴磁性液体。"
+
 #: hall-2/cathode-ray-tube
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.cathode-ray-tube.weekly"
@@ -256,6 +262,12 @@ msgctxt "piece.projection-mapping.weekly"
 msgid "Michael Naimark filmed a room, painted it white, then projected the room onto itself."
 msgstr "Michael Naimark拍下一个房间，把它刷成白色，再把影片投回原来的房间。"
 
+#: hall-4/grating-light-valve
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.grating-light-valve.weekly"
+msgid "A movement of a quarter of a wavelength can switch the light."
+msgstr "移动四分之一波长即可切换光线。"
+
 #: hall-5/gyricon
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.gyricon.weekly"
@@ -291,6 +303,12 @@ msgstr "看起来是黑色的像素也能反射紫外线。"
 msgctxt "piece.electrochromic.weekly"
 msgid "This film needs power to change colour, but none to keep it."
 msgstr "这层薄膜变色时要用电，保持颜色却不耗电。"
+
+#: hall-5/photochromic-paint
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.photochromic-paint.weekly"
+msgid "The painted surface can keep an image after the projector stops writing."
+msgstr "投影仪停止写入后，涂漆表面仍可保留图像。"
 
 #: hall-6/peppers-ghost
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -351,6 +369,12 @@ msgstr "一个计时器悬在空中。你用手势让它停下，它就轻轻碰
 msgctxt "piece.laser-plasma.weekly"
 msgid "The brighter a point of plasma glows, the louder it sounds."
 msgstr "等离子体光点越亮，发出的声音就越响。"
+
+#: hall-6/aerial-imaging-plate
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.aerial-imaging-plate.weekly"
+msgid "Each ray that forms the image reflects twice inside the plate."
+msgstr "形成图像的每条光线在板内反射两次。"
 
 #: hall-7/stereoscope
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.

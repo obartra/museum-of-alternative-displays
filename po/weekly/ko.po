@@ -70,6 +70,12 @@ msgctxt "piece.drone-show.weekly"
 msgid "The drones had already landed when TV viewers saw them open the 2018 Winter Olympics."
 msgstr "시청자들이 TV로 2018년 동계 올림픽 개막을 장식한 드론을 봤을 때 드론은 이미 착륙한 뒤였습니다."
 
+#: hall-1/ferrofluid-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.ferrofluid-display.weekly"
+msgid "A dark dot is a tiny drop of magnetic liquid."
+msgstr "어두운 점 하나는 자성 액체의 작은 방울이다."
+
 #: hall-2/cathode-ray-tube
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.cathode-ray-tube.weekly"
@@ -256,6 +262,12 @@ msgctxt "piece.projection-mapping.weekly"
 msgid "Michael Naimark filmed a room, painted it white, then projected the room onto itself."
 msgstr "마이클 네이마크는 방을 촬영한 뒤 그 방을 흰색으로 칠하고 그 위에 촬영한 영상을 비췄습니다."
 
+#: hall-4/grating-light-valve
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.grating-light-valve.weekly"
+msgid "A movement of a quarter of a wavelength can switch the light."
+msgstr "파장의 4분의 1만 움직여도 빛을 전환할 수 있습니다."
+
 #: hall-5/gyricon
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.gyricon.weekly"
@@ -291,6 +303,12 @@ msgstr "검게 보이는 화소도 자외선을 반사할 수 있습니다."
 msgctxt "piece.electrochromic.weekly"
 msgid "This film needs power to change colour, but none to keep it."
 msgstr "이 막은 색을 바꿀 때 전기가 필요하지만 그 색을 유지하는 데는 전기가 들지 않습니다."
+
+#: hall-5/photochromic-paint
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.photochromic-paint.weekly"
+msgid "The painted surface can keep an image after the projector stops writing."
+msgstr "프로젝터가 그리기를 멈춘 뒤에도 칠한 표면에 영상이 남을 수 있다."
 
 #: hall-6/peppers-ghost
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -351,6 +369,12 @@ msgstr "공중에 떠 있는 타이머를 손짓으로 멈추면 손끝에 톡 �
 msgctxt "piece.laser-plasma.weekly"
 msgid "The brighter a point of plasma glows, the louder it sounds."
 msgstr "플라스마 점은 밝게 빛날수록 더 큰 소리를 냅니다."
+
+#: hall-6/aerial-imaging-plate
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.aerial-imaging-plate.weekly"
+msgid "Each ray that forms the image reflects twice inside the plate."
+msgstr "영상을 만드는 각 광선은 판 안에서 두 번 반사됩니다."
 
 #: hall-7/stereoscope
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.

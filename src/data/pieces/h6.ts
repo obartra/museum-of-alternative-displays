@@ -153,4 +153,20 @@ export const h6: Piece[] = [
     look: 'Find the two faint lines that mark the edges of the narrowing beam. A point flashes where they meet. The cube is the trace that many such points leave in the eye.',
     sources: [src('paper', 'Ochiai and others, Fairy Lights in Femtoseconds (2015)', 'https://arxiv.org/pdf/1506.06668.pdf'), wiki('Volumetric_display', 'Volumetric display')],
   },
+  {
+    id: 'aerial-imaging-plate', hall: 6, name: "Aerial imaging plate",
+    year: 2006, origin: "Satoshi Maekawa, Kouichi Nitta and Osamu Matoba, Japan",
+    status: 'niche', statusNote: "Commercial plates are used to form images in mid-air.",
+    principle: 'directs', needs: ['midair', 'dark'],
+    lead: "A thin plate of tiny mirrors brings the light from an object to a new image in empty space.",
+    how: ["Each cell has two mirrors at right angles. Light reflects once from each mirror as it passes through the plate.", "An object on one side forms a real image at the same distance on the other side. Depth is reversed."],
+    good: ["Forms an image at the size of its source", "Leaves the space at the image empty"],
+    bad: ["Loses light and can produce ghost images", "Works over a limited range of viewing angles"],
+    look: "Turn the model to see the clock disappear when you move out of its viewing range.",
+    sources: [
+      src('paper', 'Maekawa, Nitta and Matoba, Transmissive optical imaging device with micromirror array (2006), SPIE 6392', 'https://www.researchgate.net/publication/228553159_Transmissive_optical_imaging_device_with_micromirror_array'),
+      src('patent', 'Maekawa, Multiple-viewing-point floating image display device, US20100073751A1', 'https://patents.google.com/patent/US20100073751A1/en'),
+      src('paper', 'Finke, Assessment of the Imaging Quality of Transmissive Micro Dihedral Corner Reflectors Array (2024)', 'https://appol.ifpan.edu.pl/index.php/appa/article/view/146_457'),
+    ],
+  },
 ];

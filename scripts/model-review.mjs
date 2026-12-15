@@ -12,6 +12,10 @@ const selected = process.env.IDS?.split(',');
 // Named view or [eye x, y, z, target x, y, z, field of view] in model coordinates.
 // The five filament and tube studies use a longer warmup for the glow to settle.
 const shots = {
+  'photochromic-paint': { hall: 5, view: 'paint' },
+  'grating-light-valve': { hall: 4, view: 'ribbons' },
+  'aerial-imaging-plate': { hall: 6, view: 'mirrors' },
+  'ferrofluid-display': { hall: 1, view: 'drops' },
   'split-flap': { hall: 1, view: [1.2, 1.35, -0.7, 1.25, 0.34, -0.23, 40] },
   'flip-disc': { hall: 1, view: [1.8, 0.8, 1.4, 1.05, 0.25, 0, 44] },
   'water-curtain': { hall: 1, view: [0.55, 1, 1.2, 0, 0.14, 0, 44] },
@@ -134,6 +138,55 @@ async function checkModels({ ids, details }) {
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
       step(42 + views++ / 100, 1, view);
+    }
+
+    if (id === 'grating-light-valve') {
+      const ribbons = piece.root.getObjectByName('Reflective ribbons');
+      const pos = ribbons.geometry.attributes.position;
+      let lowest = Infinity, highest = -Infinity;
+      for (let i = 0; i < 80; i++) {
+        step(i * 2.6 / 80, 1);
+        for (let j = 0; j < pos.count; j++) {
+          lowest = Math.min(lowest, pos.getZ(j));
+          highest = Math.max(highest, pos.getZ(j));
+        }
+      }
+      check(lowest > 0.0075 && highest - lowest > 0.03, 'ribbon stroke or die clearance');
+    }
+    if (id === 'photochromic-paint') {
+      const indicator = piece.root.getObjectByName('Write indicator');
+      const sample = t => {
+        step(t, 1);
+        check(indicator.visible === (t < 2.2), 'writer at ' + t);
+        return piece.surface.toDataURL();
+      };
+      const blank = sample(0), writing = sample(1), held = sample(3);
+      check(blank !== writing && writing !== held && held === sample(7) &&
+        held !== sample(11) && blank === sample(13.8), 'write, hold or fade');
+    }
+    if (id === 'ferrofluid-display') {
+      const drops = piece.root.getObjectByName('Magnetic droplets');
+      const positions = () => Array.from({ length: drops.count }, (_, i) =>
+        drops.instanceMatrix.array[16 * i + 12]).join(',');
+      const Clock = globalThis.Date;
+      try {
+        let minute = 59;
+        globalThis.Date = class extends Clock {
+          constructor() { super(2026, 0, 1, 12, minute, 0); }
+        };
+        step(48, 1);
+        step(58, 1);
+        const before = positions();
+        minute++;
+        step(60, 1);
+        check(before === positions(), 'premature minute change');
+        for (let i = 0; i <= 100; i++) step(64 + i / 20, 1);
+        const after = positions();
+        step(71.9, 1);
+        check(after !== before && after === positions(), 'minute transition or hold');
+      } finally {
+        globalThis.Date = Clock;
+      }
     }
 
     if (id === 'mechanical-television') {

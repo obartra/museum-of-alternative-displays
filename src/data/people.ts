@@ -16,6 +16,10 @@ export interface Credit { people: Entry[]; note?: string; sources?: Source[] }
 
 /** Who made each piece. A piece with no named maker has no entry. */
 export const people: Record<string, Credit> = {
+  'photochromic-paint': { people: [{ who: ["Amani Alkayyali","Yasha Iravantchi","Jaylin Herskovitz","Alanson P. Sample"], did: "Presented the UbiChromics system in 2022." }] },
+  'grating-light-valve': { people: [{ who: ['Olav Solgaard', 'Francisco S. A. Sandejas', 'David M. Bloom'], did: "Published the deformable grating modulator in 1992." }] },
+  'aerial-imaging-plate': { people: [{ who: ['Satoshi Maekawa', 'Kouichi Nitta', 'Osamu Matoba'], did: "Described and made an experimental mirror plate in 2006." }] },
+  'ferrofluid-display': { people: [{ who: ["Lubomyr T. Romankiw","Marko M. G. Slusarczuk","David A. Thompson"], did: "Named as inventors on the 1976 ferrofluid display patent." }] },
   'split-flap': {
     people: [
       { who: ['Gino Valle'], did: 'Designer credited with the form of the boards made by Solari.' },

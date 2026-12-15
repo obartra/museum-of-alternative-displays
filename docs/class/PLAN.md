@@ -77,6 +77,7 @@ kinetic-mirror | Reflection | Folded paper facets under a lamp | Which tiles sho
 shape-display | Seeing movement | Sliding bump in a row of rulers | Does a pin follow the ball | Travel per wave | Spend motors on height or finer steps
 braille-display | Storing information | None, avoid imitation reading | How many cells change at a colon | Pin cost of a second line in place of extra width | Line length or page layout
 drone-show | Perspective | None, flight | Does the time survive a side view | Spare aircraft after a digit fails | Serve people under the grid or across the field
+ferrofluid-display | Electric and magnetic fields | None, sealed magnetic and carrier liquids | Which way the dots travel | Rows moved per second | Shift the whole picture or address dots
 
 ### Hall 2
 
@@ -123,6 +124,7 @@ eidophor | Light and shadows | None, oil and vacuum | Where flat oil sends the l
 scanned-laser | Seeing movement | None, laser | Which mirror gets white light | Travel between disconnected strokes | Join outlines or hide the return
 scanning-fiber | Speed and time | Different free lengths of ruler | Where spiral lines crowd | Cycles per spiral | Faster scan or wider spiral
 projection-mapping | Perspective | Register a grid on folded card | Where a stripe misses a corner | Offset after moving the projector | Repaint the object or keep a fixed viewpoint
+grating-light-valve | Interference of waves | None, laser and microfabricated ribbons | Which path lights when ribbons bend | Diffraction angle from ribbon pitch | Scan speed or brightness
 
 ### Hall 5
 
@@ -134,6 +136,7 @@ cholesteric-lcd | Reflection | None, special film | Does the stylus leave a rais
 electrowetting | Properties of materials | None, wet circuit | Which corners collect oil | Fraction still covered in an open cell | Hide the corner or use the full aperture
 interferometric-modulator | Interference of waves | Colours in a clear thin film | Which gap gives red | Gap change for a different wavelength | Keep a pigment free colour at an angle
 electrochromic | Electric circuits | None, chemicals | Which bars darken together | None, no reaction curve | Record a past event or show current state
+photochromic-paint | Properties of materials | None, unverified pigment and writing light | What remains after writing stops | Time to clear the picture | Contrast or duration
 
 ### Hall 6
 
@@ -149,6 +152,7 @@ static-volume | Image resolution | None, clear sheets cannot switch | None, glow
 optical-trap | Speed and time | None, laser | None, path is given | None, spot width is no speed | None, small path repeats bead constraint
 acoustic-levitation | Speed and time | None, ultrasound array | None, touch absent | Turn a stroke upright | Split the speakers between sound and touch
 laser-plasma | Image resolution | None, hazardous | None, focus given | Share cube corners within a spark limit | None, safety takes priority
+aerial-imaging-plate | Lenses and focus | None, specialised mirror plate | Which side carries the image | Image and object distance | Viewing range or brightness
 
 ### Hall 7
 
@@ -226,6 +230,7 @@ Kinetic mirror | None. A changing portrait alone cannot separate lighting from m
 Shape display | Try. The inFORM paper describes rolling by making an incline in the section on manipulating objects. A single book cannot send 2 tubes downhill in opposite directions. | Turn back 1 tube, Swap. Any slope works. Sliding rulers, Source. The paper supports the incline, not a travelling ruler wave. Follow a pin, Copy. The rising pins are described. Wave travel, Source. No measured speed. Height or detail, True. Extra motors need not give longer travel.
 Braille | Work. APH gives 20 cells. The model repeats its sign after each colon. Saving space loses a duration. | Guess cell changes, Model. A single cell view cannot show a rollover across the line. Price a second line, Source. No unit cost. Width or layout, Swap. Any text terminal faces that choice.
 Drone show | Argue. A flat figure has a back. A globe gives both stands an outline. | Side view, Model. The formation can change mid turn. Spare aircraft, Source. No failure policy. Under the grid, Desk. Avoid suggesting spectators under aircraft.
+Ferrofluid display | None. No classroom note added. | Try, Desk. The proposed apparatus needs sealed liquids and a controlled magnetic drive. Guess, Copy. The label describes the direction of motion. Work, Source. No physical droplet rate is established by the label. Argue, Swap. The broad question also fits other shifting displays.
 
 ### Hall 2 review
 
@@ -272,6 +277,7 @@ Eidophor | None. The proposed relay lacks a comparable alternative. | Smooth oil
 Scanned laser | None. No pupil laser activity. | White beam, Copy. The label gives its route. Travel, Source. No blanking times. Join strokes, Swap. Works on the vector tube.
 Scanning fibre | Try. Exploratorium gives a loaded strand and a changing beat. Stop well before the optional breaking test. | Loose ruler, Source. Use the documented strand. Spacing, Model. No dependable scale in the slowed spiral. Cycle budget and wider scan, Source. No matched drive and return timings.
 Mapping | Argue. One chair cannot receive both ends of a recorded movement. | Folded card, Desk. Would need a calibrated projector per group. Stripe error, Model. Tripod fixed. Offset sum, Source. No alignment distances. Repainting against viewpoint, True. The work needs both.
+Grating light valve | None. No classroom note added. | Try, Desk. The actual grating uses laser optics and microscopic moving ribbons. Guess, Copy. The label gives the diffraction change. Work, Source. The label has no physical pitch or wavelength. Argue, Source. No measured speed and brightness tradeoff is supplied.
 
 ### Hall 5 review
 
@@ -283,6 +289,7 @@ Cholesteric | None. A mark is insufficient evidence of surface height. | Raised 
 Electrowetting | Argue. A white mask hides dye in either state. | Which corner, Copy. A corner is given and its name adds nothing. Fraction covered, Source. No verified area. The paper link did not open here.
 Interferometric | Try. Soap Film on a Can supplies the mixture, orientation and reflected colours. A small dark pot replaces the can. | Red gap, Model. Motion prevents a stable comparison. Wavelength sum, True. A bare path difference misses phase changes. Angle trade, Source. No measured colour shift.
 Electrochromic | Argue. Slow changes can create a third readable digit even without a power cut. | Simultaneous bars, Model. Depends on the minute. Record an event, Once. The ink note already asks when a persistent label misleads.
+Photochromic paint | None. No classroom note added. | Try, Desk. The classroom materials and appropriate light exposure have not been verified. Guess, Copy. The label says the image remains. Work, True. The model speeds up the fade, so its timing is not a measurement. Argue, Source. No measured contrast and duration tradeoff is supplied.
 
 ### Hall 6 review
 
@@ -298,6 +305,7 @@ Static | Keep the pilot knot. | See pilot cuts.
 Optical trap | None. Spot width cannot establish a path rate. | Repeating the stroke limit, Once. See acoustic levitation.
 Acoustic | Keep the pilot speed bound. | Split speakers, Source. No evidence for a fixed allocation. See pilot cuts.
 Laser plasma | Keep the pilot shared corners. | See pilot cuts.
+Aerial imaging plate | None. No classroom note added. | Try, Desk. A micro-mirror plate is specialist equipment. Guess, Copy. The label states which side the image forms on. Work, Copy. Equal distances are given. Argue, Source. No measured brightness or viewing-angle tradeoff is supplied.
 
 ### Hall 7 review
 

@@ -641,3 +641,45 @@ function segment(c: CanvasRenderingContext2D, x: number, y: number, w: number, h
   c.strokeStyle = '#1c3f9e'; c.lineCap = 'round'; c.lineWidth = t;
   c.beginPath(); c.moveTo(x + t / 2 + x0 * (w - t), y + t / 2 + (1 - y0 / 2) * (h - t)); c.lineTo(x + t / 2 + x1 * (w - t), y + t / 2 + (1 - y1 / 2) * (h - t)); c.stroke();
 }
+
+/** A painted wall sample and a light writer. The canvas is a reflective
+ * pigment texture, never an emissive screen. Time constants are illustrative. */
+export function photochromicPaint(): Built {
+  const root=G.group(), Y=0.91,W=2.12,H=1.16;
+  const s=screen(512,280), c=s.ctx, paint=new THREE.MeshStandardMaterial({map:s.tex,roughness:0.94,metalness:0});
+  root.add(G.rbox(W+0.18,0.075,0.73,0.02,M.dark(),[0,0.0375,0]));
+  root.add(G.box(W,H,0.12,M.plastic(0xe7dfd1,0.96),[0,Y,-0.10],0.008));
+  root.add(G.box(W-0.012,H-0.012,0.008,paint,[0,Y,-0.036],0));
+  for(const x of [-0.81,0.81])root.add(G.box(0.09,0.3,0.16,M.steel(),[x,0.19,-0.12],0.01));
+  // A small writer on an angled support stands in front of the painted board.
+  const writer=G.group();
+  writer.add(G.rbox(0.38,0.16,0.27,0.025,M.dark()),G.cyl(0.038,0.035,M.steel(),[0,0.09,0]));
+  const indicator=G.sph(0.018,M.glow(0xa477ff,2),[0,0.01,0.135],12);writer.add(indicator);
+  indicator.name = "Write indicator";
+  writer.position.set(-0.77,0.25,0.52);root.add(writer);
+  root.add(G.box(0.1,0.17,0.14,M.steel(),[-0.77,0.12,0.52],0.01));
+  let frame=-1, text=now().hhmm, cycle=-1;
+  return {root,inDark:'vanishes',view:[12,12],surface:s.canvas,views: {paint:{at:[0,Y+0.05,1.44],to:[0,Y,-0.03],fov:34}},
+    update:({t})=>{
+      // Recompute at 20 Hz, not once per animation frame.
+      const k=Math.floor(t*20);if(k===frame)return;frame=k;
+      const phase=t%14,n=Math.floor(t/14);if(n!==cycle){text=now().hhmm;cycle=n;}
+      const d=dots(text),p=Math.min(420/d.w,154/d.h),ox=(512-d.w*p)/2,oy=(280-d.h*p)/2;
+      // The opening still falls within the hold period. Each column has its own write time.
+      c.fillStyle='#eee6d9';c.fillRect(0,0,512,280);
+      const sweep=Math.min(1,phase/2.2);
+      for(let y=0;y<d.h;y++)for(let x=0;x<d.w;x++){
+        if(!d.on(x,y))continue;
+        const write=(x+0.5)/d.w;if(write>sweep)continue;
+        const age=Math.max(0,phase-8), strength=Math.max(0,1-age/5.4);
+        c.globalAlpha=strength*0.9;c.fillStyle='#583d83';
+        c.beginPath();c.arc(ox+(x+0.5)*p,oy+(y+0.5)*p,p*0.44,0,Math.PI*2);c.fill();
+      }
+      c.globalAlpha=1;
+      // An indicator on the writer, not an invented visible beam through air.
+      indicator.visible=sweep<1;
+      writer.rotation.y=-(sweep-0.5)*0.42;
+      s.tex.needsUpdate=true;
+    },
+  };
+}
