@@ -5513,6 +5513,12 @@ msgid "Named as inventors on the 1976 ferrofluid display patent."
 msgstr "Als Erfinder im Patent der Ferrofluidanzeige von 1976 genannt."
 
 #: hall-1/ferrofluid-display
+#. What Sachiko Kodama did. The names stand above this line.
+msgctxt "piece.ferrofluid-display.people.2"
+msgid "Began her ferrofluid sculpture project Protrude, Flow in 2000."
+msgstr "Begann 2000 ihr Ferrofluid-Skulpturenprojekt Protrude, Flow."
+
+#: hall-1/ferrofluid-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.ferrofluid-display.view.drops.label"
 msgid "Look at the droplets"
@@ -9861,6 +9867,12 @@ msgstr "Beobachten Sie, wie die helle Spalte über die Uhr wandert. Die vergrö�
 msgctxt "piece.grating-light-valve.people.1"
 msgid "Published the deformable grating modulator in 1992."
 msgstr "Veröffentlichten 1992 den Modulator mit verformbarem Gitter."
+
+#: hall-4/grating-light-valve
+#. What Raj B. Apte, Francisco S. A. Sandejas, William C. Banyai, David M. Bloom did. The names stand above this line.
+msgctxt "piece.grating-light-valve.people.2"
+msgid "Published a study of grating light valves for high-resolution displays in 1994."
+msgstr "Veröffentlichten 1994 eine Studie über Gitterlichtventile für hochauflösende Anzeigen."
 
 #: hall-4/grating-light-valve
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
