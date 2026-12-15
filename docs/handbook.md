@@ -506,8 +506,6 @@ iPhone in particular, how the bar at the top of an installed copy looks by night
 ## Known gaps
 
 - Run `npm run validate` to see which pieces rely only on encyclopaedia articles.
-- Not yet in the collection: aerial imaging plates, grating light valves, ferrofluid,
-  light-activated paints.
 - The models were reviewed against text sources, not against photographs. See
   `docs/model-review.md` for the scores and what is still open.
 - The walk has been run in a test browser that draws in software and once on a desk
@@ -517,7 +515,7 @@ iPhone in particular, how the bar at the top of an installed copy looks by night
   not on a real one and not on a phone. In the emulator there are no surfaces to find, so the
   ring that marks a table or the floor has never been seen working. iPhones have no such room
   view in their browsers and are not offered the button.
-- Archive film is thin: most pieces have photographs or patent drawings and no moving picture.
+- Archive film is thin: most pieces have photographs or patent drawings and no moving picture. A short tube oscilloscope film has been added.
 
 ## Deployment
 

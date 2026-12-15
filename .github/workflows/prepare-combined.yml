@@ -1,0 +1,52 @@
+name: Render combined collection
+on:
+  push:
+    branches: ['review/combined-exhibits']
+permissions:
+  contents: write
+concurrency:
+  group: prepare-combined-exhibits
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install renderer
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m pip install pillow
+      - name: Render exhibit and walk assets
+        run: |
+          npm run dev -- --host 127.0.0.1 > "$RUNNER_TEMP/vite.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          export SITE=http://127.0.0.1:5173/
+          export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
+          IDS=aerial-imaging-plate,grating-light-valve,ferrofluid-display,photochromic-paint node scripts/model-review.mjs --check
+          IDS=aerial-imaging-plate,grating-light-valve,ferrofluid-display,photochromic-paint npm run posters
+          IDS=aerial-imaging-plate,grating-light-valve,ferrofluid-display,photochromic-paint ONLY=pieces npm run cutouts
+          ONLY=sheets npm run cutouts
+          ONLY=stills npm run cutouts
+          python3 scripts/og.py
+      - name: Verify and save combined renders on the review branch
+        run: |
+          git add public/cutouts/ public/posters/ public/walk-*.webp src/three/walk/glows.ts
+          git add public/og/{aerial-imaging-plate,grating-light-valve,ferrofluid-display,photochromic-paint,hall-1,hall-4,hall-5,hall-6}.jpg
+          git rm .github/workflows/prepare-combined.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate posters, cutouts, atlases and gallery views for all 69 exhibits"
+          git restore --worktree .
+          npm run check
+          npm run build
+          python3 scripts/crawl.py dist
+          git push origin HEAD:refs/heads/review/combined-exhibits

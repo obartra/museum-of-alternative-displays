@@ -92,4 +92,11 @@ export const h5: Piece[] = [
     look: 'The model is a printed label that shows the minutes in printed bars. Wait for the minute to change: the old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label is the same film on glass.',
     sources: [wiki('Electrochromic', 'Electrochromism'), src('paper', 'Mortimer, Electrochromic Materials, Annual Review of Materials Research (2011)', 'https://doi.org/10.1146/annurev-matsci-062910-100344')],
   },
+  {
+    id: 'photochromic-paint', hall: 5, name: "Photochromic paint", year: 2022, origin: "University of Michigan, USA",
+    status: 'lab', statusNote: "The UbiChromics prototype was presented in 2022.", principle: 'reflects', needs: ['daylight'],
+    lead: "Light changes the colour of a painted surface to leave a temporary image.", how: ["A projector draws with light of a wavelength that changes the colour of the paint. The picture is read by reflected room light.","The colour can fade back by itself or be cleared by other wavelengths, depending on the pigment. The projector can then draw a new picture."],
+    good: ["Can turn painted surfaces into displays","An image lasts after the writing light is switched off"], bad: ["Colour and contrast depend on the pigment and lighting","Writing and clearing take time"], look: "Watch the clock appear on the paint, remain after writing stops, then fade. The sequence is sped up.",
+    sources: [src('paper', 'Alkayyali and colleagues, UbiChromics (2022)', 'https://doi.org/10.1145/3567714'), src('lab', 'UbiChromics, University of Michigan project', 'https://theisclab.com/projects/UbiChromics/UbiChromics.html'), src('patent', 'Ubiquitously Deployable Interactive Displays, US20240004277A1', 'https://patents.google.com/patent/US20240004277A1/en')],
+  },
 ];

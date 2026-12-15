@@ -203,4 +203,20 @@ export const h4: Piece[] = [
     look: 'The model shows white plaster shapes and a projector on a tripod. The picture is calculated from the position of the projector, so each shape receives its own pattern and no light falls on the floor. By day the picture is barely visible. Switch the daylight off.',
     sources: [src('paper', 'Raskar, Welch, Low and Bandyopadhyay, Shader Lamps (2001)', 'https://web.media.mit.edu/~raskar/RaskarPapers/shaderlampsRaskar01.pdf'), src('press', 'The Illustrated History of Projection Mapping', 'https://projection-mapping.org/the-history-of-projection-mapping/'), wiki('Projection_mapping', 'Projection mapping')],
   },
+  {
+    id: 'grating-light-valve', hall: 4, name: "Grating light valve",
+    year: 1992, origin: "Olav Solgaard, Francisco S. A. Sandejas and David M. Bloom, Stanford University",
+    status: 'niche', statusNote: "Commercial devices modulate laser light in a line.", principle: 'gates', needs: ['dark'],
+    lead: "Alternate reflective ribbons bend to change the direction in which light leaves a tiny grating.",
+    how: ["When the ribbons lie flat they act as a mirror. An electric field bends alternate ribbons down, so the reflected waves interfere and light is diffracted into other directions.", "Optics separate the diffracted light from the ordinary reflection. A line of these pixels can be swept across a screen to build an image."],
+    good: ["Switches rapidly", "Can handle intense laser illumination"],
+    bad: ["Needs a separate light source and optics", "A linear array must be scanned to make a full image"],
+    look: "Watch the bright column sweep across the clock. The enlarged ribbons change with the pixels in that column.",
+    sources: [
+      src('paper', 'Solgaard, Sandejas and Bloom, Deformable grating optical modulator (1992)', 'https://pubmed.ncbi.nlm.nih.gov/19794599/'),
+      src('patent', 'Bloom et al., Deformable grating apparatus, US5459610', 'https://patents.google.com/patent/US5459610'),
+      src('patent', 'Bloom and Godil, Display device incorporating one-dimensional grating light-valve array, US5982553', 'https://pubchem.ncbi.nlm.nih.gov/patent/US-5982553-A'),
+      src('maker', 'Silicon Light Machines, Grating Light Valve principle', 'https://www.siliconlight.com/glv/'),
+    ],
+  },
 ];
