@@ -165,15 +165,15 @@ function keeper(): Plugin {
   };
 }
 
-/** The day of the last change, as the repository records it. Empty where the files are not in a repository. */
+/** Keep the commit time and its UTC offset for structured data. Empty where the files are not in a repository. */
 const changed = ((): string => {
-  try { return execSync('git log -1 --format=%cs', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; }
+  try { return execSync('git log -1 --format=%cI', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; }
 })();
 
 // Relative base so the same build works at any GitHub Pages path.
 export default defineConfig({
   base: './',
-  define: { __CHANGED__: JSON.stringify(changed) },
+  define: { __CHANGED__: JSON.stringify(changed.slice(0, 10)) },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
   plugins: [publicMuseum(), firstInHall(), inlineCss(), langFiles(), keeper()],
 });

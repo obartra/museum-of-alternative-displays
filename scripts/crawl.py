@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from collections import defaultdict
 
@@ -39,6 +40,7 @@ lang_of = lambda path: path.split('/')[0] if path.split('/')[0] in langs else ''
 plain = lambda html: one(r'<main id="main" data-plain[^>]*>(.*?)</main>', html) or ''
 
 wrong, titles = [], defaultdict(list)
+modified = {}
 for path, html in sorted(pages.items()):
     url = site + path
     if one(r'<base href="([^"]+)"', html) != ('../' * path.count('/') or './'):
@@ -65,6 +67,17 @@ for path, html in sorted(pages.items()):
         node = json.loads(one(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', html))['@graph'][1]
         if node['url'] != url or node['inLanguage'] != lang:
             wrong.append(f'{path}: its data names another page or language')
+        if 'dateModified' in node:
+            stamp = node['dateModified']
+            try:
+                modified[path] = datetime.strptime(stamp, '%Y-%m-%dT%H:%M:%S%z').date().isoformat()
+            except (TypeError, ValueError):
+                wrong.append(f'{path}: dateModified needs a valid date, time and UTC offset, got {stamp!r}')
+        if re.fullmatch(r'(?:[a-z-]+/)?person/[^/]+/', path):
+            person = node.get('mainEntity', {})
+            if (node['@type'] != 'WebPage' or not isinstance(person, dict) or
+                    person.get('@type') != 'Person' or person.get('name') != node['name']):
+                wrong.append(f'{path}: expected a biography with a named Person as its main entity')
         for crumb in node.get('breadcrumb', {}).get('itemListElement', []):
             if crumb['item'][len(site):] not in pages:
                 wrong.append(f'{path}: a breadcrumb leads nowhere: {crumb["item"]}')
@@ -117,7 +130,12 @@ for lang in [''] + langs:
     if lost:
         wrong.append(f'{lang or "en"}: {len(lost)} pages no link leads to, such as {lost[0]}')
 
-listed = {u[len(site):] for u in re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(dist, 'sitemap.xml'), encoding='utf-8').read())}
+sitemap = (Path(dist) / 'sitemap.xml').read_text(encoding='utf-8')
+listed = {u[len(site):] for u in re.findall(r'<loc>([^<]+)</loc>', sitemap)}
+for entry in re.findall(r'<url>(.*?)</url>', sitemap, re.S):
+    path = (one(r'<loc>([^<]+)</loc>', entry) or '')[len(site):]
+    if one(r'<lastmod>([^<]*)</lastmod>', entry) != modified.get(path):
+        wrong.append(f'{path}: sitemap lastmod and structured dateModified disagree')
 handouts = {p for p in pages if re.fullmatch(r'(?:[a-z-]+/)?teach/[a-z0-9-]+/(try|guess|work|argue)/', p)}
 for path in handouts:
     prefix, activity = path.split('teach/')
