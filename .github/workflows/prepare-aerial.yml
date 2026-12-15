@@ -55,12 +55,12 @@ jobs:
           export SITE=http://127.0.0.1:5173/
           export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
           curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
+          IDS=aerial-imaging-plate node scripts/model-review.mjs --check
           IDS=aerial-imaging-plate npm run posters
           IDS=aerial-imaging-plate ONLY=pieces npm run cutouts
           ONLY=sheets npm run cutouts
           ONLY=stills npm run cutouts
           python3 scripts/og.py
-          node scripts/model-review.mjs --check
       - name: Commit generated assets and verify
         run: |
           git add po public/posters/aerial-imaging-plate-*.webp public/cutouts/aerial-imaging-plate-*.webp public/cutouts/far-*.webp public/walk-*.webp public/og/aerial-imaging-plate.jpg public/og/hall-6.jpg src/three/walk/glows.ts
