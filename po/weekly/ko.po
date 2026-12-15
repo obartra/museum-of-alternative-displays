@@ -256,6 +256,12 @@ msgctxt "piece.projection-mapping.weekly"
 msgid "Michael Naimark filmed a room, painted it white, then projected the room onto itself."
 msgstr "마이클 네이마크는 방을 촬영한 뒤 그 방을 흰색으로 칠하고 그 위에 촬영한 영상을 비췄습니다."
 
+#: hall-4/grating-light-valve
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.grating-light-valve.weekly"
+msgid "A movement of a quarter of a wavelength can switch the light."
+msgstr "파장의 4분의 1만 움직여도 빛을 전환할 수 있습니다."
+
 #: hall-5/gyricon
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.gyricon.weekly"

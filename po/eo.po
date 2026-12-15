@@ -9697,6 +9697,90 @@ msgctxt "piece.projection-mapping.view.shapes.hint"
 msgid "The shapes are plain white plaster. All the colour and pattern on them is light, cut to fit each face."
 msgstr "La formoj estas el simpla blanka gipso. Ĉiu koloro kaj desegno sur ili estas lumo, tranĉita laŭ ĉiu faco."
 
+#: hall-4/grating-light-valve
+#. Name of a piece.
+msgctxt "piece.grating-light-valve.name"
+msgid "Grating light valve"
+msgstr "Difrakta lumvalvo"
+
+#: hall-4/grating-light-valve
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.grating-light-valve.origin"
+msgid "Olav Solgaard, Francisco S. A. Sandejas and David M. Bloom, Stanford University"
+msgstr "Olav Solgaard, Francisco S. A. Sandejas kaj David M. Bloom, Universitato Stanford"
+
+#: hall-4/grating-light-valve
+#. Where this kind of display stands today.
+msgctxt "piece.grating-light-valve.statusNote"
+msgid "Commercial devices modulate laser light in a line."
+msgstr "Komerce haveblaj aparatoj modulas laseran lumon laŭ linio."
+
+#: hall-4/grating-light-valve
+#. First sentence of the label.
+msgctxt "piece.grating-light-valve.lead"
+msgid "Alternate reflective ribbons bend to change the direction in which light leaves a tiny grating."
+msgstr "Alternaj reflektaj rubandoj fleksiĝas por ŝanĝi la direkton, laŭ kiu lumo eliras etan kradon."
+
+#: hall-4/grating-light-valve
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.grating-light-valve.how.1"
+msgid "When the ribbons lie flat they act as a mirror. An electric field bends alternate ribbons down, so the reflected waves interfere and light is diffracted into other directions."
+msgstr "Kiam la rubandoj estas plataj, ili agas kiel spegulo. Elektra kampo fleksas ĉiun duan rubandon malsupren, tiel ke la reflektitaj ondoj interferas kaj lumo difraktiĝas al aliaj direktoj."
+
+#: hall-4/grating-light-valve
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.grating-light-valve.how.2"
+msgid "Optics separate the diffracted light from the ordinary reflection. A line of these pixels can be swept across a screen to build an image."
+msgstr "Optiko apartigas la difraktitan lumon de la ordinara reflekto. Linio de tiaj bilderoj povas balai ekranon por konstrui bildon."
+
+#: hall-4/grating-light-valve
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.good.1"
+msgid "Switches rapidly"
+msgstr "Rapide ŝaltas"
+
+#: hall-4/grating-light-valve
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.good.2"
+msgid "Can handle intense laser illumination"
+msgstr "Eltenas intensan laseran lumon"
+
+#: hall-4/grating-light-valve
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.bad.1"
+msgid "Needs a separate light source and optics"
+msgstr "Bezonas apartan lumfonton kaj optikon"
+
+#: hall-4/grating-light-valve
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.bad.2"
+msgid "A linear array must be scanned to make a full image"
+msgstr "Linia matrico devas balai ekranon por fari plenan bildon"
+
+#: hall-4/grating-light-valve
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.grating-light-valve.look"
+msgid "Watch the bright column sweep across the clock. The enlarged ribbons change with the pixels in that column."
+msgstr "Rigardu la helan kolumnon balai la horloĝon. La pligrandigitaj rubandoj ŝanĝiĝas kun la bilderoj en tiu kolumno."
+
+#: hall-4/grating-light-valve
+#. People section: what Olav Solgaard, Francisco S. A. Sandejas, David M. Bloom did. The names stand above this line.
+msgctxt "piece.grating-light-valve.people.1"
+msgid "Published the deformable grating modulator in 1992."
+msgstr "Publikigis la modulatoron kun deformebla krado en 1992."
+
+#: hall-4/grating-light-valve
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.grating-light-valve.view.ribbons.label"
+msgid "Look at the ribbons"
+msgstr "Rigardu la rubandojn"
+
+#: hall-4/grating-light-valve
+#. Line shown while the visitor is at that place.
+msgctxt "piece.grating-light-valve.view.ribbons.hint"
+msgid "Alternate ribbons bend down, while their ends stay fixed."
+msgstr "Alternaj rubandoj fleksiĝas malsupren, sed iliaj finoj restas fiksitaj."
+
 #: hall-5/gyricon
 #. Name of a piece.
 msgctxt "piece.gyricon.name"

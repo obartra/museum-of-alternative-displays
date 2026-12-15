@@ -9695,6 +9695,90 @@ msgctxt "piece.projection-mapping.view.shapes.hint"
 msgid "The shapes are plain white plaster. All the colour and pattern on them is light, cut to fit each face."
 msgstr "형체는 흰 석고 그대로입니다. 그 위의 색과 무늬는 모두 빛이며, 면마다 맞게 잘라 낸 것입니다."
 
+#: hall-4/grating-light-valve
+#. Name of a piece.
+msgctxt "piece.grating-light-valve.name"
+msgid "Grating light valve"
+msgstr "회절 격자형 광변조기"
+
+#: hall-4/grating-light-valve
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.grating-light-valve.origin"
+msgid "Olav Solgaard, Francisco S. A. Sandejas and David M. Bloom, Stanford University"
+msgstr "Olav Solgaard, Francisco S. A. Sandejas, David M. Bloom, 스탠퍼드 대학교"
+
+#: hall-4/grating-light-valve
+#. Where this kind of display stands today.
+msgctxt "piece.grating-light-valve.statusNote"
+msgid "Commercial devices modulate laser light in a line."
+msgstr "시판 장치는 한 줄의 소자로 레이저 빛을 변조합니다."
+
+#: hall-4/grating-light-valve
+#. First sentence of the label.
+msgctxt "piece.grating-light-valve.lead"
+msgid "Alternate reflective ribbons bend to change the direction in which light leaves a tiny grating."
+msgstr "반사 리본이 하나 건너 휘어지면서 작은 격자에서 나오는 빛의 방향을 바꿉니다."
+
+#: hall-4/grating-light-valve
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.grating-light-valve.how.1"
+msgid "When the ribbons lie flat they act as a mirror. An electric field bends alternate ribbons down, so the reflected waves interfere and light is diffracted into other directions."
+msgstr "리본이 평평하면 거울처럼 작동합니다. 전기장이 하나 건너 리본을 아래로 휘게 하면 반사된 파동이 간섭하고 빛이 다른 방향으로 회절합니다."
+
+#: hall-4/grating-light-valve
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.grating-light-valve.how.2"
+msgid "Optics separate the diffracted light from the ordinary reflection. A line of these pixels can be swept across a screen to build an image."
+msgstr "광학계는 회절광과 일반 반사광을 분리합니다. 이런 픽셀의 한 줄을 화면 위로 주사해 영상을 만듭니다."
+
+#: hall-4/grating-light-valve
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.good.1"
+msgid "Switches rapidly"
+msgstr "빠르게 전환함"
+
+#: hall-4/grating-light-valve
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.good.2"
+msgid "Can handle intense laser illumination"
+msgstr "강한 레이저 빛을 견딤"
+
+#: hall-4/grating-light-valve
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.bad.1"
+msgid "Needs a separate light source and optics"
+msgstr "별도의 광원과 광학계가 필요함"
+
+#: hall-4/grating-light-valve
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.bad.2"
+msgid "A linear array must be scanned to make a full image"
+msgstr "선형 배열은 완전한 영상을 만들려면 주사해야 함"
+
+#: hall-4/grating-light-valve
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.grating-light-valve.look"
+msgid "Watch the bright column sweep across the clock. The enlarged ribbons change with the pixels in that column."
+msgstr "밝은 열이 시계를 가로지르는 모습을 보세요. 확대된 리본은 그 열의 픽셀에 따라 바뀝니다."
+
+#: hall-4/grating-light-valve
+#. People section: what Olav Solgaard, Francisco S. A. Sandejas, David M. Bloom did. The names stand above this line.
+msgctxt "piece.grating-light-valve.people.1"
+msgid "Published the deformable grating modulator in 1992."
+msgstr "1992년에 변형 가능한 회절 격자 변조기를 발표했습니다."
+
+#: hall-4/grating-light-valve
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.grating-light-valve.view.ribbons.label"
+msgid "Look at the ribbons"
+msgstr "리본 보기"
+
+#: hall-4/grating-light-valve
+#. Line shown while the visitor is at that place.
+msgctxt "piece.grating-light-valve.view.ribbons.hint"
+msgid "Alternate ribbons bend down, while their ends stay fixed."
+msgstr "리본이 하나 건너 아래로 휘어지지만 양 끝은 고정됩니다."
+
 #: hall-5/gyricon
 #. Name of a piece.
 msgctxt "piece.gyricon.name"
