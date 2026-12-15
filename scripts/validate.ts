@@ -522,7 +522,11 @@ for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => 
   }
   for (const tour of tours) {
     const own = loc.tours?.[tour.id];
-    if (!own) { later(`tour ${tour.id}`); continue; }
+    if (!own) {
+      if (tour.id === 'women') say(`tour ${tour.id}: missing or incomplete translation`);
+      else later(`tour ${tour.id}`);
+      continue;
+    }
     for (const part of tour.parts) {
       const x = own.parts[part.id];
       if (!x?.title?.trim() || x.text?.length !== part.text.length || x.text.some((line) => !line?.trim())) { say(`tour ${tour.id}, ${part.id}: should have a title and ${part.text.length} paragraphs, as the English has`); continue; }
