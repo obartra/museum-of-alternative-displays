@@ -49,6 +49,7 @@ const UI_NOTE: [RegExp, string][] = [
   [/^teach\.star$/, 'Title of the white star used for the reflection experiment.'],
   ...Object.entries(guidance).map(([k, note]): [RegExp, string] => [new RegExp('^class\\.' + k + '$'), note]),
   [/^(class|teach)\./, 'On the piece and teacher pages.'],
+  [/^site\.picture\.alt$/, 'Describes the picture a chat shows beside a link to the museum, for a reader who cannot see it: a poster with the mark, the name and a drawing of a Nixie tube.'],
   [/^site\./, 'Name and description of the site.'], [/^title\./, 'Title of the browser tab.'], [/^nav\./, 'Menu at the top.'],
   [/^switch\./, 'Switch at the top that turns day into night in the halls.'], [/^lang\./, 'Language menu.'], [/^foot\./, 'Foot of the page.'],
   [/^keys\./, 'List of keyboard shortcuts.'], [/^entrance\./, 'Entrance page.'], [/^board\./, 'Board at the entrance that lists the halls.'],

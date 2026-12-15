@@ -2364,6 +2364,12 @@ msgid "Museum of Alternative Displays | Display technologies in 3D"
 msgstr "另類顯示博物館｜顯示技術的3D展品"
 
 #: interface
+#. Describes the picture a chat shows beside a link to the museum, for a reader who cannot see it: a poster with the mark, the name and a drawing of a Nixie tube.
+msgctxt "ui.site.picture.alt"
+msgid "A poster. The letters MU over AD stand above the name of the museum. Beside them, a glowing number tube shows the figure 8."
+msgstr "一張海報。博物館名稱上方是上下排列的字母MU和AD。旁邊，一支發光的數字管顯示數字8。"
+
+#: interface
 #. Title of the browser tab. Keep the words in curly brackets as they are.
 msgctxt "ui.title.page"
 msgid "{page} | {site}"

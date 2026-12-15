@@ -38,22 +38,25 @@ the museum (a hall indicator, a loading figure) than as the logo.
 - The header shows the mark beside the name, at 40 pixels on a desk and 36 or 32 on a phone.
 - The app icon runs the four enamels to the edges, parted by a black line as the sub-pixels of a screen
   are. A phone cuts the corners itself, so the plates carry no line of their own there.
-- The picture shared with a link carries a white enamel plate with the mark and the name.
 - `npx tsx scripts/icons.ts` writes all of these files from the drawing.
+- The picture shared with a link is the poster below.
 
 One thing differs from the first board. It said that under 28 pixels the letters go and the four colours
 stay. Four bare squares in red, blue, green and yellow are the mark of Microsoft, and ours without its
-letters sits close to that. So the mark is never shown without its letters. Where they cannot be read, in
-the tab of a browser, the mark is its first plate alone: the M on red lead, which is what the tab showed
-before.
+letters sits close to that. So the mark is never shown without its letters. In a browser tab the four
+letters fill more of each plate so they can still be seen at 16 pixels. The M there has a drawing of its
+own, six pixels wide with its strokes meeting above the middle: the M of the typeface, whose thin strokes
+meet at the foot, fills in at that size and reads as an H.
 
-## GitHub poster
+## The poster
 
 [The README poster](museum-poster.jpg) also fits the repository’s social preview at 1280 × 640 pixels.
 The illustration was generated with OpenAI image generation using the [app icon](../../public/icons/icon-192.png)
 and [night view of the Nixie tubes](../../public/posters/nixie-tube-night-380.webp) as references.
 The exhibit pictures in the [README](../../README.md) come directly from the museum’s 3D models.
-The website keeps its own share image in `public/og.jpg`.
+The website shares the same poster with a link: `python3 scripts/og.py` cuts it to 1200 × 630 pixels as
+`public/og.jpg`, for every page that has no picture of its own. At the width of a phone its name can be
+read, which the earlier share picture, the hall with a small name plate, did not manage.
 
 ## Making the boards again
 

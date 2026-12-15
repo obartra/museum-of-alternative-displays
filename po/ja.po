@@ -2369,6 +2369,12 @@ msgid "Museum of Alternative Displays | Display technologies in 3D"
 msgstr "オルタナティブ・ディスプレイ博物館 | 3Dで見るディスプレイ技術"
 
 #: interface
+#. Describes the picture a chat shows beside a link to the museum, for a reader who cannot see it: a poster with the mark, the name and a drawing of a Nixie tube.
+msgctxt "ui.site.picture.alt"
+msgid "A poster. The letters MU over AD stand above the name of the museum. Beside them, a glowing number tube shows the figure 8."
+msgstr "ポスター。博物館の名前の上に、MUとADの文字が上下に並んでいます。その横で、光る数字表示管が数字の8を表示しています。"
+
+#: interface
 #. Title of the browser tab. Keep the words in curly brackets as they are.
 msgctxt "ui.title.page"
 msgid "{page} | {site}"

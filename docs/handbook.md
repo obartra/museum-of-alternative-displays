@@ -71,7 +71,7 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/i18n/en.ts` | Every word of the interface, in English. The list a translation has to cover. |
 | `src/i18n/locales/` | One file per language, with the interface and the whole collection in that language. Loaded on demand. |
 | `public/posters/` | A still picture of every piece by day and by night, in two sizes. Lists show these, and a piece page shows one until its model is running. Made by `scripts/posters.mjs`. |
-| `public/og/` | The day poster of every piece as a JPEG: the picture a chat shows beside a link to the piece's own page. Made by `python3 scripts/og.py` (needs Pillow). Run it again when the posters change. |
+| `public/og/` | The day poster of every piece as a JPEG: the picture a chat shows beside a link to the piece's own page. Made by `python3 scripts/og.py` (needs Pillow). Run it again when the posters change. The same script cuts `public/og.jpg`, the picture for every page with none of its own, from `docs/brand/museum-poster.jpg`. |
 | `src/three/models/h1.ts` to `h7.ts` | One model builder per piece. |
 | `src/three/kit.ts` | Materials and shapes shared by every model: glass, finishes, eased edges, glow, and portals for things seen through other things. |
 | `src/three/parts.ts` | Small hardware: screws, louvres, knobs, feet, lenses, posts, breadboards. |
@@ -88,9 +88,9 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/data/persons.ts` | Everyone named on a label, each once, with the address of their page (`person/<name>/`) and their lines. |
 | `src/data/person-bios.ts` | A short sourced account of a person, where one has been written. `docs/people/VOICE.md` sets its voice and `docs/people/CURATOR.md` records each reading of the set. |
 | `src/beyond.ts` | The room carried on behind the page of a piece, and the Low power switch that turns it off. |
-| `src/mark.ts` | The museum's mark, MU over AD on four plates: the one drawing behind the header, the icons and the share picture. |
+| `src/mark.ts` | The museum's mark, MU over AD on four plates: the one drawing behind the header and the icons. |
 | `scripts/static-pages.ts` | The page the server sends for every place, in every language, with the sitemap and the page for a missing address. |
-| `scripts/icons.ts` | Writes the app icon, the icon for a browser tab and the share picture from `src/mark.ts`. |
+| `scripts/icons.ts` | Writes the app icon and the icon for a browser tab from `src/mark.ts`, with the two files that are asked for by address alone, `public/favicon.ico` and `public/apple-touch-icon.png`. |
 | `scripts/validate.ts` | The collection's rules as code. |
 | `docs/model-review.md` | Every model rated for accuracy and fit, with what was changed. |
 | [`docs/mechanisms/`](mechanisms/) | Matched close-ups of the models, with draw calls and triangle counts for the opening views. |
@@ -480,13 +480,25 @@ asked for. `?surround=1` and `?surround=0` in the address force it on or off, to
 The museum's mark is MU over AD on four enamel plates, in red lead, cobalt, turquoise and chrome yellow:
 one pixel of the museum with four sub-pixels. `src/mark.ts` is the one drawing. The header draws the mark
 from it, and `npx tsx scripts/icons.ts` writes every file that carries it: the app icon
-(`public/icons/icon.svg` and the PNG files beside it), the icon for the tab of a browser, and the name
-plate on the picture shared with a link (`public/og.jpg`, made from `docs/brand/og-base.jpg`). The script
+(`public/icons/icon.svg` and the PNG files beside it) and the icon for the tab of a browser. The script
 needs Playwright as the posters do. A phone cuts an icon to a shape of its own, so two of the files run
 the enamel out to the edges and keep the letters near the middle.
 
-The mark is never shown without its letters. Where they would be too small to read, as in the tab of a
-browser, it is its first plate alone: the M on red lead. The [brand study](brand/) explains the mark. The [README poster](brand/museum-poster.jpg) is a separate illustration for GitHub. The site uses its own share image.
+Two more files lie at the top of `public` and are named on no page: `favicon.ico`, the tab icon at 16, 32
+and 48 pixels, and a copy of `apple-touch-icon.png`. A feed reader, a bookmark, or a tab that shows a
+picture or a recording by itself asks for an icon at those addresses and nowhere else.
+
+The mark is never shown without its letters. In a browser tab all four letters are enlarged within
+their plates, and the M is drawn by hand: at 16 pixels the M of the typeface fills in and reads as an H.
+The [brand study](brand/) explains the mark.
+
+The picture shared with a link is the [poster](brand/museum-poster.jpg) that also heads the README, cut to
+1200 by 630 pixels as `public/og.jpg` by `python3 scripts/og.py`. Every page without a picture of its own
+uses it: the entrance, About, the teacher pages, the list of people and both tours. A piece, a hall and a
+person with a portrait keep their own. The poster reads at the width of a phone, where the picture it
+replaced, the hall with a small name plate, did not. Each page says in its own language what the poster
+shows (`site.picture.alt`). Every page also tells a search engine that it may show these pictures large
+(`max-image-preview:large`).
 
 All of this has been run in a test browser on a desk machine. It has not been tried on a phone. On an
 iPhone in particular, how the bar at the top of an installed copy looks by night is not known.

@@ -20,8 +20,10 @@
 <meta property="og:image" content="https://altdisplays.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A row of glowing Nixie tubes on a concrete block in a white hall. Tall windows show a mountain ridge. A white plate at the lower right carries the mark, MU over AD, and the name of the museum.">
+<meta property="og:image:alt" content="A poster. The letters MU over AD stand above the name of the museum. Beside them, a glowing number tube shows the figure 8.">
 <meta name="twitter:card" content="summary_large_image">
+<!-- A search engine may show the pictures of the museum large beside its results. A page that is to stay out of the results says so in a tag of its own. -->
+<meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#e8e9e3">
 <!-- The museum as an app: what a browser needs to install it. The build writes its own mark in the last of these tags. -->
 <link rel="manifest" href="/manifest.webmanifest">
@@ -31,9 +33,9 @@
 <meta name="apple-mobile-web-app-title" content="Alt Displays">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="build" content="__BUILD__">
-<!-- The tab of a browser shows the first plate of the mark, the M on red lead. scripts/icons.ts makes both files. -->
-<link rel="icon" href="/icons/favicon-48.png" sizes="48x48" type="image/png">
-<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<!-- Browser tabs show MU over AD with larger letters. scripts/icons.ts makes both files, and the two that are asked for by address alone: /favicon.ico and /apple-touch-icon.png. -->
+<link rel="icon" href="/icons/favicon-48.png?muad" sizes="48x48" type="image/png">
+<link rel="icon" href="/icons/favicon.svg?muad" sizes="any" type="image/svg+xml">
 <script>
 // Before anything else loads: day or night as it was left, and a head start on the one picture the page opens with.
 (function () {

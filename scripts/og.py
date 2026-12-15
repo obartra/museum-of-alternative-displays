@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make public/og/<id>.jpg from the day poster of every piece.
+"""Make public/og/<id>.jpg from the day poster of every piece, and public/og.jpg from the poster of the museum.
 
 A link to a piece's own page (piece/<id>/) is shown in a chat with this picture. It is a JPEG because not every
 chat shows WebP. Run it again after the posters change:  python3 scripts/og.py   (needs Pillow)
@@ -57,3 +57,13 @@ for face in sorted((root / 'people').glob('*.webp')):
 import json
 (root / 'og' / 'people' / 'sizes.json').write_text(json.dumps(sizes, sort_keys=True))
 print(f'{faces} portraits in public/og/people')
+
+# The picture for every page that has none of its own, public/og.jpg: the poster of the museum cut to 1200 by 630.
+# The poster is a little wider than that. Most of what is cut comes off the right, where the blue runs on, so that
+# the mark keeps about as much room at the left as it has above it. It stays well under the 300 kB that some chats
+# set as the most they will show.
+card = Image.open(root.parent / 'docs' / 'brand' / 'museum-poster.jpg').convert('RGB')
+card = card.resize((round(card.width * 630 / card.height), 630), Image.LANCZOS)
+left = (card.width - 1200) // 5
+card.crop((left, 0, left + 1200, 630)).save(root / 'og.jpg', quality=84, optimize=True, progressive=True)
+print('og.jpg from the poster of the museum')

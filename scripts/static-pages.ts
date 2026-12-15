@@ -437,7 +437,7 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       html = swap(html, /<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(o.says)}">`);
       html = swap(html, /<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`);
       html = swap(html, /<meta property="og:site_name" content="[^"]*">/, `<meta property="og:site_name" content="${esc(w.ui('site.name'))}">`);
-      html = swap(html, /<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(w.ui('entrance.room.alt'))}">`);
+      html = swap(html, /<meta property="og:image:alt" content="[^"]*">/, `<meta property="og:image:alt" content="${esc(w.ui('site.picture.alt'))}">`);
       if (o.picture) {
         html = swap(html, /<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${site}${o.picture.file}">`);
         html = swap(html, /<meta property="og:image:width" content="[^"]*">/, `<meta property="og:image:width" content="${o.picture.wide}">`);
