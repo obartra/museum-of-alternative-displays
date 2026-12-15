@@ -652,7 +652,7 @@ export function photochromicPaint(): Built {
   root.add(G.box(W-0.012,H-0.012,0.008,paint,[0,Y,-0.036],0));
   for(const x of [-0.81,0.81])root.add(G.box(0.09,0.3,0.16,M.steel(),[x,0.19,-0.12],0.01));
   // A small writer on an angled support stands in front of the painted board.
-  const writer=G.group();
+  const writer=G.group();writer.name='Photochromic writer';
   // Co-located projector and depth sensor, as in the UbiChromics room-scale prototype.
   // The enclosure is a schematic, not a replica of the laboratory hardware.
   writer.add(G.rbox(0.38,0.16,0.27,0.025,M.dark()));
