@@ -196,9 +196,23 @@ async function checkModels({ ids, details }) {
         check(aim.dot(target) > 0.99999, 'projector optical axis');
         return piece.surface.toDataURL();
       };
-      const blank = sample(0), writing = sample(1), held = sample(3);
-      check(blank !== writing && writing !== held && held === sample(7) &&
-        held !== sample(11) && blank === sample(13.8), 'write, hold or fade');
+      const surface = piece.surface;
+      const readRed = () => surface.getContext('2d').getImageData(0,0,surface.width,surface.height).data;
+      const blank = sample(0), background = readRed(), writing = sample(1), held = sample(3), full = readRed();
+      const stable = sample(7), fading = sample(11), faded = readRed();
+      // Compare residual colour against its own fully exposed pixel, ignoring antialiased edges.
+      // At the same time the later-written right half must retain more of its colour.
+      const sums = [0, 0], n = [0, 0];
+      for (let i=0; i<full.length; i+=4) {
+        const delta = background[i] - full[i];
+        if (delta < 80) continue;
+        const side = (i/4)%surface.width < surface.width/2 ? 0 : 1;
+        sums[side] += (background[i]-faded[i])/delta;
+        n[side]++;
+      }
+      check(n.every(v=>v>0) && sums[1]/n[1] > sums[0]/n[0] + 0.1, 'later exposed columns retain more colour');
+      check(blank !== writing && writing !== held && held === stable &&
+        held !== fading && blank === sample(13.8), 'write, hold or fade');
     }
     if (id === 'ferrofluid-display') {
       const drops = piece.root.getObjectByName('Magnetic droplets');
