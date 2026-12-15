@@ -13598,8 +13598,8 @@ msgstr "Dones al museu"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Fourteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "Una visita guiada pels set àmbits. Catorze pantalles, dels punts del braille a una sala de pantalles, cadascuna amb almenys una dona a la seva fitxa."
+msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "Una visita guiada pels set àmbits. Setze pantalles, dels punts del braille a una sala de pantalles, cadascuna amb almenys una dona a la seva fitxa."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13610,8 +13610,8 @@ msgstr "Abans de la primera parada"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at fourteen displays. Each has at least one woman on its label."
-msgstr "Benvinguts al museu. Aquesta visita segueix la línia verda del terra. Passa pels set àmbits i s'atura davant de catorze pantalles. Cadascuna té almenys una dona a la seva fitxa."
+msgid "Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at sixteen displays. Each has at least one woman on its label."
+msgstr "Benvinguts al museu. Aquesta visita segueix la línia verda del terra. Passa pels set àmbits i s'atura davant de setze pantalles. Cadascuna té almenys una dona a la seva fitxa."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13640,8 +13640,32 @@ msgstr "Sota cada punt hi ha un cristall que es doblega quan rep una tensió, i 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.3"
-msgid "It is the only piece in the museum that needs no light at all. The next is the cathode ray tube in hall 2. The woman there is on no patent: a news agency kept her part."
-msgstr "És l'única peça del museu que no necessita gens de llum. La següent és el tub de raigs catòdics de l'àmbit 2. La dona d'allà no surt en cap patent: va ser una agència de notícies qui en va guardar la part."
+msgid "It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture."
+msgstr "És l'única peça del museu que no necessita gens de llum. Queda't a l'àmbit 1 per veure la pantalla de ferrofluid, on unes gotes de líquid formen la imatge."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: title.
+msgctxt "tour.women.ferrofluid-display.title"
+msgid "A liquid that moves"
+msgstr "Un líquid que es mou"
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.1"
+msgid "Watch the dark drops of magnetic liquid. They hold a picture, then move along rows as the next picture enters."
+msgstr "Fixa't en les gotes fosques de líquid magnètic. Mantenen una imatge i després es mouen per les files quan hi entra la següent."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.2"
+msgid "The plate names the inventors of an IBM patent of 1976. Sachiko Kodama and Minako Takeno took magnetic liquid into art. In 2000 they began work together on a sculpture project called Protrude, Flow. Their work is not the IBM display."
+msgstr "La placa anomena els inventors d'una patent d'IBM de 1976. Sachiko Kodama i Minako Takeno van portar el líquid magnètic al món de l'art. El 2000 van començar a treballar juntes en un projecte escultòric anomenat Protrude, Flow. La seva obra no és la pantalla d'IBM."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.3"
+msgid "The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture."
+msgstr "Tant els punts com les gotes es mouen. Ara ve el tub de raigs catòdics de l'àmbit 2, on un feix dibuixa la imatge."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: the title of this part.
@@ -13832,8 +13856,8 @@ msgstr "A la primera parada, una tensió doblegava un cristall i aixecava un piu
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.3"
-msgid "There is one more stop in this hall. Go to the electrochromic display, a printed label that shows the minutes."
-msgstr "Encara queda una parada en aquest àmbit. Ves al visualitzador electrocròmic, una etiqueta impresa que mostra els minuts."
+msgid "There are two more stops in this hall. Go to the electrochromic display, a printed label that shows the minutes."
+msgstr "Encara queden dues parades en aquest àmbit. Ves al visualitzador electrocròmic, una etiqueta impresa que mostra els minuts."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: the title of this part.
@@ -13856,6 +13880,30 @@ msgstr "La placa anomena S. K. Deb. El seu treball sobre pel·lícules d'òxid d
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.3"
+msgid "Stay in hall 5 for photochromic paint. Here light, rather than a voltage, changes the colour."
+msgstr "Queda't a l'àmbit 5 per veure la pintura fotocròmica. Aquí és la llum, i no pas la tensió elèctrica, la que canvia el color."
+
+#: tour-women
+#. Guided tour, photochromic-paint: title.
+msgctxt "tour.women.photochromic-paint.title"
+msgid "Writing with light"
+msgstr "Escriure amb llum"
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.1"
+msgid "Watch the clock appear on the painted board. The writing light stops, but the picture stays for a while. Then it fades. The model speeds up this sequence."
+msgstr "Fixa't com apareix el rellotge al tauler pintat. La llum que escriu s'apaga, però la imatge es manté una estona. Després s'esvaeix. El model accelera aquesta seqüència."
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.2"
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues presented a system called UbiChromics. A projector changes the colour of the paint. Room light lets you read the picture."
+msgstr "El 2022 Amani Alkayyali, Jaylin Herskovitz i dos col·legues van presentar un sistema anomenat UbiChromics. Un projector canvia el color de la pintura. La llum ambiental permet llegir la imatge."
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.3"
 msgid "That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air."
 msgstr "Aquesta era l'última pantalla que funciona com el paper imprès. Ara ve l'àmbit 6, A mig aire. Ves al transmissor d'il·lusions, on una imatge queda suspesa a l'aire."
 
@@ -13970,8 +14018,8 @@ msgstr "Aquí s'acaba la línia verda. Ha començat amb uns pius que es llegeixe
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "Seventeen women are named at these fourteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "En aquestes catorze parades hi surten disset dones. Unes són en patents, d'altres encapçalen un article, i una es coneix per una notícia de premsa. En total, les fitxes d'aquests àmbits anomenen més de cent persones."
+msgid "Twenty-one women are named at these sixteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "En aquestes setze parades hi surten vint-i-una dones. Unes són en patents, d'altres encapçalen un article, i una es coneix per una notícia de premsa. En total, les fitxes d'aquests àmbits anomenen més de cent persones."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
