@@ -12,6 +12,7 @@ const selected = process.env.IDS?.split(',');
 // Named view or [eye x, y, z, target x, y, z, field of view] in model coordinates.
 // The five filament and tube studies use a longer warmup for the glow to settle.
 const shots = {
+  'photochromic-paint': { hall: 5, view: 'paint' },
   'split-flap': { hall: 1, view: [1.2, 1.35, -0.7, 1.25, 0.34, -0.23, 40] },
   'flip-disc': { hall: 1, view: [1.8, 0.8, 1.4, 1.05, 0.25, 0, 44] },
   'water-curtain': { hall: 1, view: [0.55, 1, 1.2, 0, 0.14, 0, 44] },

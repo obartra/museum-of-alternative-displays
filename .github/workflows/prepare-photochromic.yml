@@ -55,12 +55,12 @@ jobs:
           export SITE=http://127.0.0.1:5173/
           export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
           curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
+          IDS=photochromic-paint node scripts/model-review.mjs --check
           IDS=photochromic-paint npm run posters
           IDS=photochromic-paint ONLY=pieces npm run cutouts
           ONLY=sheets npm run cutouts
           ONLY=stills npm run cutouts
           python3 scripts/og.py
-          node scripts/model-review.mjs --check
       - name: Commit generated assets and verify
         run: |
           git add po public/posters/photochromic-paint-*.webp public/cutouts/photochromic-paint-*.webp public/cutouts/far-*.webp public/walk-*.webp public/og/photochromic-paint.jpg public/og/hall-5.jpg src/three/walk/glows.ts
