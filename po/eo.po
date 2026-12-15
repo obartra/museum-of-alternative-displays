@@ -10477,6 +10477,90 @@ msgctxt "piece.electrochromic.media.patent-1.alt"
 msgid "Two line drawings of a flat layered slab wired to a battery. In the lower one a switch is marked color and bleach."
 msgstr "Du liniaj desegnaĵoj de plata tavola slabo, konektita al baterio. En la malsupra ŝaltilo estas markita color kaj bleach."
 
+#: hall-5/photochromic-paint
+#. Name of a piece.
+msgctxt "piece.photochromic-paint.name"
+msgid "Photochromic paint"
+msgstr "Fotokroma farbo"
+
+#: hall-5/photochromic-paint
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.photochromic-paint.origin"
+msgid "University of Michigan, USA"
+msgstr "Universitato de Miĉigano, Usono"
+
+#: hall-5/photochromic-paint
+#. Where this kind of display stands today.
+msgctxt "piece.photochromic-paint.statusNote"
+msgid "The UbiChromics prototype was presented in 2022."
+msgstr "La prototipo UbiChromics estis prezentita en 2022."
+
+#: hall-5/photochromic-paint
+#. First sentence of the label.
+msgctxt "piece.photochromic-paint.lead"
+msgid "Light changes the colour of a painted surface to leave a temporary image."
+msgstr "Lumo ŝanĝas la koloron de farbita surfaco por lasi provizoran bildon."
+
+#: hall-5/photochromic-paint
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.photochromic-paint.how.1"
+msgid "A projector draws with light of a wavelength that changes the colour of the paint. The picture is read by reflected room light."
+msgstr "Projekciilo desegnas per lumo de ondolongo kiu ŝanĝas la koloron de la farbo. La bildo legeblas per reflektita ĉambra lumo."
+
+#: hall-5/photochromic-paint
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.photochromic-paint.how.2"
+msgid "The colour can fade back by itself or be cleared by other wavelengths, depending on the pigment. The projector can then draw a new picture."
+msgstr "La koloro povas mem paliĝi aŭ esti forviŝita per aliaj ondolongoj, laŭ la pigmento. La projekciilo povas tiam desegni novan bildon."
+
+#: hall-5/photochromic-paint
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.good.1"
+msgid "Can turn painted surfaces into displays"
+msgstr "Povas transformi farbitajn surfacojn en ekranojn"
+
+#: hall-5/photochromic-paint
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.good.2"
+msgid "An image lasts after the writing light is switched off"
+msgstr "Bildo restas post malŝalto de la skriblumo"
+
+#: hall-5/photochromic-paint
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.bad.1"
+msgid "Colour and contrast depend on the pigment and lighting"
+msgstr "Koloro kaj kontrasto dependas de la pigmento kaj lumigo"
+
+#: hall-5/photochromic-paint
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.bad.2"
+msgid "Writing and clearing take time"
+msgstr "Skribado kaj forviŝado bezonas tempon"
+
+#: hall-5/photochromic-paint
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.photochromic-paint.look"
+msgid "Watch the clock appear on the paint, remain after writing stops, then fade. The sequence is sped up."
+msgstr "Rigardu la horloĝon aperi sur la farbo, resti post la skribado kaj poste paliĝi. La sinsekvo estas akcelita."
+
+#: hall-5/photochromic-paint
+#. People section: what Amani Alkayyali, Yasha Iravantchi, Jaylin Herskovitz, Alanson P. Sample did. The names stand above this line.
+msgctxt "piece.photochromic-paint.people.1"
+msgid "Presented the UbiChromics system in 2022."
+msgstr "Prezentis la sistemon UbiChromics en 2022."
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.paint.label"
+msgid "Look at the paint"
+msgstr "Rigardu la farbon"
+
+#: hall-5/photochromic-paint
+#. Line shown while the visitor is at that place.
+msgctxt "piece.photochromic-paint.view.paint.hint"
+msgid "The paint changes colour rather than emitting light."
+msgstr "La farbo ŝanĝas koloron anstataŭ elsendi lumon."
+
 #: hall-6/peppers-ghost
 #. Name of a piece.
 msgctxt "piece.peppers-ghost.name"

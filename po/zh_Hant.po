@@ -10470,6 +10470,90 @@ msgctxt "piece.electrochromic.media.patent-1.alt"
 msgid "Two line drawings of a flat layered slab wired to a battery. In the lower one a switch is marked color and bleach."
 msgstr "兩幅線描圖，畫的是一塊接著電池的扁平多層板。下面那幅裡，開關的兩個位置標著color和bleach。"
 
+#: hall-5/photochromic-paint
+#. Name of a piece.
+msgctxt "piece.photochromic-paint.name"
+msgid "Photochromic paint"
+msgstr "光致變色塗料"
+
+#: hall-5/photochromic-paint
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.photochromic-paint.origin"
+msgid "University of Michigan, USA"
+msgstr "密西根大學，美國"
+
+#: hall-5/photochromic-paint
+#. Where this kind of display stands today.
+msgctxt "piece.photochromic-paint.statusNote"
+msgid "The UbiChromics prototype was presented in 2022."
+msgstr "UbiChromics原型於2022年發表。"
+
+#: hall-5/photochromic-paint
+#. First sentence of the label.
+msgctxt "piece.photochromic-paint.lead"
+msgid "Light changes the colour of a painted surface to leave a temporary image."
+msgstr "光改變塗漆表面的顏色，留下暫時的影像。"
+
+#: hall-5/photochromic-paint
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.photochromic-paint.how.1"
+msgid "A projector draws with light of a wavelength that changes the colour of the paint. The picture is read by reflected room light."
+msgstr "投影機使用能改變塗料顏色的波長繪製影像。影像藉由反射的環境光來讀取。"
+
+#: hall-5/photochromic-paint
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.photochromic-paint.how.2"
+msgid "The colour can fade back by itself or be cleared by other wavelengths, depending on the pigment. The projector can then draw a new picture."
+msgstr "依顏料而異，顏色可自行褪去，也可用其他波長的光擦除。投影機隨後可繪製新影像。"
+
+#: hall-5/photochromic-paint
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.good.1"
+msgid "Can turn painted surfaces into displays"
+msgstr "可將塗漆表面變成顯示器"
+
+#: hall-5/photochromic-paint
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.good.2"
+msgid "An image lasts after the writing light is switched off"
+msgstr "關閉寫入光後影像仍會保留"
+
+#: hall-5/photochromic-paint
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.bad.1"
+msgid "Colour and contrast depend on the pigment and lighting"
+msgstr "顏色和對比度取決於顏料與照明"
+
+#: hall-5/photochromic-paint
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.bad.2"
+msgid "Writing and clearing take time"
+msgstr "寫入與擦除需要時間"
+
+#: hall-5/photochromic-paint
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.photochromic-paint.look"
+msgid "Watch the clock appear on the paint, remain after writing stops, then fade. The sequence is sped up."
+msgstr "觀察時鐘出現在塗料上、寫入停止後仍保留、隨後褪去的過程。演示已加速。"
+
+#: hall-5/photochromic-paint
+#. People section: what Amani Alkayyali, Yasha Iravantchi, Jaylin Herskovitz, Alanson P. Sample did. The names stand above this line.
+msgctxt "piece.photochromic-paint.people.1"
+msgid "Presented the UbiChromics system in 2022."
+msgstr "於2022年發表UbiChromics系統。"
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.paint.label"
+msgid "Look at the paint"
+msgstr "觀察塗料"
+
+#: hall-5/photochromic-paint
+#. Line shown while the visitor is at that place.
+msgctxt "piece.photochromic-paint.view.paint.hint"
+msgid "The paint changes colour rather than emitting light."
+msgstr "塗料改變顏色，而不是發光。"
+
 #: hall-6/peppers-ghost
 #. Name of a piece.
 msgctxt "piece.peppers-ghost.name"

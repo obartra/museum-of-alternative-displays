@@ -10476,6 +10476,90 @@ msgctxt "piece.electrochromic.media.patent-1.alt"
 msgid "Two line drawings of a flat layered slab wired to a battery. In the lower one a switch is marked color and bleach."
 msgstr "Deux dessins au trait d’une dalle plate en couches reliée à une pile. Sur celui du bas, un interrupteur porte les mentions color et bleach."
 
+#: hall-5/photochromic-paint
+#. Name of a piece.
+msgctxt "piece.photochromic-paint.name"
+msgid "Photochromic paint"
+msgstr "Peinture photochromique"
+
+#: hall-5/photochromic-paint
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.photochromic-paint.origin"
+msgid "University of Michigan, USA"
+msgstr "Université du Michigan, États-Unis"
+
+#: hall-5/photochromic-paint
+#. Where this kind of display stands today.
+msgctxt "piece.photochromic-paint.statusNote"
+msgid "The UbiChromics prototype was presented in 2022."
+msgstr "Le prototype UbiChromics a été présenté en 2022."
+
+#: hall-5/photochromic-paint
+#. First sentence of the label.
+msgctxt "piece.photochromic-paint.lead"
+msgid "Light changes the colour of a painted surface to leave a temporary image."
+msgstr "La lumière change la couleur d'une surface peinte pour laisser une image temporaire."
+
+#: hall-5/photochromic-paint
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.photochromic-paint.how.1"
+msgid "A projector draws with light of a wavelength that changes the colour of the paint. The picture is read by reflected room light."
+msgstr "Un projecteur dessine avec une lumière dont la longueur d'onde change la couleur de la peinture. L'image se lit grâce à la lumière ambiante réfléchie."
+
+#: hall-5/photochromic-paint
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.photochromic-paint.how.2"
+msgid "The colour can fade back by itself or be cleared by other wavelengths, depending on the pigment. The projector can then draw a new picture."
+msgstr "Selon le pigment, la couleur peut s'estomper seule ou être effacée par d'autres longueurs d'onde. Le projecteur peut alors dessiner une nouvelle image."
+
+#: hall-5/photochromic-paint
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.good.1"
+msgid "Can turn painted surfaces into displays"
+msgstr "Peut transformer des surfaces peintes en écrans"
+
+#: hall-5/photochromic-paint
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.good.2"
+msgid "An image lasts after the writing light is switched off"
+msgstr "Une image subsiste après extinction de la lumière d'écriture"
+
+#: hall-5/photochromic-paint
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.bad.1"
+msgid "Colour and contrast depend on the pigment and lighting"
+msgstr "La couleur et le contraste dépendent du pigment et de l'éclairage"
+
+#: hall-5/photochromic-paint
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.bad.2"
+msgid "Writing and clearing take time"
+msgstr "L'écriture et l'effacement prennent du temps"
+
+#: hall-5/photochromic-paint
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.photochromic-paint.look"
+msgid "Watch the clock appear on the paint, remain after writing stops, then fade. The sequence is sped up."
+msgstr "Observe l'horloge apparaître sur la peinture, rester après l'écriture puis s'estomper. La séquence est accélérée."
+
+#: hall-5/photochromic-paint
+#. People section: what Amani Alkayyali, Yasha Iravantchi, Jaylin Herskovitz, Alanson P. Sample did. The names stand above this line.
+msgctxt "piece.photochromic-paint.people.1"
+msgid "Presented the UbiChromics system in 2022."
+msgstr "Ont présenté le système UbiChromics en 2022."
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.paint.label"
+msgid "Look at the paint"
+msgstr "Observer la peinture"
+
+#: hall-5/photochromic-paint
+#. Line shown while the visitor is at that place.
+msgctxt "piece.photochromic-paint.view.paint.hint"
+msgid "The paint changes colour rather than emitting light."
+msgstr "La peinture change de couleur au lieu d'émettre de la lumière."
+
 #: hall-6/peppers-ghost
 #. Name of a piece.
 msgctxt "piece.peppers-ghost.name"

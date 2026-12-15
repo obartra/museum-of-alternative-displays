@@ -292,6 +292,12 @@ msgctxt "piece.electrochromic.weekly"
 msgid "This film needs power to change colour, but none to keep it."
 msgstr "Aquesta pel·lícula canvia de color amb un impuls elèctric i conserva el color nou sense corrent."
 
+#: hall-5/photochromic-paint
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.photochromic-paint.weekly"
+msgid "The painted surface can keep an image after the projector stops writing."
+msgstr "La superfície pintada pot conservar una imatge quan el projector deixa d'escriure."
+
 #: hall-6/peppers-ghost
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.peppers-ghost.weekly"

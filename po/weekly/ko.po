@@ -292,6 +292,12 @@ msgctxt "piece.electrochromic.weekly"
 msgid "This film needs power to change colour, but none to keep it."
 msgstr "이 막은 색을 바꿀 때 전기가 필요하지만 그 색을 유지하는 데는 전기가 들지 않습니다."
 
+#: hall-5/photochromic-paint
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.photochromic-paint.weekly"
+msgid "The painted surface can keep an image after the projector stops writing."
+msgstr "프로젝터가 그리기를 멈춘 뒤에도 칠한 표면에 영상이 남을 수 있다."
+
 #: hall-6/peppers-ghost
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.peppers-ghost.weekly"
