@@ -9,6 +9,11 @@ const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 const base = process.env.SITE ?? 'http://localhost:5173/';
 const out = process.env.OUT ?? '.shots/models';
 const selected = process.env.IDS?.split(',');
+const phase = process.env.REVIEW_PHASE === undefined ? null : Number(process.env.REVIEW_PHASE);
+const reviewLights = process.env.REVIEW_LIGHTS ?? null;
+const reviewHome = process.env.REVIEW_HOME === '1';
+if (phase !== null && (!Number.isFinite(phase) || phase < 0)) throw Error('Invalid REVIEW_PHASE');
+if (reviewLights !== null && !['day','night'].includes(reviewLights)) throw Error('Invalid REVIEW_LIGHTS');
 // Named view or [eye x, y, z, target x, y, z, field of view] in model coordinates.
 // The five filament and tube studies use a longer warmup for the glow to settle.
 const shots = {
@@ -140,6 +145,23 @@ async function checkModels({ ids, details }) {
       step(42 + views++ / 100, 1, view);
     }
 
+    if (id === 'aerial-imaging-plate') {
+      const optics = piece.root.getObjectByName('Aerial plate optical assembly');
+      const mirrors = optics?.getObjectByName('Orthogonal mirror cells');
+      const source = optics?.getObjectByName('Aerial plate source');
+      const image = optics?.getObjectByName('Aerial plate real image proxy');
+      check(mirrors?.count > 0 && mirrors.count % 2 === 0 && source && image, 'optical assembly');
+      check(Math.abs(source.position.y + image.position.y) < 1e-8 &&
+        source.position.y < 0 && source.position.x === image.position.x &&
+        source.position.z === image.position.z && source.scale.y === -1, 'plane-symmetric image');
+      const a = new THREE.Matrix4(), b = new THREE.Matrix4();
+      for (let i = 0; i < mirrors.count; i += 2) {
+        mirrors.getMatrixAt(i, a); mirrors.getMatrixAt(i + 1, b);
+        const v = new THREE.Vector3(1,0,0).transformDirection(a);
+        const w = new THREE.Vector3(1,0,0).transformDirection(b);
+        check(Math.abs(v.dot(w)) < 1e-6, 'orthogonal mirror walls');
+      }
+    }
     if (id === 'grating-light-valve') {
       const ribbons = piece.root.getObjectByName('Reflective ribbons');
       const pos = ribbons.geometry.attributes.position;
@@ -151,6 +173,11 @@ async function checkModels({ ids, details }) {
           highest = Math.max(highest, pos.getZ(j));
         }
       }
+      const aperture = piece.root.getObjectByName('Collimated source aperture');
+      check(aperture, 'source aperture');
+      const axis = new THREE.Vector3(0,1,0).applyQuaternion(aperture.quaternion);
+      const target = new THREE.Vector3(-0.77,0.77,0.048).sub(aperture.position).normalize();
+      check(axis.dot(target) > 0.99999, 'collimated incident axis');
       const electrodes = piece.root.getObjectByName('Lower electrodes');
       check(electrodes?.count === 42, 'electrode count');
       const bounds = new THREE.Box3().setFromObject(electrodes);
@@ -163,7 +190,9 @@ async function checkModels({ ids, details }) {
         check(indicator.visible === (t < 2.2), 'writer at ' + t);
         const writer = piece.root.getObjectByName('Photochromic writer');
         const aim = new THREE.Vector3(0,0,1).applyQuaternion(writer.quaternion);
-        const target = new THREE.Vector3(0,0.91,-0.036).sub(writer.position).normalize();
+        const aperture = writer.getObjectByName('Writing aperture');
+        check(aperture, 'writing aperture');
+        const target = new THREE.Vector3(0,0.91,-0.036).sub(aperture.getWorldPosition(new THREE.Vector3())).normalize();
         check(aim.dot(target) > 0.99999, 'projector optical axis');
         return piece.surface.toDataURL();
       };
@@ -346,7 +375,7 @@ async function capture(page, ids) {
     return { stage, canvas, builders };
   });
   for (const id of ids) {
-    const result = await studio.evaluate(({ stage, canvas, builders }, { id, hall, view, night, warmup, countsOnly }) => {
+    const result = await studio.evaluate(({ stage, canvas, builders }, { id, hall, view, night, warmup, countsOnly, phase, reviewLights, reviewHome }) => {
       const colours = ['', '#586067', '#d1481f', '#1f3fa6', '#dba51a', '#efe8d2', '#13827a', '#57409a'];
       let seed = 42;
       const random = Math.random;
@@ -359,12 +388,13 @@ async function capture(page, ids) {
       stage.setPiece(piece, warmup ? '#586067' : colours[hall], hall);
       stage.setLights(true, true);
       const update = t => piece.update?.({ t, lights: 1, camera: stage.camera });
-      if (warmup) for (let i = 0; i < 50; i++) update(i / 30);
+      if (phase !== null) update(0);
+      else if (warmup) for (let i = 0; i < 50; i++) update(i / 30);
       else update(2.6);
       if (countsOnly) {
         stage.camera.updateMatrixWorld();
         update(warmup ? 2 : 2.8);
-      } else stage.step(warmup ? 2 : 2.8);
+      } else stage.step(phase ?? (warmup ? 2 : 2.8));
 
       // A separate pass excludes the room, reflections and shadow maps.
       stage.renderer.render(piece.root, stage.camera);
@@ -373,19 +403,20 @@ async function capture(page, ids) {
       if (countsOnly) return { counts: { calls, triangles, lines, points } };
       if (!warmup) stage.resize(620, 460);
       stage.goHome();
-      if (night) stage.setLights(false, true);
-      if (typeof view === 'string') {
+      if (reviewLights !== null) stage.setLights(reviewLights === 'day', true);
+      else if (night) stage.setLights(false, true);
+      if (!reviewHome && typeof view === 'string') {
         if (!piece.views?.[view]) throw new Error('Unknown view ' + view + ' for ' + id);
         stage.goView(view, true);
-      } else {
+      } else if (!reviewHome) {
         const [x, y, z, tx, ty, tz, fov] = view;
         piece.views = { ...piece.views, comparison: { at: [x, y, z], to: [tx, ty, tz], fov } };
         stage.goView('comparison', true);
       }
-      stage.step(warmup ? 2.2 : 2.8);
+      stage.step(phase ?? (warmup ? 2.2 : 2.8));
       if (!calls || stage.renderer.getContext().isContextLost()) throw new Error('Empty render for ' + id);
       return { image: canvas.toDataURL('image/webp', warmup ? 0.96 : 0.92), counts: { calls, triangles, lines, points } };
-    }, { id, countsOnly, ...shots[id] });
+    }, { id, countsOnly, ...shots[id], phase, reviewLights, reviewHome });
     console.log(id, result.counts);
     if (!countsOnly) writeFileSync(join(out, id + '.webp'), Buffer.from(result.image.split(',')[1], 'base64'));
     writeFileSync(join(out, id + '.json'), JSON.stringify(result.counts) + '\n');
