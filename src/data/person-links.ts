@@ -2,6 +2,9 @@
 export interface PersonLink { url: string; label: string; kind: 'biography' | 'profile' | 'record' }
 
 export const personLinks: Record<string, PersonLink> = {
+  "Sachiko Kodama": {"url":"https://www.sachikokodama.com/en/biography-en/","label":"Artist biography","kind":"biography"},
+  "Raj B. Apte": {"url":"https://doi.org/10.31438/trf.hhl1994.1","label":"1994 grating light valve paper","kind":"record"},
+  "William C. Banyai": {"url":"https://doi.org/10.31438/trf.hhl1994.1","label":"1994 grating light valve paper","kind":"record"},
   "Amani Alkayyali": { url: 'https://theisclab.com/projects/UbiChromics/UbiChromics.html', label: 'UbiChromics project and authors', kind: 'record' },
   "Yasha Iravantchi": { url: 'https://theisclab.com/projects/UbiChromics/UbiChromics.html', label: 'UbiChromics project and authors', kind: 'record' },
   "Jaylin Herskovitz": { url: 'https://theisclab.com/projects/UbiChromics/UbiChromics.html', label: 'UbiChromics project and authors', kind: 'record' },
