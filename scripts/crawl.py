@@ -15,6 +15,7 @@ import json
 import os
 import re
 import sys
+from datetime import datetime
 from pathlib import Path
 from collections import defaultdict
 
@@ -65,6 +66,16 @@ for path, html in sorted(pages.items()):
         node = json.loads(one(r'<script type="application/ld\+json"[^>]*>(.*?)</script>', html))['@graph'][1]
         if node['url'] != url or node['inLanguage'] != lang:
             wrong.append(f'{path}: its data names another page or language')
+        if 'dateModified' in node:
+            stamp = node['dateModified']
+            try:
+                datetime.strptime(stamp, '%Y-%m-%dT%H:%M:%S%z')
+            except (TypeError, ValueError):
+                wrong.append(f'{path}: dateModified needs a valid date, time and UTC offset, got {stamp!r}')
+        if re.fullmatch(r'(?:[a-z-]+/)?person/[^/]+/', path):
+            person = node.get('mainEntity', {})
+            if node['@type'] != 'WebPage' or not isinstance(person, dict) or person.get('@type') != 'Person' or not person.get('name'):
+                wrong.append(f'{path}: expected a biography with a named Person as its main entity')
         for crumb in node.get('breadcrumb', {}).get('itemListElement', []):
             if crumb['item'][len(site):] not in pages:
                 wrong.append(f'{path}: a breadcrumb leads nowhere: {crumb["item"]}')

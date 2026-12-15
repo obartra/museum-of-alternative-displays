@@ -251,8 +251,9 @@ ${ways}`,
     const told = bio ? w.bio(who.slug, bio.about) : undefined;
     const life = bio?.born ? (bio.died ? w.ui('person.life', { born: bio.born, died: Array.isArray(bio.died) ? w.ui('person.either', { a: bio.died[0], b: bio.died[1] }) : bio.died }) : w.ui('person.born', { born: bio.born })) : '';
     const path = `person/${who.slug}/`;
+    // Google reserves ProfilePage for people affiliated with the site. The museum writes about them.
     out.push({
-      name: `person-${who.slug}`, path, title: titled(who.name), short: who.name, says: brief(lines[0]), kind: 'ProfilePage',
+      name: `person-${who.slug}`, path, title: titled(who.name), short: who.name, says: brief(lines[0]), kind: 'WebPage',
       crumbs: [home, [w.ui('nav.people'), 'people/'], [who.name, path]],
       ...(pic ? { pictures: [`people/${pic.file}`] } : {}),
       // a link to a person shows their portrait, or else the first piece they are on
@@ -336,7 +337,7 @@ function missing(page: string, site: string): string {
 
 /**
  * The pages, made from the museum's own page as the build leaves it, and the sitemap. `page` is that page,
- * `locales` the languages other than English under their codes, and `changed` the day of the last change.
+ * `locales` the languages other than English under their codes, and `changed` the ISO 8601 timestamp of the last commit.
  * The address of the museum is read from the page's canonical link. `root` is the entrance in English: the page
  * itself, with its words written in.
  */
@@ -422,7 +423,7 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
   }
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${listed.map(({ url, pictures }) => `  <url><loc>${esc(url)}</loc>${changed ? `<lastmod>${changed}</lastmod>` : ''}${pictures.map((file) => `<image:image><image:loc>${esc(file)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
+${listed.map(({ url, pictures }) => `  <url><loc>${esc(url)}</loc>${changed ? `<lastmod>${changed.slice(0, 10)}</lastmod>` : ''}${pictures.map((file) => `<image:image><image:loc>${esc(file)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `;
   // what is new, as an Atom feed, in English: feed readers and the sites that gather them find the museum here
