@@ -4941,7 +4941,7 @@ msgstr "木、クロムの球、ペグ、廃品など、作品ごとに違う素
 #. First sentence of the label.
 msgctxt "piece.kinetic-mirror.lead"
 msgid "A camera watches you, and several hundred motors tilt pieces of wood until they form your picture."
-msgstr "カメラがあなたを見ていて、数百個のモーターが木片を傾け、あなたの姿を形づくります。"
+msgstr "カメラが前の人を見ていて、数百個のモーターが木片を傾け、その姿を形づくります。"
 
 #: hall-1/kinetic-mirror
 #. How it works, paragraph 1 of 2.
@@ -5019,7 +5019,7 @@ msgstr "前に立つ"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.kinetic-mirror.view.stand.hint"
 msgid "The dark shape is you. A camera in the middle watches, and the tiles tip to match as you move your head."
-msgstr "暗い形があなたです。中央のカメラが見ていて、頭を動かすと木片がそれに合わせて傾きます。"
+msgstr "暗い形が見る人の姿です。中央のカメラが見ていて、頭を動かすと木片がそれに合わせて傾きます。"
 
 #: hall-1/kinetic-mirror
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10851,7 +10851,7 @@ msgstr "箱をのぞく"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.illusion-transmitter.view.mirror.hint"
 msgid "The real bulb is hidden from you. The concave mirror at the back makes a picture of it that stands in the empty socket."
-msgstr "本物の電球はあなたから隠れています。奥の凹面鏡がその像を作り、像は空のソケットに立っています。"
+msgstr "本物の電球は正面から見えません。奥の凹面鏡がその像を作り、像は空のソケットに立っています。"
 
 #: hall-6/fog-screen
 #. Name of a piece.
@@ -12255,7 +12255,7 @@ msgstr "決まった一つの距離でしか働かない"
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.lenticular.look"
 msgid "The card shows an eye, printed in nine views. Turn the model: the eye follows you across the room and jumps from one view to the next."
-msgstr "カードには、九つの視点で刷った目が写っています。モデルを回してください。目は部屋を横切るあなたを追い、一つの視点から次へ飛び移ります。"
+msgstr "カードには、九つの視点で刷った目が写っています。モデルを回してください。目は部屋を横切る動きを追い、一つの視点から次へ飛び移ります。"
 
 #: hall-7/lenticular
 #. A short story about the piece, under the heading Worth knowing.
@@ -12285,7 +12285,7 @@ msgstr "前を通りすぎる"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.lenticular.view.pass.hint"
 msgid "Drag to walk past. Each rib shows the stripe that faces you, so the eye in the print follows you. There are nine views."
-msgstr "ドラッグして前を歩いてください。レンズはどれも、こちらを向いた帯を見せるので、印刷の中の目があなたを追います。視点は九つです。"
+msgstr "ドラッグして前を歩いてください。レンズはどれも、こちらを向いた帯を見せるので、印刷の中の目がこちらを追います。視点は九つです。"
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12837,7 +12837,7 @@ msgstr "最初の形では一方の側が開いていて天井もなく、情景
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
 msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "部屋は、最初の部屋と同じく、あなたの側が開いています。シャッターメガネをかけた人形が中を歩きまわり、絵はその人形の目に合わせて描かれます。ここからだと、情景の線は角で折れて見えます。「人形の位置に立つ」ボタンを押してください。すると絵はあなたの目に合わせて描かれ、角が消えて、情景が部屋の中に立ち上がります。「壁の裏に回る」ボタンを押すと、プロジェクターと、そのビームを画面の裏へ折り返す鏡が見えます。モデルが見せているのは、一つの壁のプロジェクターだけです。"
+msgstr "部屋は、最初の部屋と同じく、手前が開いています。シャッターメガネをかけた人形が中を歩きまわり、絵はその人形の目に合わせて描かれます。ここからだと、情景の線は角で折れて見えます。「人形の位置に立つ」ボタンを押してください。すると絵は見る人の目に合わせて描かれ、角が消えて、情景が部屋の中に立ち上がります。「壁の裏に回る」ボタンを押すと、プロジェクターと、そのビームを画面の裏へ折り返す鏡が見えます。モデルが見せているのは、一つの壁のプロジェクターだけです。"
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.
@@ -12885,7 +12885,7 @@ msgstr "人形の位置に立つ"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.cave.view.inside.hint"
 msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
-msgstr "いま、絵はあなたの目に合わせて描かれています。壁と床が一つの情景につながり、角が消えます。"
+msgstr "いま、絵は見る人の目に合わせて描かれています。壁と床が一つの情景につながり、角が消えます。"
 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
