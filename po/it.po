@@ -455,6 +455,30 @@ msgctxt "prep.head-mounted.fallback"
 msgid "If the image never turns over, try a stronger lens. Share a working lens between groups."
 msgstr "Se l’immagine non si capovolge mai, prova una lente più potente. Condividi una lente che funziona tra i gruppi."
 
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.ferrofluid-display.class.work.hook"
+msgid "Which droplet must enter first to write a row?"
+msgstr "Quale goccia deve entrare per prima per scrivere una riga?"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.ferrofluid-display.class.work.practice"
+msgid "Sequencing a shift register"
+msgstr "Sequenziare un registro a scorrimento"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.ferrofluid-display.class.work.pupil"
+msgid "You want 5 cells to read 10110 from left to right, with 1 for a droplet and 0 for a gap. Each field rotation shifts the row 1 cell right and admits the next choice at the left. In what order must you admit droplets and gaps into an empty row?"
+msgstr "Vuoi che 5 celle mostrino 10110 da sinistra a destra, con 1 per una goccia e 0 per uno spazio vuoto. Ogni giro del campo sposta la riga di 1 cella a destra e ammette la scelta successiva a sinistra. In quale ordine devi inserire gocce e spazi in una riga vuota?"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.ferrofluid-display.class.work.teacher"
+msgid "Send 0, 1, 1, 0, 1. The first choice travels furthest right. After 5 rotations the row reads 10110. The rotating field moves the droplets together. The selector determines which droplets enter. The model enlarges and slows the motion, and does not simulate the liquid forces."
+msgstr "Inserisci 0, 1, 1, 0, 1. La prima scelta arriva più a destra. Dopo 5 giri la riga mostra 10110. Il campo rotante sposta insieme le gocce. Il selettore decide quali gocce entrano. Il modello ingrandisce e rallenta il movimento e non simula le forze del liquido."
+
 #: piece/split-flap/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
 msgctxt "piece.split-flap.class.argue.hook"
@@ -1001,6 +1025,30 @@ msgctxt "piece.flexible-display.class.work.teacher"
 msgid "The inner path is 2 × π × 4, about 25.13 mm. The outer radius is 4.08 mm. The extra distance is 2 × π × 0.08, about 0.50 mm. The paths differ by 0.08 ÷ 4 × 100 = 2%. The outside must go further. This compares paths, without telling us how much any layer stretches from flat."
 msgstr "Il percorso interno è 2 × π × 4, circa 25,13 mm. Il raggio esterno è 4,08 mm. La distanza in più è 2 × π × 0,08, circa 0,50 mm. La differenza è 0,08 ÷ 4 × 100 = 2%. L’esterno deve fare più strada. Il confronto non dice quanto si allunghi ogni strato rispetto a quando è piano."
 
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.grating-light-valve.class.work.hook"
+msgid "How much light escapes if you collect only one order?"
+msgstr "Quanta luce perdi raccogliendo un solo ordine?"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.grating-light-valve.class.work.practice"
+msgid "Comparing diffraction efficiency"
+msgstr "Confrontare l'efficienza di diffrazione"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.grating-light-valve.class.work.pupil"
+msgid "The 1994 paper gives 42% of incoming light in each of 2 first diffraction orders for its example. Your design needs at least 60% of the incoming light. Can you collect just one of the orders? What would collecting both leave for losses in the rest of the optics?"
+msgstr "L'articolo del 1994 indica il 42% della luce incidente in ciascuno dei 2 primi ordini di diffrazione del suo esempio. Il tuo progetto richiede almeno il 60% della luce incidente. Puoi raccogliere un solo ordine? Quanto margine per le perdite nel resto dell'ottica avresti raccogliendoli entrambi?"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.grating-light-valve.class.work.teacher"
+msgid "One order supplies 42%. Both supply 84% in the paper's example. The remaining allowance is 84 minus 60, or 24 percentage points of the incoming light. It is not a measured efficiency for the museum model. The enlarged moving ribbons illustrate switching between reflection and diffraction."
+msgstr "Un ordine fornisce il 42%. Entrambi forniscono l'84% nell'esempio dell'articolo. Rimane un margine di 84 meno 60, cioè 24 punti percentuali della luce incidente. Non è un'efficienza misurata sul modello del museo. I nastri mobili ingranditi illustrano il passaggio tra riflessione e diffrazione."
+
 #: piece/camera-obscura/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
 msgctxt "piece.camera-obscura.class.try.hook"
@@ -1223,6 +1271,30 @@ msgctxt "piece.projection-mapping.class.argue.teacher"
 msgid "Start with the chair tucked in and the picture fits until the person moves it. The pattern then falls on whatever lies behind the missing chair. Put the chair at the final position and the film can end with the pattern settling into place. The same recorded movement can make an object seem to come apart or come together."
 msgstr "Con la sedia accostata al tavolo, l’immagine coincide finché la persona non la sposta. Il disegno cade allora su ciò che sta dietro la sedia mancante. Con la sedia nella posizione finale, il film può finire con il disegno che va a posto. Lo stesso movimento registrato può far sembrare che un oggetto si scomponga o si ricomponga."
 
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.photochromic-paint.class.work.hook"
+msgid "Which end of a written message disappears first?"
+msgstr "Quale estremità di un messaggio scritto scompare per prima?"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.photochromic-paint.class.work.practice"
+msgid "Comparing exposure and fading times"
+msgstr "Confrontare i tempi di esposizione e dissolvenza"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.photochromic-paint.class.work.pupil"
+msgid "UbiChromics images can last up to 16 minutes. Imagine you write the left word at minute 0 and the right word at minute 3. Both stay readable for exactly 16 minutes in your example. When does each disappear? Could you promise a real message lasts that long?"
+msgstr "Le immagini di UbiChromics possono durare fino a 16 minuti. Immagina di scrivere la parola a sinistra al minuto 0 e quella a destra al minuto 3. Nel tuo esempio entrambe rimangono leggibili esattamente 16 minuti. Quando scompare ciascuna? Potresti garantire questa durata per un messaggio reale?"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.photochromic-paint.class.work.teacher"
+msgid "The left word disappears at minute 16 and the right at minute 19. The earlier exposure reaches its limit first. The model shows this sequence on an accelerated timescale. The paper reports an upper duration, not a promise for every surface, exposure or viewing condition."
+msgstr "La parola a sinistra scompare al minuto 16 e quella a destra al minuto 19. L'esposizione precedente raggiunge per prima il limite. Il modello mostra la sequenza in tempi accelerati. L'articolo riporta una durata massima, non una garanzia per ogni superficie, esposizione o condizione di visione."
+
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.gyricon.class.work.hook"
@@ -1348,6 +1420,30 @@ msgstr "Disegna un 2 e un 5 con le 7 barre stampate. L’etichetta deve passare 
 msgctxt "piece.electrochromic.class.argue.teacher"
 msgid "Changing together saves time. If the old sides are still dark when the new ones appear, all 7 bars may show an 8. Clearing the old sides first leaves just the horizontal bars. That takes longer but gives a reader a reason to wait. The 8 is a possible reading during a change, not a promised frame of the model."
 msgstr "Cambiare insieme fa risparmiare tempo. Se i vecchi tratti laterali sono ancora scuri quando appaiono i nuovi, le 7 barre possono formare un 8. Schiarire prima quelli vecchi lascia solo le barre orizzontali. Ci vuole più tempo, ma invita ad aspettare. L’8 è una lettura possibile durante il cambio. Il modello non lo mostra necessariamente."
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.aerial-imaging-plate.class.work.hook"
+msgid "Which end of a floating object is nearest the plate?"
+msgstr "Quale estremità di un oggetto sospeso è più vicina alla piastra?"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.aerial-imaging-plate.class.work.practice"
+msgid "Plane symmetry and reversed depth"
+msgstr "Simmetria rispetto a un piano e profondità invertita"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.aerial-imaging-plate.class.work.pupil"
+msgid "You place the tip of a toy 12 cm behind an ideal aerial imaging plate and its tail 18 cm behind it. Draw the plate edge on. The image lies at the reflected position across the plate. Mark both image points. How far apart are they along the perpendicular direction?"
+msgstr "Metti la punta di un giocattolo 12 cm dietro una piastra ideale per immagini aeree e la coda 18 cm dietro. Disegna la piastra di taglio. L'immagine si trova nella posizione simmetrica dall'altro lato della piastra. Segna entrambi i punti dell'immagine. Quanto distano nella direzione perpendicolare?"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.aerial-imaging-plate.class.work.teacher"
+msgid "The tip appears 12 cm in front of the plate and the tail 18 cm in front. Their separation along the perpendicular is 6 cm. Depth reverses relative to the original toy. The paper describes plane symmetry, not magnification. The model uses an enlarged optical proxy and does not trace each ray."
+msgstr "La punta appare 12 cm davanti alla piastra e la coda 18 cm davanti. La distanza perpendicolare è di 6 cm. La profondità si inverte rispetto al giocattolo originale. L'articolo descrive la simmetria rispetto a un piano, non l'ingrandimento. Il modello usa una rappresentazione ottica ingrandita e non traccia ogni raggio."
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.

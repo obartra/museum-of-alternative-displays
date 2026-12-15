@@ -460,6 +460,30 @@ msgctxt "prep.head-mounted.fallback"
 msgid "If the image never turns over, try a stronger lens. Share a working lens between groups."
 msgstr "상이 뒤집혀 보이지 않으면 배율이 더 높은 렌즈를 써 보세요. 효과가 나타나는 렌즈를 여러 모둠이 번갈아 쓰게 하세요."
 
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.ferrofluid-display.class.work.hook"
+msgid "Which droplet must enter first to write a row?"
+msgstr "한 줄을 쓰려면 어느 액적이 먼저 들어가야 할까?"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.ferrofluid-display.class.work.practice"
+msgid "Sequencing a shift register"
+msgstr "시프트 레지스터의 입력 순서 정하기"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.ferrofluid-display.class.work.pupil"
+msgid "You want 5 cells to read 10110 from left to right, with 1 for a droplet and 0 for a gap. Each field rotation shifts the row 1 cell right and admits the next choice at the left. In what order must you admit droplets and gaps into an empty row?"
+msgstr "5개 셀에 왼쪽부터 오른쪽으로 10110을 표시하려 합니다. 1은 액적, 0은 빈칸입니다. 자기장이 한 바퀴 돌 때마다 줄이 오른쪽으로 1칸 이동하고 왼쪽으로 다음 선택이 들어옵니다. 빈 줄에 액적과 빈칸을 어떤 순서로 넣어야 할까요?"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.ferrofluid-display.class.work.teacher"
+msgid "Send 0, 1, 1, 0, 1. The first choice travels furthest right. After 5 rotations the row reads 10110. The rotating field moves the droplets together. The selector determines which droplets enter. The model enlarges and slows the motion, and does not simulate the liquid forces."
+msgstr "0, 1, 1, 0, 1 순서로 넣는다. 첫 선택이 가장 오른쪽까지 이동한다. 5회전 후 줄에는 10110이 표시된다. 회전 자기장은 액적을 함께 이동시킨다. 선택기가 어떤 액적이 들어갈지 정한다. 모형은 움직임을 확대하고 늦추며 액체의 힘을 시뮬레이션하지 않는다."
+
 #: piece/split-flap/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
 msgctxt "piece.split-flap.class.argue.hook"
@@ -1006,6 +1030,30 @@ msgctxt "piece.flexible-display.class.work.teacher"
 msgid "The inner path is 2 × π × 4, about 25.13 mm. The outer radius is 4.08 mm. The extra distance is 2 × π × 0.08, about 0.50 mm. The paths differ by 0.08 ÷ 4 × 100 = 2%. The outside must go further. This compares paths, without telling us how much any layer stretches from flat."
 msgstr "안쪽 길이는 2 × π × 4로 약 25.13 mm입니다. 바깥쪽 반지름은 4.08 mm입니다. 더 가야 하는 거리는 2 × π × 0.08로 약 0.50 mm입니다. 두 길이의 차이는 0.08 ÷ 4 × 100 = 2%입니다. 바깥쪽이 더 긴 길을 지나야 합니다. 이 계산은 경로의 길이를 비교한 것으로, 각 층이 평평할 때보다 얼마나 늘어나는지는 알 수 없습니다."
 
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.grating-light-valve.class.work.hook"
+msgid "How much light escapes if you collect only one order?"
+msgstr "회절 차수 하나만 모으면 빛이 얼마나 손실될까?"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.grating-light-valve.class.work.practice"
+msgid "Comparing diffraction efficiency"
+msgstr "회절 효율 비교하기"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.grating-light-valve.class.work.pupil"
+msgid "The 1994 paper gives 42% of incoming light in each of 2 first diffraction orders for its example. Your design needs at least 60% of the incoming light. Can you collect just one of the orders? What would collecting both leave for losses in the rest of the optics?"
+msgstr "1994년 논문의 예에서는 입사광의 42%가 2개의 1차 회절광 각각에 들어갑니다. 여러분의 설계에는 입사광의 60% 이상이 필요합니다. 한 차수만 모아도 될까요? 둘 다 모으면 나머지 광학계에서 얼마나 손실을 허용할 수 있나요?"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.grating-light-valve.class.work.teacher"
+msgid "One order supplies 42%. Both supply 84% in the paper's example. The remaining allowance is 84 minus 60, or 24 percentage points of the incoming light. It is not a measured efficiency for the museum model. The enlarged moving ribbons illustrate switching between reflection and diffraction."
+msgstr "한 차수는 42%를 제공한다. 논문의 예에서는 둘이 84%를 제공한다. 허용 손실은 입사광 기준 84에서 60을 뺀 24%포인트이다. 박물관 모형에서 측정한 효율은 아니다. 확대된 움직이는 리본은 반사와 회절 사이의 전환을 보여 준다."
+
 #: piece/camera-obscura/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
 msgctxt "piece.camera-obscura.class.try.hook"
@@ -1228,6 +1276,30 @@ msgctxt "piece.projection-mapping.class.argue.teacher"
 msgid "Start with the chair tucked in and the picture fits until the person moves it. The pattern then falls on whatever lies behind the missing chair. Put the chair at the final position and the film can end with the pattern settling into place. The same recorded movement can make an object seem to come apart or come together."
 msgstr "의자를 식탁 밑에 넣어 두면 영상 속 사람이 의자를 옮길 때까지 그림이 꼭 맞습니다. 그 뒤에는 의자가 있어야 할 자리 뒤쪽의 물건에 무늬가 비칩니다. 의자를 마지막 위치에 두면 끝 장면에서 무늬가 의자에 딱 들어맞게 할 수 있습니다. 똑같은 영상으로 물체가 흩어지는 듯하게도, 하나로 모이는 듯하게도 보일 수 있습니다."
 
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.photochromic-paint.class.work.hook"
+msgid "Which end of a written message disappears first?"
+msgstr "쓰인 메시지의 어느 끝이 먼저 사라질까?"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.photochromic-paint.class.work.practice"
+msgid "Comparing exposure and fading times"
+msgstr "노출 시간과 퇴색 시간 비교하기"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.photochromic-paint.class.work.pupil"
+msgid "UbiChromics images can last up to 16 minutes. Imagine you write the left word at minute 0 and the right word at minute 3. Both stay readable for exactly 16 minutes in your example. When does each disappear? Could you promise a real message lasts that long?"
+msgstr "UbiChromics의 영상은 최대 16분 동안 남을 수 있습니다. 왼쪽 단어를 0분에, 오른쪽 단어를 3분에 쓴다고 상상해 보세요. 이 예에서 두 단어는 정확히 16분 동안 읽을 수 있습니다. 각각 언제 사라질까요? 실제 메시지에도 그 시간을 보장할 수 있을까요?"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.photochromic-paint.class.work.teacher"
+msgid "The left word disappears at minute 16 and the right at minute 19. The earlier exposure reaches its limit first. The model shows this sequence on an accelerated timescale. The paper reports an upper duration, not a promise for every surface, exposure or viewing condition."
+msgstr "왼쪽 단어는 16분에, 오른쪽 단어는 19분에 사라진다. 먼저 노출된 쪽이 한계에 먼저 도달한다. 모형은 이 순서를 빠르게 보여 준다. 논문은 최대 지속 시간을 보고하며 모든 표면, 노출, 관찰 조건에서의 지속을 보장하지 않는다."
+
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.gyricon.class.work.hook"
@@ -1353,6 +1425,30 @@ msgstr "인쇄된 막대 7개를 이용해 2와 5를 그려 보세요. 표시를
 msgctxt "piece.electrochromic.class.argue.teacher"
 msgid "Changing together saves time. If the old sides are still dark when the new ones appear, all 7 bars may show an 8. Clearing the old sides first leaves just the horizontal bars. That takes longer but gives a reader a reason to wait. The 8 is a possible reading during a change, not a promised frame of the model."
 msgstr "동시에 바꾸면 시간이 절약됩니다. 새 막대가 나타날 때 기존의 세로 막대가 아직 어두우면 7개가 모두 보여 8로 읽힐 수 있습니다. 기존의 세로 막대를 먼저 지우면 가로 막대만 남습니다. 더 오래 걸리지만 보는 사람이 기다려야 할 이유가 생깁니다. 바뀌는 도중에 8로 읽힐 수 있다는 뜻이지, 모델에 그 장면이 반드시 나온다는 뜻은 아닙니다."
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.aerial-imaging-plate.class.work.hook"
+msgid "Which end of a floating object is nearest the plate?"
+msgstr "공중에 떠 있는 물체의 어느 끝이 판에 더 가까울까?"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.aerial-imaging-plate.class.work.practice"
+msgid "Plane symmetry and reversed depth"
+msgstr "면대칭과 깊이 반전"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.aerial-imaging-plate.class.work.pupil"
+msgid "You place the tip of a toy 12 cm behind an ideal aerial imaging plate and its tail 18 cm behind it. Draw the plate edge on. The image lies at the reflected position across the plate. Mark both image points. How far apart are they along the perpendicular direction?"
+msgstr "이상적인 공중 결상판 뒤 12 cm에 장난감의 끝을, 뒤 18 cm에 꼬리를 놓습니다. 판을 옆에서 그려 보세요. 영상은 판 반대편의 대칭 위치에 생깁니다. 영상의 두 점을 표시하세요. 수직 방향으로 얼마나 떨어져 있나요?"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.aerial-imaging-plate.class.work.teacher"
+msgid "The tip appears 12 cm in front of the plate and the tail 18 cm in front. Their separation along the perpendicular is 6 cm. Depth reverses relative to the original toy. The paper describes plane symmetry, not magnification. The model uses an enlarged optical proxy and does not trace each ray."
+msgstr "끝은 판 앞 12 cm에, 꼬리는 앞 18 cm에 나타난다. 수직 방향 간격은 6 cm이다. 원래 장난감에 비해 깊이가 반전된다. 논문은 확대가 아닌 면대칭을 설명한다. 모형은 확대된 광학적 표현을 사용하며 광선을 하나씩 추적하지 않는다."
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.

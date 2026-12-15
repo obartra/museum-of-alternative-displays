@@ -460,6 +460,30 @@ msgctxt "prep.head-mounted.fallback"
 msgid "If the image never turns over, try a stronger lens. Share a working lens between groups."
 msgstr "像が逆さまにならなければ、度の強いレンズを試します。うまくいくレンズを各班で順番に使います。"
 
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.ferrofluid-display.class.work.hook"
+msgid "Which droplet must enter first to write a row?"
+msgstr "1列を書くにはどの液滴を最初に入れる？"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.ferrofluid-display.class.work.practice"
+msgid "Sequencing a shift register"
+msgstr "シフトレジスタの入力順序"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.ferrofluid-display.class.work.pupil"
+msgid "You want 5 cells to read 10110 from left to right, with 1 for a droplet and 0 for a gap. Each field rotation shifts the row 1 cell right and admits the next choice at the left. In what order must you admit droplets and gaps into an empty row?"
+msgstr "5個のセルに左から右へ10110を表示したいとします。1は液滴、0は空きを表します。磁場が1回転するたびに列が右へ1セルずれ、左から次の選択が入ります。空の列に液滴と空きをどの順序で入れればよいでしょうか？"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.ferrofluid-display.class.work.teacher"
+msgid "Send 0, 1, 1, 0, 1. The first choice travels furthest right. After 5 rotations the row reads 10110. The rotating field moves the droplets together. The selector determines which droplets enter. The model enlarges and slows the motion, and does not simulate the liquid forces."
+msgstr "0、1、1、0、1の順に入れる。最初の選択が最も右まで移動する。5回転後に10110と表示される。回転磁場は液滴を一緒に動かす。選択器が入る液滴を決める。模型は動きを拡大して遅くしており、液体に働く力は再現していない。"
+
 #: piece/split-flap/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
 msgctxt "piece.split-flap.class.argue.hook"
@@ -1006,6 +1030,30 @@ msgctxt "piece.flexible-display.class.work.teacher"
 msgid "The inner path is 2 × π × 4, about 25.13 mm. The outer radius is 4.08 mm. The extra distance is 2 × π × 0.08, about 0.50 mm. The paths differ by 0.08 ÷ 4 × 100 = 2%. The outside must go further. This compares paths, without telling us how much any layer stretches from flat."
 msgstr "内側は2 × π × 4で約25.13 mmです。外側の半径は4.08 mmです。増えた長さは2 × π × 0.08で約0.50 mmです。差は0.08 ÷ 4 × 100 = 2%です。外側はより長い道のりを通ります。これは道のりの比較で、各層が平らなときからどれだけ伸びたかは分かりません。"
 
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.grating-light-valve.class.work.hook"
+msgid "How much light escapes if you collect only one order?"
+msgstr "1つの回折次数だけ集めるとどれだけ光が失われる？"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.grating-light-valve.class.work.practice"
+msgid "Comparing diffraction efficiency"
+msgstr "回折効率を比較する"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.grating-light-valve.class.work.pupil"
+msgid "The 1994 paper gives 42% of incoming light in each of 2 first diffraction orders for its example. Your design needs at least 60% of the incoming light. Can you collect just one of the orders? What would collecting both leave for losses in the rest of the optics?"
+msgstr "1994年の論文の例では、入射光の42%が2つの一次回折光のそれぞれに入ります。あなたの設計では入射光の60%以上が必要です。片方だけを集めれば足りますか？ 両方を集めると、残りの光学系でどれだけの損失を許容できますか？"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.grating-light-valve.class.work.teacher"
+msgid "One order supplies 42%. Both supply 84% in the paper's example. The remaining allowance is 84 minus 60, or 24 percentage points of the incoming light. It is not a measured efficiency for the museum model. The enlarged moving ribbons illustrate switching between reflection and diffraction."
+msgstr "片方からは42%を得る。論文の例では両方で84%になる。残りの許容損失は84から60を引いた24パーセントポイントで、入射光を基準とする。博物館の模型で測った効率ではない。拡大した可動リボンは反射と回折の切り替えを示す。"
+
 #: piece/camera-obscura/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
 msgctxt "piece.camera-obscura.class.try.hook"
@@ -1228,6 +1276,30 @@ msgctxt "piece.projection-mapping.class.argue.teacher"
 msgid "Start with the chair tucked in and the picture fits until the person moves it. The pattern then falls on whatever lies behind the missing chair. Put the chair at the final position and the film can end with the pattern settling into place. The same recorded movement can make an object seem to come apart or come together."
 msgstr "椅子をテーブルに寄せておけば、人が引くまで像はぴったり合います。その後、模様は椅子があるはずの場所の後ろに映ります。逆に引き終えた位置に椅子を置けば、最後に模様がぴたりと収まります。同じ動きを撮った映像で、物がばらばらになるようにも、組み上がるようにも見せられます。"
 
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.photochromic-paint.class.work.hook"
+msgid "Which end of a written message disappears first?"
+msgstr "書いたメッセージのどちらの端が先に消える？"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.photochromic-paint.class.work.practice"
+msgid "Comparing exposure and fading times"
+msgstr "露光と退色の時間を比較する"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.photochromic-paint.class.work.pupil"
+msgid "UbiChromics images can last up to 16 minutes. Imagine you write the left word at minute 0 and the right word at minute 3. Both stay readable for exactly 16 minutes in your example. When does each disappear? Could you promise a real message lasts that long?"
+msgstr "UbiChromicsの画像は最大16分間残ることがあります。左の単語を0分、右の単語を3分に書くと想像してください。この例では両方が正確に16分間読めるとします。それぞれ何分に消えますか？ 本物のメッセージでもその時間を保証できますか？"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.photochromic-paint.class.work.teacher"
+msgid "The left word disappears at minute 16 and the right at minute 19. The earlier exposure reaches its limit first. The model shows this sequence on an accelerated timescale. The paper reports an upper duration, not a promise for every surface, exposure or viewing condition."
+msgstr "左の単語は16分、右の単語は19分に消える。先に露光した方が早く限界に達する。模型はこの順序を時間を早めて示す。論文は最長時間を報告しており、あらゆる表面、露光、観察条件での保証ではない。"
+
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.gyricon.class.work.hook"
@@ -1353,6 +1425,30 @@ msgstr "印刷された7本の棒を使って2と5を描きます。表示を2�
 msgctxt "piece.electrochromic.class.argue.teacher"
 msgid "Changing together saves time. If the old sides are still dark when the new ones appear, all 7 bars may show an 8. Clearing the old sides first leaves just the horizontal bars. That takes longer but gives a reader a reason to wait. The 8 is a possible reading during a change, not a promised frame of the model."
 msgstr "同時に変えれば時間を節約できます。古い縦棒が濃いうちに新しい縦棒が現れると、7本が全部見えて8に読めるかもしれません。先に古い縦棒を消すと横棒だけが残ります。時間はかかりますが、見た人は待ったほうがよいと気づけます。途中で8に読める可能性はありますが、モデルで必ずその瞬間が見られるわけではありません。"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.aerial-imaging-plate.class.work.hook"
+msgid "Which end of a floating object is nearest the plate?"
+msgstr "空中に浮かぶ物体のどちらの端がプレートに近い？"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.aerial-imaging-plate.class.work.practice"
+msgid "Plane symmetry and reversed depth"
+msgstr "面対称と奥行きの反転"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.aerial-imaging-plate.class.work.pupil"
+msgid "You place the tip of a toy 12 cm behind an ideal aerial imaging plate and its tail 18 cm behind it. Draw the plate edge on. The image lies at the reflected position across the plate. Mark both image points. How far apart are they along the perpendicular direction?"
+msgstr "理想的な空中結像プレートの12 cm後ろにおもちゃの先端、18 cm後ろに尾を置きます。プレートを横から描いてください。像はプレートの反対側の面対称の位置にできます。像の2点に印をつけ、垂直方向にどれだけ離れているか求めてください。"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.aerial-imaging-plate.class.work.teacher"
+msgid "The tip appears 12 cm in front of the plate and the tail 18 cm in front. Their separation along the perpendicular is 6 cm. Depth reverses relative to the original toy. The paper describes plane symmetry, not magnification. The model uses an enlarged optical proxy and does not trace each ray."
+msgstr "先端はプレートの12 cm前、尾は18 cm前に見える。垂直方向の間隔は6 cm。元のおもちゃに対して奥行きが反転する。論文が述べるのは面対称であり、拡大ではない。模型は拡大した光学的表現を用いており、光線を1本ずつ追跡してはいない。"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
