@@ -1,0 +1,60 @@
+name: Prepare CRT archive film
+on:
+  push:
+    branches: ['gap/archive-crt-film']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Download original and encode excerpt
+        run: |
+          curl -fL --retry 3 -A 'MuseumOfAlternativeDisplays/1.0 (https://altdisplays.com/)' 'https://upload.wikimedia.org/wikipedia/commons/b/bf/Video_of_warm-up_process_of_soviet_tube_oscilloscope_from_1963_-_%D0%9E%D1%81%D1%86%D0%B8%D0%BB%D0%BE%D0%B3%D1%80%D0%B0%D1%84_%D0%A11-5.webm' -o "$RUNNER_TEMP/original.webm"
+          mkdir -p public/media/cathode-ray-tube
+          prefix=public/media/cathode-ray-tube/oscilloscope-warmup
+          ffmpeg -v error -ss 80 -i "$RUNNER_TEMP/original.webm" -t 11 -an -vf 'scale=640:360,fps=24' -c:v libx264 -crf 26 -pix_fmt yuv420p -movflags +faststart "$prefix.mp4"
+          ffmpeg -v error -i "$prefix.mp4" -an -c:v libvpx-vp9 -b:v 0 -crf 34 "$prefix.webm"
+          ffmpeg -v error -ss 5 -i "$prefix.mp4" -frames:v 1 -c:v libwebp -quality 78 "$prefix-poster.webp"
+          ffmpeg -v error -ss 5 -i "$prefix.mp4" -frames:v 1 -vf scale=480:270 -c:v libwebp -quality 74 "$prefix-poster-480.webp"
+          for f in "$prefix.mp4" "$prefix.webm"; do
+            ffprobe -v error -show_entries stream=width,height:format=duration,size -of json "$f"
+            ffmpeg -v error -i "$f" -f null -
+          done
+      - name: Synchronise translations and check tour words
+        run: |
+          python3 scripts/crt-film-translations.py
+          npm run i18n:sync
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { po } from 'gettext-parser';
+          const data = JSON.parse(readFileSync('scripts/crt-film-translations.json','utf8'));
+          for (const [lang, values] of Object.entries(data.translations)) {
+            const path = 'po/' + lang + '.po';
+            const before = po.parse(execFileSync('git',['show','HEAD:'+path],{maxBuffer:20*1024*1024})).translations;
+            const after = po.parse(readFileSync(path)).translations;
+            for(const [key,entries] of Object.entries(before)) if(key.startsWith('tour.') && JSON.stringify(Object.values(entries).map(e=>[e.msgid,e.msgstr])) !== JSON.stringify(Object.values(after[key]??{}).map(e=>[e.msgid,e.msgstr]))) throw Error(path+': tour changed '+key);
+            data.keys.forEach((key,i)=>{const entry=after['piece.'+data.id+'.'+key]?.[data.en[i]];if(entry?.msgstr[0]!==values[i]||entry?.comments?.flag?.includes('fuzzy'))throw Error(path+': missing translation '+key);});
+          }
+          console.log('All 28 new translations present; tour words unchanged');
+          JS
+      - name: Commit media and validate
+        run: |
+          git add po public/media/cathode-ray-tube/oscilloscope-warmup*
+          git rm scripts/crt-film-translations.py scripts/crt-film-translations.json .github/workflows/prepare-crt-film.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Encode and translate the CRT archive film"
+          npm run check
+          npm run build
+          python3 scripts/crawl.py dist
+          git rev-parse HEAD
+          git push origin HEAD:refs/heads/gap/archive-crt-film

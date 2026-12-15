@@ -517,7 +517,7 @@ iPhone in particular, how the bar at the top of an installed copy looks by night
   not on a real one and not on a phone. In the emulator there are no surfaces to find, so the
   ring that marks a table or the floor has never been seen working. iPhones have no such room
   view in their browsers and are not offered the button.
-- Archive film is thin: most pieces have photographs or patent drawings and no moving picture.
+- Archive film is thin: most pieces have photographs or patent drawings and no moving picture. A short tube oscilloscope film has been added.
 
 ## Deployment
 
