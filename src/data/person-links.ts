@@ -4,8 +4,8 @@ export interface PersonLink { url: string; label: string; kind: 'biography' | 'p
 export const personLinks: Record<string, PersonLink> = {
   "Minako Takeno": {"url":"https://www.iamas.ac.jp/interaction/i01/works/E/sachiko-minako.html","label":"IAMAS Interaction 2001 artist biography","kind":"biography"},
   "Sachiko Kodama": {"url":"https://www.sachikokodama.com/en/biography-en/","label":"Artist biography","kind":"biography"},
-  "Raj B. Apte": {"url":"https://doi.org/10.31438/trf.hhl1994.1","label":"1994 grating light valve paper","kind":"record"},
-  "William C. Banyai": {"url":"https://doi.org/10.31438/trf.hhl1994.1","label":"1994 grating light valve paper","kind":"record"},
+  "Raj B. Apte": {"url":"https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf","label":"1994 grating light valve paper","kind":"record"},
+  "William C. Banyai": {"url":"https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf","label":"1994 grating light valve paper","kind":"record"},
   "Amani Alkayyali": {"url":"https://systems.engin.umich.edu/stories/nine-cse-graduate-students-recognized-by-nsf-graduate-research-fellowship-program","label":"University of Michigan research fellowship profile","kind":"profile"},
   "Yasha Iravantchi": {"url":"https://hcc.engin.umich.edu/stories/yasha-iravantchi-awarded-kuck-dissertation-prize","label":"University of Michigan dissertation award profile","kind":"profile"},
   "Jaylin Herskovitz": {"url":"https://engineering.tufts.edu/cs/people/faculty/jaylin-herskovitz","label":"Tufts faculty biography","kind":"profile"},
