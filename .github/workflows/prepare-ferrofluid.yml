@@ -55,12 +55,12 @@ jobs:
           export SITE=http://127.0.0.1:5173/
           export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
           curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
+          IDS=ferrofluid-display node scripts/model-review.mjs --check
           IDS=ferrofluid-display npm run posters
           IDS=ferrofluid-display ONLY=pieces npm run cutouts
           ONLY=sheets npm run cutouts
           ONLY=stills npm run cutouts
           python3 scripts/og.py
-          node scripts/model-review.mjs --check
       - name: Commit generated assets and verify
         run: |
           git add po public/posters/ferrofluid-display-*.webp public/cutouts/ferrofluid-display-*.webp public/cutouts/far-*.webp public/walk-*.webp public/og/ferrofluid-display.jpg public/og/hall-1.jpg src/three/walk/glows.ts
