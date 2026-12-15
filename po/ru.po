@@ -11768,6 +11768,90 @@ msgctxt "piece.laser-plasma.view.points.hint"
 msgid "Each point is air, flashing where the pulsed beam comes to a focus. Only one exists at a time. The rest is afterimage."
 msgstr "Каждая точка состоит из воздуха и вспыхивает там, где импульсный луч сходится в фокус. Одновременно существует только одна. Остальное создает остаточное изображение в глазу."
 
+#: hall-6/aerial-imaging-plate
+#. Name of a piece.
+msgctxt "piece.aerial-imaging-plate.name"
+msgid "Aerial imaging plate"
+msgstr "Пластина для воздушного изображения"
+
+#: hall-6/aerial-imaging-plate
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.origin"
+msgid "Satoshi Maekawa, Kouichi Nitta and Osamu Matoba, Japan"
+msgstr "Satoshi Maekawa, Kouichi Nitta и Osamu Matoba, Япония"
+
+#: hall-6/aerial-imaging-plate
+#. Where this kind of display stands today.
+msgctxt "piece.aerial-imaging-plate.statusNote"
+msgid "Commercial plates are used to form images in mid-air."
+msgstr "Серийно выпускаемые пластины используют для формирования изображений в воздухе."
+
+#: hall-6/aerial-imaging-plate
+#. First sentence of the label.
+msgctxt "piece.aerial-imaging-plate.lead"
+msgid "A thin plate of tiny mirrors brings the light from an object to a new image in empty space."
+msgstr "Тонкая пластина из крошечных зеркал направляет свет от предмета к новому изображению в пустом пространстве."
+
+#: hall-6/aerial-imaging-plate
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.aerial-imaging-plate.how.1"
+msgid "Each cell has two mirrors at right angles. Light reflects once from each mirror as it passes through the plate."
+msgstr "В каждой ячейке два зеркала под прямым углом друг к другу. Проходя сквозь пластину, свет отражается один раз от каждого зеркала."
+
+#: hall-6/aerial-imaging-plate
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.aerial-imaging-plate.how.2"
+msgid "An object on one side forms a real image at the same distance on the other side. Depth is reversed."
+msgstr "Предмет с одной стороны образует действительное изображение на таком же расстоянии с другой стороны. Глубина обращена."
+
+#: hall-6/aerial-imaging-plate
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.good.1"
+msgid "Forms an image at the size of its source"
+msgstr "Формирует изображение того же размера, что и источник"
+
+#: hall-6/aerial-imaging-plate
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.good.2"
+msgid "Leaves the space at the image empty"
+msgstr "Оставляет пространство на месте изображения пустым"
+
+#: hall-6/aerial-imaging-plate
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.bad.1"
+msgid "Loses light and can produce ghost images"
+msgstr "Теряет свет и может создавать паразитные изображения"
+
+#: hall-6/aerial-imaging-plate
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.bad.2"
+msgid "Works over a limited range of viewing angles"
+msgstr "Работает в ограниченном диапазоне углов обзора"
+
+#: hall-6/aerial-imaging-plate
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.aerial-imaging-plate.look"
+msgid "Turn the model to see the clock disappear when you move out of its viewing range."
+msgstr "Поверните модель и посмотрите, как часы исчезают за пределами области видимости."
+
+#: hall-6/aerial-imaging-plate
+#. People section: what Satoshi Maekawa, Kouichi Nitta, Osamu Matoba did. The names stand above this line.
+msgctxt "piece.aerial-imaging-plate.people.1"
+msgid "Described and made an experimental mirror plate in 2006."
+msgstr "Описали и изготовили экспериментальную зеркальную пластину в 2006 году."
+
+#: hall-6/aerial-imaging-plate
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.aerial-imaging-plate.view.mirrors.label"
+msgid "Look at the mirrors"
+msgstr "Рассмотрите зеркала"
+
+#: hall-6/aerial-imaging-plate
+#. Line shown while the visitor is at that place.
+msgctxt "piece.aerial-imaging-plate.view.mirrors.hint"
+msgid "The enlarged cells show the two perpendicular mirror walls."
+msgstr "В увеличенных ячейках видны две перпендикулярные зеркальные стенки."
+
 #: hall-7/stereoscope
 #. Name of a piece.
 msgctxt "piece.stereoscope.name"

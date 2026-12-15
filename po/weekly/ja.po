@@ -352,6 +352,12 @@ msgctxt "piece.laser-plasma.weekly"
 msgid "The brighter a point of plasma glows, the louder it sounds."
 msgstr "プラズマの点は明るく輝くほど大きな音を出します。"
 
+#: hall-6/aerial-imaging-plate
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.aerial-imaging-plate.weekly"
+msgid "Each ray that forms the image reflects twice inside the plate."
+msgstr "像を結ぶ光線はプレートの中で2回反射します。"
+
 #: hall-7/stereoscope
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.stereoscope.weekly"

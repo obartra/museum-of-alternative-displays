@@ -11773,6 +11773,90 @@ msgctxt "piece.laser-plasma.view.points.hint"
 msgid "Each point is air, flashing where the pulsed beam comes to a focus. Only one exists at a time. The rest is afterimage."
 msgstr "Ĉiu punkto estas aero, kiu ekbrilas tie, kie la pulsa fasko fokusiĝas. Nur unu ekzistas samtempe. La cetero estas postbildo."
 
+#: hall-6/aerial-imaging-plate
+#. Name of a piece.
+msgctxt "piece.aerial-imaging-plate.name"
+msgid "Aerial imaging plate"
+msgstr "Aera bildplato"
+
+#: hall-6/aerial-imaging-plate
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.origin"
+msgid "Satoshi Maekawa, Kouichi Nitta and Osamu Matoba, Japan"
+msgstr "Satoshi Maekawa, Kouichi Nitta kaj Osamu Matoba, Japanio"
+
+#: hall-6/aerial-imaging-plate
+#. Where this kind of display stands today.
+msgctxt "piece.aerial-imaging-plate.statusNote"
+msgid "Commercial plates are used to form images in mid-air."
+msgstr "Komerce haveblaj platoj formas bildojn en la aero."
+
+#: hall-6/aerial-imaging-plate
+#. First sentence of the label.
+msgctxt "piece.aerial-imaging-plate.lead"
+msgid "A thin plate of tiny mirrors brings the light from an object to a new image in empty space."
+msgstr "Maldika plato el etaj speguloj kondukas la lumon de objekto al nova bildo en malplena spaco."
+
+#: hall-6/aerial-imaging-plate
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.aerial-imaging-plate.how.1"
+msgid "Each cell has two mirrors at right angles. Light reflects once from each mirror as it passes through the plate."
+msgstr "Ĉiu ĉelo havas du spegulojn ortajn unu al la alia. La lumo reflektiĝas unufoje ĉe ĉiu spegulo dum ĝi trapasas la platon."
+
+#: hall-6/aerial-imaging-plate
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.aerial-imaging-plate.how.2"
+msgid "An object on one side forms a real image at the same distance on the other side. Depth is reversed."
+msgstr "Objekto ĉe unu flanko formas realan bildon je la sama distanco ĉe la alia flanko. La profundo estas inversigita."
+
+#: hall-6/aerial-imaging-plate
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.good.1"
+msgid "Forms an image at the size of its source"
+msgstr "Formas bildon samgrandan kiel la fonto"
+
+#: hall-6/aerial-imaging-plate
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.good.2"
+msgid "Leaves the space at the image empty"
+msgstr "Lasas la spacon ĉe la bildo malplena"
+
+#: hall-6/aerial-imaging-plate
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.bad.1"
+msgid "Loses light and can produce ghost images"
+msgstr "Perdas lumon kaj povas produkti fantombildojn"
+
+#: hall-6/aerial-imaging-plate
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.bad.2"
+msgid "Works over a limited range of viewing angles"
+msgstr "Funkcias nur ene de limigita gamo de vidanguloj"
+
+#: hall-6/aerial-imaging-plate
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.aerial-imaging-plate.look"
+msgid "Turn the model to see the clock disappear when you move out of its viewing range."
+msgstr "Turnu la modelon por vidi la horloĝon malaperi kiam vi eliras ĝian vidkampon."
+
+#: hall-6/aerial-imaging-plate
+#. People section: what Satoshi Maekawa, Kouichi Nitta, Osamu Matoba did. The names stand above this line.
+msgctxt "piece.aerial-imaging-plate.people.1"
+msgid "Described and made an experimental mirror plate in 2006."
+msgstr "Priskribis kaj faris eksperimentan spegulplaton en 2006."
+
+#: hall-6/aerial-imaging-plate
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.aerial-imaging-plate.view.mirrors.label"
+msgid "Look at the mirrors"
+msgstr "Rigardu la spegulojn"
+
+#: hall-6/aerial-imaging-plate
+#. Line shown while the visitor is at that place.
+msgctxt "piece.aerial-imaging-plate.view.mirrors.hint"
+msgid "The enlarged cells show the two perpendicular mirror walls."
+msgstr "La pligrandigitaj ĉeloj montras la du ortajn spegulmurojn."
+
 #: hall-7/stereoscope
 #. Name of a piece.
 msgctxt "piece.stereoscope.name"

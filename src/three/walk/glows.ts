@@ -41,6 +41,7 @@ export const glows: Record<string, number> = {
   'optical-trap': 0xb090ff,
   'acoustic-levitation': 0xff9ad0,
   'laser-plasma': 0xa8c8ff,
+  'aerial-imaging-plate': 0xb5ddff,
   'stereo-glasses': 0xbfe8ff,
   'parallax-barrier': 0xff8fb0,
   'integral-imaging': 0xffd9a0,
