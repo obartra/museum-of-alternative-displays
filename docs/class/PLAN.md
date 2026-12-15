@@ -77,6 +77,7 @@ kinetic-mirror | Reflection | Folded paper facets under a lamp | Which tiles sho
 shape-display | Seeing movement | Sliding bump in a row of rulers | Does a pin follow the ball | Travel per wave | Spend motors on height or finer steps
 braille-display | Storing information | None, avoid imitation reading | How many cells change at a colon | Pin cost of a second line in place of extra width | Line length or page layout
 drone-show | Perspective | None, flight | Does the time survive a side view | Spare aircraft after a digit fails | Serve people under the grid or across the field
+ferrofluid-display | Electric and magnetic fields | None, sealed magnetic and carrier liquids | Which way the dots travel | Rows moved per second | Shift the whole picture or address dots
 
 ### Hall 2
 
@@ -226,6 +227,7 @@ Kinetic mirror | None. A changing portrait alone cannot separate lighting from m
 Shape display | Try. The inFORM paper describes rolling by making an incline in the section on manipulating objects. A single book cannot send 2 tubes downhill in opposite directions. | Turn back 1 tube, Swap. Any slope works. Sliding rulers, Source. The paper supports the incline, not a travelling ruler wave. Follow a pin, Copy. The rising pins are described. Wave travel, Source. No measured speed. Height or detail, True. Extra motors need not give longer travel.
 Braille | Work. APH gives 20 cells. The model repeats its sign after each colon. Saving space loses a duration. | Guess cell changes, Model. A single cell view cannot show a rollover across the line. Price a second line, Source. No unit cost. Width or layout, Swap. Any text terminal faces that choice.
 Drone show | Argue. A flat figure has a back. A globe gives both stands an outline. | Side view, Model. The formation can change mid turn. Spare aircraft, Source. No failure policy. Under the grid, Desk. Avoid suggesting spectators under aircraft.
+Ferrofluid display | None. No classroom note added. | Try, Desk. The proposed apparatus needs sealed liquids and a controlled magnetic drive. Guess, Copy. The label describes the direction of motion. Work, Source. No physical droplet rate is established by the label. Argue, Swap. The broad question also fits other shifting displays.
 
 ### Hall 2 review
 
