@@ -66,6 +66,7 @@ export const builders: Record<string, () => Built> = {
   'optical-trap': h6.opticalTrap,
   'acoustic-levitation': h6.acousticLev,
   'laser-plasma': h6.laserPlasma,
+  'aerial-imaging-plate': h6.aerialImagingPlate,
   'stereoscope': h7.stereoscope,
   'parallax-barrier': h7.parallaxBarrier,
   'stereo-glasses': h7.stereoGlasses,

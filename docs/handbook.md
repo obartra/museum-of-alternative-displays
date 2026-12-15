@@ -506,8 +506,7 @@ iPhone in particular, how the bar at the top of an installed copy looks by night
 ## Known gaps
 
 - Run `npm run validate` to see which pieces rely only on encyclopaedia articles.
-- Not yet in the collection: aerial imaging plates, grating light valves, ferrofluid,
-  light-activated paints.
+- Not yet in the collection: grating light valves, ferrofluid, light-activated paints.
 - The models were reviewed against text sources, not against photographs. See
   `docs/model-review.md` for the scores and what is still open.
 - The walk has been run in a test browser that draws in software and once on a desk

@@ -1,0 +1,76 @@
+name: Prepare aerial imaging plate
+on:
+  push:
+    branches: ['gap/aerial-imaging-plate']
+permissions:
+  contents: write
+concurrency:
+  group: prepare-aerial-imaging
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Apply and synchronise translations
+        run: |
+          python3 scripts/aerial-translations.py
+          npm run i18n:sync
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { po } from 'gettext-parser';
+          const data = JSON.parse(readFileSync('scripts/aerial-translations.json','utf8'));
+          for (const [lang, values] of Object.entries(data.translations)) {
+            for (const weekly of [false, true]) {
+              const path = 'po/' + (weekly ? 'weekly/' : '') + lang + '.po';
+              const before = po.parse(execFileSync('git',['show','HEAD:'+path],{maxBuffer: 20*1024*1024})).translations;
+              const after = po.parse(readFileSync(path)).translations;
+              for (const [key, entries] of Object.entries(before)) if (key.startsWith('tour.') && JSON.stringify(Object.values(entries).map(e=>[e.msgid,e.msgstr])) !== JSON.stringify(Object.values(after[key]??{}).map(e=>[e.msgid,e.msgstr]))) throw Error(path + ': tour changed ' + key);
+              data.keys.forEach((key,i)=>{
+                if ((key==='weekly')!==weekly) return;
+                const entry = after['piece.'+data.id+'.'+key]?.[data.en[i]];
+                if (entry?.msgstr[0] !== values[i] || entry?.comments?.flag?.includes('fuzzy')) throw Error(path + ': missing translation ' + key);
+              });
+            }
+          }
+          console.log('All 210 new translations present; tour words unchanged');
+          JS
+      - name: Install renderer
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m pip install pillow
+      - name: Render exhibit and walk assets
+        run: |
+          npm run dev -- --host 127.0.0.1 > "$RUNNER_TEMP/vite.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          export SITE=http://127.0.0.1:5173/
+          export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
+          IDS=aerial-imaging-plate npm run posters
+          IDS=aerial-imaging-plate ONLY=pieces npm run cutouts
+          ONLY=sheets npm run cutouts
+          ONLY=stills npm run cutouts
+          python3 scripts/og.py
+          node scripts/model-review.mjs --check
+      - name: Commit generated assets and verify
+        run: |
+          git add po public/posters/aerial-imaging-plate-*.webp public/cutouts/aerial-imaging-plate-*.webp public/cutouts/far-*.webp public/walk-*.webp public/og/aerial-imaging-plate.jpg public/og/hall-6.jpg src/three/walk/glows.ts
+          git rm scripts/aerial-translations.py scripts/aerial-translations.json .github/workflows/prepare-aerial.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Render aerial plate and synchronise all languages"
+          git restore --worktree .
+          npm run check
+          npm run build
+          python3 scripts/crawl.py dist
+          git rev-parse HEAD
+          git push origin HEAD:refs/heads/gap/aerial-imaging-plate

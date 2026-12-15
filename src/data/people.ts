@@ -16,6 +16,7 @@ export interface Credit { people: Entry[]; note?: string; sources?: Source[] }
 
 /** Who made each piece. A piece with no named maker has no entry. */
 export const people: Record<string, Credit> = {
+  'aerial-imaging-plate': { people: [{ who: ['Satoshi Maekawa', 'Kouichi Nitta', 'Osamu Matoba'], did: "Described and made an experimental mirror plate in 2006." }] },
   'split-flap': {
     people: [
       { who: ['Gino Valle'], did: 'Designer credited with the form of the boards made by Solari.' },

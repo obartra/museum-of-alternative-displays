@@ -18,6 +18,7 @@ export interface ViewInfo {
 }
 
 export const views: Record<string, ViewInfo[]> = {
+  'aerial-imaging-plate': [{ id: 'mirrors', kind: 'detail', label: "Look at the mirrors", hint: "The enlarged cells show the two perpendicular mirror walls." }],
   'lancework': [
     { id: 'crowd', kind: 'person', label: 'Stand with the crowd', hint: 'From the lawn the flames join into figures. Up close they are separate lances, each one dot of the picture.' },
     { id: 'lances', kind: 'detail', label: 'Go close to the lances', hint: 'Each lance is a paper tube of coloured fire pinned to the cane. It shortens as it burns, for about a minute.' },
