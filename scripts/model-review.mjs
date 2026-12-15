@@ -168,13 +168,25 @@ async function checkModels({ ids, details }) {
       const ribbons = piece.root.getObjectByName('Reflective ribbons');
       const pos = ribbons.geometry.attributes.position;
       let lowest = Infinity, highest = -Infinity;
+      const zero = piece.root.getObjectByName('Stopped zero order');
+      const plus = piece.root.getObjectByName('Upper diffraction order');
+      const minus = piece.root.getObjectByName('Lower diffraction order');
+      check(zero && plus && minus, 'named GLV optical paths');
+      let reflected = 0, diffracted = 0;
       for (let i = 0; i < 80; i++) {
         step(i * 2.6 / 80, 1);
+        const specular = zero.material.opacity > 0.1;
+        const split = plus.material.opacity > 0.1 && minus.material.opacity > 0.1;
+        check(specular !== split, 'exclusive GLV reflection or diffraction');
+        check(Math.abs(plus.material.opacity - minus.material.opacity) < 1e-6, 'paired diffraction orders');
+        if (specular) reflected++; else diffracted++;
         for (let j = 0; j < pos.count; j++) {
           lowest = Math.min(lowest, pos.getZ(j));
           highest = Math.max(highest, pos.getZ(j));
         }
       }
+      check(reflected > 0 && diffracted > 0, 'both GLV optical states during one sweep');
+      console.log('GLV sweep states', { reflected, diffracted });
       const aperture = piece.root.getObjectByName('Collimated source aperture');
       check(aperture, 'source aperture');
       const axis = new THREE.Vector3(0,1,0).applyQuaternion(aperture.quaternion);
