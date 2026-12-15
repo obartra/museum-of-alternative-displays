@@ -1,6 +1,6 @@
 # Portraits still to do
 
-Round 9 checked all 31 requested people on 23 November 2026 and added 15 drawings. The labels name **169 people: 145 portraits and 24 empty places**. Of the 24, **16 remain pending** after this search and **eight stay empty by instruction**. See [all 31 outcomes](docs/portraits/round 9/REVIEW.md), [source records](docs/portraits/round 9/PHOTOGRAPHS.md) and [checks](docs/portraits/round 9/CHECKS.json).
+Round 9 checked all 31 requested people on 23 November 2026 and added 15 drawings. After adding 17 people for the four new exhibits (13 recovered monochrome portrait studies and four unpictured contributors), the labels name **186 people: 158 portraits and 28 empty places**. Of the 28, **20 remain pending** and **eight stay empty by instruction**. See also [the new-exhibit portrait batch](docs/people/NEW-EXHIBIT-PORTRAITS.md). See [all 31 outcomes](docs/portraits/round 9/REVIEW.md), [source records](docs/portraits/round 9/PHOTOGRAPHS.md) and [checks](docs/portraits/round 9/CHECKS.json).
 
 Ten new drawings follow reusable pictures. Five are studies from two independent named photographs; their publication rights remain uncertain. Seven exports are 84×105 because their sources are small or soft. Full-size PNGs are working masters, not evidence of extra source detail.
 
@@ -24,6 +24,10 @@ Ten new drawings follow reusable pictures. Five are studies from two independent
 | Alan St. H. Brock | RSA item RSA/AD/MA/800/19/10 names Alan St Hill Brock, Brock’s Crystal Palace Fireworks Ltd, at the 29 December 1950 lecture. It catalogues a 10×8-inch print credited to P.A. Reuter Photos Ltd, without an online image. 1932 press-photo listings were leads only. The 1922 book’s portrait is Frank Arthur Brock, a different man. Next: An obtainable named press photograph and reuse basis, or two independent named photographs for a study. |
 | Thomas Rasmussen Walgensten | The institutional biographies identify the lantern demonstrator. No named historical likeness was found in the inspected sources. This is a search outcome, not proof that no likeness exists anywhere. Next: A clearly named historical engraving/painting with usable detail. |
 | Wilhelm Rollmann | The inventor biography identifies the correct nineteenth-century teacher and anaglyph description. No accepted portrait was recovered. The twentieth-century naval officer and other namesakes were excluded. Next: A named likeness tied to the 1853 stereo author, not a namesake. |
+| William C. Banyai | Co-author of the 1994 grating light valve paper on high-resolution displays. Left unpictured in the new-exhibit batch; no likeness fabricated. Next: A verified named institutional or technical-press photograph tied to his Stanford/Silicon Light Machines work. |
+| Marko M. G. Slusarczuk | Co-inventor of the 1976 IBM magnetic-ink display patent. Left unpictured in the new-exhibit batch; no likeness fabricated. Next: A verified named institutional or technical-press photograph tied to his IBM or DARPA/electronics work. |
+| Satoshi Maekawa | The NICT 2011 archival photograph identifies the researcher; the supplied drawing did not match its appearance. Keep unpictured until a corrected study has passed independent likeness review. |
+| Raj B. Apte | Falling Walls and the Justin Kaneps press photograph identify the researcher; the supplied drawing did not match either. Keep unpictured until a corrected study has passed independent likeness review. |
 
 Each pending outcome includes the actual searches and linked leads in [REVIEW.md](docs/portraits/round 9/REVIEW.md). An archive catalogue lead is not a downloaded portrait; a failed search is not proof that no likeness survives.
 
