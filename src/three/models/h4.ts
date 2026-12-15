@@ -1252,3 +1252,85 @@ export function scanningFiber(): Built {
     },
   };
 }
+
+/** Seven enlarged pixels of a linear reflective grating, plus the image built by scanning it.
+ * The scan is slowed, and the ribbon displacement is enlarged. Optical paths are illustrative. */
+export function gratingLightValve(): Built {
+  const root = G.group(), dark = M.dark(), steel = M.steel(), black = M.black(), chrome = M.chrome();
+  root.add(G.rbox(2.72, 0.08, 1.20, 0.025, dark, [0, 0.04, 0]));
+  const X = -0.77, Y = 0.77, Z = 0.02, rowPitch = 0.139, ribbonPitch = 0.018, len = 0.52;
+  root.add(G.rbox(0.88, 1.19, 0.14, 0.02, M.ceramic(), [X, Y, Z - 0.10]),
+    G.box(0.71, 1.04, 0.025, black, [X, Y, Z - 0.025], 0),
+    G.box(0.12, 0.70, 0.18, steel, [X, 0.42, Z - 0.23]));
+  // The ends are clamped to the raised rails, leaving an air gap between the mirrors and the die.
+  for (const side of [-1, 1]) root.add(G.box(0.08, 1.02, 0.065, dark, [X + side * (len / 2 + 0.025), Y, Z - 0.035]));
+  const geos: THREE.BufferGeometry[] = [], counts: number[] = [];
+  for (let row = 0; row < 7; row++) for (let k = 0; k < 6; k++) {
+    const geometry = new THREE.PlaneGeometry(len, ribbonPitch * 0.9, 12, 1).toNonIndexed();
+    geometry.translate(X, Y + (3 - row) * rowPitch + (k - 2.5) * ribbonPitch, Z + 0.028);
+    counts.push(geometry.attributes.position.count);
+    geos.push(geometry);
+  }
+  const ribbonGeo = G.merge(geos);
+  for (const g of geos) g.dispose();
+  const ribbons = new THREE.Mesh(ribbonGeo, chrome);
+  root.add(ribbons);
+  const pos = ribbonGeo.attributes.position;
+  pos.setUsage(THREE.DynamicDrawUsage);
+  const ends = new THREE.MeshBasicMaterial({ color: 0xd4ac60 });
+  const contact = new Swarm(new THREE.BoxGeometry(0.065, 0.012, 0.006), ends, 84);
+  let ci = 0;
+  for (let row = 0; row < 7; row++) for (let k = 0; k < 6; k++) for (const sign of [-1, 1])
+    contact.put(ci++, X + sign * (len / 2 + 0.053), Y + (3 - row) * rowPitch + (k - 2.5) * ribbonPitch, Z + 0.032);
+  contact.done(); root.add(contact.mesh);
+  const display = screen(768, 384);
+  root.add(G.rbox(1.43, 0.83, 0.06, 0.02, black, [0.55, 0.85, -0.08]),
+    G.plane(1.34, 0.74, M.lit(display, 1.1), [0.55, 0.85, -0.046]),
+    G.box(0.12, 0.35, 0.14, steel, [0.55, 0.24, -0.08]));
+  // The incident and outgoing paths are shown for the middle pixel. The ordinary reflection is stopped;
+  // diffraction orders leave at angles above and below it. The separate right panel shows the accumulated scan.
+  const point: V3 = [X, Y, Z + 0.028], lamp: V3 = [X, Y + 0.48, 0.46];
+  const stop: V3 = [X, Y - 0.48, 0.46], first: V3 = [X, Y - 0.20, 0.54], other: V3 = [X, Y - 0.64, 0.35];
+  const body = G.cyl(0.04, 0.16, dark, lamp, 20); body.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(point[0] - lamp[0], point[1] - lamp[1], point[2] - lamp[2]).normalize()); root.add(body);
+  root.add(G.sph(0.022, M.glow(0x88ff9a, 2), lamp, 12), G.box(0.13, 0.12, 0.036, black, stop));
+  const input = beam(0x84ffa0, 0.8), zero = beam(0x84ffa0), plus = beam(0x84ffa0), minus = beam(0x84ffa0);
+  input.aim(lamp, point); zero.aim(point, stop); plus.aim(point, first); minus.aim(point, other);
+  root.add(input.line, zero.line, plus.line, minus.line);
+  for (const b of [input, zero, plus, minus]) b.line.userData.noShadow = true;
+  const out = { zero: zero.line.material as THREE.LineBasicMaterial, plus: plus.line.material as THREE.LineBasicMaterial, minus: minus.line.material as THREE.LineBasicMaterial };
+  let old = '';
+  return {
+    root, inDark: 'better', glow: 0x80ffab, view: [18, 15],
+    views: { ribbons: { at: [-0.38, 1.04, 1.25], to: [X, Y, Z], fov: 31 } },
+    update: ({ t, lights }) => {
+      const time = now().hhmmss, grid = dots(time);
+      const column = Math.min(grid.w - 1, Math.floor(((t % 2.6) / 2.6) * grid.w));
+      const key = time + ':' + column;
+      if (key !== old) {
+        old = key;
+        let start = 0, j = 0;
+        for (let row = 0; row < 7; row++) for (let k = 0; k < 6; k++) {
+          const active = grid.on(column, row) && k % 2 === 1;
+          const count = counts[j++];
+          for (let n = start; n < start + count; n++) {
+            const u = Math.min(1, Math.abs((pos.getX(n) - X) / (len / 2)));
+            pos.setZ(n, Z + 0.028 - (active ? 0.043 * Math.pow(1 - u * u, 2) : 0));
+          }
+          start += count;
+        }
+        pos.needsUpdate = true; ribbonGeo.computeVertexNormals();
+        const c = display.ctx;
+        c.fillStyle = '#040c08'; c.fillRect(0, 0, 768, 384);
+        const step = Math.min(720 / grid.w, 290 / 7), ox = (768 - grid.w * step) / 2, oy = (384 - 7 * step) / 2;
+        for (let y = 0; y < 7; y++) for (let x = 0; x < grid.w; x++) if (grid.on(x, y)) {
+          c.fillStyle = x === column ? '#e7ffec' : '#63bd83';
+          c.fillRect(ox + x * step + 1, oy + y * step + 1, step - 2, step - 2);
+        }
+        display.tex.needsUpdate = true;
+      }
+      const bright = grid.on(column, 3), strength = 1 - 0.52 * lights;
+      out.zero.opacity = bright ? 0.03 : 0.8 * strength;
+      out.plus.opacity = out.minus.opacity = bright ? 0.7 * strength : 0.03;
+    },
+  };
+}

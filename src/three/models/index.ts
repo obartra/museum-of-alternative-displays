@@ -50,6 +50,7 @@ export const builders: Record<string, () => Built> = {
   'scanned-laser': h4.laserScan,
   'scanning-fiber': h4.scanningFiber,
   'projection-mapping': h4.projectionMapping,
+  'grating-light-valve': h4.gratingLightValve,
   'gyricon': h5.gyricon,
   'electrophoretic-ink': h5.eink,
   'cholesteric-lcd': h5.chlcd,

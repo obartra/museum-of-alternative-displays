@@ -2,6 +2,9 @@
 export interface PersonLink { url: string; label: string; kind: 'biography' | 'profile' | 'record' }
 
 export const personLinks: Record<string, PersonLink> = {
+  "Olav Solgaard": {"url":"https://profiles.stanford.edu/olav-solgaard","label":"Olav Solgaard, Stanford profile","kind":"profile"},
+  "Francisco S. A. Sandejas": {"url":"https://patents.google.com/patent/US5459610","label":"US5459610, names the inventors","kind":"record"},
+  "David M. Bloom": {"url":"https://patents.google.com/patent/US5459610","label":"US5459610, names the inventors","kind":"record"},
   "Georges Claude": {
     "url": "https://en.wikipedia.org/wiki/Georges_Claude",
     "label": "Georges Claude, Wikipedia",

@@ -67,6 +67,7 @@ export const weeklyFacts: Record<string, string> = {
   'retinal-display': 'The last lens in this display is the one inside your eye.',
   'thin-film-el': 'This screen works in bitter cold and in the heat of an engine compartment.',
   'split-flap': 'Boston wanted its new electronic board to play the old board’s ticking sound.',
+  'grating-light-valve': "A movement of a quarter of a wavelength can switch the light.",
 };
 
 export const rotation = Object.keys(weeklyFacts);

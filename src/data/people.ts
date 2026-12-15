@@ -16,6 +16,7 @@ export interface Credit { people: Entry[]; note?: string; sources?: Source[] }
 
 /** Who made each piece. A piece with no named maker has no entry. */
 export const people: Record<string, Credit> = {
+  'grating-light-valve': { people: [{ who: ['Olav Solgaard', 'Francisco S. A. Sandejas', 'David M. Bloom'], did: "Published the deformable grating modulator in 1992." }] },
   'split-flap': {
     people: [
       { who: ['Gino Valle'], did: 'Designer credited with the form of the boards made by Solari.' },
