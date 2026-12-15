@@ -13598,8 +13598,8 @@ msgstr "박물관의 여성들"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Fourteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "일곱 전시실을 모두 도는 가이드 투어입니다. 점자 핀에서 화면으로 된 방까지 디스플레이 열네 점을 봅니다. 저마다 명판에 여성이 적어도 한 명 있습니다."
+msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "일곱 전시실을 모두 도는 가이드 투어입니다. 점자 핀에서 화면으로 둘러싸인 방까지, 디스플레이 열여섯 점을 봅니다. 저마다 해설 라벨에 여성의 이름이 적어도 하나 있습니다."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13610,8 +13610,8 @@ msgstr "첫 지점에 앞서"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at fourteen displays. Each has at least one woman on its label."
-msgstr "박물관에 오신 것을 환영합니다. 이 투어는 바닥의 초록 선을 따라갑니다. 일곱 전시실을 모두 지나며 디스플레이 열네 점 앞에 멈춥니다. 저마다 명판에 여성이 적어도 한 명 있습니다."
+msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At sixteen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
+msgstr "박물관에 오신 것을 환영합니다. 바닥의 초록 선을 따라 일곱 전시실을 둘러보세요. 디스플레이 열여섯 점을 통해 그림을 만드는 다양한 방법을 발견한 여성들과, 그림의 새로운 쓰임새를 찾아낸 여성들을 만납니다."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13634,14 +13634,38 @@ msgstr "이 디스플레이는 손끝으로 읽습니다. 핀의 줄이 오르�
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.2"
-msgid "Under each dot is a crystal that bends when a voltage reaches it, and a lever turns that small bend into the rise of a pin. Andrée Tretiakoff's name is on the patent for it, beside Oleg Tretiakoff's: a United States patent filed in 1975, which goes back to a French filing of August 1974."
-msgstr "점마다 그 아래에 전압이 닿으면 휘는 결정이 있고, 지렛대가 그 작은 휨을 핀이 올라오는 움직임으로 바꿉니다. 이 방식의 특허에는 올레그 트레티아코프의 이름 옆에 앙드레 트레티아코프의 이름이 있습니다. 1975년에 출원한 미국 특허로, 1974년 8월의 프랑스 출원으로 거슬러 올라갑니다."
+msgid "Under each dot is a thin piezoelectric reed that bends when a voltage reaches it. Its free end lifts the pin. Andrée and Oleg Tretiakoff applied for a United States patent in 1975, and it was granted in 1977."
+msgstr "점마다 그 아래에는 전압이 걸리면 휘는 얇은 압전 소자가 있습니다. 그 끝이 핀을 들어 올립니다. 앙드레 트레티아코프와 올레그 트레티아코프는 1975년에 미국에서 특허를 출원했고, 1977년에 등록되었습니다."
 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.3"
-msgid "It is the only piece in the museum that needs no light at all. The next is the cathode ray tube in hall 2. The woman there is on no patent: a news agency kept her part."
-msgstr "박물관에서 빛이 전혀 필요 없는 작품은 이것 하나뿐입니다. 다음은 2번 전시실의 음극선관입니다. 그곳의 여성은 어떤 특허에도 이름이 없습니다. 그녀의 몫을 남긴 것은 통신사였습니다."
+msgid "It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture."
+msgstr "박물관에서 빛이 전혀 필요 없는 작품은 이것 하나뿐입니다. 제1전시실에 머물러 자성유체 디스플레이로 가세요. 그곳에서는 액체 방울이 그림을 만듭니다."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: title.
+msgctxt "tour.women.ferrofluid-display.title"
+msgid "A liquid that moves"
+msgstr "움직이는 액체"
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.1"
+msgid "Watch the clock. Its dark dots are drops of liquid containing tiny magnetic particles, suspended in a clear liquid. Every 12 seconds the dots slide along the rows, and a fresh clock enters from the left."
+msgstr "시계를 보세요. 검은 점은 아주 작은 자성 입자가 들어 있는 액체 방울입니다. 투명한 액체 속에 떠 있습니다. 12초마다 점들이 줄을 따라 미끄러지고, 왼쪽에서 새로운 시계 표시가 나타납니다."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.2"
+msgid "A rotating magnetic field moves the drops along metal tracks. The plate names the inventors of an IBM patent of 1976. But a magnetic liquid can be more than a way to make a picture. In 2000 Sachiko Kodama and Minako Takeno began work together on an interactive installation called Protrude, Flow. Instead of forming a clock, the liquid rises into shapes that respond to sound."
+msgstr "회전하는 자기장이 금속 경로를 따라 방울을 움직입니다. 명판에는 1976년 IBM 특허에 적힌 발명자들의 이름이 있습니다. 하지만 자성유체는 그림을 만드는 데만 쓰이지 않습니다. 2000년 사치코 고다마와 미나코 다케노는 「프로트루드, 플로우」라는 상호작용형 설치 작품을 함께 만들기 시작했습니다. 시계 모양을 만드는 대신, 액체가 솟아올라 소리에 반응하는 형태를 이룹니다."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.3"
+msgid "The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture. The woman there is on no patent for that invention: a news agency recorded her part."
+msgstr "핀도 방울도 움직였습니다. 다음은 제2전시실의 음극선관입니다. 그곳에서는 빔이 그림을 그립니다. 그곳에서 만날 여성은 그 발명의 특허에 이름이 없습니다. 그 공헌을 기록한 것은 통신사였습니다."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: the title of this part.
@@ -13652,20 +13676,20 @@ msgstr "그림을 그리는 빔"
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.1"
-msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 60 times. From the side you can see the copper coils that steer the beam."
-msgstr "화면을 보세요. 화면을 따라 내려가는 밝은 띠는 전자 빔 한 줄기가 방금 선을 그린 자리입니다. 모델은 이것을 약 60분의 1 속도로 늦추었습니다. 옆에서 보면 빔의 방향을 바꾸는 구리 코일이 보입니다."
+msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it to about one seventy-fifth of its normal speed. From the side you can see the copper coils that steer the beam."
+msgstr "화면을 보세요. 화면을 따라 내려가는 밝은 띠는 전자 빔 한 줄기가 방금 선을 그린 자리입니다. 모델은 이것을 정상 속도의 약 75분의 1로 늦추었습니다. 옆에서 보면 빔의 방향을 바꾸는 구리 코일이 보입니다."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.2"
-msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first such picture. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
-msgstr "받침대의 명판에는 페르디난트 브라운의 이름이 있습니다. 1897년 스트라스부르에서 음극선관을 만든 사람입니다. 30년 뒤 샌프란시스코에서 필로 판즈워스의 팀이 완전한 전자식 텔레비전 영상을 보냈습니다. 캘리포니아 역사 기념물은 이것을 그런 영상 가운데 최초라고 부릅니다. 펨이라는 이름으로 알려진 엘마 판즈워스는 그 팀의 일원이었습니다. 실험 일지를 쓰고, 기술 도면을 그리고, 관의 부품을 용접했습니다. 그 방식이 처음 보낸 얼굴 가운데 하나가 그녀의 얼굴이었습니다. 우리가 이것을 아는 것은 AP 통신이 역사학자 도널드 G. 고드프리를 인용해 보도했기 때문입니다."
+msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first operational all-electronic television system. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
+msgstr "받침대의 명판에는 페르디난트 브라운의 이름이 있습니다. 1897년 스트라스부르에서 음극선관을 만든 사람입니다. 30년 뒤 샌프란시스코에서 필로 판즈워스의 팀이 완전한 전자식 텔레비전 영상을 보냈습니다. 캘리포니아 역사 기념물은 이를 최초로 작동한 완전 전자식 텔레비전 시스템이라고 설명합니다. 펨이라는 이름으로 알려진 엘마 판즈워스는 그 팀의 일원이었습니다. 실험 일지를 쓰고, 기술 도면을 그리고, 관의 부품을 용접했습니다. 그 방식이 처음 보낸 영상 가운데 엘마의 얼굴도 있었습니다. AP 통신이 역사학자 도널드 G. 고드프리를 인용해 보도한 덕분에 이 사실을 알 수 있습니다."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.3"
-msgid "In hall 1 the picture was made of pins. Here one beam draws all of it. The next stop is the MicroLED wall in hall 3, where the picture is made of lamps."
-msgstr "제1전시실에서는 그림이 핀으로 이루어졌습니다. 여기서는 빔 한 줄기가 그림 전체를 그립니다. 다음 지점은 제3전시실의 마이크로 LED 벽입니다. 그곳에서는 그림이 램프로 이루어집니다."
+msgid "In hall 1, pins and drops moved to make pictures. Here one beam draws the whole picture. Next is the MicroLED wall in hall 3, where the picture is made of tiny lamps."
+msgstr "제1전시실에서는 핀과 방울이 움직여 그림을 만들었습니다. 여기서는 빔 한 줄기가 그림 전체를 그립니다. 다음 지점은 제3전시실의 마이크로 LED 벽입니다. 그곳에서는 아주 작은 램프들이 그림을 만듭니다."
 
 #: tour-women
 #. Guided tour, at the piece MicroLED: the title of this part.
@@ -13683,7 +13707,7 @@ msgstr "앞에 있는 벽은 LED로 이루어져 있고, 하나하나는 너무 
 #. Guided tour, at the piece MicroLED: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.microled.text.2"
 msgid "Jingyu Lin and Hongxing Jiang are physicists. By their own account, their team at Kansas State University saw blue light from a microLED in August 1999. They published it in 2000. They are also a married couple, and the idea began as a question at their dinner table: what would happen to an LED shrunk to thousandths of a millimetre?"
-msgstr "징위 린과 훙싱 장은 물리학자입니다. 두 사람의 말에 따르면, 캔자스 주립 대학교의 두 사람 팀은 1999년 8월에 마이크로 LED에서 나오는 푸른 빛을 보았습니다. 2000년에 이를 발표했습니다. 두 사람은 부부이기도 하고, 이 생각은 저녁 식탁에서 나온 질문에서 시작되었습니다. LED를 천분의 몇 밀리미터로 줄이면 어떻게 될까요?"
+msgstr "징위 린과 훙싱 장은 물리학자입니다. 두 사람의 말에 따르면, 캔자스 주립 대학교의 연구팀은 1999년 8월에 마이크로 LED에서 나오는 푸른빛을 보았습니다. 2000년에 이를 발표했습니다. 두 사람은 부부이기도 합니다. 이 생각은 저녁 식탁에서 나온 질문에서 시작되었습니다. LED를 천분의 몇 밀리미터까지 줄이면 어떻게 될까요?"
 
 #: tour-women
 #. Guided tour, at the piece MicroLED: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13700,14 +13724,14 @@ msgstr "크기가 정하는 색"
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.quantum-dot.text.1"
-msgid "This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. The size of a crystal alone sets its colour."
-msgstr "이것은 잘라 열어 크게 확대한 화소 하나입니다. 기판의 램프에서 파란빛이 올라옵니다. 왼쪽 우물에서는 큰 결정이 그 빛을 빨강으로 바꿉니다. 가운데 우물에서는 작은 결정이 초록으로 바꿉니다. 오른쪽 우물에는 결정이 없어서 파란빛이 그대로 지나갑니다. 결정의 크기만으로 색이 정해집니다."
+msgid "This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. For crystals of the same material, size alone sets the colour."
+msgstr "이것은 잘라 열어 크게 확대한 화소 하나입니다. 기판의 램프에서 파란빛이 올라옵니다. 왼쪽 칸에서는 큰 결정이 그 빛을 빨강으로 바꿉니다. 가운데 칸에서는 작은 결정이 초록으로 바꿉니다. 오른쪽 칸에는 결정이 없어서 파란빛이 그대로 지나갑니다. 같은 재료로 만든 결정이라면 크기만으로 색이 정해집니다."
 
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.quantum-dot.text.2"
-msgid "The crystals are called quantum dots. Most screens use them as this model does, to turn blue light into red and green. In 1994, at Berkeley, Vicki Colvin and two colleagues took another route. They made a layer of dots glow by passing a current through it. Her name stands first on the paper of 1994."
-msgstr "이 결정을 양자점이라고 합니다. 대부분의 화면은 이 모델처럼, 파란빛을 빨강과 초록으로 바꾸는 데 양자점을 씁니다. 1994년 버클리에서 비키 콜빈과 두 동료는 다른 길을 택했습니다. 양자점의 층에 전류를 흘려 빛나게 한 것입니다. 1994년 논문에는 그녀의 이름이 맨 앞에 있습니다."
+msgid "The crystals are called quantum dots. Most screens use them as this model does, to turn blue light into red and green. In 1994, at Berkeley, Vicki Colvin and two colleagues took another route. They made a layer of dots glow by passing a current through it. Colvin's name stands first on the 1994 paper."
+msgstr "이 결정을 양자점이라고 합니다. 대부분의 화면은 이 모델처럼 파란빛을 빨강과 초록으로 바꾸는 데 양자점을 씁니다. 1994년 버클리에서 비키 콜빈과 두 동료는 다른 길을 택했습니다. 양자점의 층에 전류를 흘려 빛나게 한 것입니다. 1994년 논문에는 콜빈의 이름이 맨 앞에 있습니다."
 
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13730,8 +13754,8 @@ msgstr "천을 보세요. 그 뒤에서 불꽃이 타고, 불꽃과 천 사이�
 #: tour-women
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.shadow-play.text.2"
-msgid "Nobody knows who first did this. It is recorded in Java and in China about a thousand years ago, and it is performed today. Holes cut through a figure let the light pass and draw an eye or a feather inside the shadow. In Berlin, Lotte Reiniger cut figures from black card and filmed them a frame at a time. Her Adventures of Prince Achmed, of 1926, is the oldest surviving animated feature, and her name is in its credits for the silhouettes. Stay a minute: the cloth plays a second act in her manner."
-msgstr "누가 처음 했는지는 아무도 모릅니다. 자바와 중국에서 약 천 년 전의 기록이 있고, 오늘날에도 공연됩니다. 인형에 구멍을 뚫으면 빛이 지나가 그림자 안에 눈이나 깃털을 그립니다. 베를린에서 Lotte Reiniger는 검은 판지로 인형을 오려 한 프레임씩 촬영했습니다. 1926년의 「아흐메드 왕자의 모험」은 현존하는 가장 오래된 장편 애니메이션이고, 실루엣 크레디트에 그녀의 이름이 있습니다. 1분만 기다려 보세요. 천 위에서 그녀의 방식으로 제2막이 펼쳐집니다."
+msgid "Nobody knows who first did this. It is recorded in Java and in China about a thousand years ago, and it is performed today. Holes cut through a figure let the light pass and draw an eye or a feather inside the shadow. In Germany, Lotte Reiniger cut figures from black card and filmed them a frame at a time. Her 1926 film, The Adventures of Prince Achmed, is the oldest surviving animated feature. She directed it and made its silhouettes. Stay a minute: the cloth plays a second act in her manner."
+msgstr "누가 처음 했는지는 아무도 모릅니다. 자바와 중국에서 약 천 년 전의 기록이 있고, 오늘날에도 공연됩니다. 인형에 구멍을 뚫으면 빛이 지나가 그림자 안에 눈이나 깃털을 그립니다. 독일에서 로테 라이니거는 검은 판지로 인형을 오려 한 프레임씩 촬영했습니다. 라이니거가 감독하고 실루엣을 만든 1926년 영화 「아흐메드 왕자의 모험」은 현존하는 가장 오래된 장편 애니메이션입니다. 1분만 기다려 보세요. 천 위에서 라이니거의 방식으로 제2막이 펼쳐집니다."
 
 #: tour-women
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13748,20 +13772,20 @@ msgstr "레이저로 그리기"
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.1"
-msgid "Follow the beams from left to right. Three lasers merge into one white beam. Two small mirrors on fast motors steer it, and your eye joins the moving dot into a drawing on the wall."
-msgstr "빔을 왼쪽에서 오른쪽으로 따라가 보세요. 레이저 세 대가 한 줄기의 흰 빔으로 합쳐집니다. 빠른 모터에 달린 작은 거울 두 장이 그 방향을 바꾸고, 눈은 움직이는 점을 이어 벽 위의 그림으로 봅니다."
+msgid "Follow the beams from left to right. Three lasers merge into one white beam. Two rapidly tilting mirrors steer it, and your eye joins the moving dot into a drawing on the wall."
+msgstr "빔을 왼쪽에서 오른쪽으로 따라가 보세요. 레이저 세 대가 한 줄기의 흰 빔으로 합쳐집니다. 빠르게 기울어지는 거울 두 장이 그 방향을 바꾸고, 눈에는 움직이는 점이 이어져 벽 위의 그림으로 보입니다."
 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.2"
-msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. The two started the company that made Laserium, and Garmire was its president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
-msgstr "명판에는 요제프 오스토야코트코프스키의 이름이 있습니다. 1968년 애들레이드에서 초기의 레이저 쇼를 올린 사람입니다. 캘리포니아 공과대학교의 물리학자 엘사 가마이어는 레이저 영상을 만들었습니다. 영화 제작자 아이번 드라이어가 1970년 말부터 그 영상을 촬영했습니다. 두 사람은 레이저리움을 만든 회사를 세웠고, 가마이어가 그 회사의 사장이었습니다. 레이저리움은 1973년 로스앤젤레스의 그리피스 천문대에서 문을 열었습니다."
+msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. The two started the company that made Laserium, and Garmire was its first president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
+msgstr "명판에는 요제프 오스토야 코트코프스키의 이름이 있습니다. 1968년 애들레이드에서 초기의 레이저 쇼를 올린 사람입니다. 캘리포니아 공과대학교의 물리학자 엘사 가마이어는 레이저 영상을 만들었습니다. 영화 제작자 아이번 드라이어가 1970년 말부터 그 영상을 촬영했습니다. 두 사람은 레이저리움을 만든 회사를 세웠고, 가마이어가 초대 사장이었습니다. 레이저리움은 1973년 로스앤젤레스의 그리피스 천문대에서 문을 열었습니다."
 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.3"
-msgid "In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it can draw on anything: clouds, buildings, smoke. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes."
-msgstr "제2전시실에서는 전자 빔이 관 안에서 그림을 그렸습니다. 이 빔은 빛이고, 구름이든 건물이든 연기든 어디에나 그릴 수 있습니다. 같은 전시실에서 몇 걸음만 가면, 흰 석고 입체들에 맞게 오려 낸 그림이 있습니다."
+msgid "In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it needs no tube. It can draw on a wall or a dome. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes."
+msgstr "제2전시실에서는 전자 빔이 관 안에서 그림을 그렸습니다. 이 빔은 빛이므로 관이 필요 없습니다. 벽이나 돔에도 그림을 그릴 수 있습니다. 같은 전시실에서 몇 걸음만 가면, 흰 석고 입체들에 맞게 오려 낸 그림이 있습니다."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: the title of this part.
@@ -13772,14 +13796,14 @@ msgstr "꼭 맞게 오려 낸 그림"
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.projection-mapping.text.1"
-msgid "Find the switch marked Daylight and turn it off. By day this picture is barely visible. The projector on the tripod is an ordinary one. The work is in the picture, which is cut to fit the shapes it lands on. Each shape gets its own pattern, and no light falls on the floor."
-msgstr "햇빛이라고 적힌 스위치를 찾아 끄세요. 낮에는 이 그림이 거의 보이지 않습니다. 삼각대 위의 프로젝터는 평범한 프로젝터입니다. 공은 그림에 들어 있습니다. 그림은 빛이 닿는 입체에 맞게 오려 낸 것입니다. 입체마다 자기 무늬를 받고, 바닥에는 빛이 떨어지지 않습니다."
+msgid "Find the daylight control with the sun or moon icon and turn the daylight off. By day this picture is barely visible. The projector on the tripod is an ordinary one. The work is in the picture, which is cut to fit the shapes it lands on. Each shape gets its own pattern, and no light falls on the floor."
+msgstr "해 또는 달 모양 아이콘이 있는 햇빛 조절 버튼을 찾아 햇빛을 끄세요. 낮에는 이 그림이 거의 보이지 않습니다. 삼각대 위의 프로젝터는 평범한 프로젝터입니다. 비결은 그림에 있습니다. 그림은 빛이 닿는 입체에 맞게 오려 낸 것입니다. 입체마다 알맞은 무늬가 비치고, 바닥에는 빛이 떨어지지 않습니다."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.projection-mapping.text.2"
-msgid "In 1969 the Haunted Mansion at Disneyland used this for its singing busts. The faces of singers were filmed, and the film was projected onto plaster busts of the same faces. In the same house a crystal ball holds a blank head. Leota Toombs, an artist at the Disney design workshop, gave it her face. No paper or patent carries her name here. The film on that head is of her."
-msgstr "1969년 디즈니랜드의 헌티드 맨션은 노래하는 흉상에 이 방법을 썼습니다. 가수들의 얼굴을 촬영하고, 그 필름을 같은 얼굴을 본뜬 석고 흉상에 비추었습니다. 같은 저택에는 민얼굴 머리가 든 수정 구슬이 있습니다. 디즈니의 설계 공방에서 일한 미술가 리오타 툼스가 그 머리에 자기 얼굴을 주었습니다. 여기서는 어떤 논문이나 특허에도 그녀의 이름이 없습니다. 그 머리에 비치는 필름이 바로 그녀입니다."
+msgid "In 1969 the Haunted Mansion at Disneyland used this for its singing busts. The faces of singers were filmed, and the film was projected onto plaster busts of the same faces. In the same house a crystal ball holds a blank head. Leota Toombs, an artist at the Disney design workshop, gave it her face. No paper or patent carries her name here. The face projected onto that head is hers."
+msgstr "1969년 디즈니랜드의 헌티드 맨션은 노래하는 흉상에 이 방법을 썼습니다. 가수들의 얼굴을 촬영하고, 그 필름을 같은 얼굴을 본뜬 석고 흉상에 비추었습니다. 같은 저택에는 이목구비가 없는 머리가 든 수정 구슬이 있습니다. 디즈니의 설계 공방에서 일한 미술가 리오타 툼스가 그 머리에 자기 얼굴을 빌려주었습니다. 여기서는 어떤 논문이나 특허에도 툼스의 이름이 없습니다. 그 머리에 비치는 얼굴이 바로 툼스의 얼굴입니다."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13796,20 +13820,20 @@ msgstr "휘어지는 지면"
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.1"
-msgid "This is the page of an e-reader. It makes no light. Millions of capsules hold black and white pigment, and a voltage pulls one colour to the top. Watch the page for a moment. Every 15 seconds it resets, with a flash of black and then of white. In between, it holds the page with no power."
-msgstr "이것은 전자책 단말기의 지면입니다. 스스로 빛을 내지 않습니다. 수백만 개의 캡슐에 검은 안료와 흰 안료가 들어 있고, 전압이 한 색을 위로 끌어올립니다. 지면을 잠시 지켜보세요. 15초마다 검은색, 이어서 흰색으로 번쩍이며 새로 그려집니다. 그 사이에는 전력 없이 지면을 유지합니다."
+msgid "This is the page of an e-reader. It makes no light. Millions of capsules hold oppositely charged black and white pigments, and a voltage pulls one colour to the top. Watch the page for a moment. Every 15 seconds it resets, with a flash of black and then of white. In between, it holds the page with no power."
+msgstr "이것은 전자책 단말기의 지면입니다. 스스로 빛을 내지 않습니다. 수백만 개의 캡슐에 서로 반대되는 전하를 띤 검은 안료와 흰 안료가 들어 있고, 전압이 한 색을 위로 끌어올립니다. 지면을 잠시 지켜보세요. 15초마다 검은색, 이어서 흰색으로 번쩍이며 새로 그려집니다. 그 사이에는 전력을 쓰지 않고도 그림이 남아 있습니다."
 
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.2"
-msgid "The plate names Barrett Comiskey, J. D. Albert and Joseph Jacobson, who developed this ink at the MIT Media Lab from the middle of the 1990s. In 2001, at Bell Laboratories, John Rogers and Zhenan Bao laid it on a sheet of plastic. With a rubber stamp they printed 256 plastic transistors on the sheet, one for each dot of the picture. The page could bend. Bao is a chemist who designs plastics that carry a current."
-msgstr "명판에는 배럿 코미스키, J. D. 앨버트, 조지프 제이컵슨의 이름이 있습니다. 1990년대 중반부터 MIT 미디어랩에서 이 잉크를 개발한 사람들입니다. 2001년 벨 연구소에서 존 로저스와 제난 바오가 이 잉크를 플라스틱 시트 위에 입혔습니다. 두 사람은 고무도장으로 시트 위에 플라스틱 트랜지스터 256개를 찍었습니다. 화면의 점 하나에 하나씩입니다. 지면은 휘어질 수 있었습니다. 바오는 전기가 통하는 플라스틱을 설계하는 화학자입니다."
+msgid "The plate names Barrett Comiskey, J. D. Albert and Joseph Jacobson, who developed this ink at the MIT Media Lab from the middle of the 1990s. In 2001, at Bell Laboratories, John Rogers, Zhenan Bao and their colleagues printed 256 plastic transistors on a sheet of plastic with a rubber stamp, one for each dot of the picture. They laid the ink over them. The page could bend. Bao is a chemist who designs plastics that carry a current."
+msgstr "명판에는 배럿 코미스키, 제이 디 앨버트, 조지프 제이컵슨의 이름이 있습니다. 1990년대 중반부터 MIT 미디어랩에서 이 잉크를 개발한 사람들입니다. 2001년 벨 연구소에서 존 로저스와 제난 바오를 비롯한 연구진은 고무도장으로 플라스틱 시트 위에 플라스틱 트랜지스터 256개를 찍었습니다. 화면의 점 하나에 하나씩입니다. 그 위에 잉크를 입혔습니다. 지면을 구부릴 수 있었습니다. 바오는 전기가 통하는 플라스틱을 설계하는 화학자입니다."
 
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.3"
-msgid "The ink is slow, which suits a page. The next stop, in this hall, is a display of the same kind that became fast enough for video. Go to the electrowetting display."
-msgstr "이 잉크는 느리지만, 지면에는 그것이 어울립니다. 이 전시실의 다음 지점은 같은 종류이면서 동영상을 보여 줄 만큼 빨라진 디스플레이입니다. 전기 습윤 디스플레이로 가세요."
+msgid "The ink is slow, which suits a page. The next stop, in this hall, also uses reflected light, but it became fast enough for video. Go to the electrowetting display."
+msgstr "이 잉크는 느리지만, 지면에는 그것이 어울립니다. 이 전시실의 다음 지점도 반사된 빛을 사용하지만, 동영상을 보여 줄 만큼 빨라졌습니다. 전기 습윤 디스플레이로 가세요."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: the title of this part.
@@ -13820,20 +13844,20 @@ msgstr "기름과 물"
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.1"
-msgid "These are 12 cells, greatly enlarged. Each holds a drop of dyed oil under water. With no voltage, the oil spreads out and the cell shows its colour. With a voltage, the water pushes the oil into a corner. Watch one cell switch. The oil does not disappear. It gathers in the corner and stands higher."
-msgstr "크게 확대한 셀 12개입니다. 셀마다 물 아래에 색을 입힌 기름방울이 들어 있습니다. 전압이 없으면 기름이 퍼져서 셀이 그 색을 보입니다. 전압이 걸리면 물이 기름을 구석으로 밀어냅니다. 셀 하나가 전환하는 모습을 보세요. 기름은 사라지지 않습니다. 구석에 모여 더 높이 솟습니다."
+msgid "These are 12 cells, greatly enlarged. Each holds a drop of dyed oil under water, on a white floor. With no voltage, the oil spreads out and the cell shows its colour. With a voltage, the water spreads across the floor, pushing the oil into a corner and revealing the white underneath. Watch one cell switch. The oil does not disappear. It gathers in the corner and stands higher."
+msgstr "크게 확대한 셀 12개입니다. 셀마다 흰 바닥 위에 물로 덮인 색색의 기름방울이 들어 있습니다. 전압이 없으면 기름이 퍼져서 셀이 그 색을 보입니다. 전압이 걸리면 물이 바닥에 퍼져 기름을 구석으로 밀어내고, 아래의 흰 면이 드러납니다. 셀 하나가 전환하는 모습을 보세요. 기름은 사라지지 않습니다. 구석에 모여 더 높이 솟습니다."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.2"
-msgid "At the first stop a voltage bent a crystal and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed this display at Bell Laboratories in 1981, in a paper and a patent the same year. Hackwood's name went further: Cambridge's Centre for Science and Policy credits her with naming the effect, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made it fast enough for video."
-msgstr "첫 지점에서는 전압이 결정을 휘게 해서 핀을 들어 올렸습니다. 여기서는 전압이 걸리면 물이 기름을 옆으로 밀어냅니다. 수전 해크우드와 제라르도 베니는 1981년 벨 연구소에서 이 디스플레이를 제안했습니다. 같은 해의 논문과 특허입니다. 해크우드의 이름은 더 멀리 갔습니다. 케임브리지의 Centre for Science and Policy는 이 효과의 이름, 전기 습윤을 그녀가 지었다고 봅니다. 명판의 연도인 2003년은 네덜란드의 한 연구소가 이것을 동영상을 보여 줄 만큼 빠르게 만든 해입니다."
+msgid "At the first stop a voltage bent a reed and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed displays based on this effect at Bell Laboratories in 1981. They published a paper and filed a patent with another colleague that year. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect itself, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made an oil-and-water display fast enough for video."
+msgstr "첫 지점에서는 전압이 얇은 판을 휘게 해서 핀을 들어 올렸습니다. 여기서는 전압이 걸리면 물이 기름을 옆으로 밀어냅니다. 수전 해크우드와 제라르도 베니는 1981년 벨 연구소에서 이 효과를 이용한 디스플레이를 제안했습니다. 같은 해 논문을 발표하고, 또 한 명의 동료와 함께 특허를 출원했습니다. 케임브리지 대학교 과학정책센터는 전기 습윤이라는 효과의 이름을 해크우드가 지었다고 설명합니다. 명판의 연도인 2003년은 네덜란드의 한 연구소가 기름과 물을 쓰는 디스플레이를 동영상을 보여 줄 만큼 빠르게 만든 해입니다."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.3"
-msgid "There is one more stop in this hall. Go to the electrochromic display, a printed label that shows the minutes."
-msgstr "이 전시실에 지점이 하나 더 있습니다. 전기 변색 디스플레이로 가세요. 분을 보여 주는 인쇄 라벨입니다."
+msgid "There are two more stops in this hall. Go to the electrochromic display, a printed label that shows the minutes."
+msgstr "이 전시실에 지점이 두 곳 더 있습니다. 전기 변색 디스플레이로 가세요. 분을 보여 주는 인쇄 라벨입니다."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: the title of this part.
@@ -13844,18 +13868,42 @@ msgstr "한 층씩"
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.1"
-msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves atoms. It pushes charged atoms into the printed film, and the film darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label carries the same film."
-msgstr "이 인쇄 라벨은 정시에서 몇 분이 지났는지를 보여 줍니다. 이 전시실에서 전압은 안료를 움직였고, 그다음에는 기름을 움직였습니다. 여기서는 원자를 움직입니다. 전하를 띤 원자를 인쇄된 막 안으로 밀어 넣으면 막이 짙어집니다. 분이 바뀌기를 기다리세요. 앞의 숫자가 옅어지고, 새 숫자가 몇 초에 걸쳐 짙어집니다. 라벨 뒤의 유리판에도 같은 막이 입혀져 있습니다."
+msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves ions, electrically charged atoms or molecules. Their movement changes the chemistry of the printed film, and it darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label uses the same principle to control how much light passes through."
+msgstr "이 인쇄 라벨은 매시 0분부터 몇 분이 지났는지를 보여 줍니다. 이 전시실에서 전압은 안료를 움직였고, 그다음에는 기름을 움직였습니다. 여기서는 이온, 즉 전하를 띤 원자나 분자를 움직입니다. 이들의 움직임으로 인쇄된 막의 화학적 성질이 변하고, 색이 짙어집니다. 분 표시가 바뀌기를 기다리세요. 앞의 숫자가 옅어지고, 새 숫자가 몇 초에 걸쳐 짙어집니다. 라벨 뒤의 유리판도 같은 원리로 통과하는 빛의 양을 조절합니다."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.2"
-msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built such films in another way: one molecular layer at a time. His thesis of 2003 found them generally better in contrast and in switching than films made in other ways. By combining materials he also made films of more than one colour. The thesis carries his name. Hers is on it as the one who supervised it."
-msgstr "명판에는 S. K. 데브의 이름이 있습니다. 1960년대에 시작한 산화 텅스텐 막에 관한 그의 연구에서 이런 디스플레이가 시작되었습니다. 매사추세츠 공과대학교에서 폴라 해먼드는 딘 들롱샴을 지도했고, 들롱샴은 그런 막을 다른 방법으로 만들었습니다. 분자층을 한 층씩 쌓은 것입니다. 그의 2003년 학위 논문은 이 막이 다른 방법으로 만든 막보다 대비와 전환에서 대체로 낫다고 보았습니다. 재료를 조합해 두 가지 이상의 색을 내는 막도 만들었습니다. 논문에는 그의 이름이 있습니다. 그녀의 이름은 지도 교수로 올라 있습니다."
+msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built electrochromic films one molecular layer at a time. His 2003 thesis found generally better contrast and switching than in films of the same materials made by other methods. Paula Hammond is named on the thesis as his supervisor."
+msgstr "명판에는 에스 케이 데브의 이름이 있습니다. 1960년대에 시작한 산화 텅스텐 막에 관한 그의 연구에서 이런 디스플레이가 시작되었습니다. 매사추세츠 공과대학교에서 폴라 해먼드는 딘 들롱샴을 지도했습니다. 들롱샴은 전기 변색 막을 분자층 한 층씩 쌓아서 만들었습니다. 2003년 학위 논문에서는 같은 재료를 다른 방법으로 만든 막에 비해 대체로 대비와 전환 성능이 뛰어나다고 밝혔습니다. 해먼드는 논문에 지도 교수로 기재되어 있습니다."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.3"
+msgid "Stay in hall 5 for photochromic paint. There, light changes the colour, rather than a voltage."
+msgstr "제5전시실에 머물러 광변색 페인트로 가세요. 그곳에서는 전압이 아니라 빛이 색을 바꿉니다."
+
+#: tour-women
+#. Guided tour, photochromic-paint: title.
+msgctxt "tour.women.photochromic-paint.title"
+msgid "Writing with light"
+msgstr "빛으로 쓰기"
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.1"
+msgid "Watch the clock appear on the painted board. Watch the small violet indicator on the projector. When it goes out, the writing has stopped. The clock is still there. It fades as the paint returns to its original colour. The model speeds up this sequence."
+msgstr "페인트를 칠한 판에 시계가 나타나는 모습을 보세요. 프로젝터의 작은 보라색 표시등에 주목하세요. 표시등이 꺼지면 쓰기가 끝난 것입니다. 그래도 시계는 남아 있습니다. 페인트가 원래 색으로 돌아오면서 시계가 흐려집니다. 모델은 이 과정을 빠르게 보여 줍니다."
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.2"
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. Ultraviolet light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
+msgstr "2022년 미시간 대학교의 아마니 알카이얄리, 제일린 허스코비츠와 두 동료가 유비크로믹스라는 시스템을 발표했습니다. 알카이얄리가 논문의 제1저자입니다. 제4전시실의 투사 영상과 달리 프로젝터가 쓰기를 멈춰도 그림이 남습니다. 자외선이 페인트의 색을 바꾸고, 평범한 실내 조명 아래에서 쓰인 내용을 읽을 수 있습니다. 페인트를 칠한 표면을 잠시 디스플레이로 사용할 수 있는 것입니다."
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.3"
 msgid "That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air."
 msgstr "인쇄물처럼 작동하는 디스플레이는 이것이 마지막이었습니다. 다음은 제6전시실, 공중입니다. 환영 전송기로 가세요. 그곳에서는 그림이 허공에 떠 있습니다."
 
@@ -13868,14 +13916,14 @@ msgstr "거기에 없는 전구"
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.illusion-transmitter.text.1"
-msgid "Look at the two boxes. On the left, a real bulb hangs hidden under the socket, and a curved mirror stands its picture in the empty socket above. On the right there is no bulb, only the picture, sent across by a camera and a second mirror. Watch the left bulb go dark. The picture on the right follows."
-msgstr "상자 두 개를 보세요. 왼쪽에는 진짜 전구가 소켓 아래에 숨어 매달려 있고, 굽은 거울이 그 상을 위의 빈 소켓에 세웁니다. 오른쪽에는 전구가 없고 상만 있습니다. 카메라와 두 번째 거울이 보내온 상입니다. 왼쪽 전구가 꺼지는 모습을 보세요. 오른쪽의 상도 따라 꺼집니다."
+msgid "Look at the two boxes. On the left, a real bulb hangs hidden under the socket, and a concave mirror stands its picture in the empty socket above. On the right there is no bulb, only the picture. A camera sends the image to a hidden projector, and a second concave mirror brings it into view. Watch the left bulb go dark. The picture on the right follows."
+msgstr "상자 두 개를 보세요. 왼쪽에는 진짜 전구가 소켓 아래에 숨어 있고, 오목 거울이 그 영상을 위의 빈 소켓에 나타나게 합니다. 오른쪽에는 전구가 없고 영상만 있습니다. 카메라가 영상을 숨겨진 프로젝터로 보내고, 두 번째 오목 거울을 통해 영상이 나타납니다. 왼쪽 전구가 꺼지는 모습을 보세요. 오른쪽의 영상도 꺼집니다."
 
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.illusion-transmitter.text.2"
-msgid "In hall 3 a question was asked at a dinner table. This one was asked at an exhibition, in 1976. Valerie Thomas saw a curved mirror make a bulb seem to glow after it had been taken out of its socket, and she asked whether the picture could be sent. When she invented the illusion transmitter, she was managing the image-processing systems for Landsat at NASA. Four years after that exhibition, the patent was granted in her name."
-msgstr "제3전시실에서는 저녁 식탁에서 질문이 나왔습니다. 이번 질문은 1976년, 어느 전시회에서 나왔습니다. 밸러리 토머스는 굽은 거울이 소켓에서 빼낸 전구를 아직 빛나는 것처럼 보이게 하는 것을 보고, 그 상을 보낼 수 있을지 물었습니다. 환영 전송기를 발명할 때 토머스는 NASA에서 랜드샛의 영상 처리 시스템을 관리하고 있었습니다. 그 전시회 4년 뒤, 특허가 그녀의 이름으로 나왔습니다."
+msgid "In hall 3 a question was asked at a dinner table. This one was asked at an exhibition, in 1976. Valerie Thomas saw a curved mirror make a bulb seem to glow after it had been taken out of its socket, and she asked whether the picture could be sent. When she invented the illusion transmitter, she was managing the image-processing systems for the Landsat satellites at NASA. Four years after that exhibition, the patent was granted in her name."
+msgstr "제3전시실에서는 저녁 식탁에서 질문이 나왔습니다. 이번 질문은 1976년, 어느 전시회에서 나왔습니다. 밸러리 토머스는 굽은 거울이 소켓에서 빼낸 전구를 아직 빛나는 것처럼 보이게 하는 것을 보고, 그 영상을 보낼 수 있을지 생각했습니다. 환영 전송기를 발명할 때 토머스는 NASA에서 랜드샛 위성의 영상 처리 시스템을 관리하고 있었습니다. 그 전시회 4년 뒤, 토머스의 이름으로 특허가 등록되었습니다."
 
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13892,20 +13940,20 @@ msgstr "유리 안에 그리기"
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.1"
-msgid "Start with the stack of clear sheets. The figure in it is a knot. One sheet at a time turns milky and catches its slice of the picture. Nothing moves."
-msgstr "투명한 판을 쌓은 것부터 보세요. 그 안의 도형은 매듭입니다. 판이 한 번에 한 장씩 뿌옇게 변하며 그림의 단면 하나를 받습니다. 움직이는 것은 아무것도 없습니다."
+msgid "Start with the stack of clear sheets. One sheet at a time turns milky to catch its slice of the knot. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
+msgstr "투명한 판을 쌓은 것부터 보세요. 판이 한 장씩 뿌옇게 변하며 매듭의 단면 하나를 받습니다. 이제 그 옆의 유리 덩어리를 보세요. 유리는 보이지 않는 두 적외선 레이저 빔이 교차하는 곳에서만 빛납니다. 모델에서는 빨간색으로 표시했습니다. 두 디스플레이 모두 화면을 움직이지 않고 공간 한 덩어리를 영상으로 채웁니다."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.2"
-msgid "Now look beside the stack, at the block of glass. It glows only where two invisible beams cross, and the model draws them in red. A beam of electrons drew in hall 2, and a laser in hall 4. Here the point where two beams cross does the drawing, in three dimensions."
-msgstr "이제 쌓은 판 옆의 유리 덩어리를 보세요. 유리는 보이지 않는 두 빔이 엇갈리는 곳에서만 빛나고, 모델은 그 빔을 빨갛게 그려 보입니다. 제2전시실에서는 전자 빔이, 제4전시실에서는 레이저가 그림을 그렸습니다. 여기서는 두 빔이 엇갈리는 점이 3차원으로 그림을 그립니다."
+msgid "Elizabeth Downing and three colleagues drew coloured points of light inside glass in this way. Their paper appeared in Science in 1996 with Downing's name first. The prototype was a cube about 15 millimetres on each side, and the model shows it many times that size."
+msgstr "엘리자베스 다우닝과 세 동료는 이 방법으로 유리 안에 색이 있는 빛점을 그렸습니다. 이들의 논문은 1996년 『사이언스』에 실렸고, 다우닝의 이름이 맨 앞에 있었습니다. 시제품은 한 변이 약 15밀리미터인 정육면체였고, 모델은 그것을 여러 배 크게 보여 줍니다."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.3"
-msgid "Elizabeth Downing and three colleagues drew coloured points of light inside glass in this way. Their paper appeared in Science in 1996 with Downing's name first. The prototype was a cube about 15 millimetres on each side, and the model shows it many times that size. The next stop is holography, in hall 7."
-msgstr "엘리자베스 다우닝과 세 동료는 이 방법으로 유리 안에 색이 있는 빛점을 그렸습니다. 이들의 논문은 1996년 『사이언스』에 실렸고, 다우닝의 이름이 맨 앞에 있었습니다. 시제품은 한 변이 약 15밀리미터인 정육면체였고, 모델은 그것을 여러 배 크게 보여 줍니다. 다음 지점은 제7전시실의 홀로그래피입니다."
+msgid "A beam of electrons drew in hall 2, and a laser in hall 4. Here two crossing beams do the drawing. The next stop is holography, in hall 7."
+msgstr "제2전시실에서는 전자 빔이, 제4전시실에서는 레이저가 그림을 그렸습니다. 여기서는 교차하는 두 빔이 그림을 그립니다. 다음 지점은 제7전시실의 홀로그래피입니다."
 
 #: tour-women
 #. Guided tour, at the piece Holography: the title of this part.
@@ -13916,20 +13964,20 @@ msgstr "빛 그 자체"
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.1"
-msgid "Look through the glass plate. A toy engine seems to stand behind it. Move to one side, and you see around the engine. It is not behind the glass. A hologram records the light itself. In hall 4 a laser drew the picture. Here a laser only lights the plate, and the plate sends out the same light waves that the engine did."
-msgstr "유리 건판 너머를 보세요. 장난감 기관차가 그 뒤에 서 있는 것처럼 보입니다. 옆으로 움직이면 기관차의 둘레가 보입니다. 기관차는 유리 뒤에 있지 않습니다. 홀로그램은 빛 그 자체를 기록합니다. 제4전시실에서는 레이저가 그림을 그렸습니다. 여기서 레이저는 건판을 비추기만 하고, 건판은 기관차가 내보냈던 것과 같은 빛의 파동을 내보냅니다."
+msgid "Look through the glass plate. A toy engine seems to stand behind it. Move to one side, and you see around the engine. It is not behind the glass. A hologram records an interference pattern made by light waves. In hall 4 a laser drew the picture. Here a laser only lights the plate, and the plate sends out the same light waves that the engine did."
+msgstr "유리 건판 너머를 보세요. 장난감 기관차가 그 뒤에 서 있는 것처럼 보입니다. 옆으로 움직이면 기관차의 옆면이 보입니다. 기관차는 유리 뒤에 있지 않습니다. 홀로그램은 빛의 파동이 만드는 간섭무늬를 기록합니다. 제4전시실에서는 레이저가 그림을 그렸습니다. 여기서 레이저는 건판을 비추기만 하고, 건판은 기관차가 내보냈던 것과 같은 빛의 파동을 내보냅니다."
 
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.2"
-msgid "Dennis Gabor conceived holography in 1947 and published it in 1948. Twenty years after that, Margaret Benyon, a painter, began to make holograms as art, and showed them a year later. Her record is her exhibitions. A hologram like this one is static. In 1989, at the MIT Media Lab, Mary Lou Jepsen wrote a master's thesis that sets out the design and the building of a holographic video display."
-msgstr "데니스 가보르는 1947년에 홀로그래피를 구상하고 1948년에 발표했습니다. 20년 뒤 화가 마거릿 베니언이 예술로서 홀로그램을 만들기 시작했고, 1년 뒤 전시했습니다. 그녀의 기록은 그 전시들입니다. 이런 홀로그램은 정지해 있습니다. 1989년 MIT 미디어랩에서 메리 루 젭슨은 홀로그래픽 동영상 디스플레이의 설계와 제작을 다룬 석사 논문을 썼습니다."
+msgid "Dennis Gabor conceived holography in 1947 and published it in 1948. Twenty years after that, Margaret Benyon, a painter, began to make holograms as art, and showed them a year later. Her exhibitions document her work. A hologram like this one is static. In 1989, at the MIT Media Lab, Mary Lou Jepsen wrote a master's thesis that sets out the design and the building of a holographic video display."
+msgstr "데니스 가보르는 1947년에 홀로그래피를 구상하고 1948년에 발표했습니다. 20년 뒤 화가 마거릿 베니언이 예술로서 홀로그램을 만들기 시작했고, 1년 뒤 전시했습니다. 전시 기록을 통해 베니언의 활동을 알 수 있습니다. 이런 홀로그램은 정지해 있습니다. 1989년 MIT 미디어랩에서 메리 루 젭슨은 홀로그래픽 동영상 디스플레이의 설계와 제작을 다룬 석사 논문을 썼습니다."
 
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
-msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the CAVE."
-msgstr "이 홀로그램은 안경이 필요 없습니다. 같은 전시실에 있는 마지막 지점은 관람객 둘레를 화면으로 둘러쌉니다. CAVE로 가세요."
+msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
+msgstr "이 홀로그램은 안경이 필요 없습니다. 같은 전시실에 있는 마지막 지점은 관람객을 화면으로 둘러쌉니다. 케이브라고 하는 방으로 가세요."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.
@@ -13940,20 +13988,20 @@ msgstr "한 사람의 머리에 맞춰 그린 방"
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.1"
-msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears shutter glasses, and the picture is drawn for its eyes. So from where you stand, the scene breaks at the corners. Press the Take the figure's place button, and it joins up."
-msgstr "방의 열린 쪽에 서세요. 벽 세 면과 바닥이 화면입니다. 안의 인형은 셔터 안경을 쓰고 있고, 그림은 인형의 눈에 맞춰 그려집니다. 그래서 여러분이 선 자리에서는 장면이 모서리에서 꺾입니다. 인형 자리에 서기 버튼을 누르면 장면이 이어집니다."
+msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure's place. The scene joins up."
+msgstr "방의 열린 쪽에 서세요. 벽 세 면과 바닥이 화면입니다. 안의 인형은 3D 안경을 쓰고 있습니다. 시스템은 인형의 눈 위치를 추적해 그 위치에 맞춰 장면을 그립니다. 지금 서 있는 자리에서는 장면이 모서리에서 어긋납니다. 가까이 보기 화면을 열고 「인형 자리에 서기」 버튼을 선택하세요. 장면이 이어집니다."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.2"
-msgid "The plate names three people of the Electronic Visualization Laboratory, at the University of Illinois at Chicago. Carolina Cruz-Neira is the first author of both papers that set out the room. The sources then part ways. A SIGGRAPH biography of 1997 calls the room her doctoral research. One of 2022 says she invented it."
-msgstr "명판에는 일리노이 대학교 시카고 Electronic Visualization Laboratory의 세 사람이 적혀 있습니다. Carolina Cruz-Neira는 이 방을 설명한 두 논문 모두의 제1저자입니다. 여기서 자료들이 갈립니다. 1997년 SIGGRAPH 약력은 이 방을 그녀의 박사 연구라고 합니다. 2022년 약력은 그녀가 발명했다고 합니다."
+msgid "The plate names three people from the Electronic Visualization Laboratory, at the University of Illinois at Chicago. Carolina Cruz-Neira is the first author of both papers that set out the room. The sources then part ways. A 1997 biography from SIGGRAPH, the computer graphics society, calls the room her doctoral research. A biography from 2022 says she invented it."
+msgstr "명판에는 일리노이 대학교 시카고 캠퍼스의 전자시각화연구소에서 일한 세 사람이 적혀 있습니다. 카롤리나 크루스네이라는 이 방을 설명한 두 논문 모두의 제1저자입니다. 여기서 자료들의 설명이 갈립니다. 컴퓨터 그래픽스 학회인 시그래프의 1997년 약력은 이 방을 크루스네이라의 박사 연구라고 합니다. 2022년 약력은 크루스네이라가 발명했다고 합니다."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.3"
 msgid "A headset, nearby in this hall, turns its screens with the head. Here the screens stay still, and the visitor walks among them. That was the last stop of the green line."
-msgstr "이 전시실 가까이에 있는 헤드셋은 머리와 함께 화면을 돌립니다. 여기서는 화면이 멈춰 있고, 관람객이 그 사이를 걷습니다. 여기가 초록 선의 마지막 지점이었습니다."
+msgstr "같은 전시실 안 가까이에 있는 헤드셋은 머리와 함께 화면을 돌립니다. 여기서는 화면이 멈춰 있고, 관람객이 그 사이를 걷습니다. 여기가 초록 선의 마지막 지점이었습니다."
 
 #: tour-women
 #. Guided tour, after the last stop: the title of this part.
@@ -13964,20 +14012,20 @@ msgstr "초록 선의 끝"
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.1"
-msgid "That is the end of the green line. It began with pins that are read by touch. It ends with a room whose walls are screens."
+msgid "That is the end of the green line. It began with pins that are read by touch. It ends with a room with screens for walls."
 msgstr "초록 선은 여기서 끝납니다. 손끝으로 읽는 핀에서 시작했습니다. 벽이 화면인 방에서 끝납니다."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "Seventeen women are named at these fourteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "이 열네 지점에는 여성 열일곱 명의 이름이 있습니다. 특허에 이름이 있는 사람도, 논문의 맨 앞에 선 사람도 있고, 한 사람은 보도로 알려져 있습니다. 이 전시실들의 라벨에는 모두 백 명이 넘는 사람의 이름이 있습니다."
+msgid "The labels at these sixteen stops name twenty-one women. Some are named on patents, and some are first authors of research papers. Others made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "이 열여섯 지점의 해설 라벨에는 여성 스물한 명의 이름이 있습니다. 특허에 이름이 있는 사람도, 연구 논문의 제1저자가 된 사람도 있습니다. 예술 작품을 만든 사람도 있습니다. 한 사람의 이야기는 뉴스 보도로 알려졌습니다. 이 전시실들의 해설 라벨에는 모두 백 명이 넘는 사람의 이름이 있습니다."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.3"
-msgid "The line passed more than forty other displays on the way. Leave the tour, and the halls are yours to walk. Every piece has its label, and its people are named on it. Thank you for taking the tour."
-msgstr "오는 길에 초록 선은 마흔 점이 넘는 다른 디스플레이를 지나왔습니다. 투어를 그만두면 전시실을 자유롭게 걸을 수 있습니다. 전시품마다 라벨이 있고, 거기에 그 일을 한 사람들의 이름이 있습니다. 투어에 함께해 주셔서 고맙습니다."
+msgid "The line passed more than forty other displays on the way. Leave the tour, and the halls are yours to walk. Every piece has a label that names the people associated with it, where their names are known. Thank you for taking the tour."
+msgstr "오는 길에 초록 선은 마흔 점이 넘는 다른 디스플레이를 지나왔습니다. 투어를 마치면 전시실을 자유롭게 걸을 수 있습니다. 전시품마다 해설 라벨이 있고, 관련된 사람들의 이름이 알려진 만큼 적혀 있습니다. 투어에 함께해 주셔서 고맙습니다."
 
 #: tour-black
 #. Title of a guided tour.
