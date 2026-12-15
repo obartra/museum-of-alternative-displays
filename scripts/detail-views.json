@@ -1,67 +1,801 @@
 {
-  "split-flap": {"camera": [1.58, 0.91, -0.134, 1.626, 0.38, -0.241, 34], "note": "A shaft joins the wheel boss to the drum. Two bands hold each motor on its shelf."},
-  "flip-disc": {"camera": [0.176, 0.17, 0.159, 0.04, 0.04, -0.007, 31], "note": "Copper windings sit on insulating bobbins around the two pole pieces beside each pivot."},
-  "water-curtain": {"camera": [0.206, 2.013, -0.195, 0.121, 2.044, 0, 36], "note": "Short feeds connect the manifold to the valve block. Each valve ends in a hex collar and a hollow brass nozzle."},
-  "mechanical-television": {"camera": [0.32, 1.54, 0.49, 0, 1.3, 0, 35], "note": "The spindle and retaining nut turn with the punched disc. Each revolution scans 30 lines."},
-  "kinetic-mirror": {"camera": [0.048, 0.008, -0.012, 0.022, 0.035, -0.046, 58], "note": "Each servo has a lead socket and two flange fasteners. Round conductors remain visible from the side."},
-  "shape-display": {"camera": [0.466, -0.51, 1.125, 0.4, -0.535, 0.9, 30], "note": "Motor cans now stand proud of the boards at the foot of all three visible banks of sliders."},
-  "braille-display": {"camera": [0.37, 0.68, -1.04, 0.16, 0.55, -1.4, 34], "note": "Both driver packages have raised leads connecting the case edges to the printed pads."},
-  "drone-show": {"camera": [-0.91, 0.059, 1.084, -1.102, 0.069, 1.012, 36], "note": "Diagonal struts brace the control tent. A receiver cable runs from the survey tripod to the desk."},
-  "cathode-ray-tube": {"camera": [1.63, 0.69, 0.32, 0.93, 0.29, -0.2, 37], "note": "The porcelain feedthrough now bolts to the base. The anode lead meets a clamped terminal."},
-  "colour-wheel-television": {"camera": [0.19, 0.51, -0.92, 0, 0.36, -0.28, 36], "note": "The rear service plate shows the six-field colour order and motor synchronisation."},
-  "vector-display": {"camera": [0.78, 0.96, -1.6, 0.49, 0.84, -0.97, 39], "note": "The X, Y and Z inputs now have bayonet lugs and insulated centres."},
-  "storage-tube": {"camera": [-0.57, 1.7, -1.24, -0.45, 1.62, -0.86, 36], "note": "The keyed serial connector has 25 staggered pins inside a flared shell and two fixing posts."},
-  "nixie-tube": {"camera": [1.964, 0.662, -0.105, 1.761, 0.564, -0.028, 44], "note": "Each numeral is an etched strip with front, back and cut edges. The stalk goes down to the mica spacer."},
-  "vacuum-fluorescent": {"camera": [1.45, 0.96, 0.43, 1.31, 0.91, 0.05, 38], "note": "Folded tabs and eyelets anchor the four filament tensioners to the right bus."},
-  "numitron": {"camera": [1.46, 1.12, -0.921, 1.14, 0.97, -0.08, 46], "note": "The terminal posts pass through the backing plate. Seven switched wires and a common return meet the base leads."},
-  "plasma-panel": {"camera": [0.24, 1.58, 0.97, 0.38, 1.979, 0.36, 30], "note": "Matched infrared emitters and receivers face across the display, so a finger can interrupt the beam."},
-  "field-emission": {"camera": [-1.41, 0.35, 0.38, -0.99, 0.125, 0.13, 33], "note": "The exposed copper rows end in separate contact pads outside the gate array."},
-  "neon-sign": {"camera": [0.84, 0.5, -0.58, 0.47, 0.21, -0.33, 38], "note": "Stepped cable glands finish the two transformer connections behind the sign."},
-  "news-zipper": {"camera": [-0.06, 0.679, -0.97, -0.28, 0.688, -0.55, 31], "note": "The rails support the strip. Each contact shoe reads the same column of type as its lamps.", "time": 2.8333333333333335},
-  "eggcrate": {"camera": [0.874, -0.347, -0.853, 0.62, -0.467, -0.389, 29], "note": "Sleeves reinforce the cable trunk at each case. Six projecting louvres cover the vents above."},
-  "led-display": {"camera": [-1.25, 0.14, -0.68, -1.014, 0, -0.27, 33], "note": "Offset hinge leaves meet the stepped cabinet door. Three knuckles share a continuous pin."},
-  "oled": {"camera": [0.555, 0.49, -0.39, 0.48, 0.512, -0.05, 32], "note": "Contact tongues distinguish the three inputs. The power lead exits through a ribbed boot."},
-  "microled": {"camera": [0.795, 1.712, 0.109, 0.74, 1.645, -0.077, 32], "note": "Bent leads connect all four sides of the driver to the board. A corner dot identifies pin one."},
-  "quantum-dot": {"camera": [0.43, 0.377, 0.69, 0.136, 0.21, 0.325, 31], "note": "The wire bond lands on metallised ceramic. A gold trace joins its pad to the current-spreading fingers."},
-  "thin-film-el": {"camera": [0.98, 0.72, -0.63, 0.55, 0.488, -0.12, 34], "note": "The rear plug has a fluted locking collar, a metal shoulder and a rubber cable seal."},
-  "transparent-display": {"camera": [0.123, 0.97, -0.54, 0, 0.93, -0.161, 39], "note": "The clock’s two winding keys have open brass wings and independent square spindles."},
-  "flexible-display": {"camera": [1.43, 0.41, 0.32, 1.093, 0.25, -0.06, 32], "note": "A curved clamp secures the sheet to the drum. A washer and hex fastener retain the ribbed handwheel."},
-  "camera-obscura": {"camera": [0.11, 0.429, -1.14, 0, 0.42, -0.91, 35], "note": "The wide lens now sits inside a turned brass bezel with two pin-spanner holes.", "time": 0},
-  "shadow-play": {"camera": [0.29, 1.11, -1.19, 0, 1.071, -0.69, 41], "note": "Three chains of interlocking links suspend the oil dish and leave the wick clear."},
-  "magic-lantern": {"camera": [0.29, 0.93, 1.03, 0, 0.829, 0.65, 32], "note": "Four stays support the chimney cap above a hollow flue with room for exhaust."},
-  "liquid-crystal": {"camera": [1.24, 0.235, 0.62, 0.754, 0.145, 0.4, 29], "note": "Each optical saddle has a captive crossbar and washer for locking the layer to its rail."},
-  "hidden-lcd": {"camera": [0.101, 0.657, 0.38, 0, 0.675, 0.08, 30], "note": "The drive wheel clears the dial and turns against a continuous track at the knurled rim."},
-  "switchable-glass": {"camera": [0.56, 0.2, 0.411, 0.886, 0.09, 0.06, 35], "note": "Separate glands guide the two leads into the driver. Four feet bridge the gap to the plinth."},
-  "micromirror": {"camera": [0.983, 0.768, 0.554, 0.762, 0.848, 0.369, 32], "note": "Two landing posts under each tilting yoke mark the limits of mirror travel."},
-  "lcos": {"camera": [0.503, 0.58, 0.69, 0.144, 0.393, 0.237, 33], "note": "Bolted corner shoes locate the splitter cube on its posts without covering the optical path."},
-  "eidophor": {"camera": [-1.282, 0.352, 0.48, -1.237, 0.1, 0.022, 34], "note": "The oil pump motor now rests on feet and carries cooling fins around the housing."},
-  "scanned-laser": {"camera": [0.73, 0.414, 0.731, 0.758, 0.17, 0.597, 34], "note": "The six blue servo trimmers gain slotted adjusters and solder tabs at the circuit board."},
-  "scanning-fiber": {"camera": [-0.646, 0.359, 0.038, -0.436, 0.143, -0.144, 32], "note": "The three input fibres enter separate ferrules. A single output leaves the mounted coupler."},
-  "projection-mapping": {"camera": [0.72, 0.52, 2.64, 0.212, 0.37, 2.135, 30], "note": "A tightening lever and metal band lock each telescoping tripod leg."},
-  "gyricon": {"camera": [1.091, 0.277, 0.48, 0.8, 0.195, 0.124, 30], "note": "Padded jaws reach the two electrode plates. The clamp knobs have raised grip ribs."},
-  "electrophoretic-ink": {"camera": [0.582, 2.32, -0.022, 0.421, 2.084, -0.206, 30], "note": "The reader’s power slider sits in a longer travel slot and has seven raised grip bars."},
-  "cholesteric-lcd": {"camera": [1.1, 0.647, -0.001, 0.95, 0.736, -0.07, 36], "note": "Rolled clip edges guide the pen onto rubber pads sized for the barrel and grip.", "time": 2},
-  "electrowetting": {"camera": [1.58, 0.774, 0.54, 1.04, 0.79, 0.083, 39], "note": "Ten studs reach the carrier outside the sealed glass walls. Each has a washer under its head."},
-  "interferometric-modulator": {"camera": [1.184, 0.348, 0.383, 0.759, 0.224, 0.059, 33], "note": "Springs curve between their collars and mirror tabs. Lower collars and padded jaws support the bottom row."},
-  "electrochromic": {"camera": [-0.079, 0.668, -0.258, 0.07, 0.477, 0.322, 32], "note": "Folded strap ends, rivets and traces join the coin-cell holder to the driver strip."},
-  "peppers-ghost": {"camera": [0.478, 0.565, 1.207, 0.81, 0.444, 1.168, 52], "note": "A steel fork with brass pivots carries the angled limelight above the pit."},
-  "lancework": {"camera": [1.695, 0.434, 0.545, 1.12, 0.206, -0.039, 34], "note": "Paired timber braces tie each tall post to the front and back of its foot."},
-  "fog-screen": {"camera": [1.62, 1.114, 0.491, 1.177, 1.023, 0, 33], "note": "Pull rings and a row of indexing holes show how the two telescoping stands lock."},
-  "illusion-transmitter": {"camera": [-0.912, 1.162, 0.363, -0.8, 0.842, 0.24, 30], "note": "The empty sender socket exposes four turns of brass thread and an insulated centre contact.", "time": 7.8},
-  "persistence-of-vision": {"camera": [0.126, 1.507, 0.432, 0.014, 1.533, 0.058, 54], "note": "The 36 LEDs sample the picture as they sweep past it. The six driver chips sit above the board.", "time": 0},
-  "swept-volume": {"camera": [0.321, 0.617, 0.975, 0, 0.498, 0.723, 35], "note": "The rotating fold mirror now has two pivot ears and a cross shaft on the support arm.", "time": 0},
-  "static-volume": {"camera": [0.916, 0.143, 0.959, 0.63, 0.09, 0.62, 33], "note": "The square legs stop above the floor on adjustable spindles, locknuts and rubber pads."},
-  "optical-trap": {"camera": [-0.742, 0.244, -0.062, -0.854, 0.165, -0.302, 37], "note": "The power supply face gains a recessed key slot, a dial pointer and a graduated scale."},
-  "acoustic-levitation": {"camera": [0.731, 1.48, -1.086, 0.57, 1.62, -0.708, 34], "note": "Twelve raised conductors run down the rear ribbon between two latched connectors."},
-  "laser-plasma": {"camera": [-1.601, 0.532, -0.455, -1.08, 0.194, -0.193, 37], "note": "The cooling umbilical now has evenly spaced ribs that follow both bends."},
-  "stereoscope": {"camera": [0.494, 0.736, 0.064, 0.156, 0.86, 0.174, 30], "note": "The folding handle now turns on a transverse pin between two brass hinge cheeks."},
-  "parallax-barrier": {"camera": [1.098, 1.57, 0.357, 0.907, 1.466, 0.069, 30], "note": "Insulating washers separate the mask glass from the metal spacers. Slotted fasteners secure each corner."},
-  "stereo-glasses": {"camera": [0.156, 1.709, 0.286, 0, 1.629, -0.012, 24], "note": "Five infrared emitters sit behind the shutter synchroniser’s red window."},
-  "lenticular": {"camera": [0.386, 0.319, -0.45, 0, 0.321, -0.537, 29], "note": "The spreader cord terminates at two brass screw eyes and clears the timber between them."},
-  "integral-imaging": {"camera": [-0.405, 0.339, -0.46, -0.06, 0.348, -0.112, 34], "note": "Both ends of the panel pivot sit in a fork with washers and a retaining nut."},
-  "holography": {"camera": [0.099, 0.444, 0.39, -0.009, 0.095, 0.067, 34], "note": "A brass index reads the bench scale beside each saddle. Ribbed knobs lock the setting."},
-  "head-mounted": {"camera": [-0.235, 1.157, -0.804, 0, 1.06, -0.509, 32], "note": "The rear strap tensioner has a ribbed circumference, an index line and a recessed hub."},
-  "cave": {"camera": [1.128, 4.058, 2.548, 0.401, 3.741, 2.136, 33], "note": "Bearing plates bridge the gap between the overhead projector and its yoke. Hex nuts retain the pivots."},
-  "retinal-display": {"camera": [0.444, 0.847, -1.425, 0.22, 0.963, -0.996, 33], "note": "The beam follows the curved retina one row at a time. The cut nerve shows the vessels and their sheath."},
-  "head-up": {"camera": [0.005, 0.82, 0.421, -0.11, 0.765, 0.19, 33], "note": "The brightness knob has raised grip ribs and a graduated arc around its white pointer."}
+  "split-flap": {
+    "camera": [
+      1.58,
+      0.91,
+      -0.134,
+      1.626,
+      0.38,
+      -0.241,
+      34
+    ],
+    "note": "A shaft joins the wheel boss to the drum. Two bands hold each motor on its shelf."
+  },
+  "flip-disc": {
+    "camera": [
+      0.176,
+      0.17,
+      0.159,
+      0.04,
+      0.04,
+      -0.007,
+      31
+    ],
+    "note": "Copper windings sit on insulating bobbins around the two pole pieces beside each pivot."
+  },
+  "water-curtain": {
+    "camera": [
+      0.206,
+      2.013,
+      -0.195,
+      0.121,
+      2.044,
+      0,
+      36
+    ],
+    "note": "Short feeds connect the manifold to the valve block. Each valve ends in a hex collar and a hollow brass nozzle."
+  },
+  "mechanical-television": {
+    "camera": [
+      0.32,
+      1.54,
+      0.49,
+      0,
+      1.3,
+      0,
+      35
+    ],
+    "note": "The spindle and retaining nut turn with the punched disc. Each revolution scans 30 lines."
+  },
+  "kinetic-mirror": {
+    "camera": [
+      0.048,
+      0.008,
+      -0.012,
+      0.022,
+      0.035,
+      -0.046,
+      58
+    ],
+    "note": "Each servo has a lead socket and two flange fasteners. Round conductors remain visible from the side."
+  },
+  "shape-display": {
+    "camera": [
+      0.466,
+      -0.51,
+      1.125,
+      0.4,
+      -0.535,
+      0.9,
+      30
+    ],
+    "note": "Motor cans now stand proud of the boards at the foot of all three visible banks of sliders."
+  },
+  "braille-display": {
+    "camera": [
+      0.37,
+      0.68,
+      -1.04,
+      0.16,
+      0.55,
+      -1.4,
+      34
+    ],
+    "note": "Both driver packages have raised leads connecting the case edges to the printed pads."
+  },
+  "drone-show": {
+    "camera": [
+      -0.91,
+      0.059,
+      1.084,
+      -1.102,
+      0.069,
+      1.012,
+      36
+    ],
+    "note": "Diagonal struts brace the control tent. A receiver cable runs from the survey tripod to the desk."
+  },
+  "cathode-ray-tube": {
+    "camera": [
+      1.63,
+      0.69,
+      0.32,
+      0.93,
+      0.29,
+      -0.2,
+      37
+    ],
+    "note": "The porcelain feedthrough now bolts to the base. The anode lead meets a clamped terminal."
+  },
+  "colour-wheel-television": {
+    "camera": [
+      0.19,
+      0.51,
+      -0.92,
+      0,
+      0.36,
+      -0.28,
+      36
+    ],
+    "note": "The rear service plate shows the six-field colour order and motor synchronisation."
+  },
+  "vector-display": {
+    "camera": [
+      0.78,
+      0.96,
+      -1.6,
+      0.49,
+      0.84,
+      -0.97,
+      39
+    ],
+    "note": "The X, Y and Z inputs now have bayonet lugs and insulated centres."
+  },
+  "storage-tube": {
+    "camera": [
+      -0.57,
+      1.7,
+      -1.24,
+      -0.45,
+      1.62,
+      -0.86,
+      36
+    ],
+    "note": "The keyed serial connector has 25 staggered pins inside a flared shell and two fixing posts."
+  },
+  "nixie-tube": {
+    "camera": [
+      1.964,
+      0.662,
+      -0.105,
+      1.761,
+      0.564,
+      -0.028,
+      44
+    ],
+    "note": "Each numeral is an etched strip with front, back and cut edges. The stalk goes down to the mica spacer."
+  },
+  "vacuum-fluorescent": {
+    "camera": [
+      1.45,
+      0.96,
+      0.43,
+      1.31,
+      0.91,
+      0.05,
+      38
+    ],
+    "note": "Folded tabs and eyelets anchor the four filament tensioners to the right bus."
+  },
+  "numitron": {
+    "camera": [
+      1.46,
+      1.12,
+      -0.921,
+      1.14,
+      0.97,
+      -0.08,
+      46
+    ],
+    "note": "The terminal posts pass through the backing plate. Seven switched wires and a common return meet the base leads."
+  },
+  "plasma-panel": {
+    "camera": [
+      0.24,
+      1.58,
+      0.97,
+      0.38,
+      1.979,
+      0.36,
+      30
+    ],
+    "note": "Matched infrared emitters and receivers face across the display, so a finger can interrupt the beam."
+  },
+  "field-emission": {
+    "camera": [
+      -1.41,
+      0.35,
+      0.38,
+      -0.99,
+      0.125,
+      0.13,
+      33
+    ],
+    "note": "The exposed copper rows end in separate contact pads outside the gate array."
+  },
+  "neon-sign": {
+    "camera": [
+      0.84,
+      0.5,
+      -0.58,
+      0.47,
+      0.21,
+      -0.33,
+      38
+    ],
+    "note": "Stepped cable glands finish the two transformer connections behind the sign."
+  },
+  "news-zipper": {
+    "camera": [
+      -0.06,
+      0.679,
+      -0.97,
+      -0.28,
+      0.688,
+      -0.55,
+      31
+    ],
+    "note": "The rails support the strip. Each contact shoe reads the same column of type as its lamps.",
+    "time": 2.8333333333333335
+  },
+  "eggcrate": {
+    "camera": [
+      0.874,
+      -0.347,
+      -0.853,
+      0.62,
+      -0.467,
+      -0.389,
+      29
+    ],
+    "note": "Sleeves reinforce the cable trunk at each case. Six projecting louvres cover the vents above."
+  },
+  "led-display": {
+    "camera": [
+      -1.25,
+      0.14,
+      -0.68,
+      -1.014,
+      0,
+      -0.27,
+      33
+    ],
+    "note": "Offset hinge leaves meet the stepped cabinet door. Three knuckles share a continuous pin."
+  },
+  "oled": {
+    "camera": [
+      0.555,
+      0.49,
+      -0.39,
+      0.48,
+      0.512,
+      -0.05,
+      32
+    ],
+    "note": "Contact tongues distinguish the three inputs. The power lead exits through a ribbed boot."
+  },
+  "microled": {
+    "camera": [
+      0.795,
+      1.712,
+      0.109,
+      0.74,
+      1.645,
+      -0.077,
+      32
+    ],
+    "note": "Bent leads connect all four sides of the driver to the board. A corner dot identifies pin one."
+  },
+  "quantum-dot": {
+    "camera": [
+      0.43,
+      0.377,
+      0.69,
+      0.136,
+      0.21,
+      0.325,
+      31
+    ],
+    "note": "The wire bond lands on metallised ceramic. A gold trace joins its pad to the current-spreading fingers."
+  },
+  "thin-film-el": {
+    "camera": [
+      0.98,
+      0.72,
+      -0.63,
+      0.55,
+      0.488,
+      -0.12,
+      34
+    ],
+    "note": "The rear plug has a fluted locking collar, a metal shoulder and a rubber cable seal."
+  },
+  "transparent-display": {
+    "camera": [
+      0.123,
+      0.97,
+      -0.54,
+      0,
+      0.93,
+      -0.161,
+      39
+    ],
+    "note": "The clock’s two winding keys have open brass wings and independent square spindles."
+  },
+  "flexible-display": {
+    "camera": [
+      1.43,
+      0.41,
+      0.32,
+      1.093,
+      0.25,
+      -0.06,
+      32
+    ],
+    "note": "A curved clamp secures the sheet to the drum. A washer and hex fastener retain the ribbed handwheel."
+  },
+  "camera-obscura": {
+    "camera": [
+      0.11,
+      0.429,
+      -1.14,
+      0,
+      0.42,
+      -0.91,
+      35
+    ],
+    "note": "The wide lens now sits inside a turned brass bezel with two pin-spanner holes.",
+    "time": 0
+  },
+  "shadow-play": {
+    "camera": [
+      0.29,
+      1.11,
+      -1.19,
+      0,
+      1.071,
+      -0.69,
+      41
+    ],
+    "note": "Three chains of interlocking links suspend the oil dish and leave the wick clear."
+  },
+  "magic-lantern": {
+    "camera": [
+      0.29,
+      0.93,
+      1.03,
+      0,
+      0.829,
+      0.65,
+      32
+    ],
+    "note": "Four stays support the chimney cap above a hollow flue with room for exhaust."
+  },
+  "liquid-crystal": {
+    "camera": [
+      1.24,
+      0.235,
+      0.62,
+      0.754,
+      0.145,
+      0.4,
+      29
+    ],
+    "note": "Each optical saddle has a captive crossbar and washer for locking the layer to its rail."
+  },
+  "hidden-lcd": {
+    "camera": [
+      0.101,
+      0.657,
+      0.38,
+      0,
+      0.675,
+      0.08,
+      30
+    ],
+    "note": "The drive wheel clears the dial and turns against a continuous track at the knurled rim."
+  },
+  "switchable-glass": {
+    "camera": [
+      0.56,
+      0.2,
+      0.411,
+      0.886,
+      0.09,
+      0.06,
+      35
+    ],
+    "note": "Separate glands guide the two leads into the driver. Four feet bridge the gap to the plinth."
+  },
+  "micromirror": {
+    "camera": [
+      0.983,
+      0.768,
+      0.554,
+      0.762,
+      0.848,
+      0.369,
+      32
+    ],
+    "note": "Two landing posts under each tilting yoke mark the limits of mirror travel."
+  },
+  "lcos": {
+    "camera": [
+      0.503,
+      0.58,
+      0.69,
+      0.144,
+      0.393,
+      0.237,
+      33
+    ],
+    "note": "Bolted corner shoes locate the splitter cube on its posts without covering the optical path."
+  },
+  "eidophor": {
+    "camera": [
+      -1.282,
+      0.352,
+      0.48,
+      -1.237,
+      0.1,
+      0.022,
+      34
+    ],
+    "note": "The oil pump motor now rests on feet and carries cooling fins around the housing."
+  },
+  "scanned-laser": {
+    "camera": [
+      0.73,
+      0.414,
+      0.731,
+      0.758,
+      0.17,
+      0.597,
+      34
+    ],
+    "note": "The six blue servo trimmers gain slotted adjusters and solder tabs at the circuit board."
+  },
+  "scanning-fiber": {
+    "camera": [
+      -0.646,
+      0.359,
+      0.038,
+      -0.436,
+      0.143,
+      -0.144,
+      32
+    ],
+    "note": "The three input fibres enter separate ferrules. A single output leaves the mounted coupler."
+  },
+  "projection-mapping": {
+    "camera": [
+      0.72,
+      0.52,
+      2.64,
+      0.212,
+      0.37,
+      2.135,
+      30
+    ],
+    "note": "A tightening lever and metal band lock each telescoping tripod leg."
+  },
+  "gyricon": {
+    "camera": [
+      1.091,
+      0.277,
+      0.48,
+      0.8,
+      0.195,
+      0.124,
+      30
+    ],
+    "note": "Padded jaws reach the two electrode plates. The clamp knobs have raised grip ribs."
+  },
+  "electrophoretic-ink": {
+    "camera": [
+      0.582,
+      2.32,
+      -0.022,
+      0.421,
+      2.084,
+      -0.206,
+      30
+    ],
+    "note": "The reader’s power slider sits in a longer travel slot and has seven raised grip bars."
+  },
+  "cholesteric-lcd": {
+    "camera": [
+      1.1,
+      0.647,
+      -0.001,
+      0.95,
+      0.736,
+      -0.07,
+      36
+    ],
+    "note": "Rolled clip edges guide the pen onto rubber pads sized for the barrel and grip.",
+    "time": 2
+  },
+  "electrowetting": {
+    "camera": [
+      1.58,
+      0.774,
+      0.54,
+      1.04,
+      0.79,
+      0.083,
+      39
+    ],
+    "note": "Ten studs reach the carrier outside the sealed glass walls. Each has a washer under its head."
+  },
+  "interferometric-modulator": {
+    "camera": [
+      1.184,
+      0.348,
+      0.383,
+      0.759,
+      0.224,
+      0.059,
+      33
+    ],
+    "note": "Springs curve between their collars and mirror tabs. Lower collars and padded jaws support the bottom row."
+  },
+  "electrochromic": {
+    "camera": [
+      -0.079,
+      0.668,
+      -0.258,
+      0.07,
+      0.477,
+      0.322,
+      32
+    ],
+    "note": "Folded strap ends, rivets and traces join the coin-cell holder to the driver strip."
+  },
+  "peppers-ghost": {
+    "camera": [
+      0.478,
+      0.565,
+      1.207,
+      0.81,
+      0.444,
+      1.168,
+      52
+    ],
+    "note": "A steel fork with brass pivots carries the angled limelight above the pit."
+  },
+  "lancework": {
+    "camera": [
+      1.695,
+      0.434,
+      0.545,
+      1.12,
+      0.206,
+      -0.039,
+      34
+    ],
+    "note": "Paired timber braces tie each tall post to the front and back of its foot."
+  },
+  "fog-screen": {
+    "camera": [
+      1.62,
+      1.114,
+      0.491,
+      1.177,
+      1.023,
+      0,
+      33
+    ],
+    "note": "Pull rings and a row of indexing holes show how the two telescoping stands lock."
+  },
+  "illusion-transmitter": {
+    "camera": [
+      -0.912,
+      1.162,
+      0.363,
+      -0.8,
+      0.842,
+      0.24,
+      30
+    ],
+    "note": "The empty sender socket exposes four turns of brass thread and an insulated centre contact.",
+    "time": 7.8
+  },
+  "persistence-of-vision": {
+    "camera": [
+      0.126,
+      1.507,
+      0.432,
+      0.014,
+      1.533,
+      0.058,
+      54
+    ],
+    "note": "The 36 LEDs sample the picture as they sweep past it. The six driver chips sit above the board.",
+    "time": 0
+  },
+  "swept-volume": {
+    "camera": [
+      0.321,
+      0.617,
+      0.975,
+      0,
+      0.498,
+      0.723,
+      35
+    ],
+    "note": "The rotating fold mirror now has two pivot ears and a cross shaft on the support arm.",
+    "time": 0
+  },
+  "static-volume": {
+    "camera": [
+      0.916,
+      0.143,
+      0.959,
+      0.63,
+      0.09,
+      0.62,
+      33
+    ],
+    "note": "The square legs stop above the floor on adjustable spindles, locknuts and rubber pads."
+  },
+  "optical-trap": {
+    "camera": [
+      -0.742,
+      0.244,
+      -0.062,
+      -0.854,
+      0.165,
+      -0.302,
+      37
+    ],
+    "note": "The power supply face gains a recessed key slot, a dial pointer and a graduated scale."
+  },
+  "acoustic-levitation": {
+    "camera": [
+      0.731,
+      1.48,
+      -1.086,
+      0.57,
+      1.62,
+      -0.708,
+      34
+    ],
+    "note": "Twelve raised conductors run down the rear ribbon between two latched connectors."
+  },
+  "laser-plasma": {
+    "camera": [
+      -1.601,
+      0.532,
+      -0.455,
+      -1.08,
+      0.194,
+      -0.193,
+      37
+    ],
+    "note": "The cooling umbilical now has evenly spaced ribs that follow both bends."
+  },
+  "stereoscope": {
+    "camera": [
+      0.494,
+      0.736,
+      0.064,
+      0.156,
+      0.86,
+      0.174,
+      30
+    ],
+    "note": "The folding handle now turns on a transverse pin between two brass hinge cheeks."
+  },
+  "parallax-barrier": {
+    "camera": [
+      1.098,
+      1.57,
+      0.357,
+      0.907,
+      1.466,
+      0.069,
+      30
+    ],
+    "note": "Insulating washers separate the mask glass from the metal spacers. Slotted fasteners secure each corner."
+  },
+  "stereo-glasses": {
+    "camera": [
+      0.156,
+      1.709,
+      0.286,
+      0,
+      1.629,
+      -0.012,
+      24
+    ],
+    "note": "Five infrared emitters sit behind the shutter synchroniser’s red window."
+  },
+  "lenticular": {
+    "camera": [
+      0.386,
+      0.319,
+      -0.45,
+      0,
+      0.321,
+      -0.537,
+      29
+    ],
+    "note": "The spreader cord terminates at two brass screw eyes and clears the timber between them."
+  },
+  "integral-imaging": {
+    "camera": [
+      -0.405,
+      0.339,
+      -0.46,
+      -0.06,
+      0.348,
+      -0.112,
+      34
+    ],
+    "note": "Both ends of the panel pivot sit in a fork with washers and a retaining nut."
+  },
+  "holography": {
+    "camera": [
+      0.099,
+      0.444,
+      0.39,
+      -0.009,
+      0.095,
+      0.067,
+      34
+    ],
+    "note": "A brass index reads the bench scale beside each saddle. Ribbed knobs lock the setting."
+  },
+  "head-mounted": {
+    "camera": [
+      -0.235,
+      1.157,
+      -0.804,
+      0,
+      1.06,
+      -0.509,
+      32
+    ],
+    "note": "The rear strap tensioner has a ribbed circumference, an index line and a recessed hub."
+  },
+  "cave": {
+    "camera": [
+      1.128,
+      4.058,
+      2.548,
+      0.401,
+      3.741,
+      2.136,
+      33
+    ],
+    "note": "Bearing plates bridge the gap between the overhead projector and its yoke. Hex nuts retain the pivots."
+  },
+  "retinal-display": {
+    "camera": [
+      0.444,
+      0.847,
+      -1.425,
+      0.22,
+      0.963,
+      -0.996,
+      33
+    ],
+    "note": "The beam follows the curved retina one row at a time. The cut nerve shows the vessels and their sheath."
+  },
+  "head-up": {
+    "camera": [
+      0.005,
+      0.82,
+      0.421,
+      -0.11,
+      0.765,
+      0.19,
+      33
+    ],
+    "note": "The brightness knob has raised grip ribs and a graduated arc around its white pointer."
+  },
+  "ferrofluid-display": {
+    "camera": [
+      1.5,
+      1.1,
+      2.6,
+      0,
+      0.7,
+      0,
+      35
+    ],
+    "note": "Droplets and the serial transport channels.",
+    "time": 2.8
+  }
 }
