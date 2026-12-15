@@ -1232,6 +1232,11 @@ export function aerialImagingPlate(): Built {
     optics.add(G.box(W + edge * 2, 0.07, edge, steel, [0, 0, z]));
   for (const x of [-W / 2 - edge / 2, W / 2 + edge / 2])
     optics.add(G.box(edge, 0.07, D, steel, [x, 0, 0]));
+  // Mechanical corner retainers hold the enlarged mirror array in its frame.
+  for(const x of [-W/2-edge/2,W/2+edge/2]) for(const z of [-D/2-edge/2,D/2+edge/2]){
+    optics.add(G.box(edge*0.92,0.012,edge*0.92,dark,[x,0.04,z]));
+    optics.add(G.cyl(0.009,0.008,steel,[x,0.05,z],12));
+  }
   const theta = -Math.PI / 4, cs = Math.cos(theta), sn = Math.sin(theta);
   const cell = (x: number, z: number): [number, number] => [x * cs + z * sn, -x * sn + z * cs];
   const centres: [number, number][] = [];
