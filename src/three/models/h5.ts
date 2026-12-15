@@ -656,11 +656,12 @@ export function photochromicPaint(): Built {
   // Co-located projector and depth sensor, as in the UbiChromics room-scale prototype.
   // The enclosure is a schematic, not a replica of the laboratory hardware.
   writer.add(G.rbox(0.38,0.16,0.27,0.025,M.dark()));
-  const lens=G.cyl(0.038,0.035,M.steel(),[-0.08,0,0.145],24);
+  const lens=G.cyl(0.038,0.035,M.steel(),[0,0,0.145],24);
   lens.rotation.x=Math.PI/2;
-  writer.add(lens,G.sph(0.026,M.glass(0x53617b,0.18),[-0.08,0,0.163],16));
-  writer.add(G.rbox(0.17,0.055,0.035,0.008,M.dark(),[0.09,0,0.146]));
-  for(const x of [0.035,0.09,0.145]) writer.add(G.sph(0.013,M.glass(0x53617b,0.18),[x,0,0.167],12));
+  lens.name='Writing aperture';
+  writer.add(lens,G.sph(0.026,M.glass(0x53617b,0.18),[0,0,0.163],16));
+  writer.add(G.rbox(0.12,0.055,0.035,0.008,M.dark(),[0.118,0,0.146]));
+  for(const x of [0.08,0.118,0.156]) writer.add(G.sph(0.013,M.glass(0x53617b,0.18),[x,0,0.167],12));
   const indicator=G.sph(0.012,M.glow(0xa477ff,2),[-0.15,0.055,0.14],12);writer.add(indicator);
   indicator.name = "Write indicator";
   writer.position.set(-0.77,0.25,0.52);root.add(writer);
