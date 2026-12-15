@@ -5612,6 +5612,18 @@ msgstr "每秒六十场时，光带快得看不见。屏幕的余辉和眼睛把
 
 #: hall-2/cathode-ray-tube
 #. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.caption"
+msgid "A tube oscilloscope made in 1963, filmed in 2019 during warm-up. Its screen is a cathode ray tube."
+msgstr "1963年制造的电子管示波器，2019年拍摄其预热过程。屏幕是阴极射线管。"
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.alt"
+msgid "The front of a laboratory oscilloscope with a round screen and control knobs."
+msgstr "实验室示波器的正面，有圆形屏幕和控制旋钮。"
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
 msgctxt "piece.cathode-ray-tube.media.braun-tube.caption"
 msgid "Ferdinand Braun's cathode ray tube of 1897 on its stand, as printed in a 1921 handbook of wireless telegraphy. The beam ran from the cathode in the narrow end to the screen in the wide one."
 msgstr "Ferdinand Braun在1897年做的阴极射线管，放在支架上，图片刊于1921年的一本无线电报手册。电子束从细的一端的阴极射向粗的一端的荧光屏。"

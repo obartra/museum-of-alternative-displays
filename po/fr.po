@@ -5618,6 +5618,18 @@ msgstr "À soixante trames par seconde, la bande passe trop vite pour être vue.
 
 #: hall-2/cathode-ray-tube
 #. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.caption"
+msgid "A tube oscilloscope made in 1963, filmed in 2019 during warm-up. Its screen is a cathode ray tube."
+msgstr "Un oscilloscope à lampes fabriqué en 1963, filmé en 2019 pendant sa mise en température. Son écran est un tube cathodique."
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.alt"
+msgid "The front of a laboratory oscilloscope with a round screen and control knobs."
+msgstr "La face avant d'un oscilloscope de laboratoire avec un écran rond et des boutons de réglage."
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
 msgctxt "piece.cathode-ray-tube.media.braun-tube.caption"
 msgid "Ferdinand Braun's cathode ray tube of 1897 on its stand, as printed in a 1921 handbook of wireless telegraphy. The beam ran from the cathode in the narrow end to the screen in the wide one."
 msgstr "Le tube cathodique de Ferdinand Braun, de 1897, sur son support, tel qu’il a été imprimé dans un manuel de télégraphie sans fil de 1921. Le faisceau allait de la cathode, dans l’extrémité étroite, à l’écran, dans l’extrémité large."

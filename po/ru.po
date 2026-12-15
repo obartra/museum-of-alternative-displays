@@ -5614,6 +5614,18 @@ msgstr "При шестидесяти полях в секунду полосу 
 
 #: hall-2/cathode-ray-tube
 #. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.caption"
+msgid "A tube oscilloscope made in 1963, filmed in 2019 during warm-up. Its screen is a cathode ray tube."
+msgstr "Ламповый осциллограф 1963 года выпуска, снятый в 2019 году во время прогрева. Его экран представляет собой электронно-лучевую трубку."
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.alt"
+msgid "The front of a laboratory oscilloscope with a round screen and control knobs."
+msgstr "Передняя панель лабораторного осциллографа с круглым экраном и ручками управления."
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
 msgctxt "piece.cathode-ray-tube.media.braun-tube.caption"
 msgid "Ferdinand Braun's cathode ray tube of 1897 on its stand, as printed in a 1921 handbook of wireless telegraphy. The beam ran from the cathode in the narrow end to the screen in the wide one."
 msgstr "Электронно-лучевая трубка Фердинанда Брауна 1897 года на подставке, как она напечатана в справочнике по беспроволочной телеграфии 1921 года. Луч шел от катода в узком конце к экрану в широком конце."

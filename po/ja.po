@@ -5617,6 +5617,18 @@ msgstr "毎秒60フィールドでは、帯は速すぎて見えません。画�
 
 #: hall-2/cathode-ray-tube
 #. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.caption"
+msgid "A tube oscilloscope made in 1963, filmed in 2019 during warm-up. Its screen is a cathode ray tube."
+msgstr "1963年製の真空管式オシロスコープを2019年に予熱中に撮影した映像。画面はブラウン管である。"
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.alt"
+msgid "The front of a laboratory oscilloscope with a round screen and control knobs."
+msgstr "丸い画面と調整つまみを備えた実験室用オシロスコープの正面。"
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
 msgctxt "piece.cathode-ray-tube.media.braun-tube.caption"
 msgid "Ferdinand Braun's cathode ray tube of 1897 on its stand, as printed in a 1921 handbook of wireless telegraphy. The beam ran from the cathode in the narrow end to the screen in the wide one."
 msgstr "台に載った、フェルディナント・ブラウンの1897年のブラウン管。1921年刊の無線電信の手引書に掲載された写真です。ビームは細い側の陰極から、太い側の蛍光面へ進みました。"
