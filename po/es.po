@@ -5443,6 +5443,90 @@ msgctxt "piece.drone-show.view.close.hint"
 msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
 msgstr "Cada luz cuelga de un pequeño cuadricóptero, que el posicionamiento por satélite mantiene a centímetros de su sitio."
 
+#: hall-1/ferrofluid-display
+#. Name of a piece.
+msgctxt "piece.ferrofluid-display.name"
+msgid "Ferrofluid display"
+msgstr "Pantalla de ferrofluido"
+
+#: hall-1/ferrofluid-display
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.ferrofluid-display.origin"
+msgid "IBM, USA"
+msgstr "IBM, EE. UU."
+
+#: hall-1/ferrofluid-display
+#. Where this kind of display stands today.
+msgctxt "piece.ferrofluid-display.statusNote"
+msgid "The 1976 patent describes a proposed droplet display."
+msgstr "La patente de 1976 describe una propuesta de pantalla de gotas."
+
+#: hall-1/ferrofluid-display
+#. First sentence of the label.
+msgctxt "piece.ferrofluid-display.lead"
+msgid "Black droplets of magnetic liquid move through a clear liquid to form an image."
+msgstr "Gotas negras de líquido magnético se mueven por un líquido transparente para formar una imagen."
+
+#: hall-1/ferrofluid-display
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.ferrofluid-display.how.1"
+msgid "A rotating magnetic field draws droplets along rows of magnetisable shapes. A switch at the start of each row selects which droplets enter."
+msgstr "Un campo magnético giratorio arrastra las gotas por filas de formas magnetizables. Un conmutador al inicio de cada fila selecciona las gotas que entran."
+
+#: hall-1/ferrofluid-display
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.ferrofluid-display.how.2"
+msgid "The droplets shift across the display, pause to form a picture, then return to a reservoir. No droplet is used up."
+msgstr "Las gotas recorren la pantalla, se detienen para formar una imagen y vuelven a un depósito. No se consume ninguna gota."
+
+#: hall-1/ferrofluid-display
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.good.1"
+msgid "Makes dark dots readable in daylight"
+msgstr "Hace legibles los puntos oscuros a la luz del día"
+
+#: hall-1/ferrofluid-display
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.good.2"
+msgid "Can move the whole picture by shifting the rows"
+msgstr "Puede desplazar toda la imagen moviendo las filas"
+
+#: hall-1/ferrofluid-display
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.bad.1"
+msgid "Needs sealed liquids and magnetic drive"
+msgstr "Necesita líquidos sellados y accionamiento magnético"
+
+#: hall-1/ferrofluid-display
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.bad.2"
+msgid "Switching speed depends on the motion of the droplets"
+msgstr "La velocidad de cambio depende del movimiento de las gotas"
+
+#: hall-1/ferrofluid-display
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.ferrofluid-display.look"
+msgid "Watch the clock hold still, then see its dots shift as a new clock enters from the left."
+msgstr "Observa cómo el reloj se detiene y después sus puntos se desplazan mientras entra un nuevo reloj por la izquierda."
+
+#: hall-1/ferrofluid-display
+#. People section: what Lubomyr T. Romankiw, Marko M. G. Slusarczuk, David A. Thompson did. The names stand above this line.
+msgctxt "piece.ferrofluid-display.people.1"
+msgid "Named as inventors on the 1976 ferrofluid display patent."
+msgstr "Figuran como inventores en la patente de pantalla de ferrofluido de 1976."
+
+#: hall-1/ferrofluid-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.ferrofluid-display.view.drops.label"
+msgid "Look at the droplets"
+msgstr "Mira las gotas"
+
+#: hall-1/ferrofluid-display
+#. Line shown while the visitor is at that place.
+msgctxt "piece.ferrofluid-display.view.drops.hint"
+msgid "The enlarged droplets travel together along the rows."
+msgstr "Las gotas ampliadas avanzan juntas por las filas."
+
 #: hall-2/cathode-ray-tube
 #. Name of a piece.
 msgctxt "piece.cathode-ray-tube.name"
@@ -5616,6 +5700,18 @@ msgstr "Míralo a velocidad real"
 msgctxt "piece.cathode-ray-tube.view.speed.hint"
 msgid "At sixty fields a second the band is too fast to see. The screen's glow and the eye make the passes one steady picture."
 msgstr "A sesenta campos por segundo la franja es demasiado rápida para verla. El brillo de la pantalla y el ojo unen las pasadas en una sola imagen estable."
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.caption"
+msgid "A tube oscilloscope made in 1963, filmed in 2019 during warm-up. Its screen is a cathode ray tube."
+msgstr "Un osciloscopio de válvulas fabricado en 1963, filmado en 2019 durante el calentamiento. Su pantalla es un tubo de rayos catódicos."
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.oscilloscope-warmup.alt"
+msgid "The front of a laboratory oscilloscope with a round screen and control knobs."
+msgstr "La parte frontal de un osciloscopio de laboratorio con pantalla redonda y mandos."
 
 #: hall-2/cathode-ray-tube
 #. Caption of a picture or film from an archive.
@@ -9697,6 +9793,90 @@ msgctxt "piece.projection-mapping.view.shapes.hint"
 msgid "The shapes are plain white plaster. All the colour and pattern on them is light, cut to fit each face."
 msgstr "Las formas son de yeso blanco. Todo el color y el dibujo que tienen es luz, recortada a la medida de cada cara."
 
+#: hall-4/grating-light-valve
+#. Name of a piece.
+msgctxt "piece.grating-light-valve.name"
+msgid "Grating light valve"
+msgstr "Válvula de luz de difracción"
+
+#: hall-4/grating-light-valve
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.grating-light-valve.origin"
+msgid "Olav Solgaard, Francisco S. A. Sandejas and David M. Bloom, Stanford University"
+msgstr "Olav Solgaard, Francisco S. A. Sandejas y David M. Bloom, Universidad de Stanford"
+
+#: hall-4/grating-light-valve
+#. Where this kind of display stands today.
+msgctxt "piece.grating-light-valve.statusNote"
+msgid "Commercial devices modulate laser light in a line."
+msgstr "Los dispositivos comerciales modulan la luz láser en una línea."
+
+#: hall-4/grating-light-valve
+#. First sentence of the label.
+msgctxt "piece.grating-light-valve.lead"
+msgid "Alternate reflective ribbons bend to change the direction in which light leaves a tiny grating."
+msgstr "Unas cintas reflectantes alternas se doblan para cambiar la dirección en la que la luz sale de una red diminuta."
+
+#: hall-4/grating-light-valve
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.grating-light-valve.how.1"
+msgid "When the ribbons lie flat they act as a mirror. An electric field bends alternate ribbons down, so the reflected waves interfere and light is diffracted into other directions."
+msgstr "Cuando las cintas están planas actúan como un espejo. Un campo eléctrico dobla hacia abajo las cintas alternas, de modo que las ondas reflejadas interfieren y la luz se difracta en otras direcciones."
+
+#: hall-4/grating-light-valve
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.grating-light-valve.how.2"
+msgid "Optics separate the diffracted light from the ordinary reflection. A line of these pixels can be swept across a screen to build an image."
+msgstr "La óptica separa la luz difractada de la reflexión normal. Una línea de estos píxeles puede barrer la pantalla para formar una imagen."
+
+#: hall-4/grating-light-valve
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.good.1"
+msgid "Switches rapidly"
+msgstr "Conmuta rápidamente"
+
+#: hall-4/grating-light-valve
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.good.2"
+msgid "Can handle intense laser illumination"
+msgstr "Soporta luz láser intensa"
+
+#: hall-4/grating-light-valve
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.bad.1"
+msgid "Needs a separate light source and optics"
+msgstr "Necesita una fuente de luz y óptica separadas"
+
+#: hall-4/grating-light-valve
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.grating-light-valve.bad.2"
+msgid "A linear array must be scanned to make a full image"
+msgstr "Una matriz lineal debe barrer la pantalla para crear una imagen completa"
+
+#: hall-4/grating-light-valve
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.grating-light-valve.look"
+msgid "Watch the bright column sweep across the clock. The enlarged ribbons change with the pixels in that column."
+msgstr "Observa cómo la columna brillante recorre el reloj. Las cintas ampliadas cambian con los píxeles de esa columna."
+
+#: hall-4/grating-light-valve
+#. People section: what Olav Solgaard, Francisco S. A. Sandejas, David M. Bloom did. The names stand above this line.
+msgctxt "piece.grating-light-valve.people.1"
+msgid "Published the deformable grating modulator in 1992."
+msgstr "Publicaron el modulador de red deformable en 1992."
+
+#: hall-4/grating-light-valve
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.grating-light-valve.view.ribbons.label"
+msgid "Look at the ribbons"
+msgstr "Mira las cintas"
+
+#: hall-4/grating-light-valve
+#. Line shown while the visitor is at that place.
+msgctxt "piece.grating-light-valve.view.ribbons.hint"
+msgid "Alternate ribbons bend down, while their ends stay fixed."
+msgstr "Las cintas alternas se doblan hacia abajo, pero sus extremos permanecen fijos."
+
 #: hall-5/gyricon
 #. Name of a piece.
 msgctxt "piece.gyricon.name"
@@ -10476,6 +10656,90 @@ msgstr "Una celda electrocrómica de capas, de la patente de Satyendra Deb y Rob
 msgctxt "piece.electrochromic.media.patent-1.alt"
 msgid "Two line drawings of a flat layered slab wired to a battery. In the lower one a switch is marked color and bleach."
 msgstr "Dos dibujos de líneas de una losa plana de capas conectada a una batería. En el de abajo, un interruptor lleva los rótulos color y bleach."
+
+#: hall-5/photochromic-paint
+#. Name of a piece.
+msgctxt "piece.photochromic-paint.name"
+msgid "Photochromic paint"
+msgstr "Pintura fotocrómica"
+
+#: hall-5/photochromic-paint
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.photochromic-paint.origin"
+msgid "University of Michigan, USA"
+msgstr "Universidad de Michigan, EE. UU."
+
+#: hall-5/photochromic-paint
+#. Where this kind of display stands today.
+msgctxt "piece.photochromic-paint.statusNote"
+msgid "The UbiChromics prototype was presented in 2022."
+msgstr "El prototipo UbiChromics se presentó en 2022."
+
+#: hall-5/photochromic-paint
+#. First sentence of the label.
+msgctxt "piece.photochromic-paint.lead"
+msgid "Light changes the colour of a painted surface to leave a temporary image."
+msgstr "La luz cambia el color de una superficie pintada para dejar una imagen temporal."
+
+#: hall-5/photochromic-paint
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.photochromic-paint.how.1"
+msgid "A projector draws with light of a wavelength that changes the colour of the paint. The picture is read by reflected room light."
+msgstr "Un proyector dibuja con luz de una longitud de onda que cambia el color de la pintura. La imagen se lee con la luz ambiental reflejada."
+
+#: hall-5/photochromic-paint
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.photochromic-paint.how.2"
+msgid "The colour can fade back by itself or be cleared by other wavelengths, depending on the pigment. The projector can then draw a new picture."
+msgstr "El color puede desvanecerse por sí solo o borrarse con otras longitudes de onda, según el pigmento. El proyector puede dibujar entonces una nueva imagen."
+
+#: hall-5/photochromic-paint
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.good.1"
+msgid "Can turn painted surfaces into displays"
+msgstr "Puede convertir superficies pintadas en pantallas"
+
+#: hall-5/photochromic-paint
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.good.2"
+msgid "An image lasts after the writing light is switched off"
+msgstr "Una imagen perdura después de apagar la luz que la escribe"
+
+#: hall-5/photochromic-paint
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.bad.1"
+msgid "Colour and contrast depend on the pigment and lighting"
+msgstr "El color y el contraste dependen del pigmento y la iluminación"
+
+#: hall-5/photochromic-paint
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.photochromic-paint.bad.2"
+msgid "Writing and clearing take time"
+msgstr "Escribir y borrar lleva tiempo"
+
+#: hall-5/photochromic-paint
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.photochromic-paint.look"
+msgid "Watch the clock appear on the paint, remain after writing stops, then fade. The sequence is sped up."
+msgstr "Observa cómo el reloj aparece en la pintura, permanece al terminar la escritura y después se desvanece. La secuencia está acelerada."
+
+#: hall-5/photochromic-paint
+#. People section: what Amani Alkayyali, Yasha Iravantchi, Jaylin Herskovitz, Alanson P. Sample did. The names stand above this line.
+msgctxt "piece.photochromic-paint.people.1"
+msgid "Presented the UbiChromics system in 2022."
+msgstr "Presentaron el sistema UbiChromics en 2022."
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.paint.label"
+msgid "Look at the paint"
+msgstr "Mira la pintura"
+
+#: hall-5/photochromic-paint
+#. Line shown while the visitor is at that place.
+msgctxt "piece.photochromic-paint.view.paint.hint"
+msgid "The paint changes colour rather than emitting light."
+msgstr "La pintura cambia de color en lugar de emitir luz."
 
 #: hall-6/peppers-ghost
 #. Name of a piece.
@@ -11772,6 +12036,90 @@ msgstr "Acércate a los puntos"
 msgctxt "piece.laser-plasma.view.points.hint"
 msgid "Each point is air, flashing where the pulsed beam comes to a focus. Only one exists at a time. The rest is afterimage."
 msgstr "Cada punto es aire que destella donde el haz pulsado se enfoca. Solo existe uno cada vez. Lo demás es imagen persistente."
+
+#: hall-6/aerial-imaging-plate
+#. Name of a piece.
+msgctxt "piece.aerial-imaging-plate.name"
+msgid "Aerial imaging plate"
+msgstr "Placa de imagen aérea"
+
+#: hall-6/aerial-imaging-plate
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.origin"
+msgid "Satoshi Maekawa, Kouichi Nitta and Osamu Matoba, Japan"
+msgstr "Satoshi Maekawa, Kouichi Nitta y Osamu Matoba, Japón"
+
+#: hall-6/aerial-imaging-plate
+#. Where this kind of display stands today.
+msgctxt "piece.aerial-imaging-plate.statusNote"
+msgid "Commercial plates are used to form images in mid-air."
+msgstr "Se utilizan placas comerciales para formar imágenes en el aire."
+
+#: hall-6/aerial-imaging-plate
+#. First sentence of the label.
+msgctxt "piece.aerial-imaging-plate.lead"
+msgid "A thin plate of tiny mirrors brings the light from an object to a new image in empty space."
+msgstr "Una placa fina de espejos diminutos lleva la luz de un objeto hasta una nueva imagen en el espacio vacío."
+
+#: hall-6/aerial-imaging-plate
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.aerial-imaging-plate.how.1"
+msgid "Each cell has two mirrors at right angles. Light reflects once from each mirror as it passes through the plate."
+msgstr "Cada celda tiene dos espejos en ángulo recto. La luz se refleja una vez en cada espejo al atravesar la placa."
+
+#: hall-6/aerial-imaging-plate
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.aerial-imaging-plate.how.2"
+msgid "An object on one side forms a real image at the same distance on the other side. Depth is reversed."
+msgstr "Un objeto a un lado forma una imagen real a la misma distancia al otro lado. La profundidad queda invertida."
+
+#: hall-6/aerial-imaging-plate
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.good.1"
+msgid "Forms an image at the size of its source"
+msgstr "Forma una imagen del mismo tamaño que el original"
+
+#: hall-6/aerial-imaging-plate
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.good.2"
+msgid "Leaves the space at the image empty"
+msgstr "Deja vacío el espacio de la imagen"
+
+#: hall-6/aerial-imaging-plate
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.bad.1"
+msgid "Loses light and can produce ghost images"
+msgstr "Pierde luz y puede producir imágenes fantasma"
+
+#: hall-6/aerial-imaging-plate
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.aerial-imaging-plate.bad.2"
+msgid "Works over a limited range of viewing angles"
+msgstr "Funciona dentro de un intervalo limitado de ángulos de visión"
+
+#: hall-6/aerial-imaging-plate
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.aerial-imaging-plate.look"
+msgid "Turn the model to see the clock disappear when you move out of its viewing range."
+msgstr "Gira el modelo para ver cómo desaparece el reloj al salir de su campo de visión."
+
+#: hall-6/aerial-imaging-plate
+#. People section: what Satoshi Maekawa, Kouichi Nitta, Osamu Matoba did. The names stand above this line.
+msgctxt "piece.aerial-imaging-plate.people.1"
+msgid "Described and made an experimental mirror plate in 2006."
+msgstr "Describieron y fabricaron una placa de espejos experimental en 2006."
+
+#: hall-6/aerial-imaging-plate
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.aerial-imaging-plate.view.mirrors.label"
+msgid "Look at the mirrors"
+msgstr "Mira los espejos"
+
+#: hall-6/aerial-imaging-plate
+#. Line shown while the visitor is at that place.
+msgctxt "piece.aerial-imaging-plate.view.mirrors.hint"
+msgid "The enlarged cells show the two perpendicular mirror walls."
+msgstr "Las celdas ampliadas muestran las dos paredes de espejo perpendiculares."
 
 #: hall-7/stereoscope
 #. Name of a piece.

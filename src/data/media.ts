@@ -232,6 +232,22 @@ const pictures: Record<string, Media[]> = {
   ],
   'cathode-ray-tube': [
     {
+      id: 'oscilloscope-warmup', kind: 'film',
+      caption: "A tube oscilloscope made in 1963, filmed in 2019 during warm-up. Its screen is a cathode ray tube.",
+      alt: "The front of a laboratory oscilloscope with a round screen and control knobs.",
+      year: '2019',
+      width: 640, height: 360,
+      credit: {
+        author: 'Сарапулов',
+        licence: 'CC BY 4.0',
+        licenceUrl: 'https://creativecommons.org/licenses/by/4.0/',
+        source: 'https://commons.wikimedia.org/wiki/File:Video_of_warm-up_process_of_soviet_tube_oscilloscope_from_1963_-_%D0%9E%D1%81%D1%86%D0%B8%D0%BB%D0%BE%D0%B3%D1%80%D0%B0%D1%84_%D0%A11-5.webm',
+        title: "Video of warm-up process of soviet tube oscilloscope from 1963 - Осцилограф С1-5.webm",
+        changes: 'Cut to 11 seconds, sound removed, re-encoded',
+      },
+      mp4: './media/cathode-ray-tube/oscilloscope-warmup.mp4', webm: './media/cathode-ray-tube/oscilloscope-warmup.webm', poster: './media/cathode-ray-tube/oscilloscope-warmup-poster.webp', seconds: 11,
+    },
+    {
       id: 'braun-tube', kind: 'photo',
       caption: 'Ferdinand Braun\'s cathode ray tube of 1897 on its stand, as printed in a 1921 handbook of wireless telegraphy. The beam ran from the cathode in the narrow end to the screen in the wide one.',
       alt: 'Old printed photograph of a long glass tube lying horizontally on two supports above a baseboard. One end is a wide cylinder, the other a thin neck.',

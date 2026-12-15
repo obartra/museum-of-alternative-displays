@@ -65,8 +65,12 @@ export const weeklyFacts: Record<string, string> = {
   'interferometric-modulator': 'A pixel that looks black can still reflect ultraviolet light.',
   'lancework': 'London’s Crystal Palace showed portraits in fire in 1879.',
   'retinal-display': 'The last lens in this display is the one inside your eye.',
+  'grating-light-valve': "A movement of a quarter of a wavelength can switch the light.",
+  'aerial-imaging-plate': "Each ray that forms the image reflects twice inside the plate.",
+  'ferrofluid-display': "A dark dot is a tiny drop of magnetic liquid.",
   'thin-film-el': 'This screen works in bitter cold and in the heat of an engine compartment.',
   'split-flap': 'Boston wanted its new electronic board to play the old board’s ticking sound.',
+  'photochromic-paint': "The painted surface can keep an image after the projector stops writing.",
 };
 
 export const rotation = Object.keys(weeklyFacts);

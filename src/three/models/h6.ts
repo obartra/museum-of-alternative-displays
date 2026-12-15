@@ -1211,3 +1211,106 @@ function fuseLine(root: THREE.Object3D, mat: THREE.Material, xs: number[], y: nu
   root.add(G.wire([[-1.1, y, 0.0], [1.1, y, 0.0]], 0.006, mat, false, 5));
   for (const x of [...xs, 0]) root.add(G.wire([[x, y, 0.0], [x - 0.12, y + 0.06, 0.0], [x - 0.17, y + 0.1, -0.01]], 0.005, mat, false, 5));
 }
+
+/** A transmissive corner reflector plate. The real image is the reflection of the source across the plate plane.
+ * The enlarged cells are illustrative. The picture shader clips rays to the plate aperture and a broad viewing cone.
+ * It does not attempt to simulate diffraction, single-bounce ghost images or manufacturing defects. */
+export function aerialImagingPlate(): Built {
+  const root = G.group();
+  const optics = G.group();
+  optics.position.set(0, 0.73, 0);
+  optics.rotation.x = 0.50;
+  root.add(optics);
+  const W = 1.84, D = 1.28, pitch = 0.073, edge = 0.055, dark = M.dark(), steel = M.steel(), black = M.black();
+  root.add(G.rbox(2.02, 0.065, 1.46, 0.025, dark, [0, 0.045, 0]));
+  // The inclined plate sits on a pair of side brackets; the front is open above the baffle.
+  for (const x of [-0.96, 0.96]) {
+    root.add(G.box(0.065, 0.74, 0.12, steel, [x, 0.43, -0.24]),
+      G.rod([x, 0.12, 0.55], [x, 0.73, -0.24], 0.035, steel, 12));
+  }
+  for (const z of [-D / 2 - edge / 2, D / 2 + edge / 2])
+    optics.add(G.box(W + edge * 2, 0.07, edge, steel, [0, 0, z]));
+  for (const x of [-W / 2 - edge / 2, W / 2 + edge / 2])
+    optics.add(G.box(edge, 0.07, D, steel, [x, 0, 0]));
+  const theta = -Math.PI / 4, cs = Math.cos(theta), sn = Math.sin(theta);
+  const cell = (x: number, z: number): [number, number] => [x * cs + z * sn, -x * sn + z * cs];
+  const centres: [number, number][] = [];
+  for (let ix = -22; ix <= 22; ix++) for (let iz = -22; iz <= 22; iz++) {
+    const [x, z] = cell(ix * pitch, iz * pitch);
+    if (Math.abs(x) < W / 2 - pitch && Math.abs(z) < D / 2 - pitch) centres.push([x, z]);
+  }
+  const mirrors = new THREE.InstancedMesh(new THREE.BoxGeometry(pitch * 0.98, 0.022, 0.002), M.steel(), centres.length * 2);
+  const dummy = new THREE.Object3D();
+  let i = 0;
+  for (const [x, z] of centres) for (const axis of [0, 1]) {
+    const [dx, dz] = cell(axis ? -pitch / 2 : 0, axis ? 0 : -pitch / 2);
+    dummy.position.set(x + dx, 0, z + dz);
+    dummy.rotation.set(0, theta + axis * Math.PI / 2, 0);
+    dummy.updateMatrix();
+    mirrors.setMatrixAt(i++, dummy.matrix);
+  }
+  mirrors.instanceMatrix.needsUpdate = true;
+  mirrors.userData.noShadow = true;
+  optics.add(mirrors);
+  // Matte floor and back of the source chamber shield the image from the bright gallery.
+  optics.add(G.box(W, 0.025, D, black, [0, -0.38, 0]),
+    G.box(W, 0.38, 0.025, black, [0, -0.19, -D / 2]));
+  const img = screen(768, 256), sourceY = -0.19, Z = 0.20, imageW = 0.90, imageH = 0.26;
+  // The source panel is upside down relative to the observer: reflection across the plate reverses its vertical coordinate.
+  optics.add(G.rbox(imageW + 0.055, imageH + 0.05, 0.045, 0.015, black, [0, sourceY, Z - 0.025]));
+  const source = G.plane(imageW, imageH, M.lit(img, 0.55), [0, sourceY, Z]);
+  source.scale.y = -1;
+  optics.add(source);
+  // A baffle keeps the source out of the visitor's direct line of sight but leaves the mirror path open.
+  optics.add(G.box(1.10, 0.32, 0.018, black, [0, -0.18, 0.255]));
+  const material = new THREE.ShaderMaterial({
+    uniforms: { clock: { value: img.tex }, eye: { value: new THREE.Vector3() }, gain: { value: 1 } },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 p;
+      void main() {
+        vUv = uv;
+        p = position + vec3(0.0, 0.19, 0.20);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform sampler2D clock;
+      uniform vec3 eye;
+      uniform float gain;
+      varying vec2 vUv;
+      varying vec3 p;
+      void main() {
+        vec3 ray = eye - p;
+        if (ray.y <= 0.001 || ray.z <= 0.001) discard;
+        vec3 hit = p - ray * (p.y / ray.y);
+        float aperture = (1.0 - smoothstep(0.86, 0.92, abs(hit.x))) *
+                         (1.0 - smoothstep(0.58, 0.64, abs(hit.z)));
+        float cone = smoothstep(0.30, 0.72, normalize(vec3(ray.x, 0.0, ray.z)).z);
+        vec3 rgb = texture2D(clock, vUv).rgb;
+        gl_FragColor = vec4(rgb, aperture * cone * gain);
+        #include <colorspace_fragment>
+      }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  const image = G.plane(imageW, imageH, material, [0, -sourceY, Z]);
+  image.userData.noShadow = true;
+  optics.add(image);
+  let last = '';
+  const eye = new THREE.Vector3();
+  return {
+    root, inDark: 'better', glow: 0xb5ddff, view: [8, 15],
+    views: { mirrors: { at: [0.5, 1.55, 0.95], to: [0.05, 0.73, 0.04], fov: 30, play: 0.10 } },
+    update: ({ camera, lights }) => {
+      optics.worldToLocal(camera.getWorldPosition(eye));
+      material.uniforms.eye.value.copy(eye);
+      material.uniforms.gain.value = 0.96 + 0.24 * lights;
+      const time = now().hhmmss;
+      if (time !== last) {
+        last = time;
+        img.ctx.fillStyle = '#000'; img.ctx.fillRect(0, 0, 768, 256);
+        bigTime(img.ctx, 768, 256, time, '#bbdeff', 800, 0.65, 725);
+        img.tex.needsUpdate = true;
+      }
+    },
+  };
+}

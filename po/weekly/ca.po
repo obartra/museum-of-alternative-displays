@@ -70,6 +70,12 @@ msgctxt "piece.drone-show.weekly"
 msgid "The drones had already landed when TV viewers saw them open the 2018 Winter Olympics."
 msgstr "Quan la televisió va mostrar els drons inaugurant els Jocs d’Hivern del 2018, ja havien aterrat."
 
+#: hall-1/ferrofluid-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.ferrofluid-display.weekly"
+msgid "A dark dot is a tiny drop of magnetic liquid."
+msgstr "Un punt fosc és una gota diminuta de líquid magnètic."
+
 #: hall-2/cathode-ray-tube
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.cathode-ray-tube.weekly"
@@ -256,6 +262,12 @@ msgctxt "piece.projection-mapping.weekly"
 msgid "Michael Naimark filmed a room, painted it white, then projected the room onto itself."
 msgstr "Michael Naimark va filmar una habitació, la va pintar de blanc i la va projectar sobre si mateixa."
 
+#: hall-4/grating-light-valve
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.grating-light-valve.weekly"
+msgid "A movement of a quarter of a wavelength can switch the light."
+msgstr "Un moviment d'un quart de longitud d'ona pot commutar la llum."
+
 #: hall-5/gyricon
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.gyricon.weekly"
@@ -291,6 +303,12 @@ msgstr "Un píxel que sembla negre pot reflectir llum ultraviolada."
 msgctxt "piece.electrochromic.weekly"
 msgid "This film needs power to change colour, but none to keep it."
 msgstr "Aquesta pel·lícula canvia de color amb un impuls elèctric i conserva el color nou sense corrent."
+
+#: hall-5/photochromic-paint
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.photochromic-paint.weekly"
+msgid "The painted surface can keep an image after the projector stops writing."
+msgstr "La superfície pintada pot conservar una imatge quan el projector deixa d'escriure."
 
 #: hall-6/peppers-ghost
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -351,6 +369,12 @@ msgstr "Un temporitzador surava en l’aire. Si l’aturaves amb un gest, sentie
 msgctxt "piece.laser-plasma.weekly"
 msgid "The brighter a point of plasma glows, the louder it sounds."
 msgstr "Com més brilla un punt de plasma, més fort sona."
+
+#: hall-6/aerial-imaging-plate
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.aerial-imaging-plate.weekly"
+msgid "Each ray that forms the image reflects twice inside the plate."
+msgstr "Cada raig que forma la imatge es reflecteix dues vegades dins la placa."
 
 #: hall-7/stereoscope
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.

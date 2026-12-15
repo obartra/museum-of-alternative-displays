@@ -2,6 +2,19 @@
 export interface PersonLink { url: string; label: string; kind: 'biography' | 'profile' | 'record' }
 
 export const personLinks: Record<string, PersonLink> = {
+  "Amani Alkayyali": { url: 'https://theisclab.com/projects/UbiChromics/UbiChromics.html', label: 'UbiChromics project and authors', kind: 'record' },
+  "Yasha Iravantchi": { url: 'https://theisclab.com/projects/UbiChromics/UbiChromics.html', label: 'UbiChromics project and authors', kind: 'record' },
+  "Jaylin Herskovitz": { url: 'https://theisclab.com/projects/UbiChromics/UbiChromics.html', label: 'UbiChromics project and authors', kind: 'record' },
+  "Alanson P. Sample": { url: 'https://theisclab.com/projects/UbiChromics/UbiChromics.html', label: 'UbiChromics project and authors', kind: 'record' },
+  "Olav Solgaard": {"url":"https://profiles.stanford.edu/olav-solgaard","label":"Olav Solgaard, Stanford profile","kind":"profile"},
+  "Francisco S. A. Sandejas": {"url":"https://patents.google.com/patent/US5459610","label":"US5459610, names the inventors","kind":"record"},
+  "David M. Bloom": {"url":"https://patents.google.com/patent/US5459610","label":"US5459610, names the inventors","kind":"record"},
+  "Satoshi Maekawa": {"url":"https://patents.google.com/patent/US20100073751A1/en","label":"Maekawa, multiple-viewing-point floating image patent","kind":"record"},
+  "Kouichi Nitta": {"url":"https://kuid-rm-web.ofc.kobe-u.ac.jp/search/detail.html?lang=en&st=researcher&systemId=2d6829f6e6e6c25b520e17560c007669","label":"Kouichi Nitta, Kobe University researcher directory","kind":"profile"},
+  "Osamu Matoba": {"url":"https://www.csi.kobe-u.ac.jp/english/organization/teacher.html","label":"Osamu Matoba, Kobe University faculty","kind":"profile"},
+  "Lubomyr T. Romankiw": { url: 'https://patents.google.com/patent/US3972595A/en', label: 'Ferrofluid display patent, 1976', kind: 'record' },
+  "Marko M. G. Slusarczuk": { url: 'https://patents.google.com/patent/US3972595A/en', label: 'Ferrofluid display patent, 1976', kind: 'record' },
+  "David A. Thompson": { url: 'https://patents.google.com/patent/US3972595A/en', label: 'Ferrofluid display patent, 1976', kind: 'record' },
   "Georges Claude": {
     "url": "https://en.wikipedia.org/wiki/Georges_Claude",
     "label": "Georges Claude, Wikipedia",
