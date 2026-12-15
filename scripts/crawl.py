@@ -129,11 +129,25 @@ for path in handouts:
         wrong.append(f'{path}: missing class prompt from the label')
     if '<meta name="robots" content="noindex">' not in pages[path] or 'class="pupil"' not in plain(pages[path]) or 'class="answers"' in plain(pages[path]):
         wrong.append(f'{path}: check pupil page, indexing and answers')
-for path in ('', 'about/'):
-    if 'href="teach/"' not in plain(pages[path]):
-        wrong.append(f'{path}: missing teacher entrance')
-if 'noindex' in pages.get('teach/', ''):
-    wrong.append('teacher index should be discoverable')
+# A translated activity needs the same preparation, pupil and teacher routes.
+def activities(prefix):
+    return {p[len(prefix):] for p in handouts if p.startswith(prefix + 'teach/')}
+
+english_teacher = plain(pages.get('teach/', ''))
+english_activities = activities('')
+for prefix in [''] + [lang + '/' for lang in langs]:
+    teaching = prefix + 'teach/'
+    for path in (prefix, prefix + 'about/'):
+        if f'href="{teaching}"' not in plain(pages[path]):
+            wrong.append(f'{path}: missing teacher entrance')
+    if teaching not in pages or 'noindex' in pages[teaching]:
+        wrong.append(f'{teaching}: missing or unlisted teacher index')
+    if activities(prefix) != english_activities:
+        wrong.append(f'{teaching}: pupil pages differ from the English set')
+    teacher = plain(pages.get(teaching, ''))
+    for marker in ('class="preparation"', 'class="desk-guide"', 'class="class-actions"'):
+        if teacher.count(marker) != english_teacher.count(marker):
+            wrong.append(f'{teaching}: incomplete activities at {marker}')
 expected = set(pages) - handouts
 if listed != expected:
     wrong.append(f'sitemap: {len(listed - expected)} unexpected addresses, {len(expected - listed)} pages not listed')
@@ -143,7 +157,7 @@ if 'teach/' not in pages or not handouts:
 if '.desk-guide' in pages['']:
     wrong.append('the ordinary entrance includes classroom styles')
 for bundle in (Path(dist) / 'assets').glob('*.js'):
-    if bundle.name.startswith(('classroom-', 'teaching-')):
+    if bundle.name.startswith(('classroom-', 'teaching-', 'class-')):
         continue
     data = bundle.read_text()
     if any(marker in data for marker in ('Boston planned', 'ui.class.teacher', 'piece.split-flap.class.', 'teach.allKit')):

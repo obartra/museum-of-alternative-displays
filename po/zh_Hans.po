@@ -159,7 +159,7 @@ msgstr "液晶计算器"
 #. One unit of equipment or a shared supply for the room.
 msgctxt "prep.item.strand"
 msgid "Strand of dry spaghetti"
-msgstr "一根干意大利面条"
+msgstr "一根干的直条意大利面"
 
 #: teach/
 #. One unit of equipment or a shared supply for the room.
@@ -398,8 +398,8 @@ msgstr "调整倾角。如果反光太弱，就展示模型里的舞台，试着
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.persistence-of-vision.before"
-msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
-msgstr "把海报挂在室内。检查3毫米宽的窄缝，腾出空间挥动纸筒，远离他人。避开太阳。"
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun."
+msgstr "把海报挂在室内。检查3毫米宽的窄缝，腾出空间挥动纸筒，远离他人。千万不要把纸筒对准太阳。"
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -434,7 +434,7 @@ msgstr "如果只有2副眼镜有效，就让学生轮流试。看不到变化�
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.parallax-barrier.before"
-msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
+msgid "Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter."
 msgstr "在大家都看得见的地方写一长行字。确认伸直手臂后能用一根手指挡住一个字。"
 
 #: teach/
@@ -525,7 +525,7 @@ msgstr "拍下数字3下落的瞬间。假设三条横线已分别下落0.5、0.
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.water-curtain.class.work.teacher"
 msgid "Half of 980 cm per second squared gives the factor 490. From rest the average speed is half the final speed. 490 × 0.5² gives 122.5 cm. The others fall 44.1 and 4.9 cm. The gaps are 78.4 and 39.2 cm. Halfway between the outer bars is 63.7 cm below the valves. The middle drops need longer to fall, so open their valves earlier. This centres the bar for just that instant."
-msgstr "重力加速度为980厘米每二次方秒，取一半就是系数490。从静止开始，平均速度是末速度的一半。490 × 0.5²得122.5厘米。另两条横线下落44.1和4.9厘米。间距为78.4和39.2厘米。最上和最下两横的中点在阀门下方63.7厘米处。中间一横的水滴需要多落一会儿，所以要早开阀门。它只在那一刻正好居中。"
+msgstr "重力加速度为980 cm/s²，取一半就是系数490。从静止开始，平均速度是末速度的一半。490 × 0.5²得122.5厘米。另两条横线下落44.1和4.9厘米。间距为78.4和39.2厘米。最上和最下两横的中点在阀门下方63.7厘米处。中间一横的水滴需要多落一会儿，所以要早开阀门。它只在那一刻正好居中。"
 
 #: piece/mechanical-television/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -746,8 +746,8 @@ msgstr "每秒的绘制次数与重复绘图"
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
-msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr "Vectrex游戏机用电子束在屏幕上逐条画线。用2根门柱和一根横梁画一个球门，每秒重画50次。如果把球门印在透明塑料片上，每秒能少画几条线？要是球门会移动呢？"
+msgid "On a Vectrex games console a beam draws each line on the screen. Imagine a goal with 2 posts and a crossbar. The beam redraws it 50 times a second. How many strokes per second could you save by printing the goal on clear plastic? What if the goal moves?"
+msgstr "Vectrex游戏机用电子束在屏幕上逐条画线。想象一个由2根门柱和一根横梁组成的球门。电子束每秒把它重画50次。如果把球门印在透明塑料片上，每秒能少画几条线？要是球门会移动呢？"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -896,7 +896,7 @@ msgstr "整体中的分数"
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.led-display.class.work.pupil"
-msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
+msgid "Your amber score looks right. Each lit pixel has a red lamp, a green one and a blue one. What fraction of those lamps could be dead? How would you check?"
 msgstr "琥珀色比分看起来正常。每个亮起的像素都有红、绿、蓝三盏灯。其中可能有几分之几坏了？怎么检查？"
 
 #: piece/led-display/
@@ -1136,8 +1136,8 @@ msgstr "输入8888。用偏振片遮住半边屏幕。找到最亮的位置，�
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
-msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
-msgstr "如果明暗几乎没变，换台计算器试试。计算器前面已有偏振片，转动额外的一片能挡住屏幕射出的光。馆内的屏幕缺少前面那一片。把活动的偏振片放上去，白底上就会显出图像。再转四分之一圈，明暗就会颠倒。"
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses the contrast."
+msgstr "如果明暗几乎没变，换台计算器试试。计算器前面已有偏振片，转动额外的一片能挡住屏幕射出的光。馆内的屏幕缺少前面那一片。把另一片偏振片放在屏幕前，白底上就会显出图像。再转四分之一圈，明暗就会颠倒。"
 
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
@@ -1185,7 +1185,7 @@ msgstr "共振"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.scanning-fiber.class.try.pupil"
 msgid "Stand a strand upright in your hand with clay on top. Keep it below shoulder height and away from faces. Move your hand a tiny distance sideways and back. Slowly change the beat. When does the tip swing widest? Stop before the strand bends far."
-msgstr "手持一根干面条，竖直向上，顶端粘上橡皮泥。保持在肩膀以下，远离脸部。把手轻轻左右来回移动，慢慢改变节奏。什么时候顶端摆动幅度最大？在面条明显弯曲前停下。"
+msgstr "手持一根干的直条意大利面，竖直向上，顶端粘上橡皮泥。保持在肩膀以下，远离脸部。把手轻轻左右来回移动，慢慢改变节奏。什么时候顶端摆动幅度最大？在面条明显弯曲前停下。"
 
 #: piece/scanning-fiber/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1197,7 +1197,7 @@ msgstr "规律的小幅运动接近固有频率时，顶端的摆幅会变大。
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.scanning-fiber.class.try.kit"
 msgid "Dry spaghetti and a pea sized ball of modelling clay"
-msgstr "干意大利面条和一颗豌豆大小的橡皮泥球"
+msgstr "一根干的直条意大利面和一颗豌豆大小的橡皮泥球"
 
 #: piece/projection-mapping/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -1466,8 +1466,8 @@ msgstr "感知运动"
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.persistence-of-vision.class.try.pupil"
-msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
-msgstr "用胶带把纸贴在筒的一端，留出宽3毫米的竖缝。清空周围的空间。用手拢住筒和眼睛之间的空隙。闭上另一只眼，透过窄缝看海报。把筒的远端左右移动，先慢后快。避开太阳。"
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Never point the tube at the sun."
+msgstr "用胶带把纸贴在筒的一端，留出宽3毫米的竖缝。清空周围的空间。用手拢住筒和眼睛之间的空隙。闭上另一只眼，透过窄缝看海报。把筒的远端左右移动，先慢后快。千万不要把纸筒对准太阳。"
 
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1652,14 +1652,14 @@ msgstr "颜色与观看角度"
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of linear polarising filters with their axes at right angles. What change would you negotiate with the artist?"
 msgstr "艺术家把立方体涂成红色和青色，希望两种颜色都能看见。观众会把头倾斜45度。你有红青眼镜和一对偏振方向互相垂直的线偏振片。你会跟艺术家商量改什么？"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
-msgstr "可以保留颜色，请观众坐直。线偏振片倾斜45度时，每片镜片都让两幅偏振图像各通过一半，画面就混在一起。也可以保留动作，把颜色线索改成图案。红青滤光片倾斜时仍能按颜色分开图像，但会改变艺术家选的颜色。分开图像并不保证立体视觉舒适。"
+msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "可以保留颜色，请观众不要歪头。头歪斜45度时，每片线偏振片都会让两幅图像的光各通过一半，左右眼的图像就混在一起了。也可以保留动作，把颜色线索改成图案。红青滤光片倾斜时仍能按颜色分开图像，但会改变艺术家选的颜色。分开图像并不保证立体视觉舒适。"
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1888,6 +1888,72 @@ msgstr "{min}至{max}岁 · 约{minutes}分钟"
 msgctxt "ui.class.filter"
 msgid "With a class note"
 msgstr "有课堂活动"
+
+#: interface
+#. Title of the white star used for the reflection experiment.
+msgctxt "ui.teach.star"
+msgid "White star on black"
+msgstr "黑底白星"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.above"
+msgid "View from above"
+msgstr "俯视图"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.sleeve"
+msgid "Sleeve"
+msgstr "透明文件套"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.foil"
+msgid "Foil"
+msgstr "铝箔"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.paper"
+msgid "Paper"
+msgstr "纸"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.pencil"
+msgid "Pencil"
+msgstr "铅笔"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.tape"
+msgid "Tape"
+msgstr "胶带"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.clay"
+msgid "Clay"
+msgstr "橡皮泥"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.phone"
+msgid "Phone"
+msgstr "手机"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.toy"
+msgid "Toy"
+msgstr "玩具"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.card"
+msgid "Card"
+msgstr "明信片"
 
 #: interface
 #. On the piece and teacher pages.

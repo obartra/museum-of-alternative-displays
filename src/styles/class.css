@@ -32,11 +32,22 @@
 .teach :is(.starters, .activities) a:hover strong { text-decoration: underline; }
 .teach-filter { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; padding: 16px; background: var(--wash-2); border-top: 3px solid var(--ink); }
 .teach-filter label, .planner form label { font-size: var(--t-s); font-weight: 700; }
-.teach-filter select, .planner input[type=number], .class-actions input {
+.teach-filter .choice, .planner input[type=number], .class-actions input {
   display: block; width: 100%; background: var(--plate); color: var(--ink); font: 500 1rem var(--text);
   border: 1px solid var(--rim); margin-top: 4px; height: 44px; padding-inline: 6px;
 }
-.teach-filter select:disabled { opacity: .65; }
+/* Keep the native picker and its keyboard controls. The text underneath can wrap. */
+.teach-filter .choice {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  min-height: 44px; height: auto; padding: 6px 10px; gap: 8px; overflow-wrap: anywhere;
+}
+.teach-filter .choice::after {
+  content: ''; flex: none; width: 6px; height: 6px; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg);
+}
+.teach-filter select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font: inherit; }
+.teach-filter .choice:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.teach-filter .choice:has(:disabled) { opacity: .65; }
 .result-bar, .no-match, .class-actions, .planner form, .teach #results { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
 .result-bar, .no-match { grid-column: 1/-1; }
 .result-bar output { margin-right: auto; }

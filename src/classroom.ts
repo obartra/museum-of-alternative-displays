@@ -5,10 +5,11 @@ import { views, type ViewInfo } from './data/views';
 import { renderSVG } from 'uqr';
 import { AUTHOR, SITE } from './site';
 import { esc } from './html';
-import { en, type UiKey } from './i18n/en';
+import { classUi } from './i18n/class-ui';
+import type { UiKey } from './i18n/en';
 import type { Piece } from './data/schema';
 
-export { classUi } from './i18n/class-ui';
+export { classUi };
 export { classSources } from './data/class';
 
 export interface Words {
@@ -37,7 +38,7 @@ export function hasNotes(w: Words): boolean {
 }
 
 export function hasTeaching(w: Words): boolean {
-  return (!w.pre || Object.keys(en).filter(k => k.startsWith('teach.')).every(k => w.classroom('ui.' + k))) &&
+  return (!w.pre || Object.keys(classUi).every(k => w.classroom('ui.' + k))) &&
     hasNotes(w);
 }
 

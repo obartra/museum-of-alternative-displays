@@ -404,8 +404,8 @@ msgstr "Ĝustigu la klinon. Se la reflekto estas tro malforta, montru la scenejo
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.persistence-of-vision.before"
-msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
-msgstr "Pendigu la afiŝon endome. Kontrolu la fendon de 3 mm kaj liberigu spacon por movi la tubon for de aliaj. Evitu la sunon."
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun."
+msgstr "Pendigu la afiŝon endome. Kontrolu la fendon de 3 mm kaj liberigu spacon por movi la tubon for de aliaj. Neniam direktu la tubon al la suno."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -440,8 +440,8 @@ msgstr "Se nur 2 paroj funkcias, la lernantoj provu laŭvice. Kiu ne vidas la ŝ
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.parallax-barrier.before"
-msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
-msgstr "Skribu longan linion videblan al ĉiuj. Kontrolu, ke fingro je braka distanco povas kaŝi literon."
+msgid "Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter."
+msgstr "Skribu sur la tabulo longan frazon en unu linio, tiel ke ĉiuj povu legi ĝin. Etendu la brakon kaj kontrolu, ĉu vi povas kaŝi literon per fingro."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -531,7 +531,7 @@ msgstr "Fotu falantan 3. Supozu, ke ĝiaj horizontalaj strekoj falas jam dum 0,5
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.water-curtain.class.work.teacher"
 msgid "Half of 980 cm per second squared gives the factor 490. From rest the average speed is half the final speed. 490 × 0.5² gives 122.5 cm. The others fall 44.1 and 4.9 cm. The gaps are 78.4 and 39.2 cm. Halfway between the outer bars is 63.7 cm below the valves. The middle drops need longer to fall, so open their valves earlier. This centres the bar for just that instant."
-msgstr "Duono de 980 cm en sekundo kvadrata donas la faktoron 490. Ekde senmovo la averaĝa rapido estas duono de la fina. 490 × 0,5² donas 122,5 cm. La aliaj falas 44,1 kaj 4,9 cm. La interspacoj estas 78,4 kaj 39,2 cm. La mezo inter la ekstremaj strekoj estas 63,7 cm sub la valvoj. La mezaj gutoj bezonas pli da faltempo. Malfermu iliajn valvojn pli frue. La streko centriĝas nur en tiu momento."
+msgstr "Duono de 980 cm/s² donas la faktoron 490. Ekde senmovo la averaĝa rapido estas duono de la fina. 490 × 0,5² donas 122,5 cm. La aliaj falas 44,1 kaj 4,9 cm. La interspacoj estas 78,4 kaj 39,2 cm. La mezo inter la ekstremaj strekoj estas 63,7 cm sub la valvoj. La mezaj gutoj bezonas pli da faltempo. Malfermu iliajn valvojn pli frue. La streko centriĝas nur en tiu momento."
 
 #: piece/mechanical-television/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -752,8 +752,8 @@ msgstr "Ofteco kaj ripeta desegnado"
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
-msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr "En ludkonzolo Vectrex fasko desegnas ĉiun linion sur la ekrano. Desegnu golejon kun 2 fostoj kaj transversa stango. Redesegnu ĝin 50 fojojn en sekundo. Kiom da strekoj en sekundo ŝparus golejo presita sur travidebla plasto? Kaj se la golejo moviĝas?"
+msgid "On a Vectrex games console a beam draws each line on the screen. Imagine a goal with 2 posts and a crossbar. The beam redraws it 50 times a second. How many strokes per second could you save by printing the goal on clear plastic? What if the goal moves?"
+msgstr "En ludkonzolo Vectrex fasko desegnas ĉiun linion sur la ekrano. Imagu golejon kun 2 fostoj kaj transversa stango. La fasko redesegnas ĝin 50 fojojn en sekundo. Kiom da strekoj en sekundo ŝparus golejo presita sur travidebla plasto? Kaj se la golejo moviĝas?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -902,8 +902,8 @@ msgstr "Frakcioj de aro"
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.led-display.class.work.pupil"
-msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
-msgstr "Via sukcenkolora poentaro aspektas ĝusta. Lumanta bildero havas ruĝan, verdan kaj bluan lampojn. Kiu frakcio povus esti difektita? Kiel vi kontrolus?"
+msgid "Your amber score looks right. Each lit pixel has a red lamp, a green one and a blue one. What fraction of those lamps could be dead? How would you check?"
+msgstr "Via sukcenkolora poentaro aspektas ĝusta. Ĉiu lumanta bildero havas unu ruĝan, unu verdan kaj unu bluan lampon. Kiu parto de la lampoj povus esti difektita? Kiel vi kontrolus?"
 
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1142,8 +1142,8 @@ msgstr "Entajpu 8888. Kovru duonon de la montrilo per la filtrilo. Trovu la plej
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
-msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
-msgstr "Provu alian kalkulilon se la kontrasto apenaŭ ŝanĝiĝas. La kalkulilo jam havas antaŭan filtrilon. Turni plian filtrilon povas bari la elirantan lumon. Al la muzea ekrano mankas tiu antaŭa filtrilo. Tie la libera filtrilo rivelas bildon sur blanka fono. Plia kvaronturno inversigas la kontraston."
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses the contrast."
+msgstr "Provu alian kalkulilon se la kontrasto apenaŭ ŝanĝiĝas. La kalkulilo jam havas antaŭan filtrilon. Turni plian filtrilon povas bari la elirantan lumon. Al la muzea ekrano mankas tiu antaŭa filtrilo. Tie la aparta filtrilo rivelas bildon sur blanka fono. Plia kvaronturno inversigas la kontraston."
 
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
@@ -1317,7 +1317,7 @@ msgstr "Interfero de lumo"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.interferometric-modulator.class.try.pupil"
 msgid "In the saucer mix 1 part liquid with 10 parts water for a thin film. Dip the rim. Turn the opening sideways above brightly lit paper. Where do you see colour fade first? Keep liquid away from eyes. Wash hands afterwards."
-msgstr "En la subtaso miksu 1 parton da likvaĵo por lavi telerojn kun 10 partoj da akvo por fari maldikan filmon. Trempu la randon. Turnu la aperturon flanken super hele lumigita papero. Kie la koloro paliĝas unue? Tenu la likvaĵon for de okuloj. Lavu la manojn poste."
+msgstr "En la subtaso miksu 1 parton da likvaĵo por lavi telerojn kun 10 partoj da akvo por maldika filmo. Trempu la randon. Turnu la aperturon flanken super hele lumigita papero. Kie la koloro paliĝas unue? Tenu la likvaĵon for de okuloj. Lavu la manojn poste."
 
 #: piece/interferometric-modulator/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1472,8 +1472,8 @@ msgstr "Percepto de movo"
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.persistence-of-vision.class.try.pupil"
-msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
-msgstr "Algluu paperon sur unu fino lasante vertikalan fendon 3 mm larĝan. Liberigu spacon ĉirkaŭ vi. Ŝirmu per la mano inter la tubo kaj la okulo. Fermu la alian okulon. Rigardu afiŝon tra la fendo. Movu la foran finon flanken, unue malrapide kaj poste pli rapide. Ne direktu ĝin al la suno."
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Never point the tube at the sun."
+msgstr "Algluu paperon ĉe unu fino kun vertikala fendo 3 mm larĝa. Faru spacon. Ŝirmu la interspacon inter okulo kaj tubo permane. Fermu la alian okulon. Rigardu afiŝon tra la fendo. Balau flanken per la fora fino, malrapide kaj poste pli rapide. Neniam celu la sunon."
 
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1599,7 +1599,7 @@ msgstr "Vidi profundon per 2 okuloj"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.stereoscope.class.try.pupil"
 msgid "Hold the card edge on between your eyes, pointing towards the gap between the squares. Check each eye sees just its own square. Relax your gaze as if looking beyond the paper. Where is the dot? Stop if uncomfortable."
-msgstr "Tenu la randon de la karto inter viaj okuloj kaj direktu ĝin al la spaco inter la kvadratoj. Kontrolu, ke ĉiu okulo vidas nur sian kvadraton. Malstreĉu la rigardon kvazaŭ vi rigardus preter la papero. Kie estas la punkto? Ĉesu ĉe malkomforto."
+msgstr "Tenu la poŝtkarton vertikale kiel vandon inter viaj okuloj. Direktu ĝian foran randon al la spaco inter la kvadratoj. Kontrolu, ke ĉiu okulo vidas nur sian kvadraton. Malstreĉu la rigardon kvazaŭ vi rigardus preter la papero. Kie estas la punkto? Ĉesu se vi sentas malkomforton."
 
 #: piece/stereoscope/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1658,14 +1658,14 @@ msgstr "Koloro kaj rigardangulo"
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
-msgstr "Artisto pentras kubon ruĝa kaj cejana kaj volas montri ambaŭ kolorojn. La spektantoj klinos la kapon je 45 gradoj. Vi havas ruĝajn kaj cejanajn okulvitrojn kaj paron da linearaj polarizaj filtriloj rektangule unu al la alia. Pri kiu ŝanĝo vi intertraktus kun la artisto?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of linear polarising filters with their axes at right angles. What change would you negotiate with the artist?"
+msgstr "Artisto pentras kubon ruĝa kaj cejana kaj volas montri ambaŭ kolorojn. La spektantoj klinos la kapon je 45 gradoj. Vi havas okulvitrojn kun unu ruĝa kaj unu cejana filtrilo kaj paron da linearaj polarizaj filtriloj kun reciproke perpendikularaj aksoj. Pri kiu ŝanĝo vi intertraktus kun la artisto?"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
-msgstr "Konservu la kolorojn kaj petu la publikon sidi rekte. Kiam linearaj filtriloj kliniĝas je 45 gradoj, ĉiu lenso tralasas duonon de ĉiu polarizita bildo. La bildoj miksiĝas. Aŭ konservu la movon kaj anstataŭigu kolorajn indicojn per desegnoj. Ruĝa kaj cejana filtriloj ankoraŭ apartigas laŭ koloro ĉe klino sed ŝanĝas la elektitajn kolorojn. Nur apartigi la bildojn ne garantias komfortan profundovidon."
+msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "Konservu la kolorojn kaj petu la spektantojn teni la kapon rekta. Se ili klinas la kapon je 45 gradoj, ĉiu lineara filtrilo tralasas duonon de la lumo de ĉiu bildo. La bildoj miksiĝas. Aŭ konservu la movon kaj anstataŭigu kolorajn indicojn per desegnoj. Ruĝa kaj cejana filtriloj ankoraŭ apartigas laŭ koloro ĉe klino sed ŝanĝas la elektitajn kolorojn. Nur apartigi la bildojn ne garantias komfortan profundovidon."
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1894,6 +1894,72 @@ msgstr "Aĝo de {min} ĝis {max} jaroj · ĉirkaŭ {minutes} min"
 msgctxt "ui.class.filter"
 msgid "With a class note"
 msgstr "Kun klasnoto"
+
+#: interface
+#. Title of the white star used for the reflection experiment.
+msgctxt "ui.teach.star"
+msgid "White star on black"
+msgstr "Blanka stelo sur nigra fono"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.above"
+msgid "View from above"
+msgstr "Vido de supre"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.sleeve"
+msgid "Sleeve"
+msgstr "Koverto"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.foil"
+msgid "Foil"
+msgstr "Aluminia folio"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.paper"
+msgid "Paper"
+msgstr "Papero"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.pencil"
+msgid "Pencil"
+msgstr "Krajono"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.tape"
+msgid "Tape"
+msgstr "Glubendo"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.clay"
+msgid "Clay"
+msgstr "Plastilino"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.phone"
+msgid "Phone"
+msgstr "Telefono"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.toy"
+msgid "Toy"
+msgstr "Ludilo"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.card"
+msgid "Card"
+msgstr "Poŝtkarto"
 
 #: interface
 #. On the piece and teacher pages.

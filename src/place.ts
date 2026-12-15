@@ -113,7 +113,7 @@ export function goTo(href: string): void {
     if (key !== 'view' && key !== 'lights' && !url.searchParams.has(key)) url.searchParams.set(key, value);
   }
   const next = placeOf(url);
-  if (classVisit() && next && !next.lang && next.name !== 'teach' && !next.name.startsWith('pupil-') &&
+  if (classVisit() && next && next.name !== 'teach' && !next.name.startsWith('pupil-') &&
       !url.hash.startsWith('#in-class-')) url.searchParams.set('class', '1');
   // The prediction can point back to the current view from a classroom anchor.
   // No redraw will move the visitor back to the model in that case.
@@ -134,7 +134,7 @@ export function goTo(href: string): void {
 export function pictureAddress(id: string, view: string | null, on: boolean | null, update: boolean): string {
   const path = link('piece-' + id);
   const params = new URLSearchParams();
-  if (classVisit() && langNow().code === 'en') params.set('class', '1');
+  if (classVisit()) params.set('class', '1');
   if (view) params.set('view', view);
   if (on !== null) params.set('lights', on ? 'on' : 'off');
   if (update && nameNow() === 'piece-' + id) {

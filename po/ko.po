@@ -218,7 +218,7 @@ msgstr "포스터"
 #. One unit of equipment or a shared supply for the room.
 msgctxt "prep.item.pair"
 msgid "Printed stereo pair"
-msgstr "인쇄한 입체 사진 한 쌍"
+msgstr "인쇄한 입체시용 그림 한 쌍"
 
 #: teach/
 #. One unit of equipment or a shared supply for the room.
@@ -254,7 +254,7 @@ msgstr "30 cm까지 눈금이 있는 자"
 #. One unit of equipment or a shared supply for the room.
 msgctxt "prep.item.page"
 msgid "Printed page with a small letter p"
-msgstr "소문자 p가 인쇄된 종이"
+msgstr "소문자 p가 작게 인쇄된 종이"
 
 #: teach/
 #. How much preparation the teacher needs.
@@ -403,8 +403,8 @@ msgstr "기울기를 조절하세요. 반사된 모습이 너무 희미하면 �
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.persistence-of-vision.before"
-msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
-msgstr "실내에 포스터를 거세요. 틈의 너비가 3 mm인지 확인하고 다른 사람과 떨어져 종이관을 좌우로 움직일 공간을 확보하세요. 태양 쪽으로 향하지 마세요."
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun."
+msgstr "실내에 포스터를 거세요. 틈의 너비가 3 mm인지 확인하고 다른 사람과 떨어져 종이관을 좌우로 움직일 공간을 확보하세요. 절대 종이관을 태양 쪽으로 향하지 마세요."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -439,7 +439,7 @@ msgstr "안경 2개에서만 효과가 나타나면 학생들이 돌아가며 �
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.parallax-barrier.before"
-msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
+msgid "Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter."
 msgstr "모두에게 잘 보이는 곳에 글을 한 줄로 길게 쓰세요. 팔을 뻗은 상태에서 손가락으로 글자 하나를 가릴 수 있는지 확인하세요."
 
 #: teach/
@@ -751,8 +751,8 @@ msgstr "단위 시간당 횟수와 반복해서 그리기"
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
-msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr "벡트렉스(Vectrex) 게임기에서는 빔이 화면에 선을 하나씩 그립니다. 기둥 2개와 가로대로 골대를 그리세요. 초당 50번씩 다시 그려 보세요. 투명한 플라스틱에 골대를 인쇄하면 초당 선을 몇 개 덜 그려도 될까요? 골대가 움직인다면 어떨까요?"
+msgid "On a Vectrex games console a beam draws each line on the screen. Imagine a goal with 2 posts and a crossbar. The beam redraws it 50 times a second. How many strokes per second could you save by printing the goal on clear plastic? What if the goal moves?"
+msgstr "벡트렉스(Vectrex) 게임기에서는 빔이 화면에 선을 하나씩 그립니다. 기둥 2개와 가로대로 된 골대를 떠올려 보세요. 빔은 이 골대를 초당 50번 다시 그립니다. 투명한 플라스틱에 골대를 인쇄하면 초당 선을 몇 개 덜 그려도 될까요? 골대가 움직인다면 어떨까요?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -901,7 +901,7 @@ msgstr "전체에서 차지하는 비율"
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.led-display.class.work.pupil"
-msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
+msgid "Your amber score looks right. Each lit pixel has a red lamp, a green one and a blue one. What fraction of those lamps could be dead? How would you check?"
 msgstr "호박색 점수가 제대로 보입니다. 불이 켜진 화소에는 빨강, 초록, 파랑 램프가 있습니다. 램프 중 몇 분의 몇까지 고장 나 있어도 점수가 이렇게 보일까요? 어떻게 확인하겠어요?"
 
 #: piece/led-display/
@@ -1141,7 +1141,7 @@ msgstr "8888을 입력하세요. 필터로 화면의 절반을 덮으세요. 가
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
-msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses the contrast."
 msgstr "명암 차이가 거의 달라지지 않으면 다른 계산기를 써 보세요. 계산기에는 이미 앞면 필터가 있습니다. 필터를 하나 더 얹고 돌리면 화면에서 나오는 빛을 막을 수 있습니다. 박물관의 화면에는 앞면 필터가 없습니다. 여기에 별도의 필터를 대면 흰 바탕에 그림이 나타납니다. 거기서 직각만큼 더 돌리면 명암이 뒤집힙니다."
 
 #: piece/hidden-lcd/
@@ -1471,8 +1471,8 @@ msgstr "움직임의 지각"
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.persistence-of-vision.class.try.pupil"
-msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
-msgstr "종이관 한쪽 끝에 폭 3mm의 세로 틈을 남기고 종이를 테이프로 붙이세요. 주위에 공간을 확보하세요. 손을 오므려 종이관과 눈 사이를 감싸고 다른 눈은 감으세요. 틈으로 포스터를 보세요. 관의 먼 쪽 끝을 옆으로 천천히 움직이다가 속도를 높여 보세요. 태양을 향하지 마세요."
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Never point the tube at the sun."
+msgstr "종이관 한쪽 끝에 폭 3mm의 세로 틈을 남기고 종이를 테이프로 붙이세요. 주위에 공간을 확보하세요. 손을 오므려 종이관과 눈 사이를 감싸고 다른 눈은 감으세요. 틈으로 포스터를 보세요. 관의 먼 쪽 끝을 옆으로 천천히 움직이다가 속도를 높여 보세요. 절대 종이관을 태양 쪽으로 향하지 마세요."
 
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1610,7 +1610,7 @@ msgstr "실제 크기로 인쇄하세요. 정사각형의 중심 간 거리는 5
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.stereoscope.class.try.kit"
 msgid "Printed pair below and a postcard"
-msgstr "아래에 인쇄된 입체 사진 한 쌍과 엽서"
+msgstr "아래 그림 한 쌍을 인쇄한 종이와 엽서"
 
 #: piece/stereo-glasses/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1657,13 +1657,13 @@ msgstr "색과 보는 각도"
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
-msgstr "미술가가 정육면체를 빨강과 청록으로 칠하고 두 색을 모두 보여 주고 싶어 합니다. 관객은 고개를 45도 기울일 예정입니다. 빨강과 청록 필터가 달린 안경과, 서로 직각을 이루는 선편광 필터 한 쌍이 있습니다. 미술가와 상의해 무엇을 바꾸겠어요?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of linear polarising filters with their axes at right angles. What change would you negotiate with the artist?"
+msgstr "미술가가 정육면체를 빨강과 청록으로 칠하고 두 색을 모두 보여 주고 싶어 합니다. 관객은 고개를 45도 기울일 예정입니다. 빨강과 청록 필터가 달린 안경과, 편광축이 서로 직각인 선편광 필터 한 쌍이 있습니다. 미술가와 상의해 무엇을 바꾸겠어요?"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
 msgstr "색을 살리려면 관객에게 고개를 똑바로 세우고 앉아 달라고 할 수 있습니다. 선편광 필터를 45도 기울이면 각 렌즈가 두 편광 영상의 빛을 각각 절반씩 통과시켜 그림이 섞입니다. 고개를 기울이는 동작을 살리고 싶다면 색 대신 무늬로 구분할 수도 있습니다. 빨강과 청록 필터는 기울여도 색으로 그림을 분리하지만 미술가가 고른 색을 바꿉니다. 그림을 분리하는 것만으로 편안하게 입체감을 느낄 수 있다고 장담할 수는 없습니다."
 
 #: piece/parallax-barrier/
@@ -1676,7 +1676,7 @@ msgstr "손가락 하나로 왼눈과 오른눈에 서로 다른 글자를 가�
 #. Desk experiment. Keep the equipment and the warning. What pupils practise in this note.
 msgctxt "piece.parallax-barrier.class.try.practice"
 msgid "Parallax"
-msgstr "시차"
+msgstr "양안 시차"
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
@@ -1893,6 +1893,72 @@ msgstr "{min}~{max}세 · 약 {minutes}분"
 msgctxt "ui.class.filter"
 msgid "With a class note"
 msgstr "수업 활동이 있는 전시품"
+
+#: interface
+#. Title of the white star used for the reflection experiment.
+msgctxt "ui.teach.star"
+msgid "White star on black"
+msgstr "검은 바탕에 흰 별"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.above"
+msgid "View from above"
+msgstr "위에서 본 모습"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.sleeve"
+msgid "Sleeve"
+msgstr "투명 파일"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.foil"
+msgid "Foil"
+msgstr "알루미늄 포일"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.paper"
+msgid "Paper"
+msgstr "종이"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.pencil"
+msgid "Pencil"
+msgstr "연필"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.tape"
+msgid "Tape"
+msgstr "테이프"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.clay"
+msgid "Clay"
+msgstr "점토"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.phone"
+msgid "Phone"
+msgstr "휴대 전화"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.toy"
+msgid "Toy"
+msgstr "장난감"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.card"
+msgid "Card"
+msgstr "엽서"
 
 #: interface
 #. On the piece and teacher pages.

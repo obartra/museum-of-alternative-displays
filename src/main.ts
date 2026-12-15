@@ -180,7 +180,7 @@ function shell(inner: string, hall?: number, current?: string): void {
   <nav class="tabs" aria-label="${tx('nav.halls')}">${halls.map((x) => tab(x.id)).join('')}<a class="tabs__word" href="${link('index')}"${current === 'depot' ? ' aria-current="true"' : ''}>${SEARCH}${tx('nav.depot')}</a><a class="tabs__word tabs__about" href="${link('people')}"${current === 'people' ? ' aria-current="true"' : ''}>${tx('nav.people')}</a><a class="tabs__word tabs__about" href="${link('about')}"${current === 'about' ? ' aria-current="true"' : ''}>${tx('nav.about')}</a></nav>
 </header>
 <main id="main" class="frame" tabindex="-1"${hall ? ` data-hall="${hall}"` : ''}>${inner}
-<footer class="foot">${langNow().code === 'en' ? `<a href="teach/" data-reload>${tx('teach.nav')}</a>` : ''}<a href="${link('people')}">${tx('nav.people')}</a><a href="${link('about')}">${tx('foot.sourced')}</a><a href="${REPO}/issues">${tx('foot.repo')}</a><button type="button" class="foot__keys" data-keys>${tx('keys.title')}</button><button type="button" class="foot__calm" data-calm aria-pressed="${lowPower()}" title="${tx('foot.calm.says')}">${tx('foot.calm')}</button>${current === 'about' ? '' : appFoot()}</footer>
+<footer class="foot"><a href="${link('teach')}" data-reload>${tx('teach.nav')}</a><a href="${link('people')}">${tx('nav.people')}</a><a href="${link('about')}">${tx('foot.sourced')}</a><a href="${REPO}/issues">${tx('foot.repo')}</a><button type="button" class="foot__keys" data-keys>${tx('keys.title')}</button><button type="button" class="foot__calm" data-calm aria-pressed="${lowPower()}" title="${tx('foot.calm.says')}">${tx('foot.calm')}</button>${current === 'about' ? '' : appFoot()}</footer>
 </main>`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', saying || t('site.description'));
   saying = '';
@@ -661,7 +661,7 @@ const DEPTH = 7;
 // Ordinary visits do not load the activities. A class address works in a new tab.
 let trial = classVisit() || nameNow().startsWith('pupil-') || new URLSearchParams(location.search).has('pupil');
 let classroom: typeof import('./classroom') | undefined;
-const school = () => ({ trial: trial && langNow().code === 'en', ...said, ui: t, pre: langNow().code === 'en' ? '' : langNow().code + '/' });
+const school = () => ({ trial, ...said, ui: t, pre: langNow().code === 'en' ? '' : langNow().code + '/' });
 function pieceView(id: string, step?: number): void {
   const p = pieceById(id);
   if (!p) return notFound();
@@ -1178,7 +1178,7 @@ function about(): void {
     <section class="stack prose" style="--gap: 12px">
       <h2 class="h-sec">${tx('about.piece')}</h2>
       <p>${tx('about.piece.1')}</p>
-      ${langNow().code === 'en' ? `<p><a href="teach/" data-reload>${tx('teach.nav')}</a> · ${tx('teach.about')}</p>` : ''}
+      <p><a href="${link('teach')}" data-reload>${tx('teach.nav')}</a> · ${tx('teach.about')}</p>
       <h2 class="h-sec">${tx('about.sourced')}</h2>
       <p>${tx('about.sourced.1')}</p>
       <p>${tx('about.sourced.2', { links: total, kinds: byKind })}</p>
@@ -1581,7 +1581,7 @@ wireLangMenu((code) => {
   if (code === langNow().code) return;
   languageChange = new AbortController();
   const { signal } = languageChange;
-  void useLang(code, true, signal).then((got) => {
+  void useLang(code, { keep: true, signal, classroom: trial }).then((got) => {
     if (signal.aborted) return;
     // The visitor may already be typing by the time the language arrives.
     const y = window.scrollY, active = document.activeElement;
@@ -1616,7 +1616,7 @@ async function loadClassroom() {
     // The static teacher page and handouts also work without scripts.
   }
 }
-void Promise.all([useLang(named || (trial ? 'en' : wanted())), faces(), loadProfiles(), loadClassroom()]).then(([got]) => {
+void Promise.all([useLang(named || (trial ? 'en' : wanted()), { classroom: trial }), faces(), loadProfiles(), loadClassroom()]).then(([got]) => {
   if (trial && !classroom) {
     // Offline the worker can only return the entrance on a first classroom
     // visit. Render the requested museum label instead of that entrance.

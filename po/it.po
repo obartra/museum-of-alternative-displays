@@ -111,7 +111,7 @@ msgstr "Tubo di cartone lungo 10 cm e di diametro da 5 a 8 cm"
 #. One unit of equipment or a shared supply for the room.
 msgctxt "prep.item.foil"
 msgid "Piece of foil with a pinhole"
-msgstr "Pezzo di alluminio con un foro di spillo"
+msgstr "Pezzo di carta stagnola con un foro di spillo"
 
 #: teach/
 #. One unit of equipment or a shared supply for the room.
@@ -398,8 +398,8 @@ msgstr "Regola l’inclinazione. Se il riflesso è troppo debole, mostra il palc
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.persistence-of-vision.before"
-msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
-msgstr "Appendi il manifesto al chiuso. Controlla la fessura di 3 mm e fai spazio per muovere il tubo lontano dagli altri. Evita il sole."
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun."
+msgstr "Appendi il manifesto al chiuso. Controlla la fessura di 3 mm e fai spazio per muovere il tubo lontano dagli altri. Non puntare mai il tubo verso il sole."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -434,8 +434,8 @@ msgstr "Se funzionano solo 2 paia, fate a turno. Chi non vede il cambiamento pu�
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.parallax-barrier.before"
-msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
-msgstr "Scrivi una riga lunga ben visibile a tutti. Controlla che un dito a braccio teso possa nascondere una lettera."
+msgid "Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter."
+msgstr "Scrivi alla lavagna una frase lunga su una sola riga, ben visibile a tutti. Stendi il braccio e verifica di poter coprire una lettera con un dito."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -525,7 +525,7 @@ msgstr "Fotografa un 3 in caduta. Immagina che le barre orizzontali cadano da 0,
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.water-curtain.class.work.teacher"
 msgid "Half of 980 cm per second squared gives the factor 490. From rest the average speed is half the final speed. 490 × 0.5² gives 122.5 cm. The others fall 44.1 and 4.9 cm. The gaps are 78.4 and 39.2 cm. Halfway between the outer bars is 63.7 cm below the valves. The middle drops need longer to fall, so open their valves earlier. This centres the bar for just that instant."
-msgstr "La metà di 980 cm al secondo quadrato dà il fattore 490. Partendo da fermi, la velocità media è metà di quella finale. 490 × 0,5² dà 122,5 cm. Le altre barre cadono di 44,1 e 4,9 cm. Le distanze sono 78,4 e 39,2 cm. Il punto medio tra gli estremi è 63,7 cm sotto le valvole. Le gocce centrali devono cadere più a lungo. Aprire prima le loro valvole centra la barra solo in quell’istante."
+msgstr "La metà di 980 cm/s² dà il fattore 490. Partendo da fermi, la velocità media è metà di quella finale. 490 × 0,5² dà 122,5 cm. Le altre barre cadono di 44,1 e 4,9 cm. Le distanze sono 78,4 e 39,2 cm. Il punto medio tra gli estremi è 63,7 cm sotto le valvole. Le gocce centrali devono cadere più a lungo. Aprire prima le loro valvole centra la barra solo in quell’istante."
 
 #: piece/mechanical-television/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -746,8 +746,8 @@ msgstr "Frequenza e ripetizione di un disegno"
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
-msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr "Su una console Vectrex un fascio traccia ogni linea sullo schermo. Disegna una porta da calcio con 2 pali e una traversa. Ridisegnala 50 volte al secondo. Quanti tratti al secondo risparmieresti con una porta stampata su plastica trasparente? E se la porta si muove?"
+msgid "On a Vectrex games console a beam draws each line on the screen. Imagine a goal with 2 posts and a crossbar. The beam redraws it 50 times a second. How many strokes per second could you save by printing the goal on clear plastic? What if the goal moves?"
+msgstr "Su una console Vectrex un fascio traccia ogni linea sullo schermo. Immagina una porta da calcio con 2 pali e una traversa. Il fascio la ridisegna 50 volte al secondo. Quanti tratti al secondo risparmieresti con una porta stampata su plastica trasparente? E se la porta si muove?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -896,8 +896,8 @@ msgstr "Frazioni di un insieme"
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.led-display.class.work.pupil"
-msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
-msgstr "Il punteggio color ambra sembra corretto. Un pixel acceso ha lampade rossa, verde e blu. Quale frazione potrebbe essere guasta? Come controlleresti?"
+msgid "Your amber score looks right. Each lit pixel has a red lamp, a green one and a blue one. What fraction of those lamps could be dead? How would you check?"
+msgstr "Il punteggio color ambra sembra corretto. Ogni pixel acceso ha una lampada rossa, una verde e una blu. Quale frazione potrebbe essere guasta? Come controlleresti?"
 
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1136,7 +1136,7 @@ msgstr "Digita 8888. Copri metà display con il filtro. Cerca la posizione più 
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
-msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses the contrast."
 msgstr "Prova un’altra calcolatrice se il contrasto cambia poco. La calcolatrice ha già un filtro anteriore. Ruotando un filtro aggiuntivo si può bloccare la luce in uscita. Lo schermo del museo è privo del filtro anteriore. Lì il filtro mobile rivela un’immagine su fondo bianco. Un altro quarto di giro inverte il contrasto."
 
 #: piece/hidden-lcd/
@@ -1365,7 +1365,7 @@ msgstr "Riflessione parziale"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.peppers-ghost.class.try.pupil"
 msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
-msgstr "Appoggia il telefono in piano con una forma luminosa su fondo nero. Inclina il foglio di 45 gradi verso di te sopra il telefono. Metti il giocattolo in piedi appena dietro il bordo inferiore, un po’ di lato. Guarda attraverso il foglio oltre il telefono. Riesci a far fluttuare la forma accanto al giocattolo?"
+msgstr "Posa il telefono in piano con una forma luminosa su fondo nero. Inclina il foglio di 45 gradi verso di te sopra il telefono. Metti il giocattolo appena dietro il bordo inferiore, leggermente di lato. Guardalo attraverso il foglio, oltre il telefono. La forma gli fluttua accanto?"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1466,8 +1466,8 @@ msgstr "Percepire il movimento"
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.persistence-of-vision.class.try.pupil"
-msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
-msgstr "Fissa la carta a un’estremità lasciando una fessura verticale larga 3 mm. Fai spazio intorno a te. Metti una mano a coppa fra tubo e occhio. Chiudi l’altro occhio. Guarda un manifesto dalla fessura. Sposta l’estremità lontana di lato, prima piano poi più veloce. Evita il sole."
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Never point the tube at the sun."
+msgstr "Copri un’estremità con la carta lasciando una fessura verticale di 3 mm. Fai spazio. Copri con la mano lo spazio fra occhio e tubo. Chiudi l’altro occhio. Guarda il poster dalla fessura. Muovi il tubo lateralmente, prima lentamente, poi velocemente. Non puntarlo mai verso il sole."
 
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1652,14 +1652,14 @@ msgstr "Colore e angolo di visione"
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
-msgstr "Un’artista dipinge un cubo di rosso e ciano e vuole mostrare entrambi i colori. Il pubblico inclinerà la testa di 45 gradi. Hai occhiali rossi e ciano e due filtri polarizzanti lineari ad angolo retto fra loro. Che modifica concorderesti con l’artista?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of linear polarising filters with their axes at right angles. What change would you negotiate with the artist?"
+msgstr "Un’artista dipinge un cubo di rosso e ciano e vuole mostrare entrambi i colori. Il pubblico inclinerà la testa di 45 gradi. Hai occhiali rossi e ciano e due filtri polarizzanti lineari con gli assi perpendicolari fra loro. Che modifica concorderesti con l’artista?"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
-msgstr "Conserva i colori e chiedi al pubblico di tenere la testa diritta. Inclinati di 45 gradi, i filtri lineari lasciano passare ciascuno metà di ogni immagine polarizzata. Le viste si mescolano. Oppure conserva il movimento e sostituisci gli indizi di colore con motivi grafici. I filtri rosso e ciano separano i colori anche inclinati ma alterano quelli scelti. Separare le immagini non garantisce una visione tridimensionale confortevole."
+msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "Conserva i colori e chiedi al pubblico di tenere la testa diritta. Se si inclina la testa di 45 gradi, ogni filtro lineare lascia passare metà della luce di ciascuna immagine. Le viste si mescolano. Oppure conserva il movimento e sostituisci gli indizi di colore con motivi grafici. I filtri rosso e ciano separano i colori anche inclinati ma alterano quelli scelti. Separare le immagini non garantisce una visione tridimensionale confortevole."
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1888,6 +1888,72 @@ msgstr "Da {min} a {max} anni · circa {minutes} min"
 msgctxt "ui.class.filter"
 msgid "With a class note"
 msgstr "Con attività in classe"
+
+#: interface
+#. Title of the white star used for the reflection experiment.
+msgctxt "ui.teach.star"
+msgid "White star on black"
+msgstr "Stella bianca su sfondo nero"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.above"
+msgid "View from above"
+msgstr "Vista dall’alto"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.sleeve"
+msgid "Sleeve"
+msgstr "Busta"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.foil"
+msgid "Foil"
+msgstr "Alluminio"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.paper"
+msgid "Paper"
+msgstr "Carta"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.pencil"
+msgid "Pencil"
+msgstr "Matita"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.tape"
+msgid "Tape"
+msgstr "Nastro"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.clay"
+msgid "Clay"
+msgstr "Plastilina"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.phone"
+msgid "Phone"
+msgstr "Telefono"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.toy"
+msgid "Toy"
+msgstr "Giocattolo"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.card"
+msgid "Card"
+msgstr "Cartolina"
 
 #: interface
 #. On the piece and teacher pages.

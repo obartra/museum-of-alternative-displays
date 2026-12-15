@@ -3,6 +3,7 @@
 // SITE, PLAYWRIGHT and CHROME work as in posters.mjs.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { LANGS } from '../src/i18n/types.ts';
 import { lessons, trialNotes } from '../src/data/class.ts';
 
 const { default: { chromium } } = await import(process.env.PLAYWRIGHT ?? 'playwright');
@@ -47,6 +48,9 @@ try {
   await page.goto(site + 'ca/piece/eggcrate/?gl=off');
   await page.waitForSelector('body[data-ready]');
   assert.equal(await page.locator('.lesson, .foot a[href="teach/"]').count(), 0);
+  assert.equal(await page.locator('.foot a[href="ca/teach/"]').count(), 1);
+  assert(!await page.evaluate(() => performance.getEntriesByType('resource')
+    .some(entry => /assets\/(classroom|teaching|class)-/.test(entry.name))));
   await page.goto(label + '#in-class-guess');
   await page.waitForSelector('.lesson');
   const share = page.locator('[data-share]').first();
@@ -183,14 +187,61 @@ try {
 
   await page.goto(site + 'teach/?gl=off');
   await page.waitForSelector('.teach-filter:visible');
-  await page.click('#lang');
-  await page.click('[data-lang=ca]');
-  await page.waitForURL('**/ca/index/**');
-  await page.waitForSelector('#filters');
-  assert.equal(await filters.locator('[name=class]').count(), 0);
-  assert.equal(await page.locator('.teach, .lesson').count(), 0);
-
-  console.log(`Checked ${checked} pupil pages, ${checked} activity prints and ${shown.length} labels.`);
+  // Switching the teacher's language must keep the activities, preparation,
+  // copied addresses and answer-free pupil links in the same language.
+  for (const { code, tag } of LANGS.filter(l => l.code !== 'en')) {
+    const { default: loc } = await import(`../src/i18n/locales/${code}.ts`);
+    await page.click('#lang');
+    await page.click(`[data-lang="${code}"]`);
+    await page.waitForURL(`**/${code}/teach/**`);
+    assert.equal(await page.locator('html').getAttribute('lang'), tag);
+    assert.equal(await page.locator('.teach h1').textContent(), loc.ui['teach.title']);
+    const rows = await page.locator('.activities > li').evaluateAll(items => items.map(li => ({
+      ...li.dataset, text: li.textContent, link: li.querySelector('.class-actions a').getAttribute('href'),
+    })));
+    assert.equal(rows.length, checked, code);
+    for (const { id, kind, text, link } of rows) {
+      const key = `piece.${id}.class.${kind}.`;
+      assert.equal(link, `${code}/teach/${id}/${kind}/`);
+      for (const field of ['pupil', 'teacher', 'hook', 'practice']) {
+        assert(text.includes(loc.classroom[key + field]), code + ' ' + key + field);
+      }
+      if (kind === 'try') {
+        for (const field of ['before', 'fallback']) {
+          assert(text.includes(loc.classroom[`prep.${id}.${field}`]), code + ' ' + id + ' ' + field);
+        }
+      }
+    }
+    const diagrams = await page.locator('.desk-guide text').allTextContents();
+    for (const [key, value] of Object.entries(loc.classroom)) {
+      if (key.startsWith('ui.teach.diagram.')) assert(diagrams.includes(value), code + ' ' + key);
+    }
+    await page.locator('.add-kit input').evaluateAll(boxes => {
+      for (const box of boxes) if (!box.checked) box.click();
+    });
+    const kit = await page.locator('.shopping input').evaluateAll(boxes =>
+      boxes.map(box => [box.value, box.labels[0].textContent]));
+    assert(kit.length > 0, code);
+    for (const [item, text] of kit) {
+      assert(text.includes(loc.classroom['prep.item.' + item]), code + ' ' + item);
+    }
+    const href = site + code + '/teach/eggcrate/guess/';
+    await plain.goto(href);
+    assert((await plain.locator('.pupil-code').textContent()).includes(`altdisplays.com/${code}/teach/eggcrate/guess/`));
+    assert((await plain.locator('.pupil').textContent()).includes(loc.classroom['piece.eggcrate.class.guess.pupil']));
+    assert(!(await plain.locator('.pupil').textContent()).includes(loc.classroom['piece.eggcrate.class.guess.teacher']));
+    assert.equal(await plain.locator('.pupil footer a').textContent(), loc.views.eggcrate.lamps.label);
+  }
+  await page.goto(site + 'ca/piece/eggcrate/?gl=off#in-class-guess');
+  await page.waitForSelector('.lesson');
+  const translated = new URL(await share.getAttribute('data-share'), site);
+  assert(translated.searchParams.has('class') && translated.pathname.endsWith('/ca/piece/eggcrate/'));
+  await page.locator('.pager a[href*="news-zipper"]').click();
+  await page.waitForURL('**/ca/piece/news-zipper/**');
+  assert(new URL(page.url()).searchParams.has('class'));
+  await page.reload();
+  await page.waitForSelector('.lesson');
+  console.log(`Checked ${checked} pupil pages, ${checked} activity prints and ${shown.length} labels in English, plus activity lists and materials in ${LANGS.length - 1} translations.`);
 } finally {
   await browser.close();
 }

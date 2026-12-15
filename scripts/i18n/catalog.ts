@@ -45,6 +45,8 @@ const guidance = {
   argue: 'Discussion with two defensible positions. Leave the question open.',
 };
 const UI_NOTE: [RegExp, string][] = [
+  [/^teach\.diagram\./, 'Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.'],
+  [/^teach\.star$/, 'Title of the white star used for the reflection experiment.'],
   ...Object.entries(guidance).map(([k, note]): [RegExp, string] => [new RegExp('^class\\.' + k + '$'), note]),
   [/^(class|teach)\./, 'On the piece and teacher pages.'],
   [/^site\./, 'Name and description of the site.'], [/^title\./, 'Title of the browser tab.'], [/^nav\./, 'Menu at the top.'],

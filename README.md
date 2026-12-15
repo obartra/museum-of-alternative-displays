@@ -40,7 +40,7 @@ Each label explains how the display works, what it does well and where it fails.
 
 Can you make a bright shape float beside a toy? [Try Pepper’s ghost](https://altdisplays.com/teach/peppers-ghost/try/) with a phone and a clear plastic sheet. Then [look into the theatre pit](https://altdisplays.com/piece/peppers-ghost/?view=pit) to find the actor.
 
-[Find a class activity](https://altdisplays.com/teach/) by age, subject, time and equipment. Project the question, share a pupil link or print the answer separately. Activities are in English. Try the setup yourself before using it with pupils.
+[Find a class activity](https://altdisplays.com/teach/) by age, subject, time and equipment. Project the question, share a pupil link or print the answer separately. Choose a museum language for the activities, diagrams and printouts. Try the setup yourself before using it with pupils.
 
 [Illustrated preparation guide (PDF)](docs/class/review/trial/illustrated-guide.pdf) · [Sample class print (PDF)](docs/class/review/trial/ghost.pdf)
 
