@@ -365,11 +365,9 @@ msgstr "Prova una altra calculadora. Si només en funciona 1, passa-la per la cl
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
 msgctxt "prep.scanning-fiber.before"
 msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
-msgstr "Comprova que la plastilina s’aguanta a l’espagueti. Deixa espai per sota de les espatlles i lluny de les cares."
+msgstr "Abans de tocar els espaguetis, comprova si algú té al·lèrgia al blat. Comprova que la plastilina s’aguanta a l’espagueti. Mantén-lo per sota de les espatlles i lluny de les cares."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -427,11 +425,9 @@ msgstr "Atura’t si notes molèsties. Si les vistes continuen separades, compar
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
 msgctxt "prep.stereo-glasses.before"
 msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
-msgstr "Comprova que totes dues ulleres siguin del mateix tipus. En una sala lluminosa, prova amb algú altre de tapar les lents per torns."
+msgstr "Comprova que totes dues ulleres siguin del mateix tipus. Neteja les ulleres compartides entre usos. En una sala ben il·luminada, prova amb un company de tapar ara una lent, ara l’altra."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -729,11 +725,9 @@ msgstr "Simetria de rotació"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
 msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "El tub acaba de mostrar la part vermella d’una imatge. Quina fracció de volta falta perquè arribi un altre filtre vermell a la pantalla? Fes la teva predicció. Tria «Mira-ho a tota velocitat». Segueix un radi més enllà del centre per veure quin color queda davant de cada filtre."
+msgstr "Un filtre vermell passa per davant de la pantalla. Quina fracció de volta creus que falta perquè arribi el filtre vermell següent? Tria «Gira la roda a poc a poc». Mira a l’altra banda del centre de la roda. Quin color queda davant per davant del vermell?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
@@ -745,25 +739,25 @@ msgstr "Si imagines 1 filtre de cada color, sembla que calgui una volta sencera.
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.vector-display.class.work.hook"
 msgid "How many strokes does a plastic goal save each second?"
-msgstr ""
+msgstr "Quants traços estalvia cada segon una porteria de plàstic?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
 msgctxt "piece.vector-display.class.work.practice"
 msgid "Rates and repeated drawing"
-msgstr ""
+msgstr "Taxes i repetició d’un dibuix"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
 msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr ""
+msgstr "En una consola Vectrex, un feix dibuixa cada línia de la pantalla. Dibuixa una porteria amb 2 pals i un travesser. Torna-la a dibuixar 50 vegades per segon. Quants traços per segon estalviaries si la porteria estigués impresa en plàstic transparent? I si es mou?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.vector-display.class.work.teacher"
 msgid "Each post takes 1 stroke and the crossbar takes 1. That makes 3 × 50 = 150 strokes a second. The plastic saves all 150 for a fixed goal. If the goal moves, the printed lines stay behind. The beam can draw the goal in a new place each time. The programming guide suggests about 50 redraws a second to avoid flicker."
-msgstr ""
+msgstr "Cada pal necessita 1 traç i el travesser, 1 més. Són 3 × 50 = 150 traços per segon. Si la porteria és fixa, el plàstic estalvia els 150. Si es mou, les línies impreses queden enrere. El feix la pot dibuixar cada vegada en un lloc nou. La guia de programació aconsella repetir el dibuix unes 50 vegades per segon per evitar el parpelleig."
 
 #: piece/storage-tube/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -803,11 +797,9 @@ msgstr "Recompte de combinacions"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "For each of 90 plant photographs you want a bare picture, one with a leaf labelled and one with a root labelled. The PLATO projector takes 256 pictures on 1 sheet of film. Can you fit the collection? What job would you give the orange dots on the glass?"
 msgctxt "piece.plasma-panel.class.work.pupil"
 msgid "A PLATO terminal projects photos from behind clear glass. Orange dots on the glass can spell words. You have 90 plant photos. Each needs 3 versions, plain, leaf labelled and root labelled. Will 256 film frames hold them all? How many can you leave free by using the dots?"
-msgstr "De cadascuna de les 90 fotos de plantes en vols una versió sense rètols, una que assenyali una fulla i una altra que assenyali una arrel. El projector PLATO admet 256 imatges en 1 làmina de pel·lícula. Hi caben totes? Quina feina donaries als punts taronges del vidre?"
+msgstr "Un terminal PLATO projecta fotos des de darrere d’un vidre transparent. Uns punts taronja al vidre poden formar paraules. Tens 90 fotos de plantes. De cadascuna te’n calen 3 versions, sense rètol, amb la fulla indicada i amb l’arrel indicada. Hi caben en 256 fotogrames? Quants en pots deixar lliures amb els punts?"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -853,19 +845,15 @@ msgstr "Figures que recobreixen el pla"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
 msgctxt "piece.eggcrate.class.guess.pupil"
 msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
-msgstr "Dibuixa l’obertura que imagines al voltant d’una bombeta rodona en una ouera. Tria «Acosta't a les bombetes». Ressegueix amb el dit el contorn d’1 obertura. Quantes parets comparteixen dues bombetes veïnes?"
+msgstr "Dibuixa el forat que esperes veure al voltant d’una bombeta rodona. Tria «Acosta't a les bombetes». Compta els costats d’un forat. Quantes bombetes comparteixen la paret entre 2 forats?"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
-#, fuzzy
-#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgctxt "piece.eggcrate.class.guess.teacher"
 msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
-msgstr "El nom suggereix cavitats rodones amb espais entre elles. Les obertures tenen costats rectes. Segueix les línies fosques fins a una cruïlla de 4 cel·les. Cada parell de veïnes comparteix 1 paret. Una quadrícula d’obertures quadrades aprofita tots els racons i manté separada la llum de cada bombeta."
+msgstr "El nom fa pensar en cavitats rodones amb espais entremig. Les obertures tenen costats rectes. Segueix les línies fosques fins a una cruïlla de 4 cel·les. Cada paret interior serveix per a 2 bombetes. Una graella de forats quadrats aprofita tots els racons i manté separada la llum de cada bombeta."
 
 #: piece/led-display/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1253,11 +1241,9 @@ msgstr "Camps elèctrics i rotació"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
 msgctxt "piece.gyricon.class.work.pupil"
 msgid "A Gyricon sheet starts white. An electric field flips beads to show a black X. You lift the electrode. What stays on the sheet and why? Now reverse the field to erase the X. Trace the path of a black half. How far has the bead turned in all?"
-msgstr "Sheridon va escriure una X en un quadrat de Gyricon d’uns 2 cm de costat. Comença amb la cara blanca cap a tu. Fes servir un elèctrode en forma de X perquè aquestes boletes mostrin el negre. Aixeca’l. Torna’l a posar amb el camp invertit. Dibuixa les dues etapes. Quant ha girat en total cada boleta de la X?"
+msgstr "Un full de Gyricon comença en blanc. Un camp elèctric fa girar les boletes i apareix una X negra. Aixeques l’elèctrode. Què queda al full i per què? Inverteix el camp per esborrar la X. Segueix el recorregut d’una meitat negra. Quant ha girat la boleta en total?"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1381,11 +1367,9 @@ msgstr "Reflexió parcial"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
-#, fuzzy
-#| msgid "Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?"
 msgctxt "piece.peppers-ghost.class.try.pupil"
 msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
-msgstr "Deixa el mòbil pla amb una figura brillant sobre fons negre. Posa la joguina al darrere. Aguanta la làmina entremig, inclinada cap a tu sobre la pantalla a 45 graus. Mira a través de la làmina per damunt del mòbil. Pots fer que la figura suri al costat de la joguina?"
+msgstr "Deixa el mòbil pla amb una figura lluminosa sobre fons negre. Inclina la làmina 45 graus cap a tu sobre el mòbil. Posa la joguina dreta just darrere de la vora inferior, una mica de costat. Mira a través de la làmina per damunt del mòbil. Pots fer que la figura suri al costat de la joguina?"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1425,11 +1409,9 @@ msgstr "Una cadira il·luminada envia llum a través del vidre fins i tot on apa
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
-#, fuzzy
-#| msgid "How could a close shot give Thomas the wrong credit?"
 msgctxt "piece.illusion-transmitter.class.argue.hook"
 msgid "What did Valerie Thomas add to a trick with a lamp?"
-msgstr "Com podria un primer pla atribuir a Thomas un invent aliè?"
+msgstr "Què va afegir Valerie Thomas a un truc amb un llum?"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
@@ -1439,19 +1421,15 @@ msgstr "Autoria d’una invenció"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-#, fuzzy
-#| msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
 msgctxt "piece.illusion-transmitter.class.argue.pupil"
 msgid "Valerie Thomas saw a bulb appear to glow in an empty socket in 1976. Her device sent an image from one box to another. You have 12 words for a museum caption. What should it credit her with? Defend the detail you leave out."
-msgstr "Filma un homenatge mut a Valerie Thomas en 1 pla. On posaries la càmera quan s’apaga el llum? Digues què ha de quedar dins l’enquadrament per reconèixer el seu mèrit. Què podria pensar el públic per error que va inventar?"
+msgstr "El 1976 Valerie Thomas va veure el que semblava una bombeta encesa en un portalàmpades buit. El seu aparell transmetia una imatge d’una caixa a una altra. Tens 12 paraules per a una cartel·la de museu. Quin mèrit li atribueixes? Justifica per què en deixes fora un detall."
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-#, fuzzy
-#| msgid "The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see."
 msgctxt "piece.illusion-transmitter.class.argue.teacher"
 msgid "One caption can credit Thomas with transmitting a real image between 2 boxes. Another can credit her with using curved mirrors to recreate the image at the receiving end. The first explains the purpose. The second explains how it works. The bulb illusion itself was the starting point."
-msgstr "El primer pla fa convincent la imatge real i mostra què va motivar la seva pregunta el 1976. Podria atribuir-li la il·lusió de la bombeta que va veure en una exposició. Un pla més obert mostra com un canvi arriba a una altra caixa. Permet atribuir-li la transmissió de la imatge, encara que costi més veure el portalàmpades buit."
+msgstr "Una cartel·la pot atribuir a Thomas la transmissió d’una imatge real entre 2 caixes. Una altra pot destacar que va fer servir miralls corbs per recrear la imatge al receptor. La primera explica per a què serveix l’aparell. La segona explica com funciona. La il·lusió de la bombeta va ser el punt de partida."
 
 #: piece/fog-screen/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1905,11 +1883,9 @@ msgstr "Per al professorat"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
-#, fuzzy
-#| msgid "Ages {min} to {max} · {minutes} min"
 msgctxt "ui.class.time"
 msgid "Ages {min} to {max} · {minutes} min estimated"
-msgstr "De {min} a {max} anys · {minutes} min"
+msgstr "De {min} a {max} anys · uns {minutes} min"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1921,19 +1897,19 @@ msgstr "Amb activitat de classe"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.nav"
 msgid "For teachers"
-msgstr ""
+msgstr "Per a docents"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.about"
 msgid "Find activities by age, time and subject, then share the question with your class."
-msgstr ""
+msgstr "Cerca activitats per edat, durada i matèria i comparteix la pregunta amb la classe."
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.scan"
 msgid "Scan to open the pupil page"
-msgstr ""
+msgstr "Escaneja el codi per obrir la pàgina de l’alumnat"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1943,23 +1919,21 @@ msgstr "Activitats de classe amb llum i pantalles"
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Explore light, colour and moving images with short activities for ages 9 to 18. Share a model on phones or a projector and print the questions with answers on a separate sheet."
 msgctxt "ui.teach.intro"
 msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
-msgstr "Explora la llum, el color i les imatges en moviment amb activitats breus per a edats de 9 a 18 anys. Comparteix un model en mòbils o amb un projector i imprimeix les preguntes amb les respostes en un full a part."
+msgstr "La majoria d’activitats són per a edats d’11 a 15 anys. N’hi ha menys per a altres edats. Comparteix un model als mòbils o mostra’l amb un projector i imprimeix les respostes a part."
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.trial"
 msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
-msgstr ""
+msgstr "Vista prèvia per a docents. Encara cal provar les activitats de taula. Prova el muntatge abans de fer-lo servir a classe."
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.shape"
 msgid "Open a bright shape on black"
-msgstr ""
+msgstr "Obre una figura lluminosa sobre fons negre"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2013,25 +1987,25 @@ msgstr "Preparació"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.allKit"
 msgid "Can gather, print and test"
-msgstr ""
+msgstr "Puc aplegar material, imprimir i fer proves"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.gather"
 msgid "Can gather materials"
-msgstr ""
+msgstr "Puc aplegar el material"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printKit"
 msgid "Can gather and print"
-msgstr ""
+msgstr "Puc aplegar material i imprimir"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.testKit"
 msgid "Can gather and test"
-msgstr ""
+msgstr "Puc aplegar material i fer proves"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2043,13 +2017,13 @@ msgstr "Sense material experimental"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr ""
+msgstr "Imprimeix les notes de classe i les respostes"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.ageKind"
 msgid "No activity of this kind covers these ages. Try another kind."
-msgstr ""
+msgstr "No hi ha activitats d’aquest tipus per a aquestes edats. Prova’n un altre."
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2197,11 +2171,9 @@ msgstr "Organitza l’alumnat per parelles. En grups més grans, estableix torns
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Supplies for all selected activities at once. Allow extra time to gather and test them."
 msgctxt "ui.teach.total"
 msgid "Run the activities in turn. Reuse torches, phones and polarising sheets. Allow time to gather and test the kit."
-msgstr "Material per fer alhora totes les activitats seleccionades. Reserva més temps per aplegar-lo i provar-lo."
+msgstr "Fes les activitats una rere l’altra. Reutilitza les llanternes, els mòbils i les làmines polaritzadores. Reserva temps per aplegar i provar el material."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2283,11 +2255,9 @@ msgstr "Cap activitat no cobreix totes aquestes edats. Prova un interval més cu
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "No exact matches. Try allowing more time or changing the equipment."
 msgctxt "ui.teach.none"
 msgid "No match. Clear a filter or allow more time."
-msgstr "No hi ha coincidències exactes. Prova de donar més temps o de canviar el material."
+msgstr "Cap coincidència. Treu un filtre o dona més temps."
 
 #: interface
 #. On the piece and teacher pages.

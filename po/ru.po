@@ -361,11 +361,9 @@ msgstr "Попробуйте второй калькулятор. Если по�
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
 msgctxt "prep.scanning-fiber.before"
 msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
-msgstr "Проверьте, что пластилин держится на спагеттине. Оставьте место ниже уровня плеч и подальше от лиц."
+msgstr "Прежде чем брать спагетти в руки, выясните, нет ли у кого-то аллергии на пшеницу. Проверьте, держится ли пластилин на спагетти. Держите спагетти ниже уровня плеч и подальше от лиц."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -423,11 +421,9 @@ msgstr "При неприятных ощущениях остановитесь.
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
 msgctxt "prep.stereo-glasses.before"
 msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
-msgstr "Проверьте, что обе пары одинаковые. В светлой комнате попробуйте с напарником поочерёдно закрывать линзы."
+msgstr "Убедитесь, что обе пары очков одинаковые. Очищайте очки перед передачей другому человеку. В светлой комнате попробуйте вдвоём по очереди закрывать то левую, то правую линзу."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -725,11 +721,9 @@ msgstr "Поворотная симметрия"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
 msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "Кинескоп только что показал красную часть картинки. Какую долю оборота пройдёт диск, прежде чем перед экраном окажется следующий красный фильтр? Сделайте прогноз. Выберите «Смотрите на полной скорости». Проследите за спицей через центр и проверьте, какой цвет находится напротив каждого фильтра."
+msgstr "Перед экраном проходит красный фильтр. Какую часть оборота, по вашему мнению, сделает колесо до появления следующего красного фильтра? Выберите «Поверните колесо медленно». Посмотрите на противоположную сторону колеса через его центр. Какой цвет находится напротив красного?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
@@ -741,25 +735,25 @@ msgstr "Если представить по 1 фильтру каждого ц�
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.vector-display.class.work.hook"
 msgid "How many strokes does a plastic goal save each second?"
-msgstr ""
+msgstr "Сколько штрихов в секунду экономят пластиковые ворота?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
 msgctxt "piece.vector-display.class.work.practice"
 msgid "Rates and repeated drawing"
-msgstr ""
+msgstr "Частота и повторное рисование"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
 msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr ""
+msgstr "В игровой приставке Vectrex луч рисует каждую линию на экране. Нарисуйте ворота с 2 стойками и перекладиной. Рисуйте их заново 50 раз в секунду. Сколько штрихов в секунду сэкономят ворота, напечатанные на прозрачном пластике? А если ворота движутся?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.vector-display.class.work.teacher"
 msgid "Each post takes 1 stroke and the crossbar takes 1. That makes 3 × 50 = 150 strokes a second. The plastic saves all 150 for a fixed goal. If the goal moves, the printed lines stay behind. The beam can draw the goal in a new place each time. The programming guide suggests about 50 redraws a second to avoid flicker."
-msgstr ""
+msgstr "На каждую стойку нужен 1 штрих, на перекладину ещё 1. Получается 3 × 50 = 150 штрихов в секунду. Если ворота неподвижны, пластик экономит все 150 штрихов. Когда ворота движутся, напечатанные линии остаются на месте. Луч может каждый раз рисовать ворота в новом месте. Чтобы избежать мерцания, руководство по программированию советует повторять рисунок около 50 раз в секунду."
 
 #: piece/storage-tube/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -799,11 +793,9 @@ msgstr "Подсчёт комбинаций"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "For each of 90 plant photographs you want a bare picture, one with a leaf labelled and one with a root labelled. The PLATO projector takes 256 pictures on 1 sheet of film. Can you fit the collection? What job would you give the orange dots on the glass?"
 msgctxt "piece.plasma-panel.class.work.pupil"
 msgid "A PLATO terminal projects photos from behind clear glass. Orange dots on the glass can spell words. You have 90 plant photos. Each needs 3 versions, plain, leaf labelled and root labelled. Will 256 film frames hold them all? How many can you leave free by using the dots?"
-msgstr "Для каждого из 90 снимков растений нужны версии без подписи, с подписью у листа и с подписью у корня. Проектор PLATO вмещает 256 снимков на 1 листе плёнки. Поместится ли коллекция? Какую работу вы поручите оранжевым точкам на стекле?"
+msgstr "Терминал PLATO проецирует фотографии с обратной стороны прозрачного стекла. Оранжевые точки на стекле могут складываться в слова. У вас 90 фотографий растений. Для каждой нужны 3 варианта, без подписи, с подписью к листу и с подписью к корню. Хватит ли 256 кадров плёнки? Сколько кадров можно оставить свободными благодаря точкам?"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -849,19 +841,15 @@ msgstr "Фигуры, которые заполняют плоскость бе�
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
 msgctxt "piece.eggcrate.class.guess.pupil"
 msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
-msgstr "Нарисуйте, каким вы представляете отверстие вокруг круглой лампы в яичном лотке. Выберите «Подойдите к лампам». Обведите пальцем 1 отверстие. Сколько общих стенок у соседних ламп?"
+msgstr "Нарисуйте отверстие, которое ожидаете увидеть вокруг 1 круглой лампочки. Выберите «Подойдите к лампам». Сосчитайте стороны 1 отверстия. Для скольких лампочек служит перегородка между 2 отверстиями?"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
-#, fuzzy
-#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgctxt "piece.eggcrate.class.guess.teacher"
 msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
-msgstr "Название наводит на мысль о круглых чашках с зазорами. У отверстий прямые стороны. Проследите тёмные линии до узла, где сходятся 4 ячейки. У каждой пары соседей 1 общая стенка. Сетка квадратных отверстий использует все углы и отделяет свет каждой лампы от соседних."
+msgstr "Название наводит на мысль о круглых углублениях с промежутками между ними. У отверстий прямые стороны. Проследите за тёмными линиями до места, где сходятся 4 ячейки. Каждая внутренняя перегородка служит 2 лампочкам. Сетка квадратных отверстий позволяет использовать каждый угол и разделять свет отдельных лампочек."
 
 #: piece/led-display/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1249,11 +1237,9 @@ msgstr "Электрическое поле и вращение"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
 msgctxt "piece.gyricon.class.work.pupil"
 msgid "A Gyricon sheet starts white. An electric field flips beads to show a black X. You lift the electrode. What stays on the sheet and why? Now reverse the field to erase the X. Trace the path of a black half. How far has the bead turned in all?"
-msgstr "Шеридон написал X на квадратике Gyricon шириной около 2 см. Сначала к вам обращена белая сторона. Электродом в форме X поверните шарики чёрной стороной к себе. Поднимите его. Приложите снова, изменив направление поля на обратное. Зарисуйте оба этапа. На какой угол в сумме повернулся каждый шарик в букве X?"
+msgstr "Сначала лист Gyricon белый. Электрическое поле поворачивает шарики, и появляется чёрная буква X. Вы поднимаете электрод. Что остаётся на листе и почему? Измените направление поля на противоположное, чтобы стереть X. Проследите путь чёрной половинки. На какой угол в общей сложности повернулся шарик?"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1377,11 +1363,9 @@ msgstr "Частичное отражение"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
-#, fuzzy
-#| msgid "Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?"
 msgctxt "piece.peppers-ghost.class.try.pupil"
 msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
-msgstr "Положите телефон экраном вверх и покажите яркую фигуру на чёрном фоне. За телефоном поставьте игрушку. Между ними держите лист, наклонив его над экраном к себе под углом 45 градусов. Посмотрите поверх телефона сквозь лист. Получится ли заставить фигуру парить рядом с игрушкой?"
+msgstr "Положите телефон горизонтально и выведите на экран светлую фигуру на чёрном фоне. Наклоните лист над телефоном к себе под углом 45 градусов. Поставьте игрушку сразу за нижним краем, немного сбоку. Посмотрите поверх телефона сквозь лист. Получится ли заставить фигуру парить рядом с игрушкой?"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1421,11 +1405,9 @@ msgstr "Свет от освещённого стула проходит скв�
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
-#, fuzzy
-#| msgid "How could a close shot give Thomas the wrong credit?"
 msgctxt "piece.illusion-transmitter.class.argue.hook"
 msgid "What did Valerie Thomas add to a trick with a lamp?"
-msgstr "Как крупный план может приписать Томас чужое изобретение?"
+msgstr "Что Валери Томас добавила к фокусу с лампой?"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
@@ -1435,19 +1417,15 @@ msgstr "Признание заслуг изобретателя"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-#, fuzzy
-#| msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
 msgctxt "piece.illusion-transmitter.class.argue.pupil"
 msgid "Valerie Thomas saw a bulb appear to glow in an empty socket in 1976. Her device sent an image from one box to another. You have 12 words for a museum caption. What should it credit her with? Defend the detail you leave out."
-msgstr "Снимите немой фильм в честь Валери Томас за 1 кадр без монтажа. Где будет камера, когда погаснет свет? Что должно остаться в кадре, чтобы отдать ей должное? Какое изобретение зрители могут ошибочно ей приписать?"
+msgstr "В 1976 году Валери Томас увидела, как в пустом патроне словно светилась лампочка. Её устройство передавало изображение из одной коробки в другую. Для музейной подписи у вас есть 12 слов. Какую заслугу Томас вы отметите? Объясните, почему вы опустили одну из деталей."
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-#, fuzzy
-#| msgid "The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see."
 msgctxt "piece.illusion-transmitter.class.argue.teacher"
 msgid "One caption can credit Thomas with transmitting a real image between 2 boxes. Another can credit her with using curved mirrors to recreate the image at the receiving end. The first explains the purpose. The second explains how it works. The bulb illusion itself was the starting point."
-msgstr "На крупном плане действительное изображение убедительно, и видно, что вызвало её вопрос в 1976 году. Но зритель может приписать ей иллюзию с лампочкой, которую она увидела на выставке. На общем плане видно, как изменение доходит до другого ящика. Это даёт основание отметить её вклад в передачу изображения, хотя пустой патрон может быть хуже виден."
+msgstr "В одной подписи можно отметить, что Томас передала действительное изображение между 2 коробками. В другой можно указать, что она использовала изогнутые зеркала, чтобы воссоздать изображение в приёмнике. Первая объясняет назначение устройства. Вторая объясняет принцип работы. Иллюзия с лампочкой была отправной точкой."
 
 #: piece/fog-screen/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1901,11 +1879,9 @@ msgstr "Для учителя"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
-#, fuzzy
-#| msgid "Ages {min} to {max} · {minutes} min"
 msgctxt "ui.class.time"
 msgid "Ages {min} to {max} · {minutes} min estimated"
-msgstr "Возраст от {min} до {max} лет · {minutes} мин"
+msgstr "Возраст от {min} до {max} лет · около {minutes} мин"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1917,19 +1893,19 @@ msgstr "С заданием для класса"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.nav"
 msgid "For teachers"
-msgstr ""
+msgstr "Для учителей"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.about"
 msgid "Find activities by age, time and subject, then share the question with your class."
-msgstr ""
+msgstr "Подберите задания по возрасту, времени и предмету и поделитесь вопросом с классом."
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.scan"
 msgid "Scan to open the pupil page"
-msgstr ""
+msgstr "Отсканируйте код, чтобы открыть страницу ученика"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1939,23 +1915,21 @@ msgstr "Свет и дисплеи на уроке"
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Explore light, colour and moving images with short activities for ages 9 to 18. Share a model on phones or a projector and print the questions with answers on a separate sheet."
 msgctxt "ui.teach.intro"
 msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
-msgstr "Исследуйте свет, цвет и движение изображений с помощью коротких заданий для учеников от 9 до 18 лет. Покажите модель на телефонах или через проектор. Распечатайте вопросы и ответы на отдельных листах."
+msgstr "Большинство заданий подходит для учеников от 11 до 15 лет. Для младших и старших выбор меньше. Покажите модель на телефонах или через проектор и распечатайте ответы отдельно."
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.trial"
 msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
-msgstr ""
+msgstr "Предварительный просмотр для учителей. Опыты за партой ещё предстоит проверить. Опробуйте установку сами перед занятием с учениками."
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.shape"
 msgid "Open a bright shape on black"
-msgstr ""
+msgstr "Открыть светлую фигуру на чёрном фоне"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2009,25 +1983,25 @@ msgstr "Подготовка"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.allKit"
 msgid "Can gather, print and test"
-msgstr ""
+msgstr "Могу собрать материалы, распечатать и проверить"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.gather"
 msgid "Can gather materials"
-msgstr ""
+msgstr "Могу собрать материалы"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printKit"
 msgid "Can gather and print"
-msgstr ""
+msgstr "Могу собрать материалы и распечатать"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.testKit"
 msgid "Can gather and test"
-msgstr ""
+msgstr "Могу собрать материалы и проверить"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2039,13 +2013,13 @@ msgstr "Без оборудования для опытов"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr ""
+msgstr "Распечатать заметки к уроку и ответы"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.ageKind"
 msgid "No activity of this kind covers these ages. Try another kind."
-msgstr ""
+msgstr "Для этого возраста нет заданий такого типа. Выберите другой тип."
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2193,11 +2167,9 @@ msgstr "Разделите класс на пары. В больших груп�
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Supplies for all selected activities at once. Allow extra time to gather and test them."
 msgctxt "ui.teach.total"
 msgid "Run the activities in turn. Reuse torches, phones and polarising sheets. Allow time to gather and test the kit."
-msgstr "Материалы для одновременного выполнения всех выбранных заданий. Отведите дополнительное время на сбор и проверку."
+msgstr "Выполняйте задания по очереди. Используйте повторно фонарики, телефоны и поляризационные плёнки. Оставьте время на сбор и проверку материалов."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2279,11 +2251,9 @@ msgstr "Нет заданий для всех этих возрастов сра
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "No exact matches. Try allowing more time or changing the equipment."
 msgctxt "ui.teach.none"
 msgid "No match. Clear a filter or allow more time."
-msgstr "Точных совпадений нет. Попробуйте увеличить время или изменить набор оборудования."
+msgstr "Ничего не найдено. Уберите фильтр или выделите больше времени."
 
 #: interface
 #. On the piece and teacher pages.

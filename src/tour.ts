@@ -1,5 +1,5 @@
 import audio from './data/tour-audio.json';
-import { captions, type Caption } from './data/captions';
+import { captions, cueLead, restHold, type Caption } from './data/captions';
 import { pieceById } from './data/pieces';
 import { mark, spoken, tourStops, tours, type Tour } from './data/tours';
 import { esc } from './html';
@@ -107,11 +107,11 @@ export function captionAt(tour: Tour, partId: string, at: number): string {
   }
   if (!own) return '';
   let i = -1;
-  while (i + 1 < own.cues.length && own.cues[i + 1] <= at + 0.08) i++;
+  while (i + 1 < own.cues.length && own.cues[i + 1] <= at + cueLead) i++;
   if (i < 0) return '';
   // the last caption of a paragraph goes when she has finished the paragraph, and the next comes when she speaks again
   const last = i + 1 >= own.lines.length || own.lines[i + 1].p !== own.lines[i].p, rest = own.rests[own.lines[i].p];
-  return last && rest !== undefined && at > rest + 0.3 ? '' : own.lines[i].text;
+  return last && rest !== undefined && at > rest + restHold ? '' : own.lines[i].text;
 }
 /** The recording of one part in the language in use, as a whole address, or nothing. */
 export function clipOf(tour: Tour, partId: string): string {

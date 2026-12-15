@@ -361,11 +361,9 @@ msgstr "換台計算機試試。如果只有1台有效，就和偏振片一起�
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check the clay stays on the strand. Leave space below shoulder height and away from faces."
 msgctxt "prep.scanning-fiber.before"
 msgid "Check for wheat allergies before handling spaghetti. Check the clay stays on the strand. Keep it below shoulder height and away from faces."
-msgstr "檢查黏土能否黏牢在麵條上。在肩膀以下留出空間，遠離臉部。"
+msgstr "接觸義大利麵條前，先確認有沒有人對小麥過敏。檢查黏土能否黏牢在麵條上。把麵條保持在肩膀以下，遠離臉部。"
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -423,11 +421,9 @@ msgstr "感到不適就停止。如果兩幅圖仍然分開，輪流用單眼比
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
-#, fuzzy
-#| msgid "Check both pairs match. Try covering alternate lenses with a partner in a bright room."
 msgctxt "prep.stereo-glasses.before"
 msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
-msgstr "確認兩副眼鏡型號相同。找同伴在明亮的房間裡試著交替遮住左右鏡片。"
+msgstr "確認兩副眼鏡的款式相同。共用的眼鏡每次換人戴之前都要清潔。在明亮的房間裡和同伴一起試著交替遮住左右鏡片。"
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -725,11 +721,9 @@ msgstr "旋轉對稱"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "The tube has just shown the red part of a picture. How much of a turn before another red filter reaches the screen? Make your prediction. Choose Watch it at speed. Follow a spoke across the hub to check what colour sits opposite each filter."
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
 msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "顯像管剛顯示完畫面的紅色部分。再轉幾分之一圈，下一片紅色濾光片才到螢幕前？先猜一猜。選擇「全速觀看」。沿一根輻條穿過輪心，看每片濾光片正對著什麼顏色。"
+msgstr "一片紅色濾光片經過螢幕。你猜色輪還要轉幾分之一圈，下一片紅色濾光片才會到達螢幕？選擇「慢慢轉動色輪」。隔著圓心看過去，紅色正對面是什麼顏色？"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
@@ -741,25 +735,25 @@ msgstr "如果以為每種顏色只有1片濾光片，可能會猜一整圈。�
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.vector-display.class.work.hook"
 msgid "How many strokes does a plastic goal save each second?"
-msgstr ""
+msgstr "把球門印在塑膠片上，每秒能少畫幾條線？"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
 msgctxt "piece.vector-display.class.work.practice"
 msgid "Rates and repeated drawing"
-msgstr ""
+msgstr "每秒的繪製次數與重複繪圖"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
 msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr ""
+msgstr "Vectrex遊戲機用電子束在螢幕上逐條畫線。用2根門柱和一根橫梁畫一個球門，每秒重畫50次。如果把球門印在透明塑膠片上，每秒能少畫幾條線？要是球門會移動呢？"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.vector-display.class.work.teacher"
 msgid "Each post takes 1 stroke and the crossbar takes 1. That makes 3 × 50 = 150 strokes a second. The plastic saves all 150 for a fixed goal. If the goal moves, the printed lines stay behind. The beam can draw the goal in a new place each time. The programming guide suggests about 50 redraws a second to avoid flicker."
-msgstr ""
+msgstr "每根門柱要畫1條線，橫梁也要畫1條。每秒要畫3 × 50 = 150條線。球門固定時，塑膠片能省下全部150條線。球門移動時，印好的線仍留在原處。電子束每次都能在新位置畫出球門。程式設計指南建議每秒重畫約50次，以免畫面閃爍。"
 
 #: piece/storage-tube/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -799,11 +793,9 @@ msgstr "計算組合數"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "For each of 90 plant photographs you want a bare picture, one with a leaf labelled and one with a root labelled. The PLATO projector takes 256 pictures on 1 sheet of film. Can you fit the collection? What job would you give the orange dots on the glass?"
 msgctxt "piece.plasma-panel.class.work.pupil"
 msgid "A PLATO terminal projects photos from behind clear glass. Orange dots on the glass can spell words. You have 90 plant photos. Each needs 3 versions, plain, leaf labelled and root labelled. Will 256 film frames hold them all? How many can you leave free by using the dots?"
-msgstr "90張植物照片，每張都要有原圖、標出葉子的圖和標出根的圖。PLATO投影機的1張底片可容納256幅圖。裝得下嗎？玻璃上的橙色光點能派什麼用場？"
+msgstr "PLATO終端機從透明玻璃後方投射照片。玻璃上的橘色光點能組成文字。你有90張植物照片，每張都要有3個版本，分別是不加標示、標出葉和標出根。底片的256格夠用嗎？用光點來標示能空出幾格？"
 
 #: piece/plasma-panel/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -849,19 +841,15 @@ msgstr "能鋪滿平面的圖形"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
-#, fuzzy
-#| msgid "Draw the opening you expect around a round bulb in an egg tray. Choose Go close to the lamps. Trace 1 opening with your finger. How many walls do neighbouring bulbs share?"
 msgctxt "piece.eggcrate.class.guess.pupil"
 msgid "Draw the hole you expect around 1 round bulb. Choose Go close to the lamps. Count the sides of 1 hole. How many bulbs use the wall between 2 holes?"
-msgstr "想像蛋托裡的圓燈泡周圍會有怎樣的開口，畫下來。選擇「湊近看燈泡」。用手指沿1個開口描一圈。相鄰燈泡共用幾堵隔牆？"
+msgstr "想像1個圓燈泡周圍的孔是什麼形狀，把它畫下來。選擇「湊近看燈泡」。數一數1個孔有幾條邊。2個孔之間的隔牆由幾個燈泡共用？"
 
 #: piece/eggcrate/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
-#, fuzzy
-#| msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each pair of neighbours shares 1 wall. A grid of square openings uses every corner and still keeps the light of each bulb separate."
 msgctxt "piece.eggcrate.class.guess.teacher"
 msgid "The name suggests round cups with gaps between them. The openings have straight sides. Follow the dark lines to a crossing where 4 cells meet. Each wall inside the grid serves 2 bulbs. A grid of square openings uses every corner and still keeps the light of each bulb separate."
-msgstr "名字讓人想到彼此留有空隙的圓窩，實際開口的邊卻是直的。順著暗線找到4格相交的地方。每對相鄰格子共用1堵牆。正方形網格用上了每個角落，還能把各燈泡的光隔開。"
+msgstr "這個名字容易讓人想到彼此留有空隙的圓形凹槽。實際的孔邊是直的。沿著暗線找到4個格子相接的地方。網格內部的每面隔牆由2個燈泡共用。方孔排成網格，既用上了每個角，又能把各個燈泡的光隔開。"
 
 #: piece/led-display/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1249,11 +1237,9 @@ msgstr "電場與轉動"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
-#, fuzzy
-#| msgid "Sheridon wrote an X on a Gyricon square about 2 cm across. Start with white facing you. Use an electrode shaped like an X to turn those beads black. Lift it. Put it back with the field reversed. Sketch both stages. How far has each bead in the X turned altogether?"
 msgctxt "piece.gyricon.class.work.pupil"
 msgid "A Gyricon sheet starts white. An electric field flips beads to show a black X. You lift the electrode. What stays on the sheet and why? Now reverse the field to erase the X. Trace the path of a black half. How far has the bead turned in all?"
-msgstr "Sheridon在一塊邊長約2公分的Gyricon上寫了個X。開始時讓白色的一面朝向你。用X形電極讓這些小球翻出黑面。提起電極，再反轉電場把它放回去。畫出兩個階段。X裡的每顆小球一共轉了多少度？"
+msgstr "一張Gyricon電子紙起初是白色的。電場使小球翻轉，顯出黑色的X。你提起電極，紙上還留著什麼？為什麼？現在反轉電場來擦掉X。跟著小球黑色的那一半走一遍，它總共轉了多少度？"
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1377,11 +1363,9 @@ msgstr "部分反射"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
-#, fuzzy
-#| msgid "Lay the phone flat showing a bright shape on black. Put the toy beyond it. Hold the sheet between them, leaning towards you over the screen at 45 degrees. Look across the phone through the sheet. Can you make the shape float beside the toy?"
 msgctxt "piece.peppers-ghost.class.try.pupil"
 msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
-msgstr "平放手機，讓螢幕在黑底上顯示明亮的圖形。把玩具放在手機遠端。在兩者之間舉起塑膠片，讓它向你傾斜，與螢幕成45度。視線越過手機，透過塑膠片看。能讓圖形浮在玩具旁嗎？"
+msgstr "平放手機，讓螢幕在黑底上顯示明亮的圖形。把塑膠片架在手機上方，向自己傾斜45度。把玩具立在塑膠片下緣的正後方，稍微偏向一側。視線越過手機，透過塑膠片看。你能讓圖形浮在玩具旁邊嗎？"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1421,11 +1405,9 @@ msgstr "椅子被照亮，光就能穿過玻璃，連人影出現的地方也一
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
-#, fuzzy
-#| msgid "How could a close shot give Thomas the wrong credit?"
 msgctxt "piece.illusion-transmitter.class.argue.hook"
 msgid "What did Valerie Thomas add to a trick with a lamp?"
-msgstr "一個特寫怎樣把別人的發明算到Thomas頭上？"
+msgstr "Valerie Thomas給燈泡戲法添了什麼？"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. What pupils practise in this note.
@@ -1435,19 +1417,15 @@ msgstr "說明發明的歸屬"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
-#, fuzzy
-#| msgid "Film a silent tribute to Valerie Thomas in 1 shot. Where would you put the camera as the light goes out? Say what must stay in the frame to give her credit. What might viewers wrongly think she invented?"
 msgctxt "piece.illusion-transmitter.class.argue.pupil"
 msgid "Valerie Thomas saw a bulb appear to glow in an empty socket in 1976. Her device sent an image from one box to another. You have 12 words for a museum caption. What should it credit her with? Defend the detail you leave out."
-msgstr "只用1個鏡頭拍一段無聲短片，向Valerie Thomas致敬。燈熄滅時，你會把攝影機放在哪裡？要體現她的貢獻，畫面裡必須保留什麼？觀眾可能誤以為她發明了什麼？"
+msgstr "1976年，Valerie Thomas看到一個空燈座上彷彿有個發亮的燈泡。她的裝置能把影像從一個箱子傳到另一個箱子。博物館的說明只能用12個詞。你會寫她的哪項貢獻？說說為什麼省去某個細節。"
 
 #: piece/illusion-transmitter/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
-#, fuzzy
-#| msgid "The close view makes the real image convincing and shows what prompted her question in 1976. It risks giving her credit for the bulb illusion she saw at an exhibition. The wider shot shows a change arriving at another box. It gives a reason to credit her with transmitting the image, although the empty socket may be harder to see."
 msgctxt "piece.illusion-transmitter.class.argue.teacher"
 msgid "One caption can credit Thomas with transmitting a real image between 2 boxes. Another can credit her with using curved mirrors to recreate the image at the receiving end. The first explains the purpose. The second explains how it works. The bulb illusion itself was the starting point."
-msgstr "特寫能讓實像顯得可信，也能展示1976年引起她好奇的現象。風險是把她在展會上看到的燈泡幻象算成她的發明。拉遠鏡頭能看到一個盒子的變化傳到了另一個盒子。這樣能說明她的貢獻是傳送影像，儘管空燈座可能較難看清。"
+msgstr "一種寫法可以突顯Thomas在2個箱子之間傳送實像的貢獻。另一種可以突顯她用曲面鏡在接收端重現實像的方法。前者說明用途，後者解釋原理。燈泡的錯覺本身只是起點。"
 
 #: piece/fog-screen/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1901,11 +1879,9 @@ msgstr "給老師的參考"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
-#, fuzzy
-#| msgid "Ages {min} to {max} · {minutes} min"
 msgctxt "ui.class.time"
 msgid "Ages {min} to {max} · {minutes} min estimated"
-msgstr "{min}至{max}歲 · {minutes}分鐘"
+msgstr "{min}至{max}歲 · 約{minutes}分鐘"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1917,19 +1893,19 @@ msgstr "有課堂活動"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.nav"
 msgid "For teachers"
-msgstr ""
+msgstr "教師專區"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.about"
 msgid "Find activities by age, time and subject, then share the question with your class."
-msgstr ""
+msgstr "按年齡、時間和科目尋找活動，再把問題分享給全班。"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.scan"
 msgid "Scan to open the pupil page"
-msgstr ""
+msgstr "掃描行動條碼開啟學生頁面"
 
 #: interface
 #. On the piece and teacher pages.
@@ -1939,23 +1915,21 @@ msgstr "光與顯示技術課堂活動"
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Explore light, colour and moving images with short activities for ages 9 to 18. Share a model on phones or a projector and print the questions with answers on a separate sheet."
 msgctxt "ui.teach.intro"
 msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
-msgstr "通過適合9至18歲學生的短活動，探索光、顏色和運動的影像。用手機或投影機分享模型，列印問題，把答案另印一頁。"
+msgstr "大部分活動適合11至15歲的學生。也有少量活動適合年紀更小或更大的學生。可以用手機或投影機展示模型，答案可另外列印。"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.trial"
 msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
-msgstr ""
+msgstr "教師預覽版。桌上實驗尚待驗證。請先親自架好裝置試一試，再帶學生操作。"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.shape"
 msgid "Open a bright shape on black"
-msgstr ""
+msgstr "開啟黑底上的明亮圖形"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2009,25 +1983,25 @@ msgstr "準備工作"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.allKit"
 msgid "Can gather, print and test"
-msgstr ""
+msgstr "可以備齊材料、列印並試做"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.gather"
 msgid "Can gather materials"
-msgstr ""
+msgstr "可以備齊材料"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printKit"
 msgid "Can gather and print"
-msgstr ""
+msgstr "可以備齊材料並列印"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.testKit"
 msgid "Can gather and test"
-msgstr ""
+msgstr "可以備齊材料並試做"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2039,13 +2013,13 @@ msgstr "無需實驗器材"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr ""
+msgstr "列印課堂筆記和答案"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.ageKind"
 msgid "No activity of this kind covers these ages. Try another kind."
-msgstr ""
+msgstr "這類活動裡沒有適合所選年齡的活動。請換一種類型。"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2193,11 +2167,9 @@ msgstr "兩人一組。較大的組輪流進行。若多出一位學生，老師
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "Supplies for all selected activities at once. Allow extra time to gather and test them."
 msgctxt "ui.teach.total"
 msgid "Run the activities in turn. Reuse torches, phones and polarising sheets. Allow time to gather and test the kit."
-msgstr "這是同時開展所有選定活動所需的材料。請另留收集和測試材料的時間。"
+msgstr "依序進行各項活動。手電筒、手機和偏光片可以重複使用。請留出時間準備和測試器材。"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2279,11 +2251,9 @@ msgstr "沒有活動涵蓋所有這些年齡。請縮小年齡範圍。"
 
 #: interface
 #. On the piece and teacher pages.
-#, fuzzy
-#| msgid "No exact matches. Try allowing more time or changing the equipment."
 msgctxt "ui.teach.none"
 msgid "No match. Clear a filter or allow more time."
-msgstr "沒有完全符合的活動。試試增加時間或更換器材。"
+msgstr "找不到符合條件的活動。請移除一個篩選條件或增加可用時間。"
 
 #: interface
 #. On the piece and teacher pages.

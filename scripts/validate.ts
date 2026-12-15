@@ -15,7 +15,9 @@ import { portraits } from '../src/data/portraits';
 import { personLinks } from '../src/data/person-links';
 import { persons } from '../src/data/persons';
 import { bios } from '../src/data/person-bios';
-import { tourFault, tours } from '../src/data/tours';
+import audio from '../src/data/tour-audio.json';
+import { captions, captionRoom, cueLead, restHold } from '../src/data/captions';
+import { tourFault, tours, mark, spoken } from '../src/data/tours';
 import { trails } from '../src/data/trails';
 import { visit } from '../src/data/visit';
 import { media } from '../src/data/media';
@@ -94,8 +96,42 @@ for (const [id, c] of Object.entries(people)) {
   if (new Set(visit).size !== visit.length) errors.push('short visit: a piece is a stop twice');
   if (visit.some((_, n) => !(`visit.note.${n + 1}` in en)) || `visit.note.${visit.length + 1}` in en) errors.push('short visit: there must be one sentence visit.note.N for each stop, and no more');
 }
+// A stale script disables playback until it is recorded again. For a current
+// recording, check the actual caption boundaries, including changes of wording
+// between cues that leave the count alone.
+type Timing = { mark: string; seconds: number; cues: number[]; rests: number[]; reviewed?: string };
+const recordings: Record<string, Record<string, Record<string, Timing>>> = audio;
+function checkCaptions(tour: string, code: string, part: string, text: string[]) {
+  const rec = recordings[tour]?.[code]?.[part];
+  if (!rec || rec.mark !== mark(spoken(text))) return;
+  const where = `tour ${tour} ${code} ${part}`, lines = captions(text);
+  const { cues, rests, seconds } = rec;
+  if (cues?.length !== lines.length || rests?.length !== text.length) {
+    fail(where, 'the number of cues or paragraph ends has changed');
+    return;
+  }
+  if (rec.reviewed && rec.reviewed !== mark(lines.map(l => l.text).join('\n')))
+    fail(where, 'caption breaks changed since timing review');
+  const positions = text.map(() => 0);
+  for (const [i, line] of lines.entries()) {
+    const p = line.p, paragraph = text[p], pos = positions[p];
+    const end = pos + line.text.length;
+    if (paragraph.slice(pos, end) !== line.text || line.text.length > captionRoom(paragraph))
+      fail(where, `caption ${i + 1} does not fit or match the script`);
+    if (/[\p{Script=Latin}\p{Number}]$/u.test(line.text) && /^[\p{Script=Latin}\p{Number}]/u.test(paragraph.slice(end)))
+      fail(where, `caption ${i + 1} cuts a word or number in two`);
+    positions[p] = paragraph.length - paragraph.slice(end).trimStart().length;
+    const until = Math.min((cues[i + 1] ?? Infinity) - cueLead, rests[p] + restHold, seconds);
+    if (!(cues[i] >= (rests[p - 1] ?? 0) && cues[i] < rests[p] && rests[p] <= seconds &&
+        Math.round(1000 * (until - Math.max(0, cues[i] - cueLead))) >= 1000))
+      fail(where, `caption ${i + 1} is outside its paragraph or visible for less than 1 second`);
+  }
+  if (positions.some((pos, p) => pos !== text[p].length)) fail(where, 'incomplete captions');
+}
+
 // a guided tour stops where its trail stops, and is written without the dashes the site does not use
 for (const tour of tours) {
+  for (const part of tour.parts) checkCaptions(tour.id, 'en', part.id, part.text);
   const fault = tourFault(tour);
   if (fault) errors.push(`tour ${tour.id}: ${fault}`);
   for (const part of tour.parts) if (DASH.test(part.title + part.text.join(' '))) errors.push(`tour ${tour.id}, ${part.id}: no em dashes or double hyphens`);
@@ -485,9 +521,16 @@ for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => 
     for (const part of tour.parts) {
       const x = own.parts[part.id];
       if (!x?.title?.trim() || x.text?.length !== part.text.length || x.text.some((line) => !line?.trim())) { say(`tour ${tour.id}, ${part.id}: should have a title and ${part.text.length} paragraphs, as the English has`); continue; }
+      checkCaptions(tour.id, code, part.id, x.text);
       clean(`tour ${tour.id}, ${part.id}`, x.title + x.text.join('\n'));
       sameFigures(`tour ${tour.id}, ${part.id}`, part.text.join('\n'), x.text.join('\n'));
     }
+  }
+  for (const [id, lesson] of Object.entries(lessons)) for (const note of lesson.notes) {
+    if (note.kind !== 'guess' || !note.view) continue;
+    const prompt = loc.classroom?.[`piece.${id}.class.guess.pupil`];
+    const button = loc.views?.[id]?.[note.view]?.label;
+    if (prompt && button && !prompt.includes(button)) say(`${id}: name the translated view button in the prediction`);
   }
   for (const slot of classSlots) {
     const own = loc.classroom?.[slot.key];
