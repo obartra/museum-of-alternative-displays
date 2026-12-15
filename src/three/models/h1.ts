@@ -1273,7 +1273,7 @@ export function ferrofluidDisplay(): Built {
   drops.mesh.userData.noShadow=true; root.add(drops.mesh);
   const front = G.box(W,H,0.014,M.glass(0xb9c9c6,0.09),[0,Y,0.105],0.005); root.add(front);
   let cycle=-1, before=now().hhmm, after=before;
-  return {root, inDark:'vanishes',view:[10,9],views:{drops:{at:[-0.85,Y+0.15,1.08],to:[-0.85,Y,0.04],fov:32}},
+  return {root, inDark:'vanishes',view:[10,9],views: {drops:{at:[-0.85,Y+0.15,1.08],to:[-0.85,Y,0.04],fov:32}},
     update:({t})=>{
       const k=Math.floor(t/12), phase=t%12;
       if(k!==cycle){before=cycle<0?now().hhmm:after;after=now().hhmm;cycle=k;}
