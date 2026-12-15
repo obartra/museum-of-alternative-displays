@@ -267,6 +267,17 @@ without them, a licence outside that list, a source that is not one of the archi
 knows, or a file that is missing or too heavy. No portraits, and no pictures whose subject
 is someone else's copyrighted work.
 
+Image search uses the same archive credits in every language. Give a single creator in
+`author`. Set `creators` to `'organisation'` for a studio or institution, or give the names
+separately as a list when the credit includes several people or a publication. Use an
+empty list only when the source says the artist or photographer is unknown. If the source
+requires a particular credit line, put its exact wording in `attribution`.
+
+Keep the licence deed for Creative Commons work. For a public domain picture, the source
+page explains the terms. Set `usOnly` when it establishes public domain status only in the
+United States. For patent drawings, see the [USPTO terms](https://www.uspto.gov/terms-use-uspto-websites)
+under Patent information. Portraits keep their own individual credits.
+
 The patent drawings are figures from United States patents, whose text and drawings are not
 subject to copyright unless the patent itself carries a notice, and none of these does.
 `scripts/patents.json` names each sheet at Google Patents and the box to cut from it, and
