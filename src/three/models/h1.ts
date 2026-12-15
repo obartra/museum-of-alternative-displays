@@ -1262,9 +1262,16 @@ export function ferrofluidDisplay(): Built {
   for (const x of [-0.92,0.92]) root.add(G.box(0.10,0.39,0.18, M.steel(), [x,0.27,-0.10],0.015));
   const xAt = (c: number) => (c - (C - 1)/2) * P;
   const yAt = (r: number) => Y + ((R - 1)/2-r)*P;
-  const tracks = new Swarm(new THREE.BoxGeometry(P*0.82,0.017,0.007), M.plastic(0xb3b3ad,0.9), C*R);
-  for(let r=0;r<R;r++) for(let c=0;c<C;c++) tracks.put(r*C+c,xAt(c),yAt(r),0.032,0,0,(c%2?1:-1)*0.28);
-  tracks.done(); root.add(tracks.mesh);
+  // Enlarged alternating permalloy T and I propagation elements, not a field solver.
+  const trackMat=M.plastic(0xb3b3ad,0.9);
+  const tracks=new Swarm(new THREE.BoxGeometry(P*0.66,0.012,0.007),trackMat,C*R);
+  const stems=new Swarm(new THREE.BoxGeometry(0.012,P*0.32,0.007),trackMat,R*Math.ceil(C/2));
+  let stem=0;
+  for(let r=0;r<R;r++) for(let c=0;c<C;c++){
+    tracks.put(r*C+c,xAt(c),yAt(r),0.032);
+    if(c%2===0) stems.put(stem++,xAt(c),yAt(r)-P*0.16,0.032);
+  }
+  tracks.done();stems.done();root.add(tracks.mesh,stems.mesh);
   // Feed and return channels lie beyond the viewing rows, joined by the upper reservoir.
   const reservoir = M.plastic(0x272b2c,0.42), side = xAt(C-1)+P*1.25;
   for(const x of [-side,side]) root.add(G.box(P*1.6,H-0.13,0.06,reservoir,[x,Y,0.043],0.008));
