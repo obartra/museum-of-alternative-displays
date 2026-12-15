@@ -1271,7 +1271,7 @@ export function ferrofluidDisplay(): Built {
     tracks.put(r*C+c,xAt(c),yAt(r),0.032);
     if(c%2===0) stems.put(stem++,xAt(c),yAt(r)-P*0.16,0.032);
   }
-  tracks.done();stems.done();root.add(tracks.mesh,stems.mesh);
+  tracks.done();stems.done();tracks.mesh.name='Propagation bars';stems.mesh.name='Propagation stems';root.add(tracks.mesh,stems.mesh);
   // Feed and return channels lie beyond the viewing rows, joined by the upper reservoir.
   const reservoir = M.plastic(0x272b2c,0.42), side = xAt(C-1)+P*1.25;
   for(const x of [-side,side]) root.add(G.box(P*1.6,H-0.13,0.06,reservoir,[x,Y,0.043],0.008));
