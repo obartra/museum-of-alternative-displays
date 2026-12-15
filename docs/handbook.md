@@ -521,7 +521,10 @@ A hidden page, changed viewport or pixel ratio, changed lighting, lost graphics 
 the run invalid. The report includes the site's build mark. Run again in the
 other orientation or at night if comparing those conditions.
 
-This does not test a headset or a room view.
+The gap-branch browser test exercises the real 95-second diagnostic and an
+interrupted run in Chromium with a mobile device profile and software WebGL.
+Its report is a functional regression check, not a measurement of iPhone or
+other phone hardware. This does not test a headset or a room view.
 
 ## Known gaps
 

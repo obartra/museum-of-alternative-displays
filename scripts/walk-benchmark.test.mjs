@@ -33,6 +33,8 @@ test('invalidates missing, reordered or unsampled halls', () => {
   assert.equal(completeRoute([1, 1, 2, 3, 4, 5, 6, 7], expected, [16, 18]), true);
   assert.equal(completeRoute([1, 2, 3, 5, 6, 7], expected, [16]), false);
   assert.equal(completeRoute([1, 3, 2, 4, 5, 6, 7], expected, [16]), false);
+  assert.equal(completeRoute([1, 2, 1, 3, 4, 5, 6, 7], expected, [16]), false);
+  assert.equal(completeRoute([...expected, 6], expected, [16]), false);
   assert.equal(completeRoute(expected, expected, []), false);
   assert.equal(completeRoute(expected, expected, [0]), false);
 });

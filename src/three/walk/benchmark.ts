@@ -31,7 +31,7 @@ export function summarise(gaps: number[]) {
 
 /** A result is comparable only if every hall was sampled in order and there are usable intervals. */
 export function completeRoute(halls: readonly number[], expected: readonly number[], gaps: readonly number[]): boolean {
-  const seen = [...new Set(halls)];
+  const seen = halls.filter((hall, i) => i === 0 || hall !== halls[i - 1]);
   return seen.length === expected.length && seen.every((hall, i) => hall === expected[i])
     && gaps.length > 0 && gaps.every((gap) => Number.isFinite(gap) && gap > 0);
 }

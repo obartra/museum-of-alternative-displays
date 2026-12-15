@@ -501,7 +501,7 @@ export class Gallery {
     if (!b) return;
     this.benchmark = undefined;
     const halls = [...new Set(b.halls)];
-    const complete = reason === 'complete' && completeRoute(halls, plan.bays.map((bay) => bay.hall), b.gaps);
+    const complete = reason === 'complete' && completeRoute(b.halls, plan.bays.map((bay) => bay.hall), b.gaps);
     b.report(JSON.stringify({
       version: 2, status: complete ? 'complete' : 'invalid',
       reason: reason === 'complete' && !complete ? 'incomplete-route' : reason,
