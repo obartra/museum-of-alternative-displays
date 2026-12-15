@@ -208,6 +208,11 @@ async function checkModels({ ids, details }) {
         check(aperture, 'writing aperture');
         const target = new THREE.Vector3(0,0.91,-0.036).sub(aperture.getWorldPosition(new THREE.Vector3())).normalize();
         check(aim.dot(target) > 0.99999, 'projector optical axis');
+        const base = new THREE.Box3().setFromObject(piece.root.getObjectByName('Photochromic instrument base'));
+        const foot = new THREE.Box3().setFromObject(piece.root.getObjectByName('Photochromic swivel foot'));
+        check(foot.min.x >= base.min.x && foot.max.x <= base.max.x &&
+          foot.min.z >= base.min.z && foot.max.z <= base.max.z &&
+          Math.abs(foot.min.y-base.max.y)<0.002,'swivel foot supported by common base');
         return piece.surface.toDataURL();
       };
       const surface = piece.surface;
@@ -233,8 +238,18 @@ async function checkModels({ ids, details }) {
       const bars = piece.root.getObjectByName('Propagation bars');
       const stems = piece.root.getObjectByName('Propagation stems');
       check(bars?.count > 0 && stems?.count >= bars.count / 2 && stems.count <= bars.count / 2 + 4, 'T/I propagation element counts');
-      const positions = () => Array.from({ length: drops.count }, (_, i) =>
-        drops.instanceMatrix.array[16 * i + 12]).join(',');
+      const front = new THREE.Box3().setFromObject(piece.root.getObjectByName('Liquid cell front glass'));
+      const rear = new THREE.Box3().setFromObject(piece.root.getObjectByName('Liquid cell rear glass'));
+      const seal = new THREE.Box3().setFromObject(piece.root.getObjectByName('Liquid cell perimeter seal'));
+      check(front.min.z > rear.max.z && Math.abs(seal.min.z-rear.max.z)<0.002 &&
+        Math.abs(seal.max.z-front.min.z)<0.002,'liquid cell sealed between glass plates');
+      drops.geometry.computeBoundingBox();
+      const positions = () => Array.from({ length: drops.count }, (_, i) => {
+        const m=drops.instanceMatrix.array, z=m[16*i+14];
+        const radius=drops.geometry.boundingBox.max.z*Math.abs(m[16*i+10]);
+        check(z-radius>rear.max.z && z+radius<front.min.z,'droplet clearance between glass plates');
+        return m[16*i+12];
+      }).join(',');
       const Clock = globalThis.Date;
       try {
         let minute = 59;

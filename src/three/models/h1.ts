@@ -1279,7 +1279,26 @@ export function ferrofluidDisplay(): Built {
   const drops = new Swarm(new THREE.SphereGeometry(P*0.39,16,10),M.plastic(0x101112,0.63),R*(C+1));
   drops.mesh.name = "Magnetic droplets";
   drops.mesh.userData.noShadow=true; root.add(drops.mesh);
-  const front = G.box(W,H,0.014,M.glass(0xdce2e0,0.055),[0,Y,0.105],0.005); root.add(front);
+  // The patent describes two glass plates enclosing immiscible liquids, not an open sign.
+  // These enlarged retaining strips and seals are illustrative laboratory hardware.
+  const rear = G.box(W,H,0.003,M.glass(0xc7d4cf,0.035),[0,Y,0.027],0);
+  rear.name = 'Liquid cell rear glass';
+  const front = G.box(W,H,0.014,M.glass(0xdce2e0,0.055),[0,Y,0.105],0.005);
+  front.name = 'Liquid cell front glass';
+  const seal = G.group(), gasket = M.rubber(), rim = M.steel();
+  seal.name = 'Liquid cell perimeter seal';
+  for (const sign of [-1,1]) {
+    seal.add(G.box(0.035,H,0.0695,gasket,[sign*(W/2-0.0175),Y,0.06325],0));
+    seal.add(G.box(W-0.07,0.035,0.0695,gasket,[0,Y+sign*(H/2-0.0175),0.06325],0));
+    root.add(G.box(0.050,H+0.08,0.045,rim,[sign*(W/2+0.015),Y,0.095],0.004));
+    root.add(G.box(W-0.02,0.050,0.045,rim,[0,Y+sign*(H/2+0.015),0.095],0.004));
+  }
+  const fixings: V3[] = [];
+  for (const sign of [-1,1]) {
+    for (const x of [-W/3,0,W/3]) fixings.push([x,Y+sign*(H/2+0.015),0.118]);
+    for (const dy of [-H/3,0,H/3]) fixings.push([sign*(W/2+0.015),Y+dy,0.118]);
+  }
+  root.add(rear,front,seal,screws(fixings,0.010,'z',M.dark()));
   let cycle=-1, before=now().hhmm, after=before;
   return {root, inDark:'vanishes',view:[10,9],views: {drops:{at:[0.85,Y+0.15,1.08],to:[0.85,Y,0.04],fov:32}},
     update:({t})=>{

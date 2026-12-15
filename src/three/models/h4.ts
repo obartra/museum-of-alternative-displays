@@ -1257,7 +1257,8 @@ export function scanningFiber(): Built {
  * The scan is slowed, and the ribbon displacement is enlarged. Optical paths are illustrative. */
 export function gratingLightValve(): Built {
   const root = G.group(), dark = M.dark(), steel = M.steel(), black = M.black(), chrome = M.chrome();
-  root.add(G.rbox(2.72, 0.08, 1.20, 0.025, dark, [0, 0.04, 0]));
+  // A shared optical breadboard gives the enlarged die, source and stop a coherent support.
+  root.add(breadboard(2.72,1.20,0.08,0.10));
   const X = -0.77, Y = 0.77, Z = 0.02, rowPitch = 0.139, ribbonPitch = 0.018, len = 0.52;
   root.add(G.rbox(0.88, 1.19, 0.14, 0.02, M.ceramic(), [X, Y, Z - 0.10]),
     G.box(0.71, 1.04, 0.025, black, [X, Y, Z - 0.025], 0),
@@ -1308,7 +1309,10 @@ export function gratingLightValve(): Built {
   const lens = G.cyl(0.032, 0.009, M.glass(0xa7dfb8, 0.20), origin, 24);
   lens.quaternion.copy(body.quaternion);
   lens.name = 'Collimated source aperture';
-  root.add(lens, G.sph(0.018, M.glow(0x88ff9a, 1.4), origin, 12), G.box(0.13, 0.12, 0.036, black, stop));
+  const collar = G.torus(0.034,0.005,steel,origin);
+  collar.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),direction);
+  collar.name = 'Collimator retaining ring';
+  root.add(lens,collar,G.sph(0.018,M.glow(0x88ff9a,1.4),origin,12),G.box(0.13,0.12,0.036,black,stop));
   // A schematic optical bench: keep the source and stop physically supported,
   // with the support offset from the meridional plane of the illustrated rays.
   root.add(G.box(0.12,0.035,0.13,dark,[-1.12,0.0975,0.46]),
