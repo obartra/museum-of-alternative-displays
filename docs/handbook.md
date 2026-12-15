@@ -507,7 +507,7 @@ iPhone in particular, how the bar at the top of an installed copy looks by night
 
 On a build containing the walk diagnostic, open `/?benchmark=walk#walk` at the
 site's address. Hold the phone in the orientation you want to test, tap Start
-the walk, and leave the page alone. After five seconds of warmup, the camera
+the walk, and leave the page alone. On the first frame after at least five seconds of warmup, the camera
 travels along the centre aisle of all seven halls for 90 seconds, turning to
 look at the pieces. Copy the JSON report using the button below the picture
 (or select and copy the text).
@@ -515,13 +515,13 @@ look at the pieces. Copy the JSON report using the button below the picture
 The report records intervals between calls to the renderer's frame loop,
 not GPU timings or the times pictures actually reached the display. Mobile
 quality selection and adaptive resolution remain enabled. It records the
-render pixel ratios and the largest number of attached models encountered, as
+render pixel ratios, the steady-state live-model target, its actual cap (one extra model may overlap during a fade), the largest number of attached models encountered, and actual warmup duration, as
 well as median, 95th and 99th percentile intervals and the number over 50 ms.
 A hidden page, changed viewport or pixel ratio, changed lighting, lost graphics context or other interaction makes
 the run invalid. The report includes the site's build mark. Run again in the
 other orientation or at night if comparing those conditions.
 
-The gap-branch browser test exercises the real 95-second diagnostic and an
+The gap-branch browser test exercises the full 90-second measured route following warmup and an
 interrupted run in Chromium with a mobile device profile and software WebGL.
 Its report is a functional regression check, not a measurement of iPhone or
 other phone hardware. This does not test a headset or a room view.

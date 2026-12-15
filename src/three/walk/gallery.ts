@@ -6,7 +6,7 @@ import * as plan from './plan';
 import { Stands } from './stands';
 import { landing } from './aim';
 import { enterVR, type VR } from './vr';
-import { ROUTE_MS, WARMUP_MS, completeRoute, routePose, summarise } from './benchmark';
+import { ROUTE_MS, WARMUP_MS, completeRoute, routeClock, routePose, summarise } from './benchmark';
 
 /**
  * The hall and a visitor in it. One renderer, one loop, and a visitor who walks, turns, looks about and can be
@@ -121,7 +121,7 @@ export class Gallery {
   cost = 0;
   private benchmark?: {
     report: (json: string) => void; progress: (seconds: number) => void;
-    started?: number; previous?: number; second: number; elapsed: number;
+    started?: number; routeStarted?: number; previous?: number; second: number; elapsed: number; warmupElapsed: number;
     gaps: number[]; halls: number[]; ratios: Set<number>; maxLive: number;
     width: number; height: number; lights: number; pixelRatio: number;
   };
@@ -488,7 +488,7 @@ export class Gallery {
   beginBenchmark(report: (json: string) => void, progress: (seconds: number) => void): void {
     const el = this.canvas.parentElement ?? this.canvas;
     this.benchmark = {
-      report, progress, gaps: [], halls: [], ratios: new Set(), maxLive: 0, second: -1, elapsed: 0,
+      report, progress, gaps: [], halls: [], ratios: new Set(), maxLive: 0, second: -1, elapsed: 0, warmupElapsed: 0,
       width: el.clientWidth, height: el.clientHeight, lights: this.lightsTarget, pixelRatio: window.devicePixelRatio,
     };
     this.keys.clear(); this.held = { go: 0, turn: 0 };
@@ -503,14 +503,14 @@ export class Gallery {
     const halls = [...new Set(b.halls)];
     const complete = reason === 'complete' && completeRoute(b.halls, plan.bays.map((bay) => bay.hall), b.gaps);
     b.report(JSON.stringify({
-      version: 2, status: complete ? 'complete' : 'invalid',
+      version: 3, status: complete ? 'complete' : 'invalid',
       reason: reason === 'complete' && !complete ? 'incomplete-route' : reason,
-      route_ms: ROUTE_MS, warmup_ms: WARMUP_MS,
+      route_ms: ROUTE_MS, warmup_ms: WARMUP_MS, warmup_elapsed_ms: Math.round(b.warmupElapsed),
       metric: 'render_loop_interval_ms',
       build: document.querySelector<HTMLMetaElement>('meta[name="build"]')?.content ?? null,
       mobile_quality: this.o.lite, reduced_motion: this.o.calm, daylight: b.lights > 0.5,
       viewport: [b.width, b.height], device_pixel_ratio: b.pixelRatio,
-      render_pixel_ratios: [...b.ratios], live_model_cap: this.stands.liveCap, max_live_models: b.maxLive,
+      render_pixel_ratios: [...b.ratios], live_model_target: this.stands.liveTarget, live_model_cap: this.stands.liveCap, max_live_models: b.maxLive,
       elapsed_ms: Math.round(b.elapsed),
       halls, overall: summarise(b.gaps),
       user_agent: navigator.userAgent,
@@ -530,9 +530,12 @@ export class Gallery {
       else if (this.lightsTarget !== b.lights) this.endBenchmark('lighting-changed');
       else {
         b.started ??= now;
-        const elapsed = now - b.started - WARMUP_MS;
+        const timing = routeClock(now, b.started, b.routeStarted);
+        b.routeStarted = timing.routeStarted;
+        b.warmupElapsed = timing.warmupElapsed;
+        const elapsed = timing.elapsed;
         b.elapsed = Math.max(0, elapsed);
-        const second = Math.min((ROUTE_MS + WARMUP_MS) / 1000, Math.floor((now - b.started) / 1000));
+        const second = Math.min((ROUTE_MS + WARMUP_MS) / 1000, Math.floor((Math.min(WARMUP_MS, b.warmupElapsed) + b.elapsed) / 1000));
         if (second !== b.second) { b.second = second; b.progress(second); }
         try {
           this.put(routePose(elapsed, plan.DOOR.x, plan.LENGTH - plan.DOOR.x));

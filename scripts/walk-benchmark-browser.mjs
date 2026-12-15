@@ -37,6 +37,8 @@ const readReport = async (name, timeout) => {
 try {
   await start();
   const full = await readReport('full-route', 180000);
+  console.log('Full route:', JSON.stringify(full));
+  assert.equal(full.version, 3);
   assert.equal(full.status, 'complete', JSON.stringify(full));
   assert.equal(full.reason, 'complete');
   assert.equal(full.route_ms, 90000);
@@ -45,16 +47,19 @@ try {
   assert.deepEqual(full.halls, [1, 2, 3, 4, 5, 6, 7]);
   assert.equal(full.mobile_quality, true);
   assert.ok(full.elapsed_ms >= full.route_ms);
-  assert.ok(full.overall?.sampled_ms >= full.route_ms - 5000);
+  assert.ok(full.warmup_elapsed_ms >= full.warmup_ms);
+  assert.ok(Math.abs(full.overall?.sampled_ms - full.elapsed_ms) <= 1, JSON.stringify(full));
   assert.ok(Number.isFinite(full.overall.fps) && full.overall.fps > 0);
   assert.ok(full.render_pixel_ratios.length > 0);
-  assert.ok(full.max_live_models > 0 && full.max_live_models <= full.live_model_cap);
+  assert.equal(full.live_model_cap, full.live_model_target + 1);
+  assert.ok(full.max_live_models > 0 && full.max_live_models <= full.live_model_cap, JSON.stringify(full));
   assert.equal(await page.locator('#walk-view + progress').count(), 0);
 
   // An actual touch after the second diagnostic has begun must invalidate it.
   await start();
   await page.locator('#walk-view canvas').tap({ position: { x: 20, y: 20 } });
   const interrupted = await readReport('interrupted-route', 30000);
+  console.log('Interrupted route:', JSON.stringify(interrupted));
   assert.equal(interrupted.status, 'invalid');
   assert.equal(interrupted.reason, 'interrupted');
   assert.equal(await page.locator('#walk-view + progress').count(), 0);

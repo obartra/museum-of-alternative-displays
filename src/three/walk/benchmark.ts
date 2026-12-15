@@ -2,6 +2,16 @@
 export const WARMUP_MS = 5000;
 export const ROUTE_MS = 90000;
 
+/** Start the measured route at an actual frame, not at a warmup deadline between frames. */
+export function routeClock(now: number, warmupStarted: number, routeStarted?: number) {
+  const start = routeStarted ?? (now - warmupStarted >= WARMUP_MS ? now : undefined);
+  return {
+    routeStarted: start,
+    warmupElapsed: (start ?? now) - warmupStarted,
+    elapsed: start === undefined ? -1 : now - start,
+  };
+}
+
 export function routePose(elapsed: number, from: number, to: number) {
   const t = Math.max(0, Math.min(1, elapsed / ROUTE_MS));
   return {

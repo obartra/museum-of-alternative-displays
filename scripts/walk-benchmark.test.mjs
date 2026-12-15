@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ROUTE_MS, WARMUP_MS, completeRoute, routePose, summarise } from '../src/three/walk/benchmark.ts';
+import { ROUTE_MS, WARMUP_MS, completeRoute, routeClock, routePose, summarise } from '../src/three/walk/benchmark.ts';
 
 test('route stays on the aisle and clamps at both ends', () => {
   assert.equal(WARMUP_MS + ROUTE_MS, 95000);
@@ -37,4 +37,10 @@ test('invalidates missing, reordered or unsampled halls', () => {
   assert.equal(completeRoute([...expected, 6], expected, [16]), false);
   assert.equal(completeRoute(expected, expected, []), false);
   assert.equal(completeRoute(expected, expected, [0]), false);
+});
+
+test('a delayed first frame after warmup starts a full measured route', () => {
+  assert.deepEqual(routeClock(4000, 1000), { routeStarted: undefined, warmupElapsed: 3000, elapsed: -1 });
+  assert.deepEqual(routeClock(16000, 1000), { routeStarted: 16000, warmupElapsed: 15000, elapsed: 0 });
+  assert.deepEqual(routeClock(106500, 1000, 16000), { routeStarted: 16000, warmupElapsed: 15000, elapsed: 90500 });
 });
