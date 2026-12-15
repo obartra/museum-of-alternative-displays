@@ -518,7 +518,7 @@ quality selection and adaptive resolution remain enabled. It records the
 render pixel ratios and the largest number of model anchors encountered, as
 well as median, 95th and 99th percentile intervals and the number over 50 ms.
 A hidden page, changed viewport, changed lighting or other interaction makes
-the run invalid. Record the revision alongside the result. Run again in the
+the run invalid. The report includes the site's build mark. Run again in the
 other orientation or at night if comparing those conditions.
 
 This does not test a headset or a room view.

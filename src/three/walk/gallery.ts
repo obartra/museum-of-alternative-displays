@@ -502,8 +502,10 @@ export class Gallery {
     const halls = [...new Set(b.halls)].sort((a, c) => a - c);
     b.report(JSON.stringify({
       version: 1, status: reason === 'complete' && halls.length === plan.bays.length ? 'complete' : 'invalid',
-      reason, route_ms: ROUTE_MS, warmup_ms: WARMUP_MS,
-      metric: 'render-loop intervals, not GPU or display presentation timings',
+      reason: reason === 'complete' && halls.length !== plan.bays.length ? 'incomplete-route' : reason,
+      route_ms: ROUTE_MS, warmup_ms: WARMUP_MS,
+      metric: 'render_loop_interval_ms',
+      build: document.querySelector<HTMLMetaElement>('meta[name="build"]')?.content ?? null,
       mobile_quality: this.o.lite, reduced_motion: this.o.calm, daylight: b.lights > 0.5,
       viewport: [b.width, b.height], device_pixel_ratio: window.devicePixelRatio,
       render_pixel_ratios: [...new Set(b.ratios)], max_live_models: b.maxLive,

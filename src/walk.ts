@@ -153,6 +153,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
 
   type Gallery = import('./three/walk/gallery').Gallery;
   let gallery: Gallery | null = null, canvas: HTMLCanvasElement | null = null, begun = false, raf = 0, trailNow: string[] | undefined;
+  let releaseBenchmark: (() => void) | undefined;
   /** The piece the visitor last stood in front of: where the address points. */
   let last = o.start && plan.placeOf(o.start) ? o.start : '';
   /**
@@ -342,7 +343,8 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
         // Keep the existing translated walk start control and show one copyable JSON report.
         const abort = () => gallery?.endBenchmark('interrupted');
         const events = ['pointerdown', 'keydown', 'change', 'wheel'] as const;
-        const release = () => { for (const event of events) host.removeEventListener(event, abort, true); };
+        const release = () => { for (const event of events) document.removeEventListener(event, abort, true); releaseBenchmark = undefined; };
+        releaseBenchmark = release;
         gallery.beginBenchmark((json) => {
           release();
           if (closed) return;
@@ -359,7 +361,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
           panel.append(result, copy); view.after(panel);
           panel.scrollIntoView({ block: 'nearest' });
         });
-        for (const event of events) host.addEventListener(event, abort, { capture: true, once: true });
+        for (const event of events) document.addEventListener(event, abort, { capture: true, once: true });
       }
       gallery.start();
       const held = hand.held();
@@ -564,6 +566,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     },
     close() {
       closed = true;
+      releaseBenchmark?.();
       cancelAnimationFrame(raf);
       window.clearTimeout(quieting);
       if (host.classList.contains('is-full')) { host.classList.remove('is-full'); document.body.style.overflow = ''; for (const el of document.querySelectorAll<HTMLElement>('body > .vh, .top, .foot')) el.inert = false; }
