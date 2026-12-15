@@ -16,10 +16,10 @@ export interface Credit { people: Entry[]; note?: string; sources?: Source[] }
 
 /** Who made each piece. A piece with no named maker has no entry. */
 export const people: Record<string, Credit> = {
-  'photochromic-paint': { people: [{ who: ["Amani Alkayyali","Yasha Iravantchi","Jaylin Herskovitz","Alanson P. Sample"], did: "Presented the UbiChromics system in 2022." }] },
-  'grating-light-valve': { people: [{ who: ['Olav Solgaard', 'Francisco S. A. Sandejas', 'David M. Bloom'], did: "Published the deformable grating modulator in 1992." }] },
+  'photochromic-paint': { people: [{ who: ["Amani Alkayyali","Yasha Iravantchi","Jaylin Herskovitz","Alanson P. Sample"], did: "Presented the UbiChromics system in 2022.", she: ["Amani Alkayyali", "Jaylin Herskovitz"] }] },
+  'grating-light-valve': { people: [{ who: ['Olav Solgaard', 'Francisco S. A. Sandejas', 'David M. Bloom'], did: "Published the deformable grating modulator in 1992." }, { who: ['Raj B. Apte', 'Francisco S. A. Sandejas', 'William C. Banyai', 'David M. Bloom'], did: 'Published a study of grating light valves for high-resolution displays in 1994.' }], sources: [src('paper', 'Deformable Grating Light Valves for High Resolution Displays (1994)', 'https://doi.org/10.31438/trf.hhl1994.1')] },
   'aerial-imaging-plate': { people: [{ who: ['Satoshi Maekawa', 'Kouichi Nitta', 'Osamu Matoba'], did: "Described and made an experimental mirror plate in 2006." }] },
-  'ferrofluid-display': { people: [{ who: ["Lubomyr T. Romankiw","Marko M. G. Slusarczuk","David A. Thompson"], did: "Named as inventors on the 1976 ferrofluid display patent." }] },
+  'ferrofluid-display': { people: [{ who: ["Lubomyr T. Romankiw","Marko M. G. Slusarczuk","David A. Thompson"], did: "Named as inventors on the 1976 ferrofluid display patent." }, { who: ['Sachiko Kodama'], did: 'Began her ferrofluid sculpture project Protrude, Flow in 2000.', she: ['Sachiko Kodama'], aside: true }], sources: [src('reference', 'Sachiko Kodama, artist biography', 'https://www.sachikokodama.com/en/biography-en/')] },
   'split-flap': {
     people: [
       { who: ['Gino Valle'], did: 'Designer credited with the form of the boards made by Solari.' },
