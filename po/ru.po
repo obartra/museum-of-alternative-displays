@@ -13595,8 +13595,8 @@ msgstr "Женщины в музее"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Fourteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "Экскурсия по всем семи залам. Четырнадцать дисплеев, от брайлевских штифтов до комнаты из экранов, и на этикетке каждого есть хотя бы одна женщина."
+msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "Экскурсия по всем семи залам. Шестнадцать дисплеев, от брайлевских штифтов до комнаты с экранами, и в описании каждого упомянута хотя бы одна женщина."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13607,14 +13607,14 @@ msgstr "Перед первой остановкой"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at fourteen displays. Each has at least one woman on its label."
-msgstr "Добро пожаловать в музей. Эта экскурсия идет по зеленой линии на полу. Линия проходит через все семь залов и останавливается у четырнадцати дисплеев. На этикетке каждого есть хотя бы одна женщина."
+msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At sixteen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
+msgstr "Добро пожаловать в музей. Следуйте по зелёной линии на полу через все семь залов. У шестнадцати дисплеев мы познакомимся с женщинами, которые нашли разные способы создавать изображения, и с теми, кто нашёл им новое применение."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.2"
 msgid "The tour waits at each stop. Press the key for the next stop when you are ready. The first is the braille display in hall 1, where the picture is made of pins."
-msgstr "На каждой остановке экскурсия ждет. Когда будете готовы, нажмите клавишу следующей остановки. Первая остановка у брайлевского дисплея в зале 1, где изображение состоит из штифтов."
+msgstr "На каждой остановке экскурсия ждёт. Когда будете готовы, нажмите клавишу следующей остановки. Первая остановка у брайлевского дисплея в зале 1, где изображение состоит из штифтов."
 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: the title of this part.
@@ -13631,14 +13631,38 @@ msgstr "Этот дисплей читают на ощупь. Ряды штиф�
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.2"
-msgid "Under each dot is a crystal that bends when a voltage reaches it, and a lever turns that small bend into the rise of a pin. Andrée Tretiakoff's name is on the patent for it, beside Oleg Tretiakoff's: a United States patent filed in 1975, which goes back to a French filing of August 1974."
-msgstr "Под каждой точкой находится кристалл, который изгибается, когда к нему приходит напряжение, а рычаг превращает этот небольшой изгиб в подъем штифта. Имя Андре Третьякофф стоит на патенте рядом с именем Олега Третьякоффа: это американский патент, поданный в 1975 году и восходящий к французской заявке августа 1974 года."
+msgid "Under each dot is a thin piezoelectric reed that bends when a voltage reaches it. Its free end lifts the pin. Andrée and Oleg Tretiakoff applied for a United States patent in 1975, and it was granted in 1977."
+msgstr "Под каждой точкой находится тонкая пьезоэлектрическая пластинка, которая изгибается под напряжением. Её свободный конец поднимает штифт. Андре и Олег Третьякофф подали заявку на патент в США в 1975 году. Патент был выдан в 1977 году."
 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.3"
-msgid "It is the only piece in the museum that needs no light at all. The next is the cathode ray tube in hall 2. The woman there is on no patent: a news agency kept her part."
-msgstr "Это единственный экспонат в музее, которому совсем не нужен свет. Следующий экспонат: электронно-лучевая трубка в зале 2. Женщины оттуда нет ни на одном патенте: ее участие сохранило информационное агентство."
+msgid "It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture."
+msgstr "Это единственный экспонат в музее, которому совсем не нужен свет. Оставайтесь в зале 1 и подойдите к дисплею на феррожидкости, где изображение образуют капли жидкости."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: title.
+msgctxt "tour.women.ferrofluid-display.title"
+msgid "A liquid that moves"
+msgstr "Жидкость, которая движется"
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.1"
+msgid "Watch the clock. Its dark dots are drops of liquid containing tiny magnetic particles, suspended in a clear liquid. Every 12 seconds the dots slide along the rows, and a fresh clock enters from the left."
+msgstr "Посмотрите на часы. Тёмные точки на них представляют собой капли жидкости с мельчайшими магнитными частицами, взвешенные в прозрачной жидкости. Каждые 12 секунд точки скользят вдоль рядов, и слева появляется новое изображение часов."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.2"
+msgid "A rotating magnetic field moves the drops along metal tracks. The plate names the inventors of an IBM patent of 1976. But a magnetic liquid can be more than a way to make a picture. In 2000 Sachiko Kodama and Minako Takeno began work together on an interactive installation called Protrude, Flow. Instead of forming a clock, the liquid rises into shapes that respond to sound."
+msgstr "Вращающееся магнитное поле перемещает капли по металлическим дорожкам. На табличке указаны изобретатели, получившие патент компании Ай-би-эм в 1976 году. Но магнитная жидкость может не только создавать изображения. В 2000 году Сатико Кодама и Минако Такэно начали совместную работу над интерактивной инсталляцией «Протруд, Флоу». Вместо изображения часов жидкость образует объёмные формы, которые реагируют на звук."
+
+#: tour-women
+#. Guided tour, ferrofluid-display: spoken paragraph.
+msgctxt "tour.women.ferrofluid-display.text.3"
+msgid "The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture. The woman there is on no patent for that invention: a news agency recorded her part."
+msgstr "И штифты, и капли движутся. Следующая остановка у электронно-лучевой трубки в зале 2, где изображение рисует луч. Женщина, с которой мы там познакомимся, не указана ни в одном патенте на это изобретение: её вклад описало информационное агентство."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: the title of this part.
@@ -13649,20 +13673,20 @@ msgstr "Луч, который рисует"
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.1"
-msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 60 times. From the side you can see the copper coils that steer the beam."
-msgstr "Посмотрите на экран. Яркая полоса, бегущая по нему вниз, отмечает место, где один пучок электронов только что прочертил свои строки. Модель замедляет его примерно в 60 раз. Сбоку видны медные катушки, которые направляют пучок."
+msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it to about one seventy-fifth of its normal speed. From the side you can see the copper coils that steer the beam."
+msgstr "Посмотрите на экран. Яркая полоса, бегущая по нему вниз, отмечает место, где электронный луч только что прочертил свои строки. Модель показывает этот процесс примерно с одной семьдесят пятой обычной скорости. Сбоку видны медные катушки, которые направляют луч."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.2"
-msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first such picture. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
-msgstr "На табличке на постаменте значится Фердинанд Браун, который в 1897 году построил в Страсбурге свою электронно-лучевую трубку. Тридцать лет спустя в Сан-Франциско команда Фило Фарнсуорта передала телевизионное изображение, созданное целиком электроникой. Исторический памятник Калифорнии называет его первым таким изображением. Элма Фарнсуорт, которую звали Пем, входила в эту команду. Она вела лабораторные журналы, делала технические чертежи и сваривала детали трубок. Ее лицо было среди первых, которые передала эта система. Мы знаем об этом, потому что так сообщило Associated Press со ссылкой на историка Дональда Г. Годфри."
+msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first operational all-electronic television system. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
+msgstr "На табличке на постаменте значится Фердинанд Браун, который в 1897 году построил в Страсбурге свою электронно-лучевую трубку. Тридцать лет спустя в Сан-Франциско команда Фило Фарнсуорта передала телевизионное изображение, созданное целиком электроникой. Исторический памятник Калифорнии отмечает это как первую работающую полностью электронную систему телевидения. Элма Фарнсуорт, которую звали Пем, входила в эту команду. Она вела лабораторные журналы, делала технические чертежи и сваривала детали трубок. Её лицо было среди первых, которые передала эта система. Мы знаем об этом, потому что так сообщило агентство Ассошиэйтед Пресс со ссылкой на историка Дональда Г. Годфри."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.3"
-msgid "In hall 1 the picture was made of pins. Here one beam draws all of it. The next stop is the MicroLED wall in hall 3, where the picture is made of lamps."
-msgstr "В зале 1 изображение состояло из штифтов. Здесь его целиком рисует один пучок. Следующая остановка у стены MicroLED в зале 3, где изображение состоит из лампочек."
+msgid "In hall 1, pins and drops moved to make pictures. Here one beam draws the whole picture. Next is the MicroLED wall in hall 3, where the picture is made of tiny lamps."
+msgstr "В зале 1 штифты и капли двигались, создавая изображения. Здесь всё изображение рисует один луч. Следующая остановка у стены из микросветодиодов в зале 3, где изображение состоит из крошечных лампочек."
 
 #: tour-women
 #. Guided tour, at the piece MicroLED: the title of this part.
@@ -13674,13 +13698,13 @@ msgstr "Вопрос за ужином"
 #. Guided tour, at the piece MicroLED: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.microled.text.1"
 msgid "The wall in front of you is made of LEDs, each too small to see. One tile is out and leans against the stand, with the suction lifter still on it. A wall like this is repaired one square at a time."
-msgstr "Стена перед вами состоит из светодиодов, каждый слишком мал, чтобы его увидеть. Одна плитка вынута и прислонена к стойке, на ней все еще присоска для подъема. Такую стену ремонтируют по одному квадрату."
+msgstr "Стена перед вами состоит из светодиодов, каждый слишком мал, чтобы его увидеть. Одна плитка вынута и прислонена к стойке, на ней всё ещё присоска для подъёма. Такую стену ремонтируют по одному квадрату."
 
 #: tour-women
 #. Guided tour, at the piece MicroLED: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.microled.text.2"
 msgid "Jingyu Lin and Hongxing Jiang are physicists. By their own account, their team at Kansas State University saw blue light from a microLED in August 1999. They published it in 2000. They are also a married couple, and the idea began as a question at their dinner table: what would happen to an LED shrunk to thousandths of a millimetre?"
-msgstr "Цзинъюй Линь и Хунсин Цзян работают физиками. По их собственным словам, их команда в Университете штата Канзас увидела синий свет микросветодиода в августе 1999 года. В 2000 году они это опубликовали. Кроме того, они муж и жена, и идея началась с вопроса за их обеденным столом: что будет со светодиодом, если уменьшить его до тысячных долей миллиметра?"
+msgstr "Цзинъюй Линь и Хунсин Цзян занимаются физикой. По их собственным словам, их команда в Университете штата Канзас увидела синий свет микросветодиода в августе 1999 года. В 2000 году они опубликовали результат. Они супруги, и идея началась с вопроса за ужином: что будет со светодиодом, если уменьшить его до тысячных долей миллиметра?"
 
 #: tour-women
 #. Guided tour, at the piece MicroLED: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13697,20 +13721,20 @@ msgstr "Цвет от размера"
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.quantum-dot.text.1"
-msgid "This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. The size of a crystal alone sets its colour."
-msgstr "Перед вами один пиксель, вскрытый и сильно увеличенный. Синий свет поднимается от лампочек на плате. В левой ячейке крупные кристаллы делают его красным. В средней ячейке мелкие делают его зеленым. В правой ячейке кристаллов нет, и синий свет проходит насквозь. Цвет кристалла задает только его размер."
+msgid "This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. For crystals of the same material, size alone sets the colour."
+msgstr "Перед вами один пиксель в разрезе, сильно увеличенный. Синий свет поднимается от лампочек на плате. В левой ячейке крупные кристаллы делают его красным. В средней ячейке мелкие делают его зелёным. В правой ячейке кристаллов нет, и синий свет проходит насквозь. У кристаллов из одного и того же материала цвет определяется только размером."
 
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.quantum-dot.text.2"
-msgid "The crystals are called quantum dots. Most screens use them as this model does, to turn blue light into red and green. In 1994, at Berkeley, Vicki Colvin and two colleagues took another route. They made a layer of dots glow by passing a current through it. Her name stands first on the paper of 1994."
-msgstr "Эти кристаллы называются квантовыми точками. Большинство экранов использует их так же, как эта модель, чтобы превращать синий свет в красный и зеленый. В 1994 году в Беркли Вики Колвин и двое коллег пошли другим путем. Они заставили слой точек светиться, пропуская через него ток. Ее имя стоит первым в статье 1994 года."
+msgid "The crystals are called quantum dots. Most screens use them as this model does, to turn blue light into red and green. In 1994, at Berkeley, Vicki Colvin and two colleagues took another route. They made a layer of dots glow by passing a current through it. Colvin's name stands first on the 1994 paper."
+msgstr "Эти кристаллы называются квантовыми точками. Большинство экранов использует их так же, как эта модель, чтобы превращать синий свет в красный и зелёный. В 1994 году в Беркли Вики Колвин и двое коллег пошли другим путём. Они заставили слой точек светиться, пропуская через него ток. Имя Колвин стоит первым в статье 1994 года."
 
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.quantum-dot.text.3"
 msgid "The cathode ray tube, the LED wall and this pixel all make their own light. In hall 4 the sun, a lamp or a laser makes the light, and the display shapes it. Go to the shadow play, where the lamp is a flame behind a cloth."
-msgstr "Электронно-лучевая трубка, светодиодная стена и этот пиксель излучают собственный свет. В зале 4 свет дает солнце, лампа или лазер, а дисплей придает ему форму. Подойдите к театру теней, где лампа это пламя за полотном."
+msgstr "Электронно-лучевая трубка, светодиодная стена и этот пиксель излучают собственный свет. В зале 4 свет даёт солнце, лампа или лазер, а дисплей придаёт ему форму. Подойдите к театру теней, где лампой служит пламя за полотном."
 
 #: tour-women
 #. Guided tour, at the piece Shadow play: the title of this part.
@@ -13722,13 +13746,13 @@ msgstr "Пламя и полотно"
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.shadow-play.text.1"
 msgid "Look at the cloth. A flame burns behind it, and three flat figures stand between the flame and the cloth: a tree, a deer and a bird. What you see are their shadows. Watch the bird. When it flies towards the lamp, its shadow grows and its edge goes soft."
-msgstr "Посмотрите на полотно. За ним горит пламя, а между пламенем и полотном стоят три плоские фигуры: дерево, олень и птица. Вы видите их тени. Следите за птицей. Когда она летит к лампе, ее тень растет, а край становится размытым."
+msgstr "Посмотрите на полотно. За ним горит пламя, а между пламенем и полотном стоят три плоские фигуры: дерево, олень и птица. Вы видите их тени. Следите за птицей. Когда она летит к лампе, её тень растёт, а край становится размытым."
 
 #: tour-women
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.shadow-play.text.2"
-msgid "Nobody knows who first did this. It is recorded in Java and in China about a thousand years ago, and it is performed today. Holes cut through a figure let the light pass and draw an eye or a feather inside the shadow. In Berlin, Lotte Reiniger cut figures from black card and filmed them a frame at a time. Her Adventures of Prince Achmed, of 1926, is the oldest surviving animated feature, and her name is in its credits for the silhouettes. Stay a minute: the cloth plays a second act in her manner."
-msgstr "Никто не знает, кто сделал это первым. Такой театр отмечен на Яве и в Китае около тысячи лет назад, и его играют до сих пор. Прорези в фигуре пропускают свет и рисуют в тени глаз или перо. В Берлине Лотте Райнигер вырезала фигуры из черного картона и снимала их кадр за кадром. Ее «Приключения принца Ахмеда» 1926 года считаются старейшим сохранившимся полнометражным мультфильмом, и ее имя стоит в титрах за силуэты. Задержитесь на минуту: полотно сыграет второй акт в ее манере."
+msgid "Nobody knows who first did this. It is recorded in Java and in China about a thousand years ago, and it is performed today. Holes cut through a figure let the light pass and draw an eye or a feather inside the shadow. In Germany, Lotte Reiniger cut figures from black card and filmed them a frame at a time. Her 1926 film, The Adventures of Prince Achmed, is the oldest surviving animated feature. She directed it and made its silhouettes. Stay a minute: the cloth plays a second act in her manner."
+msgstr "Никто не знает, кто сделал это первым. Такой театр известен на Яве и в Китае около тысячи лет назад, и его представления идут до сих пор. Прорези в фигуре пропускают свет и рисуют в тени глаз или перо. В Германии Лотте Райнигер вырезала фигуры из чёрного картона и снимала их кадр за кадром. Её фильм «Приключения принца Ахмеда» 1926 года считается старейшим сохранившимся полнометражным мультфильмом. Она поставила его и создала силуэты. Задержитесь на минуту: полотно покажет второй акт в её стиле."
 
 #: tour-women
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13745,20 +13769,20 @@ msgstr "Рисунок лазером"
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.1"
-msgid "Follow the beams from left to right. Three lasers merge into one white beam. Two small mirrors on fast motors steer it, and your eye joins the moving dot into a drawing on the wall."
-msgstr "Проследите за лучами слева направо. Три лазера сливаются в один белый луч. Два маленьких зеркала на быстрых моторах направляют его, и ваш глаз соединяет бегущую точку в рисунок на стене."
+msgid "Follow the beams from left to right. Three lasers merge into one white beam. Two rapidly tilting mirrors steer it, and your eye joins the moving dot into a drawing on the wall."
+msgstr "Проследите за лучами слева направо. Три лазера сливаются в один белый луч. Два быстро наклоняющихся зеркала направляют его, и ваш глаз воспринимает бегущую точку как рисунок на стене."
 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.2"
-msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. The two started the company that made Laserium, and Garmire was its president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
-msgstr "На табличке значится Джозеф Остоя-Котковский, который поставил одно из ранних лазерных шоу в Аделаиде в 1968 году. Эльза Гармайр, физик из Калифорнийского технологического института, создавала лазерные изображения. Кинематографист Айвен Драйер снимал их на пленку с конца 1970 года. Вдвоем они основали компанию, создавшую Laserium, и Гармайр была ее президентом. В 1973 году Laserium открылся в обсерватории Гриффита в Лос-Анджелесе."
+msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. The two started the company that made Laserium, and Garmire was its first president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
+msgstr "На табличке значится Джозеф Остоя-Котковский, который поставил одно из ранних лазерных шоу в Аделаиде в 1968 году. Эльза Гармайр, физик из Калифорнийского технологического института, создавала лазерные изображения. Кинематографист Айвен Драйер снимал их на плёнку с конца 1970 года. Вдвоём они основали компанию, создавшую «Лазериум», и Гармайр была её первым президентом. В 1973 году «Лазериум» открылся в обсерватории Гриффита в Лос-Анджелесе."
 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.3"
-msgid "In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it can draw on anything: clouds, buildings, smoke. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes."
-msgstr "В зале 2 пучок электронов рисовал изображение внутри трубки. Этот луч состоит из света, и он может рисовать на чем угодно: на облаках, зданиях, дыме. Через несколько шагов, в этом же зале, изображение подогнано по форме к набору белых гипсовых фигур."
+msgid "In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it needs no tube. It can draw on a wall or a dome. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes."
+msgstr "В зале 2 электронный луч рисовал изображение внутри трубки. Этот луч состоит из света, и ему не нужна трубка. Он может рисовать на стене или куполе. Через несколько шагов, в этом же зале, изображение подогнано по форме к набору белых гипсовых фигур."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: the title of this part.
@@ -13769,14 +13793,14 @@ msgstr "Изображение по форме"
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.projection-mapping.text.1"
-msgid "Find the switch marked Daylight and turn it off. By day this picture is barely visible. The projector on the tripod is an ordinary one. The work is in the picture, which is cut to fit the shapes it lands on. Each shape gets its own pattern, and no light falls on the floor."
-msgstr "Найдите переключатель «Дневной свет» и выключите его. Днем это изображение почти не видно. Проектор на штативе самый обычный. Вся работа в изображении, которое подогнано по форме к фигурам, на которые оно падает. Каждая фигура получает свой узор, и на пол свет не попадает."
+msgid "Find the daylight control with the sun or moon icon and turn the daylight off. By day this picture is barely visible. The projector on the tripod is an ordinary one. The work is in the picture, which is cut to fit the shapes it lands on. Each shape gets its own pattern, and no light falls on the floor."
+msgstr "Найдите переключатель дневного света со значком солнца или луны и выключите дневной свет. Днём это изображение почти не видно. Проектор на штативе самый обычный. Вся работа в изображении, которое подогнано по форме к фигурам, на которые оно падает. Каждая фигура получает свой узор, и на пол свет не попадает."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.projection-mapping.text.2"
-msgid "In 1969 the Haunted Mansion at Disneyland used this for its singing busts. The faces of singers were filmed, and the film was projected onto plaster busts of the same faces. In the same house a crystal ball holds a blank head. Leota Toombs, an artist at the Disney design workshop, gave it her face. No paper or patent carries her name here. The film on that head is of her."
-msgstr "В 1969 году в Особняке с привидениями в Диснейленде так оживили поющие бюсты. Лица певцов сняли на пленку, и пленку проецировали на гипсовые бюсты с теми же лицами. В том же доме в хрустальном шаре находится пустая голова. Леота Тумбс, художница дизайнерской мастерской Disney, отдала ей свое лицо. Здесь ее имени нет ни в статье, ни в патенте. Фильм на этой голове и есть она."
+msgid "In 1969 the Haunted Mansion at Disneyland used this for its singing busts. The faces of singers were filmed, and the film was projected onto plaster busts of the same faces. In the same house a crystal ball holds a blank head. Leota Toombs, an artist at the Disney design workshop, gave it her face. No paper or patent carries her name here. The face projected onto that head is hers."
+msgstr "В 1969 году в Особняке с привидениями в Диснейленде так оживили поющие бюсты. Лица певцов сняли на плёнку, и плёнку проецировали на гипсовые бюсты с теми же лицами. В том же доме в хрустальном шаре находится голова без черт лица. Леота Тумбс, художница дизайнерской мастерской Диснея, одолжила ей своё лицо. Здесь её имени нет ни в статье, ни в патенте. На эту голову проецируют именно её лицо."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13788,25 +13812,25 @@ msgstr "Прежде чем идти дальше, снова включите �
 #. Guided tour, at the piece Electrophoretic ink: the title of this part.
 msgctxt "tour.women.electrophoretic-ink.title"
 msgid "A page that bends"
-msgstr "Страница, которая гнется"
+msgstr "Страница, которая гнётся"
 
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.1"
-msgid "This is the page of an e-reader. It makes no light. Millions of capsules hold black and white pigment, and a voltage pulls one colour to the top. Watch the page for a moment. Every 15 seconds it resets, with a flash of black and then of white. In between, it holds the page with no power."
-msgstr "Перед вами страница электронной книги. Она не излучает свет. Миллионы капсул содержат черный и белый пигмент, и напряжение вытягивает один цвет наверх. Понаблюдайте за страницей. Каждые 15 секунд она обновляется, вспыхивая черным, а затем белым. В промежутках она держит страницу без питания."
+msgid "This is the page of an e-reader. It makes no light. Millions of capsules hold oppositely charged black and white pigments, and a voltage pulls one colour to the top. Watch the page for a moment. Every 15 seconds it resets, with a flash of black and then of white. In between, it holds the page with no power."
+msgstr "Перед вами страница электронной книги. Она не излучает свет. Миллионы капсул содержат чёрные и белые пигменты с противоположными электрическими зарядами, и напряжение вытягивает один цвет наверх. Понаблюдайте за страницей. Каждые 15 секунд она обновляется, вспыхивая чёрным, а затем белым. В промежутках изображение остаётся видимым без питания."
 
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.2"
-msgid "The plate names Barrett Comiskey, J. D. Albert and Joseph Jacobson, who developed this ink at the MIT Media Lab from the middle of the 1990s. In 2001, at Bell Laboratories, John Rogers and Zhenan Bao laid it on a sheet of plastic. With a rubber stamp they printed 256 plastic transistors on the sheet, one for each dot of the picture. The page could bend. Bao is a chemist who designs plastics that carry a current."
-msgstr "Табличка называет Барретта Комиски, Дж. Д. Альберта и Джозефа Джейкобсона, которые с середины 1990-х разрабатывали эти чернила в MIT Media Lab. В 2001 году в Bell Laboratories Джон Роджерс и Чжэнань Бао нанесли их на лист пластика. Резиновым штампом они напечатали на листе 256 пластиковых транзисторов, по одному на каждую точку изображения. Страница могла гнуться. Бао, химик, создает пластики, проводящие ток."
+msgid "The plate names Barrett Comiskey, J. D. Albert and Joseph Jacobson, who developed this ink at the MIT Media Lab from the middle of the 1990s. In 2001, at Bell Laboratories, John Rogers, Zhenan Bao and their colleagues printed 256 plastic transistors on a sheet of plastic with a rubber stamp, one for each dot of the picture. They laid the ink over them. The page could bend. Bao is a chemist who designs plastics that carry a current."
+msgstr "Табличка называет Барретта Комиски, Дж. Д. Альберта и Джозефа Джейкобсона, которые с середины девяностых годов разрабатывали эти чернила в Медиалаборатории МТИ. В 2001 году в Лабораториях Белла Джон Роджерс, Чжэнань Бао и их коллеги резиновым штампом напечатали на листе пластика 256 пластиковых транзисторов, по одному на каждую точку изображения. Сверху нанесли чернила. Страница могла гнуться. Бао, химик, создаёт пластики, проводящие ток."
 
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.3"
-msgid "The ink is slow, which suits a page. The next stop, in this hall, is a display of the same kind that became fast enough for video. Go to the electrowetting display."
-msgstr "Чернила медленные, и для страницы это подходит. Следующая остановка в этом зале, дисплей того же рода, который стал достаточно быстрым для видео. Подойдите к дисплею на электросмачивании."
+msgid "The ink is slow, which suits a page. The next stop, in this hall, also uses reflected light, but it became fast enough for video. Go to the electrowetting display."
+msgstr "Чернила медленные, и для страницы это подходит. Следующая остановка в этом зале тоже использует отражённый свет, но дисплей стал достаточно быстрым для видео. Подойдите к дисплею на электросмачивании."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: the title of this part.
@@ -13817,20 +13841,20 @@ msgstr "Масло и вода"
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.1"
-msgid "These are 12 cells, greatly enlarged. Each holds a drop of dyed oil under water. With no voltage, the oil spreads out and the cell shows its colour. With a voltage, the water pushes the oil into a corner. Watch one cell switch. The oil does not disappear. It gathers in the corner and stands higher."
-msgstr "Перед вами 12 ячеек, сильно увеличенных. В каждой под водой капля окрашенного масла. Без напряжения масло растекается, и ячейка показывает свой цвет. Под напряжением вода отталкивает масло в угол. Понаблюдайте, как переключается одна ячейка. Масло не исчезает. Оно собирается в углу и поднимается выше."
+msgid "These are 12 cells, greatly enlarged. Each holds a drop of dyed oil under water, on a white floor. With no voltage, the oil spreads out and the cell shows its colour. With a voltage, the water spreads across the floor, pushing the oil into a corner and revealing the white underneath. Watch one cell switch. The oil does not disappear. It gathers in the corner and stands higher."
+msgstr "Перед вами 12 ячеек, сильно увеличенных. В каждой под водой капля окрашенного масла на белом дне. Без напряжения масло растекается, и ячейка показывает свой цвет. Под напряжением вода растекается по дну, оттесняет масло в угол и открывает белую поверхность. Понаблюдайте, как переключается одна ячейка. Масло не исчезает. Оно собирается в углу и поднимается выше."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.2"
-msgid "At the first stop a voltage bent a crystal and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed this display at Bell Laboratories in 1981, in a paper and a patent the same year. Hackwood's name went further: Cambridge's Centre for Science and Policy credits her with naming the effect, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made it fast enough for video."
-msgstr "На первой остановке напряжение изгибало кристалл и поднимало штифт. Здесь напряжение заставляет воду отталкивать масло. Сьюзан Хэквуд и Херардо Бени предложили этот дисплей в Bell Laboratories в 1981 году, в статье и патенте того же года. Имя Хэквуд пошло дальше: Centre for Science and Policy в Кембридже приписывает ей название эффекта, электросмачивание. Год на табличке, 2003, это год, когда лаборатория в Нидерландах сделала его достаточно быстрым для видео."
+msgid "At the first stop a voltage bent a reed and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed displays based on this effect at Bell Laboratories in 1981. They published a paper and filed a patent with another colleague that year. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect itself, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made an oil-and-water display fast enough for video."
+msgstr "На первой остановке напряжение изгибало пластинку и поднимало штифт. Здесь напряжение заставляет воду отталкивать масло. Сьюзан Хэквуд и Джерардо Бени предложили дисплеи на основе этого эффекта в Лабораториях Белла в 1981 году. В том же году они опубликовали статью и подали заявку на патент вместе с ещё одним коллегой. Центр науки и политики в Кембридже приписывает Хэквуд само название эффекта, электросмачивание. Год на табличке, 2003, отмечает момент, когда лаборатория в Нидерландах создала дисплей с маслом и водой, достаточно быстрый для видео."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.3"
-msgid "There is one more stop in this hall. Go to the electrochromic display, a printed label that shows the minutes."
-msgstr "В этом зале есть еще одна остановка. Подойдите к электрохромному дисплею, печатной этикетке, которая показывает минуты."
+msgid "There are two more stops in this hall. Go to the electrochromic display, a printed label that shows the minutes."
+msgstr "В этом зале есть ещё две остановки. Подойдите к электрохромному дисплею, печатной этикетке, которая показывает минуты."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: the title of this part.
@@ -13841,18 +13865,42 @@ msgstr "Слой за слоем"
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.1"
-msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves atoms. It pushes charged atoms into the printed film, and the film darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label carries the same film."
-msgstr "Эта печатная этикетка показывает, сколько минут прошло с начала часа. В этом зале напряжение двигало пигмент, а затем масло. Здесь оно двигает атомы. Оно вталкивает заряженные атомы в печатную пленку, и пленка темнеет. Дождитесь смены минуты. Старая цифра бледнеет, а новая темнеет за несколько секунд. Стекло за этикеткой покрыто той же пленкой."
+msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves ions, electrically charged atoms or molecules. Their movement changes the chemistry of the printed film, and it darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label uses the same principle to control how much light passes through."
+msgstr "Эта печатная этикетка показывает, сколько минут прошло с начала часа. В этом зале напряжение двигало пигмент, а затем масло. Здесь оно двигает ионы, электрически заряженные атомы или молекулы. Их движение меняет химический состав печатной плёнки, и она темнеет. Дождитесь смены минуты. Старая цифра бледнеет, а новая темнеет за несколько секунд. Стекло за этикеткой использует тот же принцип для регулирования количества проходящего света."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.2"
-msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built such films in another way: one molecular layer at a time. His thesis of 2003 found them generally better in contrast and in switching than films made in other ways. By combining materials he also made films of more than one colour. The thesis carries his name. Hers is on it as the one who supervised it."
-msgstr "На табличке значится С. К. Деб. Эти дисплеи начались с его работы о пленках оксида вольфрама, начатой в 1960-х годах. В Массачусетском технологическом институте Паула Хаммонд была научным руководителем Дина Делонгчампа, который создавал такие пленки иначе: по одному молекулярному слою. Его диссертация 2003 года нашла, что они в целом лучше по контрасту и переключению, чем пленки, сделанные другими способами. Сочетая материалы, он получил и пленки более чем одного цвета. Диссертация носит его имя. Ее имя стоит на ней как имя руководителя."
+msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built electrochromic films one molecular layer at a time. His 2003 thesis found generally better contrast and switching than in films of the same materials made by other methods. Paula Hammond is named on the thesis as his supervisor."
+msgstr "На табличке значится С. К. Деб. Эти дисплеи начались с его работы о плёнках оксида вольфрама, начатой в шестидесятых годах. В Массачусетском технологическом институте Паула Хаммонд была научным руководителем Дина Делонгчампа, который создавал электрохромные плёнки по одному молекулярному слою. В его диссертации 2003 года показано, что в целом они обладали лучшим контрастом и переключались эффективнее, чем плёнки из тех же материалов, изготовленные другими методами. Паула Хаммонд указана в диссертации как научный руководитель."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.3"
+msgid "Stay in hall 5 for photochromic paint. There, light changes the colour, rather than a voltage."
+msgstr "Оставайтесь в зале 5 и подойдите к фотохромной краске. Там цвет меняется под действием света, а не электрического напряжения."
+
+#: tour-women
+#. Guided tour, photochromic-paint: title.
+msgctxt "tour.women.photochromic-paint.title"
+msgid "Writing with light"
+msgstr "Писать светом"
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.1"
+msgid "Watch the clock appear on the painted board. Watch the small violet indicator on the projector. When it goes out, the writing has stopped. The clock is still there. It fades as the paint returns to its original colour. The model speeds up this sequence."
+msgstr "Посмотрите, как на окрашенной панели появляются часы. Обратите внимание на маленький фиолетовый индикатор проектора. Когда он гаснет, запись завершена. Часы остаются видимыми. Они бледнеют по мере того, как краска возвращает первоначальный цвет. Модель ускоряет этот процесс."
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.2"
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. Ultraviolet light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
+msgstr "В 2022 году Амани Алькайяли, Джейлин Херсковиц и двое коллег из Мичиганского университета представили систему под названием «Юбикромикс». Алькайяли указана первой среди авторов статьи. В отличие от проекции в зале 4, это изображение сохраняется, когда проектор перестаёт писать. Ультрафиолетовый свет меняет цвет краски, а обычный свет помещения позволяет прочитать написанное. Окрашенная поверхность может стать временным дисплеем."
+
+#: tour-women
+#. Guided tour, photochromic-paint: spoken paragraph.
+msgctxt "tour.women.photochromic-paint.text.3"
 msgid "That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air."
 msgstr "Это был последний дисплей, который работает как печать. Дальше зал 6, «В воздухе». Подойдите к передатчику иллюзий, где изображение висит в воздухе."
 
@@ -13865,20 +13913,20 @@ msgstr "Лампочка, которой нет"
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.illusion-transmitter.text.1"
-msgid "Look at the two boxes. On the left, a real bulb hangs hidden under the socket, and a curved mirror stands its picture in the empty socket above. On the right there is no bulb, only the picture, sent across by a camera and a second mirror. Watch the left bulb go dark. The picture on the right follows."
-msgstr "Посмотрите на два ящика. Слева под патроном спрятана настоящая лампочка, а вогнутое зеркало ставит ее изображение в пустой патрон над ней. Справа лампочки нет, есть только изображение, переданное камерой и вторым зеркалом. Следите, как гаснет левая лампочка. Изображение справа гаснет следом."
+msgid "Look at the two boxes. On the left, a real bulb hangs hidden under the socket, and a concave mirror stands its picture in the empty socket above. On the right there is no bulb, only the picture. A camera sends the image to a hidden projector, and a second concave mirror brings it into view. Watch the left bulb go dark. The picture on the right follows."
+msgstr "Посмотрите на два ящика. Слева под патроном спрятана настоящая лампочка, а вогнутое зеркало создаёт её изображение в пустом патроне над ней. Справа лампочки нет, есть только изображение. Камера передаёт его скрытому проектору, а второе вогнутое зеркало делает его видимым. Следите, как гаснет левая лампочка. Изображение справа гаснет следом."
 
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.illusion-transmitter.text.2"
-msgid "In hall 3 a question was asked at a dinner table. This one was asked at an exhibition, in 1976. Valerie Thomas saw a curved mirror make a bulb seem to glow after it had been taken out of its socket, and she asked whether the picture could be sent. When she invented the illusion transmitter, she was managing the image-processing systems for Landsat at NASA. Four years after that exhibition, the patent was granted in her name."
-msgstr "В зале 3 вопрос задали за обеденным столом. Этот вопрос задали на выставке, в 1976 году. Валери Томас увидела, как вогнутое зеркало заставляет лампочку будто бы светиться после того, как ее вынули из патрона, и спросила, можно ли передать это изображение. Когда она изобрела передатчик иллюзий, она руководила системами обработки изображений для Landsat в НАСА. Через четыре года после той выставки патент был выдан на ее имя."
+msgid "In hall 3 a question was asked at a dinner table. This one was asked at an exhibition, in 1976. Valerie Thomas saw a curved mirror make a bulb seem to glow after it had been taken out of its socket, and she asked whether the picture could be sent. When she invented the illusion transmitter, she was managing the image-processing systems for the Landsat satellites at NASA. Four years after that exhibition, the patent was granted in her name."
+msgstr "В зале 3 вопрос задали за ужином. Этот вопрос задали на выставке, в 1976 году. Валери Томас увидела, как вогнутое зеркало заставляет лампочку будто бы светиться после того, как её вынули из патрона, и спросила, можно ли передать это изображение. Когда она изобрела передатчик иллюзий, она руководила в НАСА системами обработки изображений со спутников «Ландсат». Через четыре года после той выставки патент был выдан на её имя."
 
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.illusion-transmitter.text.3"
 msgid "Stay in hall 6 for the static-volume display, where the picture fills a block of space."
-msgstr "Оставайтесь в зале 6 ради статического объемного дисплея, где изображение заполняет целый объем пространства."
+msgstr "Оставайтесь в зале 6 и подойдите к статическому объёмному дисплею, где изображение заполняет целый объём пространства."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: the title of this part.
@@ -13889,20 +13937,20 @@ msgstr "Рисунок внутри стекла"
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.1"
-msgid "Start with the stack of clear sheets. The figure in it is a knot. One sheet at a time turns milky and catches its slice of the picture. Nothing moves."
-msgstr "Начните со стопки прозрачных листов. Фигура в ней представляет собой узел. Листы по одному становятся молочными и ловят свой срез изображения. Ничто не движется."
+msgid "Start with the stack of clear sheets. One sheet at a time turns milky to catch its slice of the knot. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
+msgstr "Начните со стопки прозрачных листов. Листы по одному становятся молочно-белыми, и на каждом появляется свой срез узла. Теперь посмотрите на стеклянный блок рядом. Он светится только там, где пересекаются два невидимых инфракрасных лазерных луча, показанные здесь красным. Оба дисплея заполняют пространство изображением без движущегося экрана."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.2"
-msgid "Now look beside the stack, at the block of glass. It glows only where two invisible beams cross, and the model draws them in red. A beam of electrons drew in hall 2, and a laser in hall 4. Here the point where two beams cross does the drawing, in three dimensions."
-msgstr "Теперь посмотрите рядом со стопкой, на стеклянный блок. Он светится только там, где пересекаются два невидимых луча, и модель рисует их красным. В зале 2 рисовал пучок электронов, в зале 4 лазер. Здесь рисует точка пересечения двух лучей, в трех измерениях."
+msgid "Elizabeth Downing and three colleagues drew coloured points of light inside glass in this way. Their paper appeared in Science in 1996 with Downing's name first. The prototype was a cube about 15 millimetres on each side, and the model shows it many times that size."
+msgstr "Элизабет Даунинг и трое коллег так рисовали цветные светящиеся точки внутри стекла. Их статья вышла в журнале «Сайенс» в 1996 году, с именем Даунинг на первом месте. Прототип был кубом со стороной около 15 миллиметров, а модель показывает его во много раз больше."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.3"
-msgid "Elizabeth Downing and three colleagues drew coloured points of light inside glass in this way. Their paper appeared in Science in 1996 with Downing's name first. The prototype was a cube about 15 millimetres on each side, and the model shows it many times that size. The next stop is holography, in hall 7."
-msgstr "Элизабет Даунинг и трое коллег так рисовали цветные светящиеся точки внутри стекла. Их статья вышла в Science в 1996 году, с именем Даунинг на первом месте. Прототип был кубом со стороной около 15 миллиметров, а модель показывает его во много раз больше. Следующая остановка у голографии, в зале 7."
+msgid "A beam of electrons drew in hall 2, and a laser in hall 4. Here two crossing beams do the drawing. The next stop is holography, in hall 7."
+msgstr "В зале 2 рисовал электронный луч, в зале 4 лазер. Здесь рисуют два пересекающихся луча. Следующая остановка у голографии, в зале 7."
 
 #: tour-women
 #. Guided tour, at the piece Holography: the title of this part.
@@ -13913,20 +13961,20 @@ msgstr "Сам свет"
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.1"
-msgid "Look through the glass plate. A toy engine seems to stand behind it. Move to one side, and you see around the engine. It is not behind the glass. A hologram records the light itself. In hall 4 a laser drew the picture. Here a laser only lights the plate, and the plate sends out the same light waves that the engine did."
-msgstr "Посмотрите сквозь стеклянную пластину. За ней будто стоит игрушечный паровоз. Отойдите в сторону, и вы увидите паровоз сбоку. Его нет за стеклом. Голограмма записывает сам свет. В зале 4 лазер рисовал изображение. Здесь лазер только освещает пластину, а пластина испускает те же световые волны, что испускал паровоз."
+msgid "Look through the glass plate. A toy engine seems to stand behind it. Move to one side, and you see around the engine. It is not behind the glass. A hologram records an interference pattern made by light waves. In hall 4 a laser drew the picture. Here a laser only lights the plate, and the plate sends out the same light waves that the engine did."
+msgstr "Посмотрите сквозь стеклянную пластину. За ней будто стоит игрушечный паровоз. Отойдите в сторону, и вы увидите паровоз сбоку. Его нет за стеклом. Голограмма записывает интерференционную картину, созданную световыми волнами. В зале 4 лазер рисовал изображение. Здесь лазер только освещает пластину, а пластина испускает те же световые волны, что испускал паровоз."
 
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.2"
-msgid "Dennis Gabor conceived holography in 1947 and published it in 1948. Twenty years after that, Margaret Benyon, a painter, began to make holograms as art, and showed them a year later. Her record is her exhibitions. A hologram like this one is static. In 1989, at the MIT Media Lab, Mary Lou Jepsen wrote a master's thesis that sets out the design and the building of a holographic video display."
-msgstr "Деннис Габор придумал голографию в 1947 году и опубликовал ее в 1948-м. Двадцать лет спустя художница Маргарет Беньон начала делать голограммы как искусство и через год выставила их. Ее след остался в ее выставках. Голограмма вроде этой статична. В 1989 году в MIT Media Lab Мэри Лу Джепсен написала магистерскую диссертацию, где изложены проект и устройство голографического видеодисплея."
+msgid "Dennis Gabor conceived holography in 1947 and published it in 1948. Twenty years after that, Margaret Benyon, a painter, began to make holograms as art, and showed them a year later. Her exhibitions document her work. A hologram like this one is static. In 1989, at the MIT Media Lab, Mary Lou Jepsen wrote a master's thesis that sets out the design and the building of a holographic video display."
+msgstr "Деннис Габор придумал голографию в 1947 году и опубликовал её в 1948 году. Двадцать лет спустя художница Маргарет Беньон начала делать голограммы как искусство и через год выставила их. Её выставки документируют её работу. Голограмма вроде этой статична. В 1989 году в Медиалаборатории МТИ Мэри Лу Джепсен написала магистерскую диссертацию, где изложены проект и устройство голографического видеодисплея."
 
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
-msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the CAVE."
-msgstr "Этой голограмме не нужны очки. Последняя остановка, в этом же зале, окружает вас экранами со всех сторон. Пройдите к CAVE."
+msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
+msgstr "Этой голограмме не нужны очки. Последняя остановка, в этом же зале, окружает вас экранами со всех сторон. Пройдите в комнату под названием «Кейв»."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.
@@ -13937,44 +13985,44 @@ msgstr "Комната, которую рисуют для одной голов
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.1"
-msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears shutter glasses, and the picture is drawn for its eyes. So from where you stand, the scene breaks at the corners. Press the Take the figure's place button, and it joins up."
-msgstr "Встаньте у открытой стороны комнаты. Три стены и пол служат экранами. На манекене внутри затворные очки, и изображение строится для его глаз. Поэтому с того места, где вы стоите, сцена ломается в углах. Нажмите кнопку «Займите место манекена», и сцена соединится."
+msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure's place. The scene joins up."
+msgstr "Встаньте у открытой стороны комнаты. Три стены и пол служат экранами. На манекене внутри очки для трёхмерного изображения, а экраны строят сцену с учётом положения его глаз, которое отслеживает система. С того места, где вы стоите, сцена разрывается в углах. Откройте режим просмотра вблизи и выберите кнопку «Займите место манекена». Сцена соединится."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.2"
-msgid "The plate names three people of the Electronic Visualization Laboratory, at the University of Illinois at Chicago. Carolina Cruz-Neira is the first author of both papers that set out the room. The sources then part ways. A SIGGRAPH biography of 1997 calls the room her doctoral research. One of 2022 says she invented it."
-msgstr "Этикетка называет трех человек из Electronic Visualization Laboratory Иллинойсского университета в Чикаго. Каролина Крус-Нейра является первым автором обеих статей, где описана эта комната. Здесь источники расходятся. Биография SIGGRAPH 1997 года называет комнату ее докторским исследованием. Биография 2022 года говорит, что это она ее изобрела."
+msgid "The plate names three people from the Electronic Visualization Laboratory, at the University of Illinois at Chicago. Carolina Cruz-Neira is the first author of both papers that set out the room. The sources then part ways. A 1997 biography from SIGGRAPH, the computer graphics society, calls the room her doctoral research. A biography from 2022 says she invented it."
+msgstr "На табличке значатся три человека из Лаборатории электронной визуализации Иллинойсского университета в Чикаго. Каролина Крус-Нейра является первым автором обеих статей, где описана эта комната. Здесь источники расходятся. Биография 1997 года, опубликованная обществом компьютерной графики СИГГРАФ, называет комнату результатом её докторского исследования. Биография 2022 года говорит, что это она её изобрела."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.3"
 msgid "A headset, nearby in this hall, turns its screens with the head. Here the screens stay still, and the visitor walks among them. That was the last stop of the green line."
-msgstr "Гарнитура рядом, в этом же зале, поворачивает свои экраны вместе с головой. Здесь экраны неподвижны, а человек ходит среди них. Это была последняя остановка зеленой линии."
+msgstr "Нашлемный дисплей рядом, в этом же зале, поворачивает свои экраны вместе с головой. Здесь экраны неподвижны, а человек ходит среди них. Это была последняя остановка зелёной линии."
 
 #: tour-women
 #. Guided tour, after the last stop: the title of this part.
 msgctxt "tour.women.end.title"
 msgid "The end of the green line"
-msgstr "Конец зеленой линии"
+msgstr "Конец зелёной линии"
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.1"
-msgid "That is the end of the green line. It began with pins that are read by touch. It ends with a room whose walls are screens."
-msgstr "Здесь зеленая линия заканчивается. Она началась со штифтов, которые читают на ощупь. Она заканчивается комнатой, стены которой служат экранами."
+msgid "That is the end of the green line. It began with pins that are read by touch. It ends with a room with screens for walls."
+msgstr "Здесь зелёная линия заканчивается. Она началась со штифтов, которые читают на ощупь. Она заканчивается комнатой, стены которой служат экранами."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "Seventeen women are named at these fourteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "На этих четырнадцати остановках названы семнадцать женщин. Одни стоят на патентах, другие первыми подписывают статью, а одна известна по сообщению агентства. Всего этикетки в этих залах называют больше ста человек."
+msgid "The labels at these sixteen stops name twenty-one women. Some are named on patents, and some are first authors of research papers. Others made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "В описаниях на этих шестнадцати остановках названа двадцать одна женщина. Одни указаны в патентах, другие являются первыми авторами научных статей. Другие создавали искусство. Об одной мы знаем из новостного сообщения. Всего описания в этих залах называют больше ста человек."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.3"
-msgid "The line passed more than forty other displays on the way. Leave the tour, and the halls are yours to walk. Every piece has its label, and its people are named on it. Thank you for taking the tour."
-msgstr "По пути линия прошла мимо более чем сорока других дисплеев. Выйдите из экскурсии, и залы в вашем распоряжении. У каждого экспоната есть этикетка, и на ней названы его люди. Спасибо, что прошли экскурсию."
+msgid "The line passed more than forty other displays on the way. Leave the tour, and the halls are yours to walk. Every piece has a label that names the people associated with it, where their names are known. Thank you for taking the tour."
+msgstr "По пути линия прошла мимо более чем сорока других дисплеев. Выйдите из экскурсии, и залы в вашем распоряжении. У каждого экспоната есть описание с именами связанных с ним людей, если их имена известны. Спасибо, что прошли экскурсию."
 
 #: tour-black
 #. Title of a guided tour.
