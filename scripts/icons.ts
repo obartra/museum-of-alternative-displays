@@ -3,21 +3,22 @@
 //   public/icons/icon-192.png, -512.png   the same with rounded corners, for a desk
 //   public/icons/icon-maskable-512.png    for an Android phone, which cuts it to a circle or a rounded square
 //   public/icons/apple-touch-icon.png     for an iPhone, which rounds the corners itself
-//   public/icons/favicon.svg, -48.png     the first plate alone, for the tab of a browser
+//   public/icons/favicon.svg, -48.png     larger letters for browser tabs
 //   public/og.jpg                         the picture shared with a link: docs/brand/og-base.jpg with the name plate
 // public/manifest.webmanifest and index.html name these files.
 // Run it again after changing the drawing:
 //   npx tsx scripts/icons.ts        (needs Playwright: npm i -D playwright, or set PLAYWRIGHT to its path)
 // CHROME points it at a browser to use.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { faviconSvg, iconSvg, markSvg } from '../src/mark';
+import { iconSvg, markSvg } from '../src/mark';
 
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 const root = new URL('../', import.meta.url).pathname;
 const dir = `${root}public/icons/`;
 const drawing = iconSvg();
 writeFileSync(`${dir}icon.svg`, drawing);
-writeFileSync(`${dir}favicon.svg`, faviconSvg());
+const favicon = iconSvg('tab');
+writeFileSync(`${dir}favicon.svg`, favicon);
 
 const icons: { file: string; size: number; letters?: number }[] = [
   { file: 'icon-192.png', size: 192 },
@@ -47,7 +48,7 @@ for (const { file, size, letters } of icons) {
 // the tab of a browser that does not draw an SVG there
 {
   const page = await browser.newPage({ viewport: { width: 48, height: 48 }, deviceScaleFactor: 1 });
-  await page.setContent(`<body style="margin:0">${faviconSvg().replace('<svg ', '<svg width="48" height="48" style="display:block" ')}</body>`);
+  await page.setContent(`<body style="margin:0">${favicon.replace('<svg ', '<svg width="48" height="48" style="display:block" ')}</body>`);
   writeFileSync(`${dir}favicon-48.png`, await page.locator('svg').screenshot({ omitBackground: true }));
   console.log('favicon-48.png', 48);
   await page.close();

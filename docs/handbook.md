@@ -474,8 +474,8 @@ plate on the picture shared with a link (`public/og.jpg`, made from `docs/brand/
 needs Playwright as the posters do. A phone cuts an icon to a shape of its own, so two of the files run
 the enamel out to the edges and keep the letters near the middle.
 
-The mark is never shown without its letters. Where they would be too small to read, as in the tab of a
-browser, it is its first plate alone: the M on red lead. The [brand study](brand/) explains the mark. The [README poster](brand/museum-poster.jpg) is a separate illustration for GitHub. The site uses its own share image.
+The mark is never shown without its letters. In a browser tab all four letters are enlarged within
+their plates. The [brand study](brand/) explains the mark. The [README poster](brand/museum-poster.jpg) is a separate illustration for GitHub. The site uses its own share image.
 
 All of this has been run in a test browser on a desk machine. It has not been tried on a phone. On an
 iPhone in particular, how the bar at the top of an installed copy looks by night is not known.

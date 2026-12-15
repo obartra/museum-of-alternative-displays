@@ -43,9 +43,8 @@ the museum (a hall indicator, a loading figure) than as the logo.
 
 One thing differs from the first board. It said that under 28 pixels the letters go and the four colours
 stay. Four bare squares in red, blue, green and yellow are the mark of Microsoft, and ours without its
-letters sits close to that. So the mark is never shown without its letters. Where they cannot be read, in
-the tab of a browser, the mark is its first plate alone: the M on red lead, which is what the tab showed
-before.
+letters sits close to that. So the mark is never shown without its letters. In a browser tab the four
+letters fill more of each plate so they can still be seen at 16 pixels.
 
 ## GitHub poster
 
