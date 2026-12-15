@@ -5442,6 +5442,90 @@ msgctxt "piece.drone-show.view.close.hint"
 msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
 msgstr "Cada luz está pendurada sob um pequeno quadricóptero, mantido a centímetros do seu lugar pelo posicionamento por satélite."
 
+#: hall-1/ferrofluid-display
+#. Name of a piece.
+msgctxt "piece.ferrofluid-display.name"
+msgid "Ferrofluid display"
+msgstr "Tela de ferrofluido"
+
+#: hall-1/ferrofluid-display
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.ferrofluid-display.origin"
+msgid "IBM, USA"
+msgstr "IBM, EUA"
+
+#: hall-1/ferrofluid-display
+#. Where this kind of display stands today.
+msgctxt "piece.ferrofluid-display.statusNote"
+msgid "The 1976 patent describes a proposed droplet display."
+msgstr "A patente de 1976 descreve uma proposta de tela de gotas."
+
+#: hall-1/ferrofluid-display
+#. First sentence of the label.
+msgctxt "piece.ferrofluid-display.lead"
+msgid "Black droplets of magnetic liquid move through a clear liquid to form an image."
+msgstr "Gotas pretas de líquido magnético se movem por um líquido transparente para formar uma imagem."
+
+#: hall-1/ferrofluid-display
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.ferrofluid-display.how.1"
+msgid "A rotating magnetic field draws droplets along rows of magnetisable shapes. A switch at the start of each row selects which droplets enter."
+msgstr "Um campo magnético giratório arrasta as gotas por fileiras de formas magnetizáveis. Um interruptor no início de cada fileira seleciona as gotas que entram."
+
+#: hall-1/ferrofluid-display
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.ferrofluid-display.how.2"
+msgid "The droplets shift across the display, pause to form a picture, then return to a reservoir. No droplet is used up."
+msgstr "As gotas atravessam a tela, param para formar uma imagem e retornam a um reservatório. Nenhuma gota é consumida."
+
+#: hall-1/ferrofluid-display
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.good.1"
+msgid "Makes dark dots readable in daylight"
+msgstr "Torna os pontos escuros legíveis à luz do dia"
+
+#: hall-1/ferrofluid-display
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.good.2"
+msgid "Can move the whole picture by shifting the rows"
+msgstr "Pode deslocar a imagem inteira movendo as fileiras"
+
+#: hall-1/ferrofluid-display
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.bad.1"
+msgid "Needs sealed liquids and magnetic drive"
+msgstr "Precisa de líquidos selados e acionamento magnético"
+
+#: hall-1/ferrofluid-display
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.bad.2"
+msgid "Switching speed depends on the motion of the droplets"
+msgstr "A velocidade de comutação depende do movimento das gotas"
+
+#: hall-1/ferrofluid-display
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.ferrofluid-display.look"
+msgid "Watch the clock hold still, then see its dots shift as a new clock enters from the left."
+msgstr "Observe o relógio parado e depois os pontos se deslocando enquanto um novo relógio entra pela esquerda."
+
+#: hall-1/ferrofluid-display
+#. People section: what Lubomyr T. Romankiw, Marko M. G. Slusarczuk, David A. Thompson did. The names stand above this line.
+msgctxt "piece.ferrofluid-display.people.1"
+msgid "Named as inventors on the 1976 ferrofluid display patent."
+msgstr "Citados como inventores na patente da tela de ferrofluido de 1976."
+
+#: hall-1/ferrofluid-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.ferrofluid-display.view.drops.label"
+msgid "Look at the droplets"
+msgstr "Observe as gotas"
+
+#: hall-1/ferrofluid-display
+#. Line shown while the visitor is at that place.
+msgctxt "piece.ferrofluid-display.view.drops.hint"
+msgid "The enlarged droplets travel together along the rows."
+msgstr "As gotas ampliadas avançam juntas pelas fileiras."
+
 #: hall-2/cathode-ray-tube
 #. Name of a piece.
 msgctxt "piece.cathode-ray-tube.name"

@@ -5441,6 +5441,90 @@ msgctxt "piece.drone-show.view.close.hint"
 msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
 msgstr "光はどれも小さなクアッドコプターの下に付いていて、衛星測位で予定の位置から数センチ以内に保たれています。"
 
+#: hall-1/ferrofluid-display
+#. Name of a piece.
+msgctxt "piece.ferrofluid-display.name"
+msgid "Ferrofluid display"
+msgstr "磁性流体ディスプレイ"
+
+#: hall-1/ferrofluid-display
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.ferrofluid-display.origin"
+msgid "IBM, USA"
+msgstr "IBM、米国"
+
+#: hall-1/ferrofluid-display
+#. Where this kind of display stands today.
+msgctxt "piece.ferrofluid-display.statusNote"
+msgid "The 1976 patent describes a proposed droplet display."
+msgstr "1976年の特許には液滴を用いた表示装置の提案が記されている。"
+
+#: hall-1/ferrofluid-display
+#. First sentence of the label.
+msgctxt "piece.ferrofluid-display.lead"
+msgid "Black droplets of magnetic liquid move through a clear liquid to form an image."
+msgstr "磁性液体の黒い液滴が透明な液体の中を移動して画像を作る。"
+
+#: hall-1/ferrofluid-display
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.ferrofluid-display.how.1"
+msgid "A rotating magnetic field draws droplets along rows of magnetisable shapes. A switch at the start of each row selects which droplets enter."
+msgstr "回転磁界が液滴を磁化可能な形状の列に沿って引き動かす。各列の入口にあるスイッチが入る液滴を選ぶ。"
+
+#: hall-1/ferrofluid-display
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.ferrofluid-display.how.2"
+msgid "The droplets shift across the display, pause to form a picture, then return to a reservoir. No droplet is used up."
+msgstr "液滴は画面を横切り、停止して画像を作り、貯液部に戻る。液滴は消費されない。"
+
+#: hall-1/ferrofluid-display
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.good.1"
+msgid "Makes dark dots readable in daylight"
+msgstr "昼光で暗い点を読み取れる"
+
+#: hall-1/ferrofluid-display
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.good.2"
+msgid "Can move the whole picture by shifting the rows"
+msgstr "列をずらして画像全体を動かせる"
+
+#: hall-1/ferrofluid-display
+#. Where it fails, point 1 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.bad.1"
+msgid "Needs sealed liquids and magnetic drive"
+msgstr "密閉した液体と磁気駆動が必要"
+
+#: hall-1/ferrofluid-display
+#. Where it fails, point 2 of 2. No full stop at the end.
+msgctxt "piece.ferrofluid-display.bad.2"
+msgid "Switching speed depends on the motion of the droplets"
+msgstr "切り替え速度は液滴の動きに左右される"
+
+#: hall-1/ferrofluid-display
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.ferrofluid-display.look"
+msgid "Watch the clock hold still, then see its dots shift as a new clock enters from the left."
+msgstr "時計が静止し、次に左から新しい時計が入ると点が移動する様子を観察しよう。"
+
+#: hall-1/ferrofluid-display
+#. People section: what Lubomyr T. Romankiw, Marko M. G. Slusarczuk, David A. Thompson did. The names stand above this line.
+msgctxt "piece.ferrofluid-display.people.1"
+msgid "Named as inventors on the 1976 ferrofluid display patent."
+msgstr "1976年の磁性流体ディスプレイ特許に発明者として記載されている。"
+
+#: hall-1/ferrofluid-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.ferrofluid-display.view.drops.label"
+msgid "Look at the droplets"
+msgstr "液滴を見る"
+
+#: hall-1/ferrofluid-display
+#. Line shown while the visitor is at that place.
+msgctxt "piece.ferrofluid-display.view.drops.hint"
+msgid "The enlarged droplets travel together along the rows."
+msgstr "拡大された液滴は列に沿って一緒に移動する。"
+
 #: hall-2/cathode-ray-tube
 #. Name of a piece.
 msgctxt "piece.cathode-ray-tube.name"

@@ -70,6 +70,12 @@ msgctxt "piece.drone-show.weekly"
 msgid "The drones had already landed when TV viewers saw them open the 2018 Winter Olympics."
 msgstr "시청자들이 TV로 2018년 동계 올림픽 개막을 장식한 드론을 봤을 때 드론은 이미 착륙한 뒤였습니다."
 
+#: hall-1/ferrofluid-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.ferrofluid-display.weekly"
+msgid "A dark dot is a tiny drop of magnetic liquid."
+msgstr "어두운 점 하나는 자성 액체의 작은 방울이다."
+
 #: hall-2/cathode-ray-tube
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.cathode-ray-tube.weekly"
