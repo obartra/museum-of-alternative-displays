@@ -5607,8 +5607,8 @@ msgstr "畫面不能保持，只能不停重畫，所以會閃爍"
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 60 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "按「坐到正前方」按鈕。螢幕上那條向下移動的亮帶，就是電子束剛剛畫過的幾行。模型把這個過程放慢了大約60倍。然後轉動模型，從側面看管頸上的銅線圈，電子束就是由它們操縱的。"
+msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "按「坐到正前方」按鈕。螢幕上那條向下移動的亮帶，就是電子束剛剛畫過的幾行。模型把這個過程放慢了大約75倍。然後轉動模型，從側面看管頸上的銅線圈，電子束就是由它們操縱的。"
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -8403,12 +8403,18 @@ msgstr "在巴黎的Le Chat Noir卡巴萊，他和多達二十名助手一起製
 #: hall-4/shadow-play
 #. People section: what Lotte Reiniger did. The names stand above this line.
 msgctxt "piece.shadow-play.people.4"
-msgid "Made The Adventures of Prince Achmed in 1926, the oldest surviving animated feature, from figures of black card and lead with wire-hinged limbs. The second act on this cloth is cut in her manner."
-msgstr "1926年拍出《阿赫邁德王子歷險記》，這是現存最早的動畫長片，人物用黑卡紙和鉛片做成，四肢用鐵絲鉸鏈相連。這塊幕布上的第二幕，是照她的方式剪出來的。"
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "她在德國執導了《阿赫邁德王子歷險記》（1926年），這是現存最早的動畫長片，人物用黑卡紙和鉛片做成，四肢用鐵絲鉸鏈相連。"
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "這塊幕布上的第二幕，是照她的方式剪出來的。"
 
 #: hall-4/shadow-play
 #. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
+msgctxt "piece.shadow-play.people.6"
 msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
 msgstr "美國藝術家，以黑紙剪出的剪影聞名。自2004年起，她拍攝影片：用手操縱裝在桿上的活動關節紙偶，演出美國奴隸制的故事。"
 
@@ -12819,8 +12825,8 @@ msgstr "全像圖記錄的是光本身，而不是一幅影像：照明得當時
 #: hall-7/holography
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.holography.how.1"
-msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records the microscopic pattern of stripes that results."
-msgstr "一束雷射被分成兩部分。一部分照亮物體，再散射到一塊感光板上。另一部分直接射到感光板上。兩部分光相遇的地方發生干涉：它們的波或者相互疊加，或者相互抵消。感光板記錄下由此形成的極細微的條紋圖案。"
+msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
+msgstr "一束雷射被分成兩部分。一部分照亮物體，再散射到一塊感光板上。另一部分直接射到感光板上。兩部分光相遇的地方發生干涉：它們的波或者相互疊加，或者相互抵消。感光板記錄下光波形成的細微干涉條紋。"
 
 #: hall-7/holography
 #. How it works, paragraph 2 of 3.
@@ -13639,25 +13645,25 @@ msgid "It is the only piece in the museum that needs no light at all. Stay in ha
 msgstr "這是博物館裡唯一完全不需要光的展品。留在1號展廳，去看磁流體顯示器。那裡的畫面是由一滴滴液體組成的。"
 
 #: tour-women
-#. Guided tour, ferrofluid-display: title.
+#. Guided tour, at the piece Ferrofluid display: the title of this part.
 msgctxt "tour.women.ferrofluid-display.title"
 msgid "A liquid that moves"
 msgstr "會動的液體"
 
 #: tour-women
-#. Guided tour, ferrofluid-display: spoken paragraph.
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.1"
 msgid "Watch the clock. Its dark dots are drops of liquid containing tiny magnetic particles, suspended in a clear liquid. Every 12 seconds the dots slide along the rows, and a fresh clock enters from the left."
 msgstr "看這個時鐘。深色的小點是一滴滴含有微小磁性粒子的液體，懸浮在透明的液體中。每隔12秒，小點沿著一排排軌道滑動，新的時鐘畫面從左邊進入。"
 
 #: tour-women
-#. Guided tour, ferrofluid-display: spoken paragraph.
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.2"
 msgid "A rotating magnetic field moves the drops along metal tracks. The plate names the inventors of an IBM patent of 1976. But a magnetic liquid can be more than a way to make a picture. In 2000 Sachiko Kodama and Minako Takeno began work together on an interactive installation called Protrude, Flow. Instead of forming a clock, the liquid rises into shapes that respond to sound."
-msgstr "旋轉的磁場帶動液滴沿著金屬軌道移動。銘牌上是1976年國際商業機器公司一項專利的發明人。但磁性液體不只能用來製作影像。2000年，兒玉幸子和竹野美奈子開始合作創作一件名為《突起、流動》的互動裝置藝術。液體不再排列成時鐘，而是隆起，形成隨聲音變化的造型。"
+msgstr "旋轉的磁場帶動液滴沿著金屬軌道移動。銘牌上是1976年IBM一項專利的發明人。但磁性液體不只能用來製作影像。2000年，兒玉幸子和竹野美奈子開始合作創作一件名為《突起、流動》的互動裝置藝術。液體不再排列成時鐘，而是隆起，形成隨聲音變化的造型。"
 
 #: tour-women
-#. Guided tour, ferrofluid-display: spoken paragraph.
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.3"
 msgid "The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture. The woman there is on no patent for that invention: a news agency recorded her part."
 msgstr "小針和液滴都在動。下一站是2號展廳的陰極射線管，那裡的畫面由一束電子畫出。我們將在那裡認識一位沒有在那項發明的專利中署名的女性：一家通訊社記錄了她的貢獻。"
@@ -13671,20 +13677,20 @@ msgstr "會畫畫的電子束"
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.1"
-msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it to about one seventy-fifth of its normal speed. From the side you can see the copper coils that steer the beam."
+msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 75 times. From the side you can see the copper coils that steer the beam."
 msgstr "看螢幕。那條向下移動的亮帶，就是一束電子剛剛畫過線條的地方。模型把它放慢到正常速度的大約75分之一。從側面可以看到操縱電子束的銅線圈。"
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.2"
-msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first operational all-electronic television system. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
-msgstr "台座上的銘牌寫著費迪南德·布勞恩，他1897年在史特拉斯堡造出了自己的陰極射線管。三十年後，菲洛·法恩斯沃斯的團隊在舊金山傳送出一幅全電子式的電視畫面。加州的一處歷史地標將它稱為第一套成功運作的全電子式電視系統。艾爾瑪·法恩斯沃斯，人稱佩姆，是這個團隊的一員。她記實驗日誌，繪製技術圖，還焊接管子的零件。她的臉是這套系統最早傳送的畫面之一。我們知道這一點，是因為美聯社援引歷史學家唐納德·戈弗雷的說法作了報導。"
+msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first all-electronic television image. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
+msgstr "台座上的銘牌寫著費迪南德·布勞恩，他1897年在史特拉斯堡造出了自己的陰極射線管。三十年後，菲洛·法恩斯沃斯的團隊在舊金山傳送出一幅全電子式的電視畫面。加州的一處歷史地標將它稱為第一幅全電子式電視畫面。艾爾瑪·法恩斯沃斯，人稱佩姆，是這個團隊的一員。她記實驗日誌，繪製技術圖，還焊接管子的零件。她的臉是這套系統最早傳送的畫面之一。我們知道這一點，是因為美聯社援引歷史學家唐納德·戈弗雷的說法作了報導。"
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.3"
 msgid "In hall 1, pins and drops moved to make pictures. Here one beam draws the whole picture. Next is the MicroLED wall in hall 3, where the picture is made of tiny lamps."
-msgstr "在1號展廳，小針和液滴透過移動來製作畫面。在這裡，一束電子畫出整幅畫面。下一站是3號展廳的微型發光二極體牆，那裡的畫面由極小的燈組成。"
+msgstr "在1號展廳，小針和液滴透過移動來製作畫面。在這裡，一束電子畫出整幅畫面。下一站是3號展廳的MicroLED，那裡的畫面由極小的燈組成。"
 
 #: tour-women
 #. Guided tour, at the piece MicroLED: the title of this part.
@@ -13879,25 +13885,25 @@ msgid "Stay in hall 5 for photochromic paint. There, light changes the colour, r
 msgstr "留在5號展廳，去看光致變色塗料。在那裡，改變顏色的不是電壓，而是光。"
 
 #: tour-women
-#. Guided tour, photochromic-paint: title.
+#. Guided tour, at the piece Photochromic paint: the title of this part.
 msgctxt "tour.women.photochromic-paint.title"
 msgid "Writing with light"
 msgstr "用光書寫"
 
 #: tour-women
-#. Guided tour, photochromic-paint: spoken paragraph.
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.1"
 msgid "Watch the clock appear on the painted board. Watch the small violet indicator on the projector. When it goes out, the writing has stopped. The clock is still there. It fades as the paint returns to its original colour. The model speeds up this sequence."
 msgstr "看時鐘如何出現在塗過漆的板上。注意投影機上小小的紫色指示燈。它熄滅時，書寫就停止了。時鐘卻還在那裡。隨著塗料恢復原來的顏色，時鐘漸漸消失。模型加快了這個過程。"
 
 #: tour-women
-#. Guided tour, photochromic-paint: spoken paragraph.
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.2"
-msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. Ultraviolet light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
-msgstr "2022年，密西根大學的阿瑪尼·阿爾卡亞利、傑琳·赫斯科維茨和兩位同事發表了一套名為尤比克羅米克斯的系統。阿爾卡亞利是論文的第一作者。和4號展廳的投影不同，這裡的投影機停止書寫後，畫面仍然存在。紫外光改變塗料的顏色，在普通室內光線下就能讀到寫出的內容。塗過漆的表面可以成為暫時的顯示器。"
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. The projector's light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
+msgstr "2022年，密西根大學的阿瑪尼·阿爾卡亞利、傑琳·赫斯科維茨和兩位同事發表了一套名為UbiChromics的系統。阿爾卡亞利是論文的第一作者。和4號展廳的投影不同，這裡的投影機停止書寫後，畫面仍然存在。投影機的光改變塗料的顏色，在普通室內光線下就能讀到寫出的內容。塗過漆的表面可以成為暫時的顯示器。"
 
 #: tour-women
-#. Guided tour, photochromic-paint: spoken paragraph.
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.3"
 msgid "That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air."
 msgstr "這是最後一件像印刷品那樣運作的展品。接下來是6號展廳：空中。去看幻象傳送器，在那裡，一個影像懸在空中。"
@@ -13935,8 +13941,8 @@ msgstr "在玻璃裡面畫"
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.1"
-msgid "Start with the stack of clear sheets. One sheet at a time turns milky to catch its slice of the knot. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
-msgstr "先看那一疊透明的薄片。薄片一片接一片地變成乳白色，各自接住繩結的一個切片。現在看旁邊的那塊玻璃。它只在兩束看不見的紅外線雷射交叉的地方發光，模型把這兩束光畫成紅色。這兩種顯示器都讓影像填滿一塊空間，而不需要移動螢幕。"
+msgid "Start with the stack of clear sheets. The figure in it is a knot. One sheet at a time turns milky to catch its slice of the figure. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
+msgstr "先看那一疊透明的薄片。裡面的圖形是一個繩結。薄片一片接一片地變成乳白色，各自接住圖形的一個切片。現在看旁邊的那塊玻璃。它只在兩束看不見的紅外線雷射交叉的地方發光，模型把這兩束光畫成紅色。這兩種顯示器都讓影像填滿一塊空間，而不需要移動螢幕。"
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13972,7 +13978,7 @@ msgstr "丹尼斯·蓋伯於1947年構想出全像術，1948年發表。二十�
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
 msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
-msgstr "這幅全像圖不需要眼鏡。最後一站就在同一個展廳，它讓參觀者四周都是螢幕。去看那個名叫凱夫的房間。"
+msgstr "這幅全像圖不需要眼鏡。最後一站就在同一個展廳，它讓參觀者四周都是螢幕。去看那個名叫CAVE的房間。"
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.

@@ -5608,8 +5608,8 @@ msgstr "Ridisegna l'immagine di continuo e non la conserva, perciò l'immagine s
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 60 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "Premi il pulsante Siediti davanti. La fascia luminosa che scende sullo schermo è dove il fascio ha appena disegnato le sue righe. Il modello la rallenta di circa 60 volte. Poi gira il modello e guarda di lato le bobine di rame sul collo, che guidano il fascio."
+msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "Premi il pulsante Siediti davanti. La fascia luminosa che scende sullo schermo è dove il fascio ha appena disegnato le sue righe. Il modello la rallenta di circa 75 volte. Poi gira il modello e guarda di lato le bobine di rame sul collo, che guidano il fascio."
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -8404,12 +8404,18 @@ msgstr "Lavorò con fino a venti assistenti agli spettacoli d'ombre del cabaret 
 #: hall-4/shadow-play
 #. People section: what Lotte Reiniger did. The names stand above this line.
 msgctxt "piece.shadow-play.people.4"
-msgid "Made The Adventures of Prince Achmed in 1926, the oldest surviving animated feature, from figures of black card and lead with wire-hinged limbs. The second act on this cloth is cut in her manner."
-msgstr "Realizzò Le avventure del principe Achmed nel 1926, il più antico lungometraggio d'animazione conservato, con figure di cartone nero e piombo dalle membra unite da cerniere di filo metallico. Il secondo atto su questo telo è ritagliato alla sua maniera."
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "In Germania diresse Le avventure del principe Achmed (1926), il più antico lungometraggio d'animazione conservato, con figure di cartone nero e piombo dalle membra unite da cerniere di filo metallico."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "Il secondo atto su questo telo è ritagliato alla sua maniera."
 
 #: hall-4/shadow-play
 #. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
+msgctxt "piece.shadow-play.people.6"
 msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
 msgstr "Artista statunitense, nota per le silhouette ritagliate nella carta nera. Dal 2004 realizza film in cui pupazzi di carta snodati, mossi a mano su bastoncini, mettono in scena storie di schiavitù in America."
 
@@ -12820,8 +12826,8 @@ msgstr "Un ologramma registra la luce stessa, non un'immagine: illuminata nel mo
 #: hall-7/holography
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.holography.how.1"
-msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records the microscopic pattern of stripes that results."
-msgstr "Un fascio laser è diviso in due. Una parte illumina l'oggetto e si diffonde su una lastra fotografica. L'altra parte va dritta alla lastra. Dove le due parti si incontrano, interferiscono: le loro onde si sommano oppure si annullano. La lastra registra il microscopico motivo di frange che ne risulta."
+msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
+msgstr "Un fascio laser è diviso in due. Una parte illumina l'oggetto e si diffonde su una lastra fotografica. L'altra parte va dritta alla lastra. Dove le due parti si incontrano, interferiscono: le loro onde si sommano oppure si annullano. La lastra registra le frange microscopiche che formano la figura di interferenza delle onde luminose."
 
 #: hall-7/holography
 #. How it works, paragraph 2 of 3.
@@ -13672,14 +13678,14 @@ msgstr "Un fascio che disegna"
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.1"
-msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it to about one seventy-fifth of its normal speed. From the side you can see the copper coils that steer the beam."
-msgstr "Guarda lo schermo. La banda luminosa che scende è il punto in cui un fascio di elettroni ha appena disegnato le sue righe. Il modello riduce la velocità a circa un settantacinquesimo di quella normale. Di lato si vedono le bobine di rame che guidano il fascio."
+msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 75 times. From the side you can see the copper coils that steer the beam."
+msgstr "Guarda lo schermo. La banda luminosa che scende è il punto in cui un fascio di elettroni ha appena disegnato le sue righe. Il modello la rallenta di circa 75 volte. Di lato si vedono le bobine di rame che guidano il fascio."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.2"
-msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first operational all-electronic television system. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
-msgstr "La targa sul blocco porta il nome di Ferdinand Braun, che nel 1897 costruì a Strasburgo il suo tubo a raggi catodici. Trent'anni dopo, a San Francisco, la squadra di Philo Farnsworth trasmise un'immagine televisiva prodotta interamente dall'elettronica. Un monumento storico della California lo riconosce come il primo sistema televisivo interamente elettronico funzionante. Elma Farnsworth, detta Pem, faceva parte di quella squadra. Teneva i registri di laboratorio, realizzava disegni tecnici e saldava parti dei tubi. Il suo volto fu tra i primi che il sistema trasmise. Lo sappiamo perché lo riferì l'Associated Press, citando lo storico Donald G. Godfrey."
+msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first all-electronic television image. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
+msgstr "La targa sul blocco porta il nome di Ferdinand Braun, che nel 1897 costruì a Strasburgo il suo tubo a raggi catodici. Trent'anni dopo, a San Francisco, la squadra di Philo Farnsworth trasmise un'immagine televisiva prodotta interamente dall'elettronica. Un monumento storico della California la riconosce come la prima immagine televisiva interamente elettronica. Elma Farnsworth, detta Pem, faceva parte di quella squadra. Teneva i registri di laboratorio, realizzava disegni tecnici e saldava parti dei tubi. Il suo volto fu tra i primi che il sistema trasmise. Lo sappiamo perché lo riferì l'Associated Press, citando lo storico Donald G. Godfrey."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13894,8 +13900,8 @@ msgstr "Guarda l'orologio apparire sul pannello dipinto. Osserva la piccola spia
 #: tour-women
 #. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.2"
-msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. Ultraviolet light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
-msgstr "Nel 2022 Amani Alkayyali, Jaylin Herskovitz e due colleghi dell'Università del Michigan presentarono un sistema chiamato UbiChromics. Alkayyali è la prima autrice dell'articolo. A differenza della proiezione nella sala 4, qui l'immagine rimane quando il proiettore smette di scrivere. La luce ultravioletta cambia il colore della vernice, e la normale luce della sala permette di leggere ciò che ha scritto. Una superficie dipinta può diventare un display temporaneo."
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. The projector's light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
+msgstr "Nel 2022 Amani Alkayyali, Jaylin Herskovitz e due colleghi dell'Università del Michigan presentarono un sistema chiamato UbiChromics. Alkayyali è la prima autrice dell'articolo. A differenza della proiezione nella sala 4, qui l'immagine rimane quando il proiettore smette di scrivere. La luce del proiettore cambia il colore della vernice, e la normale luce della sala permette di leggere ciò che ha scritto. Una superficie dipinta può diventare un display temporaneo."
 
 #: tour-women
 #. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13936,8 +13942,8 @@ msgstr "Disegnare dentro il vetro"
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.1"
-msgid "Start with the stack of clear sheets. One sheet at a time turns milky to catch its slice of the knot. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
-msgstr "Comincia dalla pila di lastre trasparenti. Una lastra alla volta diventa lattiginosa e raccoglie la sua fetta del nodo. Ora guarda il blocco di vetro accanto. Si illumina solo dove si incrociano due fasci laser infrarossi invisibili, qui rappresentati in rosso. Entrambi i display riempiono un volume di spazio con un'immagine, senza uno schermo in movimento."
+msgid "Start with the stack of clear sheets. The figure in it is a knot. One sheet at a time turns milky to catch its slice of the figure. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
+msgstr "Comincia dalla pila di lastre trasparenti. La figura al suo interno è un nodo. Una lastra alla volta diventa lattiginosa e raccoglie la sua fetta della figura. Ora guarda il blocco di vetro accanto. Si illumina solo dove si incrociano due fasci laser infrarossi invisibili, qui rappresentati in rosso. Entrambi i display riempiono un volume di spazio con un'immagine, senza uno schermo in movimento."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.

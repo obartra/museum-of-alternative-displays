@@ -5613,8 +5613,8 @@ msgstr "Redesenha a imagem o tempo todo e não a retém, por isso a imagem cinti
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 60 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "Aperte o botão Sente-se em frente. A faixa clara que desce pela tela é onde o feixe acabou de traçar as linhas. O modelo torna isso cerca de 60 vezes mais lento. Depois gire o modelo e veja de lado as bobinas de cobre no pescoço, que guiam o feixe."
+msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "Aperte o botão Sente-se em frente. A faixa clara que desce pela tela é onde o feixe acabou de traçar as linhas. O modelo torna isso cerca de 75 vezes mais lento. Depois gire o modelo e veja de lado as bobinas de cobre no pescoço, que guiam o feixe."
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -8409,12 +8409,18 @@ msgstr "Trabalhou com até vinte ajudantes nos espetáculos de sombras do cabar�
 #: hall-4/shadow-play
 #. People section: what Lotte Reiniger did. The names stand above this line.
 msgctxt "piece.shadow-play.people.4"
-msgid "Made The Adventures of Prince Achmed in 1926, the oldest surviving animated feature, from figures of black card and lead with wire-hinged limbs. The second act on this cloth is cut in her manner."
-msgstr "Fez As aventuras do príncipe Achmed em 1926, o longa de animação mais antigo que se conserva, com figuras de cartão preto e chumbo e membros unidos por dobradiças de arame. O segundo ato deste pano é recortado à maneira dela."
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "Na Alemanha, dirigiu As aventuras do príncipe Achmed (1926), o longa de animação mais antigo que se conserva, com figuras de cartão preto e chumbo e membros unidos por dobradiças de arame."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "O segundo ato deste pano é recortado à maneira dela."
 
 #: hall-4/shadow-play
 #. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
+msgctxt "piece.shadow-play.people.6"
 msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
 msgstr "Artista americana, conhecida pelas silhuetas recortadas em papel preto. Desde 2004 faz filmes em que bonecos articulados de papel, movidos à mão com varetas, encenam histórias da escravidão nos Estados Unidos."
 
@@ -12825,8 +12831,8 @@ msgstr "Um holograma registra a própria luz, e não uma imagem: iluminada do je
 #: hall-7/holography
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.holography.how.1"
-msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records the microscopic pattern of stripes that results."
-msgstr "Um feixe de laser é dividido em dois. Uma parte ilumina o objeto e se espalha sobre uma placa fotográfica. A outra parte vai direto para a placa. Onde as duas partes se encontram, elas interferem: as suas ondas se somam ou se cancelam. A placa registra o padrão microscópico de listras que resulta disso."
+msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
+msgstr "Um feixe de laser é dividido em dois. Uma parte ilumina o objeto e se espalha sobre uma placa fotográfica. A outra parte vai direto para a placa. Onde as duas partes se encontram, elas interferem: as suas ondas se somam ou se cancelam. A placa registra as listras microscópicas que formam o padrão de interferência das ondas de luz."
 
 #: hall-7/holography
 #. How it works, paragraph 2 of 3.
@@ -13645,25 +13651,25 @@ msgid "It is the only piece in the museum that needs no light at all. Stay in ha
 msgstr "É a única peça do museu que não precisa de luz nenhuma. Fique na sala 1 para ver a tela de ferrofluido, onde gotas de líquido formam a imagem."
 
 #: tour-women
-#. Guided tour, ferrofluid-display: title.
+#. Guided tour, at the piece Ferrofluid display: the title of this part.
 msgctxt "tour.women.ferrofluid-display.title"
 msgid "A liquid that moves"
 msgstr "Um líquido que se move"
 
 #: tour-women
-#. Guided tour, ferrofluid-display: spoken paragraph.
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.1"
 msgid "Watch the clock. Its dark dots are drops of liquid containing tiny magnetic particles, suspended in a clear liquid. Every 12 seconds the dots slide along the rows, and a fresh clock enters from the left."
 msgstr "Observe o relógio. Seus pontos escuros são gotas de líquido com minúsculas partículas magnéticas, suspensas em um líquido transparente. A cada 12 segundos, os pontos deslizam pelas fileiras e um novo relógio entra pela esquerda."
 
 #: tour-women
-#. Guided tour, ferrofluid-display: spoken paragraph.
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.2"
 msgid "A rotating magnetic field moves the drops along metal tracks. The plate names the inventors of an IBM patent of 1976. But a magnetic liquid can be more than a way to make a picture. In 2000 Sachiko Kodama and Minako Takeno began work together on an interactive installation called Protrude, Flow. Instead of forming a clock, the liquid rises into shapes that respond to sound."
 msgstr "Um campo magnético giratório move as gotas por trilhas metálicas. A placa traz os nomes dos inventores de uma patente da IBM de 1976. Mas um líquido magnético pode servir para muito mais do que criar imagens. Em 2000, Sachiko Kodama e Minako Takeno começaram a trabalhar juntas numa instalação interativa chamada Protrude, Flow. Em vez de formar um relógio, o líquido se ergue em formas que reagem ao som."
 
 #: tour-women
-#. Guided tour, ferrofluid-display: spoken paragraph.
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.3"
 msgid "The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture. The woman there is on no patent for that invention: a news agency recorded her part."
 msgstr "Tanto os pinos quanto as gotas se movem. A próxima parada é o tubo de raios catódicos na sala 2, onde um feixe desenha a imagem. A mulher que vamos conhecer ali não figura em nenhuma patente daquela invenção: uma agência de notícias documentou a sua contribuição."
@@ -13677,14 +13683,14 @@ msgstr "Um feixe que desenha"
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.1"
-msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it to about one seventy-fifth of its normal speed. From the side you can see the copper coils that steer the beam."
-msgstr "Olhe para a tela. A faixa clara que desce por ela é onde um único feixe de elétrons acabou de traçar suas linhas. O modelo reduz a velocidade para cerca de um setenta e cinco avos da velocidade normal. De lado dá para ver as bobinas de cobre que guiam o feixe."
+msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 75 times. From the side you can see the copper coils that steer the beam."
+msgstr "Olhe para a tela. A faixa clara que desce por ela é onde um único feixe de elétrons acabou de traçar suas linhas. O modelo torna isso cerca de 75 vezes mais lento. De lado dá para ver as bobinas de cobre que guiam o feixe."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.2"
-msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first operational all-electronic television system. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
-msgstr "A placa do bloco traz o nome de Ferdinand Braun, que construiu o seu tubo de raios catódicos em Estrasburgo em 1897. Trinta anos depois, em São Francisco, a equipe de Philo Farnsworth transmitiu uma imagem de televisão totalmente eletrônica. Um marco histórico da Califórnia reconhece ali o primeiro sistema de televisão totalmente eletrônico em funcionamento. Elma Farnsworth, conhecida como Pem, fazia parte dessa equipe. Ela cuidava dos cadernos de laboratório, fazia desenhos técnicos e soldava peças dos tubos. O rosto dela esteve entre os primeiros que o sistema transmitiu. Sabemos disso porque a Associated Press noticiou, citando o historiador Donald G. Godfrey."
+msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first all-electronic television image. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
+msgstr "A placa do bloco traz o nome de Ferdinand Braun, que construiu o seu tubo de raios catódicos em Estrasburgo em 1897. Trinta anos depois, em São Francisco, a equipe de Philo Farnsworth transmitiu uma imagem de televisão totalmente eletrônica. Um marco histórico da Califórnia a reconhece como a primeira imagem de televisão totalmente eletrônica. Elma Farnsworth, conhecida como Pem, fazia parte dessa equipe. Ela cuidava dos cadernos de laboratório, fazia desenhos técnicos e soldava peças dos tubos. O rosto dela esteve entre os primeiros que o sistema transmitiu. Sabemos disso porque a Associated Press noticiou, citando o historiador Donald G. Godfrey."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13885,25 +13891,25 @@ msgid "Stay in hall 5 for photochromic paint. There, light changes the colour, r
 msgstr "Fique na sala 5 para ver a tinta fotocrômica. Lá é a luz, e não uma tensão elétrica, que muda a cor."
 
 #: tour-women
-#. Guided tour, photochromic-paint: title.
+#. Guided tour, at the piece Photochromic paint: the title of this part.
 msgctxt "tour.women.photochromic-paint.title"
 msgid "Writing with light"
 msgstr "Escrever com luz"
 
 #: tour-women
-#. Guided tour, photochromic-paint: spoken paragraph.
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.1"
 msgid "Watch the clock appear on the painted board. Watch the small violet indicator on the projector. When it goes out, the writing has stopped. The clock is still there. It fades as the paint returns to its original colour. The model speeds up this sequence."
 msgstr "Observe o relógio aparecer no painel pintado. Repare na pequena luz indicadora violeta do projetor. Quando ela se apaga, a escrita terminou. O relógio continua lá. Ele desaparece à medida que a tinta recupera sua cor original. O modelo acelera essa sequência."
 
 #: tour-women
-#. Guided tour, photochromic-paint: spoken paragraph.
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.2"
-msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. Ultraviolet light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
-msgstr "Em 2022, Amani Alkayyali, Jaylin Herskovitz e dois colegas da Universidade de Michigan apresentaram um sistema chamado UbiChromics. Alkayyali é a primeira autora do artigo. Ao contrário da projeção da sala 4, esta imagem permanece quando o projetor para de escrever. A luz ultravioleta muda a cor da tinta, e a luz ambiente permite ler o que ele escreveu. Uma superfície pintada pode virar um display temporário."
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. The projector's light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
+msgstr "Em 2022, Amani Alkayyali, Jaylin Herskovitz e dois colegas da Universidade de Michigan apresentaram um sistema chamado UbiChromics. Alkayyali é a primeira autora do artigo. Ao contrário da projeção da sala 4, esta imagem permanece quando o projetor para de escrever. A luz do projetor muda a cor da tinta, e a luz ambiente permite ler o que ele escreveu. Uma superfície pintada pode virar um display temporário."
 
 #: tour-women
-#. Guided tour, photochromic-paint: spoken paragraph.
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.3"
 msgid "That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air."
 msgstr "Este foi o último display que funciona como papel impresso. Agora vem a sala 6, No ar. Vá até o transmissor de ilusões, onde uma imagem fica suspensa no ar."
@@ -13941,8 +13947,8 @@ msgstr "Desenhar dentro do vidro"
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.1"
-msgid "Start with the stack of clear sheets. One sheet at a time turns milky to catch its slice of the knot. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
-msgstr "Comece pela pilha de lâminas transparentes. Uma lâmina de cada vez fica leitosa e captura sua fatia do nó. Agora olhe para o bloco de vidro ao lado. Ele só brilha onde dois feixes invisíveis de laser infravermelho se cruzam, representados aqui em vermelho. Os dois displays preenchem um volume de espaço com uma imagem, sem uma tela em movimento."
+msgid "Start with the stack of clear sheets. The figure in it is a knot. One sheet at a time turns milky to catch its slice of the figure. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
+msgstr "Comece pela pilha de lâminas transparentes. A figura lá dentro é um nó. Uma lâmina de cada vez fica leitosa e captura sua fatia da figura. Agora olhe para o bloco de vidro ao lado. Ele só brilha onde dois feixes invisíveis de laser infravermelho se cruzam, representados aqui em vermelho. Os dois displays preenchem um volume de espaço com uma imagem, sem uma tela em movimento."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.

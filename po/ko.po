@@ -5612,8 +5612,8 @@ msgstr "그림을 붙잡아 두지 못하고 끊임없이 다시 그리므로, �
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 60 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "정면에 앉기 버튼을 누르세요. 화면을 따라 내려가는 밝은 띠는 빔이 방금 선을 그린 자리입니다. 모델은 이것을 약 60분의 1 속도로 늦추었습니다. 그런 다음 모델을 돌려, 목에 감긴 구리 코일을 옆에서 보세요. 이 코일이 빔의 방향을 바꿉니다."
+msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "정면에 앉기 버튼을 누르세요. 화면을 따라 내려가는 밝은 띠는 빔이 방금 선을 그린 자리입니다. 모델은 이것을 약 75분의 1 속도로 늦추었습니다. 그런 다음 모델을 돌려, 목에 감긴 구리 코일을 옆에서 보세요. 이 코일이 빔의 방향을 바꿉니다."
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -8408,12 +8408,18 @@ msgstr "파리의 카바레 르 샤 누아르의 그림자극을 많게는 스�
 #: hall-4/shadow-play
 #. People section: what Lotte Reiniger did. The names stand above this line.
 msgctxt "piece.shadow-play.people.4"
-msgid "Made The Adventures of Prince Achmed in 1926, the oldest surviving animated feature, from figures of black card and lead with wire-hinged limbs. The second act on this cloth is cut in her manner."
-msgstr "1926년 현존하는 가장 오래된 장편 애니메이션 「아흐메드 왕자의 모험」을 만들었습니다. 인형은 검은 판지와 납으로 만들고 팔다리를 철사 경첩으로 이었습니다. 이 천의 제2막은 그녀의 방식으로 오려 낸 것입니다."
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "독일에서 현존하는 가장 오래된 장편 애니메이션 「아흐메드 왕자의 모험」(1926)을 연출했습니다. 인형은 검은 판지와 납으로 만들고 팔다리를 철사 경첩으로 이었습니다."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "이 천의 제2막은 그녀의 방식으로 오려 낸 것입니다."
 
 #: hall-4/shadow-play
 #. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
+msgctxt "piece.shadow-play.people.6"
 msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
 msgstr "미국의 미술가. 검은 종이를 오려 만든 실루엣으로 알려져 있습니다. 2004년부터, 막대에 달린 관절 있는 종이 인형을 손으로 움직여 미국 노예제의 이야기를 펼치는 영상 작품을 만들고 있습니다."
 
@@ -12824,8 +12830,8 @@ msgstr "홀로그램은 그림이 아니라 빛 그 자체를 기록합니다. �
 #: hall-7/holography
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.holography.how.1"
-msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records the microscopic pattern of stripes that results."
-msgstr "레이저 빔을 둘로 나눕니다. 한쪽은 물체를 비추고, 흩어져 사진 건판에 닿습니다. 다른 쪽은 곧장 건판으로 갑니다. 둘이 만나는 곳에서 빛은 간섭합니다. 파동이 서로 보태지거나 지워집니다. 건판은 그렇게 생기는 미세한 줄무늬를 기록합니다."
+msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
+msgstr "레이저 빔을 둘로 나눕니다. 한쪽은 물체를 비추고, 흩어져 사진 건판에 닿습니다. 다른 쪽은 곧장 건판으로 갑니다. 둘이 만나는 곳에서 빛은 간섭합니다. 파동이 서로 보태지거나 지워집니다. 건판에는 빛의 파동이 만드는 간섭무늬가 미세한 줄무늬로 기록됩니다."
 
 #: hall-7/holography
 #. How it works, paragraph 2 of 3.
@@ -13644,25 +13650,25 @@ msgid "It is the only piece in the museum that needs no light at all. Stay in ha
 msgstr "박물관에서 빛이 전혀 필요 없는 작품은 이것 하나뿐입니다. 제1전시실에 머물러 자성유체 디스플레이로 가세요. 그곳에서는 액체 방울이 그림을 만듭니다."
 
 #: tour-women
-#. Guided tour, ferrofluid-display: title.
+#. Guided tour, at the piece Ferrofluid display: the title of this part.
 msgctxt "tour.women.ferrofluid-display.title"
 msgid "A liquid that moves"
 msgstr "움직이는 액체"
 
 #: tour-women
-#. Guided tour, ferrofluid-display: spoken paragraph.
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.1"
 msgid "Watch the clock. Its dark dots are drops of liquid containing tiny magnetic particles, suspended in a clear liquid. Every 12 seconds the dots slide along the rows, and a fresh clock enters from the left."
 msgstr "시계를 보세요. 검은 점은 아주 작은 자성 입자가 들어 있는 액체 방울입니다. 투명한 액체 속에 떠 있습니다. 12초마다 점들이 줄을 따라 미끄러지고, 왼쪽에서 새로운 시계 표시가 나타납니다."
 
 #: tour-women
-#. Guided tour, ferrofluid-display: spoken paragraph.
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.2"
 msgid "A rotating magnetic field moves the drops along metal tracks. The plate names the inventors of an IBM patent of 1976. But a magnetic liquid can be more than a way to make a picture. In 2000 Sachiko Kodama and Minako Takeno began work together on an interactive installation called Protrude, Flow. Instead of forming a clock, the liquid rises into shapes that respond to sound."
 msgstr "회전하는 자기장이 금속 경로를 따라 방울을 움직입니다. 명판에는 1976년 IBM 특허에 적힌 발명자들의 이름이 있습니다. 하지만 자성유체는 그림을 만드는 데만 쓰이지 않습니다. 2000년 사치코 고다마와 미나코 다케노는 「프로트루드, 플로우」라는 상호작용형 설치 작품을 함께 만들기 시작했습니다. 시계 모양을 만드는 대신, 액체가 솟아올라 소리에 반응하는 형태를 이룹니다."
 
 #: tour-women
-#. Guided tour, ferrofluid-display: spoken paragraph.
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.3"
 msgid "The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture. The woman there is on no patent for that invention: a news agency recorded her part."
 msgstr "핀도 방울도 움직였습니다. 다음은 제2전시실의 음극선관입니다. 그곳에서는 빔이 그림을 그립니다. 그곳에서 만날 여성은 그 발명의 특허에 이름이 없습니다. 그 공헌을 기록한 것은 통신사였습니다."
@@ -13676,14 +13682,14 @@ msgstr "그림을 그리는 빔"
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.1"
-msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it to about one seventy-fifth of its normal speed. From the side you can see the copper coils that steer the beam."
+msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 75 times. From the side you can see the copper coils that steer the beam."
 msgstr "화면을 보세요. 화면을 따라 내려가는 밝은 띠는 전자 빔 한 줄기가 방금 선을 그린 자리입니다. 모델은 이것을 정상 속도의 약 75분의 1로 늦추었습니다. 옆에서 보면 빔의 방향을 바꾸는 구리 코일이 보입니다."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.2"
-msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first operational all-electronic television system. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
-msgstr "받침대의 명판에는 페르디난트 브라운의 이름이 있습니다. 1897년 스트라스부르에서 음극선관을 만든 사람입니다. 30년 뒤 샌프란시스코에서 필로 판즈워스의 팀이 완전한 전자식 텔레비전 영상을 보냈습니다. 캘리포니아 역사 기념물은 이를 최초로 작동한 완전 전자식 텔레비전 시스템이라고 설명합니다. 펨이라는 이름으로 알려진 엘마 판즈워스는 그 팀의 일원이었습니다. 실험 일지를 쓰고, 기술 도면을 그리고, 관의 부품을 용접했습니다. 그 방식이 처음 보낸 영상 가운데 엘마의 얼굴도 있었습니다. AP 통신이 역사학자 도널드 G. 고드프리를 인용해 보도한 덕분에 이 사실을 알 수 있습니다."
+msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first all-electronic television image. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
+msgstr "받침대의 명판에는 페르디난트 브라운의 이름이 있습니다. 1897년 스트라스부르에서 음극선관을 만든 사람입니다. 30년 뒤 샌프란시스코에서 필로 판즈워스의 팀이 완전한 전자식 텔레비전 영상을 보냈습니다. 캘리포니아 역사 기념물은 이를 최초의 완전 전자식 텔레비전 영상이라고 설명합니다. 펨이라는 이름으로 알려진 엘마 판즈워스는 그 팀의 일원이었습니다. 실험 일지를 쓰고, 기술 도면을 그리고, 관의 부품을 용접했습니다. 그 방식이 처음 보낸 영상 가운데 엘마의 얼굴도 있었습니다. AP 통신이 역사학자 도널드 G. 고드프리를 인용해 보도한 덕분에 이 사실을 알 수 있습니다."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13884,25 +13890,25 @@ msgid "Stay in hall 5 for photochromic paint. There, light changes the colour, r
 msgstr "제5전시실에 머물러 광변색 페인트로 가세요. 그곳에서는 전압이 아니라 빛이 색을 바꿉니다."
 
 #: tour-women
-#. Guided tour, photochromic-paint: title.
+#. Guided tour, at the piece Photochromic paint: the title of this part.
 msgctxt "tour.women.photochromic-paint.title"
 msgid "Writing with light"
 msgstr "빛으로 쓰기"
 
 #: tour-women
-#. Guided tour, photochromic-paint: spoken paragraph.
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.1"
 msgid "Watch the clock appear on the painted board. Watch the small violet indicator on the projector. When it goes out, the writing has stopped. The clock is still there. It fades as the paint returns to its original colour. The model speeds up this sequence."
 msgstr "페인트를 칠한 판에 시계가 나타나는 모습을 보세요. 프로젝터의 작은 보라색 표시등에 주목하세요. 표시등이 꺼지면 쓰기가 끝난 것입니다. 그래도 시계는 남아 있습니다. 페인트가 원래 색으로 돌아오면서 시계가 흐려집니다. 모델은 이 과정을 빠르게 보여 줍니다."
 
 #: tour-women
-#. Guided tour, photochromic-paint: spoken paragraph.
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.2"
-msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. Ultraviolet light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
-msgstr "2022년 미시간 대학교의 아마니 알카이얄리, 제일린 허스코비츠와 두 동료가 유비크로믹스라는 시스템을 발표했습니다. 알카이얄리가 논문의 제1저자입니다. 제4전시실의 투사 영상과 달리 프로젝터가 쓰기를 멈춰도 그림이 남습니다. 자외선이 페인트의 색을 바꾸고, 평범한 실내 조명 아래에서 쓰인 내용을 읽을 수 있습니다. 페인트를 칠한 표면을 잠시 디스플레이로 사용할 수 있는 것입니다."
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. The projector's light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
+msgstr "2022년 미시간 대학교의 아마니 알카이얄리, 제일린 허스코비츠와 두 동료가 유비크로믹스라는 시스템을 발표했습니다. 알카이얄리가 논문의 제1저자입니다. 제4전시실의 투사 영상과 달리 프로젝터가 쓰기를 멈춰도 그림이 남습니다. 프로젝터의 빛이 페인트의 색을 바꾸고, 평범한 실내 조명 아래에서 쓰인 내용을 읽을 수 있습니다. 페인트를 칠한 표면을 잠시 디스플레이로 사용할 수 있는 것입니다."
 
 #: tour-women
-#. Guided tour, photochromic-paint: spoken paragraph.
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.photochromic-paint.text.3"
 msgid "That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air."
 msgstr "인쇄물처럼 작동하는 디스플레이는 이것이 마지막이었습니다. 다음은 제6전시실, 공중입니다. 환영 전송기로 가세요. 그곳에서는 그림이 허공에 떠 있습니다."
@@ -13940,8 +13946,8 @@ msgstr "유리 안에 그리기"
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.1"
-msgid "Start with the stack of clear sheets. One sheet at a time turns milky to catch its slice of the knot. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
-msgstr "투명한 판을 쌓은 것부터 보세요. 판이 한 장씩 뿌옇게 변하며 매듭의 단면 하나를 받습니다. 이제 그 옆의 유리 덩어리를 보세요. 유리는 보이지 않는 두 적외선 레이저 빔이 교차하는 곳에서만 빛납니다. 모델에서는 빨간색으로 표시했습니다. 두 디스플레이 모두 화면을 움직이지 않고 공간 한 덩어리를 영상으로 채웁니다."
+msgid "Start with the stack of clear sheets. The figure in it is a knot. One sheet at a time turns milky to catch its slice of the figure. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
+msgstr "투명한 판을 쌓은 것부터 보세요. 그 안에 보이는 형상은 매듭입니다. 판이 한 장씩 뿌옇게 변하며 그 형상의 단면 하나를 받습니다. 이제 그 옆의 유리 덩어리를 보세요. 유리는 보이지 않는 두 적외선 레이저 빔이 교차하는 곳에서만 빛납니다. 모델에서는 빨간색으로 표시했습니다. 두 디스플레이 모두 화면을 움직이지 않고 공간 한 덩어리를 영상으로 채웁니다."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13977,7 +13983,7 @@ msgstr "데니스 가보르는 1947년에 홀로그래피를 구상하고 1948�
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
 msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
-msgstr "이 홀로그램은 안경이 필요 없습니다. 같은 전시실에 있는 마지막 지점은 관람객을 화면으로 둘러쌉니다. 케이브라고 하는 방으로 가세요."
+msgstr "이 홀로그램은 안경이 필요 없습니다. 같은 전시실에 있는 마지막 지점은 관람객을 화면으로 둘러쌉니다. CAVE라고 하는 방으로 가세요."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.

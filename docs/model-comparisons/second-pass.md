@@ -21,7 +21,7 @@ No omitted Black contributor was verified in this limited search. Do not infer r
 
 ## Release hold
 
-Regenerate posters, cutouts, gallery atlases and OG images on the final integrated head. Inspect all four models at multiple angles, day/night and multiple animation phases against source diagrams and photographs. Targeted electrode clearance, projector optical-axis and propagation element count tests have been added but not executed. Check performance, verify exact generated head with check/build/crawl and classroom CI. Review all 15 languages if visitor text changes. Full collection photo-reference comparison and real phone/headset testing remain incomplete. Do not merge or publish this draft until reviewed. No tour changes.
+Regenerate posters, cutouts, gallery atlases and OG images on the final integrated head. Inspect all four models at multiple angles, day/night and multiple animation phases against source diagrams and photographs. Targeted electrode clearance, projector optical-axis and propagation element count tests have been added but not executed. Check performance, verify exact generated head with check/build/crawl and classroom CI. Review all 15 languages if visitor text changes. Full collection photo-reference comparison and real phone/headset testing remain incomplete. Do not merge or publish this draft until reviewed. The women's tour now has sixteen stops in all 15 languages.
 
 Both new contribution sentences are present in the fourteen PO catalogues and English template; native-language sign-off and generated catalogue validation remain outstanding.
 
