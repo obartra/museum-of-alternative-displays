@@ -16,6 +16,7 @@ export interface Credit { people: Entry[]; note?: string; sources?: Source[] }
 
 /** Who made each piece. A piece with no named maker has no entry. */
 export const people: Record<string, Credit> = {
+  'photochromic-paint': { people: [{ who: ["Amani Alkayyali","Yasha Iravantchi","Jaylin Herskovitz","Alanson P. Sample"], did: "Presented the UbiChromics system in 2022." }] },
   'split-flap': {
     people: [
       { who: ['Gino Valle'], did: 'Designer credited with the form of the boards made by Solari.' },

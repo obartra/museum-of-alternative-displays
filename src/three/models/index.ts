@@ -56,6 +56,7 @@ export const builders: Record<string, () => Built> = {
   'electrowetting': h5.electrowetting,
   'interferometric-modulator': h5.imod,
   'electrochromic': h5.electrochromic,
+  'photochromic-paint': h5.photochromicPaint,
   'peppers-ghost': h6.peppersGhost,
   'lancework': h6.lancework,
   'fog-screen': h6.fogScreen,
