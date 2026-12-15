@@ -1890,6 +1890,72 @@ msgid "With a class note"
 msgstr "С заданием для класса"
 
 #: interface
+#. Title of the white star used for the reflection experiment.
+msgctxt "ui.teach.star"
+msgid "White star on black"
+msgstr "Белая звезда на чёрном фоне"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.above"
+msgid "View from above"
+msgstr "Вид сверху"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.sleeve"
+msgid "Sleeve"
+msgstr "Файл"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.foil"
+msgid "Foil"
+msgstr "Фольга"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.paper"
+msgid "Paper"
+msgstr "Бумага"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.pencil"
+msgid "Pencil"
+msgstr "Карандаш"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.tape"
+msgid "Tape"
+msgstr "Скотч"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.clay"
+msgid "Clay"
+msgstr "Пластилин"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.phone"
+msgid "Phone"
+msgstr "Телефон"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.toy"
+msgid "Toy"
+msgstr "Игрушка"
+
+#: interface
+#. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
+msgctxt "ui.teach.diagram.card"
+msgid "Card"
+msgstr "Открытка"
+
+#: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.nav"
 msgid "For teachers"

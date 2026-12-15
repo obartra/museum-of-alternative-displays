@@ -127,7 +127,7 @@ self.addEventListener('fetch', (e) => {
   if (!req.url.startsWith(HOME) || req.method !== 'GET' || req.headers.has('range')) return;
   const path = req.url.slice(HOME.length).split(/[?#]/)[0];
   // The teacher page shows the same star that opens full screen on a phone.
-  if (path === 'teach/shape.svg') e.respondWith(picture(e));
+  if (/^(?:[a-z-]+\/)?teach\/shape\.svg$/.test(path)) e.respondWith(picture(e));
   else if (req.mode === 'navigate') {
     // Every place with words has a page of its own on the server, in a folder of its own, and each language has a
     // folder in front of those: `piece/nixie-tube/`, `ca/hall/2/`, `index/`, `tour/women/`.

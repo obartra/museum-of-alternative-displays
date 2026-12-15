@@ -71,10 +71,10 @@ add its code to the `Lang` type and a line to `LANGS` there.
 
 ## Class notes
 
-The English footer and About page link to `teach/`. Classroom activities, pupil links and the teacher index are currently available only in English. Existing
-translations are kept for review. An entry marked fuzzy keeps the prior wording
-until a translator checks it against the revised English. See the [trial
-instructions](docs/class/WRITING.md#building-the-english-trial).
+Every museum language has a teacher index. Open `teach/` in English or follow
+the link in the footer or on About in your language. For example, from
+`ca/teach/` the pupil links, QR codes and printouts all stay in Catalan.
+See [Building the classroom pages](docs/class/WRITING.md#building-the-classroom-pages).
 
 Each note has a group of entries such as `piece.eggcrate.class.guess.*`. Translate the
 hook, practice, pupil text, answer and any equipment together. Keep the warnings. A
@@ -85,7 +85,9 @@ pupil link uses the same translated question as the label. For desk activities,
 translate the preparation level, equipment names and both preparation paragraphs.
 The materials checklist omits any setup that lacks a paragraph or an item name.
 Keep quantities, units, safety advice and the difference between shared supplies
-and items for each group.
+and items for each group. Keep `ui.teach.diagram.*` short enough for the space
+in the drawing. Check the preview on a phone and the teacher page of the print.
+The crawl compares each language's pupil pages and setup guides with English.
 
 The empty entries in each PO file are the list still owed. Look for `subject.*`, the
 piece groups above, `prep.*`, `ui.class.*` and `ui.teach.*`. The check reports the number outstanding

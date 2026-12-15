@@ -27,7 +27,7 @@ const option = (v: string | number, label: string) => `<option value="${v}">${la
 
 function filters(w: Words, all: ReturnType<typeof activities>) {
   const select = (key: 'subject' | 'kind' | 'age' | 'oldest' | 'minutes' | 'equipment', options: string[]) =>
-    `<label>${esc(w.ui(`teach.${key}`))}<select name="${key}">${option('', esc(w.ui(key === 'oldest' ? 'teach.single' : key === 'equipment' ? 'teach.allKit' : 'teach.any')))}${options.join('')}</select></label>`;
+    `<label>${esc(w.ui(`teach.${key}`))}<span class="choice"><select name="${key}">${option('', esc(w.ui(key === 'oldest' ? 'teach.single' : key === 'equipment' ? 'teach.allKit' : 'teach.any')))}${options.join('')}</select><span aria-hidden="true"></span></span></label>`;
   const ages = Array.from({ length: 10 }, (_, i) => option(i + 9, String(i + 9)));
   const kit = [
     option('none', esc(w.ui('teach.noneNeeded'))), option('gather', esc(w.ui('teach.gather'))),
@@ -79,7 +79,7 @@ function preview(w: Words, id: string, n: Note) {
       ${prep ? `<div class="preparation">${equipment(w, [id])}
         ${prep.partners ? `<p>${esc(w.ui('teach.pairs'))}</p>` : ''}
         ${advice(w, id)}
-        ${id === 'peppers-ghost' ? `<p><a class="btn" href="teach/shape.svg" target="_blank" rel="noopener"><img src="teach/shape.svg" alt="" width="30" height="30"> ${esc(w.ui('teach.shape'))}</a></p>` : ''}
+        ${id === 'peppers-ghost' ? `<p><a class="btn" href="${w.pre}teach/shape.svg" target="_blank" rel="noopener"><img src="${w.pre}teach/shape.svg" alt="" width="30" height="30"> ${esc(w.ui('teach.shape'))}</a></p>` : ''}
         <label class="add-kit" hidden><input type="checkbox" value="${id}"> ${esc(w.ui('teach.add'))}</label>
         <button hidden type="button" class="text-key" data-jump="materials">${esc(w.ui('teach.plan'))}</button>
       </div>` : ''}
@@ -125,7 +125,7 @@ export function teach(w: Words): string {
     const level = n.kind === 'try' ? preparation[id].level : 'none';
     const label = level === 'none' ? '' : translated(w, 'level.' + level, levels[level]);
     return `<li data-id="${id}" data-subject="${n.subject}" data-kind="${n.kind}" data-min="${n.ages[0]}" data-max="${n.ages[1]}" data-minutes="${n.minutes}" data-equipment="${level}">
-      ${n.kind === 'try' ? deskGuide(id) : ''}
+      ${n.kind === 'try' ? deskGuide(id, w.ui) : ''}
       <span class="small muted">${subject(w, n.subject)} · ${field(w, id, n, 'practice')} · ${pieceName(w, id)}</span>
       <a href="${target(w, id, n)}"><strong>${field(w, id, n, 'hook')}</strong><span class="small">${meta(w, n)}</span></a>
       ${n.kit ? `<p class="kit-line">${label ? `<b>${esc(label)}</b> · ` : ''}${field(w, id, n, 'kit')}</p>` : ''}
@@ -179,6 +179,8 @@ function wireFilters(w: Words, root: HTMLElement) {
     const high = Number(oldest.value || age.value);
     const search = new URL(location.href);
     for (const el of selects) {
+      // Native selects clip long translations. Let the visible value wrap.
+      el.nextElementSibling!.textContent = el.selectedOptions[0].textContent;
       const key = 'class.' + el.name;
       if (el.value) search.searchParams.set(key, el.value);
       else search.searchParams.delete(key);
@@ -361,7 +363,7 @@ export function wireTeach(w: Words) {
       const { id, kind } = actions.closest('li')!.dataset;
       const n = notesFor(w, id!).find(n => n.kind === kind)!;
       const p = pieceById(id!)!;
-      const before = n.kind === 'try' && available(w, id!) ? deskGuide(id!) + advice(w, id!) : '';
+      const before = n.kind === 'try' && available(w, id!) ? deskGuide(id!, w.ui) + advice(w, id!) : '';
       void printSheet(`<h1>${pieceName(w, id!)}</h1>
         <img class="print-picture" src="posters/${id}-day-760.webp" alt="">
         <p class="lead">${esc(w.piece(p).lead)}</p>

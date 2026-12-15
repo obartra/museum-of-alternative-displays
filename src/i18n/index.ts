@@ -11,6 +11,7 @@ import { LANGS, SOURCE_KIND, type CreditText, type HallText, type Lang, type Lan
 export * from './types';
 
 const files = import.meta.glob<{ default: Locale }>('./locales/*.ts');
+const classFiles = import.meta.glob<{ default: Record<string, string> }>('./locales/classroom/*.ts');
 const fileOf = (code: Lang) => files[`./locales/${code}.ts`];
 let lang: Lang = 'en';
 let loc: Locale | null = null;
@@ -35,7 +36,9 @@ export function wanted(): Lang {
   return 'en';
 }
 
-export async function useLang(code: Lang, keep = false, signal?: AbortSignal): Promise<boolean> {
+export async function useLang(code: Lang, { keep, signal, classroom }: {
+  keep?: boolean; signal?: AbortSignal; classroom?: boolean;
+} = {}): Promise<boolean> {
   const load = code === 'en' ? undefined : fileOf(code);
   // A line that drops one request should not cost the visitor their language: the file is asked for three times,
   // a little further apart each time. A language that still cannot be fetched, offline and never read before,
@@ -45,7 +48,10 @@ export async function useLang(code: Lang, keep = false, signal?: AbortSignal): P
     if (wait) await new Promise((done) => setTimeout(done, wait));
     if (signal?.aborted) return false;
     try {
-      const locale = load ? (await load()).default : null;
+      const [museum, notes] = await Promise.all([
+        load?.(), load && classroom ? classFiles[`./locales/classroom/class-${code}.ts`]() : undefined,
+      ]);
+      const locale = museum ? { ...museum.default, classroom: notes?.default } : null;
       // Another selection can finish while this language is still downloading.
       if (signal?.aborted) return false;
       loc = locale; lang = load ? code : 'en'; got = true; break;
@@ -59,7 +65,7 @@ export async function useLang(code: Lang, keep = false, signal?: AbortSignal): P
 
 /** A word or sentence of the interface, with its values put in. */
 export function t(key: UiKey, vars?: Record<string, string | number>): string {
-  const s = loc?.ui[key] ?? en[key];
+  const s = loc?.classroom?.['ui.' + key] ?? loc?.ui[key] ?? en[key];
   return vars ? s.replace(/\{(\w+)\}/g, (all, k: string) => (k in vars ? String(vars[k]) : all)) : s;
 }
 /** The same, safe to put in HTML. */

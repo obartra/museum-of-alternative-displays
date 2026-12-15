@@ -73,10 +73,10 @@ interface Speech {
   principle: (p: Principle) => string;
   kind: (k: SourceKind) => string;
 }
-function speech(code: Lang, loc?: Locale, trial = false): Speech {
+function speech(code: Lang, loc?: Locale): Speech {
   const put = (s: string, vars?: Record<string, string | number>) => (vars ? s.replace(/\{(\w+)\}/g, (all, k: string) => (k in vars ? String(vars[k]) : all)) : s);
   return {
-    trial, code, tag: LANGS.find((l) => l.code === code)!.tag, pre: code === 'en' ? '' : `${code}/`,
+    trial: true, code, tag: LANGS.find((l) => l.code === code)!.tag, pre: code === 'en' ? '' : `${code}/`,
     classroom: key => loc?.classroom?.[key],
     ui: (key, vars) => put(loc?.ui[key] ?? en[key], vars),
     piece: (p) => loc?.pieces[p.id] ?? p,
@@ -132,7 +132,7 @@ function pagesOf(w: Speech, site: string): Own[] {
   const list = (items: string[]) => `<ul>${items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const told = tours.filter((tour) => !tour.draft && w.tour(tour));
   // the way on from every page, for a reader and for a search engine that follows links
-  const teacherLink = w.trial ? `<a href="teach/">${esc(w.ui('teach.nav'))}</a>` : '';
+  const teacherLink = hasTeaching(w) ? `<a href="${w.pre}teach/">${esc(w.ui('teach.nav'))}</a>` : '';
   const ways = `<p>${teacherLink ? teacherLink + ' / ' : ''}<a href="${w.pre || './'}">${esc(w.ui('site.name'))}</a> / <a href="${w.pre}index/">${esc(w.ui('nav.depot'))}</a> / <a href="${w.pre}people/">${esc(w.ui('nav.people'))}</a> / <a href="${w.pre}about/">${esc(w.ui('nav.about'))}</a>${told.map((tour) => ` / <a href="${w.pre}tour/${tour.id}/">${esc(w.tour(tour)!.title)}</a>`).join('')}</p>`;
   const home: [string, string] = [w.ui('site.name'), ''];
 
@@ -348,15 +348,15 @@ const faceSize = (file?: string): [number, number] | undefined => (file ? faceSi
 export function staticPages(page: string, locales: Record<string, Locale>, changed: string, profiles: string | undefined, classCss: string): { root: string; files: { fileName: string; source: string }[] } {
   const site = /<link rel="canonical" href="([^"]+)">/.exec(page)?.[1];
   if (site !== SITE) throw new Error('The canonical address in index.html must match the print address in src/site.ts');
-  const speeches = [speech('en', undefined, true), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
+  const speeches = [speech('en'), ...Object.keys(locales).sort().map((code) => speech(code as Lang, locales[code]))];
   const all = speeches.map((w) => ({ w, pages: pagesOf(w, site) }));
   // the same place in the other languages: only those that have a page for it, since a tour is not told in all of them
   const others = (name: string) => all.filter(({ pages }) => pages.some((o) => o.name === name)).map(({ w, pages }) => ({ w, path: pages.find((o) => o.name === name)!.path }));
   const files: { fileName: string; source: string }[] = [];
-  files.push({
-    fileName: 'teach/shape.svg',
+  for (const w of speeches) if (hasTeaching(w)) files.push({
+    fileName: w.pre + 'teach/shape.svg',
     source: `<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100" style="background:black">
-      <title>White star on black</title>
+      <title>${esc(w.ui('teach.star'))}</title>
       <path fill="white" d="M50 24 L57 42 L77 43 L61 55 L66 75 L50 63 L34 75 L39 55 L23 43 L43 42Z"/>
     </svg>`,
   });

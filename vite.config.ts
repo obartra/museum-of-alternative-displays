@@ -19,7 +19,7 @@ async function loadLocale(file: string): Promise<Locale> {
 }
 
 // Static generation and validation need complete catalogues. Browsers load
-// classroom controls on demand. No translated activities are released yet.
+// classroom controls and translations on demand.
 function publicMuseum(): Plugin {
   const museumUi = (ui: Record<string, string>) =>
     Object.fromEntries(Object.entries(ui).filter(([key]) => !/^(class|teach)\./.test(key) || key === 'teach.nav' || key === 'teach.about'));
@@ -28,7 +28,7 @@ function publicMuseum(): Plugin {
     enforce: 'pre',
     async load(id) {
       if (id.endsWith('/src/i18n/en.ts')) return `export const en = ${JSON.stringify(museumUi(en))};`;
-      if (id.startsWith(tongues) && id.endsWith('.ts')) {
+      if (id.startsWith(tongues) && /^[a-z-]+\.ts$/.test(id.slice(tongues.length))) {
         const { classroom, ui, ...rest } = await loadLocale(id);
         return `export default ${JSON.stringify({ ui: museumUi(ui), ...rest })};`;
       }

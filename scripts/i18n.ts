@@ -86,7 +86,8 @@ const HEAD = (code: string) => `Translation of the Museum of Alternative Display
 
 function build(drafts: boolean): void {
   const list = slots(), listed = linguas(), all = stems();
-  mkdirSync(OUT, { recursive: true });
+  const classes = `${OUT}/classroom`;
+  mkdirSync(classes, { recursive: true });
   const made = new Set<string>();
   for (const stem of all) {
     const code = codeOf(stem), book = readLanguage(stem), said: Said = new Map();
@@ -107,9 +108,12 @@ function build(drafts: boolean): void {
     if (!goes) continue;
     const { locale } = toLocale(said, code);
     writeFileSync(`${OUT}/${code}.ts`, `// Written by scripts/i18n.ts from po/${stem}.po and po/weekly/${stem}.po. Change those files, not this one.\nimport type { Locale } from '../types';\n\nconst locale: Locale = ${JSON.stringify(locale, null, 1)};\n\nexport default locale;\n`);
+    // A classroom visit asks for just this language's teaching material.
+    writeFileSync(`${classes}/class-${code}.ts`, `export default ${JSON.stringify(locale.classroom ?? {})};\n`);
     made.add(`${code}.ts`);
   }
   for (const stem of listed) if (!all.includes(stem)) throw new Error(`po/LINGUAS names ${stem}, and there is no po/${stem}.po`);
+  for (const f of readdirSync(classes)) if (f.startsWith('class-') && f.endsWith('.ts') && !made.has(f.slice(6))) rmSync(`${classes}/${f}`);
   for (const f of readdirSync(OUT)) if (f.endsWith('.ts') && !made.has(f)) rmSync(`${OUT}/${f}`);
 }
 
