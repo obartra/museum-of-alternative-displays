@@ -1316,6 +1316,8 @@ export function gratingLightValve(): Built {
     G.rod([-1.12,lamp[1],0.46],[lamp[0]-0.035,lamp[1],0.46],0.013,steel,12),
     G.box(0.075,stop[1]-0.14,0.06,steel,[stop[0],0.08+(stop[1]-0.14)/2,stop[2]]));
   const input = beam(0x84ffa0, 0.8), zero = beam(0x84ffa0), plus = beam(0x84ffa0), minus = beam(0x84ffa0);
+  input.line.name = 'Incident GLV light'; zero.line.name = 'Stopped zero order';
+  plus.line.name = 'Upper diffraction order'; minus.line.name = 'Lower diffraction order';
   input.aim(origin, point); zero.aim(point, stop); plus.aim(point, first); minus.aim(point, other);
   root.add(input.line, zero.line, plus.line, minus.line);
   for (const b of [input, zero, plus, minus]) b.line.userData.noShadow = true;
