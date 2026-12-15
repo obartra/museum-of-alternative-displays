@@ -1257,13 +1257,20 @@ export function scanningFiber(): Built {
  * The scan is slowed, and the ribbon displacement is enlarged. Optical paths are illustrative. */
 export function gratingLightValve(): Built {
   const root = G.group(), dark = M.dark(), steel = M.steel(), black = M.black(), chrome = M.chrome();
-  root.add(G.rbox(2.72, 0.08, 1.20, 0.025, dark, [0, 0.04, 0]));
+  // A shared optical breadboard gives the enlarged die, source and stop a coherent support.
+  root.add(breadboard(2.72,1.58,0.08,0.10));
   const X = -0.77, Y = 0.77, Z = 0.02, rowPitch = 0.139, ribbonPitch = 0.018, len = 0.52;
   root.add(G.rbox(0.88, 1.19, 0.14, 0.02, M.ceramic(), [X, Y, Z - 0.10]),
     G.box(0.71, 1.04, 0.025, black, [X, Y, Z - 0.025], 0),
     G.box(0.12, 0.70, 0.18, steel, [X, 0.42, Z - 0.23]));
   // The ends are clamped to the raised rails, leaving an air gap between the mirrors and the die.
   for (const side of [-1, 1]) root.add(G.box(0.08, 1.02, 0.063, dark, [X + side * (len / 2 + 0.025), Y, Z - 0.0035]));
+  // Patterned lower electrodes beneath the suspended reflective bridges.
+  // Their enlarged thickness is illustrative; their front face stays below the deflected ribbons.
+  const electrodes = new Swarm(new THREE.BoxGeometry(len*0.88,ribbonPitch*0.76,0.002),M.plastic(0x9c865c,0.65),42);
+  for(let row=0;row<7;row++) for(let k=0;k<6;k++)
+    electrodes.put(row*6+k,X,Y+(3-row)*rowPitch+(k-2.5)*ribbonPitch,Z-0.010);
+  electrodes.done();electrodes.mesh.name='Lower electrodes';root.add(electrodes.mesh);
   const geos: THREE.BufferGeometry[] = [], counts: number[] = [];
   for (let row = 0; row < 7; row++) for (let k = 0; k < 6; k++) {
     const geometry = new THREE.PlaneGeometry(len, ribbonPitch * 0.9, 12, 1).toNonIndexed();
@@ -1288,23 +1295,78 @@ export function gratingLightValve(): Built {
   const display = screen(768, 384);
   root.add(G.rbox(1.43, 0.83, 0.06, 0.02, black, [0.55, 0.85, -0.08]),
     G.plane(1.34, 0.74, M.lit(display, 1.1), [0.55, 0.85, -0.046]),
-    G.box(0.12, 0.35, 0.14, steel, [0.55, 0.24, -0.08]));
-  // The incident and outgoing paths are shown for the middle pixel. The ordinary reflection is stopped;
-  // diffraction orders leave at angles above and below it. The separate right panel shows the accumulated scan.
-  const point: V3 = [X, Y, Z + 0.028], lamp: V3 = [X, Y + 0.48, 0.46];
-  const stop: V3 = [X, Y - 0.48, 0.46], first: V3 = [X, Y - 0.20, 0.54], other: V3 = [X, Y - 0.64, 0.35];
-  const body = G.cyl(0.04, 0.16, dark, lamp, 20); body.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(point[0] - lamp[0], point[1] - lamp[1], point[2] - lamp[2]).normalize()); root.add(body);
-  root.add(G.sph(0.022, M.glow(0x88ff9a, 2), lamp, 12), G.box(0.13, 0.12, 0.036, black, stop));
-  const input = beam(0x84ffa0, 0.8), zero = beam(0x84ffa0), plus = beam(0x84ffa0), minus = beam(0x84ffa0);
-  input.aim(lamp, point); zero.aim(point, stop); plus.aim(point, first); minus.aim(point, other);
-  root.add(input.line, zero.line, plus.line, minus.line);
-  for (const b of [input, zero, plus, minus]) b.line.userData.noShadow = true;
-  const out = { zero: zero.line.material as THREE.LineBasicMaterial, plus: plus.line.material as THREE.LineBasicMaterial, minus: minus.line.material as THREE.LineBasicMaterial };
+    G.box(0.12, 0.355, 0.14, steel, [0.55, 0.2575, -0.08]));
+  // Enlarged meridional teaching bench after Apte et al. (1994), fig. 2.
+  // The selected first order is normal to the die; the specular order is
+  // off-axis, passes through the lens, and is blocked at the Fourier slit.
+  // The other first order misses the aperture. All dimensions are illustrative.
+  const point: V3 = [X, Y, Z+0.028], f=0.13, incidence=13.6*Math.PI/180;
+  const lensZ=point[2]+2*f, slitZ=lensZ+f, imageZ=lensZ+2*f;
+  const lamp: V3=[X,Y+Math.tan(incidence)*(0.65-point[2]),0.65];
+  const direction=new THREE.Vector3(point[0]-lamp[0],point[1]-lamp[1],point[2]-lamp[2]).normalize();
+  const body=G.cyl(0.04,0.16,dark,lamp,20);
+  body.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction);
+  root.add(body);
+  const emitter=new THREE.Vector3(...lamp).addScaledVector(direction,0.085);
+  const origin:V3=[emitter.x,emitter.y,emitter.z];
+  const collimator=G.cyl(0.032,0.009,M.glass(0xa7dfb8,0.20),origin,24);
+  collimator.quaternion.copy(body.quaternion); collimator.name='Collimated source aperture';
+  const collar=G.torus(0.034,0.005,steel,origin);
+  collar.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),direction);
+  collar.name='Collimator retaining ring';
+  root.add(collimator,collar,G.sph(0.018,M.glow(0x88ff9a,1.4),origin,12));
+  const projection=lens(0.092,[X,Y,lensZ],0.20,steel);
+  projection.name='GLV projection lens'; root.add(projection);
+  const gap=0.018, bladeH=0.075, lower=G.box(0.19,bladeH,0.012,black,[X,Y-gap/2-bladeH/2,slitZ],0);
+  lower.name='GLV Fourier stop';
+  root.add(lower,G.box(0.19,bladeH,0.012,black,[X,Y+gap/2+bladeH/2,slitZ],0));
+  const sample=G.box(0.15,0.095,0.016,M.ceramic(),[X,Y,imageZ],0.003);
+  sample.name='GLV sample image plane';root.add(sample);
+  const imageSpot=G.plane(0.023,0.018,M.glow(0x84ffa0,1.1),[X,Y,imageZ-0.009]);
+  imageSpot.rotation.y=Math.PI;imageSpot.name='GLV selected image spot';root.add(imageSpot);
+  const zeroHeight=-Math.tan(incidence)*2*f;
+  const zeroLens:V3=[X,Y+zeroHeight,lensZ], zeroStop:V3=[X,Y+zeroHeight/2,slitZ];
+  const lowerOrder:V3=[X,Y-Math.tan(Math.asin(2*Math.sin(incidence)))*2*f,lensZ];
+  const dump=G.box(0.12,0.06,0.018,black,lowerOrder,0.003);
+  dump.name='GLV rejected first order stop';root.add(dump);
+  // Independent offset supports leave the illustrated optical plane unobstructed.
+  const mount=(p:V3,edgeX:number)=>{
+    const x=-1.12,z=p[2];
+    root.add(G.box(0.12,0.035,0.09,dark,[x,0.0975,z]),
+      G.rod([x,0.11,z],[x,p[1],z],0.015,steel,12),
+      G.rod([x,p[1],z],[edgeX,p[1],z],0.011,steel,12));
+  };
+  mount(lamp,X-0.035);mount([X,Y,lensZ],X-0.092);mount([X,lower.position.y,slitZ],X-0.095);
+  mount([X,Y,imageZ],X-0.075); // sample screen
+  // The rejected order's stop is attached to the projection-lens support.
+  root.add(G.rod([-1.12,lowerOrder[1],lensZ],[X-0.06,lowerOrder[1],lensZ],0.011,steel,12));
+  const input=beam(0x84ffa0,0.8), zero=beam(0x84ffa0), plus=beam(0x84ffa0), minus=beam(0x84ffa0);
+  input.line.name='Incident GLV light';zero.line.name='Stopped zero order';
+  plus.line.name='Upper diffraction order';minus.line.name='Lower diffraction order';
+  const path=(line:THREE.Line,points:V3[])=>{
+    line.geometry.dispose();
+    line.geometry=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));
+    line.userData.noShadow=true;
+  };
+  input.aim(origin,point);input.line.userData.noShadow=true;
+  path(zero.line,[point,zeroLens,zeroStop]);
+  path(plus.line,[point,[X,Y,lensZ],[X,Y,slitZ],[X,Y,imageZ-0.008]]);
+  path(minus.line,[point,lowerOrder]);
+  root.add(input.line,zero.line,plus.line,minus.line);
+  // Two additional parallel rays from nearby points of the selected central
+  // pixel demonstrate the Fourier focus and inverted sample image.
+  for(const dy of [-0.030,0.030]){
+    const ray=new THREE.Line(new THREE.BufferGeometry(),plus.line.material);ray.frustumCulled=false;
+    ray.name='GLV selected marginal ray';
+    path(ray,[[X,Y+dy,point[2]],[X,Y+dy,lensZ],[X,Y,slitZ],[X,Y-dy,imageZ-0.008]]);
+    root.add(ray);
+  }
+  const out={zero:zero.line.material as THREE.LineBasicMaterial,plus:plus.line.material as THREE.LineBasicMaterial,minus:minus.line.material as THREE.LineBasicMaterial};
   // A sweep latches its input. Columns ahead of the beam retain the previous pass.
   let previous = dots(now().hhmmss), current = previous, sweep = -1, lastColumn = -1;
   return {
     root, inDark: 'better', glow: 0x80ffab, view: [18, 15],
-    views: { ribbons: { at: [-0.38, 1.04, 1.25], to: [X, Y, Z], fov: 31 } },
+    views: { ribbons: { at: [0.10, 1.42, 1.47], to: [X, Y, 0.24], fov: 39 } },
     update: ({ t, lights }) => {
       const pass = Math.floor(t / 2.6);
       if (pass !== sweep) {
@@ -1341,6 +1403,7 @@ export function gratingLightValve(): Built {
       const bright = grid.on(column, 3), strength = 1 - 0.52 * lights;
       out.zero.opacity = bright ? 0.03 : 0.8 * strength;
       out.plus.opacity = out.minus.opacity = bright ? 0.7 * strength : 0.03;
+      imageSpot.visible=bright;
     },
   };
 }

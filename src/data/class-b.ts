@@ -3,6 +3,28 @@ import type { Lesson } from './class';
 export const late: Record<string, Lesson> = {
 
   // Hall 6
+  'aerial-imaging-plate': {
+    "notes": [
+      {
+        "kind": "work",
+        "ages": [
+          11,
+          16
+        ],
+        "minutes": 6,
+        "subject": "maths",
+        "practice": "Plane symmetry and reversed depth",
+        "hook": "Which end of a floating object is nearest the plate?",
+        "pupil": "You place the tip of a toy 12 cm behind an ideal aerial imaging plate and its tail 18 cm behind it. Draw the plate edge on. The image lies at the reflected position across the plate. Mark both image points. How far apart are they along the perpendicular direction?",
+        "teacher": "The tip appears 12 cm in front of the plate and the tail 18 cm in front. Their separation along the perpendicular is 6 cm. Depth reverses relative to the original toy. The paper describes plane symmetry, not magnification. The model uses an enlarged optical proxy and does not trace each ray.",
+        "source": {
+          "kind": "paper",
+          "label": "Maekawa, Nitta and Matoba, Transmissive optical imaging device with micromirror array (2006)",
+          "url": "https://doi.org/10.1117/12.690574"
+        }
+      }
+    ]
+  },
   'peppers-ghost': {
     notes: [{
       kind: 'try', ages: [10, 16], minutes: 6,
