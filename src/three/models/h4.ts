@@ -1299,10 +1299,24 @@ export function gratingLightValve(): Built {
   // diffraction orders leave at angles above and below it. The separate right panel shows the accumulated scan.
   const point: V3 = [X, Y, Z + 0.028], lamp: V3 = [X, Y + 0.48, 0.46];
   const stop: V3 = [X, Y - 0.48, 0.46], first: V3 = [X, Y - 0.20, 0.54], other: V3 = [X, Y - 0.64, 0.35];
-  const body = G.cyl(0.04, 0.16, dark, lamp, 20); body.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(point[0] - lamp[0], point[1] - lamp[1], point[2] - lamp[2]).normalize()); root.add(body);
-  root.add(G.sph(0.022, M.glow(0x88ff9a, 2), lamp, 12), G.box(0.13, 0.12, 0.036, black, stop));
+  const direction = new THREE.Vector3(point[0] - lamp[0], point[1] - lamp[1], point[2] - lamp[2]).normalize();
+  const body = G.cyl(0.04, 0.16, dark, lamp, 20);
+  body.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction);
+  root.add(body);
+  const emitter = new THREE.Vector3(...lamp).addScaledVector(direction, 0.085);
+  const origin: V3 = [emitter.x, emitter.y, emitter.z];
+  const lens = G.cyl(0.032, 0.009, M.glass(0xa7dfb8, 0.20), origin, 24);
+  lens.quaternion.copy(body.quaternion);
+  lens.name = 'Collimated source aperture';
+  root.add(lens, G.sph(0.018, M.glow(0x88ff9a, 1.4), origin, 12), G.box(0.13, 0.12, 0.036, black, stop));
+  // A schematic optical bench: keep the source and stop physically supported,
+  // with the support offset from the meridional plane of the illustrated rays.
+  root.add(G.box(0.12,0.035,0.13,dark,[-1.12,0.0975,0.46]),
+    G.rod([-1.12,0.11,0.46],[-1.12,lamp[1],0.46],0.017,steel,12),
+    G.rod([-1.12,lamp[1],0.46],[lamp[0]-0.035,lamp[1],0.46],0.013,steel,12),
+    G.box(0.075,stop[1]-0.14,0.06,steel,[stop[0],0.08+(stop[1]-0.14)/2,stop[2]]));
   const input = beam(0x84ffa0, 0.8), zero = beam(0x84ffa0), plus = beam(0x84ffa0), minus = beam(0x84ffa0);
-  input.aim(lamp, point); zero.aim(point, stop); plus.aim(point, first); minus.aim(point, other);
+  input.aim(origin, point); zero.aim(point, stop); plus.aim(point, first); minus.aim(point, other);
   root.add(input.line, zero.line, plus.line, minus.line);
   for (const b of [input, zero, plus, minus]) b.line.userData.noShadow = true;
   const out = { zero: zero.line.material as THREE.LineBasicMaterial, plus: plus.line.material as THREE.LineBasicMaterial, minus: minus.line.material as THREE.LineBasicMaterial };
