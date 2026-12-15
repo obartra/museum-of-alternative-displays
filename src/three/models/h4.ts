@@ -1264,6 +1264,12 @@ export function gratingLightValve(): Built {
     G.box(0.12, 0.70, 0.18, steel, [X, 0.42, Z - 0.23]));
   // The ends are clamped to the raised rails, leaving an air gap between the mirrors and the die.
   for (const side of [-1, 1]) root.add(G.box(0.08, 1.02, 0.063, dark, [X + side * (len / 2 + 0.025), Y, Z - 0.0035]));
+  // Patterned lower electrodes beneath the suspended reflective bridges.
+  // Their enlarged thickness is illustrative; their front face stays behind the die face.
+  const electrodes = new Swarm(new THREE.BoxGeometry(len*0.88,ribbonPitch*0.76,0.002),M.plastic(0x9c865c,0.65),42);
+  for(let row=0;row<7;row++) for(let k=0;k<6;k++)
+    electrodes.put(row*6+k,X,Y+(3-row)*rowPitch+(k-2.5)*ribbonPitch,Z-0.010);
+  electrodes.done();root.add(electrodes.mesh);
   const geos: THREE.BufferGeometry[] = [], counts: number[] = [];
   for (let row = 0; row < 7; row++) for (let k = 0; k < 6; k++) {
     const geometry = new THREE.PlaneGeometry(len, ribbonPitch * 0.9, 12, 1).toNonIndexed();
