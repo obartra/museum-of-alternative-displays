@@ -1269,7 +1269,7 @@ export function gratingLightValve(): Built {
   const electrodes = new Swarm(new THREE.BoxGeometry(len*0.88,ribbonPitch*0.76,0.002),M.plastic(0x9c865c,0.65),42);
   for(let row=0;row<7;row++) for(let k=0;k<6;k++)
     electrodes.put(row*6+k,X,Y+(3-row)*rowPitch+(k-2.5)*ribbonPitch,Z-0.010);
-  electrodes.done();root.add(electrodes.mesh);
+  electrodes.done();electrodes.mesh.name='Lower electrodes';root.add(electrodes.mesh);
   const geos: THREE.BufferGeometry[] = [], counts: number[] = [];
   for (let row = 0; row < 7; row++) for (let k = 0; k < 6; k++) {
     const geometry = new THREE.PlaneGeometry(len, ribbonPitch * 0.9, 12, 1).toNonIndexed();
