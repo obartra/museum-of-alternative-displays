@@ -1218,6 +1218,7 @@ function fuseLine(root: THREE.Object3D, mat: THREE.Material, xs: number[], y: nu
 export function aerialImagingPlate(): Built {
   const root = G.group();
   const optics = G.group();
+  optics.name = 'Aerial plate optical assembly';
   optics.position.set(0, 0.73, 0);
   optics.rotation.x = 0.50;
   root.add(optics);
@@ -1237,6 +1238,10 @@ export function aerialImagingPlate(): Built {
     optics.add(G.box(edge*0.92,0.012,edge*0.92,dark,[x,0.04,z]));
     optics.add(G.cyl(0.009,0.008,steel,[x,0.05,z],12));
   }
+  // An opaque edge mask closes the unmirrored margin without pretending to remove all stray light.
+  const mask = 0.037;
+  for (const z of [-D/2+mask/2,D/2-mask/2]) optics.add(G.box(W,0.018,mask,black,[0,0,z]));
+  for (const x of [-W/2+mask/2,W/2-mask/2]) optics.add(G.box(mask,0.018,D-2*mask,black,[x,0,0]));
   const theta = -Math.PI / 4, cs = Math.cos(theta), sn = Math.sin(theta);
   const cell = (x: number, z: number): [number, number] => [x * cs + z * sn, -x * sn + z * cs];
   const centres: [number, number][] = [];
@@ -1254,6 +1259,7 @@ export function aerialImagingPlate(): Built {
     dummy.updateMatrix();
     mirrors.setMatrixAt(i++, dummy.matrix);
   }
+  mirrors.name = 'Orthogonal mirror cells';
   mirrors.instanceMatrix.needsUpdate = true;
   mirrors.userData.noShadow = true;
   optics.add(mirrors);
@@ -1264,6 +1270,7 @@ export function aerialImagingPlate(): Built {
   // The source panel is upside down relative to the observer: reflection across the plate reverses its vertical coordinate.
   optics.add(G.rbox(imageW + 0.055, imageH + 0.05, 0.045, 0.015, black, [0, sourceY, Z - 0.025]));
   const source = G.plane(imageW, imageH, M.lit(img, 0.55), [0, sourceY, Z]);
+  source.name = 'Aerial plate source';
   source.scale.y = -1;
   optics.add(source);
   // A baffle keeps the source out of the visitor's direct line of sight but leaves the mirror path open.
@@ -1298,6 +1305,7 @@ export function aerialImagingPlate(): Built {
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
   });
   const image = G.plane(imageW, imageH, material, [0, -sourceY, Z]);
+  image.name = 'Aerial plate real image proxy';
   image.userData.noShadow = true;
   optics.add(image);
   let last = '';
