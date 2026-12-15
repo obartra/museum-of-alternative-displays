@@ -81,9 +81,38 @@ for path, html in sorted(pages.items()):
         for crumb in node.get('breadcrumb', {}).get('itemListElement', []):
             if crumb['item'][len(site):] not in pages:
                 wrong.append(f'{path}: a breadcrumb leads nowhere: {crumb["item"]}')
-        for picture in node.get('image', []):
-            if not os.path.exists(os.path.join(dist, picture['contentUrl'][len(site):])):
-                wrong.append(f'{path}: its data names a picture that is not there: {picture["contentUrl"]}')
+        images = node.get('image', [])
+        if isinstance(images, str):
+            # A portrait is a link, never an offer to relicense the reference photographs.
+            if not images.startswith(site + 'og/people/') or not (Path(dist) / images[len(site):]).is_file():
+                wrong.append(f'{path}: invalid portrait URL {images}')
+            images = []
+        if node['@type'] == 'ItemPage':
+            archive = {site + name for name in re.findall(r'href="(media/[^"]+\.webp)"', html)}
+            if {picture['contentUrl'] for picture in images} != archive:
+                wrong.append(f'{path}: archive pictures and structured image credits disagree')
+        if 'primaryImageOfPage' in node:
+            images = [*images, node['primaryImageOfPage']]
+        for picture in images:
+            src = picture['contentUrl']
+            if not isinstance(src, str) or not src.startswith(site) or not (Path(dist) / src[len(site):]).is_file():
+                wrong.append(f'{path}: its data names a picture that is not there: {src}')
+                continue
+            if picture['@type'] != 'ImageObject' or src.startswith(site + 'og/people/'):
+                wrong.append(f'{path}: unexpected image rights for {src}')
+            for field in ('creditText', 'copyrightNotice', 'license', 'acquireLicensePage'):
+                value = picture.get(field)
+                if not isinstance(value, str) or not value.strip() or (
+                        field in ('license', 'acquireLicensePage') and not value.startswith('https://')):
+                    wrong.append(f'{path}: missing or invalid {field} for {src}')
+            creators = picture.get('creator', [])
+            if not isinstance(creators, list):
+                creators = [creators]
+            named = not str(picture.get('creditText', '')).startswith('Unknown ')
+            if bool(creators) != named or any(
+                    not isinstance(c, dict) or c.get('@type') not in ('Person', 'Organization')
+                    or not isinstance(c.get('name'), str) or not c['name'].strip() for c in creators):
+                wrong.append(f'{path}: missing or incorrect creator for {src}')
     except (TypeError, ValueError, KeyError, IndexError) as e:
         wrong.append(f'{path}: its data cannot be read: {e}')
     body = plain(html)

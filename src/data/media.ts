@@ -4,6 +4,11 @@ import { patentMedia } from './media-patents';
 export interface MediaCredit {
   /** Who made it, as the source states it, in plain text. "Unknown" only when the source says so. */
   author: string;
+  /** Defaults to one person. Keep teams and institutions distinct from the printed credit.
+   * An empty list means that the archive explicitly identifies no creator. */
+  creators?: string[] | 'organisation';
+  /** Exact attribution when the source requires specific wording. */
+  attribution?: string;
   /** Short licence name: "Public domain", "CC0 1.0", "CC BY 4.0", "CC BY-SA 3.0", or "No known copyright restrictions" from an institution that says so. */
   licence: string;
   /** Link to the licence deed. Left out only for the public domain. */
@@ -111,6 +116,7 @@ const pictures: Record<string, Media[]> = {
       width: 1280, height: 677,
       credit: {
         author: 'Make Magazin DE',
+        creators: 'organisation',
         licence: 'CC BY-SA 4.0',
         licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         source: 'https://commons.wikimedia.org/wiki/File:Flipdotrow.jpg',
@@ -127,6 +133,7 @@ const pictures: Record<string, Media[]> = {
       width: 960, height: 489,
       credit: {
         author: 'Make Magazin DE',
+        creators: 'organisation',
         licence: 'CC BY-SA 4.0',
         licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         source: 'https://commons.wikimedia.org/wiki/File:Flipdot_array_white.jpg',
@@ -194,6 +201,7 @@ const pictures: Record<string, Media[]> = {
       width: 1280, height: 1254,
       credit: {
         author: 'Sergei Frolov, Soviet Digital Electronics Museum',
+        creators: ['Sergei Frolov'],
         licence: 'CC BY-SA 4.0',
         licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         source: 'https://commons.wikimedia.org/wiki/File:Inside_the_nixie_tube_vnutri_u_nei_neonka.jpg',
@@ -243,6 +251,7 @@ const pictures: Record<string, Media[]> = {
       width: 1280, height: 1280,
       credit: {
         author: 'Raimond Spekking',
+        attribution: '© Raimond Spekking / CC BY-SA 4.0 (via Wikimedia Commons)',
         licence: 'CC BY-SA 4.0',
         licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         source: 'https://commons.wikimedia.org/wiki/File:Mini_Star_416_-_cathode_ray_tube_with_deflection_coils-2212.jpg',
@@ -277,6 +286,7 @@ const pictures: Record<string, Media[]> = {
       width: 1280, height: 928,
       credit: {
         author: 'Unknown (ETH-Bibliothek Zürich, Bildarchiv)',
+        creators: [],
         licence: 'CC BY-SA 4.0',
         licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
         source: 'https://commons.wikimedia.org/wiki/File:ETH-BIB-Zweiter_Prototyp_des_Eidophor-Fernsehgrossprojektors-Ans_04405.tif',
@@ -293,6 +303,7 @@ const pictures: Record<string, Media[]> = {
       width: 816, height: 1280,
       credit: {
         author: 'NASA',
+        creators: 'organisation',
         licence: 'Public domain',
         source: 'https://commons.wikimedia.org/wiki/File:Eidophor_display_Mission_Control_Center_Houston.jpg',
         title: 'Eidophor display Mission Control Center Houston.jpg',
@@ -326,6 +337,7 @@ const pictures: Record<string, Media[]> = {
       width: 1100, height: 1004,
       credit: {
         author: 'Bertrand, Le Monde Illustré',
+        creators: ['Bertrand'],
         licence: 'Public domain',
         source: 'https://commons.wikimedia.org/wiki/File:Peppers_Ghost.jpg',
         title: 'Peppers Ghost.jpg',
@@ -343,6 +355,7 @@ const pictures: Record<string, Media[]> = {
       width: 1280, height: 1256,
       credit: {
         author: 'Unknown artist',
+        creators: [],
         licence: 'Public domain',
         source: 'https://commons.wikimedia.org/wiki/File:Optical_Toy,_Phenakistiscope_Disc_with_Cats_and_Donkey,_ca._1830_(CH_18607981).jpg',
         title: 'Optical Toy, Phenakistiscope Disc with Cats and Donkey, ca. 1830 (CH 18607981).jpg',
@@ -358,6 +371,7 @@ const pictures: Record<string, Media[]> = {
       width: 960, height: 610,
       credit: {
         author: 'Camille Gilbert, engraved by E. A. Tilly',
+        creators: ['Camille Gilbert', 'E. A. Tilly'],
         licence: 'CC BY-SA 3.0',
         licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
         source: 'https://commons.wikimedia.org/wiki/File:Der_Gebrauch_des_Spiegel-Phenakistiskops.jpg',

@@ -364,6 +364,9 @@ for (const [id, list] of Object.entries(media)) {
     if (!/^https:\/\//.test(m.credit.source) || !ARCHIVES.test(from)) fail(at, `the source must be the item's page at one of the open archives, not ${m.credit.source}`);
     if (!m.credit.archive && from !== 'commons.wikimedia.org') fail(at, 'name the archive when it is not Wikimedia Commons');
     if (!m.credit.author.trim() || !m.credit.title.trim() || !m.credit.changes.trim()) fail(at, 'the credit needs an author, a title and what was changed');
+    const creators = m.credit.creators;
+    if (Array.isArray(creators) && creators.some((name) => !name.trim())) fail(at, 'empty creator name');
+    if ((creators?.length === 0) !== /^Unknown\b/.test(m.credit.author)) fail(at, 'only an explicitly unknown author may have no named creator');
     if (words(m.caption) > 40) fail(at, `caption is ${words(m.caption)} words, at most 40`);
     if (words(m.alt) > 30 || m.alt.trim().length < 12) fail(at, 'the text alternative should be 12 characters to 30 words');
     if (m.alt.trim() === m.caption.trim()) fail(at, 'the text alternative repeats the caption');

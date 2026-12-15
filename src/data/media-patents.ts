@@ -1,5 +1,10 @@
 import type { Media } from './media';
 
+// Keep the inventors separate for image search, in the order printed on the label.
+function inventors(...creators: string[]) {
+  return { author: new Intl.ListFormat('en-GB').format(creators), creators };
+}
+
 /**
  * Drawings from United States patents: the inventor's own picture of the idea. The text and drawings of a US patent are
  * not subject to copyright, apart from rare patents that carry a notice of their own, and none of these does.
@@ -31,7 +36,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '2003',
       width: 1280, height: 1229,
       credit: {
-        author: 'Rick K. Dorval, Michael Thomas and Jane L. Bareau',
+        ...inventors('Rick K. Dorval', 'Michael Thomas', 'Jane L. Bareau'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US6554430B2/en',
         archive: 'Google Patents',
@@ -101,7 +106,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1970',
       width: 1280, height: 671,
       credit: {
-        author: 'Emmett N. Leith and Juris Upatnieks',
+        ...inventors('Emmett N. Leith', 'Juris Upatnieks'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US3506327A/en',
         archive: 'Google Patents',
@@ -191,7 +196,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1971',
       width: 971, height: 1280,
       credit: {
-        author: 'Donald L. Bitzer, Hiram Gene Slottow and Robert H. Willson',
+        ...inventors('Donald L. Bitzer', 'Hiram Gene Slottow', 'Robert H. Willson'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US3559190A/en',
         archive: 'Google Patents',
@@ -209,7 +214,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1970',
       width: 790, height: 1280,
       credit: {
-        author: 'Satyendra Kumar Deb and Robert Frank Shaw',
+        ...inventors('Satyendra Kumar Deb', 'Robert Frank Shaw'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US3521941A/en',
         archive: 'Google Patents',
@@ -227,7 +232,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1999',
       width: 1280, height: 494,
       credit: {
-        author: 'Joseph Jacobson, Barrett Comiskey and Jonathan Albert',
+        ...inventors('Joseph Jacobson', 'Barrett Comiskey', 'Jonathan Albert'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US5961804A/en',
         archive: 'Google Patents',
@@ -245,7 +250,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '2008',
       width: 1280, height: 1220,
       credit: {
-        author: 'Bokke Johannes Feenstra, Robert Andrew Hayes and Menno Willem Jose Prins',
+        ...inventors('Bokke Johannes Feenstra', 'Robert Andrew Hayes', 'Menno Willem Jose Prins'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US7463398B2/en',
         archive: 'Google Patents',
@@ -263,7 +268,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '2000',
       width: 1074, height: 1280,
       credit: {
-        author: 'Deng-Ke Yang, Zhijian Lu and J. William Doane',
+        ...inventors('Deng-Ke Yang', 'Zhijian Lu', 'J. William Doane'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US6061107A/en',
         archive: 'Google Patents',
@@ -281,7 +286,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '2004',
       width: 981, height: 1280,
       credit: {
-        author: 'Karri Palovuori and Ismo Rakkolainen',
+        ...inventors('Karri Palovuori', 'Ismo Rakkolainen'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US6819487B2/en',
         archive: 'Google Patents',
@@ -369,7 +374,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '2002',
       width: 1280, height: 565,
       credit: {
-        author: 'Hongxing Jiang, Jingyu Lin, Sixuan Jin and Jing Li',
+        ...inventors('Hongxing Jiang', 'Jingyu Lin', 'Sixuan Jin', 'Jing Li'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US6410940B1/en',
         archive: 'Google Patents',
@@ -405,7 +410,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1989',
       width: 1119, height: 1280,
       credit: {
-        author: 'Ching W. Tang and Steven A. VanSlyke',
+        ...inventors('Ching W. Tang', 'Steven A. VanSlyke'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US4885211A/en',
         archive: 'Google Patents',
@@ -423,7 +428,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1973',
       width: 1252, height: 1280,
       credit: {
-        author: 'C. Spindt, K. Shoulders and L. Heynick',
+        ...inventors('C. Spindt', 'K. Shoulders', 'L. Heynick'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US3755704A/en',
         archive: 'Google Patents',
@@ -439,7 +444,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1970',
       width: 1280, height: 974,
       credit: {
-        author: 'Munsey E. Crost, Kenneth Shoulders and Mortimer H. Zinn',
+        ...inventors('Munsey E. Crost', 'Kenneth Shoulders', 'Mortimer H. Zinn'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US3500102A/en',
         archive: 'Google Patents',
@@ -475,7 +480,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1995',
       width: 1280, height: 896,
       credit: {
-        author: 'Thomas A. Furness III and Joel S. Kollin',
+        ...inventors('Thomas A. Furness III', 'Joel S. Kollin'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US5467104A/en',
         archive: 'Google Patents',
@@ -491,7 +496,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1995',
       width: 1280, height: 1171,
       credit: {
-        author: 'Thomas A. Furness III and Joel S. Kollin',
+        ...inventors('Thomas A. Furness III', 'Joel S. Kollin'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US5467104A/en',
         archive: 'Google Patents',
@@ -563,7 +568,7 @@ export const patentMedia: Record<string, Media[]> = {
       year: '1977',
       width: 1280, height: 791,
       credit: {
-        author: 'Oleg Tretiakoff and Andree Tretiakoff',
+        ...inventors('Oleg Tretiakoff', 'Andree Tretiakoff'),
         licence: 'Public domain',
         source: 'https://patents.google.com/patent/US4044350A/en',
         archive: 'Google Patents',
