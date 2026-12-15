@@ -1263,7 +1263,7 @@ export function ferrofluidDisplay(): Built {
   const xAt = (c: number) => (c - (C - 1)/2) * P;
   const yAt = (r: number) => Y + ((R - 1)/2-r)*P;
   // Enlarged alternating permalloy T and I propagation elements, not a field solver.
-  const trackMat=M.plastic(0xb3b3ad,0.9);
+  const trackMat=M.plastic(0x939995,0.8);
   const tracks=new Swarm(new THREE.BoxGeometry(P*0.66,0.012,0.007),trackMat,C*R);
   const stems=new Swarm(new THREE.BoxGeometry(0.012,P*0.32,0.007),trackMat,R*Math.ceil(C/2));
   let stem=0;
@@ -1272,11 +1272,30 @@ export function ferrofluidDisplay(): Built {
     if(c%2===0) stems.put(stem++,xAt(c),yAt(r)-P*0.16,0.032);
   }
   tracks.done();stems.done();tracks.mesh.name='Propagation bars';stems.mesh.name='Propagation stems';root.add(tracks.mesh,stems.mesh);
-  // Feed and return channels lie beyond the viewing rows, joined by the upper reservoir.
-  const reservoir = M.plastic(0x272b2c,0.42), side = xAt(C-1)+P*1.25;
-  for(const x of [-side,side]) root.add(G.box(P*1.6,H-0.13,0.06,reservoir,[x,Y,0.043],0.008));
-  root.add(G.box(side*2+P*1.5,0.085,0.06,reservoir,[0,Y+H/2-0.07,0.043],0.008));
-  const drops = new Swarm(new THREE.SphereGeometry(P*0.39,16,10),M.plastic(0x101112,0.63),R*(C+1));
+  // Enlarged magnetic return and row-transfer patterns, following the continuous
+  // toothed propagation structures and selectors of US3972595, figs. 2–3.
+  // These are schematic magnetic structures under the liquid, not solid pipes,
+  // and the animation is not a mass-conserving field or flow solver.
+  const returns=G.group(), returnMat=M.plastic(0x666e69,0.72);
+  returns.name='Peripheral magnetic return structures';
+  const side=xAt(C-1)+P*1.5, top=Y+H/2-0.09, bottom=Y-H/2+0.09;
+  for(const sign of [-1,1]){
+    returns.add(G.box(0.018,top-bottom,0.007,returnMat,[sign*side,(top+bottom)/2,0.032],0));
+    for(let r=0;r<R;r++){
+      const y=yAt(r);
+      returns.add(G.box(P*1.18,0.015,0.007,trackMat,[sign*(side-P*0.59),y,0.032],0),
+        G.box(0.019,0.034,0.007,returnMat,[sign*(side-P*0.17),y,0.032],0));
+    }
+    for(let k=0;k<17;k++) returns.add(G.box(0.047,0.011,0.007,returnMat,
+      [sign*(side+0.022),bottom+(top-bottom)*(k+0.5)/17,0.032],0));
+  }
+  for(const y of [top,bottom]){
+    returns.add(G.box(side*2,0.018,0.007,returnMat,[0,y,0.032],0));
+    for(let c=0;c<C;c++) returns.add(G.box(0.012,0.034,0.007,returnMat,[xAt(c),y+(y>Y?0.023:-0.023),0.032],0));
+  }
+  root.add(returns);
+  const liquid=new THREE.MeshPhysicalMaterial({color:0x111414,roughness:0.24,metalness:0,clearcoat:0.35,clearcoatRoughness:0.16});
+  const drops = new Swarm(new THREE.SphereGeometry(P*0.39,24,16),liquid,R*(C+1));
   drops.mesh.name = "Magnetic droplets";
   drops.mesh.userData.noShadow=true; root.add(drops.mesh);
   // The patent describes two glass plates enclosing immiscible liquids, not an open sign.
@@ -1300,7 +1319,7 @@ export function ferrofluidDisplay(): Built {
   }
   root.add(rear,front,seal,screws(fixings,0.010,'z',M.dark()));
   let cycle=-1, before=now().hhmm, after=before;
-  return {root, inDark:'vanishes',view:[10,9],views: {drops:{at:[0.85,Y+0.15,1.08],to:[0.85,Y,0.04],fov:32}},
+  return {root, inDark:'vanishes',view:[10,9],views: {drops:{at:[1.38,Y+0.28,1.36],to:[0.82,Y,0.05],fov:39}},
     update:({t})=>{
       const k=Math.floor(t/12), phase=t%12;
       if(k!==cycle){before=cycle<0?now().hhmm:after;after=now().hhmm;cycle=k;}

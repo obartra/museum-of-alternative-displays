@@ -13,6 +13,10 @@ const phase = process.env.REVIEW_PHASE === undefined ? null : Number(process.env
 const reviewLights = process.env.REVIEW_LIGHTS ?? null;
 const reviewHome = process.env.REVIEW_HOME === '1';
 const reviewMinuteChange = process.env.REVIEW_MINUTE_CHANGE === '1';
+const matrixArg = process.argv.find(arg => arg.startsWith('--matrix='));
+const matrixMode = matrixArg?.slice('--matrix='.length);
+if (matrixArg && !['quick', 'full'].includes(matrixMode)) throw Error('Expected --matrix=quick or --matrix=full');
+if (matrixArg && (phase !== null || reviewLights !== null || reviewHome || reviewMinuteChange || ['--check','--angles','--details','--counts'].some(arg => process.argv.includes(arg)))) throw Error('Matrix mode cannot be combined with individual capture options');
 if (reviewMinuteChange && (phase === null || phase < 12 || phase >= 24 || selected?.length !== 1 || selected[0] !== 'ferrofluid-display')) throw Error('REVIEW_MINUTE_CHANGE requires only ferrofluid-display and REVIEW_PHASE in [12,24)');
 if (phase !== null && (!Number.isFinite(phase) || phase < 0)) throw Error('Invalid REVIEW_PHASE');
 if (reviewLights !== null && !['day','night'].includes(reviewLights)) throw Error('Invalid REVIEW_LIGHTS');
@@ -156,6 +160,16 @@ async function checkModels({ ids, details }) {
       check(Math.abs(source.position.y + image.position.y) < 1e-8 &&
         source.position.y < 0 && source.position.x === image.position.x &&
         source.position.z === image.position.z && source.scale.y === -1, 'plane-symmetric image');
+      const pads=optics.children.filter(o=>o.name==='Aerial rail mounting pad');
+      const seats=piece.root.children.filter(o=>o.name==='Aerial support seat');
+      check(pads.length===2 && seats.length===2,'two aerial plate rail seats');
+      for(const pad of pads){
+        const seat=seats.find(o=>Math.abs(o.position.x-pad.position.x)<1e-6);
+        check(seat,'matching aerial plate support');
+        const local=optics.worldToLocal(seat.getWorldPosition(new THREE.Vector3()));
+        check(Math.abs(local.x-pad.position.x)<1e-6 && Math.abs(local.z-pad.position.z)<1e-6 &&
+          Math.abs(local.y+0.065)<1e-6 && Math.abs(pad.position.y+0.050)<1e-6,'inclined mounting contact');
+      }
       const a = new THREE.Matrix4(), b = new THREE.Matrix4();
       for (let i = 0; i < mirrors.count; i += 2) {
         mirrors.getMatrixAt(i, a); mirrors.getMatrixAt(i + 1, b);
@@ -172,12 +186,28 @@ async function checkModels({ ids, details }) {
       const plus = piece.root.getObjectByName('Upper diffraction order');
       const minus = piece.root.getObjectByName('Lower diffraction order');
       check(zero && plus && minus, 'named GLV optical paths');
+      const lens=piece.root.getObjectByName('GLV projection lens');
+      const stop=piece.root.getObjectByName('GLV Fourier stop');
+      const sample=piece.root.getObjectByName('GLV sample image plane');
+      const spot=piece.root.getObjectByName('GLV selected image spot');
+      const rejected=piece.root.getObjectByName('GLV rejected first order stop');
+      check(lens && stop && sample && spot && rejected,'mounted GLV optical elements');
+      const p=plus.geometry.attributes.position, q=zero.geometry.attributes.position, r=minus.geometry.attributes.position;
+      const point=(attr,i)=>new THREE.Vector3().fromBufferAttribute(attr,i);
+      const f=stop.position.z-lens.position.z;
+      check(f>0 && Math.abs(sample.position.z-stop.position.z-f)<1e-6 &&
+        Math.abs(lens.position.z-p.getZ(0)-2*f)<1e-6,'2F imaging layout');
+      check(point(p,1).distanceTo(lens.position)<1e-6 &&
+        Math.abs(p.getY(2)-lens.position.y)<1e-6 && Math.abs(p.getZ(2)-stop.position.z)<1e-6 &&
+        new THREE.Box3().setFromObject(sample).containsPoint(point(p,p.count-1)),'selected ray passes slit to sample plane');
+      check(new THREE.Box3().setFromObject(stop).containsPoint(point(q,q.count-1)) &&
+        new THREE.Box3().setFromObject(rejected).containsPoint(point(r,r.count-1)),'unselected rays terminate at physical stops');
       let reflected = 0, diffracted = 0;
       for (let i = 0; i < 80; i++) {
         step(i * 2.6 / 80, 1);
         const specular = zero.material.opacity > 0.1;
         const split = plus.material.opacity > 0.1 && minus.material.opacity > 0.1;
-        check(specular !== split, 'exclusive GLV reflection or diffraction');
+        check(specular !== split && spot.visible===split, 'exclusive GLV reflection or diffraction');
         check(Math.abs(plus.material.opacity - minus.material.opacity) < 1e-6, 'paired diffraction orders');
         if (specular) reflected++; else diffracted++;
         for (let j = 0; j < pos.count; j++) {
@@ -243,12 +273,19 @@ async function checkModels({ ids, details }) {
       const seal = new THREE.Box3().setFromObject(piece.root.getObjectByName('Liquid cell perimeter seal'));
       check(front.min.z > rear.max.z && Math.abs(seal.min.z-rear.max.z)<0.002 &&
         Math.abs(seal.max.z-front.min.z)<0.002,'liquid cell sealed between glass plates');
+      const peripheral=piece.root.getObjectByName('Peripheral magnetic return structures');
+      check(peripheral && peripheral.children.length>0,'schematic magnetic return and selectors');
+      const hardware=new THREE.Box3().setFromObject(peripheral);
       drops.geometry.computeBoundingBox();
       const positions = () => Array.from({ length: drops.count }, (_, i) => {
-        const m=drops.instanceMatrix.array, z=m[16*i+14];
-        const radius=drops.geometry.boundingBox.max.z*Math.abs(m[16*i+10]);
-        check(z-radius>rear.max.z && z+radius<front.min.z,'droplet clearance between glass plates');
-        return m[16*i+12];
+        const m=drops.instanceMatrix.array, x=m[16*i+12], y=m[16*i+13], z=m[16*i+14];
+        const bounds=drops.geometry.boundingBox.max;
+        const rx=bounds.x*Math.abs(m[16*i]),ry=bounds.y*Math.abs(m[16*i+5]),rz=bounds.z*Math.abs(m[16*i+10]);
+        check(z-rz>rear.max.z && z+rz<front.min.z,'droplet clearance between glass plates');
+        check(x-rx>front.min.x+0.035 && x+rx<front.max.x-0.035 &&
+          y-ry>front.min.y+0.035 && y+ry<front.max.y-0.035,'droplet contained within perimeter seal');
+        check(z-rz>hardware.max.z,'droplet clears magnetic return hardware');
+        return x;
       }).join(',');
       const Clock = globalThis.Date;
       try {
@@ -262,7 +299,7 @@ async function checkModels({ ids, details }) {
         minute++;
         step(60, 1);
         check(before === positions(), 'premature minute change');
-        for (let i = 0; i <= 100; i++) step(64 + i / 20, 1);
+        for (let i = 0; i <= 100; i++) {step(64 + i / 20, 1);positions();}
         const after = positions();
         step(71.9, 1);
         check(after !== before && after === positions(), 'minute transition or hold');
@@ -417,7 +454,32 @@ async function capture(page, ids) {
     stage.settle();
     return { stage, canvas, builders };
   });
-  for (const id of ids) {
+  // Reuse the browser, room, PMREM and Stage across the matrix, but build a
+  // fresh deterministic model for every case, exactly like a standalone capture.
+  // This avoids dozens of SwiftShader/browser initializations per review.
+  const cases = [];
+  const add = (group, light, time, home, targets, minute = false) => {
+    const dest = join(out, group, light, String(time), home ? 'home' : 'close');
+    for (const id of targets.filter(id => ids.includes(id))) cases.push({ id, dest, phase: time, reviewLights: light, reviewHome: home, reviewMinuteChange: minute });
+  };
+  if (matrixMode) {
+    for (const light of ['day', 'night']) {
+      for (const time of matrixMode === 'full' ? [0, 1, 3, 7, 11, 13.8] : [3])
+        for (const home of [false, true]) add('stage', light, time, home, ids);
+      for (const time of matrixMode === 'full' ? [12, 16, 19, 21, 23] : [16, 19, 23])
+        for (const home of matrixMode === 'full' ? [false, true] : [false]) add('minute-transition', light, time, home, ['ferrofluid-display'], true);
+      for (const time of matrixMode === 'full' ? Array.from({ length: 13 }, (_, i) => Number((i / 5).toFixed(1))) : [0, 0.6])
+        add('glv-sweep', light, time, false, ['grating-light-valve']);
+      if (matrixMode === 'quick') for (const time of [11, 13.8])
+        add('stage', light, time, false, ['photochromic-paint']);
+    }
+  } else for (const id of ids) cases.push({ id, dest: out, phase, reviewLights, reviewHome, reviewMinuteChange });
+  const seen = new Set();
+  for (const { id, dest, ...settings } of cases) {
+    const key = join(dest, id);
+    if (seen.has(key)) throw Error('Duplicate capture ' + key);
+    seen.add(key);
+    mkdirSync(dest, { recursive: true });
     const result = await studio.evaluate(({ stage, canvas, builders }, { id, hall, view, night, warmup, countsOnly, phase, reviewLights, reviewHome, reviewMinuteChange }) => {
       const Clock = globalThis.Date;
       try {
@@ -469,10 +531,19 @@ async function capture(page, ids) {
       if (!calls || stage.renderer.getContext().isContextLost()) throw new Error('Empty render for ' + id);
       return { image: canvas.toDataURL('image/webp', warmup ? 0.96 : 0.92), counts: { calls, triangles, lines, points } };
       } finally { globalThis.Date = Clock; }
-    }, { id, countsOnly, ...shots[id], phase, reviewLights, reviewHome, reviewMinuteChange });
-    console.log(id, result.counts);
-    if (!countsOnly) writeFileSync(join(out, id + '.webp'), Buffer.from(result.image.split(',')[1], 'base64'));
-    writeFileSync(join(out, id + '.json'), JSON.stringify(result.counts) + '\n');
+    }, { id, countsOnly, ...shots[id], ...settings });
+    console.log(matrixMode ? key : id, result.counts);
+    if (!countsOnly) writeFileSync(join(dest, id + '.webp'), Buffer.from(result.image.split(',')[1], 'base64'));
+    writeFileSync(join(dest, id + '.json'), JSON.stringify(result.counts) + '\n');
+  }
+  if (matrixMode) {
+    const expected = ids.length * (matrixMode === 'full' ? 24 : 4) +
+      (ids.includes('ferrofluid-display') ? (matrixMode === 'full' ? 20 : 6) : 0) +
+      (ids.includes('grating-light-valve') ? (matrixMode === 'full' ? 26 : 4) : 0) +
+      (matrixMode === 'quick' && ids.includes('photochromic-paint') ? 4 : 0);
+    if (seen.size !== expected) throw Error(`Expected ${expected} matrix captures, got ${seen.size}`);
+    writeFileSync(join(out, 'matrix-manifest.json'), JSON.stringify({ mode: matrixMode, captures: cases.map(({ id, dest, ...settings }) => ({ id, dest, ...settings })) }, null, 2) + '\n');
+    console.log(matrixMode, seen.size, 'matrix captures');
   }
 }
 
