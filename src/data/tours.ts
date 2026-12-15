@@ -35,16 +35,21 @@ export const tours: Tour[] = [
   {
     id: 'women',
     title: 'Women in the museum',
-    lead: 'A guided walk through all seven halls. Fourteen displays, from braille pins to a room of screens, each with at least one woman on its label.',
+    lead: 'A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label.',
     parts: [
       { id: 'start', title: 'Before the first stop', text: [
-        'Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at fourteen displays. Each has at least one woman on its label.',
+        'Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at sixteen displays. Each has at least one woman on its label.',
         'The tour waits at each stop. Press the key for the next stop when you are ready. The first is the braille display in hall 1, where the picture is made of pins.',
       ] },
       { id: 'braille-display', title: 'Read by touch', stand: { wide: 2.1, aim: 0.2 }, who: ['Andrée Tretiakoff'], text: [
         'This display is read by touch. Rows of pins rise and fall to spell a line of braille. The model is spelling the time. Watch the cells on the right. They change every second.',
         'Under each dot is a crystal that bends when a voltage reaches it, and a lever turns that small bend into the rise of a pin. Andrée Tretiakoff\'s name is on the patent for it, beside Oleg Tretiakoff\'s: a United States patent filed in 1975, which goes back to a French filing of August 1974.',
-        'It is the only piece in the museum that needs no light at all. The next is the cathode ray tube in hall 2. The woman there is on no patent: a news agency kept her part.',
+        'It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture.',
+      ] },
+      { id: 'ferrofluid-display', title: 'A liquid that moves', who: ['Sachiko Kodama', 'Minako Takeno'], text: [
+        'Watch the dark drops of magnetic liquid. They hold a picture, then move along rows as the next picture enters.',
+        'The plate names the inventors of an IBM patent of 1976. Sachiko Kodama and Minako Takeno took magnetic liquid into art. In 2000 they began work together on a sculpture project called Protrude, Flow. Their work is not the IBM display.',
+        'The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture.',
       ] },
       { id: 'cathode-ray-tube', title: 'A beam that draws', who: ['Elma Farnsworth'], text: [
         'Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 60 times. From the side you can see the copper coils that steer the beam.',
@@ -84,11 +89,16 @@ export const tours: Tour[] = [
       { id: 'electrowetting', title: 'Oil and water', who: ['Susan Hackwood'], text: [
         'These are 12 cells, greatly enlarged. Each holds a drop of dyed oil under water. With no voltage, the oil spreads out and the cell shows its colour. With a voltage, the water pushes the oil into a corner. Watch one cell switch. The oil does not disappear. It gathers in the corner and stands higher.',
         'At the first stop a voltage bent a crystal and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed this display at Bell Laboratories in 1981, in a paper and a patent the same year. Hackwood\'s name went further: Cambridge\'s Centre for Science and Policy credits her with naming the effect, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made it fast enough for video.',
-        'There is one more stop in this hall. Go to the electrochromic display, a printed label that shows the minutes.',
+        'There are two more stops in this hall. Go to the electrochromic display, a printed label that shows the minutes.',
       ] },
       { id: 'electrochromic', title: 'Layer by layer', who: ['Paula Hammond'], text: [
         'This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves atoms. It pushes charged atoms into the printed film, and the film darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label carries the same film.',
         'The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built such films in another way: one molecular layer at a time. His thesis of 2003 found them generally better in contrast and in switching than films made in other ways. By combining materials he also made films of more than one colour. The thesis carries his name. Hers is on it as the one who supervised it.',
+        'Stay in hall 5 for photochromic paint. Here light, rather than a voltage, changes the colour.',
+      ] },
+      { id: 'photochromic-paint', title: 'Writing with light', who: ['Amani Alkayyali', 'Jaylin Herskovitz'], text: [
+        'Watch the clock appear on the painted board. The writing light stops, but the picture stays for a while. Then it fades. The model speeds up this sequence.',
+        'In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues presented a system called UbiChromics. A projector changes the colour of the paint. Room light lets you read the picture.',
         'That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air.',
       ] },
       { id: 'illusion-transmitter', title: 'A bulb that is not there', who: ['Valerie Thomas'], text: [
@@ -113,7 +123,7 @@ export const tours: Tour[] = [
       ] },
       { id: 'end', title: 'The end of the green line', text: [
         'That is the end of the green line. It began with pins that are read by touch. It ends with a room whose walls are screens.',
-        'Seventeen women are named at these fourteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people.',
+        'Twenty-one women are named at these sixteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people.',
         'The line passed more than forty other displays on the way. Leave the tour, and the halls are yours to walk. Every piece has its label, and its people are named on it. Thank you for taking the tour.',
       ] },
     ],
