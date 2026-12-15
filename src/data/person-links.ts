@@ -7,7 +7,7 @@ export const personLinks: Record<string, PersonLink> = {
   "Raj B. Apte": {"url":"https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf","label":"1994 grating light valve paper","kind":"record"},
   "William C. Banyai": {"url":"https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf","label":"1994 grating light valve paper","kind":"record"},
   "Amani Alkayyali": {"url":"https://systems.engin.umich.edu/stories/nine-cse-graduate-students-recognized-by-nsf-graduate-research-fellowship-program","label":"University of Michigan research fellowship profile","kind":"profile"},
-  "Yasha Iravantchi": {"url":"https://hcc.engin.umich.edu/stories/yasha-iravantchi-awarded-kuck-dissertation-prize","label":"University of Michigan dissertation award profile","kind":"profile"},
+  "Yasha Iravantchi": {"url":"https://cse.engin.umich.edu/stories/yasha-iravantchi-awarded-kuck-dissertation-prize","label":"University of Michigan dissertation award profile","kind":"profile"},
   "Jaylin Herskovitz": {"url":"https://engineering.tufts.edu/cs/people/faculty/jaylin-herskovitz","label":"Tufts faculty biography","kind":"profile"},
   "Alanson P. Sample": {"url":"https://cse.engin.umich.edu/peoplenews/sample-alanson","label":"University of Michigan faculty research","kind":"profile"},
   "Olav Solgaard": {"url":"https://profiles.stanford.edu/olav-solgaard","label":"Olav Solgaard, Stanford profile","kind":"profile"},
