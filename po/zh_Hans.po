@@ -5187,8 +5187,8 @@ msgstr "这种显示器靠触摸来读：一排排小针升起、落下，拼出
 #: hall-1/braille-display
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.braille-display.how.1"
-msgid "Under each dot is a piezo crystal, a crystal that bends under a voltage. A lever turns that small movement into the rise of a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line."
-msgstr "每个点下面有一块压电晶体，这种晶体加上电压就会弯曲。一根杠杆把这个微小的动作传给一根圆头小针，让它从孔里升起来。一个盲文单元有8根针，常见的点显器一行有40个或80个单元。"
+msgid "Under each dot is a thin piezoelectric reed that bends under a voltage. Its free end lifts a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line."
+msgstr "每个点的下面都有一片薄薄的压电簧片，加上电压就会弯曲。它的自由端把一根圆头小针从孔里顶起来。一个盲文方有八根针，典型的盲文显示器一行有40或80个盲文方。"
 
 #: hall-1/braille-display
 #. How it works, paragraph 2 of 2.
@@ -5247,8 +5247,8 @@ msgstr "到1985年，美国税务部门已经雇用了100多名盲人和低视�
 #: hall-1/braille-display
 #. People section: what Oleg Tretiakoff, Andrée Tretiakoff did. The names stand above this line.
 msgctxt "piece.braille-display.people.1"
-msgid "Patented braille dots raised by bending piezoelectric reeds, in a United States patent filed in 1975 and granted in 1977. A later patent of theirs claims a French application of August 1974."
-msgstr "为由压电簧片弯曲顶起的盲文点取得专利，这项美国专利1975年申请，1977年授权。他们后来的一项专利援引了1974年8月的一份法国申请。"
+msgid "Patented braille dots raised by bending piezoelectric reeds, in a United States patent filed in 1975 and granted in 1977. The patent claims priority from a French application of August 1974."
+msgstr "两人为用弯曲的压电簧片顶起盲文点的机构取得美国专利，1975年申请，1977年获得授权。该专利主张1974年8月法国申请的优先权。"
 
 #: hall-1/braille-display
 #. People section: what Klaus Peter Schönherr did. The names stand above this line.
@@ -5511,8 +5511,8 @@ msgstr "列为1976年磁流体显示器专利的发明人。"
 #: hall-1/ferrofluid-display
 #. People section: what Sachiko Kodama, Minako Takeno did. The names stand above this line.
 msgctxt "piece.ferrofluid-display.people.2"
-msgid "Started work together on the ferrofluid sculpture project Protrude, Flow, in 2000."
-msgstr "2000年开始共同创作磁流体雕塑项目 Protrude, Flow。"
+msgid "Started work together on the interactive installation Protrude, Flow in 2000. Its magnetic liquid rises into shapes that respond to sound."
+msgstr "2000年开始合作创作互动装置《Protrude, Flow》。其中的磁性液体隆起，形成随声音变化的造型。"
 
 #: hall-1/ferrofluid-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -9495,8 +9495,8 @@ msgstr "1968年在阿德莱德艺术节上演了早期的激光表演Sound and I
 #: hall-4/scanned-laser
 #. People section: what Elsa Garmire did. The names stand above this line.
 msgctxt "piece.scanned-laser.people.2"
-msgid "Physicist at the California Institute of Technology. Ivan Dryer filmed her laser images from late 1970, and the two started the company that made Laserium, with her as its president."
-msgstr "加州理工学院的物理学家。Ivan Dryer从1970年底开始拍摄她的激光图像，两人创办了推出Laserium的公司，由她担任总裁。"
+msgid "Physicist at the California Institute of Technology. Ivan Dryer filmed her laser images from late 1970, and they helped start the company that made Laserium, with her as its first president."
+msgstr "加州理工学院的物理学家。伊万·德赖尔从1970年底开始拍摄她的激光图像。两人参与创办了推出莱泽里姆激光秀的公司，她担任首任总裁。"
 
 #: hall-4/scanned-laser
 #. People section: what Ivan Dryer did. The names stand above this line.
@@ -10365,8 +10365,8 @@ msgstr "同样的效应还能给相机对焦。2004年，飞利浦的研究人�
 #: hall-5/electrowetting
 #. People section: what Gerardo Beni, Susan Hackwood did. The names stand above this line.
 msgctxt "piece.electrowetting.people.1"
-msgid "Proposed electrowetting displays at Bell Laboratories in a paper of 1981, the year they filed their patent. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect."
-msgstr "在贝尔实验室1981年的一篇论文中提出电润湿显示屏，两人也在这一年提交了专利申请。剑桥大学科学与政策中心认为，是Hackwood为这一效应命名的。"
+msgid "Proposed electrowetting displays at Bell Laboratories in a paper of 1981, the year they filed their patent application. The patent was granted in 1983. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect."
+msgstr "1981年在贝尔实验室发表论文，提出电润湿显示器，并于同年申请专利。专利于1983年获得授权。剑桥大学科学与政策中心认为，哈克伍德为这种效应命名。"
 
 #: hall-5/electrowetting
 #. People section: what Robert Hayes, Johan Feenstra did. The names stand above this line.
@@ -10563,14 +10563,14 @@ msgstr "用在可变暗的镜子和窗户上，很常见。用作显示器时，
 #: hall-5/electrochromic
 #. First sentence of the label.
 msgctxt "piece.electrochromic.lead"
-msgid "This film changes colour when a small voltage pushes charged atoms into it, and it keeps the new colour with the power off."
-msgstr "一个很小的电压把带电的原子推进这层薄膜，薄膜就变色；断电后，新的颜色依然保持。"
+msgid "This film changes colour when a small voltage moves ions into or out of it, and it keeps the new colour with the power off."
+msgstr "薄膜在小电压作用下发生离子进出，因而改变颜色，并能在断电后保持新的颜色。"
 
 #: hall-5/electrochromic
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.electrochromic.how.1"
-msgid "An electrochromic material darkens when a voltage pushes ions, electrically charged atoms, into it. It clears when the voltage pulls them out again. Tungsten oxide is the classic example. The film is closer to a battery than to a screen. Charging colours it, and it holds the colour when the circuit is open."
-msgstr "电压把离子（也就是带电的原子）推进电致变色材料，材料就变深。电压再把离子拉出来，材料又变回透明。氧化钨是最经典的例子。这种薄膜更像一块电池，而不像一块屏幕。充电使它着色，电路断开后，颜色仍然保持。"
+msgid "In tungsten oxide, a classic electrochromic material, a voltage drives ions, electrically charged atoms or molecules, into the film and it darkens. Reversing the voltage pulls the ions out and clears it. The film is closer to a battery than to a screen. Charging colours it, and it holds the colour when the circuit is open."
+msgstr "在氧化钨这种经典电致变色材料中，电压使离子，也就是带电的原子或分子，进入薄膜，薄膜就变深。反转电压，离子移出，薄膜变亮。薄膜更像电池而不是屏幕。充电让它着色，断开电路后仍能保持颜色。"
 
 #: hall-5/electrochromic
 #. How it works, paragraph 2 of 2.
@@ -10617,8 +10617,8 @@ msgstr "可选的颜色只有寥寥几种"
 #: hall-5/electrochromic
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.electrochromic.look"
-msgid "The model is a printed label that shows the minutes in printed bars. Wait for the minute to change: the old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label is the same film on glass."
-msgstr "模型是一张印刷标签，用印上去的笔段显示分钟数。等分钟数变化：旧数字渐渐褪去，新数字慢慢变深，前后要好几秒。标签后面的那块窗玻璃，是做在玻璃上的同一种薄膜。"
+msgid "The model is a printed label that shows the minutes in printed bars. Wait for the minute to change: the old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label works on the same principle, controlling the light that passes through it."
+msgstr "模型是一张用印刷条形显示分钟数的标签。等分钟数变化：旧数字褪去，新数字在几秒钟里慢慢变深。标签后面的玻璃窗也利用同样的原理调节透光量。"
 
 #: hall-5/electrochromic
 #. A short story about the piece, under the heading Worth knowing.
@@ -10635,8 +10635,8 @@ msgstr "在1960年代开始的研究中证明，氧化钨薄膜仅靠电压就�
 #: hall-5/electrochromic
 #. People section: what Paula Hammond, Dean DeLongchamp did. The names stand above this line.
 msgctxt "piece.electrochromic.people.2"
-msgid "At MIT, Hammond supervised DeLongchamp, who built electrochromic films one molecular layer at a time. His thesis of 2003 found them generally better in contrast and switching than films made otherwise."
-msgstr "在MIT，Hammond指导DeLongchamp，DeLongchamp把电致变色薄膜一层分子一层分子地叠出来。他2003年的学位论文发现，这种薄膜的对比度和切换性能总体上优于用其他方法制成的薄膜。"
+msgid "At MIT, Hammond supervised DeLongchamp, who built electrochromic films one molecular layer at a time. His thesis of 2003 found them generally better in contrast and switching than films made of the same materials by other methods. The two also published research on layer-by-layer electrochromic devices in 2001."
+msgstr "在麻省理工学院，哈蒙德指导德隆尚逐层叠加分子来制造电致变色薄膜。他2003年的学位论文显示，与用相同材料通过其他方法制成的薄膜相比，这些薄膜的对比度和切换性能总体更好。两人还在2001年共同发表了有关逐层组装电致变色器件的研究。"
 
 #: hall-5/electrochromic
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10731,8 +10731,8 @@ msgstr "观察时钟出现在涂料上、写入停止后仍保留、随后褪去
 #: hall-5/photochromic-paint
 #. People section: what Amani Alkayyali, Yasha Iravantchi, Jaylin Herskovitz, Alanson P. Sample did. The names stand above this line.
 msgctxt "piece.photochromic-paint.people.1"
-msgid "Presented the UbiChromics system in 2022."
-msgstr "于2022年发表UbiChromics系统。"
+msgid "Presented the UbiChromics system at the University of Michigan in 2022, with Alkayyali as first author."
+msgstr "2022年在密歇根大学展示UbiChromics系统，第一作者是阿尔卡亚利。"
 
 #: hall-5/photochromic-paint
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -13629,8 +13629,8 @@ msgstr "这块显示器靠触摸来读。一排排小针升起、落下，拼出
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.2"
-msgid "Under each dot is a thin piezoelectric reed that bends when a voltage reaches it. Its free end lifts the pin. Andrée and Oleg Tretiakoff applied for a United States patent in 1975, and it was granted in 1977."
-msgstr "每个点的下面都有一片薄薄的压电簧片，加上电压就会弯曲。它的自由端把小针顶起来。安德烈·特列季亚科夫和奥列格·特列季亚科夫于1975年在美国申请专利，1977年获得授权。"
+msgid "Under each dot is a thin piezoelectric reed that bends when a voltage reaches it. Its free end lifts the pin. Andrée and Oleg Tretiakoff applied for a United States patent in 1975, and it was granted in 1977. It claims priority from a French filing of August 1974."
+msgstr "每个点的下面都有一片薄薄的压电簧片，加上电压就会弯曲。它的自由端把小针顶起来。安德烈·特列季亚科夫和奥列格·特列季亚科夫于1975年在美国申请专利，1977年获得授权。 这项专利主张1974年8月法国申请的优先权。"
 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13773,8 +13773,8 @@ msgstr "从左到右跟着光束看。三台激光器的光合成一束白光。
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.2"
-msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. The two started the company that made Laserium, and Garmire was its first president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
-msgstr "铭牌上写着约瑟夫·奥斯托亚·科特科夫斯基，他1968年在阿德莱德上演过一场早期的激光表演。埃尔莎·加迈尔是加州理工学院的物理学家，她用激光制作图像。电影人伊万·德赖尔从1970年底开始拍摄这些图像。两人创办了推出激光秀“激光馆”的公司，加迈尔是首任总裁。这场激光秀于1973年在洛杉矶格里菲斯天文台开演。"
+msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. They helped start the company that made Laserium, and Garmire was its first president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
+msgstr "铭牌上写着约瑟夫·奥斯托亚·科特科夫斯基，他1968年在阿德莱德上演过一场早期的激光表演。埃尔莎·加迈尔是加州理工学院的物理学家，她用激光制作图像。电影人伊万·德赖尔从1970年底开始拍摄这些图像。两人参与创办了推出莱泽里姆激光秀的公司，加迈尔是首任总裁。这场激光秀于1973年在洛杉矶格里菲斯天文台开演。"
 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13845,8 +13845,8 @@ msgstr "这是12个小格，放大了很多倍。每个小格里，白色的底�
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.2"
-msgid "At the first stop a voltage bent a reed and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed displays based on this effect at Bell Laboratories in 1981. They published a paper and filed a patent with another colleague that year. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect itself, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made an oil-and-water display fast enough for video."
-msgstr "在第一站，电压让薄片弯曲，顶起一根小针。在这里，电压让水把油推到一边。苏珊·哈克伍德和杰拉尔多·贝尼于1981年在贝尔实验室提出基于这种效应的显示器。同一年，他们发表了论文，并和另一位同事一起申请了专利。剑桥大学科学与政策中心认为，这个效应的名字“电润湿”是哈克伍德起的。铭牌上的年份2003年，是荷兰的一家实验室把油水式显示器做到能放视频的那一年。"
+msgid "At the first stop a voltage bent a reed and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed displays based on this effect at Bell Laboratories in 1981. They published a paper and filed their patent application that year. The patent was granted in 1983. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect itself, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made an oil-and-water display fast enough for video."
+msgstr "在第一站，电压让薄片弯曲，顶起一根小针。在这里，电压让水把油推到一边。苏珊·哈克伍德和杰拉尔多·贝尼于1981年在贝尔实验室提出基于这种效应的显示器。同一年，他们发表了论文并申请了专利。专利于1983年获得授权。剑桥大学科学与政策中心认为，这个效应的名字“电润湿”是哈克伍德起的。铭牌上的年份2003年，是荷兰的一家实验室把油水式显示器做到能放视频的那一年。"
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13863,14 +13863,14 @@ msgstr "一层一层地叠"
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.1"
-msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves ions, electrically charged atoms or molecules. Their movement changes the chemistry of the printed film, and it darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label uses the same principle to control how much light passes through."
-msgstr "这张印刷标签显示的是整点过后的分钟数。在这个展厅里，电压先是移动了颜料，后来移动了油。在这里，它移动的是离子，也就是带电的原子或分子。离子的移动改变印刷薄膜的化学性质，薄膜就变深。等分钟数变化。旧数字渐渐褪去，新数字在几秒钟里慢慢变深。标签后面的那块玻璃用同样的原理调节透光量。"
+msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves ions, electrically charged atoms or molecules. Their movement changes the chemistry of the printed film, and it darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label uses the same principle to control how much light passes through. Think of a dimming car mirror or an aircraft window that darkens at the touch of a button."
+msgstr "这张印刷标签显示的是整点过后的分钟数。在这个展厅里，电压先是移动了颜料，后来移动了油。在这里，它移动的是离子，也就是带电的原子或分子。离子的移动改变印刷薄膜的化学性质，薄膜就变深。等分钟数变化。旧数字渐渐褪去，新数字在几秒钟里慢慢变深。标签后面的那块玻璃用同样的原理调节透光量。 想想能自动变暗的汽车后视镜，或者按下按钮就会变暗的飞机舷窗。"
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.2"
-msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built electrochromic films one molecular layer at a time. His 2003 thesis found generally better contrast and switching than in films of the same materials made by other methods. Paula Hammond is named on the thesis as his supervisor."
-msgstr "铭牌上写着德布。他从上世纪六十年代开始研究氧化钨薄膜，这些研究开创了这类显示器。在麻省理工学院，葆拉·哈蒙德指导研究生迪恩·德隆尚制作电致变色薄膜，一层分子一层分子地叠。他2003年的学位论文显示，与用相同材料通过其他方法制成的薄膜相比，这些薄膜的对比度和切换性能总体更好。葆拉·哈蒙德的名字作为论文指导老师写在上面。"
+msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built electrochromic films one molecular layer at a time. His 2003 thesis found generally better contrast and switching than in films of the same materials made by other methods. They also published research together in 2001. Hammond is named on the thesis as his supervisor."
+msgstr "铭牌上写着艾斯·凯·德布。他从上世纪六十年代开始研究氧化钨薄膜，这些研究开创了这类显示器。在麻省理工学院，葆拉·哈蒙德指导研究生迪恩·德隆尚制作电致变色薄膜，一层分子一层分子地叠。他2003年的学位论文显示，与用相同材料通过其他方法制成的薄膜相比，这些薄膜的对比度和切换性能总体更好。两人还在2001年共同发表过研究成果。哈蒙德的名字作为论文指导老师写在上面。"
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
