@@ -2,7 +2,7 @@
 // pixel of the museum with four sub-pixels, in red lead, cobalt, turquoise and chrome yellow (halls 2, 3, 6 and 4).
 // The reasoning is in docs/brand. This file is the one drawing: the header draws it from here, and
 // scripts/icons.ts writes the files in public/icons and the plate on public/og.jpg from it.
-// Even the smallest tab keeps all four letters, enlarged within their plates.
+// Even the smallest tab keeps all four letters, enlarged within their plates, and there the M is drawn by hand.
 
 const INK = '#14171a';
 const WHITE = '#ffffff';
@@ -26,18 +26,26 @@ const LETTER = {
 
 const n = (v: number) => String(Math.round(v * 100) / 100);
 
+// The M of a browser tab, on a plate of 256 by 256. At 16 pixels a plate is 8 pixels across, and the M of the typeface,
+// whose thin strokes meet at the foot, fills in there and reads as an H. This one is 6 pixels wide with its stems on
+// the pixel grid, and its strokes meet above the middle, so that at 16 pixels the top shows a notch and the foot stays open.
+const TAB_M = 'M32 220V36H76L128 100L180 36H224V220H180V76L128 140L76 76V220Z';
+
 /** The parts of one plate, its top left corner at x, y and its side s: the enamel, the thin line inside its edge, the letter. */
 function plate(i: number, x: number, y: number, s: number, round = 0, tab = false): { enamel: string; line: string; letter: string } {
   const [letter, enamel, ink] = PLATES[i];
-  // At 16 pixels each plate is 8 pixels across. Give each letter about 4 by 6 pixels,
-  // centred on the outlines (50, 52) and a little wider to keep the counters open.
-  const transform = tab
-    ? `translate(${x + s / 2} ${y + s / 2}) scale(4.2 3.6) translate(-50 -52)`
-    : `translate(${n(x)} ${n(y)}) scale(${n(s / 100)})`;
+  // At 16 pixels each plate is 8 pixels across. U, A and D get about 4 by 6 pixels each, centred on the
+  // outlines (50, 52) and a little wider to keep the counters open. The M has its own drawing, TAB_M.
+  const drawn = tab && letter === 'M';
+  const transform = drawn
+    ? `translate(${n(x)} ${n(y)}) scale(${n(s / 256)})`
+    : tab
+      ? `translate(${x + s / 2} ${y + s / 2}) scale(4.2 3.6) translate(-50 -52)`
+      : `translate(${n(x)} ${n(y)}) scale(${n(s / 100)})`;
   return {
     enamel: `<rect x="${n(x)}" y="${n(y)}" width="${n(s)}" height="${n(s)}"${round ? ` rx="${n(s * round)}"` : ''} fill="${enamel}"/>`,
     line: `<rect x="${n(x + s * 0.065)}" y="${n(y + s * 0.065)}" width="${n(s * 0.87)}" height="${n(s * 0.87)}" rx="${n(s * 0.05)}" fill="none" stroke="${ink}" stroke-opacity=".62" stroke-width="${n(s * 0.018)}"/>`,
-    letter: `<path transform="${transform}" fill="${ink}" d="${LETTER[letter]}"/>`,
+    letter: `<path transform="${transform}" fill="${ink}" d="${drawn ? TAB_M : LETTER[letter]}"/>`,
   };
 }
 
