@@ -15,6 +15,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Download original and encode excerpt
         run: |
           curl -fL --retry 3 -A 'MuseumOfAlternativeDisplays/1.0 (https://altdisplays.com/)' 'https://upload.wikimedia.org/wikipedia/commons/b/bf/Video_of_warm-up_process_of_soviet_tube_oscilloscope_from_1963_-_%D0%9E%D1%81%D1%86%D0%B8%D0%BB%D0%BE%D0%B3%D1%80%D0%B0%D1%84_%D0%A11-5.webm' -o "$RUNNER_TEMP/original.webm"
