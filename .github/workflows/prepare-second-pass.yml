@@ -1,4 +1,4 @@
-name: Prepare second-pass exhibit review (instrument assembly)
+name: Prepare second-pass exhibit review (batched)
 on:
   push:
     branches: ['review/gap-fidelity-second-pass']
@@ -10,7 +10,12 @@ concurrency:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 85
+    # Ordinary review pushes run only targeted visual tests. Request release-level
+    # asset generation once the reviewer approves the visuals: [model-final].
+    timeout-minutes: ${{ contains(github.event.head_commit.message, '[model-final]') && 60 || 15 }}
+    env:
+      REVIEW_FINAL: ${{ contains(github.event.head_commit.message, '[model-final]') && '1' || '0' }}
+      REVIEW_BATCH_VERIFY: ${{ contains(github.event.head_commit.message, '[verify-batch]') && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,38 +58,64 @@ jobs:
           export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
           curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
           export IDS=aerial-imaging-plate,grating-light-valve,ferrofluid-display,photochromic-paint
-          node scripts/model-review.mjs --check
-          OUT=.shots/second-pass node scripts/model-review.mjs --angles
-          OUT=.shots/second-pass node scripts/model-review.mjs --details
-          OUT=.shots/second-pass node scripts/model-review.mjs --counts
-          # Stage views in both lighting modes, with independent fresh instances.
-          for light in day night; do
-            for phase in 0 1 3 7 11 13.8; do
-              REVIEW_LIGHTS="$light" REVIEW_PHASE="$phase" OUT=".shots/second-pass/stage/$light/$phase/close" node scripts/model-review.mjs
-              REVIEW_LIGHTS="$light" REVIEW_PHASE="$phase" REVIEW_HOME=1 OUT=".shots/second-pass/stage/$light/$phase/home" node scripts/model-review.mjs
-            done
-          done
-          # Capture a genuine 12:38 to 12:39 transition, not a recirculation of the same digits.
-          for light in day night; do
-            for phase in 12 16 19 21 23; do
-              IDS=ferrofluid-display REVIEW_MINUTE_CHANGE=1 REVIEW_LIGHTS="$light" REVIEW_PHASE="$phase" OUT=".shots/second-pass/minute-transition/$light/$phase/close" node scripts/model-review.mjs
-              IDS=ferrofluid-display REVIEW_MINUTE_CHANGE=1 REVIEW_LIGHTS="$light" REVIEW_PHASE="$phase" REVIEW_HOME=1 OUT=".shots/second-pass/minute-transition/$light/$phase/home" node scripts/model-review.mjs
-            done
-          done
-          # Sample a complete GLV sweep more densely to show both optical states.
-          for light in day night; do
-            for phase in 0 0.2 0.4 0.6 0.8 1 1.2 1.4 1.6 1.8 2 2.2 2.4; do
-              IDS=grating-light-valve REVIEW_LIGHTS="$light" REVIEW_PHASE="$phase" OUT=".shots/second-pass/glv-sweep/$light/$phase/close" node scripts/model-review.mjs
-            done
-          done
+          time node scripts/model-review.mjs --check
+          time OUT=.shots/second-pass node scripts/model-review.mjs --angles
+          time OUT=.shots/second-pass node scripts/model-review.mjs --details
+          time OUT=.shots/second-pass node scripts/model-review.mjs --counts
+          mode=quick
+          if [ "$REVIEW_FINAL" = 1 ]; then mode=full; fi
+          time OUT=.shots/second-pass node scripts/model-review.mjs --matrix="$mode"
+          # Verify the new batching path once, on request, against the old
+          # independent browser/stage path. Keep the paired actual screenshots.
+          if [ "$REVIEW_BATCH_VERIFY" = 1 ]; then
+            time REVIEW_LIGHTS=day REVIEW_PHASE=3 OUT=.shots/second-pass/standalone/day/3/close node scripts/model-review.mjs
+            time REVIEW_LIGHTS=night REVIEW_PHASE=3 REVIEW_HOME=1 OUT=.shots/second-pass/standalone/night/3/home node scripts/model-review.mjs
+            python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageChops, ImageStat
+          import json
+          root = Path('.shots/second-pass')
+          ids = ('aerial-imaging-plate','grating-light-valve','ferrofluid-display','photochromic-paint')
+          results = []
+          for view in ('day/3/close','night/3/home'):
+              for id in ids:
+                  a = root / 'stage' / view / id
+                  b = root / 'standalone' / view / id
+                  counts_a = json.loads(a.with_suffix('.json').read_text())
+                  counts_b = json.loads(b.with_suffix('.json').read_text())
+                  if counts_a != counts_b:
+                      raise SystemExit(f'{id} {view}: draw counts differ: {counts_a} vs {counts_b}')
+                  im_a = Image.open(a.with_suffix('.webp')).convert('RGB')
+                  im_b = Image.open(b.with_suffix('.webp')).convert('RGB')
+                  if im_a.size != im_b.size:
+                      raise SystemExit(f'{id} {view}: image dimensions differ')
+                  diff = ImageChops.difference(im_a, im_b)
+                  mean = sum(ImageStat.Stat(diff).mean) / 3
+                  hist = diff.convert('L').histogram()
+                  changed = sum(hist[17:]) / (im_a.width * im_a.height)
+                  record = dict(id=id, view=view, dimensions=list(im_a.size), mean_absolute_rgb_difference=mean, fraction_luma_difference_above_16=changed, counts=counts_a)
+                  results.append(record)
+                  print(json.dumps(record))
+          (root / 'batch-equivalence.json').write_text(json.dumps(results, indent=2) + '\n')
+          # Allow small driver/encoding variation, but fail substantial image
+          # drift. The paired images also receive visual inspection.
+          bad = [r for r in results if r['mean_absolute_rgb_difference'] > 2 or r['fraction_luma_difference_above_16'] > 0.015]
+          if bad:
+              raise SystemExit('Batch equivalence exceeded tolerance: ' + json.dumps(bad))
+          PY
+          fi
           git rev-parse HEAD > .shots/second-pass/source-head.txt
-          npm run posters
-          ONLY=pieces npm run cutouts
-          unset IDS
-          ONLY=sheets npm run cutouts
-          ONLY=stills npm run cutouts
-          python3 scripts/og.py
+          # Preview runs deliberately leave published assets untouched.
+          if [ "$REVIEW_FINAL" = 1 ]; then
+            time npm run posters
+            time ONLY=pieces npm run cutouts
+            unset IDS
+            time ONLY=sheets npm run cutouts
+            time ONLY=stills npm run cutouts
+            time python3 scripts/og.py
+          fi
       - name: Commit generated assets and validate exact head
+        if: env.REVIEW_FINAL == '1'
         run: |
           git add po public/posters public/cutouts public/walk-*.webp public/og public/og.jpg src/three/walk/glows.ts
           git rm .github/workflows/prepare-second-pass.yml
@@ -96,6 +127,7 @@ jobs:
           python3 scripts/crawl.py dist
           git rev-parse HEAD | tee .shots/second-pass/validated-head.txt
       - name: Classroom trial and screenshots
+        if: env.REVIEW_FINAL == '1'
         run: |
           export SITE=http://127.0.0.1:4173/
           export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
@@ -146,4 +178,5 @@ jobs:
           path: .shots/second-pass/
           include-hidden-files: true
       - name: Push exact validated draft revision
+        if: env.REVIEW_FINAL == '1'
         run: git push origin HEAD:refs/heads/review/gap-fidelity-second-pass
