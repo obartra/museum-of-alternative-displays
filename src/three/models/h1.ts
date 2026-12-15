@@ -1249,3 +1249,46 @@ export function waterCurtain(): Built {
     },
   };
 }
+
+/** Enlarged droplet shift register after US3972595A. The edge reservoir is
+ * schematic; the displayed droplets move one cell per field rotation. */
+export function ferrofluidDisplay(): Built {
+  const root = G.group(), W = 2.65, H = 0.96, Y = 0.89, P = 0.087;
+  const grid = dots('00:00'), C = grid.w, R = grid.h;
+  const caseMat = M.dark(), white = M.plastic(0xe5e1d5, 0.85);
+  root.add(G.rbox(W + 0.2, 0.09, 0.64, 0.025, caseMat, [0, 0.045, 0]));
+  root.add(G.rbox(W + 0.12, H + 0.10, 0.18, 0.035, caseMat, [0,Y,-0.09]));
+  root.add(G.box(W, H, 0.025, white, [0,Y,0.013],0.009));
+  for (const x of [-0.92,0.92]) root.add(G.box(0.10,0.39,0.18, M.steel(), [x,0.27,-0.10],0.015));
+  const xAt = (c: number) => (c - (C - 1)/2) * P;
+  const yAt = (r: number) => Y + ((R - 1)/2-r)*P;
+  const tracks = new Swarm(new THREE.BoxGeometry(P*0.82,0.017,0.007), M.plastic(0xb3b3ad,0.9), C*R);
+  for(let r=0;r<R;r++) for(let c=0;c<C;c++) tracks.put(r*C+c,xAt(c),yAt(r),0.032,0,0,(c%2?1:-1)*0.28);
+  tracks.done(); root.add(tracks.mesh);
+  // Feed and return channels lie beyond the viewing rows, joined by the upper reservoir.
+  const reservoir = M.plastic(0x272b2c,0.42), side = xAt(C-1)+P*1.25;
+  for(const x of [-side,side]) root.add(G.box(P*1.6,H-0.13,0.06,reservoir,[x,Y,0.043],0.008));
+  root.add(G.box(side*2+P*1.5,0.085,0.06,reservoir,[0,Y+H/2-0.07,0.043],0.008));
+  const drops = new Swarm(new THREE.SphereGeometry(P*0.39,16,10),M.plastic(0x111315,0.22),R*(C+1));
+  drops.mesh.userData.noShadow=true; root.add(drops.mesh);
+  const front = G.box(W,H,0.014,M.glass(0xb9c9c6,0.09),[0,Y,0.105],0.005); root.add(front);
+  let cycle=-1, before=now().hhmm, after=before;
+  return {root, inDark:'vanishes',view:[10,9],views:{drops:{at:[-0.85,Y+0.15,1.08],to:[-0.85,Y,0.04],fov:32}},
+    update:({t})=>{
+      const k=Math.floor(t/12), phase=t%12;
+      if(k!==cycle){before=cycle<0?now().hhmm:after;after=now().hhmm;cycle=k;}
+      const a=dots(before), b=dots(after);
+      const n=Math.min(C,Math.max(0,(phase-4)*C/5)), shift=Math.floor(n), f=n-shift;
+      let j=0;
+      for(let r=0;r<R;r++){
+        for(let c=0;c<C;c++) {
+          const from=c-shift;
+          const on=from>=0?a.on(from,r):b.on(C+from,r);
+          if(on) drops.put(j++,xAt(c+f),yAt(r),0.066,0,0,0,1,1,0.49);
+        }
+        if(shift<C && f>0 && b.on(C-1-shift,r)) drops.put(j++,xAt(-1+f),yAt(r),0.066,0,0,0,1,1,0.49);
+      }
+      drops.mesh.count=j; drops.done();
+    },
+  };
+}

@@ -2,6 +2,9 @@
 export interface PersonLink { url: string; label: string; kind: 'biography' | 'profile' | 'record' }
 
 export const personLinks: Record<string, PersonLink> = {
+  "Lubomyr T. Romankiw": { url: 'https://patents.google.com/patent/US3972595A/en', label: 'Ferrofluid display patent, 1976', kind: 'record' },
+  "Marko M. G. Slusarczuk": { url: 'https://patents.google.com/patent/US3972595A/en', label: 'Ferrofluid display patent, 1976', kind: 'record' },
+  "David A. Thompson": { url: 'https://patents.google.com/patent/US3972595A/en', label: 'Ferrofluid display patent, 1976', kind: 'record' },
   "Georges Claude": {
     "url": "https://en.wikipedia.org/wiki/Georges_Claude",
     "label": "Georges Claude, Wikipedia",

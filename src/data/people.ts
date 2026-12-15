@@ -16,6 +16,7 @@ export interface Credit { people: Entry[]; note?: string; sources?: Source[] }
 
 /** Who made each piece. A piece with no named maker has no entry. */
 export const people: Record<string, Credit> = {
+  'ferrofluid-display': { people: [{ who: ["Lubomyr T. Romankiw","Marko M. G. Slusarczuk","David A. Thompson"], did: "Named as inventors on the 1976 ferrofluid display patent." }] },
   'split-flap': {
     people: [
       { who: ['Gino Valle'], did: 'Designer credited with the form of the boards made by Solari.' },

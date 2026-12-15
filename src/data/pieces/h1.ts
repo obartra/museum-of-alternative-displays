@@ -123,4 +123,13 @@ export const h1: Piece[] = [
     look: 'The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark.',
     sources: [wiki('Drone_art', 'Drone art'), src('press', 'KMel Robotics Uses Vicon System for Live Robotic Light Show, Computer Graphics World (2012)', 'https://cgw.com/Press-Center/Web-Exclusives/2012/KMel-Robotics-Uses-Vicon-System-for-Live-Robotic.aspx'), src('maker', 'Meet your creator (2012), Memo Akten', 'https://www.memo.tv/?p=73172'), src('lab', 'Drone 100: A World Record with 100 Points, Ars Electronica', 'https://ars.electronica.art/aeblog/?p=20615')],
   },
+  {
+    id: 'ferrofluid-display', hall: 1, name: "Ferrofluid display", year: 1976, origin: "IBM, USA",
+    status: 'lab', statusNote: "The 1976 patent describes a proposed droplet display.", principle: 'moves', needs: ['daylight'],
+    lead: "Black droplets of magnetic liquid move through a clear liquid to form an image.",
+    how: ["A rotating magnetic field draws droplets along rows of magnetisable shapes. A switch at the start of each row selects which droplets enter.","The droplets shift across the display, pause to form a picture, then return to a reservoir. No droplet is used up."],
+    good: ["Makes dark dots readable in daylight","Can move the whole picture by shifting the rows"], bad: ["Needs sealed liquids and magnetic drive","Switching speed depends on the motion of the droplets"],
+    look: "Watch the clock hold still, then see its dots shift as a new clock enters from the left.",
+    sources: [src('patent', 'Romankiw, Slusarczuk and Thompson, US3972595A (1976)', 'https://patents.google.com/patent/US3972595A/en')],
+  },
 ];

@@ -19,6 +19,7 @@ export const builders: Record<string, () => Built> = {
   'shape-display': h1.shapeDisplay,
   'braille-display': h1.braille,
   'drone-show': h1.droneShow,
+  'ferrofluid-display': h1.ferrofluidDisplay,
   'cathode-ray-tube': h2.crt,
   'colour-wheel-television': h2.colourWheel,
   'vector-display': h2.vector,
