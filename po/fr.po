@@ -2884,7 +2884,7 @@ msgstr "Artiste inconnu"
 #. Headings on the page of a piece. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.sound.credit"
 msgid "Recording: {a}{title}{/a} by {by}, {licence}"
-msgstr "Enregistrement : {a}{title}{/a}, par {by}, {licence}"
+msgstr "Enregistrement : {a}{title}{/a}, par {by}, {licence}"
 
 #: interface
 #. Interface.
@@ -3418,7 +3418,7 @@ msgstr "Ouverture de la visite."
 #. The walk through the halls in 3D.
 msgctxt "ui.walk.fail.graphics"
 msgid "This browser could not start 3D graphics, so the hall stays a picture. Every hall is also a page: the numbers at the top lead to them."
-msgstr "Ce navigateur n’a pas pu démarrer les graphismes 3D, la salle reste donc une image. Chaque galerie est aussi une page : les numéros en haut y mènent."
+msgstr "Ce navigateur n’a pas pu démarrer les graphismes 3D, la salle reste donc une image. Chaque galerie est aussi une page : les numéros en haut y mènent."
 
 #: interface
 #. The walk through the halls in 3D.
@@ -3778,7 +3778,7 @@ msgstr "Cette langue demande une connexion la première fois qu’on la choisit.
 #. Page shown for an address that does not exist. Keep the words in curly brackets as they are.
 msgctxt "ui.missing.near"
 msgid "Did you mean {a}{name}{/a}?"
-msgstr "Vouliez-vous dire {a}{name}{/a} ?"
+msgstr "Vouliez-vous dire {a}{name}{/a} ?"
 
 #: interface
 #. Page shown for an address that does not exist. Keep the words in curly brackets as they are.
@@ -3820,7 +3820,7 @@ msgstr "Partager"
 #. Headings on the page of a piece. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.line"
 msgid "Trail: {name}"
-msgstr "Parcours : {name}"
+msgstr "Parcours : {name}"
 
 #: interface
 #. People page.
@@ -3916,7 +3916,7 @@ msgstr "Garder la voix de la guide dans cette langue, {mb} Mo"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.keep.going"
 msgid "Fetching: {n} of {of}"
-msgstr "Téléchargement : {n} sur {of}"
+msgstr "Téléchargement : {n} sur {of}"
 
 #: interface
 #. About page.
@@ -3964,7 +3964,7 @@ msgstr "Visite courte, {n} sur {of}"
 #. Interface. Keep the words in curly brackets as they are.
 msgctxt "ui.visit.next"
 msgid "Next: {name}"
-msgstr "Suivante : {name}"
+msgstr "Suivante : {name}"
 
 #: interface
 #. Interface.
@@ -3982,19 +3982,19 @@ msgstr "Quitter la visite"
 #. Interface.
 msgctxt "ui.visit.note.1"
 msgid "Nothing here makes light. Every character is a pair of real flaps, and the board holds its message with no power at all. What it gives up: it shows only what is printed on its flaps."
-msgstr "Ici, rien ne produit de lumière. Chaque caractère est une paire de vraies palettes, et le panneau garde son message sans aucune alimentation. Ce qu’il y perd : il n’affiche que ce qui est imprimé sur ses palettes."
+msgstr "Ici, rien ne produit de lumière. Chaque caractère est une paire de vraies palettes, et le panneau garde son message sans aucune alimentation. Ce qu’il y perd : il n’affiche que ce qui est imprimé sur ses palettes."
 
 #: interface
 #. Interface.
 msgctxt "ui.visit.note.2"
 msgid "Here every point makes its own light. Switch the daylight off: the black parts of the panel disappear into the dark and the colours stay. What it gives up: lit pixels age, so a still picture leaves a ghost."
-msgstr "Ici, chaque point produit sa propre lumière. Éteignez la lumière du jour : les parties noires de l’écran disparaissent dans l’obscurité et les couleurs restent. Ce qu’il y perd : les pixels allumés vieillissent, et une image fixe laisse un fantôme."
+msgstr "Ici, chaque point produit sa propre lumière. Éteignez la lumière du jour : les parties noires de l’écran disparaissent dans l’obscurité et les couleurs restent. Ce qu’il y perd : les pixels allumés vieillissent, et une image fixe laisse un fantôme."
 
 #: interface
 #. Interface.
 msgctxt "ui.visit.note.3"
 msgid "This page makes no light. It borrows the light of the room, like print, and uses power only to change the page. Switch the daylight off: the page is still there, but you cannot read it."
-msgstr "Cette page ne produit pas de lumière. Elle emprunte celle de la salle, comme un imprimé, et ne consomme de l’électricité que pour changer de page. Éteignez la lumière du jour : la page est toujours là, mais vous ne pouvez plus la lire."
+msgstr "Cette page ne produit pas de lumière. Elle emprunte celle de la salle, comme un imprimé, et ne consomme de l’électricité que pour changer de page. Éteignez la lumière du jour : la page est toujours là, mais vous ne pouvez plus la lire."
 
 #: interface
 #. Interface.
@@ -4036,7 +4036,7 @@ msgstr "La licence ne couvre ni les portraits, ni les enregistrements de la visi
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.changed"
 msgid "Last changed on {date}."
-msgstr "Dernière modification : {date}."
+msgstr "Dernière modification : {date}."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -5254,7 +5254,7 @@ msgstr "Ont breveté des points braille soulevés par la flexion de lames piézo
 #. People section: what Klaus Peter Schönherr did. The names stand above this line.
 msgctxt "piece.braille-display.people.2"
 msgid "Invented in 1975 a braille element that could show and erase characters, by a collector's history; piezoelectric, by the National Federation of the Blind. His firm's terminal served Tübingen University from 1976."
-msgstr "A inventé en 1975 un élément braille capable d’afficher et d’effacer des caractères, selon l’histoire d’un collectionneur ; piézoélectrique, selon la National Federation of the Blind. Le terminal de sa firme a servi à l’université de Tübingen dès 1976."
+msgstr "A inventé en 1975 un élément braille capable d’afficher et d’effacer des caractères, selon l’histoire d’un collectionneur ; piézoélectrique, selon la National Federation of the Blind. Le terminal de sa firme a servi à l’université de Tübingen dès 1976."
 
 #: hall-1/braille-display
 #. People section: what James Bryce did. The names stand above this line.
@@ -5902,7 +5902,7 @@ msgstr "Ingénieur électricien mexicain. Il a breveté l’adaptateur au Mexiqu
 #. People section: what A. Frankenstein, W. von Jaworski did. The names stand above this line.
 msgctxt "piece.colour-wheel-television.people.2"
 msgid "Named on German patent 172 376: selenium cells, mirrors and turning discs of red, blue and yellow glass. Histoire de la télévision dates it 20 August 1904, the VDE their proposals 1903."
-msgstr "Nommés sur le brevet allemand 172 376 : cellules au sélénium, miroirs et disques tournants de verre rouge, bleu et jaune. Histoire de la télévision le date du 20 août 1904, le VDE date leurs propositions de 1903."
+msgstr "Nommés sur le brevet allemand 172 376 : cellules au sélénium, miroirs et disques tournants de verre rouge, bleu et jaune. Histoire de la télévision le date du 20 août 1904, le VDE date leurs propositions de 1903."
 
 #: hall-2/colour-wheel-television
 #. People section: what Peter Goldmark did. The names stand above this line.
@@ -12844,7 +12844,7 @@ msgstr "La salle est ouverte de votre côté, comme l’était la première. Un 
 #. A short story about the piece, under the heading Worth knowing.
 msgctxt "piece.cave.fact"
 msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
-msgstr "Le phosphore vert des tubes de projection de l’époque luisait trop longtemps pour des lunettes à obturation, si bien que chaque œil voyait les deux images. Jusqu’à l’arrivée de tubes spéciaux, les expériences de 1991 ont été faites en bleu, en rouge et en nuances de magenta."
+msgstr "Le luminophore vert des tubes de projection de l’époque luisait trop longtemps pour des lunettes à obturation, si bien que chaque œil voyait les deux images. Jusqu’à l’arrivée de tubes spéciaux, les expériences de 1991 ont été faites en bleu, en rouge et en nuances de magenta."
 
 #: hall-7/cave
 #. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
@@ -13270,13 +13270,13 @@ msgstr "Cet afficheur se lit au toucher. Des rangées de picots montent et desce
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.2"
 msgid "Under each dot is a crystal that bends when a voltage reaches it, and a lever turns that small bend into the rise of a pin. Andrée Tretiakoff's name is on the patent for it, beside Oleg Tretiakoff's: a United States patent filed in 1975, which goes back to a French filing of August 1974."
-msgstr "Sous chaque point se trouve un cristal qui se courbe quand une tension l’atteint, et un levier transforme cette petite courbure en montée d’un picot. Le nom d’Andrée Tretiakoff figure sur le brevet, à côté de celui d’Oleg Tretiakoff : un brevet américain déposé en 1975, qui remonte à une demande française d’août 1974."
+msgstr "Sous chaque point se trouve un cristal qui se courbe quand une tension l’atteint, et un levier transforme cette petite courbure en montée d’un picot. Le nom d’Andrée Tretiakoff figure sur le brevet, à côté de celui d’Oleg Tretiakoff : un brevet américain déposé en 1975, qui remonte à une demande française d’août 1974."
 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.3"
 msgid "It is the only piece in the museum that needs no light at all. The next is the cathode ray tube in hall 2. The woman there is on no patent: a news agency kept her part."
-msgstr "C’est la seule pièce du musée qui n’a besoin d’aucune lumière. La prochaine est le tube cathodique de la galerie 2. La femme qui s’y trouve ne figure sur aucun brevet : c’est une agence de presse qui a gardé sa part."
+msgstr "C’est la seule pièce du musée qui n’a besoin d’aucune lumière. La prochaine est le tube cathodique de la galerie 2. La femme qui s’y trouve ne figure sur aucun brevet : c’est une agence de presse qui a gardé sa part."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: the title of this part.
@@ -13366,7 +13366,7 @@ msgstr "Regardez la toile. Une flamme brûle derrière, et trois figures plates 
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.shadow-play.text.2"
 msgid "Nobody knows who first did this. It is recorded in Java and in China about a thousand years ago, and it is performed today. Holes cut through a figure let the light pass and draw an eye or a feather inside the shadow. In Berlin, Lotte Reiniger cut figures from black card and filmed them a frame at a time. Her Adventures of Prince Achmed, of 1926, is the oldest surviving animated feature, and her name is in its credits for the silhouettes. Stay a minute: the cloth plays a second act in her manner."
-msgstr "Personne ne sait qui l’a fait en premier. C’est attesté à Java et en Chine il y a environ mille ans, et on le joue encore aujourd’hui. Des trous découpés dans une figure laissent passer la lumière et dessinent un œil ou une plume dans l’ombre. À Berlin, Lotte Reiniger découpait des figures dans du carton noir et les filmait image par image. Ses Aventures du prince Ahmed, de 1926, sont le plus ancien long métrage d’animation conservé, et son nom figure au générique pour les silhouettes. Restez une minute : la toile joue un second acte à sa manière."
+msgstr "Personne ne sait qui l’a fait en premier. C’est attesté à Java et en Chine il y a environ mille ans, et on le joue encore aujourd’hui. Des trous découpés dans une figure laissent passer la lumière et dessinent un œil ou une plume dans l’ombre. À Berlin, Lotte Reiniger découpait des figures dans du carton noir et les filmait image par image. Ses Aventures du prince Ahmed, de 1926, sont le plus ancien long métrage d’animation conservé, et son nom figure au générique pour les silhouettes. Restez une minute : la toile joue un second acte à sa manière."
 
 #: tour-women
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13462,7 +13462,7 @@ msgstr "Voici 12 cellules, fortement agrandies. Chacune contient une goutte d�
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.2"
 msgid "At the first stop a voltage bent a crystal and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed this display at Bell Laboratories in 1981, in a paper and a patent the same year. Hackwood's name went further: Cambridge's Centre for Science and Policy credits her with naming the effect, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made it fast enough for video."
-msgstr "À la première étape, une tension courbait un cristal et soulevait un picot. Ici, une tension amène l’eau à repousser l’huile. Susan Hackwood et Gerardo Beni ont proposé cet afficheur aux Bell Laboratories en 1981, dans un article et un brevet de la même année. Le nom de Hackwood est allé plus loin : le Centre for Science and Policy de Cambridge lui attribue le nom de l’effet, l’électromouillage. L’année de la plaque, 2003, est celle où un laboratoire des Pays-Bas l’a rendu assez rapide pour la vidéo."
+msgstr "À la première étape, une tension courbait un cristal et soulevait un picot. Ici, une tension amène l’eau à repousser l’huile. Susan Hackwood et Gerardo Beni ont proposé cet afficheur aux Bell Laboratories en 1981, dans un article et un brevet de la même année. Le nom de Hackwood est allé plus loin : le Centre for Science and Policy de Cambridge lui attribue le nom de l’effet, l’électromouillage. L’année de la plaque, 2003, est celle où un laboratoire des Pays-Bas l’a rendu assez rapide pour la vidéo."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13810,7 +13810,7 @@ msgstr "Une visionneuse à main est fixée sur un pied, avec une carte stéréos
 #. Guided tour, at the piece Stereoscope and 3D glasses: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.stereoscope.text.2"
 msgid "The plate names Charles Wheatstone, who published the stereoscope in London in 1838. Two people on this label came much later. Charles Harrison was an industrial designer in Chicago. In 1957 or 1958 he redesigned the View-Master, a stereoscope for the hand, in light moulded plastic. His record is the object itself: sold from 1962, it went from a photographer's accessory to a children's toy. Kenneth Dunkley is a physicist in Pennsylvania, and his record is a patent. His patent of 1989 is for viewing glasses with no lenses: two pinholes and two empty frames. The patent says that they give an ordinary flat picture the look of depth."
-msgstr "La plaque porte le nom de Charles Wheatstone, qui a publié le stéréoscope à Londres en 1838. Deux personnes de cette fiche sont venues bien plus tard. Charles Harrison était designer industriel à Chicago. En 1957 ou 1958, il a redessiné le View-Master, un stéréoscope à main, en plastique moulé léger. Sa trace, c’est l’objet lui-même : vendu à partir de 1962, il est passé d’accessoire de photographe à jouet d’enfant. Kenneth Dunkley est physicien en Pennsylvanie, et sa trace est un brevet. Son brevet de 1989 porte sur des lunettes sans verres : deux trous d’épingle et deux cadres vides. Le brevet affirme qu’elles donnent une impression de profondeur à une image plate ordinaire."
+msgstr "La plaque porte le nom de Charles Wheatstone, qui a publié le stéréoscope à Londres en 1838. Deux personnes de cette fiche sont venues bien plus tard. Charles Harrison était designer industriel à Chicago. En 1957 ou 1958, il a redessiné le View-Master, un stéréoscope à main, en plastique moulé léger. Sa trace, c’est l’objet lui-même : vendu à partir de 1962, il est passé d’accessoire de photographe à jouet d’enfant. Kenneth Dunkley est physicien en Pennsylvanie, et sa trace est un brevet. Son brevet de 1989 porte sur des lunettes sans verres : deux trous d’épingle et deux cadres vides. Le brevet affirme qu’elles donnent une impression de profondeur à une image plate ordinaire."
 
 #: tour-black
 #. Guided tour, at the piece Stereoscope and 3D glasses: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.

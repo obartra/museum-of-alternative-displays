@@ -16,10 +16,11 @@
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { creditLine, terms, usPatent, usPublicDomain } from '../src/archive-credit';
 import { brief } from '../src/brief';
 import { news } from '../src/data/news';
 import { halls } from '../src/data/halls';
-import { media, type Media } from '../src/data/media';
+import { media, type Media, type MediaCredit } from '../src/data/media';
 import { inHall, pieces } from '../src/data/pieces';
 import { people, type Credit } from '../src/data/people';
 import { personLinks } from '../src/data/person-links';
@@ -46,6 +47,22 @@ const person = (name: string): Record<string, string> => {
   const link = personLinks[name];
   return { '@type': 'Person', name, ...(link && /^https:\/\/[a-z]+\.wikipedia\.org\//.test(link.url) ? { sameAs: link.url } : {}) };
 };
+/** Keep the archive's own rights statement. A public domain drawing has no copyright owner to name. */
+function imageRights(c: MediaCredit) {
+  const creators = c.creators === 'organisation'
+    ? [{ '@type': 'Organization', name: c.author }]
+    : (c.creators ?? [c.author]).map((name) => ({ '@type': 'Person', name }));
+  const license = terms(c);
+  const copyrightNotice = c.attribution ?? (usPublicDomain(c) ? 'Public domain in the United States'
+    : c.licence === 'Public domain' ? c.licence
+    : c.licence === 'CC0 1.0' ? 'CC0 1.0 Universal Public Domain Dedication' : `${c.author}, ${c.licence}`);
+  return {
+    creditText: c.attribution ?? c.author, copyrightNotice, license,
+    isBasedOn: c.source, acquireLicensePage: usPatent(c) ? license : c.source,
+    ...(creators.length ? { creator: creators.length === 1 ? creators[0] : creators } : {}),
+  };
+}
+
 /** A name in the plain words, as a link to the person's own page in the museum. `pre` is the folder of the language. */
 const personName = (name: string, pre = ''): string => {
   const who = personByName(name);
@@ -127,6 +144,13 @@ const rich = (text: string, links: Record<string, string>): string =>
 /** The pages of one language. Addresses in them are written from the museum's folder: the `base` of the page points there. */
 function pagesOf(w: Speech, site: string): Own[] {
   const out: Own[] = [];
+  // A social preview can be a different file or even a fallback for a missing portrait.
+  // Describe the model image on the page independently of the social card.
+  const modelImage = (file: string, width: number, height: number) => ({
+    '@type': 'ImageObject', url: file, contentUrl: file, width, height,
+    creator: { '@type': 'Person', name: AUTHOR }, creditText: `${AUTHOR}, ${en['site.name']}`,
+    copyrightNotice: `© 2026 ${AUTHOR}`, license: LICENCE, acquireLicensePage: site + w.pre + 'about/',
+  });
   const titled = (page: string) => w.ui('title.page', { page, site: w.ui('site.name') });
   const hallName = (hall: Hall) => w.ui('nav.hall', { n: hall.id, name: w.hall(hall).name });
   const year = (p: Piece) => w.piece(p).yearText ?? String(p.year);
@@ -169,6 +193,7 @@ ${ways}`,
     const name = hallName(hall), near = [halls[hall.id - 2], halls[hall.id]].filter((x) => !!x);
     out.push({
       name: `hall-${hall.id}`, path: `hall/${hall.id}/`, title: titled(w.ui('hall.title', { n: hall.id, name: w.hall(hall).name })), short: name, says: brief(w.hall(hall).intro), picture: { file: `og/hall-${hall.id}.jpg`, wide: 1200, high: 630, alt: name }, kind: 'CollectionPage', crumbs: [home, [name, `hall/${hall.id}/`]],
+      more: { primaryImageOfPage: modelImage(`og/hall-${hall.id}.jpg`, 1200, 630) },
       body: `<h1>${esc(name)}</h1>
 <p>${esc(w.hall(hall).intro)}</p>
 <ul>${inHall(hall.id).map((p) => `<li><a href="${w.pre}piece/${p.id}/">${esc(w.piece(p).name)}</a>, ${esc(year(p))}. ${esc(w.piece(p).lead)}</li>`).join('')}</ul>
@@ -195,11 +220,15 @@ ${ways}`,
       picture: { file: `og/${p.id}.jpg`, wide: 760, high: 760, alt },
       pictures: [`posters/${p.id}-day-760.webp`, ...stills.map(({ file }) => file)],
       more: {
+        primaryImageOfPage: modelImage(`posters/${p.id}-day-760.webp`, 760, 760),
         about: { '@type': 'Thing', name: x.name, ...(x.aka ? { alternateName: x.aka } : {}), description: x.lead },
         ...(credit ? { mentions: [...new Set(credit.people.flatMap((e) => e.who))].map(person) } : {}),
         citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })),
         // each archive picture with who made it, its licence and the page it came from: what a picture search shows beside it
-        ...(stills.length ? { image: stills.map(({ m, own, file }) => ({ '@type': 'ImageObject', contentUrl: file, caption: own.caption, description: own.alt, width: m.width, height: m.height, creditText: m.credit.author, ...(m.credit.licenceUrl ? { license: m.credit.licenceUrl } : {}), acquireLicensePage: m.credit.source })) } : {}),
+        ...(stills.length ? { image: stills.map(({ m, own, file }) => ({
+          '@type': 'ImageObject', contentUrl: file, caption: own.caption, description: own.alt,
+          width: m.width, height: m.height, ...imageRights(m.credit),
+        })) } : {}),
       },
       body: `<p><a href="${w.pre}hall/${hall.id}/">${esc(hallName(hall))}</a></p>
 <h1>${esc(x.name)}</h1>
@@ -214,7 +243,7 @@ ${x.aka ? `<p>${esc(w.ui('piece.aka', { names: x.aka }))}</p>` : ''}
 ${inClass(w, p, notes)}
 <p>${esc(x.statusNote)}</p>
 ${credit && did ? `<h2>${esc(w.ui('piece.people'))}</h2>${credit.people.map((e, k) => `<p><strong>${e.who.map((n) => personName(n, w.pre)).join(', ')}.</strong> ${esc(did.did[k])}</p>`).join('')}${did.note ? `<p>${esc(did.note)}</p>` : ''}` : ''}
-${held.length ? `<h2>${esc(w.ui('archive.title'))}</h2><ul>${held.map(({ m, own, file }) => `<li><a href="${esc(file)}">${esc(own.caption)}</a>${own.year ? ` ${esc(own.year)}.` : ''} ${esc(w.ui(`archive.kind.${m.kind}`))}, ${esc(w.ui('archive.by', { author: words(m.credit.author) }))}. ${esc(words(m.credit.licence))}. <a href="${esc(m.credit.source)}" rel="noopener">${esc(m.credit.archive ?? w.ui('archive.commons'))}</a></li>`).join('')}</ul>` : ''}
+${held.length ? `<h2>${esc(w.ui('archive.title'))}</h2><ul>${held.map(({ m, own, file }) => `<li><a href="${esc(file)}">${esc(own.caption)}</a>${own.year ? ` ${esc(own.year)}.` : ''} ${esc(w.ui(`archive.kind.${m.kind}`))}, ${creditLine(m.credit, words, esc(w.ui('archive.by', { author: words(m.credit.author) })), '. ')}. <a href="${esc(m.credit.source)}" rel="noopener">${esc(m.credit.archive ?? w.ui('archive.commons'))}</a></li>`).join('')}</ul>` : ''}
 <h2>${esc(w.ui('piece.sources'))}</h2><ul>${sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>
 <p>${near.map((q) => `<a href="${w.pre}piece/${q.id}/">${esc(w.piece(q).name)}</a>`).join(' / ')}</p>
 ${ways}`,
@@ -260,6 +289,8 @@ ${ways}`,
       // a link to a person shows their portrait, or else the first piece they are on
       picture: faceSize(pic?.file) ? { file: `og/people/${pic!.file.replace(/\.webp$/, '.jpg')}`, wide: faceSize(pic!.file)![0], high: faceSize(pic!.file)![1], alt: who.name } : { file: `og/${who.on[0].piece}.jpg`, wide: 760, high: 760, alt: w.ui('stage.poster', { name: w.piece(pieces.find((p) => p.id === who.on[0].piece)!).name }) },
       more: {
+        // Portraits have individual credits. A study may have no reuse licence.
+        ...(pic ? { image: site + 'people/' + pic.file } : {}),
         mainEntity: { ...person(who.name), description: told?.own ? told.about.join(' ') : lines[0], ...(bio?.born ? { birthDate: String(bio.born) } : {}), ...(bio?.died && !Array.isArray(bio.died) ? { deathDate: String(bio.died) } : {}) },
         citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })),
       },
@@ -388,7 +419,6 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
           {
             '@type': o.kind, '@id': url, url, name: o.short, description: o.says, inLanguage: w.tag, isPartOf: { '@id': `${site}#museum` },
             ...(modified ? { dateModified: modified } : {}),
-            ...(o.picture ? { primaryImageOfPage: { '@type': 'ImageObject', url: site + o.picture.file, width: o.picture.wide, height: o.picture.high } } : {}),
             ...(o.crumbs.length ? { breadcrumb: { '@type': 'BreadcrumbList', itemListElement: o.crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + w.pre + path })) } } : {}),
             ...absolute(o.more ?? {}, site),
           },
