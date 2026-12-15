@@ -1,0 +1,81 @@
+name: Prepare second-pass exhibit review
+on:
+  push:
+    branches: ['review/gap-fidelity-second-pass']
+permissions:
+  contents: write
+concurrency:
+  group: prepare-second-pass-exhibits
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Synchronise and verify translations
+        run: |
+          npm run i18n:sync
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { po } from 'gettext-parser';
+          const keys = ['piece.grating-light-valve.people.2','piece.ferrofluid-display.people.2'];
+          for (const lang of readFileSync('po/LINGUAS','utf8').split('\n').map(l=>l.replace(/#.*/,'').trim()).filter(Boolean)) {
+            const path = 'po/'+lang+'.po';
+            const before = po.parse(execFileSync('git',['show','HEAD:'+path],{maxBuffer:20*1024*1024})).translations;
+            const after = po.parse(readFileSync(path)).translations;
+            for (const [key, entries] of Object.entries(before)) if (key.startsWith('tour.') && JSON.stringify(Object.values(entries).map(e=>[e.msgid,e.msgstr])) !== JSON.stringify(Object.values(after[key]??{}).map(e=>[e.msgid,e.msgstr]))) throw Error(path+': tour changed '+key);
+            for (const key of keys) {
+              const entries=Object.values(after[key]??{});
+              if(entries.length!==1 || !entries[0].msgstr[0]?.trim() || entries[0].comments?.flag?.includes('fuzzy')) throw Error(path+': missing '+key);
+            }
+          }
+          console.log('All 28 new translations present; tour words unchanged');
+          JS
+      - name: Install renderer
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m pip install pillow
+      - name: Test and render all four exhibits
+        run: |
+          npm run dev -- --host 127.0.0.1 > "$RUNNER_TEMP/vite.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          export SITE=http://127.0.0.1:5173/
+          export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
+          export IDS=aerial-imaging-plate,grating-light-valve,ferrofluid-display,photochromic-paint
+          node scripts/model-review.mjs --check
+          OUT=.shots/second-pass node scripts/model-review.mjs --angles
+          OUT=.shots/second-pass node scripts/model-review.mjs --details
+          OUT=.shots/second-pass node scripts/model-review.mjs --counts
+          npm run posters
+          ONLY=pieces npm run cutouts
+          unset IDS
+          ONLY=sheets npm run cutouts
+          ONLY=stills npm run cutouts
+          python3 scripts/og.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: second-pass-review-renders
+          path: .shots/second-pass/
+          include-hidden-files: true
+      - name: Commit generated assets and validate exact head
+        run: |
+          git add po public/posters public/cutouts public/walk-*.webp public/og public/og.jpg src/three/walk/glows.ts
+          git rm .github/workflows/prepare-second-pass.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Regenerate integrated second-pass exhibit assets and catalogues"
+          npm run check
+          npm run build
+          python3 scripts/crawl.py dist
+          git rev-parse HEAD
+          git push origin HEAD:refs/heads/review/gap-fidelity-second-pass
