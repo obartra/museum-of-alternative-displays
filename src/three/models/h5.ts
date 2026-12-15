@@ -657,7 +657,7 @@ export function photochromicPaint(): Built {
   writer.position.set(-0.77,0.25,0.52);root.add(writer);
   root.add(G.box(0.1,0.17,0.14,M.steel(),[-0.77,0.12,0.52],0.01));
   let frame=-1, text=now().hhmm, cycle=-1;
-  return {root,inDark:'vanishes',view:[12,12],surface:s.canvas,views:{paint:{at:[0,Y+0.05,1.44],to:[0,Y,-0.03],fov:34}},
+  return {root,inDark:'vanishes',view:[12,12],surface:s.canvas,views: {paint:{at:[0,Y+0.05,1.44],to:[0,Y,-0.03],fov:34}},
     update:({t})=>{
       // Recompute at 20 Hz, not once per animation frame.
       const k=Math.floor(t*20);if(k===frame)return;frame=k;
