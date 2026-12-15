@@ -653,8 +653,15 @@ export function photochromicPaint(): Built {
   for(const x of [-0.81,0.81])root.add(G.box(0.09,0.3,0.16,M.steel(),[x,0.19,-0.12],0.01));
   // A small writer on an angled support stands in front of the painted board.
   const writer=G.group();
-  writer.add(G.rbox(0.38,0.16,0.27,0.025,M.dark()),G.cyl(0.038,0.035,M.steel(),[0,0.09,0]));
-  const indicator=G.sph(0.018,M.glow(0xa477ff,2),[0,0.01,0.135],12);writer.add(indicator);
+  // Co-located projector and depth sensor, as in the UbiChromics room-scale prototype.
+  // The enclosure is a schematic, not a replica of the laboratory hardware.
+  writer.add(G.rbox(0.38,0.16,0.27,0.025,M.dark()));
+  const lens=G.cyl(0.038,0.035,M.steel(),[-0.08,0,0.145],24);
+  lens.rotation.x=Math.PI/2;
+  writer.add(lens,G.sph(0.026,M.glass(0x53617b,0.18),[-0.08,0,0.163],16));
+  writer.add(G.rbox(0.17,0.055,0.035,0.008,M.dark(),[0.09,0,0.146]));
+  for(const x of [0.035,0.09,0.145]) writer.add(G.sph(0.013,M.glass(0x53617b,0.18),[x,0,0.167],12));
+  const indicator=G.sph(0.012,M.glow(0xa477ff,2),[-0.15,0.055,0.14],12);writer.add(indicator);
   indicator.name = "Write indicator";
   writer.position.set(-0.77,0.25,0.52);root.add(writer);
   root.add(G.box(0.1,0.17,0.14,M.steel(),[-0.77,0.12,0.52],0.01));
@@ -678,7 +685,8 @@ export function photochromicPaint(): Built {
       c.globalAlpha=1;
       // An indicator on the writer, not an invented visible beam through air.
       indicator.visible=sweep<1;
-      writer.rotation.y=-(sweep-0.5)*0.42;
+      // The projector's local +Z optical axis faces the painted surface.
+      writer.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(0,Y,-0.036).sub(writer.position).normalize());
       s.tex.needsUpdate=true;
     },
   };
