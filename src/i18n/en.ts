@@ -11,6 +11,7 @@ export const en = {
   'site.skip': 'Skip to content',
   'site.description': 'A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture.',
   'site.title': 'Museum of Alternative Displays | Display technologies in 3D',
+  'site.picture.alt': 'A poster. The letters MU over AD stand above the name of the museum. Beside them, a glowing number tube shows the figure 8.',
   'title.page': '{page} | {site}',
   'title.piece': '{name}: how it works',
   'nav.halls': 'Halls',
