@@ -13594,8 +13594,8 @@ msgstr "Le donne nel museo"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Fourteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "Un percorso guidato attraverso tutte e sette le sale. Quattordici display, dai perni braille a una stanza di schermi, ciascuno con almeno una donna nella sua didascalia."
+msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "Una visita guidata attraverso tutte e sette le sale. Sedici display, dai perni del braille a una stanza di schermi, ciascuno con almeno una donna citata nella propria didascalia."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13606,8 +13606,8 @@ msgstr "Prima della prima tappa"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at fourteen displays. Each has at least one woman on its label."
-msgstr "Ti diamo il benvenuto nel museo. Questa visita segue la linea verde sul pavimento. Attraversa tutte e sette le sale e si ferma a quattordici display. In ciascuno la didascalia nomina almeno una donna."
+msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At sixteen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
+msgstr "Benvenuti al museo. Seguite la linea verde sul pavimento attraverso tutte e sette le sale. In sedici tappe incontreremo donne che hanno trovato modi diversi per creare immagini e donne che hanno scoperto nuovi modi di usarle."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13630,14 +13630,38 @@ msgstr "Questo display si legge con il tatto. File di perni si alzano e si abbas
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.2"
-msgid "Under each dot is a crystal that bends when a voltage reaches it, and a lever turns that small bend into the rise of a pin. Andrée Tretiakoff's name is on the patent for it, beside Oleg Tretiakoff's: a United States patent filed in 1975, which goes back to a French filing of August 1974."
-msgstr "Sotto ogni punto c'è un cristallo che si piega quando gli arriva una tensione, e una leva trasforma quella piccola flessione nella salita di un perno. Il nome di Andrée Tretiakoff è sul brevetto, accanto a quello di Oleg Tretiakoff: un brevetto statunitense depositato nel 1975, che risale a una domanda francese dell'agosto 1974."
+msgid "Under each dot is a crystal that bends when a voltage reaches it. A lever turns that small bend into the rise of a pin. Andrée and Oleg Tretiakoff filed a United States patent for this in 1975. A later patent of theirs claims a French application of August 1974."
+msgstr "Sotto ogni punto c’è un cristallo che si flette quando gli viene applicata una tensione elettrica. Una leva trasforma questa piccola flessione nel sollevamento di un perno. Andrée e Oleg Tretiakoff depositarono una domanda di brevetto negli Stati Uniti nel 1975. Un loro brevetto successivo rivendica la priorità di una domanda francese dell’agosto 1974."
 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.3"
-msgid "It is the only piece in the museum that needs no light at all. The next is the cathode ray tube in hall 2. The woman there is on no patent: a news agency kept her part."
-msgstr "È l'unico pezzo del museo che non ha bisogno di luce. Il prossimo è il tubo a raggi catodici nella sala 2. La donna che lo riguarda non è su alcun brevetto: è stata un'agenzia di stampa a conservare la sua parte."
+msgid "It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture."
+msgstr "È l’unico pezzo del museo che non ha bisogno di luce. Restate nella sala 1 per il display a ferrofluido, in cui gocce di liquido formano l’immagine."
+
+#: tour-women
+#. Guided tour, at the piece Ferrofluid display: the title of this part.
+msgctxt "tour.women.ferrofluid-display.title"
+msgid "A liquid that moves"
+msgstr "Un liquido in movimento"
+
+#: tour-women
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.ferrofluid-display.text.1"
+msgid "Watch the clock. Its dark dots are drops of magnetic liquid suspended in a clear liquid. When the picture changes, the dots slide along the rows, and a new clock enters from the left."
+msgstr "Osservate l’orologio. I suoi punti scuri sono gocce di liquido magnetico sospese in un liquido trasparente. Quando l’immagine cambia, i punti scorrono lungo le file e da sinistra entra un nuovo orologio."
+
+#: tour-women
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.ferrofluid-display.text.2"
+msgid "A magnetic field moves the drops. The plate names the inventors of an IBM patent of 1976. But a magnetic liquid can be more than a way to make a picture. In 2000 Sachiko Kodama and Minako Takeno began work together on a sculpture project called Protrude, Flow. They used magnetic liquid as a medium for art, not as the IBM display."
+msgstr "Un campo magnetico muove le gocce. La targa indica gli inventori di un brevetto IBM del 1976. Ma un liquido magnetico può servire a molto più che creare un’immagine. Nel 2000 Sachiko Kodama e Minako Takeno iniziarono a lavorare insieme a un progetto di scultura chiamato Protrude, Flow. Usarono il liquido magnetico come materiale artistico, non come il display IBM."
+
+#: tour-women
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.ferrofluid-display.text.3"
+msgid "The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture."
+msgstr "Sia i perni sia le gocce si muovono. La prossima tappa è il tubo a raggi catodici nella sala 2, dove un fascio disegna l’immagine."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: the title of this part.
@@ -13660,8 +13684,8 @@ msgstr "La targa sul blocco porta il nome di Ferdinand Braun, che nel 1897 costr
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.3"
-msgid "In hall 1 the picture was made of pins. Here one beam draws all of it. The next stop is the MicroLED wall in hall 3, where the picture is made of lamps."
-msgstr "Nella sala 1 l'immagine era fatta di perni. Qui un solo fascio la disegna tutta. La prossima tappa è la parete MicroLED nella sala 3, dove l'immagine è fatta di lampade."
+msgid "In hall 1, pins and drops moved to make pictures. Here one beam draws the whole picture. Next is the MicroLED wall in hall 3, where the picture is made of tiny lamps."
+msgstr "Nella sala 1 perni e gocce si muovevano per creare immagini. Qui un solo fascio disegna tutta l’immagine. La prossima tappa è la parete MicroLED nella sala 3, dove l’immagine è formata da minuscole lampade."
 
 #: tour-women
 #. Guided tour, at the piece MicroLED: the title of this part.
@@ -13696,8 +13720,8 @@ msgstr "Il colore dalla grandezza"
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.quantum-dot.text.1"
-msgid "This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. The size of a crystal alone sets its colour."
-msgstr "Questo è un solo pixel, aperto e molto ingrandito. Dalle lampade sulla scheda sale luce blu. Nel pozzetto di sinistra, cristalli grandi la rendono rossa. In quello centrale, cristalli piccoli la rendono verde. Il pozzetto di destra non ha cristalli, e il blu passa. È solo la grandezza di un cristallo a decidere il suo colore."
+msgid "This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. For dots of the same material, their size sets the colour."
+msgstr "Questo è un pixel, sezionato e molto ingrandito. La luce blu sale dalle lampade sulla scheda. Nel vano a sinistra, i cristalli grandi la trasformano in luce rossa. In quello centrale, i cristalli piccoli la trasformano in verde. Nel vano a destra non ci sono cristalli e il blu passa. Nei punti quantici dello stesso materiale, la dimensione determina il colore."
 
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13756,8 +13780,8 @@ msgstr "La targa porta il nome di Joseph Ostoja-Kotkowski, che allestì uno dei 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.3"
-msgid "In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it can draw on anything: clouds, buildings, smoke. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes."
-msgstr "Nella sala 2 un fascio di elettroni disegnava l'immagine dentro un tubo. Questo fascio è luce, e può disegnare su qualsiasi cosa: nuvole, edifici, fumo. Pochi passi più avanti, nella stessa sala, un'immagine è ritagliata su misura per un gruppo di forme di gesso bianco."
+msgid "In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it can draw on surfaces outside a tube. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes."
+msgstr "Nella sala 2 un fascio di elettroni disegnava l’immagine all’interno di un tubo. Questo fascio è di luce e può disegnare su superfici fuori da un tubo. Pochi passi più avanti, nella stessa sala, un’immagine è ritagliata per adattarsi a forme di gesso bianco."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: the title of this part.
@@ -13804,8 +13828,8 @@ msgstr "La targa porta i nomi di Barrett Comiskey, J. D. Albert e Joseph Jacobso
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.3"
-msgid "The ink is slow, which suits a page. The next stop, in this hall, is a display of the same kind that became fast enough for video. Go to the electrowetting display."
-msgstr "L'inchiostro è lento, e a una pagina va bene così. La prossima tappa, in questa sala, è un display dello stesso tipo che è diventato abbastanza veloce per il video. Vai al display a elettrobagnabilità."
+msgid "The ink is slow, which suits a page. The next stop, in this hall, also uses reflected light, but it became fast enough for video. Go to the electrowetting display."
+msgstr "L’inchiostro è lento, il che va bene per una pagina. Il prossimo display, in questa stessa sala, usa anch’esso la luce riflessa, ma è diventato abbastanza rapido per il video. Andate al display a elettrobagnamento."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: the title of this part.
@@ -13828,8 +13852,8 @@ msgstr "Alla prima tappa una tensione piegava un cristallo e sollevava un perno.
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.3"
-msgid "There is one more stop in this hall. Go to the electrochromic display, a printed label that shows the minutes."
-msgstr "C'è ancora una tappa in questa sala. Vai al display elettrocromico, un'etichetta stampata che mostra i minuti."
+msgid "There are two more stops in this hall. Go to the electrochromic display, a printed label that shows the minutes."
+msgstr "Restano due tappe in questa sala. Andate al display elettrocromico, un’etichetta stampata che indica i minuti."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: the title of this part.
@@ -13852,8 +13876,32 @@ msgstr "La targa porta il nome di S. K. Deb. Il suo lavoro sulle pellicole di os
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.3"
+msgid "Stay in hall 5 for photochromic paint. Here light, rather than a voltage, changes the colour."
+msgstr "Restate nella sala 5 per la vernice fotocromica. Qui è la luce, anziché una tensione elettrica, a cambiare il colore."
+
+#: tour-women
+#. Guided tour, at the piece Photochromic paint: the title of this part.
+msgctxt "tour.women.photochromic-paint.title"
+msgid "Writing with light"
+msgstr "Scrivere con la luce"
+
+#: tour-women
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.photochromic-paint.text.1"
+msgid "Watch the clock appear on the painted board. Now watch what happens when the writing light goes out. The clock is still there. It fades as the paint returns to its original colour. The model speeds up this sequence."
+msgstr "Osservate l’orologio apparire sul pannello dipinto. Ora guardate cosa succede quando la luce che lo scrive si spegne. L’orologio è ancora lì. Svanisce mentre la vernice riprende il colore originale. Il modello accelera questa sequenza."
+
+#: tour-women
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.photochromic-paint.text.2"
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues presented a system called UbiChromics. The projector does not need to keep lighting the picture. Its light changes the colour of the paint, and ordinary room light lets you read what it wrote."
+msgstr "Nel 2022 Amani Alkayyali, Jaylin Herskovitz e due colleghi presentarono un sistema chiamato UbiChromics. Il proiettore non deve continuare a illuminare l’immagine. La sua luce cambia il colore della vernice, e la normale luce della sala permette di leggere ciò che ha scritto."
+
+#: tour-women
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.photochromic-paint.text.3"
 msgid "That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air."
-msgstr "Era l'ultimo display che funziona come la stampa. Ora c'è la sala 6, A mezz'aria. Vai al trasmettitore di illusioni, dove un'immagine resta sospesa nell'aria."
+msgstr "Era l’ultimo display che funziona come una pagina stampata. Ora si passa alla sala 6, con immagini a mezz’aria. Andate al trasmettitore di illusioni, dove un’immagine è sospesa nell’aria."
 
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: the title of this part.
@@ -13966,8 +14014,8 @@ msgstr "Qui finisce la linea verde. È cominciata con perni che si leggono con i
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "Seventeen women are named at these fourteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "In queste quattordici tappe sono nominate diciassette donne. Alcune sono su brevetti, altre firmano per prime un articolo, e una è nota da una notizia di agenzia. In tutto, le didascalie di queste sale nominano più di cento persone."
+msgid "The labels at these sixteen stops name twenty-one women. Some signed patents or led research papers. Others made art, or helped bring an invention to life. Their work is recorded in different ways. In all, the labels in these halls name more than a hundred people."
+msgstr "Le didascalie di queste sedici tappe nominano ventuno donne. Alcune firmarono brevetti o furono prime autrici di articoli scientifici. Altre crearono opere d’arte o contribuirono a dare vita a un’invenzione. Il loro lavoro è documentato in modi diversi. In tutto, le didascalie di queste sale nominano più di cento persone."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
