@@ -1276,10 +1276,10 @@ export function ferrofluidDisplay(): Built {
   const reservoir = M.plastic(0x272b2c,0.42), side = xAt(C-1)+P*1.25;
   for(const x of [-side,side]) root.add(G.box(P*1.6,H-0.13,0.06,reservoir,[x,Y,0.043],0.008));
   root.add(G.box(side*2+P*1.5,0.085,0.06,reservoir,[0,Y+H/2-0.07,0.043],0.008));
-  const drops = new Swarm(new THREE.SphereGeometry(P*0.39,16,10),M.plastic(0x111315,0.22),R*(C+1));
+  const drops = new Swarm(new THREE.SphereGeometry(P*0.39,16,10),M.plastic(0x101112,0.63),R*(C+1));
   drops.mesh.name = "Magnetic droplets";
   drops.mesh.userData.noShadow=true; root.add(drops.mesh);
-  const front = G.box(W,H,0.014,M.glass(0xb9c9c6,0.09),[0,Y,0.105],0.005); root.add(front);
+  const front = G.box(W,H,0.014,M.glass(0xdce2e0,0.055),[0,Y,0.105],0.005); root.add(front);
   let cycle=-1, before=now().hhmm, after=before;
   return {root, inDark:'vanishes',view:[10,9],views: {drops:{at:[-0.85,Y+0.15,1.08],to:[-0.85,Y,0.04],fov:32}},
     update:({t})=>{
