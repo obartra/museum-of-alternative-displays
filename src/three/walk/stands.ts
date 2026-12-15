@@ -483,6 +483,9 @@ export class Stands {
 
   /** Whether any model is running: if so there is always something moving to draw. */
   get lively(): boolean { return this.stands.some((s) => s.built); }
+  /** Count attached models, including those fading out, not the empty anchors on all blocks. */
+  get liveCount(): number { return this.stands.filter((s) => s.built !== undefined).length; }
+  get liveCap(): number { return this.o.cap; }
   /**
    * Whether a ray that passes over a block lands on the piece that stands there. A model that is running is asked
    * itself, so the wall can be reached past it and through it. A picture of a piece counts as the whole of its room.

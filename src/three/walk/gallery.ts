@@ -6,7 +6,7 @@ import * as plan from './plan';
 import { Stands } from './stands';
 import { landing } from './aim';
 import { enterVR, type VR } from './vr';
-import { ROUTE_MS, WARMUP_MS, routePose, summarise } from './benchmark';
+import { ROUTE_MS, WARMUP_MS, completeRoute, routePose, summarise } from './benchmark';
 
 /**
  * The hall and a visitor in it. One renderer, one loop, and a visitor who walks, turns, looks about and can be
@@ -120,9 +120,10 @@ export class Gallery {
   /** Milliseconds the last picture took, for those who measure. */
   cost = 0;
   private benchmark?: {
-    report: (json: string) => void; started?: number; previous?: number;
-    gaps: number[]; halls: number[]; ratios: number[]; maxLive: number;
-    width: number; height: number; lights: number;
+    report: (json: string) => void; progress: (seconds: number) => void;
+    started?: number; previous?: number; second: number; elapsed: number;
+    gaps: number[]; halls: number[]; ratios: Set<number>; maxLive: number;
+    width: number; height: number; lights: number; pixelRatio: number;
   };
 
   constructor(readonly canvas: HTMLCanvasElement, private o: GalleryOptions) {
@@ -309,7 +310,7 @@ export class Gallery {
   };
   private onKeyUp = (e: KeyboardEvent): void => { this.keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key); };
   private onBlur = (): void => { this.keys.clear(); };
-  private onLost = (e: Event): void => { e.preventDefault(); this.stop(); };
+  private onLost = (e: Event): void => { e.preventDefault(); this.endBenchmark('context-lost'); this.stop(); };
 
   private onDown = (e: PointerEvent): void => {
     // a second finger makes it a pinch: it brings things nearer or lets them go, and it is never a tap
@@ -484,31 +485,33 @@ export class Gallery {
   }
 
   /** Opt-in diagnostic. The ordinary renderer and its resolution adaptation stay in use. */
-  beginBenchmark(report: (json: string) => void): void {
+  beginBenchmark(report: (json: string) => void, progress: (seconds: number) => void): void {
     const el = this.canvas.parentElement ?? this.canvas;
     this.benchmark = {
-      report, gaps: [], halls: [], ratios: [], maxLive: 0,
-      width: el.clientWidth, height: el.clientHeight, lights: this.lightsTarget,
+      report, progress, gaps: [], halls: [], ratios: new Set(), maxLive: 0, second: -1, elapsed: 0,
+      width: el.clientWidth, height: el.clientHeight, lights: this.lightsTarget, pixelRatio: window.devicePixelRatio,
     };
     this.keys.clear(); this.held = { go: 0, turn: 0 };
     this.zoomTo(1, true);
     this.put(plan.DOOR); this.pose(); this.locate();
   }
 
-  endBenchmark(reason: 'complete' | 'interrupted' | 'viewport-changed' | 'lighting-changed'): void {
+  endBenchmark(reason: 'complete' | 'interrupted' | 'viewport-changed' | 'lighting-changed' | 'context-lost' | 'render-failed'): void {
     const b = this.benchmark;
     if (!b) return;
     this.benchmark = undefined;
-    const halls = [...new Set(b.halls)].sort((a, c) => a - c);
+    const halls = [...new Set(b.halls)];
+    const complete = reason === 'complete' && completeRoute(halls, plan.bays.map((bay) => bay.hall), b.gaps);
     b.report(JSON.stringify({
-      version: 1, status: reason === 'complete' && halls.length === plan.bays.length ? 'complete' : 'invalid',
-      reason: reason === 'complete' && halls.length !== plan.bays.length ? 'incomplete-route' : reason,
+      version: 2, status: complete ? 'complete' : 'invalid',
+      reason: reason === 'complete' && !complete ? 'incomplete-route' : reason,
       route_ms: ROUTE_MS, warmup_ms: WARMUP_MS,
       metric: 'render_loop_interval_ms',
       build: document.querySelector<HTMLMetaElement>('meta[name="build"]')?.content ?? null,
       mobile_quality: this.o.lite, reduced_motion: this.o.calm, daylight: b.lights > 0.5,
-      viewport: [b.width, b.height], device_pixel_ratio: window.devicePixelRatio,
-      render_pixel_ratios: [...new Set(b.ratios)], max_live_models: b.maxLive,
+      viewport: [b.width, b.height], device_pixel_ratio: b.pixelRatio,
+      render_pixel_ratios: [...b.ratios], live_model_cap: this.stands.liveCap, max_live_models: b.maxLive,
+      elapsed_ms: Math.round(b.elapsed),
       halls, overall: summarise(b.gaps),
       user_agent: navigator.userAgent,
     }, null, 2));
@@ -523,20 +526,27 @@ export class Gallery {
     if (b) {
       const el = this.canvas.parentElement ?? this.canvas;
       if (document.hidden || this.vr?.active) this.endBenchmark('interrupted');
-      else if (el.clientWidth !== b.width || el.clientHeight !== b.height) this.endBenchmark('viewport-changed');
+      else if (el.clientWidth !== b.width || el.clientHeight !== b.height || window.devicePixelRatio !== b.pixelRatio) this.endBenchmark('viewport-changed');
       else if (this.lightsTarget !== b.lights) this.endBenchmark('lighting-changed');
       else {
         b.started ??= now;
         const elapsed = now - b.started - WARMUP_MS;
-        this.put(routePose(elapsed, plan.DOOR.x, plan.LENGTH - plan.DOOR.x));
-        this.pose(); this.locate();
-        this.step(Math.min(0.1, gap / 1000), true);
+        b.elapsed = Math.max(0, elapsed);
+        const second = Math.min((ROUTE_MS + WARMUP_MS) / 1000, Math.floor((now - b.started) / 1000));
+        if (second !== b.second) { b.second = second; b.progress(second); }
+        try {
+          this.put(routePose(elapsed, plan.DOOR.x, plan.LENGTH - plan.DOOR.x));
+          this.pose(); this.locate();
+          this.step(Math.min(0.1, gap / 1000), true);
+        } catch {
+          this.endBenchmark('render-failed'); this.stop(); return;
+        }
         if (elapsed >= 0) {
           if (b.previous !== undefined) b.gaps.push(now - b.previous);
           b.previous = now;
           b.halls.push(this.where.hall);
-          b.ratios.push(this.renderer.getPixelRatio());
-          b.maxLive = Math.max(b.maxLive, this.stands.models.children.length);
+          b.ratios.add(this.renderer.getPixelRatio());
+          b.maxLive = Math.max(b.maxLive, this.stands.liveCount);
           if (elapsed >= ROUTE_MS) this.endBenchmark('complete');
         }
         return;
@@ -631,6 +641,7 @@ export class Gallery {
 
   /** Put the visitor in a headset, standing where they stand now. Resolves when they are in. */
   async enterVR(onEnd: () => void): Promise<void> {
+    this.endBenchmark('interrupted');
     if (this.vr?.active) return;
     this.vr = await enterVR(this, () => {
       // back at the screen, where the headset left off

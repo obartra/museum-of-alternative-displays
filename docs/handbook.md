@@ -515,9 +515,9 @@ look at the pieces. Copy the JSON report using the button below the picture
 The report records intervals between calls to the renderer's frame loop,
 not GPU timings or the times pictures actually reached the display. Mobile
 quality selection and adaptive resolution remain enabled. It records the
-render pixel ratios and the largest number of model anchors encountered, as
+render pixel ratios and the largest number of attached models encountered, as
 well as median, 95th and 99th percentile intervals and the number over 50 ms.
-A hidden page, changed viewport, changed lighting or other interaction makes
+A hidden page, changed viewport or pixel ratio, changed lighting, lost graphics context or other interaction makes
 the run invalid. The report includes the site's build mark. Run again in the
 other orientation or at night if comparing those conditions.
 

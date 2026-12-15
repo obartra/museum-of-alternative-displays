@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ROUTE_MS, WARMUP_MS, routePose, summarise } from '../src/three/walk/benchmark.ts';
+import { ROUTE_MS, WARMUP_MS, completeRoute, routePose, summarise } from '../src/three/walk/benchmark.ts';
 
 test('route stays on the aisle and clamps at both ends', () => {
   assert.equal(WARMUP_MS + ROUTE_MS, 95000);
@@ -19,8 +19,20 @@ test('route stays on the aisle and clamps at both ends', () => {
 
 test('summarises intervals without mutating the samples', () => {
   const samples = [60, 10, 20, 50, 10];
-  assert.deepEqual(summarise(samples), { intervals: 5, fps: 33.33, p50_ms: 20, p95_ms: 60, p99_ms: 60, max_ms: 60, over_50_ms: 1 });
+  assert.deepEqual(summarise(samples), { intervals: 5, sampled_ms: 150, fps: 33.33, p50_ms: 20, p95_ms: 60, p99_ms: 60, max_ms: 60, over_50_ms: 1 });
   assert.deepEqual(samples, [60, 10, 20, 50, 10]);
   assert.equal(summarise([]), null);
-  assert.equal(summarise([0]).fps, null);
+  assert.equal(summarise([0]), null);
+  assert.equal(summarise([NaN]), null);
+  assert.equal(summarise([-5, 15]), null);
+  assert.equal(summarise([Infinity]), null);
+});
+
+test('invalidates missing, reordered or unsampled halls', () => {
+  const expected = [1, 2, 3, 4, 5, 6, 7];
+  assert.equal(completeRoute([1, 1, 2, 3, 4, 5, 6, 7], expected, [16, 18]), true);
+  assert.equal(completeRoute([1, 2, 3, 5, 6, 7], expected, [16]), false);
+  assert.equal(completeRoute([1, 3, 2, 4, 5, 6, 7], expected, [16]), false);
+  assert.equal(completeRoute(expected, expected, []), false);
+  assert.equal(completeRoute(expected, expected, [0]), false);
 });

@@ -13,17 +13,25 @@ export function routePose(elapsed: number, from: number, to: number) {
 
 const round = (n: number) => Math.round(n * 100) / 100;
 export function summarise(gaps: number[]) {
-  if (!gaps.length) return null;
+  if (!gaps.length || gaps.some((gap) => !Number.isFinite(gap) || gap <= 0)) return null;
   const sorted = [...gaps].sort((a, b) => a - b);
   const total = gaps.reduce((a, b) => a + b, 0);
   const percentile = (p: number) => round(sorted[Math.ceil(p * sorted.length) - 1]);
   return {
     intervals: gaps.length,
-    fps: total > 0 ? round(1000 * gaps.length / total) : null,
+    sampled_ms: round(total),
+    fps: round(1000 * gaps.length / total),
     p50_ms: percentile(0.5),
     p95_ms: percentile(0.95),
     p99_ms: percentile(0.99),
     max_ms: round(sorted[sorted.length - 1]),
     over_50_ms: gaps.filter((n) => n > 50).length,
   };
+}
+
+/** A result is comparable only if every hall was sampled in order and there are usable intervals. */
+export function completeRoute(halls: readonly number[], expected: readonly number[], gaps: readonly number[]): boolean {
+  const seen = [...new Set(halls)];
+  return seen.length === expected.length && seen.every((hall, i) => hall === expected[i])
+    && gaps.length > 0 && gaps.every((gap) => Number.isFinite(gap) && gap > 0);
 }

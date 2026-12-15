@@ -63,7 +63,7 @@ const LOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7
 
 export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   let lightsOn = o.lights, closed = false;
-  const benchmark = !o.tour && new URLSearchParams(location.search).get('benchmark') === 'walk';
+  let benchmark = !o.start && !o.tour && new URLSearchParams(location.search).get('benchmark') === 'walk';
   const coarse = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const names = Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name]));
   // the second line of each plate: the first people named for the piece as its makers, and its year
@@ -154,6 +154,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   type Gallery = import('./three/walk/gallery').Gallery;
   let gallery: Gallery | null = null, canvas: HTMLCanvasElement | null = null, begun = false, raf = 0, trailNow: string[] | undefined;
   let releaseBenchmark: (() => void) | undefined;
+  let benchmarkInterrupted = false;
   /** The piece the visitor last stood in front of: where the address points. */
   let last = o.start && plan.placeOf(o.start) ? o.start : '';
   /**
@@ -304,7 +305,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     begun = true;
     startBtn.hidden = true;
     // a visitor who has started the walk once in this tab gets it back by itself, after Back from a page opened in it
-    try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ }
+    if (!benchmark) { try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ } }
     window.clearTimeout(quieting); hint.style.opacity = '';
     hint.textContent = t('walk.loading');
     try {
@@ -342,11 +343,15 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       if (benchmark) {
         // Keep the existing translated walk start control and show one copyable JSON report.
         const abort = () => gallery?.endBenchmark('interrupted');
-        const events = ['pointerdown', 'keydown', 'change', 'wheel'] as const;
-        const release = () => { for (const event of events) document.removeEventListener(event, abort, true); releaseBenchmark = undefined; };
+        const events = ['pointerdown', 'keydown', 'change', 'wheel', 'touchmove'] as const;
+        const release = () => { for (const event of events) document.removeEventListener(event, abort, true); window.removeEventListener('blur', abort); releaseBenchmark = undefined; };
         releaseBenchmark = release;
+        const meter = document.createElement('progress');
+        meter.max = 95; meter.value = 0; meter.style.width = '100%';
+        meter.setAttribute('aria-label', t('walk.start'));
+        view.after(meter);
         gallery.beginBenchmark((json) => {
-          release();
+          release(); meter.remove(); benchmark = false;
           if (closed) return;
           const panel = document.createElement('section');
           const result = document.createElement('textarea');
@@ -355,15 +360,18 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
           const copy = document.createElement('button');
           copy.type = 'button'; copy.className = 'btn'; copy.textContent = t('embed.copy');
           copy.addEventListener('click', () => {
-            result.focus(); result.select();
-            void navigator.clipboard?.writeText(result.value).catch(() => {});
+            if (navigator.clipboard?.writeText) {
+              void navigator.clipboard.writeText(result.value).catch(() => { result.focus(); result.select(); });
+            } else { result.focus(); result.select(); }
           });
           panel.append(result, copy); view.after(panel);
           panel.scrollIntoView({ block: 'nearest' });
-        });
+        }, (seconds) => { meter.value = seconds; });
         for (const event of events) document.addEventListener(event, abort, { capture: true, once: true });
+        window.addEventListener('blur', abort, { once: true });
+        if (document.hidden || benchmarkInterrupted) gallery.endBenchmark('interrupted');
       }
-      gallery.start();
+      if (!document.hidden) gallery.start();
       const held = hand.held();
       if (held && !benchmark) gallery.grab(held);
       track();
@@ -371,7 +379,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       for (const b of host.querySelectorAll<HTMLButtonElement>('[data-walk]')) b.disabled = false;
       zoomEl.hidden = false; for (const b of steps) b.hidden = false;
       layPad();
-      hint.textContent = t(coarse ? 'walk.hint.touch' : 'walk.hint.keys');
+      hint.textContent = benchmark ? '' : t(coarse ? 'walk.hint.touch' : 'walk.hint.keys');
       if (guide.tour) quiet(4500);
       if (!coarse) canvas.focus({ preventScroll: true });
       // a headset, where there is one
@@ -503,6 +511,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   const padUp = (e: Event) => hold(e, false);
   const padKey = (e: KeyboardEvent) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); hold(e, e.type === 'keydown'); } };
   const onHide = () => {
+    if (benchmark && document.hidden) benchmarkInterrupted = true;
     near.rest(document.hidden);
     if (document.hidden) gallery?.stop(); else if (!closed && !near.piece) gallery?.start();
   };
