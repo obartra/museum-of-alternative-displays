@@ -149,6 +149,7 @@ static-volume | Image resolution | None, clear sheets cannot switch | None, glow
 optical-trap | Speed and time | None, laser | None, path is given | None, spot width is no speed | None, small path repeats bead constraint
 acoustic-levitation | Speed and time | None, ultrasound array | None, touch absent | Turn a stroke upright | Split the speakers between sound and touch
 laser-plasma | Image resolution | None, hazardous | None, focus given | Share cube corners within a spark limit | None, safety takes priority
+aerial-imaging-plate | Lenses and focus | None, specialised mirror plate | Which side carries the image | Image and object distance | Viewing range or brightness
 
 ### Hall 7
 
@@ -298,6 +299,7 @@ Static | Keep the pilot knot. | See pilot cuts.
 Optical trap | None. Spot width cannot establish a path rate. | Repeating the stroke limit, Once. See acoustic levitation.
 Acoustic | Keep the pilot speed bound. | Split speakers, Source. No evidence for a fixed allocation. See pilot cuts.
 Laser plasma | Keep the pilot shared corners. | See pilot cuts.
+Aerial imaging plate | None. No classroom note added. | Try, Desk. A micro-mirror plate is specialist equipment. Guess, Copy. The label states which side the image forms on. Work, Copy. Equal distances are given. Argue, Source. No measured brightness or viewing-angle tradeoff is supplied.
 
 ### Hall 7 review
 
