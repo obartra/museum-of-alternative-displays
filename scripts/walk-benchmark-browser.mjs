@@ -17,6 +17,9 @@ const errors = [];
 page.on('pageerror', error => errors.push(String(error)));
 const diagnostic = new URL('?benchmark=walk#walk', site).href;
 const start = async () => {
+  // A hash-only navigation on the same document does not restart the diagnostic.
+  // Leave the document so each run starts with a fresh gallery and WebGL context.
+  await page.goto('about:blank');
   await page.goto(diagnostic, { waitUntil: 'domcontentloaded' });
   await page.locator('#walk-start').waitFor({ state: 'visible', timeout: 60000 });
   await page.locator('#walk-start').tap();
