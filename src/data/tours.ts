@@ -38,23 +38,23 @@ export const tours: Tour[] = [
     lead: 'A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label.',
     parts: [
       { id: 'start', title: 'Before the first stop', text: [
-        'Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at sixteen displays. Each has at least one woman on its label.',
+        'Welcome to the museum. Follow the green line on the floor through all seven halls. At sixteen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one.',
         'The tour waits at each stop. Press the key for the next stop when you are ready. The first is the braille display in hall 1, where the picture is made of pins.',
       ] },
       { id: 'braille-display', title: 'Read by touch', stand: { wide: 2.1, aim: 0.2 }, who: ['Andrée Tretiakoff'], text: [
         'This display is read by touch. Rows of pins rise and fall to spell a line of braille. The model is spelling the time. Watch the cells on the right. They change every second.',
-        'Under each dot is a crystal that bends when a voltage reaches it, and a lever turns that small bend into the rise of a pin. Andrée Tretiakoff\'s name is on the patent for it, beside Oleg Tretiakoff\'s: a United States patent filed in 1975, which goes back to a French filing of August 1974.',
+        'Under each dot is a crystal that bends when a voltage reaches it. A lever turns that small bend into the rise of a pin. Andrée and Oleg Tretiakoff filed a United States patent for this in 1975. A later patent of theirs claims a French application of August 1974.',
         'It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture.',
       ] },
       { id: 'ferrofluid-display', title: 'A liquid that moves', who: ['Sachiko Kodama', 'Minako Takeno'], text: [
-        'Watch the dark drops of magnetic liquid. They hold a picture, then move along rows as the next picture enters.',
-        'The plate names the inventors of an IBM patent of 1976. Sachiko Kodama and Minako Takeno took magnetic liquid into art. In 2000 they began work together on a sculpture project called Protrude, Flow. Their work is not the IBM display.',
+        'Watch the clock. Its dark dots are drops of magnetic liquid suspended in a clear liquid. When the picture changes, the dots slide along the rows, and a new clock enters from the left.',
+        'A magnetic field moves the drops. The plate names the inventors of an IBM patent of 1976. But a magnetic liquid can be more than a way to make a picture. In 2000 Sachiko Kodama and Minako Takeno began work together on a sculpture project called Protrude, Flow. They used magnetic liquid as a medium for art, not as the IBM display.',
         'The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture.',
       ] },
       { id: 'cathode-ray-tube', title: 'A beam that draws', who: ['Elma Farnsworth'], text: [
         'Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 60 times. From the side you can see the copper coils that steer the beam.',
         'The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first such picture. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey.',
-        'In hall 1 the picture was made of pins. Here one beam draws all of it. The next stop is the MicroLED wall in hall 3, where the picture is made of lamps.',
+        'In hall 1, pins and drops moved to make pictures. Here one beam draws the whole picture. Next is the MicroLED wall in hall 3, where the picture is made of tiny lamps.',
       ] },
       { id: 'microled', title: 'A question at dinner', who: ['Jingyu Lin'], text: [
         'The wall in front of you is made of LEDs, each too small to see. One tile is out and leans against the stand, with the suction lifter still on it. A wall like this is repaired one square at a time.',
@@ -62,7 +62,7 @@ export const tours: Tour[] = [
         'Stay in hall 3. The next stop, the quantum-dot display, works with crystals far smaller than these lamps.',
       ] },
       { id: 'quantum-dot', title: 'Colour from size', stand: { wide: 1.6, aim: 0.45 }, who: ['Vicki Colvin'], text: [
-        'This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. The size of a crystal alone sets its colour.',
+        'This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. For dots of the same material, their size sets the colour.',
         'The crystals are called quantum dots. Most screens use them as this model does, to turn blue light into red and green. In 1994, at Berkeley, Vicki Colvin and two colleagues took another route. They made a layer of dots glow by passing a current through it. Her name stands first on the paper of 1994.',
         'The cathode ray tube, the LED wall and this pixel all make their own light. In hall 4 the sun, a lamp or a laser makes the light, and the display shapes it. Go to the shadow play, where the lamp is a flame behind a cloth.',
       ] },
@@ -74,7 +74,7 @@ export const tours: Tour[] = [
       { id: 'scanned-laser', title: 'Drawing with a laser', who: ['Elsa Garmire'], text: [
         'Follow the beams from left to right. Three lasers merge into one white beam. Two small mirrors on fast motors steer it, and your eye joins the moving dot into a drawing on the wall.',
         'The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. The two started the company that made Laserium, and Garmire was its president. Laserium opened at Griffith Observatory in Los Angeles in 1973.',
-        'In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it can draw on anything: clouds, buildings, smoke. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes.',
+        'In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it can draw on surfaces outside a tube. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes.',
       ] },
       { id: 'projection-mapping', title: 'A picture cut to fit', who: ['Leota Toombs'], text: [
         'Find the switch marked Daylight and turn it off. By day this picture is barely visible. The projector on the tripod is an ordinary one. The work is in the picture, which is cut to fit the shapes it lands on. Each shape gets its own pattern, and no light falls on the floor.',
@@ -84,7 +84,7 @@ export const tours: Tour[] = [
       { id: 'electrophoretic-ink', title: 'A page that bends', who: ['Zhenan Bao'], text: [
         'This is the page of an e-reader. It makes no light. Millions of capsules hold black and white pigment, and a voltage pulls one colour to the top. Watch the page for a moment. Every 15 seconds it resets, with a flash of black and then of white. In between, it holds the page with no power.',
         'The plate names Barrett Comiskey, J. D. Albert and Joseph Jacobson, who developed this ink at the MIT Media Lab from the middle of the 1990s. In 2001, at Bell Laboratories, John Rogers and Zhenan Bao laid it on a sheet of plastic. With a rubber stamp they printed 256 plastic transistors on the sheet, one for each dot of the picture. The page could bend. Bao is a chemist who designs plastics that carry a current.',
-        'The ink is slow, which suits a page. The next stop, in this hall, is a display of the same kind that became fast enough for video. Go to the electrowetting display.',
+        'The ink is slow, which suits a page. The next stop, in this hall, also uses reflected light, but it became fast enough for video. Go to the electrowetting display.',
       ] },
       { id: 'electrowetting', title: 'Oil and water', who: ['Susan Hackwood'], text: [
         'These are 12 cells, greatly enlarged. Each holds a drop of dyed oil under water. With no voltage, the oil spreads out and the cell shows its colour. With a voltage, the water pushes the oil into a corner. Watch one cell switch. The oil does not disappear. It gathers in the corner and stands higher.',
@@ -97,8 +97,8 @@ export const tours: Tour[] = [
         'Stay in hall 5 for photochromic paint. Here light, rather than a voltage, changes the colour.',
       ] },
       { id: 'photochromic-paint', title: 'Writing with light', who: ['Amani Alkayyali', 'Jaylin Herskovitz'], text: [
-        'Watch the clock appear on the painted board. The writing light stops, but the picture stays for a while. Then it fades. The model speeds up this sequence.',
-        'In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues presented a system called UbiChromics. A projector changes the colour of the paint. Room light lets you read the picture.',
+        'Watch the clock appear on the painted board. Now watch what happens when the writing light goes out. The clock is still there. It fades as the paint returns to its original colour. The model speeds up this sequence.',
+        'In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues presented a system called UbiChromics. The projector does not need to keep lighting the picture. Its light changes the colour of the paint, and ordinary room light lets you read what it wrote.',
         'That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air.',
       ] },
       { id: 'illusion-transmitter', title: 'A bulb that is not there', who: ['Valerie Thomas'], text: [
@@ -123,7 +123,7 @@ export const tours: Tour[] = [
       ] },
       { id: 'end', title: 'The end of the green line', text: [
         'That is the end of the green line. It began with pins that are read by touch. It ends with a room whose walls are screens.',
-        'Twenty-one women are named at these sixteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people.',
+        'The labels at these sixteen stops name twenty-one women. Some signed patents or led research papers. Others made art, or helped bring an invention to life. Their work is recorded in different ways. In all, the labels in these halls name more than a hundred people.',
         'The line passed more than forty other displays on the way. Leave the tour, and the halls are yours to walk. Every piece has its label, and its people are named on it. Thank you for taking the tour.',
       ] },
     ],
