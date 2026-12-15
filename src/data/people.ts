@@ -307,7 +307,7 @@ export const people: Record<string, Credit> = {
   'cholesteric-lcd': { people: [{ who: ['Deng-Ke Yang', 'J. William Doane'], did: 'Made the reflective display that keeps its picture, at the Liquid Crystal Institute of Kent State University.' }] },
   'electrowetting': {
     people: [
-      { who: ['Gerardo Beni', 'Susan Hackwood'], she: ['Susan Hackwood'], did: 'Proposed electrowetting displays at Bell Laboratories in a paper of 1981, the year they filed their patent application. The patent was granted in 1983. Cambridge\'s Centre for Science and Policy credits Hackwood with naming the effect.' },
+      { who: ['Gerardo Beni', 'Susan Hackwood'], she: ['Susan Hackwood'], did: 'Proposed electrowetting displays at Bell Laboratories in 1981 and filed a patent, granted in 1983. Cambridge\'s Centre for Science and Policy credits Hackwood with naming the effect.' },
       { who: ['Robert Hayes', 'Johan Feenstra'], did: 'Made it work at video speed at Philips Research in Eindhoven in 2003.' },
     ],
     sources: [
@@ -320,7 +320,7 @@ export const people: Record<string, Credit> = {
   'electrochromic': {
     people: [
       { who: ['S. K. Deb'], did: 'Showed, in work begun in the 1960s, that thin films of tungsten oxide colour and bleach under a voltage alone. His NREL biography calls this the discovery of electrochromism in such oxides.' },
-      { who: ['Paula Hammond', 'Dean DeLongchamp'], she: ['Paula Hammond'], did: 'At MIT, Hammond supervised DeLongchamp, who built electrochromic films one molecular layer at a time. His thesis of 2003 found them generally better in contrast and switching than films made of the same materials by other methods. The two also published research on layer-by-layer electrochromic devices in 2001.' },
+      { who: ['Paula Hammond', 'Dean DeLongchamp'], she: ['Paula Hammond'], did: 'Their 2001 paper described layer-by-layer electrochromic devices. Hammond supervised DeLongchamp\'s 2003 thesis, which reported generally better contrast and switching than films made of the same materials by other methods.' },
     ],
     sources: [
       src('paper', 'DeLongchamp, Engineering the electrochromism and ion conduction of layer-by-layer assembled films, thesis supervised by Paula Hammond, Massachusetts Institute of Technology (2003)', 'https://dspace.mit.edu/handle/1721.1/29995'),
