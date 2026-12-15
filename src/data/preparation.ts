@@ -84,7 +84,7 @@ export const preparation: Record<string, Preparation> = {
   },
   'persistence-of-vision': {
     level: 'gather', perGroup: { longTube: 1, black: 2 }, shared: ['tape', 'poster'],
-    before: 'Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun.',
+    before: 'Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun.',
     fallback: 'Cover light leaks with a hand. If space is tight, let pupils try the sweep one at a time.',
   },
   stereoscope: {
@@ -99,7 +99,7 @@ export const preparation: Record<string, Preparation> = {
   },
   'parallax-barrier': {
     level: 'ready', perGroup: {}, shared: ['board'],
-    before: 'Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter.',
+    before: 'Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter.',
     fallback: 'Offer a partner role. Mark the letters another pupil reports as they change eyes.',
   },
   'head-mounted': {

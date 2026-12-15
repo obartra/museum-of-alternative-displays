@@ -159,7 +159,7 @@ msgstr "液晶計算機"
 #. One unit of equipment or a shared supply for the room.
 msgctxt "prep.item.strand"
 msgid "Strand of dry spaghetti"
-msgstr "一根乾義大利麵"
+msgstr "一根乾的直條義大利麵"
 
 #: teach/
 #. One unit of equipment or a shared supply for the room.
@@ -398,8 +398,8 @@ msgstr "調整傾角。如果反光太弱，就展示模型裡的舞台，試著
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.persistence-of-vision.before"
-msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
-msgstr "把海報掛在室內。檢查3毫米寬的窄縫，騰出空間揮動紙筒，遠離他人。避開太陽。"
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun."
+msgstr "把海報掛在室內。檢查3毫米寬的窄縫，騰出空間揮動紙筒，遠離他人。千萬不要把紙筒對準太陽。"
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -434,7 +434,7 @@ msgstr "如果只有2副眼鏡有效，就讓學生輪流試。看不到變化�
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.parallax-barrier.before"
-msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
+msgid "Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter."
 msgstr "在大家都看得見的地方寫一長行字。確認伸直手臂後能用一根手指擋住一個字。"
 
 #: teach/
@@ -746,8 +746,8 @@ msgstr "每秒的繪製次數與重複繪圖"
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
-msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr "Vectrex遊戲機用電子束在螢幕上逐條畫線。用2根門柱和一根橫梁畫一個球門，每秒重畫50次。如果把球門印在透明塑膠片上，每秒能少畫幾條線？要是球門會移動呢？"
+msgid "On a Vectrex games console a beam draws each line on the screen. Imagine a goal with 2 posts and a crossbar. The beam redraws it 50 times a second. How many strokes per second could you save by printing the goal on clear plastic? What if the goal moves?"
+msgstr "Vectrex遊戲機用電子束在螢幕上逐條畫線。想像一個由2根門柱和一根橫梁組成的球門。電子束每秒把它重畫50次。如果把球門印在透明塑膠片上，每秒能少畫幾條線？要是球門會移動呢？"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -896,7 +896,7 @@ msgstr "整體中的分數"
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.led-display.class.work.pupil"
-msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
+msgid "Your amber score looks right. Each lit pixel has a red lamp, a green one and a blue one. What fraction of those lamps could be dead? How would you check?"
 msgstr "琥珀色比分看起來正常。每個亮起的像素都有紅、綠、藍三盞燈。其中可能有幾分之幾壞了？怎麼檢查？"
 
 #: piece/led-display/
@@ -1136,8 +1136,8 @@ msgstr "輸入8888。用偏振片遮住半邊螢幕。找到最亮的位置，�
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
-msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
-msgstr "如果明暗幾乎沒變，換台計算機試試。計算機前面已有偏振片，轉動額外的一片能擋住螢幕射出的光。館內的螢幕缺少前面那一片。把活動的偏振片放上去，白底上就會顯出影像。再轉四分之一圈，明暗就會顛倒。"
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses the contrast."
+msgstr "如果明暗幾乎沒變，換台計算機試試。計算機前面已有偏振片，轉動額外的一片能擋住螢幕射出的光。館內的螢幕缺少前面那一片。把另一片偏振片放在螢幕前，白底上就會顯出影像。再轉四分之一圈，明暗就會顛倒。"
 
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
@@ -1185,7 +1185,7 @@ msgstr "共振"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.scanning-fiber.class.try.pupil"
 msgid "Stand a strand upright in your hand with clay on top. Keep it below shoulder height and away from faces. Move your hand a tiny distance sideways and back. Slowly change the beat. When does the tip swing widest? Stop before the strand bends far."
-msgstr "手持一根乾麵條，豎直向上，頂端黏上黏土。保持在肩膀以下，遠離臉部。把手輕輕左右來回移動，慢慢改變節奏。什麼時候頂端擺動幅度最大？在麵條明顯彎曲前停下。"
+msgstr "手持一根乾的直條義大利麵，豎直向上，頂端黏上黏土。保持在肩膀以下，遠離臉部。把手輕輕左右來回移動，慢慢改變節奏。什麼時候頂端擺動幅度最大？在麵條明顯彎曲前停下。"
 
 #: piece/scanning-fiber/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1197,7 +1197,7 @@ msgstr "規律的小幅運動接近固有頻率時，頂端的擺幅會變大。
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.scanning-fiber.class.try.kit"
 msgid "Dry spaghetti and a pea sized ball of modelling clay"
-msgstr "乾義大利麵和一顆豌豆大小的黏土球"
+msgstr "一根乾的直條義大利麵和一顆豌豆大小的黏土球"
 
 #: piece/projection-mapping/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -1466,8 +1466,8 @@ msgstr "感知運動"
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.persistence-of-vision.class.try.pupil"
-msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
-msgstr "用膠帶把紙貼在筒的一端，留出寬3毫米的豎縫。清空周圍的空間。用手攏住筒和眼睛之間的空隙。閉上另一隻眼，透過窄縫看海報。把筒的遠端左右移動，先慢後快。避開太陽。"
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Never point the tube at the sun."
+msgstr "用膠帶把紙貼在筒的一端，留出寬3毫米的豎縫。清空周圍的空間。用手攏住筒和眼睛之間的空隙。閉上另一隻眼，透過窄縫看海報。把筒的遠端左右移動，先慢後快。千萬不要把紙筒對準太陽。"
 
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1652,14 +1652,14 @@ msgstr "顏色與觀看角度"
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of linear polarising filters with their axes at right angles. What change would you negotiate with the artist?"
 msgstr "藝術家把立方體塗成紅色和青色，希望兩種顏色都能看見。觀眾會把頭傾斜45度。你有紅青眼鏡和一對偏振方向互相垂直的線偏振片。你會跟藝術家商量改什麼？"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
-msgstr "可以保留顏色，請觀眾坐直。線偏振片傾斜45度時，每片鏡片都讓兩幅偏振影像各通過一半，畫面就混在一起。也可以保留動作，把顏色線索改成圖案。紅青濾光片傾斜時仍能按顏色分開影像，但會改變藝術家選的顏色。分開影像並不保證立體視覺舒適。"
+msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "可以保留顏色，請觀眾不要歪頭。頭歪斜45度時，每片線偏振片都會讓兩幅影像的光各通過一半，左右眼的影像就混在一起了。也可以保留動作，把顏色線索改成圖案。紅青濾光片傾斜時仍能按顏色分開影像，但會改變藝術家選的顏色。分開影像並不保證立體視覺舒適。"
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.

@@ -164,7 +164,7 @@ msgstr "液晶表示の電卓"
 #. One unit of equipment or a shared supply for the room.
 msgctxt "prep.item.strand"
 msgid "Strand of dry spaghetti"
-msgstr "乾燥スパゲッティ"
+msgstr "乾燥スパゲッティ1本"
 
 #: teach/
 #. One unit of equipment or a shared supply for the room.
@@ -403,8 +403,8 @@ msgstr "傾きを調節します。反射が弱すぎる場合はモデルの舞
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.persistence-of-vision.before"
-msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
-msgstr "室内にポスターを掛けます。隙間の幅が3 mmあることを確かめ、周りの人から離れて筒を振れる場所を空けます。太陽には向けないでください。"
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun."
+msgstr "室内にポスターを掛けます。隙間の幅が3 mmあることを確かめ、周りの人から離れて筒を振れる場所を空けます。絶対に筒を太陽に向けないでください。"
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -439,7 +439,7 @@ msgstr "使える眼鏡が2つだけなら、順番に試します。変化が�
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.parallax-barrier.before"
-msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
+msgid "Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter."
 msgstr "全員に見える場所に、横に長い文を書きます。腕を伸ばした先で指を立て、文字を隠せるか確かめます。"
 
 #: teach/
@@ -751,8 +751,8 @@ msgstr "単位時間あたりの回数と描き直し"
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
-msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr "ゲーム機のVectrexでは、ビームが画面の線を1本ずつ描きます。2本の柱と横棒でゴールを描き、毎秒50回描き直します。透明なプラスチックにゴールを印刷しておけば、毎秒何本の線を省けますか。ゴールが動く場合はどうでしょう。"
+msgid "On a Vectrex games console a beam draws each line on the screen. Imagine a goal with 2 posts and a crossbar. The beam redraws it 50 times a second. How many strokes per second could you save by printing the goal on clear plastic? What if the goal moves?"
+msgstr "ゲーム機のVectrexでは、ビームが画面に線を引きます。ビームは柱2本と横棒からなるゴールを毎秒50回描き直します。透明なプラスチックにゴールを印刷しておけば、毎秒何本の線を省けますか。ゴールが動く場合はどうでしょう。"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -901,7 +901,7 @@ msgstr "全体に占める割合"
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.led-display.class.work.pupil"
-msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
+msgid "Your amber score looks right. Each lit pixel has a red lamp, a green one and a blue one. What fraction of those lamps could be dead? How would you check?"
 msgstr "琥珀色の得点は正しく見えます。点灯中の画素には赤、緑、青のランプがあります。そのうちどれだけが壊れていてもおかしくないでしょう。どう調べますか。"
 
 #: piece/led-display/
@@ -1141,7 +1141,7 @@ msgstr "8888と入力します。表示の半分にフィルターを重ね、�
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
-msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses the contrast."
 msgstr "コントラストがほとんど変わらなければ別の電卓を試します。電卓にはすでに前面フィルターがあります。さらに重ねたフィルターを回すと、出てくる光を遮れます。展示の画面には前面フィルターがありません。手元のフィルターを重ねると白地に絵が現れ、さらに四分の一回転させると明暗が逆転します。"
 
 #: piece/hidden-lcd/
@@ -1202,7 +1202,7 @@ msgstr "固有振動数に近いリズムで小さな動きを繰り返すと、
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.scanning-fiber.class.try.kit"
 msgid "Dry spaghetti and a pea sized ball of modelling clay"
-msgstr "乾燥スパゲッティと、えんどう豆ほどの大きさに丸めた粘土"
+msgstr "乾燥スパゲッティ1本と、えんどう豆ほどの大きさに丸めた粘土"
 
 #: piece/projection-mapping/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -1370,7 +1370,7 @@ msgstr "光の部分反射"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.peppers-ghost.class.try.pupil"
 msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
-msgstr "スマートフォンを平らに置き、黒い背景に明るい図形を表示します。画面の上に板を立て、手前に45度傾けます。板の下端のすぐ向こうに、少し横にずらしておもちゃを立てます。スマートフォンの上から板越しに見てください。おもちゃの隣に図形を浮かせられますか。"
+msgstr "スマートフォンを平らに置き、黒い背景に明るい図形を表示します。画面の上に透明な板を立て、手前に45度傾けます。板の下端のすぐ向こうに、少し横にずらしておもちゃを置きます。目の高さを下げ、画面の手前から板越しにおもちゃを見ます。その隣に図形を浮かせられますか。"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1471,8 +1471,8 @@ msgstr "動きの見え方"
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.persistence-of-vision.class.try.pupil"
-msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
-msgstr "筒の片端に紙をテープで留め、幅3 mmの縦の隙間を残します。周囲に空間を確保し、筒と目の間を手で覆って、もう片方の目を閉じます。隙間からポスターを見ます。筒の先を左右に、初めはゆっくり、次に速く動かします。太陽には向けないでください。"
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Never point the tube at the sun."
+msgstr "筒の片端に紙をテープで留め、幅3 mmの縦の隙間を残します。周囲に空間を確保し、筒と目の間を手で覆って、もう片方の目を閉じます。隙間からポスターを見ます。筒の先を左右に、初めはゆっくり、次に速く動かします。絶対に筒を太陽に向けないでください。"
 
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1598,7 +1598,7 @@ msgstr "2つの目で見る奥行き"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.stereoscope.class.try.pupil"
 msgid "Hold the card edge on between your eyes, pointing towards the gap between the squares. Check each eye sees just its own square. Relax your gaze as if looking beyond the paper. Where is the dot? Stop if uncomfortable."
-msgstr "はがきの縁を両目の間に当て、正方形と正方形の隙間に向けて仕切りを作ります。左目には左の正方形だけ、右目には右の正方形だけが見えることを確かめます。紙の向こうを見るように目の力を抜きます。点はどこに見えますか。違和感があればやめてください。"
+msgstr "はがきを両目の前に仕切りのように立て、遠い方の縁を左右の正方形の間に向けます。左目には左の正方形だけ、右目には右の正方形だけが見えることを確かめます。紙の向こうを見るように目の力を抜きます。点はどこに見えますか。違和感があればやめてください。"
 
 #: piece/stereoscope/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1657,14 +1657,14 @@ msgstr "色と見る角度"
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of linear polarising filters with their axes at right angles. What change would you negotiate with the artist?"
 msgstr "美術家は立方体を赤とシアンで塗り、どちらの色も見せたいと考えています。観客は頭を45度傾けます。手元には赤とシアンの眼鏡と、偏光軸が互いに直角の直線偏光フィルターの組があります。美術家にどんな変更を提案しますか。"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
-msgstr "色を保つなら、観客に頭を傾けずに座ってもらいます。直線偏光フィルターを45度傾けると、左右のレンズがどちらの偏光の絵も半分ずつ通し、像が混ざります。動きを残すなら、色の代わりに模様を手がかりにします。赤とシアンのフィルターは傾けても色で像を分けますが、美術家が選んだ色は変わります。左右の像を分けるだけで楽に立体が見えるとは限りません。"
+msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "色を保つなら、観客に頭を傾けないように頼みます。頭を45度傾けると、左右の直線偏光フィルターはそれぞれ両方の画像の光を半分ずつ通すため、像が重なります。動きを残すなら、色の代わりに模様を手がかりにします。赤とシアンのフィルターは傾けても色で像を分けますが、美術家が選んだ色は変わります。左右の像を分けるだけで楽に立体が見えるとは限りません。"
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1910,7 +1910,7 @@ msgstr "上から見た図"
 #. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
 msgctxt "ui.teach.diagram.sleeve"
 msgid "Sleeve"
-msgstr "透明な袋"
+msgstr "クリアファイル"
 
 #: interface
 #. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.

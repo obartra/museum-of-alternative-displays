@@ -187,7 +187,7 @@ msgstr "Platet"
 #. One unit of equipment or a shared supply for the room.
 msgctxt "prep.item.soap"
 msgid "Washing up liquid"
-msgstr "Sabó de rentar plats"
+msgstr "Sabó líquid per rentar els plats a mà"
 
 #: teach/
 #. One unit of equipment or a shared supply for the room.
@@ -379,7 +379,7 @@ msgstr "Si costa trobar el ritme, aparta la punta 1 cm i deixa-la anar. Imita’
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.interferometric-modulator.before"
 msgid "Find bright light. Use 1 part washing up liquid to 10 parts water. Keep it away from eyes. Allow time to wash hands."
-msgstr "Busca un lloc ben il·luminat. Fes servir 1 part de sabó per 10 d’aigua. Evita el contacte amb els ulls. Deixa temps per rentar-se les mans."
+msgstr "Busca un lloc ben il·luminat. Fes servir 1 part de sabó líquid per 10 d’aigua. Evita el contacte amb els ulls. Deixa temps per rentar-se les mans."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -402,8 +402,8 @@ msgstr "Ajusta la inclinació. Si el reflex és massa tènue, mostra l’escenar
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.persistence-of-vision.before"
-msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
-msgstr "Penja el cartell a l’interior. Comprova l’escletxa de 3 mm i deixa espai per moure el tub lluny dels altres. Evita el sol."
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun."
+msgstr "Penja el cartell a l’interior. Comprova l’escletxa de 3 mm i deixa espai per moure el tub lluny dels altres. No apuntis mai el tub al sol."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -438,8 +438,8 @@ msgstr "Si només funcionen 2 parells, feu torns. Qui no vegi el canvi pot anota
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.parallax-barrier.before"
-msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
-msgstr "Escriu una línia llarga a la vista de tothom. Comprova que es pot tapar una lletra amb un dit amb el braç estès."
+msgid "Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter."
+msgstr "Escriu a la pissarra una frase llarga que tothom pugui llegir. Estén el braç i comprova que pots tapar una lletra amb el dit."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -529,7 +529,7 @@ msgstr "Fotografia un 3 en plena caiguda. Suposa que les barres horitzontals fa 
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.water-curtain.class.work.teacher"
 msgid "Half of 980 cm per second squared gives the factor 490. From rest the average speed is half the final speed. 490 × 0.5² gives 122.5 cm. The others fall 44.1 and 4.9 cm. The gaps are 78.4 and 39.2 cm. Halfway between the outer bars is 63.7 cm below the valves. The middle drops need longer to fall, so open their valves earlier. This centres the bar for just that instant."
-msgstr "La meitat de 980 cm per segon al quadrat dona el factor 490. Des del repòs, la velocitat mitjana és la meitat de la final. 490 × 0,5² dona 122,5 cm. Les altres barres cauen 44,1 i 4,9 cm. Les separacions són de 78,4 i 39,2 cm. El punt mitjà entre els extrems és 63,7 cm per sota de les vàlvules. Les gotes centrals necessiten més temps per caure. Cal obrir abans les seves vàlvules. La barra només queda centrada en aquell instant."
+msgstr "La meitat de l’acceleració de 980 cm/s² dona el factor 490. Des del repòs, la velocitat mitjana és la meitat de la final. 490 × 0,5² dona 122,5 cm. Les altres barres cauen 44,1 i 4,9 cm. Les separen 78,4 i 39,2 cm. El punt mitjà queda 63,7 cm sota les vàlvules. Les gotes centrals necessiten més temps per caure. Cal obrir abans les seves vàlvules. La barra només queda centrada en aquell instant."
 
 #: piece/mechanical-television/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -750,8 +750,8 @@ msgstr "Taxes i repetició d’un dibuix"
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
-msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr "En una consola Vectrex, un feix dibuixa cada línia de la pantalla. Dibuixa una porteria amb 2 pals i un travesser. Torna-la a dibuixar 50 vegades per segon. Quants traços per segon estalviaries si la porteria estigués impresa en plàstic transparent? I si es mou?"
+msgid "On a Vectrex games console a beam draws each line on the screen. Imagine a goal with 2 posts and a crossbar. The beam redraws it 50 times a second. How many strokes per second could you save by printing the goal on clear plastic? What if the goal moves?"
+msgstr "En una consola Vectrex, un feix dibuixa cada línia de la pantalla. Imagina una porteria amb 2 pals i un travesser. El feix la torna a dibuixar 50 vegades per segon. Quants traços per segon estalviaries si la porteria estigués impresa en plàstic transparent? I si es mou?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -900,8 +900,8 @@ msgstr "Fraccions d’un conjunt"
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.led-display.class.work.pupil"
-msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
-msgstr "El marcador de color ambre es veu bé. Cada píxel encès té llums vermells, verds i blaus. Quina fracció dels llums podria estar espatllada? Com ho comprovaries?"
+msgid "Your amber score looks right. Each lit pixel has a red lamp, a green one and a blue one. What fraction of those lamps could be dead? How would you check?"
+msgstr "El marcador de color ambre es veu bé. Cada píxel encès té un llum vermell, un de verd i un de blau. Quina fracció dels llums podria estar espatllada? Com ho comprovaries?"
 
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1021,7 +1021,7 @@ msgstr "Propagació rectilínia de la llum"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.camera-obscura.class.try.pupil"
 msgid "Fix foil over one end and paper over the other. Aim the hole at a torch 1 metre away in a dim room. Watch the paper as your partner raises the torch. Keep light out of eyes. Never aim at the sun."
-msgstr "Fixa l’alumini en un extrem i el paper a l’altre. Amb poca llum, apunta el forat cap a una llanterna a 1 metre. Mira el paper mentre algú apuja la llanterna. No dirigeixis la llum als ulls. No apuntis mai al sol."
+msgstr "Tapa un extrem amb l’alumini i l’altre amb paper. Amb poca llum, apunta el forat a una llanterna a 1 metre. Mira el paper mentre algú alça la llanterna. No il·luminis els ulls de ningú. No apuntis mai al sol."
 
 #: piece/camera-obscura/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1140,8 +1140,8 @@ msgstr "Tecleja 8888. Tapa mitja pantalla amb el filtre. Busca la posició més 
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
-msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
-msgstr "Prova una altra calculadora si el contrast amb prou feines canvia. La calculadora ja té un filtre al davant. Girar-ne un altre pot bloquejar la llum que surt de la pantalla. A la pantalla del museu li falta el filtre de davant. Allà el filtre solt revela una imatge sobre fons blanc. Un altre quart de volta inverteix el contrast."
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses the contrast."
+msgstr "Prova una altra calculadora si el contrast amb prou feines canvia. La calculadora ja té un filtre al davant. Girar-ne un altre pot bloquejar la llum que surt de la pantalla. A la pantalla del museu li falta el filtre de davant. Allà el filtre extern revela una imatge sobre fons blanc. Un altre quart de volta inverteix el contrast."
 
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
@@ -1189,7 +1189,7 @@ msgstr "Ressonància"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.scanning-fiber.class.try.pupil"
 msgid "Stand a strand upright in your hand with clay on top. Keep it below shoulder height and away from faces. Move your hand a tiny distance sideways and back. Slowly change the beat. When does the tip swing widest? Stop before the strand bends far."
-msgstr "Aguanta un espagueti dret a la mà amb la plastilina a dalt. Mantén-lo per sota de les espatlles i lluny de les cares. Mou la mà ben poc d’un costat a l’altre. Canvia el ritme a poc a poc. Quan es desplaça més la punta? Atura’t abans que l’espagueti es doblegui gaire."
+msgstr "Aguanta l’espagueti dret, amb la plastilina al capdamunt. Mantén-lo per sota de les espatlles i lluny de les cares. Mou la mà lleument de costat i torna enrere. Varia lentament el ritme. Quan oscil·la més la punta? Para abans que l’espagueti es doblegui gaire."
 
 #: piece/scanning-fiber/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1315,7 +1315,7 @@ msgstr "Interferència de la llum"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.interferometric-modulator.class.try.pupil"
 msgid "In the saucer mix 1 part liquid with 10 parts water for a thin film. Dip the rim. Turn the opening sideways above brightly lit paper. Where do you see colour fade first? Keep liquid away from eyes. Wash hands afterwards."
-msgstr "Barreja al platet 1 part de sabó amb 10 d’aigua per fer una pel·lícula fina. Mulla la vora del pot. Posa l’obertura de costat damunt el paper ben il·luminat. On s’esvaeix primer el color? Evita que el líquid entri als ulls. Renta’t les mans després."
+msgstr "Barreja al platet 1 part de sabó líquid amb 10 d’aigua. Submergeix-hi la vora del pot. Gira l’obertura de costat sobre el paper ben il·luminat. On s’esvaeix primer el color? Evita esquitxar-te els ulls. Renta’t les mans després."
 
 #: piece/interferometric-modulator/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1327,7 +1327,7 @@ msgstr "Busca bandes en moviment i una zona fosca a dalt a mesura que la pel·l�
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.interferometric-modulator.class.try.kit"
 msgid "Small black plastic pot with a smooth rim, saucer, white paper, washing up liquid, water"
-msgstr "Pot petit de plàstic negre de vora llisa, platet, paper blanc, sabó de rentar plats i aigua"
+msgstr "Pot petit de plàstic negre de vora llisa, platet, paper blanc, sabó líquid per rentar els plats a mà i aigua"
 
 #: piece/electrochromic/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -1369,7 +1369,7 @@ msgstr "Reflexió parcial"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.peppers-ghost.class.try.pupil"
 msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
-msgstr "Deixa el mòbil pla amb una figura lluminosa sobre fons negre. Inclina la làmina 45 graus cap a tu sobre el mòbil. Posa la joguina dreta just darrere de la vora inferior, una mica de costat. Mira a través de la làmina per damunt del mòbil. Pots fer que la figura suri al costat de la joguina?"
+msgstr "Posa el mòbil pla amb una figura lluminosa sobre fons negre. Inclina la làmina 45 graus cap a tu damunt del mòbil. Posa la joguina just darrere la vora inferior, una mica descentrada. Mira-la a través de la làmina per damunt del mòbil. Pots fer surar la figura al costat?"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1470,8 +1470,8 @@ msgstr "Percepció del moviment"
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.persistence-of-vision.class.try.pupil"
-msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
-msgstr "Enganxa el paper en un extrem deixant una escletxa vertical de 3 mm d’ample. Deixa espai lliure al voltant. Fes cassoleta amb la mà entre el tub i l’ull. Tanca l’altre ull. Mira un cartell per l’escletxa. Mou l’extrem llunyà de costat, primer a poc a poc i després més de pressa. Evita el sol."
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Never point the tube at the sun."
+msgstr "Tapa un extrem amb paper deixant una escletxa vertical de 3 mm. Fes espai. Tapa amb la mà l’espai entre ull i tub. Tanca l’altre ull. Mira el pòster per l’escletxa. Mou l’extrem lateralment, primer a poc a poc, després ràpid. No apuntis mai al sol."
 
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1483,7 +1483,7 @@ msgstr "En repòs només es veu una franja. Amb una passada ràpida es veu més 
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
 msgctxt "piece.persistence-of-vision.class.try.kit"
 msgid "60 cm cardboard tube, 2 pieces of black paper, tape"
-msgstr "Tub de cartó de 60 cm, 2 trossos de paper negre i cinta adhesiva"
+msgstr "Tub de cartó de 60 cm, 2 trossos de paper negre, cinta adhesiva"
 
 #: piece/swept-volume/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1656,14 +1656,14 @@ msgstr "Color i angle de visió"
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
-msgstr "Un artista pinta un cub de vermell i cian i vol que es vegin tots dos colors. El públic inclinarà el cap 45 graus. Tens ulleres de filtres vermell i cian i dos filtres polaritzadors lineals perpendiculars entre si. Quin canvi negociaries amb l’artista?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of linear polarising filters with their axes at right angles. What change would you negotiate with the artist?"
+msgstr "Un artista pinta un cub de vermell i cian i vol que es vegin tots dos colors. El públic inclinarà el cap 45 graus. Tens ulleres de filtres vermell i cian i dos filtres polaritzadors lineals amb els eixos perpendiculars entre si. Quin canvi negociaries amb l’artista?"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
-msgstr "Es poden mantenir els colors i demanar al públic que segui amb el cap dret. En inclinar els filtres lineals 45 graus, cada lent deixa passar la meitat de cada imatge polaritzada. Les vistes es barregen. Una altra opció és conservar el moviment i substituir les pistes de color per trames. Els filtres vermell i cian continuen separant per color quan s’inclinen, però alteren els colors triats. Separar les imatges no garanteix una visió en relleu còmoda."
+msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "Es poden mantenir els colors i demanar al públic que no inclini el cap. Si el cap s’inclina 45 graus, cada filtre lineal deixa passar la meitat de la llum de cada imatge. Les vistes es barregen. Una altra opció és conservar el moviment i substituir les pistes de color per trames. Els filtres vermell i cian continuen separant per color quan s’inclinen, però alteren els colors triats. Separar les imatges no garanteix una visió en relleu còmoda."
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.

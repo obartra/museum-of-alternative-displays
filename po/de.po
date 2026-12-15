@@ -401,8 +401,8 @@ msgstr "Passen Sie die Neigung an. Ist das Spiegelbild zu schwach, zeigen Sie di
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.persistence-of-vision.before"
-msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
-msgstr "Hängen Sie das Plakat drinnen auf. Prüfen Sie den 3 mm breiten Schlitz und schaffen Sie Platz, um die Röhre abseits anderer Personen zu schwenken. Meiden Sie die Sonne."
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun."
+msgstr "Hängen Sie das Plakat drinnen auf. Prüfen Sie den 3 mm breiten Schlitz und schaffen Sie Platz, um die Röhre abseits anderer Personen zu schwenken. Richten Sie die Röhre nie auf die Sonne."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -437,8 +437,8 @@ msgstr "Funktionieren nur 2 Brillen, wechseln sich die Lernenden ab. Wer keine �
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.parallax-barrier.before"
-msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
-msgstr "Schreiben Sie eine lange, für alle sichtbare Zeile. Prüfen Sie, ob ein Finger am ausgestreckten Arm einen Buchstaben verdecken kann."
+msgid "Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter."
+msgstr "Schreiben Sie eine lange Zeile Text für alle gut lesbar an die Tafel. Strecken Sie den Arm aus und prüfen Sie, ob Sie mit einem Finger einen Buchstaben verdecken können."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -528,7 +528,7 @@ msgstr "Fotografieren Sie eine fallende 3. Ihre Querstriche fallen seit 0,5, 0,3
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.water-curtain.class.work.teacher"
 msgid "Half of 980 cm per second squared gives the factor 490. From rest the average speed is half the final speed. 490 × 0.5² gives 122.5 cm. The others fall 44.1 and 4.9 cm. The gaps are 78.4 and 39.2 cm. Halfway between the outer bars is 63.7 cm below the valves. The middle drops need longer to fall, so open their valves earlier. This centres the bar for just that instant."
-msgstr "Die Hälfte von 980 cm pro Sekunde zum Quadrat ergibt den Faktor 490. Aus der Ruhe ist die mittlere Geschwindigkeit halb so groß wie die Endgeschwindigkeit. 490 × 0,5² ergibt 122,5 cm. Die anderen Striche fallen 44,1 und 4,9 cm. Die Abstände betragen 78,4 und 39,2 cm. Die Mitte der äußeren Striche liegt 63,7 cm unter den Ventilen. Die mittleren Tropfen brauchen mehr Fallzeit. Öffnet man ihre Ventile früher, stimmt die Mitte nur in diesem Moment."
+msgstr "Die Hälfte von 980 cm/s² ergibt den Faktor 490. Aus der Ruhe ist die mittlere Geschwindigkeit halb so groß wie die Endgeschwindigkeit. 490 × 0,5² ergibt 122,5 cm. Die anderen Striche fallen 44,1 und 4,9 cm. Die Abstände betragen 78,4 und 39,2 cm. Die Mitte der äußeren Striche liegt 63,7 cm unter den Ventilen. Die mittleren Tropfen brauchen mehr Fallzeit. Öffnet man ihre Ventile früher, stimmt die Mitte nur in diesem Moment."
 
 #: piece/mechanical-television/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -749,8 +749,8 @@ msgstr "Häufigkeit und wiederholtes Zeichnen"
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
-msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr "Bei einer Vectrex-Spielkonsole zeichnet ein Strahl jede Linie auf dem Bildschirm. Zeichnen Sie ein Tor mit 2 Pfosten und einer Latte. Zeichnen Sie es 50 Mal pro Sekunde neu. Wie viele Striche pro Sekunde spart ein auf durchsichtige Folie gedrucktes Tor? Was passiert, wenn sich das Tor bewegt?"
+msgid "On a Vectrex games console a beam draws each line on the screen. Imagine a goal with 2 posts and a crossbar. The beam redraws it 50 times a second. How many strokes per second could you save by printing the goal on clear plastic? What if the goal moves?"
+msgstr "Bei einer Vectrex-Spielkonsole zeichnet ein Strahl jede Linie auf dem Bildschirm. Stellen Sie sich ein Tor mit 2 Pfosten und einer Latte vor. Der Strahl zeichnet es 50 Mal pro Sekunde neu. Wie viele Striche pro Sekunde spart ein auf durchsichtige Folie gedrucktes Tor? Was passiert, wenn sich das Tor bewegt?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -899,7 +899,7 @@ msgstr "Bruchteile einer Menge"
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.led-display.class.work.pupil"
-msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
+msgid "Your amber score looks right. Each lit pixel has a red lamp, a green one and a blue one. What fraction of those lamps could be dead? How would you check?"
 msgstr "Die bernsteinfarbene Punktzahl sieht richtig aus. Ein leuchtender Bildpunkt hat eine rote, eine grüne und eine blaue Lampe. Welcher Anteil könnte defekt sein? Wie prüfen Sie das?"
 
 #: piece/led-display/
@@ -1139,8 +1139,8 @@ msgstr "Geben Sie 8888 ein. Bedecken Sie die halbe Anzeige mit dem Filter. Suche
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
-msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
-msgstr "Testen Sie einen anderen Rechner, wenn der Kontrast kaum wechselt. Der Rechner hat schon einen vorderen Filter. Ein zusätzlicher gedrehter Filter kann das austretende Licht sperren. Dem Museumsbildschirm fehlt der vordere Filter. Dort macht der lose Filter ein Bild auf weißer Fläche sichtbar. Eine weitere Vierteldrehung kehrt den Kontrast um."
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses the contrast."
+msgstr "Testen Sie einen anderen Rechner, wenn der Kontrast kaum wechselt. Der Rechner hat schon einen vorderen Filter. Ein zusätzlicher gedrehter Filter kann das austretende Licht sperren. Dem Museumsbildschirm fehlt der vordere Filter. Dort macht der separate Filter ein Bild auf weißer Fläche sichtbar. Eine weitere Vierteldrehung kehrt den Kontrast um."
 
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
@@ -1188,7 +1188,7 @@ msgstr "Resonanz"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.scanning-fiber.class.try.pupil"
 msgid "Stand a strand upright in your hand with clay on top. Keep it below shoulder height and away from faces. Move your hand a tiny distance sideways and back. Slowly change the beat. When does the tip swing widest? Stop before the strand bends far."
-msgstr "Halten Sie eine einzelne Spaghettinudel mit der Knete oben senkrecht in der Hand. Bleiben Sie unter Schulterhöhe und fern von Gesichtern. Bewegen Sie die Hand ganz wenig seitwärts und zurück. Ändern Sie langsam den Takt. Wann schwingt die Spitze am weitesten? Hören Sie auf, bevor sich die Nudel stark biegt."
+msgstr "Halten Sie eine einzelne Spaghettinudel mit der Knete oben senkrecht in der Hand. Halten Sie die Spitze unter Schulterhöhe und von Gesichtern fern. Bewegen Sie die Hand ganz wenig seitwärts und zurück. Ändern Sie langsam den Takt. Wann schwingt die Spitze am weitesten? Hören Sie auf, bevor sich die Nudel stark biegt."
 
 #: piece/scanning-fiber/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1368,7 +1368,7 @@ msgstr "Teilreflexion"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.peppers-ghost.class.try.pupil"
 msgid "Lay the phone flat with a bright shape on black. Lean the sheet over it towards you at 45 degrees. Stand the toy just behind the bottom edge, slightly to one side. Look across the phone through the sheet. Can you make the shape float beside the toy?"
-msgstr "Legen Sie das Handy mit einer hellen Form auf schwarzem Grund flach hin. Neigen Sie die Folie darüber um 45 Grad zu sich hin. Stellen Sie das Spielzeug knapp hinter die Unterkante, etwas seitlich versetzt. Schauen Sie über das Handy hinweg durch die Folie. Können Sie die Form neben dem Spielzeug schweben lassen?"
+msgstr "Legen Sie das Handy mit einer hellen Form auf schwarzem Grund flach hin. Neigen Sie die Platte darüber um 45 Grad zu sich hin. Stellen Sie das Spielzeug knapp hinter die Unterkante, etwas seitlich versetzt. Schauen Sie über das Handy hinweg durch die Platte. Können Sie die Form neben dem Spielzeug schweben lassen?"
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1469,8 +1469,8 @@ msgstr "Bewegung wahrnehmen"
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.persistence-of-vision.class.try.pupil"
-msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
-msgstr "Kleben Sie Papier über ein Ende und lassen Sie einen senkrechten Schlitz von 3 mm Breite. Schaffen Sie Platz um sich herum. Wölben Sie eine Hand zwischen Röhre und Auge. Schließen Sie das andere Auge. Betrachten Sie ein Plakat durch den Schlitz. Schwenken Sie das ferne Ende erst langsam, dann schneller seitwärts. Meiden Sie die Sonne."
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Never point the tube at the sun."
+msgstr "Röhrenende mit Papier zukleben. Einen 3 mm breiten senkrechten Schlitz lassen. Schaffen Sie Platz. Verdecken Sie mit der Hand den Spalt zwischen Auge und Röhre. Anderes Auge schließen. Durch den Schlitz aufs Poster schauen. Schwenken Sie die Röhre seitwärts, erst langsam, dann schneller. Nie auf die Sonne richten."
 
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1596,7 +1596,7 @@ msgstr "Tiefe mit 2 Augen sehen"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.stereoscope.class.try.pupil"
 msgid "Hold the card edge on between your eyes, pointing towards the gap between the squares. Check each eye sees just its own square. Relax your gaze as if looking beyond the paper. Where is the dot? Stop if uncomfortable."
-msgstr "Halten Sie die Karte hochkant zwischen die Augen, mit der Kante zur Lücke zwischen den Quadraten. Prüfen Sie, ob jedes Auge nur sein Quadrat sieht. Schauen Sie entspannt, als blickten Sie hinter das Papier. Wo ist der Punkt? Bei Beschwerden aufhören."
+msgstr "Halten Sie die Postkarte wie eine Trennwand zwischen die Augen. Die gegenüberliegende Kante zeigt zur Lücke zwischen den Quadraten. Prüfen Sie, ob jedes Auge nur sein Quadrat sieht. Schauen Sie entspannt, als blickten Sie hinter das Papier. Wo ist der Punkt? Bei Beschwerden aufhören."
 
 #: piece/stereoscope/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1632,7 +1632,7 @@ msgstr "Stellen Sie sich in einem hellen Raum zu zweit gegenüber. Setzen Sie be
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.try.teacher"
 msgid "The dark lens should swap sides. Keep your partner facing you with both lenses uncovered. Use matching passive glasses. Each eye gets a different filter. These glasses separate circular polarisations. The museum also shows glasses that separate pictures by colour and shutters that take turns."
-msgstr "Die dunkle Seite sollte wechseln. Ihr Gegenüber bleibt Ihnen mit beiden Gläsern frei zugewandt. Verwenden Sie baugleiche passive Brillen. Jedes Auge hat einen anderen Filter. Diese Brillen trennen zirkulare Polarisationen. Im Museum gibt es auch Brillen mit Farbtrennung und abwechselnd öffnende Verschlüsse."
+msgstr "Das dunkle Brillenglas sollte die Seite wechseln. Ihr Gegenüber schaut Sie an und lässt beide Gläser unbedeckt. Verwenden Sie baugleiche passive Brillen. Jedes Auge hat einen anderen Filter. Die Filter trennen die beiden Drehrichtungen von zirkular polarisiertem Licht. Das Museum zeigt auch Farbfilterbrillen und Brillen, die abwechselnd ein Auge abdecken."
 
 #: piece/stereo-glasses/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
@@ -1655,14 +1655,14 @@ msgstr "Farbe und Blickwinkel"
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
-msgstr "Eine Künstlerin bemalt einen Würfel rot und cyan und möchte beide Farben zeigen. Das Publikum neigt den Kopf um 45 Grad. Sie haben Rot-Cyan-Brillen und zwei rechtwinklig zueinander stehende lineare Polarisationsfilter. Welche Änderung handeln Sie mit der Künstlerin aus?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of linear polarising filters with their axes at right angles. What change would you negotiate with the artist?"
+msgstr "Eine Künstlerin bemalt einen Würfel rot und cyan und möchte beide Farben zeigen. Das Publikum neigt den Kopf um 45 Grad. Sie haben Rot-Cyan-Brillen und zwei lineare Polarisationsfilter mit zueinander senkrechten Achsen. Welche Änderung handeln Sie mit der Künstlerin aus?"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
-msgstr "Farben behalten und das Publikum bitten, aufrecht zu sitzen. Bei 45 Grad Neigung lässt jeder lineare Filter die Hälfte jedes polarisierten Bildes durch. Die Ansichten mischen sich. Oder die Bewegung beibehalten und Farbhinweise durch Muster ersetzen. Rot- und Cyanfilter trennen auch geneigt nach Farben, verändern aber die gewählten Farben. Bildtrennung allein garantiert noch kein angenehmes räumliches Sehen."
+msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "Die Farben können bleiben, wenn das Publikum den Kopf gerade hält. Bei einer Kopfneigung von 45 Grad lässt jeder lineare Filter die Hälfte des Lichts aus jedem Bild durch. Die Ansichten mischen sich. Oder die Bewegung beibehalten und Farbhinweise durch Muster ersetzen. Rot- und Cyanfilter trennen auch geneigt nach Farben, verändern aber die gewählten Farben. Bildtrennung allein garantiert noch kein angenehmes räumliches Sehen."
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.

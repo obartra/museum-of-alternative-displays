@@ -398,8 +398,8 @@ msgstr "Pas de hoek aan. Is de weerspiegeling te zwak, toon dan het toneel in he
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.persistence-of-vision.before"
-msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Avoid the sun."
-msgstr "Hang de poster binnen op. Controleer de spleet van 3 mm en maak ruimte om de koker uit de buurt van anderen te bewegen. Vermijd de zon."
+msgid "Hang the poster indoors. Check the 3 mm slit and clear space to sweep the tube away from others. Never point the tube at the sun."
+msgstr "Hang de poster binnen op. Controleer de spleet van 3 mm en maak ruimte om de koker uit de buurt van anderen te bewegen. Richt de koker nooit op de zon."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -434,8 +434,8 @@ msgstr "Werken maar 2 brillen, laat leerlingen dan om de beurt kijken. Wie het v
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.parallax-barrier.before"
-msgid "Write a long line where everyone can see it. Check that a finger at arm’s length can hide a letter."
-msgstr "Schrijf een lange regel die iedereen kan zien. Controleer of je op armlengte met een vinger een letter kunt bedekken."
+msgid "Write a long line of text on the board where everyone can read it. Check that a finger at arm’s length can hide a letter."
+msgstr "Schrijf een lange regel tekst op het bord die iedereen kan lezen. Strek je arm uit en kijk of je met een vinger een letter kunt afdekken."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -525,7 +525,7 @@ msgstr "Leg een vallende 3 vast op een foto. Stel dat de horizontale strepen 0,5
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.water-curtain.class.work.teacher"
 msgid "Half of 980 cm per second squared gives the factor 490. From rest the average speed is half the final speed. 490 × 0.5² gives 122.5 cm. The others fall 44.1 and 4.9 cm. The gaps are 78.4 and 39.2 cm. Halfway between the outer bars is 63.7 cm below the valves. The middle drops need longer to fall, so open their valves earlier. This centres the bar for just that instant."
-msgstr "De helft van 980 cm per seconde kwadraat geeft de factor 490. Vanuit rust is de gemiddelde snelheid de helft van de eindsnelheid. 490 × 0,5² geeft 122,5 cm. De andere strepen vallen 44,1 en 4,9 cm. De afstanden zijn 78,4 en 39,2 cm. Het midden tussen de buitenste strepen ligt 63,7 cm onder de kleppen. De middelste druppels moeten langer vallen. Open hun kleppen eerder. Alleen op dat moment zit de streep precies in het midden."
+msgstr "De helft van 980 cm/s² geeft de factor 490. Vanuit rust is de gemiddelde snelheid de helft van de eindsnelheid. 490 × 0,5² geeft 122,5 cm. De andere strepen vallen 44,1 en 4,9 cm. De afstanden zijn 78,4 en 39,2 cm. Het midden tussen de buitenste strepen ligt 63,7 cm onder de kleppen. De middelste druppels moeten langer vallen. Open hun kleppen eerder. Alleen op dat moment zit de streep precies in het midden."
 
 #: piece/mechanical-television/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -746,8 +746,8 @@ msgstr "Frequentie en herhaald tekenen"
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.vector-display.class.work.pupil"
-msgid "On a Vectrex games console a beam draws each line on the screen. You draw a goal with 2 posts and a crossbar. Redraw it 50 times a second. How many strokes per second would a goal printed on clear plastic save? What if the goal moves?"
-msgstr "Op een Vectrex-spelcomputer tekent een straal elke lijn op het scherm. Teken een doel met 2 palen en een lat. Teken het 50 keer per seconde opnieuw. Hoeveel lijnen per seconde bespaar je met een doel dat op doorzichtig plastic is gedrukt? En als het doel beweegt?"
+msgid "On a Vectrex games console a beam draws each line on the screen. Imagine a goal with 2 posts and a crossbar. The beam redraws it 50 times a second. How many strokes per second could you save by printing the goal on clear plastic? What if the goal moves?"
+msgstr "Op een Vectrex-spelcomputer tekent een straal elke lijn op het scherm. Stel je een doel voor met 2 palen en een lat. De straal tekent het doel 50 keer per seconde opnieuw. Hoeveel lijnen per seconde bespaar je met een doel dat op doorzichtig plastic is gedrukt? En als het doel beweegt?"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -896,7 +896,7 @@ msgstr "Breuken van een verzameling"
 #: piece/led-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.led-display.class.work.pupil"
-msgid "Your amber score looks right. A lit pixel has red, green and blue lamps. What fraction could be dead? How would you check?"
+msgid "Your amber score looks right. Each lit pixel has a red lamp, a green one and a blue one. What fraction of those lamps could be dead? How would you check?"
 msgstr "Je amberkleurige score ziet er goed uit. Een brandende pixel bevat rode, groene en blauwe lampjes. Welk deel kan stuk zijn? Hoe controleer je dat?"
 
 #: piece/led-display/
@@ -1017,7 +1017,7 @@ msgstr "Licht gaat rechtdoor"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.camera-obscura.class.try.pupil"
 msgid "Fix foil over one end and paper over the other. Aim the hole at a torch 1 metre away in a dim room. Watch the paper as your partner raises the torch. Keep light out of eyes. Never aim at the sun."
-msgstr "Maak aan de ene kant folie vast en aan de andere kant papier. Richt het gaatje in een schemerige kamer op een zaklamp op 1 meter afstand. Kijk naar het papier terwijl je partner de lamp optilt. Schijn niet in ogen. Richt nooit op de zon."
+msgstr "Span folie over één uiteinde en papier over het andere. Richt het gaatje bij gedimd licht op een zaklamp op 1 meter afstand. Bekijk het papier terwijl je partner de lamp optilt. Schijn niemand in de ogen. Richt nooit op de zon."
 
 #: piece/camera-obscura/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1053,7 +1053,7 @@ msgstr "Kun je de vogel een dubbelganger geven? Richt beide lampen op het papier
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.shadow-play.class.try.teacher"
 msgid "In a dim room, a partner can hold the paper upright. The pencil plays the bird. The pencil blocks light from the left torch on its way to the right of the paper. Covering that torch therefore removes the right shadow. If the shadows merge, moving the pencil slightly away from the paper helps. The audience watches through cloth lit by 1 flame. Here pupils face the paper from the lamp side."
-msgstr "In de schemering kan een partner het papier rechtop houden. Het potlood speelt de vogel. Het blokkeert licht van de linker lamp op weg naar rechts op het papier. Dek je die lamp af, dan verdwijnt de rechter schaduw. Vallen de schaduwen samen, haal het potlood dan iets van het papier af. Het publiek kijkt door doek verlicht door 1 vlam. Hier kijken leerlingen vanaf de lampkant."
+msgstr "In een verduisterd lokaal kan een partner het papier rechtop houden. Het potlood speelt de vogel. Het blokkeert licht van de linker lamp op weg naar rechts op het papier. Dek je die lamp af, dan verdwijnt de rechter schaduw. Vallen de schaduwen samen, haal het potlood dan iets van het papier af. Het publiek kijkt door doek verlicht door 1 vlam. Hier kijken leerlingen vanaf de lampkant."
 
 #: piece/shadow-play/
 #. Desk experiment. Keep the equipment and the warning. Materials for the group.
@@ -1136,7 +1136,7 @@ msgstr "Toets 8888 in. Bedek de helft van het scherm met het filter. Zoek de hel
 #: piece/hidden-lcd/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
 msgctxt "piece.hidden-lcd.class.try.teacher"
-msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses it."
+msgid "Try another calculator if the contrast barely changes. The calculator already has a front filter. Turning an extra filter can block the light leaving the display. The museum screen lacks that front filter. There the loose filter reveals a picture on a white field. A further quarter turn reverses the contrast."
 msgstr "Probeer een andere rekenmachine als het contrast nauwelijks verandert. Er zit al een filter aan de voorkant. Een extra filter draaien kan het uitgaande licht blokkeren. Het museumscherm mist dat voorste filter. Daar onthult het losse filter een beeld op een wit vlak. Nog een kwartslag keert het contrast om."
 
 #: piece/hidden-lcd/
@@ -1466,8 +1466,8 @@ msgstr "Beweging waarnemen"
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.persistence-of-vision.class.try.pupil"
-msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Avoid the sun."
-msgstr "Plak papier over één uiteinde en laat een verticale spleet van 3 mm breed open. Maak ruimte om je heen. Houd je hand als een kom tussen koker en oog. Sluit het andere oog. Kijk door de spleet naar een poster. Zwaai het verste uiteinde opzij, eerst langzaam en dan sneller. Vermijd de zon."
+msgid "Tape paper over one end leaving a vertical slit 3 mm wide. Clear space around you. Cup a hand between tube and eye. Close your other eye. Look at a poster through the slit. Sweep the far end sideways, slowly then faster. Never point the tube at the sun."
+msgstr "Plak papier over één uiteinde met een verticale spleet van 3 mm breed. Maak ruimte. Sluit de opening tussen oog en koker af met je hand. Sluit je andere oog. Bekijk de poster door de spleet. Zwaai de koker zijwaarts, eerst langzaam, dan sneller. Richt nooit op de zon."
 
 #: piece/persistence-of-vision/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1593,7 +1593,7 @@ msgstr "Diepte zien met 2 ogen"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.stereoscope.class.try.pupil"
 msgid "Hold the card edge on between your eyes, pointing towards the gap between the squares. Check each eye sees just its own square. Relax your gaze as if looking beyond the paper. Where is the dot? Stop if uncomfortable."
-msgstr "Houd de kaart op zijn kant tussen je ogen, gericht op de ruimte tussen de vierkanten. Controleer of elk oog alleen zijn eigen vierkant ziet. Ontspan je blik alsof je voorbij het papier kijkt. Waar is de stip? Stop als het onprettig voelt."
+msgstr "Houd de ansichtkaart als een schotje tussen je ogen. Richt de verste rand op de ruimte tussen de vierkanten. Controleer of elk oog alleen zijn eigen vierkant ziet. Ontspan je blik alsof je voorbij het papier kijkt. Waar is de stip? Stop als het onprettig voelt."
 
 #: piece/stereoscope/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1652,14 +1652,14 @@ msgstr "Kleur en kijkhoek"
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Speak to pupils directly.
 msgctxt "piece.stereo-glasses.class.argue.pupil"
-msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of straight polarising filters set at right angles. What change would you negotiate with the artist?"
-msgstr "Een kunstenaar schildert een kubus rood en cyaan en wil beide kleuren laten zien. Het publiek kantelt het hoofd 45 graden. Je hebt rood-cyaanbrillen en twee lineaire polarisatiefilters die haaks op elkaar staan. Welke aanpassing zou je met de kunstenaar bespreken?"
+msgid "An artist paints a cube red and cyan and wants both colours to show. The audience will tilt their heads 45 degrees. You have red and cyan glasses and a pair of linear polarising filters with their axes at right angles. What change would you negotiate with the artist?"
+msgstr "Een kunstenaar schildert een kubus rood en cyaan en wil beide kleuren laten zien. Het publiek kantelt het hoofd 45 graden. Je hebt rood-cyaanbrillen en twee lineaire polarisatiefilters waarvan de assen haaks op elkaar staan. Welke aanpassing zou je met de kunstenaar bespreken?"
 
 #: piece/stereo-glasses/
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
-msgid "Keep the colours and ask people to sit upright. With straight filters tilted 45 degrees, each lens passes half of each polarised picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
-msgstr "Behoud de kleuren en vraag het publiek rechtop te zitten. Bij een kanteling van 45 graden laat elk lineair filter de helft van elk gepolariseerd beeld door. De beelden mengen. Of behoud de beweging en vervang kleuraanwijzingen door patronen. Rode en cyaankleurige filters blijven schuin op kleur scheiden maar veranderen de gekozen kleuren. Alleen de beelden scheiden garandeert geen prettige dieptewaarneming."
+msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
+msgstr "Behoud de kleuren en vraag het publiek het hoofd recht te houden. Wie het hoofd 45 graden kantelt, ziet de beelden door elkaar. Elk lineair filter laat dan van elk beeld de helft van het licht door. Of behoud de beweging en vervang kleuraanwijzingen door patronen. Rode en cyaankleurige filters blijven schuin op kleur scheiden maar veranderen de gekozen kleuren. Alleen de beelden scheiden garandeert geen prettige dieptewaarneming."
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1953,7 +1953,7 @@ msgstr "Speelgoed"
 #. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
 msgctxt "ui.teach.diagram.card"
 msgid "Card"
-msgstr "Kaart"
+msgstr "Ansichtkaart"
 
 #: interface
 #. On the piece and teacher pages.
