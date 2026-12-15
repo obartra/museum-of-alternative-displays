@@ -1276,7 +1276,8 @@ export function gratingLightValve(): Built {
   const ribbons = new THREE.Mesh(ribbonGeo, chrome);
   root.add(ribbons);
   const pos = ribbonGeo.attributes.position;
-  pos.setUsage(THREE.DynamicDrawUsage);
+  if (pos instanceof THREE.BufferAttribute) pos.setUsage(THREE.DynamicDrawUsage);
+  else pos.data.setUsage(THREE.DynamicDrawUsage);
   const ends = new THREE.MeshBasicMaterial({ color: 0xd4ac60 });
   const contact = new Swarm(new THREE.BoxGeometry(0.065, 0.012, 0.006), ends, 84);
   let ci = 0;

@@ -123,6 +123,7 @@ eidophor | Light and shadows | None, oil and vacuum | Where flat oil sends the l
 scanned-laser | Seeing movement | None, laser | Which mirror gets white light | Travel between disconnected strokes | Join outlines or hide the return
 scanning-fiber | Speed and time | Different free lengths of ruler | Where spiral lines crowd | Cycles per spiral | Faster scan or wider spiral
 projection-mapping | Perspective | Register a grid on folded card | Where a stripe misses a corner | Offset after moving the projector | Repaint the object or keep a fixed viewpoint
+grating-light-valve | Interference of waves | None, laser and microfabricated ribbons | Which path lights when ribbons bend | Diffraction angle from ribbon pitch | Scan speed or brightness
 
 ### Hall 5
 
@@ -272,6 +273,7 @@ Eidophor | None. The proposed relay lacks a comparable alternative. | Smooth oil
 Scanned laser | None. No pupil laser activity. | White beam, Copy. The label gives its route. Travel, Source. No blanking times. Join strokes, Swap. Works on the vector tube.
 Scanning fibre | Try. Exploratorium gives a loaded strand and a changing beat. Stop well before the optional breaking test. | Loose ruler, Source. Use the documented strand. Spacing, Model. No dependable scale in the slowed spiral. Cycle budget and wider scan, Source. No matched drive and return timings.
 Mapping | Argue. One chair cannot receive both ends of a recorded movement. | Folded card, Desk. Would need a calibrated projector per group. Stripe error, Model. Tripod fixed. Offset sum, Source. No alignment distances. Repainting against viewpoint, True. The work needs both.
+Grating light valve | None. No classroom note added. | Try, Desk. The actual grating uses laser optics and microscopic moving ribbons. Guess, Copy. The label gives the diffraction change. Work, Source. The label has no physical pitch or wavelength. Argue, Source. No measured speed and brightness tradeoff is supplied.
 
 ### Hall 5 review
 
