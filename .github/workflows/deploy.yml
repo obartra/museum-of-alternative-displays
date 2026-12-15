@@ -27,6 +27,17 @@ jobs:
       - run: npm ci
       # types, then the collection's own rules: every piece has a model, limits and a source
       - run: npm run check
+      # Preserve the published dates of unchanged pages. A first deployment has no history.
+      - name: Read published page dates
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          file="$RUNNER_TEMP/page-dates.json"
+          status=$(curl -sS --retry 3 --max-time 30 -o "$file" -w '%{http_code}' "https://altdisplays.com/page-dates.json?before=${{ github.sha }}")
+          case "$status" in
+            200) echo "PREVIOUS_PAGE_DATES=$file" >> "$GITHUB_ENV" ;;
+            404) echo "No page dates yet" ;;
+            *) echo "Cannot read page dates (HTTP $status)" >&2; exit 1 ;;
+          esac
       - run: npm run build
       # what a search engine will find: every page read without scripts, its links, its languages, the sitemap
       - run: python3 scripts/crawl.py dist

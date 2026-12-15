@@ -14,6 +14,7 @@
  *
  * `sitemap.xml` lists every page. `404.html` is what the server sends for an address it does not have.
  */
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { brief } from '../src/brief';
 import { news } from '../src/data/news';
@@ -361,11 +362,22 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       <path fill="white" d="M50 24 L57 42 L77 43 L61 55 L66 75 L50 63 L34 75 L39 55 L23 43 L43 42Z"/>
     </svg>`,
   });
-  const listed: { url: string; pictures: string[] }[] = [];
+  // Key dates by the page's content, including its language and path. Leave out
+  // the shared HTML shell, asset filenames and build time. No pupil URLs are listed.
+  const previous = process.env.PREVIOUS_PAGE_DATES
+    ? JSON.parse(readFileSync(process.env.PREVIOUS_PAGE_DATES, 'utf8')) : {};
+  const dates: Record<string, string> = {};
+  const listed: { url: string; pictures: string[]; day: string }[] = [];
   let root = '';
   for (const { w, pages } of all) {
     for (const o of pages) {
       const folder = w.pre + o.path, url = site + folder, up = '../'.repeat(folder.split('/').length - 1) || './';
+      const key = createHash('sha256').update(JSON.stringify([folder, o])).digest('hex');
+      const prior = previous?.[key];
+      // Only accept a timestamp from the deployed file, never arbitrary text.
+      const modified = typeof prior === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(prior)
+        && Date.parse(prior) <= Date.parse(changed) ? prior : changed;
+      if (modified) dates[key] = modified;
       const same = others(o.name);
       const alternates = same.map((x) => `<link rel="alternate" hreflang="${x.w.tag}" href="${site}${x.w.pre}${x.path}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${site}${o.path}">`;
       const museum = { '@type': 'WebSite', '@id': `${site}#museum`, url: site, name: en['site.name'], ...(w.ui('site.name') !== en['site.name'] ? { alternateName: w.ui('site.name') } : {}), author: { '@type': 'Person', name: AUTHOR }, license: LICENCE };
@@ -375,7 +387,7 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
           museum,
           {
             '@type': o.kind, '@id': url, url, name: o.short, description: o.says, inLanguage: w.tag, isPartOf: { '@id': `${site}#museum` },
-            ...(changed ? { dateModified: changed } : {}),
+            ...(modified ? { dateModified: modified } : {}),
             ...(o.picture ? { primaryImageOfPage: { '@type': 'ImageObject', url: site + o.picture.file, width: o.picture.wide, height: o.picture.high } } : {}),
             ...(o.crumbs.length ? { breadcrumb: { '@type': 'BreadcrumbList', itemListElement: o.crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: site + w.pre + path })) } } : {}),
             ...absolute(o.more ?? {}, site),
@@ -413,7 +425,7 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
         if (o.name.startsWith('pupil-')) html = swap(html, /<head>/, '<head><meta name="robots" content="noindex">');
         html = swap(html, /<\/head>/, `<link rel="stylesheet" href="${classCss}"></head>`);
       }
-      if (!o.name.startsWith('pupil-')) listed.push({ url, pictures: (o.pictures ?? []).map((file) => site + file) });
+      if (!o.name.startsWith('pupil-')) listed.push({ url, day: modified.slice(0, 10), pictures: (o.pictures ?? []).map((file) => site + file) });
       // On an ordinary label the plain reader sees no assignment. An
       // activity anchor opens its section even with scripting disabled.
       if (o.body.includes('class="lesson"')) html = swap(html, /<\/head>/,
@@ -421,9 +433,10 @@ export function staticPages(page: string, locales: Record<string, Locale>, chang
       if (folder === '') root = html; else files.push({ fileName: `${folder}index.html`, source: html });
     }
   }
+  files.push({ fileName: 'page-dates.json', source: JSON.stringify(dates) });
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${listed.map(({ url, pictures }) => `  <url><loc>${esc(url)}</loc>${changed ? `<lastmod>${changed.slice(0, 10)}</lastmod>` : ''}${pictures.map((file) => `<image:image><image:loc>${esc(file)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
+${listed.map(({ url, pictures, day }) => `  <url><loc>${esc(url)}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}${pictures.map((file) => `<image:image><image:loc>${esc(file)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `;
   // what is new, as an Atom feed, in English: feed readers and the sites that gather them find the museum here
