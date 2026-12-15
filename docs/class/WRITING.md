@@ -36,7 +36,7 @@ Read the set aloud. **Swap** in the nearest rival display. Cut anything that sur
 
 A teacher visit loads the classroom tools. Follow a hook to the corresponding note on its label. An activity anchor such as `piece/eggcrate/#in-class-guess` also works in a new tab or without scripts. Follow the next label and reload. The address should keep `?class=1` and Share should preserve the class visit without passing on the checklist. To open the Index with its classroom filter available, use `index/?class`. Check that a fresh visit to a plain museum address omits these controls and downloads no classroom bundle. Change language on the teacher page. Check that the materials list, setup drawings, pupil links and QR codes use the chosen language.
 
-The Classroom trial workflow builds and crawls the site and checks pupil links and PDFs in Chromium. It runs on pull requests. The deployment workflow also calls it on main and waits for it and the museum build to pass before publishing.
+The Build and deploy workflow checks, builds and crawls the site once, then runs the complete classroom Chromium trial against that same build on pull requests and main. Publication waits for all of them. The Classroom trial workflow is available for a standalone manual run; it uses the same classroom action.
 
 The same availability rules apply to the static pages and the live museum. Record any temporary exclusion in `trialNotes` and in [the plan](PLAN.md). Keep the catalogue entries for review. Check that at most a third of the available activities are debates.
 

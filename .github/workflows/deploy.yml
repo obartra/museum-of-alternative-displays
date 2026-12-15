@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -18,8 +16,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -38,11 +39,15 @@ jobs:
             404) echo "No page dates yet" ;;
             *) echo "Cannot read page dates (HTTP $status)" >&2; exit 1 ;;
           esac
-      - run: npm run build
+      # check has already compiled all the translation catalogues.
+      - run: npm run build:compiled
       # what a search engine will find: every page read without scripts, its links, its languages, the sitemap
       - run: python3 scripts/crawl.py dist
       # what each page says, hashed, and what the live site said before this deploy, for IndexNow after it
       - run: node scripts/indexnow.mjs hashes dist
+      # Run the complete classroom trial against the same crawled site: no second build or crawl.
+      - name: Classroom trial
+        uses: ./.github/actions/classroom
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: curl -fsS "https://altdisplays.com/pages.json?before=${{ github.sha }}" -o before.json || echo '{}' > before.json
       - uses: actions/upload-artifact@v4
@@ -57,15 +62,13 @@ jobs:
         with:
           path: dist
 
-  classroom:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    permissions:
-      contents: read
-    uses: ./.github/workflows/trial.yml
-
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [build, classroom]
+    needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -80,6 +83,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           name: indexnow

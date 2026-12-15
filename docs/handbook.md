@@ -520,7 +520,7 @@ iPhone in particular, how the bar at the top of an installed copy looks by night
 ## Deployment
 
 `.github/workflows/deploy.yml` typechecks, validates, builds and publishes `dist/` to GitHub
-Pages on every push to `main`. Publication waits for the site crawl and the classroom browser tests in [trial.yml](../.github/workflows/trial.yml). In the repository settings, Pages must be set to build from
+Pages on every push to `main`. Publication waits for the site crawl and the classroom browser tests against that same build in [deploy.yml](../.github/workflows/deploy.yml). The [standalone classroom trial](../.github/workflows/trial.yml) is also available manually. In the repository settings, Pages must be set to build from
 GitHub Actions.
 
 ## Licence
