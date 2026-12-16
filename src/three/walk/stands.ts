@@ -411,7 +411,7 @@ export class Stands {
       else if (s.state === 'making' && !wanted.has(s)) s.state = 'still';
     }
     const running = this.stands.filter((s) => s.state !== 'still').length;
-    if (!this.busy && running < this.o.cap + 1) { const next = order.find((s) => wanted.has(s) && s.state === 'still'); if (next) void this.make(next); }
+    if (!this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still'); if (next) void this.make(next); }
 
     // the full pictures of the pieces round about, and no others
     const NEAR = this.o.lite ? 20 : 30;
@@ -483,6 +483,11 @@ export class Stands {
 
   /** Whether any model is running: if so there is always something moving to draw. */
   get lively(): boolean { return this.stands.some((s) => s.built); }
+  /** Count attached models, including those fading out, not the empty anchors on all blocks. */
+  get liveCount(): number { return this.stands.filter((s) => s.built !== undefined).length; }
+  /** Steady-state target, plus one overlapping model while the previous one fades out. */
+  get liveTarget(): number { return this.o.cap; }
+  get liveCap(): number { return this.liveTarget + 1; }
   /**
    * Whether a ray that passes over a block lands on the piece that stands there. A model that is running is asked
    * itself, so the wall can be reached past it and through it. A picture of a piece counts as the whole of its room.
