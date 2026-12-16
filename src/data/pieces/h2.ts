@@ -14,7 +14,7 @@ export const h2: Piece[] = [
     ],
     good: ['Gives off its light at the surface you look at, so the picture is clear from any angle', 'Responds faster than the eye can follow', 'Has no fixed grid of pixels in a one-colour tube'],
     bad: ['Becomes deeper and heavier, with more vacuum to hold, as the screen grows', 'Needs a high voltage, and its glass bulb is under pressure from the air outside', 'Redraws its picture constantly and does not hold it, so the picture flickers'],
-    look: 'Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 60 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam.',
+    look: 'Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam.',
     sources: [wiki('Cathode_ray_tube', 'Cathode ray tube'), wiki('Shadow_mask', 'Shadow mask'), src('archive', 'Ferdinand Braun, Biographical, The Nobel Prize', 'https://www.nobelprize.org/prizes/physics/1909/braun/biographical/')],
   },
   {

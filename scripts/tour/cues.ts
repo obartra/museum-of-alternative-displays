@@ -7,7 +7,7 @@
  * no pause near it begins by its share between the two found on either side of it.
  */
 import { execFile } from 'node:child_process';
-import { captions, type Caption } from '../../src/data/captions';
+import { captions, cueLead, restHold, type Caption } from '../../src/data/captions';
 
 export interface Cues {
   /** When each caption begins, in seconds, in the order captions() gives them. */
@@ -93,6 +93,32 @@ function inside(caps: Caption[], a: number, b: number, pauses: Span[]): { at: nu
   return { at, found };
 }
 
+
+/** Keep a caption readable for at least a second without changing its paragraph or the recording.
+ *  In centiseconds, work backwards to reserve room for every later caption, then keep each proposed
+ *  start as close as possible to its original time within the remaining feasible interval.
+ */
+export function readableCues(caps: Caption[], cues: number[], rests: number[], seconds: number): number[] {
+  if (caps.length !== cues.length || !cues.every(Number.isFinite) || !rests.every(Number.isFinite) || !Number.isFinite(seconds))
+    throw new Error('Missing caption timing');
+  const cs = (t: number) => Math.round(t * 100);
+  const lead = cs(cueLead), hold = cs(restHold), total = cs(seconds);
+  const first = caps.map(({ p }) => p ? cs(rests[p - 1]) : 0);
+  const last = caps.map(({ p }) => {
+    const end = cs(rests[p]), cutoff = Math.min(end + hold, total);
+    if (!Number.isFinite(end) || end > total || cutoff < 100) throw new Error('Caption paragraph has no readable ending');
+    return Math.min(end - 1, cutoff + lead - 100);
+  });
+  for (let i = last.length - 2; i >= 0; i--) last[i] = Math.min(last[i], last[i + 1] - 100);
+  const result: number[] = [];
+  for (let i = 0; i < caps.length; i++) {
+    const low = Math.max(first[i], i ? Math.max(lead, result[i - 1]) + 100 : 0);
+    if (low > last[i]) throw new Error(`Not enough time for caption ${i + 1} to be visible for one second`);
+    result.push(Math.min(last[i], Math.max(low, cs(cues[i]))));
+  }
+  return result.map(t => t / 100);
+}
+
 /**
  * `known` is where each paragraph is spoken, from the script that has just put the recording together. Without it
  * the paragraphs are found by the silences between them.
@@ -128,5 +154,5 @@ export async function cuesOf(file: string, paragraphs: string[], total: number, 
     found += got.found; shared += mine.length - 1 - got.found;
   });
   for (let i = 1; i < cues.length; i++) if (cues[i] <= cues[i - 1]) cues[i] = Math.round((cues[i - 1] + 0.3) * 100) / 100;
-  return { cues, rests, found, shared, whole };
+  return { cues: readableCues(caps, cues, rests, Math.round(total * 10) / 10), rests, found, shared, whole };
 }
