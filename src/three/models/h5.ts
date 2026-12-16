@@ -674,7 +674,7 @@ export function photochromicPaint(): Built {
   bc.fillStyle = 'rgba(120,112,100,0.24)';
   bc.fillRect(0, 259, 512, 1.5);
 
-  // Pre-bake two feathered pigment absorption stamps: fresh saturated spiropyran indigo and thermally fading dusty lilac.
+  // Reuse a single feathered pigment stamp so fading stays continuous.
   const makeDotStamp = (c0: string, c1: string, c2: string, c3: string) => {
     const cv = document.createElement('canvas');
     cv.width = 48; cv.height = 48;
@@ -685,7 +685,6 @@ export function photochromicPaint(): Built {
     return cv;
   };
   const dotStampFresh = makeDotStamp('rgba(66,36,120,1)', 'rgba(80,48,136,0.92)', 'rgba(102,70,152,0.38)', 'rgba(116,88,162,0)');
-  const dotStampFade = makeDotStamp('rgba(112,92,146,0.95)', 'rgba(124,106,154,0.82)', 'rgba(142,126,166,0.32)', 'rgba(154,140,174,0)');
 
   const paint = new THREE.MeshStandardMaterial({
     map: s.tex, bumpMap: bumpC.tex, bumpScale: 0.0045, roughness: 0.93, metalness: 0,
@@ -837,7 +836,7 @@ export function photochromicPaint(): Built {
   let frame = -1, d = dots(now().hhmm), cycle = -1, held = false, blank = false;
   return {
     root, inDark: 'vanishes', view: [12, 12], surface: s.canvas,
-    views: { paint: { at: [0.88, 1.18, 2.42], to: [-0.08, 0.76, 0.08], fov: 41 } },
+    views: { paint: { at: [0.94, 1.25, 2.56], to: [-0.08, 0.76, 0.08], fov: 41 } },
     update: ({ t }) => {
       // Recompute at 20 Hz, not once per animation frame.
       const k = Math.floor(t * 20); if (k === frame) return; frame = k;
@@ -874,13 +873,8 @@ export function photochromicPaint(): Built {
         const age = Math.max(0, phase - write * 2.2 - 7), strength = Math.max(0, 1 - age / 4.2);
         if (strength <= 0.002) continue;
         const sx = ox + (x + 0.5) * p - stampSize / 2, sy = oy + (y + 0.5) * p - stampSize / 2;
-        if (strength > 0.65) {
-          c.globalAlpha = strength * 0.94;
-          c.drawImage(dotStampFresh, sx, sy, stampSize, stampSize);
-        } else {
-          c.globalAlpha = strength * 0.88;
-          c.drawImage(dotStampFade, sx, sy, stampSize, stampSize);
-        }
+        c.globalAlpha = strength * 0.94;
+        c.drawImage(dotStampFresh, sx, sy, stampSize, stampSize);
       }
       c.globalAlpha = 1;
       s.tex.needsUpdate = true;
