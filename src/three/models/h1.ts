@@ -1263,7 +1263,7 @@ export function ferrofluidDisplay(): Built {
   const xAt = (c: number) => (c - (C - 1)/2) * P;
   const yAt = (r: number) => Y + ((R - 1)/2-r)*P;
   // Enlarged alternating permalloy T and I propagation elements, not a field solver.
-  const trackMat=M.plastic(0x939995,0.8);
+  const trackMat=M.plastic(0x858e89,0.8);
   const tracks=new Swarm(new THREE.BoxGeometry(P*0.66,0.012,0.007),trackMat,C*R);
   const stems=new Swarm(new THREE.BoxGeometry(0.012,P*0.32,0.007),trackMat,R*Math.ceil(C/2));
   let stem=0;
@@ -1293,9 +1293,24 @@ export function ferrofluidDisplay(): Built {
     returns.add(G.box(side*2,0.018,0.007,returnMat,[0,y,0.032],0));
     for(let c=0;c<C;c++) returns.add(G.box(0.012,0.034,0.007,returnMat,[xAt(c),y+(y>Y?0.023:-0.023),0.032],0));
   }
+  // Bake the stationary perimeter into two material batches, keeping the group for clearance checks.
+  fuse(returns);
   root.add(returns);
   const liquid=new THREE.MeshPhysicalMaterial({color:0x111414,roughness:0.24,metalness:0,clearcoat:0.35,clearcoatRoughness:0.16});
-  const drops = new Swarm(new THREE.SphereGeometry(P*0.39,24,16),liquid,R*(C+1));
+  // A confined drop has broad faces and a curved rim. Keep the original
+  // radial and depth limits; the instance scale sets the chamber clearance.
+  const radius = P * 0.39;
+  const drop = new THREE.SphereGeometry(radius, 20, 14);
+  const vertices = drop.getAttribute('position'), normals = drop.getAttribute('normal');
+  const normal = new THREE.Vector3();
+  for (let i = 0; i < vertices.count; i++) {
+    const z = vertices.getZ(i) / radius;
+    // Smooth axial remapping f(z) = 1.35z - 0.35z³ with f(±1) = ±1.
+    vertices.setZ(i, radius * z * (1.35 - 0.35 * z * z));
+    normal.set(normals.getX(i), normals.getY(i), normals.getZ(i) / (1.35 - 1.05 * z * z)).normalize();
+    normals.setXYZ(i, normal.x, normal.y, normal.z);
+  }
+  const drops = new Swarm(drop,liquid,R*(C+1));
   drops.mesh.name = "Magnetic droplets";
   drops.mesh.userData.noShadow=true; root.add(drops.mesh);
   // The patent describes two glass plates enclosing immiscible liquids, not an open sign.
@@ -1319,7 +1334,7 @@ export function ferrofluidDisplay(): Built {
   }
   root.add(rear,front,seal,screws(fixings,0.010,'z',M.dark()));
   let cycle=-1, before=now().hhmm, after=before;
-  return {root, inDark:'vanishes',view:[10,9],views: {drops:{at:[1.38,Y+0.28,1.36],to:[0.82,Y,0.05],fov:39}},
+  return {root, inDark:'vanishes',view:[10,9],views: {drops:{at:[1.26,Y+0.24,1.74],to:[0.68,Y,0.05],fov:42}},
     update:({t})=>{
       const k=Math.floor(t/12), phase=t%12;
       if(k!==cycle){before=cycle<0?now().hhmm:after;after=now().hhmm;cycle=k;}

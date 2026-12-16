@@ -1257,6 +1257,10 @@ export function scanningFiber(): Built {
  * The scan is slowed, and the ribbon displacement is enlarged. Optical paths are illustrative. */
 export function gratingLightValve(): Built {
   const root = G.group(), dark = M.dark(), steel = M.steel(), black = M.black(), chrome = M.chrome();
+  // Broaden the aluminium highlight so the bending strips remain legible
+  // between specular glints, even on a small display without bloom.
+  chrome.roughness = 0.24;
+  chrome.metalness = 0.82;
   // A shared optical breadboard gives the enlarged die, source and stop a coherent support.
   root.add(breadboard(2.72,1.58,0.08,0.10));
   const X = -0.77, Y = 0.77, Z = 0.02, rowPitch = 0.139, ribbonPitch = 0.018, len = 0.52;
@@ -1358,6 +1362,8 @@ export function gratingLightValve(): Built {
     line.geometry=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p)));
     line.userData.noShadow=true;
   };
+  // Illumination is a direction indicator at the die. It omits refraction
+  // through the overlapping projection aperture on the incident leg.
   input.aim(origin,point);input.line.userData.noShadow=true;
   path(zero.line,[point,zeroLens,zeroStop]);
   path(plus.line,[point,[X,Y,lensZ],[X,Y,slitZ],[X,Y,imageZ-0.008]]);
@@ -1375,8 +1381,8 @@ export function gratingLightValve(): Built {
   // A sweep latches its input. Columns ahead of the beam retain the previous pass.
   let previous = dots(now().hhmmss), current = previous, sweep = -1, lastColumn = -1;
   return {
-    root, inDark: 'better', glow: 0x80ffab, view: [18, 15],
-    views: { ribbons: { at: [0.10, 1.42, 1.47], to: [X, Y, 0.24], fov: 39 } },
+    root, inDark: 'better', glow: 0x80ffab, view: [24, 18],
+    views: { ribbons: { at: [X + 0.72, Y + 0.62, 0.82], to: [X, Y, Z + 0.11], fov: 39 } },
     update: ({ t, lights }) => {
       const pass = Math.floor(t / 2.6);
       if (pass !== sweep) {
@@ -1410,9 +1416,9 @@ export function gratingLightValve(): Built {
         }
         display.tex.needsUpdate = true;
       }
-      const bright = grid.on(column, 3), strength = 1 - 0.52 * lights;
-      out.zero.opacity = bright ? 0.03 : 0.8 * strength;
-      out.plus.opacity = out.minus.opacity = bright ? 0.7 * strength : 0.03;
+      const bright = grid.on(column, 3), strength = 1 - 0.20 * lights;
+      out.zero.opacity = bright ? 0 : 0.8 * strength;
+      out.plus.opacity = out.minus.opacity = bright ? 0.7 * strength : 0;
       imageSpot.visible=bright;
     },
   };
