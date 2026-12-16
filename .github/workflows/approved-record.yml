@@ -1,0 +1,61 @@
+name: Approved tour recordings
+on:
+  push:
+    branches: ['validation/approved-tour-81bd44b']
+permissions:
+  contents: write
+concurrency: tour-audio
+jobs:
+  record:
+    if: github.event.created && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check approved texts
+        run: |
+          npm ci
+          npm run i18n:sync
+          git diff --exit-code --stat -- po
+          npm run check
+          npx tsx scripts/tour-audio.ts --dry
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cat > "$RUNNER_TEMP/save" <<'EOF'
+          git add public/tour src/data/tour-audio.json
+          if ! git diff --cached --quiet; then git commit -qm "Save completed tour recordings" && git push origin HEAD:refs/heads/validation/approved-tour-81bd44b; fi
+          EOF
+      - name: Record missing and stale ElevenLabs parts
+        id: paid
+        continue-on-error: true
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          trap 'bash "$RUNNER_TEMP/save"' EXIT
+          npx tsx scripts/tour-audio.ts
+      - name: Record Esperanto
+        run: |
+          export EO_MODEL="$RUNNER_TEMP/kokoro"
+          mkdir -p "$EO_MODEL/onnx" "$EO_MODEL/voices"
+          python3 -m pip install -q piper-tts==1.9.1 onnx==1.23.2 onnxruntime==1.32.0
+          for file in onnx/model.onnx tokenizer.json voices/if_sara.bin; do
+            curl --retry 3 -fsSL "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231/$file" -o "$EO_MODEL/$file"
+          done
+          npx tsx scripts/tour-esperanto.ts
+          npx tsx scripts/tour-esperanto.ts --check
+      - name: Preserve completed clips
+        if: always()
+        run: if test -f "$RUNNER_TEMP/save"; then bash "$RUNNER_TEMP/save"; fi
+      - name: Check pending parts
+        run: |
+          npx tsx scripts/tour-audio.ts --dry | tee "$RUNNER_TEMP/check"
+          grep 'Would send 0 characters' "$RUNNER_TEMP/check"
+          test "${{ steps.paid.outcome }}" = success
