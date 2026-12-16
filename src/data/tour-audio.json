@@ -2,7 +2,7 @@
  "women": {
   "en": {
    "start": {
-    "file": "00-start.23190f.mp3",
+    "file": "00-start.228fcde0.mp3",
     "mark": "0810382a",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -12,7 +12,7 @@
     "rests": [15.36, 27.69]
    },
    "braille-display": {
-    "file": "01-braille-display.48abf2.mp3",
+    "file": "01-braille-display.290b395d.mp3",
     "mark": "1e0d6b45",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -22,7 +22,7 @@
     "rests": [12.99, 36.93, 48.07]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.6357c8.mp3",
+    "file": "03-cathode-ray-tube.3011b495.mp3",
     "mark": "27ef99f4",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -32,7 +32,7 @@
     "rests": [14.6, 56.95, 70.87]
    },
    "microled": {
-    "file": "03-microled.74996a.mp3",
+    "file": "03-microled.967d9897.mp3",
     "mark": "ae6eb9a8",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -42,7 +42,7 @@
     "rests": [14.97, 41.98, 51.26]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.ddc064.mp3",
+    "file": "05-quantum-dot.32ec0673.mp3",
     "mark": "add86130",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -52,7 +52,7 @@
     "rests": [23.56, 48.84, 67.27]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.74715f.mp3",
+    "file": "07-scanned-laser.61ef872e.mp3",
     "mark": "ca935b0d",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -62,7 +62,7 @@
     "rests": [12.6, 43.53, 61.27]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.c3f229.mp3",
+    "file": "08-projection-mapping.f98c9156.mp3",
     "mark": "089dc00a",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -72,17 +72,18 @@
     "rests": [21.77, 53.73, 68.96]
    },
    "electrowetting": {
-    "file": "10-electrowetting.13bec8.mp3",
+    "file": "10-electrowetting.663753d9.mp3",
     "mark": "5cb38438",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 74.9,
-    "cues": [0.1, 3.52, 8.02, 12.7, 15.96, 20.23, 22.34, 24.28, 28.74, 33.03, 37.17, 40.79, 44.76, 48.74, 51.64, 54.8, 58.57, 59.92, 61.23, 67.51, 69.89],
-    "rests": [26.84, 66.51, 74.47]
+    "cues": [0.1, 3.52, 8.02, 12.7, 15.96, 20.23, 22.34, 24.28, 28.74, 33.03, 37.17, 40.79, 44.76, 48.74, 51.64, 54.8, 58.57, 61.23, 63.37, 67.51, 69.89],
+    "rests": [26.84, 66.51, 74.47],
+    "reviewed": "7848ffd6"
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.ed4c87.mp3",
+    "file": "13-illusion-transmitter.9a5f0bdc.mp3",
     "mark": "07201249",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -92,7 +93,7 @@
     "rests": [26.31, 59.45, 66.56]
    },
    "static-volume": {
-    "file": "14-static-volume.f0b33b.mp3",
+    "file": "14-static-volume.85e0dfce.mp3",
     "mark": "5944c01f",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -102,7 +103,7 @@
     "rests": [24.93, 46.36, 59.28]
    },
    "holography": {
-    "file": "15-holography.395c48.mp3",
+    "file": "15-holography.9acc7aab.mp3",
     "mark": "6b9af78a",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -112,7 +113,7 @@
     "rests": [24.45, 57.31, 68.07]
    },
    "end": {
-    "file": "17-end.210a51.mp3",
+    "file": "17-end.03d66578.mp3",
     "mark": "916a6744",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -122,7 +123,7 @@
     "rests": [9.54, 29.16, 45.76]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.6d4c24.mp3",
+    "file": "09-electrophoretic-ink.ddca7a8b.mp3",
     "mark": "f5b5e674",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -132,7 +133,7 @@
     "rests": [22.41, 57.93, 70.46]
    },
    "electrochromic": {
-    "file": "11-electrochromic.ced0aa.mp3",
+    "file": "11-electrochromic.628dc28b.mp3",
     "mark": "73ef5a92",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -142,7 +143,7 @@
     "rests": [35.52, 71.44, 79.27]
    },
    "shadow-play": {
-    "file": "06-shadow-play.3646af.mp3",
+    "file": "06-shadow-play.8318dd13.mp3",
     "mark": "ec55f600",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -152,7 +153,7 @@
     "rests": [20.53, 59.7, 71.58]
    },
    "cave": {
-    "file": "16-cave.94936d.mp3",
+    "file": "16-cave.86444955.mp3",
     "mark": "fd8da650",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -162,7 +163,7 @@
     "rests": [22.22, 50.44, 62.86]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.26c1b7.mp3",
+    "file": "02-ferrofluid-display.a9029c46.mp3",
     "mark": "71c9fde4",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -172,7 +173,7 @@
     "rests": [14.41, 44.51, 59.27]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.bdb422.mp3",
+    "file": "12-photochromic-paint.c2e03a6f.mp3",
     "mark": "a96d6634",
     "voice": "jVMsZEw3hfmEAe9OUUtS",
     "model": "eleven_v4",
@@ -184,7 +185,7 @@
   },
   "ca": {
    "start": {
-    "file": "00-start.9ff657.mp3",
+    "file": "00-start.687b76a2.mp3",
     "mark": "c59886a3",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -194,7 +195,7 @@
     "rests": [15.7, 29.21]
    },
    "braille-display": {
-    "file": "01-braille-display.8fc67a.mp3",
+    "file": "01-braille-display.2249e0bc.mp3",
     "mark": "09cfd567",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -204,7 +205,7 @@
     "rests": [13.43, 38.21, 49.26]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.887b3b.mp3",
+    "file": "03-cathode-ray-tube.e4262dae.mp3",
     "mark": "27770547",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -214,7 +215,7 @@
     "rests": [14.81, 60.7, 75.11]
    },
    "microled": {
-    "file": "03-microled.033a8c.mp3",
+    "file": "03-microled.3df5578d.mp3",
     "mark": "77d617b1",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -224,7 +225,7 @@
     "rests": [14.17, 41.37, 51.26]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.2750ed.mp3",
+    "file": "05-quantum-dot.0ca138c8.mp3",
     "mark": "15f7c690",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -234,7 +235,7 @@
     "rests": [25.22, 53.64, 72.85]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.037cd9.mp3",
+    "file": "07-scanned-laser.459b4039.mp3",
     "mark": "b75c3f9c",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -244,7 +245,7 @@
     "rests": [14, 49.54, 68.08]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.f29f05.mp3",
+    "file": "08-projection-mapping.3ee029c2.mp3",
     "mark": "700ca21f",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -254,17 +255,18 @@
     "rests": [23.26, 59.49, 78.05]
    },
    "electrowetting": {
-    "file": "10-electrowetting.1797d3.mp3",
+    "file": "10-electrowetting.fe0d5fff.mp3",
     "mark": "7d74f593",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 77,
-    "cues": [0.1, 3.62, 8.35, 13.02, 14.08, 19.74, 22.15, 23.88, 28.48, 33.23, 36.9, 40.81, 45.16, 48.99, 52.14, 55.66, 59.5, 61.27, 64.25, 68.78, 71.61],
-    "rests": [26.58, 67.78, 76.62]
+    "cues": [0.1, 3.62, 8.35, 13.02, 15.8, 19.74, 22.15, 23.88, 28.48, 33.23, 36.9, 40.81, 45.16, 48.99, 52.14, 55.66, 59.5, 61.27, 64.25, 68.78, 71.61],
+    "rests": [26.58, 67.78, 76.62],
+    "reviewed": "f437ed87"
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.1cdcf4.mp3",
+    "file": "13-illusion-transmitter.33221d09.mp3",
     "mark": "57c5fcdc",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -274,7 +276,7 @@
     "rests": [27.73, 63.2, 70.47]
    },
    "static-volume": {
-    "file": "14-static-volume.38288d.mp3",
+    "file": "14-static-volume.e41bd26a.mp3",
     "mark": "8f3c6e4c",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -284,17 +286,18 @@
     "rests": [27.01, 49.01, 62.41]
    },
    "holography": {
-    "file": "15-holography.2637cc.mp3",
+    "file": "15-holography.affda2b5.mp3",
     "mark": "967b42af",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 70.3,
-    "cues": [0.1, 2.35, 5.82, 9.22, 11.1, 15.28, 18.52, 21.6, 27.54, 34.89, 36.22, 42.78, 45.95, 48.79, 52.31, 60.26, 63.2, 67.75],
-    "rests": [25.64, 59.26, 69.94]
+    "cues": [0.1, 2.35, 5.82, 9.22, 11.1, 15.28, 18.52, 21.6, 27.54, 34.89, 38.16, 42.78, 45.95, 48.79, 55.08, 60.26, 63.2, 67.75],
+    "rests": [25.64, 59.26, 69.94],
+    "reviewed": "9e7b17df"
    },
    "end": {
-    "file": "17-end.8574bb.mp3",
+    "file": "17-end.acf651a4.mp3",
     "mark": "1a23033c",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -304,7 +307,7 @@
     "rests": [9.08, 30.54, 48.42]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.472e5f.mp3",
+    "file": "09-electrophoretic-ink.0c66e426.mp3",
     "mark": "4907aa12",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -314,7 +317,7 @@
     "rests": [23.63, 61.6, 76.87]
    },
    "electrochromic": {
-    "file": "11-electrochromic.33f8f9.mp3",
+    "file": "11-electrochromic.6ab4b7e2.mp3",
     "mark": "c4e92376",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -324,7 +327,7 @@
     "rests": [38.13, 77.63, 86.57]
    },
    "shadow-play": {
-    "file": "06-shadow-play.2ef00f.mp3",
+    "file": "06-shadow-play.9c30d27d.mp3",
     "mark": "397a5073",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -334,7 +337,7 @@
     "rests": [20.02, 62.77, 76.87]
    },
    "cave": {
-    "file": "16-cave.ec58ab.mp3",
+    "file": "16-cave.e76ee654.mp3",
     "mark": "ce0b0039",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -344,7 +347,7 @@
     "rests": [24.35, 55.13, 70.87]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.3d2ac2.mp3",
+    "file": "02-ferrofluid-display.dbebe550.mp3",
     "mark": "7ae49e75",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -354,7 +357,7 @@
     "rests": [14.9, 45.75, 62.91]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.a57ef9.mp3",
+    "file": "12-photochromic-paint.7c427040.mp3",
     "mark": "95631318",
     "voice": "WDbZGJe5xYJHI4UYxghP",
     "model": "eleven_v4",
@@ -366,7 +369,7 @@
   },
   "es": {
    "start": {
-    "file": "00-start.8e7a6a.mp3",
+    "file": "00-start.e36a7860.mp3",
     "mark": "bd98d623",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -376,7 +379,7 @@
     "rests": [16.29, 30.06]
    },
    "braille-display": {
-    "file": "01-braille-display.dcf78e.mp3",
+    "file": "01-braille-display.408989bf.mp3",
     "mark": "0fa7c5aa",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -386,7 +389,7 @@
     "rests": [13.11, 40.36, 51.9]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.4fb39f.mp3",
+    "file": "03-cathode-ray-tube.06456bc8.mp3",
     "mark": "54c4ff30",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -396,7 +399,7 @@
     "rests": [17.02, 65.07, 81.2]
    },
    "microled": {
-    "file": "03-microled.a9e50f.mp3",
+    "file": "03-microled.3a610ee4.mp3",
     "mark": "9e424534",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -406,7 +409,7 @@
     "rests": [14.24, 40.51, 50.07]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.bd17aa.mp3",
+    "file": "05-quantum-dot.8855805a.mp3",
     "mark": "c514595d",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -416,7 +419,7 @@
     "rests": [24.5, 51.94, 71.28]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.f2121d.mp3",
+    "file": "07-scanned-laser.f43f33d1.mp3",
     "mark": "d20bbebf",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -426,7 +429,7 @@
     "rests": [14.48, 48.56, 68.14]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.9934a0.mp3",
+    "file": "08-projection-mapping.ac86f7d9.mp3",
     "mark": "95854c88",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -436,7 +439,7 @@
     "rests": [24.34, 60.19, 79.25]
    },
    "electrowetting": {
-    "file": "10-electrowetting.8fc313.mp3",
+    "file": "10-electrowetting.1205af3f.mp3",
     "mark": "15a1ad7c",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -446,7 +449,7 @@
     "rests": [28.79, 73.11, 81.78]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.61105a.mp3",
+    "file": "13-illusion-transmitter.fbe01402.mp3",
     "mark": "48d37f69",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -456,7 +459,7 @@
     "rests": [29.06, 63.84, 71.67]
    },
    "static-volume": {
-    "file": "14-static-volume.a8bcea.mp3",
+    "file": "14-static-volume.0050e1c8.mp3",
     "mark": "2c07e158",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -466,7 +469,7 @@
     "rests": [28.87, 51.66, 65.26]
    },
    "holography": {
-    "file": "15-holography.7cfc08.mp3",
+    "file": "15-holography.b3018f5c.mp3",
     "mark": "7a6d5807",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -476,7 +479,7 @@
     "rests": [26.44, 61.49, 72.81]
    },
    "end": {
-    "file": "17-end.b92fe9.mp3",
+    "file": "17-end.599a39f1.mp3",
     "mark": "129af9a0",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -486,7 +489,7 @@
     "rests": [9.41, 30.53, 49.16]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.7139b6.mp3",
+    "file": "09-electrophoretic-ink.054c1853.mp3",
     "mark": "719da39d",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -496,27 +499,29 @@
     "rests": [25.94, 64.46, 79.47]
    },
    "electrochromic": {
-    "file": "11-electrochromic.34978f.mp3",
+    "file": "11-electrochromic.1a40af7b.mp3",
     "mark": "df4f0b11",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 89.2,
-    "cues": [0.1, 4.33, 9.25, 13.64, 18.45, 20.49, 22.72, 26.49, 29.41, 32.93, 35.67, 40.7, 43.79, 47.51, 52.32, 55.18, 58.73, 63.66, 65.99, 67.02, 73.36, 77.51, 81.19, 84.99],
-    "rests": [38.8, 80.19, 88.76]
+    "cues": [0.1, 4.33, 9.25, 13.64, 18.45, 20.49, 22.72, 26.49, 29.41, 32.93, 35.67, 40.7, 43.79, 47.51, 52.32, 55.18, 58.73, 63.66, 67.02, 69.82, 73.36, 77.51, 81.19, 84.99],
+    "rests": [38.8, 80.19, 88.76],
+    "reviewed": "038ed225"
    },
    "shadow-play": {
-    "file": "06-shadow-play.51e8b1.mp3",
+    "file": "06-shadow-play.f22c2a44.mp3",
     "mark": "13634cbe",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 74.8,
-    "cues": [0.1, 1.48, 7.21, 10.3, 12.51, 14.06, 20.76, 23.04, 26.75, 28.89, 32.78, 36.81, 42.04, 43.57, 48.52, 52.67, 56.56, 62.22, 65.38, 67.86, 72.81],
-    "rests": [18.86, 61.22, 74.44]
+    "cues": [0.1, 1.48, 7.21, 10.3, 12.51, 14.06, 20.76, 23.04, 26.75, 28.89, 32.78, 36.81, 39.9, 43.57, 48.52, 52.67, 56.56, 62.22, 65.38, 67.86, 72.81],
+    "rests": [18.86, 61.22, 74.44],
+    "reviewed": "e680a850"
    },
    "cave": {
-    "file": "16-cave.183f1b.mp3",
+    "file": "16-cave.f0922034.mp3",
     "mark": "a0a6efd7",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -526,7 +531,7 @@
     "rests": [25.16, 56.33, 71.68]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.34a74e.mp3",
+    "file": "02-ferrofluid-display.5a57bcef.mp3",
     "mark": "42aecab5",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -536,7 +541,7 @@
     "rests": [16.15, 48.87, 66.47]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.d78c1a.mp3",
+    "file": "12-photochromic-paint.ff324a4e.mp3",
     "mark": "e53c0b65",
     "voice": "nAFxIJGj7iSTeltygOfB",
     "model": "eleven_v4",
@@ -548,7 +553,7 @@
   },
   "de": {
    "start": {
-    "file": "00-start.3a891b.mp3",
+    "file": "00-start.4e81a31e.mp3",
     "mark": "f68f58ef",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -558,7 +563,7 @@
     "rests": [16.08, 29.28]
    },
    "braille-display": {
-    "file": "01-braille-display.dcbefe.mp3",
+    "file": "01-braille-display.a798d7c5.mp3",
     "mark": "695e7003",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -568,7 +573,7 @@
     "rests": [14.79, 42.18, 54.87]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.d687e3.mp3",
+    "file": "03-cathode-ray-tube.5228dd8f.mp3",
     "mark": "58ca45cc",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -578,7 +583,7 @@
     "rests": [17.11, 63, 78.69]
    },
    "microled": {
-    "file": "04-microled.d8110d.mp3",
+    "file": "04-microled.79c4ae57.mp3",
     "mark": "8a4b94ed",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -588,7 +593,7 @@
     "rests": [13.82, 41.59, 51.6]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.35ace2.mp3",
+    "file": "05-quantum-dot.3b982a46.mp3",
     "mark": "4f353bf4",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -598,7 +603,7 @@
     "rests": [25.09, 52.71, 71.17]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.918b02.mp3",
+    "file": "07-scanned-laser.30138729.mp3",
     "mark": "dd9a0a40",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -608,7 +613,7 @@
     "rests": [13.89, 44.69, 62.36]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.71205f.mp3",
+    "file": "08-projection-mapping.f0dca441.mp3",
     "mark": "d9362ab3",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -618,7 +623,7 @@
     "rests": [22.99, 55.6, 71.84]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.1303d4.mp3",
+    "file": "09-electrophoretic-ink.1987405b.mp3",
     "mark": "5e5c25da",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -628,7 +633,7 @@
     "rests": [25.66, 61.89, 76.33]
    },
    "electrowetting": {
-    "file": "10-electrowetting.bbcf45.mp3",
+    "file": "10-electrowetting.173e3d95.mp3",
     "mark": "70c73a2a",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -638,7 +643,7 @@
     "rests": [28.66, 75.83, 85.42]
    },
    "electrochromic": {
-    "file": "11-electrochromic.545386.mp3",
+    "file": "11-electrochromic.28d3ab78.mp3",
     "mark": "9af1fbab",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -648,7 +653,7 @@
     "rests": [38.09, 79.32, 87.72]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.8162af.mp3",
+    "file": "13-illusion-transmitter.7b77f09b.mp3",
     "mark": "6981dc31",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -658,7 +663,7 @@
     "rests": [25.94, 59.57, 66.72]
    },
    "static-volume": {
-    "file": "14-static-volume.bbf27d.mp3",
+    "file": "14-static-volume.5d5b6bf9.mp3",
     "mark": "a9f31302",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -668,7 +673,7 @@
     "rests": [25.46, 48.05, 60.68]
    },
    "holography": {
-    "file": "15-holography.e30b32.mp3",
+    "file": "15-holography.f46bbfb2.mp3",
     "mark": "46a67f39",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -678,7 +683,7 @@
     "rests": [25.63, 59.4, 69.84]
    },
    "end": {
-    "file": "17-end.6da83e.mp3",
+    "file": "17-end.28200059.mp3",
     "mark": "2ab3e54a",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -688,7 +693,7 @@
     "rests": [9.48, 29.96, 49.52]
    },
    "shadow-play": {
-    "file": "06-shadow-play.eba4c0.mp3",
+    "file": "06-shadow-play.f2b5d1f6.mp3",
     "mark": "2dfdb4f3",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -698,7 +703,7 @@
     "rests": [19.18, 59.09, 72.09]
    },
    "cave": {
-    "file": "16-cave.30cc9a.mp3",
+    "file": "16-cave.2fe63cc0.mp3",
     "mark": "69ec4160",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -708,7 +713,7 @@
     "rests": [24.49, 55.31, 70.04]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.1ca836.mp3",
+    "file": "02-ferrofluid-display.2d522389.mp3",
     "mark": "4c6e0165",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -718,7 +723,7 @@
     "rests": [16.42, 48.99, 67.69]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.93a5e7.mp3",
+    "file": "12-photochromic-paint.4f78dbfc.mp3",
     "mark": "7d31e615",
     "voice": "6qkrzTbAj75WW5U8X5mB",
     "model": "eleven_v4",
@@ -730,7 +735,7 @@
   },
   "pt": {
    "start": {
-    "file": "00-start.26747c.mp3",
+    "file": "00-start.2e938616.mp3",
     "mark": "914fabed",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -740,7 +745,7 @@
     "rests": [14.58, 27.26]
    },
    "braille-display": {
-    "file": "01-braille-display.8f4298.mp3",
+    "file": "01-braille-display.5b9f900c.mp3",
     "mark": "97bc0dea",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -750,17 +755,18 @@
     "rests": [12.55, 39.75, 50.19]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.80fee7.mp3",
+    "file": "03-cathode-ray-tube.b2ca2dfe.mp3",
     "mark": "37befe55",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 77.7,
-    "cues": [0.1, 1.69, 4.87, 8.31, 11.88, 17.93, 21.52, 26.63, 27.63, 29.93, 33.24, 36.9, 40.83, 45.51, 48.41, 52.27, 56.26, 59.16, 62.78, 66.9, 70.31, 73.86],
-    "rests": [16.03, 61.78, 77.27]
+    "cues": [0.1, 1.69, 4.87, 8.31, 12.42, 17.93, 20.92, 26.78, 29.46, 32.04, 35.18, 38.09, 41.65, 46.24, 48.54, 52.27, 56.26, 59.16, 62.78, 66.9, 70.31, 73.86],
+    "rests": [16.03, 61.78, 77.27],
+    "reviewed": "80dfdb09"
    },
    "microled": {
-    "file": "03-microled.ba1b70.mp3",
+    "file": "03-microled.7e8a0c40.mp3",
     "mark": "63cfccec",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -770,7 +776,7 @@
     "rests": [15.07, 41.99, 51.66]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.fbd45e.mp3",
+    "file": "05-quantum-dot.f703a978.mp3",
     "mark": "1bc789c7",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -780,7 +786,7 @@
     "rests": [24.37, 51.5, 70.06]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.00d344.mp3",
+    "file": "07-scanned-laser.a7a7bfcf.mp3",
     "mark": "a77e8320",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -790,7 +796,7 @@
     "rests": [14.11, 48.41, 68.36]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.7f2c67.mp3",
+    "file": "08-projection-mapping.21df3a88.mp3",
     "mark": "5baa69c0",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -800,7 +806,7 @@
     "rests": [22.52, 58.17, 74.87]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.b44cf2.mp3",
+    "file": "09-electrophoretic-ink.03e63e35.mp3",
     "mark": "92f54de6",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -810,7 +816,7 @@
     "rests": [23.81, 61, 74.11]
    },
    "electrowetting": {
-    "file": "10-electrowetting.1c995d.mp3",
+    "file": "10-electrowetting.010b8ac0.mp3",
     "mark": "33a86d4f",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -820,7 +826,7 @@
     "rests": [26.13, 67.85, 75.89]
    },
    "electrochromic": {
-    "file": "11-electrochromic.6f388f.mp3",
+    "file": "11-electrochromic.b68fb2df.mp3",
     "mark": "8610ac5d",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -830,7 +836,7 @@
     "rests": [35.57, 74.72, 82.83]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.ea5584.mp3",
+    "file": "13-illusion-transmitter.7c5fd54c.mp3",
     "mark": "b307f881",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -840,7 +846,7 @@
     "rests": [27.07, 60.29, 67.66]
    },
    "static-volume": {
-    "file": "14-static-volume.6df402.mp3",
+    "file": "14-static-volume.668dd2b3.mp3",
     "mark": "d2738272",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -850,7 +856,7 @@
     "rests": [27.33, 49.37, 62.86]
    },
    "holography": {
-    "file": "15-holography.a98434.mp3",
+    "file": "15-holography.da4d1bcd.mp3",
     "mark": "d44b509c",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -860,7 +866,7 @@
     "rests": [26.01, 60.23, 70.57]
    },
    "end": {
-    "file": "17-end.34d395.mp3",
+    "file": "17-end.10d4b690.mp3",
     "mark": "ca4af0ec",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -870,7 +876,7 @@
     "rests": [8.77, 29.38, 45.97]
    },
    "shadow-play": {
-    "file": "06-shadow-play.d89ff4.mp3",
+    "file": "06-shadow-play.6014d5bb.mp3",
     "mark": "fa6de37c",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -880,7 +886,7 @@
     "rests": [20.81, 61.85, 75.27]
    },
    "cave": {
-    "file": "16-cave.8aaa70.mp3",
+    "file": "16-cave.531e48c7.mp3",
     "mark": "430a8c7b",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -890,7 +896,7 @@
     "rests": [24.1, 54.53, 69.27]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.e201a7.mp3",
+    "file": "02-ferrofluid-display.549c63de.mp3",
     "mark": "362a17c7",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -900,7 +906,7 @@
     "rests": [15.58, 46.68, 65.02]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.4d1433.mp3",
+    "file": "12-photochromic-paint.cdbae209.mp3",
     "mark": "41016ec3",
     "voice": "lxZ1N0qzmAGjqcuEctoH",
     "model": "eleven_v4",
@@ -912,7 +918,7 @@
   },
   "ja": {
    "start": {
-    "file": "00-start.36dde5.mp3",
+    "file": "00-start.05d17cb6.mp3",
     "mark": "426013a8",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -922,7 +928,7 @@
     "rests": [19.71, 37.19]
    },
    "braille-display": {
-    "file": "01-braille-display.8473bb.mp3",
+    "file": "01-braille-display.a61d2d92.mp3",
     "mark": "60010c44",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -932,7 +938,7 @@
     "rests": [16.68, 49.34, 65.26]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.3abc8e.mp3",
+    "file": "03-cathode-ray-tube.745b521e.mp3",
     "mark": "f4728914",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -942,7 +948,7 @@
     "rests": [21.89, 77.4, 98.9]
    },
    "microled": {
-    "file": "04-microled.8ec571.mp3",
+    "file": "04-microled.5fafa3a7.mp3",
     "mark": "68750be8",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -952,7 +958,7 @@
     "rests": [18.19, 51.81, 62.69]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.acc01d.mp3",
+    "file": "05-quantum-dot.39c9aa27.mp3",
     "mark": "755c1d9b",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -962,7 +968,7 @@
     "rests": [30.88, 64.23, 88.16]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.d0f3bd.mp3",
+    "file": "07-scanned-laser.8a96cf5e.mp3",
     "mark": "c9671466",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -972,7 +978,7 @@
     "rests": [17.76, 62.79, 84.4]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.1684ba.mp3",
+    "file": "08-projection-mapping.a3195589.mp3",
     "mark": "c987a973",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -982,7 +988,7 @@
     "rests": [31.08, 73.93, 95.43]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.4511ad.mp3",
+    "file": "09-electrophoretic-ink.eda5369c.mp3",
     "mark": "a60f8ae8",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -992,7 +998,7 @@
     "rests": [29.78, 73.52, 91.57]
    },
    "electrowetting": {
-    "file": "10-electrowetting.4749c5.mp3",
+    "file": "10-electrowetting.85d18b20.mp3",
     "mark": "78c2e039",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1002,7 +1008,7 @@
     "rests": [34.92, 86.16, 98.45]
    },
    "electrochromic": {
-    "file": "11-electrochromic.0cca4a.mp3",
+    "file": "11-electrochromic.c5deca72.mp3",
     "mark": "96d17695",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1012,7 +1018,7 @@
     "rests": [48.07, 97.33, 107.53]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.4b1164.mp3",
+    "file": "13-illusion-transmitter.089fedd3.mp3",
     "mark": "ca37ccd3",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1022,7 +1028,7 @@
     "rests": [31.39, 72.17, 82.88]
    },
    "static-volume": {
-    "file": "14-static-volume.9b2081.mp3",
+    "file": "14-static-volume.c4894127.mp3",
     "mark": "31d39db4",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1032,7 +1038,7 @@
     "rests": [33.06, 59.71, 76.07]
    },
    "holography": {
-    "file": "15-holography.fa0933.mp3",
+    "file": "15-holography.31347af0.mp3",
     "mark": "83c9c09f",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1042,7 +1048,7 @@
     "rests": [34.94, 74.58, 88.23]
    },
    "end": {
-    "file": "17-end.f77bff.mp3",
+    "file": "17-end.04b867ef.mp3",
     "mark": "b4febf89",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1052,7 +1058,7 @@
     "rests": [10.59, 37.1, 61.46]
    },
    "shadow-play": {
-    "file": "06-shadow-play.6352ae.mp3",
+    "file": "06-shadow-play.7e1cba50.mp3",
     "mark": "596f94cd",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1062,7 +1068,7 @@
     "rests": [23.29, 68.45, 86]
    },
    "cave": {
-    "file": "16-cave.a7c2a1.mp3",
+    "file": "16-cave.c04bda4a.mp3",
     "mark": "df7e828a",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1072,7 +1078,7 @@
     "rests": [28.89, 67.54, 84.34]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.378817.mp3",
+    "file": "02-ferrofluid-display.8c1bb6f0.mp3",
     "mark": "239fba42",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1082,7 +1088,7 @@
     "rests": [18.47, 58.37, 79.63]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.a3ed16.mp3",
+    "file": "12-photochromic-paint.aae8ade3.mp3",
     "mark": "d0bf2257",
     "voice": "xE6NbKmUvY3BhBzNAYsV",
     "model": "eleven_v4",
@@ -1094,7 +1100,7 @@
   },
   "zh": {
    "start": {
-    "file": "00-start.517885.mp3",
+    "file": "00-start.d39f601a.mp3",
     "mark": "3c7c8c66",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1104,7 +1110,7 @@
     "rests": [14.88, 27.72]
    },
    "braille-display": {
-    "file": "01-braille-display.da84e9.mp3",
+    "file": "01-braille-display.d4a71955.mp3",
     "mark": "259770c4",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1114,7 +1120,7 @@
     "rests": [12.91, 37.8, 49.54]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.21dbcb.mp3",
+    "file": "03-cathode-ray-tube.0268497f.mp3",
     "mark": "5ec4d67f",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1124,7 +1130,7 @@
     "rests": [15.33, 59.11, 75.45]
    },
    "microled": {
-    "file": "04-microled.b62042.mp3",
+    "file": "04-microled.f328862f.mp3",
     "mark": "a4027cee",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1134,7 +1140,7 @@
     "rests": [14.09, 42.18, 50.68]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.5f9d77.mp3",
+    "file": "05-quantum-dot.ada31d93.mp3",
     "mark": "7f03204d",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1144,7 +1150,7 @@
     "rests": [24.54, 49.53, 68.19]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.b78b33.mp3",
+    "file": "07-scanned-laser.93e94419.mp3",
     "mark": "732f555d",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1154,7 +1160,7 @@
     "rests": [14.06, 49.51, 67.75]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.bd77f0.mp3",
+    "file": "08-projection-mapping.8293af00.mp3",
     "mark": "f093f1df",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1164,7 +1170,7 @@
     "rests": [23.08, 56.43, 71.54]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.eb5081.mp3",
+    "file": "09-electrophoretic-ink.1d045114.mp3",
     "mark": "800a6b5c",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1174,7 +1180,7 @@
     "rests": [23.15, 60.43, 73.16]
    },
    "electrowetting": {
-    "file": "10-electrowetting.b42979.mp3",
+    "file": "10-electrowetting.38c8b48b.mp3",
     "mark": "501fa224",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1184,7 +1190,7 @@
     "rests": [26.81, 67.95, 76.08]
    },
    "electrochromic": {
-    "file": "11-electrochromic.dfa449.mp3",
+    "file": "11-electrochromic.e14dad93.mp3",
     "mark": "5fca99d9",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1194,7 +1200,7 @@
     "rests": [39.22, 80.17, 88.85]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.497a49.mp3",
+    "file": "13-illusion-transmitter.9d3ebf5a.mp3",
     "mark": "67055331",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1204,7 +1210,7 @@
     "rests": [24.39, 58.77, 66.21]
    },
    "static-volume": {
-    "file": "14-static-volume.48e18d.mp3",
+    "file": "14-static-volume.74e72155.mp3",
     "mark": "32b309dd",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1214,7 +1220,7 @@
     "rests": [26.42, 46.94, 61.23]
    },
    "holography": {
-    "file": "15-holography.665f67.mp3",
+    "file": "15-holography.80eee2f9.mp3",
     "mark": "7d11fe16",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1224,7 +1230,7 @@
     "rests": [26.95, 58.8, 70.54]
    },
    "end": {
-    "file": "17-end.6928b5.mp3",
+    "file": "17-end.fac2e61e.mp3",
     "mark": "b029b850",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1234,7 +1240,7 @@
     "rests": [8.35, 28.65, 46.47]
    },
    "shadow-play": {
-    "file": "06-shadow-play.bcf711.mp3",
+    "file": "06-shadow-play.d7021a17.mp3",
     "mark": "237ef4d7",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1244,7 +1250,7 @@
     "rests": [19.35, 56.43, 68.02]
    },
    "cave": {
-    "file": "16-cave.90893e.mp3",
+    "file": "16-cave.dd464a17.mp3",
     "mark": "e719d58d",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1254,7 +1260,7 @@
     "rests": [23.59, 53.28, 66.92]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.0d5c7e.mp3",
+    "file": "02-ferrofluid-display.7c7b4171.mp3",
     "mark": "ebcc4cc1",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1264,7 +1270,7 @@
     "rests": [15.14, 44.06, 62.2]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.961a89.mp3",
+    "file": "12-photochromic-paint.cd44de77.mp3",
     "mark": "a369f0df",
     "voice": "Iqi0ix5WGtiSXX9VDZB4",
     "model": "eleven_v4",
@@ -1276,7 +1282,7 @@
   },
   "fr": {
    "start": {
-    "file": "00-start.95e7e8.mp3",
+    "file": "00-start.179b8bc4.mp3",
     "mark": "7cd66fd1",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1286,7 +1292,7 @@
     "rests": [13.26, 24.63]
    },
    "braille-display": {
-    "file": "01-braille-display.b56170.mp3",
+    "file": "01-braille-display.8563545a.mp3",
     "mark": "3f6da4dd",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1296,7 +1302,7 @@
     "rests": [11.44, 36.76, 47.11]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.c2d68c.mp3",
+    "file": "03-cathode-ray-tube.318fb4bb.mp3",
     "mark": "2a3ab327",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1306,7 +1312,7 @@
     "rests": [13.54, 54.52, 69.05]
    },
    "microled": {
-    "file": "03-microled.cb86f8.mp3",
+    "file": "03-microled.8c668a87.mp3",
     "mark": "ad208936",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1316,7 +1322,7 @@
     "rests": [13.12, 36.84, 45.34]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.8bf634.mp3",
+    "file": "05-quantum-dot.7f9f1b6a.mp3",
     "mark": "0613368a",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1326,7 +1332,7 @@
     "rests": [22.7, 46.3, 63.22]
    },
    "shadow-play": {
-    "file": "06-shadow-play.1f0135.mp3",
+    "file": "06-shadow-play.02ea314c.mp3",
     "mark": "1caed191",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1336,7 +1342,7 @@
     "rests": [17.56, 52.01, 63.59]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.239e8b.mp3",
+    "file": "07-scanned-laser.8af52b7a.mp3",
     "mark": "03b61a0c",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1346,7 +1352,7 @@
     "rests": [11.92, 44.12, 61.39]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.233fe5.mp3",
+    "file": "08-projection-mapping.56280cfc.mp3",
     "mark": "d82e8552",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1356,7 +1362,7 @@
     "rests": [22.35, 51.33, 66.16]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.4cd172.mp3",
+    "file": "09-electrophoretic-ink.3bbe4aaa.mp3",
     "mark": "909a04d2",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1366,7 +1372,7 @@
     "rests": [22.53, 56.07, 68.97]
    },
    "electrowetting": {
-    "file": "10-electrowetting.179192.mp3",
+    "file": "10-electrowetting.03ea3479.mp3",
     "mark": "c43c1c92",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1376,7 +1382,7 @@
     "rests": [23.13, 61.81, 69.68]
    },
    "electrochromic": {
-    "file": "11-electrochromic.fecaa4.mp3",
+    "file": "11-electrochromic.0804dda8.mp3",
     "mark": "eec03f7f",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1386,7 +1392,7 @@
     "rests": [34.16, 69.38, 78.66]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.658371.mp3",
+    "file": "13-illusion-transmitter.c1f07a33.mp3",
     "mark": "84976aad",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1396,7 +1402,7 @@
     "rests": [23.2, 53.77, 60.67]
    },
    "static-volume": {
-    "file": "14-static-volume.5e2428.mp3",
+    "file": "14-static-volume.7aa01f9c.mp3",
     "mark": "5d5c94f7",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1406,7 +1412,7 @@
     "rests": [22.44, 42.59, 55]
    },
    "holography": {
-    "file": "15-holography.0dff6f.mp3",
+    "file": "15-holography.9009dc3c.mp3",
     "mark": "a03eda06",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1416,7 +1422,7 @@
     "rests": [25.52, 56.67, 67.5]
    },
    "cave": {
-    "file": "16-cave.526158.mp3",
+    "file": "16-cave.1873ad2b.mp3",
     "mark": "820ceff0",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1426,7 +1432,7 @@
     "rests": [21.54, 48.81, 60.08]
    },
    "end": {
-    "file": "17-end.98a639.mp3",
+    "file": "17-end.5d131842.mp3",
     "mark": "b3ef3ffd",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1436,7 +1442,7 @@
     "rests": [8.03, 25.02, 39.37]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.1ed87f.mp3",
+    "file": "02-ferrofluid-display.e868e1f5.mp3",
     "mark": "b2121800",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1446,7 +1452,7 @@
     "rests": [14.74, 44.03, 59.6]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.8e18fc.mp3",
+    "file": "12-photochromic-paint.d2c5539f.mp3",
     "mark": "73e751c5",
     "voice": "5OnMHwgTFgvPVwE8jP6B",
     "model": "eleven_v4",
@@ -1458,7 +1464,7 @@
   },
   "it": {
    "start": {
-    "file": "00-start.5d1368.mp3",
+    "file": "00-start.8584fa07.mp3",
     "mark": "3314ca80",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1468,7 +1474,7 @@
     "rests": [15.9, 30.48]
    },
    "braille-display": {
-    "file": "01-braille-display.fea15c.mp3",
+    "file": "01-braille-display.33b4b65b.mp3",
     "mark": "2ecd06a6",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1478,7 +1484,7 @@
     "rests": [12.78, 42, 52.65]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.d50229.mp3",
+    "file": "03-cathode-ray-tube.4aaffe24.mp3",
     "mark": "add38cc2",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1488,7 +1494,7 @@
     "rests": [15.52, 62.28, 78.31]
    },
    "microled": {
-    "file": "03-microled.67cc06.mp3",
+    "file": "03-microled.b20057c0.mp3",
     "mark": "42106306",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1498,7 +1504,7 @@
     "rests": [14.93, 42.72, 52.12]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.e27654.mp3",
+    "file": "05-quantum-dot.25f2bcd3.mp3",
     "mark": "5ecff29b",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1508,7 +1514,7 @@
     "rests": [24.78, 52.86, 71.71]
    },
    "shadow-play": {
-    "file": "06-shadow-play.93e563.mp3",
+    "file": "06-shadow-play.1e0d1174.mp3",
     "mark": "75569e9f",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1518,7 +1524,7 @@
     "rests": [19.48, 61.43, 75.27]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.d60496.mp3",
+    "file": "07-scanned-laser.113b78a3.mp3",
     "mark": "12e0067a",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1528,7 +1534,7 @@
     "rests": [13.97, 48.63, 68.6]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.fa52a8.mp3",
+    "file": "08-projection-mapping.6551bd25.mp3",
     "mark": "6bc906af",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1538,7 +1544,7 @@
     "rests": [21.75, 56.59, 74.07]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.ed152d.mp3",
+    "file": "09-electrophoretic-ink.0a627e60.mp3",
     "mark": "9cc7a6d5",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1548,7 +1554,7 @@
     "rests": [24.66, 60.55, 75.35]
    },
    "electrowetting": {
-    "file": "10-electrowetting.9e3248.mp3",
+    "file": "10-electrowetting.680450dd.mp3",
     "mark": "0a630db5",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1558,7 +1564,7 @@
     "rests": [27.49, 74.62, 82.79]
    },
    "electrochromic": {
-    "file": "11-electrochromic.a61851.mp3",
+    "file": "11-electrochromic.d921ab8e.mp3",
     "mark": "67bc9334",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1568,17 +1574,18 @@
     "rests": [37.8, 76.39, 85.46]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.becf5d.mp3",
+    "file": "13-illusion-transmitter.e0807120.mp3",
     "mark": "0d3d555a",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 67,
-    "cues": [0.1, 1.69, 6.11, 11.14, 15.04, 18.47, 22.11, 24.99, 29.08, 32.84, 37.11, 40.69, 44.16, 47.68, 48.68, 51.48, 55.45, 60.27, 63.57],
-    "rests": [27.18, 59.27, 66.58]
+    "cues": [0.1, 1.69, 6.11, 11.14, 15.04, 18.47, 22.11, 24.99, 29.08, 32.84, 37.11, 40.69, 44.16, 47.92, 50.37, 52.37, 55.45, 60.27, 63.57],
+    "rests": [27.18, 59.27, 66.58],
+    "reviewed": "946bec16"
    },
    "static-volume": {
-    "file": "14-static-volume.ce4e5e.mp3",
+    "file": "14-static-volume.8891c26b.mp3",
     "mark": "6139a870",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1588,7 +1595,7 @@
     "rests": [26.34, 49.02, 62.14]
    },
    "holography": {
-    "file": "15-holography.9e8b82.mp3",
+    "file": "15-holography.98d8da71.mp3",
     "mark": "f562ef42",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1598,7 +1605,7 @@
     "rests": [26.15, 60.06, 71.59]
    },
    "cave": {
-    "file": "16-cave.d19f84.mp3",
+    "file": "16-cave.f29dcb08.mp3",
     "mark": "bcef1184",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1608,7 +1615,7 @@
     "rests": [23.66, 56.07, 69.68]
    },
    "end": {
-    "file": "17-end.9ee4bc.mp3",
+    "file": "17-end.3fe07210.mp3",
     "mark": "e16a7a56",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1618,7 +1625,7 @@
     "rests": [8.85, 30.55, 47.8]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.1246cb.mp3",
+    "file": "02-ferrofluid-display.18aa3fd0.mp3",
     "mark": "8acceba1",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1628,7 +1635,7 @@
     "rests": [15.84, 47.07, 65.15]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.3ab4b0.mp3",
+    "file": "12-photochromic-paint.801998c9.mp3",
     "mark": "5df66788",
     "voice": "HLbf5OcXzzI5RP4O3I3d",
     "model": "eleven_v4",
@@ -1666,8 +1673,9 @@
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 71.3,
-    "cues": [0.1, 1.62, 4.16, 8.23, 11.98, 17.11, 20.43, 24.58, 28.3, 32.54, 35.53, 38.82, 41.98, 42.98, 48.03, 51.66, 54.58, 58.46, 62.42, 65.31, 68.48],
-    "rests": [15.21, 57.46, 70.88]
+    "cues": [0.1, 1.62, 4.16, 8.23, 11.98, 17.11, 20.43, 24.58, 28.3, 32.54, 35.53, 38.82, 42.73, 44.12, 48.03, 51.66, 54.58, 58.46, 62.42, 65.31, 68.48],
+    "rests": [15.21, 57.46, 70.88],
+    "reviewed": "66d962e8"
    },
    "microled": {
     "file": "04-microled.fb4259.mp3",
@@ -1726,8 +1734,9 @@
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 69.7,
-    "cues": [0.1, 2.61, 4.24, 7.77, 10.37, 12.85, 14.54, 19.6, 24.52, 28.92, 33.3, 35.21, 40.76, 46.27, 48.62, 50.92, 52.92, 57.81, 61.19, 62.34, 67.21],
-    "rests": [22.62, 56.81, 69.28]
+    "cues": [0.1, 2.61, 4.24, 6.74, 10.37, 12.85, 14.54, 19.6, 24.52, 28.92, 31.36, 35.21, 40.76, 46.27, 48.62, 50.92, 52.92, 57.81, 61.19, 63.48, 67.21],
+    "rests": [22.62, 56.81, 69.28],
+    "reviewed": "87e7ce68"
    },
    "electrowetting": {
     "file": "10-electrowetting.015823.mp3",
@@ -1736,8 +1745,9 @@
     "model": "eleven_v4",
     "recipe": "d78e16c3",
     "seconds": 80.8,
-    "cues": [0.1, 3.57, 9.18, 13.91, 17.51, 21.69, 24.21, 26.02, 30.87, 35.69, 39.12, 43.29, 47.68, 52.09, 54.92, 55.92, 59.96, 62.65, 64.03, 67.68, 72.87, 75.39],
-    "rests": [28.97, 71.87, 80.39]
+    "cues": [0.1, 3.57, 9.18, 13.91, 17.51, 21.69, 24.21, 26.02, 30.87, 35.69, 39.12, 43.29, 47.68, 52.09, 54.92, 56.94, 59.96, 62.65, 65.19, 67.68, 72.87, 75.39],
+    "rests": [28.97, 71.87, 80.39],
+    "reviewed": "3f686b3f"
    },
    "electrochromic": {
     "file": "11-electrochromic.a34450.mp3",
@@ -1822,7 +1832,7 @@
   },
   "pl": {
    "start": {
-    "file": "00-start.aab313.mp3",
+    "file": "00-start.82c9fef3.mp3",
     "mark": "43873a78",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1832,7 +1842,7 @@
     "rests": [14.64, 27.9]
    },
    "braille-display": {
-    "file": "01-braille-display.592ecb.mp3",
+    "file": "01-braille-display.89ff22fb.mp3",
     "mark": "c7643e99",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1842,7 +1852,7 @@
     "rests": [12.51, 40.36, 51.88]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.ada53a.mp3",
+    "file": "03-cathode-ray-tube.7bdd9d92.mp3",
     "mark": "36a09078",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1852,7 +1862,7 @@
     "rests": [15.66, 60.68, 75.01]
    },
    "microled": {
-    "file": "03-microled.6a1c79.mp3",
+    "file": "03-microled.e0197095.mp3",
     "mark": "92276d9f",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1862,7 +1872,7 @@
     "rests": [14.59, 43.53, 53.28]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.ec2d30.mp3",
+    "file": "05-quantum-dot.0d890e0c.mp3",
     "mark": "00e55b07",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1872,7 +1882,7 @@
     "rests": [23.87, 52.63, 69.77]
    },
    "shadow-play": {
-    "file": "06-shadow-play.33134d.mp3",
+    "file": "06-shadow-play.f527fed9.mp3",
     "mark": "910f4342",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1882,7 +1892,7 @@
     "rests": [17.6, 54.88, 68.05]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.6f8eaa.mp3",
+    "file": "07-scanned-laser.bd1becb9.mp3",
     "mark": "19380bd2",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1892,7 +1902,7 @@
     "rests": [13.59, 48.17, 64.9]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.70726d.mp3",
+    "file": "08-projection-mapping.bdb816ee.mp3",
     "mark": "edf29486",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1902,7 +1912,7 @@
     "rests": [20.5, 51.77, 67.42]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.97d428.mp3",
+    "file": "09-electrophoretic-ink.5c0043fc.mp3",
     "mark": "39aee99b",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1912,7 +1922,7 @@
     "rests": [22.08, 58.43, 73.67]
    },
    "electrowetting": {
-    "file": "10-electrowetting.69af79.mp3",
+    "file": "10-electrowetting.9b6ebcb0.mp3",
     "mark": "acf0120e",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1922,7 +1932,7 @@
     "rests": [24.88, 69.45, 78.01]
    },
    "electrochromic": {
-    "file": "11-electrochromic.5bd4e1.mp3",
+    "file": "11-electrochromic.b3724a60.mp3",
     "mark": "c7c652fc",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1932,7 +1942,7 @@
     "rests": [36.1, 76.38, 84.48]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.b43882.mp3",
+    "file": "13-illusion-transmitter.0eb33c44.mp3",
     "mark": "47b0d1b8",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1942,7 +1952,7 @@
     "rests": [23.84, 53.92, 61.83]
    },
    "static-volume": {
-    "file": "14-static-volume.297713.mp3",
+    "file": "14-static-volume.e86566e6.mp3",
     "mark": "843298b7",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1952,7 +1962,7 @@
     "rests": [23.55, 46.57, 58.53]
    },
    "holography": {
-    "file": "15-holography.d409a5.mp3",
+    "file": "15-holography.494bebcf.mp3",
     "mark": "64729241",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1962,7 +1972,7 @@
     "rests": [23.8, 57.96, 69.26]
    },
    "cave": {
-    "file": "16-cave.cdf7a2.mp3",
+    "file": "16-cave.d98853f4.mp3",
     "mark": "4c4d4446",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1972,7 +1982,7 @@
     "rests": [23.31, 54.09, 67.75]
    },
    "end": {
-    "file": "17-end.a4a842.mp3",
+    "file": "17-end.4fbad77e.mp3",
     "mark": "0e3c1add",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1982,7 +1992,7 @@
     "rests": [8.13, 26.49, 42.23]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.318831.mp3",
+    "file": "02-ferrofluid-display.cfaf6fa0.mp3",
     "mark": "e84b223a",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -1992,7 +2002,7 @@
     "rests": [15, 46.57, 63.28]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.427378.mp3",
+    "file": "12-photochromic-paint.165c23a9.mp3",
     "mark": "65e4c139",
     "voice": "aAY9hMI6VU335JUszdRs",
     "model": "eleven_v4",
@@ -2004,7 +2014,7 @@
   },
   "ru": {
    "start": {
-    "file": "00-start.c6ac74.mp3",
+    "file": "00-start.353677d3.mp3",
     "mark": "4c67a783",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2014,7 +2024,7 @@
     "rests": [14.91, 28.44]
    },
    "braille-display": {
-    "file": "01-braille-display.8f1ae5.mp3",
+    "file": "01-braille-display.ce653051.mp3",
     "mark": "4b0bb55b",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2024,7 +2034,7 @@
     "rests": [13.49, 40.88, 52.47]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.fb5859.mp3",
+    "file": "03-cathode-ray-tube.28e75bd2.mp3",
     "mark": "b45c0eff",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2034,7 +2044,7 @@
     "rests": [15.34, 61.9, 77.23]
    },
    "microled": {
-    "file": "04-microled.07fd28.mp3",
+    "file": "04-microled.73c1b56f.mp3",
     "mark": "8577870c",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2044,7 +2054,7 @@
     "rests": [13.68, 39.98, 49.75]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.499b5b.mp3",
+    "file": "05-quantum-dot.2825446e.mp3",
     "mark": "10b74bef",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2054,7 +2064,7 @@
     "rests": [22.71, 49.53, 66.99]
    },
    "shadow-play": {
-    "file": "06-shadow-play.109a28.mp3",
+    "file": "06-shadow-play.6b6522ea.mp3",
     "mark": "ed558485",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2064,7 +2074,7 @@
     "rests": [17.36, 56.15, 67.9]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.ce5cda.mp3",
+    "file": "07-scanned-laser.e225c35f.mp3",
     "mark": "7741fad2",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2074,7 +2084,7 @@
     "rests": [12.78, 47.98, 65.93]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.5e5976.mp3",
+    "file": "08-projection-mapping.2f15ba02.mp3",
     "mark": "ea9411d4",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2084,7 +2094,7 @@
     "rests": [20.75, 51.92, 67.09]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.d6950d.mp3",
+    "file": "09-electrophoretic-ink.8b2b656f.mp3",
     "mark": "08fa52fa",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2094,7 +2104,7 @@
     "rests": [24.36, 59.1, 72.82]
    },
    "electrowetting": {
-    "file": "10-electrowetting.404a3a.mp3",
+    "file": "10-electrowetting.a13d3829.mp3",
     "mark": "e5820618",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2104,7 +2114,7 @@
     "rests": [25.9, 68.11, 76.73]
    },
    "electrochromic": {
-    "file": "11-electrochromic.0c1c3f.mp3",
+    "file": "11-electrochromic.3ac490e8.mp3",
     "mark": "86b31d5c",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2114,7 +2124,7 @@
     "rests": [37.79, 80.68, 89.92]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.5fac31.mp3",
+    "file": "13-illusion-transmitter.d31c61a8.mp3",
     "mark": "fce563f3",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2124,7 +2134,7 @@
     "rests": [24.73, 56.44, 65.05]
    },
    "static-volume": {
-    "file": "14-static-volume.71012d.mp3",
+    "file": "14-static-volume.0716d0d7.mp3",
     "mark": "daf1ae24",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2134,7 +2144,7 @@
     "rests": [25.9, 46.79, 58.22]
    },
    "holography": {
-    "file": "15-holography.9feeb4.mp3",
+    "file": "15-holography.655a1d63.mp3",
     "mark": "3a6820f3",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2144,7 +2154,7 @@
     "rests": [25.54, 59.35, 70.46]
    },
    "cave": {
-    "file": "16-cave.56b945.mp3",
+    "file": "16-cave.400a445b.mp3",
     "mark": "d33b23a3",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2154,7 +2164,7 @@
     "rests": [24.26, 55.35, 68.5]
    },
    "end": {
-    "file": "17-end.9386d1.mp3",
+    "file": "17-end.f19a7b86.mp3",
     "mark": "cc03b838",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2164,7 +2174,7 @@
     "rests": [9.67, 29, 45.28]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.de7371.mp3",
+    "file": "02-ferrofluid-display.ebb73bd8.mp3",
     "mark": "fc65b2e3",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2174,7 +2184,7 @@
     "rests": [15.98, 47.44, 65.1]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.883c29.mp3",
+    "file": "12-photochromic-paint.399ebd7e.mp3",
     "mark": "705a089b",
     "voice": "QSM8BzHrVEW9vi9xYs4U",
     "model": "eleven_v4",
@@ -2186,7 +2196,7 @@
   },
   "ko": {
    "start": {
-    "file": "00-start.983068.mp3",
+    "file": "00-start.d686c097.mp3",
     "mark": "1f230a92",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2196,7 +2206,7 @@
     "rests": [15.66, 29.49]
    },
    "braille-display": {
-    "file": "01-braille-display.cb376e.mp3",
+    "file": "01-braille-display.5cd260da.mp3",
     "mark": "e1b7a335",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2206,7 +2216,7 @@
     "rests": [12.29, 37.64, 50.17]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.23d1f7.mp3",
+    "file": "03-cathode-ray-tube.89a35f42.mp3",
     "mark": "312e152d",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2216,7 +2226,7 @@
     "rests": [16.95, 64.7, 82.61]
    },
    "microled": {
-    "file": "04-microled.d979b8.mp3",
+    "file": "04-microled.a1049eaa.mp3",
     "mark": "120d2b99",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2226,7 +2236,7 @@
     "rests": [15, 42.78, 52.24]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.b475cc.mp3",
+    "file": "05-quantum-dot.9017ef78.mp3",
     "mark": "a2043bf1",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2236,7 +2246,7 @@
     "rests": [24.73, 50.42, 68.82]
    },
    "shadow-play": {
-    "file": "06-shadow-play.a73c7c.mp3",
+    "file": "06-shadow-play.b1909ea7.mp3",
     "mark": "da3495e9",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2246,7 +2256,7 @@
     "rests": [19.65, 57.41, 70.07]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.9ca53e.mp3",
+    "file": "07-scanned-laser.482199f7.mp3",
     "mark": "9bad06dd",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2256,7 +2266,7 @@
     "rests": [15.75, 52.12, 70.72]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.15ec57.mp3",
+    "file": "08-projection-mapping.99bebd0f.mp3",
     "mark": "3077eecd",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2266,7 +2276,7 @@
     "rests": [23.52, 58.13, 75.2]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.344113.mp3",
+    "file": "09-electrophoretic-ink.e50e4f68.mp3",
     "mark": "a00622cf",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2276,7 +2286,7 @@
     "rests": [25.75, 62.8, 76.26]
    },
    "electrowetting": {
-    "file": "10-electrowetting.aa8628.mp3",
+    "file": "10-electrowetting.0bc6eb1b.mp3",
     "mark": "69122aaa",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2286,7 +2296,7 @@
     "rests": [26.49, 70.67, 80.19]
    },
    "electrochromic": {
-    "file": "11-electrochromic.c8d03b.mp3",
+    "file": "11-electrochromic.39eda280.mp3",
     "mark": "f96c59ea",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2296,7 +2306,7 @@
     "rests": [42.15, 83.94, 92.51]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.5ed16e.mp3",
+    "file": "13-illusion-transmitter.bfc8d436.mp3",
     "mark": "2087223b",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2306,7 +2316,7 @@
     "rests": [24.69, 57.68, 66.68]
    },
    "static-volume": {
-    "file": "14-static-volume.922795.mp3",
+    "file": "14-static-volume.aee164b7.mp3",
     "mark": "971bc8dd",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2316,7 +2326,7 @@
     "rests": [28.03, 50.54, 65.28]
    },
    "holography": {
-    "file": "15-holography.495823.mp3",
+    "file": "15-holography.ecada7f2.mp3",
     "mark": "5ee0d1e1",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2326,7 +2336,7 @@
     "rests": [28.95, 62.05, 73.16]
    },
    "cave": {
-    "file": "16-cave.657b97.mp3",
+    "file": "16-cave.3474959a.mp3",
     "mark": "3d4c2335",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2336,7 +2346,7 @@
     "rests": [24.99, 55.27, 69.56]
    },
    "end": {
-    "file": "17-end.be7c0b.mp3",
+    "file": "17-end.c222abe0.mp3",
     "mark": "be796dcc",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2346,7 +2356,7 @@
     "rests": [7.83, 31.1, 50.08]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.01e28e.mp3",
+    "file": "02-ferrofluid-display.cb281b32.mp3",
     "mark": "8db3f006",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2356,7 +2366,7 @@
     "rests": [15.11, 47.93, 65.94]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.96c383.mp3",
+    "file": "12-photochromic-paint.400bb79e.mp3",
     "mark": "52b681bf",
     "voice": "FlTCaRuQTEteyZKQYHfy",
     "model": "eleven_v4",
@@ -2368,7 +2378,7 @@
   },
   "zh-hant": {
    "start": {
-    "file": "00-start.219cd9.mp3",
+    "file": "00-start.44b2e6aa.mp3",
     "mark": "2e0a655a",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2378,7 +2388,7 @@
     "rests": [13.72, 25.04]
    },
    "braille-display": {
-    "file": "01-braille-display.447019.mp3",
+    "file": "01-braille-display.e99b756e.mp3",
     "mark": "2804d325",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2388,7 +2398,7 @@
     "rests": [13.17, 36.49, 47.45]
    },
    "cathode-ray-tube": {
-    "file": "03-cathode-ray-tube.0ffad4.mp3",
+    "file": "03-cathode-ray-tube.d9bfcc92.mp3",
     "mark": "16784a57",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2398,7 +2408,7 @@
     "rests": [14.26, 55.88, 70.89]
    },
    "microled": {
-    "file": "04-microled.dd33ad.mp3",
+    "file": "04-microled.2655974b.mp3",
     "mark": "5e4bb7b5",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2408,7 +2418,7 @@
     "rests": [13.36, 38.83, 47.04]
    },
    "quantum-dot": {
-    "file": "05-quantum-dot.4ceb7c.mp3",
+    "file": "05-quantum-dot.c049d83f.mp3",
     "mark": "76f53ffe",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2418,7 +2428,7 @@
     "rests": [22.54, 45.9, 62.69]
    },
    "shadow-play": {
-    "file": "06-shadow-play.137b3c.mp3",
+    "file": "06-shadow-play.13c88be5.mp3",
     "mark": "6bd33543",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2428,7 +2438,7 @@
     "rests": [18.6, 52.33, 62.93]
    },
    "scanned-laser": {
-    "file": "07-scanned-laser.c4ec93.mp3",
+    "file": "07-scanned-laser.368bcb0b.mp3",
     "mark": "ee22f3d2",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2438,7 +2448,7 @@
     "rests": [13.12, 45.64, 61.59]
    },
    "projection-mapping": {
-    "file": "08-projection-mapping.4fb96b.mp3",
+    "file": "08-projection-mapping.b476e161.mp3",
     "mark": "1a4d3302",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2448,7 +2458,7 @@
     "rests": [21.75, 53.18, 67.34]
    },
    "electrophoretic-ink": {
-    "file": "09-electrophoretic-ink.6ef948.mp3",
+    "file": "09-electrophoretic-ink.3b4a06c1.mp3",
     "mark": "32bfa283",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2458,7 +2468,7 @@
     "rests": [21.7, 55.63, 66.95]
    },
    "electrowetting": {
-    "file": "10-electrowetting.1fe81d.mp3",
+    "file": "10-electrowetting.5a1b5389.mp3",
     "mark": "1fe82d0f",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2468,7 +2478,7 @@
     "rests": [25.61, 62.56, 70.07]
    },
    "electrochromic": {
-    "file": "11-electrochromic.c41bc6.mp3",
+    "file": "11-electrochromic.3737ac66.mp3",
     "mark": "dbe9501f",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2478,7 +2488,7 @@
     "rests": [36.28, 73.81, 82.21]
    },
    "illusion-transmitter": {
-    "file": "13-illusion-transmitter.4c52f1.mp3",
+    "file": "13-illusion-transmitter.6c85fb2a.mp3",
     "mark": "bce3bbed",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2488,7 +2498,7 @@
     "rests": [22.42, 53.6, 60.51]
    },
    "static-volume": {
-    "file": "14-static-volume.2c587a.mp3",
+    "file": "14-static-volume.fef4d4a9.mp3",
     "mark": "b0504a2f",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2498,7 +2508,7 @@
     "rests": [24.97, 44.06, 57.03]
    },
    "holography": {
-    "file": "15-holography.695148.mp3",
+    "file": "15-holography.c4c302c1.mp3",
     "mark": "ff02b59f",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2508,7 +2518,7 @@
     "rests": [24.41, 53.32, 63.79]
    },
    "cave": {
-    "file": "16-cave.30abf0.mp3",
+    "file": "16-cave.105c3b67.mp3",
     "mark": "7dba65ba",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2518,7 +2528,7 @@
     "rests": [21.43, 47.95, 60.64]
    },
    "end": {
-    "file": "17-end.06655d.mp3",
+    "file": "17-end.02aa4a0a.mp3",
     "mark": "cd6af455",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2528,7 +2538,7 @@
     "rests": [7.73, 25.72, 40.01]
    },
    "ferrofluid-display": {
-    "file": "02-ferrofluid-display.309cd0.mp3",
+    "file": "02-ferrofluid-display.49d8825d.mp3",
     "mark": "303178c0",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
@@ -2538,7 +2548,7 @@
     "rests": [13.95, 40.99, 57.72]
    },
    "photochromic-paint": {
-    "file": "12-photochromic-paint.03de29.mp3",
+    "file": "12-photochromic-paint.5bdab034.mp3",
     "mark": "1937bb4d",
     "voice": "Z8Aisvg1z70p27kGvkZZ",
     "model": "eleven_v4",
