@@ -1777,6 +1777,215 @@ export const bios: Record<string, Bio> = {
       s("reference", "Barrier-grid animation and stereography, Wikipedia", "https://en.wikipedia.org/wiki/Barrier-grid_animation_and_stereography"),
     ],
   },
+  "Satoshi Maekawa": {
+    about: [
+      "Maekawa completed a doctorate in engineering and joined the Communications Research Laboratory in Japan in 1998, which later became the National Institute of Information and Communications Technology.",
+      "With Kouichi Nitta and Osamu Matoba, he described a transmissive micromirror plate in 2006 whose perpendicular reflective walls reflect light twice to form a real image in mid air.",
+      "He later led Parity Innovations in Kyoto, an institute spin off that manufactures dihedral corner reflector plates under the name Parity Mirror.",
+    ],
+    sources: [
+      s("paper", "Maekawa, Nitta and Matoba, Transmissive optical imaging device with micromirror array, Proc. SPIE 6392 (2006)", "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/6392/63920E/Transmissive-optical-imaging-device-with-micromirror-array/10.1117/12.690574.full"),
+      s("archive", "NICT News, December 2006", "https://www.nict.go.jp/en/4otfsk00004yxgt7-att/NICT_200612DEC_E.pdf"),
+      s("maker", "About Parity Innovations", "https://www.piq.co.jp/about.html"),
+    ],
+  },
+  "Kouichi Nitta": {
+    about: [
+      "Nitta received a doctorate in engineering from Osaka University in 2003 and joined the Faculty of Engineering at Kobe University.",
+      "With Satoshi Maekawa and Osamu Matoba, he described a transmissive micromirror plate in 2006 whose perpendicular reflective walls form a real image in mid air, and later modelled its optical behaviour.",
+      "He is a professor in the Graduate School of System Informatics at Kobe University, working on computational imaging, digital holography and optical information processing.",
+    ],
+    sources: [
+      s("paper", "Maekawa, Nitta and Matoba, Transmissive optical imaging device with micromirror array, Proc. SPIE 6392 (2006)", "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/6392/63920E/Transmissive-optical-imaging-device-with-micromirror-array/10.1117/12.690574.full"),
+      s("reference", "Kouichi Nitta, JST researchmap", "https://researchmap.jp/read0068591"),
+    ],
+  },
+  "Osamu Matoba": {
+    about: [
+      "Matoba earned a doctorate in engineering from Osaka University in 1996, served as a research associate at the University of Tokyo until 2002, and then joined Kobe University.",
+      "With Satoshi Maekawa and Kouichi Nitta, he described a transmissive micromirror plate in 2006 whose perpendicular reflective walls form a real image in mid air.",
+      "He is a professor at Kobe University, where he leads the Laboratory of Applied Optics on holographic displays, optical sensing and digital holographic microscopy.",
+    ],
+    sources: [
+      s("paper", "Maekawa, Nitta and Matoba, Transmissive optical imaging device with micromirror array, Proc. SPIE 6392 (2006)", "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/6392/63920E/Transmissive-optical-imaging-device-with-micromirror-array/10.1117/12.690574.full"),
+      s("reference", "Members of CS13 Laboratory of Applied Optics, Kobe University", "https://www.lab.kobe-u.ac.jp/csi-applied-optics/member-english.html"),
+      s("reference", "Osamu Matoba, JST researchmap", "https://researchmap.jp/omatoba?lang=en"),
+    ],
+  },
+  "Olav Solgaard": {
+    about: [
+      "Solgaard completed his doctorate in electrical engineering at Stanford University in 1992 under David M. Bloom, with a dissertation on integrated semiconductor light modulators.",
+      "With Francisco S. A. Sandejas and Bloom, he published the deformable grating optical modulator in 1992, switching light by deflecting suspended silicon nitride ribbons by a quarter wavelength.",
+      "He co founded Silicon Light Machines in 1994, taught at the University of California, Davis, and returned to Stanford in 1999, where he served as director of the Edward L. Ginzton Laboratory.",
+    ],
+    sources: [
+      s("paper", "Solgaard, Sandejas and Bloom, Deformable grating optical modulator, Optics Letters 17(9) (1992)", "https://opg.optica.org/fulltext.cfm?uri=ol-17-9-688"),
+      s("patent", "Bloom, Sandejas and Solgaard, Method and apparatus for modulating a light beam, US patent 5,311,360", "https://patents.google.com/patent/US5311360"),
+      s("reference", "Olav Solgaard, Stanford Profiles", "https://profiles.stanford.edu/olav-solgaard"),
+      s("reference", "Stanford Report, Meet the new directors of GLAM, PULSE, and the Ginzton Lab (2026)", "https://news.stanford.edu/stories/2026/04/new-directors-glam-pulse-ginzton-lab"),
+    ],
+  },
+  "Francisco S. A. Sandejas": {
+    about: [
+      "Sandejas studied applied physics at the University of the Philippines Diliman and completed master's and doctoral degrees in electrical engineering at Stanford University.",
+      "At Stanford he co authored the 1992 deformable grating modulator paper with Olav Solgaard and David M. Bloom, and the 1994 display study with Raj B. Apte, William C. Banyai and Bloom.",
+      "He later worked in flat panel equipment marketing, founded Narra Ventures, and chairs the Philippine S&T Development Foundation.",
+    ],
+    sources: [
+      s("paper", "Solgaard, Sandejas and Bloom, Deformable grating optical modulator, Optics Letters 17(9) (1992)", "https://opg.optica.org/fulltext.cfm?uri=ol-17-9-688"),
+      s("paper", "Apte, Sandejas, Banyai and Bloom, Grating Light Valves for High Resolution Displays (1994)", "https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf"),
+      s("archive", "Sun Life Grepa Financial, 2025 Corporate Annual Report", "https://www.sunlifegrepa.com/wp-content/uploads/2026/06/2025-Corporate-Annual-Report.pdf"),
+      s("archive", "Sun Life of Canada (Philippines), 2024 Annual Report, p. 15", "https://www.sunlife.com.ph/content/dam/sunlife/regional/philippines/documents/final-2024-slocpi-annual-report.pdf#page=15"),
+    ],
+  },
+  "David M. Bloom": {
+    born: 1948, about: [
+      "Bloom earned his doctorate in electrical engineering at Stanford University in 1975, worked at Bell Laboratories and Hewlett Packard Laboratories, and joined the Stanford faculty in 1983.",
+      "He led the Stanford group that published the deformable grating optical modulator in 1992 with Olav Solgaard and Francisco S. A. Sandejas, and the 1994 display study with Raj B. Apte, Sandejas and William C. Banyai.",
+      "In 1994 he founded Echelle, later Silicon Light Machines, to commercialise grating light valves for projection displays and lithography.",
+    ],
+    sources: [
+      s("paper", "Solgaard, Sandejas and Bloom, Deformable grating optical modulator, Optics Letters 17(9) (1992)", "https://opg.optica.org/fulltext.cfm?uri=ol-17-9-688"),
+      s("archive", "1980 Awards of the Optical Society of America, Applied Optics 19(6)", "https://opg.optica.org/ao/viewmedia.cfm?uri=ao-19-6-904&seq=0"),
+      s("archive", "Joint Services Electronics Program, principal investigator biography, p. 57 (Stanford research report)", "https://citeseerx.ist.psu.edu/document?doi=e960fe9c567927bcf913427774c2a651d5a5a2be&repid=rep1&type=pdf#page=62"),
+      s("maker", "History, Silicon Light Machines Corporation", "https://www.siliconlight.com/history/"),
+    ],
+  },
+  "Raj B. Apte": {
+    about: [
+      "Apte studied electrical engineering at the University of California, Berkeley, and completed his doctorate at Stanford University in 1994 on grating light valves for high resolution displays.",
+      "With Francisco S. A. Sandejas, William C. Banyai and David M. Bloom, he published the 1994 display study and co patented measures to keep deflected ribbons from sticking to the substrate.",
+      "He then spent two decades at Xerox PARC on ultrasonic biometrics and digital radiography before joining X in 2015, where he initiated the thermal energy storage project that became Malta.",
+    ],
+    sources: [
+      s("paper", "Apte, Sandejas, Banyai and Bloom, Grating Light Valves for High Resolution Displays (1994)", "https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf"),
+      s("patent", "Bloom, Sandejas, Solgaard and Apte, Deformable grating apparatus, US patent 5,459,610", "https://patents.google.com/patent/US5459610"),
+      s("reference", "Raj B. Apte, Falling Walls Foundation", "https://falling-walls.com/de/foundation/people/raj-b-apte"),
+    ],
+  },
+  "William C. Banyai": {
+    about: [
+      "Banyai studied physics and electrical science at the University of Michigan and earned a doctorate in optical science from the University of Arizona.",
+      "As a research engineer at Stanford University he co authored the 1994 grating light valve display study with Raj B. Apte, Francisco S. A. Sandejas and David M. Bloom, and later served as chief technologist at Silicon Light Machines.",
+      "He went on to lead hardware engineering at Complete Genomics and co founded Twist Bioscience, working on silicon based DNA synthesis and data storage.",
+    ],
+    sources: [
+      s("paper", "Apte, Sandejas, Banyai and Bloom, Grating Light Valves for High Resolution Displays (1994)", "https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf"),
+      s("archive", "Complete Genomics, Inc., Form S-1 (2010), U.S. SEC EDGAR", "https://www.sec.gov/Archives/edgar/data/1361103/000119312510172284/ds1.htm"),
+      s("archive", "Twist Bioscience Corporation, Definitive Proxy Statement (2024), U.S. SEC EDGAR", "https://www.sec.gov/Archives/edgar/data/1581280/000162828024000650/twst-20240104.htm"),
+    ],
+  },
+  "Lubomyr T. Romankiw": {
+    born: 1931, died: 2024, about: [
+      "Born in Zhovkva, Ukraine, Romankiw studied chemical engineering at the University of Alberta, completed a doctorate in metallurgy at the Massachusetts Institute of Technology in 1962, and joined IBM Research the same year.",
+      "At IBM's Thomas J. Watson Research Center he co authored the 1975 paper on liquid magnetic bubbles with Marko M. G. Slusarczuk and David A. Thompson, and co patented the ferrofluid droplet display in 1976.",
+      "With Thompson he also co developed magnetic thin film storage heads for computer hard drives. Both men were inducted into the National Inventors Hall of Fame in 2012.",
+    ],
+    sources: [
+      s("paper", "Romankiw, Slusarczuk and Thompson, Liquid Magnetic Bubbles, IEEE Transactions on Magnetics (1975)", "https://research.ibm.com/publications/liquid-magnetic-bubbles"),
+      s("patent", "Romankiw, Slusarczuk and Thompson, Ferrofluid display device, US patent 3,972,595 (1976)", "https://patents.google.com/patent/US3972595A/en"),
+      s("archive", "Lubomyr T. Romankiw (1931-2024), National Academy of Engineering Memorial Tributes", "https://www.nae.edu/332611/lubomyr-t-romankiw-1931-2024"),
+    ],
+  },
+  "Marko M. G. Slusarczuk": {
+    about: [
+      "Slusarczuk earned degrees in electrical engineering and materials science at the Massachusetts Institute of Technology and a law degree from Boston College Law School.",
+      "At IBM he co authored the 1975 paper on liquid magnetic bubbles with Lubomyr T. Romankiw and David A. Thompson, and is named with them on the 1976 ferrofluid display patent.",
+      "From 1989 to 1993 he managed the High Definition Systems display programme at DARPA, later led the Optoelectronics Industry Development Association, and worked on microelectronics policy at the Institute for Defense Analyses.",
+    ],
+    sources: [
+      s("paper", "Romankiw, Slusarczuk and Thompson, Liquid Magnetic Bubbles, IEEE Transactions on Magnetics (1975)", "https://research.ibm.com/publications/liquid-magnetic-bubbles"),
+      s("patent", "Romankiw, Slusarczuk and Thompson, Ferrofluid display device, US patent 3,972,595 (1976)", "https://patents.google.com/patent/US3972595A/en"),
+      s("paper", "Slusarczuk, DARPA high-resolution display technologies, Proc. SPIE 1342 (1990)", "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/1342/0000/DARPA-high-resolution-display-technologies/10.1117/12.23168.full"),
+      s("reference", "The DARPA Model for Transformative Technologies, chapter 8 (2019), interview with Slusarczuk", "https://books.openbookpublishers.com/10.11647/obp.0184.08.pdf#page=38"),
+      s("archive", "Institute for Defense Analyses, Semiconductor Industrial Base Focus Study (2017)", "https://www.ida.org/-/media/feature/publications/s/se/semiconductor-industrial-base-focus-study--final-report/d-8294.ashx"),
+    ],
+  },
+  "David A. Thompson": {
+    born: 1940, about: [
+      "Thompson earned his bachelor's, master's and doctoral degrees at the Carnegie Institute of Technology and joined IBM's Thomas J. Watson Research Center in 1968.",
+      "With Lubomyr T. Romankiw and Marko M. G. Slusarczuk he co authored the 1975 paper on liquid magnetic bubbles and co patented the 1976 ferrofluid droplet display.",
+      "With Romankiw he also co developed magnetic thin film storage heads for hard drives. He moved to IBM's Almaden Research Center in 1987, retired in 2000, and entered the National Inventors Hall of Fame in 2012.",
+    ],
+    sources: [
+      s("paper", "Romankiw, Slusarczuk and Thompson, Liquid Magnetic Bubbles, IEEE Transactions on Magnetics (1975)", "https://research.ibm.com/publications/liquid-magnetic-bubbles"),
+      s("patent", "Romankiw, Slusarczuk and Thompson, Ferrofluid display device, US patent 3,972,595 (1976)", "https://patents.google.com/patent/US3972595A/en"),
+      s("archive", "David Thompson, National Inventors Hall of Fame", "https://www.invent.org/inductees/david-thompson"),
+    ],
+  },
+  "Sachiko Kodama": {
+    born: 1970, about: [
+      "Born in Shizuoka, Japan, Kodama studied physics at Hokkaido University before completing master's and doctoral degrees in art at the University of Tsukuba in 2000.",
+      "With Minako Takeno she created Protrude, Flow, an interactive ferrofluid sculpture driven by six computer controlled electromagnets that respond to sound. It was shown at SIGGRAPH 2001 and IAMAS Interaction 2001.",
+      "Their installation is an independent artwork, distinct from IBM's earlier droplet display. Kodama is an associate professor at the University of Electro Communications in Tokyo.",
+    ],
+    sources: [
+      s("archive", "Sachiko Kodama and Minako Takeno, IAMAS Interaction 2001", "https://www.iamas.ac.jp/interaction/i01/works/E/sachiko-minako.html"),
+      s("press", "Three dimensional dynamics of ferrofluid sculptures, University of Electro-Communications Research Bulletin (2017)", "https://www.ru.uec.ac.jp/e-bulletin/topics/2017/three-dimensional-dynamics-of-ferrofluid-sculptures.html"),
+      s("maker", "Protrude, Flow, Sachiko Kodama", "https://www.kodama.hc.uec.ac.jp/proflo.html"),
+      s("reference", "Sachiko Kodama, University of Electro-Communications researcher profile", "https://www.uec.ac.jp/eng/research/information/teacher/560"),
+    ],
+  },
+  "Minako Takeno": {
+    born: 1969, about: [
+      "Born in Tokyo, Takeno studied graphic design at Tama Art University and earned a master's degree in art and design at the University of Tsukuba in 1995, making works around magnetism and gravity.",
+      "With Sachiko Kodama she created Protrude, Flow, an interactive ferrofluid sculpture driven by computer controlled electromagnets responding to sound. Kodama wrote that Takeno's earlier ferrofluid work inspired the collaboration.",
+      "Their installation is an independent artwork, distinct from IBM's earlier droplet display. Takeno later worked in ceramics, taught at Hosei University and directed Ceramic Experience Lab kai.",
+    ],
+    sources: [
+      s("archive", "Sachiko Kodama and Minako Takeno, IAMAS Interaction 2001", "https://www.iamas.ac.jp/interaction/i01/works/E/sachiko-minako.html"),
+      s("press", "Three dimensional dynamics of ferrofluid sculptures, University of Electro-Communications Research Bulletin (2017)", "https://www.ru.uec.ac.jp/e-bulletin/topics/2017/three-dimensional-dynamics-of-ferrofluid-sculptures.html"),
+      s("maker", "Minako Takeno, Sugata Creative & Design", "https://sugata-creativedesign.com/creator/251/"),
+    ],
+  },
+  "Amani Alkayyali": {
+    about: [
+      "Alkayyali studied electrical engineering and computer science at the University of Michigan, where she held a National Science Foundation graduate fellowship in the Interactive Sensing and Computing Lab and completed her doctorate in 2024.",
+      "The 2022 UbiChromics paper names her as first author with Yasha Iravantchi, Jaylin Herskovitz and Alanson P. Sample, using a modified ultraviolet projector and depth camera to write temporary interfaces on photochromic paint.",
+      "She is named with Sample on the 2024 patent application for the system and works as a postdoctoral fellow in biomechanics and imaging at the University of Michigan.",
+    ],
+    sources: [
+      s("paper", "Alkayyali, Iravantchi, Herskovitz and Sample, UbiChromics, PACM HCI 6(ISS) (2022)", "https://doi.org/10.1145/3567714"),
+      s("patent", "Ubiquitously Deployable Interactive Displays, US patent application 2024/0004277 A1", "https://patents.google.com/patent/US20240004277A1/en"),
+      s("maker", "People, Musculoskeletal Biomechanics & Imaging Laboratory, University of Michigan", "https://mbil.kines.umich.edu/people/"),
+    ],
+  },
+  "Jaylin Herskovitz": {
+    about: [
+      "Herskovitz completed her undergraduate and doctoral studies in computer science at the University of Michigan, where she researched accessibility and interactive computing.",
+      "With Amani Alkayyali, Yasha Iravantchi and Alanson P. Sample she co authored the 2022 UbiChromics paper, demonstrating room scale interactive displays written onto photochromic paint.",
+      "She is an assistant professor of computer science at Tufts University, where she directs research on artificial intelligence, design and accessibility.",
+    ],
+    sources: [
+      s("paper", "Alkayyali, Iravantchi, Herskovitz and Sample, UbiChromics, PACM HCI 6(ISS) (2022)", "https://doi.org/10.1145/3567714"),
+      s("maker", "Jaylin Herskovitz, Department of Computer Science, Tufts University", "https://engineering.tufts.edu/cs/people/faculty/jaylin-herskovitz"),
+    ],
+  },
+  "Yasha Iravantchi": {
+    about: [
+      "Iravantchi completed his doctorate in computer science and engineering at the University of Michigan in 2025, working in the Interactive Sensing and Computing Lab on sensing and interactive systems.",
+      "With Amani Alkayyali, Jaylin Herskovitz and Alanson P. Sample he co authored the 2022 UbiChromics paper, building hardware and sensing for temporary displays written onto photochromic paint.",
+      "He received the David J. Kuck Dissertation Prize in 2025 and works as a postdoctoral scholar at Stanford University.",
+    ],
+    sources: [
+      s("paper", "Alkayyali, Iravantchi, Herskovitz and Sample, UbiChromics, PACM HCI 6(ISS) (2022)", "https://doi.org/10.1145/3567714"),
+      s("press", "Yasha Iravantchi awarded Kuck Dissertation Prize, University of Michigan CSE", "https://cse.engin.umich.edu/stories/yasha-iravantchi-awarded-kuck-dissertation-prize"),
+      s("maker", "Yasha Iravantchi, Stanford Profiles", "https://profiles.stanford.edu/yasha-iravantchi"),
+    ],
+  },
+  "Alanson P. Sample": {
+    about: [
+      "Sample earned his doctorate in electrical engineering from the University of Washington in 2011 and worked at Intel Labs and led research groups at Disney Research before joining the University of Michigan.",
+      "As director of the Interactive Sensing and Computing Lab, he co authored the 2022 UbiChromics paper with Amani Alkayyali, Yasha Iravantchi and Jaylin Herskovitz, and is named with Alkayyali on the 2024 patent application.",
+      "He is an associate professor of electrical engineering and computer science at the University of Michigan.",
+    ],
+    sources: [
+      s("paper", "Alkayyali, Iravantchi, Herskovitz and Sample, UbiChromics, PACM HCI 6(ISS) (2022)", "https://doi.org/10.1145/3567714"),
+      s("patent", "Ubiquitously Deployable Interactive Displays, US patent application 2024/0004277A1", "https://patents.google.com/patent/US20240004277A1/en"),
+      s("maker", "Faculty, Interactive Sensing and Computing Lab", "https://theisclab.com/team.html"),
+      s("archive", "University of Michigan Regents, faculty appointment approval (2018)", "https://regents.umich.edu/files/meetings/07-18/2018-07-IV-1-11.pdf#page=28"),
+    ],
+  },
 };
 
 /**

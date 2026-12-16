@@ -455,6 +455,30 @@ msgctxt "prep.head-mounted.fallback"
 msgid "If the image never turns over, try a stronger lens. Share a working lens between groups."
 msgstr "Jeśli obraz się nie odwraca, spróbuj silniejszej soczewki. Grupy mogą korzystać na zmianę z działającej soczewki."
 
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.ferrofluid-display.class.work.hook"
+msgid "Which droplet must enter first to write a row?"
+msgstr "Która kropla musi wejść pierwsza, aby zapisać wiersz?"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.ferrofluid-display.class.work.practice"
+msgid "Sequencing a shift register"
+msgstr "Ustalanie kolejności w rejestrze przesuwnym"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.ferrofluid-display.class.work.pupil"
+msgid "You want 5 cells to read 10110 from left to right, with 1 for a droplet and 0 for a gap. Each field rotation shifts the row 1 cell right and admits the next choice at the left. In what order must you admit droplets and gaps into an empty row?"
+msgstr "Chcesz, by 5 komórek wyświetlało od lewej do prawej 10110, gdzie 1 to kropla, a 0 to puste miejsce. Każdy obrót pola przesuwa wiersz o 1 komórkę w prawo i wprowadza kolejny wybór z lewej. W jakiej kolejności wprowadzisz krople i puste miejsca do pustego wiersza?"
+
+#: piece/ferrofluid-display/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.ferrofluid-display.class.work.teacher"
+msgid "Send 0, 1, 1, 0, 1. The first choice travels furthest right. After 5 rotations the row reads 10110. The rotating field moves the droplets together. The selector determines which droplets enter. The model enlarges and slows the motion, and does not simulate the liquid forces."
+msgstr "Wprowadź 0, 1, 1, 0, 1. Pierwszy wybór dociera najdalej w prawo. Po 5 obrotach wiersz pokazuje 10110. Wirujące pole przesuwa krople razem. Selektor decyduje, które krople wchodzą. Model powiększa i spowalnia ruch, lecz nie symuluje sił działających w cieczy."
+
 #: piece/split-flap/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
 msgctxt "piece.split-flap.class.argue.hook"
@@ -1001,6 +1025,30 @@ msgctxt "piece.flexible-display.class.work.teacher"
 msgid "The inner path is 2 × π × 4, about 25.13 mm. The outer radius is 4.08 mm. The extra distance is 2 × π × 0.08, about 0.50 mm. The paths differ by 0.08 ÷ 4 × 100 = 2%. The outside must go further. This compares paths, without telling us how much any layer stretches from flat."
 msgstr "Wewnętrzna droga to 2 × π × 4, czyli około 25,13 mm. Zewnętrzny promień ma 4,08 mm. Dodatkowa droga wynosi 2 × π × 0,08, około 0,50 mm. Różnica to 0,08 ÷ 4 × 100 = 2%. Zewnętrzna strona pokonuje dłuższą drogę. Porównujemy drogi, nie wiemy jednak, o ile każda z warstw rozciąga się względem płaskiego ekranu."
 
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.grating-light-valve.class.work.hook"
+msgid "How much light escapes if you collect only one order?"
+msgstr "Ile światła tracisz, zbierając tylko jeden rząd?"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.grating-light-valve.class.work.practice"
+msgid "Comparing diffraction efficiency"
+msgstr "Porównywanie wydajności dyfrakcji"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.grating-light-valve.class.work.pupil"
+msgid "The 1994 paper gives 42% of incoming light in each of 2 first diffraction orders for its example. Your design needs at least 60% of the incoming light. Can you collect just one of the orders? What would collecting both leave for losses in the rest of the optics?"
+msgstr "Artykuł z 1994 r. podaje dla swojego przykładu 42% światła padającego w każdym z 2 pierwszych rzędów dyfrakcyjnych. Twój projekt wymaga co najmniej 60% światła padającego. Czy wystarczy zebrać jeden rząd? Na jakie straty w pozostałym układzie optycznym pozwala zebranie obu?"
+
+#: piece/grating-light-valve/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.grating-light-valve.class.work.teacher"
+msgid "One order supplies 42%. Both supply 84% in the paper's example. The remaining allowance is 84 minus 60, or 24 percentage points of the incoming light. It is not a measured efficiency for the museum model. The enlarged moving ribbons illustrate switching between reflection and diffraction."
+msgstr "Jeden rząd daje 42%. Oba dają 84% w przykładzie z artykułu. Pozostaje 84 minus 60, czyli 24 punkty procentowe światła padającego na straty. Nie jest to wydajność zmierzona w modelu muzealnym. Powiększone ruchome wstążki pokazują przejście między odbiciem a dyfrakcją."
+
 #: piece/camera-obscura/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
 msgctxt "piece.camera-obscura.class.try.hook"
@@ -1223,6 +1271,30 @@ msgctxt "piece.projection-mapping.class.argue.teacher"
 msgid "Start with the chair tucked in and the picture fits until the person moves it. The pattern then falls on whatever lies behind the missing chair. Put the chair at the final position and the film can end with the pattern settling into place. The same recorded movement can make an object seem to come apart or come together."
 msgstr "Ustaw krzesło przy stole, a obraz będzie pasował, dopóki ktoś go nie odsunie. Wzór padnie wtedy na to, co jest za brakującym krzesłem. Jeśli ustawisz krzesło w pozycji końcowej, pod koniec filmu wzór trafi na miejsce. Ten sam nagrany ruch może wywołać wrażenie, że przedmiot się rozpada lub składa w całość."
 
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.photochromic-paint.class.work.hook"
+msgid "Which end of a written message disappears first?"
+msgstr "Który koniec napisanego komunikatu znika pierwszy?"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.photochromic-paint.class.work.practice"
+msgid "Comparing exposure and fading times"
+msgstr "Porównywanie czasu naświetlania i blaknięcia"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.photochromic-paint.class.work.pupil"
+msgid "UbiChromics images can last up to 16 minutes. Imagine you write the left word at minute 0 and the right word at minute 3. Both stay readable for exactly 16 minutes in your example. When does each disappear? Could you promise a real message lasts that long?"
+msgstr "Obrazy UbiChromics mogą utrzymywać się do 16 minut. Wyobraź sobie, że piszesz lewe słowo w minucie 0, a prawe w minucie 3. W twoim przykładzie oba pozostają czytelne dokładnie przez 16 minut. Kiedy każde znika? Czy możesz zagwarantować taki czas dla prawdziwego komunikatu?"
+
+#: piece/photochromic-paint/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.photochromic-paint.class.work.teacher"
+msgid "The left word disappears at minute 16 and the right at minute 19. The earlier exposure reaches its limit first. The model shows this sequence on an accelerated timescale. The paper reports an upper duration, not a promise for every surface, exposure or viewing condition."
+msgstr "Lewe słowo znika w minucie 16, a prawe w 19. Wcześniejsze naświetlenie osiąga granicę pierwsze. Model pokazuje przebieg w przyspieszonym czasie. Artykuł podaje maksymalny czas, a nie gwarancję dla każdej powierzchni, ekspozycji i warunków obserwacji."
+
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.gyricon.class.work.hook"
@@ -1348,6 +1420,30 @@ msgstr "Naszkicuj 2 i 5 za pomocą 7 wydrukowanych kresek. Na etykiecie 2 ma si�
 msgctxt "piece.electrochromic.class.argue.teacher"
 msgid "Changing together saves time. If the old sides are still dark when the new ones appear, all 7 bars may show an 8. Clearing the old sides first leaves just the horizontal bars. That takes longer but gives a reader a reason to wait. The 8 is a possible reading during a change, not a promised frame of the model."
 msgstr "Jednoczesna zmiana oszczędza czas. Jeśli stare boki są jeszcze ciemne, gdy pojawiają się nowe, wszystkie 7 kresek może utworzyć 8. Jeśli najpierw usuniesz stare boki, zostaną poziome kreski. To trwa dłużej, ale podpowiada, żeby zaczekać. Podczas zmiany można odczytać 8, choć model nie musi pokazać takiej klatki."
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
+msgctxt "piece.aerial-imaging-plate.class.work.hook"
+msgid "Which end of a floating object is nearest the plate?"
+msgstr "Który koniec unoszącego się obiektu jest bliżej płyty?"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
+msgctxt "piece.aerial-imaging-plate.class.work.practice"
+msgid "Plane symmetry and reversed depth"
+msgstr "Symetria płaszczyznowa i odwrócona głębia"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
+msgctxt "piece.aerial-imaging-plate.class.work.pupil"
+msgid "You place the tip of a toy 12 cm behind an ideal aerial imaging plate and its tail 18 cm behind it. Draw the plate edge on. The image lies at the reflected position across the plate. Mark both image points. How far apart are they along the perpendicular direction?"
+msgstr "Umieszczasz czubek zabawki 12 cm za idealną płytą obrazowania w powietrzu, a ogon 18 cm za nią. Narysuj płytę z boku. Obraz leży w położeniu symetrycznym po drugiej stronie płyty. Zaznacz oba punkty obrazu. Jak daleko są od siebie w kierunku prostopadłym?"
+
+#: piece/aerial-imaging-plate/
+#. Calculation. Keep units, figures and assumptions. Answer for the teacher.
+msgctxt "piece.aerial-imaging-plate.class.work.teacher"
+msgid "The tip appears 12 cm in front of the plate and the tail 18 cm in front. Their separation along the perpendicular is 6 cm. Depth reverses relative to the original toy. The paper describes plane symmetry, not magnification. The model uses an enlarged optical proxy and does not trace each ray."
+msgstr "Czubek pojawia się 12 cm przed płytą, a ogon 18 cm przed nią. Odległość w kierunku prostopadłym wynosi 6 cm. Głębia odwraca się względem zabawki. Artykuł opisuje symetrię płaszczyznową, nie powiększenie. Model używa powiększonej reprezentacji optycznej i nie śledzi każdego promienia."
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -5509,6 +5605,12 @@ msgstr "Obserwuj nieruchomy zegar, a potem przesuwające się punkty, gdy z lewe
 msgctxt "piece.ferrofluid-display.people.1"
 msgid "Named as inventors on the 1976 ferrofluid display patent."
 msgstr "Wymienieni jako wynalazcy w patencie wyświetlacza ferrofluidowego z 1976 roku."
+
+#: hall-1/ferrofluid-display
+#. People section: what Sachiko Kodama, Minako Takeno did. The names stand above this line.
+msgctxt "piece.ferrofluid-display.people.2"
+msgid "Started work together on the ferrofluid sculpture project Protrude, Flow, in 2000."
+msgstr "W 2000 roku rozpoczęły wspólną pracę nad projektem rzeźby z ferrocieczy Protrude, Flow."
 
 #: hall-1/ferrofluid-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -9859,6 +9961,12 @@ msgstr "Zobacz, jak jasna kolumna przesuwa się po zegarze. Powiększone wstęgi
 msgctxt "piece.grating-light-valve.people.1"
 msgid "Published the deformable grating modulator in 1992."
 msgstr "Opublikowali opis modulatora z odkształcalną siatką w 1992 roku."
+
+#: hall-4/grating-light-valve
+#. People section: what Raj B. Apte, Francisco S. A. Sandejas, William C. Banyai, David M. Bloom did. The names stand above this line.
+msgctxt "piece.grating-light-valve.people.2"
+msgid "Published a study of grating light valves for high-resolution displays in 1994."
+msgstr "W 1994 roku opublikowali badanie nad siatkowymi zaworami światła do wyświetlaczy o wysokiej rozdzielczości."
 
 #: hall-4/grating-light-valve
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -17179,3 +17287,309 @@ msgstr "Przegląd z 2017 roku w Frontiers of Optoelectronics, podpisany przez ze
 msgctxt "person.auguste-berthier.about.1"
 msgid "Sam H. Kaplan, in the Journal of the Society of Motion Picture Engineers in 1952, said the parallax barrier was generally attributed to Berthier of France, who suggested it in 1896. Kaplan wrote that Frederic Ives applied it to stereoscopic still pictures in 1904."
 msgstr "Sam H. Kaplan stwierdził w 1952 roku w Journal of the Society of Motion Picture Engineers, że barierę paralaksy przypisuje się zwykle Berthierowi z Francji, który zaproponował ją w 1896 roku. Kaplan napisał też, że Frederic Ives zastosował ją do stereoskopowych zdjęć nieruchomych w 1904 roku."
+
+#: people
+#. About Satoshi Maekawa, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.satoshi-maekawa.about.1"
+msgid "Maekawa completed a doctorate in engineering and joined the Communications Research Laboratory in Japan in 1998, which later became the National Institute of Information and Communications Technology."
+msgstr "Maekawa uzyskał doktorat z inżynierii i w 1998 roku dołączył do Communications Research Laboratory w Japonii, które później przekształciło się w National Institute of Information and Communications Technology."
+
+#: people
+#. About Satoshi Maekawa, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.satoshi-maekawa.about.2"
+msgid "With Kouichi Nitta and Osamu Matoba, he described a transmissive micromirror plate in 2006 whose perpendicular reflective walls reflect light twice to form a real image in mid air."
+msgstr "Wraz z Kouichim Nittą i Osamu Matobą opisał w 2006 roku transmisyjną płytę mikrolustrzaną, której prostopadłe ścianki odbijające odbijają światło dwukrotnie, tworząc obraz rzeczywisty w powietrzu."
+
+#: people
+#. About Satoshi Maekawa, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.satoshi-maekawa.about.3"
+msgid "He later led Parity Innovations in Kyoto, an institute spin off that manufactures dihedral corner reflector plates under the name Parity Mirror."
+msgstr "Później kierował firmą Parity Innovations w Kioto, spółką wydzieloną z instytutu, która produkuje płyty z dwuściennymi odbłyśnikami kątowymi pod nazwą Parity Mirror."
+
+#: people
+#. About Kouichi Nitta, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.kouichi-nitta.about.1"
+msgid "Nitta received a doctorate in engineering from Osaka University in 2003 and joined the Faculty of Engineering at Kobe University."
+msgstr "Nitta uzyskał doktorat z inżynierii na Uniwersytecie w Osace w 2003 roku i dołączył do Wydziału Inżynierii Uniwersytetu w Kobe."
+
+#: people
+#. About Kouichi Nitta, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.kouichi-nitta.about.2"
+msgid "With Satoshi Maekawa and Osamu Matoba, he described a transmissive micromirror plate in 2006 whose perpendicular reflective walls form a real image in mid air, and later modelled its optical behaviour."
+msgstr "Wraz z Satoshim Maekawą i Osamu Matobą opisał w 2006 roku transmisyjną płytę mikrolustrzaną, której prostopadłe ścianki odbijające tworzą obraz rzeczywisty w powietrzu, a następnie zamodelował jej właściwości optyczne."
+
+#: people
+#. About Kouichi Nitta, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.kouichi-nitta.about.3"
+msgid "He is a professor in the Graduate School of System Informatics at Kobe University, working on computational imaging, digital holography and optical information processing."
+msgstr "Jest profesorem w Graduate School of System Informatics na Uniwersytecie w Kobe, gdzie zajmuje się obrazowaniem obliczeniowym, holografią cyfrową oraz optycznym przetwarzaniem informacji."
+
+#: people
+#. About Osamu Matoba, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.osamu-matoba.about.1"
+msgid "Matoba earned a doctorate in engineering from Osaka University in 1996, served as a research associate at the University of Tokyo until 2002, and then joined Kobe University."
+msgstr "Matoba uzyskał doktorat z inżynierii na Uniwersytecie w Osace w 1996 roku, do 2002 roku pracował jako badacz na Uniwersytecie Tokijskim, a następnie dołączył do Uniwersytetu w Kobe."
+
+#: people
+#. About Osamu Matoba, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.osamu-matoba.about.2"
+msgid "With Satoshi Maekawa and Kouichi Nitta, he described a transmissive micromirror plate in 2006 whose perpendicular reflective walls form a real image in mid air."
+msgstr "Wraz z Satoshim Maekawą i Kouichim Nittą opisał w 2006 roku transmisyjną płytę mikrolustrzaną, której prostopadłe ścianki odbijające tworzą obraz rzeczywisty w powietrzu."
+
+#: people
+#. About Osamu Matoba, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.osamu-matoba.about.3"
+msgid "He is a professor at Kobe University, where he leads the Laboratory of Applied Optics on holographic displays, optical sensing and digital holographic microscopy."
+msgstr "Jest profesorem na Uniwersytecie w Kobe, gdzie kieruje Laboratory of Applied Optics, prowadzącym badania nad wyświetlaczami holograficznymi, czujnikami optycznymi i cyfrową mikroskopią holograficzną."
+
+#: people
+#. About Olav Solgaard, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.olav-solgaard.about.1"
+msgid "Solgaard completed his doctorate in electrical engineering at Stanford University in 1992 under David M. Bloom, with a dissertation on integrated semiconductor light modulators."
+msgstr "Solgaard ukończył doktorat z inżynierii elektrycznej na Uniwersytecie Stanforda w 1992 roku pod kierunkiem Davida M. Blooma, broniąc rozprawy o zintegrowanych półprzewodnikowych modulatorach światła."
+
+#: people
+#. About Olav Solgaard, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.olav-solgaard.about.2"
+msgid "With Francisco S. A. Sandejas and Bloom, he published the deformable grating optical modulator in 1992, switching light by deflecting suspended silicon nitride ribbons by a quarter wavelength."
+msgstr "Wraz z Franciskiem S. A. Sandejasem i Bloomem opublikował w 1992 roku pracę o optycznym modulatorze z odkształcalną siatką, przełączającym światło przez uginanie zawieszonych wstęg z azotku krzemu o jedną czwartą długości fali."
+
+#: people
+#. About Olav Solgaard, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.olav-solgaard.about.3"
+msgid "He co founded Silicon Light Machines in 1994, taught at the University of California, Davis, and returned to Stanford in 1999, where he served as director of the Edward L. Ginzton Laboratory."
+msgstr "W 1994 roku współzałożył firmę Silicon Light Machines, wykładał na Uniwersytecie Kalifornijskim w Davis, a w 1999 roku wrócił na Uniwersytet Stanforda, gdzie kierował Edward L. Ginzton Laboratory."
+
+#: people
+#. About Francisco S. A. Sandejas, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.francisco-s-a-sandejas.about.1"
+msgid "Sandejas studied applied physics at the University of the Philippines Diliman and completed master's and doctoral degrees in electrical engineering at Stanford University."
+msgstr "Sandejas studiował fizykę stosowaną na University of the Philippines Diliman oraz uzyskał stopnie magistra i doktora inżynierii elektrycznej na Uniwersytecie Stanforda."
+
+#: people
+#. About Francisco S. A. Sandejas, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.francisco-s-a-sandejas.about.2"
+msgid "At Stanford he co authored the 1992 deformable grating modulator paper with Olav Solgaard and David M. Bloom, and the 1994 display study with Raj B. Apte, William C. Banyai and Bloom."
+msgstr "Na Uniwersytecie Stanforda był współautorem publikacji z 1992 roku o modulatorze z odkształcalną siatką wraz z Olavem Solgaardem i Davidem M. Bloomem oraz studium z 1994 roku o wyświetlaczach wraz z Rajem B. Apte, Williamem C. Banyaiem i Bloomem."
+
+#: people
+#. About Francisco S. A. Sandejas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.francisco-s-a-sandejas.about.3"
+msgid "He later worked in flat panel equipment marketing, founded Narra Ventures, and chairs the Philippine S&T Development Foundation."
+msgstr "Później pracował w marketingu urządzeń do produkcji wyświetlaczy płaskich, założył Narra Ventures i przewodniczy Philippine S&T Development Foundation."
+
+#: people
+#. About David M. Bloom, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.david-m-bloom.about.1"
+msgid "Bloom earned his doctorate in electrical engineering at Stanford University in 1975, worked at Bell Laboratories and Hewlett Packard Laboratories, and joined the Stanford faculty in 1983."
+msgstr "Bloom uzyskał doktorat z inżynierii elektrycznej na Uniwersytecie Stanforda w 1975 roku, pracował w Bell Laboratories oraz Hewlett Packard Laboratories, a w 1983 roku dołączył do kadry naukowej Uniwersytetu Stanforda."
+
+#: people
+#. About David M. Bloom, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.david-m-bloom.about.2"
+msgid "He led the Stanford group that published the deformable grating optical modulator in 1992 with Olav Solgaard and Francisco S. A. Sandejas, and the 1994 display study with Raj B. Apte, Sandejas and William C. Banyai."
+msgstr "Kierował zespołem na Uniwersytecie Stanforda, który w 1992 roku opublikował pracę o optycznym modulatorze z odkształcalną siatką z Olavem Solgaardem i Franciskiem S. A. Sandejasem oraz studium z 1994 roku o wyświetlaczach z Rajem B. Apte, Sandejasem i Williamem C. Banyaiem."
+
+#: people
+#. About David M. Bloom, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.david-m-bloom.about.3"
+msgid "In 1994 he founded Echelle, later Silicon Light Machines, to commercialise grating light valves for projection displays and lithography."
+msgstr "W 1994 roku założył firmę Echelle, później Silicon Light Machines, aby skomercjalizować siatkowe zawory świetlne do wyświetlaczy projekcyjnych i litografii."
+
+#: people
+#. About Raj B. Apte, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.raj-b-apte.about.1"
+msgid "Apte studied electrical engineering at the University of California, Berkeley, and completed his doctorate at Stanford University in 1994 on grating light valves for high resolution displays."
+msgstr "Apte studiował inżynierię elektryczną na Uniwersytecie Kalifornijskim w Berkeley i ukończył doktorat na Uniwersytecie Stanforda w 1994 roku na temat siatkowych zaworów świetlnych dla wyświetlaczy o wysokiej rozdzielczości."
+
+#: people
+#. About Raj B. Apte, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.raj-b-apte.about.2"
+msgid "With Francisco S. A. Sandejas, William C. Banyai and David M. Bloom, he published the 1994 display study and co patented measures to keep deflected ribbons from sticking to the substrate."
+msgstr "Wraz z Franciskiem S. A. Sandejasem, Williamem C. Banyaiem i Davidem M. Bloomem opublikował studium z 1994 roku o wyświetlaczach i współopatentował rozwiązania zapobiegające przywieraniu ugiętych wstęg do podłoża."
+
+#: people
+#. About Raj B. Apte, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.raj-b-apte.about.3"
+msgid "He then spent two decades at Xerox PARC on ultrasonic biometrics and digital radiography before joining X in 2015, where he initiated the thermal energy storage project that became Malta."
+msgstr "Następnie przez dwie dekady pracował w Xerox PARC nad biometrią ultradźwiękową i radiografią cyfrową, a w 2015 roku dołączył do X, gdzie zainicjował projekt magazynowania energii cieplnej, z którego powstała spółka Malta."
+
+#: people
+#. About William C. Banyai, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.william-c-banyai.about.1"
+msgid "Banyai studied physics and electrical science at the University of Michigan and earned a doctorate in optical science from the University of Arizona."
+msgstr "Banyai studiował fizykę i nauki elektryczne na Uniwersytecie Michigan oraz uzyskał doktorat z nauk optycznych na Uniwersytecie Arizony."
+
+#: people
+#. About William C. Banyai, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.william-c-banyai.about.2"
+msgid "As a research engineer at Stanford University he co authored the 1994 grating light valve display study with Raj B. Apte, Francisco S. A. Sandejas and David M. Bloom, and later served as chief technologist at Silicon Light Machines."
+msgstr "Jako inżynier badawczy na Uniwersytecie Stanforda był współautorem studium z 1994 roku o wyświetlaczu z siatkowym zaworem świetlnym wraz z Rajem B. Apte, Franciskiem S. A. Sandejasem i Davidem M. Bloomem, a później pełnił funkcję głównego technologa w Silicon Light Machines."
+
+#: people
+#. About William C. Banyai, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.william-c-banyai.about.3"
+msgid "He went on to lead hardware engineering at Complete Genomics and co founded Twist Bioscience, working on silicon based DNA synthesis and data storage."
+msgstr "Następnie kierował inżynierią sprzętową w Complete Genomics i współzałożył Twist Bioscience, pracując nad syntezą DNA na krzemie oraz przechowywaniem danych."
+
+#: people
+#. About Lubomyr T. Romankiw, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.lubomyr-t-romankiw.about.1"
+msgid "Born in Zhovkva, Ukraine, Romankiw studied chemical engineering at the University of Alberta, completed a doctorate in metallurgy at the Massachusetts Institute of Technology in 1962, and joined IBM Research the same year."
+msgstr "Urodzony w Żółkwi w Ukrainie, Romankiw studiował inżynierię chemiczną na Uniwersytecie Alberty, w 1962 roku uzyskał doktorat z metalurgii w Massachusetts Institute of Technology i tego samego roku dołączył do IBM Research."
+
+#: people
+#. About Lubomyr T. Romankiw, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.lubomyr-t-romankiw.about.2"
+msgid "At IBM's Thomas J. Watson Research Center he co authored the 1975 paper on liquid magnetic bubbles with Marko M. G. Slusarczuk and David A. Thompson, and co patented the ferrofluid droplet display in 1976."
+msgstr "W należącym do IBM ośrodku Thomas J. Watson Research Center był w 1975 roku współautorem publikacji o ciekłych domenach magnetycznych wraz z Markiem M. G. Slusarczukiem i Davidem A. Thompsonem oraz współopatentował wyświetlacz z kroplami ferrofluidu w 1976 roku."
+
+#: people
+#. About Lubomyr T. Romankiw, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.lubomyr-t-romankiw.about.3"
+msgid "With Thompson he also co developed magnetic thin film storage heads for computer hard drives. Both men were inducted into the National Inventors Hall of Fame in 2012."
+msgstr "Wraz z Thompsonem współtworzył również cienkowarstwowe magnetyczne głowice pamięci dla komputerowych dysków twardych. Obaj zostali wprowadzeni do National Inventors Hall of Fame w 2012 roku."
+
+#: people
+#. About Marko M. G. Slusarczuk, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.marko-m-g-slusarczuk.about.1"
+msgid "Slusarczuk earned degrees in electrical engineering and materials science at the Massachusetts Institute of Technology and a law degree from Boston College Law School."
+msgstr "Slusarczuk uzyskał dyplomy z inżynierii elektrycznej i inżynierii materiałowej w Massachusetts Institute of Technology oraz dyplom z prawa w Boston College Law School."
+
+#: people
+#. About Marko M. G. Slusarczuk, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.marko-m-g-slusarczuk.about.2"
+msgid "At IBM he co authored the 1975 paper on liquid magnetic bubbles with Lubomyr T. Romankiw and David A. Thompson, and is named with them on the 1976 ferrofluid display patent."
+msgstr "W IBM był w 1975 roku współautorem publikacji o ciekłych domenach magnetycznych wraz z Lubomyrem T. Romankiwem i Davidem A. Thompsonem i figuruje razem z nimi w patencie z 1976 roku na wyświetlacz ferrofluidowy."
+
+#: people
+#. About Marko M. G. Slusarczuk, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.marko-m-g-slusarczuk.about.3"
+msgid "From 1989 to 1993 he managed the High Definition Systems display programme at DARPA, later led the Optoelectronics Industry Development Association, and worked on microelectronics policy at the Institute for Defense Analyses."
+msgstr "W latach 1989 do 1993 kierował programem wyświetlaczy High Definition Systems w DARPA, później stał na czele Optoelectronics Industry Development Association i zajmował się polityką w dziedzinie mikroelektroniki w Institute for Defense Analyses."
+
+#: people
+#. About David A. Thompson, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.david-a-thompson.about.1"
+msgid "Thompson earned his bachelor's, master's and doctoral degrees at the Carnegie Institute of Technology and joined IBM's Thomas J. Watson Research Center in 1968."
+msgstr "Thompson uzyskał stopnie licencjata, magistra i doktora w Carnegie Institute of Technology i w 1968 roku dołączył do należącego do IBM ośrodka Thomas J. Watson Research Center."
+
+#: people
+#. About David A. Thompson, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.david-a-thompson.about.2"
+msgid "With Lubomyr T. Romankiw and Marko M. G. Slusarczuk he co authored the 1975 paper on liquid magnetic bubbles and co patented the 1976 ferrofluid droplet display."
+msgstr "Wraz z Lubomyrem T. Romankiwem i Markiem M. G. Slusarczukiem był w 1975 roku współautorem publikacji o ciekłych domenach magnetycznych oraz współopatentował w 1976 roku wyświetlacz z kroplami ferrofluidu."
+
+#: people
+#. About David A. Thompson, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.david-a-thompson.about.3"
+msgid "With Romankiw he also co developed magnetic thin film storage heads for hard drives. He moved to IBM's Almaden Research Center in 1987, retired in 2000, and entered the National Inventors Hall of Fame in 2012."
+msgstr "Wraz z Romankiwem współtworzył także cienkowarstwowe magnetyczne głowice pamięci do dysków twardych. W 1987 roku przeniósł się do Almaden Research Center w IBM, przeszedł na emeryturę w 2000 roku, a w 2012 roku trafił do National Inventors Hall of Fame."
+
+#: people
+#. About Sachiko Kodama, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.sachiko-kodama.about.1"
+msgid "Born in Shizuoka, Japan, Kodama studied physics at Hokkaido University before completing master's and doctoral degrees in art at the University of Tsukuba in 2000."
+msgstr "Urodzona w Shizuoce w Japonii, Kodama studiowała fizykę na Uniwersytecie Hokkaido, a w 2000 roku uzyskała stopnie magistra i doktora sztuki na Uniwersytecie Tsukuba."
+
+#: people
+#. About Sachiko Kodama, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.sachiko-kodama.about.2"
+msgid "With Minako Takeno she created Protrude, Flow, an interactive ferrofluid sculpture driven by six computer controlled electromagnets that respond to sound. It was shown at SIGGRAPH 2001 and IAMAS Interaction 2001."
+msgstr "Wraz z Minako Takeno stworzyła Protrude, Flow, interaktywną rzeźbę z ferrofluidu napędzaną sześcioma sterowanymi komputerowo elektromagnesami reagującymi na dźwięk. Praca była prezentowana na SIGGRAPH 2001 oraz IAMAS Interaction 2001."
+
+#: people
+#. About Sachiko Kodama, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.sachiko-kodama.about.3"
+msgid "Their installation is an independent artwork, distinct from IBM's earlier droplet display. Kodama is an associate professor at the University of Electro Communications in Tokyo."
+msgstr "Ich instalacja jest niezależnym dziełem sztuki, odrębnym od wcześniejszego wyświetlacza kroplowego IBM. Kodama jest profesorem nadzwyczajnym na University of Electro Communications w Tokio."
+
+#: people
+#. About Minako Takeno, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.minako-takeno.about.1"
+msgid "Born in Tokyo, Takeno studied graphic design at Tama Art University and earned a master's degree in art and design at the University of Tsukuba in 1995, making works around magnetism and gravity."
+msgstr "Urodzona w Tokio, Takeno studiowała projektowanie graficzne na Tama Art University, a w 1995 roku uzyskała tytuł magistra sztuki i projektowania na Uniwersytecie Tsukuba, tworząc prace wokół magnetyzmu i grawitacji."
+
+#: people
+#. About Minako Takeno, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.minako-takeno.about.2"
+msgid "With Sachiko Kodama she created Protrude, Flow, an interactive ferrofluid sculpture driven by computer controlled electromagnets responding to sound. Kodama wrote that Takeno's earlier ferrofluid work inspired the collaboration."
+msgstr "Wraz z Sachiko Kodamą stworzyła Protrude, Flow, interaktywną rzeźbę z ferrofluidu napędzaną sterowanymi komputerowo elektromagnesami reagującymi na dźwięk. Kodama napisała, że wcześniejsze prace Takeno z ferrofluidem zainspirowały ich współpracę."
+
+#: people
+#. About Minako Takeno, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.minako-takeno.about.3"
+msgid "Their installation is an independent artwork, distinct from IBM's earlier droplet display. Takeno later worked in ceramics, taught at Hosei University and directed Ceramic Experience Lab kai."
+msgstr "Ich instalacja jest niezależnym dziełem sztuki, odrębnym od wcześniejszego wyświetlacza kroplowego IBM. Takeno zajmowała się później ceramiką, wykładała na Uniwersytecie Hosei i kierowała Ceramic Experience Lab kai."
+
+#: people
+#. About Amani Alkayyali, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.amani-alkayyali.about.1"
+msgid "Alkayyali studied electrical engineering and computer science at the University of Michigan, where she held a National Science Foundation graduate fellowship in the Interactive Sensing and Computing Lab and completed her doctorate in 2024."
+msgstr "Alkayyali studiowała inżynierię elektryczną i informatykę na Uniwersytecie Michigan, gdzie otrzymała stypendium National Science Foundation w Interactive Sensing and Computing Lab i w 2024 roku ukończyła doktorat."
+
+#: people
+#. About Amani Alkayyali, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.amani-alkayyali.about.2"
+msgid "The 2022 UbiChromics paper names her as first author with Yasha Iravantchi, Jaylin Herskovitz and Alanson P. Sample, using a modified ultraviolet projector and depth camera to write temporary interfaces on photochromic paint."
+msgstr "Publikacja UbiChromics z 2022 roku wymienia ją jako pierwszą autorkę wraz z Yashą Iravantchim, Jaylin Herskovitz i Alansonem P. Samplem; wykorzystano w niej zmodyfikowany projektor ultrafioletowy i kamerę głębi do zapisywania tymczasowych interfejsów na farbie fotochromowej."
+
+#: people
+#. About Amani Alkayyali, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.amani-alkayyali.about.3"
+msgid "She is named with Sample on the 2024 patent application for the system and works as a postdoctoral fellow in biomechanics and imaging at the University of Michigan."
+msgstr "Figuruje wraz z Samplem w zgłoszeniu patentowym z 2024 roku dotyczącym tego systemu i pracuje jako badaczka podoktorska w dziedzinie biomechaniki i obrazowania na Uniwersytecie Michigan."
+
+#: people
+#. About Jaylin Herskovitz, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.jaylin-herskovitz.about.1"
+msgid "Herskovitz completed her undergraduate and doctoral studies in computer science at the University of Michigan, where she researched accessibility and interactive computing."
+msgstr "Herskovitz ukończyła studia licencjackie i doktoranckie z informatyki na Uniwersytecie Michigan, gdzie badała dostępność oraz interaktywne systemy obliczeniowe."
+
+#: people
+#. About Jaylin Herskovitz, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.jaylin-herskovitz.about.2"
+msgid "With Amani Alkayyali, Yasha Iravantchi and Alanson P. Sample she co authored the 2022 UbiChromics paper, demonstrating room scale interactive displays written onto photochromic paint."
+msgstr "Wraz z Amani Alkayyali, Yashą Iravantchim i Alansonem P. Samplem była współautorką publikacji UbiChromics z 2022 roku, prezentującej interaktywne wyświetlacze w skali pomieszczenia zapisywane na farbie fotochromowej."
+
+#: people
+#. About Jaylin Herskovitz, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.jaylin-herskovitz.about.3"
+msgid "She is an assistant professor of computer science at Tufts University, where she directs research on artificial intelligence, design and accessibility."
+msgstr "Jest adiunktką informatyki na Uniwersytecie Tufts, gdzie kieruje badaniami nad sztuczną inteligencją, projektowaniem i dostępnością."
+
+#: people
+#. About Yasha Iravantchi, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yasha-iravantchi.about.1"
+msgid "Iravantchi completed his doctorate in computer science and engineering at the University of Michigan in 2025, working in the Interactive Sensing and Computing Lab on sensing and interactive systems."
+msgstr "Iravantchi ukończył w 2025 roku doktorat z informatyki i inżynierii na Uniwersytecie Michigan, pracując w Interactive Sensing and Computing Lab nad detekcją i systemami interaktywnymi."
+
+#: people
+#. About Yasha Iravantchi, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yasha-iravantchi.about.2"
+msgid "With Amani Alkayyali, Jaylin Herskovitz and Alanson P. Sample he co authored the 2022 UbiChromics paper, building hardware and sensing for temporary displays written onto photochromic paint."
+msgstr "Wraz z Amani Alkayyali, Jaylin Herskovitz i Alansonem P. Samplem był współautorem publikacji UbiChromics z 2022 roku, opracowując sprzęt i układy detekcji dla tymczasowych wyświetlaczy zapisywanych na farbie fotochromowej."
+
+#: people
+#. About Yasha Iravantchi, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yasha-iravantchi.about.3"
+msgid "He received the David J. Kuck Dissertation Prize in 2025 and works as a postdoctoral scholar at Stanford University."
+msgstr "W 2025 roku otrzymał nagrodę David J. Kuck Dissertation Prize i pracuje jako badacz podoktorski na Uniwersytecie Stanforda."
+
+#: people
+#. About Alanson P. Sample, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.alanson-p-sample.about.1"
+msgid "Sample earned his doctorate in electrical engineering from the University of Washington in 2011 and worked at Intel Labs and led research groups at Disney Research before joining the University of Michigan."
+msgstr "Sample uzyskał doktorat z inżynierii elektrycznej na Uniwersytecie Waszyngtońskim w 2011 roku i pracował w Intel Labs i kierował zespołami badawczymi w Disney Research, zanim dołączył do Uniwersytetu Michigan."
+
+#: people
+#. About Alanson P. Sample, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.alanson-p-sample.about.2"
+msgid "As director of the Interactive Sensing and Computing Lab, he co authored the 2022 UbiChromics paper with Amani Alkayyali, Yasha Iravantchi and Jaylin Herskovitz, and is named with Alkayyali on the 2024 patent application."
+msgstr "Jako dyrektor Interactive Sensing and Computing Lab był współautorem publikacji UbiChromics z 2022 roku wraz z Amani Alkayyali, Yashą Iravantchim i Jaylin Herskovitz, a z Alkayyali figuruje w zgłoszeniu patentowym z 2024 roku."
+
+#: people
+#. About Alanson P. Sample, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.alanson-p-sample.about.3"
+msgid "He is an associate professor of electrical engineering and computer science at the University of Michigan."
+msgstr "Jest profesorem nadzwyczajnym inżynierii elektrycznej i informatyki na Uniwersytecie Michigan."
