@@ -1,6 +1,6 @@
 # Portraits
 
-The labels name 169 people, and 145 of them have a portrait on the site. Each person has a place for one, and the place stays empty until a picture is added by hand. Nothing in the build fetches a picture. `PORTRAITS-TODO.md` lists everyone still waiting, sorted by what each one needs.
+The labels name 186 people, and 158 of them have a portrait on the site. Each person has a place for one, and the place stays empty until a picture is added by hand. Nothing in the build fetches a picture. `PORTRAITS-TODO.md` lists everyone still waiting, sorted by what each one needs.
 
 The portraits on the site are pen drawings made with an AI image model. There are two kinds, and the line beside each one says which.
 
@@ -198,6 +198,7 @@ Take the picture from the person's own article or file page, where the caption s
 | Gregg Favalora | Swept-volume display | Founder of Actuality Systems, which put the Perspecta display on sale in 2002. | yes | `public/people/gregg-favalora.webp` |
 | Elizabeth Downing | Static-volume display | The first author of the 1996 Science paper from Stanford. A common name. | yes | `public/people/elizabeth-downing.webp` |
 | Lambertus Hesselink | Static-volume display | Drew coloured points of light inside a block of glass with crossed infrared beams. The work was published from Stanford University in 1996, with Downing as first author. | yes | `public/people/lambertus-hesselink.webp` |
+| John Ralston | Static-volume display | Co-author affiliated with SDL on the 1996 Science paper describing crossed infrared beams in glass. Unpictured by owner's decision. |  | `public/people/john-ralston.jpg` |
 | John Ralston | Static-volume display | A co-author of the 1996 Science paper from Stanford. A common name. | withdrawn on 22 November 2026: no source read ties the man in the study photograph to the author at SDL | none |
 | Roger Macfarlane | Static-volume display | Drew coloured points of light inside a block of glass with crossed infrared beams. The work was published from Stanford University in 1996, with Downing as first author. | yes | `public/people/roger-macfarlane.webp` |
 | Daniel Smalley | Optical trap display | The Brigham Young University professor. A common name. | yes | `public/people/daniel-smalley.webp` |
@@ -243,5 +244,22 @@ Take the picture from the person's own article or file page, where the caption s
 | Louis Ducos du Hauron | Glasses that pick an eye | French pioneer of colour photography who named the anaglyph in 1891. | yes | `public/people/louis-ducos-du-hauron.webp` |
 | Laurens Hammond | Glasses that pick an eye | Inventor of the Hammond organ, who showed Teleview shutter films in New York in 1922. | yes | `public/people/laurens-hammond.webp` |
 | Edwin H. Land | Glasses that pick an eye | Founder of Polaroid, who made sheet polarisers in the 1930s. | yes | `public/people/edwin-h-land.webp` |
+| Satoshi Maekawa | Aerial imaging plate | NICT researcher and first author of the 2006 transmissive micromirror-array paper. Portrait held after reference comparison. |  | `public/people/satoshi-maekawa.jpg` |
+| Kouichi Nitta | Aerial imaging plate | Optical researcher at Kobe University and co-author of the 2006 DCRA paper. | yes | `public/people/kouichi-nitta.webp` |
+| Osamu Matoba | Aerial imaging plate | Professor of applied optics at Kobe University and co-author of the 2006 DCRA paper. | yes | `public/people/osamu-matoba.webp` |
+| Olav Solgaard | Grating light valve | Norwegian-born Stanford professor who co-invented the deformable grating light modulator in 1992. | yes | `public/people/olav-solgaard.webp` |
+| Francisco S. A. Sandejas | Grating light valve | Filipino-American engineer who co-invented the deformable grating light modulator at Stanford in 1992. | yes | `public/people/francisco-s-a-sandejas.webp` |
+| David M. Bloom | Grating light valve | Stanford electrical engineering professor and co-author of the 1992 modulator and 1994 display papers. The study depicts a later apparent age than its archival reference. | yes | `public/people/david-m-bloom.webp` |
+| Raj B. Apte | Grating light valve | Co-author of the 1994 grating light valve paper on high-resolution displays. Portrait held after reference comparison. |  | `public/people/raj-b-apte.jpg` |
+| William C. Banyai | Grating light valve | Co-author of the 1994 grating light valve paper on high-resolution displays. |  | `public/people/william-c-banyai.jpg` |
+| Lubomyr T. Romankiw | Ferrofluid display | IBM Research fellow who co-invented the 1976 magnetic-ink display patent. | yes | `public/people/lubomyr-t-romankiw.webp` |
+| David A. Thompson | Ferrofluid display | IBM Research fellow who co-invented the 1976 magnetic-ink display patent. | yes | `public/people/david-a-thompson.webp` |
+| Marko M. G. Slusarczuk | Ferrofluid display | Co-inventor of the 1976 IBM magnetic-ink display patent. |  | `public/people/marko-m-g-slusarczuk.jpg` |
+| Sachiko Kodama | Ferrofluid display | Japanese media artist who created the ferrofluid sculpture Protrude, Flow in 2000. | yes | `public/people/sachiko-kodama.webp` |
+| Minako Takeno | Ferrofluid display | Japanese artist who co-created Protrude, Flow with Sachiko Kodama in 2000. Label-size only. | yes | `public/people/minako-takeno.webp` |
+| Amani Alkayyali | Photochromic paint | University of Michigan researcher and co-author of the 2022 UbiChromics paper. | yes | `public/people/amani-alkayyali.webp` |
+| Jaylin Herskovitz | Photochromic paint | Computer scientist at the University of Michigan and co-author of the 2022 UbiChromics paper. | yes | `public/people/jaylin-herskovitz.webp` |
+| Yasha Iravantchi | Photochromic paint | University of Michigan researcher and co-author of the 2022 UbiChromics paper. | yes | `public/people/yasha-iravantchi.webp` |
+| Alanson P. Sample | Photochromic paint | University of Michigan professor and senior author of the 2022 UbiChromics paper. | yes | `public/people/alanson-p-sample.webp` |
 
 The CAVE supplement and its photo evidence are in [docs/portraits/cave/](docs/portraits/cave/README.md). Its three drawings are on the site.
