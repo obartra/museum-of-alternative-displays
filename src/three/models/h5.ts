@@ -807,7 +807,7 @@ export function photochromicPaint(): Built {
   uvBeamGeo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 0.5, 1, 0, 1, 1]), 2));
   const uvBeam = new THREE.Mesh(
     uvBeamGeo,
-    new THREE.MeshBasicMaterial({ map: beamC.tex, transparent: true, opacity: 0.46, depthWrite: false, side: THREE.DoubleSide }),
+    new THREE.MeshBasicMaterial({ map: beamC.tex, transparent: true, opacity: 0.58, depthWrite: false, side: THREE.DoubleSide }),
   );
   uvBeam.visible = false; uvBeam.frustumCulled = false; uvBeam.userData.noShadow = true;
   root.add(uvBeam);
@@ -833,11 +833,21 @@ export function photochromicPaint(): Built {
   );
   root.add(foot, fused(mountGrp));
 
+  let priorView: string | undefined, start = 0;
   let frame = -1, d = dots(now().hhmm), cycle = -1, held = false, blank = false;
   return {
     root, inDark: 'vanishes', view: [12, 12], surface: s.canvas,
-    views: { paint: { at: [0.94, 1.25, 2.56], to: [-0.08, 0.76, 0.08], fov: 41 } },
-    update: ({ t }) => {
+    views: {
+      paint: { at: [0.94, 1.25, 2.56], to: [-0.08, 0.76, 0.08], fov: 41 },
+      study: { at: [2.27, 1.23, 1.62], to: [0.05, 0.81, 0.10], fov: 43 },
+    },
+    update: ({ t, view }) => {
+      if (view !== priorView) {
+        // Show the moving writer on entry, but keep reduced-motion stills readable.
+        if (view === 'study' && typeof matchMedia !== 'undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches) start = t - 1.1;
+        priorView = view;
+      }
+      t = Math.max(0, t - start);
       // Recompute at 20 Hz, not once per animation frame.
       const k = Math.floor(t * 20); if (k === frame) return; frame = k;
       const phase = t % 14, n = Math.floor(t / 14); if (n !== cycle) { d = dots(now().hhmm); cycle = n; held = blank = false; }
@@ -865,15 +875,19 @@ export function photochromicPaint(): Built {
       held = hold; blank = clear;
       const ox = (512 - d.w * p) / 2, oy = (264 - d.h * p) / 2;
       c.drawImage(baseCanvas, 0, 0);
-      const stampSize = p * 1.12;
+      const exposure = 2.2 / d.w;
       for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) {
         if (!d.on(x, y)) continue;
         const write = (x + 0.5) / d.w; if (write > sweep) continue;
         // Each column starts fading after its own exposure, shifting from deep indigo to cooler dusty lilac.
         const age = Math.max(0, phase - write * 2.2 - 7), strength = Math.max(0, 1 - age / 4.2);
         if (strength <= 0.002) continue;
+        // Fixed local variation keeps the pigment still as it develops and fades.
+        const grain = ((x * 37 + y * 17 + x * y * 11) % 23) / 22;
+        const stampSize = p * (1.05 + 0.10 * grain);
         const sx = ox + (x + 0.5) * p - stampSize / 2, sy = oy + (y + 0.5) * p - stampSize / 2;
-        c.globalAlpha = strength * 0.94;
+        const developed = Math.min(1, (phase - write * 2.2) / (exposure * 0.48));
+        c.globalAlpha = strength * developed * (0.90 + 0.08 * grain);
         c.drawImage(dotStampFresh, sx, sy, stampSize, stampSize);
       }
       c.globalAlpha = 1;

@@ -1432,7 +1432,7 @@ export function ferrofluidDisplay(): Built {
 
   // Deep jet-black obsidian ferrofluid meniscus material with razor-gloss clearcoat catchlights.
   const liquid = new THREE.MeshPhysicalMaterial({
-    color: 0x010203, roughness: 0.03, metalness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 1.15,
+    color: 0x010203, roughness: 0.03, metalness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 1.38,
   });
   // A confined drop has broad faces and a curved meniscus rim.
   const radius = P * 0.39;
@@ -1452,7 +1452,7 @@ export function ferrofluidDisplay(): Built {
   // Sealed two-plate glass liquid cell with perimeter rubber gasket and bezel fixings.
   const rear = G.box(W, H, 0.003, M.glass(0xebeae4, 0.03), [0, Y, 0.027], 0);
   rear.name = 'Liquid cell rear glass';
-  const front = G.box(W, H, 0.014, M.glass(0xf2f0ea, 0.04, 0.58), [0, Y, 0.105], 0.005);
+  const front = G.box(W, H, 0.018, M.glass(0xe0f1ec, 0.05, 0.55), [0, Y, 0.107], 0.005);
   front.name = 'Liquid cell front glass';
   const seal = G.group(), gasket = M.rubber();
   seal.name = 'Liquid cell perimeter seal';
@@ -1470,7 +1470,10 @@ export function ferrofluidDisplay(): Built {
   let cycle = -1, a = dots(now().hhmm), b = a;
   return {
     root, inDark: 'vanishes', view: [12, 10],
-    views: { drops: { at: [1.26, Y + 0.25, 1.62], to: [0.68, Y + 0.06, 0.05], fov: 41 } },
+    views: {
+      drops: { at: [1.16, Y + 0.21, 1.68], to: [0.56, Y, 0.05], fov: 40 },
+      study: { at: [1.15, Y + 0.11, 0.84], to: [0.69, Y, 0.055], fov: 43 },
+    },
     update: ({ t }) => {
       const k = Math.floor(t / 12), phase = t % 12;
       if (k !== cycle) {
@@ -1484,7 +1487,7 @@ export function ferrofluidDisplay(): Built {
       needle.rotation.y = -(n * Math.PI);
       // Visible field-driven dipole meniscus elongation & pole-tracking micro-dip as droplets cross T/I bars.
       const stretch = Math.sin(f * Math.PI);
-      const sx = 1 + 0.22 * stretch, sy = 1 - 0.13 * stretch;
+      const sx = 1 + 0.245 * stretch, sy = 1 / sx;
       const poleDip = -0.007 * Math.sin(f * Math.PI * 2);
       let j = 0;
       for (let r = 0; r < R; r++) {

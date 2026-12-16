@@ -1554,8 +1554,13 @@ export function gratingLightValve(): Built {
   let previous = dots(now().hhmmss), current = previous, sweep = -1, lastColumn = -1;
   return {
     root, inDark: 'better', glow: 0x80ffab, view: [18, 16],
-    views: { ribbons: { at: [X + 0.76, Y + 0.48, 0.88], to: [X - 0.02, Y - 0.02, Z + 0.16], fov: 39 } },
-    update: ({ t, lights }) => {
+    views: {
+      ribbons: { at: [X + 0.94, Y + 0.50, 1.06], to: [X, Y, Z + 0.26], fov: 42 },
+      study: { at: [X + 0.46, Y + 0.13, 0.43], to: [X, Y, Z], fov: 34 },
+    },
+    update: ({ t, lights, view }) => {
+      // Keep the ribbon stroke and the projected column on the same slowed clock.
+      if (view === 'study') t *= 0.2;
       const pass = Math.floor(t / 2.6);
       if (pass !== sweep) {
         previous = current;

@@ -1314,7 +1314,7 @@ export function aerialImagingPlate(): Built {
     G.box(imageW + 0.02, imageH + 0.018, 0.012, steel, [0, sourceY, Z - 0.005], 0.002),
     // Recessed upper anti-glare brow shields direct eye contact while leaving the cyan-lit OLED cavity visible below.
     G.box(1.12, 0.13, 0.018, black, [0, -0.085, 0.255]),
-    G.box(imageW + 0.04, 0.014, 0.016, M.glow(0x46a8f5, 1.35), [0, -0.34, Z + 0.01], 0),
+    G.box(imageW + 0.04, 0.014, 0.016, M.glow(0x398dca, 0.85), [0, -0.34, Z + 0.01], 0),
     // Power feed cable routed strictly into the lower source housing (the glass plate itself is completely passive).
     G.rod([imageW / 2 + 0.03, sourceY - 0.04, Z - 0.02], [imageW / 2 + 0.22, -0.34, Z - 0.08], 0.010, M.rubber(), 10),
     G.rod([imageW / 2 + 0.22, -0.34, Z - 0.08], [imageW / 2 + 0.36, -0.36, -0.15], 0.010, M.rubber(), 10),
@@ -1442,10 +1442,15 @@ export function aerialImagingPlate(): Built {
   return {
     root, inDark: 'better', glow: 0xb5ddff, view: [12, 16],
     views: {
+      study: {
+        at: [1.48, 1.02, 1.23], to: [0, 0.8, 0.2], fov: 41, play: 0.24,
+        ...(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? {} : { sway: { rate: 0.55, reach: 0.34 } }),
+      },
       mirrors: {
         at: [0.56, 1.20, 1.76], to: [0.02, 0.80, 0.22], fov: 36, play: 0.18,
         ...(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? {} : { sway: { rate: 0.85, reach: 0.12 } }),
+          ? {} : { sway: { rate: 0.68, reach: 0.17 } }),
       },
     },
     update: ({ camera, lights }) => {
