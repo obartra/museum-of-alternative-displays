@@ -650,20 +650,23 @@ export function photochromicPaint(): Built {
   // One continuous base carries the screen and the writer's swivel support.
   const base=G.rbox(W+0.18,0.075,1.16,0.02,M.dark(),[0,0.0375,0.20]);
   base.name='Photochromic instrument base';root.add(base);
-  root.add(G.box(W,H,0.12,M.plastic(0xe7dfd1,0.96),[0,Y,-0.10],0.008));
-  root.add(G.box(W-0.012,H-0.012,0.008,paint,[0,Y,-0.036],0));
+  root.add(G.box(W,H,0.12,M.plastic(0xb7b1a6,0.82),[0,Y,-0.10],0.008));
+  root.add(G.box(W-0.032,H-0.032,0.008,paint,[0,Y,-0.036],0));
   for(const x of [-0.81,0.81])root.add(G.box(0.09,0.3,0.16,M.steel(),[x,0.19,-0.12],0.01));
   // A small writer on an angled support stands in front of the painted board.
   const writer=G.group();writer.name='Photochromic writer';
   // Co-located projector and depth sensor, as in the UbiChromics room-scale prototype.
   // The enclosure is a schematic, not a replica of the laboratory hardware.
-  writer.add(G.rbox(0.38,0.16,0.27,0.025,M.dark()));
+  writer.add(G.rbox(0.38,0.16,0.27,0.025,M.plastic(0x38404a,0.52)));
   const lens=G.cyl(0.038,0.035,M.steel(),[0,0,0.145],24);
   lens.rotation.x=Math.PI/2;
   lens.name='Writing aperture';
-  writer.add(lens,G.sph(0.026,M.glass(0x53617b,0.18),[0,0,0.163],16));
+  // Shallow, reflective optical face seated against the machined barrel.
+  const optic=G.sph(0.029,M.plastic(0x162941,0.14),[0,0,0.163],16);
+  optic.scale.z=0.30;
+  writer.add(lens,optic);
   writer.add(G.rbox(0.12,0.055,0.035,0.008,M.dark(),[0.118,0,0.146]));
-  for(const x of [0.08,0.118,0.156]) writer.add(G.sph(0.013,M.glass(0x53617b,0.18),[x,0,0.167],12));
+  for(const x of [0.08,0.118,0.156]) writer.add(G.sph(0.013,M.plastic(0x294566,0.14),[x,0,0.167],12));
   const indicator=G.sph(0.012,M.glow(0xa477ff,2),[-0.15,0.055,0.14],12);writer.add(indicator);
   indicator.name = "Write indicator";
   writer.position.set(-0.77,0.25,0.52);
@@ -678,12 +681,16 @@ export function photochromicPaint(): Built {
     G.sph(0.033,M.steel(),[pivot.x,pivot.y,pivot.z],20));
   const lock=G.cyl(0.020,0.045,M.dark(),[pivot.x+0.035,pivot.y-0.012,pivot.z],16);
   lock.rotation.z=Math.PI/2;root.add(lock);
-  let frame=-1, text=now().hhmm, cycle=-1;
-  return {root,inDark:'vanishes',view:[12,12],surface:s.canvas,views: {paint:{at:[1.03,1.44,2.88],to:[-0.03,0.79,0.12],fov:44}},
+  let frame=-1, text=now().hhmm, cycle=-1, held=false, blank=false;
+  return {root,inDark:'vanishes',view:[12,12],surface:s.canvas,views: {paint:{at:[2.70,1.28,2.08],to:[0.12,0.76,0.12],fov:39}},
     update:({t})=>{
       // Recompute at 20 Hz, not once per animation frame.
       const k=Math.floor(t*20);if(k===frame)return;frame=k;
-      const phase=t%14,n=Math.floor(t/14);if(n!==cycle){text=now().hhmm;cycle=n;}
+      const phase=t%14,n=Math.floor(t/14);if(n!==cycle){text=now().hhmm;cycle=n;held=blank=false;}
+      // Skip identical canvas uploads while the pigment is stable or fully erased.
+      const hold=phase>=2.2 && phase<=7, clear=phase>=13.4;
+      if((hold && held)||(clear && blank))return;
+      held=hold;blank=clear;
       const d=dots(text),p=Math.min(420/d.w,154/d.h),ox=(512-d.w*p)/2,oy=(280-d.h*p)/2;
       // The opening still falls within the hold period. Each column has its own write time.
       c.fillStyle='#eee6d9';c.fillRect(0,0,512,280);
@@ -700,8 +707,6 @@ export function photochromicPaint(): Built {
       c.globalAlpha=1;
       // An indicator on the writer, not an invented visible beam through air.
       indicator.visible=sweep<1;
-      // The projector's local +Z optical axis faces the painted surface.
-      writer.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(0,Y,-0.036).sub(writer.position).normalize());
       s.tex.needsUpdate=true;
     },
   };
