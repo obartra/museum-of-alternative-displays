@@ -887,10 +887,10 @@ export function photochromicPaint(): Built {
         if (strength <= 0.002) continue;
         // Fixed local variation keeps the pigment still as it develops and fades.
         const grain = ((x * 37 + y * 17 + x * y * 11) % 23) / 22;
-        const stampSize = p * (1.05 + 0.10 * grain);
+        const stampSize = p * (1.10 + 0.04 * grain);
         const sx = ox + (x + 0.5) * p - stampSize / 2, sy = oy + (y + 0.5) * p - stampSize / 2;
         const developed = Math.min(1, (phase - write * 2.2) / (exposure * 0.48));
-        c.globalAlpha = strength * developed * (0.90 + 0.08 * grain);
+        c.globalAlpha = strength * developed * (0.92 + 0.04 * grain);
         c.drawImage(dotStampFresh, sx, sy, stampSize, stampSize);
       }
       c.globalAlpha = 1;

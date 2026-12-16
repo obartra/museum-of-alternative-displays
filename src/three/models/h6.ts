@@ -1443,9 +1443,9 @@ export function aerialImagingPlate(): Built {
     root, inDark: 'better', glow: 0xb5ddff, view: [12, 16],
     views: {
       study: {
-        at: [1.48, 1.02, 1.23], to: [0, 0.8, 0.2], fov: 41, play: 0.24,
+        at: [1.04, 1.17, 1.58], to: [0, 0.8, 0.2], fov: 41, play: 0.24,
         ...(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-          ? {} : { sway: { rate: 0.55, reach: 0.34 } }),
+          ? {} : { sway: { rate: 0.72, reach: 0.46 } }),
       },
       mirrors: {
         at: [0.56, 1.20, 1.76], to: [0.02, 0.80, 0.22], fov: 36, play: 0.18,

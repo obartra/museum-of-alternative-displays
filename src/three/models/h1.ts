@@ -1452,7 +1452,7 @@ export function ferrofluidDisplay(): Built {
   // Sealed two-plate glass liquid cell with perimeter rubber gasket and bezel fixings.
   const rear = G.box(W, H, 0.003, M.glass(0xebeae4, 0.03), [0, Y, 0.027], 0);
   rear.name = 'Liquid cell rear glass';
-  const front = G.box(W, H, 0.018, M.glass(0xe0f1ec, 0.05, 0.55), [0, Y, 0.107], 0.005);
+  const front = G.box(W, H, 0.018, M.glass(0xf2f0ea, 0.04, 0.58), [0, Y, 0.107], 0.005);
   front.name = 'Liquid cell front glass';
   const seal = G.group(), gasket = M.rubber();
   seal.name = 'Liquid cell perimeter seal';
@@ -1472,7 +1472,7 @@ export function ferrofluidDisplay(): Built {
     root, inDark: 'vanishes', view: [12, 10],
     views: {
       drops: { at: [1.16, Y + 0.21, 1.68], to: [0.56, Y, 0.05], fov: 40 },
-      study: { at: [1.15, Y + 0.11, 0.84], to: [0.69, Y, 0.055], fov: 43 },
+      study: { at: [0.90, Y + 0.06, 1.13], to: [0.63, Y, 0.055], fov: 43 },
     },
     update: ({ t }) => {
       const k = Math.floor(t / 12), phase = t % 12;
