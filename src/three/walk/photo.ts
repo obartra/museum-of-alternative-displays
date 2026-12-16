@@ -130,7 +130,7 @@ export async function sheet(day: boolean): Promise<string> {
 }
 
 /** The hall from the door, as it stands when a visitor arrives: the picture the page shows first. Two sizes. */
-export async function still(day: boolean, w = 1600, h = 900): Promise<[string, string]> {
+export async function still(day: boolean, w = 1600, h = 900, reference = false): Promise<[string, string]> {
   const box = document.createElement('div');
   box.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;opacity:0;pointer-events:none`;
   const canvas = document.createElement('canvas');
@@ -142,12 +142,17 @@ export async function still(day: boolean, w = 1600, h = 900): Promise<[string, s
     // wait for the models nearest the door, and for the pictures of everything else, to arrive and settle
     let same = 0, last = '';
     for (let i = 0; i < 6000 && same < 50; i++) {
-      g.step(0.05, true);
+      // With a fixed, paused camera, let Gallery's existing idle policy skip
+      // redundant draws. Every update, readiness check and settling step still
+      // runs; the final image below is always drawn at full resolution.
+      // The reference path forces every frame for a reproducible comparison.
+      g.step(0.05, reference);
       const c = g.stands.count, now = `${c.live}/${c.making}/${c.pictured}`;
       same = now === last && !c.making && c.live > 0 && c.pictured === plan.places.length ? same + 1 : 0;
       last = now;
       await new Promise((done) => setTimeout(done, 25));
     }
+    if (same < 50) throw new Error('the hall did not settle');
     g.step(0.05, true);
     // a browser that draws in software sometimes drops the picture altogether: say so, and let the script try again
     if (g.renderer.getContext().isContextLost()) throw new Error('the graphics context was lost');
