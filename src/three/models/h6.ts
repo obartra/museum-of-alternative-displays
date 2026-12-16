@@ -1259,7 +1259,10 @@ export function aerialImagingPlate(): Built {
     const [x, z] = cell(ix * pitch, iz * pitch);
     if (Math.abs(x) < W / 2 - pitch && Math.abs(z) < D / 2 - pitch) centres.push([x, z]);
   }
-  const mirrors = new THREE.InstancedMesh(new THREE.BoxGeometry(pitch * 0.98, 0.022, 0.002), M.steel(), centres.length * 2);
+  // A smoother, lighter finish separates the polished walls from the steel rails.
+  // Keep the single instanced draw and use the gallery environment for highlights.
+  const facets = new THREE.MeshStandardMaterial({ color: 0xc3ccd2, metalness: 0.91, roughness: 0.25 });
+  const mirrors = new THREE.InstancedMesh(new THREE.BoxGeometry(pitch * 0.98, 0.022, 0.002), facets, centres.length * 2);
   const dummy = new THREE.Object3D();
   let i = 0;
   for (const [x, z] of centres) for (const axis of [0, 1]) {
@@ -1352,8 +1355,14 @@ export function aerialImagingPlate(): Built {
   let last = '';
   const eye = new THREE.Vector3();
   return {
-    root, inDark: 'better', glow: 0xb5ddff, view: [8, 15],
-    views: { mirrors: { at: [0.52, 1.46, 1.70], to: [0.04, 0.83, 0.08], fov: 38, play: 0.10 } },
+    root, inDark: 'better', glow: 0xb5ddff, view: [17, 13],
+    // Aim near the real image. As the eye moves, the mirror array slides behind
+    // the digits. Keep the image and source fixed symmetrically about the plate.
+    views: { mirrors: {
+      at: [0.57, 1.28, 1.89], to: [0, 0.82, 0.24], fov: 38, play: 0.18,
+      ...(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+        ? {} : { sway: { rate: 0.85, reach: 0.12 } }),
+    } },
     update: ({ camera, lights }) => {
       optics.worldToLocal(camera.getWorldPosition(eye));
       material.uniforms.eye.value.copy(eye);
