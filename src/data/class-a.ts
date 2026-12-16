@@ -3,6 +3,28 @@ import type { Lesson } from './class';
 export const early: Record<string, Lesson> = {
 
   // Hall 1
+  'ferrofluid-display': {
+    "notes": [
+      {
+        "kind": "work",
+        "ages": [
+          10,
+          15
+        ],
+        "minutes": 5,
+        "subject": "maths",
+        "practice": "Sequencing a shift register",
+        "hook": "Which droplet must enter first to write a row?",
+        "pupil": "You want 5 cells to read 10110 from left to right, with 1 for a droplet and 0 for a gap. Each field rotation shifts the row 1 cell right and admits the next choice at the left. In what order must you admit droplets and gaps into an empty row?",
+        "teacher": "Send 0, 1, 1, 0, 1. The first choice travels furthest right. After 5 rotations the row reads 10110. The rotating field moves the droplets together. The selector determines which droplets enter. The model enlarges and slows the motion, and does not simulate the liquid forces.",
+        "source": {
+          "kind": "patent",
+          "label": "Romankiw, Slusarczuk and Thompson, Ferrofluid display device (1976)",
+          "url": "https://patents.google.com/patent/US3972595A/en"
+        }
+      }
+    ]
+  },
   'split-flap': {
     notes: [{
       kind: 'argue', ages: [10, 15], minutes: 5,
@@ -221,6 +243,28 @@ export const early: Record<string, Lesson> = {
   },
 
   // Hall 4
+  'grating-light-valve': {
+    "notes": [
+      {
+        "kind": "work",
+        "ages": [
+          13,
+          18
+        ],
+        "minutes": 5,
+        "subject": "physics",
+        "practice": "Comparing diffraction efficiency",
+        "hook": "How much light escapes if you collect only one order?",
+        "pupil": "The 1994 paper gives 42% of incoming light in each of 2 first diffraction orders for its example. Your design needs at least 60% of the incoming light. Can you collect just one of the orders? What would collecting both leave for losses in the rest of the optics?",
+        "teacher": "One order supplies 42%. Both supply 84% in the paper's example. The remaining allowance is 84 minus 60, or 24 percentage points of the incoming light. It is not a measured efficiency for the museum model. The enlarged moving ribbons illustrate switching between reflection and diffraction.",
+        "source": {
+          "kind": "paper",
+          "label": "Apte and others, Deformable Grating Light Valves for High Resolution Displays (1994)",
+          "url": "https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf"
+        }
+      }
+    ]
+  },
   'camera-obscura': {
     notes: [{
       kind: 'try', ages: [10, 15], minutes: 10,
@@ -306,6 +350,28 @@ export const early: Record<string, Lesson> = {
   },
 
   // Hall 5
+  'photochromic-paint': {
+    "notes": [
+      {
+        "kind": "work",
+        "ages": [
+          11,
+          16
+        ],
+        "minutes": 5,
+        "subject": "physics",
+        "practice": "Comparing exposure and fading times",
+        "hook": "Which end of a written message disappears first?",
+        "pupil": "UbiChromics images can last up to 16 minutes. Imagine you write the left word at minute 0 and the right word at minute 3. Both stay readable for exactly 16 minutes in your example. When does each disappear? Could you promise a real message lasts that long?",
+        "teacher": "The left word disappears at minute 16 and the right at minute 19. The earlier exposure reaches its limit first. The model shows this sequence on an accelerated timescale. The paper reports an upper duration, not a promise for every surface, exposure or viewing condition.",
+        "source": {
+          "kind": "paper",
+          "label": "Alkayyali and others, UbiChromics (2022)",
+          "url": "https://doi.org/10.1145/3567714"
+        }
+      }
+    ]
+  },
   gyricon: {
     notes: [{
       kind: 'work', ages: [11, 14], minutes: 6,
