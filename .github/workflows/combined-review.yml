@@ -1,0 +1,26 @@
+name: Combined museum review
+on:
+  push:
+    branches: ['validation/museum-f901443']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: f901443a8b8c50950e0f68968b5db817486165c1
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build:compiled
+      - run: python3 scripts/crawl.py dist
+      - run: node scripts/indexnow.mjs hashes dist
+      - uses: ./.github/actions/classroom
+      - run: npm run i18n:sync && git diff --exit-code --stat -- po
