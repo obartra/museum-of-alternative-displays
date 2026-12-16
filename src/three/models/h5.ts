@@ -645,64 +645,239 @@ function segment(c: CanvasRenderingContext2D, x: number, y: number, w: number, h
 /** A painted wall sample and a light writer. The canvas is a reflective
  * pigment texture, never an emissive screen. Time constants are illustrative. */
 export function photochromicPaint(): Built {
-  const root=G.group(), Y=0.91,W=2.12,H=1.16;
-  const s=screen(512,280), c=s.ctx, paint=new THREE.MeshStandardMaterial({map:s.tex,roughness:0.94,metalness:0});
-  // One continuous base carries the screen and the writer's swivel support.
-  const base=G.rbox(W+0.18,0.075,1.16,0.02,M.dark(),[0,0.0375,0.20]);
-  base.name='Photochromic instrument base';root.add(base);
-  root.add(G.box(W,H,0.12,M.plastic(0xe7dfd1,0.96),[0,Y,-0.10],0.008));
-  root.add(G.box(W-0.012,H-0.012,0.008,paint,[0,Y,-0.036],0));
-  for(const x of [-0.81,0.81])root.add(G.box(0.09,0.3,0.16,M.steel(),[x,0.19,-0.12],0.01));
-  // A small writer on an angled support stands in front of the painted board.
-  const writer=G.group();writer.name='Photochromic writer';
-  // Co-located projector and depth sensor, as in the UbiChromics room-scale prototype.
-  // The enclosure is a schematic, not a replica of the laboratory hardware.
-  writer.add(G.rbox(0.38,0.16,0.27,0.025,M.dark()));
-  const lens=G.cyl(0.038,0.035,M.steel(),[0,0,0.145],24);
-  lens.rotation.x=Math.PI/2;
-  lens.name='Writing aperture';
-  writer.add(lens,G.sph(0.026,M.glass(0x53617b,0.18),[0,0,0.163],16));
-  writer.add(G.rbox(0.12,0.055,0.035,0.008,M.dark(),[0.118,0,0.146]));
-  for(const x of [0.08,0.118,0.156]) writer.add(G.sph(0.013,M.glass(0x53617b,0.18),[x,0,0.167],12));
-  const indicator=G.sph(0.012,M.glow(0xa477ff,2),[-0.15,0.055,0.14],12);writer.add(indicator);
+  const root = G.group(), Y = 0.91, W = 2.12, H = 1.16;
+  const s = screen(512, 280), c = s.ctx;
+  // Pre-bake a deterministic matte roller-stippled plaster/paint substrate + matching bump map
+  // so every blank and hold frame is bit-for-bit identical while catching gallery light like real painted drywall.
+  const baseCanvas = document.createElement('canvas');
+  baseCanvas.width = 512; baseCanvas.height = 280;
+  const bc = baseCanvas.getContext('2d')!;
+  bc.fillStyle = '#efe8db';
+  bc.fillRect(0, 0, 512, 280);
+  const bumpC = screen(256, 140), bmc = bumpC.ctx;
+  bmc.fillStyle = '#808080'; bmc.fillRect(0, 0, 256, 140);
+  // Subtle seeded roller-stipple micro-grain (deterministic LCG)
+  let rng = 1337;
+  const rand = () => ((rng = (Math.imul(rng, 1664525) + 1013904223) >>> 0) / 4294967296);
+  for (let i = 0; i < 4200; i++) {
+    const gx = rand() * 512, gy = rand() * 280, gr = 0.7 + rand() * 1.9;
+    const hi = rand() > 0.5;
+    bc.fillStyle = hi ? 'rgba(255,252,245,0.17)' : 'rgba(182,171,152,0.14)';
+    bc.fillRect(gx, gy, gr, gr);
+    bmc.fillStyle = hi ? 'rgba(210,210,210,0.35)' : 'rgba(65,65,65,0.35)';
+    bmc.fillRect(gx * 0.5, gy * 0.5, gr * 0.65, gr * 0.65);
+  }
+  bumpC.tex.needsUpdate = true;
+  // Narrow uncoated gypsum/primer swatch strip along the bottom edge showing the photochromic topcoat boundary.
+  bc.fillStyle = '#dfd8ca';
+  bc.fillRect(0, 260, 512, 20);
+  bc.fillStyle = 'rgba(120,112,100,0.24)';
+  bc.fillRect(0, 259, 512, 1.5);
+
+  // Reuse a single feathered pigment stamp so fading stays continuous.
+  const makeDotStamp = (c0: string, c1: string, c2: string, c3: string) => {
+    const cv = document.createElement('canvas');
+    cv.width = 48; cv.height = 48;
+    const dc = cv.getContext('2d')!;
+    const dg = dc.createRadialGradient(24, 24, 3, 24, 24, 22);
+    dg.addColorStop(0, c0); dg.addColorStop(0.56, c1); dg.addColorStop(0.84, c2); dg.addColorStop(1, c3);
+    dc.fillStyle = dg; dc.fillRect(0, 0, 48, 48);
+    return cv;
+  };
+  const dotStampFresh = makeDotStamp('rgba(66,36,120,1)', 'rgba(80,48,136,0.92)', 'rgba(102,70,152,0.38)', 'rgba(116,88,162,0)');
+
+  const paint = new THREE.MeshStandardMaterial({
+    map: s.tex, bumpMap: bumpC.tex, bumpScale: 0.0045, roughness: 0.93, metalness: 0,
+  });
+  const darkMat = M.dark(), steelMat = M.steel(), brassMat = M.brass();
+  const plasterMat = M.plastic(0xc9c2b6, 0.88), gypsumCore = M.plastic(0xb5aea2, 0.94);
+  // One continuous base carries the wall specimen and the writer's swivel support.
+  const base = G.rbox(W + 0.18, 0.075, 1.16, 0.02, darkMat, [0, 0.0375, 0.20]);
+  base.name = 'Photochromic instrument base'; root.add(base);
+  root.add(G.box(W + 0.06, 0.006, 1.04, M.plastic(0x3a3f46, 0.72), [0, 0.077, 0.20], 0.002));
+
+  // Frameless architectural drywall specimen (layered paper-gypsum-paper edge) with rear easel buttresses.
+  const stand = G.group();
+  stand.add(
+    G.box(W, H, 0.022, plasterMat, [0, Y, -0.052], 0.003),
+    G.box(W - 0.004, H - 0.004, 0.068, gypsumCore, [0, Y, -0.096], 0.002),
+    G.box(W, H, 0.022, plasterMat, [0, Y, -0.140], 0.003),
+  );
+  for (const x of [-0.81, 0.81]) {
+    stand.add(
+      G.box(0.085, 0.30, 0.14, steelMat, [x, 0.19, -0.11], 0.008),
+      G.box(0.14, 0.026, 0.24, darkMat, [x, 0.088, -0.14], 0.005),
+      G.cyl(0.012, 0.022, brassMat, [x, 0.098, -0.05], 12),
+      // Rear diagonal easel brace
+      G.rod([x, 0.10, -0.25], [x, Y - 0.05, -0.155], 0.016, steelMat, 12),
+    );
+  }
+  root.add(fused(stand));
+  root.add(G.box(W - 0.032, H - 0.032, 0.008, paint, [0, Y, -0.036], 0));
+
+  // Projected 405 nm near-UV writing front directly on the matte wall surface (soft NormalBlending violet, never clipping white).
+  const uvC = screen(64, 128);
+  const ug = uvC.ctx.createRadialGradient(32, 32, 2, 32, 32, 30);
+  ug.addColorStop(0, 'rgba(132,64,255,0.62)');
+  ug.addColorStop(0.5, 'rgba(128,68,242,0.28)');
+  ug.addColorStop(1, 'rgba(138,84,246,0)');
+  uvC.ctx.save(); uvC.ctx.scale(1, 2); uvC.ctx.fillStyle = ug; uvC.ctx.fillRect(0, 0, 64, 64); uvC.ctx.restore();
+  uvC.tex.needsUpdate = true;
+  const uvBarMat = new THREE.MeshBasicMaterial({
+    map: uvC.tex, transparent: true, opacity: 0.90, depthWrite: false,
+  });
+  const uvBar = G.plane(0.16, H * 0.62, uvBarMat, [0, Y + 0.03, -0.029]);
+  uvBar.visible = false; uvBar.userData.noShadow = true;
+  root.add(uvBar);
+
+  // Co-located UV projector and depth sensor on an angled swivel mount (UbiChromics-inspired).
+  const writer = G.group(); writer.name = 'Photochromic writer';
+  const bodyMat = M.plastic(0x363f4a, 0.48), opticGlass = M.plastic(0x1a2645, 0.10);
+  const wStatic = G.group();
+  wStatic.add(
+    G.rbox(0.39, 0.165, 0.28, 0.024, bodyMat),
+    // Brushed-steel top instrument plate for clean silhouette separation against the dark plinth
+    G.rbox(0.35, 0.010, 0.24, 0.004, steelMat, [0, 0.084, 0]),
+    // Recessed front optical faceplate
+    G.rbox(0.35, 0.125, 0.016, 0.008, darkMat, [0, 0, 0.136]),
+    // Side aluminum heatsink cooling fins
+    ...[-0.08, -0.04, 0, 0.04, 0.08].flatMap(z => [
+      G.box(0.014, 0.11, 0.012, steelMat, [-0.198, 0, z], 0.002),
+      G.box(0.014, 0.11, 0.012, steelMat, [0.198, 0, z], 0.002),
+    ]),
+    // Knurled focus ring around the lens barrel
+    G.cyl(0.043, 0.014, darkMat, [0, 0, 0.148], 20),
+    // Stereo IR depth-sensor module bezel
+    G.rbox(0.125, 0.056, 0.032, 0.008, darkMat, [0.116, 0, 0.146]),
+  );
+  // Rotate the focus ring onto the z-axis before fusing
+  (wStatic.children[wStatic.children.length - 2] as THREE.Mesh).rotation.x = Math.PI / 2;
+  const sensorGlass = M.plastic(0x284366, 0.14);
+  for (const x of [0.08, 0.116, 0.152]) wStatic.add(G.sph(0.012, sensorGlass, [x, 0, 0.165], 10));
+  writer.add(fused(wStatic));
+
+  const lens = G.cyl(0.038, 0.036, steelMat, [0, 0, 0.145], 24);
+  lens.rotation.x = Math.PI / 2;
+  lens.name = 'Writing aperture';
+  const optic = G.sph(0.029, opticGlass, [0, 0, 0.163], 16);
+  optic.scale.z = 0.30;
+  // Recessed violet UV emitter glow inside the projector lens (illuminates ONLY while actively writing).
+  const lensGlow = G.sph(0.024, M.glow(0x9a66ff, 2.2), [0, 0, 0.166], 14);
+  lensGlow.scale.z = 0.22;
+  lensGlow.visible = false;
+  // Short, soft-fading near-aperture violet scatter right in front of the projector lens while writing.
+  const coneC = screen(16, 64);
+  const cg = coneC.ctx.createLinearGradient(0, 0, 0, 64);
+  cg.addColorStop(0, 'rgba(124,62,240,0)');
+  cg.addColorStop(0.55, 'rgba(124,62,240,0.12)');
+  cg.addColorStop(1, 'rgba(136,78,248,0.34)');
+  coneC.ctx.fillStyle = cg; coneC.ctx.fillRect(0, 0, 16, 64); coneC.tex.needsUpdate = true;
+  const nozzleCone = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.068, 0.026, 0.16, 16, 1, true),
+    new THREE.MeshBasicMaterial({ map: coneC.tex, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide }),
+  );
+  nozzleCone.rotation.x = Math.PI / 2;
+  nozzleCone.position.set(0, 0, 0.245);
+  nozzleCone.visible = false; nozzleCone.userData.noShadow = true;
+  writer.add(lens, optic, lensGlow, nozzleCone);
+  const indicator = G.sph(0.013, M.glow(0xa477ff, 2.2), [-0.148, 0.052, 0.146], 12); writer.add(indicator);
   indicator.name = "Write indicator";
-  writer.position.set(-0.77,0.25,0.52);
-  writer.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(0,Y,-0.036).sub(writer.position).normalize());
+  writer.position.set(-0.77, 0.25, 0.52);
+  writer.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(0, Y, -0.036).sub(writer.position).normalize());
   root.add(writer);
-  // The room-scale installation uses a swivel-mounted writer. This is an enlarged
-  // demonstration mount, not a claimed reproduction of its ceiling-mounted actuator.
-  const pivot=new THREE.Vector3(0,-0.105,0).applyQuaternion(writer.quaternion).add(writer.position);
-  const foot=G.rbox(0.18,0.04,0.16,0.01,M.steel(),[pivot.x,0.095,pivot.z]);
-  foot.name='Photochromic swivel foot';
-  root.add(foot,G.rod([pivot.x,0.115,pivot.z],[pivot.x,pivot.y,pivot.z],0.027,M.dark(),16),
-    G.sph(0.033,M.steel(),[pivot.x,pivot.y,pivot.z],20));
-  const lock=G.cyl(0.020,0.045,M.dark(),[pivot.x+0.035,pivot.y-0.012,pivot.z],16);
-  lock.rotation.z=Math.PI/2;root.add(lock);
-  let frame=-1, text=now().hhmm, cycle=-1;
-  return {root,inDark:'vanishes',view:[12,12],surface:s.canvas,views: {paint:{at:[1.03,1.44,2.88],to:[-0.03,0.79,0.12],fov:44}},
-    update:({t})=>{
+
+  // Softly feathered volumetric UV projection fan connecting the projector lens directly to the active writing column.
+  const beamC = screen(64, 64);
+  const bm = beamC.ctx;
+  const imgData = bm.createImageData(64, 64);
+  for (let py = 0; py < 64; py++) {
+    const v = Math.abs((py + 0.5) / 32 - 1);
+    const vFade = Math.pow(Math.max(0, 1 - v), 1.6);
+    for (let px = 0; px < 64; px++) {
+      const u = px / 63;
+      const uFade = 0.30 * (1 - u) + 0.18 * u;
+      const a = Math.round(255 * vFade * uFade);
+      const idx = (py * 64 + px) * 4;
+      imgData.data[idx] = 126; imgData.data[idx + 1] = 62; imgData.data[idx + 2] = 240; imgData.data[idx + 3] = a;
+    }
+  }
+  bm.putImageData(imgData, 0, 0); beamC.tex.needsUpdate = true;
+  const uvBeamGeo = new THREE.BufferGeometry();
+  uvBeamGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+  uvBeamGeo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 0.5, 1, 0, 1, 1]), 2));
+  const uvBeam = new THREE.Mesh(
+    uvBeamGeo,
+    new THREE.MeshBasicMaterial({ map: beamC.tex, transparent: true, opacity: 0.46, depthWrite: false, side: THREE.DoubleSide }),
+  );
+  uvBeam.visible = false; uvBeam.frustumCulled = false; uvBeam.userData.noShadow = true;
+  root.add(uvBeam);
+  const lensWorld = new THREE.Vector3(0, 0, 0.17).applyQuaternion(writer.quaternion).add(writer.position);
+
+  // Swivel support foot, vertical column, gimbal ball and locking thumbscrew + braided power lead.
+  const pivot = new THREE.Vector3(0, -0.105, 0).applyQuaternion(writer.quaternion).add(writer.position);
+  const foot = G.rbox(0.18, 0.04, 0.16, 0.01, steelMat, [pivot.x, 0.095, pivot.z]);
+  foot.name = 'Photochromic swivel foot';
+  const mountGrp = G.group();
+  mountGrp.add(
+    G.rod([pivot.x, 0.115, pivot.z], [pivot.x, pivot.y, pivot.z], 0.027, darkMat, 16),
+    G.sph(0.033, steelMat, [pivot.x, pivot.y, pivot.z], 20),
+  );
+  const lock = G.cyl(0.020, 0.045, darkMat, [pivot.x + 0.035, pivot.y - 0.012, pivot.z], 16);
+  lock.rotation.z = Math.PI / 2;
+  mountGrp.add(lock);
+  // Power/data lead from rear of projector down to a grommet on the base.
+  const rearPort = new THREE.Vector3(0, -0.02, -0.14).applyQuaternion(writer.quaternion).add(writer.position);
+  mountGrp.add(
+    lead([[rearPort.x, rearPort.y, rearPort.z], [rearPort.x - 0.06, 0.13, rearPort.z + 0.04], [rearPort.x - 0.14, 0.082, rearPort.z + 0.06]], 0.0085, M.rubber()),
+    G.cyl(0.018, 0.014, darkMat, [rearPort.x - 0.14, 0.082, rearPort.z + 0.06], 12),
+  );
+  root.add(foot, fused(mountGrp));
+
+  let frame = -1, d = dots(now().hhmm), cycle = -1, held = false, blank = false;
+  return {
+    root, inDark: 'vanishes', view: [12, 12], surface: s.canvas,
+    views: { paint: { at: [0.94, 1.25, 2.56], to: [-0.08, 0.76, 0.08], fov: 41 } },
+    update: ({ t }) => {
       // Recompute at 20 Hz, not once per animation frame.
-      const k=Math.floor(t*20);if(k===frame)return;frame=k;
-      const phase=t%14,n=Math.floor(t/14);if(n!==cycle){text=now().hhmm;cycle=n;}
-      const d=dots(text),p=Math.min(420/d.w,154/d.h),ox=(512-d.w*p)/2,oy=(280-d.h*p)/2;
-      // The opening still falls within the hold period. Each column has its own write time.
-      c.fillStyle='#eee6d9';c.fillRect(0,0,512,280);
-      const sweep=Math.min(1,phase/2.2);
-      for(let y=0;y<d.h;y++)for(let x=0;x<d.w;x++){
-        if(!d.on(x,y))continue;
-        const write=(x+0.5)/d.w;if(write>sweep)continue;
-        // Each column starts fading after its own exposure, not at one global instant.
-        // The seconds are an accelerated teaching cycle, not measured pigment kinetics.
-        const age=Math.max(0,phase-write*2.2-7), strength=Math.max(0,1-age/4.2);
-        c.globalAlpha=strength*0.9;c.fillStyle='#583d83';
-        c.beginPath();c.arc(ox+(x+0.5)*p,oy+(y+0.5)*p,p*0.44,0,Math.PI*2);c.fill();
+      const k = Math.floor(t * 20); if (k === frame) return; frame = k;
+      const phase = t % 14, n = Math.floor(t / 14); if (n !== cycle) { d = dots(now().hhmm); cycle = n; held = blank = false; }
+      const p = Math.min(420 / d.w, 154 / d.h);
+      const sweep = Math.min(1, phase / 2.2);
+      const writing = sweep < 1;
+      indicator.visible = writing;
+      lensGlow.visible = writing;
+      nozzleCone.visible = writing;
+      uvBar.visible = writing;
+      uvBeam.visible = writing;
+      if (writing) {
+        const spanW = (W - 0.032) * d.w * p / s.canvas.width;
+        const wx = (sweep - 0.5) * spanW;
+        uvBar.position.x = wx;
+        const bp = uvBeamGeo.attributes.position as THREE.BufferAttribute;
+        bp.setXYZ(0, lensWorld.x, lensWorld.y, lensWorld.z);
+        bp.setXYZ(1, wx, Y + 0.30, -0.029);
+        bp.setXYZ(2, wx, Y - 0.24, -0.029);
+        bp.needsUpdate = true;
       }
-      c.globalAlpha=1;
-      // An indicator on the writer, not an invented visible beam through air.
-      indicator.visible=sweep<1;
-      // The projector's local +Z optical axis faces the painted surface.
-      writer.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(0,Y,-0.036).sub(writer.position).normalize());
-      s.tex.needsUpdate=true;
+      // Skip identical canvas uploads while the pigment is stable or fully erased.
+      const hold = phase >= 2.2 && phase <= 7, clear = phase >= 13.4;
+      if ((hold && held) || (clear && blank)) return;
+      held = hold; blank = clear;
+      const ox = (512 - d.w * p) / 2, oy = (264 - d.h * p) / 2;
+      c.drawImage(baseCanvas, 0, 0);
+      const stampSize = p * 1.12;
+      for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) {
+        if (!d.on(x, y)) continue;
+        const write = (x + 0.5) / d.w; if (write > sweep) continue;
+        // Each column starts fading after its own exposure, shifting from deep indigo to cooler dusty lilac.
+        const age = Math.max(0, phase - write * 2.2 - 7), strength = Math.max(0, 1 - age / 4.2);
+        if (strength <= 0.002) continue;
+        const sx = ox + (x + 0.5) * p - stampSize / 2, sy = oy + (y + 0.5) * p - stampSize / 2;
+        c.globalAlpha = strength * 0.94;
+        c.drawImage(dotStampFresh, sx, sy, stampSize, stampSize);
+      }
+      c.globalAlpha = 1;
+      s.tex.needsUpdate = true;
     },
   };
 }
