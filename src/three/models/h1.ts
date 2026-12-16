@@ -1250,106 +1250,263 @@ export function waterCurtain(): Built {
   };
 }
 
-/** Enlarged droplet shift register after US3972595A. The edge reservoir is
- * schematic; the displayed droplets move one cell per field rotation. */
+/** Enlarged droplet shift register after US3972595A. The edge reservoir and
+ * orthogonal copper field coils are illustrative laboratory hardware; the
+ * displayed droplets move one cell per rotating-field cycle. */
 export function ferrofluidDisplay(): Built {
   const root = G.group(), W = 2.65, H = 0.96, Y = 0.89, P = 0.087;
   const grid = dots('00:00'), C = grid.w, R = grid.h;
-  const caseMat = M.dark(), white = M.plastic(0xe5e1d5, 0.85);
-  root.add(G.rbox(W + 0.2, 0.09, 0.64, 0.025, caseMat, [0, 0.045, 0]));
-  root.add(G.rbox(W + 0.12, H + 0.10, 0.18, 0.035, caseMat, [0,Y,-0.09]));
-  root.add(G.box(W, H, 0.025, white, [0,Y,0.013],0.009));
-  for (const x of [-0.92,0.92]) root.add(G.box(0.10,0.39,0.18, M.steel(), [x,0.27,-0.10],0.015));
-  const xAt = (c: number) => (c - (C - 1)/2) * P;
-  const yAt = (r: number) => Y + ((R - 1)/2-r)*P;
-  // Enlarged alternating permalloy T and I propagation elements, not a field solver.
-  const trackMat=M.plastic(0x858e89,0.8);
-  const tracks=new Swarm(new THREE.BoxGeometry(P*0.66,0.012,0.007),trackMat,C*R);
-  const stems=new Swarm(new THREE.BoxGeometry(0.012,P*0.32,0.007),trackMat,R*Math.ceil(C/2));
-  let stem=0;
-  for(let r=0;r<R;r++) for(let c=0;c<C;c++){
-    tracks.put(r*C+c,xAt(c),yAt(r),0.032);
-    if(c%2===0) stems.put(stem++,xAt(c),yAt(r)-P*0.16,0.032);
-  }
-  tracks.done();stems.done();tracks.mesh.name='Propagation bars';stems.mesh.name='Propagation stems';root.add(tracks.mesh,stems.mesh);
-  // Enlarged magnetic return and row-transfer patterns, following the continuous
-  // toothed propagation structures and selectors of US3972595, figs. 2–3.
-  // These are schematic magnetic structures under the liquid, not solid pipes,
-  // and the animation is not a mass-conserving field or flow solver.
-  const returns=G.group(), returnMat=M.plastic(0x666e69,0.72);
-  returns.name='Peripheral magnetic return structures';
-  const side=xAt(C-1)+P*1.5, top=Y+H/2-0.09, bottom=Y-H/2+0.09;
-  for(const sign of [-1,1]){
-    returns.add(G.box(0.018,top-bottom,0.007,returnMat,[sign*side,(top+bottom)/2,0.032],0));
-    for(let r=0;r<R;r++){
-      const y=yAt(r);
-      returns.add(G.box(P*1.18,0.015,0.007,trackMat,[sign*(side-P*0.59),y,0.032],0),
-        G.box(0.019,0.034,0.007,returnMat,[sign*(side-P*0.17),y,0.032],0));
+  const caseMat = M.dark(), steelMat = M.steel(), brassMat = M.brass();
+  // Procedural enameled wound-copper magnet-wire texture + bump for the four orthogonal drive coils.
+  const makeCoilMat = (vertical: boolean) => {
+    const col = screen(vertical ? 32 : 256, vertical ? 128 : 32);
+    const bmp = screen(vertical ? 32 : 256, vertical ? 128 : 32);
+    const cc = col.ctx, bc = bmp.ctx;
+    const len = vertical ? 128 : 256, cross = 32;
+    cc.fillStyle = '#9c5228'; cc.fillRect(0, 0, col.canvas.width, col.canvas.height);
+    bc.fillStyle = '#808080'; bc.fillRect(0, 0, bmp.canvas.width, bmp.canvas.height);
+    for (let i = 0; i < len; i += 3) {
+      const shade = 0.86 + 0.14 * Math.sin(i * 0.41);
+      const r = Math.round(186 * shade), g = Math.round(104 * shade), b = Math.round(52 * shade);
+      cc.fillStyle = `rgb(${r},${g},${b})`;
+      bc.fillStyle = '#d8d8d8';
+      if (vertical) { cc.fillRect(0, i, cross, 2); bc.fillRect(0, i, cross, 2); }
+      else { cc.fillRect(i, 0, 2, cross); bc.fillRect(i, 0, 2, cross); }
+      cc.fillStyle = 'rgba(46,20,8,0.55)';
+      bc.fillStyle = '#282828';
+      if (vertical) { cc.fillRect(0, i + 2, cross, 1); bc.fillRect(0, i + 2, cross, 1); }
+      else { cc.fillRect(i + 2, 0, 1, cross); bc.fillRect(i + 2, 0, 1, cross); }
     }
-    for(let k=0;k<17;k++) returns.add(G.box(0.047,0.011,0.007,returnMat,
-      [sign*(side+0.022),bottom+(top-bottom)*(k+0.5)/17,0.032],0));
+    col.tex.needsUpdate = true; bmp.tex.needsUpdate = true;
+    return new THREE.MeshStandardMaterial({
+      map: col.tex, bumpMap: bmp.tex, bumpScale: 0.008, roughness: 0.30, metalness: 0.82,
+    });
+  };
+  const copperH = makeCoilMat(false), copperV = makeCoilMat(true);
+  // Warm-ivory carrier-fluid backing with soft meniscus perimeter vignette so daylight never clips flat white.
+  const backC = screen(256, 128);
+  const bg = backC.ctx;
+  bg.fillStyle = '#dad4c6'; bg.fillRect(0, 0, 256, 128);
+  const vig = bg.createRadialGradient(128, 64, 48, 128, 64, 150);
+  vig.addColorStop(0, 'rgba(244,240,230,0.55)');
+  vig.addColorStop(0.78, 'rgba(222,216,202,0.18)');
+  vig.addColorStop(1, 'rgba(164,158,144,0.42)');
+  bg.fillStyle = vig; bg.fillRect(0, 0, 256, 128);
+  bg.strokeStyle = 'rgba(92,88,78,0.28)'; bg.lineWidth = 6; bg.strokeRect(3, 3, 250, 122);
+  backC.tex.needsUpdate = true;
+  const white = new THREE.MeshStandardMaterial({ map: backC.tex, roughness: 0.78, metalness: 0.02 });
+  const frame = G.group();
+  // Heavy machined laboratory base with chamfered uprights and mounting flanges.
+  frame.add(G.rbox(W + 0.24, 0.085, 0.68, 0.024, caseMat, [0, 0.0425, -0.02]));
+  frame.add(G.rbox(W + 0.14, H + 0.12, 0.18, 0.032, caseMat, [0, Y, -0.095]));
+  frame.add(G.box(W, H, 0.025, white, [0, Y, 0.013], 0.008));
+  for (const x of [-0.94, 0.94]) {
+    frame.add(G.box(0.10, 0.39, 0.17, steelMat, [x, 0.27, -0.095], 0.012));
+    frame.add(G.box(0.18, 0.026, 0.25, caseMat, [x, 0.098, -0.095], 0.006));
   }
-  for(const y of [top,bottom]){
-    returns.add(G.box(side*2,0.018,0.007,returnMat,[0,y,0.032],0));
-    for(let c=0;c<C;c++) returns.add(G.box(0.012,0.034,0.007,returnMat,[xAt(c),y+(y>Y?0.023:-0.023),0.032],0));
+  // Orthogonal wound-copper drive coils around the perimeter yoke (US3972595A in-plane rotating field).
+  for (const sign of [-1, 1]) {
+    const cy = Y + sign * (H / 2 + 0.072);
+    frame.add(G.rbox(W - 0.36, 0.046, 0.125, 0.010, copperH, [0, cy, -0.075]));
+    for (const fx of [-1, 1])
+      frame.add(G.box(0.028, 0.064, 0.144, caseMat, [fx * (W / 2 - 0.16), cy, -0.075], 0.004));
+    const cx = sign * (W / 2 + 0.082);
+    frame.add(G.rbox(0.048, H - 0.18, 0.125, 0.010, copperV, [cx, Y, -0.075]));
+    for (const fy of [-1, 1])
+      frame.add(G.box(0.066, 0.028, 0.144, caseMat, [cx, Y + fy * (H / 2 - 0.08), -0.075], 0.004));
   }
-  // Bake the stationary perimeter into two material batches, keeping the group for clearance checks.
+  // Rear coil-drive terminal block & brass binding posts (X+, X-, Y+, Y-).
+  frame.add(G.rbox(0.68, 0.20, 0.055, 0.012, caseMat, [0, Y - 0.06, -0.205]));
+  frame.add(G.box(0.62, 0.14, 0.012, steelMat, [0, Y - 0.06, -0.232], 0.003));
+  for (const bx of [-0.21, -0.07, 0.07, 0.21]) {
+    const post = G.cyl(0.016, 0.042, brassMat, [bx, Y - 0.06, -0.252], 14);
+    post.rotation.x = Math.PI / 2;
+    frame.add(post);
+  }
+  // Top liquid-cell fill/vent ports (knurled brass plugs with rubber o-ring collars).
+  const rubberMat = M.rubber();
+  for (const fx of [-0.66, 0.66]) {
+    frame.add(G.cyl(0.028, 0.014, steelMat, [fx, Y + H / 2 + 0.042, 0.095], 16));
+    frame.add(G.cyl(0.025, 0.008, rubberMat, [fx, Y + H / 2 + 0.052, 0.095], 16));
+    frame.add(G.cyl(0.021, 0.022, brassMat, [fx, Y + H / 2 + 0.066, 0.095], 14));
+    frame.add(G.cyl(0.028, 0.012, brassMat, [fx, Y + H / 2 + 0.080, 0.095], 6));
+  }
+  // Brushed steel front clamping bezel.
+  for (const sign of [-1, 1]) {
+    frame.add(G.box(0.052, H + 0.084, 0.046, steelMat, [sign * (W / 2 + 0.016), Y, 0.095], 0.005));
+    frame.add(G.box(W - 0.018, 0.052, 0.046, steelMat, [0, Y + sign * (H / 2 + 0.016), 0.095], 0.005));
+  }
+  // Machined brass-bezeled in-plane rotating magnetic-field vector gauge on front-right of baseplate.
+  const dialX = 1.06, dialY = 0.098, dialZ = 0.19;
+  const gauge = G.group();
+  gauge.position.set(dialX, dialY, dialZ);
+  gauge.rotation.x = 0.22;
+  gauge.add(
+    G.cyl(0.112, 0.024, brassMat, [0, 0, 0], 24),
+    G.cyl(0.098, 0.027, caseMat, [0, 0.001, 0], 24),
+  );
+  fuse(frame);
+  root.add(frame);
+
+  // Field-vector compass face & live rotating needle synchronized to the in-plane coil drive phase.
+  const dialC = screen(128, 128);
+  const dc = dialC.ctx;
+  dc.fillStyle = '#e8e2d4'; dc.beginPath(); dc.arc(64, 64, 60, 0, Math.PI * 2); dc.fill();
+  dc.strokeStyle = '#4c4942'; dc.lineWidth = 3.5;
+  for (let a = 0; a < 12; a++) {
+    const ang = (a / 12) * Math.PI * 2, r0 = a % 3 === 0 ? 42 : 50;
+    dc.beginPath();
+    dc.moveTo(64 + Math.cos(ang) * r0, 64 + Math.sin(ang) * r0);
+    dc.lineTo(64 + Math.cos(ang) * 57, 64 + Math.sin(ang) * 57);
+    dc.stroke();
+  }
+  dc.fillStyle = '#302e2a'; dc.font = 'bold 18px sans-serif'; dc.textAlign = 'center'; dc.textBaseline = 'middle';
+  dc.fillText('H', 64, 29);
+  dialC.tex.needsUpdate = true;
+  const dialFace = new THREE.Mesh(
+    new THREE.CircleGeometry(0.094, 24),
+    new THREE.MeshStandardMaterial({ map: dialC.tex, roughness: 0.65, metalness: 0.05 }),
+  );
+  dialFace.rotation.x = -Math.PI / 2;
+  dialFace.position.y = 0.016;
+  gauge.add(dialFace);
+
+  const needle = G.group();
+  needle.position.y = 0.022;
+  const northTip = new THREE.Mesh(new THREE.ConeGeometry(0.013, 0.068, 4), M.plastic(0xb53226, 0.35));
+  northTip.rotation.x = -Math.PI / 2; northTip.position.z = -0.034;
+  const southTip = new THREE.Mesh(new THREE.ConeGeometry(0.013, 0.056, 4), steelMat);
+  southTip.rotation.x = Math.PI / 2; southTip.position.z = 0.028;
+  needle.add(northTip, southTip, G.cyl(0.013, 0.009, brassMat, [0, 0.002, 0], 12));
+  gauge.add(needle);
+  root.add(gauge);
+
+  const xAt = (c: number) => (c - (C - 1) / 2) * P;
+  const yAt = (r: number) => Y + ((R - 1) / 2 - r) * P;
+  // Refined alternating permalloy (Ni-Fe) T and I propagation elements deposited on the rear plate.
+  const trackMat = new THREE.MeshStandardMaterial({ color: 0xbec4be, roughness: 0.24, metalness: 0.85 });
+  const tracks = new Swarm(new THREE.BoxGeometry(P * 0.64, 0.010, 0.006), trackMat, C * R);
+  const stems = new Swarm(new THREE.BoxGeometry(0.010, P * 0.30, 0.006), trackMat, R * Math.ceil(C / 2));
+  let stem = 0;
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    tracks.put(r * C + c, xAt(c), yAt(r), 0.031);
+    if (c % 2 === 0) stems.put(stem++, xAt(c), yAt(r) - P * 0.15, 0.031);
+  }
+  tracks.done(); stems.done(); tracks.mesh.name = 'Propagation bars'; stems.mesh.name = 'Propagation stems'; root.add(tracks.mesh, stems.mesh);
+
+  // Enlarged magnetic return and row-transfer patterns, following US3972595, figs. 2-3.
+  const returns = G.group(), returnMat = new THREE.MeshStandardMaterial({ color: 0x6e7874, roughness: 0.32, metalness: 0.78 });
+  returns.name = 'Peripheral magnetic return structures';
+  const side = xAt(C - 1) + P * 1.5, top = Y + H / 2 - 0.09, bottom = Y - H / 2 + 0.09;
+  for (const sign of [-1, 1]) {
+    returns.add(G.box(0.016, top - bottom, 0.006, returnMat, [sign * side, (top + bottom) / 2, 0.031], 0));
+    for (let r = 0; r < R; r++) {
+      const y = yAt(r);
+      returns.add(G.box(P * 1.18, 0.012, 0.006, trackMat, [sign * (side - P * 0.59), y, 0.031], 0),
+        G.box(0.017, 0.032, 0.006, returnMat, [sign * (side - P * 0.17), y, 0.031], 0));
+    }
+    for (let k = 0; k < 17; k++) returns.add(G.box(0.045, 0.010, 0.006, returnMat,
+      [sign * (side + 0.022), bottom + (top - bottom) * (k + 0.5) / 17, 0.031], 0));
+  }
+  for (const y of [top, bottom]) {
+    returns.add(G.box(side * 2, 0.016, 0.006, returnMat, [0, y, 0.031], 0));
+    for (let c = 0; c < C; c++) returns.add(G.box(0.011, 0.032, 0.006, returnMat, [xAt(c), y + (y > Y ? 0.023 : -0.023), 0.031], 0));
+  }
   fuse(returns);
   root.add(returns);
-  const liquid=new THREE.MeshPhysicalMaterial({color:0x111414,roughness:0.24,metalness:0,clearcoat:0.35,clearcoatRoughness:0.16});
-  // A confined drop has broad faces and a curved rim. Keep the original
-  // radial and depth limits; the instance scale sets the chamber clearance.
+
+  // Soft instanced meniscus contact shadows cast onto the rear glass behind each suspended droplet (1 draw call).
+  const shC = screen(64, 64);
+  const sg = shC.ctx.createRadialGradient(32, 32, 6, 32, 32, 30);
+  sg.addColorStop(0, 'rgba(10,12,14,0.34)');
+  sg.addColorStop(0.6, 'rgba(14,16,18,0.16)');
+  sg.addColorStop(1, 'rgba(14,16,18,0)');
+  shC.ctx.fillStyle = sg; shC.ctx.fillRect(0, 0, 64, 64); shC.tex.needsUpdate = true;
+  const dropShadows = new Swarm(
+    new THREE.PlaneGeometry(P * 0.96, P * 0.96),
+    new THREE.MeshBasicMaterial({ map: shC.tex, transparent: true, depthWrite: false }),
+    R * (C + 1),
+  );
+  dropShadows.mesh.userData.noShadow = true;
+  root.add(dropShadows.mesh);
+
+  // Deep jet-black obsidian ferrofluid meniscus material with razor-gloss clearcoat catchlights.
+  const liquid = new THREE.MeshPhysicalMaterial({
+    color: 0x010203, roughness: 0.03, metalness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 1.15,
+  });
+  // A confined drop has broad faces and a curved meniscus rim.
   const radius = P * 0.39;
-  const drop = new THREE.SphereGeometry(radius, 20, 14);
+  const drop = new THREE.SphereGeometry(radius, 16, 10);
   const vertices = drop.getAttribute('position'), normals = drop.getAttribute('normal');
   const normal = new THREE.Vector3();
   for (let i = 0; i < vertices.count; i++) {
     const z = vertices.getZ(i) / radius;
-    // Smooth axial remapping f(z) = 1.35z - 0.35z³ with f(±1) = ±1.
     vertices.setZ(i, radius * z * (1.35 - 0.35 * z * z));
     normal.set(normals.getX(i), normals.getY(i), normals.getZ(i) / (1.35 - 1.05 * z * z)).normalize();
     normals.setXYZ(i, normal.x, normal.y, normal.z);
   }
-  const drops = new Swarm(drop,liquid,R*(C+1));
+  const drops = new Swarm(drop, liquid, R * (C + 1));
   drops.mesh.name = "Magnetic droplets";
-  drops.mesh.userData.noShadow=true; root.add(drops.mesh);
-  // The patent describes two glass plates enclosing immiscible liquids, not an open sign.
-  // These enlarged retaining strips and seals are illustrative laboratory hardware.
-  const rear = G.box(W,H,0.003,M.glass(0xc7d4cf,0.035),[0,Y,0.027],0);
+  drops.mesh.userData.noShadow = true; root.add(drops.mesh);
+
+  // Sealed two-plate glass liquid cell with perimeter rubber gasket and bezel fixings.
+  const rear = G.box(W, H, 0.003, M.glass(0xebeae4, 0.03), [0, Y, 0.027], 0);
   rear.name = 'Liquid cell rear glass';
-  const front = G.box(W,H,0.014,M.glass(0xdce2e0,0.055),[0,Y,0.105],0.005);
+  const front = G.box(W, H, 0.014, M.glass(0xf2f0ea, 0.04, 0.58), [0, Y, 0.105], 0.005);
   front.name = 'Liquid cell front glass';
-  const seal = G.group(), gasket = M.rubber(), rim = M.steel();
+  const seal = G.group(), gasket = M.rubber();
   seal.name = 'Liquid cell perimeter seal';
-  for (const sign of [-1,1]) {
-    seal.add(G.box(0.035,H,0.0695,gasket,[sign*(W/2-0.0175),Y,0.06325],0));
-    seal.add(G.box(W-0.07,0.035,0.0695,gasket,[0,Y+sign*(H/2-0.0175),0.06325],0));
-    root.add(G.box(0.050,H+0.08,0.045,rim,[sign*(W/2+0.015),Y,0.095],0.004));
-    root.add(G.box(W-0.02,0.050,0.045,rim,[0,Y+sign*(H/2+0.015),0.095],0.004));
+  for (const sign of [-1, 1]) {
+    seal.add(G.box(0.035, H, 0.0695, gasket, [sign * (W / 2 - 0.0175), Y, 0.06325], 0));
+    seal.add(G.box(W - 0.07, 0.035, 0.0695, gasket, [0, Y + sign * (H / 2 - 0.0175), 0.06325], 0));
   }
+  fuse(seal);
   const fixings: V3[] = [];
-  for (const sign of [-1,1]) {
-    for (const x of [-W/3,0,W/3]) fixings.push([x,Y+sign*(H/2+0.015),0.118]);
-    for (const dy of [-H/3,0,H/3]) fixings.push([sign*(W/2+0.015),Y+dy,0.118]);
+  for (const sign of [-1, 1]) {
+    for (const x of [-W / 3, 0, W / 3]) fixings.push([x, Y + sign * (H / 2 + 0.016), 0.119]);
+    for (const dy of [-H / 3, 0, H / 3]) fixings.push([sign * (W / 2 + 0.016), Y + dy, 0.119]);
   }
-  root.add(rear,front,seal,screws(fixings,0.010,'z',M.dark()));
-  let cycle=-1, before=now().hhmm, after=before;
-  return {root, inDark:'vanishes',view:[10,9],views: {drops:{at:[1.26,Y+0.24,1.74],to:[0.68,Y,0.05],fov:42}},
-    update:({t})=>{
-      const k=Math.floor(t/12), phase=t%12;
-      if(k!==cycle){before=cycle<0?now().hhmm:after;after=now().hhmm;cycle=k;}
-      const a=dots(before), b=dots(after);
-      const n=Math.min(C,Math.max(0,(phase-4)*C/5)), shift=Math.floor(n), f=n-shift;
-      let j=0;
-      for(let r=0;r<R;r++){
-        for(let c=0;c<C;c++) {
-          const from=c-shift;
-          const on=from>=0?a.on(from,r):b.on(C+from,r);
-          if(on) drops.put(j++,xAt(c+f),yAt(r),0.066,0,0,0,1,1,0.49);
-        }
-        if(shift<C && f>0 && b.on(C-1-shift,r)) drops.put(j++,xAt(-1+f),yAt(r),0.066,0,0,0,1,1,0.49);
+  root.add(rear, front, seal, screws(fixings, 0.010, 'z', M.dark()));
+  let cycle = -1, a = dots(now().hhmm), b = a;
+  return {
+    root, inDark: 'vanishes', view: [12, 10],
+    views: { drops: { at: [1.26, Y + 0.25, 1.62], to: [0.68, Y + 0.06, 0.05], fov: 41 } },
+    update: ({ t }) => {
+      const k = Math.floor(t / 12), phase = t % 12;
+      if (k !== cycle) {
+        a = b;
+        b = dots(now().hhmm);
+        if (cycle < 0) a = b;
+        cycle = k;
       }
-      drops.mesh.count=j; drops.done();
+      const n = Math.min(C, Math.max(0, (phase - 4) * C / 5)), shift = Math.floor(n), f = n - shift;
+      // Rotate the field-vector compass needle 360 deg per propagation period (matching orthogonal X/Y drive coils).
+      needle.rotation.y = -(n * Math.PI);
+      // Visible field-driven dipole meniscus elongation & pole-tracking micro-dip as droplets cross T/I bars.
+      const stretch = Math.sin(f * Math.PI);
+      const sx = 1 + 0.22 * stretch, sy = 1 - 0.13 * stretch;
+      const poleDip = -0.007 * Math.sin(f * Math.PI * 2);
+      let j = 0;
+      for (let r = 0; r < R; r++) {
+        for (let c = 0; c < C; c++) {
+          const from = c - shift;
+          const on = from >= 0 ? a.on(from, r) : b.on(C + from, r);
+          if (on) {
+            const dx = xAt(c + f), dy = yAt(r) + poleDip;
+            drops.put(j, dx, dy, 0.066, 0, 0, 0, sx, sy, 0.49);
+            dropShadows.put(j, dx + 0.005, dy - 0.008, 0.036, 0, 0, 0, sx, sy, 1);
+            j++;
+          }
+        }
+        if (shift < C && f > 0 && b.on(C - 1 - shift, r)) {
+          const dx = xAt(-1 + f), dy = yAt(r) + poleDip;
+          drops.put(j, dx, dy, 0.066, 0, 0, 0, sx, sy, 0.49);
+          dropShadows.put(j, dx + 0.005, dy - 0.008, 0.036, 0, 0, 0, sx, sy, 1);
+          j++;
+        }
+      }
+      drops.mesh.count = j; drops.done();
+      dropShadows.mesh.count = j; dropShadows.done();
     },
   };
 }
