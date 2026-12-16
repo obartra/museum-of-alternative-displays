@@ -1,0 +1,47 @@
+name: Gap branch validation
+
+on:
+  push:
+    branches: ['gap/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gap-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: python3 scripts/crawl.py dist
+      - name: Install browser test tools
+        if: github.ref == 'refs/heads/gap/phone-walk-benchmark'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Exercise walk diagnostic in an emulated mobile browser
+        if: github.ref == 'refs/heads/gap/phone-walk-benchmark'
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 --directory dist > "$RUNNER_TEMP/walk-server.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          export SITE=http://127.0.0.1:4173/
+          curl -fsS --retry 5 --retry-connrefused "$SITE" -o /dev/null
+          PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs" WALK_ARTIFACTS="$RUNNER_TEMP/walk-diagnostic" node scripts/walk-benchmark-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.ref == 'refs/heads/gap/phone-walk-benchmark'
+        with:
+          name: walk-diagnostic-emulation
+          path: ${{ runner.temp }}/walk-diagnostic
+          if-no-files-found: warn
