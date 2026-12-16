@@ -833,7 +833,7 @@ export function photochromicPaint(): Built {
   );
   root.add(foot, fused(mountGrp));
 
-  let priorView: string | undefined, start = 0;
+  let priorView: string | undefined, start = 0, lastTime = -1;
   let frame = -1, d = dots(now().hhmm), cycle = -1, held = false, blank = false;
   return {
     root, inDark: 'vanishes', view: [12, 12], surface: s.canvas,
@@ -842,6 +842,9 @@ export function photochromicPaint(): Built {
       study: { at: [2.27, 1.23, 1.62], to: [0.05, 0.81, 0.10], fov: 43 },
     },
     update: ({ t, view }) => {
+      // A seek starts a fresh timeline, independent of the preceding camera.
+      if (t < lastTime) { start = 0; priorView = undefined; frame = -1; cycle = -1; }
+      lastTime = t;
       if (view !== priorView) {
         // Show the moving writer on entry, but keep reduced-motion stills readable.
         if (view === 'study' && typeof matchMedia !== 'undefined' && !matchMedia('(prefers-reduced-motion: reduce)').matches) start = t - 1.1;
