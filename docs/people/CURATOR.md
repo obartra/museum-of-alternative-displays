@@ -244,6 +244,30 @@ Cruz-Neira, Daniel Sandin, Thomas DeFanti and Greg Dawe.
   1997), who built the StarCAVE at San Diego (one source says DeFanti, another Dawe), and an independent source
   for where such rooms are used today. The maker is the only witness so far.
 
+## 15 December 2026: seventeen contributors to four new pieces
+
+Seventeen accounts were written for the four additions from Halls 1, 4, 5 and 6: Satoshi Maekawa, Kouichi Nitta,
+Osamu Matoba, Olav Solgaard, Francisco S. A. Sandejas, David M. Bloom, Raj B. Apte, William C. Banyai,
+Lubomyr T. Romankiw, Marko M. G. Slusarczuk, David A. Thompson, Sachiko Kodama, Minako Takeno, Amani Alkayyali,
+Jaylin Herskovitz, Yasha Iravantchi and Alanson P. Sample.
+
+- **Shared deeds told with matching verbs.** Co authors of the 2006 transmissive micromirror plate paper, the 1992
+  deformable grating modulator paper, the 1994 grating light valve display study, the 1975 IBM liquid magnetic
+  bubbles paper and 1976 patent, the 2000 collaboration Protrude, Flow, and the 2022 UbiChromics paper share
+  consistent verbs across their accounts.
+- **Art kept distinct from invention.** Sachiko Kodama and Minako Takeno's interactive ferrofluid sculpture
+  Protrude, Flow is explicitly distinguished from IBM's earlier droplet display in both accounts, and both artists
+  are credited equally.
+- **Verified dates and affiliations.** Lubomyr T. Romankiw's plate carries 1931 to 2024 (National Academy of
+  Engineering Memorial Tributes). Living contributors carry birth years only where primary sources give them
+  (David A. Thompson 1940, David M. Bloom 1948, Minako Takeno 1969, Sachiko Kodama 1970).
+- **Attribution audit findings.** Commercial aerial imaging plate patents (Makoto Otsubo, US 8,702,252; Hirokazu
+  Hashikawa, US 8,867,136), later Silicon Light Machines projection engineers (David T. Amm, Robert W. Corrigan),
+  and MIT CSAIL's earlier programmable photochromic coating system Photo-Chromeleon (Yuhua Jin, Isabel Qamar,
+  Michael Wessely, Stefanie Mueller and colleagues, 2019) are noted as documented context outside the current
+  label entries. No Black contributor to these four pieces has yet been established from primary sources; this is
+  recorded as an incomplete search, not proof of absence.
+
 ## Ideas kept for later
 
 Two guided lines were proposed and set aside for now: **The move east**, on how the making of screens moved from

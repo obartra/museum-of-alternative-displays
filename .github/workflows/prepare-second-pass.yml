@@ -1,0 +1,185 @@
+name: Prepare second-pass exhibit review (batched)
+on:
+  push:
+    branches: ['review/gap-fidelity-second-pass']
+permissions:
+  contents: write
+concurrency:
+  group: prepare-second-pass-exhibits
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: contains(github.event.head_commit.message, '[model-preview]') || contains(github.event.head_commit.message, '[model-final]') || contains(github.event.head_commit.message, '[verify-batch]')
+    runs-on: ubuntu-latest
+    # Ordinary review pushes run only targeted visual tests. Request release-level
+    # asset generation once the reviewer approves the visuals: [model-final].
+    timeout-minutes: ${{ contains(github.event.head_commit.message, '[model-final]') && 60 || 15 }}
+    env:
+      REVIEW_FINAL: ${{ contains(github.event.head_commit.message, '[model-final]') && '1' || '0' }}
+      REVIEW_BATCH_VERIFY: ${{ contains(github.event.head_commit.message, '[verify-batch]') && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Synchronise and verify translations
+        run: |
+          npm run i18n:sync
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { execFileSync } from 'node:child_process';
+          import { po } from 'gettext-parser';
+          const ids = ['ferrofluid-display','grating-light-valve','photochromic-paint','aerial-imaging-plate'];
+          const keys = ['piece.grating-light-valve.people.2','piece.ferrofluid-display.people.2', ...ids.flatMap(id => ['practice','hook','pupil','teacher'].map(f => 'piece.'+id+'.class.work.'+f))];
+          for (const lang of readFileSync('po/LINGUAS','utf8').split('\n').map(l=>l.replace(/#.*/,'').trim()).filter(Boolean)) {
+            const path = 'po/'+lang+'.po';
+            const before = po.parse(execFileSync('git',['show','HEAD:'+path],{maxBuffer:20*1024*1024})).translations;
+            const after = po.parse(readFileSync(path)).translations;
+            for (const [key, entries] of Object.entries(before)) if (key.startsWith('tour.') && JSON.stringify(Object.values(entries).map(e=>[e.msgid,e.msgstr])) !== JSON.stringify(Object.values(after[key]??{}).map(e=>[e.msgid,e.msgstr]))) throw Error(path+': tour changed '+key);
+            for (const key of keys) {
+              const entries=Object.values(after[key]??{});
+              if(entries.length!==1 || !entries[0].msgstr[0]?.trim() || entries[0].comments?.flag?.includes('fuzzy')) throw Error(path+': missing '+key);
+            }
+          }
+          console.log('All 252 attribution and classroom translations present; tour words unchanged');
+          JS
+      - name: Install renderer
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+          python3 -m pip install pillow
+      - name: Test and render all four exhibits
+        run: |
+          npm run dev -- --host 127.0.0.1 > "$RUNNER_TEMP/vite.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          export SITE=http://127.0.0.1:5173/
+          export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
+          export IDS=aerial-imaging-plate,grating-light-valve,ferrofluid-display,photochromic-paint
+          time node scripts/model-review.mjs --check
+          time OUT=.shots/second-pass node scripts/model-review.mjs --angles
+          time OUT=.shots/second-pass node scripts/model-review.mjs --details
+          time OUT=.shots/second-pass node scripts/model-review.mjs --counts
+          mode=quick
+          if [ "$REVIEW_FINAL" = 1 ]; then mode=full; fi
+          time OUT=.shots/second-pass node scripts/model-review.mjs --matrix="$mode"
+          # Verify the new batching path once, on request, against the old
+          # independent browser/stage path. Keep the paired actual screenshots.
+          if [ "$REVIEW_BATCH_VERIFY" = 1 ]; then
+            time REVIEW_LIGHTS=day REVIEW_PHASE=3 OUT=.shots/second-pass/standalone/day/3/close node scripts/model-review.mjs
+            time REVIEW_LIGHTS=night REVIEW_PHASE=3 REVIEW_HOME=1 OUT=.shots/second-pass/standalone/night/3/home node scripts/model-review.mjs
+            python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageChops, ImageStat
+          import json
+          root = Path('.shots/second-pass')
+          ids = ('aerial-imaging-plate','grating-light-valve','ferrofluid-display','photochromic-paint')
+          results = []
+          for view in ('day/3/close','night/3/home'):
+              for id in ids:
+                  a = root / 'stage' / view / id
+                  b = root / 'standalone' / view / id
+                  counts_a = json.loads(a.with_suffix('.json').read_text())
+                  counts_b = json.loads(b.with_suffix('.json').read_text())
+                  if counts_a != counts_b:
+                      raise SystemExit(f'{id} {view}: draw counts differ: {counts_a} vs {counts_b}')
+                  im_a = Image.open(a.with_suffix('.webp')).convert('RGB')
+                  im_b = Image.open(b.with_suffix('.webp')).convert('RGB')
+                  if im_a.size != im_b.size:
+                      raise SystemExit(f'{id} {view}: image dimensions differ')
+                  diff = ImageChops.difference(im_a, im_b)
+                  mean = sum(ImageStat.Stat(diff).mean) / 3
+                  hist = diff.convert('L').histogram()
+                  changed = sum(hist[17:]) / (im_a.width * im_a.height)
+                  record = dict(id=id, view=view, dimensions=list(im_a.size), mean_absolute_rgb_difference=mean, fraction_luma_difference_above_16=changed, counts=counts_a)
+                  results.append(record)
+                  print(json.dumps(record))
+          (root / 'batch-equivalence.json').write_text(json.dumps(results, indent=2) + '\n')
+          # Allow small driver/encoding variation, but fail substantial image
+          # drift. The paired images also receive visual inspection.
+          bad = [r for r in results if r['mean_absolute_rgb_difference'] > 2 or r['fraction_luma_difference_above_16'] > 0.015]
+          if bad:
+              raise SystemExit('Batch equivalence exceeded tolerance: ' + json.dumps(bad))
+          PY
+          fi
+          git rev-parse HEAD > .shots/second-pass/source-head.txt
+          # Preview runs deliberately leave published assets untouched.
+          if [ "$REVIEW_FINAL" = 1 ]; then
+            time npm run posters
+            time ONLY=pieces npm run cutouts
+            unset IDS
+            time ONLY=sheets npm run cutouts
+            time ONLY=stills npm run cutouts
+            time python3 scripts/og.py
+          fi
+      - name: Commit generated assets and validate exact head
+        if: env.REVIEW_FINAL == '1'
+        run: |
+          git add po public/posters public/cutouts public/walk-*.webp public/og public/og.jpg src/three/walk/glows.ts
+          git rm .github/workflows/prepare-second-pass.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --amend -m "Refine four museum exhibits, contributor records and classroom activities"
+          npm run check
+          npm run build
+          python3 scripts/crawl.py dist
+          git rev-parse HEAD | tee .shots/second-pass/validated-head.txt
+      - name: Classroom trial and screenshots
+        if: env.REVIEW_FINAL == '1'
+        run: |
+          export SITE=http://127.0.0.1:4173/
+          export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
+          npm run preview -- --host 127.0.0.1 > "$RUNNER_TEMP/preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
+          if ! command -v pdftotext >/dev/null; then sudo apt-get update && sudo apt-get install -y poppler-utils; fi
+          node --import tsx scripts/classroom.mjs
+          node --import tsx --input-type=module <<'JS'
+          import { mkdirSync } from 'node:fs';
+          import { persons } from './src/data/persons.ts';
+          import { LANGS } from './src/i18n/types.ts';
+          const { default: { chromium } } = await import(process.env.PLAYWRIGHT);
+          const site = process.env.SITE;
+          const ids = ['ferrofluid-display','grating-light-valve','photochromic-paint','aerial-imaging-plate'];
+          const out = '.shots/second-pass/pages';
+          const browser = await chromium.launch();
+          const page = await browser.newPage({viewport:{width:390,height:844},serviceWorkers:'block',reducedMotion:'reduce',javaScriptEnabled:false});
+          async function capture(path,file,selector) {
+            const res = await page.goto(site+path);
+            if (!res?.ok()) throw Error(path+': '+res?.status());
+            await page.locator(selector).first().waitFor();
+            await page.evaluate(()=>document.fonts.ready);
+            await page.screenshot({path:out+'/'+file+'.png',fullPage:true});
+          }
+          try {
+            mkdirSync(out+'/class',{recursive:true});
+            mkdirSync(out+'/profiles',{recursive:true});
+            for (const id of ids) {
+              await capture('teach/'+id+'/work/','class/'+id+'-pupil-en','.pupil');
+              await capture('piece/'+id+'/?class=1&gl=off#in-class-work','class/'+id+'-label-en','.lesson');
+              await page.locator('.answers').first().evaluate(el=>{el.open=true});
+              await page.screenshot({path:out+'/class/'+id+'-answers-en.png',fullPage:true});
+              for (const lang of LANGS) {
+                const code = typeof lang === 'string' ? lang : lang.code;
+                if (!code || code==='en') continue;
+                await capture(code+'/teach/'+id+'/work/','class/'+id+'-pupil-'+code,'.pupil');
+              }
+            }
+            for(const person of persons.filter(p=>p.on.some(o=>ids.includes(o.piece)))) await capture('person/'+person.slug+'/','profiles/'+person.slug,'main');
+          } finally { await browser.close(); }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: second-pass-review-renders
+          path: .shots/second-pass/
+          include-hidden-files: true
+      - name: Push exact validated draft revision
+        if: env.REVIEW_FINAL == '1'
+        run: git push --force-with-lease=refs/heads/review/gap-fidelity-second-pass:$GITHUB_SHA origin HEAD:refs/heads/review/gap-fidelity-second-pass

@@ -17,9 +17,9 @@ export interface Credit { people: Entry[]; note?: string; sources?: Source[] }
 /** Who made each piece. A piece with no named maker has no entry. */
 export const people: Record<string, Credit> = {
   'photochromic-paint': { people: [{ who: ["Amani Alkayyali","Yasha Iravantchi","Jaylin Herskovitz","Alanson P. Sample"], did: "Presented the UbiChromics system in 2022." }] },
-  'grating-light-valve': { people: [{ who: ['Olav Solgaard', 'Francisco S. A. Sandejas', 'David M. Bloom'], did: "Published the deformable grating modulator in 1992." }] },
+  'grating-light-valve': { people: [{ who: ['Olav Solgaard', 'Francisco S. A. Sandejas', 'David M. Bloom'], did: "Published the deformable grating modulator in 1992." }, { who: ['Raj B. Apte', 'Francisco S. A. Sandejas', 'William C. Banyai', 'David M. Bloom'], did: 'Published a study of grating light valves for high-resolution displays in 1994.' }], sources: [src('paper', 'Deformable Grating Light Valves for High Resolution Displays (1994)', 'https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf')] },
   'aerial-imaging-plate': { people: [{ who: ['Satoshi Maekawa', 'Kouichi Nitta', 'Osamu Matoba'], did: "Described and made an experimental mirror plate in 2006." }] },
-  'ferrofluid-display': { people: [{ who: ["Lubomyr T. Romankiw","Marko M. G. Slusarczuk","David A. Thompson"], did: "Named as inventors on the 1976 ferrofluid display patent." }] },
+  'ferrofluid-display': { people: [{ who: ["Lubomyr T. Romankiw","Marko M. G. Slusarczuk","David A. Thompson"], did: "Named as inventors on the 1976 ferrofluid display patent." }, { who: ['Sachiko Kodama', 'Minako Takeno'], did: 'Started work together on the ferrofluid sculpture project Protrude, Flow, in 2000.', aside: true }], sources: [src('reference', 'Sachiko Kodama, artist biography', 'https://www.sachikokodama.com/en/biography-en/'), src('archive', 'Kodama and Takeno, IAMAS Interaction 2001', 'https://www.iamas.ac.jp/interaction/i01/works/E/sachiko-minako.html'), src('reference', 'Protrude, Flow, installation record', 'https://www.sachikokodama.com/en/works/protrude-flow-installation/')] },
   'split-flap': {
     people: [
       { who: ['Gino Valle'], did: 'Designer credited with the form of the boards made by Solari.' },
