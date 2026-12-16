@@ -39,7 +39,10 @@ site = one(r'<link rel="canonical" href="([^"]+)"', pages[''])
 # a language is a folder at the top that has an About page of its own
 langs = sorted(p.split('/')[0] for p in pages if re.fullmatch(r'[a-z-]+/about/', p))
 lang_of = lambda path: path.split('/')[0] if path.split('/')[0] in langs else ''
-plain = lambda html: one(r'<main id="main" data-plain[^>]*>(.*?)</main>', html) or ''
+# Pages are immutable for this crawl. Extract the plain body once instead of
+# rescanning the entire HTML (including inline CSS) at every incoming link.
+bodies = {path: one(r'<main id="main" data-plain[^>]*>(.*?)</main>', html) or ''
+          for path, html in pages.items()}
 
 wrong, titles = [], defaultdict(list)
 
@@ -133,10 +136,10 @@ for path, html in sorted(pages.items()):
         for crumb in node.get('breadcrumb', {}).get('itemListElement', []):
             if crumb['item'][len(site):] not in pages:
                 wrong.append(f'{path}: a breadcrumb leads nowhere: {crumb["item"]}')
-        check_images(path, node, plain(html))
+        check_images(path, node, bodies[path])
     except (TypeError, ValueError, KeyError, IndexError) as e:
         wrong.append(f'{path}: its data cannot be read: {e}')
-    body = plain(html)
+    body = bodies[path]
     if body.count('<h1>') != 1:
         wrong.append(f'{path}: {body.count("<h1>")} main headings in the plain words')
     for href, tongue in re.findall(r'<a href="([^"]+)"( hreflang="[^"]+")?', body):
@@ -152,7 +155,7 @@ for path, html in sorted(pages.items()):
                 target = f"{embed[1] or ''}piece/{embed[2]}/"
         if '#in-class-' in target:
             target, anchor = target.split('#', 1)
-            if f'id="{anchor}"' not in plain(pages.get(target, '')):
+            if f'id="{anchor}"' not in bodies.get(target, ''):
                 wrong.append(f'{path}: missing class note at {href}')
         to = '' if target == './' else target
         if re.search(r'\.[a-z0-9]{2,5}$', to):
@@ -171,7 +174,7 @@ for lang in [''] + langs:
     top = lang + '/' if lang else ''
     seen, todo = {top}, [top]
     while todo:
-        for href in re.findall(r'<a href="([^"]+)"', plain(pages[todo.pop()])):
+        for href in re.findall(r'<a href="([^"]+)"', bodies[todo.pop()]):
             to = '' if href == './' else href
             if to in pages and to not in seen:
                 seen.add(to)
@@ -190,29 +193,29 @@ handouts = {p for p in pages if re.fullmatch(r'(?:[a-z-]+/)?teach/[a-z0-9-]+/(tr
 for path in handouts:
     prefix, activity = path.split('teach/')
     piece, kind, _ = activity.split('/')
-    label = plain(pages.get(f'{prefix}piece/{piece}/', ''))
+    label = bodies.get(f'{prefix}piece/{piece}/', '')
     block = one(f'id="in-class-{kind}"[^>]*>.*?</div>(.*?)</div>', label) or ''
     questions = re.findall(r'<p>.*?</p>', block, re.S)
-    if not questions or questions != re.findall(r'<p>.*?</p>', plain(pages[path]).split('<footer>')[0], re.S):
+    if not questions or questions != re.findall(r'<p>.*?</p>', bodies[path].split('<footer>')[0], re.S):
         wrong.append(f'{path}: missing class prompt from the label')
-    if '<meta name="robots" content="noindex">' not in pages[path] or 'class="pupil"' not in plain(pages[path]) or 'class="answers"' in plain(pages[path]):
+    if '<meta name="robots" content="noindex">' not in pages[path] or 'class="pupil"' not in bodies[path] or 'class="answers"' in bodies[path]:
         wrong.append(f'{path}: check pupil page, indexing and answers')
 # A translated activity needs the same preparation, pupil and teacher routes.
 def activities(prefix):
     return {p[len(prefix):] for p in handouts if p.startswith(prefix + 'teach/')}
 
-english_teacher = plain(pages.get('teach/', ''))
+english_teacher = bodies.get('teach/', '')
 english_activities = activities('')
 for prefix in [''] + [lang + '/' for lang in langs]:
     teaching = prefix + 'teach/'
     for path in (prefix, prefix + 'about/'):
-        if f'href="{teaching}"' not in plain(pages[path]):
+        if f'href="{teaching}"' not in bodies[path]:
             wrong.append(f'{path}: missing teacher entrance')
     if teaching not in pages or 'noindex' in pages[teaching]:
         wrong.append(f'{teaching}: missing or unlisted teacher index')
     if activities(prefix) != english_activities:
         wrong.append(f'{teaching}: pupil pages differ from the English set')
-    teacher = plain(pages.get(teaching, ''))
+    teacher = bodies.get(teaching, '')
     for marker in ('class="preparation"', 'class="desk-guide"', 'class="class-actions"'):
         if teacher.count(marker) != english_teacher.count(marker):
             wrong.append(f'{teaching}: incomplete activities at {marker}')
@@ -252,7 +255,7 @@ if not any(w.startswith('llms') for w in wrong):
         if path not in sections:
             wrong.append(f'llms-full.txt: no label for {path}')
             continue
-        name = flat(one(r'<h1>(.*?)</h1>', plain(pages[path])) or '')
+        name = flat(one(r'<h1>(.*?)</h1>', bodies[path]) or '')
         if sections[path] != name:
             wrong.append(f'llms-full.txt: {path} is called {sections[path]!r} there and {name!r} on its page')
         lead = flat(one(r'<meta name="description" content="([^"]*)"', pages[path]) or '')
