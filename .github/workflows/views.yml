@@ -1,0 +1,31 @@
+name: Exhibit comparison
+on:
+  push:
+    branches: ['validation/angles-535752f6']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: |
+          npm install --prefix "$RUNNER_TEMP/browser" playwright@1.62.1
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install chromium
+          npx vite --host 127.0.0.1 > "$RUNNER_TEMP/vite.log" 2>&1 &
+          export SITE=http://127.0.0.1:5173/
+          export PLAYWRIGHT="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs"
+          curl -fsS --retry 20 --retry-delay 1 --retry-connrefused "$SITE" -o /dev/null
+          export IDS=aerial-imaging-plate,grating-light-valve,ferrofluid-display,photochromic-paint OUT=shots
+          IDS=ferrofluid-display,photochromic-paint,aerial-imaging-plate node scripts/sample.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures
+          path: shots
