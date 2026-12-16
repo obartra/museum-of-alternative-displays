@@ -1,0 +1,110 @@
+name: Finish approved tour recordings
+on:
+  push:
+    branches: ['validation/finish-tour-0089044']
+permissions:
+  contents: write
+  actions: write
+concurrency: tour-audio
+jobs:
+  record:
+    if: github.event.created && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      EXPECTED_HEAD: 0089044deed35d537e5e9394b3ace742ec78499d
+      EXPECTED_BASE: a0efb4008917d2ecdf3e825828aa4aeb52b2ad6b
+      TARGET_BRANCH: review/womens-tour-new-stops
+      VALIDATION_BRANCH: validation/finish-tour-0089044
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify the approved source and repair saved caption timings
+        id: prep
+        run: |
+          test "$(git rev-parse HEAD^)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse "$EXPECTED_HEAD^")" = "$EXPECTED_BASE"
+          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | cut -f1)" = "$EXPECTED_HEAD"
+          npm ci
+          npm run i18n:sync
+          git diff --exit-code --stat -- po
+          npm run i18n
+          npx tsx scripts/repair-resumed-tour-captions.ts
+          npm run check
+          npx tsx scripts/tour-audio.ts --dry | tee "$RUNNER_TEMP/before"
+          grep -F 'Would send 85,012 characters' "$RUNNER_TEMP/before"
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          command -v ffprobe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cat > "$RUNNER_TEMP/save" <<'EOF'
+          set -euo pipefail
+          git add -- public/tour src/data/tour-audio.json
+          if ! git diff --cached --quiet; then
+            git commit -qm "Save completed tour recordings"
+            git push origin "HEAD:refs/heads/$VALIDATION_BRANCH"
+          fi
+          EOF
+          bash "$RUNNER_TEMP/save"
+      - name: Record only missing and stale ElevenLabs parts
+        id: paid
+        continue-on-error: true
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          test -n "$ELEVENLABS_API_KEY"
+          # Never enable or extend billing. Stop before paid calls if legacy overage is enabled.
+          node --input-type=module <<'JS'
+          const r = await fetch('https://api.elevenlabs.io/v1/user/subscription', {headers: {'xi-api-key': process.env.ELEVENLABS_API_KEY}});
+          if (r.ok) {
+            const s = await r.json();
+            if (s.max_credit_limit_extension === 'unlimited' || Number(s.max_credit_limit_extension) > 0) {
+              console.error('Overage billing is enabled; no recordings requested.');
+              process.exit(1);
+            }
+          } else if (r.status === 401 || r.status === 403) {
+            console.log('Subscription information is unavailable to this key; using the existing provider quota.');
+          } else {
+            console.error('Unable to verify subscription: HTTP ' + r.status);
+            process.exit(1);
+          }
+          JS
+          trap 'bash "$RUNNER_TEMP/save"' EXIT
+          npx tsx scripts/tour-audio.ts 2>&1 | tee "$RUNNER_TEMP/record.log"
+      - name: Preserve every completed recording
+        if: always() && steps.prep.outcome == 'success'
+        run: bash "$RUNNER_TEMP/save"
+      - name: Inventory remaining parts
+        if: always() && steps.prep.outcome == 'success' && !cancelled()
+        run: |
+          npx tsx scripts/tour-audio.ts --dry | tee "$RUNNER_TEMP/pending"
+          if test -f "$RUNNER_TEMP/record.log" && grep -qi 'quota_exceeded' "$RUNNER_TEMP/record.log"; then
+            echo 'Provider quota exhausted. The remaining parts require more prepaid credits.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save to draft PR without changing approved text
+        id: integrate
+        if: success() && steps.prep.outcome == 'success'
+        run: |
+          # Only the temporary workflow and the generated audio are allowed to differ.
+          git diff --name-only -z "$EXPECTED_HEAD" HEAD | python3 -c 'import sys; p=sys.stdin.buffer.read().split(b"\0"); allowed={b".github/workflows/approved-record-finish.yml",b"scripts/repair-resumed-tour-captions.ts",b"scripts/tour/cues.ts",b"src/data/tour-audio.json"}; bad=[x for x in p if x and x not in allowed and not x.startswith(b"public/tour/")]; assert not bad, bad'
+          git rm --cached -- '.github/workflows/approved-record-finish.yml' 'scripts/repair-resumed-tour-captions.ts'
+          tree=$(git write-tree)
+          git diff --name-only -z "$EXPECTED_HEAD" "$tree" | python3 -c 'import sys; p=sys.stdin.buffer.read().split(b"\0"); allowed={b"scripts/tour/cues.ts",b"src/data/tour-audio.json"}; bad=[x for x in p if x and x not in allowed and not x.startswith(b"public/tour/")]; assert not bad, bad'
+          msg=$(git show -s --format=%B "$EXPECTED_HEAD")
+          new=$(printf '%s\n' "$msg" | git commit-tree "$tree" -p "$EXPECTED_BASE")
+          git push --force-with-lease="refs/heads/$TARGET_BRANCH:$EXPECTED_HEAD" origin "$new:refs/heads/$TARGET_BRANCH"
+          echo "Saved partial or complete recordings on draft PR head $new." >> "$GITHUB_STEP_SUMMARY"
+          echo "head=$new" >> "$GITHUB_OUTPUT"
+      - name: Validate the exact draft head once
+        if: steps.integrate.outputs.head != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$TARGET_BRANCH" = 'review/womens-tour-new-stops'
+          test "$(git ls-remote origin "refs/heads/$TARGET_BRANCH" | cut -f1)" = '${{ steps.integrate.outputs.head }}'
+          gh workflow run deploy.yml --ref "$TARGET_BRANCH"
