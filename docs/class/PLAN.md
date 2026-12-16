@@ -23,6 +23,18 @@ The age filter requires the entire group to fit. There are 4 matches for ages 9 
 
 See the [trial checks](WRITING.md#check-the-route-through-a-lesson). Before using the activities with pupils, an adult should run each desk setup with the actual materials and record setup time separately in the [desk trial log](review/trial/desk-trials.csv). The [preparation guide](review/trial/ghost.pdf) is an example of a teacher print. Stop if the effect is unreliable or a safety warning is missing. No outreach has taken place. The earlier decisions below describe earlier drafts.
 
+
+## Four second-pass exhibits (15 December 2026, draft)
+
+One calculation per new exhibit, subject to catalogue, print and phone review. The tasks avoid physical laser, pigment, ferrofluid and fabricated mirror apparatus. No classroom trial is claimed.
+
+- Ferrofluid: use the selection and one-step-per-rotation principle of US3972595A, claim 1 and the description of selectors. Reverse the input order for a five-cell target. Cut the direction-only prediction (Copy) and the real-liquid experiment (Desk).
+- GLV: use Apte et al. 1994, figure 1 and discussion on p. 1, with 42% per first order in the stated example. Calculate an optical loss budget, not the model's efficiency. Cut an exact angle measurement on the enlarged model (True) and a laser demonstration (Desk).
+- Paint: use the UbiChromics 2022 reported maximum of 16 minutes, not a guaranteed material lifetime. Compare two hypothetical exposure times; the model's accelerated fading sequence is illustration. Cut pigment testing (Desk and Source) and a generic brightness comparison (Swap).
+- Aerial plate: use Maekawa, Nitta and Matoba 2006, plane-symmetric real image and reversed depth. Place two hypothetical points at 12 and 18 cm and draw their image positions. Cut a direct model distance measurement (True) and a fabricated micro-mirror experiment (Desk).
+
+The new notes are not yet classroom tested. Verify all 15 language groups, English pupil and teacher prints and phone layout before calling them validated.
+
 ## Round 2 decisions
 
 There are 54 English notes on 49 pieces. The tags now belong to the note. For example, the holes in the colour tube teach areas of circles, while the turning beads teach what reversing an electric field does. The topic headings and selection decisions below are the original planning record. This review supersedes them.

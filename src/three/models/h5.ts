@@ -647,19 +647,39 @@ function segment(c: CanvasRenderingContext2D, x: number, y: number, w: number, h
 export function photochromicPaint(): Built {
   const root=G.group(), Y=0.91,W=2.12,H=1.16;
   const s=screen(512,280), c=s.ctx, paint=new THREE.MeshStandardMaterial({map:s.tex,roughness:0.94,metalness:0});
-  root.add(G.rbox(W+0.18,0.075,0.73,0.02,M.dark(),[0,0.0375,0]));
+  // One continuous base carries the screen and the writer's swivel support.
+  const base=G.rbox(W+0.18,0.075,1.16,0.02,M.dark(),[0,0.0375,0.20]);
+  base.name='Photochromic instrument base';root.add(base);
   root.add(G.box(W,H,0.12,M.plastic(0xe7dfd1,0.96),[0,Y,-0.10],0.008));
   root.add(G.box(W-0.012,H-0.012,0.008,paint,[0,Y,-0.036],0));
   for(const x of [-0.81,0.81])root.add(G.box(0.09,0.3,0.16,M.steel(),[x,0.19,-0.12],0.01));
   // A small writer on an angled support stands in front of the painted board.
-  const writer=G.group();
-  writer.add(G.rbox(0.38,0.16,0.27,0.025,M.dark()),G.cyl(0.038,0.035,M.steel(),[0,0.09,0]));
-  const indicator=G.sph(0.018,M.glow(0xa477ff,2),[0,0.01,0.135],12);writer.add(indicator);
+  const writer=G.group();writer.name='Photochromic writer';
+  // Co-located projector and depth sensor, as in the UbiChromics room-scale prototype.
+  // The enclosure is a schematic, not a replica of the laboratory hardware.
+  writer.add(G.rbox(0.38,0.16,0.27,0.025,M.dark()));
+  const lens=G.cyl(0.038,0.035,M.steel(),[0,0,0.145],24);
+  lens.rotation.x=Math.PI/2;
+  lens.name='Writing aperture';
+  writer.add(lens,G.sph(0.026,M.glass(0x53617b,0.18),[0,0,0.163],16));
+  writer.add(G.rbox(0.12,0.055,0.035,0.008,M.dark(),[0.118,0,0.146]));
+  for(const x of [0.08,0.118,0.156]) writer.add(G.sph(0.013,M.glass(0x53617b,0.18),[x,0,0.167],12));
+  const indicator=G.sph(0.012,M.glow(0xa477ff,2),[-0.15,0.055,0.14],12);writer.add(indicator);
   indicator.name = "Write indicator";
-  writer.position.set(-0.77,0.25,0.52);root.add(writer);
-  root.add(G.box(0.1,0.17,0.14,M.steel(),[-0.77,0.12,0.52],0.01));
+  writer.position.set(-0.77,0.25,0.52);
+  writer.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(0,Y,-0.036).sub(writer.position).normalize());
+  root.add(writer);
+  // The room-scale installation uses a swivel-mounted writer. This is an enlarged
+  // demonstration mount, not a claimed reproduction of its ceiling-mounted actuator.
+  const pivot=new THREE.Vector3(0,-0.105,0).applyQuaternion(writer.quaternion).add(writer.position);
+  const foot=G.rbox(0.18,0.04,0.16,0.01,M.steel(),[pivot.x,0.095,pivot.z]);
+  foot.name='Photochromic swivel foot';
+  root.add(foot,G.rod([pivot.x,0.115,pivot.z],[pivot.x,pivot.y,pivot.z],0.027,M.dark(),16),
+    G.sph(0.033,M.steel(),[pivot.x,pivot.y,pivot.z],20));
+  const lock=G.cyl(0.020,0.045,M.dark(),[pivot.x+0.035,pivot.y-0.012,pivot.z],16);
+  lock.rotation.z=Math.PI/2;root.add(lock);
   let frame=-1, text=now().hhmm, cycle=-1;
-  return {root,inDark:'vanishes',view:[12,12],surface:s.canvas,views: {paint:{at:[0,Y+0.05,1.44],to:[0,Y,-0.03],fov:34}},
+  return {root,inDark:'vanishes',view:[12,12],surface:s.canvas,views: {paint:{at:[1.03,1.44,2.88],to:[-0.03,0.79,0.12],fov:44}},
     update:({t})=>{
       // Recompute at 20 Hz, not once per animation frame.
       const k=Math.floor(t*20);if(k===frame)return;frame=k;
@@ -671,14 +691,17 @@ export function photochromicPaint(): Built {
       for(let y=0;y<d.h;y++)for(let x=0;x<d.w;x++){
         if(!d.on(x,y))continue;
         const write=(x+0.5)/d.w;if(write>sweep)continue;
-        const age=Math.max(0,phase-8), strength=Math.max(0,1-age/5.4);
+        // Each column starts fading after its own exposure, not at one global instant.
+        // The seconds are an accelerated teaching cycle, not measured pigment kinetics.
+        const age=Math.max(0,phase-write*2.2-7), strength=Math.max(0,1-age/4.2);
         c.globalAlpha=strength*0.9;c.fillStyle='#583d83';
         c.beginPath();c.arc(ox+(x+0.5)*p,oy+(y+0.5)*p,p*0.44,0,Math.PI*2);c.fill();
       }
       c.globalAlpha=1;
       // An indicator on the writer, not an invented visible beam through air.
       indicator.visible=sweep<1;
-      writer.rotation.y=-(sweep-0.5)*0.42;
+      // The projector's local +Z optical axis faces the painted surface.
+      writer.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),new THREE.Vector3(0,Y,-0.036).sub(writer.position).normalize());
       s.tex.needsUpdate=true;
     },
   };

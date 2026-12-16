@@ -5,6 +5,20 @@ import type { Source } from './schema';
  * They are added to the sources of the piece's People section. docs/people/CURATOR.md has the record of the audit.
  */
 export const auditSources: Record<string, Source[]> = {
+  "aerial-imaging-plate": [
+    {"kind":"paper","label":"Maekawa, Nitta and Matoba, Transmissive optical imaging device with micromirror array (2006)","url":"https://doi.org/10.1117/12.690574"},
+  ],
+  "grating-light-valve": [
+    {"kind":"paper","label":"Solgaard, Sandejas and Bloom, Deformable grating optical modulator (1992)","url":"https://doi.org/10.1364/OL.17.000688"},
+    {"kind":"paper","label":"Apte, Sandejas, Banyai and Bloom, Deformable grating light valves for high resolution displays (1994), publication record","url":"https://doi.org/10.31438/trf.hhl1994.1"},
+  ],
+  "ferrofluid-display": [
+    {"kind":"paper","label":"Romankiw, Slusarczuk and Thompson, Liquid Magnetic Bubbles (1975)","url":"https://research.ibm.com/publications/liquid-magnetic-bubbles"},
+    {"kind":"patent","label":"Romankiw, Slusarczuk and Thompson, Ferrofluid display, US patent 3,972,595 (1976)","url":"https://patents.google.com/patent/US3972595A/en"},
+  ],
+  "photochromic-paint": [
+    {"kind":"paper","label":"Alkayyali, Iravantchi, Herskovitz and Sample, UbiChromics (2022)","url":"https://doi.org/10.1145/3567714"},
+  ],
   "flip-disc": [
     { kind: "patent", label: "Taylor and Winrow, US patent 3,303,494, Magnetically operated signs, Ferranti-Packard", url: "https://patents.google.com/patent/US3303494" },
     { kind: "paper", label: "Vardalas, From DATAR to the FP-6000 Computer, IEEE Annals of the History of Computing, volume 16, number 2 (1994)", url: "https://ewh.ieee.org/reg/7/millennium/fp6000/fp6000_datar.html" },
