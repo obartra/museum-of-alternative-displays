@@ -83,9 +83,9 @@ export const h7: Piece[] = [
     year: 1948, yearText: 'conceived 1947, published 1948', origin: 'Dennis Gabor, British Thomson-Houston, Rugby, England',
     status: 'niche', statusNote: 'Static holograms are everyday objects, for example on bank cards. A holographic video display is still a research problem.',
     principle: 'directs', needs: ['depth'],
-    lead: 'A hologram records the light itself, not a picture: lit correctly, the plate sends out the same light waves that the object did.',
+    lead: 'A hologram records an interference pattern made by light waves: lit correctly, the plate sends out the same light waves that the object did.',
     how: [
-      'A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records the microscopic pattern of stripes that results.',
+      'A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves.',
       'When the laser shines on the developed plate, the stripes bend the light back into the original waves. Looking through the plate is then optically the same as looking at the object. The object has depth, it shifts as you move, and your eye focuses on it at its real distance.',
       'Gabor conceived the method in 1947 to improve electron microscopes and published it in 1948. The Nobel Prize of 1971 was for its invention and development. The method needed the laser. In 1962, Leith and Upatnieks in the United States and Denisyuk in the Soviet Union made the first practical holograms of solid objects.',
     ],
