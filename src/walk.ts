@@ -63,6 +63,7 @@ const LOOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7
 
 export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   let lightsOn = o.lights, closed = false;
+  let benchmark = !o.start && !o.tour && new URLSearchParams(location.search).get('benchmark') === 'walk';
   const coarse = matchMedia('(pointer: coarse)').matches, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const names = Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name]));
   // the second line of each plate: the first people named for the piece as its makers, and its year
@@ -75,7 +76,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   host.innerHTML = `
 <div class="walk__view" id="walk-view">
   <img class="walk__still" id="walk-still" src="${still(lightsOn, 800)}" srcset="${still(lightsOn, 800)} 800w, ${still(lightsOn, 1600)} 1600w" sizes="100vw" width="1600" height="900" alt="${tx('walk.still')}" fetchpriority="high" decoding="async">
-  <button type="button" class="btn walk__start" id="walk-start"${o.auto ? ' hidden' : ''}>${tx('walk.start')}</button>
+  <button type="button" class="btn walk__start" id="walk-start"${o.auto && !benchmark ? ' hidden' : ''}>${tx('walk.start')}</button>
   <p class="walk__hint" id="walk-hint"></p>
   <p class="walk__note" id="walk-note" role="status"></p>
   <div class="walk__who" id="walk-who" role="group" aria-label="${tx('walk.who')}" hidden></div>
@@ -152,6 +153,8 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
 
   type Gallery = import('./three/walk/gallery').Gallery;
   let gallery: Gallery | null = null, canvas: HTMLCanvasElement | null = null, begun = false, raf = 0, trailNow: string[] | undefined;
+  let releaseBenchmark: (() => void) | undefined;
+  let benchmarkInterrupted = false;
   /** The piece the visitor last stood in front of: where the address points. */
   let last = o.start && plan.placeOf(o.start) ? o.start : '';
   /**
@@ -160,6 +163,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
    * full view has to land on this very page: `anyway` is for the moment that step has been taken.
    */
   const mark = (anyway = false) => {
+    if (benchmark) return;
     if (guide.tour && !closed) keepStop(guide.tour, guide.part);
     const now = nameNow();
     if (closed || (!anyway && host.classList.contains('is-full')) || !/^(walk|tour)/.test(now)) return;
@@ -301,7 +305,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     begun = true;
     startBtn.hidden = true;
     // a visitor who has started the walk once in this tab gets it back by itself, after Back from a page opened in it
-    try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ }
+    if (!benchmark) { try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ } }
     window.clearTimeout(quieting); hint.style.opacity = '';
     hint.textContent = t('walk.loading');
     try {
@@ -336,15 +340,46 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       if (waiting) { gallery.goPiece(waiting.piece, true, waiting.stand); waiting = undefined; }
       tell(gallery.where);
       gallery.follow(trailNow);
-      gallery.start();
+      if (benchmark) {
+        // Keep the existing translated walk start control and show one copyable JSON report.
+        const abort = () => gallery?.endBenchmark('interrupted');
+        const events = ['pointerdown', 'keydown', 'change', 'wheel', 'touchmove'] as const;
+        const release = () => { for (const event of events) document.removeEventListener(event, abort, true); window.removeEventListener('blur', abort); releaseBenchmark = undefined; };
+        releaseBenchmark = release;
+        const meter = document.createElement('progress');
+        meter.max = 95; meter.value = 0; meter.style.width = '100%';
+        meter.setAttribute('aria-label', t('walk.start'));
+        view.after(meter);
+        gallery.beginBenchmark((json) => {
+          release(); meter.remove(); benchmark = false;
+          if (closed) return;
+          const panel = document.createElement('section');
+          const result = document.createElement('textarea');
+          result.readOnly = true; result.rows = 12; result.style.width = '100%';
+          result.setAttribute('aria-label', 'JSON'); result.value = json;
+          const copy = document.createElement('button');
+          copy.type = 'button'; copy.className = 'btn'; copy.textContent = t('embed.copy');
+          copy.addEventListener('click', () => {
+            if (navigator.clipboard?.writeText) {
+              void navigator.clipboard.writeText(result.value).catch(() => { result.focus(); result.select(); });
+            } else { result.focus(); result.select(); }
+          });
+          panel.append(result, copy); view.after(panel);
+          panel.scrollIntoView({ block: 'nearest' });
+        }, (seconds) => { meter.value = seconds; });
+        for (const event of events) document.addEventListener(event, abort, { capture: true, once: true });
+        window.addEventListener('blur', abort, { once: true });
+        if (document.hidden || benchmarkInterrupted) gallery.endBenchmark('interrupted');
+      }
+      if (!document.hidden) gallery.start();
       const held = hand.held();
-      if (held) gallery.grab(held);
+      if (held && !benchmark) gallery.grab(held);
       track();
       requestAnimationFrame(() => { canvas!.classList.add('is-live'); window.setTimeout(() => { if (!closed) stillImg.hidden = true; }, 500); });
       for (const b of host.querySelectorAll<HTMLButtonElement>('[data-walk]')) b.disabled = false;
       zoomEl.hidden = false; for (const b of steps) b.hidden = false;
       layPad();
-      hint.textContent = t(coarse ? 'walk.hint.touch' : 'walk.hint.keys');
+      hint.textContent = benchmark ? '' : t(coarse ? 'walk.hint.touch' : 'walk.hint.keys');
       if (guide.tour) quiet(4500);
       if (!coarse) canvas.focus({ preventScroll: true });
       // a headset, where there is one
@@ -476,6 +511,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   const padUp = (e: Event) => hold(e, false);
   const padKey = (e: KeyboardEvent) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); hold(e, e.type === 'keydown'); } };
   const onHide = () => {
+    if (benchmark && document.hidden) benchmarkInterrupted = true;
     near.rest(document.hidden);
     if (document.hidden) gallery?.stop(); else if (!closed && !near.piece) gallery?.start();
   };
@@ -527,7 +563,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   document.addEventListener('visibilitychange', onHide);
 
   tell({ hall: o.start ? pieceById(o.start)?.hall ?? 1 : 1 });
-  if (o.auto) { if (guide.tour && o.asked && small()) setFull(true); else void go(); }
+  if (o.auto && !benchmark) { if (guide.tour && o.asked && small()) setFull(true); else void go(); }
 
   return {
     setLights(on) {
@@ -539,6 +575,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     },
     close() {
       closed = true;
+      releaseBenchmark?.();
       cancelAnimationFrame(raf);
       window.clearTimeout(quieting);
       if (host.classList.contains('is-full')) { host.classList.remove('is-full'); document.body.style.overflow = ''; for (const el of document.querySelectorAll<HTMLElement>('body > .vh, .top, .foot')) el.inert = false; }

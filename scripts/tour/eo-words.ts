@@ -26,6 +26,10 @@ const names: Record<string, string> = {
   'Walter': 'Valter', 'Hess': 'Hes', 'Willis': 'Vilis', 'Black': 'Blek', 'White': 'Ŭajt',
   'Imitates': 'Imitejts', 'Sutherland': 'Saderlend', 'Sproull': 'Spraŭl', 'Achilefu': 'Aĉilefu',
   'Washington': 'Vaŝington',
+  'Sachiko Kodama': 'Saĉiko Kodama', 'Minako Takeno': 'Minako Takeno',
+  'Protrude, Flow': 'Protrud Floŭ', 'Amani Alkayyali': 'Amani Alkajali',
+  'Jaylin Herskovitz': 'Ĝejlin Herskovic', 'UbiChromics': 'Jubikromiks',
+  'Landsat': 'Landsat', 'Lotte': 'Lote',
 };
 
 const unit = ['', 'unu', 'du', 'tri', 'kvar', 'kvin', 'ses', 'sep', 'ok', 'naŭ'];
