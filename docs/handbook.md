@@ -503,13 +503,37 @@ shows (`site.picture.alt`). Every page also tells a search engine that it may sh
 All of this has been run in a test browser on a desk machine. It has not been tried on a phone. On an
 iPhone in particular, how the bar at the top of an installed copy looks by night is not known.
 
+## Measuring the walk on a phone
+
+On a build containing the walk diagnostic, open `/?benchmark=walk#walk` at the
+site's address. Hold the phone in the orientation you want to test, tap Start
+the walk, and leave the page alone. On the first frame after at least five seconds of warmup, the camera
+travels along the centre aisle of all seven halls for 90 seconds, turning to
+look at the pieces. Copy the JSON report using the button below the picture
+(or select and copy the text).
+
+The report records intervals between calls to the renderer's frame loop,
+not GPU timings or the times pictures actually reached the display. Mobile
+quality selection and adaptive resolution remain enabled. It records the
+render pixel ratios, the steady-state live-model target, its actual cap (one extra model may overlap during a fade), the largest number of attached models encountered, and actual warmup duration, as
+well as median, 95th and 99th percentile intervals and the number over 50 ms.
+A hidden page, changed viewport or pixel ratio, changed lighting, lost graphics context or other interaction makes
+the run invalid. The report includes the site's build mark. Run again in the
+other orientation or at night if comparing those conditions.
+
+The gap-branch browser test exercises the full 90-second measured route following warmup and an
+interrupted run in Chromium with a mobile device profile and software WebGL.
+Its report is a functional regression check, not a measurement of iPhone or
+other phone hardware. This does not test a headset or a room view.
+
 ## Known gaps
 
 - Run `npm run validate` to see which pieces rely only on encyclopaedia articles.
 - The models were reviewed against text sources, not against photographs. See
   `docs/model-review.md` for the scores and what is still open.
 - The walk has been run in a test browser that draws in software and once on a desk
-  machine's graphics chip. How fast it runs on a phone has not been measured.
+  machine's graphics chip. A walk diagnostic is available to record frame intervals.
+  How fast it runs on a phone has not been measured.
 - The headset view of the walk and the room view of a piece (`src/three/ar.ts`) have been
   tried in an emulated headset ([IWER](https://github.com/meta-quest/immersive-web-emulation-runtime)),
   not on a real one and not on a phone. In the emulator there are no surfaces to find, so the

@@ -109,7 +109,7 @@ export function goTo(href: string): void {
   const url = new URL(href, document.baseURI);
   // what a visitor has asked of this visit in the address, such as `?gl=off`, stays with them
   for (const [key, value] of new URLSearchParams(location.search)) {
-    if (key === 'class' || key.startsWith('class.')) continue;
+    if (key === 'class' || key.startsWith('class.') || key === 'benchmark') continue;
     if (key !== 'view' && key !== 'lights' && !url.searchParams.has(key)) url.searchParams.set(key, value);
   }
   const next = placeOf(url);
