@@ -3464,6 +3464,18 @@ msgstr "如果发现说明有误，或者你手里有更好的资料，请{a}告
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal"
+msgid "Request portrait removal"
+msgstr "申请移除肖像"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal.1"
+msgid "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request."
+msgstr "请将人物姓名或其页面链接发送至 {email}。我们会尽快下架肖像，并在审核申请期间保持下架状态。"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.thanks"
 msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
 msgstr "“另类显示技术综览”这个想法出自Blair Neal，他那份{a}以此为名的指南{/a}从2015年延续至今。字体：Lettersoup的Sofia Sans和Sofia Sans Extra Condensed，ParaType的PT Mono。"

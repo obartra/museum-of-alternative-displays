@@ -3469,6 +3469,18 @@ msgstr "라벨에 틀린 내용이 있거나 더 좋은 출처를 알고 계시�
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal"
+msgid "Request portrait removal"
+msgstr "초상화 삭제 요청"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal.1"
+msgid "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request."
+msgstr "인물의 이름이나 해당 페이지 링크를 {email}로 보내 주세요. 요청을 검토하는 동안 초상화를 신속히 비공개로 전환하겠습니다."
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.thanks"
 msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
 msgstr "대안 디스플레이를 두루 살펴본다는 생각은 블레어 닐의 것으로, {a}같은 이름의 안내서{/a}가 2015년부터 이어지고 있습니다. 글꼴: Lettersoup의 Sofia Sans와 Sofia Sans Extra Condensed, ParaType의 PT Mono."
