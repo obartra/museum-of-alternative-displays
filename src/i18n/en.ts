@@ -187,6 +187,8 @@ export const en = {
   'about.credits.1': '{n} archive pictures and films, all hosted here and none changed beyond what each line says.',
   'about.corrections': 'Corrections',
   'about.corrections.1': 'If something on a label is wrong, or you hold a better source, {a}report it{/a}.',
+  'about.removal': 'Request portrait removal',
+  'about.removal.1': "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request.",
   'about.thanks': "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType.",
   'about.room': 'The building',
   'about.room.1': 'The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block.',

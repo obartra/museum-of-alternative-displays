@@ -3466,6 +3466,18 @@ msgstr "Jeśli coś w opisie jest błędne albo masz lepsze źródło, {a}zgło�
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal"
+msgid "Request portrait removal"
+msgstr "Poproś o usunięcie portretu"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal.1"
+msgid "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request."
+msgstr "Napisz na adres {email}, podając imię i nazwisko osoby lub link do jej strony. Niezwłocznie usuniemy portret na czas rozpatrywania prośby."
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.thanks"
 msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
 msgstr "Pomysł przeglądu alternatywnych wyświetlaczy pochodzi z {a}przewodnika o tej nazwie{/a}, który od 2015 roku prowadzi Blair Neal. Kroje pisma: Sofia Sans i Sofia Sans Extra Condensed od Lettersoup, PT Mono od ParaType."

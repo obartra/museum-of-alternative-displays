@@ -3465,6 +3465,18 @@ msgstr "Staat er iets fout op een tekstbordje, of heb je een betere bron, {a}mel
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal"
+msgid "Request portrait removal"
+msgstr "Verwijdering van het portret aanvragen"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal.1"
+msgid "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request."
+msgstr "Mail de naam van de persoon of de link naar de pagina naar {email}. We halen het portret zo snel mogelijk offline terwijl we je verzoek beoordelen."
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.thanks"
 msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
 msgstr "Het idee voor een overzicht van alternatieve displays komt van Blair Neal, van wie de {a}gids Survey of Alternative Displays{/a} sinds 2015 bestaat. Lettertypen: Sofia Sans en Sofia Sans Extra Condensed van Lettersoup, PT Mono van ParaType."

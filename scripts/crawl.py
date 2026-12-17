@@ -143,6 +143,10 @@ for path, html in sorted(pages.items()):
     if body.count('<h1>') != 1:
         wrong.append(f'{path}: {body.count("<h1>")} main headings in the plain words')
     for href, tongue in re.findall(r'<a href="([^"]+)"( hreflang="[^"]+")?', body):
+        if href.startswith('mailto:'):
+            if not re.fullmatch(r"mailto:portraits@altdisplays\.com(?:\?subject=(?:[A-Za-z0-9_.!~*()'-]|%[0-9A-F]{2})+)?", href.replace('&#39;', "'")) or re.search(r'%0[AD]', href, re.I):
+                wrong.append(f'{path}: invalid portrait email link: {href}')
+            continue
         if re.match(r'https?:', href):
             continue
         # A named view and a guided walk are states of the page at the path.

@@ -23,7 +23,7 @@ import { findKept, greet, hush, justAsked, keepTrail, preview, resumed, spokenMi
 import { classVisit, goTo, langOfAddress, leaveAsSent, pictureAddress, link, nameNow, settle, typedPath, wirePlaces } from './place';
 import { viewsOf } from './data/views';
 import { archiveCount, archiveSection, creditsList, wireArchive } from './archive';
-import { elsewhereItem, lifeOf, portraitCredit, sourceItems } from './profile';
+import { elsewhereItem, lifeOf, portraitCredit, portraitEmail, sourceItems } from './profile';
 import { appFoot, appHtml, wireApp } from './app';
 import { keepHtml, showKeep, wireKeep } from './keep';
 import { AUTHOR, LICENCE, REPO } from './site';
@@ -1195,6 +1195,7 @@ function about(): void {
       <h2 class="h-sec">${tx('about.licence')}</h2>
       <p>${rich('about.licence.1', { a: LICENCE }, { name: AUTHOR })}</p>
       <p>${tx('about.licence.2')}</p>
+      <p>${tx('about.removal.1', { email: portraitEmail }).replace(portraitEmail, `<a href="mailto:${portraitEmail}">${portraitEmail}</a>`)}</p>
       <p class="small muted">${rich('about.thanks', { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
       <p class="small muted">${tx('about.author', { name: AUTHOR })}</p>
       <p class="small muted">${tx('about.counted')}</p>

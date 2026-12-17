@@ -3471,6 +3471,18 @@ msgstr "Se io sur etikedo estas malĝusta, aŭ se vi havas pli bonan fonton, {a}
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal"
+msgid "Request portrait removal"
+msgstr "Peti forigon de la portreto"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal.1"
+msgid "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request."
+msgstr "Skribu al {email} kun la nomo de la persono aŭ ligilo al ties paĝo. Ni tuj forigos la portreton dum ni ekzamenas vian peton."
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.thanks"
 msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
 msgstr "La ideo fari superrigardon de alternativaj vidigiloj estas de Blair Neal, kies {a}gvidilo kun tiu nomo{/a} ekzistas ekde 2015. Tiparoj: Sofia Sans kaj Sofia Sans Extra Condensed de Lettersoup, PT Mono de ParaType."

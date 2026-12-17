@@ -3470,6 +3470,18 @@ msgstr "Si quelque chose est faux sur une fiche, ou si vous détenez une meilleu
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal"
+msgid "Request portrait removal"
+msgstr "Demander le retrait du portrait"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal.1"
+msgid "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request."
+msgstr "Écrivez à {email} en indiquant le nom de la personne ou le lien vers sa page. Nous retirerons rapidement le portrait pendant l’examen de votre demande."
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.thanks"
 msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
 msgstr "L’idée de recenser les afficheurs alternatifs revient à Blair Neal, dont le {a}guide de ce nom{/a} existe depuis 2015. Polices : Sofia Sans et Sofia Sans Extra Condensed de Lettersoup, PT Mono de ParaType."

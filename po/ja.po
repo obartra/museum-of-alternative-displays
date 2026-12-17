@@ -3469,6 +3469,18 @@ msgstr "ラベルに誤りがある場合や、より良い出典をお持ちの
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal"
+msgid "Request portrait removal"
+msgstr "肖像画の削除を依頼する"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal.1"
+msgid "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request."
+msgstr "人物名またはその人のページへのリンクを {email} にお送りください。ご依頼の確認中は、速やかに肖像画を非公開にします。"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.thanks"
 msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
 msgstr "オルタナティブ・ディスプレイを概観するという発想はブレア・ニールによるもので、その{a}同名のガイド{/a}は2015年から公開されています。書体：Lettersoup の Sofia Sans と Sofia Sans Extra Condensed、ParaType の PT Mono。"

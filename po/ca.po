@@ -3469,6 +3469,18 @@ msgstr "Si en una fitxa hi ha res equivocat, o si tens una font millor, {a}fes-n
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal"
+msgid "Request portrait removal"
+msgstr "Demana que es retiri el retrat"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal.1"
+msgid "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request."
+msgstr "Per demanar que es retiri un retrat, escriu a {email} amb el nom de la persona o l’enllaç a la seva pàgina. El retirarem al més aviat possible mentre revisem la sol·licitud."
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.thanks"
 msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
 msgstr "La idea de fer un inventari de pantalles alternatives és de Blair Neal, que publica des del 2015 la guia {a}Survey of Alternative Displays{/a}. Tipografies: Sofia Sans i Sofia Sans Extra Condensed, de Lettersoup, i PT Mono, de ParaType."
