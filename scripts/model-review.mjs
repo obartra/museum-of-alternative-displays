@@ -126,6 +126,11 @@ async function checkModels({ ids, details }) {
         }
       });
     };
+    if (['ferrofluid-display', 'grating-light-valve', 'photochromic-paint', 'aerial-imaging-plate'].includes(id)) {
+      check(piece.views?.study, 'missing mechanism study');
+      const study = piece.views.study;
+      check([...study.at, ...study.to, study.fov].every(Number.isFinite), 'invalid study camera');
+    }
     const detail = details[id];
     check(detail?.camera?.length === 7 && detail.camera.every(Number.isFinite), 'detail camera');
     const [x, y, z, tx, ty, tz, fov] = detail.camera;

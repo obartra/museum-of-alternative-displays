@@ -5629,6 +5629,12 @@ msgctxt "piece.ferrofluid-display.view.drops.hint"
 msgid "The enlarged droplets travel together along the rows."
 msgstr "Las gotas ampliadas avanzan juntas por las filas."
 
+#: hall-1/ferrofluid-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.ferrofluid-display.view.study.label"
+msgid "Minute digits"
+msgstr "Dígitos de los minutos"
+
 #: hall-2/cathode-ray-tube
 #. Name of a piece.
 msgctxt "piece.cathode-ray-tube.name"
@@ -9985,6 +9991,12 @@ msgctxt "piece.grating-light-valve.view.ribbons.hint"
 msgid "Alternate ribbons bend down, while their ends stay fixed."
 msgstr "Las cintas alternas se doblan hacia abajo, pero sus extremos permanecen fijos."
 
+#: hall-4/grating-light-valve
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.grating-light-valve.view.study.label"
+msgid "Slow motion"
+msgstr "Cámara lenta"
+
 #: hall-5/gyricon
 #. Name of a piece.
 msgctxt "piece.gyricon.name"
@@ -10848,6 +10860,12 @@ msgstr "Mira la pintura"
 msgctxt "piece.photochromic-paint.view.paint.hint"
 msgid "The paint changes colour rather than emitting light."
 msgstr "La pintura cambia de color en lugar de emitir luz."
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.study.label"
+msgid "Look from the side"
+msgstr "Vista lateral"
 
 #: hall-6/peppers-ghost
 #. Name of a piece.
@@ -12228,6 +12246,12 @@ msgstr "Mira los espejos"
 msgctxt "piece.aerial-imaging-plate.view.mirrors.hint"
 msgid "The enlarged cells show the two perpendicular mirror walls."
 msgstr "Las celdas ampliadas muestran las dos paredes de espejo perpendiculares."
+
+#: hall-6/aerial-imaging-plate
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.aerial-imaging-plate.view.study.label"
+msgid "Viewing angle"
+msgstr "Ángulo de visión"
 
 #: hall-7/stereoscope
 #. Name of a piece.

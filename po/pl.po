@@ -5624,6 +5624,12 @@ msgctxt "piece.ferrofluid-display.view.drops.hint"
 msgid "The enlarged droplets travel together along the rows."
 msgstr "Powiększone krople poruszają się razem wzdłuż rzędów."
 
+#: hall-1/ferrofluid-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.ferrofluid-display.view.study.label"
+msgid "Minute digits"
+msgstr "Cyfry minut"
+
 #: hall-2/cathode-ray-tube
 #. Name of a piece.
 msgctxt "piece.cathode-ray-tube.name"
@@ -9980,6 +9986,12 @@ msgctxt "piece.grating-light-valve.view.ribbons.hint"
 msgid "Alternate ribbons bend down, while their ends stay fixed."
 msgstr "Co druga wstęga ugina się w dół, a jej końce pozostają nieruchome."
 
+#: hall-4/grating-light-valve
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.grating-light-valve.view.study.label"
+msgid "Slow motion"
+msgstr "Zwolnione tempo"
+
 #: hall-5/gyricon
 #. Name of a piece.
 msgctxt "piece.gyricon.name"
@@ -10843,6 +10855,12 @@ msgstr "Obejrzyj farbę"
 msgctxt "piece.photochromic-paint.view.paint.hint"
 msgid "The paint changes colour rather than emitting light."
 msgstr "Farba zmienia kolor zamiast emitować światło."
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.study.label"
+msgid "Look from the side"
+msgstr "Widok z boku"
 
 #: hall-6/peppers-ghost
 #. Name of a piece.
@@ -12223,6 +12241,12 @@ msgstr "Spójrz na lustra"
 msgctxt "piece.aerial-imaging-plate.view.mirrors.hint"
 msgid "The enlarged cells show the two perpendicular mirror walls."
 msgstr "Powiększone komórki pokazują dwie prostopadłe ściany lustrzane."
+
+#: hall-6/aerial-imaging-plate
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.aerial-imaging-plate.view.study.label"
+msgid "Viewing angle"
+msgstr "Kąt widzenia"
 
 #: hall-7/stereoscope
 #. Name of a piece.
