@@ -5639,6 +5639,12 @@ msgctxt "piece.ferrofluid-display.view.drops.hint"
 msgid "The enlarged droplets travel together along the rows."
 msgstr "확대된 방울들이 줄을 따라 함께 이동한다."
 
+#: hall-1/ferrofluid-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.ferrofluid-display.view.study.label"
+msgid "Minute digits"
+msgstr "분 표시"
+
 #: hall-2/cathode-ray-tube
 #. Name of a piece.
 msgctxt "piece.cathode-ray-tube.name"
@@ -10001,6 +10007,12 @@ msgctxt "piece.grating-light-valve.view.ribbons.hint"
 msgid "Alternate ribbons bend down, while their ends stay fixed."
 msgstr "리본이 하나 건너 아래로 휘어지지만 양 끝은 고정됩니다."
 
+#: hall-4/grating-light-valve
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.grating-light-valve.view.study.label"
+msgid "Slow motion"
+msgstr "느린 동작"
+
 #: hall-5/gyricon
 #. Name of a piece.
 msgctxt "piece.gyricon.name"
@@ -10864,6 +10876,12 @@ msgstr "페인트 보기"
 msgctxt "piece.photochromic-paint.view.paint.hint"
 msgid "The paint changes colour rather than emitting light."
 msgstr "페인트는 빛을 내는 대신 색을 바꾼다."
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.study.label"
+msgid "Look from the side"
+msgstr "옆에서 보기"
 
 #: hall-6/peppers-ghost
 #. Name of a piece.
@@ -12244,6 +12262,12 @@ msgstr "거울 보기"
 msgctxt "piece.aerial-imaging-plate.view.mirrors.hint"
 msgid "The enlarged cells show the two perpendicular mirror walls."
 msgstr "확대한 셀에서 서로 직각인 두 거울 벽을 볼 수 있습니다."
+
+#: hall-6/aerial-imaging-plate
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.aerial-imaging-plate.view.study.label"
+msgid "Viewing angle"
+msgstr "시야각"
 
 #: hall-7/stereoscope
 #. Name of a piece.

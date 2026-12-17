@@ -5639,6 +5639,12 @@ msgctxt "piece.ferrofluid-display.view.drops.hint"
 msgid "The enlarged droplets travel together along the rows."
 msgstr "拡大された液滴は列に沿って一緒に移動する。"
 
+#: hall-1/ferrofluid-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.ferrofluid-display.view.study.label"
+msgid "Minute digits"
+msgstr "分の数字"
+
 #: hall-2/cathode-ray-tube
 #. Name of a piece.
 msgctxt "piece.cathode-ray-tube.name"
@@ -10001,6 +10007,12 @@ msgctxt "piece.grating-light-valve.view.ribbons.hint"
 msgid "Alternate ribbons bend down, while their ends stay fixed."
 msgstr "1本おきにリボンが下へたわみますが、両端は固定されています。"
 
+#: hall-4/grating-light-valve
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.grating-light-valve.view.study.label"
+msgid "Slow motion"
+msgstr "スローモーション"
+
 #: hall-5/gyricon
 #. Name of a piece.
 msgctxt "piece.gyricon.name"
@@ -10864,6 +10876,12 @@ msgstr "塗料を見る"
 msgctxt "piece.photochromic-paint.view.paint.hint"
 msgid "The paint changes colour rather than emitting light."
 msgstr "塗料は発光するのではなく、色が変わる。"
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.study.label"
+msgid "Look from the side"
+msgstr "横から見る"
 
 #: hall-6/peppers-ghost
 #. Name of a piece.
@@ -12244,6 +12262,12 @@ msgstr "鏡を見る"
 msgctxt "piece.aerial-imaging-plate.view.mirrors.hint"
 msgid "The enlarged cells show the two perpendicular mirror walls."
 msgstr "拡大したセルには互いに直角な2枚の鏡の壁が見えます。"
+
+#: hall-6/aerial-imaging-plate
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.aerial-imaging-plate.view.study.label"
+msgid "Viewing angle"
+msgstr "視野角"
 
 #: hall-7/stereoscope
 #. Name of a piece.

@@ -1222,44 +1222,66 @@ export function aerialImagingPlate(): Built {
   optics.position.set(0, 0.73, 0);
   optics.rotation.x = 0.50;
   root.add(optics);
-  const W = 1.84, D = 1.28, pitch = 0.073, edge = 0.055, dark = M.dark(), steel = M.steel(), black = M.black();
-  root.add(G.rbox(2.02, 0.065, 1.46, 0.025, dark, [0, 0.045, 0]));
-  // The inclined plate sits on a pair of side brackets; the front is open above the baffle.
-  // Seat the supports against the actual inclined side rails, rather than
-  // approximating their height in world coordinates. The local pad top is at
-  // the rail underside (-.035); both braces terminate at its underside.
-  for (const x of [-W/2-edge/2, W/2+edge/2]) {
-    const pad=G.box(edge,0.030,0.135,dark,[x,-0.050,-0.24],0.004);
-    pad.name='Aerial rail mounting pad'; optics.add(pad);
-    const seat=new THREE.Vector3(x,-0.065,-0.24).applyQuaternion(optics.quaternion).add(optics.position);
-    const contact:V3=[seat.x,seat.y,seat.z], floor=0.0775;
-    const joint=G.sph(0.029,steel,contact,20); joint.name='Aerial support seat';
-    root.add(G.box(0.065,seat.y-floor,0.095,steel,[x,(seat.y+floor)/2,seat.z]),
-      G.rod([x,floor,0.55],contact,0.026,steel,16),joint,
-      G.box(0.105,0.012,0.15,dark,[x,floor+0.006,seat.z]),
-      G.box(0.105,0.012,0.12,dark,[x,floor+0.006,0.55]));
+  const W = 1.84, D = 1.28, pitch = 0.062, edge = 0.055, dark = M.dark(), steel = M.steel(), black = M.black(), brass = M.brass();
+  const baseGrp = G.group(), optStatic = G.group();
+  baseGrp.add(
+    G.rbox(2.02, 0.065, 1.46, 0.025, dark, [0, 0.045, 0]),
+    // Machined brushed-aluminum perimeter step trim separating the dark base from the dark optical chamber.
+    G.box(1.94, 0.010, 0.022, steel, [0, 0.080, 0.68], 0.002),
+    G.box(1.94, 0.010, 0.022, steel, [0, 0.080, -0.68], 0.002),
+  );
+  // Inclined side brackets with tilt-adjustment struts, brass locking thumb-knobs, and etched angle collars.
+  for (const x of [-W / 2 - edge / 2, W / 2 + edge / 2]) {
+    const pad = G.box(edge, 0.030, 0.135, dark, [x, -0.050, -0.24], 0.004);
+    pad.name = 'Aerial rail mounting pad'; optics.add(pad);
+    const seat = new THREE.Vector3(x, -0.065, -0.24).applyQuaternion(optics.quaternion).add(optics.position);
+    const contact: V3 = [seat.x, seat.y, seat.z], floor = 0.0775;
+    const joint = G.sph(0.029, steel, contact, 20); joint.name = 'Aerial support seat';
+    root.add(joint);
+    const sideSign = Math.sign(x);
+    const knob = G.cyl(0.022, 0.026, brass, [x + sideSign * 0.038, seat.y, seat.z], 14);
+    knob.rotation.z = Math.PI / 2;
+    const collar = G.cyl(0.034, 0.014, dark, [x + sideSign * 0.020, seat.y, seat.z], 16);
+    collar.rotation.z = Math.PI / 2;
+    baseGrp.add(
+      G.box(0.065, seat.y - floor, 0.095, steel, [x, (seat.y + floor) / 2, seat.z]),
+      G.rod([x, floor, 0.55], contact, 0.026, steel, 16),
+      G.box(0.105, 0.012, 0.15, dark, [x, floor + 0.006, seat.z]),
+      G.box(0.105, 0.012, 0.12, dark, [x, floor + 0.006, 0.55]),
+      // Secondary diagonal tension link giving a precision optical tilt-cradle silhouette
+      G.rod([x, floor + 0.01, seat.z + 0.18], [x, seat.y - 0.16, seat.z], 0.011, dark, 10),
+      collar,
+      knob,
+    );
   }
   for (const z of [-D / 2 - edge / 2, D / 2 + edge / 2])
-    optics.add(G.box(W + edge * 2, 0.07, edge, steel, [0, 0, z]));
+    optStatic.add(G.box(W + edge * 2, 0.07, edge, steel, [0, 0, z], 0.005));
   for (const x of [-W / 2 - edge / 2, W / 2 + edge / 2])
-    optics.add(G.box(edge, 0.07, D, steel, [x, 0, 0]));
-  // Mechanical corner retainers hold the enlarged mirror array in its frame.
-  for(const x of [-W/2-edge/2,W/2+edge/2]) for(const z of [-D/2-edge/2,D/2+edge/2]){
-    optics.add(G.box(edge*0.92,0.012,edge*0.92,dark,[x,0.04,z]));
-    optics.add(G.cyl(0.009,0.008,steel,[x,0.05,z],12));
+    optStatic.add(G.box(edge, 0.07, D, steel, [x, 0, 0], 0.005));
+  // Mechanical corner retainers and socket bolts holding the laminated mirror array in its frame.
+  for (const x of [-W / 2 - edge / 2, W / 2 + edge / 2]) for (const z of [-D / 2 - edge / 2, D / 2 + edge / 2]) {
+    optStatic.add(G.box(edge * 0.94, 0.014, edge * 0.94, dark, [x, 0.04, z], 0.002));
+    optStatic.add(G.cyl(0.009, 0.010, brass, [x, 0.051, z], 12));
   }
   // An opaque edge mask closes the unmirrored margin without pretending to remove all stray light.
   const mask = 0.037;
-  for (const z of [-D/2+mask/2,D/2-mask/2]) optics.add(G.box(W,0.018,mask,black,[0,0,z]));
-  for (const x of [-W/2+mask/2,W/2-mask/2]) optics.add(G.box(mask,0.018,D-2*mask,black,[x,0,0]));
+  for (const z of [-D / 2 + mask / 2, D / 2 - mask / 2]) optStatic.add(G.box(W, 0.018, mask, black, [0, 0, z]));
+  for (const x of [-W / 2 + mask / 2, W / 2 - mask / 2]) optStatic.add(G.box(mask, 0.018, D - 2 * mask, black, [x, 0, 0]));
+  // Subtle borosilicate glass edge chamfer bevel catching crisp cyan-silver optical glints around the aperture.
+  const edgeGlintMat = new THREE.MeshStandardMaterial({ color: 0x90d0d4, roughness: 0.12, metalness: 0.35, envMapIntensity: 1.4 });
+  for (const z of [-D / 2 + mask, D / 2 - mask]) optStatic.add(G.box(W - 2 * mask, 0.007, 0.005, edgeGlintMat, [0, 0.017, z]));
+  for (const x of [-W / 2 + mask, W / 2 - mask]) optStatic.add(G.box(0.005, 0.007, D - 2 * mask, edgeGlintMat, [x, 0.017, 0]));
+
   const theta = -Math.PI / 4, cs = Math.cos(theta), sn = Math.sin(theta);
   const cell = (x: number, z: number): [number, number] => [x * cs + z * sn, -x * sn + z * cs];
   const centres: [number, number][] = [];
-  for (let ix = -22; ix <= 22; ix++) for (let iz = -22; iz <= 22; iz++) {
+  for (let ix = -36; ix <= 36; ix++) for (let iz = -36; iz <= 36; iz++) {
     const [x, z] = cell(ix * pitch, iz * pitch);
     if (Math.abs(x) < W / 2 - pitch && Math.abs(z) < D / 2 - pitch) centres.push([x, z]);
   }
-  const mirrors = new THREE.InstancedMesh(new THREE.BoxGeometry(pitch * 0.98, 0.022, 0.002), M.steel(), centres.length * 2);
+  // High-specularity optical-silver mirror walls so the perpendicular 90-degree dihedral planes gleam cleanly.
+  const facets = new THREE.MeshStandardMaterial({ color: 0xe6f0f7, metalness: 0.97, roughness: 0.08, envMapIntensity: 1.25 });
+  const mirrors = new THREE.InstancedMesh(new THREE.BoxGeometry(pitch * 0.98, 0.020, 0.0014), facets, centres.length * 2);
   const dummy = new THREE.Object3D();
   let i = 0;
   for (const [x, z] of centres) for (const axis of [0, 1]) {
@@ -1273,20 +1295,36 @@ export function aerialImagingPlate(): Built {
   mirrors.instanceMatrix.needsUpdate = true;
   mirrors.userData.noShadow = true;
   optics.add(mirrors);
-  // Matte floor and back of the source chamber shield the image from the bright gallery.
-  optics.add(G.box(W, 0.025, D, black, [0, -0.38, 0]),
-    G.box(W, 0.38, 0.025, black, [0, -0.19, -D / 2]));
+
+  // Anti-reflective coated optical-glass lamination sheet above the dihedral mirror array.
+  const arGlass = M.glass(0x6e9a9e, 0.016, 0.34);
+  arGlass.envMapIntensity = 0.65;
+  const plateGlass = G.box(W - 2 * mask, 0.006, D - 2 * mask, arGlass, [0, 0.017, 0], 0);
+  plateGlass.userData.noShadow = true;
+  optics.add(plateGlass);
+
+  // Matte floor and back of the source chamber shield the image from the bright gallery,
+  // while open framed sides & braided power cable show that all electronics live beneath the passive glass plate.
   const img = screen(768, 256), sourceY = -0.19, Z = 0.20, imageW = 0.90, imageH = 0.26;
-  // The source panel is upside down relative to the observer: reflection across the plate reverses its vertical coordinate.
-  optics.add(G.rbox(imageW + 0.055, imageH + 0.05, 0.045, 0.015, black, [0, sourceY, Z - 0.025]));
-  // The real optical array redirects light rather than transmitting the source
-  // directly. The enlarged schematic cells leave unrealistically large gaps;
-  // suppress direct rays crossing the plate aperture, while still showing the
-  // actual source when looking underneath or around the plate. This is an
-  // idealized aperture mask, not calibrated stray-light or ray-tracing data.
-  const sourceMaterial=new THREE.ShaderMaterial({
-    uniforms:{clock:{value:img.tex},eye:{value:new THREE.Vector3()}},
-    vertexShader:`
+  optStatic.add(
+    G.box(W, 0.025, D, black, [0, -0.38, 0]),
+    G.box(W, 0.38, 0.025, black, [0, -0.19, -D / 2]),
+    // Machined OLED source panel enclosure & cooling fins beneath the plate
+    G.rbox(imageW + 0.065, imageH + 0.055, 0.048, 0.014, dark, [0, sourceY, Z - 0.026]),
+    G.box(imageW + 0.02, imageH + 0.018, 0.012, steel, [0, sourceY, Z - 0.005], 0.002),
+    // Recessed upper anti-glare brow shields direct eye contact while leaving the cyan-lit OLED cavity visible below.
+    G.box(1.12, 0.13, 0.018, black, [0, -0.085, 0.255]),
+    G.box(imageW + 0.04, 0.014, 0.016, M.glow(0x398dca, 0.85), [0, -0.34, Z + 0.01], 0),
+    // Power feed cable routed strictly into the lower source housing (the glass plate itself is completely passive).
+    G.rod([imageW / 2 + 0.03, sourceY - 0.04, Z - 0.02], [imageW / 2 + 0.22, -0.34, Z - 0.08], 0.010, M.rubber(), 10),
+    G.rod([imageW / 2 + 0.22, -0.34, Z - 0.08], [imageW / 2 + 0.36, -0.36, -0.15], 0.010, M.rubber(), 10),
+  );
+  fuse(baseGrp); root.add(baseGrp);
+  fuse(optStatic); optics.add(optStatic);
+
+  const sourceMaterial = new THREE.ShaderMaterial({
+    uniforms: { clock: { value: img.tex }, eye: { value: new THREE.Vector3() } },
+    vertexShader: `
       varying vec2 vUv;
       varying vec3 p;
       void main(){
@@ -1294,7 +1332,7 @@ export function aerialImagingPlate(): Built {
         p=vec3(position.x,-position.y,position.z)+vec3(0.0,-0.19,0.20);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
       }`,
-    fragmentShader:`
+    fragmentShader: `
       uniform sampler2D clock;
       uniform vec3 eye;
       varying vec2 vUv;
@@ -1305,17 +1343,62 @@ export function aerialImagingPlate(): Built {
           vec3 hit=p+ray*(-p.y/ray.y);
           if(abs(hit.x)<0.92 && abs(hit.z)<0.64) discard;
         }
-        gl_FragColor=vec4(texture2D(clock,vUv).rgb*0.55,1.0);
+        gl_FragColor=vec4(texture2D(clock,vUv).rgb*0.60,1.0);
         #include <colorspace_fragment>
       }`,
   });
   const source = G.plane(imageW, imageH, sourceMaterial, [0, sourceY, Z]);
   source.name = 'Aerial plate source';
   source.scale.y = -1;
-  source.userData.noShadow=true;
+  source.userData.noShadow = true;
   optics.add(source);
-  // A baffle keeps the source out of the visitor's direct line of sight but leaves the mirror path open.
-  optics.add(G.box(1.10, 0.32, 0.018, black, [0, -0.18, 0.255]));
+
+  // Subtle internal optical scatter glow on the mirror plate plane directly below the floating image,
+  // reinforcing the physical air gap between the plate (y=0) and the mid-air real image (y=+0.19).
+  const plateScatterMat = new THREE.ShaderMaterial({
+    uniforms: { eye: { value: new THREE.Vector3() }, gain: { value: 1 } },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 p;
+      void main() {
+        vUv = uv;
+        p = vec3(position.x, 0.018, position.y + 0.16);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }`,
+    fragmentShader: `
+      uniform vec3 eye;
+      uniform float gain;
+      varying vec2 vUv;
+      varying vec3 p;
+      void main() {
+        vec3 ray = eye - p;
+        if (ray.y <= 0.001 || ray.z <= 0.001) discard;
+        float cone = smoothstep(0.30, 0.72, normalize(vec3(ray.x, 0.0, ray.z)).z);
+        vec2 d = (vUv - 0.5) * vec2(2.0, 2.0);
+        float glow = exp(-dot(d, d) * 3.8);
+        gl_FragColor = vec4(vec3(0.45, 0.76, 1.0), glow * cone * gain * 0.18);
+        #include <colorspace_fragment>
+      }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+  const plateScatter = G.plane(imageW * 1.15, 0.44, plateScatterMat, [0, 0.018, 0.16]);
+  plateScatter.rotation.x = -Math.PI / 2;
+  plateScatter.userData.noShadow = true;
+  optics.add(plateScatter);
+  // Soft radial cyan reflection cast by the inverted hidden OLED source onto the recessed lower chamber floor.
+  const chC = screen(64, 64);
+  const chg = chC.ctx.createRadialGradient(32, 32, 3, 32, 32, 31);
+  chg.addColorStop(0, 'rgba(92,184,255,0.42)');
+  chg.addColorStop(0.55, 'rgba(70,156,232,0.16)');
+  chg.addColorStop(1, 'rgba(54,132,210,0)');
+  chC.ctx.fillStyle = chg; chC.ctx.fillRect(0, 0, 64, 64); chC.tex.needsUpdate = true;
+  const chamberGlow = G.plane(imageW * 1.35, 0.56, new THREE.MeshBasicMaterial({
+    map: chC.tex, transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false,
+  }), [0, -0.364, Z + 0.02]);
+  chamberGlow.rotation.x = -Math.PI / 2; chamberGlow.userData.noShadow = true;
+  optics.add(chamberGlow);
+
+  // Floating real image proxy with subtle DCRA micro-grid optical modulation.
   const material = new THREE.ShaderMaterial({
     uniforms: { clock: { value: img.tex }, eye: { value: new THREE.Vector3() }, gain: { value: 1 } },
     vertexShader: `
@@ -1339,8 +1422,12 @@ export function aerialImagingPlate(): Built {
         float aperture = (1.0 - smoothstep(0.86, 0.92, abs(hit.x))) *
                          (1.0 - smoothstep(0.58, 0.64, abs(hit.z)));
         float cone = smoothstep(0.30, 0.72, normalize(vec3(ray.x, 0.0, ray.z)).z);
-        vec3 rgb = texture2D(clock, vUv).rgb;
-        gl_FragColor = vec4(rgb, aperture * cone * gain);
+        // Subtle 45-degree rotated dihedral cell modulation (~5%) tying the aerial image optically to the mirror array.
+        float u45 = (hit.x + hit.z) * 0.7071 / ${pitch};
+        float v45 = (hit.z - hit.x) * 0.7071 / ${pitch};
+        float gridMod = 0.95 + 0.05 * (0.5 + 0.5 * cos(u45 * 6.28318) * cos(v45 * 6.28318));
+        vec3 mainRgb = texture2D(clock, vUv).rgb * gridMod;
+        gl_FragColor = vec4(mainRgb, aperture * cone * gain);
         #include <colorspace_fragment>
       }`,
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
@@ -1349,21 +1436,42 @@ export function aerialImagingPlate(): Built {
   image.name = 'Aerial plate real image proxy';
   image.userData.noShadow = true;
   optics.add(image);
+
   let last = '';
   const eye = new THREE.Vector3();
   return {
-    root, inDark: 'better', glow: 0xb5ddff, view: [8, 15],
-    views: { mirrors: { at: [0.52, 1.46, 1.70], to: [0.04, 0.83, 0.08], fov: 38, play: 0.10 } },
+    root, inDark: 'better', glow: 0xb5ddff, view: [12, 16],
+    views: {
+      study: {
+        at: [1.04, 1.17, 1.58], to: [0, 0.8, 0.2], fov: 41, play: 0.24,
+        ...(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? {} : { sway: { rate: 0.72, reach: 0.46 } }),
+      },
+      mirrors: {
+        at: [0.56, 1.20, 1.76], to: [0.02, 0.80, 0.22], fov: 36, play: 0.18,
+        ...(typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+          ? {} : { sway: { rate: 0.68, reach: 0.17 } }),
+      },
+    },
     update: ({ camera, lights }) => {
       optics.worldToLocal(camera.getWorldPosition(eye));
       material.uniforms.eye.value.copy(eye);
       sourceMaterial.uniforms.eye.value.copy(eye);
-      material.uniforms.gain.value = 0.96 + 0.24 * lights;
+      plateScatterMat.uniforms.eye.value.copy(eye);
+      material.uniforms.gain.value = 1.02 + 0.24 * lights;
+      plateScatterMat.uniforms.gain.value = 1.1 - 0.35 * lights;
       const time = now().hhmmss;
       if (time !== last) {
         last = time;
-        img.ctx.fillStyle = '#000'; img.ctx.fillRect(0, 0, 768, 256);
-        bigTime(img.ctx, 768, 256, time, '#bbdeff', 800, 0.65, 725);
+        const c = img.ctx;
+        c.fillStyle = '#000'; c.fillRect(0, 0, 768, 256);
+        c.save();
+        c.shadowColor = '#5cb8ff';
+        c.shadowBlur = 7;
+        bigTime(c, 768, 256, time, '#dff2ff', 800, 0.65, 725);
+        c.shadowBlur = 2;
+        bigTime(c, 768, 256, time, '#f0f9ff', 800, 0.65, 725);
+        c.restore();
         img.tex.needsUpdate = true;
       }
     },
