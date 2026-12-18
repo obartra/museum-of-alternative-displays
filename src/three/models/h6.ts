@@ -874,10 +874,10 @@ export function laserPlasma(): Built {
   // between laser and scanner, the lens that changes focus, in a tube that shuts the beam in
   root.add(G.lathe([[0.04, 0], [0.04, 0.095], [0.056, 0.10], [0.056, 0.16], [0.04, 0.165], [0.04, 0.22]], dark, 20).rotateZ(-T).translateY(0.07).translateX(-0.27), hush(stub(0.014, 0.03, steel, [0.2, 0.33, 0], 8)), G.rod([0.2, 0.08, 0], [0.2, 0.22, 0], 0.014, steel, 8));
   // the lens that brings the beam to a point above the table
-  const glass = G.sph(0.2, M.glass(0x9fb6b8, 0.07, 0.75), [0.48, 0.64, 0], 32); glass.scale.y = 0.3;
-  root.add(glass, G.lathe([[0.22, 0.5], [0.22, 0.585], [0.232, 0.59], [0.232, 0.635], [0.222, 0.65], [0.206, 0.65], [0.2, 0.636]], dark, 40).translateX(0.48));
+  const glass = G.sph(0.2, M.glass(0x9fb6b8, 0.07, 0.75), [0.48, 0.64, 0], 24); glass.scale.y = 0.3;
+  root.add(glass, G.lathe([[0.22, 0.5], [0.22, 0.585], [0.232, 0.59], [0.232, 0.635], [0.222, 0.65], [0.206, 0.65], [0.2, 0.636]], dark, 28).translateX(0.48));
   // A stepped retaining ring holds the focusing element clear of its curved centre.
-  const ring = G.lathe([[0.207, 0.65], [0.207, 0.665], [0.196, 0.669], [0.19, 0.667], [0.19, 0.65]], steel, 40);
+  const ring = G.lathe([[0.207, 0.65], [0.207, 0.665], [0.196, 0.669], [0.19, 0.667], [0.19, 0.65]], steel, 28);
   root.add(ring.translateX(0.48));
   for (let i = 0; i < 24; i++) {
     const a = i * Math.PI / 12;
@@ -922,12 +922,12 @@ function lampBulb(image = false): { bulb: THREE.Group; set: (on: number) => void
   const turn = (pts: P2[], seg: number, sub = 0) => new THREE.LatheGeometry((sub ? spline(pts, sub) : pts).map(([r, y]) => new THREE.Vector2(r, y)), seg);
   const rod = (a: V3, b: V3) => { const m = G.rod(a, b, 0.006, air, 5); m.updateMatrix(); return m.geometry.applyMatrix4(m.matrix); };
   // the envelope, and inside it the glass stem that carries the wires up to the filament
-  const glass = G.merge([turn([[0.13, 0.27], [0.135, 0.33], [0.19, 0.46], [0.3, 0.6], [0.345, 0.72], [0.32, 0.85], [0.2, 0.955], [0.001, 1]], 32, 4), turn([[0.1, 0.28], [0.055, 0.36], [0.032, 0.46], [0.03, 0.57], [0.045, 0.6], [0.001, 0.615]], 12)]);
+  const glass = G.merge([turn([[0.13, 0.27], [0.135, 0.33], [0.19, 0.46], [0.3, 0.6], [0.345, 0.72], [0.32, 0.85], [0.2, 0.955], [0.001, 1]], 24, 4), turn([[0.1, 0.28], [0.055, 0.36], [0.032, 0.46], [0.03, 0.57], [0.045, 0.6], [0.001, 0.615]], 12)]);
   // the cap: a brass shell with a thread rolled into it, and the contact at its tip
   const shell: P2[] = [[0, 0], [0.04, 0.002], [0.06, 0.025], [0.1, 0.05]];
   for (let k = 0; k <= 16; k++) shell.push([0.126 + 0.011 * Math.sin((k / 16) * Math.PI * 8), 0.07 + (k / 16) * 0.16]);
   shell.push([0.14, 0.25], [0.14, 0.3]);
-  const cap = turn(shell, 24);
+  const cap = turn(shell, 18);
   // the filament: a coil bent round most of a circle, between two lead wires and a support
   const ring = (a: number): V3 => [0.075 * Math.cos(a), 0.68, 0.075 * Math.sin(a)];
   const wires = G.merge([rod([0.02, 0.58, 0], ring(0)), rod([-0.005, 0.58, -0.018], ring(5.2)), rod([0, 0.61, 0], ring(2.6))]);
@@ -1349,6 +1349,8 @@ export function aerialImagingPlate(): Built {
   image.name = 'Aerial plate real image proxy';
   image.userData.noShadow = true;
   optics.add(image);
+  fuse(optics, [source, image]);
+  fuse(root, [optics]);
   let last = '';
   const eye = new THREE.Vector3();
   return {

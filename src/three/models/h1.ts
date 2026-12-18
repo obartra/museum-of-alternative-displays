@@ -341,15 +341,23 @@ export function flipDisc(): Built {
   // One disc, drawn as one thing in four colours: a yellow face, a black back and rim, the ends of the wire it turns
   // on, and across the back the small magnet it carries, set square to the wire.
   const YELLOW = 0xf2d21b, BLACK = 0x101112, FERRITE = 0x2b2d30, WIRE = 0x9aa0a6;
-  const face = new THREE.CircleGeometry(0.044, 24);
-  const disc = G.merge([
-    tinted(face.clone().translate(0, 0, 0.003), YELLOW), tinted(face.clone().rotateY(Math.PI).translate(0, 0, -0.003), BLACK),
-    tinted(new THREE.CylinderGeometry(0.044, 0.044, 0.006, 24, 1, true).rotateX(Math.PI / 2), BLACK),
-    tinted(new THREE.BoxGeometry(0.034, 0.012, 0.003).rotateZ(-Math.PI / 4).translate(0, 0, -0.0045), FERRITE),
-    ...[-1, 1].map((s) => tinted(new THREE.CylinderGeometry(0.0018, 0.0018, 0.014, 4, 1, true).rotateZ(-Math.PI / 4).translate(s * 0.048 * D, s * 0.048 * D, 0), WIRE)),
-  ]);
+  const makeDisc = (seg: number) => {
+    const face = new THREE.CircleGeometry(0.044, seg);
+    const parts = [
+      tinted(face.clone().translate(0, 0, 0.003), YELLOW), tinted(face.clone().rotateY(Math.PI).translate(0, 0, -0.003), BLACK),
+      tinted(new THREE.CylinderGeometry(0.044, 0.044, 0.006, seg, 1, true).rotateX(Math.PI / 2), BLACK),
+      tinted(new THREE.BoxGeometry(0.034, 0.012, 0.003).rotateZ(-Math.PI / 4).translate(0, 0, -0.0045), FERRITE),
+      ...[-1, 1].map((s) => tinted(new THREE.CylinderGeometry(0.0018, 0.0018, 0.014, 4, 1, true).rotateZ(-Math.PI / 4).translate(s * 0.048 * D, s * 0.048 * D, 0), WIRE)),
+    ];
+    face.dispose();
+    const out = G.merge(parts);
+    for (const p of parts) p.dispose();
+    return out;
+  };
+  const disc = makeDisc(16), discLo = makeDisc(12);
   const paint = M.plastic(0xffffff, 0.6); paint.vertexColors = true;
   const discs = new Swarm(disc, paint, N);
+  const discsLo = new THREE.InstancedMesh(discLo, paint, N);
   const ang = new Float32Array(N).fill(Math.PI);
   const tgt = new Float32Array(N).fill(Math.PI);
   // Each disc turns on a wire that runs corner to corner, in two small bearing posts. On the other two corners, just
@@ -357,13 +365,13 @@ export function flipDisc(): Built {
   // the core one way or the other, the magnet on the disc is drawn over to match, and the core stays magnetised.
   const AXLE = new THREE.Vector3(1, 1, 0).normalize();
   const pos = (c: number, r: number): V3 => [(c - (COLS - 1) / 2) * P, ((ROWS - 1) / 2 - r) * P, 0];
-  const turned = (pts: P[]) => new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(r, z)), 8).rotateX(Math.PI / 2);
+  const turned = (pts: P[]) => new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(r, z)), 6).rotateX(Math.PI / 2);
   const stator = G.merge([-1, 1].flatMap((s) => [
     // The winding sits between two insulating cheeks, clear of the moving rim.
     tinted(turned([[0.012, -0.015], [0.012, -0.013], [0.01, -0.013]]), FERRITE),
     tinted(turned([[0.01, -0.013], [0.011, -0.012], [0.011, -0.007], [0.01, -0.006]]), 0xc2733d),
     tinted(turned([[0.01, -0.006], [0.012, -0.006], [0.012, -0.004], [0.007, -0.004]]), FERRITE),
-    tinted(turned([[0.007, -0.004], [0.007, 0.004]]), WIRE), tinted(new THREE.CircleGeometry(0.007, 8).translate(0, 0, 0.004), WIRE),
+    tinted(turned([[0.007, -0.004], [0.007, 0.004]]), WIRE), tinted(new THREE.CircleGeometry(0.007, 6).translate(0, 0, 0.004), WIRE),
   ].map((g) => g.translate(s * 0.037, -s * 0.037, 0)).concat(tinted(new THREE.BoxGeometry(0.012, 0.012, 0.02).rotateZ(Math.PI / 4).translate(s * 0.038, s * 0.038, -0.005), 0x33363a))));
   const works = new Swarm(stator, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.7 }), N);
   for (let i = 0; i < N; i++) {
@@ -372,10 +380,17 @@ export function flipDisc(): Built {
     works.put(i, x, y, 0);
   }
   discs.done(); works.done();
+  discsLo.instanceMatrix = discs.mesh.instanceMatrix;
+  discsLo.boundingBox = discs.mesh.boundingBox?.clone() ?? null;
+  discsLo.boundingSphere = discs.mesh.boundingSphere?.clone() ?? null;
+  discsLo.frustumCulled = false;
+  discsLo.userData.noShadow = true;
+  const discsLod = new THREE.LOD();
+  discsLod.addLevel(discs.mesh, 0); discsLod.addLevel(discsLo, 1.8);
   const BW = COLS * P, BH = ROWS * P;
   const steel = M.steel(), dark = M.dark(), black = M.black(), rubber = M.rubber();
   const bare = (geo: THREE.BufferGeometry, mat: THREE.Material, p: V3) => { const m = new THREE.Mesh(geo, mat); m.position.set(p[0], p[1], p[2]); return m; };
-  root.add(discs.mesh, works.mesh, G.box(BW + 0.06, BH + 0.06, 0.03, black, [0, 0, -0.03], 0.004));
+  root.add(discsLod, works.mesh, G.box(BW + 0.06, BH + 0.06, 0.03, black, [0, 0, -0.03], 0.004));
   // A rain hood over the moving discs, with a turned-down drip edge and end cheeks.
   root.add(G.box(BW + 0.14, 0.018, 0.175, dark, [0, BH / 2 + 0.038, 0.16], 0),
     G.box(BW + 0.14, 0.024, 0.012, rubber, [0, BH / 2 + 0.023, 0.242], 0));
@@ -453,7 +468,7 @@ export function nipkow(): Built {
   }
   for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2, hole = new THREE.Path(); hole.absarc(Math.cos(a) * 0.371, Math.sin(a) * 0.371, 0.121, 0, Math.PI * 2, true); sheet.holes.push(hole); }
   // Punch the holes through both faces, retaining the thin walls seen edge-on.
-  const cut = new THREE.ExtrudeGeometry(sheet, { depth: 0.003, bevelEnabled: false, curveSegments: 40 }).translate(0, 0, -0.0015);
+  const cut = new THREE.ExtrudeGeometry(sheet, { depth: 0.003, bevelEnabled: false, curveSegments: 28 }).translate(0, 0, -0.0015);
   const uv = cut.attributes.uv;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.5 + 0.5, uv.getY(i) * 0.5 + 0.5);
   const plate = new THREE.MeshStandardMaterial({ map: face.tex, metalness: 0.8, roughness: 0.34 });
@@ -464,14 +479,14 @@ export function nipkow(): Built {
   // What turns: the sheet with its rolled edge, clamped by six screws between the flanges of a brass boss, and behind
   // it on the same shaft an iron wheel with thirty teeth, one for each line of the picture.
   const disc = G.group(
-    new THREE.Mesh(cut, plate), part(new THREE.TorusGeometry(1.0, 0.006, 6, 72), steel),
-    part(spun([[0.05, -0.075], [0.09, -0.075], [0.09, -0.012], [0.16, -0.012], [0.16, 0.012], [0.075, 0.012], [0.075, 0.035], [0.05, 0.045], [0.05, -0.075]], 32), brass),
+    new THREE.Mesh(cut, plate), part(new THREE.TorusGeometry(1.0, 0.006, 6, 48), steel),
+    part(spun([[0.05, -0.075], [0.09, -0.075], [0.09, -0.012], [0.16, -0.012], [0.16, 0.012], [0.075, 0.012], [0.075, 0.035], [0.05, 0.045], [0.05, -0.075]], 24), brass),
     part(gear(lines, 0.2, 0.034, 0.03).rotateY(Math.PI / 2), steel, [0, 0, -0.13]),
   );
   for (let k = 0; k < 6; k++) disc.add(part(new THREE.CylinderGeometry(0.013, 0.013, 0.011, 6).rotateX(Math.PI / 2), steel, [Math.cos(k * Math.PI / 3) * 0.125, Math.sin(k * Math.PI / 3) * 0.125, 0.0175]));
   // Bush the gap between the central bore and the narrower drive spindle.
   disc.add(part(spun([[0.03, -0.09], [0.05, -0.09], [0.05, 0.035], [0.059, 0.035],
-    [0.059, 0.045], [0.03, 0.045], [0.03, -0.09]], 28), steel));
+    [0.059, 0.045], [0.03, 0.045], [0.03, -0.09]], 20), steel));
   for (let k = 0; k < 6; k++) disc.add(part(new THREE.CylinderGeometry(0.018, 0.018, 0.003, 18)
     .rotateX(Math.PI / 2), brass, [Math.cos(k * Math.PI / 3) * 0.125, Math.sin(k * Math.PI / 3) * 0.125, 0.0135]));
   // The spindle and its retaining nut turn with the clamped sheet.
@@ -489,7 +504,7 @@ export function nipkow(): Built {
   // The motor: a japanned shell between two end bells, brush caps at the back, on a cast pedestal bolted to the board.
   // Its speed is set by hand. The toothed wheel on its shaft runs between two coils fed with the picture signal, which
   // pull it into step with the disc at the sending end: that is all that holds the picture still.
-  const shell = part(spun([[0, -0.56], [0.1, -0.56], [0.165, -0.535], [0.185, -0.48], [0.185, -0.47], [0.2, -0.47], [0.2, -0.22], [0.185, -0.22], [0.185, -0.21], [0.165, -0.165], [0.1, -0.14], [0.06, -0.14], [0.06, -0.1], [0, -0.1]], 40), japan, [0, CY, 0]);
+  const shell = part(spun([[0, -0.56], [0.1, -0.56], [0.165, -0.535], [0.185, -0.48], [0.185, -0.47], [0.2, -0.47], [0.2, -0.22], [0.185, -0.22], [0.185, -0.21], [0.165, -0.165], [0.1, -0.14], [0.06, -0.14], [0.06, -0.1], [0, -0.1]], 28), japan, [0, CY, 0]);
   root.add(shell);
   root.add(G.profile(eased([[-0.54, 0.17], [-0.14, 0.17], [-0.14, 0.21], [-0.22, 0.27], [-0.26, 0.9], [-0.21, CY - 0.13], [-0.47, CY - 0.13], [-0.42, 0.9], [-0.46, 0.27], [-0.54, 0.21]], [0.01, 0.01, 0.01, 0.05, 0.1, 0, 0, 0.1, 0.05, 0.01], 3), 0.26, japan, undefined, 0.02), G.box(0.5, 0.05, 0.46, japan, [0, 0.145, -0.34], 0.012));
   for (const sx of [-1, 1]) {
@@ -501,12 +516,12 @@ export function nipkow(): Built {
     root.add(G.box(0.03, 0.05, 0.11, steel, [sx * 0.43, CY, -0.17], 0.004));
   }
   // the coils hang from a band clamped round the nose of the motor, and the maker's plate follows the shell
-  root.add(part(new THREE.CylinderGeometry(0.206, 0.206, 0.034, 32, 1, true).rotateX(Math.PI / 2), steel, [0, CY, -0.24]), part(new THREE.CylinderGeometry(0.2025, 0.2025, 0.08, 6, 1, true, Math.PI - 0.32, 0.64).rotateX(Math.PI / 2), brass, [0, CY, -0.37]));
+  root.add(part(new THREE.CylinderGeometry(0.206, 0.206, 0.034, 24, 1, true).rotateX(Math.PI / 2), steel, [0, CY, -0.24]), part(new THREE.CylinderGeometry(0.2025, 0.2025, 0.08, 6, 1, true, Math.PI - 0.32, 0.64).rotateX(Math.PI / 2), brass, [0, CY, -0.37]));
   for (const sx of [-1, 1]) root.add(G.box(0.26, 0.05, 0.022, steel, [sx * 0.32, CY, -0.215], 0.004));
   // The neon lamp stands behind the right-hand edge of the disc. Its cathode is a flat plate that glows all over,
   // and the brightness of that glow is the picture signal. A wire frame in front of the plate is the anode.
   const img = screen(120, 280);
-  const bulb = G.lathe([[0.075, -0.56], [0.085, -0.5], [0.14, -0.42], [0.195, -0.33], [0.2, -0.2], [0.2, 0.3], [0.185, 0.39], [0.13, 0.46], [0.06, 0.495], [0, 0.5]], M.bulb(0xa9bab6, 0.75, 0x2a0e04), 40, true);
+  const bulb = G.lathe([[0.075, -0.56], [0.085, -0.5], [0.14, -0.42], [0.195, -0.33], [0.2, -0.2], [0.2, 0.3], [0.185, 0.39], [0.13, 0.46], [0.06, 0.495], [0, 0.5]], M.bulb(0xa9bab6, 0.75, 0x2a0e04), 28, true);
   bulb.position.set(LX, CY, LZ);
   root.add(bulb, G.plane(0.32, 0.7, M.glow(0xff5a1e, 0.6), [LX, CY, -0.17]), G.box(0.33, 0.71, 0.008, steel, [LX, CY, -0.176], 0));
   root.add(G.wire([[LX - 0.148, CY - 0.36, -0.156], [LX + 0.148, CY - 0.36, -0.156], [LX + 0.148, CY + 0.36, -0.156], [LX - 0.148, CY + 0.36, -0.156]], 0.006, steel, true, 4));
@@ -1256,12 +1271,15 @@ export function ferrofluidDisplay(): Built {
   const root = G.group(), W = 2.65, H = 0.96, Y = 0.89, P = 0.087;
   const grid = dots('00:00'), C = grid.w, R = grid.h;
   const caseMat = M.dark(), white = M.plastic(0xe5e1d5, 0.85);
-  root.add(G.rbox(W + 0.2, 0.09, 0.64, 0.025, caseMat, [0, 0.045, 0]));
-  root.add(G.rbox(W + 0.12, H + 0.10, 0.18, 0.035, caseMat, [0,Y,-0.09]));
-  root.add(G.box(W, H, 0.025, white, [0,Y,0.013],0.009));
-  for (const x of [-0.92,0.92]) root.add(G.box(0.10,0.39,0.18, M.steel(), [x,0.27,-0.10],0.015));
+  const frame = G.group(
+    G.rbox(W + 0.2, 0.09, 0.64, 0.025, caseMat, [0, 0.045, 0]),
+    G.rbox(W + 0.12, H + 0.10, 0.18, 0.035, caseMat, [0,Y,-0.09]),
+    G.box(W, H, 0.025, white, [0,Y,0.013],0.009),
+  );
+  for (const x of [-0.92,0.92]) frame.add(G.box(0.10,0.39,0.18, M.steel(), [x,0.27,-0.10],0.015));
   const xAt = (c: number) => (c - (C - 1)/2) * P;
   const yAt = (r: number) => Y + ((R - 1)/2-r)*P;
+  fuse(frame); root.add(frame);
   // Enlarged alternating permalloy T and I propagation elements, not a field solver.
   const trackMat=M.plastic(0x939995,0.8);
   const tracks=new Swarm(new THREE.BoxGeometry(P*0.66,0.012,0.007),trackMat,C*R);
@@ -1293,9 +1311,9 @@ export function ferrofluidDisplay(): Built {
     returns.add(G.box(side*2,0.018,0.007,returnMat,[0,y,0.032],0));
     for(let c=0;c<C;c++) returns.add(G.box(0.012,0.034,0.007,returnMat,[xAt(c),y+(y>Y?0.023:-0.023),0.032],0));
   }
-  root.add(returns);
+  fuse(returns); root.add(returns);
   const liquid=new THREE.MeshPhysicalMaterial({color:0x111414,roughness:0.24,metalness:0,clearcoat:0.35,clearcoatRoughness:0.16});
-  const drops = new Swarm(new THREE.SphereGeometry(P*0.39,24,16),liquid,R*(C+1));
+  const drops = new Swarm(new THREE.SphereGeometry(P*0.39,14,10),liquid,R*(C+1));
   drops.mesh.name = "Magnetic droplets";
   drops.mesh.userData.noShadow=true; root.add(drops.mesh);
   // The patent describes two glass plates enclosing immiscible liquids, not an open sign.

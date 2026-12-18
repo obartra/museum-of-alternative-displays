@@ -133,10 +133,12 @@ export function led(): Built {
   const COLS = 32, ROWS = 16, P = 0.07, N = COLS * ROWS;
   // A lamp is a bullet: a short barrel standing out of the mask and a domed end. Oval, taller than wide, which throws
   // its light wide to the sides and keeps it off the sky. Only what stands clear of the mask is built.
-  const bullet = (r: number) => new THREE.LatheGeometry([[1, 0], [1, 0.65], [0.951, 0.96], [0.809, 1.238], [0.588, 1.459], [0.309, 1.601], [0, 1.65]].map(([x, y]) => new THREE.Vector2(x * r, y * r)), 16).rotateX(Math.PI / 2).scale(1, 1.3, 1);
+  const bullet = (r: number, seg = 10) => new THREE.LatheGeometry([[1, 0], [1, 0.65], [0.951, 0.96], [0.809, 1.238], [0.588, 1.459], [0.309, 1.601], [0, 1.65]].map(([x, y]) => new THREE.Vector2(x * r, y * r)), seg).rotateX(Math.PI / 2).scale(1, 1.3, 1);
   // side by side, as on an outdoor tile: from across the hall the three merge into one colour
-  const domes = new Swarm(bullet(0.0088), M.plastic(0xffffff, 0.25), N * 3);
-  const light = lamps(bullet(0.0102), N * 3);
+  const domes = new Swarm(bullet(0.0088, 10), M.plastic(0xffffff, 0.25), N * 3);
+  const light = lamps(bullet(0.0102, 10), N * 3);
+  const domesLo = new THREE.InstancedMesh(bullet(0.0088, 7), domes.mesh.material, N * 3);
+  const lightLo = new THREE.InstancedMesh(bullet(0.0102, 7), light.mesh.material, N * 3);
   const bloom = glows(N, 0.13);
   const xy = (i: number): [number, number] => [((i % COLS) - (COLS - 1) / 2) * P, ((ROWS - 1) / 2 - Math.floor(i / COLS)) * P];
   const LENS = [[0.075, 0.022, 0.02], [0.02, 0.06, 0.028], [0.022, 0.03, 0.085]];
@@ -146,12 +148,24 @@ export function led(): Built {
     bloom.pos.set([x, y, 0.06], i * 3);
   }
   domes.done(); light.done(); bloom.flush(true); bloom.points.geometry.computeBoundingBox();
+  domesLo.instanceMatrix = domes.mesh.instanceMatrix;
+  domesLo.instanceColor = domes.mesh.instanceColor;
+  domesLo.boundingBox = domes.mesh.boundingBox?.clone() ?? null;
+  domesLo.boundingSphere = domes.mesh.boundingSphere?.clone() ?? null;
+  lightLo.instanceMatrix = light.mesh.instanceMatrix;
+  lightLo.instanceColor = light.mesh.instanceColor;
+  lightLo.boundingBox = light.mesh.boundingBox?.clone() ?? null;
+  lightLo.boundingSphere = light.mesh.boundingSphere?.clone() ?? null;
+  domesLo.userData.noShadow = lightLo.userData.noShadow = true;
   // the lamps never move, so they can be left out of any picture they are not in, the floor's mirror above all
-  domes.mesh.frustumCulled = light.mesh.frustumCulled = true;
+  domes.mesh.frustumCulled = domesLo.frustumCulled = light.mesh.frustumCulled = lightLo.frustumCulled = true;
+  const domesLod = new THREE.LOD(), lightLod = new THREE.LOD();
+  domesLod.addLevel(domes.mesh, 0); domesLod.addLevel(domesLo, 1.6);
+  lightLod.addLevel(light.mesh, 0); lightLod.addLevel(lightLo, 1.6);
   const W = COLS * P + 0.08, H = ROWS * P + 0.08;
   const black = M.black(), tin = M.dark(), steel = M.steel(1), zinc = M.steel(0), rubber = M.rubber();
   // the mask the lamps look through, black so that an unlit pixel is as dark as can be
-  root.add(domes.mesh, light.mesh, bloom.points);
+  root.add(domesLod, lightLod, bloom.points);
   made.add(G.box(W, H, 0.05, black, [0, 0, -0.005], 0.006));
   // Vertical webs between RGB packages stop one pixel lighting the next.
   for (let col = 0; col <= COLS; col++) made.add(G.box(0.004, ROWS * P, 0.019, black, [(col - COLS / 2) * P, 0, 0.029], 0));
@@ -236,7 +250,7 @@ export function led(): Built {
         }
         light.tint(lit++, k === 0 ? v : 0, k === 1 ? v : 0, k === 2 ? v : 0);
       }
-      light.mesh.count = lit;
+      light.mesh.count = lightLo.count = lit;
       if (changed) light.mesh.instanceMatrix.needsUpdate = true;
       if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
       bloom.flush();

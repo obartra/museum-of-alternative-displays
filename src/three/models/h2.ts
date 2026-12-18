@@ -681,26 +681,49 @@ export function nixie(): Built {
   const ORDER = [6, 7, 5, 8, 4, 3, 9, 2, 0, 1], zOf = (d: number) => (4.5 - ORDER.indexOf(d)) * 0.03;
   // All six tubes are alike inside, so every shape is made once and shared.
   const stack = G.merge(ORDER.map((d) => sheetNumeral(d, zOf(d), 0.009, 0.115)));
-  const glowing = (d: number, r: number) => G.merge(numeralCurves(d).map((c) => new THREE.TubeGeometry(c, Math.max(16, c.points.length * 6), r, 14, c.closed).translate(0, 0, zOf(d))));
-  const core = ORDER.map((_, d) => glowing(d, 0.016)), sheath = ORDER.map((_, d) => glowing(d, 0.039));
-  const shell = envelopeGeo(0.29, 1.3);
-  const cage = new THREE.CylinderGeometry(0.235, 0.235, 0.98, 48, 1, true).translate(0, 0.62, 0);
-  const back = new THREE.CylinderGeometry(0.228, 0.228, 0.96, 28, 1, true, Math.PI * 0.62, Math.PI * 0.76).translate(0, 0.62, 0);
-  const micas = G.merge([0.12, 1.12].map((y) => new THREE.CylinderGeometry(0.25, 0.25, 0.01, 36).translate(0, y, 0)));
+  const glowing = (d: number, r: number, segScale = 5, radial = 10) => {
+    const parts = numeralCurves(d).map((c) => new THREE.TubeGeometry(c, Math.max(10, c.points.length * segScale), r, radial, c.closed).translate(0, 0, zOf(d)));
+    const out = G.merge(parts);
+    for (const p of parts) p.dispose();
+    return out;
+  };
+  const core = ORDER.map((_, d) => glowing(d, 0.016, 5, 10)), sheath = ORDER.map((_, d) => glowing(d, 0.039, 5, 10));
+  const coreLo = ORDER.map((_, d) => glowing(d, 0.016, 3, 6)), sheathLo = ORDER.map((_, d) => glowing(d, 0.039, 3, 6));
+  const shell = envelopeGeo(0.29, 1.3, 32);
+  const cage = new THREE.CylinderGeometry(0.235, 0.235, 0.98, 20, 1, true).translate(0, 0.62, 0);
+  const back = new THREE.CylinderGeometry(0.228, 0.228, 0.96, 18, 1, true, Math.PI * 0.62, Math.PI * 0.76).translate(0, 0.62, 0);
+  const micasParts = [0.12, 1.12].map((y) => new THREE.CylinderGeometry(0.25, 0.25, 0.01, 16).translate(0, y, 0));
+  const micas = G.merge(micasParts);
+  for (const p of micasParts) p.dispose();
   const xs = [-1.78, -1.12, -0.33, 0.33, 1.12, 1.78];
   const metal: THREE.Object3D[] = [], sockets: THREE.Object3D[] = [];
   // Side posts carry the anode past the mica discs. Ceramic collars keep the metalwork apart.
   const ceramic = ink(0xd8cfb7);
+  // Batch static per-tube assemblies across all six tubes to cut draw calls.
+  const allNumerals = new Swarm(stack, sheet, xs.length), allBacks = new Swarm(back, dark, xs.length);
+  const allCages = new Swarm(cage, gauze, xs.length), allMicas = new Swarm(micas, mica, xs.length);
+  const allShells = new Swarm(shell, glass, xs.length);
+  allNumerals.mesh.userData.noShadow = true;
+  xs.forEach((x, i) => { allNumerals.put(i, x, 0.36, 0); allBacks.put(i, x, 0.36, 0); allCages.put(i, x, 0.36, 0); allMicas.put(i, x, 0.36, 0); allShells.put(i, x, 0.36, 0); });
+  for (const sw of [allNumerals, allBacks, allCages, allMicas, allShells]) { sw.done(); root.add(sw.mesh); }
   const tubes = xs.map((x) => {
     const g = G.group(); g.position.set(x, 0.36, 0);
     // the numerals themselves throw no shadow worth drawing through glass and gauze, and a glow throws none at all
     const numerals = new THREE.Mesh(stack, sheet); numerals.userData.noShadow = true;
     g.add(numerals);
     // the glow is a sheath of excited neon a little way off the metal, so the lit numeral looks fatter than its strip
-    const hot = ORDER.map((_, d) => { const lit = new THREE.Mesh(core[d], on); lit.userData.noShadow = true; const h = G.group(lit, new THREE.Mesh(sheath[d], aura)); h.visible = false; g.add(h); return h; });
-    // mesh anode wrapped round the stack, with a dark screen behind it so that the lit numeral has something to stand
-    // against, and a mica disc above and below that keeps the numerals apart
-    g.add(new THREE.Mesh(back, dark), new THREE.Mesh(cage, gauze), new THREE.Mesh(micas, mica), new THREE.Mesh(shell, glass), halo(0xff5a10, 1.3, [0, 0.62, 0.05], 0.5));
+    const hot = ORDER.map((_, d) => {
+      const lit = new THREE.Mesh(core[d], on); lit.userData.noShadow = true;
+      const litLo = new THREE.Mesh(coreLo[d], on); litLo.userData.noShadow = true;
+      const hi = G.group(lit, new THREE.Mesh(sheath[d], aura));
+      const lo = G.group(litLo, new THREE.Mesh(sheathLo[d], aura));
+      const h = new THREE.LOD();
+      h.addLevel(hi, 0); h.addLevel(lo, 2.6);
+      h.visible = false;
+      g.add(h);
+      return h;
+    });
+    g.add(halo(0xff5a10, 1.3, [0, 0.62, 0.05], 0.5));
     root.add(g);
     // the frame of the anode: a hoop round each end of the gauze and a strip down each edge of the screen
     for (const y of [0.14, 1.1]) metal.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.238, 0.238, 0.024, 36, 1, true), nickel), x, 0.36 + y, 0));
@@ -1207,30 +1230,54 @@ export function eggcrate(): Built {
   at.push([0, P, 0], [0, -P, 0]);
   // One lamp, screwed into its holder at the back of a cell: a clear glass globe, and inside it the filament on two
   // wires that rise from a glass stem. Reuse one set of parts in all 142 sockets.
-  const globe = new THREE.LatheGeometry([[0.027, -0.052], [0.034, -0.04], [0.045, -0.024], [0.05, -0.004], [0.048, 0.014], [0.037, 0.034], [0.02, 0.046], [0, 0.05]].map(([r, y]) => new THREE.Vector2(r, y)), 24).rotateX(Q);
+  const makeGlobe = (seg: number) => new THREE.LatheGeometry([[0.027, -0.052], [0.034, -0.04], [0.045, -0.024], [0.05, -0.004], [0.048, 0.014], [0.037, 0.034], [0.02, 0.046], [0, 0.05]].map(([r, y]) => new THREE.Vector2(r, y)), seg).rotateX(Q);
   const brass = ink(0x886138), wire = ink(0xbab3a7), stem = ink(0x777a7c);
-  const works = weld(M.plastic(0xffffff, 0.43),
-    new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.031, 0.015, 16).rotateX(Q).translate(0, 0, -0.032), brass),
-    new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.024, 0.005, 14).rotateX(Q).translate(0, 0, -0.023), ink(0x302a26)),
-    new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.011, 0.026, 10).rotateX(Q).translate(0, 0, -0.016), stem),
-    G.rod([-0.004, 0, -0.012], [-0.019, 0.006, 0.016], 0.0017, wire, 5),
-    G.rod([0.004, 0, -0.012], [0.019, 0.006, 0.016], 0.0017, wire, 5),
-    cord([[-0.019, 0.006, 0.016], [-0.01, -0.008, 0.016], [0, 0.005, 0.016], [0.01, -0.008, 0.016], [0.019, 0.006, 0.016]], 0.0013, wire, 12, 4),
+  const makeWorks = (s0: number, s1: number, s2: number, s3: number) => weld(M.plastic(0xffffff, 0.43),
+    new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.031, 0.015, s0).rotateX(Q).translate(0, 0, -0.032), brass),
+    new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.024, 0.005, s1).rotateX(Q).translate(0, 0, -0.023), ink(0x302a26)),
+    new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.011, 0.026, s2).rotateX(Q).translate(0, 0, -0.016), stem),
+    G.rod([-0.004, 0, -0.012], [-0.019, 0.006, 0.016], 0.0017, wire, s3),
+    G.rod([0.004, 0, -0.012], [0.019, 0.006, 0.016], 0.0017, wire, s3),
+    cord([[-0.019, 0.006, 0.016], [-0.01, -0.008, 0.016], [0, 0.005, 0.016], [0.01, -0.008, 0.016], [0.019, 0.006, 0.016]], 0.0013, wire, 8, 4),
   );
+  const globe = makeGlobe(14), globeLo = makeGlobe(10);
+  const works = makeWorks(10, 8, 6, 5), worksLo = makeWorks(8, 6, 5, 4);
   const sockets = new Swarm(works.geometry, works.material, N), bulbs = new Swarm(globe, M.bulb(0x9fb1ae, 0.7), N);
-  for (const part of [sockets, bulbs]) {
+  const socketsLo = new THREE.InstancedMesh(worksLo.geometry, works.material, N);
+  const bulbsLo = new THREE.InstancedMesh(globeLo, bulbs.mesh.material, N);
+  for (const [part, lo] of [[sockets, socketsLo], [bulbs, bulbsLo]] as const) {
     at.forEach(([x, y], i) => part.put(i, x, y, 0));
-    part.done(); part.mesh.frustumCulled = true; part.mesh.userData.noShadow = true;
-    root.add(part.mesh);
+    part.done();
+    lo.instanceMatrix = part.mesh.instanceMatrix;
+    lo.instanceColor = part.mesh.instanceColor;
+    lo.boundingBox = part.mesh.boundingBox?.clone() ?? null;
+    lo.boundingSphere = part.mesh.boundingSphere?.clone() ?? null;
+    part.mesh.frustumCulled = lo.frustumCulled = true;
+    part.mesh.userData.noShadow = lo.userData.noShadow = true;
+    const lod = new THREE.LOD();
+    lod.addLevel(part.mesh, 0); lod.addLevel(lo, 1.8);
+    root.add(lod);
   }
   // Two nested shells give the hot centre a whiter light than the globe around it.
-  const light = lamps(G.merge([new THREE.SphereGeometry(0.046, 24, 14), new THREE.SphereGeometry(0.029, 16, 10)]), N);
+  const lightParts = [new THREE.SphereGeometry(0.046, 14, 9), new THREE.SphereGeometry(0.029, 10, 7)];
+  const light = lamps(G.merge(lightParts), N);
+  for (const p of lightParts) p.dispose();
+  const lightLoParts = [new THREE.SphereGeometry(0.046, 10, 7), new THREE.SphereGeometry(0.029, 8, 5)];
+  const lightLo = new THREE.InstancedMesh(G.merge(lightLoParts), light.mesh.material, N);
+  for (const p of lightLoParts) p.dispose();
   const bloom = glows(N, 0.3);
   at.forEach(([x, y], i) => { light.put(i, x, y, 0.004); bloom.pos.set([x, y, 0.06], i * 3); });
   light.done(); bloom.flush(true);
-  light.mesh.frustumCulled = true;
+  lightLo.instanceMatrix = light.mesh.instanceMatrix;
+  lightLo.instanceColor = light.mesh.instanceColor;
+  lightLo.boundingBox = light.mesh.boundingBox?.clone() ?? null;
+  lightLo.boundingSphere = light.mesh.boundingSphere?.clone() ?? null;
+  light.mesh.frustumCulled = lightLo.frustumCulled = true;
+  lightLo.userData.noShadow = true;
+  const lightLod = new THREE.LOD();
+  lightLod.addLevel(light.mesh, 0); lightLod.addLevel(lightLo, 1.8);
   bloom.points.geometry.computeBoundingBox();
-  root.add(light.mesh, bloom.points);
+  root.add(lightLod, bloom.points);
   // The baffle. Its walls are thin at the front edge and thick at the back, so that each lamp sits at the bottom of
   // a cup, as an egg does in its tray. Everything round the lamps is black, so that a lamp that is off shows dark.
   const black = ink(0x0b0c0d), tin = ink(0x23262a), steel = ink(0x9aa0a6);
@@ -1441,15 +1488,17 @@ export function colourWheel(): Built {
 export function neonSign(): Built {
   const root = G.group();
   const Y = 1.02, ZT = 0.075, R = 0.017, NEON = 0xff4f1e, BLUE = 0x4f6bff;
-  const paint = M.enamel(0x15171a), steel = M.steel(1), black = M.black();
+  const paint = M.enamel(0x15171a), steel = M.steel(1), black = M.black(), rubber = M.rubber(), made = G.group();
   // the sign board, a shallow box painted black so that an unlit tube disappears against it, on two posts
   root.add(G.rbox(2.36, 1.2, 0.07, 0.02, paint, [0, Y, 0]), G.box(2.42, 1.26, 0.03, M.dark(), [0, Y, -0.05], 0.008));
   for (const sx of [-1, 1]) root.add(G.box(0.07, Y - 0.6, 0.07, steel, [sx * 0.85, (Y - 0.6) / 2 + 0.03, -0.08]), G.rbox(0.3, 0.03, 0.42, 0.01, M.dark(), [sx * 0.85, 0.015, -0.05]));
   root.add(screws([[-1.12, Y + 0.54, 0.037], [1.12, Y + 0.54, 0.037], [-1.12, Y - 0.54, 0.037], [1.12, Y - 0.54, 0.037]], 0.01));
   // behind: the transformer that makes the high voltage, its lead to the wall, and the cable up to the board
-  root.add(G.rbox(0.36, 0.24, 0.22, 0.02, M.enamel(0x3a4148), [0.4, 0.15, -0.32]), vents(0.24, 0.12, 5, [0.4, 0.17, -0.205]));
-  root.add(jewel(0xff3020, 0.01, [0.26, 0.24, -0.205]), G.wire([[0.58, 0.1, -0.32], [0.8, 0.06, -0.4], [1.05, 0.03, -0.5]], 0.009, M.rubber(), false, 5));
-  root.add(G.wire([[0.4, 0.28, -0.32], [0.4, 0.5, -0.2], [0.3, Y - 0.45, -0.07]], 0.011, M.rubber(), false, 5));
+  made.add(G.rbox(0.36, 0.24, 0.22, 0.02, M.enamel(0x3a4148), [0.4, 0.15, -0.32]));
+  made.add(vents(0.24, 0.12, 5, [0.4, 0.17, -0.205]));
+  root.add(jewel(0xff3020, 0.01, [0.26, 0.24, -0.205]));
+  made.add(G.wire([[0.58, 0.1, -0.32], [0.8, 0.06, -0.4], [1.05, 0.03, -0.5]], 0.009, rubber, false, 5));
+  made.add(G.wire([[0.4, 0.28, -0.32], [0.4, 0.5, -0.2], [0.3, Y - 0.45, -0.07]], 0.011, rubber, false, 5));
   // Both cables enter the transformer through stepped strain reliefs.
   const glands = [new THREE.CylinderGeometry(0.031, 0.031, 0.016, 6).translate(0.4, 0.275, -0.32),
     new THREE.CylinderGeometry(0.016, 0.023, 0.044, 16).translate(0.4, 0.301, -0.32),
@@ -1462,16 +1511,19 @@ export function neonSign(): Built {
   const offC = new THREE.Color(0x9a9590), dim = new THREE.Color(0x000000);
   /** Light a tube: its glass gives way to the colour of the gas glowing inside it. */
   const lightUp = (m: THREE.Mesh, v: number, gain = 3) => { const mat = m.material as THREE.MeshStandardMaterial; mat.color.lerpColors(offC, dim, v); mat.emissiveIntensity = v * gain; mat.opacity = 0.55 + 0.45 * v; };
-  const sleeves: THREE.Mesh[] = [];
-  /** One tube along a path in the plane of the board, with its two ends bent back through the board to their electrodes. */
-  const tube = (pts: [number, number][], tint: number, closed = false): THREE.Mesh => {
+  /** One tube geometry along a path in the plane of the board, with its two ends bent back through the board to their electrodes. */
+  const tubeGeo = (pts: [number, number][], closed = false): THREE.BufferGeometry => {
     const path: V3[] = [];
     const [a, b] = [pts[0], pts[pts.length - 1]];
     if (!closed) path.push([a[0], a[1], 0.03], [a[0], a[1], ZT * 0.7]);
     for (const [x, y] of pts) path.push([x, y, ZT]);
     if (!closed) path.push([b[0], b[1], ZT * 0.7], [b[0], b[1], 0.03]);
-    const m = G.wire(path, R, glassOff(tint), closed, 8);
-    if (!closed) for (const [x, y] of [a, b]) sleeves.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.027, 0.027, 12), black), x, y, 0.047).rotateX(Math.PI / 2));
+    const m = G.wire(path, R, black, closed, 8);
+    if (!closed) for (const [x, y] of [a, b]) made.add(put(new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.027, 0.027, 10), black), x, y, 0.047).rotateX(Math.PI / 2));
+    return m.geometry;
+  };
+  const tube = (pts: [number, number][], tint: number, closed = false): THREE.Mesh => {
+    const m = new THREE.Mesh(tubeGeo(pts, closed), glassOff(tint));
     m.userData.noShadow = true;
     root.add(m);
     return m;
@@ -1480,22 +1532,48 @@ export function neonSign(): Built {
   const run = (x0: number, y0: number, x1: number, y1: number): [number, number][] => Array.from({ length: 5 }, (_, i) => [x0 + ((x1 - x0) * i) / 4, y0 + ((y1 - y0) * i) / 4]);
   // the figures: seven tubes each, and two short tubes for the colon
   const DW = 0.3, DH = 0.62, xs = [-0.78, -0.37, 0.37, 0.78];
-  const segs: { mesh: THREE.Mesh; digit: number; k: string; mid: V3 }[] = [];
+  const segs: { digit: number; k: string; mid: V3 }[] = [];
+  const segGeos: THREE.BufferGeometry[] = [];
   xs.forEach((x0, digit) => {
     for (const k of 'abcdefg') {
       const [ax, ay, bx, by] = SEG_LINES[k];
       const X = (u: number) => x0 - DW / 2 + u * DW, Yy = (v: number) => Y - DH / 2 + (v / 2) * DH;
-      const mesh = tube(run(X(ax), Yy(ay), X(bx), Yy(by)), NEON);
-      segs.push({ mesh, digit, k, mid: [(X(ax) + X(bx)) / 2, (Yy(ay) + Yy(by)) / 2, ZT] });
+      const geo = tubeGeo(run(X(ax), Yy(ay), X(bx), Yy(by)));
+      const idx = segs.length;
+      geo.setAttribute('aSeg', new THREE.Float32BufferAttribute(new Float32Array(geo.attributes.position.count).fill(idx), 1));
+      segGeos.push(geo);
+      segs.push({ digit, k, mid: [(X(ax) + X(bx)) / 2, (Yy(ay) + Yy(by)) / 2, ZT] });
     }
   });
-  const colon = [Y + 0.12, Y - 0.12].map((y) => tube([[-0.025, y], [0, y + 0.02], [0.025, y]], NEON));
+  const segLevels = new Float32Array(segs.length);
+  const segMat = new THREE.MeshStandardMaterial({ color: 0x9a9590, emissive: NEON, emissiveIntensity: 1, roughness: 0.14, metalness: 0.05, transparent: true, opacity: 0.55 });
+  segMat.onBeforeCompile = (shader) => {
+    shader.uniforms.uLevel = { value: segLevels };
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute float aSeg;\nuniform float uLevel[28];\nvarying float vLevel;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvLevel = uLevel[int(aSeg + 0.5)];');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vLevel;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= (1.0 - vLevel);\ndiffuseColor.a = 0.55 + 0.45 * vLevel;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= (vLevel * 3.2);');
+  };
+  const segMesh = new THREE.Mesh(G.merge(segGeos), segMat);
+  for (const g of segGeos) g.dispose();
+  segMesh.userData.noShadow = true;
+  root.add(segMesh);
+  const colonGeos = [Y + 0.12, Y - 0.12].map((y) => tubeGeo([[-0.025, y], [0, y + 0.02], [0.025, y]]));
+  const colonMesh = new THREE.Mesh(G.merge(colonGeos), glassOff(NEON));
+  for (const g of colonGeos) g.dispose();
+  colonMesh.userData.noShadow = true;
+  lightUp(colonMesh, 1);
+  root.add(colonMesh);
   // the border, in blue: mercury in the tube gives it its colour
   const bw = 1.06, bh = 0.5, br: [number, number][] = [];
   for (const [cx, cy, a0] of [[bw, bh, 0], [-bw, bh, 1], [-bw, -bh, 2], [bw, -bh, 3]] as const) for (let i = 0; i <= 4; i++) { const a = ((a0 + i / 4) * Math.PI) / 2; br.push([cx - Math.sign(cx) * 0.06 + Math.cos(a) * 0.06, Y + cy - Math.sign(cy) * 0.06 + Math.sin(a) * 0.06]); }
   // The perimeter is a discharge tube too. Both returns enter the board at the bottom.
   const border = tube([[0.04, Y - bh], [0.6, Y - bh], ...br.slice(15), ...br.slice(0, 15), [-0.6, Y - bh], [-0.04, Y - bh]], BLUE);
-  root.add(fused(...sleeves));
+  lightUp(border, 1, 2.6);
+  root.add(fused(made));
   // little glass posts hold each tube off the board
   const posts: V3[] = segs.map((s) => [s.mid[0], s.mid[1], 0.055] as V3);
   const mounts = new Swarm(new THREE.CylinderGeometry(0.009, 0.013, 0.032, 8), M.glass(0xdfe6e4, 0.5), posts.length);
@@ -1505,7 +1583,7 @@ export function neonSign(): Built {
   const N = segs.length + 2 + 16;
   const halo = glows(N, 0.26);
   segs.forEach((s, i) => halo.pos.set(s.mid, i * 3));
-  colon.forEach((_, i) => halo.pos.set([0, i ? Y - 0.12 : Y + 0.12, ZT], (segs.length + i) * 3));
+  [Y + 0.12, Y - 0.12].forEach((y, i) => halo.pos.set([0, y, ZT], (segs.length + i) * 3));
   for (let i = 0; i < 16; i++) { const u = i / 16, side = Math.floor(u * 4), f = (u * 4) % 1; const p: V3 = side === 0 ? [-bw + f * 2 * bw, Y + bh, ZT] : side === 1 ? [bw, Y + bh - f * 2 * bh, ZT] : side === 2 ? [bw - f * 2 * bw, Y - bh, ZT] : [-bw, Y - bh + f * 2 * bh, ZT]; halo.pos.set(p, (segs.length + 2 + i) * 3); }
   halo.flush(true);
   root.add(halo.points);
@@ -1527,11 +1605,10 @@ export function neonSign(): Built {
         const want = SEG[digits[s.digit]].includes(s.k) && env.t - since > 0.6 + order.indexOf(i) * 0.03;
         level[i] = want ? 1 : Math.max(0, level[i] - 0.25);
         const v = level[i] * (0.96 + 0.04 * Math.sin(env.t * 90 + i));
-        lightUp(s.mesh, v);
+        segLevels[i] = v;
         halo.col.set([neonC.r * v * 0.7, neonC.g * v * 0.7, neonC.b * v * 0.7], i * 3);
       });
-      colon.forEach((m, i) => { lightUp(m, 1); halo.col.set([neonC.r * 0.6, neonC.g * 0.6, neonC.b * 0.6], (segs.length + i) * 3); });
-      lightUp(border, 1, 2.6);
+      for (let i = 0; i < 2; i++) halo.col.set([neonC.r * 0.6, neonC.g * 0.6, neonC.b * 0.6], (segs.length + i) * 3);
       for (let i = 0; i < 16; i++) halo.col.set([blueC.r * 0.3, blueC.g * 0.3, blueC.b * 0.3], (segs.length + 2 + i) * 3);
       halo.flush();
     },
