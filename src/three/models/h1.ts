@@ -355,7 +355,7 @@ export function flipDisc(): Built {
     for (const p of parts) p.dispose();
     return out;
   };
-  const disc = makeDisc(16), discLo = makeDisc(12);
+  const disc = makeDisc(24), discLo = makeDisc(12);
   const paint = M.plastic(0xffffff, 0.6); paint.vertexColors = true;
   const discs = new Swarm(disc, paint, N);
   const discsLo = new THREE.InstancedMesh(discLo, paint, N);
@@ -387,7 +387,7 @@ export function flipDisc(): Built {
   discsLo.frustumCulled = false;
   discsLo.userData.noShadow = true;
   const discsLod = new THREE.LOD();
-  discsLod.addLevel(discs.mesh, 0); discsLod.addLevel(discsLo, 1.8);
+  discsLod.addLevel(discs.mesh, 0); discsLod.addLevel(discsLo, 2.4);
   const BW = COLS * P, BH = ROWS * P;
   const steel = M.steel(), dark = M.dark(), black = M.black(), rubber = M.rubber();
   const bare = (geo: THREE.BufferGeometry, mat: THREE.Material, p: V3) => { const m = new THREE.Mesh(geo, mat); m.position.set(p[0], p[1], p[2]); return m; };

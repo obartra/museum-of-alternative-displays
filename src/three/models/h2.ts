@@ -1234,16 +1234,16 @@ export function eggcrate(): Built {
   // wires that rise from a glass stem. Reuse one set of parts in all 142 sockets.
   const makeGlobe = (seg: number) => new THREE.LatheGeometry([[0.027, -0.052], [0.034, -0.04], [0.045, -0.024], [0.05, -0.004], [0.048, 0.014], [0.037, 0.034], [0.02, 0.046], [0, 0.05]].map(([r, y]) => new THREE.Vector2(r, y)), seg).rotateX(Q);
   const brass = ink(0x886138), wire = ink(0xbab3a7), stem = ink(0x777a7c);
-  const makeWorks = (s0: number, s1: number, s2: number, s3: number) => weld(M.plastic(0xffffff, 0.43),
+  const makeWorks = (s0: number, s1: number, s2: number, s3: number, s4: number) => weld(M.plastic(0xffffff, 0.43),
     new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.031, 0.015, s0).rotateX(Q).translate(0, 0, -0.032), brass),
     new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.024, 0.005, s1).rotateX(Q).translate(0, 0, -0.023), ink(0x302a26)),
     new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.011, 0.026, s2).rotateX(Q).translate(0, 0, -0.016), stem),
     G.rod([-0.004, 0, -0.012], [-0.019, 0.006, 0.016], 0.0017, wire, s3),
     G.rod([0.004, 0, -0.012], [0.019, 0.006, 0.016], 0.0017, wire, s3),
-    cord([[-0.019, 0.006, 0.016], [-0.01, -0.008, 0.016], [0, 0.005, 0.016], [0.01, -0.008, 0.016], [0.019, 0.006, 0.016]], 0.0013, wire, 8, 4),
+    cord([[-0.019, 0.006, 0.016], [-0.01, -0.008, 0.016], [0, 0.005, 0.016], [0.01, -0.008, 0.016], [0.019, 0.006, 0.016]], 0.0013, wire, s4, 4),
   );
-  const globe = makeGlobe(14), globeLo = makeGlobe(10);
-  const works = makeWorks(10, 8, 6, 5), worksLo = makeWorks(8, 6, 5, 4);
+  const globe = makeGlobe(24), globeLo = makeGlobe(10);
+  const works = makeWorks(16, 14, 10, 5, 12), worksLo = makeWorks(8, 6, 5, 4, 8);
   const sockets = new Swarm(works.geometry, works.material, N), bulbs = new Swarm(globe, M.bulb(0x9fb1ae, 0.7), N);
   const socketsLo = new THREE.InstancedMesh(worksLo.geometry, works.material, N);
   const bulbsLo = new THREE.InstancedMesh(globeLo, bulbs.mesh.material, N);
@@ -1257,11 +1257,11 @@ export function eggcrate(): Built {
     part.mesh.frustumCulled = lo.frustumCulled = true;
     part.mesh.userData.noShadow = lo.userData.noShadow = true;
     const lod = new THREE.LOD();
-    lod.addLevel(part.mesh, 0); lod.addLevel(lo, 1.8);
+    lod.addLevel(part.mesh, 0); lod.addLevel(lo, 2.4);
     root.add(lod);
   }
   // Two nested shells give the hot centre a whiter light than the globe around it.
-  const lightParts = [new THREE.SphereGeometry(0.046, 14, 9), new THREE.SphereGeometry(0.029, 10, 7)];
+  const lightParts = [new THREE.SphereGeometry(0.046, 24, 14), new THREE.SphereGeometry(0.029, 16, 10)];
   const light = lamps(G.merge(lightParts), N);
   for (const p of lightParts) p.dispose();
   const lightLoParts = [new THREE.SphereGeometry(0.046, 10, 7), new THREE.SphereGeometry(0.029, 8, 5)];
@@ -1277,7 +1277,7 @@ export function eggcrate(): Built {
   light.mesh.frustumCulled = lightLo.frustumCulled = true;
   lightLo.userData.noShadow = true;
   const lightLod = new THREE.LOD();
-  lightLod.addLevel(light.mesh, 0); lightLod.addLevel(lightLo, 1.8);
+  lightLod.addLevel(light.mesh, 0); lightLod.addLevel(lightLo, 2.4);
   bloom.points.geometry.computeBoundingBox();
   root.add(lightLod, bloom.points);
   // The baffle. Its walls are thin at the front edge and thick at the back, so that each lamp sits at the bottom of
