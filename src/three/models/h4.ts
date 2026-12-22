@@ -1266,7 +1266,7 @@ export function gratingLightValve(): Built {
   // A shared optical breadboard gives the enlarged die, source and stop a coherent support.
   root.add(breadboard(2.72,1.58,0.08,0.10));
   const X = -0.77, Y = 0.77, Z = 0.02, rowPitch = 0.139, ribbonPitch = 0.018, len = 0.52;
-  fixed.push(G.rbox(0.88, 1.19, 0.14, 0.02, M.ceramic(), [X, Y, Z - 0.10]),
+  root.add(G.rbox(0.88, 1.19, 0.14, 0.02, M.ceramic(), [X, Y, Z - 0.10]),
     G.box(0.71, 1.04, 0.025, black, [X, Y, Z - 0.025], 0),
     G.box(0.12, 0.70, 0.18, steel, [X, 0.42, Z - 0.23]));
   // The ends are clamped to the raised rails, leaving an air gap between the mirrors and the die.
