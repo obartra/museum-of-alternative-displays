@@ -44,8 +44,9 @@ function fuse(root: THREE.Object3D, keep: THREE.Object3D[] = []): void {
   };
   walk(root);
   for (const lot of lots.values()) {
-    if (lot.geos.length < 2) continue;
+    if (lot.geos.length < 2) { for (const g of lot.geos) g.dispose(); continue; }
     const all = new THREE.Mesh(G.merge(lot.geos), lot.mat);
+    for (const g of lot.geos) g.dispose();
     all.userData.noShadow = lot.quiet;
     root.add(all);
     for (const m of lot.from) { m.removeFromParent(); m.geometry.dispose(); }
@@ -63,7 +64,9 @@ function weld(g: THREE.Object3D): THREE.BufferGeometry {
     for (const name of Object.keys(geo.attributes)) if (name !== 'position' && name !== 'normal' && name !== 'uv') geo.deleteAttribute(name);
     geos.push(geo.applyMatrix4(inv.clone().multiply(m.matrixWorld)));
   });
-  return G.merge(geos);
+  const out = G.merge(geos);
+  for (const geo of geos) geo.dispose();
+  return out;
 }
 
 /** A plain cylinder for a small part: a tenth of the triangles of a turned one with eased edges. */
@@ -205,7 +208,7 @@ export function stereoscope(): Built {
   tin.side = THREE.DoubleSide;
   v.add(new THREE.Mesh(sheet, tin), G.wire(rim, 0.009, M.cloth(0x4a1218), false, 5), G.box(0.012, 0.49, 0.42, walnut, [0, -0.0925, LZ - 0.23], 0.003));
   for (const x of [-0.2, 0.2]) {
-    const glass = G.sph(0.115, M.glass(0x9fb6b8, 0.07, 0.75), [x, 0, LZ], 32), ring = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.0127, 8, 40), brass);
+    const glass = G.sph(0.115, M.glass(0x9fb6b8, 0.07, 0.75), [x, 0, LZ], 24), ring = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.0127, 8, 28), brass);
     glass.scale.z = 0.26; ring.position.set(x, 0, LZ);
     v.add(glass, ring);
   }
@@ -251,7 +254,7 @@ export function stereoscope(): Built {
     });
     const mask = G.plane(2.4, 2.4, new THREE.MeshStandardMaterial({ map: mount.tex, color: 0xb9b2a8, alphaTest: 0.5, roughness: 1 }), [side * 0.3, 0, CZ + 0.002]);
     g.add(mask);
-    const hole = opening(new THREE.CircleGeometry(0.11, 40), [side * 0.2, 0, LZ + 0.03]);
+    const hole = opening(new THREE.CircleGeometry(0.11, 28), [side * 0.2, 0, LZ + 0.03]);
     v.add(hole, g);
     portal([hole], g, { ref });
   };
@@ -282,8 +285,8 @@ export function stereoscope(): Built {
   // the stand: a post turned from brass bar with a cup for the saddle, on a turned wooden foot
   const post: P2[] = [[0.17, 0.058], [0.17, 0.072], [0.15, 0.084], [0.1, 0.096], [0.06, 0.13], [0.042, 0.2], [0.036, 0.27], [0.046, 0.285], [0.046, 0.3], [0.035, 0.315], [0.035, 0.74], [0.046, 0.755], [0.046, 0.77], [0.04, 0.785], [0.066, 0.82], [0.074, 0.9], [0.06, 0.912], [0, 0.912]];
   const foot: P2[] = [[0, 0], [0.9, 0], [0.9, 0.022], [0.885, 0.034], [0.868, 0.04], [0.852, 0.052], [0.836, 0.06], [0, 0.06]];
-  const base = G.lathe(foot, M.wood(0x3b2616), 72); base.position.z = 0.1;
-  root.add(v, specs, G.lathe(post, brass, 28), base);
+  const base = G.lathe(foot, M.wood(0x3b2616), 48); base.position.z = 0.1;
+  root.add(v, specs, G.lathe(post, brass, 24), base);
   fuse(root);
   v.updateMatrixWorld(true);
   const at = v.localToWorld(new THREE.Vector3(0.212, 0, LZ + 0.17)), to = v.localToWorld(new THREE.Vector3(0.3, 0, CZ));
@@ -347,7 +350,7 @@ export function lenticular(): Built {
   const root = G.group();
   const s = screen(512, 340);
   const W = 1.8, H = 1.2, y = 0.92, RIBS = 60;
-  const ribs = new Swarm(new THREE.CylinderGeometry(W / RIBS / 2, W / RIBS / 2, H, 20, 1, false, -Math.PI / 2, Math.PI), M.bulb(0xb9c6c4, 0.22), RIBS);
+  const ribs = new Swarm(new THREE.CylinderGeometry(W / RIBS / 2, W / RIBS / 2, H, 12, 1, false, -Math.PI / 2, Math.PI), M.bulb(0xb9c6c4, 0.22), RIBS);
   for (let i = 0; i < RIBS; i++) ribs.put(i, (i - (RIBS - 1) / 2) * (W / RIBS), y, 0.001);
   ribs.done();
   // the print is mounted on card with rounded corners. The ribbed sheet covers the picture and leaves a white border
@@ -419,9 +422,16 @@ export function integral(): Built {
   const s = screen(1024, 768);
   s.ctx.scale(2, 2);
   const W = 1.7, H = 1.27, y = 0.9, NX = 26, NY = 19;
-  const lenslets = new Swarm(new THREE.SphereGeometry((W / NX - 0.002) / 2, 20, 9, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), M.bulb(0xb9c6c4, 0.2), NX * NY);
+  const lensMat = M.bulb(0xb9c6c4, 0.2), lensR = (W / NX - 0.002) / 2;
+  const lenslets = new Swarm(new THREE.SphereGeometry(lensR, 20, 9, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), lensMat, NX * NY);
   for (let i = 0; i < NX * NY; i++) lenslets.put(i, ((i % NX) - (NX - 1) / 2) * (W / NX), y + (Math.floor(i / NX) - (NY - 1) / 2) * (H / NY), 0);
   lenslets.done();
+  const lensletsLo = new THREE.InstancedMesh(new THREE.SphereGeometry(lensR, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), lensMat, NX * NY);
+  lensletsLo.instanceMatrix = lenslets.mesh.instanceMatrix;
+  if (lenslets.mesh.boundingBox) lensletsLo.boundingBox = lenslets.mesh.boundingBox.clone();
+  if (lenslets.mesh.boundingSphere) lensletsLo.boundingSphere = lenslets.mesh.boundingSphere.clone();
+  lensletsLo.frustumCulled = true; lensletsLo.userData.noShadow = true;
+  const lensLod = new THREE.LOD(); lensLod.addLevel(lenslets.mesh, 0); lensLod.addLevel(lensletsLo, 2.0);
   const dark = M.dark(), black = M.black(), steel = M.steel(), shell = M.plastic(0x1d1f22, 0.5), T = Math.PI / 2;
   // Fill the rebate behind the display. Each lens fits between the black
   // dividers, whose front edges rise just above the picture plane.
@@ -429,7 +439,7 @@ export function integral(): Built {
   for (let i = 1; i < NX; i++) root.add(G.box(0.002, H, 0.003, black, [(i / NX - 0.5) * W, y, 0.0005], 0));
   for (let j = 1; j < NY; j++) root.add(G.box(W, 0.002, 0.0025, black, [0, y + (j / NY - 0.5) * H, 0.00025], 0));
   // the lens sheet lies in a rebate: a low rim round it, so that the lenses can still be seen from the side
-  root.add(G.rbox(W + 0.14, H + 0.14, 0.1, 0.025, dark, [0, y, -0.055]), G.plane(W, H, M.lit(s, 1.3, 0), [0, y, 0]), lenslets.mesh, G.bezel(W + 0.14, H + 0.14, W + 0.012, H + 0.012, 0.012, 0.022, dark, [0, y, 0.004], 0.025, 0.005), pilot(0x40d070, 0.008, [W / 2 + 0.035, y - H / 2 - 0.035, 0.016]).rotateX(T));
+  root.add(G.rbox(W + 0.14, H + 0.14, 0.1, 0.025, dark, [0, y, -0.055]), G.plane(W, H, M.lit(s, 1.3, 0), [0, y, 0]), lensLod, G.bezel(W + 0.14, H + 0.14, W + 0.012, H + 0.012, 0.012, 0.022, dark, [0, y, 0.004], 0.025, 0.005), pilot(0x40d070, 0.008, [W / 2 + 0.035, y - H / 2 - 0.035, 0.016]).rotateX(T));
   // behind, the electronics that draw a small picture under every lens: a deeper cover with louvres, screws and a plain plate
   const louvres = vents(1.0, 0.44, 8, [0, y + 0.08, -0.1515]); louvres.userData.noShadow = true;
   root.add(G.rbox(1.3, 0.9, 0.05, 0.02, shell, [0, y, -0.125]), louvres, backScrews([[-0.6, y + 0.4, -0.15], [0.6, y + 0.4, -0.15], [-0.6, y - 0.4, -0.15], [0.6, y - 0.4, -0.15]], 0.014), hush(G.box(0.22, 0.08, 0.004, steel, [0.38, y - 0.33, -0.151], 0)));
@@ -487,7 +497,7 @@ function toyEngine(mat: THREE.Material): THREE.BufferGeometry {
   const lie = <O extends THREE.Object3D>(o: O, p: V3): O => { o.rotation.z = -T; o.position.set(p[0], p[1], p[2]); return o; };
   const block = (w: number, h: number, d: number, p: V3) => G.box(w, h, d, mat, p, 0);
   // the boiler, turned in one piece: three bands, a wider smokebox and its domed door
-  g.add(lie(G.lathe([[0, 0], [0.126, 0], [0.126, 0.1], [0.132, 0.104], [0.132, 0.116], [0.126, 0.12], [0.126, 0.22], [0.132, 0.224], [0.132, 0.236], [0.126, 0.24], [0.126, 0.36], [0.138, 0.365], [0.138, 0.5], [0.13, 0.512], [0.09, 0.535], [0, 0.545]], mat, 32), [-0.2, 0.2, 0]), G.sph(0.016, mat, [0.35, 0.2, 0], 8));
+  g.add(lie(G.lathe([[0, 0], [0.126, 0], [0.126, 0.1], [0.132, 0.104], [0.132, 0.116], [0.126, 0.12], [0.126, 0.22], [0.132, 0.224], [0.132, 0.236], [0.126, 0.24], [0.126, 0.36], [0.138, 0.365], [0.138, 0.5], [0.13, 0.512], [0.09, 0.535], [0, 0.545]], mat, 24), [-0.2, 0.2, 0]), G.sph(0.016, mat, [0.35, 0.2, 0], 8));
   // chimney with a lip, steam dome, sand dome and a headlamp
   const stack = G.lathe([[0.064, 0.325], [0.05, 0.345], [0.042, 0.36], [0.046, 0.47], [0.062, 0.485], [0.062, 0.5], [0.05, 0.505], [0.04, 0.5], [0.04, 0.47]], mat, 18); stack.position.x = 0.235;
   const dome = G.lathe([[0.06, 0.315], [0.06, 0.36], [0.05, 0.385], [0.03, 0.398], [0, 0.402]], mat, 16); dome.position.x = 0.02;
@@ -505,7 +515,7 @@ function toyEngine(mat: THREE.Material): THREE.BufferGeometry {
   g.add(G.profile([[0, 0.02], [0.15, 0.02], [0, 0.105]], 0.3, mat, [0.395, 0, 0], 0).rotateY(T));
   // wheels with a tyre, a flange and a hub: two coupled pairs under the cab and the boiler, a small pair in front
   for (const [x, R] of [[-0.3, 0.1], [-0.07, 0.1], [0.24, 0.062]]) for (const sz of [-1, 1]) {
-    const wheel = G.lathe([[0, -0.012], [1.1 * R, -0.012], [1.1 * R, -0.004], [R, 0], [R, 0.014], [0.78 * R, 0.014], [0.72 * R, 0.008], [0.26 * R, 0.008], [0.22 * R, 0.016], [0, 0.016]], mat, 24);
+    const wheel = G.lathe([[0, -0.012], [1.1 * R, -0.012], [1.1 * R, -0.004], [R, 0], [R, 0.014], [0.78 * R, 0.014], [0.72 * R, 0.008], [0.26 * R, 0.008], [0.22 * R, 0.016], [0, 0.016]], mat, 18);
     wheel.rotation.x = sz * T; wheel.position.set(x, R + 0.012, sz * 0.143);
     g.add(wheel);
     if (R > 0.07) g.add(stub(0.012, 0.014, mat, [x, R + 0.012 - 0.045, sz * 0.166], 8).rotateX(T));
@@ -576,13 +586,13 @@ export function hologram(): Built {
   const src: V3 = [-0.86, y + 0.12, -1.02], head: V3 = [src[0] - 0.33, src[1] + 0.02, src[2] - 0.36];
   // the laser: a gas tube in an aluminium housing, strapped into a cradle. The beam leaves through a small hole in the front
   const tube = G.group(
-    G.cyl(0.07, 0.7, M.steel(1), undefined, 28), stub(0.075, 0.05, dark, [0, -0.33, 0], 28), stub(0.022, 0.04, black, [0, -0.375, 0], 10),
-    G.lathe([[0.075, 0.3], [0.075, 0.352], [0.066, 0.36], [0.034, 0.36], [0.03, 0.347], [0, 0.347]], dark, 28), stub(0.03, 0.004, M.glow(RED, 2.6), [0, 0.348, 0], 16),
-    stub(0.08, 0.035, dark, [0, 0.19, 0], 28), stub(0.08, 0.035, dark, [0, -0.19, 0], 28), G.box(0.06, 0.46, 0.02, dark, [0, 0, 0.088], 0),
+    G.cyl(0.07, 0.7, M.steel(1), undefined, 20), stub(0.075, 0.05, dark, [0, -0.33, 0], 20), stub(0.022, 0.04, black, [0, -0.375, 0], 10),
+    G.lathe([[0.075, 0.3], [0.075, 0.352], [0.066, 0.36], [0.034, 0.36], [0.03, 0.347], [0, 0.347]], dark, 20), stub(0.03, 0.004, M.glow(RED, 2.6), [0, 0.348, 0], 16),
+    stub(0.08, 0.035, dark, [0, 0.19, 0], 20), stub(0.08, 0.035, dark, [0, -0.19, 0], 20), G.box(0.06, 0.46, 0.02, dark, [0, 0, 0.088], 0),
   );
   tube.position.set(head[0], head[1], head[2]); tube.lookAt(src[0], src[1], src[2]); tube.rotateX(T);
   // the lens that spreads the beam over the whole plate
-  const spread = G.group(new THREE.Mesh(new THREE.SphereGeometry(0.06, 24, 16).scale(1, 1, 0.4), M.glass(0x9fb6b8, 0.07, 0.75)), new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.008, 8, 32), dark));
+  const spread = G.group(new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12).scale(1, 1, 0.4), M.glass(0x9fb6b8, 0.07, 0.75)), new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.008, 8, 24), dark));
   spread.position.set(src[0], src[1], src[2]); spread.lookAt(0, y, 0);
   root.add(tube, spread, saddle(-1.822, head[1] - 0.098, 0.028), saddle(-1.334, src[1] - 0.066, 0.016), halo(RED, 0.2, src, 0.5));
   // its power supply stands apart, with the switch and a lamp that burns while the laser does
@@ -606,7 +616,7 @@ export function hologram(): Built {
 export function hmd(): Built {
   const root = G.group();
   const EY = 1.04;
-  const head = G.lathe([[0.5, 0], [0.5, 0.05, 1], [0.36, 0.2], [0.2, 0.3], [0.17, 0.44], [0.21, 0.56], [0.36, 0.72], [0.425, 0.95], [0.4, 1.2], [0.28, 1.4], [0.1, 1.5], [0, 1.52]], M.ceramic(), 72, true);
+  const head = G.lathe([[0.5, 0], [0.5, 0.05, 1], [0.36, 0.2], [0.2, 0.3], [0.17, 0.44], [0.21, 0.56], [0.36, 0.72], [0.425, 0.95], [0.4, 1.2], [0.28, 1.4], [0.1, 1.5], [0, 1.52]], M.ceramic(), 48, true);
   head.scale.z = 1.06;
   root.add(head);
   const shell = M.plastic(0x1b1d20, 0.4), gloss = M.plastic(0x050506, 0.1), dark = M.dark(), black = M.black(), steel = M.steel(), webbing = M.cloth(0x34363a);
@@ -631,7 +641,7 @@ export function hmd(): Built {
   };
   // a stiff arm on a pivot at each side of the visor, webbing from arm to arm, and at the back a padded cradle with the wheel that tightens it
   for (const sx of [-1, 1]) root.add(G.rbox(0.022, 0.075, 0.6, 0.01, shell, [sx * 0.452, EY + 0.02, 0.24]), stub(0.05, 0.036, shell, [sx * 0.437, EY + 0.02, FZ + 0.1], 20).rotateZ(T), stub(0.02, 0.04, steel, [sx * 0.437, EY + 0.02, FZ + 0.1], 12).rotateZ(T));
-  root.add(band(0.45, 0.475, 0.012, 0.07, 0.1, Math.PI - 0.1, 36, webbing), band(0.468, 0.497, 0.022, 0.16, 1.0, Math.PI - 1.0, 14, shell), band(0.446, 0.475, 0.016, 0.14, 1.05, Math.PI - 1.05, 14, M.rubber()));
+  root.add(band(0.45, 0.475, 0.012, 0.07, 0.1, Math.PI - 0.1, 28, webbing), band(0.468, 0.497, 0.022, 0.16, 1.0, Math.PI - 1.0, 14, shell), band(0.446, 0.475, 0.016, 0.14, 1.05, Math.PI - 1.05, 14, M.rubber()));
   root.add(G.cyl(0.062, 0.034, shell, [0, EY + 0.02, -0.512], 24).rotateX(T), stub(0.03, 0.006, steel, [0, EY + 0.02, -0.531], 16).rotateX(T));
   // Give the rear tension wheel a grip and an index on its face.
   for (let i = 0; i < 24; i++) {
@@ -643,7 +653,7 @@ export function hmd(): Built {
   // the strap over the top of the head takes the weight off the face
   const arc = new THREE.Shape();
   arc.absarc(0, 0, 0.474, 0.2, Math.PI, false); arc.absarc(0, 0, 0.464, Math.PI, 0.2, true);
-  const over = new THREE.Mesh(new THREE.ExtrudeGeometry(arc, { depth: 0.06, bevelEnabled: false, curveSegments: 28 }).rotateY(-T).translate(0.03, 0, 0), webbing);
+  const over = new THREE.Mesh(new THREE.ExtrudeGeometry(arc, { depth: 0.06, bevelEnabled: false, curveSegments: 20 }).rotateY(-T).translate(0.03, 0, 0), webbing);
   over.position.y = EY + 0.04;
   root.add(over, G.box(0.08, 0.04, 0.05, shell, [0, EY + 0.135, FZ + 0.05], 0.006), G.box(0.07, 0.03, 0.03, shell, [0, EY + 0.06, -0.482], 0.006));
   // the world inside: it exists only for an eye behind the lens
@@ -652,7 +662,7 @@ export function hmd(): Built {
   const sky = screen(8, 256), sg = sky.ctx.createLinearGradient(0, 0, 0, 256);
   sg.addColorStop(0, '#070b24'); sg.addColorStop(0.5, '#2a1b5e'); sg.addColorStop(0.62, '#ff7a59'); sg.addColorStop(0.66, '#12142e'); sg.addColorStop(1, '#070818');
   sky.ctx.fillStyle = sg; sky.ctx.fillRect(0, 0, 8, 256); sky.tex.needsUpdate = true;
-  world.add(new THREE.Mesh(new THREE.SphereGeometry(60, 32, 24), new THREE.MeshBasicMaterial({ map: sky.tex, side: THREE.BackSide })));
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(60, 24, 16), new THREE.MeshBasicMaterial({ map: sky.tex, side: THREE.BackSide })));
   const grid = screen(256, 256), gc = grid.ctx;
   gc.fillStyle = '#0a0c22'; gc.fillRect(0, 0, 256, 256); gc.strokeStyle = '#49e0ff'; gc.lineWidth = 5; gc.strokeRect(0, 0, 256, 256);
   grid.tex.wrapS = grid.tex.wrapT = THREE.RepeatWrapping; grid.tex.repeat.set(60, 60); grid.tex.needsUpdate = true;
@@ -662,18 +672,18 @@ export function hmd(): Built {
   world.add(floor, board);
   const things: THREE.Mesh[] = [];
   [[-1.3, 0.1, 3.2, 0xff5d5d], [1.5, -0.3, 4.2, 0xffd166], [0.5, 0.9, 7, 0x6f8cff], [-2.6, 0.6, 8, 0x7dffa2], [2.8, 0.4, 10, 0xff8fd0]].forEach(([x, dy, z, hue], i) => {
-    const mesh = new THREE.Mesh(i % 2 ? new THREE.IcosahedronGeometry(0.42, 0) : new THREE.TorusKnotGeometry(0.3, 0.09, 80, 12), new THREE.MeshNormalMaterial());
+    const mesh = new THREE.Mesh(i % 2 ? new THREE.IcosahedronGeometry(0.42, 0) : new THREE.TorusKnotGeometry(0.3, 0.09, 56, 8), new THREE.MeshNormalMaterial());
     mesh.position.set(x, EY + dy, z); world.add(mesh, new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.4, 0.1), flat(hue)).translateX(x).translateY(EY + dy - 1.5).translateZ(z));
     things.push(mesh);
   });
-  const holes = [-1, 1].map((sx) => { const hole = opening(new THREE.CircleGeometry(0.1, 40), [sx * 0.09, EY, FZ + 0.03]); hole.rotation.y = Math.PI; return hole; });
+  const holes = [-1, 1].map((sx) => { const hole = opening(new THREE.CircleGeometry(0.1, 28), [sx * 0.09, EY, FZ + 0.03]); hole.rotation.y = Math.PI; return hole; });
   portal(holes, world, { ref: 3 });
   root.add(...holes, world);
   // beside it, the works of one eye taken out: a lens, and the little screen it looks at
   const s = screen(256, 256);
-  const glass = G.sph(0.13, M.glass(0x9fb6b8, 0.07, 0.75), [0, 0, 0.16], 32); glass.scale.z = 0.34;
+  const glass = G.sph(0.13, M.glass(0x9fb6b8, 0.07, 0.75), [0, 0, 0.16], 24); glass.scale.z = 0.34;
   // the lens sits in a cell with four lugs, the panel on a backing plate, and four rods hold the two at the right distance
-  const cell = G.lathe([[0.128, -0.014], [0.15, -0.014], [0.15, 0.014], [0.128, 0.014], [0.128, -0.014]], dark, 32); cell.rotation.x = T; cell.position.z = 0.16;
+  const cell = G.lathe([[0.128, -0.014], [0.15, -0.014], [0.15, 0.014], [0.128, 0.014], [0.128, -0.014]], dark, 24); cell.rotation.x = T; cell.position.z = 0.16;
   const kit = G.group(glass, cell, G.rbox(0.34, 0.34, 0.03, 0.02, shell, [0, 0, -0.07]), G.plane(0.29, 0.29, M.lit(s, 1.5, 0.6), [0, 0, -0.054]));
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
     kit.add(G.rod([sx * 0.15, sy * 0.15, -0.085], [sx * 0.15, sy * 0.15, 0.176], 0.008, steel, 8), G.box(0.08, 0.03, 0.012, dark, [sx * 0.13, sy * 0.13, 0.16], 0).rotateZ(Math.atan2(sy, sx)), stub(0.015, 0.01, steel, [sx * 0.15, sy * 0.15, 0.171], 6).rotateX(T));
@@ -725,8 +735,8 @@ export function retinal(): Built {
   const cut: [number, number] = [Math.PI * 1.25, Math.PI * 1.5];
   const white = M.ceramic(), inside = M.plastic(0x9c3a2a, 0.6); inside.side = THREE.BackSide;
   const eye = G.group(
-    new THREE.Mesh(new THREE.SphereGeometry(R, 64, 40, cut[0], cut[1], 0.42, Math.PI - 0.42).rotateX(Math.PI / 2), white),
-    new THREE.Mesh(new THREE.SphereGeometry(R - 0.03, 64, 40, cut[0], cut[1], 0.42, Math.PI - 0.42).rotateX(Math.PI / 2), inside),
+    new THREE.Mesh(new THREE.SphereGeometry(R, 48, 28, cut[0], cut[1], 0.42, Math.PI - 0.42).rotateX(Math.PI / 2), white),
+    new THREE.Mesh(new THREE.SphereGeometry(R - 0.03, 48, 28, cut[0], cut[1], 0.42, Math.PI - 0.42).rotateX(Math.PI / 2), inside),
   );
   const T = Math.PI / 2, brass = M.brass(), dark = M.dark(), black = M.black(), shell = M.plastic(0x1d1f22, 0.5);
   // where the wall has been cut it shows its coats: the white one outside, and inside it the dark one that carries the blood
@@ -734,7 +744,7 @@ export function retinal(): Built {
   rim.side = coat.side = flesh.side = muscle.side = THREE.DoubleSide;
   for (const a of [-Math.PI / 4, Math.PI / 4]) {
     const out = new THREE.Vector3(Math.cos(a), Math.sin(a), 0), Z = new THREE.Vector3(0, 0, 1), face = new THREE.Matrix4().makeBasis(Z, out, Z.clone().cross(out));
-    eye.add(hush(new THREE.Mesh(new THREE.RingGeometry(R - 0.014, R, 40, 1, 0.42, Math.PI - 0.42).applyMatrix4(face), rim)), hush(new THREE.Mesh(new THREE.RingGeometry(R - 0.03, R - 0.014, 40, 1, 0.42, Math.PI - 0.42).applyMatrix4(face), coat)));
+    eye.add(hush(new THREE.Mesh(new THREE.RingGeometry(R - 0.014, R, 28, 1, 0.42, Math.PI - 0.42).applyMatrix4(face), rim)), hush(new THREE.Mesh(new THREE.RingGeometry(R - 0.03, R - 0.014, 28, 1, 0.42, Math.PI - 0.42).applyMatrix4(face), coat)));
   }
   // two of the muscles that turn the eye, cut short as on every such model: the upper one and the one on the side of the nose
   const strap = (dx: number, dy: number): THREE.Mesh => {
@@ -754,7 +764,7 @@ export function retinal(): Built {
   };
   eye.add(strap(0, 1), strap(-1, 0));
   // cornea, iris and lens at the front
-  const cornea = new THREE.Mesh(new THREE.SphereGeometry(0.4, 40, 20, 0, Math.PI * 2, 0, 0.82).rotateX(T), M.bulb(0x9fb1ae, 0.6));
+  const cornea = new THREE.Mesh(new THREE.SphereGeometry(0.4, 32, 16, 0, Math.PI * 2, 0, 0.82).rotateX(T), M.bulb(0x9fb1ae, 0.6));
   cornea.position.z = R - 0.3;
   // the iris is a ring of fine muscle: fibres run from the pupil to a darker edge
   const fibres = screen(256, 256), ic = fibres.ctx;
@@ -767,17 +777,17 @@ export function retinal(): Built {
   ic.strokeStyle = 'rgba(12,30,52,.8)'; ic.lineWidth = 9; ic.beginPath(); ic.arc(0, 0, 123, 0, 7); ic.stroke();
   ic.strokeStyle = 'rgba(205,228,238,.45)'; ic.lineWidth = 4; ic.beginPath(); ic.arc(0, 0, 66, 0, 7); ic.stroke();
   fibres.tex.needsUpdate = true;
-  const iris = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.285, 48), new THREE.MeshStandardMaterial({ map: fibres.tex, roughness: 0.5, side: THREE.DoubleSide })); iris.position.z = R - 0.08;
-  const crystalline = G.sph(0.2, M.glass(0xcfc49a, 0.25, 0.6), [0, 0, R - 0.2], 28); crystalline.scale.z = 0.5;
+  const iris = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.285, 32), new THREE.MeshStandardMaterial({ map: fibres.tex, roughness: 0.5, side: THREE.DoubleSide })); iris.position.z = R - 0.08;
+  const crystalline = G.sph(0.2, M.glass(0xcfc49a, 0.25, 0.6), [0, 0, R - 0.2], 20); crystalline.scale.z = 0.5;
   // the ring of muscle that holds the lens and changes its shape, and the edge where the clear front joins the white
-  const ciliary = hush(new THREE.Mesh(new THREE.RingGeometry(0.29, 0.455, 36, 1, Math.PI / 4, Math.PI * 1.5), flesh)); ciliary.position.z = R - 0.2;
+  const ciliary = hush(new THREE.Mesh(new THREE.RingGeometry(0.29, 0.455, 24, 1, Math.PI / 4, Math.PI * 1.5), flesh)); ciliary.position.z = R - 0.2;
   // The lens is suspended from the ciliary body by zonular fibres, leaving the pupil clear.
   for (let i = 0; i <= 36; i++) {
     const a = Math.PI / 4 + i * Math.PI / 24, x = Math.cos(a), yy = Math.sin(a);
     for (const side of [-1, 1]) eye.add(hush(G.rod([x * 0.30, yy * 0.30, R - 0.2],
       [x * 0.185, yy * 0.185, R - 0.2 + side * 0.036], 0.003, rim, 4)));
   }
-  const limbus = hush(new THREE.Mesh(new THREE.TorusGeometry(R * Math.sin(0.42), 0.014, 6, 48), white)); limbus.position.z = R * Math.cos(0.42);
+  const limbus = hush(new THREE.Mesh(new THREE.TorusGeometry(R * Math.sin(0.42), 0.014, 6, 32), white)); limbus.position.z = R * Math.cos(0.42);
   // the picture lands on the back wall, upside down, as every image in an eye does
   const radius = 0.42, sag = -0.13, rimZ = -R + 0.17;
   const retina = G.dish(radius, sag, M.lit(s, 1.3, 0), [0, 0, rimZ]); retina.rotation.z = Math.PI;
@@ -785,7 +795,7 @@ export function retinal(): Built {
   const nerve = G.group(G.cyl(0.1, 0.36, M.plastic(0xd9c47a, 0.6), undefined, 24), hush(stub(0.112, 0.05, M.plastic(0xcdb56a, 0.6), [0, 0.13, 0], 20)), hush(stub(0.02, 0.006, M.plastic(0xb8322a, 0.5), [-0.03, -0.181, 0], 10)), hush(stub(0.02, 0.006, M.plastic(0x3a5fa8, 0.5), [0.03, -0.181, 0], 10)));
   // The central retinal vessels emerge inside the pale sheath at the cut end.
   const sheath = M.plastic(0xf4dfa5, 0.65);
-  nerve.add(hush(new THREE.Mesh(new THREE.TorusGeometry(0.093, 0.007, 6, 28)
+  nerve.add(hush(new THREE.Mesh(new THREE.TorusGeometry(0.093, 0.007, 6, 20)
     .rotateX(T).translate(0, -0.18, 0), sheath)));
   for (const sign of [-1, 1]) nerve.add(hush(stub(sign < 0 ? 0.011 : 0.015, 0.003,
     M.plastic(sign < 0 ? 0x671717 : 0x202445, 0.6), [sign * 0.03, -0.184, 0], 12)));
@@ -797,7 +807,7 @@ export function retinal(): Built {
   eye.add(cornea, iris, crystalline, ciliary, limbus, retina, nerve);
   eye.position.y = y;
   // the stand: a turned wooden foot, a brass rod, and a cup that takes the eye
-  root.add(eye, G.cyl(0.035, y - R + 0.06, M.brass(1), [0, (y - R + 0.06) / 2, 0], 20), G.lathe([[0, 0], [0.42, 0], [0.42, 0.02], [0.405, 0.034], [0.385, 0.038], [0.37, 0.05], [0, 0.05]], M.wood(0x3b2616), 56), G.cyl(0.1, 0.04, brass, [0, 0.07, 0], 32));
+  root.add(eye, G.cyl(0.035, y - R + 0.06, M.brass(1), [0, (y - R + 0.06) / 2, 0], 20), G.lathe([[0, 0], [0.42, 0], [0.42, 0.02], [0.405, 0.034], [0.385, 0.038], [0.37, 0.05], [0, 0.05]], M.wood(0x3b2616), 40), G.cyl(0.1, 0.04, brass, [0, 0.07, 0], 24));
   root.add(G.lathe([[0.036, y - R - 0.07], [0.05, y - R - 0.06], [0.09, y - R - 0.01], [0.13, y - R + 0.012], [0.12, y - R + 0.014]], brass, 24));
   // the projector: a laser and a mirror the size of a pinhead, worn at the temple. The mirror sits in a window in its face
   const bezel = G.lathe([[0.075, 0], [0.075, 0.012], [0.062, 0.02], [0.052, 0.006]], dark, 20); bezel.rotation.x = -T; bezel.position.set(-0.12, 0, -0.15);
@@ -850,8 +860,8 @@ export function hud(): Built {
   // glareshield, and the projector let into the top of it. Its edge overhangs the instruments to keep the sky off them
   root.add(G.rbox(2.0, 0.34, 1.0, 0.07, cover, [0, 0.52, -0.2]), G.rbox(2.0, 0.07, 0.24, 0.032, cover, [0, 0.655, 0.3]), G.box(1.3, 0.36, 0.7, dark, [0, 0.18, -0.2]), G.rbox(0.56, 0.2, 0.46, 0.04, dark, [0, 0.77, -0.05]));
   // the lens that makes the light of each point parallel looks straight up out of the housing
-  const glass = G.sph(0.17, M.glass(0x9fb6b8, 0.07, 0.75), [0, 0.875, -0.05], 32); glass.scale.y = 0.22;
-  root.add(glass, G.lathe([[0.2, 0.845], [0.2, 0.872], [0.19, 0.884], [0.176, 0.884], [0.17, 0.872]], dark, 40).translateZ(-0.05), hush(screws([[-0.24, 0.87, 0.13], [0.24, 0.87, 0.13], [-0.24, 0.87, -0.23], [0.24, 0.87, -0.23]], 0.012, 'y')));
+  const glass = G.sph(0.17, M.glass(0x9fb6b8, 0.07, 0.75), [0, 0.875, -0.05], 24); glass.scale.y = 0.22;
+  root.add(glass, G.lathe([[0.2, 0.845], [0.2, 0.872], [0.19, 0.884], [0.176, 0.884], [0.17, 0.872]], dark, 28).translateZ(-0.05), hush(screws([[-0.24, 0.87, 0.13], [0.24, 0.87, 0.13], [-0.24, 0.87, -0.23], [0.24, 0.87, -0.23]], 0.012, 'y')));
   // on the face towards the pilot, the brightness knob and three keys
   root.add(hush(G.box(0.42, 0.11, 0.006, steel, [0, 0.765, 0.182], 0)), stub(0.032, 0.03, black, [-0.13, 0.765, 0.198], 14).rotateX(T), hush(G.box(0.004, 0.024, 0.004, M.paper(), [-0.13, 0.782, 0.214], 0)));
   for (let i = 0; i < 3; i++) root.add(hush(G.box(0.05, 0.036, 0.012, M.plastic(0x2e3136, 0.4), [0.02 + i * 0.07, 0.765, 0.188], 0)));
@@ -875,8 +885,8 @@ export function hud(): Built {
   const face = M.printed(dial, 0.25);
   root.add(G.box(1.84, 0.25, 0.01, M.plastic(0x2c2f33, 0.6), [0, 0.49, 0.302], 0));
   [-0.62, 0.62].forEach((x, i) => {
-    const bezel = G.lathe([[0.155, 0], [0.155, 0.012], [0.146, 0.02], [0.132, 0.02], [0.126, 0.008]], black, 32); bezel.rotation.x = T; bezel.position.set(x, 0.49, 0.306);
-    const hand = hush(new THREE.Mesh(new THREE.CircleGeometry(0.128, 32), face)); hand.position.set(x, 0.49, 0.315); hand.rotation.z = i * 2.2;
+    const bezel = G.lathe([[0.155, 0], [0.155, 0.012], [0.146, 0.02], [0.132, 0.02], [0.126, 0.008]], black, 24); bezel.rotation.x = T; bezel.position.set(x, 0.49, 0.306);
+    const hand = hush(new THREE.Mesh(new THREE.CircleGeometry(0.128, 24), face)); hand.position.set(x, 0.49, 0.315); hand.rotation.z = i * 2.2;
     root.add(bezel, hand, hush(screws([[x - 0.125, 0.595, 0.307], [x + 0.125, 0.595, 0.307], [x - 0.125, 0.385, 0.307], [x + 0.125, 0.385, 0.307]], 0.011)));
   });
   // the combiner: plain glass with a coating that mirrors only the green of the tube

@@ -3,6 +3,7 @@ import { words } from '../../words';
 import { lens, screws } from '../parts';
 import { landscape, type Land } from '../vista';
 import { now } from '../../sims/draw';
+import { fused } from './h3';
 
 /** The two oldest pieces of hall 4: a picture made with a hole and a sheet of paper, and one made with a flame, a cloth and flat figures. */
 
@@ -37,67 +38,83 @@ export function cameraObscura(): Built {
   const PW = 1.32, PB = HY - 0.25, PT = HY + 0.45, PH = PT - PB, ZP = ZF - T + 0.002;   // the sheet of paper, flush with the inside of its wall
   const D = ZP - (ZB + T / 2);                                       // from the hole to the paper
   const pine = M.wood(0xc39a63, 1), rail = M.wood(0xb98f58, 0), dark = M.wood(0x74502f, 0), soot = M.black(), brass = M.brass();
-  /** A board with one face blackened: +x, -x, +y, -y, +z or -z, counted from 0. The other five are drawn in one go. */
+  /** A board with one face blackened: +x, -x, +y, -y, +z or -z, counted from 0. Returned as two single-material meshes so fused() can merge them. */
   const board = (w: number, h: number, d: number, black: number, x: number, y: number, z: number, wood = pine) => {
-    const geo = new THREE.BoxGeometry(w, h, d), order = geo.index!.array, face = Array.from(order.subarray(black * 6, black * 6 + 6));
-    order.copyWithin(black * 6, black * 6 + 6); order.set(face, 30);
-    geo.clearGroups(); geo.addGroup(0, 30, 0); geo.addGroup(30, 6, 1);
-    const m = new THREE.Mesh(geo, [wood, soot]);
-    m.position.set(x, y, z);
-    return m;
+    const geo = new THREE.BoxGeometry(w, h, d);
+    const idx = geo.index!.array, bStart = black * 6;
+    const rest = [...Array.from(idx.subarray(0, bStart)), ...Array.from(idx.subarray(bStart + 6))];
+    const face = Array.from(idx.subarray(bStart, bStart + 6));
+    const gWood = geo.clone(); gWood.setIndex(rest);
+    const gSoot = geo; gSoot.setIndex(face);
+    const mWood = new THREE.Mesh(gWood, wood); mWood.position.set(x, y, z);
+    const mSoot = new THREE.Mesh(gSoot, soot); mSoot.position.set(x, y, z);
+    return G.group(mWood, mSoot);
   };
 
   // the chamber: boards on a plinth, blackened inside. The paper is the whole of the wall opposite the hole, above a low panel
   const mid = (Y0 + Y1) / 2, tall = Y1 - Y0;
-  root.add(G.box(W + 0.1, Y0, DEEP + 0.1, dark, [0, Y0 / 2, 0], 0.012), board(W, 0.04, DEEP, 2, 0, Y0 + 0.02, 0, rail));
-  root.add(G.cut(W, tall, 0.003, [[0, HY - mid, 0.047]], T, pine, [0, mid, ZB + T / 2], 0.003), G.cut(W - 2 * T, tall - 0.04, 0.002, [[0, HY - mid - 0.02, 0.047]], 0.006, soot, [0, mid + 0.02, ZB + T + 0.003], 0.001));
-  root.add(board(W, PB - Y0, T, 5, 0, (Y0 + PB) / 2, ZF - T / 2, rail), board(W, Y1 - PT, T, 5, 0, (PT + Y1) / 2, ZF - T / 2, rail));
-  for (const sx of [-1, 1]) root.add(board((W - PW) / 2, PH, T, 5, sx * (W + PW) / 4, (PB + PT) / 2, ZF - T / 2));
-  root.add(G.bezel(PW + 0.07, PH + 0.07, PW - 0.012, PH - 0.012, 0.004, 0.016, dark, [0, (PB + PT) / 2, ZF + 0.006], 0.01, 0.004));
+  const chamber = G.group(
+    G.box(W + 0.1, Y0, DEEP + 0.1, dark, [0, Y0 / 2, 0], 0.012),
+    board(W, 0.04, DEEP, 2, 0, Y0 + 0.02, 0, rail),
+    G.cut(W, tall, 0.003, [[0, HY - mid, 0.047]], T, pine, [0, mid, ZB + T / 2], 0.003),
+    G.cut(W - 2 * T, tall - 0.04, 0.002, [[0, HY - mid - 0.02, 0.047]], 0.006, soot, [0, mid + 0.02, ZB + T + 0.003], 0.001),
+    board(W, PB - Y0, T, 5, 0, (Y0 + PB) / 2, ZF - T / 2, rail),
+    board(W, Y1 - PT, T, 5, 0, (PT + Y1) / 2, ZF - T / 2, rail),
+    ...[-1, 1].map((sx) => board((W - PW) / 2, PH, T, 5, sx * (W + PW) / 4, (PB + PT) / 2, ZF - T / 2)),
+    G.bezel(PW + 0.07, PH + 0.07, PW - 0.012, PH - 0.012, 0.004, 0.016, dark, [0, (PB + PT) / 2, ZF + 0.006], 0.01, 0.004),
+  );
   const battens = new Swarm(new THREE.BoxGeometry(0.036, tall, 0.012), rail, 4);
   [-0.73, -0.37, 0.37, 0.73].forEach((x, i) => battens.put(i, x, mid, ZB - 0.006));
-  battens.done(); root.add(battens.mesh);
+  battens.done(); chamber.add(battens.mesh);
+  root.add(fused(chamber));
   // what a closed chamber has and a model to look into has not: its roof and its side walls. They are put back when the eye is inside
-  const roof = board(W + 0.08, 0.04, DEEP + 0.08, 3, 0, Y1 + 0.02, 0, rail);
+  const roof = fused(board(W + 0.08, 0.04, DEEP + 0.08, 3, 0, Y1 + 0.02, 0, rail));
   const sides = [-1, 1].map((sx) => {
     const strips = new Swarm(new THREE.BoxGeometry(0.012, tall, 0.036), rail, 5);
     for (let i = 0; i < 5; i++) strips.put(i, sx * (W / 2 + 0.006), mid, (i - 2) * 0.3);
     strips.done();
-    return G.group(board(T, tall, DEEP - 2 * T, sx < 0 ? 0 : 1, sx * (W - T) / 2, mid, 0), strips.mesh);
+    return fused(board(T, tall, DEEP - 2 * T, sx < 0 ? 0 : 1, sx * (W - T) / 2, mid, 0), strips.mesh);
   });
   root.add(roof, ...sides);
 
   // on the outside of the hole: a brass disc on a pivot, with a small hole at one end and a spectacle lens over a wider opening at the other
-  const turret = G.group(G.cut(0.42, 0.46, 0.03, [[0, 0.11, 0.047]], 0.008, M.dark(), [0, -0.02, 0.004], 0.002), screws([[-0.18, -0.22, 0.008], [0.18, -0.22, 0.008], [-0.18, 0.18, 0.008], [0.18, 0.18, 0.008]], 0.012, 'z', brass));
+  const inlay = M.paper(0xf3e5c0);
+  const turret = G.group(fused(
+    G.cut(0.42, 0.46, 0.03, [[0, 0.11, 0.047]], 0.008, M.dark(), [0, -0.02, 0.004], 0.002),
+    screws([[-0.18, -0.22, 0.008], [0.18, -0.22, 0.008], [-0.18, 0.18, 0.008], [0.18, 0.18, 0.008]], 0.012, 'z', brass),
+    G.box(0.012, 0.025, 0.004, inlay, [0, 0.178, 0.021], 0),
+  ));
   turret.position.set(0, HY - 0.09, ZB); turret.rotation.y = Math.PI;
   const day = new THREE.MeshBasicMaterial({ color: 0x000000 });
   const spot = (r: number, y: number) => { const m = new THREE.Mesh(new THREE.CircleGeometry(r, 24), day); m.position.set(0, y, 0.014); m.rotation.y = Math.PI; return m; };
   const shade = new THREE.MeshBasicMaterial({ color: 0x020202 });
-  const disc = G.group(
+  const discStatic = G.group(
     G.cut(0.32, 0.32, 0.16, [[0, 0.09, 0.007], [0, -0.09, 0.037]], 0.012, brass, [0, 0, 0.014], 0.003),
     // a blackened recess round the small hole, and the lens in its ring over the wide one
     new THREE.Mesh(new THREE.RingGeometry(0.007, 0.022, 24), M.plastic(0x0c0c0d, 0.8)).translateY(0.09).translateZ(0.0206), lens(0.04, [0, -0.09, 0.02], 0.3, brass),
     G.cyl(0.024, 0.012, M.steel(), [0, 0, 0.026], 20).rotateX(Math.PI / 2), G.box(0.034, 0.005, 0.004, M.dark(), [0, 0, 0.032], 0),
     G.cyl(0.013, 0.034, brass, [0.125, 0, 0.037], 16).rotateX(Math.PI / 2),
-    // the daylight in each opening, as it is seen from inside the chamber, and the dark of the chamber, as each shows it to the outside
-    spot(0.007, 0.09), spot(0.037, -0.09),
+    // the dark of the chamber, as each opening shows it to the outside
     new THREE.Mesh(new THREE.CircleGeometry(0.0072, 16), shade).translateY(0.09).translateZ(0.0144), new THREE.Mesh(new THREE.CircleGeometry(0.0372, 28), shade).translateY(-0.09).translateZ(0.0144),
   );
-  // A fixed index and two opposing witness marks show when each opening is centred.
-  const inlay = M.paper(0xf3e5c0);
-  turret.add(G.box(0.012, 0.025, 0.004, inlay, [0, 0.178, 0.021], 0));
-  for (const sign of [-1, 1]) disc.add(G.box(0.008, 0.021, 0.002, soot, [0, sign * 0.144, 0.021], 0));
-  disc.add(new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.003, 6, 24).translate(0, 0.09, 0.022), brass));
+  // Two opposing witness marks show when each opening is centred.
+  for (const sign of [-1, 1]) discStatic.add(G.box(0.008, 0.021, 0.002, soot, [0, sign * 0.144, 0.021], 0));
+  discStatic.add(new THREE.Mesh(new THREE.TorusGeometry(0.025, 0.003, 6, 24).translate(0, 0.09, 0.022), brass));
   // the face of the disc that looks into the chamber is blackened, like everything else in there
   const inner = new THREE.Shape().absarc(0, 0, 0.155, 0, Math.PI * 2);
   for (const [y, r] of [[0.09, 0.0075], [-0.09, 0.037]]) inner.holes.push(new THREE.Path().absarc(0, y, r, 0, Math.PI * 2, true));
-  disc.add(new THREE.Mesh(new THREE.ShapeGeometry(inner, 32), soot).rotateY(Math.PI).translateZ(-0.0078));
+  discStatic.add(new THREE.Mesh(new THREE.ShapeGeometry(inner, 32), soot).rotateY(Math.PI).translateZ(-0.0078));
   // The retaining bezel turns with the lens. Two opposed holes take a pin spanner.
   const bezel = G.lathe([[0.043, 0], [0.047, 0], [0.047, 0.01], [0.042, 0.012], [0.04, 0.012], [0.04, 0], [0.043, 0]], brass, 40)
     .rotateX(Math.PI / 2);
   bezel.position.set(0, -0.09, 0.019);
-  disc.add(bezel);
-  for (const sign of [-1, 1]) disc.add(G.cyl(0.0016, 0.002, soot, [sign * 0.043, -0.09, 0.0302], 8).rotateX(Math.PI / 2));
+  discStatic.add(bezel);
+  for (const sign of [-1, 1]) discStatic.add(G.cyl(0.0016, 0.002, soot, [sign * 0.043, -0.09, 0.0302], 8).rotateX(Math.PI / 2));
+  const disc = G.group(
+    fused(discStatic),
+    // the daylight in each opening, as it is seen from inside the chamber
+    spot(0.007, 0.09), spot(0.037, -0.09),
+  );
   turret.add(disc);
   root.add(turret);
 
@@ -377,17 +394,22 @@ export function shadowPlay(): Built {
   const teak = M.wood(0x6d4a2b, 1), rail = M.wood(0x6d4a2b, 0), sill = M.wood(0x6d4a2b, 2), horn = M.plastic(0x2a2018, 0.45), bronze = M.brass();
 
   // the frame: two posts on feet, two rails, and the arm the lamp hangs from, strapped to the top rail
-  for (const sx of [-1, 1]) root.add(G.box(0.055, 1.47, 0.055, teak, [sx * (SW / 2 + 0.045), 0.735, 0]), G.box(0.075, 0.05, 0.88, sill, [sx * (SW / 2 + 0.045), 0.025, -0.14]));
-  root.add(G.box(SW + 0.2, 0.05, 0.055, rail, [0, SY + SH / 2 + 0.025, 0]), G.box(SW + 0.04, 0.045, 0.05, rail, [0, SY - SH / 2 - 0.0225, 0]));
-  root.add(G.box(0.05, 0.05, 0.74, sill, [0, SY + SH / 2 + 0.075, -0.33]), G.box(0.066, 0.058, 0.03, M.dark(), [0, SY + SH / 2 + 0.05, 0.0], 0.004));
+  const frame = G.group();
+  for (const sx of [-1, 1]) frame.add(G.box(0.055, 1.47, 0.055, teak, [sx * (SW / 2 + 0.045), 0.735, 0]), G.box(0.075, 0.05, 0.88, sill, [sx * (SW / 2 + 0.045), 0.025, -0.14]));
+  frame.add(G.box(SW + 0.2, 0.05, 0.055, rail, [0, SY + SH / 2 + 0.025, 0]), G.box(SW + 0.04, 0.045, 0.05, rail, [0, SY - SH / 2 - 0.0225, 0]));
+  frame.add(G.box(0.05, 0.05, 0.74, sill, [0, SY + SH / 2 + 0.075, -0.33]), G.box(0.066, 0.058, 0.03, M.dark(), [0, SY + SH / 2 + 0.05, 0.0], 0.004));
   // Loops lace both hems to the rails without crossing the picture.
   const ties = new Swarm(new THREE.TorusGeometry(0.036, 0.003, 4, 16).scale(1, 1.35, 1).rotateY(Math.PI / 2), M.cloth(0xdbbd8a), 32);
   for (let k = 0; k < 32; k++) ties.put(k, ((k % 16) - 7.5) * SW / 16, SY + (k < 16 ? -1 : 1) * (SH / 2 + 0.004), 0);
-  ties.done(); root.add(ties.mesh);
+  ties.done(); frame.add(ties.mesh);
   // each joint of the frame is held by a peg, so that it can be knocked apart and carried
-  root.add(screws([-1, 1].flatMap((sx) => [SY + SH / 2 + 0.025, SY - SH / 2 - 0.0225].map((y): [number, number, number] => [sx * (SW / 2 + 0.045), y, 0.0275])), 0.011, 'z', M.wood(0x3f2a18, 0)));
+  frame.add(screws([-1, 1].flatMap((sx) => [SY + SH / 2 + 0.025, SY - SH / 2 - 0.0225].map((y): [number, number, number] => [sx * (SW / 2 + 0.045), y, 0.0275])), 0.011, 'z', M.wood(0x3f2a18, 0)));
   // under the play, a box with the works in it. The figures held against the cloth stand in holes in its lid, and the bird's rod runs in a slot
-  root.add(G.box(SW - 0.04, DECK - 0.1, 0.52, rail, [0, (DECK + 0.1) / 2, -0.285], 0.008), G.box(SW + 0.09, 0.05, 0.05, rail, [0, 0.075, -0.5]));
+  frame.add(G.box(SW - 0.04, DECK - 0.1, 0.52, rail, [0, (DECK + 0.1) / 2, -0.285], 0.008), G.box(SW + 0.09, 0.05, 0.05, rail, [0, 0.075, -0.5]));
+  frame.add(G.rod([-0.52, DECK - 0.06, -0.035], [-0.52, 0.8, -0.035], 0.005, horn, 6));
+  const slot = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 6, 48), M.black()); slot.rotation.x = Math.PI / 2; slot.scale.set(0.52, 0.15, 0.4); slot.position.set(0.02, DECK - 0.002, -0.22);
+  frame.add(slot);
+  root.add(fused(frame));
 
   // the figures: one hide for all of them, cut, pierced and painted, and beside it the plain strip that stands for a rod
   const SIDE = 1024, DENS = 900, N = 9, art = screen(SIDE, SIDE);
@@ -424,9 +446,6 @@ export function shadowPlay(): Built {
   };
   // the tree and the body of the deer are set down once and stay. So does the rod up the back of the tree, which keeps the hide flat
   put(TREE, -0.52, DECK, 0, 0.03); put(DEER, 0.3, 0.632, 0, 0.05); put(DEER_ROD, 0.3, 0.632, 0, 0.055);
-  root.add(G.rod([-0.52, DECK - 0.06, -0.035], [-0.52, 0.8, -0.035], 0.005, horn, 6));
-  const slot = new THREE.Mesh(new THREE.TorusGeometry(1, 0.012, 6, 64), M.black()); slot.rotation.x = Math.PI / 2; slot.scale.set(0.52, 0.15, 0.4); slot.position.set(0.02, DECK - 0.002, -0.22);
-  root.add(slot);
 
   // the cloth: unbleached cotton between two red hems. What the lamp throws on it is added to what the room does
   const GLOW = new THREE.Color(1, 0.6, 0.27), u = { tHide: { value: art.tex }, uAt: { value: uAt }, uBox: { value: uBox }, uCell: { value: uCell }, uLamp: { value: new THREE.Vector3(0, FY - SY, L) }, uGlow: { value: GLOW.clone() }, uFlame: { value: FLAME }, tCard: { value: title.tex }, uCard: { value: 0 }, uIris: { value: 2 }, uSize: { value: new THREE.Vector2(SW, CH) } };
@@ -571,32 +590,33 @@ export function magicLantern(): Built {
   const root = G.group();
   const LZ = 0.62, LY = 0.5, tin = M.dark(1), brass = M.brass(), black = M.black(), wood = M.wood(0x6b4a2e);
   // a small table for the lantern, at the front, so that the visitor stands behind it as an audience did
-  root.add(G.rbox(0.7, 0.04, 0.5, 0.01, wood, [0, 0.3, LZ]));
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(G.box(0.035, 0.28, 0.035, M.wood(0x6b4a2e, 1), [sx * 0.3, 0.14, LZ + sz * 0.2]));
+  const fixed = G.group(G.rbox(0.7, 0.04, 0.5, 0.01, wood, [0, 0.3, LZ]));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) fixed.add(G.box(0.035, 0.28, 0.035, M.wood(0x6b4a2e, 1), [sx * 0.3, 0.14, LZ + sz * 0.2]));
   // the lantern: a tin box on short legs, a chimney with a cap, a door at the side with a red window
-  root.add(G.rbox(0.3, 0.3, 0.3, 0.02, tin, [0, LY, LZ]));
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(G.cyl(0.012, 0.05, tin, [sx * 0.12, 0.345, LZ + sz * 0.12], 10));
-  root.add(G.lathe([[0.05, 0], [0.05, 0.2], [0.044, 0.2], [0.044, 0]], tin, 24).translateY(LY + 0.15).translateZ(LZ + 0.03), G.cyl(0.085, 0.03, tin, [0, LY + 0.39, LZ + 0.03], 24, 0.03));
+  fixed.add(G.rbox(0.3, 0.3, 0.3, 0.02, tin, [0, LY, LZ]));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) fixed.add(G.cyl(0.012, 0.05, tin, [sx * 0.12, 0.345, LZ + sz * 0.12], 10));
+  fixed.add(G.lathe([[0.05, 0], [0.05, 0.2], [0.044, 0.2], [0.044, 0]], tin, 24).translateY(LY + 0.15).translateZ(LZ + 0.03), G.cyl(0.085, 0.03, tin, [0, LY + 0.39, LZ + 0.03], 24, 0.03));
   const stays = new Swarm(new THREE.BoxGeometry(0.007, 0.041, 0.009), tin, 4);
   for (let i = 0; i < 4; i++) {
     const a = i * Math.PI / 2;
     stays.put(i, 0.047 * Math.cos(a), LY + 0.36, LZ + 0.03 + 0.047 * Math.sin(a), 0, -a, 0);
   }
-  stays.done(); root.add(stays.mesh);
-  for (const y of [LY + 0.2, LY + 0.3]) root.add(G.torus(0.052, 0.006, brass, [0, y, LZ + 0.03]).rotateX(Math.PI / 2));
-  root.add(G.box(0.006, 0.2, 0.2, tin, [0.152, LY, LZ], 0), G.cyl(0.04, 0.01, brass, [0.158, LY, LZ], 20).rotateZ(Math.PI / 2));
+  stays.done(); fixed.add(stays.mesh);
+  for (const y of [LY + 0.2, LY + 0.3]) fixed.add(G.torus(0.052, 0.006, brass, [0, y, LZ + 0.03]).rotateX(Math.PI / 2));
+  fixed.add(G.box(0.006, 0.2, 0.2, tin, [0.152, LY, LZ], 0), G.cyl(0.04, 0.01, brass, [0.158, LY, LZ], 20).rotateZ(Math.PI / 2));
   const ember = M.glow(0xff7a2a, 1.4);
-  root.add(G.cyl(0.03, 0.004, ember, [0.163, LY, LZ], 20).rotateZ(Math.PI / 2), G.box(0.01, 0.03, 0.012, brass, [0.16, LY + 0.06, LZ + 0.08], 0));
+  root.add(G.cyl(0.03, 0.004, ember, [0.163, LY, LZ], 20).rotateZ(Math.PI / 2));
+  fixed.add(G.box(0.01, 0.03, 0.012, brass, [0.16, LY + 0.06, LZ + 0.08], 0));
   // in front: the slide stage, the brass lens tube with a focusing knob, and the lens
   const SZ = LZ - 0.17;
-  root.add(G.box(0.26, 0.26, 0.03, tin, [0, LY, SZ], 0.004));
+  fixed.add(G.box(0.26, 0.26, 0.03, tin, [0, LY, SZ], 0.004));
   const tubeZ = SZ - 0.15;
-  root.add(G.cyl(0.07, 0.24, brass, [0, LY, tubeZ], 32).rotateX(Math.PI / 2), G.cyl(0.078, 0.03, brass, [0, LY, tubeZ - 0.12], 32).rotateX(Math.PI / 2), G.cyl(0.02, 0.04, black, [0.09, LY, tubeZ + 0.04], 12).rotateZ(Math.PI / 2));
+  fixed.add(G.cyl(0.07, 0.24, brass, [0, LY, tubeZ], 24).rotateX(Math.PI / 2), G.cyl(0.078, 0.03, brass, [0, LY, tubeZ - 0.12], 24).rotateX(Math.PI / 2), G.cyl(0.02, 0.04, black, [0.09, LY, tubeZ + 0.04], 12).rotateZ(Math.PI / 2));
   root.add(lens(0.065, [0, LY, tubeZ - 0.13], 0.3, brass));
   // Rack along the barrel and a pinion on the focusing spindle.
   const rack = new Swarm(new THREE.BoxGeometry(0.025, 0.009, 0.005), brass, 16);
   for (let i = 0; i < 16; i++) rack.put(i, 0.064, LY - 0.023, tubeZ - 0.068 + i * 0.009);
-  rack.done(); root.add(rack.mesh, new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 16)
+  rack.done(); fixed.add(rack.mesh, new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 16)
     .rotateZ(Math.PI / 2).translate(0.075, LY, tubeZ + 0.04), brass));
   // the slide holder: a long wooden frame with two round pictures, pushed across through the stage
   const slideW = 256, slides = [screen(slideW, slideW), screen(slideW, slideW)];
@@ -611,9 +631,10 @@ export function magicLantern(): Built {
   root.add(holder);
   // the sheet at the back of the plinth, on a frame of two poles and a bar
   const SY = 1.2, SH = 1.15, SW = 1.5, SBZ = -0.9;
-  root.add(G.plane(SW, SH, M.cloth(0xf1ede2), [0, SY, SBZ]));
-  for (const sx of [-1, 1]) root.add(G.cyl(0.018, SY + SH / 2 + 0.05, wood, [sx * (SW / 2 + 0.03), (SY + SH / 2 + 0.05) / 2, SBZ], 12), G.cyl(0.12, 0.03, wood, [sx * (SW / 2 + 0.03), 0.015, SBZ], 20));
-  root.add(G.cyl(0.015, SW + 0.12, wood, [0, SY + SH / 2 + 0.02, SBZ], 12).rotateZ(Math.PI / 2));
+  fixed.add(G.plane(SW, SH, M.cloth(0xf1ede2), [0, SY, SBZ]));
+  for (const sx of [-1, 1]) fixed.add(G.cyl(0.018, SY + SH / 2 + 0.05, wood, [sx * (SW / 2 + 0.03), (SY + SH / 2 + 0.05) / 2, SBZ], 12), G.cyl(0.12, 0.03, wood, [sx * (SW / 2 + 0.03), 0.015, SBZ], 20));
+  fixed.add(G.cyl(0.015, SW + 0.12, wood, [0, SY + SH / 2 + 0.02, SBZ], 12).rotateZ(Math.PI / 2));
+  root.add(fused(fixed));
   // the picture on the sheet: light added to the cloth, enlarged and the right way up
   const shown = new THREE.MeshBasicMaterial({ map: slides[0].tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, color: 0xfff0d8 });
   const pic = G.plane(1.05, 1.05, shown, [0, SY, SBZ + 0.004]);
