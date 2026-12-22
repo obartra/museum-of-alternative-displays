@@ -24,7 +24,10 @@ export function fused(...parts: THREE.Object3D[]): THREE.Group {
   };
   for (const p of parts) { p.updateMatrixWorld(true); walk(p); }
   const out = G.group();
-  for (const [mat, geos] of by) out.add(new THREE.Mesh(G.merge(geos), mat));
+  for (const [mat, geos] of by) {
+    out.add(new THREE.Mesh(G.merge(geos), mat));
+    for (const g of geos) g.dispose();
+  }
   for (const o of kept) { const w = o.matrixWorld.clone(); o.removeFromParent(); w.decompose(o.position, o.quaternion, o.scale); out.add(o); }
   return out;
 }

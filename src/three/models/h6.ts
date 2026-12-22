@@ -44,8 +44,9 @@ function fuse(root: THREE.Object3D, keep: THREE.Object3D[] = []): void {
   };
   walk(root);
   for (const lot of lots.values()) {
-    if (lot.geos.length < 2) continue;
+    if (lot.geos.length < 2) { for (const g of lot.geos) g.dispose(); continue; }
     const all = new THREE.Mesh(G.merge(lot.geos), lot.mat);
+    for (const g of lot.geos) g.dispose();
     all.userData.noShadow = lot.quiet;
     root.add(all);
     for (const m of lot.from) { m.removeFromParent(); m.geometry.dispose(); }
@@ -493,11 +494,11 @@ export function sweptVolume(): Built {
   rim.closePath();
   const scr = new THREE.Mesh(new THREE.ShapeGeometry(rim, 28), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, roughness: 1, side: THREE.DoubleSide, depthWrite: false }));
   scr.position.y = 0.86;
-  const dome = G.lathe([[0.9, 0.34], [0.9, 0.7], [0.86, 1.0], [0.7, 1.28], [0.4, 1.46], [0, 1.52]], M.bulb(0x9fb1ae, 0.6), 80, true);
+  const dome = G.lathe([[0.9, 0.34], [0.9, 0.7], [0.86, 1.0], [0.7, 1.28], [0.4, 1.46], [0, 1.52]], M.bulb(0x9fb1ae, 0.6), 56, true);
   const shell = M.plastic(0x1d1f22, 0.45), dark = M.dark(), black = M.black(), steel = M.steel(), T = Math.PI / 2;
   // the pedestal holds the projector and the motor. The dome stands in a rubber seating on its deck
-  root.add(G.cyl(1.0, 0.34, shell, [0, 0.17, 0], 72), G.cyl(1.01, 0.03, steel, [0, 0.3, 0], 72), G.cyl(0.9, 0.012, black, [0, 0.346, 0], 72), stub(1.01, 0.03, dark, [0, 0.015, 0], 72), vox.points, dome);
-  root.add(hush(new THREE.Mesh(new THREE.TorusGeometry(0.905, 0.014, 6, 72).rotateX(T), M.rubber())).translateY(0.354));
+  root.add(G.cyl(1.0, 0.34, shell, [0, 0.17, 0], 48), G.cyl(1.01, 0.03, steel, [0, 0.3, 0], 48), G.cyl(0.9, 0.012, black, [0, 0.346, 0], 48), stub(1.01, 0.03, dark, [0, 0.015, 0], 48), vox.points, dome);
+  root.add(hush(new THREE.Mesh(new THREE.TorusGeometry(0.905, 0.014, 6, 48).rotateX(T), M.rubber())).translateY(0.354));
   for (let i = 0; i < 6; i++) { const v = vents(0.3, 0.14, 5, [Math.sin(i * 1.047) * 1.001, 0.15, Math.cos(i * 1.047) * 1.001]); v.rotation.y = i * 1.047; v.userData.noShadow = true; root.add(v); }
   // between two of the louvres, a panel with the switch and its lamp. At the back, the mains lead and the cable for the picture
   const panel = G.group(G.slab(0.3, 0.11, 0.012, 0.012, steel, undefined, 0), hush(stub(0.026, 0.014, black, [-0.08, 0, 0.01], 14).rotateX(T)), pilot(0x40d070, 0.011, [0.0, 0, 0.008]).rotateX(T), hush(screws([[-0.135, 0.04, 0.006], [0.135, 0.04, 0.006], [-0.135, -0.04, 0.006], [0.135, -0.04, 0.006]], 0.007)));
@@ -510,7 +511,7 @@ export function sweptVolume(): Built {
   const glassy = G.group(G.box(0.2, 0.2, 0.004, M.chrome(), [0, 0, 0.002], 0), G.box(0.215, 0.215, 0.008, dark, [0, 0, -0.004], 0));
   glassy.position.set(0, 0.5, 0.7); glassy.rotation.x = 2.593;
   const spin = hush(G.group(
-    stub(0.85, 0.012, dark, [0, 0.359, 0], 56), G.box(0.78, 0.036, 0.05, black, [0, 0.383, 0], 0), stub(0.07, 0.012, steel, [0, 0.371, 0.16], 16),
+    stub(0.85, 0.012, dark, [0, 0.359, 0], 40), G.box(0.78, 0.036, 0.05, black, [0, 0.383, 0], 0), stub(0.07, 0.012, steel, [0, 0.371, 0.16], 16),
     stub(0.062, 0.008, black, [0, 0.368, 0.7], 18), stub(0.05, 0.004, M.glow(0xcfe6ff, 1.3), [0, 0.373, 0.7], 18), glassy,
     G.rod([0, 0.36, 0.8], [0, 0.5, 0.8], 0.012, steel, 8), G.rod([0, 0.5, 0.8], [0, 0.5, 0.71], 0.009, steel, 6), G.box(0.22, 0.05, 0.1, steel, [0, 0.39, -0.72], 0.008),
   ));
@@ -704,16 +705,16 @@ export function opticalTrap(): Built {
   root.add(breadboard(2.3, 1.4, 0.08), feet(2.3, 1.4, 0.06, 0.06, -0.06));
   const Y = 0.46, T = Math.PI / 2, dark = M.dark(), black = M.black(), steel = M.steel(), rubber = M.rubber(), shell = M.plastic(0x1d1f22, 0.5);
   // the trapping laser: violet and nearly invisible. Its tube lies in two clamps, with the lead out of the back and a small nose where the beam leaves
-  const laser = G.group(G.cyl(0.09, 0.74, M.steel(1), undefined, 28), stub(0.095, 0.06, dark, [0, 0.36, 0], 28), stub(0.095, 0.06, dark, [0, -0.36, 0], 28), stub(0.03, 0.04, black, [0, 0.4, 0], 12), stub(0.026, 0.05, black, [0, -0.4, 0], 10));
+  const laser = G.group(G.cyl(0.09, 0.74, M.steel(1), undefined, 20), stub(0.095, 0.06, dark, [0, 0.36, 0], 20), stub(0.095, 0.06, dark, [0, -0.36, 0], 20), stub(0.03, 0.04, black, [0, 0.4, 0], 12), stub(0.026, 0.05, black, [0, -0.4, 0], 10));
   laser.rotation.z = -T; laser.position.set(-0.68, Y, 0);
   for (const x of [-0.9, -0.46]) root.add(G.box(0.07, 0.07, 0.24, dark, [x, Y - 0.085, 0], 0.006), hush(new THREE.Mesh(new THREE.TorusGeometry(0.094, 0.012, 6, 24, Math.PI).rotateY(T), black)).translateX(x).translateY(Y), hush(screws([[x, Y - 0.048, 0.105], [x, Y - 0.048, -0.105]], 0.012, 'y')));
   // the mirror that folds the beam upward and steers it: glass in a mount that two small motors tip
-  const fold = G.group(stub(0.11, 0.012, M.chrome(), undefined, 28), G.box(0.26, 0.03, 0.26, dark, [0, -0.022, 0], 0.006), stub(0.03, 0.09, black, [0.09, -0.08, 0.09], 10), stub(0.03, 0.09, black, [-0.09, -0.08, -0.09], 10), hush(stub(0.014, 0.02, steel, [0.09, -0.135, 0.09], 8)), hush(stub(0.014, 0.02, steel, [-0.09, -0.135, -0.09], 8)));
+  const fold = G.group(stub(0.11, 0.012, M.chrome(), undefined, 20), G.box(0.26, 0.03, 0.26, dark, [0, -0.022, 0], 0.006), stub(0.03, 0.09, black, [0.09, -0.08, 0.09], 10), stub(0.03, 0.09, black, [-0.09, -0.08, -0.09], 10), hush(stub(0.014, 0.02, steel, [0.09, -0.135, 0.09], 8)), hush(stub(0.014, 0.02, steel, [-0.09, -0.135, -0.09], 8)));
   // Incoming +x reflects into +y, so the working normal is (-x + y) / sqrt(2).
   fold.rotation.z = Math.PI / 4; fold.position.set(0.25, Y, 0);
   // the lens that brings the beam to the point where the speck is held, in a ring on an arm
-  const glass = G.sph(0.14, M.glass(0x9fb6b8, 0.07, 0.75), [0.25, 0.78, 0], 32); glass.scale.y = 0.32;
-  root.add(laser, fold, glass, new THREE.Mesh(new THREE.TorusGeometry(0.143, 0.016, 8, 36).rotateX(T).translate(0.25, 0.78, 0), dark), hush(stub(0.014, 0.03, steel, [0.25, 0.78, 0.168], 8).rotateX(T)));
+  const glass = G.sph(0.14, M.glass(0x9fb6b8, 0.07, 0.75), [0.25, 0.78, 0], 24); glass.scale.y = 0.32;
+  root.add(laser, fold, glass, new THREE.Mesh(new THREE.TorusGeometry(0.143, 0.016, 8, 28).rotateX(T).translate(0.25, 0.78, 0), dark), hush(stub(0.014, 0.03, steel, [0.25, 0.78, 0.168], 8).rotateX(T)));
   root.add(post([-0.9, Y - 0.12, 0], 0.08), post([-0.46, Y - 0.12, 0], 0.08), post([0.25, Y - 0.09, 0], 0.08), post([0.44, 0.78, 0], 0.08), G.rod([0.44, 0.78, 0], [0.39, 0.78, 0], 0.02, steel, 10), stub(0.034, 0.05, dark, [0.44, 0.78, 0], 12));
   // three small lasers colour the speck as it passes: red, green and blue, side by side in one head that is tipped up at the figure
   const head = G.group(G.rbox(0.34, 0.2, 0.3, 0.03, shell), hush(G.box(0.3, 0.004, 0.2, black, [0, 0.101, -0.02], 0)), hush(stub(0.024, 0.04, black, [0, -0.02, -0.165], 10).rotateX(T)));
@@ -980,8 +981,8 @@ export function illusionTransmitter(): Built {
       G.box(1.034, 1.32, 0.006, black, [cx, 0.76, -0.517], 0), G.box(1.034, 0.006, 1.076, black, [cx, 1.417, 0.02], 0),
       G.box(1.034, 0.04, 1.034, black, [cx, 0.08, 0], 0), G.box(1.034, AX - 0.14, 0.006, black, [cx, 0.1 + (AX - 0.14) / 2, 0.517], 0),
       // the mirror in its cell: a drum on the back board, and a brass ring screwed down over the edge of the glass
-      along(G.lathe([[0.48, 0], [0.48, 0.176]], black, 72), [cx, AX, -0.517]),
-      along(G.lathe([[0.486, -0.012], [0.486, 0.016], [0.476, 0.026], [0.455, 0.026], [0.44, 0.02], [0.434, 0.004]], brass, 72), [cx, AX, RIM]),
+      along(G.lathe([[0.48, 0], [0.48, 0.176]], black, 48), [cx, AX, -0.517]),
+      along(G.lathe([[0.486, -0.012], [0.486, 0.016], [0.476, 0.026], [0.455, 0.026], [0.44, 0.02], [0.434, 0.004]], brass, 48), [cx, AX, RIM]),
     );
     const glass = G.dish(0.44, -0.13, chrome, [cx, AX, RIM]); glass.userData.noShadow = true;
     root.add(glass);
@@ -1014,7 +1015,7 @@ export function illusionTransmitter(): Built {
     thread.push([LEFT + 0.047 * Math.cos(a), AX + 0.041 + i * 0.00065, C - 0.047 * Math.sin(a)]);
   }
   const helix = new THREE.CatmullRomCurve3(thread.map(p => new THREE.Vector3(...p)));
-  root.add(new THREE.Mesh(new THREE.TubeGeometry(helix, 96, 0.0035, 6), brass),
+  root.add(new THREE.Mesh(new THREE.TubeGeometry(helix, 64, 0.0035, 5), brass),
     stub(0.031, 0.004, black, [LEFT, AX + 0.036, C], 18),
     stub(0.014, 0.006, brass, [LEFT, AX + 0.04, C], 12));
   holder.position.set(LEFT, AX, C); liner.position.set(LEFT, AX, C);

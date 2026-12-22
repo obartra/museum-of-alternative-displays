@@ -54,7 +54,9 @@ function weld(mat: THREE.MeshStandardMaterial, ...parts: THREE.Object3D[]): THRE
     });
   }
   mat.color.set(0xffffff); mat.vertexColors = true;
-  return new THREE.Mesh(G.merge(geos), mat);
+  const merged = G.merge(geos);
+  for (const g of geos) g.dispose();
+  return new THREE.Mesh(merged, mat);
 }
 
 /** Hexagon bolt heads on their washers, standing out along `face` (or against it, with `sign` -1). Made to be welded. */

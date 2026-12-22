@@ -141,6 +141,7 @@ function fuse(root: THREE.Object3D): void {
   }
   for (const { mat, bare, geos } of lots.values()) {
     const one = new THREE.Mesh(geos.length > 1 ? G.merge(geos) : geos[0], mat);
+    if (geos.length > 1) for (const g of geos) g.dispose();
     if (bare) one.userData.noShadow = true;
     root.add(one);
   }

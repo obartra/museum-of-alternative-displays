@@ -57,6 +57,7 @@ function weld(...parts: THREE.Object3D[]): THREE.Group {
     const keep = Object.keys(geos[0].attributes).filter((k) => geos.every((g) => g.attributes[k]));
     for (const g of geos) for (const k of Object.keys(g.attributes)) if (!keep.includes(k)) g.deleteAttribute(k);
     out.add(new THREE.Mesh(mergeGeometries(geos, false), mat));
+    for (const g of geos) g.dispose();
   }
   return out;
 }
@@ -109,7 +110,9 @@ function rays(list: [V3, V3, number][], r = 0.006, opacity = 0.9): THREE.Group {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const lines = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false }));
-  return G.group(lines, new THREE.Mesh(mergeGeometries(tubes, false), sheath(true)));
+  const tubeMesh = new THREE.Mesh(mergeGeometries(tubes, false), sheath(true));
+  for (const t of tubes) t.dispose();
+  return G.group(lines, tubeMesh);
 }
 
 /** One beam that is aimed again on every frame: the line of the kit inside its tube of added light. */
@@ -766,10 +769,10 @@ export function projectionMapping(): Built {
   pedestal.position.set(-0.52, 0, -0.5);
   // the head has no face of its own: that is the projector's work. It stands low enough for the face to fall inside the picture
   const HEAD: P2[] = [[0.17, 0], [0.17, 0.028, 1], [0.125, 0.04], [0.112, 0.075], [0.118, 0.115], [0.15, 0.16], [0.195, 0.235], [0.228, 0.33], [0.24, 0.43], [0.23, 0.52], [0.19, 0.59], [0.115, 0.635], [0, 0.65]], CHIN = 0.15;
-  const bust = new THREE.Mesh(new THREE.LatheGeometry(spline(HEAD, 2).map(([r, y]) => new THREE.Vector2(r, y)), 32), plaster);
+  const bust = new THREE.Mesh(new THREE.LatheGeometry(spline(HEAD, 2).map(([r, y]) => new THREE.Vector2(r, y)), 24), plaster);
   bust.position.set(-0.52, 0.87, -0.5); bust.scale.set(0.9, 1, 1);
   const COLUMN: [number, number][] = [[0.3, 0], [0.3, 0.07], [0.27, 0.075], [0.288, 0.095], [0.288, 0.125], [0.262, 0.15], [0.248, 0.16], [0.226, 1.11], [0.24, 1.12], [0.24, 1.14], [0.226, 1.15], [0.228, 1.17], [0.262, 1.215], [0.3, 1.23], [0.3, 1.3], [0, 1.3]];
-  const column = turned(COLUMN, plaster, 44); column.position.set(0.74, 0.06, -0.65);
+  const column = turned(COLUMN, plaster, 32); column.position.set(0.74, 0.06, -0.65);
   const solids: THREE.Mesh[] = [pedestal, bust, G.box(0.5, 0.5, 0.5, plaster, [0.18, 0.31, -0.3], 0.02), column, G.box(0.9, 0.2, 0.4, plaster, [0.3, 0.16, 0.25], 0.016)];
   solids[2].rotation.y = 0.5;
 
@@ -950,9 +953,9 @@ export function hiddenLcd(): Built {
   root.add(peel);
   // the filter: a disc of grey film in a ring that turns inside a fixed dial marked every fifteen degrees
   const R = 0.3, fx = 0, fy = y, fz = 0.06;
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(R, 64), new THREE.MeshBasicMaterial({ map: seen.tex, transparent: true, opacity: 1 }));
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(R, 48), new THREE.MeshBasicMaterial({ map: seen.tex, transparent: true, opacity: 1 }));
   disc.position.set(fx, fy, fz);
-  const film = new THREE.Mesh(new THREE.CircleGeometry(R, 64), new THREE.MeshPhysicalMaterial({ color: 0x40464b, transparent: true, opacity: 0.16, roughness: 0.08, clearcoat: 1 }));
+  const film = new THREE.Mesh(new THREE.CircleGeometry(R, 48), new THREE.MeshPhysicalMaterial({ color: 0x40464b, transparent: true, opacity: 0.16, roughness: 0.08, clearcoat: 1 }));
   film.position.set(fx, fy, fz + 0.002);
   const annulus = (r0: number, r1: number) => { const sh = new THREE.Shape(); sh.absarc(0, 0, r1, 0, Math.PI * 2, false); const h = new THREE.Path(); h.absarc(0, 0, r0, 0, Math.PI * 2, true); sh.holes.push(h); return sh; };
   const DIAL = R + 0.075, rimRadius = R + 0.034, tyreRadius = 0.026;
@@ -978,7 +981,7 @@ export function hiddenLcd(): Built {
   // the turning ring: knurled at its rim, with a lit mark that shows the angle of the filter against the dial
   const turner = G.group(G.extruded(annulus(R - 0.004, R + 0.028), 0.024, M.plastic(0x16181a, 0.35), [0, 0, 0], 0.004));
   // The tyre rolls on a continuous shoulder behind the knurling.
-  const shoulder = G.lathe([[0.327, -0.01], [rimRadius, -0.01], [rimRadius, -0.003], [0.327, -0.003]], steel, 128);
+  const shoulder = G.lathe([[0.327, -0.01], [rimRadius, -0.01], [rimRadius, -0.003], [0.327, -0.003]], steel, 64);
   shoulder.rotation.x = T;
   turner.add(shoulder);
   const knurl = new Swarm(new THREE.BoxGeometry(0.008, 0.008, 0.013), M.plastic(0x16181a, 0.35), 72);
@@ -996,7 +999,7 @@ export function hiddenLcd(): Built {
   turner.position.set(fx, fy, fz + 0.012); root.add(turner);
   // what turns it: a small geared motor under the dial, its rubber wheel against the knurled rim
   const driveY = fy - rimRadius - tyreRadius, my = driveY - 0.035;
-  const drive = weld(can(tyreRadius, 0.02, M.rubber(), [0, 0, 0], 32, 'z'),
+  const drive = weld(can(tyreRadius, 0.02, M.rubber(), [0, 0, 0], 24, 'z'),
     can(0.014, 0.032, steel, [0, 0, -0.001], 20, 'z'),
     can(0.008, 0.006, black, [0, 0, 0.018], 6, 'z'),
     G.box(0.003, 0.009, 0.002, steel, [0, 0.019, 0.01], 0));
@@ -1007,7 +1010,7 @@ export function hiddenLcd(): Built {
   root.add(G.box(0.05, 0.06, 0.02, steel, [fx - 0.07, fy - R - 0.05, fz - 0.01]), G.box(0.05, 0.06, 0.02, steel, [fx + 0.07, fy - R - 0.05, fz - 0.01]));
   // the dial stands on a post in a heavy round foot, with a clamp where the two meet
   root.add(G.cyl(0.016, my - 0.06, M.steel(1), [fx, 0.03 + (my - 0.06) / 2, fz - 0.03], 16), G.cyl(0.03, 0.05, dark, [fx, my - 0.065, fz - 0.03], 20));
-  root.add(G.cyl(0.15, 0.03, dark, [fx, 0.015, fz - 0.03], 40, 0.14), small(toggle([fx + 0.09, 0.03, fz - 0.03], true, 'y'), 0.6));
+  root.add(G.cyl(0.15, 0.03, dark, [fx, 0.015, fz - 0.03], 32, 0.14), small(toggle([fx + 0.09, 0.03, fz - 0.03], true, 'y'), 0.6));
 
   /** The picture as the panel writes it, in the angle of its light: a clock on a coloured field. */
   const draw = (c: CanvasRenderingContext2D, flip: boolean) => {

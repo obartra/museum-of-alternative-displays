@@ -352,7 +352,13 @@ export const G = {
     return mesh(new THREE.BoxGeometry(w, h, t), [edge, edge, edge, edge, face, face], p);
   },
   group: (...kids: THREE.Object3D[]) => { const g = new THREE.Group(); if (kids.length) g.add(...kids); return g; },
-  merge: (geos: THREE.BufferGeometry[]) => mergeGeometries(geos.map((g) => (g.index ? g.toNonIndexed() : g)), false) as THREE.BufferGeometry,
+  merge: (geos: THREE.BufferGeometry[]) => {
+    const tmp: THREE.BufferGeometry[] = [];
+    const src = geos.map((g) => { if (!g.index) return g; const n = g.toNonIndexed(); tmp.push(n); return n; });
+    const out = mergeGeometries(src, false) as THREE.BufferGeometry;
+    for (const g of tmp) g.dispose();
+    return out;
+  },
 };
 
 /** A typewriter keyboard: staggered rows of sculpted caps and a space bar. Back row first; the front edge is at +z. */
