@@ -3380,6 +3380,18 @@ msgstr "什么算一件展品，每个日期和名字出自哪里，模型和建
 
 #: interface
 #. About page.
+msgctxt "ui.about.began"
+msgid "Where it began"
+msgstr "缘起"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.began.1"
+msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
+msgstr "本馆始于Blair Neal的{a}Survey of Alternative Displays{/a}，这是一份面向艺术家和设计师的显示技术指南，自2015年延续至今。"
+
+#: interface
+#. About page.
 msgctxt "ui.about.piece"
 msgid "What counts as a piece"
 msgstr "什么算一件展品"
@@ -3463,7 +3475,7 @@ msgid "If something on a label is wrong, or you hold a better source, {a}report 
 msgstr "如果发现说明有误，或者你手里有更好的资料，请{a}告诉我们{/a}。"
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr "申请移除肖像"
@@ -3475,10 +3487,10 @@ msgid "To request removal, email {email} with the person’s name or page link. 
 msgstr "请将人物姓名或其页面链接发送至 {email}。我们会尽快下架肖像，并在审核申请期间保持下架状态。"
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.thanks"
-msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
-msgstr "“另类显示技术综览”这个想法出自Blair Neal，他那份{a}以此为名的指南{/a}从2015年延续至今。字体：Lettersoup的Sofia Sans和Sofia Sans Extra Condensed，ParaType的PT Mono。"
+msgid "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
+msgstr "字体：Lettersoup的Sofia Sans和Sofia Sans Extra Condensed，ParaType的PT Mono。"
 
 #: interface
 #. About page.

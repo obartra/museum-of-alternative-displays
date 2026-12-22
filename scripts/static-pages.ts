@@ -312,13 +312,14 @@ ${ways}`,
     body: `<h1>${esc(w.ui('nav.about'))}</h1>
 <p>${esc(w.ui('about.lead'))}</p>
 ${teacherLink ? `<p>${teacherLink} · ${esc(w.ui('teach.about'))}</p>` : ''}
+<h2>${esc(w.ui('about.began'))}</h2><p>${rich(w.ui('about.began.1'), { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
 <h2>${esc(w.ui('about.piece'))}</h2><p>${esc(w.ui('about.piece.1'))}</p>
 <h2>${esc(w.ui('about.sourced'))}</h2><p>${esc(w.ui('about.sourced.1'))}</p><p>${esc(w.ui('about.sourced.3'))}</p>
 <h2>${esc(w.ui('about.pictures'))}</h2><p>${esc(w.ui('about.pictures.1'))}</p><p>${esc(w.ui('about.pictures.2'))}</p><p>${esc(w.ui('about.pictures.archive'))}</p>
 <h2>${esc(w.ui('about.room'))}</h2><p>${esc(w.ui('about.room.1'))}</p><p>${esc(w.ui('about.room.2'))}</p><p>${esc(w.ui('about.room.3'))}</p>
 <h2>${esc(w.ui('about.corrections'))}</h2><p>${rich(w.ui('about.corrections.1'), { a: `${REPO}/issues`, b: REPO })}</p>
 <h2>${esc(w.ui('about.licence'))}</h2><p>${rich(w.ui('about.licence.1', { name: AUTHOR }), { a: LICENCE })}</p><p>${esc(w.ui('about.licence.2'))}</p>
-<p>${rich(w.ui('about.thanks'), { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
+<p>${esc(w.ui('about.thanks'))}</p>
 <p>${esc(w.ui('about.author', { name: AUTHOR }))}</p>
 <p>${esc(w.ui('about.counted'))}</p>
 ${ways}`,

@@ -3386,6 +3386,18 @@ msgstr "O que conta como uma peça, de onde vem cada data e cada nome, como os m
 
 #: interface
 #. About page.
+msgctxt "ui.about.began"
+msgid "Where it began"
+msgstr "Onde começou"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.began.1"
+msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
+msgstr "Este museu começou com o {a}Survey of Alternative Displays{/a}, de Blair Neal, um guia de tecnologias de exibição para artistas e designers, mantido desde 2015."
+
+#: interface
+#. About page.
 msgctxt "ui.about.piece"
 msgid "What counts as a piece"
 msgstr "O que conta como uma peça"
@@ -3469,7 +3481,7 @@ msgid "If something on a label is wrong, or you hold a better source, {a}report 
 msgstr "Se algo em uma etiqueta estiver errado, ou se você tiver uma fonte melhor, {a}avise{/a}."
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr "Solicitar a remoção do retrato"
@@ -3481,10 +3493,10 @@ msgid "To request removal, email {email} with the person’s name or page link. 
 msgstr "Envie o nome da pessoa ou o link da página dela para {email}. Retiraremos o retrato do ar o quanto antes enquanto analisamos seu pedido."
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.thanks"
-msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
-msgstr "A ideia de fazer um levantamento dos displays alternativos é de Blair Neal, cujo {a}guia com esse nome{/a} existe desde 2015. Fontes tipográficas: Sofia Sans e Sofia Sans Extra Condensed, da Lettersoup, e PT Mono, da ParaType."
+msgid "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
+msgstr "Fontes tipográficas: Sofia Sans e Sofia Sans Extra Condensed, da Lettersoup, e PT Mono, da ParaType."
 
 #: interface
 #. About page.
