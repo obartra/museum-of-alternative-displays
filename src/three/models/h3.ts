@@ -136,10 +136,10 @@ export function led(): Built {
   const COLS = 32, ROWS = 16, P = 0.07, N = COLS * ROWS;
   // A lamp is a bullet: a short barrel standing out of the mask and a domed end. Oval, taller than wide, which throws
   // its light wide to the sides and keeps it off the sky. Only what stands clear of the mask is built.
-  const bullet = (r: number, seg = 10) => new THREE.LatheGeometry([[1, 0], [1, 0.65], [0.951, 0.96], [0.809, 1.238], [0.588, 1.459], [0.309, 1.601], [0, 1.65]].map(([x, y]) => new THREE.Vector2(x * r, y * r)), seg).rotateX(Math.PI / 2).scale(1, 1.3, 1);
+  const bullet = (r: number, seg = 16) => new THREE.LatheGeometry([[1, 0], [1, 0.65], [0.951, 0.96], [0.809, 1.238], [0.588, 1.459], [0.309, 1.601], [0, 1.65]].map(([x, y]) => new THREE.Vector2(x * r, y * r)), seg).rotateX(Math.PI / 2).scale(1, 1.3, 1);
   // side by side, as on an outdoor tile: from across the hall the three merge into one colour
-  const domes = new Swarm(bullet(0.0088, 10), M.plastic(0xffffff, 0.25), N * 3);
-  const light = lamps(bullet(0.0102, 10), N * 3);
+  const domes = new Swarm(bullet(0.0088, 16), M.plastic(0xffffff, 0.25), N * 3);
+  const light = lamps(bullet(0.0102, 16), N * 3);
   const domesLo = new THREE.InstancedMesh(bullet(0.0088, 7), domes.mesh.material, N * 3);
   const lightLo = new THREE.InstancedMesh(bullet(0.0102, 7), light.mesh.material, N * 3);
   const bloom = glows(N, 0.13);
@@ -163,8 +163,8 @@ export function led(): Built {
   // the lamps never move, so they can be left out of any picture they are not in, the floor's mirror above all
   domes.mesh.frustumCulled = domesLo.frustumCulled = light.mesh.frustumCulled = lightLo.frustumCulled = true;
   const domesLod = new THREE.LOD(), lightLod = new THREE.LOD();
-  domesLod.addLevel(domes.mesh, 0); domesLod.addLevel(domesLo, 1.6);
-  lightLod.addLevel(light.mesh, 0); lightLod.addLevel(lightLo, 1.6);
+  domesLod.addLevel(domes.mesh, 0); domesLod.addLevel(domesLo, 2.4);
+  lightLod.addLevel(light.mesh, 0); lightLod.addLevel(lightLo, 2.4);
   const W = COLS * P + 0.08, H = ROWS * P + 0.08;
   const black = M.black(), tin = M.dark(), steel = M.steel(1), zinc = M.steel(0), rubber = M.rubber();
   // the mask the lamps look through, black so that an unlit pixel is as dark as can be
