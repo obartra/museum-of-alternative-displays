@@ -3386,6 +3386,18 @@ msgstr "Ce qui compte comme une pièce, d’où viennent chaque date et chaque n
 
 #: interface
 #. About page.
+msgctxt "ui.about.began"
+msgid "Where it began"
+msgstr "Le point de départ"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.began.1"
+msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
+msgstr "Ce musée est né du {a}Survey of Alternative Displays{/a} de Blair Neal, un guide des techniques d’affichage destiné aux artistes et aux designers, enrichi depuis 2015."
+
+#: interface
+#. About page.
 msgctxt "ui.about.piece"
 msgid "What counts as a piece"
 msgstr "Ce qui compte comme une pièce"
@@ -3469,7 +3481,7 @@ msgid "If something on a label is wrong, or you hold a better source, {a}report 
 msgstr "Si quelque chose est faux sur une fiche, ou si vous détenez une meilleure source, {a}signalez-le{/a}."
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr "Demander le retrait du portrait"
@@ -3481,10 +3493,10 @@ msgid "To request removal, email {email} with the person’s name or page link. 
 msgstr "Écrivez à {email} en indiquant le nom de la personne ou le lien vers sa page. Nous retirerons rapidement le portrait pendant l’examen de votre demande."
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.thanks"
-msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
-msgstr "L’idée de recenser les afficheurs alternatifs revient à Blair Neal, dont le {a}guide de ce nom{/a} existe depuis 2015. Polices : Sofia Sans et Sofia Sans Extra Condensed de Lettersoup, PT Mono de ParaType."
+msgid "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
+msgstr "Polices : Sofia Sans et Sofia Sans Extra Condensed de Lettersoup, PT Mono de ParaType."
 
 #: interface
 #. About page.

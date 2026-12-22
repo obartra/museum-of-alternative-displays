@@ -3379,6 +3379,18 @@ msgstr ""
 
 #: interface
 #. About page.
+msgctxt "ui.about.began"
+msgid "Where it began"
+msgstr ""
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.began.1"
+msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
+msgstr ""
+
+#: interface
+#. About page.
 msgctxt "ui.about.piece"
 msgid "What counts as a piece"
 msgstr ""
@@ -3462,7 +3474,7 @@ msgid "If something on a label is wrong, or you hold a better source, {a}report 
 msgstr ""
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr ""
@@ -3474,9 +3486,9 @@ msgid "To request removal, email {email} with the person’s name or page link. 
 msgstr ""
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.thanks"
-msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
+msgid "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
 msgstr ""
 
 #: interface

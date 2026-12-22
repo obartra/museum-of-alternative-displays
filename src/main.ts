@@ -1176,6 +1176,8 @@ function about(): void {
   <div class="pagehead"><h1 class="title">${tx('nav.about')}</h1><p class="lead">${tx('about.lead')}</p></div>
   <div class="split">
     <section class="stack prose" style="--gap: 12px">
+      <h2 class="h-sec">${tx('about.began')}</h2>
+      <p>${rich('about.began.1', { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
       <h2 class="h-sec">${tx('about.piece')}</h2>
       <p>${tx('about.piece.1')}</p>
       <p><a href="${link('teach')}" data-reload>${tx('teach.nav')}</a> · ${tx('teach.about')}</p>
@@ -1196,7 +1198,7 @@ function about(): void {
       <p>${rich('about.licence.1', { a: LICENCE }, { name: AUTHOR })}</p>
       <p>${tx('about.licence.2')}</p>
       <p>${tx('about.removal.1', { email: portraitEmail }).replace(portraitEmail, `<a href="mailto:${portraitEmail}">${portraitEmail}</a>`)}</p>
-      <p class="small muted">${rich('about.thanks', { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
+      <p class="small muted">${tx('about.thanks')}</p>
       <p class="small muted">${tx('about.author', { name: AUTHOR })}</p>
       <p class="small muted">${tx('about.counted')}</p>
       ${changedOn()}

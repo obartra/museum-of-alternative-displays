@@ -3382,6 +3382,18 @@ msgstr "Что считается экспонатом, откуда взяты 
 
 #: interface
 #. About page.
+msgctxt "ui.about.began"
+msgid "Where it began"
+msgstr "С чего всё началось"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.began.1"
+msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
+msgstr "Этот музей начался с {a}Survey of Alternative Displays{/a}: путеводителя по технологиям отображения для художников и дизайнеров, который Блэр Нил ведет с 2015 года."
+
+#: interface
+#. About page.
 msgctxt "ui.about.piece"
 msgid "What counts as a piece"
 msgstr "Что считается экспонатом"
@@ -3465,7 +3477,7 @@ msgid "If something on a label is wrong, or you hold a better source, {a}report 
 msgstr "Если на этикетке что-то неверно или у вас есть источник лучше, {a}сообщите об этом{/a}."
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr "Запросить удаление портрета"
@@ -3477,10 +3489,10 @@ msgid "To request removal, email {email} with the person’s name or page link. 
 msgstr "Напишите на {email} и укажите имя человека или ссылку на его страницу. Мы оперативно скроем портрет на время рассмотрения запроса."
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.thanks"
-msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
-msgstr "Идея обзора альтернативных дисплеев взята у автора {a}одноименного путеводителя{/a}: его с 2015 года ведет Блэр Нил. Шрифты: Sofia Sans и Sofia Sans Extra Condensed от Lettersoup, PT Mono от ParaType."
+msgid "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
+msgstr "Шрифты: Sofia Sans и Sofia Sans Extra Condensed от Lettersoup, PT Mono от ParaType."
 
 #: interface
 #. About page.

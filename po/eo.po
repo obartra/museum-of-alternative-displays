@@ -3387,6 +3387,18 @@ msgstr "Kio estas eksponaĵo, de kie venas ĉiu dato kaj ĉiu nomo, kiel la mode
 
 #: interface
 #. About page.
+msgctxt "ui.about.began"
+msgid "Where it began"
+msgstr "Kie ĝi komenciĝis"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.began.1"
+msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
+msgstr "Ĉi tiu muzeo komenciĝis per {a}Survey of Alternative Displays{/a} de Blair Neal, gvidilo pri vidigaj teknikoj por artistoj kaj dezajnistoj, daŭre prizorgata ekde 2015."
+
+#: interface
+#. About page.
 msgctxt "ui.about.piece"
 msgid "What counts as a piece"
 msgstr "Kio estas eksponaĵo"
@@ -3470,7 +3482,7 @@ msgid "If something on a label is wrong, or you hold a better source, {a}report 
 msgstr "Se io sur etikedo estas malĝusta, aŭ se vi havas pli bonan fonton, {a}raportu tion{/a}."
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr "Peti forigon de la portreto"
@@ -3482,10 +3494,10 @@ msgid "To request removal, email {email} with the person’s name or page link. 
 msgstr "Skribu al {email} kun la nomo de la persono aŭ ligilo al ties paĝo. Ni tuj forigos la portreton dum ni ekzamenas vian peton."
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.thanks"
-msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
-msgstr "La ideo fari superrigardon de alternativaj vidigiloj estas de Blair Neal, kies {a}gvidilo kun tiu nomo{/a} ekzistas ekde 2015. Tiparoj: Sofia Sans kaj Sofia Sans Extra Condensed de Lettersoup, PT Mono de ParaType."
+msgid "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
+msgstr "Tiparoj: Sofia Sans kaj Sofia Sans Extra Condensed de Lettersoup, PT Mono de ParaType."
 
 #: interface
 #. About page.

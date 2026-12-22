@@ -11,6 +11,8 @@
 
 Explore a free, multilingual 3D museum of display technologies, from [shadows on cloth](https://altdisplays.com/piece/shadow-play/) to [light in fog](https://altdisplays.com/piece/fog-screen/). Turn the models, look inside them and switch from day to night.
 
+This museum began with Blair Neal’s [Survey of Alternative Displays](https://blair-neal.gitbook.io/survey-of-alternative-displays), an ongoing guide to display technologies for artists and designers since 2015.
+
 ## How would you build a clock?
 
 It’s **12:38** in each picture. Pick a clock and start the 3D model to see your local time.

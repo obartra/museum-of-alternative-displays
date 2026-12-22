@@ -3385,6 +3385,18 @@ msgstr "何を一つの展示品と数えるか、日付や名前の出典、モ
 
 #: interface
 #. About page.
+msgctxt "ui.about.began"
+msgid "Where it began"
+msgstr "はじまり"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.began.1"
+msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
+msgstr "この博物館は、ブレア・ニールの{a}Survey of Alternative Displays{/a}から始まりました。アーティストとデザイナーに向けて、2015年から続いているディスプレイ技術のガイドです。"
+
+#: interface
+#. About page.
 msgctxt "ui.about.piece"
 msgid "What counts as a piece"
 msgstr "展示品とは何か"
@@ -3468,7 +3480,7 @@ msgid "If something on a label is wrong, or you hold a better source, {a}report 
 msgstr "ラベルに誤りがある場合や、より良い出典をお持ちの場合は、{a}お知らせください{/a}。"
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr "肖像画の削除を依頼する"
@@ -3480,10 +3492,10 @@ msgid "To request removal, email {email} with the person’s name or page link. 
 msgstr "人物名またはその人のページへのリンクを {email} にお送りください。ご依頼の確認中は、速やかに肖像画を非公開にします。"
 
 #: interface
-#. About page. Keep the words in curly brackets as they are.
+#. About page.
 msgctxt "ui.about.thanks"
-msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
-msgstr "オルタナティブ・ディスプレイを概観するという発想はブレア・ニールによるもので、その{a}同名のガイド{/a}は2015年から公開されています。書体：Lettersoup の Sofia Sans と Sofia Sans Extra Condensed、ParaType の PT Mono。"
+msgid "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
+msgstr "書体：Lettersoup の Sofia Sans と Sofia Sans Extra Condensed、ParaType の PT Mono。"
 
 #: interface
 #. About page.

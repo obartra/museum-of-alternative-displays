@@ -173,6 +173,8 @@ export const en = {
 
   'about.lead': 'The collection, its sources and its credits.',
   'about.says': 'What counts as a piece, where every date and name comes from, how the models and the building were made, and the licence the museum is shared under.',
+  'about.began': 'Where it began',
+  'about.began.1': "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015.",
   'about.piece': 'What counts as a piece',
   'about.piece.1': 'A piece is a principle: one physical way of putting a picture in front of an eye. It is never a product. A product is named only when it was the first of its kind or is the example everyone means.',
   'about.sourced': 'Sources',
@@ -189,7 +191,7 @@ export const en = {
   'about.corrections.1': 'If something on a label is wrong, or you hold a better source, {a}report it{/a}.',
   'about.removal': 'Request portrait removal',
   'about.removal.1': "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request.",
-  'about.thanks': "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType.",
+  'about.thanks': "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType.",
   'about.room': 'The building',
   'about.room.1': 'The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block.',
   'about.room.2': 'Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One switch, marked Daylight, turns day into night.',
