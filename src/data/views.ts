@@ -265,8 +265,8 @@ export const views: Record<string, ViewInfo[]> = {
   ],
   'reflection-hologram': [
     { id: 'round', kind: 'person', label: 'Look round the dolls', hint: 'Move your head: the near doll shifts against the far one. There is no grain, because no laser lights the plate.' },
-    { id: 'behind', kind: 'person', label: 'Stand behind the plate', hint: 'Only black card. The picture needs no light from this side: the layers send it back to the side the lamp is on.' },
-    { id: 'layers', kind: 'detail', label: 'Look at the layers', hint: 'Enlarged many thousands of times. White light goes in, one colour is sent back, and the rest passes through.' },
+    { id: 'behind', kind: 'person', label: 'Stand behind the plate', hint: 'Black card. One corner peels back, and the glass is clear. The layers send the picture back to the side the lamp is on.' },
+    { id: 'layers', kind: 'detail', label: 'Look at the layers', hint: 'A drawing, enlarged many thousands of times. White light goes in, one colour is sent back, and the rest passes through.' },
   ],
   'retinal-display': [
     { id: 'retina', kind: 'detail', label: 'Look in at the retina', hint: 'There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down.' },
