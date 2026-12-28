@@ -111,9 +111,11 @@ export const people: Record<string, Credit> = {
   'cathode-ray-tube': {
     people: [
       { who: ['Ferdinand Braun'], did: 'Built a cathode ray oscillograph at Strasbourg in 1897, the Braun tube. Britannica calls it the first oscilloscope.' },
+      { who: ['Boris Rosing'], did: 'Teacher at the Technological Institute in Saint Petersburg. In 1907 he applied for a patent on television with a cathode ray tube as the receiver. In 1911 his tube showed four white bars.' },
       { who: ['Kenjiro Takayanagi'], did: 'Showed a television receiver built on a cathode ray tube, in Japan in 1926.' },
       { who: ['Philo Farnsworth'], did: 'His team at 202 Green Street, San Francisco, sent its first television picture on 7 September 1927. California Historical Landmark 941 calls it the first all-electronic television image.' },
       { who: ['Elma Farnsworth'], she: ['Elma Farnsworth'], did: 'Known as Pem. On the laboratory team she kept the logbooks, made drawings and spot welded tube elements. Hers was among the first faces it sent, the Associated Press reported, citing Donald G. Godfrey.' },
+      { who: ['Vladimir Zworykin'], did: 'Worked with Rosing as a student and moved to the United States. At Westinghouse in 1929 he showed television received on a cathode ray tube of his own, which he named the kinescope.' },
       { who: ['Marie Van Brittan Brown', 'Albert Brown'], she: ['Marie Van Brittan Brown'], did: 'A nurse in New York and her husband, an electronics technician. Their home security system of 1966 showed the caller on a television monitor, through a camera sliding between four peepholes. Patented in 1969.' },
       { who: ['Mark Dean'], did: 'Engineer at IBM. Two of his three patents on the IBM personal computer are for the adapters that drove its monochrome and its colour monitor.' },
     ],
@@ -179,6 +181,7 @@ export const people: Record<string, Credit> = {
     people: [
       { who: ['Howard Borden', 'Gerald Pighini'], did: 'Managed solid-state displays at HP Associates and described the Hewlett-Packard numeric indicator in the company\'s journal in February 1969. The journal credits its development to John Atalla\'s laboratory and others.' },
       { who: ['Isamu Akasaki', 'Hiroshi Amano', 'Shuji Nakamura'], did: 'Made efficient blue LEDs in Japan. Full-colour screens followed, and so did the 2014 Nobel Prize in Physics.' },
+      { who: ['Henry Round', 'Oleg Losev'], aside: true, did: 'Saw silicon carbide glow when a current ran through it, Round in 1907 and Losev in Russia in the 1920s. Nikolay Zheludev credits Round with the effect and Losev with the LED.' },
     ],
     sources: [src('archive', 'The Nobel Prize in Physics 2014', 'https://www.nobelprize.org/prizes/physics/2014/summary/')],
   },
@@ -394,15 +397,19 @@ export const people: Record<string, Credit> = {
     people: [
       { who: ['Frederic Ives'], did: 'Made parallax stereograms in Philadelphia. His United States patent was filed in 1902 and granted in 1903. An encyclopedia, citing his paper of 1902, has him showing one in 1901.' },
       { who: ['Auguste Berthier'], did: 'Suggested the principle in 1896, in the French journal Cosmos. A paper of 1952 says the parallax barrier is generally attributed to him.' },
+      { who: ['Edmond Noaillon'], did: 'In Belgium he applied in 1927 for a patent on a barrier whose bands fan out from one point, for a cinema audience. Barry Blundell calls him its largely unrecognised inventor.' },
+      { who: ['Semyon Ivanov'], did: 'With co-workers he hung such a barrier, of about 30,000 enamelled copper wires, in a Moscow cinema in 1941. About 500,000 people saw a film there without glasses in four months, Blundell writes.' },
     ],
   },
   'lenticular': {
     people: [
       { who: ['Walter Hess'], did: 'Eye doctor in Rapperswil, Switzerland. He filed his patent for stereoscopic pictures under a sheet of small lenses in 1912, and in 1949 won a Nobel Prize for his work on the brain.' },
       { who: ['Hank Willis Thomas'], did: 'Artist in New York. His lenticular prints carry text that changes as the visitor walks past. In one, Black Imitates White becomes White Imitates Black.' },
+      { who: ['Semyon Ivanov'], did: 'His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes.' },
     ],
     sources: [
       src('patent', 'Hess, US patent 1,128,979', 'https://patents.google.com/patent/US1128979'),
+      src('press', 'Blundell, Glasses free 3D, BCS (2013)', 'https://www.bcs.org/content-hub/glasses-free-3d'),
       src('paper', 'C. W. Hess, Walter R. Hess, Schweizer Archiv für Neurologie und Psychiatrie (2008)', 'https://mdpi-res.com/d_attachment/sanpp/sanpp-159-00255/article_deploy/sanpp-159-00255.pdf'),
       src('archive', 'Hank Willis Thomas, They are Us, Us is Them and Impossibly, SFO Museum', 'https://www.sfomuseum.org/public-art/public-collection/left-they-are-us-us-them-and-right-impossibly'),
       src('archive', 'Docent\'s Corner: Hank Willis Thomas, Blowing Rock Art and History Museum', 'https://www.blowingrockmuseum.org/athome/docent-corner-hank-willis-thomas'),
@@ -416,6 +423,7 @@ export const people: Record<string, Credit> = {
       { who: ['Emmett Leith', 'Juris Upatnieks'], did: 'Published the off-axis method of recording holograms in 1962.' },
       { who: ['Yuri Denisyuk'], did: 'Published in 1962 a method that records a hologram through the depth of the emulsion. The reflection hologram beside this piece is made his way.' },
       { who: ['Margaret Benyon'], she: ['Margaret Benyon'], did: 'Painter, born in Birmingham and raised in Kenya. She made holograms as art from 1968 and showed them a year later.' },
+      { who: ['Victor Komar'], did: 'In Moscow in 1976 he showed a holographic film in one colour, of a woman with a bouquet. Four people could watch at a time, Eduardo Kac writes. A colour film followed in 1984.' },
       { who: ['Stephen Benton', 'Mary Lou Jepsen'], she: ['Mary Lou Jepsen'], did: 'Jepsen\'s master\'s thesis of 1989, supervised by Benton at the MIT Media Lab, set out the design and implementation of a holographic video display.' },
       { who: ['Ali Javan'], did: 'Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Most holograms are recorded with lasers.' },
       { who: ['Nasser Peyghambarian', 'Pierre-Alexandre Blanche'], did: 'At the University of Arizona in 2010 their group showed a rewritable hologram: a sheet of polymer took a new colour picture every two seconds. In 2008 it took four minutes.' },
@@ -436,6 +444,7 @@ export const people: Record<string, Credit> = {
       { who: ['Yuri Denisyuk'], did: 'Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. He called the result a wave photograph.' },
       { who: ['Iva Protas'], she: ['Iva Protas'], did: 'Specialist in photographic emulsions at the same institute. She told Denisyuk of a treatment that, by his account, made his plates a thousand times more sensitive. They published jointly on the plates in 1963.' },
       { who: ['Yulia Krakau'], she: ['Yulia Krakau'], did: 'With Protas she made emulsions for Denisyuk and coated his plates. He judged their support the most important he had, Dmitry Staselko writes. They published on hologram plates with V. I. Mikhailova in 1975.' },
+      { who: ['Dmitry Staselko'], did: 'With a ruby laser he recorded holograms of a living subject, in a paper of 1968 written with Smirnov and Denisyuk. Denisyuk writes that sitters had to wear blue lipstick.' },
       { who: ['Gabriel Lippmann'], aside: true, did: 'Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work.' },
     ],
     note: 'Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary.',

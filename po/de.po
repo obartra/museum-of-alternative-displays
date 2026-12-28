@@ -5765,32 +5765,44 @@ msgid "Built a cathode ray oscillograph at Strasbourg in 1897, the Braun tube. B
 msgstr "Baute 1897 in Straßburg einen Kathodenstrahl-Oszillografen, die Braunsche Röhre. Britannica nennt sie das erste Oszilloskop."
 
 #: hall-2/cathode-ray-tube
-#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+#. People section: what Boris Rosing did. The names stand above this line.
 msgctxt "piece.cathode-ray-tube.people.2"
+msgid "Teacher at the Technological Institute in Saint Petersburg. In 1907 he applied for a patent on television with a cathode ray tube as the receiver. In 1911 his tube showed four white bars."
+msgstr "Lehrer am Technologischen Institut in Sankt Petersburg. 1907 meldete er ein Patent auf Fernsehen mit einer Kathodenstrahlröhre als Empfänger an. 1911 zeigte seine Röhre vier weiße Balken."
+
+#: hall-2/cathode-ray-tube
+#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.3"
 msgid "Showed a television receiver built on a cathode ray tube, in Japan in 1926."
 msgstr "Zeigte 1926 in Japan einen Fernsehempfänger mit Kathodenstrahlröhre."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Philo Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.3"
+msgctxt "piece.cathode-ray-tube.people.4"
 msgid "His team at 202 Green Street, San Francisco, sent its first television picture on 7 September 1927. California Historical Landmark 941 calls it the first all-electronic television image."
 msgstr "Sein Team in der Green Street 202 in San Francisco übertrug am 7. September 1927 sein erstes Fernsehbild. Das California Historical Landmark 941 nennt es das erste vollelektronische Fernsehbild."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Elma Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.4"
+msgctxt "piece.cathode-ray-tube.people.5"
 msgid "Known as Pem. On the laboratory team she kept the logbooks, made drawings and spot welded tube elements. Hers was among the first faces it sent, the Associated Press reported, citing Donald G. Godfrey."
 msgstr "Genannt Pem. Im Laborteam führte sie die Laborbücher, fertigte Zeichnungen an und punktschweißte Teile der Röhren. Ihr Gesicht war unter den ersten, die es übertrug, berichtete die Associated Press unter Berufung auf Donald G. Godfrey."
 
 #: hall-2/cathode-ray-tube
+#. People section: what Vladimir Zworykin did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.6"
+msgid "Worked with Rosing as a student and moved to the United States. At Westinghouse in 1929 he showed television received on a cathode ray tube of his own, which he named the kinescope."
+msgstr "Arbeitete als Student mit Rosing und ging in die USA. 1929 zeigte er bei Westinghouse Fernsehen, das auf einer eigenen Kathodenstrahlröhre empfangen wurde. Er nannte sie Kineskop."
+
+#: hall-2/cathode-ray-tube
 #. People section: what Marie Van Brittan Brown, Albert Brown did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.5"
+msgctxt "piece.cathode-ray-tube.people.7"
 msgid "A nurse in New York and her husband, an electronics technician. Their home security system of 1966 showed the caller on a television monitor, through a camera sliding between four peepholes. Patented in 1969."
 msgstr "Eine Krankenschwester in New York und ihr Mann, ein Elektroniktechniker. Ihre Sicherheitsanlage für die Wohnung von 1966 zeigte den Besucher auf einem Fernsehmonitor, über eine Kamera, die zwischen vier Gucklöchern verfuhr. Patentiert 1969."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Mark Dean did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.6"
+msgctxt "piece.cathode-ray-tube.people.8"
 msgid "Engineer at IBM. Two of his three patents on the IBM personal computer are for the adapters that drove its monochrome and its colour monitor."
 msgstr "Ingenieur bei IBM. Zwei seiner drei Patente zum IBM Personal Computer betreffen die Adapter, die dessen Monochrommonitor und dessen Farbmonitor ansteuerten."
 
@@ -5901,6 +5913,18 @@ msgstr "Die Idee hinter der Farbbildröhre, aus Alfred Schroeders 1947 angemelde
 msgctxt "piece.cathode-ray-tube.media.patent-1.alt"
 msgid "Line drawings: a picture tube with three guns in its neck and coils round it, three beams crossing at a plate before a screen, and an enlargement labelled with colours."
 msgstr "Strichzeichnungen: eine Bildröhre mit drei Kanonen im Hals und Spulen ringsum, drei Strahlen, die sich an einer Platte vor einem Schirm kreuzen, und eine mit Farben beschriftete Vergrößerung."
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.patent-2.caption"
+msgid "Boris Rosing's television receiver, from his United States patent, filed in 1911. Two magnets swing the beam of electrons across the glowing screen at the wide end. The plates in the neck shake it with the signal."
+msgstr "Boris Rosings Fernsehempfänger, aus seinem US-Patent, angemeldet 1911. Zwei Magnete lenken den Elektronenstrahl über den leuchtenden Schirm am breiten Ende. Die Platten im Hals lassen ihn mit dem Signal zittern."
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.patent-2.alt"
+msgid "Line drawing: a glass tube on its side, wide at the left, with a coil above it, a ring in front of its neck and two plates inside."
+msgstr "Strichzeichnung: eine liegende Glasröhre, links breit, mit einer Spule darüber, einem Ring vor dem Hals und zwei Platten im Inneren."
 
 #: hall-2/neon-sign
 #. Name of a piece.
@@ -7431,6 +7455,12 @@ msgstr "Leiteten den Bereich Festkörperanzeigen bei HP Associates und beschrieb
 msgctxt "piece.led-display.people.2"
 msgid "Made efficient blue LEDs in Japan. Full-colour screens followed, and so did the 2014 Nobel Prize in Physics."
 msgstr "Stellten in Japan effiziente blaue LEDs her. Es folgten vollfarbige Bildschirme und 2014 der Nobelpreis für Physik."
+
+#: hall-3/led-display
+#. People section: what Henry Round, Oleg Losev did. The names stand above this line.
+msgctxt "piece.led-display.people.3"
+msgid "Saw silicon carbide glow when a current ran through it, Round in 1907 and Losev in Russia in the 1920s. Nikolay Zheludev credits Round with the effect and Losev with the LED."
+msgstr "Sahen Siliziumkarbid unter Strom leuchten, Round 1907 und Losew in den 1920er Jahren in Russland. Nikolay Zheludev schreibt Round den Effekt zu und Losew die LED."
 
 #: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12647,6 +12677,18 @@ msgid "Suggested the principle in 1896, in the French journal Cosmos. A paper of
 msgstr "Schlug das Prinzip 1896 in der französischen Zeitschrift Cosmos vor. Ein Aufsatz von 1952 sagt, die Parallaxenbarriere werde allgemein ihm zugeschrieben."
 
 #: hall-7/parallax-barrier
+#. People section: what Edmond Noaillon did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.3"
+msgid "In Belgium he applied in 1927 for a patent on a barrier whose bands fan out from one point, for a cinema audience. Barry Blundell calls him its largely unrecognised inventor."
+msgstr "Er beantragte 1927 in Belgien ein Patent auf eine Barriere, deren Streifen von einem Punkt aus auffächern, für ein Kinopublikum. Barry Blundell nennt ihn ihren weitgehend verkannten Erfinder."
+
+#: hall-7/parallax-barrier
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.4"
+msgid "With co-workers he hung such a barrier, of about 30,000 enamelled copper wires, in a Moscow cinema in 1941. About 500,000 people saw a film there without glasses in four months, Blundell writes."
+msgstr "Hängte 1941 mit Mitarbeitern eine solche Barriere aus rund 30.000 lackierten Kupferdrähten in ein Moskauer Kino. Etwa 500.000 Menschen sahen dort in vier Monaten einen Film ohne Brille, schreibt Blundell."
+
+#: hall-7/parallax-barrier
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.parallax-barrier.view.spot.label"
 msgid "Stand in front"
@@ -12681,6 +12723,18 @@ msgstr "Das Parallaxstereogramm von Frederic Ives, aus seinem Patent von 1903. E
 msgctxt "piece.parallax-barrier.media.patent-1.alt"
 msgid "Line drawings: a bellows camera from above, rays from a ball and a cube crossing at its lens, small diagrams of prisms, and a ruled plate from front and side."
 msgstr "Strichzeichnungen: eine Balgenkamera von oben, Strahlen von einer Kugel und einem Würfel, die sich am Objektiv kreuzen, kleine Schemata von Prismen und eine linierte Platte von vorn und von der Seite."
+
+#: hall-7/parallax-barrier
+#. Caption of a picture or film from an archive.
+msgctxt "piece.parallax-barrier.media.patent-2.caption"
+msgid "A cinema without glasses, from Edmond Noaillon's patent of 1930. Above, the hall from the side, with its stepped seats. Below, the grid that stands before the screen. Its bands all run toward one point."
+msgstr "Ein Kino ohne Brille, aus Edmond Noaillons Patent von 1930. Oben der Saal von der Seite, mit ansteigenden Sitzreihen. Unten das Gitter, das vor der Leinwand steht. Alle seine Streifen laufen auf einen Punkt zu."
+
+#: hall-7/parallax-barrier
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.parallax-barrier.media.patent-2.alt"
+msgid "Line drawings: a cinema cut from the side with two flights of steps and lines of light, and a frame of slanting bands hung from cords."
+msgstr "Strichzeichnungen: ein Kino im Schnitt von der Seite mit zwei Stufenreihen und Lichtlinien, und ein Rahmen mit schrägen Streifen, an Seilen aufgehängt."
 
 #: hall-7/lenticular
 #. Name of a piece.
@@ -12783,6 +12837,12 @@ msgstr "Augenarzt in Rapperswil in der Schweiz. 1912 meldete er sein Patent für
 msgctxt "piece.lenticular.people.2"
 msgid "Artist in New York. His lenticular prints carry text that changes as the visitor walks past. In one, Black Imitates White becomes White Imitates Black."
 msgstr "Künstler in New York. Seine Lentikulardrucke tragen Text, der sich ändert, wenn man an ihnen vorbeigeht. Auf einem wird aus Black Imitates White (Schwarz ahmt Weiß nach) White Imitates Black (Weiß ahmt Schwarz nach)."
+
+#: hall-7/lenticular
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.lenticular.people.3"
+msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
+msgstr "Sein Moskauer Kino ohne Brille eröffnete am 20. Februar 1947 wieder, mit Robinson Crusoe. Eine Platte aus Linsen hatte die Barriere aus Drähten ersetzt und erlaubte ein viel helleres Bild, schreibt Barry Blundell."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -13049,20 +13109,26 @@ msgid "Painter, born in Birmingham and raised in Kenya. She made holograms as ar
 msgstr "Malerin, geboren in Birmingham und aufgewachsen in Kenia. Sie schuf ab 1968 Hologramme als Kunst und stellte sie ein Jahr später aus."
 
 #: hall-7/holography
-#. People section: what Stephen Benton, Mary Lou Jepsen did. The names stand above this line.
+#. People section: what Victor Komar did. The names stand above this line.
 msgctxt "piece.holography.people.5"
+msgid "In Moscow in 1976 he showed a holographic film in one colour, of a woman with a bouquet. Four people could watch at a time, Eduardo Kac writes. A colour film followed in 1984."
+msgstr "Zeigte 1976 in Moskau einen holografischen Film in einer Farbe, mit einer Frau und einem Blumenstrauß. Vier Menschen konnten gleichzeitig zusehen, schreibt Eduardo Kac. 1984 folgte ein Farbfilm."
+
+#: hall-7/holography
+#. People section: what Stephen Benton, Mary Lou Jepsen did. The names stand above this line.
+msgctxt "piece.holography.people.6"
 msgid "Jepsen's master's thesis of 1989, supervised by Benton at the MIT Media Lab, set out the design and implementation of a holographic video display."
 msgstr "Jepsens Masterarbeit von 1989, betreut von Benton am MIT Media Lab, legte Entwurf und Umsetzung einer holografischen Videoanzeige dar."
 
 #: hall-7/holography
 #. People section: what Ali Javan did. The names stand above this line.
-msgctxt "piece.holography.people.6"
+msgctxt "piece.holography.people.7"
 msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Most holograms are recorded with lasers."
 msgstr "Geboren in Teheran. Mit William Bennett und Don Herriott nahm er 1960 an den Bell Laboratories einen Helium-Neon-Laser in Betrieb, laut MIT News den ersten Gaslaser. Die meisten Hologramme werden mit Lasern aufgezeichnet."
 
 #: hall-7/holography
 #. People section: what Nasser Peyghambarian, Pierre-Alexandre Blanche did. The names stand above this line.
-msgctxt "piece.holography.people.7"
+msgctxt "piece.holography.people.8"
 msgid "At the University of Arizona in 2010 their group showed a rewritable hologram: a sheet of polymer took a new colour picture every two seconds. In 2008 it took four minutes."
 msgstr "Ihre Gruppe an der University of Arizona zeigte 2010 ein wiederbeschreibbares Hologramm: Eine Polymerfolie nahm alle zwei Sekunden ein neues Farbbild auf. 2008 dauerte das vier Minuten."
 
@@ -13247,8 +13313,14 @@ msgid "With Protas she made emulsions for Denisyuk and coated his plates. He jud
 msgstr "Mit Protas stellte sie Emulsionen für Denisjuk her und beschichtete seine Platten. Er hielt die Unterstützung der beiden für die wichtigste, die er hatte, schreibt Dmitri Staselko. 1975 veröffentlichten sie mit W. I. Michailowa über Platten für Hologramme."
 
 #: hall-7/reflection-hologram
-#. People section: what Gabriel Lippmann did. The names stand above this line.
+#. People section: what Dmitry Staselko did. The names stand above this line.
 msgctxt "piece.reflection-hologram.people.4"
+msgid "With a ruby laser he recorded holograms of a living subject, in a paper of 1968 written with Smirnov and Denisyuk. Denisyuk writes that sitters had to wear blue lipstick."
+msgstr "Nahm mit einem Rubinlaser Hologramme eines lebenden Motivs auf, in einem Aufsatz von 1968 mit Smirnow und Denisjuk. Denisjuk schreibt, dass die Porträtierten blauen Lippenstift tragen mussten."
+
+#: hall-7/reflection-hologram
+#. People section: what Gabriel Lippmann did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.5"
 msgid "Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work."
 msgstr "Zeichnete Farben als Schichten stehender Wellen in einer Emulsion auf und erhielt dafür den Nobelpreis für Physik von 1908. Denisjuk baute auf dieser Arbeit auf."
 
@@ -17325,6 +17397,84 @@ msgstr "Denisjuk führt den gemeinsamen Aufsatz von 1963 unter R. R. Protas an, 
 msgctxt "person.yulia-krakau.about.1"
 msgid "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3."
 msgstr "Sie arbeitete neben Iwa Protas im Labor für wissenschaftliche Fotografie des Staatlichen Optischen Instituts in Leningrad. Eine Geschichte der Holografie in Russland, 2024 auf Habr mit alexandrakilov gezeichnet, schreibt den beiden die ersten sowjetischen Platten für Hologramme zu, Mikrat WR, LOI-2 und LOI-3."
+
+#: people
+#. About Edmond Noaillon, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.edmond-noaillon.about.1"
+msgid "His full name was Edmond Henri Victor Noaillon. His patent, applied for in Belgium on 27 December 1927, shows a cinema with stepped seats and a grid of slanting bands before the screen. The grid swings about the point where the bands meet."
+msgstr "Sein voller Name war Edmond Henri Victor Noaillon. Sein Patent, am 27. Dezember 1927 in Belgien angemeldet, zeigt ein Kino mit ansteigenden Sitzreihen und ein Gitter aus schrägen Streifen vor der Leinwand. Das Gitter schwingt um den Punkt, in dem sich die Streifen treffen."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.1"
+msgid "Barry Blundell writes that his barrier of wires weighed about six tons and hung before a screen of 5 by 3 metres. He described the cinema in the journal American Cinematographer in May 1941. War closed it in June."
+msgstr "Barry Blundell schreibt, dass seine Barriere aus Drähten etwa sechs Tonnen wog und vor einer Leinwand von 5 mal 3 Metern hing. Iwanow beschrieb das Kino im Mai 1941 in der Zeitschrift American Cinematographer. Im Juni schloss es der Krieg."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.2"
+msgid "Blundell names B. T. Ivanov, E. F. Savchenko and N. A. Valyus as Semyon Ivanov's co-workers."
+msgstr "Als seine Mitarbeiter nennt Blundell B. T. Iwanow, J. F. Sawtschenko und N. A. Waljus."
+
+#: people
+#. About Victor Komar, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.victor-komar.about.1"
+msgid "He worked at NIKFI, the institute of cinema and photography in Moscow, and described the research with O. I. Ioshin in the SMPTE Journal in 1980. Eduardo Kac writes that by Yuri Denisyuk's account of 1990 it had been cut short for want of money."
+msgstr "Er arbeitete am NIKFI, dem Institut für Film und Fotografie in Moskau, und beschrieb die Forschung 1980 mit O. I. Ioschin im SMPTE Journal. Eduardo Kac schreibt, dass sie nach Juri Denisjuks Auskunft von 1990 aus Geldmangel abgebrochen worden war."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.1"
+msgid "Born in Saint Petersburg, he worked at the Technological Institute there until 1917. He began in 1902 to try cathode ray tubes for pictures. Drums of mirrors scanned the scene at the sending end, so only his receiver was electronic."
+msgstr "Geboren in Sankt Petersburg, arbeitete er dort bis 1917 am Technologischen Institut. Ab 1902 erprobte er Kathodenstrahlröhren für Bilder. Auf der Sendeseite tasteten Spiegeltrommeln die Szene ab, elektronisch war also nur sein Empfänger."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.2"
+msgid "He was arrested in 1931 and exiled to the north for three years. He died in Arkhangelsk."
+msgstr "1931 wurde er verhaftet und für drei Jahre in den Norden verbannt. Er starb in Archangelsk."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.1"
+msgid "Born in Murom in 1888 or 1889, as the sources differ, he graduated in Saint Petersburg in 1912. He settled in the United States in 1919, joined Westinghouse in 1920 and moved to RCA in 1929. He died in 1982."
+msgstr "Geboren in Murom, je nach Quelle 1888 oder 1889, schloss er 1912 sein Studium in Sankt Petersburg ab. 1919 ließ er sich in den USA nieder, ging 1920 zu Westinghouse und 1929 zur RCA. Er starb 1982."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.2"
+msgid "He and Philo Farnsworth both claimed electronic television. The Indiana Historical Bureau writes that the Patent Office ruled for Farnsworth against RCA. The memoir of the National Academy of Sciences credits Zworykin with the iconoscope, a camera tube, and does not name Farnsworth."
+msgstr "Er und Philo Farnsworth beanspruchten beide das elektronische Fernsehen. Das Indiana Historical Bureau schreibt, dass das Patentamt für Farnsworth und gegen die RCA entschied. Die Würdigung der National Academy of Sciences schreibt Zworykin das Ikonoskop zu, eine Kameraröhre, und nennt Farnsworth nicht."
+
+#: people
+#. About Henry Round, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.henry-round.about.1"
+msgid "He was an assistant to Guglielmo Marconi. His note of 24 lines, in Electrical World in February 1907, was signed from New York. It reported a bright glow from a crystal of carborundum. Nikolay Zheludev found nothing more by him on the subject."
+msgstr "Er war Assistent von Guglielmo Marconi. Seine Notiz von 24 Zeilen in Electrical World vom Februar 1907 war in New York unterzeichnet. Sie berichtete vom hellen Leuchten eines Karborundkristalls. Nikolay Zheludev fand von ihm nichts Weiteres dazu."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.1"
+msgid "He worked at a radio laboratory in Nizhny Novgorod and later as a technician in Leningrad. He published on the glow from 1927. A patent filed that year, for a light relay, meant it for fast signals and for sending pictures."
+msgstr "Er arbeitete in einem Radiolabor in Nischni Nowgorod und später als Techniker in Leningrad. Ab 1927 veröffentlichte er über das Leuchten. Ein im selben Jahr angemeldetes Patent auf ein Lichtrelais sah es für schnelle Signale und zum Senden von Bildern vor."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.2"
+msgid "The Ioffe Institute gave him a candidate's degree, comparable to a PhD, without a thesis in 1938. He died during the siege of Leningrad."
+msgstr "Das Ioffe-Institut verlieh ihm 1938 ohne Dissertation den Grad eines Kandidaten der Wissenschaften, vergleichbar mit einem Doktorgrad. Er starb während der Belagerung von Leningrad."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.1"
+msgid "He worked with Yuri Denisyuk at the State Optical Institute in Leningrad. Sean Johnston credits him with the pulsed lasers that made portraits of people possible in the late 1960s."
+msgstr "Er arbeitete mit Juri Denisjuk am Staatlichen Optischen Institut in Leningrad. Sean Johnston schreibt ihm die Pulslaser zu, die Ende der 1960er Jahre Porträts von Menschen möglich machten."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.2"
+msgid "A history on Habr credits him and Arkady Smirnov with the beginnings of such portraits. In 2011 he published an account of the first holograms from Denisyuk's laboratory diary."
+msgstr "Eine Geschichte der Holografie auf Habr schreibt ihm und Arkadi Smirnow die Anfänge solcher Porträts zu. 2011 veröffentlichte er nach Denisjuks Labortagebuch einen Bericht über die ersten Hologramme."
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

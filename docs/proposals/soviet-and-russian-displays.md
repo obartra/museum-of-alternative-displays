@@ -1,6 +1,6 @@
 # Soviet and Russian work the museum does not name yet
 
-A proposal of 28 December 2026. Nothing here is on the site. Each item would be an addition to a piece that exists,
+A proposal of 28 December 2026. Os accepted it on the same day. Everything marked yes is now on the labels. Theremin waits. Each item would be an addition to a piece that exists,
 not a new piece. Every source listed as opened was opened and read for this page. What only a search result said is
 marked as a lead.
 
@@ -18,7 +18,7 @@ marked as a lead.
 
 **What it is.** The Moskva cinema opened on 4 February 1941 with a screen of about 5 by 3 metres behind a barrier of
 some 30,000 enamelled copper wires, by Barry Blundell's account. About half a million people saw the films in four
-months. The war closed it. It opened again on 20 February 1947 with Robinson Crusoe, and with a sheet of tapering
+months. The war closed it. It opened again on 20 February 1947 with Robinson Crusoe, and with a sheet of
 lenses in place of the wires.
 
 **Why it belongs.** The two pieces explain the barrier and the lens as cards and small screens. This was both of them
@@ -51,7 +51,8 @@ work of 1989 and 2010. This is earlier, and it is film, not video.
 
 **Care needed.** The length is disputed. Capucci says 47 seconds, and the institute's own page is reported to say 20.
 That page did not open. Komar's own paper of 1977, Progress on the Holographic Movie Process in the USSR, SPIE volume
-120, should be read first.
+120, should be read first. It could not be opened, so the label names Kac for what was shown and gives no length. Kac says 47
+seconds, as Capucci does.
 
 **Free pictures.** None found.
 
