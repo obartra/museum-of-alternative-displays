@@ -5,7 +5,7 @@ import { levels, materials, preparation, supplies, type Supply } from './data/pr
 import { tours } from './data/tours';
 import { esc } from './html';
 import { deskGuide } from './desk-guides';
-import { AUTHOR, LICENCE } from './site';
+import { AUTHOR, CLASS_EMAIL, LICENCE } from './site';
 
 export function activities(w: Words) {
   return Object.keys(lessons).flatMap(id => notesFor(w, id).map(n => ({ id, n })))
@@ -141,6 +141,7 @@ export function teach(w: Words): string {
   return `<div class="teach stack">
     <h1>${esc(w.ui('teach.title'))}</h1><p class="lead">${esc(w.ui('teach.intro'))}</p>
     <p class="small"><b>${esc(w.ui('teach.trial'))}</b></p>
+    <p class="small">${esc(w.ui('teach.report', { email: CLASS_EMAIL })).replace(CLASS_EMAIL, `<a href="mailto:${CLASS_EMAIL}">${CLASS_EMAIL}</a>`)}</p>
     <button hidden type="button" class="text-key jump-start" data-jump="first-activities">${esc(w.ui('teach.start'))}</button>
     ${filters(w, all)}${planner(w)}
     <section class="starting" id="first-activities" tabindex="-1"><h2 class="h-sec">${esc(w.ui('teach.start'))}</h2>

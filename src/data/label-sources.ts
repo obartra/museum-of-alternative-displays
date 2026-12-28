@@ -10,7 +10,7 @@ export const auditSources: Record<string, Source[]> = {
   ],
   "grating-light-valve": [
     {"kind":"paper","label":"Solgaard, Sandejas and Bloom, Deformable grating optical modulator (1992)","url":"https://doi.org/10.1364/OL.17.000688"},
-    {"kind":"paper","label":"Apte, Sandejas, Banyai and Bloom, Deformable grating light valves for high resolution displays (1994), publication record","url":"https://doi.org/10.31438/trf.hhl1994.1"},
+    {"kind":"paper","label":"Apte, Sandejas, Banyai and Bloom, Deformable grating light valves for high resolution displays (1994)","url":"https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf"},
   ],
   "ferrofluid-display": [
     {"kind":"paper","label":"Romankiw, Slusarczuk and Thompson, Liquid Magnetic Bubbles (1975)","url":"https://research.ibm.com/publications/liquid-magnetic-bubbles"},

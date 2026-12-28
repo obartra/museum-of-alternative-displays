@@ -1898,7 +1898,7 @@ export const bios: Record<string, Bio> = {
       s("patent", "Romankiw, Slusarczuk and Thompson, Ferrofluid display device, US patent 3,972,595 (1976)", "https://patents.google.com/patent/US3972595A/en"),
       s("paper", "Slusarczuk, DARPA high-resolution display technologies, Proc. SPIE 1342 (1990)", "https://www.spiedigitallibrary.org/conference-proceedings-of-spie/1342/0000/DARPA-high-resolution-display-technologies/10.1117/12.23168.full"),
       s("reference", "The DARPA Model for Transformative Technologies, chapter 8 (2019), interview with Slusarczuk", "https://books.openbookpublishers.com/10.11647/obp.0184.08.pdf#page=38"),
-      s("archive", "Institute for Defense Analyses, Semiconductor Industrial Base Focus Study (2017)", "https://www.ida.org/-/media/feature/publications/s/se/semiconductor-industrial-base-focus-study--final-report/d-8294.ashx"),
+      s("archive", "Institute for Defense Analyses, Semiconductor Industrial Base Focus Study (2017), team biographies", "https://www.jstor.org/stable/resrep22797.11"),
     ],
   },
   "David A. Thompson": {

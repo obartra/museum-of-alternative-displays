@@ -2094,6 +2094,12 @@ msgid "Teacher preview. The desk activities still need testing. Try the setup yo
 msgstr "Vista previa para docentes. Aún falta probar las actividades de mesa. Prueba el montaje antes de usarlo en clase."
 
 #: interface
+#. On the piece and teacher pages. Keep the words in curly brackets as they are.
+msgctxt "ui.teach.report"
+msgid "Have you tried an activity with a class? Write to {email} and tell us how it went."
+msgstr "¿Has probado alguna actividad en clase? Escribe a {email} y cuéntanos cómo ha ido."
+
+#: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.shape"
 msgid "Open a bright shape on black"
