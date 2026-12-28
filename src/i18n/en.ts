@@ -83,6 +83,7 @@ export const en = {
   'stage.hint.detail': 'Drag to look round it. Pinch or scroll to zoom.',
   'stage.loading': 'Loading the 3D model.',
   'stage.note.vanishes': 'It is night and this piece makes no light of its own.',
+  'stage.note.town': 'It is night. The lamps of the town are on the paper, upside down.',
   'stage.note.better': 'This piece is clearer in the dark. Switch the daylight off.',
   'stage.fail.graphics': 'This browser could not start 3D graphics, so the picture stays still.',
   'stage.fail.load': 'The 3D viewer did not load, so the picture stays still. Check the connection and reload.',

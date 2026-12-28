@@ -2871,6 +2871,12 @@ msgstr "Estas nokto, kaj ĉi tiu eksponaĵo ne faras propran lumon."
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "Estas nokto. La lampoj de la urbeto estas sur la papero, renversite."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Ĉi tiu eksponaĵo estas pli klara en mallumo. Malŝaltu la taglumon."
@@ -8380,8 +8386,8 @@ msgstr "Konservas nenion: la bildo ekzistas nur dum la lumo estas tie"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "La modelo estas malgranda kamero el tabuloj, nigrigita interne. La truo estas en la muro, kiu frontas al la fenestroj, kaj la kontraŭa muro estas folio de maldika papero. Sur ĝi estas la vidaĵo el tiuj fenestroj, renversite: la ĉielo malsupre, la monto kaj la urbeto supre. De ekstere, la tegmento kaj la pli proksima flanka muro mankas, por ke vi povu rigardi enen. Premu la butonon Eniri por vidi la kameron fermita kaj malluma. Ekstere latuna disko turniĝas de malgranda truo al lenso kaj reen: kun la lenso la bildo estas pli hela kaj pli akra. Poste malŝaltu la taglumon. La kamero faras neniun lumon, kaj la bildo foriras kun la tago. Restas nur la lampoj de la urbeto, kiel malfortaj punktoj, dum la lenso estas en sia loko."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "La modelo estas malgranda kamero el tabuloj, nigrigita interne. La truo estas en la muro, kiu frontas al la fenestroj, kaj la kontraŭa muro estas folio de maldika papero. Sur ĝi estas la vidaĵo el tiuj fenestroj, renversite: la ĉielo malsupre, la monto kaj la urbeto supre. De ekstere, la tegmento kaj la pli proksima flanka muro mankas, por ke vi povu rigardi enen. Premu la butonon Eniri por vidi la kameron fermita kaj malluma. Ekstere latuna disko turniĝas de malgranda truo al lenso kaj reen: kun la lenso la bildo estas pli hela kaj pli akra. Poste malŝaltu la taglumon. La kamero faras neniun lumon, kaj la bildo foriras kun la tago. Restas nur la lampoj de la urbeto, kiel etaj lumpunktoj. La lenso turniĝas en sian lokon kaj restas tie, ĉar la malgranda truo enlasus tro malmulte da ilia lumo."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -12844,8 +12850,8 @@ msgstr "Artisto en Novjorko. Liaj lentikulaj presaĵoj portas tekston, kiu ŝan�
 #: hall-7/lenticular
 #. People section: what Semyon Ivanov did. The names stand above this line.
 msgctxt "piece.lenticular.people.3"
-msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
-msgstr "Lia moskva kinejo sen okulvitroj remalfermiĝis la 20-an de februaro 1947 per Robinson Crusoe. Folio el lensoj anstataŭis la baron el dratoj kaj ebligis multe pli helan bildon, skribas Barry Blundell."
+msgid "Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes."
+msgstr "La 20-an de februaro 1947 oni denove povis spekti tridimensian filmon sen okulvitroj en Moskvo. La filmo estis Robinson Crusoe. Laŭ Barry Blundell, Ivanov kaj liaj kunlaborantoj anstataŭigis la baron el dratoj per plato el lensoj, kaj la bildo fariĝis multe pli hela."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -17392,8 +17398,8 @@ msgstr "Sean Johnston skribas, ke ili kune provis ĉirkaŭ 200 receptojn de emul
 #: people
 #. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.3"
-msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
-msgstr "Denisyuk citas ilian komunan artikolon de 1963 sub R. R. Protas, kaj Dmitry Staselko citas ĝin sub I. R. Protas. Staselko nomas ŝin Iva Ruvimovna, kaj Johnston nomas ŝin Rebekka."
+msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
+msgstr "Denisyuk nomis R. R. Protas kunaŭtoro de la artikolo de 1963. Staselko indikis la samajn volumon kaj paĝon sed skribis I. R. Protas kaj 1964. Li nomis ŝin Iva Ruvimovna kaj Sean Johnston nomis ŝin Rebekka. La tekstoj ne klarigas la diferencon inter la nomoj."
 
 #: people
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

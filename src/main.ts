@@ -753,7 +753,7 @@ ${step === undefined ? '' : visitBand(step)}
   const caption = document.getElementById('stage-say')!;
   const say = (on: boolean) => {
     const d = live ? stage?.inDark : undefined;
-    note.textContent = !on && d === 'vanishes' ? t('stage.note.vanishes') : on && d === 'better' ? t('stage.note.better') : '';
+    note.textContent = !on && d === 'vanishes' ? t('stage.note.vanishes') : !on && d === 'town' ? t('stage.note.town') : on && d === 'better' ? t('stage.note.better') : '';
   };
   /** Look from one of the piece's own places. The same button again, or null, goes back to the whole piece. */
   let selected = places.find(v => v.id === params.get('view'))?.id ?? null;

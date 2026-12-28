@@ -1592,7 +1592,7 @@ export const bios: Record<string, Bio> = {
     about: [
       "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates.",
       "Sean Johnston writes that the two tried some 200 emulsion recipes together. She went on with the work, and Denisyuk credits her with LOI-2, a plate for holograms. Alexander Akilov writes that she led the chemists who made it.",
-      "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka.",
+      "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names.",
     ],
     sources: [
       s("archive", "Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum", "https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf"),

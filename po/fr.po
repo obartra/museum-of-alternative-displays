@@ -2870,6 +2870,12 @@ msgstr "Il fait nuit, et cette pièce ne produit pas de lumière par elle-même.
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "Il fait nuit. Les lumières de la ville sont sur le papier, à l’envers."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Cette pièce se voit mieux dans le noir. Éteignez la lumière du jour."
@@ -8379,8 +8385,8 @@ msgstr "Ne garde rien : l’image n’est là que tant que la lumière est là
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "Le modèle est une petite chambre en planches, noircie à l’intérieur. Le trou est dans la paroi qui fait face aux fenêtres, et la paroi d’en face est une feuille de papier fin. On y voit la vue de ces fenêtres, à l’envers : le ciel en bas, la montagne et la ville en haut. Vu du dehors, le modèle est privé de son toit et de la paroi latérale la plus proche, pour que vous puissiez regarder dedans. Appuyez sur le bouton « Entrer » pour voir la chambre fermée et obscure. Dehors, un disque de laiton passe d’un petit trou à une lentille, puis revient : avec la lentille, l’image est plus lumineuse et plus nette. Éteignez ensuite la lumière du jour. La chambre ne produit pas de lumière, et l’image s’en va avec le jour. Seules restent les lumières de la ville, en points faibles, tant que la lentille est en place."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "Le modèle est une petite chambre en planches, noircie à l’intérieur. Le trou est dans la paroi qui fait face aux fenêtres, et la paroi d’en face est une feuille de papier fin. On y voit la vue de ces fenêtres, à l’envers : le ciel en bas, la montagne et la ville en haut. Vu du dehors, le modèle est privé de son toit et de la paroi latérale la plus proche, pour que vous puissiez regarder dedans. Appuyez sur le bouton « Entrer » pour voir la chambre fermée et obscure. Dehors, un disque de laiton passe d’un petit trou à une lentille, puis revient : avec la lentille, l’image est plus lumineuse et plus nette. Éteignez ensuite la lumière du jour. La chambre ne produit pas de lumière, et l’image s’en va avec le jour. Seules restent les lumières de la ville, en petits points lumineux. La lentille vient se mettre en place et y reste, car le petit trou laisserait passer trop peu de leur lumière."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -12843,8 +12849,8 @@ msgstr "Artiste à New York. Ses impressions lenticulaires portent un texte qui 
 #: hall-7/lenticular
 #. People section: what Semyon Ivanov did. The names stand above this line.
 msgctxt "piece.lenticular.people.3"
-msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
-msgstr "Son cinéma sans lunettes de Moscou a rouvert le 20 février 1947 avec Robinson Crusoé. Une feuille de lentilles avait remplacé la barrière de fils et permettait une image bien plus lumineuse, écrit Barry Blundell."
+msgid "Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes."
+msgstr "Le 20 février 1947, le cinéma en relief sans lunettes est revenu à Moscou avec Robinson Crusoé. Selon Barry Blundell, Ivanov et ses collègues ont remplacé la barrière de fils par une plaque de lentilles. L’image était beaucoup plus lumineuse."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -17391,8 +17397,8 @@ msgstr "Sean Johnston écrit qu’ils ont essayé ensemble quelque 200 recettes 
 #: people
 #. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.3"
-msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
-msgstr "Denisyuk cite leur article commun de 1963 sous le nom de R. R. Protas, et Dmitry Staselko sous celui de I. R. Protas. Staselko l’appelle Iva Ruvimovna, et Johnston l’appelle Rebekka."
+msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
+msgstr "Denisyuk a cité R. R. Protas comme coauteure de l’article de 1963. Staselko a indiqué le même volume et la même page, mais a écrit I. R. Protas et daté l’article de 1964. Il l’appelait Iva Ruvimovna et Sean Johnston, Rebekka. Les textes n’expliquent pas cette différence de noms."
 
 #: people
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

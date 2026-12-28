@@ -33,7 +33,7 @@ export const glows: Record<string, number> = {
   'scanning-fiber': 0xd8f0ff,
   'projection-mapping': 0x6a5f55,
   'grating-light-valve': 0x80ffab,
-  'lancework': 0xffb050,
+  'lancework': 0xffa040,
   'illusion-transmitter': 0xffd9a0,
   'fog-screen': 0xcfe8ff,
   'persistence-of-vision': 0x7fd0ff,

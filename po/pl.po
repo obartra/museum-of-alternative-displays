@@ -2866,6 +2866,12 @@ msgstr "Jest noc, a ten eksponat nie wytwarza własnego światła."
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "Jest noc. Światła miasta widać na papierze, do góry nogami."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Ten eksponat lepiej widać w ciemności. Wyłącz światło dzienne."
@@ -8375,8 +8381,8 @@ msgstr "Niczego nie zachowuje: obraz istnieje tylko dopóty, dopóki jest świat
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "Model to mała komora z desek, poczerniona od środka. Otwór jest w ścianie zwróconej do okien, a przeciwległa ściana to arkusz cienkiego papieru. Widać na nim widok z tych okien, do góry nogami: niebo na dole, a góra i miasto nad nim. Z zewnątrz dach i bliższa ściana boczna są pominięte, żeby można było zajrzeć do środka. Naciśnij przycisk „Wejdź do środka”, by zobaczyć komorę zamkniętą i ciemną. Mosiężna tarcza na zewnątrz obraca się od małego otworu do soczewki i z powrotem: z soczewką obraz jest jaśniejszy i ostrzejszy. Potem wyłącz światło dzienne. Komora nie wytwarza światła, a obraz odchodzi razem z dniem. Zostają tylko światła miasta jako słabe punkty, dopóki soczewka jest na miejscu."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "Model to mała komora z desek, poczerniona od środka. Otwór jest w ścianie zwróconej do okien, a przeciwległa ściana to arkusz cienkiego papieru. Widać na nim widok z tych okien, do góry nogami: niebo na dole, a góra i miasto nad nim. Z zewnątrz dach i bliższa ściana boczna są pominięte, żeby można było zajrzeć do środka. Naciśnij przycisk „Wejdź do środka”, by zobaczyć komorę zamkniętą i ciemną. Mosiężna tarcza na zewnątrz obraca się od małego otworu do soczewki i z powrotem: z soczewką obraz jest jaśniejszy i ostrzejszy. Potem wyłącz światło dzienne. Komora nie wytwarza światła, a obraz odchodzi razem z dniem. Zostają tylko światła miasta jako małe świetlne punkty. Soczewka obraca się na swoje miejsce i tam zostaje, bo mały otwór wpuściłby zbyt mało ich światła."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -12839,8 +12845,8 @@ msgstr "Artysta w Nowym Jorku. Jego druki soczewkowe zawierają tekst, który zm
 #: hall-7/lenticular
 #. People section: what Semyon Ivanov did. The names stand above this line.
 msgctxt "piece.lenticular.people.3"
-msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
-msgstr "Jego moskiewskie kino bez okularów otwarto ponownie 20 lutego 1947 roku filmem Robinson Crusoe. Barierę z drutów zastąpił arkusz soczewek, który dawał znacznie jaśniejszy obraz, pisze Barry Blundell."
+msgid "Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes."
+msgstr "20 lutego 1947 roku w Moskwie znów można było oglądać filmy trójwymiarowe bez okularów. Pokazano wtedy film Robinson Crusoe. Jak pisze Barry Blundell, Ivanov i jego współpracownicy zastąpili barierę z drutów płytą z soczewkami, dzięki czemu obraz był znacznie jaśniejszy."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -17387,8 +17393,8 @@ msgstr "Sean Johnston pisze, że wypróbowali razem około 200 receptur emulsji.
 #: people
 #. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.3"
-msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
-msgstr "Denisyuk przytacza ich wspólny artykuł z 1963 roku pod nazwiskiem R. R. Protas, a Dmitry Staselko pod nazwiskiem I. R. Protas. Staselko nazywa ją Ivą Ruvimovną, a Johnston Rebekką."
+msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
+msgstr "Denisyuk wymienił R. R. Protas jako współautorkę artykułu z 1963 roku. Staselko podał ten sam tom i tę samą stronę, ale zapisał I. R. Protas i rok 1964. Nazwał ją Ivą Ruvimovną, a Sean Johnston Rebekką. Teksty nie wyjaśniają różnicy imion."
 
 #: people
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

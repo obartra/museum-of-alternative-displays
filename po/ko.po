@@ -2869,6 +2869,12 @@ msgstr "지금은 밤이고, 이 전시품은 스스로 빛을 내지 않습니�
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "지금은 밤입니다. 마을의 불빛이 종이 위에 거꾸로 비칩니다."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "이 전시품은 어두울 때 더 잘 보입니다. 햇빛을 꺼 보세요."
@@ -8378,8 +8384,8 @@ msgstr "아무것도 남기지 않는다. 상은 빛이 있는 동안에만 있�
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "모델은 널빤지로 만든 작은 방으로, 안쪽을 검게 칠했습니다. 구멍은 창을 향한 벽에 있고, 맞은편 벽은 얇은 종이 한 장입니다. 그 종이에 창밖 풍경이 거꾸로 비칩니다. 하늘이 아래에, 산과 마을이 위에 있습니다. 밖에서 볼 때는 안을 들여다볼 수 있도록 지붕과 가까운 쪽 옆벽을 떼어 두었습니다. 안으로 들어가기 버튼을 누르면 닫힌 어두운 방을 볼 수 있습니다. 바깥에서는 황동 원판이 작은 구멍에서 렌즈로, 다시 구멍으로 돕니다. 렌즈일 때 상이 더 밝고 또렷합니다. 그런 다음 햇빛을 끄세요. 이 방은 빛을 내지 않으므로 상은 낮의 빛과 함께 사라집니다. 렌즈가 제자리에 있는 동안에만 마을의 불빛이 희미한 점으로 남습니다."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "모델은 널빤지로 만든 작은 방으로, 안쪽을 검게 칠했습니다. 구멍은 창을 향한 벽에 있고, 맞은편 벽은 얇은 종이 한 장입니다. 그 종이에 창밖 풍경이 거꾸로 비칩니다. 하늘이 아래에, 산과 마을이 위에 있습니다. 밖에서 볼 때는 안을 들여다볼 수 있도록 지붕과 가까운 쪽 옆벽을 떼어 두었습니다. 안으로 들어가기 버튼을 누르면 닫힌 어두운 방을 볼 수 있습니다. 바깥에서는 황동 원판이 작은 구멍에서 렌즈로, 다시 구멍으로 돕니다. 렌즈일 때 상이 더 밝고 또렷합니다. 그런 다음 햇빛을 끄세요. 이 방은 빛을 내지 않으므로 상은 낮의 빛과 함께 사라집니다. 마을의 불빛만 작은 빛의 점으로 남습니다. 렌즈가 제자리로 돌아와 그대로 머무릅니다. 작은 구멍으로는 그 빛이 너무 적게 들어오기 때문입니다."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -12842,8 +12848,8 @@ msgstr "뉴욕의 미술가. 그의 렌티큘러 인쇄 작품에는 관람객�
 #: hall-7/lenticular
 #. People section: what Semyon Ivanov did. The names stand above this line.
 msgctxt "piece.lenticular.people.3"
-msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
-msgstr "안경 없이 보는 그의 모스크바 영화관은 1947년 2월 20일 「로빈슨 크루소」로 다시 문을 열었습니다. 철선 장벽은 렌즈 판으로 바뀌었고 훨씬 밝은 영상이 가능해졌다고 배리 블런델은 씁니다."
+msgid "Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes."
+msgstr "1947년 2월 20일 모스크바에서 「로빈슨 크루소」를 시작으로 다시 안경 없이 입체 영화를 볼 수 있게 되었습니다. 배리 블런델에 따르면 이바노프와 동료들이 철선 장벽을 렌즈 판으로 바꾸면서 영상이 훨씬 밝아졌습니다."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -17390,8 +17396,8 @@ msgstr "숀 존스턴은 두 사람이 함께 유제 배합을 200가지쯤 시�
 #: people
 #. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.3"
-msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
-msgstr "데니슈크는 1963년의 공동 논문을 R. R. 프로타스의 이름으로, 드미트리 스타셀코는 I. R. 프로타스의 이름으로 인용합니다. 스타셀코는 이바 루비모브나라고 부르고, 존스턴은 레베카라고 부릅니다."
+msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
+msgstr "데니슈크는 1963년 논문의 공저자를 R. R. 프로타스로 표기했습니다. 스타셀코는 같은 권과 쪽을 제시했지만 공저자는 I. R. 프로타스, 발행 연도는 1964년으로 적었습니다. 스타셀코는 프로타스를 이바 루비모브나, 숀 존스턴은 레베카라고 불렀습니다. 이름이 다른 이유는 기록에 나와 있지 않습니다."
 
 #: people
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

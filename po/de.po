@@ -2868,6 +2868,12 @@ msgstr "Es ist Nacht, und dieses Exponat leuchtet nicht selbst."
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "Es ist Nacht. Die Lichter der Stadt liegen auf dem Papier, auf dem Kopf."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Im Dunkeln ist dieses Exponat besser zu sehen. Schalten Sie das Tageslicht aus."
@@ -8377,8 +8383,8 @@ msgstr "Hält nichts fest: Das Bild ist nur da, solange das Licht da ist"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "Das Modell ist eine kleine Kammer aus Brettern, innen geschwärzt. Das Loch ist in der Wand, die zu den Fenstern zeigt, und die Wand gegenüber ist ein Bogen dünnes Papier. Darauf liegt die Aussicht aus diesen Fenstern, auf dem Kopf: unten der Himmel, darüber der Berg und die Stadt. Von außen gesehen fehlen dem Modell das Dach und die nähere Seitenwand, damit Sie hineinsehen können. Drücken Sie auf „Hineingehen“, um die Kammer geschlossen und dunkel zu sehen. Außen dreht sich eine Messingscheibe von einem kleinen Loch zu einer Linse und zurück: Mit der Linse ist das Bild heller und schärfer. Schalten Sie dann das Tageslicht aus. Die Kammer erzeugt kein Licht, und das Bild geht mit dem Tag. Nur die Lichter der Stadt bleiben als schwache Punkte, solange die Linse an ihrem Platz ist."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "Das Modell ist eine kleine Kammer aus Brettern, innen geschwärzt. Das Loch ist in der Wand, die zu den Fenstern zeigt, und die Wand gegenüber ist ein Bogen dünnes Papier. Darauf liegt die Aussicht aus diesen Fenstern, auf dem Kopf: unten der Himmel, darüber der Berg und die Stadt. Von außen gesehen fehlen dem Modell das Dach und die nähere Seitenwand, damit Sie hineinsehen können. Drücken Sie auf „Hineingehen“, um die Kammer geschlossen und dunkel zu sehen. Außen dreht sich eine Messingscheibe von einem kleinen Loch zu einer Linse und zurück: Mit der Linse ist das Bild heller und schärfer. Schalten Sie dann das Tageslicht aus. Die Kammer erzeugt kein Licht, und das Bild geht mit dem Tag. Nur die Lichter der Stadt bleiben als kleine Lichtpunkte. Die Linse dreht sich an ihren Platz und bleibt dort, denn das kleine Loch ließe zu wenig von ihrem Licht herein."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -12841,8 +12847,8 @@ msgstr "Künstler in New York. Seine Lentikulardrucke tragen Text, der sich änd
 #: hall-7/lenticular
 #. People section: what Semyon Ivanov did. The names stand above this line.
 msgctxt "piece.lenticular.people.3"
-msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
-msgstr "Sein Moskauer Kino ohne Brille eröffnete am 20. Februar 1947 wieder, mit Robinson Crusoe. Eine Platte aus Linsen hatte die Barriere aus Drähten ersetzt und erlaubte ein viel helleres Bild, schreibt Barry Blundell."
+msgid "Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes."
+msgstr "Am 20. Februar 1947 war in Moskau mit Robinson Crusoe wieder ein 3D-Film ohne Brille zu sehen. Laut Barry Blundell ersetzten Iwanow und seine Mitarbeiter die Drahtbarriere durch eine Linsenplatte. Dadurch wurde das Bild viel heller."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -17389,8 +17395,8 @@ msgstr "Sean Johnston schreibt, dass die beiden gemeinsam rund 200 Emulsionsreze
 #: people
 #. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.3"
-msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
-msgstr "Denisjuk führt den gemeinsamen Aufsatz von 1963 unter R. R. Protas an, Dmitri Staselko unter I. R. Protas. Staselko nennt sie Iwa Ruwimowna, und Johnston nennt sie Rebekka."
+msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
+msgstr "Denisjuk nannte R. R. Protas als Mitautorin des Aufsatzes von 1963. Staselko gab denselben Band und dieselbe Seite an, schrieb aber I. R. Protas und 1964. Er nannte sie Iwa Ruwimowna, Sean Johnston nannte sie Rebekka. Die Texte erklären die unterschiedlichen Namen nicht."
 
 #: people
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

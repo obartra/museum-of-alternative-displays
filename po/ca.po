@@ -2869,6 +2869,12 @@ msgstr "És de nit i aquesta peça no fa llum pròpia."
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "És de nit. Els llums de la vila són sobre el paper, cap per avall."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Aquesta peça es veu millor a les fosques. Apaga la llum del dia."
@@ -8378,8 +8384,8 @@ msgstr "No conserva res: la imatge només hi és mentre hi ha llum"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "El model és una cambra petita de taulons, ennegrida per dins. El forat és a la paret que mira cap a les finestres, i la paret del davant és un full de paper fi. S'hi veu la vista d'aquestes finestres, cap per avall: el cel a baix, la muntanya i la vila a dalt. Des de fora, el model no té el sostre ni la paret lateral més propera, perquè puguis mirar a dins. Prem el botó «Entra-hi» per veure la cambra tancada i fosca. A fora, un disc de llautó gira d'un forat petit a una lent i torna enrere: amb la lent la imatge és més clara i més nítida. Després apaga la llum del dia. La cambra no fa llum, i la imatge se'n va amb el dia. Només queden els llums de la vila, com a punts febles, mentre la lent és al seu lloc."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "El model és una cambra petita de taulons, ennegrida per dins. El forat és a la paret que mira cap a les finestres, i la paret del davant és un full de paper fi. S'hi veu la vista d'aquestes finestres, cap per avall: el cel a baix, la muntanya i la vila a dalt. Des de fora, el model no té el sostre ni la paret lateral més propera, perquè puguis mirar a dins. Prem el botó «Entra-hi» per veure la cambra tancada i fosca. A fora, un disc de llautó gira d'un forat petit a una lent i torna enrere: amb la lent la imatge és més clara i més nítida. Després apaga la llum del dia. La cambra no fa llum, i la imatge se'n va amb el dia. Només queden els llums de la vila, com a petits punts de llum. La lent gira fins al seu lloc i s'hi queda, perquè el forat petit deixaria passar massa poca llum seva."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -11061,7 +11067,7 @@ msgstr "Gravat en secció: el públic, un vidre inclinat, un actor davant d'una 
 #. Name of a piece.
 msgctxt "piece.lancework.name"
 msgid "Firework set piece"
-msgstr "Castell de focs fix"
+msgstr "Quadre pirotècnic"
 
 #: hall-6/lancework
 #. Other names the piece goes by.
@@ -11109,7 +11115,7 @@ msgstr "Una metxa ràpida va de llança en llança, de manera que tota la imatge
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.lancework.how.3"
 msgid "C. T. Brock & Co. gave displays at the Crystal Palace in London from 1865 until the palace burned down in 1936. Alan St. H. Brock wrote in 1922 that portraits in fire were shown there for the first time in 1879. Set pieces at the palace grew to buildings, sea battles and pictures 200 feet long."
-msgstr "C. T. Brock & Co. va fer espectacles al Crystal Palace de Londres des del 1865 fins que el palau va cremar el 1936. Alan St. H. Brock va escriure el 1922 que s'hi van mostrar retrats de foc per primer cop el 1879. Els castells fixos del palau van arribar a edificis, batalles navals i imatges de 200 peus de llarg."
+msgstr "C. T. Brock & Co. va fer espectacles al Crystal Palace de Londres des del 1865 fins que el palau va cremar el 1936. Alan St. H. Brock va escriure el 1922 que s'hi van mostrar retrats de foc per primer cop el 1879. Els quadres pirotècnics del palau van arribar a edificis, batalles navals i imatges de 200 peus de llarg."
 
 #: hall-6/lancework
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -12842,8 +12848,8 @@ msgstr "Artista a Nova York. Les seves impressions lenticulars porten un text qu
 #: hall-7/lenticular
 #. People section: what Semyon Ivanov did. The names stand above this line.
 msgctxt "piece.lenticular.people.3"
-msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
-msgstr "El seu cinema sense ulleres de Moscou va reobrir el 20 de febrer del 1947 amb Robinson Crusoe. Un full de lents havia substituït la barrera de fils i permetia una imatge molt més brillant, escriu Barry Blundell."
+msgid "Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes."
+msgstr "El 20 de febrer del 1947, el cinema en 3D sense ulleres va tornar a Moscou amb Robinson Crusoe. Segons Barry Blundell, Ivanov i els seus col·laboradors van substituir la barrera de fils per una làmina de lents i la imatge va guanyar molta lluminositat."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -17390,8 +17396,8 @@ msgstr "Sean Johnston escriu que tots dos van provar unes 200 receptes d'emulsi�
 #: people
 #. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.3"
-msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
-msgstr "Denissiuk cita el seu article conjunt del 1963 amb el nom de R. R. Protas, i Dmitri Staselko, amb el de I. R. Protas. Staselko l'anomena Iva Ruvímovna, i Johnston l'anomena Rebekka."
+msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
+msgstr "Denissiuk va citar R. R. Protas com a coautora de l’article del 1963. Staselko va indicar el mateix volum i la mateixa pàgina, però hi va posar I. R. Protas i l’any 1964. Ell l’anomenava Iva Ruvímovna i Sean Johnston, Rebekka. Els textos no expliquen la diferència de noms."
 
 #: people
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

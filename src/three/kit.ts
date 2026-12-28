@@ -30,8 +30,8 @@ export const pace = () => {
   };
 };
 
-/** How the piece behaves when the hall lights go off. */
-export type InDark = 'glows' | 'vanishes' | 'better';
+/** How the piece behaves when the hall lights go off. `town`: it makes no light, and shows the lamps of the town outside. */
+export type InDark = 'glows' | 'vanishes' | 'better' | 'town';
 
 /**
  * A place to look from, offered as a button beside the stand. Its words (the button, and a line about what to notice)
@@ -624,6 +624,32 @@ export function portal(windows: THREE.Mesh[], contents: THREE.Object3D, opts: Po
   reset.frustumCulled = false; reset.renderOrder = 901; reset.userData.noShadow = true;
   contents.add(reset);
   contents.userData.noFit = true;
+}
+
+/**
+ * The room a model takes up on its stand: what `Stage.setPiece`, the walk and the room view scale it by and set it down on.
+ * Smoke and glow have no edge to stand on, and would lift a model off its stand and shrink it. What is only seen through a
+ * window (`noFit`) takes up no room, and neither do copies that have not been put in their places yet, which all lie at the origin.
+ */
+export function footprint(root: THREE.Object3D): THREE.Box3 {
+  const box = new THREE.Box3(), part = new THREE.Box3(), still = new THREE.Matrix4();
+  const waiting = (m: THREE.InstancedMesh) => {
+    if (!m.isInstancedMesh || m.count < 2) return false;
+    return [0, m.count - 1].every((i) => { m.getMatrixAt(i, _m4); return _m4.equals(still); });
+  };
+  const add = (o: THREE.Object3D) => {
+    if (o.userData.noFit || (o as THREE.Sprite).isSprite) return;
+    const m = o as THREE.InstancedMesh;
+    if (m.geometry && !waiting(m)) {
+      if (m.isInstancedMesh) { if (!m.boundingBox) m.computeBoundingBox(); part.copy(m.boundingBox!); }
+      else { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); part.copy(m.geometry.boundingBox!); }
+      box.union(part.applyMatrix4(m.matrixWorld));
+    }
+    o.children.forEach(add);
+  };
+  root.updateMatrixWorld(true);
+  add(root);
+  return box;
 }
 
 export { THREE };

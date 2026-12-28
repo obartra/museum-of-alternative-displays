@@ -2871,6 +2871,12 @@ msgstr "Es de noche y esta pieza no produce luz propia."
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "Es de noche. Las luces del pueblo están sobre el papel, boca abajo."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Esta pieza se ve mejor a oscuras. Apaga la luz del día."
@@ -8380,8 +8386,8 @@ msgstr "No conserva nada: la imagen solo está mientras hay luz"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "El modelo es una cámara pequeña de tablas, ennegrecida por dentro. El agujero está en la pared que mira hacia las ventanas, y la pared de enfrente es una hoja de papel fino. En ella está la vista de esas ventanas, boca abajo: el cielo abajo, la montaña y el pueblo arriba. Desde fuera, el modelo no tiene el techo ni la pared lateral más cercana, para que puedas mirar dentro. Pulsa el botón «Entra» para ver la cámara cerrada y a oscuras. Fuera, un disco de latón gira de un agujero pequeño a una lente y vuelve atrás: con la lente la imagen es más luminosa y más nítida. Después apaga la luz del día. La cámara no produce luz, y la imagen se va con el día. Solo quedan las luces del pueblo, como puntos débiles, mientras la lente está en su sitio."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "El modelo es una cámara pequeña de tablas, ennegrecida por dentro. El agujero está en la pared que mira hacia las ventanas, y la pared de enfrente es una hoja de papel fino. En ella está la vista de esas ventanas, boca abajo: el cielo abajo, la montaña y el pueblo arriba. Desde fuera, el modelo no tiene el techo ni la pared lateral más cercana, para que puedas mirar dentro. Pulsa el botón «Entra» para ver la cámara cerrada y a oscuras. Fuera, un disco de latón gira de un agujero pequeño a una lente y vuelve atrás: con la lente la imagen es más luminosa y más nítida. Después apaga la luz del día. La cámara no produce luz, y la imagen se va con el día. Solo quedan las luces del pueblo, como pequeños puntos de luz. La lente gira hasta su sitio y se queda ahí, porque el agujero pequeño dejaría pasar muy poca de su luz."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -11063,7 +11069,7 @@ msgstr "Grabado en sección: el público, un vidrio inclinado, un actor frente a
 #. Name of a piece.
 msgctxt "piece.lancework.name"
 msgid "Firework set piece"
-msgstr "Castillo de fuegos fijo"
+msgstr "Cuadro pirotécnico"
 
 #: hall-6/lancework
 #. Other names the piece goes by.
@@ -11111,7 +11117,7 @@ msgstr "Una mecha rápida va de lanza en lanza, así que toda la imagen prende c
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.lancework.how.3"
 msgid "C. T. Brock & Co. gave displays at the Crystal Palace in London from 1865 until the palace burned down in 1936. Alan St. H. Brock wrote in 1922 that portraits in fire were shown there for the first time in 1879. Set pieces at the palace grew to buildings, sea battles and pictures 200 feet long."
-msgstr "C. T. Brock & Co. dio espectáculos en el Crystal Palace de Londres desde 1865 hasta que el palacio ardió en 1936. Alan St. H. Brock escribió en 1922 que allí se mostraron retratos de fuego por primera vez en 1879. Los castillos fijos del palacio llegaron a edificios, batallas navales e imágenes de 200 pies de largo."
+msgstr "C. T. Brock & Co. dio espectáculos en el Crystal Palace de Londres desde 1865 hasta que el palacio ardió en 1936. Alan St. H. Brock escribió en 1922 que allí se mostraron retratos de fuego por primera vez en 1879. Los cuadros pirotécnicos del palacio llegaron a edificios, batallas navales e imágenes de 200 pies de largo."
 
 #: hall-6/lancework
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -12844,8 +12850,8 @@ msgstr "Artista en Nueva York. Sus impresiones lenticulares llevan un texto que 
 #: hall-7/lenticular
 #. People section: what Semyon Ivanov did. The names stand above this line.
 msgctxt "piece.lenticular.people.3"
-msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
-msgstr "Su cine sin gafas de Moscú reabrió el 20 de febrero de 1947 con Robinson Crusoe. Una lámina de lentes había sustituido a la barrera de hilos y permitía una imagen mucho más brillante, escribe Barry Blundell."
+msgid "Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes."
+msgstr "El 20 de febrero de 1947 volvió a Moscú el cine en 3D sin gafas con Robinson Crusoe. Según Barry Blundell, Ivanov y sus colaboradores sustituyeron la barrera de hilos por una lámina de lentes y la imagen ganó mucha luminosidad."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -17392,8 +17398,8 @@ msgstr "Sean Johnston escribe que los dos probaron unas 200 recetas de emulsión
 #: people
 #. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.3"
-msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
-msgstr "Denisyuk cita el artículo conjunto de 1963 con el nombre de R. R. Protas, y Dmitri Staselko, con el de I. R. Protas. Staselko la llama Iva Ruvimovna, y Johnston la llama Rebekka."
+msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
+msgstr "Denisyuk citó a R. R. Protas como coautora del artículo de 1963. Staselko indicó el mismo volumen y la misma página, pero escribió I. R. Protas y fechó el artículo en 1964. Él la llamó Iva Ruvimovna y Sean Johnston, Rebekka. Los textos no explican la diferencia de nombres."
 
 #: people
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

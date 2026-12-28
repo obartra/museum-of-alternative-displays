@@ -2864,6 +2864,12 @@ msgstr "現在是夜裡，這件展品自己不發光。"
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "現在是夜晚。小鎮的燈火映在紙上，上下顛倒。"
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "這件展品在暗處看得更清楚。請關掉日光。"
@@ -8373,8 +8379,8 @@ msgstr "什麼也留不住：光在，影像才在"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "模型是一間用木板釘成的小室，裡面塗成黑色。小孔開在朝著窗戶的那面牆上，對面的牆是一張薄紙。紙上是窗外的景色，上下顛倒：天空在下，山和小鎮在上。從外面看時，模型去掉了屋頂和靠近你的那面側牆，好讓你看到裡面。按「走進去」按鈕，可以看到封閉而黑暗的小室。室外有一塊黃銅圓盤，從小孔轉到透鏡，再轉回來：用透鏡時，影像更亮、更清晰。然後關掉日光。小室自己不發光，影像隨著白天一起消失。只有透鏡就位的時候，小鎮的燈火還留著，是些微弱的光點。"
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "模型是一間用木板釘成的小室，裡面塗成黑色。小孔開在朝著窗戶的那面牆上，對面的牆是一張薄紙。紙上是窗外的景色，上下顛倒：天空在下，山和小鎮在上。從外面看時，模型去掉了屋頂和靠近你的那面側牆，好讓你看到裡面。按「走進去」按鈕，可以看到封閉而黑暗的小室。室外有一塊黃銅圓盤，從小孔轉到透鏡，再轉回來：用透鏡時，影像更亮、更清晰。然後關掉日光。小室自己不發光，影像隨著白天一起消失。只有小鎮的燈火還留著，是些小小的光點。透鏡會轉到位並停在那裡，因為小孔能放進來的燈光太少。"
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -12837,8 +12843,8 @@ msgstr "紐約的藝術家。他的光柵立體畫作品上有文字，觀眾從
 #: hall-7/lenticular
 #. People section: what Semyon Ivanov did. The names stand above this line.
 msgctxt "piece.lenticular.people.3"
-msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
-msgstr "他在莫斯科的免眼鏡電影院於1947年2月20日以《魯賓遜漂流記》重新開張。Barry Blundell寫道，一片排滿透鏡的薄板取代了銅線屏障，畫面因此明亮得多。"
+msgid "Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes."
+msgstr "1947年2月20日，莫斯科恢復了裸眼立體電影放映，放映的是《魯賓遜漂流記》。據Barry Blundell記載，Ivanov和同事們用透鏡板取代了金屬絲屏障，畫面亮了許多。"
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -17385,8 +17391,8 @@ msgstr "Sean Johnston寫道，兩人一起試驗了大約200種乳劑配方。�
 #: people
 #. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.3"
-msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
-msgstr "對於1963年的合著論文，Denisyuk引用時署R. R. Protas，Dmitry Staselko引用時署I. R. Protas。Staselko稱她為Iva Ruvimovna，Johnston稱她為Rebekka。"
+msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
+msgstr "Denisyuk在引用1963年的論文時將合著者寫作R. R. Protas。Staselko列出的卷號和頁碼相同，但將合著者寫作I. R. Protas，年份寫作1964年。他稱她為Iva Ruvimovna，Sean Johnston則稱她為Rebekka。這些文獻沒有解釋姓名不同的原因。"
 
 #: people
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

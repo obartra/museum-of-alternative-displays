@@ -1,5 +1,5 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { THREE, type Built } from '../kit';
+import { THREE, footprint, type Built } from '../kit';
 import { builders } from '../models';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, places, type Place } from './plan';
@@ -38,13 +38,7 @@ export const sheetOf = (day: boolean) => `./cutouts/far-${day ? 'day' : 'night'}
  */
 export function seat(b: Built): void {
   const root = b.root;
-  // what is only seen through a window (a reflection, a scene behind a lens) takes up no room on the block
-  const aside: [THREE.Object3D, THREE.Object3D][] = [];
-  root.traverse((o) => { if (o.userData.noFit && o.parent) aside.push([o, o.parent]); });
-  for (const [o] of aside) o.removeFromParent();
-  root.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(root);
-  for (const [o, parent] of aside) parent.add(o);
+  const box = footprint(root);
   const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
   const s = Math.min(1.95 / Math.max(size.x, size.z, 0.001), 1.5 / Math.max(size.y, 0.001));
   root.scale.setScalar(s);
