@@ -1,7 +1,7 @@
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Anaglyph } from './anaglyph';
-import { THREE, type Built } from './kit';
+import { THREE, footprint, type Built } from './kit';
 import { OUTSIDE, TOP as PLINTH_TOP, buildRoom, type Room } from './room';
 
 const FOV = 30;
@@ -183,13 +183,7 @@ export class Stage {
     const ratio = this.sparing ? Math.max(1, this.ratio * (b.thrift ?? 1)) : this.ratio;
     if (this.renderer.getPixelRatio() !== ratio) { this.renderer.setPixelRatio(ratio); this.owed = 3; }
     const root = b.root;
-    // what is only seen through a window (a reflection, a scene behind a lens) takes up no room on the plinth
-    const aside: [THREE.Object3D, THREE.Object3D][] = [];
-    root.traverse((o) => { if (o.userData.noFit && o.parent) aside.push([o, o.parent]); });
-    for (const [o] of aside) o.removeFromParent();
-    root.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(root);
-    for (const [o, parent] of aside) parent.add(o);
+    const box = footprint(root);
     const size = box.getSize(new THREE.Vector3());
     const c = box.getCenter(new THREE.Vector3());
     const s = Math.min(1.95 / Math.max(size.x, size.z, 0.001), 1.5 / Math.max(size.y, 0.001));

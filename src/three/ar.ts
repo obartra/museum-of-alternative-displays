@@ -1,5 +1,5 @@
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { THREE } from './kit';
+import { THREE, footprint } from './kit';
 import { builders } from './models';
 
 /**
@@ -56,14 +56,9 @@ export async function showInRoom(id: string, words: RoomWords): Promise<void> {
   sun.position.set(1.5, 3, 2);
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8a84, 1.5), sun);
 
-  // the piece, standing on y = 0 of its holder and scaled for a table. What is only seen through a window takes up no room
+  // the piece, standing on y = 0 of its holder and scaled for a table.
   const b = make(), root = b.root, holder = new THREE.Group();
-  const aside: [THREE.Object3D, THREE.Object3D][] = [];
-  root.traverse((o) => { if (o.userData.noFit && o.parent) aside.push([o, o.parent]); });
-  for (const [o] of aside) o.removeFromParent();
-  root.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(root);
-  for (const [o, parent] of aside) parent.add(o);
+  const box = footprint(root);
   const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
   const s = Math.min(WIDE / Math.max(size.x, size.z, 1e-3), TALL / Math.max(size.y, 1e-3));
   root.scale.setScalar(s);

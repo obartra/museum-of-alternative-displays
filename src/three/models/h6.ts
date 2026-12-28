@@ -203,6 +203,7 @@ export function peppersGhost(): Built {
   for (const [sx, hue] of [[-1, 0x7a2a22], [1, 0x16181a]]) root.add(G.wire([from(sx * 0.04, -0.06, -0.115), from(sx * 0.04, -0.09, -0.16), [1.0 + sx * 0.02, 0.2, APRON - 0.06], [1.08 + sx * 0.02, 0.045, APRON - 0.16], [1.14, 0.045, 0.9 + sx * 0.03]], 0.011, M.plastic(hue, 0.8), false, 5));
   const geo = shroud();
   const actor = new THREE.Mesh(geo, limelit(false));
+  actor.userData.noFit = true; // laid in the pit only once the piece runs
   const LIE = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2));
   root.add(actor);
   // the glass: bottom edge on the stage front, top edge leaning out towards the house
@@ -823,6 +824,7 @@ export function acousticLev(): Built {
   const path = (u: number): V3 => { const a = u * Math.PI * 2, r = 0.36 * (0.55 + 0.45 * Math.cos(4 * a)) * (1 - 0.35 * Math.sin(a) ** 2); return [r * Math.sin(a) * 1.25, 0.99 + r * Math.cos(a) * 0.9, 0.16 * Math.sin(2 * a)]; };
   const trail = airTrail(480, 0.065, path, rainbow);
   const bead = G.sph(0.022, M.plastic(0xffffff, 0.6), undefined, 14);
+  bead.userData.noFit = true; // it is put on its path only once the piece runs
   const spark = halo(0xffffff, 0.16);
   root.add(trail.points, bead, spark);
   fuse(root, [bead]);
@@ -1092,125 +1094,282 @@ export function illusionTransmitter(): Built {
   };
 }
 
+/** The figures as strips of cane bent to shape, in a box one wide and one high. A corner starts a new strip. */
+const FIGURES: Record<string, () => [number, number][][]> = (() => {
+  const rad = Math.PI / 180;
+  /** Part of an oval, from one angle to another in degrees, anticlockwise from the right. */
+  const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: number): [number, number][] =>
+    Array.from({ length: 41 }, (_, i) => { const a = (from + ((to - from) * i) / 40) * rad; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+  const six = () => [arc(0.8, 0.33, 0.76, 0.65, 84, 180), arc(0.5, 0.31, 0.46, 0.31, 180, 540)];
+  return {
+    0: () => [arc(0.5, 0.5, 0.46, 0.5, 90, 450)],
+    1: () => [[[0.16, 0.76], [0.54, 1]], [[0.54, 1], [0.54, 0]], [[0.2, 0], [0.88, 0]]],
+    2: () => [[...arc(0.5, 0.7, 0.43, 0.3, 168, -30), [0.04, 0]], [[0.04, 0], [0.97, 0]]],
+    3: () => [arc(0.47, 0.75, 0.4, 0.25, 155, -90), arc(0.47, 0.25, 0.47, 0.25, 90, -155)],
+    4: () => [[[0.74, 0], [0.74, 1]], [[0.74, 1], [0.02, 0.28]], [[0.02, 0.28], [1, 0.28]]],
+    5: () => [[[0.9, 1], [0.2, 1]], [[0.2, 1], [0.13, 0.55]], arc(0.47, 0.32, 0.47, 0.32, 134, -152)],
+    6: six,
+    7: () => [[[0.03, 1], [0.97, 1]], [[0.97, 1], [0.34, 0]]],
+    8: () => [arc(0.5, 0.765, 0.37, 0.235, -90, 270), arc(0.5, 0.265, 0.46, 0.265, 90, 450)],
+    9: () => six().map((s) => s.map(([x, y]): [number, number] => [1 - x, 1 - y])),
+  };
+})();
+
 /**
- * Firework set piece. A wooden frame holds strips of cane bent to the strokes of the time, and small lances are
- * pinned along the strokes that are to burn. A fuse lights them in a sweep, they burn with a steady flame and smoke,
- * shorten as they burn, and go out together. Then the frame stands spent until a new set of lances is pinned on.
+ * A lancework set piece, built as Alan St. H. Brock describes it in 1922: light battens in foot squares, ten feet by five.
+ * Cane is nailed on to follow the drawing and pegged about every four inches. A lance stands out from each peg, and quickmatch is led over
+ * their tips. The lances are drawn thicker than the pencil that Brock compares them with, so that they can be seen from the floor.
  */
 export function lancework(): Built {
   const root = G.group();
-  const Y = 1.08, DW = 0.34, DH = 0.66, xs = [-0.8, -0.38, 0.38, 0.8], P = 0.055;
-  const wood = M.wood(0x8a6a44), woodUp = M.wood(0x8a6a44, 1), cane = M.wood(0xc9a46a, 0), paper = M.paper(0xd9cdb0), fuseMat = M.plastic(0x3a2f26, 0.9);
-  // the frame: two posts driven into a base, rails top and bottom, and thin battens for the cane strips
-  for (const sx of [-1, 1]) root.add(G.box(0.07, Y + 0.5, 0.07, woodUp, [sx * 1.12, (Y + 0.5) / 2, -0.04]), G.box(0.32, 0.06, 0.4, wood, [sx * 1.12, 0.03, -0.04], 0.006));
-  // Brace both faces of each upright down to the foot.
-  for (const x of [-1.12, 1.12]) for (const side of [-1, 1]) {
-    const brace = G.box(0.04, 0.28, 0.034, woodUp, [x, 0.176, -0.04 + side * 0.095], 0.002);
-    brace.rotation.x = -side * 0.51;
-    root.add(brace, G.rod([x - 0.038, 0.288, -0.04], [x + 0.038, 0.288, -0.04], 0.009, fuseMat, 8));
+  const FOOT = 0.224, W = 10 * FOOT, H = 5 * FOOT, Y = 1.12, LOW = Y - H / 2, PITCH = FOOT / 3, LONG = 0.1, CANE = 0.022, PEG = CANE + 0.006, T = Math.PI / 2;
+  const pole = M.wood(0x6f5236, 1), sole = M.wood(0x5f4630, 2), strut = M.wood(0x7a5c3e, 1), up = M.wood(0xc2a071, 1), along = M.wood(0xcbab7c, 0);
+  const cord = M.cloth(0xa8906a), iron = M.steel(), cane = M.wood(0xa9713a, 0);
+
+  // the frame: uprights behind, rails across their front, a nail at every crossing
+  for (let i = 0; i <= 10; i++) root.add(G.box(i % 5 ? 0.017 : 0.026, H + 0.026, 0.013, up, [(i - 5) * FOOT, Y, -0.0065], 0.0015));
+  for (let j = 0; j <= 5; j++) root.add(G.box(W + 0.026, j % 5 ? 0.017 : 0.026, 0.013, along, [0, LOW + j * FOOT, 0.0065], 0.0015));
+  const nails = new Swarm(new THREE.CylinderGeometry(0.0034, 0.0034, 0.003, 7).rotateX(T), iron, 66);
+  for (let i = 0; i <= 10; i++) for (let j = 0; j <= 5; j++) nails.put(i * 6 + j, (i - 5) * FOOT + 0.002, LOW + j * FOOT + 0.002, 0.014);
+  nails.done(); nails.mesh.userData.noShadow = true; root.add(nails.mesh);
+  // two poles on sole plates, each with a raking strut to its back, and the frame lashed to them with cord
+  const PX = W / 2 - FOOT / 2, PZ = -0.05, TOP = LOW + H + 0.12;
+  for (const sx of [-1, 1]) {
+    const x = sx * PX;
+    root.add(G.cyl(0.034, TOP, pole, [x, TOP / 2, PZ], 14), G.box(0.13, 0.045, 0.86, sole, [x, 0.0225, PZ - 0.22], 0.006));
+    root.add(G.rod([x, 0.05, PZ - 0.58], [x, 1.16, PZ - 0.025], 0.022, strut, 10));
+    // cleats that stop the pole and the strut from sliding on the plate
+    for (const z of [PZ + 0.056, PZ - 0.056, PZ - 0.635]) root.add(G.box(0.11, 0.04, 0.036, sole, [x, 0.063, z], 0.004));
+    const lash = (y: number, z: number, r: number, turns: number, depth = 1) => {
+      for (let k = 0; k < turns; k++) {
+        const c = new THREE.Mesh(new THREE.TorusGeometry(r, 0.0052, 5, 16), cord);
+        c.rotation.set(T + 0.12 * (k % 2 ? 1 : -1), 0, 0); c.scale.set(1, depth, 1); c.position.set(x, y + (k - (turns - 1) / 2) * 0.0098, z); root.add(c);
+      }
+    };
+    for (const j of [0, 2, 3, 5]) lash(LOW + j * FOOT, PZ + 0.024, 0.038, 4, 1.42);
+    lash(1.13, PZ - 0.018, 0.042, 5, 1.35);
   }
-  for (const y of [Y - 0.42, Y + 0.42]) root.add(G.box(2.3, 0.05, 0.04, wood, [0, y, -0.04], 0.004));
-  for (const x of xs) root.add(G.box(0.025, 0.84, 0.025, wood, [x, Y, -0.05], 0.003));
-  root.add(G.box(0.025, 0.84, 0.025, wood, [0, Y, -0.05], 0.003));
-  // each stroke of each figure is a strip of cane, fixed to the battens whether or not lances are pinned on it
-  type Stroke = { x0: number; y0: number; x1: number; y1: number; digit: number; k: string };
-  const strokes: Stroke[] = [];
-  xs.forEach((x0, digit) => {
-    for (const k of 'abcdefg') {
-      const [ax, ay, bx, by] = SEG_LINES_L[k];
-      const X = (u: number) => x0 - DW / 2 + u * DW, Yy = (v: number) => Y - DH / 2 + (v / 2) * DH;
-      strokes.push({ x0: X(ax), y0: Yy(ay), x1: X(bx), y1: Yy(by), digit, k });
-      root.add(G.rod([X(ax), Yy(ay), -0.02], [X(bx), Yy(by), -0.02], 0.007, cane, 6));
-    }
-  });
-  // Each horizontal cane crosses a batten. Bind at the crossing, including unlit strokes.
-  for (const x of xs) for (const y of [Y - DH / 2, Y, Y + DH / 2]) {
-    for (const sign of [-1, 1]) {
-      root.add(G.rod([x - 0.018, y + sign * 0.013, -0.046], [x + 0.018, y - sign * 0.013, -0.01], 0.004, paper, 5));
-    }
-  }
-  for (const sign of [-1, 1]) root.add(G.rod([sign * 1.12, 0.69, -0.04], [sign * 0.8, 0.96, -0.057], 0.018, wood, 6));
-  fuseLine(root, fuseMat, xs, Y - DH / 2 - 0.06);
   fuse(root);
-  // the lances, pinned where they will burn, and their flames: as many as the strokes of an eight could need
-  const MAX = 4 * 7 * 8 + 2;
-  const lances = new Swarm(new THREE.CylinderGeometry(0.011, 0.011, 1, 8).rotateX(Math.PI / 2).translate(0, 0, 0.5), paper, MAX);
-  lances.mesh.userData.noShadow = true;
-  root.add(lances.mesh);
-  const flames = glows(MAX, 0.11);
-  root.add(flames.points);
-  // smoke, rising and spreading from the flames
-  const puff = document.createElement('canvas'); puff.width = puff.height = 64;
-  { const g = puff.getContext('2d')!, gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.8)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); }
-  const puffTex = new THREE.CanvasTexture(puff);
-  const SMOKE = 36, smoke = Array.from({ length: SMOKE }, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, color: 0xb8b4ae, transparent: true, opacity: 0, depthWrite: false })); root.add(sp); return sp; });
-  const glow = halo(0xffb050, 2.6, [0, Y, 0.3], 0);
-  root.add(glow);
-  type Lance = { x: number; y: number; at: number };
-  let pinned: Lance[] = [], cycle = -1;
-  const CYCLE = 40, SWEEP = 2.2, BURN = 24, AWAY = new THREE.Matrix4().makeTranslation(0, -10, 0);
-  const pin = (n: ReturnType<typeof now>) => {
-    const digits = [...n.hhmm.replace(':', '')].map(Number);
-    pinned = [];
-    for (const s of strokes) {
-      if (!SEG_L[digits[s.digit]].includes(s.k)) continue;
-      const len = Math.hypot(s.x1 - s.x0, s.y1 - s.y0), m = Math.max(2, Math.round(len / P));
-      for (let i = 0; i <= m; i++) pinned.push({ x: s.x0 + ((s.x1 - s.x0) * i) / m, y: s.y0 + ((s.y1 - s.y0) * i) / m, at: 0 });
+
+  // what is drawn on it: the time, and a border with its corners cut in
+  type Path = { pts: [number, number][]; closed: boolean; kind: 0 | 1 };
+  const DW = 0.37, DH = 0.74, LEFTS = [-0.9, -0.44, 0.085, 0.545], BX = W / 2 - 0.075, BY = H / 2 - 0.075, CUT = 0.13;
+  const border: [number, number][] = [];
+  for (const [cx, cy, a0] of [[BX, BY, 270], [-BX, BY, 360], [-BX, -BY, 90], [BX, -BY, 180]]) {
+    for (let i = 0; i <= 12; i++) { const a = ((a0 - (90 * i) / 12) * Math.PI) / 180; border.push([cx + CUT * Math.cos(a), Y + cy + CUT * Math.sin(a)]); }
+  }
+  const edge: Path = { pts: [...border, border[0]], closed: true, kind: 1 };
+  const reach = (p: [number, number][]) => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
+  /** Even steps along a strip, both ends included. */
+  const steps = (p: [number, number][], n: number) => {
+    const all = reach(p), out: [number, number][] = [];
+    for (let i = 0, k = 0, done = 0; i <= n; i++) {
+      const want = Math.min(all, (all * i) / n);
+      while (k < p.length - 2 && done + Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]) < want) { done += Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]); k++; }
+      const d = Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]) || 1, u = Math.min(1, (want - done) / d);
+      out.push([p[k][0] + (p[k + 1][0] - p[k][0]) * u, p[k][1] + (p[k + 1][1] - p[k][1]) * u]);
     }
-    for (const y of [Y + 0.12, Y - 0.12]) pinned.push({ x: 0, y, at: 0 });
-    // the fuse runs from left to right, so each lance catches when the fire along it gets there
-    for (const l of pinned) l.at = ((l.x + 1.1) / 2.2) * SWEEP;
+    return out;
   };
+
+  const MAX = 300, SWEEP = 2.4, WAIT = 3, BURN = 27, CYCLE = 44;
+  const chance = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+  type Lance = { x: number; y: number; at: number; till: number; kind: 0 | 1 };
+  let pinned: Lance[] = [], cycle = -1;
+
+  // the lances: a paper case, and a dark primed tip. They are instanced, and each burns down on its own
+  const caseGeo = new THREE.CylinderGeometry(0.0088, 0.0088, 1, 8, 3).rotateX(T).translate(0, 0, 0.5);
+  { const p = caseGeo.attributes.position, c = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) { const z = p.getZ(i), k = z > 0.9 ? 0.2 : z > 0.6 ? 0.8 : 1; c.set([k, k * (z > 0.6 ? 0.93 : 1), k * (z > 0.6 ? 0.84 : 1)], i * 3); } caseGeo.setAttribute('color', new THREE.BufferAttribute(c, 3)); }
+  const paper = M.paper(0xe9dfc6); paper.vertexColors = true;
+  const lances = new Swarm(caseGeo, paper, MAX);
+  lances.mesh.userData.noFit = lances.mesh.userData.noShadow = true; root.add(lances.mesh);
+  // the cane and the match are new for every picture
+  const strips = new THREE.Mesh(new THREE.BufferGeometry(), cane), uPh = { value: 0 };
+  const piped = new THREE.MeshStandardMaterial({ color: 0xb9a27c, roughness: 0.95 });
+  piped.onBeforeCompile = (sh) => {
+    sh.uniforms.uPh = uPh;
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aAt; varying float vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = aAt;');
+    // the match is gone as soon as the fire has run along it, and glows where the fire is
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uPh; varying float vAt;').replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (vAt < uPh) discard;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(3.0, 1.3, 0.3) * smoothstep(0.09, 0.0, vAt - uPh);');
+  };
+  const match = new THREE.Mesh(new THREE.BufferGeometry(), piped);
+  strips.userData.noFit = match.userData.noFit = true; match.userData.noShadow = true;
+  root.add(strips, match);
+
+  // the fire. Each flame is a flat tongue that stands on its lance and turns about its own length to face the visitor
+  const quad = (n: number, more: Record<string, number>) => {
+    const g = new THREE.InstancedBufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+    for (const [k, size] of Object.entries(more)) g.setAttribute(k, new THREE.InstancedBufferAttribute(new Float32Array(n * size), size));
+    g.instanceCount = n;
+    return g;
+  };
+  const uTime = { value: 0 }, uDark = { value: 0 }, uSmoke = { value: 0 }, uShare = { value: 0 };
+  const lay = (g: THREE.InstancedBufferGeometry, vertexShader: string, fragmentShader: string, order: number) => {
+    const m = new THREE.Mesh(g, new THREE.ShaderMaterial({
+      uniforms: { uTime, uDark, uSmoke, uShare }, vertexShader, fragmentShader: `vec3 shown(vec3 c) { return linearToOutputTexel(vec4(c, 1.0)).rgb; }\n${fragmentShader}`, transparent: true, depthWrite: false, side: THREE.DoubleSide,
+      blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation,
+    }));
+    m.frustumCulled = false; m.renderOrder = order; m.userData.noFit = true; m.userData.noShadow = true;
+    root.add(m);
+    return m;
+  };
+  const fire = quad(MAX, { aTip: 3, aHue: 3, aBurn: 2 });
+  lay(fire, /* glsl */ `
+    attribute vec3 aTip, aHue; attribute vec2 aBurn; uniform float uTime;
+    varying vec2 vAt; varying vec3 vHue; varying float vSeed, vLit;
+    void main() {
+      vHue = aHue; vLit = aBurn.x; vSeed = aBurn.y * 40.0;
+      // out from the lance and then up, licking
+      float lick = 0.84 + 0.1 * sin(uTime * 19.0 + vSeed) + 0.08 * sin(uTime * 31.0 + vSeed * 2.3);
+      vec3 rise = normalize(vec3(0.07 * sin(uTime * 7.0 + vSeed), 0.86, 0.5));
+      vec4 tip = modelViewMatrix * vec4(aTip, 1.0); vec3 axis = (modelViewMatrix * vec4(rise, 0.0)).xyz;
+      float unit = length(axis); axis /= unit;
+      vec3 side = cross(axis, normalize(tip.xyz)); float seen = length(side); side = seen > 1e-3 ? side / seen : vec3(1.0, 0.0, 0.0);
+      vec3 upward = normalize(cross(normalize(tip.xyz), side));
+      // looked at end on, a flame is as deep as it is wide
+      float len = 0.122 * lick * max(0.35, seen);
+      vec2 at = vec2(position.x * 0.085, position.y * 0.22 - 0.075);
+      vAt = vec2(at.x, at.y / len);
+      if (vLit < 0.004) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
+      gl_Position = projectionMatrix * vec4(tip.xyz + (side * at.x + (dot(upward, axis) < 0.0 ? -upward : upward) * at.y) * unit, 1.0);
+    }`, /* glsl */ `
+    uniform float uTime, uDark; varying vec2 vAt; varying vec3 vHue; varying float vSeed, vLit;
+    void main() {
+      float y = vAt.y, x = vAt.x + 0.0055 * y * y * sin(y * 5.0 - uTime * 15.0 + vSeed);
+      // a round foot and a drawn out point
+      float girth = 0.0225 * sqrt(clamp((y + 0.13) * 5.0, 0.0, 1.0)) * pow(clamp(1.0 - y, 0.0, 1.0), 0.75);
+      float d = abs(x) / max(girth, 1e-4), body = (1.0 - smoothstep(0.55, 1.0, d)) * step(-0.13, y) * (1.0 - smoothstep(0.75, 1.0, y));
+      float heart = (1.0 - smoothstep(0.1, 0.62, d)) * (1.0 - smoothstep(0.12, 0.62, y));
+      vec3 deep = vHue * vHue * mix(vec3(0.92, 0.42, 0.3), vec3(1.0, 0.62, 0.55), uDark), c = mix(mix(deep, vHue, 1.0 - smoothstep(0.25, 0.9, d)), mix(vHue, vec3(1.0, 0.95, 0.8), mix(0.5, 0.88, uDark)), heart);
+      float cover = body * mix(0.96, 0.55, smoothstep(0.3, 0.95, y)) * vLit;
+      // in the dark each one lights the air and the smoke about it
+      vec2 far = vec2(vAt.x, (y - 0.18) * 0.1); float haze = exp(-dot(far, far) * 760.0) * smoothstep(0.085, 0.05, abs(vAt.x)) * smoothstep(-0.7, -0.35, y);
+      // to the scale of the screen first, and thinned by the cover after: the other way about, thin parts come out too light
+      gl_FragColor = vec4(shown(c * mix(1.0, 1.35, uDark)) * cover + shown(vHue * haze * vLit * 0.42 * uDark), cover);
+    }`, 6);
+  // burning crumbs that drop from the lances
+  const SPARKS = 90, crumbs = quad(SPARKS, { aTip: 3, aSeed: 2 });
+  lay(crumbs, /* glsl */ `
+    attribute vec3 aTip; attribute vec2 aSeed; uniform float uTime, uShare; varying vec2 vAt; varying float vLife;
+    void main() {
+      float life = fract(uTime * (0.55 + 0.4 * aSeed.y) + aSeed.x * 7.0), t = life * 1.15;
+      vec3 v0 = vec3((aSeed.x - 0.5) * 0.34, 0.1 + 0.16 * aSeed.y, 0.1 + 0.2 * fract(aSeed.x * 13.0)), at = aTip + v0 * t + vec3(0.0, -0.62 * t * t, 0.0), v = v0 + vec3(0.0, -1.24 * t, 0.0);
+      vec4 p = modelViewMatrix * vec4(at, 1.0); vec3 run = (modelViewMatrix * vec4(v, 0.0)).xyz; float unit = length(modelViewMatrix[0].xyz);
+      vec2 dir = normalize(run.xy + vec2(1e-5)); float len = unit * (0.006 + 0.022 * length(v));
+      p.xy += (dir * (position.y - 0.5) * len + vec2(-dir.y, dir.x) * position.x * 0.0034 * unit);
+      vAt = vec2(position.x, position.y * 2.0 - 1.0); vLife = life;
+      gl_Position = at.y < 0.004 || uShare < 0.02 || aSeed.y > uShare * 1.2 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * p;
+    }`, /* glsl */ `
+    varying vec2 vAt; varying float vLife;
+    void main() {
+      float k = (1.0 - smoothstep(0.2, 1.0, dot(vAt, vAt))) * (1.0 - smoothstep(0.55, 1.0, vLife));
+      gl_FragColor = vec4(shown(mix(vec3(1.0, 0.74, 0.32), vec3(0.85, 0.16, 0.02), vLife)) * k, k * 0.9);
+    }`, 7);
+  // smoke: one plume, drawn as two sheets, one behind the frame and one before it, that turn to the visitor. It streams up from the lances in thin folds, which
+  // roll over and widen as they climb and lean away with the draught
+  const SHEETS = 2, smoke = quad(SHEETS, { aTip: 3, aSeed: 2 });
+  for (let i = 0; i < SHEETS; i++) { smoke.attributes.aTip.setXYZ(i, 0, LOW + 0.1, [-0.08, 0.14][i]); smoke.attributes.aSeed.setXY(i, 5.3 * i, [1, 0.75][i]); }
+  lay(smoke, /* glsl */ `
+    attribute vec3 aTip; attribute vec2 aSeed; varying vec2 vAt, vSeed;
+    void main() {
+      vSeed = aSeed; vAt = vec2(position.x * 2.1, position.y * 2.1);
+      // upright, and turned about the upright to face whoever looks
+      vec3 eye = (inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz - aTip; vec2 to = normalize(eye.xz + vec2(0.0, 1e-4));
+      float turn = clamp(to.x, -0.75, 0.75), c = sqrt(1.0 - turn * turn);
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(aTip + vec3(vAt.x * c, vAt.y, -vAt.x * turn * sign(to.y)), 1.0);
+    }`, /* glsl */ `
+    uniform float uTime, uDark, uSmoke; varying vec2 vAt, vSeed;
+    ${NOISE}
+    void main() {
+      float h = vAt.y, x = vAt.x - 0.13 * h * h;
+      float side = 1.0 - smoothstep(0.75 + 0.08 * h, 1.12 + 0.14 * h, abs(x));
+      float fade = smoothstep(0.0, 0.5, h) * (1.0 - smoothstep(1.05, 2.05, h)) * side * uSmoke;
+      if (fade < 0.004) discard;
+      // folds are fine near the fire and broad above it
+      float broad = 1.0 / (1.0 + 0.38 * h), climb = uTime * 0.36; vec3 q = vec3(x * 2.5 * broad + vSeed.x, h * 2.3 * broad - climb, uTime * 0.09 + vSeed.x);
+      // each fold carries the next one round with it: that is what makes smoke curl
+      vec2 roll = vec2(vnoise(q * 0.9 + 3.1), vnoise(q * 0.9 + vec3(8.7, 1.9, 4.2))) - 0.5; vec3 p = q; p.xy += roll * (1.0 + 1.3 * h);
+      roll = vec2(vnoise(p * 1.9 + 5.0), vnoise(p * 1.9 + 11.0)) - 0.5; p.xy += roll * 1.05;
+      float body = vnoise(p) * 0.52 + vnoise(p * 2.1 + 1.7) * 0.27 + vnoise(p * 4.6 + 4.4) * 0.21;
+      float k = smoothstep(0.36, 0.74, body); k = (0.92 * k * k + 0.1 * smoothstep(0.25, 0.6, body)) * fade * vSeed.y * mix(0.6, 0.7, uDark);
+      // by day grey, darker where it is thick. By night it has only the light of the fire below, warm at its foot and lost higher up
+      vec3 day = mix(vec3(0.6, 0.6, 0.61), vec3(0.3, 0.3, 0.32), smoothstep(0.35, 0.8, body));
+      float reach = exp(-max(0.0, h - 0.8) * 1.7); vec3 night = vec3(0.62, 0.24, 0.1) * reach * (0.3 + 1.1 * smoothstep(0.3, 0.75, body)) + vec3(0.03, 0.032, 0.046);
+      gl_FragColor = vec4(shown(mix(day, night, uDark)) * k, k);
+    }`, 5);
+
+  const HUES: V3[] = [[1.0, 0.56, 0.1], [0.98, 0.1, 0.07]];
+  /** Nail on the cane for a picture, peg it, and lead the match over the tips. */
+  const draw = (hhmm: string) => {
+    const paths: Path[] = [edge];
+    [...hhmm.replace(':', '')].forEach((d, i) => { for (const s of FIGURES[d]()) paths.push({ pts: s.map(([x, y]): [number, number] => [LEFTS[i] + x * DW, Y - DH / 2 + y * DH]), closed: s.length > 20 && Math.hypot(s[0][0] - s[s.length - 1][0], s[0][1] - s[s.length - 1][1]) < 1e-3, kind: 0 }); });
+    const canes: THREE.BufferGeometry[] = [], leads: THREE.BufferGeometry[] = [], when = (x: number) => WAIT + ((x + W / 2) / W) * SWEEP;
+    pinned = [];
+    const lead = (pts: V3[]) => {
+      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), (pts.length - 1) * 2, 0.0042, 4), p = g.attributes.position, at = new Float32Array(p.count);
+      for (let i = 0; i < p.count; i++) at[i] = when(p.getX(i));
+      g.setAttribute('aAt', new THREE.BufferAttribute(at, 1)); leads.push(g);
+    };
+    for (const p of paths) {
+      canes.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.pts.map(([x, y]) => new THREE.Vector3(x, y, CANE)), false, 'centripetal'), p.pts.length > 3 ? Math.round(p.pts.length * 1.1) : 1, 0.0078, 6));
+      const n = Math.max(1, Math.round(reach(p.pts) / (p.kind ? PITCH : PITCH * 0.86))), spots = steps(p.pts, n);
+      if (p.closed) spots.pop();
+      const over: V3[] = [];
+      spots.forEach(([x, y], i) => {
+        if (i) over.push([(x + spots[i - 1][0]) / 2, (y + spots[i - 1][1]) / 2 - 0.007, PEG + LONG - 0.006]);
+        over.push([x, y, PEG + LONG + 0.003]);
+        if (pinned.some((l) => Math.hypot(l.x - x, l.y - y) < PITCH * 0.55)) return;
+        const at = when(x); pinned.push({ x, y, at, till: at + BURN + 4 * chance(pinned.length, 1) - 2, kind: p.kind });
+      });
+      if (over.length > 1) lead(over);
+    }
+    for (const y of [Y + 0.13, Y - 0.13]) { pinned.push({ x: 0, y, at: when(0), till: when(0) + BURN, kind: 0 }); canes.push(new THREE.CylinderGeometry(0.0078, 0.0078, 0.07, 7).rotateZ(T).translate(0, y, CANE).toNonIndexed()); }
+    // from figure to figure, and down the left pole to the hand that lights it
+    lead([[LEFTS[0] + DW, Y, PEG + LONG], [LEFTS[1], Y - 0.02, PEG + LONG]]); lead([[LEFTS[1] + DW, Y + 0.12, PEG + LONG], [0, Y + 0.13, PEG + LONG + 0.003], [LEFTS[2], Y + 0.12, PEG + LONG]]); lead([[LEFTS[2] + DW, Y, PEG + LONG], [LEFTS[3], Y - 0.02, PEG + LONG]]);
+    lead([[0, Y + 0.13, PEG + LONG], [0.006, Y, PEG + LONG - 0.02], [0, Y - 0.13, PEG + LONG]]); lead([[-BX, Y - 0.1, PEG + LONG], [-0.95, Y - 0.12, PEG + LONG - 0.02], [LEFTS[0] + 0.05, Y - 0.1, PEG + LONG]]);
+    lead([[-BX, Y - 0.2, PEG + LONG], [-BX - 0.06, Y - 0.42, 0.07], [-PX - 0.05, 0.42, 0.0], [-PX - 0.06, 0.12, 0.02], [-PX - 0.02, 0.05, 0.1]]);
+    const swap = (m: THREE.Mesh, lot: THREE.BufferGeometry[]) => {
+      const flat = lot.map((g) => (g.index ? g.toNonIndexed() : g)); m.geometry.dispose(); m.geometry = G.merge(flat);
+      for (const g of [...lot, ...flat]) g.dispose();
+    };
+    swap(strips, canes); swap(match, leads);
+    pinned.length = Math.min(pinned.length, MAX); lances.mesh.count = pinned.length; fire.instanceCount = pinned.length;
+    const tip = fire.attributes.aTip as THREE.InstancedBufferAttribute, hue = fire.attributes.aHue as THREE.InstancedBufferAttribute, burn = fire.attributes.aBurn as THREE.InstancedBufferAttribute;
+    for (let i = 0; i < MAX; i++) { const l = pinned[i]; if (l) { tip.setXYZ(i, l.x, l.y, PEG + LONG); hue.setXYZ(i, ...HUES[l.kind]); } burn.setXY(i, 0, chance(i, 2)); }
+    hue.needsUpdate = true;
+    const a = crumbs.attributes.aTip as THREE.InstancedBufferAttribute, s = crumbs.attributes.aSeed as THREE.InstancedBufferAttribute;
+    for (let i = 0; i < SPARKS; i++) { const l = pinned[Math.floor(chance(i, 3) * pinned.length)]; a.setXYZ(i, l.x, l.y, PEG + 0.06); s.setXY(i, chance(i, 4), chance(i, 5)); }
+    a.needsUpdate = s.needsUpdate = true;
+  };
+  draw(now().hhmm);
   return {
-    root, inDark: 'glows', glow: 0xffb050, view: [12, 4],
+    root, inDark: 'glows', glow: 0xffa040, view: [14, 5],
     views: {
-      crowd: { at: [0.3, 1.3, 5.5], to: [0, 1.05, 0], fov: 30, play: 0.15 },
-      lances: { at: [1.0, 1.28, 0.7], to: [0.78, 1.05, 0], fov: 34, play: 0.12 },
+      crowd: { at: [0.35, 1.15, 4.6], to: [0, 1.0, 0], fov: 32, play: 0.15 },
+      lances: { at: [1.12, 1.33, 0.62], to: [0.76, 1.17, 0.03], fov: 38, play: 0.16 },
     },
     update: (env) => {
       // a still at 2.8 seconds should find the piece burning: the cycle starts a little before the clock does
-      const t = env.t + 6, c = Math.floor(t / CYCLE), ph = t - c * CYCLE;
-      if (c !== cycle) { cycle = c; pin(now()); }
-      let k = 0, burning = 0;
-      for (const l of pinned) {
-        const age = ph - l.at;
-        // before the fuse reaches it a lance is full length; burning it shortens; spent, it is a stub
-        const left = age < 0 ? 1 : Math.max(0.12, 1 - age / BURN);
-        if (ph > BURN + SWEEP + 8) { lances.mesh.setMatrixAt(k, AWAY); flames.col.set([0, 0, 0], k * 3); k++; continue; }
-        lances.put(k, l.x, l.y, -0.01, 0, 0, 0, 1, 1, 0.09 * left);
-        const lit = age >= 0 && age < BURN ? Math.min(1, age * 4) * Math.min(1, (BURN - age) / 1.5) : 0;
-        const f = lit * (0.85 + 0.15 * Math.sin(env.t * 23 + l.x * 40) * Math.sin(env.t * 17 + l.y * 31));
-        flames.pos.set([l.x, l.y, -0.01 + 0.09 * left + 0.01], k * 3);
-        flames.col.set([f * 1.0, f * 0.62, f * 0.25], k * 3);
-        burning += lit;
-        k++;
+      const t = env.t + 7, c = Math.floor(t / CYCLE), ph = t - c * CYCLE;
+      if (c !== cycle) { cycle = c; draw(now().hhmm); }
+      uTime.value = env.t; uDark.value = 1 - env.lights; uPh.value = ph;
+      const tip = fire.attributes.aTip as THREE.InstancedBufferAttribute, burn = fire.attributes.aBurn as THREE.InstancedBufferAttribute;
+      let burning = 0;
+      for (let i = 0; i < pinned.length; i++) {
+        const l = pinned[i];
+        // before the match reaches it a lance is whole. Burning, it shortens. Spent, it is a black stub
+        const left = Math.min(1, Math.max(0.14, 1 - (0.86 * (ph - l.at)) / (l.till - l.at))), lit = ph > l.at && ph < l.till ? Math.min(1, (ph - l.at) * 5, (l.till - ph) / 1.2) : 0;
+        lances.put(i, l.x, l.y, PEG, 0, 0, 0, 1, 1, LONG * left);
+        const soot = ph > l.till ? 0.16 : 1; lances.tint(i, soot, soot, soot);
+        tip.setZ(i, PEG + LONG * left); burn.setX(i, lit); burning += lit;
       }
-      for (let i = k; i < MAX; i++) { lances.mesh.setMatrixAt(i, AWAY); flames.col.set([0, 0, 0], i * 3); }
-      lances.done(); flames.flush(true);
-      const share = burning / Math.max(1, pinned.length);
-      glow.material.opacity = share * 0.35 * (1 - env.lights * 0.6);
-      // smoke drifts up from the burning strokes and thins as it rises
-      smoke.forEach((sp, i) => {
-        const life = 6, a = ((env.t + i * (life / SMOKE)) % life) / life, src = pinned[(i * 7) % Math.max(1, pinned.length)];
-        if (!src) { sp.material.opacity = 0; return; }
-        sp.position.set(src.x + Math.sin(i * 3.1 + a * 2) * 0.1 * a, src.y + 0.05 + a * 0.9, 0.05 + a * 0.2);
-        sp.scale.setScalar(0.08 + a * 0.45);
-        sp.material.opacity = share * 0.32 * Math.sin(Math.PI * a);
-      });
+      lances.done(); tip.needsUpdate = burn.needsUpdate = true;
+      uShare.value = burning / Math.max(1, pinned.length);
+      uSmoke.value = Math.min(1, Math.max(0, (ph - WAIT - 0.6) / 2.2)) * Math.min(1, Math.max(0, (WAIT + SWEEP + BURN + 7 - ph) / 6));
     },
   };
-}
-
-/** The strokes of a figure, as for a seven-segment display: which are used for each digit, and where they run in a box 1 wide and 2 high. */
-const SEG_L: Record<number, string> = { 0: 'abcdef', 1: 'bc', 2: 'abdeg', 3: 'abcdg', 4: 'bcfg', 5: 'acdfg', 6: 'acdefg', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg' };
-const SEG_LINES_L: Record<string, [number, number, number, number]> = {
-  a: [0.1, 2, 0.9, 2], b: [1, 1.9, 1, 1.1], c: [1, 0.9, 1, 0.1], d: [0.1, 0, 0.9, 0], e: [0, 0.9, 0, 0.1], f: [0, 1.9, 0, 1.1], g: [0.1, 1, 0.9, 1],
-};
-
-/** The fuse, a dark cord that runs along under the figures and up to each of them. */
-function fuseLine(root: THREE.Object3D, mat: THREE.Material, xs: number[], y: number): void {
-  root.add(G.wire([[-1.1, y, 0.0], [1.1, y, 0.0]], 0.006, mat, false, 5));
-  for (const x of [...xs, 0]) root.add(G.wire([[x, y, 0.0], [x - 0.12, y + 0.06, 0.0], [x - 0.17, y + 0.1, -0.01]], 0.005, mat, false, 5));
 }
 
 /** A transmissive corner reflector plate. The real image is the reflection of the source across the plate plane.

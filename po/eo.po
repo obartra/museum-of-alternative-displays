@@ -2871,6 +2871,12 @@ msgstr "Estas nokto, kaj ĉi tiu eksponaĵo ne faras propran lumon."
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "Estas nokto. La lampoj de la urbeto estas sur la papero, renversite."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Ĉi tiu eksponaĵo estas pli klara en mallumo. Malŝaltu la taglumon."
@@ -8380,8 +8386,8 @@ msgstr "Konservas nenion: la bildo ekzistas nur dum la lumo estas tie"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "La modelo estas malgranda kamero el tabuloj, nigrigita interne. La truo estas en la muro, kiu frontas al la fenestroj, kaj la kontraŭa muro estas folio de maldika papero. Sur ĝi estas la vidaĵo el tiuj fenestroj, renversite: la ĉielo malsupre, la monto kaj la urbeto supre. De ekstere, la tegmento kaj la pli proksima flanka muro mankas, por ke vi povu rigardi enen. Premu la butonon Eniri por vidi la kameron fermita kaj malluma. Ekstere latuna disko turniĝas de malgranda truo al lenso kaj reen: kun la lenso la bildo estas pli hela kaj pli akra. Poste malŝaltu la taglumon. La kamero faras neniun lumon, kaj la bildo foriras kun la tago. Restas nur la lampoj de la urbeto, kiel malfortaj punktoj, dum la lenso estas en sia loko."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "La modelo estas malgranda kamero el tabuloj, nigrigita interne. La truo estas en la muro, kiu frontas al la fenestroj, kaj la kontraŭa muro estas folio de maldika papero. Sur ĝi estas la vidaĵo el tiuj fenestroj, renversite: la ĉielo malsupre, la monto kaj la urbeto supre. De ekstere, la tegmento kaj la pli proksima flanka muro mankas, por ke vi povu rigardi enen. Premu la butonon Eniri por vidi la kameron fermita kaj malluma. Ekstere latuna disko turniĝas de malgranda truo al lenso kaj reen: kun la lenso la bildo estas pli hela kaj pli akra. Poste malŝaltu la taglumon. La kamero faras neniun lumon, kaj la bildo foriras kun la tago. Restas nur la lampoj de la urbeto, kiel etaj lumpunktoj. La lenso turniĝas en sian lokon kaj restas tie, ĉar la malgranda truo enlasus tro malmulte da ilia lumo."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
