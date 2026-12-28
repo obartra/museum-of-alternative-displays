@@ -504,6 +504,16 @@ export const personLinks: Record<string, PersonLink> = {
     "label": "Yuri N. Denisyuk, Biographies, Optica",
     "kind": "biography"
   },
+  "Iva Protas": {
+    "url": "https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf",
+    "label": "Staselko, Юрий Николаевич Денисюк. Как это было, 2011, on the work of Iva Protas",
+    "kind": "record"
+  },
+  "Yulia Krakau": {
+    "url": "https://habr.com/ru/articles/827110/",
+    "label": "Развитие голографии в России (Holography in Russia), Habr, on the work of Yulia Krakau",
+    "kind": "record"
+  },
   "Juris Upatnieks": {
     "url": "https://en.wikipedia.org/wiki/Juris_Upatnieks",
     "label": "Juris Upatnieks, Wikipedia",

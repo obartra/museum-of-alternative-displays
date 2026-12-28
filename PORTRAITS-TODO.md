@@ -1,6 +1,6 @@
 # Portraits still to do
 
-Round 9 checked all 31 requested people on 23 November 2026 and added 15 drawings. After adding 17 people for the four new exhibits (12 included monochrome portrait studies and five unpictured contributors), the labels name **186 people: 157 portraits and 29 empty places**. Yuri Denisyuk, added on 28 December 2026, makes it 187 people and 30 empty places. Of the 30, **22 remain pending** and **eight stay empty by instruction**. See also [the new-exhibit portrait batch](docs/people/NEW-EXHIBIT-PORTRAITS.md). See [all 31 outcomes](docs/portraits/round 9/REVIEW.md), [source records](docs/portraits/round 9/PHOTOGRAPHS.md) and [checks](docs/portraits/round 9/CHECKS.json).
+Round 9 checked all 31 requested people on 23 November 2026 and added 15 drawings. After adding 17 people for the four new exhibits (12 included monochrome portrait studies and five unpictured contributors), the labels name **186 people: 157 portraits and 29 empty places**. Yuri Denisyuk, Iva Protas and Yulia Krakau, added on 28 December 2026, make it 189 people and 32 empty places. Of the 32, **24 remain pending** and **eight stay empty by instruction**. See also [the new-exhibit portrait batch](docs/people/NEW-EXHIBIT-PORTRAITS.md). See [all 31 outcomes](docs/portraits/round9/REVIEW.md), [source records](docs/portraits/round9/PHOTOGRAPHS.md) and [checks](docs/portraits/round9/CHECKS.json).
 
 Ten new drawings follow reusable pictures. Five are studies from two independent named photographs; their publication rights remain uncertain. Seven exports are 84×105 because their sources are small or soft. Full-size PNGs are working masters, not evidence of extra source detail.
 
@@ -10,6 +10,8 @@ Ten new drawings follow reusable pictures. Five are studies from two independent
 |---|---|
 | C. T. Brock | Recovered V&A original S.399-2011, including a clearly named inset of Charles Thomas Brock. The 2500px scan gives a 126px projected facial span and usable broad likeness. The museum states copyright and restricted terms, not an open licence. The catalogue estimates circa 1900, but the original newspaper issue and another reuse basis were not established. No drawing made under a guessed licence. Next: An openly reusable scan, documented public-domain basis or permission for the named historical illustration. |
 | Yuri Denisyuk | Photographs are easy to find and none was found free to reuse. Optica, ITMO News, the Historical Museum of ITMO University and his family's archive hold them. The searches of Wikimedia Commons were cut short by its request limit on 28 December 2026. Next: ask the Museum of the History of ITMO University for one photograph and permission to draw from it. |
+| Iva Protas | No photograph that names her was found on 28 December 2026. The seminar photograph in the Habr history names seven people of Denisyuk's laboratory and she is not among them. Next: ask the Museum of the History of ITMO University and the Museum of Optics, which keeps Denisyuk's diary. |
+| Yulia Krakau | As for Iva Protas: no named photograph was found on 28 December 2026. Next: the same request to the museum. |
 | Kenyon Taylor | The engineer is established, but no inspected image names him with the required engineering context. Ferranti-Packard autobiographical notes dated 15 February 1970 are an archive lead. Climate researcher and sports namesakes were excluded. Next: A captioned Ferranti-Packard archive photograph, or two independent named engineering photographs. |
 | J. M. Naish | The 1964 Nature paper identifies the relevant researcher. No adequate named portrait was obtained. The physician with these initials is excluded; an expanded first name was not guessed. Next: A named RAE/Farnborough author portrait with the HUD affiliation. |
 | Max Hirsch | The patent establishes this inventor and subject, not a face. Politician, union and glass-industry namesakes were rejected. Next: A company, patent-assignment or technical-press portrait tied to the generescope inventor. |
@@ -31,7 +33,7 @@ Ten new drawings follow reusable pictures. Five are studies from two independent
 | Satoshi Maekawa | The NICT 2011 archival photograph identifies the researcher; the supplied drawing did not match its appearance. Keep unpictured until a corrected study has passed independent likeness review. |
 | Raj B. Apte | Falling Walls and the Justin Kaneps press photograph identify the researcher; the supplied drawing did not match either. Keep unpictured until a corrected study has passed independent likeness review. |
 
-Each pending outcome includes the actual searches and linked leads in [REVIEW.md](docs/portraits/round 9/REVIEW.md). An archive catalogue lead is not a downloaded portrait; a failed search is not proof that no likeness survives.
+Each pending outcome includes the actual searches and linked leads in [REVIEW.md](docs/portraits/round9/REVIEW.md). An archive catalogue lead is not a downloaded portrait; a failed search is not proof that no likeness survives.
 
 ## Empty by instruction
 

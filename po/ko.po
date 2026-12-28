@@ -13236,16 +13236,28 @@ msgid "Worked the method out at the State Optical Institute in Leningrad from 19
 msgstr "1958년부터 레닌그라드의 국립 광학 연구소에서 이 방법을 다듬어 1962년에 발표했습니다. 그 결과물을 파동 사진이라고 불렀습니다."
 
 #: hall-7/reflection-hologram
-#. People section: what Gabriel Lippmann did. The names stand above this line.
+#. People section: what Iva Protas did. The names stand above this line.
 msgctxt "piece.reflection-hologram.people.2"
+msgid "Specialist in photographic emulsions at the same institute. She told Denisyuk of a treatment that, by his account, made his plates a thousand times more sensitive. They published jointly on the plates in 1963."
+msgstr "같은 연구소의 사진 유제 전문가입니다. 프로타스가 데니슈크에게 알려 준 처리로, 데니슈크에 따르면 건판의 감도가 1000배 높아졌습니다. 두 사람은 1963년에 건판에 관한 논문을 함께 발표했습니다."
+
+#: hall-7/reflection-hologram
+#. People section: what Yulia Krakau did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.3"
+msgid "With Protas she made emulsions for Denisyuk and coated his plates. He judged their support the most important he had, Dmitry Staselko writes. They published on hologram plates with V. I. Mikhailova in 1975."
+msgstr "프로타스와 함께 데니슈크를 위해 유제를 만들고 건판에 발랐습니다. 드미트리 스타셀코는 데니슈크가 두 사람의 지원을 가장 중요한 것으로 여겼다고 씁니다. 두 사람은 1975년에 V. I. 미하일로바와 함께 홀로그램용 건판에 관한 논문을 발표했습니다."
+
+#: hall-7/reflection-hologram
+#. People section: what Gabriel Lippmann did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.4"
 msgid "Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work."
 msgstr "색을 유제 속 정상파의 층으로 기록했고, 이 일로 1908년 노벨 물리학상을 받았습니다. 데니슈크는 이 연구를 바탕으로 삼았습니다."
 
 #: hall-7/reflection-hologram
 #. Note under the People section.
 msgctxt "piece.reflection-hologram.note"
-msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary. Staselko writes that Yulia Krakau and Iva Protas of the same institute made emulsions for the plates. Denisyuk, who calls her R. R. Protas, credited her with suggesting a treatment that made his plates a thousand times more sensitive."
-msgstr "데니슈크는 자신이 방법만이 아니라 현상을 찾았다고 보았습니다. 소련에서는 1962년 2월 1일을 우선일로 하는 발견 제88호로 등록되었습니다. 첫 건판의 날짜는 자료마다 다릅니다. 데니슈크는 1958년 말에 거울을 기록했다고 회상했습니다. 1965년부터 함께 일한 드미트리 스타셀코는 실험 일지를 근거로 1959년 12월 3일을 듭니다. 스타셀코는 같은 연구소의 율리야 크라카우와 이바 프로타스가 건판에 쓸 유제를 만들었다고 씁니다. 데니슈크는 그를 R. R. 프로타스라고 부르며, 건판의 감도를 1000배로 높인 처리를 제안한 사람으로 꼽았습니다."
+msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary."
+msgstr "데니슈크는 자신이 방법만이 아니라 현상을 찾았다고 보았습니다. 소련에서는 1962년 2월 1일을 우선일로 하는 발견 제88호로 등록되었습니다. 첫 건판의 날짜는 자료마다 다릅니다. 데니슈크는 1958년 말에 거울을 기록했다고 회상했습니다. 1965년부터 함께 일한 드미트리 스타셀코는 실험 일지를 근거로 1959년 12월 3일을 듭니다."
 
 #: hall-7/reflection-hologram
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -13940,8 +13952,8 @@ msgstr "박물관의 여성들"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "일곱 전시실을 모두 도는 가이드 투어입니다. 점자 핀에서 화면으로 둘러싸인 방까지, 디스플레이 열여섯 점을 봅니다. 저마다 해설 라벨에 여성의 이름이 적어도 하나 있습니다."
+msgid "A guided walk through all seven halls. Seventeen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "일곱 전시실을 모두 도는 가이드 투어입니다. 점자 핀에서 화면으로 둘러싸인 방까지, 디스플레이 열일곱 점을 봅니다. 저마다 해설 라벨에 여성의 이름이 적어도 하나 있습니다."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13952,8 +13964,8 @@ msgstr "첫 지점에 앞서"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At sixteen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
-msgstr "박물관에 오신 것을 환영합니다. 바닥의 초록 선을 따라 일곱 전시실을 둘러보세요. 디스플레이 열여섯 점을 통해 그림을 만드는 다양한 방법을 발견한 여성들과, 그림의 새로운 쓰임새를 찾아낸 여성들을 만납니다."
+msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At seventeen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
+msgstr "박물관에 오신 것을 환영합니다. 바닥의 초록 선을 따라 일곱 전시실을 둘러보세요. 디스플레이 열일곱 점을 통해 그림을 만드는 다양한 방법을 발견한 여성들과, 그림의 새로운 쓰임새를 찾아낸 여성들을 만납니다."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14318,8 +14330,32 @@ msgstr "데니스 가보르는 1947년에 홀로그래피를 구상하고 1948�
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
-msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
-msgstr "이 홀로그램은 안경이 필요 없습니다. 같은 전시실에 있는 마지막 지점은 관람객을 화면으로 둘러쌉니다. CAVE라고 하는 방으로 가세요."
+msgid "This hologram needs no glasses. The next stop, in the same hall, is a hologram that needs only a plain lamp to show it. Go to the reflection hologram."
+msgstr "이 홀로그램은 안경이 필요 없습니다. 다음 지점도 같은 전시실에 있으며, 보통 램프만 있으면 보이는 홀로그램입니다. 반사형 홀로그램으로 가세요."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: the title of this part.
+msgctxt "tour.women.reflection-hologram.title"
+msgid "The makers of the emulsion"
+msgstr "유제를 만든 사람들"
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.1"
+msgid "Two green dolls seem to stand behind this glass, yet black card covers its back. What shows them is a plain white lamp, on the same side as you. Watch the lamp. When it swings away from its angle, the dolls slip, turn a bluer green and fade. When it returns, so do they."
+msgstr "이 유리판 뒤에 초록색 마트료시카 두 개가 서 있는 듯하지만, 유리판의 뒷면은 검은 판지로 가려져 있습니다. 인형들을 보여 주는 것은 여러분과 같은 쪽에 있는 보통의 흰 램프입니다. 램프를 지켜보세요. 램프가 제 각도를 벗어나면 인형들이 밀려나고, 푸른빛이 도는 초록으로 변하며 흐려집니다. 램프가 돌아오면 인형들도 돌아옵니다."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.2"
+msgid "Layers inside the emulsion pick one colour out of the white light and send it back. The plate on the block names Yuri Denisyuk, who began work on the method in Leningrad in 1958 and published it in 1962. The method needs an emulsion of very fine grain, and such an emulsion is slow to expose. Iva Protas was a specialist in photographic emulsions at his institute. She told him of a treatment that, by his account, made his plates a thousand times more sensitive. She and Yulia Krakau made emulsions for him and coated his plates. Dmitry Staselko, who later worked with him, writes that Denisyuk judged their support the most important he had."
+msgstr "유제 속의 층들이 흰빛에서 한 가지 색을 골라 되돌려 보냅니다. 받침대의 명판에는 유리 데니슈크의 이름이 있습니다. 1958년 레닌그라드에서 이 방법을 연구하기 시작해 1962년에 발표한 사람입니다. 이 방법에는 입자가 아주 고운 유제가 필요하고, 그런 유제는 오래 노출해야 합니다. 이바 프로타스는 같은 연구소에서 일한 사진 유제 전문가였습니다. 프로타스가 데니슈크에게 알려 준 처리로, 데니슈크에 따르면 건판의 감도가 1000배 높아졌습니다. 프로타스와 율리야 크라카우는 데니슈크를 위해 유제를 만들고 건판에 발랐습니다. 나중에 데니슈크와 함께 일한 드미트리 스타셀코는 데니슈크가 두 사람의 지원을 가장 중요한 것으로 여겼다고 씁니다."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.3"
+msgid "The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
+msgstr "같은 전시실에 있는 마지막 지점은 관람객을 화면으로 둘러쌉니다. CAVE라고 하는 방으로 가세요."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.
@@ -14360,8 +14396,8 @@ msgstr "초록 선은 여기서 끝납니다. 손끝으로 읽는 핀에서 시�
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "The labels at these sixteen stops name twenty-one women. Some are named on patents, and some are first authors of research papers. Others made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "이 열여섯 지점의 해설 라벨에는 여성 스물한 명의 이름이 있습니다. 특허에 이름이 있는 사람도, 연구 논문의 제1저자가 된 사람도 있습니다. 예술 작품을 만든 사람도 있습니다. 한 사람의 이야기는 뉴스 보도로 알려졌습니다. 이 전시실들의 해설 라벨에는 모두 백 명이 넘는 사람의 이름이 있습니다."
+msgid "The labels at these seventeen stops name twenty-three women. Some are named on patents, and some on research papers. Some made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "이 열일곱 지점의 해설 라벨에는 여성 스물세 명의 이름이 있습니다. 특허에 이름이 있는 사람도, 연구 논문에 이름이 있는 사람도 있습니다. 예술 작품을 만든 사람도 있습니다. 한 사람의 이야기는 뉴스 보도로 알려졌습니다. 이 전시실들의 해설 라벨에는 모두 백 명이 넘는 사람의 이름이 있습니다."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -17266,6 +17302,30 @@ msgstr "그는 지위 높은 과학자들이 자신에게 반대했고, 학술�
 msgctxt "person.yuri-denisyuk.about.4"
 msgid "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992."
 msgstr "1970년에 레닌상을 받았습니다. 1983년에는 그와 리스 두 사람 모두 SPIE의 데니스 가보르상을 받았습니다. 1988년부터 이오페 연구소의 실험실을 이끌면서 국립 광학 연구소의 직책도 유지했습니다. 1992년에 학술원 정회원이 되었습니다."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.1"
+msgid "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates."
+msgstr "레닌그라드 국립 광학 연구소의 과학 사진 실험실에서 일했습니다. 유리 데니슈크의 홀로그램 일지는 1959년 7월 17일, 건판의 밑칠에 관해 프로타스와 이야기했다는 기록으로 시작합니다."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.2"
+msgid "Sean Johnston writes that the two tried some 200 emulsion recipes together. She went on with the work, and Denisyuk credits her with LOI-2, a plate for holograms. Alexander Akilov writes that she led the chemists who made it."
+msgstr "숀 존스턴은 두 사람이 함께 유제 배합을 200가지쯤 시험했다고 씁니다. 프로타스는 이 일을 이어 갔고, 데니슈크는 홀로그램용 건판 LOI-2를 프로타스의 업적으로 꼽습니다. 알렉산드르 아킬로프는 그것을 만든 화학자들을 프로타스가 이끌었다고 씁니다."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.3"
+msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
+msgstr "데니슈크는 1963년의 공동 논문을 R. R. 프로타스의 이름으로, 드미트리 스타셀코는 I. R. 프로타스의 이름으로 인용합니다. 스타셀코는 이바 루비모브나라고 부르고, 존스턴은 레베카라고 부릅니다."
+
+#: people
+#. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yulia-krakau.about.1"
+msgid "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3."
+msgstr "레닌그라드 국립 광학 연구소의 과학 사진 실험실에서 이바 프로타스와 함께 일했습니다. 2024년 Habr에 alexandrakilov라는 이름으로 실린 러시아 홀로그래피의 역사는 소련 최초의 홀로그램용 건판인 미크라트 VR, LOI-2, LOI-3을 두 사람의 업적으로 꼽습니다."
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

@@ -13233,16 +13233,28 @@ msgid "Worked the method out at the State Optical Institute in Leningrad from 19
 msgstr "Разрабатывал метод в Государственном оптическом институте в Ленинграде с 1958 года и опубликовал его в 1962 году. Результат он назвал волновой фотографией."
 
 #: hall-7/reflection-hologram
-#. People section: what Gabriel Lippmann did. The names stand above this line.
+#. People section: what Iva Protas did. The names stand above this line.
 msgctxt "piece.reflection-hologram.people.2"
+msgid "Specialist in photographic emulsions at the same institute. She told Denisyuk of a treatment that, by his account, made his plates a thousand times more sensitive. They published jointly on the plates in 1963."
+msgstr "Специалист по фотографическим эмульсиям в том же институте. Она рассказала Денисюку об обработке, которая, по его словам, повысила чувствительность его пластинок в тысячу раз. В 1963 году вышла их совместная работа о пластинках."
+
+#: hall-7/reflection-hologram
+#. People section: what Yulia Krakau did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.3"
+msgid "With Protas she made emulsions for Denisyuk and coated his plates. He judged their support the most important he had, Dmitry Staselko writes. They published on hologram plates with V. I. Mikhailova in 1975."
+msgstr "Вместе с Протас делала эмульсии для Денисюка и наносила их на пластинки. Как пишет Дмитрий Стаселько, их поддержку Денисюк считал самой важной. В 1975 году они вместе с В. И. Михайловой опубликовали работу о пластинках для голограмм."
+
+#: hall-7/reflection-hologram
+#. People section: what Gabriel Lippmann did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.4"
 msgid "Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work."
 msgstr "Записывал цвета в виде слоев стоячих волн в эмульсии и получил за это Нобелевскую премию по физике 1908 года. На эту работу опирался Денисюк."
 
 #: hall-7/reflection-hologram
 #. Note under the People section.
 msgctxt "piece.reflection-hologram.note"
-msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary. Staselko writes that Yulia Krakau and Iva Protas of the same institute made emulsions for the plates. Denisyuk, who calls her R. R. Protas, credited her with suggesting a treatment that made his plates a thousand times more sensitive."
-msgstr "Денисюк считал, что нашел явление, а не только метод. В Советском Союзе оно зарегистрировано как открытие № 88 с приоритетом от 1 февраля 1962 года. Источники датируют первую пластинку по-разному. Денисюк вспоминал, что записывал зеркала в конце 1958 года. Дмитрий Стаселько, работавший с ним с 1965 года, называет 3 декабря 1959 года по записи в рабочем дневнике. Стаселько пишет, что эмульсии для пластинок делали Юлия Кракау и Ива Протас из того же института. Денисюк, который называет ее Р. Р. Протас, писал, что она подсказала обработку, повысившую чувствительность его пластинок в тысячу раз."
+msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary."
+msgstr "Денисюк считал, что нашел явление, а не только метод. В Советском Союзе оно зарегистрировано как открытие № 88 с приоритетом от 1 февраля 1962 года. Источники датируют первую пластинку по-разному. Денисюк вспоминал, что записывал зеркала в конце 1958 года. Дмитрий Стаселько, работавший с ним с 1965 года, называет 3 декабря 1959 года по записи в рабочем дневнике."
 
 #: hall-7/reflection-hologram
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -13937,8 +13949,8 @@ msgstr "Женщины в музее"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "Экскурсия по всем семи залам. Шестнадцать дисплеев, от брайлевских штифтов до комнаты с экранами, и в описании каждого упомянута хотя бы одна женщина."
+msgid "A guided walk through all seven halls. Seventeen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "Экскурсия по всем семи залам. Семнадцать дисплеев, от брайлевских штифтов до комнаты с экранами, и в описании каждого упомянута хотя бы одна женщина."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13949,8 +13961,8 @@ msgstr "Перед первой остановкой"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At sixteen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
-msgstr "Добро пожаловать в музей. Следуйте по зелёной линии на полу через все семь залов. У шестнадцати дисплеев мы познакомимся с женщинами, которые нашли разные способы создавать изображения, и с теми, кто нашёл им новое применение."
+msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At seventeen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
+msgstr "Добро пожаловать в музей. Следуйте по зелёной линии на полу через все семь залов. У семнадцати дисплеев мы познакомимся с женщинами, которые нашли разные способы создавать изображения, и с теми, кто нашёл им новое применение."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14315,8 +14327,32 @@ msgstr "Деннис Габор придумал голографию в 1947 г
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
-msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
-msgstr "Этой голограмме не нужны очки. Последняя остановка, в этом же зале, окружает вас экранами со всех сторон. Пройдите в комнату под названием CAVE."
+msgid "This hologram needs no glasses. The next stop, in the same hall, is a hologram that needs only a plain lamp to show it. Go to the reflection hologram."
+msgstr "Этой голограмме не нужны очки. Следующая остановка, в этом же зале, тоже голограмма, но ей нужна только обычная лампа. Пройдите к отражательной голограмме."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: the title of this part.
+msgctxt "tour.women.reflection-hologram.title"
+msgid "The makers of the emulsion"
+msgstr "Те, кто делал эмульсию"
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.1"
+msgid "Two green dolls seem to stand behind this glass, yet black card covers its back. What shows them is a plain white lamp, on the same side as you. Watch the lamp. When it swings away from its angle, the dolls slip, turn a bluer green and fade. When it returns, so do they."
+msgstr "Кажется, что за этим стеклом стоят две зелёные матрёшки, хотя сзади оно закрыто чёрным картоном. Их показывает обычная белая лампа, с той же стороны, где стоите вы. Понаблюдайте за лампой. Когда она уходит от своего угла, матрёшки сдвигаются, их зелёный цвет уходит в голубизну, и они гаснут. Лампа возвращается, и матрёшки тоже."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.2"
+msgid "Layers inside the emulsion pick one colour out of the white light and send it back. The plate on the block names Yuri Denisyuk, who began work on the method in Leningrad in 1958 and published it in 1962. The method needs an emulsion of very fine grain, and such an emulsion is slow to expose. Iva Protas was a specialist in photographic emulsions at his institute. She told him of a treatment that, by his account, made his plates a thousand times more sensitive. She and Yulia Krakau made emulsions for him and coated his plates. Dmitry Staselko, who later worked with him, writes that Denisyuk judged their support the most important he had."
+msgstr "Слои внутри эмульсии выбирают из белого света один цвет и отправляют его обратно. На табличке на постаменте значится Юрий Денисюк, который начал работать над этим методом в Ленинграде в 1958 году и опубликовал его в 1962 году. Для этого метода нужна эмульсия с очень мелким зерном, а такая эмульсия требует долгой выдержки. Ива Протас была специалистом по фотографическим эмульсиям в его институте. Она рассказала ему об обработке, которая, по его словам, повысила чувствительность его пластинок в тысячу раз. Вместе с Юлией Кракау она делала для него эмульсии и наносила их на пластинки. Дмитрий Стаселько, который позже работал с ним, пишет, что Денисюк считал их поддержку самой важной."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.3"
+msgid "The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
+msgstr "Последняя остановка, в этом же зале, окружает вас экранами со всех сторон. Пройдите в комнату под названием CAVE."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.
@@ -14357,8 +14393,8 @@ msgstr "Здесь зелёная линия заканчивается. Она 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "The labels at these sixteen stops name twenty-one women. Some are named on patents, and some are first authors of research papers. Others made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "В описаниях на этих шестнадцати остановках названа двадцать одна женщина. Одни указаны в патентах, другие являются первыми авторами научных статей. Другие создавали искусство. Об одной мы знаем из новостного сообщения. Всего описания в этих залах называют больше ста человек."
+msgid "The labels at these seventeen stops name twenty-three women. Some are named on patents, and some on research papers. Some made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "В описаниях на этих семнадцати остановках названы двадцать три женщины. Одни указаны в патентах, другие в научных статьях. Некоторые создавали искусство. Об одной мы знаем из новостного сообщения. Всего описания в этих залах называют больше ста человек."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -17263,6 +17299,30 @@ msgstr "Он писал, что ему противостояли влиятел
 msgctxt "person.yuri-denisyuk.about.4"
 msgid "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992."
 msgstr "В 1970 году он получил Ленинскую премию. В 1983 году он и Лейт были удостоены премии Денниса Габора общества SPIE. С 1988 года руководил лабораторией в Физико-техническом институте имени Иоффе, сохраняя должности в Государственном оптическом институте. В 1992 году стал академиком."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.1"
+msgid "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates."
+msgstr "Она работала в лаборатории научной фотографии Государственного оптического института в Ленинграде. Дневник Юрия Денисюка о голограммах открывается 17 июля 1959 года записью о беседе с ней о подслое для пластинок."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.2"
+msgid "Sean Johnston writes that the two tried some 200 emulsion recipes together. She went on with the work, and Denisyuk credits her with LOI-2, a plate for holograms. Alexander Akilov writes that she led the chemists who made it."
+msgstr "Шон Джонстон пишет, что вдвоем они испытали около 200 рецептов эмульсии. Она продолжила эту работу, и Денисюк называет ее автором ЛОИ-2, пластинки для голограмм. Александр Акилов пишет, что эту пластинку создала группа химиков под ее руководством."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.3"
+msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
+msgstr "Денисюк ссылается на их совместную статью 1963 года с инициалами Р. Р. Протас, а Дмитрий Стаселько с инициалами И. Р. Протас. Стаселько называет ее Ивой Рувимовной, а Джонстон Ребеккой."
+
+#: people
+#. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yulia-krakau.about.1"
+msgid "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3."
+msgstr "Она работала рядом с Ивой Протас в лаборатории научной фотографии Государственного оптического института в Ленинграде. Очерк истории голографии в России, подписанный alexandrakilov и вышедший на Хабре в 2024 году, называет их создательницами первых советских пластинок для голограмм, Микрат ВР, ЛОИ-2 и ЛОИ-3."
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

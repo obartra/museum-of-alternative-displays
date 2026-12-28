@@ -1587,6 +1587,28 @@ export const bios: Record<string, Bio> = {
       s("archive", "University history, ITMO University", "https://en.itmo.ru/en/page/43/University_history.htm"),
     ],
   },
+  "Iva Protas": {
+    about: [
+      "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates.",
+      "Sean Johnston writes that the two tried some 200 emulsion recipes together. She went on with the work, and Denisyuk credits her with LOI-2, a plate for holograms. Alexander Akilov writes that she led the chemists who made it.",
+      "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka.",
+    ],
+    sources: [
+      s("archive", "Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum", "https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf"),
+      s("paper", "Johnston, Yuri Denisyuk: An appreciation, International Symposium on Display Holography (2006)", "https://www.academia.edu/30422135/Yuri_Denisyuk_An_appreciation"),
+      s("paper", "Denisyuk, Мой путь в голографии (My Way in Holography), Leonardo (1992), Russian reprint of 2007, with an account of his life", "https://museum.itmo.ru/images/person/227/PP1-77.pdf"),
+      s("lab", "Akilov, Из истории создания советских фотоматериалов для голографии (From the history of Soviet photographic materials for holography)", "https://holographypro.com/ru/biblioteka/materialy-dlya-golografii/225-iz-istorii-sozdaniya-sovetskikh-fotomaterialov-dlya-golografii"),
+    ],
+  },
+  "Yulia Krakau": {
+    about: [
+      "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3.",
+    ],
+    sources: [
+      s("archive", "Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum", "https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf"),
+      s("press", "Развитие голографии в России (The development of holography in Russia), Habr", "https://habr.com/ru/articles/827110/"),
+    ],
+  },
   "Margaret Benyon": {
     born: 1940, died: 2016, about: [
       "Trained as a painter, she began making holograms in 1968, when, the Center for the Holographic Arts says, holography was available only to scientists. Her stated aim was to take it out of the science laboratory and widen what counted as fine art.",

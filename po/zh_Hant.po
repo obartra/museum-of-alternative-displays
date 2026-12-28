@@ -13231,16 +13231,28 @@ msgid "Worked the method out at the State Optical Institute in Leningrad from 19
 msgstr "1958年起在列寧格勒的國家光學研究所逐步完成這種方法，1962年發表。他把成果稱為波動照片。"
 
 #: hall-7/reflection-hologram
-#. People section: what Gabriel Lippmann did. The names stand above this line.
+#. People section: what Iva Protas did. The names stand above this line.
 msgctxt "piece.reflection-hologram.people.2"
+msgid "Specialist in photographic emulsions at the same institute. She told Denisyuk of a treatment that, by his account, made his plates a thousand times more sensitive. They published jointly on the plates in 1963."
+msgstr "同一研究所的照相乳劑專家。她告訴Denisyuk一種處理方法，據他說，這使他的感光板靈敏度提高到1000倍。1963年，兩人共同發表了關於感光板的論文。"
+
+#: hall-7/reflection-hologram
+#. People section: what Yulia Krakau did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.3"
+msgid "With Protas she made emulsions for Denisyuk and coated his plates. He judged their support the most important he had, Dmitry Staselko writes. They published on hologram plates with V. I. Mikhailova in 1975."
+msgstr "她與Protas一起為Denisyuk製作乳劑，並塗布感光板。Dmitry Staselko寫道，Denisyuk認為她們的支持是他得到的最重要的支持。1975年，她們與V. I. Mikhailova一起發表了關於全像圖感光板的論文。"
+
+#: hall-7/reflection-hologram
+#. People section: what Gabriel Lippmann did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.4"
 msgid "Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work."
 msgstr "把顏色記錄成乳劑裡一層層的駐波，並因此獲得1908年諾貝爾物理學獎。Denisyuk以這項工作為基礎。"
 
 #: hall-7/reflection-hologram
 #. Note under the People section.
 msgctxt "piece.reflection-hologram.note"
-msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary. Staselko writes that Yulia Krakau and Iva Protas of the same institute made emulsions for the plates. Denisyuk, who calls her R. R. Protas, credited her with suggesting a treatment that made his plates a thousand times more sensitive."
-msgstr "Denisyuk認為自己發現的是一種現象，而不只是一種方法。它在蘇聯登記為第88號發現，優先權日期為1962年2月1日。各種資料對第一塊感光板的日期說法不一。Denisyuk回憶，他在1958年底記錄過鏡子。從1965年起與他共事的Dmitry Staselko依據實驗日記，給出的是1959年12月3日。Staselko寫道，同一研究所的Yulia Krakau和Iva Protas為感光板製作了乳劑。Denisyuk稱她為R. R. Protas，並說是她建議了一種處理方法，使他的感光板靈敏度提高到1000倍。"
+msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary."
+msgstr "Denisyuk認為自己發現的是一種現象，而不只是一種方法。它在蘇聯登記為第88號發現，優先權日期為1962年2月1日。各種資料對第一塊感光板的日期說法不一。Denisyuk回憶，他在1958年底記錄過鏡子。從1965年起與他共事的Dmitry Staselko依據實驗日記，給出的是1959年12月3日。"
 
 #: hall-7/reflection-hologram
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -13935,8 +13947,8 @@ msgstr "博物館裡的女性"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "一條走遍七個展廳的導覽路線。十六件展品，從點字的小針到一個由螢幕圍成的房間，每件的展品說明中都至少有一位女性。"
+msgid "A guided walk through all seven halls. Seventeen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "一條走遍七個展廳的導覽路線。十七件展品，從點字的小針到一個由螢幕圍成的房間，每件的展品說明中都至少有一位女性。"
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13947,8 +13959,8 @@ msgstr "第一站之前"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At sixteen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
-msgstr "歡迎來到博物館。請沿著地上的綠線走遍七個展廳。透過十六件展品，我們會認識一些找到不同方法來製作影像的女性，也會認識一些發現影像新用途的女性。"
+msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At seventeen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
+msgstr "歡迎來到博物館。請沿著地上的綠線走遍七個展廳。透過十七件展品，我們會認識一些找到不同方法來製作影像的女性，也會認識一些發現影像新用途的女性。"
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14313,8 +14325,32 @@ msgstr "丹尼斯·蓋伯於1947年構想出全像術，1948年發表。二十�
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
-msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
-msgstr "這幅全像圖不需要眼鏡。最後一站就在同一個展廳，它讓參觀者四周都是螢幕。去看那個名叫CAVE的房間。"
+msgid "This hologram needs no glasses. The next stop, in the same hall, is a hologram that needs only a plain lamp to show it. Go to the reflection hologram."
+msgstr "這幅全像圖不需要眼鏡。下一站也在這個展廳，是一幅只需要一盞普通的燈就能顯現的全像圖。請去看反射式全像圖。"
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: the title of this part.
+msgctxt "tour.women.reflection-hologram.title"
+msgid "The makers of the emulsion"
+msgstr "製作乳劑的人"
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.1"
+msgid "Two green dolls seem to stand behind this glass, yet black card covers its back. What shows them is a plain white lamp, on the same side as you. Watch the lamp. When it swings away from its angle, the dolls slip, turn a bluer green and fade. When it returns, so do they."
+msgstr "這塊玻璃後面好像站著兩個綠色的俄羅斯娃娃，可是玻璃的背面蓋著黑色卡紙。讓它們顯現的，是一盞普通的白燈，和你在同一側。看著那盞燈。它離開原來的角度時，娃娃會移動，綠色變得偏藍，然後淡去。燈回來，娃娃也回來。"
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.2"
+msgid "Layers inside the emulsion pick one colour out of the white light and send it back. The plate on the block names Yuri Denisyuk, who began work on the method in Leningrad in 1958 and published it in 1962. The method needs an emulsion of very fine grain, and such an emulsion is slow to expose. Iva Protas was a specialist in photographic emulsions at his institute. She told him of a treatment that, by his account, made his plates a thousand times more sensitive. She and Yulia Krakau made emulsions for him and coated his plates. Dmitry Staselko, who later worked with him, writes that Denisyuk judged their support the most important he had."
+msgstr "乳劑裡的一層層結構從白光中選出一種顏色，再把它送回來。台座上的銘牌寫著尤里·傑尼休克，他1958年在列寧格勒開始研究這種方法，1962年發表。這種方法需要顆粒極細的乳劑，而這樣的乳劑要曝光很久。伊娃·普羅塔斯是同一研究所的照相乳劑專家。普羅塔斯告訴傑尼休克一種處理方法，據傑尼休克說，這使感光板的靈敏度提高到一千倍。普羅塔斯和尤利婭·克拉考為傑尼休克製作乳劑，並塗布感光板。後來與傑尼休克共事的德米特里·斯塔謝利科寫道，傑尼休克認為她們兩人的支持是他得到的最重要的支持。"
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.3"
+msgid "The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
+msgstr "最後一站就在同一個展廳，它讓參觀者四周都是螢幕。去看那個名叫CAVE的房間。"
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.
@@ -14355,8 +14391,8 @@ msgstr "綠線到這裡結束。它從用觸摸來讀的小針開始。它以一
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "The labels at these sixteen stops name twenty-one women. Some are named on patents, and some are first authors of research papers. Others made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "這十六站的展品說明中提到了二十一位女性。有的在專利上署名，有的是研究論文的第一作者，還有的創作了藝術作品。有一位是靠一則新聞報導為人所知。這些展廳的展品說明裡，總共提到了一百多個人。"
+msgid "The labels at these seventeen stops name twenty-three women. Some are named on patents, and some on research papers. Some made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "這十七站的展品說明中提到了二十三位女性。有的在專利上署名，有的在研究論文上署名，有的創作了藝術作品。有一位是靠一則新聞報導為人所知。這些展廳的展品說明裡，總共提到了一百多個人。"
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -17261,6 +17297,30 @@ msgstr "他寫道，一些資深科學家反對他，而院士Vladimir Linnik推
 msgctxt "person.yuri-denisyuk.about.4"
 msgid "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992."
 msgstr "1970年獲列寧獎。1983年，他和Leith都獲得了SPIE的Dennis Gabor獎。1988年起，他在約飛研究所領導一個實驗室，同時保留在國家光學研究所的職務。1992年成為正式院士。"
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.1"
+msgid "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates."
+msgstr "她在列寧格勒的國家光學研究所科學攝影實驗室工作。Yuri Denisyuk的全像圖日記始於1959年7月17日，第一條記的是與她談感光板的底層。"
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.2"
+msgid "Sean Johnston writes that the two tried some 200 emulsion recipes together. She went on with the work, and Denisyuk credits her with LOI-2, a plate for holograms. Alexander Akilov writes that she led the chemists who made it."
+msgstr "Sean Johnston寫道，兩人一起試驗了大約200種乳劑配方。她繼續了這項工作，Denisyuk把用於全像圖的LOI-2感光板歸功於她。Alexander Akilov寫道，研製它的化學家小組由她領導。"
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.3"
+msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
+msgstr "對於1963年的合著論文，Denisyuk引用時署R. R. Protas，Dmitry Staselko引用時署I. R. Protas。Staselko稱她為Iva Ruvimovna，Johnston稱她為Rebekka。"
+
+#: people
+#. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yulia-krakau.about.1"
+msgid "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3."
+msgstr "她與Iva Protas同在列寧格勒的國家光學研究所科學攝影實驗室工作。2024年Habr上一篇署名alexandrakilov的俄羅斯全像術史，把蘇聯最早的全像圖感光板Mikrat VR、LOI-2和LOI-3歸功於她們兩人。"
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

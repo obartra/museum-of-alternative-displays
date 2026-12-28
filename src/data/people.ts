@@ -434,12 +434,15 @@ export const people: Record<string, Credit> = {
   'reflection-hologram': {
     people: [
       { who: ['Yuri Denisyuk'], did: 'Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. He called the result a wave photograph.' },
+      { who: ['Iva Protas'], she: ['Iva Protas'], did: 'Specialist in photographic emulsions at the same institute. She told Denisyuk of a treatment that, by his account, made his plates a thousand times more sensitive. They published jointly on the plates in 1963.' },
+      { who: ['Yulia Krakau'], she: ['Yulia Krakau'], did: 'With Protas she made emulsions for Denisyuk and coated his plates. He judged their support the most important he had, Dmitry Staselko writes. They published on hologram plates with V. I. Mikhailova in 1975.' },
       { who: ['Gabriel Lippmann'], aside: true, did: 'Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work.' },
     ],
-    note: 'Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary. Staselko writes that Yulia Krakau and Iva Protas of the same institute made emulsions for the plates. Denisyuk, who calls her R. R. Protas, credited her with suggesting a treatment that made his plates a thousand times more sensitive.',
+    note: 'Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary.',
     sources: [
       src('archive', 'Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum', 'https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf'),
       src('paper', 'Johnston, Yuri Denisyuk: An appreciation, International Symposium on Display Holography (2006)', 'https://www.academia.edu/30422135/Yuri_Denisyuk_An_appreciation'),
+      src('paper', 'Denisyuk, Holographic art with recording in three-dimensional media, Optica Applicata (1978)', 'https://www.dbc.wroc.pl//Content/41344/PDF/optappl_0802p49.pdf'),
       src('archive', 'Gabriel Lippmann, Facts, The Nobel Prize', 'https://www.nobelprize.org/prizes/physics/1908/lippmann/facts/'),
     ],
   },

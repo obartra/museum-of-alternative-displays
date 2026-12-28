@@ -124,9 +124,8 @@ Staselko.
 
 ### The emulsion makers
 
-The new label names Yulia Krakau and Protas in its note. They have no line in the People section. A woman with a line
-there becomes a stop of the green guided tour, and a new stop changes the words of the tour and its recordings. If Os
-wants the tour to go there, they should have the line.
+Iva Protas and Yulia Krakau made the emulsions and coated the plates. Os decided on 28 December 2026 that they should
+have lines of their own. They do, and the reflection hologram is a stop of the green guided tour.
 
 ### Lev Theremin's television
 

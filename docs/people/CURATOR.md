@@ -279,9 +279,11 @@ writing opened the sources and tried to prove the text wrong. Its findings chang
   their method in 1962 and their solid objects in 1964. Denisyuk's first objects were curved mirrors.
 - **Two dates for the first plate.** Denisyuk's memoir says the end of 1958. Staselko gives 3 December 1959 from the
   laboratory diary. The label gives both.
-- **Protas.** Denisyuk writes R. R. Protas, Staselko Iva Protas and Sean Johnston Rebekka R. Protas. The label uses the
-  first two, with their witnesses. She and Yulia Krakau are named in the note and not in a line of their own, because
-  a line for a woman makes a stop on the green tour, whose words are recorded.
+- **Protas and Krakau.** Both have a line, and the piece is a stop of the green tour, by Os's decision of the same day.
+  Staselko writes that Denisyuk held their support the most important he had. Denisyuk writes R. R. Protas, Staselko
+  Iva Ruvimovna and Sean Johnston Rebekka R. Protas, and the 1975 paper with Krakau is cited under R. R. Search results show
+  I. R. Protas signing with Krakau in 1962 and alone in 1968, on a page that would not open. No source says outright
+  that these are one person. The label uses Iva, and her account gives all of these. Neither has a portrait: no photograph that names them was found.
 - **White light in 1965.** Johnston writes that three American groups found it again. Gabor names Stroke and Labeyrie
   for the first in two colours. Upatnieks and his colleagues credited Denisyuk in 1966. The label names each witness.
 - **How the paper was received.** Johnston says it drew little attention. An account in the seminar volume of 2007
