@@ -10066,6 +10066,18 @@ msgctxt "piece.grating-light-valve.view.ribbons.hint"
 msgid "Alternate ribbons bend down, while their ends stay fixed."
 msgstr "Jedes zweite Band biegt sich nach unten, seine Enden bleiben fest."
 
+#: hall-4/grating-light-valve
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.grating-light-valve.view.study.label"
+msgid "Slow motion"
+msgstr "Zeitlupe"
+
+#: hall-4/grating-light-valve
+#. Line shown while the visitor is at that place.
+msgctxt "piece.grating-light-valve.view.study.hint"
+msgid "The ribbons move five times slower here. Where they bend, light leaves at an angle."
+msgstr "Hier bewegen sich die Bänder fünfmal langsamer. Wo sie sich biegen, tritt das Licht schräg aus."
+
 #: hall-5/gyricon
 #. Name of a piece.
 msgctxt "piece.gyricon.name"
@@ -10929,6 +10941,18 @@ msgstr "Farbe ansehen"
 msgctxt "piece.photochromic-paint.view.paint.hint"
 msgid "The paint changes colour rather than emitting light."
 msgstr "Die Farbe ändert ihren Farbton, statt Licht auszusenden."
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.study.label"
+msgid "Look from the side"
+msgstr "Seitenansicht"
+
+#: hall-5/photochromic-paint
+#. Line shown while the visitor is at that place.
+msgctxt "piece.photochromic-paint.view.study.hint"
+msgid "The beam darkens one column of paint at a time, then moves on."
+msgstr "Der Strahl färbt die Farbe Spalte für Spalte dunkel."
 
 #: hall-6/peppers-ghost
 #. Name of a piece.
@@ -12309,6 +12333,18 @@ msgstr "Spiegel ansehen"
 msgctxt "piece.aerial-imaging-plate.view.mirrors.hint"
 msgid "The enlarged cells show the two perpendicular mirror walls."
 msgstr "Die vergrößerten Zellen zeigen die beiden senkrecht zueinander stehenden Spiegelwände."
+
+#: hall-6/aerial-imaging-plate
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.aerial-imaging-plate.view.study.label"
+msgid "Viewing angle"
+msgstr "Blickwinkel"
+
+#: hall-6/aerial-imaging-plate
+#. Line shown while the visitor is at that place.
+msgctxt "piece.aerial-imaging-plate.view.study.hint"
+msgid "The floating clock is visible only from some angles. It fades as you move to the side."
+msgstr "Die schwebende Uhr ist nur aus bestimmten Winkeln zu sehen. Sie verblasst, wenn du zur Seite gehst."
 
 #: hall-7/stereoscope
 #. Name of a piece.

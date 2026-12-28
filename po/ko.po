@@ -10067,6 +10067,18 @@ msgctxt "piece.grating-light-valve.view.ribbons.hint"
 msgid "Alternate ribbons bend down, while their ends stay fixed."
 msgstr "리본이 하나 건너 아래로 휘어지지만 양 끝은 고정됩니다."
 
+#: hall-4/grating-light-valve
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.grating-light-valve.view.study.label"
+msgid "Slow motion"
+msgstr "느린 동작"
+
+#: hall-4/grating-light-valve
+#. Line shown while the visitor is at that place.
+msgctxt "piece.grating-light-valve.view.study.hint"
+msgid "The ribbons move five times slower here. Where they bend, light leaves at an angle."
+msgstr "여기서는 리본이 다섯 배 느리게 움직입니다. 리본이 휘어진 곳에서는 빛이 비스듬히 나갑니다."
+
 #: hall-5/gyricon
 #. Name of a piece.
 msgctxt "piece.gyricon.name"
@@ -10930,6 +10942,18 @@ msgstr "페인트 보기"
 msgctxt "piece.photochromic-paint.view.paint.hint"
 msgid "The paint changes colour rather than emitting light."
 msgstr "페인트는 빛을 내는 대신 색을 바꾼다."
+
+#: hall-5/photochromic-paint
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.photochromic-paint.view.study.label"
+msgid "Look from the side"
+msgstr "옆에서 보기"
+
+#: hall-5/photochromic-paint
+#. Line shown while the visitor is at that place.
+msgctxt "piece.photochromic-paint.view.study.hint"
+msgid "The beam darkens one column of paint at a time, then moves on."
+msgstr "빛줄기가 페인트를 한 열씩 어둡게 만듭니다."
 
 #: hall-6/peppers-ghost
 #. Name of a piece.
@@ -12310,6 +12334,18 @@ msgstr "거울 보기"
 msgctxt "piece.aerial-imaging-plate.view.mirrors.hint"
 msgid "The enlarged cells show the two perpendicular mirror walls."
 msgstr "확대한 셀에서 서로 직각인 두 거울 벽을 볼 수 있습니다."
+
+#: hall-6/aerial-imaging-plate
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.aerial-imaging-plate.view.study.label"
+msgid "Viewing angle"
+msgstr "시야각"
+
+#: hall-6/aerial-imaging-plate
+#. Line shown while the visitor is at that place.
+msgctxt "piece.aerial-imaging-plate.view.study.hint"
+msgid "The floating clock is visible only from some angles. It fades as you move to the side."
+msgstr "떠 있는 시계는 일부 각도에서만 보입니다. 옆으로 움직이면 흐려집니다."
 
 #: hall-7/stereoscope
 #. Name of a piece.

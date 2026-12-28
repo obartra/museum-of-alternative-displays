@@ -18,9 +18,9 @@ export interface ViewInfo {
 }
 
 export const views: Record<string, ViewInfo[]> = {
-  'photochromic-paint': [{id:'paint',kind:'detail',label:"Look at the paint",hint:"The paint changes colour rather than emitting light."}],
-  'grating-light-valve': [{ id: 'ribbons', kind: 'detail', label: "Look at the ribbons", hint: "Alternate ribbons bend down, while their ends stay fixed." }],
-  'aerial-imaging-plate': [{ id: 'mirrors', kind: 'detail', label: "Look at the mirrors", hint: "The enlarged cells show the two perpendicular mirror walls." }],
+  'photochromic-paint': [{id:'paint',kind:'detail',label:"Look at the paint",hint:"The paint changes colour rather than emitting light."}, { id: 'study', kind: 'detail', label: 'Look from the side', hint: 'The beam darkens one column of paint at a time, then moves on.' }],
+  'grating-light-valve': [{ id: 'ribbons', kind: 'detail', label: "Look at the ribbons", hint: "Alternate ribbons bend down, while their ends stay fixed." }, { id: 'study', kind: 'detail', label: 'Slow motion', hint: 'The ribbons move five times slower here. Where they bend, light leaves at an angle.' }],
+  'aerial-imaging-plate': [{ id: 'mirrors', kind: 'detail', label: "Look at the mirrors", hint: "The enlarged cells show the two perpendicular mirror walls." }, { id: 'study', kind: 'detail', label: 'Viewing angle', hint: 'The floating clock is visible only from some angles. It fades as you move to the side.' }],
   'ferrofluid-display': [{id:'drops',kind:'detail',label:"Look at the droplets",hint:"The enlarged droplets travel together along the rows."}],
   'lancework': [
     { id: 'crowd', kind: 'person', label: 'Stand with the crowd', hint: 'From the lawn the flames join into figures. Up close they are separate lances, each one dot of the picture.' },
