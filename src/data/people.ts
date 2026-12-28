@@ -405,7 +405,7 @@ export const people: Record<string, Credit> = {
     people: [
       { who: ['Walter Hess'], did: 'Eye doctor in Rapperswil, Switzerland. He filed his patent for stereoscopic pictures under a sheet of small lenses in 1912, and in 1949 won a Nobel Prize for his work on the brain.' },
       { who: ['Hank Willis Thomas'], did: 'Artist in New York. His lenticular prints carry text that changes as the visitor walks past. In one, Black Imitates White becomes White Imitates Black.' },
-      { who: ['Semyon Ivanov'], did: 'His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes.' },
+      { who: ['Semyon Ivanov'], did: 'Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes.' },
     ],
     sources: [
       src('patent', 'Hess, US patent 1,128,979', 'https://patents.google.com/patent/US1128979'),
