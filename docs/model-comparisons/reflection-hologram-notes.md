@@ -12,11 +12,29 @@ holds layers that reflect one colour out of white light, on the viewer's side. F
 
 ## The model
 
-- The lamp rides on a bail that turns about the middle of the plate, so that only its angle changes. It keeps the angle of the recording for ten seconds, swings up and comes back. It waits while a visitor uses a named place.
+The picture is worked out in the shader (`replay` in `src/three/models/h7.ts`) and not acted.
+
+- **The layers.** For every point of the picture the shader finds where the line of sight crosses the plate. The layers there stand for the difference between the light that came from the object and the light of the lamp in its first place, inside an emulsion of refractive index 1.52. This is the bisector of figure 2b in Hartman's patent, written as a vector.
+- **The colour.** The lamp, where it is now, finds one wavelength that all the layers return in step. With the lamp at home that is 546 nm, the mercury line that Denisyuk used. Hartman writes that shrinkage draws the colour toward the blue. The model loses 1.2 percent of the depth, which gives 540 nm.
+- **The slip.** The same sum gives the direction in which the light leaves. The head of the far doll slips up about four times as far as the head of the near one.
+
+| Lamp above the axis | Far head | Near head |
+| --- | --- | --- |
+| 45 degrees, at home | 539 nm, 0.00 | 540 nm, 0.00 |
+| 56 degrees | 522 nm, up 0.07 | 527 nm, up 0.02 |
+| 67 degrees | 501 nm, up 0.13 | 514 nm, up 0.04 |
+| 87 degrees, away | 476 nm, up 0.19 | 501 nm, up 0.05 |
+
+(In units of the model. The plate is 1.3 wide. The eye is straight in front, 2.35 away.)
+
+- **The fading.** The lamp ends almost in the plane of the plate, where its light only grazes the glass. The picture dims because of that, and because the eye is weaker in the blue.
+- **The light on the object.** When such a plate is made, its light reaches the object through the plate. So the dolls are lit from the place of the lamp, throw their shadows from there for good, and the top of the cloth behind them is dark, because no light through the plate reached it.
+- **The glints** on the varnish move with the eye, because the plate holds the whole wave and not one view of it.
+- **Sharpness.** Paint and outlines soften with their distance from the plate, and more when the lamp is off its angle.
+- **The enlarged block** follows figure 2b of the patent: the emulsion on the lamp's side of a clear base, broken off above and below, and wavering layers that run up through it.
 - A black card backs the glass. It shows that no light comes through and that nothing stands behind the plate.
-- The dolls are in a green close to the mercury line that Denisyuk used, 546 nm. Dolls this deep would have needed a laser, as the text says. A nesting doll is the object in his own diagrams of 1992. The drawing on these dolls is the museum's.
+- A nesting doll is the object in Denisyuk's own diagrams of 1992. The drawing on these dolls and the cloth are the museum's. Dolls this deep would have needed a laser, as the text says.
 - There is no speckle, because no laser lights the plate.
-- The layers in the enlarged block lean halfway between the lamp's direction and the viewer's, inside the glass, as mirrors would.
 - A static hologram has no clock to show. The holography piece shows no time either, so this one follows it.
 
 ## Against photographs
@@ -25,12 +43,11 @@ Compared with a photograph of an exhibit in the National Polytechnic Museum in S
 ([Antonio Georgiev, CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:ATG_-_NPTM_Photothon_112.jpg)), a green hologram of silver clasps under a spot lamp.
 It looks like a reflection hologram. Its page does not say how it was made.
 
-- **The same:** one green, a dark surround, and the object just behind the glass.
-- **The background.** In the photograph the whole plate glows green round the object. In the model only the dolls shine.
-- **The light.** In the photograph the picture is brighter where the lamp falls. In the model it is even.
-- **Sharpness.** In white light the parts far from the plate blur. The model draws the far doll as sharp as the near one.
-- **The lamp off its angle.** A real plate would shift, distort, change colour and dim. The model shifts it, changes its colour and fades it out completely. The whole image slips by one amount.
-- **The enlarged block** shows six layers where an emulsion holds dozens. Its rays stay while the lamp is away.
+- **The same:** one green over the whole plate, brighter where the lamp falls, a dark surround, and the object just behind the glass.
+- **The slip is worked out for the points of the picture.** A real plate would bend straight lines between them a little more.
+- **The blur is an estimate.** Its size is set by eye from a lamp a few centimetres across and a band of colour about 20 nm wide. It softens the paint and the outline and is not a true blur.
+- **The colours** are the nearest that a screen can show. A real 540 nm green is purer.
+- **The enlarged block** shows about a dozen layers where an emulsion holds dozens. The base is really hundreds of times thicker than the emulsion. The rays stay while the lamp is away.
 
 No photograph was put on the page. The photographs on Wikimedia Commons are licensed by the photographer, and the
 hologram in them is somebody else's work. The page has two drawings from Hartman's United States patent.
