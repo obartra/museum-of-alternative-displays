@@ -135,7 +135,7 @@ export class Stage {
 
   /** Keep the camera under the roof: past the room's headroom it slides in along its own line of sight. */
   private restrain(): void {
-    const top = this.room.headroom, y0 = this.controls?.target.y ?? this.room.targetY;
+    const top = this.room.headroom, y0 = this.controls?.target.y ?? this.orbitY;
     if (top === undefined || this.eyeAt || this.camera.position.y <= top) return;
     const centre = this.controls?.target ?? new THREE.Vector3(0, y0, 0);
     this.free = this.camera.position.clone();
@@ -151,6 +151,12 @@ export class Stage {
     this.scene.environment = this.around.texture;
   }
 
+  private project(): void {
+    const spot = this.viewId && this.piece?.views?.[this.viewId];
+    this.camera.zoom = spot && spot.keepWidth ? Math.min(1, this.camera.aspect) : 1;
+    this.camera.updateProjectionMatrix();
+  }
+
   resize(w?: number, h?: number): void {
     const el = this.canvas.parentElement ?? this.canvas;
     const W = w ?? Math.max(1, el.clientWidth), H = h ?? Math.max(1, el.clientHeight);
@@ -161,7 +167,7 @@ export class Stage {
     if (now.x !== W || now.y !== H) this.renderer.setSize(W, H, false);
     this.owed = 3;
     this.camera.aspect = W / H;
-    this.camera.updateProjectionMatrix();
+    this.project();
     // a taller frame is a narrower view: step back far enough to keep the whole piece in it
     const c = this.controls;
     if (c && !this.eyeAt && Math.abs(k - 1) > 0.01) {
@@ -225,12 +231,14 @@ export class Stage {
     this.piece = undefined;
   }
 
+  private get orbitY(): number { return this.room.targetY + (this.piece?.aimLift ?? 0); }
+
   private place(az: number, el: number, dist: number): void {
     this.eyeAt = this.eyeTo = undefined; this.free = undefined; this.viewId = null; this.owed = 3;
     this.camera.fov = FOV; this.camera.near = 0.05;
-    this.camera.updateProjectionMatrix();
+    this.project();
     const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
-    const d = dist * this.room.reach * Math.max(1, 1.02 / this.camera.aspect), ty = this.room.targetY;
+    const d = dist * this.room.reach * Math.max(1, 1.02 / this.camera.aspect), ty = this.orbitY;
     this.camera.position.set(Math.sin(a) * Math.cos(e) * d, ty + Math.sin(e) * d, Math.cos(a) * Math.cos(e) * d);
     this.camera.lookAt(0, ty, 0);
     const c = this.controls;
@@ -265,7 +273,7 @@ export class Stage {
     this.viewId = id; this.drift = !detail || !!spot.sway || !!spot.walk; this.sway = spot.sway; this.walk = spot.walk; this.owed = 3;
     this.dragged = false;
     this.camera.fov = spot.fov ?? (detail ? 32 : 38); this.camera.near = 0.004;
-    this.camera.updateProjectionMatrix();
+    this.project();
     this.camera.position.copy(at); this.camera.lookAt(to);
     const c = this.controls;
     if (c) {
@@ -415,7 +423,7 @@ export class Stage {
     this.piece?.update?.({ t: at ?? this.clock, lights: L, camera: this.camera, view: this.viewId ?? undefined });
     if (this.stereo) {
       // whatever is being looked at sits on the glass of the screen: the room falls away behind it
-      const focus = this.camera.position.distanceTo(this.controls?.target ?? new THREE.Vector3(0, this.room.targetY, 0));
+      const focus = this.camera.position.distanceTo(this.controls?.target ?? new THREE.Vector3(0, this.orbitY, 0));
       this.stereo.render(this.scene, this.camera, focus, (eye) => this.room.prepare?.(this.renderer, this.scene, eye));
       return;
     }

@@ -49,6 +49,8 @@ export interface Spot {
   room?: boolean;
   /** Vertical field of view in degrees. A person view defaults to 38, a detail view to 32. */
   fov?: number;
+  /** Keep at least the width of a square view when the canvas goes into portrait. */
+  keepWidth?: boolean;
   /** How far the camera may swing about `to`, in radians. A person view defaults to 0.1, a detail view to 0.5. */
   play?: number;
   /**
@@ -75,6 +77,8 @@ export interface Built {
   view?: [number, number];
   /** Extra zoom for small or flat pieces. 1 is the default framing. */
   zoom?: number;
+  /** Raise the orbit centre above the room's usual aim, in room units, for tall mechanisms. */
+  aimLift?: number;
   /** A live canvas worth showing flat as a close-up of the lit surface. */
   surface?: HTMLCanvasElement;
   /** Places to look from, by the id they have in src/data/views.ts. */

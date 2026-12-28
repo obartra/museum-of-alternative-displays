@@ -651,12 +651,12 @@ function replay(u: Replay, part: 'doll' | 'stage' | 'veil', map?: THREE.Texture,
     uniforms: { ...u, uMap: { value: map ?? null }, uDolls: { value: dolls } }, defines: { [part.toUpperCase()]: 1, DOLLS: Math.max(1, dolls.length) },
     vertexShader: REPLAY_VERTEX,
     fragmentShader: /* glsl */ `
-      uniform vec3 uHome, uLamp; uniform float uGain; uniform sampler2D uMap; uniform vec4 uDolls[DOLLS];
+      uniform vec3 uHome, uLamp; uniform float uGain, uRoom; uniform sampler2D uMap; uniform vec4 uDolls[DOLLS];
       varying vec3 vX, vE, vN, vS; varying vec2 vUv; varying float vWave;
       // the colour of one wavelength as a screen can show it, already weaker where the eye is weaker
       vec3 colour(float w) {
-        vec3 c = mix(vec3(0.0, 0.05, 0.16), vec3(0.008, 0.31, 0.15), smoothstep(478.0, 502.0, w));
-        c = mix(c, vec3(0.03, 0.6, 0.06), smoothstep(502.0, 526.0, w));
+        vec3 c = mix(vec3(0.0, 0.05, 0.16), vec3(0.008, 0.31, 0.19), smoothstep(478.0, 502.0, w));
+        c = mix(c, vec3(0.03, 0.6, 0.09), smoothstep(502.0, 526.0, w));
         c = mix(c, vec3(0.1, 0.76, 0.022), smoothstep(526.0, 546.0, w));
         c = mix(c, vec3(0.34, 0.72, 0.01), smoothstep(546.0, 572.0, w));
         // a filament gives less light toward the blue
@@ -675,10 +675,17 @@ function replay(u: Replay, part: 'doll' | 'stage' | 'veil', map?: THREE.Texture,
         vec3 vP = vS + (vE - vS) * (-vS.z / max(vE.z - vS.z, 1e-4));
         vec2 e = vec2(0.606, 0.506) - abs(vP.xy - vec2(0.0, CENTRE));
         float edge = smoothstep(0.0, 0.016, min(e.x + 0.0014 * sin(vP.y * 13.0), e.y + 0.0011 * sin(vP.x * 11.0 + 1.0)));
-        float now = pow(lampOn(uLamp, vP), 1.6) * edge;
+        // The rail penumbra broadens as the bulb approaches grazing incidence.
+        float grazing = 1.0 - smoothstep(0.12, 0.55, uLamp.z);
+        float now = pow(lampOn(uLamp, vP), 1.6) * edge * smoothstep(0.0, 0.016 + 0.25 * grazing, CENTRE + 0.506 - vP.y);
       #ifdef VEIL
         // the emulsion itself scatters a little of the lamp over the whole plate, and still does when the picture has gone
         vec3 c = (colour(vWave) * 0.022 * now + vec3(0.0042, 0.0046, 0.0042) * edge * sqrt(lampOn(uLamp, vP))) * uGain;
+        // A faint room reflection survives extinction. Only the uncoated
+        // border and a broad glancing highlight catch it strongly.
+        vec3 eye = normalize(vE - vP);
+        float sky = smoothstep(0.06, 0.24, eye.x - 0.55 * eye.y + 0.49);
+        c += vec3(0.67, 0.8, 0.9) * uRoom * (0.001 + 0.003 * sky + 0.006 * (1.0 - edge));
         gl_FragColor = vec4(c, 1.0);
       #else
         vec3 n = normalize(vN), toLamp = uHome - vX, toEye = normalize(vP - vX); float far = length(toLamp); toLamp /= far;
@@ -708,7 +715,11 @@ function replay(u: Replay, part: 'doll' | 'stage' | 'veil', map?: THREE.Texture,
         float shine = pow(max(dot(n, normalize(toLamp + toEye)), 0.0), 90.0);
         float rim = smoothstep(0.0, sqrt(blur * 9.0), dot(n, toEye));
         float gloss = pow(max(dot(n, normalize(toLamp + toEye)), 0.0), 12.0);
-        float light = (paint * (0.05 + 0.92 * d) + 0.32 * shine + 0.05 * gloss) * reach * rim;
+        // Diffuse fill from the table keeps the lower, painted halves readable.
+        float fill = 0.09 + 0.095 * (1.0 - vUv.y);
+        float litPaint = paint * (fill + 0.81 * d) + 0.4 * shine + 0.045 * gloss;
+        // A soft shoulder keeps varnish highlights from washing out the brushwork.
+        float light = litPaint * rim * (1.45 * reach / (1.0 + 0.58 * reach * now));
       #endif
         gl_FragColor = vec4(colour(vWave) * light * now * uGain, 1.0);
       #endif
@@ -740,8 +751,21 @@ function dollPaint(small = false): THREE.Texture {
   c.fillStyle = grey(small ? 165 : 104); c.fillRect(0, Y(0.44), 512, 512);
   for (let i = 0; i < 32; i++) oval(8 + i * 16, Y(0.465), 3.2, 4, small ? 60 : 235);
   c.fillStyle = grey(200); c.fillRect(0, Y(0.055), 512, 8);
+  // Scalloped shawl as in Denisyuk's sketch. The two dolls have different repeats.
+  const repeat = small ? 32 : 40;
+  c.lineWidth = 5; c.strokeStyle = grey(small ? 55 : 225);
+  for (let x = X - repeat * 7; x <= 512; x += repeat) {
+    c.beginPath(); c.moveTo(x - repeat / 2, Y(0.54));
+    c.quadraticCurveTo(x, Y(0.46), x + repeat / 2, Y(0.54)); c.stroke();
+    oval(x, Y(0.55), 4, 6, small ? 80 : 240);
+  }
   // the apron, with one flower and two leaves
-  oval(X, Y(0.255), 66, 94, small ? 80 : 225);
+  oval(X, Y(0.255), 71, 97, small ? 235 : 65);
+  oval(X, Y(0.255), 66, 91, small ? 80 : 225);
+  for (const side of [-1, 1]) for (let i = 0; i < 5; i++) {
+    const x = X + side * (82 + 7 * Math.sin(i * 1.8));
+    oval(x, Y(0.125 + 0.061 * i), 6, 12, i % 2 ? 210 : 55);
+  }
   const petals = small ? 9 : 6, ink = small ? 235 : 95;
   for (let i = 0; i < petals; i++) { const a = i * 2 * Math.PI / petals; oval(X + 19 * Math.cos(a), Y(0.29) + 21 * Math.sin(a), small ? 8 : 13, small ? 9 : 14, ink); }
   oval(X, Y(0.29), 9, 10, small ? 120 : 245);
@@ -753,14 +777,14 @@ function dollPaint(small = false): THREE.Texture {
   oval(X, Y(0.775), 60, 57, 170); oval(X, Y(0.775), 52, 50, 214);
   c.fillStyle = grey(60); c.beginPath(); c.moveTo(X - 52, Y(0.8)); c.quadraticCurveTo(X - 40, Y(0.88), X, Y(0.872)); c.quadraticCurveTo(X + 40, Y(0.88), X + 52, Y(0.8)); c.quadraticCurveTo(X + 34, Y(0.835), X, Y(0.848)); c.quadraticCurveTo(X - 34, Y(0.835), X - 52, Y(0.8)); c.fill();
   for (const k of [-1, 1]) {
-    oval(X + k * 20, Y(0.783), 7.5, 6, 35); oval(X + k * 20 - 2, Y(0.788), 2.2, 2, 250); oval(X + k * 31, Y(0.742), 11, 9, 190);
+    oval(X + k * 20, Y(0.783), 9, 8, 20); oval(X + k * 20 - 2, Y(0.788), 2.2, 2, 250); oval(X + k * 31, Y(0.742), 12, 10, 158);
     c.strokeStyle = grey(70); c.lineWidth = 3; c.beginPath(); c.arc(X + k * 20, Y(0.783) + 6, 17, -Math.PI * 0.75, -Math.PI * 0.25); c.stroke();
   }
   c.strokeStyle = grey(60); c.lineWidth = 4; c.beginPath(); c.arc(X, Y(0.745), 11, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
   // the wood was turned, and the paint put on with a brush: fine rings, and strokes that are not quite even
   for (let i = 0; i < 900; i++) {
     const h = (i * 0.6180339) % 1, v = (i * 0.7548777) % 1, w = 20 + 60 * ((i * 0.5698403) % 1);
-    c.fillStyle = i % 2 ? 'rgba(255,255,255,.012)' : 'rgba(0,0,0,.018)'; c.fillRect(h * 540 - 30, v * 512, w, 0.6 + (i % 5) * 0.35);
+    c.fillStyle = i % 2 ? 'rgba(255,255,255,.052)' : 'rgba(0,0,0,.065)'; c.fillRect(h * 540 - 30, v * 512, w, 0.6 + (i % 5) * 0.35);
   }
   s.tex.generateMipmaps = true; s.tex.minFilter = THREE.LinearMipmapLinearFilter;
   s.tex.needsUpdate = true;
@@ -787,15 +811,37 @@ export function reflectionHologram(): Built {
     root.add(G.box(0.05, y + 0.02, 0.09, steel, [sx * 0.795, (y + 0.02) / 2 + 0.05, 0]), G.box(0.1, 0.03, 0.2, black, [sx * 0.795, 0.075, 0]), stub(0.018, 0.09, steel, [sx * 0.76, y - 0.45, 0]).rotateZ(T), stub(0.018, 0.09, steel, [sx * 0.76, y + 0.02, 0]).rotateZ(T));
     for (const z of [-0.28, 0.8]) root.add(stub(0.045, 0.014, rubber, [sx * 0.86, -0.005, z], 12));
   }
+  // Captive bushes close the gap between the turning arms and the uprights.
+  for (const side of [-1, 1]) {
+    root.add(stub(0.045, 0.048, brass, [side * 0.83, y, 0], 20).rotateZ(T));
+    root.add(G.box(0.105, 0.16, 0.012, brass, [side * 0.795, y, 0.05], 0));
+    for (const offset of [-0.055, 0.055]) root.add(stub(0.012, 0.009, steel, [side * 0.795, y + offset, 0.06]).rotateX(T));
+  }
   // a black card lies against the back of the glass. No light needs to come through, and there is no room for a doll behind it.
   // One corner is a part of its own: for a visitor who stands behind the plate it peels back and shows that the glass is clear
-  const fold = 0.44, outline = new THREE.Shape([[-0.6475, -0.55], [0.6475, -0.55], [0.6475, 0.55 - fold], [0.6475 - fold, 0.55], [-0.6475, 0.55]].map(([px, py]) => new THREE.Vector2(px, py)));
+  const fold = 0.66, outline = new THREE.Shape([[-0.6475, -0.55], [0.6475, -0.55], [0.6475, 0.55 - fold], [0.6475 - fold, 0.55], [-0.6475, 0.55]].map(([px, py]) => new THREE.Vector2(px, py)));
   const paper = M.paper(0x323234), card = new THREE.Mesh(new THREE.ExtrudeGeometry(outline, { depth: 0.012, bevelEnabled: false }), paper);
+  // The lips of the frame shade the card. Let the existing paper finish carry
+  // that falloff and the raking light on the crease, without a shadow pass.
+  const finishPaper = paper.onBeforeCompile;
+  paper.onBeforeCompile = (sh, renderer) => {
+    finishPaper.call(paper, sh, renderer);
+    sh.uniforms.uPeel = opening_;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uPeel;')
+      .replace('#include <emissivemap_fragment>', /* glsl */ `
+        vec2 gap = vec2(0.6475, 0.55) - abs(vObj.xy);
+        float margin = smoothstep(0.0, 0.055, min(gap.x, gap.y));
+        float crease = 1.1975 - ${fold.toFixed(3)} - vObj.x - vObj.y;
+        float rake = smoothstep(-0.55, 0.55, vObj.y) * (0.61 + 0.22 * vnoise(vObj * 8.0));
+        totalEmissiveRadiance = margin * (totalEmissiveRadiance + vec3(0.028, 0.029, 0.033) * rake);
+        totalEmissiveRadiance *= 1.0 - 0.72 * uPeel * (1.0 - smoothstep(0.0, 0.13, crease));`);
+  };
+  paper.customProgramCacheKey = () => 'card-back';
   card.position.set(0, y, -0.026); root.add(card);
   const front = new THREE.Mesh(new THREE.PlaneGeometry(1.295, 1.1), new THREE.MeshBasicMaterial({ color: 0x010101 })); front.position.set(0, y, -0.0125); root.add(hush(front));
   plate.material.specularIntensity = 0.05;
   // the corner is a triangle that curls away from the glass about its bend
-  const flap = new THREE.PlaneGeometry(1, 1, 10, 24).toNonIndexed(), fp = flap.attributes.position, flat = Float32Array.from(fp.array), half = fold / Math.SQRT2;
+  const flap = new THREE.PlaneGeometry(1, 1, 4, 36), fp = flap.attributes.position, flat = Float32Array.from(fp.array), half = fold / Math.SQRT2;
   const shine = new THREE.BufferAttribute(new Float32Array(fp.count * 3), 3), beam = new THREE.Vector3(0, 0.71, 0.71), facing = new THREE.Vector3(); flap.setAttribute('color', shine);
   let peeled = -1;
   const opening_ = { value: 0 };
@@ -803,7 +849,7 @@ export function reflectionHologram(): Built {
     if (open === peeled) return;
     peeled = open; opening_.value = open;
     for (let k = 0; k < fp.count; k++) {
-      const far = (flat[3 * k + 1] + 0.5) * half, across = flat[3 * k] * 2 * (half - far), r = 0.075, turn = Math.min(far / r, 2.35 * open), rest = far - turn * r;
+      const far = (flat[3 * k + 1] + 0.5) * half, across = flat[3 * k] * 2 * (half - far), r = 0.117, turn = Math.min(far / r, 2.64 * open), rest = far - turn * r;
       const along = r * Math.sin(turn) + rest * Math.cos(turn), off = r * (1 - Math.cos(turn)) + rest * Math.sin(turn), q = Math.SQRT1_2;
       fp.setXYZ(k, 0.6475 - fold / 2 + (along - across) * q, 0.55 - fold / 2 + (across + along) * q, -0.0261 - off);
     }
@@ -824,15 +870,22 @@ export function reflectionHologram(): Built {
     uniforms: { uDay: { value: 1 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide,
     vertexShader: 'varying vec3 vAt, vE; void main() { vAt = position; vE = (inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz - position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     // nearly nothing, and one soft streak that moves with whoever is looking
-    fragmentShader: 'uniform float uDay; varying vec3 vAt, vE; void main() { vec3 e = normalize(vE); float s = vAt.x + vAt.y * 0.8 - e.x * 0.9 - e.y * 0.6; float streak = smoothstep(0.045, 0.03, abs(fract(s * 1.6) - 0.5)); float rim = max(smoothstep(0.626, 0.63, vAt.x), smoothstep(0.516, 0.52, vAt.y)); vec4 c = vec4(mix(vec3(0.05, 0.055, 0.065), vec3(0.62, 0.64, 0.64), uDay), mix(0.45, 0.16, uDay)); c = mix(c, vec4(mix(vec3(0.16), vec3(0.95), uDay), mix(0.6, 0.55, uDay)), streak * 0.45); gl_FragColor = mix(c, vec4(mix(vec3(0.12, 0.17, 0.15), vec3(0.3, 0.45, 0.39), uDay), 0.9), rim); }',
+    fragmentShader: 'uniform float uDay; varying vec3 vAt, vE; void main() { vec3 e = normalize(vE); float s = vAt.x + vAt.y * 0.8 - e.x * 0.9 - e.y * 0.6; float streak = smoothstep(0.045, 0.03, abs(fract(s * 1.6) - 0.5)); float rim = max(smoothstep(0.626, 0.63, vAt.x), smoothstep(0.516, 0.52, vAt.y)); vec4 c = vec4(mix(vec3(0.05, 0.055, 0.065), vec3(0.62, 0.64, 0.64), uDay), mix(0.13, 0.08, uDay)); c = mix(c, vec4(mix(vec3(0.42), vec3(0.95), uDay), mix(0.6, 0.55, uDay)), streak * 0.45); gl_FragColor = mix(c, vec4(mix(vec3(0.12, 0.17, 0.15), vec3(0.3, 0.45, 0.39), uDay), 0.9), rim); }',
   });
   const bare = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape([[0.6475, 0.55], [0.6475 - fold, 0.55], [0.6475, 0.55 - fold]].map(([px, py]) => new THREE.Vector2(px, py)))), pane);
   bare.position.set(0, y, -0.0112); bare.visible = false; root.add(hush(bare));
   peel(0);
-  for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const h = sx > 0 && sy > 0 ? 0 : sy * 0.3; root.add(hush(G.box(0.12, 0.05, 0.008, brass, [sx * 0.61, y + h, -0.037], 0)), hush(stub(0.012, 0.012, steel, [sx * 0.65, y + h, -0.045], 10).rotateX(T))); }
+  // A narrow sprung tongue bears on the card, with the screw on the upright.
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const h = y + (sx > 0 && sy > 0 ? -0.16 : sy * 0.3), x = sx * 0.678;
+    const tongue = G.box(0.086, 0.047, 0.008, brass, [sx * 0.606, h, -0.042], 0);
+    tongue.rotation.y = sx * 0.28;
+    root.add(hush(tongue), hush(G.box(0.06, 0.047, 0.008, brass, [x, h, -0.054], 0)),
+      hush(stub(0.016, 0.01, steel, [x, h, -0.06], 14).rotateX(T)));
+  }
   // what the plate holds: a nesting doll, as in Denisyuk's own diagrams, and the smaller one from inside it
-  const lampAt = (a: number) => new THREE.Vector3(0, y + Math.sin(a) * (R - 0.14), Math.cos(a) * (R - 0.14));
-  const u: Replay = { uFrame: { value: new THREE.Matrix4() }, uHome: { value: lampAt(HOME) }, uLamp: { value: lampAt(HOME) }, uGain: { value: 1 } };
+  const lampAt = (a: number, out = new THREE.Vector3()) => out.set(0, y + Math.sin(a) * (R - 0.14), Math.cos(a) * (R - 0.14));
+  const u: Replay = { uFrame: { value: new THREE.Matrix4() }, uHome: { value: lampAt(HOME) }, uLamp: { value: lampAt(HOME) }, uGain: { value: 1 }, uRoom: { value: 1 } };
   const stand = [{ s: 0.86, at: [-0.17, y - 0.46, -0.44] as V3, turn: 0.12 }, { s: 0.5, at: [0.2, y - 0.46, -0.15] as V3, turn: -0.12 }];
   const doll = nestingDoll(), paint = [replay(u, 'doll', dollPaint()), replay(u, 'doll', dollPaint(true))];
   const dolls = stand.map((d, i) => { const m = new THREE.Mesh(doll, paint[i]); m.scale.setScalar(d.s); m.position.set(...d.at); m.rotation.y = d.turn; return m; });
@@ -867,8 +920,11 @@ export function reflectionHologram(): Built {
   for (const sx of [-1, 1]) bail.add(G.box(0.022, 0.034, R + 0.06, steel, [sx * 0.86, 0, R / 2 - 0.01]), stub(0.05, 0.03, black, [sx * 0.885, 0, 0], 20).rotateZ(T), stub(0.02, 0.05, brass, [sx * 0.905, 0, 0], 12).rotateZ(T));
   bail.add(G.box(1.76, 0.034, 0.022, steel, [0, 0, R + 0.02]));
   // an open shade with a clear bulb in it, looking at the plate
-  const shade = G.lathe([[0.03, 0.13], [0.045, 0.13, 1], [0.05, 0.09], [0.1, 0.02], [0.125, -0.05], [0.13, -0.052], [0.105, 0.018], [0.045, 0.085], [0.03, 0.09]], M.enamel(0xd6d0be), 32);
+  const enamel = M.enamel(0xd6d0be);
+  const shade = G.lathe([[0.03, 0.13], [0.045, 0.13, 1], [0.05, 0.09], [0.1, 0.02], [0.125, -0.05], [0.13, -0.052], [0.105, 0.018], [0.045, 0.085], [0.03, 0.09]], enamel, 32);
   const lamp = G.group(shade, stub(0.03, 0.07, brass, [0, 0.075, 0], 16), G.sph(0.027, M.glow(0xfff1d6, 3.4), [0, 0.0, 0], 16), stub(0.04, 0.03, black, [0, 0.145, 0], 16));
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(0.128, 0.006, 6, 32), brass);
+  lip.rotation.x = T; lip.position.y = -0.051; lamp.add(lip);
   lamp.rotation.x = T; lamp.position.set(0, 0, R - 0.12);
   const bloom = halo(0xffe9c4, 0.36, [0, 0, R - 0.13], 0.8);
   bail.add(lamp, bloom, G.wire([[0, 0, R + 0.035], [0.12, 0.03, R + 0.04], [0.5, 0.022, R + 0.025], [0.84, 0.022, R + 0.005], [0.862, 0.024, R * 0.6], [0.862, 0.024, 0.12]], 0.008, rubber, false, 6));
@@ -894,7 +950,7 @@ export function reflectionHologram(): Built {
   // the layers. A slice of the plate comes out of a marked place on it, enlarged and cut as in figure 2b of Hartman's patent:
   // the emulsion on the lamp's side of a clear base that is really far thicker, with the black card behind. The layers run up
   // through it. They lie halfway between the way the lamp shines and the way the picture leaves, as mirrors would
-  const slice = G.group(), W = 0.42, H = 0.6, D = 0.32, B = 0.24, N = 9, slope = 0.25, gap = D / N, entry = 0.2, face = -W / 2;
+  const slice = G.group(), W = 0.42, H = 0.6, D = 0.4, B = 0.16, N = 9, slope = 0.25, gap = D / N, entry = 0.234, face = -W / 2;
   // cut clean on the side that is looked at, and broken off on the other
   const slab = (d: number, z: number) => {
     const geo = new THREE.BoxGeometry(W, H, d, 1, 14, 6), p = geo.attributes.position;
@@ -924,7 +980,11 @@ export function reflectionHologram(): Built {
       .replace('#include <emissivemap_fragment>', /* glsl */ `
         // the drawing has its own light, the same by day and by night. A layer shines where the beam meets it
         float line = uWhere.x - uWhere.y * (HALF - vAt.z) - vAt.y;
-        totalEmissiveRadiance = own * (0.62 + 0.3 * vAt.y) + uBack * leaf * exp(-line * line * 2600.0) * step(vAt.x, CUT);
+        // Subdue the stripes under the bundle so each returning ray reads against dark ink.
+        float under = smoothstep(-0.02, 0.04, line) * smoothstep(-0.015, 0.045, vAt.y) * step(vAt.x, CUT);
+        own = mix(own, vec3(0.012, 0.035, 0.034), under * 0.96);
+        diffuseColor.rgb *= 1.0 - 0.83 * under;
+        totalEmissiveRadiance = own * (0.62 + 0.3 * vAt.y) + uBack * leaf * exp(-line * line * 4200.0) * step(vAt.x, CUT);
         // seen through the face, the shining layers are a soft patch of the same colour
         vec2 seen = vec2(vAt.x - CUT, (vAt.y - uWhere.x + uWhere.y * HALF) * 1.3); totalEmissiveRadiance += uBack * 0.3 * front * exp(-dot(seen, seen) * 60.0);`);
     for (const [k, w] of Object.entries({ HALF: D / 2, SLOPE: slope, GAP: gap, CUT: face + 0.002, WIDE: W / 2, TALL: H / 2 })) sh.fragmentShader = sh.fragmentShader.replaceAll(k, w.toFixed(4));
@@ -965,15 +1025,21 @@ export function reflectionHologram(): Built {
           float x = abs(vX), half_ = uHead > 0.0 ? (vS > vLong - uHead ? (vLong - vS) / uHead : 0.46) : 1.0, soft = fwidth(vX);
           float at = (vS + x * uWide * 0.45) / uPitch - uTime * 1.1, f = fract(at), lit = smoothstep(0.0, 0.14, f) * (1.0 - smoothstep(0.52, 0.68, f));
           if (uHead > 0.0) lit = max(lit, smoothstep(vLong - uHead - 0.006, vLong - uHead, vS));
-          vec3 c = mix(uFrom, uTo, vS / vLong) * mix(0.42, 1.0, lit); float a = smoothstep(half_ + soft, half_ - soft, x) * mix(0.62, 1.0, lit) * uAlpha;
+          vec3 c = mix(uFrom, uTo, vS / vLong) * mix(0.42, 1.0, lit); float a = (1.0 - smoothstep(half_ - soft, half_ + soft, x)) * mix(0.62, 1.0, lit) * uAlpha;
+          #ifdef USE_INSTANCING
+            // A steady core makes the four paths readable even with motion paused.
+            a = (1.0 - smoothstep(1.0 - soft, 1.0 + soft, x)) * uAlpha;
+            c = uTo * (0.91 + 0.65 * lit);
+          #endif
           if (uSplit > 0.0) {
             // side by side a red lane, a blue one and a green one. The green is taken in steps, one for each ray that goes back, whatever the lamp does
             float share = vS / vLong / uSplit, kept = 1.0 - (smoothstep(0.16, 0.2, share) + smoothstep(0.35, 0.39, share) + smoothstep(0.55, 0.59, share) + smoothstep(0.75, 0.79, share)) / 4.0;
             float lane = (vX + 1.0) * 1.5, inLane = abs(fract(lane) - 0.5) * 2.0; bool green = lane > 2.0;
             c = (lane < 1.0 ? vec3(1.0, 0.07, 0.05) : green ? uTo : vec3(0.07, 0.2, 1.0)) * mix(0.4, 1.0, lit);
-            a = smoothstep(1.02, 0.9, inLane) * mix(0.72, 1.0, lit) * (green ? kept : 1.0);
+            a = (1.0 - smoothstep(0.9, 1.02, inLane)) * mix(0.72, 1.0, lit) * (green ? kept : 1.0);
             // it ends in the card, which takes it in
-            a *= smoothstep(1.0, 0.95, vS / vLong) * uAlpha;
+            float tip = (vLong - vS) / 0.041;
+            a *= smoothstep(inLane - 0.15, inLane + 0.15, tip) * uAlpha;
           }
           gl_FragColor = vec4(c, a);
           #include <colorspace_fragment>
@@ -987,15 +1053,24 @@ export function reflectionHologram(): Built {
     return { m, mat, lay };
   };
   const HITS = 4;
-  const pass = band(0.056, tint, tint, { pitch: 0.06, split: D / (D + B + 0.075) }), returns = band(0.014, tint, tint, { many: HITS, pitch: 0.07 }), arrive = band(0.105, lampWhite, lampWhite, { head: 0.1 }), arrow = band(0.1, tint, tint, { head: 0.095 });
+  const pass = band(0.061, tint, tint, { pitch: 0.06, split: D / (D + B + 0.075) }), returns = band(0.016, tint, tint, { many: HITS, pitch: 0.07 }), arrive = band(0.105, lampWhite, lampWhite, { head: 0.1 }), arrow = band(0.1, tint, tint, { head: 0.095 });
   arrive.m.renderOrder = arrow.m.renderOrder = 911;
   // the slice stands in front of the plate. Lines lead to it from a small square: this much of the plate, enlarged
-  const spot: V3 = [-0.36, y - 0.3, 0.02], stands: V3 = [0.12, y - 0.2, 0.68], TURN = 0.5;
+  const spot: V3 = [-0.265, y - 0.11, 0.02], stands: V3 = [0.245, y - 0.135, 0.68], TURN = 0.72;
   slice.position.set(...stands); slice.rotation.y = TURN;
   const pale = new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0.9, depthWrite: false, depthTest: false }), grown = G.group(slice), mark = G.group();
-  const E = 0.034, square: V3[] = [[-E, -E, 0], [E, -E, 0], [E, E, 0], [-E, E, 0]].map(([a, b]) => [spot[0] + a, spot[1] + b, spot[2]] as V3);
-  square.forEach((p, i) => mark.add(G.rod(p, square[(i + 1) % 4], 0.005, pale, 6)));
-  const lines = G.group(...[-1, 1].map((k) => { const p = new THREE.Vector3(face, k * (H + 0.05) / 2, -D / 2 - B - 0.076).applyAxisAngle(new THREE.Vector3(0, 1, 0), TURN); return G.rod([spot[0] + E, spot[1] + k * E, spot[2]], [stands[0] + p.x, stands[1] + p.y, stands[2] + p.z], 0.0042, pale, 6); }));
+  const E = 0.052, square: V3[] = [[-E, -E, 0], [E, -E, 0], [E, E, 0], [-E, E, 0]].map(([a, b]) => [spot[0] + a, spot[1] + b, spot[2]] as V3);
+  square.forEach((p, i) => mark.add(G.rod(p, square[(i + 1) % 4], 0.009, pale, 6)));
+  const lines = G.group(), corners: number[] = [];
+  for (const k of [-1, 1]) {
+    const p = new THREE.Vector3(face, k * ch, cz[1]).applyAxisAngle(new THREE.Vector3(0, 1, 0), TURN);
+    const start: V3 = [spot[0] + E, spot[1] + k * E, spot[2]], end: V3 = [stands[0] + p.x, stands[1] + p.y, stands[2] + p.z];
+    lines.add(G.rod(start, end, 0.005, pale, 6)); corners.push(...start, ...end);
+  }
+  const fan = new THREE.BufferGeometry();
+  fan.setAttribute('position', new THREE.Float32BufferAttribute(corners, 3)); fan.setIndex([0, 1, 2, 2, 1, 3]);
+  const wash = new THREE.Mesh(fan, new THREE.MeshBasicMaterial({ color: 0xffb64a, transparent: true, opacity: 0.17, side: THREE.DoubleSide, depthWrite: false, depthTest: false }));
+  wash.material.forceSinglePass = true; wash.renderOrder = 908; grown.add(wash);
   // a lamp and an eye, in line: where the white light comes from and where the green goes
   const lampLines = G.group(), outline2: V3[] = [[0, 0.0, 0.062], [0, 0.07, 0.024], [0, 0.092, 0.02], [0, 0.092, -0.02], [0, 0.07, -0.024], [0, 0.0, -0.062]];
   outline2.slice(1).forEach((p, i) => lampLines.add(G.rod(outline2[i], p, 0.0042, pale, 6)));
@@ -1006,14 +1081,31 @@ export function reflectionHologram(): Built {
   for (let i = 0; i < 12; i++) { for (const k of [-1, 1.15]) eyeLines.add(G.rod(lid(k, i / 12), lid(k, (i + 1) / 12), 0.0042, pale, 6)); eyeLines.add(G.rod(circle(0.022, i * Math.PI / 6), circle(0.022, (i + 1) * Math.PI / 6), 0.0038, pale, 6)); }
   eyeLines.add(stub(0.011, 0.002, pale, undefined, 16).rotateZ(T));
   const eye = new THREE.Mesh(weld(eyeLines), pale); eye.renderOrder = 911; slice.add(eye);
-  const marks = new THREE.Mesh(weld(mark), pale), leads = new THREE.Mesh(weld(lines), pale); marks.renderOrder = leads.renderOrder = 909; grown.add(leads);
+  // One wash of amber joins the sampled area to the cut edge. Keep the eye and lamp in ivory.
+  const amber = new THREE.MeshBasicMaterial({ color: 0xffb64a, transparent: true, depthTest: false, depthWrite: false });
+  const marks = new THREE.Mesh(weld(mark), amber), leads = new THREE.Mesh(weld(lines), amber); marks.renderOrder = leads.renderOrder = 909; grown.add(leads);
   const drawing = hush(G.group(marks, grown)); drawing.userData.noFit = true; drawing.visible = false; base.renderOrder = 907;
   root.add(drawing);
   // while the drawing is open the hall and the device step back into the dark behind it
   const dusk = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
-    uniforms: { uDusk: { value: 0 } }, transparent: true, depthTest: false, depthWrite: false,
-    vertexShader: 'varying vec2 vUp; void main() { vUp = position.xy; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-    fragmentShader: 'uniform float uDusk; varying vec2 vUp; void main() { gl_FragColor = vec4(0.004, 0.006, 0.009, mix(uDusk, 1.0, 0.85 * uDusk * max(smoothstep(0.55, 1.0, vUp.y), smoothstep(0.75, 1.0, vUp.x)))); }',
+    uniforms: { uDusk: { value: 0 }, uSpot: { value: new THREE.Vector3(...spot) } }, transparent: true, depthTest: false, depthWrite: false,
+    // Leave a pool of light over the sample. Project its centre and radius per vertex
+    // so it stays on the glass when the visitor circles the drawing or switches eyes.
+    vertexShader: /* glsl */ `
+      uniform vec3 uSpot;
+      varying vec2 vSample;
+      void main() {
+        vec4 centre = projectionMatrix * modelViewMatrix * vec4(uSpot, 1.0);
+        vec2 scale = vec2(projectionMatrix[0][0], projectionMatrix[1][1]) * length(modelViewMatrix[0].xyz);
+        vSample = (position.xy * centre.w - centre.xy) / scale;
+        gl_Position = vec4(position.xy, 0.0, 1.0);
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform float uDusk; varying vec2 vSample;
+      void main() {
+        float dim = mix(0.29, 1.0, smoothstep(0.05, 0.49, length(vSample)));
+        gl_FragColor = vec4(0.004, 0.006, 0.009, uDusk * dim);
+      }`,
   }));
   dusk.frustumCulled = false; dusk.renderOrder = 904; drawing.add(hush(dusk));
   // the slice grows out of the square
@@ -1022,17 +1114,18 @@ export function reflectionHologram(): Built {
   const UP = new THREE.Vector3(0, 1, 0), way = new THREE.Vector3(), spin = new THREE.Quaternion(), put = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1), from = new THREE.Vector3();
   const inside = (sine: number) => { const q = sine / 1.52; return q / Math.sqrt(1 - q * q); };
   // the hue of one wavelength at full strength, by the same steps as in the shader
-  const steps: [number, number[]][] = [[478, [0, 0.05, 0.16]], [502, [0.008, 0.31, 0.15]], [526, [0.03, 0.6, 0.06]], [546, [0.1, 0.76, 0.022]], [572, [0.34, 0.72, 0.01]]];
+  const steps: [number, number[]][] = [[478, [0, 0.05, 0.16]], [502, [0.008, 0.31, 0.19]], [526, [0.03, 0.6, 0.09]], [546, [0.1, 0.76, 0.022]], [572, [0.34, 0.72, 0.01]]];
   const shown = (w: number, c: THREE.Color) => {
     let i = 0; while (i < steps.length - 2 && w > steps[i + 1][0]) i++;
-    const q = THREE.MathUtils.smoothstep(w, steps[i][0], steps[i + 1][0]), v = steps[i][1].map((s, k) => s + (steps[i + 1][1][k] - s) * q), top = 0.8 / Math.max(...v);
-    return c.setRGB(v[0] * top, v[1] * top, v[2] * top);
+    const q = THREE.MathUtils.smoothstep(w, steps[i][0], steps[i + 1][0]);
+    c.fromArray(steps[i][1]).lerp(warm.fromArray(steps[i + 1][1]), q);
+    return c.multiplyScalar(0.8 / Math.max(c.r, c.g, c.b));
   };
   let last = -1, before = Number.NaN, size = 1, behindFor = 0;
   const warm = new THREE.Color();
   const settle = (a: number) => {
     if (a === last) return;
-    last = a; bail.rotation.x = -a; u.uLamp.value.copy(lampAt(a));
+    last = a; bail.rotation.x = -a; lampAt(a, u.uLamp.value);
     // in the slice: the same sum as in the plate, for a lamp and an eye far away and an object straight behind
     const deep = (q: number) => Math.sqrt(1.52 * 1.52 - q * q), sun = Math.sin(a), home = Math.sin(HOME), kz = (deep(0) + deep(home)) / 0.988, k0 = (home * home + kz * kz) / (2 * (sun * home + deep(sun) * kz));
     const out = -sun + home / k0, down = inside(sun), rise = inside(out), wave = 546 / k0;
@@ -1060,10 +1153,10 @@ export function reflectionHologram(): Built {
   settle(HOME);
   return {
     root, views: {
-      round: { at: [0.5, 1.15, 2.4], to: [0.02, 1.1, -0.2], fov: 36.5, play: 0.3, sway: { rate: 1.4, reach: 0.14, up: 0.6 } },
-      behind: { at: [1.28, 2.06, -2.35], to: [0.07, 1.19, 0], fov: 37, play: 0.3 },
-      layers: { at: [-0.86, 1.2, 2.5], to: [0.16, 1.02, 0.5], fov: 34, play: 0.35 },
-    }, inDark: 'better', glow: 0xffe2b4, view: [-16, 8], zoom: 1.17,
+      round: { at: [0.58, 1.18, 2.4], to: [0.025, 1.025, -0.2], keepWidth: true, fov: 30, play: 0.3, sway: { rate: 1.4, reach: 0.135, up: 0.4 } },
+      behind: { at: [1.67, 0.67, -1.85], to: [0.13, 1.11, 0], keepWidth: true, fov: 36, play: 0.18, sway: { rate: 0.85, reach: 0.065 } },
+      layers: { at: [-0.86, 1.2, 2.5], to: [0.26, 1.08, 0.5], keepWidth: true, fov: 41.5, play: 0.35 },
+    }, inDark: 'better', glow: 0xffe2b4, view: [-20, 2], zoom: 1.52, aimLift: 0.56,
     update: ({ t, lights, view }) => {
       const drawn = view === 'layers', dt = t - before; before = t;
       // the slice grows out of the plate as the visitor arrives. When the clock stands still it is simply there
@@ -1076,12 +1169,15 @@ export function reflectionHologram(): Built {
       const at = view && !drawn ? 0 : t % 19, ease = (x: number) => { const q = Math.min(1, Math.max(0, x)); return q * q * (3 - 2 * q); };
       settle(HOME + (AWAY - HOME) * (ease((at - 10) / 3.5) - ease((at - 14.7) / 3.5)));
       const night = 1 - lights;
-      u.uGain.value = (1.34 - 0.05 * lights) * (drawn ? 0.6 : 1); dusk.material.uniforms.uDusk.value = (0.84 - 0.1 * night) * size;
+      u.uRoom.value = 0.18 + 0.82 * lights;
+      u.uGain.value = (1.34 - 0.05 * lights) * (drawn ? 0.95 : 1); dusk.material.uniforms.uDusk.value = (0.93 - 0.035 * night) * size;
       shaft.material.uniforms.uGlow.value = 0.1 + 0.16 * (1 - lights);
       pool.material.uniforms.uGlow.value = 0.1 * (1 - lights);
       // in the dark the metal keeps a trace of the light of the hall, so that the stand can be told from the card
+      brass.emissive.setRGB(0.13 * night, 0.069 * night, 0.018 * night);
+      enamel.emissive.setRGB(0.18 * night, 0.15 * night, 0.1 * night);
       dark.emissive.setRGB(0.013 * night, 0.0125 * night, 0.0125 * night); steel.emissive.setRGB(0.026 * night, 0.027 * night, 0.029 * night); pane.uniforms.uDay.value = lights; grey.color.setHex(0x2c2c2e).lerp(warm.setHex(0x3d3d40), open);
-      grey.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night).lerp(warm.setRGB(0.012 + 0.022 * night, 0.011 + 0.0195 * night, 0.0095 + 0.015 * night), open); paper.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night);
+      grey.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night).lerp(warm.setRGB(0.024 + 0.045 * night, 0.022 + 0.04 * night, 0.018 + 0.029 * night), open); paper.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night);
     },
   };
 }
