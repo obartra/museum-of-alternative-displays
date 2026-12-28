@@ -63,6 +63,22 @@ export const patentMedia: Record<string, Media[]> = {
       },
       small: './media/parallax-barrier/patent-1-480.webp', large: './media/parallax-barrier/patent-1-1280.webp',
     },
+    {
+      id: 'patent-2', kind: 'drawing',
+      caption: 'A cinema without glasses, from Edmond Noaillon\'s patent of 1930. Above, the hall from the side, with its stepped seats. Below, the grid that stands before the screen. Its bands all run toward one point.',
+      alt: 'Line drawings: a cinema cut from the side with two flights of steps and lines of light, and a frame of slanting bands hung from cords.',
+      year: '1930',
+      width: 1071, height: 1280,
+      credit: {
+        author: 'Edmond H. V. Noaillon',
+        licence: 'Public domain',
+        source: 'https://patents.google.com/patent/US1772782A/en',
+        archive: 'Google Patents',
+        title: 'US patent 1,772,782, Art of making cinematographic projections, drawing sheet 1',
+        changes: 'Cropped, marks from the rest of the sheet painted out, resized',
+      },
+      small: './media/parallax-barrier/patent-2-480.webp', large: './media/parallax-barrier/patent-2-1280.webp',
+    },
   ],
   'lenticular': [
     {
@@ -504,6 +520,22 @@ export const patentMedia: Record<string, Media[]> = {
         changes: 'Cropped, marks from the rest of the sheet painted out, resized',
       },
       small: './media/cathode-ray-tube/patent-1-480.webp', large: './media/cathode-ray-tube/patent-1-1280.webp',
+    },
+    {
+      id: 'patent-2', kind: 'drawing',
+      caption: 'Boris Rosing\'s television receiver, from his United States patent, filed in 1911. Two magnets swing the beam of electrons across the glowing screen at the wide end. The plates in the neck shake it with the signal.',
+      alt: 'Line drawing: a glass tube on its side, wide at the left, with a coil above it, a ring in front of its neck and two plates inside.',
+      year: '1915',
+      width: 960, height: 1170,
+      credit: {
+        author: 'Boris Rosing',
+        licence: 'Public domain',
+        source: 'https://patents.google.com/patent/US1161734A/en',
+        archive: 'Google Patents',
+        title: 'US patent 1,161,734, Art of electric telescopy, drawing sheet 4',
+        changes: 'Cropped, marks from the rest of the sheet painted out, resized',
+      },
+      small: './media/cathode-ray-tube/patent-2-480.webp', large: './media/cathode-ray-tube/patent-2-1280.webp',
     },
   ],
   'retinal-display': [

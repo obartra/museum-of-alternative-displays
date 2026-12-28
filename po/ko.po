@@ -5766,32 +5766,44 @@ msgid "Built a cathode ray oscillograph at Strasbourg in 1897, the Braun tube. B
 msgstr "1897년 스트라스부르에서 음극선 오실로그래프, 곧 브라운관을 만들었습니다. 브리태니커는 이것을 최초의 오실로스코프라고 부릅니다."
 
 #: hall-2/cathode-ray-tube
-#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+#. People section: what Boris Rosing did. The names stand above this line.
 msgctxt "piece.cathode-ray-tube.people.2"
+msgid "Teacher at the Technological Institute in Saint Petersburg. In 1907 he applied for a patent on television with a cathode ray tube as the receiver. In 1911 his tube showed four white bars."
+msgstr "상트페테르부르크 공과대학의 교사였습니다. 1907년 음극선관을 수신기로 쓰는 텔레비전의 특허를 출원했습니다. 1911년 그의 관은 흰 띠 네 개를 보여 주었습니다."
+
+#: hall-2/cathode-ray-tube
+#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.3"
 msgid "Showed a television receiver built on a cathode ray tube, in Japan in 1926."
 msgstr "1926년 일본에서, 음극선관으로 만든 텔레비전 수상기를 선보였습니다."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Philo Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.3"
+msgctxt "piece.cathode-ray-tube.people.4"
 msgid "His team at 202 Green Street, San Francisco, sent its first television picture on 7 September 1927. California Historical Landmark 941 calls it the first all-electronic television image."
 msgstr "샌프란시스코 그린 스트리트 202번지의 그의 연구진이 1927년 9월 7일에 첫 텔레비전 영상을 보냈습니다. 캘리포니아 역사 기념물 941호는 이것을 최초의 완전 전자식 텔레비전 영상이라고 부릅니다."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Elma Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.4"
+msgctxt "piece.cathode-ray-tube.people.5"
 msgid "Known as Pem. On the laboratory team she kept the logbooks, made drawings and spot welded tube elements. Hers was among the first faces it sent, the Associated Press reported, citing Donald G. Godfrey."
 msgstr "펨이라는 이름으로 알려져 있습니다. 연구실 팀에서 실험 일지를 기록하고, 도면을 그리고, 관의 부품을 점용접했습니다. AP 통신은 Donald G. Godfrey를 인용해, 이 방식이 처음 보낸 얼굴 가운데 하나가 그녀의 얼굴이었다고 보도했습니다."
 
 #: hall-2/cathode-ray-tube
+#. People section: what Vladimir Zworykin did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.6"
+msgid "Worked with Rosing as a student and moved to the United States. At Westinghouse in 1929 he showed television received on a cathode ray tube of his own, which he named the kinescope."
+msgstr "학생 때 로징과 함께 일했고, 미국으로 건너갔습니다. 1929년 웨스팅하우스에서 자신이 만든 음극선관으로 받는 텔레비전을 보여 주고, 그 관을 키네스코프라고 불렀습니다."
+
+#: hall-2/cathode-ray-tube
 #. People section: what Marie Van Brittan Brown, Albert Brown did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.5"
+msgctxt "piece.cathode-ray-tube.people.7"
 msgid "A nurse in New York and her husband, an electronics technician. Their home security system of 1966 showed the caller on a television monitor, through a camera sliding between four peepholes. Patented in 1969."
 msgstr "뉴욕의 간호사와 전자 기술자인 남편입니다. 두 사람이 1966년에 고안한 가정용 보안 장치는 네 개의 구멍 사이를 오르내리는 카메라로 찾아온 사람을 텔레비전 모니터에 비추었습니다. 특허는 1969년에 등록되었습니다."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Mark Dean did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.6"
+msgctxt "piece.cathode-ray-tube.people.8"
 msgid "Engineer at IBM. Two of his three patents on the IBM personal computer are for the adapters that drove its monochrome and its colour monitor."
 msgstr "IBM의 기술자입니다. IBM 개인용 컴퓨터에 관한 그의 특허 세 건 가운데 두 건은 흑백 모니터와 컬러 모니터를 구동하는 어댑터에 관한 것입니다."
 
@@ -5902,6 +5914,18 @@ msgstr "컬러 수상관의 바탕이 된 생각. 알프레드 슈뢰더가 RCA�
 msgctxt "piece.cathode-ray-tube.media.patent-1.alt"
 msgid "Line drawings: a picture tube with three guns in its neck and coils round it, three beams crossing at a plate before a screen, and an enlargement labelled with colours."
 msgstr "선 그림: 목에 전자총 세 개가 있고 코일이 둘린 수상관, 화면 앞의 판에서 엇갈리는 세 줄기의 빔, 색 이름이 적힌 확대 그림."
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.patent-2.caption"
+msgid "Boris Rosing's television receiver, from his United States patent, filed in 1911. Two magnets swing the beam of electrons across the glowing screen at the wide end. The plates in the neck shake it with the signal."
+msgstr "보리스 로징의 텔레비전 수신기. 1911년에 출원한 미국 특허에서. 자석 두 개가 넓은 쪽 끝의 빛나는 화면 위로 전자빔을 움직입니다. 목 부분의 판들은 신호에 맞춰 빔을 떨게 합니다."
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.patent-2.alt"
+msgid "Line drawing: a glass tube on its side, wide at the left, with a coil above it, a ring in front of its neck and two plates inside."
+msgstr "선 그림: 옆으로 누운 유리관. 왼쪽이 넓고, 위에 코일, 목 앞에 고리, 안에 판 두 개가 있다."
 
 #: hall-2/neon-sign
 #. Name of a piece.
@@ -7432,6 +7456,12 @@ msgstr "HP 어소시에이츠에서 고체 디스플레이 부문을 관리했�
 msgctxt "piece.led-display.people.2"
 msgid "Made efficient blue LEDs in Japan. Full-colour screens followed, and so did the 2014 Nobel Prize in Physics."
 msgstr "일본에서 효율 좋은 파란 LED를 만들었습니다. 풀 컬러 화면이 뒤따랐고, 2014년 노벨 물리학상도 뒤따랐습니다."
+
+#: hall-3/led-display
+#. People section: what Henry Round, Oleg Losev did. The names stand above this line.
+msgctxt "piece.led-display.people.3"
+msgid "Saw silicon carbide glow when a current ran through it, Round in 1907 and Losev in Russia in the 1920s. Nikolay Zheludev credits Round with the effect and Losev with the LED."
+msgstr "전류가 흐르는 탄화규소가 빛나는 것을 보았습니다. 라운드는 1907년에, 로세프는 1920년대 러시아에서였습니다. 니콜라이 젤루데프는 현상을 라운드의 공으로, LED를 로세프의 공으로 꼽습니다."
 
 #: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12648,6 +12678,18 @@ msgid "Suggested the principle in 1896, in the French journal Cosmos. A paper of
 msgstr "1896년 프랑스 학술지 Cosmos에서 이 원리를 제시했습니다. 1952년의 한 논문은 시차 장벽이 일반적으로 그의 것으로 여겨진다고 말합니다."
 
 #: hall-7/parallax-barrier
+#. People section: what Edmond Noaillon did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.3"
+msgid "In Belgium he applied in 1927 for a patent on a barrier whose bands fan out from one point, for a cinema audience. Barry Blundell calls him its largely unrecognised inventor."
+msgstr "1927년 벨기에에서, 한 점에서 부채꼴로 퍼지는 띠로 된 장벽의 특허를 영화관 관객을 위해 출원했습니다. 배리 블런델은 그를 거의 인정받지 못한 발명자라고 부릅니다."
+
+#: hall-7/parallax-barrier
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.4"
+msgid "With co-workers he hung such a barrier, of about 30,000 enamelled copper wires, in a Moscow cinema in 1941. About 500,000 people saw a film there without glasses in four months, Blundell writes."
+msgstr "1941년 동료들과 함께 모스크바의 한 영화관에 약 30,000가닥의 에나멜 구리선으로 만든 이런 장벽을 걸었습니다. 넉 달 동안 약 500,000명이 그곳에서 안경 없이 영화 한 편을 보았다고 블런델은 씁니다."
+
+#: hall-7/parallax-barrier
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.parallax-barrier.view.spot.label"
 msgid "Stand in front"
@@ -12682,6 +12724,18 @@ msgstr "프레더릭 아이브스의 시차 입체 그림. 그의 1903년 특허
 msgctxt "piece.parallax-barrier.media.patent-1.alt"
 msgid "Line drawings: a bellows camera from above, rays from a ball and a cube crossing at its lens, small diagrams of prisms, and a ruled plate from front and side."
 msgstr "선 그림: 위에서 본 주름상자 카메라, 렌즈에서 엇갈리는 공과 정육면체의 광선, 프리즘의 작은 도해, 앞과 옆에서 본 줄 그은 판."
+
+#: hall-7/parallax-barrier
+#. Caption of a picture or film from an archive.
+msgctxt "piece.parallax-barrier.media.patent-2.caption"
+msgid "A cinema without glasses, from Edmond Noaillon's patent of 1930. Above, the hall from the side, with its stepped seats. Below, the grid that stands before the screen. Its bands all run toward one point."
+msgstr "안경 없는 영화관. 에드몽 노아용의 1930년 특허에서. 위는 계단식 좌석이 있는 상영관을 옆에서 본 모습입니다. 아래는 스크린 앞에 서는 격자입니다. 띠는 모두 한 점을 향합니다."
+
+#: hall-7/parallax-barrier
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.parallax-barrier.media.patent-2.alt"
+msgid "Line drawings: a cinema cut from the side with two flights of steps and lines of light, and a frame of slanting bands hung from cords."
+msgstr "선 그림: 계단이 두 층 있는 영화관을 옆에서 자른 모습과 빛의 선, 그리고 줄에 매달린 비스듬한 띠의 틀."
 
 #: hall-7/lenticular
 #. Name of a piece.
@@ -12784,6 +12838,12 @@ msgstr "스위스 라퍼스빌의 안과 의사. 1912년에 작은 렌즈의 판
 msgctxt "piece.lenticular.people.2"
 msgid "Artist in New York. His lenticular prints carry text that changes as the visitor walks past. In one, Black Imitates White becomes White Imitates Black."
 msgstr "뉴욕의 미술가. 그의 렌티큘러 인쇄 작품에는 관람객이 앞을 지나가면 바뀌는 글이 들어 있습니다. 한 작품에서는 Black Imitates White(검정이 하양을 흉내 낸다)가 White Imitates Black(하양이 검정을 흉내 낸다)으로 바뀝니다."
+
+#: hall-7/lenticular
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.lenticular.people.3"
+msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
+msgstr "안경 없이 보는 그의 모스크바 영화관은 1947년 2월 20일 「로빈슨 크루소」로 다시 문을 열었습니다. 철선 장벽은 렌즈 판으로 바뀌었고 훨씬 밝은 영상이 가능해졌다고 배리 블런델은 씁니다."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -13050,20 +13110,26 @@ msgid "Painter, born in Birmingham and raised in Kenya. She made holograms as ar
 msgstr "버밍엄에서 태어나 케냐에서 자란 화가. 1968년부터 홀로그램을 미술로 만들었고, 한 해 뒤에 전시했습니다."
 
 #: hall-7/holography
-#. People section: what Stephen Benton, Mary Lou Jepsen did. The names stand above this line.
+#. People section: what Victor Komar did. The names stand above this line.
 msgctxt "piece.holography.people.5"
+msgid "In Moscow in 1976 he showed a holographic film in one colour, of a woman with a bouquet. Four people could watch at a time, Eduardo Kac writes. A colour film followed in 1984."
+msgstr "1976년 모스크바에서 꽃다발을 든 여성을 담은 한 가지 색의 홀로그래피 영화를 보여 주었습니다. 한 번에 네 사람이 볼 수 있었다고 에두아르두 카츠는 씁니다. 1984년에는 컬러 영화가 뒤따랐습니다."
+
+#: hall-7/holography
+#. People section: what Stephen Benton, Mary Lou Jepsen did. The names stand above this line.
+msgctxt "piece.holography.people.6"
 msgid "Jepsen's master's thesis of 1989, supervised by Benton at the MIT Media Lab, set out the design and implementation of a holographic video display."
 msgstr "1989년 MIT 미디어랩에서 벤턴의 지도를 받아 쓴 젭슨의 석사 논문은 홀로그래피 동영상 디스플레이의 설계와 구현을 제시했습니다."
 
 #: hall-7/holography
 #. People section: what Ali Javan did. The names stand above this line.
-msgctxt "piece.holography.people.6"
+msgctxt "piece.holography.people.7"
 msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Most holograms are recorded with lasers."
 msgstr "테헤란에서 태어났습니다. 1960년 벨 연구소에서 윌리엄 베넷, 돈 헤리엇과 함께 헬륨 네온 레이저를 작동시켰습니다. MIT News는 이것을 최초의 기체 레이저라고 합니다. 대부분의 홀로그램은 레이저로 기록합니다."
 
 #: hall-7/holography
 #. People section: what Nasser Peyghambarian, Pierre-Alexandre Blanche did. The names stand above this line.
-msgctxt "piece.holography.people.7"
+msgctxt "piece.holography.people.8"
 msgid "At the University of Arizona in 2010 their group showed a rewritable hologram: a sheet of polymer took a new colour picture every two seconds. In 2008 it took four minutes."
 msgstr "2010년 애리조나 대학교에서, 두 사람의 연구진이 다시 쓸 수 있는 홀로그램을 선보였습니다. 고분자 시트가 2초마다 새 컬러 영상을 담았습니다. 2008년에는 4분이 걸렸습니다."
 
@@ -13248,8 +13314,14 @@ msgid "With Protas she made emulsions for Denisyuk and coated his plates. He jud
 msgstr "프로타스와 함께 데니슈크를 위해 유제를 만들고 건판에 발랐습니다. 드미트리 스타셀코는 데니슈크가 두 사람의 지원을 가장 중요한 것으로 여겼다고 씁니다. 두 사람은 1975년에 V. I. 미하일로바와 함께 홀로그램용 건판에 관한 논문을 발표했습니다."
 
 #: hall-7/reflection-hologram
-#. People section: what Gabriel Lippmann did. The names stand above this line.
+#. People section: what Dmitry Staselko did. The names stand above this line.
 msgctxt "piece.reflection-hologram.people.4"
+msgid "With a ruby laser he recorded holograms of a living subject, in a paper of 1968 written with Smirnov and Denisyuk. Denisyuk writes that sitters had to wear blue lipstick."
+msgstr "스미르노프, 데니슈크와 함께 쓴 1968년 논문에서 루비 레이저로 살아 있는 대상의 홀로그램을 기록했습니다. 데니슈크는 모델이 파란 립스틱을 발라야 했다고 씁니다."
+
+#: hall-7/reflection-hologram
+#. People section: what Gabriel Lippmann did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.5"
 msgid "Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work."
 msgstr "색을 유제 속 정상파의 층으로 기록했고, 이 일로 1908년 노벨 물리학상을 받았습니다. 데니슈크는 이 연구를 바탕으로 삼았습니다."
 
@@ -17326,6 +17398,84 @@ msgstr "데니슈크는 1963년의 공동 논문을 R. R. 프로타스의 이름
 msgctxt "person.yulia-krakau.about.1"
 msgid "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3."
 msgstr "레닌그라드 국립 광학 연구소의 과학 사진 실험실에서 이바 프로타스와 함께 일했습니다. 2024년 Habr에 alexandrakilov라는 이름으로 실린 러시아 홀로그래피의 역사는 소련 최초의 홀로그램용 건판인 미크라트 VR, LOI-2, LOI-3을 두 사람의 업적으로 꼽습니다."
+
+#: people
+#. About Edmond Noaillon, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.edmond-noaillon.about.1"
+msgid "His full name was Edmond Henri Victor Noaillon. His patent, applied for in Belgium on 27 December 1927, shows a cinema with stepped seats and a grid of slanting bands before the screen. The grid swings about the point where the bands meet."
+msgstr "온 이름은 에드몽 앙리 빅토르 노아용입니다. 1927년 12월 27일 벨기에에서 출원한 그의 특허는 계단식 좌석이 있는 영화관과 스크린 앞에 놓인 비스듬한 띠의 격자를 보여 줍니다. 격자는 띠들이 만나는 점을 중심으로 흔들립니다."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.1"
+msgid "Barry Blundell writes that his barrier of wires weighed about six tons and hung before a screen of 5 by 3 metres. He described the cinema in the journal American Cinematographer in May 1941. War closed it in June."
+msgstr "배리 블런델은 그의 철선 장벽이 약 6톤이었고 5×3미터 스크린 앞에 걸려 있었다고 씁니다. 이바노프는 1941년 5월 잡지 American Cinematographer에 이 영화관을 소개했습니다. 6월에 전쟁으로 문을 닫았습니다."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.2"
+msgid "Blundell names B. T. Ivanov, E. F. Savchenko and N. A. Valyus as Semyon Ivanov's co-workers."
+msgstr "블런델은 그의 동료로 B. T. 이바노프, E. F. 사브첸코, N. A. 발류스를 꼽습니다."
+
+#: people
+#. About Victor Komar, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.victor-komar.about.1"
+msgid "He worked at NIKFI, the institute of cinema and photography in Moscow, and described the research with O. I. Ioshin in the SMPTE Journal in 1980. Eduardo Kac writes that by Yuri Denisyuk's account of 1990 it had been cut short for want of money."
+msgstr "모스크바의 영화 사진 연구소 NIKFI에서 일했고, 1980년 O. I. 이오신과 함께 SMPTE Journal에 이 연구를 설명했습니다. 에두아르두 카츠는 1990년 유리 데니슈크에게서 연구가 돈이 모자라 중단되었다는 말을 들었다고 씁니다."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.1"
+msgid "Born in Saint Petersburg, he worked at the Technological Institute there until 1917. He began in 1902 to try cathode ray tubes for pictures. Drums of mirrors scanned the scene at the sending end, so only his receiver was electronic."
+msgstr "상트페테르부르크에서 태어나 1917년까지 그곳 공과대학에서 일했습니다. 1902년부터 음극선관으로 영상을 만들려 했습니다. 보내는 쪽에서는 거울 드럼이 장면을 훑었으므로, 수신기만 전자식이었습니다."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.2"
+msgid "He was arrested in 1931 and exiled to the north for three years. He died in Arkhangelsk."
+msgstr "1931년에 체포되어 3년 동안 북쪽으로 유배되었습니다. 아르한겔스크에서 세상을 떠났습니다."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.1"
+msgid "Born in Murom in 1888 or 1889, as the sources differ, he graduated in Saint Petersburg in 1912. He settled in the United States in 1919, joined Westinghouse in 1920 and moved to RCA in 1929. He died in 1982."
+msgstr "무롬에서 태어났고, 태어난 해는 자료에 따라 1888년 또는 1889년입니다. 1912년 상트페테르부르크에서 졸업했습니다. 1919년 미국에 자리 잡고 1920년 웨스팅하우스에 들어갔으며 1929년 RCA로 옮겼습니다. 1982년에 세상을 떠났습니다."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.2"
+msgid "He and Philo Farnsworth both claimed electronic television. The Indiana Historical Bureau writes that the Patent Office ruled for Farnsworth against RCA. The memoir of the National Academy of Sciences credits Zworykin with the iconoscope, a camera tube, and does not name Farnsworth."
+msgstr "그와 필로 판즈워스는 저마다 전자식 텔레비전을 자기 것이라고 주장했습니다. 인디애나 역사국은 특허청이 RCA가 아니라 판즈워스의 손을 들어 주었다고 씁니다. 미국 국립과학원의 회고록은 카메라관인 아이코노스코프를 즈보리킨의 업적으로 꼽고, 판즈워스는 언급하지 않습니다."
+
+#: people
+#. About Henry Round, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.henry-round.about.1"
+msgid "He was an assistant to Guglielmo Marconi. His note of 24 lines, in Electrical World in February 1907, was signed from New York. It reported a bright glow from a crystal of carborundum. Nikolay Zheludev found nothing more by him on the subject."
+msgstr "굴리엘모 마르코니의 조수로 일했습니다. 1907년 2월 Electrical World에 실린 24줄짜리 글은 뉴욕에서 서명한 것입니다. 카보런덤 결정이 밝게 빛난다고 알리는 내용이었습니다. 니콜라이 젤루데프는 이 주제에 관한 그의 다른 글을 찾지 못했습니다."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.1"
+msgid "He worked at a radio laboratory in Nizhny Novgorod and later as a technician in Leningrad. He published on the glow from 1927. A patent filed that year, for a light relay, meant it for fast signals and for sending pictures."
+msgstr "니즈니노브고로드의 무선 연구소에서, 나중에는 레닌그라드에서 기술자로 일했습니다. 1927년부터 이 빛에 관한 글을 발표했습니다. 같은 해에 출원한 빛 릴레이 특허는 이 빛을 빠른 신호와 영상 전송에 쓰려는 것이었습니다."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.2"
+msgid "The Ioffe Institute gave him a candidate's degree, comparable to a PhD, without a thesis in 1938. He died during the siege of Leningrad."
+msgstr "1938년 이오페 연구소가 논문 없이 박사에 견줄 만한 준박사 학위를 주었습니다. 레닌그라드 포위전 중에 세상을 떠났습니다."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.1"
+msgid "He worked with Yuri Denisyuk at the State Optical Institute in Leningrad. Sean Johnston credits him with the pulsed lasers that made portraits of people possible in the late 1960s."
+msgstr "레닌그라드 국립 광학 연구소에서 유리 데니슈크와 함께 일했습니다. 숀 존스턴은 1960년대 말 사람의 초상을 가능하게 한 펄스 레이저를 그의 업적으로 꼽습니다."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.2"
+msgid "A history on Habr credits him and Arkady Smirnov with the beginnings of such portraits. In 2011 he published an account of the first holograms from Denisyuk's laboratory diary."
+msgstr "Habr에 실린 역사 글은 이런 초상의 시작을 그와 아르카디 스미르노프의 공으로 꼽습니다. 2011년 스타셀코는 데니슈크의 실험 일지를 바탕으로 첫 홀로그램들의 이야기를 발표했습니다."
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

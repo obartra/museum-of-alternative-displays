@@ -295,6 +295,22 @@ writing opened the sources and tried to prove the text wrong. Its findings chang
 - **His institute** is called the Leningrad Institute of Fine Mechanics and Optics, as ITMO University's own history
   has it in English. Optica says Precision Mechanics.
 
+## 28 December 2026: Soviet and Russian displays
+
+Eight people were added to six labels, from `docs/proposals/soviet-and-russian-displays.md`.
+
+- **Ivanov and Noaillon.** Ivanov built the cinema and Noaillon the barrier. Both are named, and Barry Blundell is the
+  witness for Noaillon being its inventor. The first day of the cinema is disputed, 14 January or 4 February 1941, so the
+  label gives the year.
+- **Komar.** His own paper of 1977 would not open. Eduardo Kac is the witness. Reports differ on the length of the film,
+  so the label leaves it out.
+- **Rosing.** Only his receiver was electronic, and his account says so.
+- **Zworykin.** He and Farnsworth each claimed electronic television. His account gives the ruling of the Patent Office from
+  the Indiana Historical Bureau and the credit of the National Academy of Sciences, and says that the Academy does not
+  name Farnsworth. His year of birth is 1888 in one source and 1889 in another, so his plate has no years.
+- **Round and Losev.** Nikolay Zheludev divides the credit between them, and he is named.
+- **Theremin** is left out until a document of 1926 or 1927 is found.
+
 ## Ideas kept for later
 
 Two guided lines were proposed and set aside for now: **The move east**, on how the making of screens moved from

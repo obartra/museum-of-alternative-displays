@@ -1,6 +1,6 @@
 # Portraits
 
-The labels name 189 people, and 157 of them have a portrait on the site. Each person has a place for one, and the place stays empty until a picture is added by hand. Nothing in the build fetches a picture. `PORTRAITS-TODO.md` lists everyone still waiting, sorted by what each one needs.
+The labels name 197 people, and 157 of them have a portrait on the site. Each person has a place for one, and the place stays empty until a picture is added by hand. Nothing in the build fetches a picture. `PORTRAITS-TODO.md` lists everyone still waiting, sorted by what each one needs.
 
 The portraits on the site are pen drawings made with an AI image model. There are two kinds, and the line beside each one says which.
 
@@ -65,6 +65,8 @@ Take the picture from the person's own article or file page, where the caption s
 | Person | Piece | The right person | On the site | Save the picture as |
 |---|---|---|---|---|
 | Ferdinand Braun | Cathode ray tube | Built the first cathode ray tube, in Germany in 1897. | yes | `public/people/ferdinand-braun.webp` |
+| Boris Rosing | Cathode ray tube | Борис Розинг. Taught at the Technological Institute in Saint Petersburg and patented a cathode ray tube receiver in 1907. Born 1869, died 1933. |  | `public/people/boris-rosing.jpg` |
+| Vladimir Zworykin | Cathode ray tube | Владимир Зворыкин. The engineer of Westinghouse and RCA, of the iconoscope and the kinescope. Died 1982. |  | `public/people/vladimir-zworykin.jpg` |
 | Kenjiro Takayanagi | Cathode ray tube | Showed a television receiver built on a cathode ray tube, in Japan in 1926. | yes | `public/people/kenjiro-takayanagi.webp` |
 | Philo Farnsworth | Cathode ray tube | Sent the first all-electronic television picture, in San Francisco in 1927. | yes | `public/people/philo-farnsworth.webp` |
 | Elma Farnsworth | Cathode ray tube | Known as Pem. She worked in Philo Farnsworth's laboratories, where she made the technical drawings for his experiments. Her face was among the first that his system sent. | yes | `public/people/elma-farnsworth.webp` |
@@ -102,6 +104,8 @@ Take the picture from the person's own article or file page, where the caption s
 | Person | Piece | The right person | On the site | Save the picture as |
 |---|---|---|---|---|
 | Howard Borden | LED display | Designed the Hewlett-Packard numeric indicator of 1969. | yes | `public/people/howard-borden.webp` |
+| Henry Round | LED display | Henry Joseph Round, assistant to Marconi, who reported the glow of carborundum in 1907. |  | `public/people/henry-round.jpg` |
+| Oleg Losev | LED display | Олег Лосев. Radio technician of Nizhny Novgorod and Leningrad. Born 1903, died 1942. |  | `public/people/oleg-losev.jpg` |
 | Gerald Pighini | LED display | Designed the Hewlett-Packard numeric indicator of 1969. | yes | `public/people/gerald-pighini.webp` |
 | Isamu Akasaki | LED display | Made efficient blue LEDs in Japan. Full-colour screens followed, and so did the 2014 Nobel Prize in Physics. | yes | `public/people/isamu-akasaki.webp` |
 | Hiroshi Amano | LED display | Made efficient blue LEDs in Japan. Full-colour screens followed, and so did the 2014 Nobel Prize in Physics. | yes | `public/people/hiroshi-amano.webp` |
@@ -218,6 +222,8 @@ Take the picture from the person's own article or file page, where the caption s
 | Charles Harrison | Stereoscope and 3D glasses | The industrial designer of Chicago, 1931 to 2018, who redesigned the View-Master in 1958. A common name. | yes | `public/people/charles-harrison.webp` |
 | Frederic Ives | Parallax barrier | Frederic Eugene Ives, the father. His son Herbert Ives also worked on 3D pictures. | yes | `public/people/frederic-ives.webp` |
 | Auguste Berthier | Parallax barrier | Described the principle in 1896. |  | `public/people/auguste-berthier.jpg` |
+| Edmond Noaillon | Parallax barrier | Edmond Henri Victor Noaillon, who patented a barrier for cinemas in Belgium in 1927. |  | `public/people/edmond-noaillon.jpg` |
+| Semyon Ivanov | Parallax barrier, Lenticular display | Семён Павлович Иванов. Built the cinema without glasses in Moscow in 1941. A very common name. |  | `public/people/semyon-ivanov.jpg` |
 | Walter Hess | Lenticular display | Walter Rudolf Hess, the eye doctor of Rapperswil who filed the 1912 patent and later won a Nobel Prize. | yes | `public/people/walter-hess.webp` |
 | Hank Willis Thomas | Lenticular display | Artist in New York. His lenticular prints carry text that changes as the visitor walks past. In one, Black Imitates White becomes White Imitates Black. | yes | `public/people/hank-willis-thomas.webp` |
 | Gabriel Lippmann | Integral imaging | Proposed it in France in 1908 and called it integral photography. | yes | `public/people/gabriel-lippmann.webp` |
@@ -227,7 +233,9 @@ Take the picture from the person's own article or file page, where the caption s
 | Yuri Denisyuk | Reflection hologram, Holography | Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. |  | `public/people/yuri-denisyuk.jpg` |
 | Iva Protas | Reflection hologram | Emulsion chemist at the State Optical Institute in Leningrad, Ива Рувимовна Протас. Her papers are cited under I. R. or R. R. Protas. |  | `public/people/iva-protas.jpg` |
 | Yulia Krakau | Reflection hologram | Emulsion chemist at the State Optical Institute in Leningrad, Юлия Александровна Кракау. |  | `public/people/yulia-krakau.jpg` |
+| Dmitry Staselko | Reflection hologram | Дмитрий Иванович Стаселько. Worked with Denisyuk at the State Optical Institute. |  | `public/people/dmitry-staselko.jpg` |
 | Margaret Benyon | Holography | Painter, born in Birmingham and raised in Kenya. She made holograms as art from 1968 and showed them a year later. | yes | `public/people/margaret-benyon.webp` |
+| Victor Komar | Holography | Виктор Комар. Showed holographic films at NIKFI in Moscow. A common name. |  | `public/people/victor-komar.jpg` |
 | Stephen Benton | Holography | The first holographic video display was built in Benton's group at the MIT Media Lab in 1989. Jepsen's thesis of that year sets out its design. | yes | `public/people/stephen-benton.webp` |
 | Mary Lou Jepsen | Holography | The first holographic video display was built in Benton's group at the MIT Media Lab in 1989. Jepsen's thesis of that year sets out its design. | yes | `public/people/mary-lou-jepsen.webp` |
 | Ali Javan | Holography | Born in Tehran. At Bell Laboratories in 1960 he, William Bennett and Don Herriott ran the first gas laser, the first to give a steady beam. Laser light is what holograms are made with. | yes | `public/people/ali-javan.webp` |
