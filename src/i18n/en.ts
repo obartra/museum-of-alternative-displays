@@ -198,7 +198,7 @@ export const en = {
   'about.room': 'The building',
   'about.room.1': 'The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block.',
   'about.room.2': 'Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One switch, marked Daylight, turns day into night.',
-  'about.room.3': 'The building is imagined and the view from its windows is painted, not photographed. The mountain is real.',
+  'about.room.3': 'The building is imagined. The view from its windows is of a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn half as large again as it looks from there.',
 
   'walk.title': 'Walk the museum',
   'walk.lead': 'Seven halls. Walk through them in order, or go straight to a piece.',

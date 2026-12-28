@@ -18,6 +18,7 @@ const save = (path, url) => writeFileSync(path, Buffer.from(url.split(',')[1], '
 const browser = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const open = async () => {
   const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1 });
+  await page.clock.setFixedTime(new Date(2026, 0, 1, 12, 38, 56));
   page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
   await page.goto(`${base}#cutouts`, { waitUntil: 'load' });
   await page.waitForSelector('body[data-ready="1"]', { timeout: 120000 });

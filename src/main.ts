@@ -32,6 +32,7 @@ import { markSvg } from './mark';
 import { CUBE, FILTER, GLASSES, LEFT, LIGHTS, RESET, RIGHT, SEARCH, WALK, bareKey, daylightKey, fullKey, nameFullKey } from './icons';
 import { openBare, onTap } from './bare';
 import { arrowScrolls, keyTaken, pressOn } from './hands';
+import { turnPage } from './dusk';
 import { calm as lowPower, setCalm, spread, wantsBeyond } from './beyond';
 import type { Stage } from './three/stage';
 
@@ -53,14 +54,17 @@ const three = () => Promise.all([import('./three/runtime'), typed()]).then(([run
 const hallColour = (n: number) => getComputedStyle(root).getPropertyValue(`--h${n}`).trim();
 
 // ---------- daylight: one switch for the whole building, day or night ----------
+/** Whether the sky may take its time. Whoever asked for less motion, or for a page that spares the battery, gets the other light at once. */
+const unhurried = () => !matchMedia('(prefers-reduced-motion: reduce)').matches && !lowPower();
 let lightsOn = true;
 try { lightsOn = localStorage.getItem('lights') !== 'off'; } catch { /* storage is optional */ }
 const lightListeners = new Set<(on: boolean, remember: boolean) => void>();
+/** Told when the page itself has gone over to its night or its day colours, some way into the turn of the sky. */
+const pageListeners = new Set<(on: boolean) => void>();
 let preferredLights = lightsOn;
 function setLights(on: boolean, remember = true): void {
   lightsOn = on;
-  root.dataset.lights = on ? 'on' : 'off';
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', on ? '#e8e9e3' : '#08101a');
+  turnPage(on, !unhurried(), (now) => { for (const fn of pageListeners) fn(now); });
   if (remember) {
     preferredLights = on;
     try { localStorage.setItem('lights', on ? 'on' : 'off'); } catch { /* fine */ }
@@ -359,7 +363,27 @@ const ROOM_SIZES = '(min-width: 900px) 56vw, 100vw';
 /** The long hall of the walk, seen from its door. */
 const hallPic = (w: 800 | 1600, on = lightsOn) => `./walk-${on ? 'day' : 'night'}-${w}.webp`;
 const hallPicSet = (on = lightsOn) => `${hallPic(800, on)} 800w, ${hallPic(1600, on)} 1600w`;
-lightListeners.add((on) => {
+/**
+ * Show a picture by its other light. In sight, it does not jump: the picture it was stays behind while the picture it
+ * becomes comes up over it, as slowly as the page around it changes. Out of sight, it is only swapped.
+ */
+function relit(img: HTMLImageElement, src: string, set?: string): void {
+  const frame = img.parentElement, was = img.currentSrc, box = img.getBoundingClientRect();
+  if (frame && was && unhurried() && box.bottom > 0 && box.top < innerHeight && box.width) {
+    frame.classList.add('is-relit'); frame.style.setProperty('--was', `url("${was}")`);
+    img.style.transition = 'none'; img.style.opacity = '0';
+    void img.offsetWidth;
+    img.style.transition = 'opacity 1.8s ease';
+    const up = () => { img.style.opacity = ''; window.setTimeout(() => { if (img.style.opacity !== '') return; img.style.transition = ''; frame.classList.remove('is-relit'); frame.style.removeProperty('--was'); }, 1900); };
+    if (set) img.srcset = set;
+    img.src = src;
+    if (img.decode) img.decode().then(up, up); else up();
+    return;
+  }
+  if (set) img.srcset = set;
+  img.src = src;
+}
+pageListeners.add((on) => {
   const backdrop = document.querySelector<HTMLImageElement>('img.beyond--still');
   if (backdrop && !backdrop.dataset.poster) {
     if (backdrop.srcset) backdrop.srcset = roomSet(on);
@@ -367,22 +391,10 @@ lightListeners.add((on) => {
   }
   for (const img of document.querySelectorAll<HTMLImageElement>('img[data-poster]')) {
     const id = img.dataset.poster!;
-    img.srcset = posterSet(id, on); img.src = poster(id, 760, on);
+    if (img === backdrop) { img.srcset = posterSet(id, on); img.src = poster(id, 760, on); } else relit(img, poster(id, 760, on), posterSet(id, on));
   }
-  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-room]')) {
-    // the room does not jump from day to night: the picture it was stays behind while the picture it becomes comes up over it
-    const frame = img.parentElement, was = img.currentSrc;
-    if (frame && was && !motion.matches) {
-      frame.style.backgroundImage = `url("${was}")`;
-      img.style.transition = 'none'; img.style.opacity = '0';
-      void img.offsetWidth;
-      img.style.transition = '';
-    }
-    img.srcset = roomSet(on); img.src = room(1200, on);
-    const up = () => { img.style.opacity = ''; };
-    if (img.decode) img.decode().then(up, up); else up();
-  }
-  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-hallpic]')) { img.srcset = hallPicSet(on); img.src = hallPic(800, on); }
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-room]')) relit(img, room(1200, on), roomSet(on));
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-hallpic]')) relit(img, hallPic(800, on), hallPicSet(on));
 });
 
 /** How wide a tile's picture is drawn: two to a row on a phone. The page that opens this one asks for the first picture early with the same words. */
@@ -957,7 +969,7 @@ ${step === undefined ? '' : visitBand(step)}
   document.addEventListener('keydown', onKey);
   const onBack = () => setFull(false, true);
   window.addEventListener('popstate', onBack);
-  const relight = (on: boolean, remember: boolean) => { if (remember) shareLight = true; if (live) stage?.setLights(on); say(on); syncPicture(); };
+  const relight = (on: boolean, remember: boolean) => { if (remember) shareLight = true; if (live) stage?.setLights(on, !unhurried()); say(on); syncPicture(); };
   lightListeners.add(relight);
   // An automatic start waits for the poster, an idle turn and an actual view of the piece.
   // Returning to a scrolled label or switching tabs should not build a model nobody can see.
@@ -1211,6 +1223,7 @@ function about(): void {
       <p>${tx('about.room.1')}</p>
       <p>${tx('about.room.2')}</p>
       <p>${tx('about.room.3')}</p>
+      <p class="small muted">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org/">Overture Maps</a>, <a href="https://www.scne.es/">scne.es</a>, <a href="https://www.icgc.cat/">Institut Cartogràfic i Geològic de Catalunya</a></p>
       ${appHtml()}
       ${keepHtml()}
     </section>

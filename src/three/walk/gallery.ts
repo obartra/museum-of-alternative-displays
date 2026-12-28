@@ -1,3 +1,4 @@
+import { Daylight } from '../../daylight';
 import { THREE } from '../kit';
 import { OUTSIDE, TOP } from '../room';
 import { decalAt } from './decals';
@@ -91,8 +92,7 @@ export class Gallery {
   private aimed = -1;
   private touched = false;
 
-  private lights: number;
-  private lightsTarget: number;
+  private daylight: Daylight;
   private clock = 0;
   private paused: boolean;
   private last = performance.now();
@@ -114,6 +114,9 @@ export class Gallery {
   private raised = 0;
   private drew = false;
   private frames = 0;
+  /** Seconds since the last picture was drawn, and how often the light has moved since its shadows were. */
+  private since = 0;
+  private moved = 0;
   private eye = new THREE.Vector3();
   private aim = new THREE.Raycaster();
   vr?: VR;
@@ -133,7 +136,7 @@ export class Gallery {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.shadowMap.autoUpdate = false;
-    this.lights = this.lightsTarget = o.lights ? 1 : 0;
+    this.daylight = new Daylight(o.lights);
     this.paused = o.calm;
 
     this.scene.background = new THREE.Color(OUTSIDE);
@@ -489,7 +492,7 @@ export class Gallery {
     const el = this.canvas.parentElement ?? this.canvas;
     this.benchmark = {
       report, progress, gaps: [], halls: [], ratios: new Set(), maxLive: 0, second: -1, elapsed: 0, warmupElapsed: 0,
-      width: el.clientWidth, height: el.clientHeight, lights: this.lightsTarget, pixelRatio: window.devicePixelRatio,
+      width: el.clientWidth, height: el.clientHeight, lights: this.daylight.on ? 1 : 0, pixelRatio: window.devicePixelRatio,
     };
     this.keys.clear(); this.held = { go: 0, turn: 0 };
     this.zoomTo(1, true);
@@ -527,7 +530,7 @@ export class Gallery {
       const el = this.canvas.parentElement ?? this.canvas;
       if (document.hidden || this.vr?.active) this.endBenchmark('interrupted');
       else if (el.clientWidth !== b.width || el.clientHeight !== b.height || window.devicePixelRatio !== b.pixelRatio) this.endBenchmark('viewport-changed');
-      else if (this.lightsTarget !== b.lights) this.endBenchmark('lighting-changed');
+      else if ((this.daylight.on ? 1 : 0) !== b.lights || this.daylight.turning) this.endBenchmark('lighting-changed');
       else {
         b.started ??= now;
         const timing = routeClock(now, b.started, b.routeStarted);
@@ -562,16 +565,16 @@ export class Gallery {
   step(dt: number, force = false): void {
     const moved = this.advance(dt);
     if (!this.paused) this.clock += dt;
-    const d = this.lightsTarget - this.lights;
-    this.lights = Math.abs(d) < 0.004 ? this.lightsTarget : this.lights + d * (1 - Math.exp(-dt * 6.3));
+    const turning = this.daylight.step(dt);
+    this.since += dt;
     const xr = !!this.vr?.active;
     this.camera.updateMatrixWorld();
     this.eye.setFromMatrixPosition(this.camera.matrixWorld);
     this.witness.position.copy(this.eye); this.witness.quaternion.setFromRotationMatrix(this.camera.matrixWorld); this.witness.updateMatrixWorld();
     const focus = this.glide ? { x: this.glide.pts[this.glide.pts.length - 1][0], z: this.glide.pts[this.glide.pts.length - 1][1] } : { x: this.eye.x, z: this.eye.z };
-    const busy = this.stands.update(dt, { eye: this.eye, focus, L: this.lights, day: this.lightsTarget > 0.5, clock: this.clock, camera: this.witness });
+    const busy = this.stands.update(dt, { eye: this.eye, focus, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: this.witness });
     const alive = !this.paused && this.stands.lively;
-    if (moved || busy || d !== 0 || this.stands.fresh || this.glide || xr) this.owed = 4;
+    if (moved || busy || turning || this.stands.fresh || this.glide || xr) this.owed = 4;
     // at rest, with nothing running and the light settled, there is nothing new to draw: spare the battery,
     // and look again a few times a second in case a picture has arrived since
     if (!force && !alive && --this.owed < 0 && ++this.beat % 20) return;
@@ -580,12 +583,15 @@ export class Gallery {
   }
 
   private draw(alive: boolean): void {
-    const t0 = performance.now(), L = this.lights, xr = !!this.vr?.active;
-    this.hall.light(L, this.scene);
+    const t0 = performance.now(), L = this.daylight.sky.L, xr = !!this.vr?.active;
+    if (this.hall.light(this.daylight.sky, this.scene, this.paused ? 0 : Math.min(0.1, this.since))) this.moved++;
+    this.since = 0;
     this.hall.follow(this.eye);
     (this.scene.background as THREE.Color).set(OUTSIDE).multiplyScalar(0.02 + 0.98 * L);
     // shadows: when something has come or gone, and now and then for whatever is moving on a block
     const every = this.o.lite || xr ? 9 : 2;
+    // or when the sun has moved on: on a phone the shadows follow it in steps, and end where it ends
+    if (this.moved && (!this.daylight.turning || this.moved >= (this.o.lite || xr ? 4 : 1))) { this.renderer.shadowMap.needsUpdate = true; this.moved = 0; }
     if (this.stands.stale || (alive && ++this.frames % every === 0)) { this.renderer.shadowMap.needsUpdate = true; this.stands.stale = false; }
     if (!xr) this.hall.prepare?.(this.renderer, this.scene, this.camera);
     this.renderer.render(this.scene, this.camera);
@@ -625,7 +631,7 @@ export class Gallery {
 
   /** Full view hands every gesture to the hall. Inline, vertical swipes belong to the page. */
   setFree(free: boolean): void { this.free = free; this.canvas.style.touchAction = free ? 'none' : 'pan-y'; }
-  setLights(on: boolean, instant = false): void { this.lightsTarget = on ? 1 : 0; if (instant) this.lights = this.lightsTarget; this.owed = 4; }
+  setLights(on: boolean, instant = false): void { this.daylight.set(on, instant || this.o.calm); this.owed = 4; }
   get isPaused(): boolean { return this.paused; }
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 4; }
 

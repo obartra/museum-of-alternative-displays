@@ -1,3 +1,4 @@
+import { Daylight } from '../daylight';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Anaglyph } from './anaglyph';
@@ -22,8 +23,7 @@ export class Stage {
   private around?: THREE.WebGLRenderTarget;
   private hallOf: [string, number?] = ['#586067'];
   private piece?: Built;
-  private lights = 1;
-  private lightsTarget = 1;
+  private daylight = new Daylight();
   /** The piece's own time in seconds. It stands still while the stage is paused. */
   private clock = 0;
   private last = performance.now();
@@ -333,8 +333,7 @@ export class Stage {
   }
 
   setLights(on: boolean, instant = false): void {
-    this.lightsTarget = on ? 1 : 0;
-    if (instant) this.lights = this.lightsTarget;
+    this.daylight.set(on, instant || this.still);
     this.owed = 3;
   }
 
@@ -379,11 +378,10 @@ export class Stage {
   /** Advance and draw one frame. `at` pins the piece's clock, for still pictures. */
   step(at?: number): void {
     const now = performance.now(), live = at === undefined;
-    if (live && !this.paused) this.clock += Math.min(0.1, (now - this.last) / 1000);
+    const dt = live ? Math.min(0.1, (now - this.last) / 1000) : 0;
+    if (!this.paused) this.clock += dt;
     this.last = now;
-    const d = this.lightsTarget - this.lights;
-    this.lights = Math.abs(d) < 0.004 ? this.lightsTarget : this.lights + d * 0.1;
-    const L = this.lights;
+    const turning = this.daylight.step(dt), sky = this.daylight.sky, L = sky.L;
     const drifting = !!this.eyeAt && !!this.eyeTo && this.drift && !this.dragged && !this.paused && live;
     if (drifting) {
       // until the visitor takes over, the head drifts from side to side so that near things slide across far ones
@@ -409,8 +407,8 @@ export class Stage {
     this.restrain();
     // paused, with the camera at rest and the light settled, there is nothing new to draw: spare the battery,
     // and look again a few times a second in case a texture has arrived since
-    if (live && this.paused && !moved && d === 0 && --this.owed < 0 && ++this.beat % 20) return;
-    this.room.light(L, this.scene);
+    if (live && this.paused && !moved && !turning && --this.owed < 0 && ++this.beat % 20) return;
+    this.room.light(sky, this.scene, this.paused ? 0 : dt);
     this.room.seenFrom?.(this.camera);
     this.glow.intensity = this.piece?.glow ? (1 - L) * 9 * (this.room.glow?.gain ?? 1) : 0;
     (this.scene.background as THREE.Color).set(OUTSIDE).multiplyScalar(0.02 + 0.98 * L);
