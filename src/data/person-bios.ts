@@ -1580,6 +1580,7 @@ export const bios: Record<string, Bio> = {
     ],
     sources: [
       s("archive", "Yuri N. Denisyuk, Biographies, Optica", "https://www.optica.org/History/Biographies/bios/Yuri_N_Denisyuk"),
+      s("archive", "Денисюк Юрий Николаевич (Yuri Nikolaevich Denisyuk), ITMO University museum", "https://museum.itmo.ru/person/227/"),
       s("paper", "Denisyuk, Мой путь в голографии (My Way in Holography), Leonardo (1992), Russian reprint of 2007, with an account of his life", "https://museum.itmo.ru/images/person/227/PP1-77.pdf"),
       s("archive", "Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum", "https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf"),
       s("reference", "Денисюк Юрий Николаевич, Great Russian Encyclopedia", "https://bigenc.ru/c/denisiuk-iurii-nikolaevich-bea389"),
