@@ -1,4 +1,4 @@
-import { G, M, Swarm, beam, halo, opening, portal, screen, THREE, type Built, type Env, type P2, type V3 } from '../kit';
+import { G, M, Swarm, beam, halo, opening, portal, screen, spline, THREE, type Built, type Env, type P2, type V3 } from '../kit';
 import { jewel, post, screws, toggle, vents } from '../parts';
 import { bigTime, now } from '../../sims/draw';
 
@@ -609,6 +609,171 @@ export function hologram(): Built {
   return {
     root, views: { bench: { at: [-2, 1.7, 1.2], to: [-0.4, 0.7, -0.5], fov: 40, play: 0.1 }, plate: { at: [0.2, 1.12, 2.3], to: [0, 1.0, -0.3], fov: 34, play: 0.3, sway: { rate: 1.4, reach: 0.12, up: 0.7 } } }, inDark: 'better', glow: 0x7a140c, view: [-18, 8],
     update: ({ lights }) => { mat.uniforms.uGain.value = 1 - 0.5 * lights; },
+  };
+}
+
+/** Something seen in one colour out of white light: painted in shades of that colour, and with no speckle, because no laser lights it. */
+function lampLit(color: number, map: THREE.Texture): THREE.ShaderMaterial {
+  return new THREE.ShaderMaterial({
+    uniforms: { uGain: { value: 1 }, uTint: { value: new THREE.Color(color) }, uMap: { value: map } },
+    vertexShader: /* glsl */ `varying vec3 vN; varying vec2 vUv; void main() { vUv = uv; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `uniform float uGain; uniform vec3 uTint; uniform sampler2D uMap; varying vec3 vN; varying vec2 vUv;
+      void main() {
+        // the light that made the plate came from the front and above, and stays fixed in the picture for good
+        vec3 n = normalize(vN);
+        float d = max(dot(n, normalize(vec3(0.0, 0.7, 0.72))), 0.0);
+        float shine = pow(max(dot(n, normalize(vec3(-0.1, 0.38, 0.92))), 0.0), 60.0);
+        float paint = texture2D(uMap, vUv).r;
+        gl_FragColor = vec4(uTint * (paint * (0.1 + 0.95 * d) + 0.35 * shine) * uGain, 1.0);
+        #include <colorspace_fragment>
+      }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
+  });
+}
+
+/** A turned nesting doll, one unit tall, standing on the origin and facing +z. The paint is mapped by height. */
+function nestingDoll(): THREE.BufferGeometry {
+  const pts = [[0, 0], [0.205, 0, 1], [0.22, 0.02], [0.262, 0.16], [0.28, 0.32], [0.262, 0.47], [0.215, 0.6], [0.19, 0.67], [0.2, 0.77], [0.19, 0.88], [0.13, 0.965], [0.05, 0.998], [0, 1]] as P2[];
+  const geo = new THREE.LatheGeometry(spline(pts, 5).map(([r, y]) => new THREE.Vector2(r, y)), 56).rotateY(Math.PI);
+  const pos = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setY(i, pos.getY(i));
+  return geo;
+}
+
+/** The paint of the doll in greys: a scarf round the face, a shawl, and an apron with one flower. */
+function dollPaint(): THREE.Texture {
+  const s = screen(512, 512), c = s.ctx, X = 256, Y = (v: number) => 512 * (1 - v);
+  const grey = (v: number) => `rgb(${v},${v},${v})`;
+  const oval = (x: number, y: number, rx: number, ry: number, v: number) => { c.fillStyle = grey(v); c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill(); };
+  c.fillStyle = grey(120); c.fillRect(0, 0, 512, 512);
+  // the skirt is dark, the shawl over the shoulders lighter, with a hem of dots
+  c.fillStyle = grey(70); c.fillRect(0, Y(0.44), 512, 512);
+  for (let i = 0; i < 32; i++) oval(8 + i * 16, Y(0.465), 3.2, 4, 235);
+  c.fillStyle = grey(200); c.fillRect(0, Y(0.055), 512, 8);
+  // the apron, with one flower and two leaves
+  oval(X, Y(0.255), 66, 94, 225);
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; oval(X + 19 * Math.cos(a), Y(0.29) + 21 * Math.sin(a), 13, 14, 95); }
+  oval(X, Y(0.29), 9, 10, 245);
+  c.strokeStyle = grey(90); c.lineWidth = 4; c.beginPath(); c.moveTo(X, Y(0.245)); c.lineTo(X, Y(0.13)); c.stroke();
+  oval(X - 16, Y(0.18), 15, 7, 90); oval(X + 16, Y(0.165), 15, 7, 90);
+  // the knot of the scarf under the chin
+  oval(X - 17, Y(0.605), 17, 9, 215); oval(X + 17, Y(0.605), 17, 9, 215); oval(X, Y(0.612), 8, 9, 150);
+  // the face: hair parted in the middle, eyes, brows, cheeks and mouth
+  oval(X, Y(0.775), 60, 57, 170); oval(X, Y(0.775), 52, 50, 240);
+  c.fillStyle = grey(60); c.beginPath(); c.moveTo(X - 52, Y(0.8)); c.quadraticCurveTo(X - 40, Y(0.88), X, Y(0.872)); c.quadraticCurveTo(X + 40, Y(0.88), X + 52, Y(0.8)); c.quadraticCurveTo(X + 34, Y(0.835), X, Y(0.848)); c.quadraticCurveTo(X - 34, Y(0.835), X - 52, Y(0.8)); c.fill();
+  for (const k of [-1, 1]) {
+    oval(X + k * 20, Y(0.783), 7.5, 6, 35); oval(X + k * 20 - 2, Y(0.788), 2.2, 2, 250); oval(X + k * 31, Y(0.742), 11, 9, 190);
+    c.strokeStyle = grey(70); c.lineWidth = 3; c.beginPath(); c.arc(X + k * 20, Y(0.783) + 6, 17, -Math.PI * 0.75, -Math.PI * 0.25); c.stroke();
+  }
+  c.strokeStyle = grey(60); c.lineWidth = 4; c.beginPath(); c.arc(X, Y(0.745), 11, Math.PI * 0.15, Math.PI * 0.85); c.stroke();
+  s.tex.needsUpdate = true;
+  return s.tex;
+}
+
+/**
+ * Reflection hologram: a glass plate whose emulsion holds layers through its depth. A plain lamp in front and above
+ * shows the picture on the viewer's own side, in one colour, and only near the angle the plate was made with.
+ */
+export function reflectionHologram(): Built {
+  const root = G.group(), T = Math.PI / 2;
+  // A green close to the 546 nm mercury line that Denisyuk used for his own plates. A steeper lamp is answered in a bluer green
+  const y = 1.05, GREEN = new THREE.Color(0x57e02a), COOL = new THREE.Color(0x1fd98a), R = 1.18, HOME = Math.PI / 4, AWAY = 1.36;
+  const dark = M.dark(), black = M.black(), steel = M.steel(), brass = M.brass(), rubber = M.rubber();
+  const plate = G.pane(1.3, 1.1, 0.02, [0, y, 0], 0x2c332e, 0.08);
+  const hole = opening(new THREE.PlaneGeometry(1.26, 1.06), [0, y, 0.012]);
+  // the holder: a channelled frame between two posts, on a heavy base with feet
+  root.add(plate, hole, G.box(1.5, 0.07, 0.14, dark, [0, y - 0.58, 0]), G.box(0.07, 1.21, 0.1, dark, [-0.68, y - 0.01, 0]), G.box(0.07, 1.21, 0.1, dark, [0.68, y - 0.01, 0]), G.box(1.5, 0.045, 0.1, dark, [0, y + 0.5725, 0]));
+  const pan = screws([[-0.68, y - 0.58, 0.07], [0.68, y - 0.58, 0.07], [-0.68, y + 0.5725, 0.05], [0.68, y + 0.5725, 0.05]], 0.014); pan.userData.noShadow = true;
+  root.add(pan, G.rbox(1.96, 0.06, 1.24, 0.02, dark, [0, 0.03, 0.26]));
+  for (const sx of [-1, 1]) {
+    root.add(G.box(0.05, y + 0.02, 0.09, steel, [sx * 0.795, (y + 0.02) / 2 + 0.05, 0]), G.box(0.1, 0.03, 0.2, black, [sx * 0.795, 0.075, 0]), stub(0.018, 0.09, steel, [sx * 0.76, y - 0.45, 0]).rotateZ(T), stub(0.018, 0.09, steel, [sx * 0.76, y + 0.02, 0]).rotateZ(T));
+    for (const z of [-0.28, 0.8]) root.add(stub(0.045, 0.014, rubber, [sx * 0.86, -0.005, z], 12));
+  }
+  // a black card lies against the back of the glass. No light needs to come through, and there is no room for a doll behind it
+  root.add(G.box(1.295, 1.1, 0.012, M.paper(0x0b0b0c), [0, y, -0.02], 0));
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) root.add(hush(G.box(0.12, 0.05, 0.008, brass, [sx * 0.61, y + sy * 0.3, -0.037], 0)), hush(stub(0.012, 0.012, steel, [sx * 0.65, y + sy * 0.3, -0.045], 10).rotateX(T)));
+  // what the plate holds: a nesting doll, as in Denisyuk's own diagrams, and the smaller one from inside it
+  const mat = lampLit(0x57e02a, dollPaint()), doll = nestingDoll();
+  const big = new THREE.Mesh(doll, mat), small = new THREE.Mesh(doll, mat);
+  big.scale.setScalar(0.86); big.position.set(-0.14, y - 0.46, -0.42); big.rotation.y = 0.12;
+  small.scale.setScalar(0.5); small.position.set(0.3, y - 0.46, -0.17); small.rotation.y = -0.2;
+  const image = G.group(big, small);
+  portal([hole], image, { additive: true, solid: true });
+  root.add(image);
+  // the lamp rides on a bail that turns about the middle of the plate, so it always points there and only its angle changes
+  const bail = G.group();
+  for (const sx of [-1, 1]) bail.add(G.box(0.022, 0.034, R + 0.06, steel, [sx * 0.86, 0, R / 2 - 0.01]), stub(0.05, 0.03, black, [sx * 0.885, 0, 0], 20).rotateZ(T), stub(0.02, 0.05, brass, [sx * 0.905, 0, 0], 12).rotateZ(T));
+  bail.add(G.box(1.76, 0.034, 0.022, steel, [0, 0, R + 0.02]));
+  // an open shade with a clear bulb in it, looking at the plate
+  const shade = G.lathe([[0.03, 0.13], [0.045, 0.13, 1], [0.05, 0.09], [0.1, 0.02], [0.125, -0.05], [0.13, -0.052], [0.105, 0.018], [0.045, 0.085], [0.03, 0.09]], M.enamel(0x2f5d50), 32);
+  const lamp = G.group(shade, stub(0.03, 0.07, brass, [0, 0.075, 0], 16), G.sph(0.046, M.glow(0xfff1d6, 3), [0, 0.005, 0], 20), stub(0.04, 0.03, black, [0, 0.145, 0], 16));
+  lamp.rotation.x = T; lamp.position.set(0, 0, R - 0.12);
+  const bloom = halo(0xffe9c4, 0.5, [0, 0, R - 0.14], 0.75);
+  bail.add(lamp, bloom, G.wire([[0, 0, R + 0.035], [0.12, 0.03, R + 0.04], [0.5, 0.022, R + 0.025], [0.84, 0.022, R + 0.005], [0.862, 0.024, R * 0.6], [0.862, 0.024, 0.12]], 0.008, rubber, false, 6));
+  bail.position.set(0, y, 0); bail.rotation.x = -HOME;
+  fuse(bail, [lamp]);
+  bail.userData.moves = true;
+  root.add(bail);
+  const rays = [[-0.6, 0.5], [0.6, 0.5], [-0.6, -0.5], [0.6, -0.5]].map(([tx, ty]) => { const b = beam(0xffe9c4, 0.16); root.add(b.line); return { b, to: [tx, y + ty, 0.012] as V3 }; });
+  // in front, a crumb of the emulsion, enlarged: clear gelatine on glass, with the layers standing in it.
+  // They lie halfway between the way the lamp shines and the way the picture leaves, as mirrors would
+  const crumb = G.group(), W = 0.4, H = 0.27, D = 0.24, N = 6;
+  const gel = G.box(W, H, D, M.glass(0xe6dcc0, 0.1, 0.35), [0, 0, 0], 0), base = G.box(W, H, 0.09, M.glass(0x9fc0b6, 0.2, 0.7), [0, 0, -D / 2 - 0.045], 0);
+  gel.renderOrder = 6; base.renderOrder = 5;
+  crumb.add(gel, base);
+  const silver = new THREE.MeshStandardMaterial({ color: 0x1c241a, roughness: 0.45, metalness: 0.4, emissive: 0x14420b, emissiveIntensity: 0.4 });
+  // their cut edges catch the light, which is how they can be told apart
+  const cutEdge = new THREE.MeshStandardMaterial({ color: 0xc9d6b4, roughness: 0.5, emissive: 0x6f9a4a, emissiveIntensity: 0.55 });
+  const slope = 0.25, gap = 0.034, front = 0.085;
+  for (let i = 0; i < N; i++) {
+    const geo = new THREE.BoxGeometry(W - 0.012, H - 0.03, 0.009, 24, 1, 1), p = geo.attributes.position;
+    for (let k = 0; k < p.count; k++) p.setZ(k, p.getZ(k) + 0.007 * Math.sin(p.getX(k) * 12 + 0.6) - slope * p.getY(k));
+    geo.computeVertexNormals();
+    const leaf = new THREE.Mesh(geo, silver); leaf.position.z = front - i * gap;
+    const edge = new THREE.Shape([[-H / 2 + 0.015, -1], [-H / 2 + 0.015, 1], [H / 2 - 0.015, 1], [H / 2 - 0.015, -1]].map(([v, k]) => new THREE.Vector2(k * 0.0045 - slope * v, v)));
+    const strip = new THREE.Mesh(new THREE.ShapeGeometry(edge).rotateY(-T), cutEdge); strip.position.set(-W / 2 + 0.005, 0, front - i * gap + 0.007 * Math.sin((-W / 2) * 12 + 0.6));
+    crumb.add(leaf, strip);
+  }
+  // white light comes in, one colour goes back from every layer, and what is left passes on without it. The rays run just outside the cut face
+  const white = M.glow(0xfff4e0, 1.6), green = M.glow(0x57e02a, 1.7), rest = M.glow(0xff9bd0, 1.1);
+  const rx = -W / 2 - 0.008, into = (z: number) => 0.05 + (z - D / 2) * 0.53;
+  crumb.add(G.rod([rx, 0.05 + 0.34, D / 2 + 0.34], [rx, 0.05, D / 2], 0.0075, white), G.rod([rx, 0.05, D / 2], [rx, into(-D / 2 - 0.09), -D / 2 - 0.09], 0.0055, white), G.rod([rx, into(-D / 2 - 0.09), -D / 2 - 0.09], [rx, into(-D / 2 - 0.09) - 0.1, -D / 2 - 0.19], 0.0055, rest));
+  for (let i = 0; i < N; i++) {
+    const z = (front - i * gap + slope * (D / 2 * 0.53 - 0.05)) / (1 + slope * 0.53), h = into(z);
+    crumb.add(G.rod([rx, h, z], [rx, h, D / 2 + 0.2], 0.0035, green));
+  }
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.07, 4).rotateY(Math.PI / 4).scale(0.35, 1, 1.25).rotateX(T), green); tip.position.set(rx, (into(front) + into(front - (N - 1) * gap)) / 2, D / 2 + 0.23); crumb.add(tip);
+  crumb.position.set(0.5, 0.3, 0.42); crumb.rotation.y = 0.95;
+  root.add(crumb, G.rbox(0.46, 0.03, 0.4, 0.012, black, [0.5, 0.144, 0.42]).rotateY(0.95), stub(0.03, 0.08, steel, [0.5, 0.1, 0.42], 14));
+  // two fine lines lead from a small square on the plate to the crumb: this much of it, enlarged
+  const spot: V3 = [0.5, y - 0.44, 0.016];
+  for (const [a, b] of [[[-0.02, -0.02], [0.02, -0.02]], [[0.02, -0.02], [0.02, 0.02]], [[0.02, 0.02], [-0.02, 0.02]], [[-0.02, 0.02], [-0.02, -0.02]]]) root.add(hush(G.rod([spot[0] + a[0], spot[1] + a[1], spot[2]], [spot[0] + b[0], spot[1] + b[1], spot[2]], 0.003, brass, 6)));
+  for (const s of [-1, 1]) root.add(hush(G.rod([spot[0] + s * 0.02, spot[1] - 0.02, spot[2]], [0.5 + s * 0.13, 0.43, 0.42 - s * 0.17], 0.0025, brass, 6)));
+  fuse(root, [bail]);
+  const settle = (a: number) => {
+    bail.rotation.x = -a;
+    const from: V3 = [0, y + Math.sin(a) * (R - 0.14), Math.cos(a) * (R - 0.14)];
+    for (const { b, to } of rays) b.aim(from, to);
+    // off its angle the lamp finds a bluer colour in step, and the layers, which act as mirrors, send it lower: the picture
+    // slips up and turns a colder green. A real plate would also distort and dim. Here it is faded out
+    const off = Math.max(0, a - HOME) / (AWAY - HOME);
+    image.position.y = 0.12 * off;
+    (mat.uniforms.uTint.value as THREE.Color).copy(GREEN).lerp(COOL, Math.min(1, off * 1.6));
+    return Math.exp(-((off / 0.34) ** 2));
+  };
+  settle(HOME);
+  return {
+    root, views: {
+      round: { at: [0.1, 1.12, 2.35], to: [0, 1, -0.25], fov: 34, play: 0.3, sway: { rate: 1.4, reach: 0.14, up: 0.6 } },
+      behind: { at: [-0.9, 1.75, -2.4], to: [0, 1.12, 0], fov: 40, play: 0.3 },
+      layers: { at: [0.12, 0.62, 1.5], to: [0.55, 0.3, 0.44], fov: 34, play: 0.35 },
+    }, inDark: 'better', glow: 0x1f5a12, view: [-18, 8],
+    update: ({ t, lights, view }) => {
+      // the lamp keeps its angle for ten seconds, swings up and away, and comes back. It waits while a visitor looks from a chosen place
+      const u = view ? 0 : t % 20, ease = (x: number) => { const q = Math.min(1, Math.max(0, x)); return q * q * (3 - 2 * q); };
+      const k = settle(HOME + (AWAY - HOME) * (ease((u - 10) / 3.5) - ease((u - 15.5) / 3.5)));
+      mat.uniforms.uGain.value = k * (1.1 - 0.1 * lights);
+    },
   };
 }
 

@@ -87,6 +87,7 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/place.ts` | The addresses of the museum: which place an address stands for, the address of each place, and following a link without loading a page. |
 | `src/data/persons.ts` | Everyone named on a label, each once, with the address of their page (`person/<name>/`) and their lines. |
 | `src/data/person-bios.ts` | A short sourced account of a person, where one has been written. `docs/people/VOICE.md` sets its voice and `docs/people/CURATOR.md` records each reading of the set. |
+| `src/data/helped.ts` | Those outside the museum who read a label and made it better. The About page thanks them under Corrections. |
 | `src/beyond.ts` | The room carried on behind the page of a piece, and the Low power switch that turns it off. |
 | `src/mark.ts` | The museum's mark, MU over AD on four plates: the one drawing behind the header and the icons. |
 | `scripts/static-pages.ts` | The page the server sends for every place, in every language, with the sitemap and the page for a missing address. |

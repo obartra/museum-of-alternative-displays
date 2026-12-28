@@ -47,6 +47,7 @@ export const glows: Record<string, number> = {
   'parallax-barrier': 0xff8fb0,
   'integral-imaging': 0xffd9a0,
   'holography': 0x7a140c,
+  'reflection-hologram': 0x1f5a12,
   'head-mounted': 0x9fc0ff,
   'cave': 0xb0a8ff,
   'retinal-display': 0xff5040,

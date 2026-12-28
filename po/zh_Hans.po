@@ -3482,6 +3482,18 @@ msgstr "如果发现说明有误，或者你手里有更好的资料，请{a}告
 
 #: interface
 #. About page.
+msgctxt "ui.about.helped"
+msgid "Thanks"
+msgstr "致谢"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.helped.1"
+msgid "The {a}Museum of the History of ITMO University{/a} in Saint Petersburg read the label on holography and pointed out that Yuri Denisyuk's own works were missing from it."
+msgstr "圣彼得堡的{a}ITMO大学历史博物馆{/a}读了全息术的说明，并指出其中没有提到Yuri Denisyuk本人的工作。"
+
+#: interface
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr "申请移除肖像"
@@ -12891,8 +12903,8 @@ msgstr "它的后代里有一种相机。2005年，斯坦福大学的一个团�
 #: hall-7/integral-imaging
 #. People section: what Gabriel Lippmann did. The names stand above this line.
 msgctxt "piece.integral-imaging.people.1"
-msgid "Proposed it in France in 1908 and called it integral photography."
-msgstr "1908年在法国提出这种方法，称之为集成摄影。"
+msgid "Proposed it in France in 1908 and called it integral photography. His colour photography of the 1890s led to another piece in this hall, the reflection hologram."
+msgstr "1908年在法国提出这种方法，称之为集成摄影。他在1890年代的彩色摄影，引出了本展厅的另一件展品：反射全息图。"
 
 #: hall-7/integral-imaging
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12951,8 +12963,8 @@ msgstr "全息图记录的是光波形成的干涉图样：照明得当时，这
 #: hall-7/holography
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.holography.how.1"
-msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
-msgstr "一束激光被分成两部分。一部分照亮物体，再散射到一块感光板上。另一部分直接射到感光板上。两部分光相遇的地方发生干涉：它们的波或者相互叠加，或者相互抵消。感光板记录下光波形成的细微干涉条纹。"
+msgid "In the method shown here, a laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
+msgstr "在这里展示的方法中，一束激光被分成两部分。一部分照亮物体，再散射到一块感光板上。另一部分直接射到感光板上。两部分光相遇的地方发生干涉：它们的波或者相互叠加，或者相互抵消。感光板记录下光波形成的细微干涉条纹。"
 
 #: hall-7/holography
 #. How it works, paragraph 2 of 3.
@@ -12963,8 +12975,8 @@ msgstr "激光照在显影后的感光板上，这些条纹就把光偏折，还
 #: hall-7/holography
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.holography.how.3"
-msgid "Gabor conceived the method in 1947 to improve electron microscopes and published it in 1948. The Nobel Prize of 1971 was for its invention and development. The method needed the laser. In 1962, Leith and Upatnieks in the United States and Denisyuk in the Soviet Union made the first practical holograms of solid objects."
-msgstr "Gabor在1947年构想出这种方法，本意是改进电子显微镜，1948年发表。1971年的诺贝尔奖表彰的是它的发明和发展。这种方法离不开激光。1962年，美国的Leith和Upatnieks、苏联的Denisyuk拍出了最早一批实用的实物全息图。"
+msgid "Gabor conceived the method in 1947 to improve electron microscopes, and tried it with a mercury lamp. In 1962 Leith and Upatnieks in the United States published an off-axis method. By 1964 they had recorded solid objects with it, by laser light. Denisyuk in the Soviet Union also published in 1962. He worked without a laser. His method records through the depth of the emulsion, and ordinary white light shows the image."
+msgstr "Gabor在1947年构想出这种方法，本意是改进电子显微镜，并用汞灯做了试验。1962年，美国的Leith和Upatnieks发表了离轴方法。到1964年，他们已经用这种方法和激光记录了立体的实物。苏联的Denisyuk也在1962年发表了成果。他没有用激光。他的方法在乳剂的厚度之中记录，用普通白光就能看到图像。"
 
 #: hall-7/holography
 #. What it is good at, point 1 of 2. No full stop at the end.
@@ -12987,8 +12999,8 @@ msgstr "要做成活动画面，像素得小到接近光的波长，数据量也
 #: hall-7/holography
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.holography.bad.2"
-msgid "Usually shows one colour, with a grainy pattern called speckle"
-msgstr "通常只有一种颜色，还带着叫作散斑的颗粒状花纹"
+msgid "Usually shows one colour, and laser light adds a grainy pattern called speckle"
+msgstr "通常只有一种颜色，激光还会添上叫作散斑的颗粒状花纹"
 
 #: hall-7/holography
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -12999,8 +13011,8 @@ msgstr "几乎任何看上去悬浮着的画面，都被冠以它的名字"
 #: hall-7/holography
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.holography.look"
-msgid "A laser behind the plate lights it at the angle the plate was made for. Look through the glass: a toy engine stands behind it, in one colour and grainy with speckle. Turn the model from side to side and up and down. You see around the engine smoothly, without the small steps of the Integral imaging panel in this hall. From behind the plate there is nothing to see."
-msgstr "感光板后面的一台激光器，按这块板制作时设定的角度照亮它。透过玻璃看：后面立着一辆玩具火车头，只有一种颜色，布满颗粒状的散斑。把模型左右转一转，再上下转一转。你可以平滑地绕着火车头看，不像本展厅的集成成像面板那样一小步一小步地跳。从感光板的背后看，什么也看不到。"
+msgid "A laser behind the plate lights it at the angle the plate was made for. Look through the glass: a toy engine stands behind it, in one colour and grainy with speckle. Turn the model from side to side and up and down. You see around the engine smoothly, without the small steps of the Integral imaging panel in this hall. From behind the plate there is nothing to see. The Reflection hologram beside this piece needs only a plain lamp."
+msgstr "感光板后面的一台激光器，按这块板制作时设定的角度照亮它。透过玻璃看：后面立着一辆玩具火车头，只有一种颜色，布满颗粒状的散斑。把模型左右转一转，再上下转一转。你可以平滑地绕着火车头看，不像本展厅的集成成像面板那样一小步一小步地跳。从感光板的背后看，什么也看不到。旁边的反射全息图只需要一盏普通的灯。"
 
 #: hall-7/holography
 #. A short story about the piece, under the heading Worth knowing.
@@ -13021,26 +13033,32 @@ msgid "Published the off-axis method of recording holograms in 1962."
 msgstr "1962年发表了记录全息图的离轴方法。"
 
 #: hall-7/holography
-#. People section: what Margaret Benyon did. The names stand above this line.
+#. People section: what Yuri Denisyuk did. The names stand above this line.
 msgctxt "piece.holography.people.3"
+msgid "Published in 1962 a method that records a hologram through the depth of the emulsion. The reflection hologram beside this piece is made his way."
+msgstr "1962年发表了在乳剂的厚度之中记录全息图的方法。旁边的反射全息图就是按他的方法做的。"
+
+#: hall-7/holography
+#. People section: what Margaret Benyon did. The names stand above this line.
+msgctxt "piece.holography.people.4"
 msgid "Painter, born in Birmingham and raised in Kenya. She made holograms as art from 1968 and showed them a year later."
 msgstr "画家，生于伯明翰，在肯尼亚长大。1968年起把全息图当作艺术来创作，一年后展出。"
 
 #: hall-7/holography
 #. People section: what Stephen Benton, Mary Lou Jepsen did. The names stand above this line.
-msgctxt "piece.holography.people.4"
+msgctxt "piece.holography.people.5"
 msgid "Jepsen's master's thesis of 1989, supervised by Benton at the MIT Media Lab, set out the design and implementation of a holographic video display."
 msgstr "Jepsen 1989年在MIT媒体实验室由Benton指导的硕士论文，阐述了一台全息视频显示器的设计与实现。"
 
 #: hall-7/holography
 #. People section: what Ali Javan did. The names stand above this line.
-msgctxt "piece.holography.people.5"
-msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Holograms are recorded with laser light."
-msgstr "生于德黑兰。1960年，他与William Bennett和Don Herriott在贝尔实验室让一台氦氖激光器运转起来，据MIT News所述，这是第一台气体激光器。全息图是用激光记录的。"
+msgctxt "piece.holography.people.6"
+msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Most holograms are recorded with lasers."
+msgstr "生于德黑兰。1960年，他与William Bennett和Don Herriott在贝尔实验室让一台氦氖激光器运转起来，据MIT News所述，这是第一台气体激光器。大多数全息图是用激光器记录的。"
 
 #: hall-7/holography
 #. People section: what Nasser Peyghambarian, Pierre-Alexandre Blanche did. The names stand above this line.
-msgctxt "piece.holography.people.6"
+msgctxt "piece.holography.people.7"
 msgid "At the University of Arizona in 2010 their group showed a rewritable hologram: a sheet of polymer took a new colour picture every two seconds. In 2008 it took four minutes."
 msgstr "2010年，他们在亚利桑那大学的研究组展示了可以重写的全息图：一张聚合物薄片每两秒就能记下一幅新的彩色图像。2008年时，这需要四分钟。"
 
@@ -13091,6 +13109,198 @@ msgstr "全息图的拍摄和观看，出自Emmett Leith和Juris Upatnieks在196
 msgctxt "piece.holography.media.patent-2.alt"
 msgid "Two labelled diagrams: a light source, an object and a prism in front of a recording plate, then the plate lit by a beam, with an image on each side."
 msgstr "两幅带文字标注的示意图：光源、物体和棱镜位于记录底板前方。然后是被一束光照亮的底板，两侧各有一个像。"
+
+#: hall-7/reflection-hologram
+#. Name of a piece.
+msgctxt "piece.reflection-hologram.name"
+msgid "Reflection hologram"
+msgstr "反射全息图"
+
+#: hall-7/reflection-hologram
+#. Other names the piece goes by.
+msgctxt "piece.reflection-hologram.aka"
+msgid "Denisyuk hologram, Lippmann-Bragg hologram"
+msgstr "Denisyuk全息图，Lippmann-Bragg全息图"
+
+#: hall-7/reflection-hologram
+#. The date of the piece, as its label gives it.
+msgctxt "piece.reflection-hologram.yearText"
+msgid "recorded 1958 or 1959, published 1962"
+msgstr "1958年或1959年记录，1962年发表"
+
+#: hall-7/reflection-hologram
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.reflection-hologram.origin"
+msgid "Yuri Denisyuk, State Optical Institute, Leningrad, Soviet Union"
+msgstr "Yuri Denisyuk，国家光学研究所，列宁格勒，苏联"
+
+#: hall-7/reflection-hologram
+#. Where this kind of display stands today.
+msgctxt "piece.reflection-hologram.statusNote"
+msgid "Made as art, and to show rare objects. The Museum of Optics of ITMO University in Saint Petersburg has holograms of museum pieces."
+msgstr "有人把它当作艺术来做，也有人用它展示珍稀物品。圣彼得堡ITMO大学光学博物馆藏有博物馆藏品的全息图。"
+
+#: hall-7/reflection-hologram
+#. First sentence of the label.
+msgctxt "piece.reflection-hologram.lead"
+msgid "Layers inside the emulsion pick one colour out of ordinary white light and send it back as the light waves that came from an object."
+msgstr "乳剂里的一层层结构从普通白光中选出一种颜色，把它变成当初从物体传来的光波送回去。"
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.reflection-hologram.how.1"
+msgid "To record it, light passes through the plate, falls on the object behind it and is scattered back. Inside the emulsion, the light going out and the light coming back meet from opposite sides. Together they make standing waves, which are still layers of bright and dark. The developed emulsion keeps them as dozens of thin curved mirrors, about half a wavelength of light apart."
+msgstr "记录时，光穿过感光板，落在后面的物体上，再散射回来。在乳剂里，去的光和回来的光从相对的两侧相遇。两者合成驻波，也就是静止不动的明暗层。显影后的乳剂把它们保存下来，成为几十面薄薄的弯曲镜子，彼此相隔约半个光波长。"
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.reflection-hologram.how.2"
+msgid "A plain white lamp then shows the image, from the same side as the viewer. Every layer reflects a little of its light. Only for one colour do all these reflections fall in step. That colour comes back as the waves from the object, and the rest passes through. This is the difference from the Holography piece beside it. That plate needs light of nearly one colour, such as a laser's, because it cannot choose a colour for itself."
+msgstr "之后，一盏普通的白灯从观看者的同一侧照出图像。每一层都反射一点灯光。只有一种颜色能让所有这些反射步调一致。这种颜色变成来自物体的波返回，其余的光穿过去。这就是它与旁边展品“全息术”的不同。那块板需要颜色几乎单一的光，例如激光，因为它自己不会选颜色。"
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.reflection-hologram.how.3"
+msgid "Gabriel Lippmann had photographed colours as layers of standing waves in the 1890s. Denisyuk wrote that this work showed him the way. He began in 1958, before there were lasers, with a mercury lamp and a filter. Its light allowed almost no depth, so he recorded curved mirrors and a fine ruled scale. His paper of 1962 says that, in light of all colours, the plate reflects only the one that exposed it."
+msgstr "早在1890年代，Gabriel Lippmann就把颜色拍成了一层层的驻波。Denisyuk写道，这项工作给他指了路。他在1958年开始，当时还没有激光器，用的是一盏汞灯和一片滤光片。这种光几乎容不下纵深，所以他记录的是弯曲的镜子和一把精细的刻度尺。他1962年的论文说，在包含所有颜色的光里，感光板只反射曝光时用的那一种。"
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.reflection-hologram.how.4"
+msgid "The paper drew little attention at first, the historian Sean Johnston writes. With lasers, others took the method further. Gabor credited G. W. Stroke and A. Labeyrie with the first such hologram in two colours, in 1965. A year later Juris Upatnieks and two colleagues in Michigan published such holograms in three colours, and credited Denisyuk with showing that white light can rebuild such a picture. Denisyuk credited G. A. Sobolev in Moscow with the first large one, of a marble statuette, in 1967."
+msgstr "历史学家Sean Johnston写道，论文起初没有引起多少注意。有了激光器，其他人把这种方法继续推进。Gabor把第一幅双色的此类全息图归于G. W. Stroke和A. Labeyrie，时间是1965年。一年后，Juris Upatnieks和密歇根的两位同事发表了三色的全息图，并指出是Denisyuk证明了白光可以重现这样的图像。Denisyuk则把第一幅大尺寸的归于莫斯科的G. A. Sobolev，那是1967年拍的一尊大理石小雕像。"
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.1"
+msgid "Shows depth by the light of a plain lamp, with no laser and no glasses"
+msgstr "一盏普通的灯就能显出纵深，不用激光，也不用眼镜"
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.2"
+msgid "Lets you look round the object from side to side and up and down"
+msgstr "可以左右、上下绕着物体看"
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.3"
+msgid "Gives one image, by Denisyuk's account, without the false second one of Gabor's holograms"
+msgstr "据Denisyuk说，只有一个像，没有Gabor的全息图中那个虚假的第二个像"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.1"
+msgid "Shows its picture well only when the lamp stands near the angle used to make it"
+msgstr "灯要靠近制作时的角度，图像才看得清楚"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.2"
+msgid "Shows one colour, unless several were recorded, and shifts it if the emulsion shrinks: a red recording can come back green"
+msgstr "只有一种颜色，除非记录了好几种；乳剂收缩时颜色会偏移，用红光记录的可能变成绿色"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.3"
+msgid "Loses sharpness in the parts that stand far from the plate"
+msgstr "离感光板远的部分会变得模糊"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.4"
+msgid "Needs an emulsion of very fine grain, which is slow to expose"
+msgstr "需要颗粒极细的乳剂，曝光很慢"
+
+#: hall-7/reflection-hologram
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.reflection-hologram.look"
+msgid "A plain white lamp hangs above and in front of the plate, and black card covers its back. Two nesting dolls still seem to stand behind the glass, in green. Denisyuk drew such a doll in his diagrams of the method. Move from side to side and up and down to see round them. When the lamp swings away from its angle, the dolls slip, turn a bluer green and fade. A mercury lamp could not have recorded dolls this deep: that took a laser. The block in front shows the layers in the emulsion, enlarged many thousands of times."
+msgstr "一盏普通的白灯悬在感光板的前上方，板的背面盖着黑卡纸。即便如此，玻璃后面仍像立着两个绿色的套娃。Denisyuk在他说明这种方法的示意图里就画过这样的套娃。左右、上下移动，绕着它们看。灯离开原来的角度时，套娃会滑动，绿色偏蓝，然后淡去。汞灯记录不了这么有纵深的套娃，那要靠激光器。前面的方块展示乳剂里的层，放大了好几万倍。"
+
+#: hall-7/reflection-hologram
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.reflection-hologram.fact"
+msgid "In December 1959 Denisyuk noted in his diary that a plate reflected a lamp in green, as a curved mirror would. When he breathed on it, the layer swelled and the reflections turned redder. The diary is at the Museum of Optics of ITMO University."
+msgstr "1959年12月，Denisyuk在日记里写道，一块感光板像弯曲的镜子那样，映出绿色的灯影。他哈了一口气，那一层就膨胀了，反光变得更红。日记现存于ITMO大学光学博物馆。"
+
+#: hall-7/reflection-hologram
+#. People section: what Yuri Denisyuk did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.1"
+msgid "Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. He called the result a wave photograph."
+msgstr "1958年起在列宁格勒的国家光学研究所逐步完成这种方法，1962年发表。他把成果称为波动照片。"
+
+#: hall-7/reflection-hologram
+#. People section: what Gabriel Lippmann did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.2"
+msgid "Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work."
+msgstr "把颜色记录成乳剂里一层层的驻波，并因此获得1908年诺贝尔物理学奖。Denisyuk以这项工作为基础。"
+
+#: hall-7/reflection-hologram
+#. Note under the People section.
+msgctxt "piece.reflection-hologram.note"
+msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary. Staselko writes that Yulia Krakau and Iva Protas of the same institute made emulsions for the plates. Denisyuk, who calls her R. R. Protas, credited her with suggesting a treatment that made his plates a thousand times more sensitive."
+msgstr "Denisyuk认为自己发现的是一种现象，而不只是一种方法。它在苏联登记为第88号发现，优先权日期为1962年2月1日。各种资料对第一块感光板的日期说法不一。Denisyuk回忆，他在1958年底记录过镜子。从1965年起与他共事的Dmitry Staselko依据实验日记，给出的是1959年12月3日。Staselko写道，同一研究所的Yulia Krakau和Iva Protas为感光板制作了乳剂。Denisyuk称她为R. R. Protas，并说是她建议了一种处理方法，使他的感光板灵敏度提高到1000倍。"
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.round.label"
+msgid "Look round the dolls"
+msgstr "绕着套娃看"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.round.hint"
+msgid "Move your head: the near doll shifts against the far one. There is no grain, because no laser lights the plate."
+msgstr "动一动头：近处的套娃相对远处的会移动。没有颗粒，因为照亮感光板的不是激光。"
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.behind.label"
+msgid "Stand behind the plate"
+msgstr "站到感光板后面"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.behind.hint"
+msgid "Only black card. The picture needs no light from this side: the layers send it back to the side the lamp is on."
+msgstr "只有黑卡纸。图像不需要这一侧的光：那些层把它送回灯所在的一侧。"
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.layers.label"
+msgid "Look at the layers"
+msgstr "看看那些层"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.layers.hint"
+msgid "Enlarged many thousands of times. White light goes in, one colour is sent back, and the rest passes through."
+msgstr "放大了好几万倍。白光进去，一种颜色被送回来，其余的穿过去。"
+
+#: hall-7/reflection-hologram
+#. Caption of a picture or film from an archive.
+msgctxt "piece.reflection-hologram.media.patent-1.caption"
+msgid "Two emulsions cut open, from Nile Hartman's patent, filed four years after Denisyuk's paper. Left: both beams came from one side, and the fringes cross the emulsion. Right: they came from opposite sides, and the fringes lie along it."
+msgstr "剖开的两块乳剂，出自Nile Hartman的专利，申请时间比Denisyuk的论文晚四年。左：两束光来自同一侧，条纹横穿乳剂。右：两束光来自相对的两侧，条纹顺着乳剂延伸。"
+
+#: hall-7/reflection-hologram
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.reflection-hologram.media.patent-1.alt"
+msgid "Two labelled cross sections of a plate. In one, short slanting stripes cross the thin emulsion. In the other, long upright stripes run inside it."
+msgstr "两幅带文字标注的感光板剖面图。一幅里，短而倾斜的条纹横穿薄薄的乳剂。另一幅里，长而竖直的条纹在乳剂内延伸。"
+
+#: hall-7/reflection-hologram
+#. Caption of a picture or film from an archive.
+msgctxt "piece.reflection-hologram.media.patent-2.caption"
+msgid "Viewing such a plate, from the same patent. Ordinary light, marked incoherent light, falls on it from the viewer's side. The image, a vase with a flower, appears behind the plate."
+msgstr "怎样观看这样的感光板，出自同一项专利。标为非相干光的普通光从观看者一侧照上去。图像是一只插着花的花瓶，出现在感光板后面。"
+
+#: hall-7/reflection-hologram
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.reflection-hologram.media.patent-2.alt"
+msgid "Line drawing: an eye and three arrows of light on the left, an upright plate marked hologram, and on the right a dotted vase with a flower, marked image."
+msgstr "线条图：左边是一只眼睛和三支表示光的箭头，中间是标为全息图的竖直的板，右边是虚线画的花瓶和花，标为图像。"
 
 #: hall-7/head-mounted
 #. Name of a piece.
@@ -17027,6 +17237,30 @@ msgstr "同年，Emmett Leith把他招进密歇根大学的Willow Run实验室�
 msgctxt "person.juris-upatnieks.about.3"
 msgid "From 1973 to 1993 he worked at the University of Michigan, at the Environmental Research Institute and then in electrical and computer engineering. He held 19 United States patents and received the Emmett N. Leith Medal in 2010."
 msgstr "1973年至1993年，他在密歇根大学工作，先在环境研究所，后在电气与计算机工程系。他拥有19项美国专利，2010年获得Emmett N. Leith奖章。"
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.1"
+msgid "Born in Sochi, he graduated in 1954 from the Leningrad Institute of Fine Mechanics and Optics, now ITMO University, and joined the State Optical Institute. He was a professor at his old institute from 1980 to 1988, and lectured there on holography from 1996."
+msgstr "生于索契，1954年毕业于列宁格勒精密机械与光学学院，即今天的ITMO大学，随后进入国家光学研究所。1980年至1988年，他在母校任教授，1996年起在那里讲授全息术。"
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.2"
+msgid "He recalled a story by Ivan Efremov in which archaeologists find a plate with a face that seems alive in its depth, and asked himself whether optics could make one. Dennis Gabor's work was unknown to him when he began. His paper cites it."
+msgstr "他回忆起Ivan Efremov的一篇小说：考古学家发现一块板，板中有一张脸，在纵深里像活的一样。他问自己，光学能不能做出这样的东西。他开始时并不知道Dennis Gabor的工作。他的论文引用了它。"
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.3"
+msgid "He wrote that senior scientists opposed him, and that the academician Vladimir Linnik recommended the paper for publication. His standing improved, by his account, when Emmett Leith and Juris Upatnieks made holography widely known in 1964."
+msgstr "他写道，一些资深科学家反对他，而院士Vladimir Linnik推荐发表这篇论文。据他说，1964年Emmett Leith和Juris Upatnieks让全息术广为人知之后，他的处境才有所好转。"
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.4"
+msgid "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992."
+msgstr "1970年获列宁奖。1983年，他和Leith都获得了SPIE的Dennis Gabor奖。1988年起，他在约飞研究所领导一个实验室，同时保留在国家光学研究所的职务。1992年成为正式院士。"
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

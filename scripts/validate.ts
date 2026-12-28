@@ -20,6 +20,7 @@ import { captions, captionRoom, cueLead, restHold } from '../src/data/captions';
 import { tourFault, tours, mark, spoken } from '../src/data/tours';
 import { trails } from '../src/data/trails';
 import { visit } from '../src/data/visit';
+import { helped } from '../src/data/helped';
 import { media } from '../src/data/media';
 import { views } from '../src/data/views';
 import { builders } from '../src/three/models';
@@ -95,6 +96,12 @@ for (const [id, c] of Object.entries(people)) {
   for (let n = 1; n < at.length; n++) if (at[n] && at[n - 1] && at[n]!.hall < at[n - 1]!.hall) errors.push(`short visit: ${visit[n]} comes after a piece of a later hall`);
   if (new Set(visit).size !== visit.length) errors.push('short visit: a piece is a stop twice');
   if (visit.some((_, n) => !(`visit.note.${n + 1}` in en)) || `visit.note.${visit.length + 1}` in en) errors.push('short visit: there must be one sentence visit.note.N for each stop, and no more');
+}
+// everyone thanked on the About page has a sentence, and every such sentence is shown
+{
+  const written = Object.keys(en).filter((k) => /^about\.helped\.\d+$/.test(k));
+  if (written.join() !== helped.map((x) => x.key).join()) errors.push('about: the sentences about.helped.N and the list in src/data/helped.ts must be the same, in the same order');
+  for (const x of helped) if (!/^https:\/\//.test(x.url) || !/\{a\}.+\{\/a\}/.test(en[x.key])) errors.push(`about: ${x.key} needs an https address and an {a}link{/a}`);
 }
 // A stale script disables playback until it is recorded again. For a current
 // recording, check the actual caption boundaries, including changes of wording

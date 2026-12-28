@@ -409,14 +409,15 @@ export const people: Record<string, Credit> = {
       src('archive', 'Hank Willis Thomas, Art21', 'https://art21.org/artist/hank-willis-thomas/'),
     ],
   },
-  'integral-imaging': { people: [{ who: ['Gabriel Lippmann'], did: 'Proposed it in France in 1908 and called it integral photography.' }] },
+  'integral-imaging': { people: [{ who: ['Gabriel Lippmann'], did: 'Proposed it in France in 1908 and called it integral photography. His colour photography of the 1890s led to another piece in this hall, the reflection hologram.' }] },
   'holography': {
     people: [
       { who: ['Dennis Gabor'], did: 'Conceived holography at Easter 1947 at British Thomson-Houston in Rugby, England, by his Nobel lecture, and published it in 1948. The Nobel Prize credits him with its invention.' },
       { who: ['Emmett Leith', 'Juris Upatnieks'], did: 'Published the off-axis method of recording holograms in 1962.' },
+      { who: ['Yuri Denisyuk'], did: 'Published in 1962 a method that records a hologram through the depth of the emulsion. The reflection hologram beside this piece is made his way.' },
       { who: ['Margaret Benyon'], she: ['Margaret Benyon'], did: 'Painter, born in Birmingham and raised in Kenya. She made holograms as art from 1968 and showed them a year later.' },
       { who: ['Stephen Benton', 'Mary Lou Jepsen'], she: ['Mary Lou Jepsen'], did: 'Jepsen\'s master\'s thesis of 1989, supervised by Benton at the MIT Media Lab, set out the design and implementation of a holographic video display.' },
-      { who: ['Ali Javan'], did: 'Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Holograms are recorded with laser light.' },
+      { who: ['Ali Javan'], did: 'Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Most holograms are recorded with lasers.' },
       { who: ['Nasser Peyghambarian', 'Pierre-Alexandre Blanche'], did: 'At the University of Arizona in 2010 their group showed a rewritable hologram: a sheet of polymer took a new colour picture every two seconds. In 2008 it took four minutes.' },
     ],
     sources: [
@@ -428,6 +429,18 @@ export const people: Record<string, Credit> = {
       src('archive', 'Hologram, Toy Train, National Museum of American History', 'https://www.si.edu/object/hologram-toy-train%3Anmah_1448340'),
       src('paper', 'Blanche, Peyghambarian and others, Holographic three-dimensional telepresence using large-area photorefractive polymer, Nature (2010)', 'https://www.nature.com/articles/nature09521'),
       src('press', 'Star Wars telepresence tantalisingly close, Physics World (2010)', 'https://physicsworld.com/a/star-wars-telepresence-tantalisingly-close/'),
+    ],
+  },
+  'reflection-hologram': {
+    people: [
+      { who: ['Yuri Denisyuk'], did: 'Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. He called the result a wave photograph.' },
+      { who: ['Gabriel Lippmann'], aside: true, did: 'Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work.' },
+    ],
+    note: 'Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary. Staselko writes that Yulia Krakau and Iva Protas of the same institute made emulsions for the plates. Denisyuk, who calls her R. R. Protas, credited her with suggesting a treatment that made his plates a thousand times more sensitive.',
+    sources: [
+      src('archive', 'Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum', 'https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf'),
+      src('paper', 'Johnston, Yuri Denisyuk: An appreciation, International Symposium on Display Holography (2006)', 'https://www.academia.edu/30422135/Yuri_Denisyuk_An_appreciation'),
+      src('archive', 'Gabriel Lippmann, Facts, The Nobel Prize', 'https://www.nobelprize.org/prizes/physics/1908/lippmann/facts/'),
     ],
   },
   'head-mounted': {

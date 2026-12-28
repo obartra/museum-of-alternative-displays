@@ -116,6 +116,40 @@ export const patentMedia: Record<string, Media[]> = {
       small: './media/holography/patent-2-480.webp', large: './media/holography/patent-2-1280.webp',
     },
   ],
+  'reflection-hologram': [
+    {
+      id: 'patent-1', kind: 'drawing',
+      caption: 'Two emulsions cut open, from Nile Hartman\'s patent, filed four years after Denisyuk\'s paper. Left: both beams came from one side, and the fringes cross the emulsion. Right: they came from opposite sides, and the fringes lie along it.',
+      alt: 'Two labelled cross sections of a plate. In one, short slanting stripes cross the thin emulsion. In the other, long upright stripes run inside it.',
+      year: '1970',
+      width: 1280, height: 713,
+      credit: {
+        author: 'Nile F. Hartman',
+        licence: 'Public domain',
+        source: 'https://patents.google.com/patent/US3532406A/en',
+        archive: 'Google Patents',
+        title: 'US patent 3,532,406, Wavefront reconstruction with incoherent light, drawing sheet 2',
+        changes: 'Cropped, resized',
+      },
+      small: './media/reflection-hologram/patent-1-480.webp', large: './media/reflection-hologram/patent-1-1280.webp',
+    },
+    {
+      id: 'patent-2', kind: 'drawing',
+      caption: 'Viewing such a plate, from the same patent. Ordinary light, marked incoherent light, falls on it from the viewer\'s side. The image, a vase with a flower, appears behind the plate.',
+      alt: 'Line drawing: an eye and three arrows of light on the left, an upright plate marked hologram, and on the right a dotted vase with a flower, marked image.',
+      year: '1970',
+      width: 1280, height: 632,
+      credit: {
+        author: 'Nile F. Hartman',
+        licence: 'Public domain',
+        source: 'https://patents.google.com/patent/US3532406A/en',
+        archive: 'Google Patents',
+        title: 'US patent 3,532,406, Wavefront reconstruction with incoherent light, drawing sheet 2',
+        changes: 'Cropped, resized',
+      },
+      small: './media/reflection-hologram/patent-2-480.webp', large: './media/reflection-hologram/patent-2-1280.webp',
+    },
+  ],
   'flip-disc': [
     {
       id: 'patent-1', kind: 'drawing',

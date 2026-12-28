@@ -499,6 +499,11 @@ export const personLinks: Record<string, PersonLink> = {
     "label": "Dennis Gabor, Wikipedia",
     "kind": "biography"
   },
+  "Yuri Denisyuk": {
+    "url": "https://www.optica.org/History/Biographies/bios/Yuri_N_Denisyuk",
+    "label": "Yuri N. Denisyuk, Biographies, Optica",
+    "kind": "biography"
+  },
   "Juris Upatnieks": {
     "url": "https://en.wikipedia.org/wiki/Juris_Upatnieks",
     "label": "Juris Upatnieks, Wikipedia",

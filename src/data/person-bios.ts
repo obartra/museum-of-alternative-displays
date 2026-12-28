@@ -1571,6 +1571,22 @@ export const bios: Record<string, Bio> = {
       s("lab", "It Happened at Michigan: The first practical holograms, University of Michigan Record (2024)", "https://record.umich.edu/articles/it-happened-at-michigan-the-first-practical-holograms"),
     ],
   },
+  "Yuri Denisyuk": {
+    born: 1927, died: 2006, about: [
+      "Born in Sochi, he graduated in 1954 from the Leningrad Institute of Fine Mechanics and Optics, now ITMO University, and joined the State Optical Institute. He was a professor at his old institute from 1980 to 1988, and lectured there on holography from 1996.",
+      "He recalled a story by Ivan Efremov in which archaeologists find a plate with a face that seems alive in its depth, and asked himself whether optics could make one. Dennis Gabor's work was unknown to him when he began. His paper cites it.",
+      "He wrote that senior scientists opposed him, and that the academician Vladimir Linnik recommended the paper for publication. His standing improved, by his account, when Emmett Leith and Juris Upatnieks made holography widely known in 1964.",
+      "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992.",
+    ],
+    sources: [
+      s("archive", "Yuri N. Denisyuk, Biographies, Optica", "https://www.optica.org/History/Biographies/bios/Yuri_N_Denisyuk"),
+      s("paper", "Denisyuk, Мой путь в голографии (My Way in Holography), Leonardo (1992), Russian reprint of 2007, with an account of his life", "https://museum.itmo.ru/images/person/227/PP1-77.pdf"),
+      s("archive", "Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum", "https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf"),
+      s("reference", "Денисюк Юрий Николаевич, Great Russian Encyclopedia", "https://bigenc.ru/c/denisiuk-iurii-nikolaevich-bea389"),
+      s("lab", "2D into 3D: Optical Holography Founder Yuri Denisyuk and His Legacy, ITMO News (2024)", "https://news.itmo.ru/en/news/13612/"),
+      s("archive", "University history, ITMO University", "https://en.itmo.ru/en/page/43/University_history.htm"),
+    ],
+  },
   "Margaret Benyon": {
     born: 1940, died: 2016, about: [
       "Trained as a painter, she began making holograms in 1968, when, the Center for the Holographic Arts says, holography was available only to scientists. Her stated aim was to take it out of the science laboratory and widen what counted as fine art.",

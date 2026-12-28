@@ -38,6 +38,7 @@ import { activities, teach } from '../src/teaching';
 import { hasTeaching, inClass, notesFor, pupilPage, pupilPath } from '../src/classroom';
 import { classSources } from '../src/data/class';
 import { facts } from '../src/data/facts';
+import { helped } from '../src/data/helped';
 import { STATUS_LABEL } from '../src/data/schema';
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -318,6 +319,7 @@ ${teacherLink ? `<p>${teacherLink} · ${esc(w.ui('teach.about'))}</p>` : ''}
 <h2>${esc(w.ui('about.pictures'))}</h2><p>${esc(w.ui('about.pictures.1'))}</p><p>${esc(w.ui('about.pictures.2'))}</p><p>${esc(w.ui('about.pictures.archive'))}</p>
 <h2>${esc(w.ui('about.room'))}</h2><p>${esc(w.ui('about.room.1'))}</p><p>${esc(w.ui('about.room.2'))}</p><p>${esc(w.ui('about.room.3'))}</p>
 <h2>${esc(w.ui('about.corrections'))}</h2><p>${rich(w.ui('about.corrections.1'), { a: `${REPO}/issues`, b: REPO })}</p>
+<h2>${esc(w.ui('about.helped'))}</h2>${helped.map((x) => `<p>${rich(w.ui(x.key), { a: x.url })}</p>`).join('')}
 <h2>${esc(w.ui('about.licence'))}</h2><p>${rich(w.ui('about.licence.1', { name: AUTHOR }), { a: LICENCE })}</p><p>${esc(w.ui('about.licence.2'))}</p>
 <p>${esc(w.ui('about.thanks'))}</p>
 <p>${esc(w.ui('about.author', { name: AUTHOR }))}</p>

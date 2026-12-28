@@ -76,6 +76,7 @@ export const builders: Record<string, () => Built> = {
   'lenticular': h7.lenticular,
   'integral-imaging': h7.integral,
   'holography': h7.hologram,
+  'reflection-hologram': h7.reflectionHologram,
   'head-mounted': h7.hmd,
   'cave': h7b.cave,
   'retinal-display': h7.retinal,

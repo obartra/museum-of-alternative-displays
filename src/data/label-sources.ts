@@ -156,6 +156,11 @@ export const auditSources: Record<string, Source[]> = {
     { kind: "archive", label: "Dennis Gabor, Facts, The Nobel Prize", url: "https://www.nobelprize.org/prizes/physics/1971/gabor/facts" },
     { kind: "paper", label: "Jepsen, Holographic Video: Design and Implementation of a Display System, MIT (1989)", url: "https://dspace.mit.edu/entities/publication/e4d4f9f7-4453-46a3-83c4-7ba31526e0af" },
     { kind: "lab", label: "Physics professor emeritus Ali Javan dies at 89, MIT News (2016)", url: "https://news.mit.edu/2016/physics-professor-emeritus-ali-javan-dies-0929" },
+    { kind: "paper", label: "Johnston, Shifting Perspectives: Holography and the Emergence of Technical Communities, Technology and Culture (2005)", url: "https://philarchive.org/archive/JOHSPH" },
+  ],
+  "reflection-hologram": [
+    { kind: "paper", label: "Dennis Gabor, Holography, 1948 to 1971, Nobel Lecture (1971)", url: "https://nobelprize.org/uploads/2018/06/gabor-lecture-1.pdf" },
+    { kind: "archive", label: "Staselko, Юрий Николаевич Денисюк и становление голографии (Yuri Nikolaevich Denisyuk and the rise of holography), ITMO University museum", url: "https://museum.itmo.ru/file/227.pdf" },
   ],
   "head-mounted": [
     { kind: "archive", label: "Ivan Sutherland, A.M. Turing Award, Association for Computing Machinery", url: "https://amturing.acm.org/award_recipient/sutherland_3467412" },

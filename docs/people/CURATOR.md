@@ -268,6 +268,31 @@ Jaylin Herskovitz, Yasha Iravantchi and Alanson P. Sample.
   label entries. No Black contributor to these four pieces has yet been established from primary sources; this is
   recorded as an incomplete search, not proof of absence.
 
+## 28 December 2026: Yuri Denisyuk and the reflection hologram
+
+The Museum of the History of ITMO University read the holography label and regretted that none of Denisyuk's own
+works was cited. He now has an account, a line on that label and a piece of his own. An agent with no part in the
+writing opened the sources and tried to prove the text wrong. Its findings changed the label, the account and the model.
+
+- **What the old label had wrong.** It said that the method needed the laser and that three men made the first
+  practical holograms of solid objects in 1962. Gabor and Denisyuk used mercury lamps. Leith and Upatnieks published
+  their method in 1962 and their solid objects in 1964. Denisyuk's first objects were curved mirrors.
+- **Two dates for the first plate.** Denisyuk's memoir says the end of 1958. Staselko gives 3 December 1959 from the
+  laboratory diary. The label gives both.
+- **Protas.** Denisyuk writes R. R. Protas, Staselko Iva Protas and Sean Johnston Rebekka R. Protas. The label uses the
+  first two, with their witnesses. She and Yulia Krakau are named in the note and not in a line of their own, because
+  a line for a woman makes a stop on the green tour, whose words are recorded.
+- **White light in 1965.** Johnston writes that three American groups found it again. Gabor names Stroke and Labeyrie
+  for the first in two colours. Upatnieks and his colleagues credited Denisyuk in 1966. The label names each witness.
+- **How the paper was received.** Johnston says it drew little attention. An account in the seminar volume of 2007
+  says it was noticed all over the world. Denisyuk's own memoir tells of opposition until 1964, so Johnston's
+  sentence stands with his name.
+- **Left out.** S. S. Shushurin's article of 1972 supports the mercury lamp and the white light. It also argues that
+  Wolfke came before Gabor and that Leith and Upatnieks's work was a particular case of Denisyuk's. Nothing on the
+  label rests on it, so it is not listed.
+- **His institute** is called the Leningrad Institute of Fine Mechanics and Optics, as ITMO University's own history
+  has it in English. Optica says Precision Mechanics.
+
 ## Ideas kept for later
 
 Two guided lines were proposed and set aside for now: **The move east**, on how the making of screens moved from
