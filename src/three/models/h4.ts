@@ -899,8 +899,10 @@ export function projectionMapping(): Built {
   const ends = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, yy]) => new THREE.Vector3(x, yy, 0.93).unproject(cam));
   throwGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 1, 2, 3].flatMap((i) => [eye.x, eye.y, eye.z, ends[i].x, ends[i].y, ends[i].z, ends[(i + 1) % 4].x, ends[(i + 1) % 4].y, ends[(i + 1) % 4].z]), 3));
   const throwMat = M.add(null, 0xffffff, 0.04);
+  // the light on its way takes up no room on the stand
+  const thrown = new THREE.Mesh(throwGeo, throwMat); thrown.userData.noFit = true;
   const [gx, gy, gz] = from(0, 0, -0.015);
-  root.add(weld(...fixed, ...solids), weld(...lit), new THREE.Mesh(throwGeo, throwMat), halo(0xfff6e6, 0.4, [gx, gy, gz], 0.5));
+  root.add(weld(...fixed, ...solids), weld(...lit), thrown, halo(0xfff6e6, 0.4, [gx, gy, gz], 0.5));
   return {
     root, views: { shapes: { at: [-0.45, 1, 1.45], to: [-0.3, 0.6, -0.4], fov: 34, play: 0.1 }, lens: { at: [0.1, 1.42, 2.2], to: [0.1, 0.75, -0.45], fov: 40, play: 0.12 } }, inDark: 'better', glow: 0x6a5f55, view: [-24, 14], surface: frame.canvas,
     update: ({ t, lights }) => {

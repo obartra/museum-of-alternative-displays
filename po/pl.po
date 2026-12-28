@@ -2866,6 +2866,12 @@ msgstr "Jest noc, a ten eksponat nie wytwarza własnego światła."
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "Jest noc. Światła miasta widać na papierze, do góry nogami."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Ten eksponat lepiej widać w ciemności. Wyłącz światło dzienne."
@@ -8375,8 +8381,8 @@ msgstr "Niczego nie zachowuje: obraz istnieje tylko dopóty, dopóki jest świat
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "Model to mała komora z desek, poczerniona od środka. Otwór jest w ścianie zwróconej do okien, a przeciwległa ściana to arkusz cienkiego papieru. Widać na nim widok z tych okien, do góry nogami: niebo na dole, a góra i miasto nad nim. Z zewnątrz dach i bliższa ściana boczna są pominięte, żeby można było zajrzeć do środka. Naciśnij przycisk „Wejdź do środka”, by zobaczyć komorę zamkniętą i ciemną. Mosiężna tarcza na zewnątrz obraca się od małego otworu do soczewki i z powrotem: z soczewką obraz jest jaśniejszy i ostrzejszy. Potem wyłącz światło dzienne. Komora nie wytwarza światła, a obraz odchodzi razem z dniem. Zostają tylko światła miasta jako słabe punkty, dopóki soczewka jest na miejscu."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "Model to mała komora z desek, poczerniona od środka. Otwór jest w ścianie zwróconej do okien, a przeciwległa ściana to arkusz cienkiego papieru. Widać na nim widok z tych okien, do góry nogami: niebo na dole, a góra i miasto nad nim. Z zewnątrz dach i bliższa ściana boczna są pominięte, żeby można było zajrzeć do środka. Naciśnij przycisk „Wejdź do środka”, by zobaczyć komorę zamkniętą i ciemną. Mosiężna tarcza na zewnątrz obraca się od małego otworu do soczewki i z powrotem: z soczewką obraz jest jaśniejszy i ostrzejszy. Potem wyłącz światło dzienne. Komora nie wytwarza światła, a obraz odchodzi razem z dniem. Zostają tylko światła miasta jako małe świetlne punkty. Soczewka obraca się na swoje miejsce i tam zostaje, bo mały otwór wpuściłby zbyt mało ich światła."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.

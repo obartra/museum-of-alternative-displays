@@ -203,6 +203,7 @@ export function peppersGhost(): Built {
   for (const [sx, hue] of [[-1, 0x7a2a22], [1, 0x16181a]]) root.add(G.wire([from(sx * 0.04, -0.06, -0.115), from(sx * 0.04, -0.09, -0.16), [1.0 + sx * 0.02, 0.2, APRON - 0.06], [1.08 + sx * 0.02, 0.045, APRON - 0.16], [1.14, 0.045, 0.9 + sx * 0.03]], 0.011, M.plastic(hue, 0.8), false, 5));
   const geo = shroud();
   const actor = new THREE.Mesh(geo, limelit(false));
+  actor.userData.noFit = true; // laid in the pit only once the piece runs
   const LIE = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2));
   root.add(actor);
   // the glass: bottom edge on the stage front, top edge leaning out towards the house
@@ -823,6 +824,7 @@ export function acousticLev(): Built {
   const path = (u: number): V3 => { const a = u * Math.PI * 2, r = 0.36 * (0.55 + 0.45 * Math.cos(4 * a)) * (1 - 0.35 * Math.sin(a) ** 2); return [r * Math.sin(a) * 1.25, 0.99 + r * Math.cos(a) * 0.9, 0.16 * Math.sin(2 * a)]; };
   const trail = airTrail(480, 0.065, path, rainbow);
   const bead = G.sph(0.022, M.plastic(0xffffff, 0.6), undefined, 14);
+  bead.userData.noFit = true; // it is put on its path only once the piece runs
   const spark = halo(0xffffff, 0.16);
   root.add(trail.points, bead, spark);
   fuse(root, [bead]);

@@ -2864,6 +2864,12 @@ msgstr "现在是夜里，这件展品自己不发光。"
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "现在是夜晚。小镇的灯火映在纸上，上下颠倒。"
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "这件展品在暗处看得更清楚。请关掉日光。"
@@ -8373,8 +8379,8 @@ msgstr "什么也留不住：光在，图像才在"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "模型是一间用木板钉成的小室，里面涂成黑色。小孔开在朝着窗户的那面墙上，对面的墙是一张薄纸。纸上是窗外的景色，上下颠倒：天空在下，山和小镇在上。从外面看时，模型去掉了屋顶和靠近你的那面侧墙，好让你看到里面。按“走进去”按钮，可以看到封闭而黑暗的小室。室外有一块黄铜圆盘，从小孔转到透镜，再转回来：用透镜时，图像更亮、更清晰。然后关掉日光。小室自己不发光，图像随着白天一起消失。只有透镜就位的时候，小镇的灯火还留着，是些微弱的光点。"
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "模型是一间用木板钉成的小室，里面涂成黑色。小孔开在朝着窗户的那面墙上，对面的墙是一张薄纸。纸上是窗外的景色，上下颠倒：天空在下，山和小镇在上。从外面看时，模型去掉了屋顶和靠近你的那面侧墙，好让你看到里面。按“走进去”按钮，可以看到封闭而黑暗的小室。室外有一块黄铜圆盘，从小孔转到透镜，再转回来：用透镜时，图像更亮、更清晰。然后关掉日光。小室自己不发光，图像随着白天一起消失。只有小镇的灯火还留着，是些小小的光点。透镜会转到位并停在那里，因为小孔能放进来的灯光太少。"
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.

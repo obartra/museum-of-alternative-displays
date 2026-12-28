@@ -563,7 +563,7 @@ async function capture(page, ids) {
 // at every angle, ignoring virtual scenes behind windows as Stage.setPiece does.
 async function inspect(page, ids, details) {
   const studio = await page.evaluateHandle(async details => {
-    const { THREE } = await import('/src/three/kit.ts');
+    const { THREE, footprint } = await import('/src/three/kit.ts');
     const { builders } = await import('/src/three/models/index.ts');
     const { RoomEnvironment } = await import('/node_modules/three/examples/jsm/environments/RoomEnvironment.js');
     const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true, preserveDrawingBuffer: true });
@@ -587,23 +587,18 @@ async function inspect(page, ids, details) {
       fill.position.set(-3, 2, -5);
       scene.add(fill);
     }
-    return { THREE, builders, renderer, scene };
+    return { THREE, footprint, builders, renderer, scene };
   }, !!details);
   for (const id of ids) {
     if (details && !details[id]) throw new Error('Missing detail camera for ' + id);
-    const strip = await studio.evaluate(({ THREE, builders, renderer, scene }, { id, detail }) => {
+    const strip = await studio.evaluate(({ THREE, footprint, builders, renderer, scene }, { id, detail }) => {
       let seed = 42;
       const random = Math.random;
       Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
       const piece = builders[id]();
       Math.random = random;
       const root = piece.root;
-      const aside = [];
-      root.traverse(o => { if (o.userData.noFit && o.parent) aside.push([o, o.parent]); });
-      for (const [o] of aside) o.removeFromParent();
-      root.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(root);
-      for (const [o, parent] of aside) parent.add(o);
+      const box = footprint(root);
       const centre = box.getCenter(new THREE.Vector3());
       scene.add(root);
       const views = detail ? [[0, 0]] : [[0, 6], [64, 17], [162, 12], [-84, 4], [24, 70], [-135, -32]];

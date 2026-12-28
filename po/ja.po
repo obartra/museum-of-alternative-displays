@@ -2869,6 +2869,12 @@ msgstr "いまは夜で、この展示品は自分では光りません。"
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "今は夜です。町の灯りが、紙の上に上下さかさまに映っています。"
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "この展示品は暗いほうがよく見えます。日光を消してください。"
@@ -8378,8 +8384,8 @@ msgstr "何も残らない。像は光があるあいだだけそこにある"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "モデルは板でできた小さな部屋で、内側は黒く塗ってあります。穴は窓に向いた壁にあり、向かいの壁は一枚の薄い紙です。その紙に、窓からの眺めが上下さかさまに映っています。空が下、山と町が上です。外から見るときは、中をのぞけるように、屋根と手前の側壁を外してあります。「中に入る」ボタンを押すと、閉じた暗い部屋を見ることができます。外側では、真鍮の円板が小さな穴からレンズへ、またもとへと回ります。レンズのときは像が明るく、くっきりします。それから日光を消してください。この部屋は光を出さないので、像は昼の光と一緒に消えます。レンズが入っているあいだだけ、町の灯りがかすかな点として残ります。"
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "モデルは板でできた小さな部屋で、内側は黒く塗ってあります。穴は窓に向いた壁にあり、向かいの壁は一枚の薄い紙です。その紙に、窓からの眺めが上下さかさまに映っています。空が下、山と町が上です。外から見るときは、中をのぞけるように、屋根と手前の側壁を外してあります。「中に入る」ボタンを押すと、閉じた暗い部屋を見ることができます。外側では、真鍮の円板が小さな穴からレンズへ、またもとへと回ります。レンズのときは像が明るく、くっきりします。それから日光を消してください。この部屋は光を出さないので、像は昼の光と一緒に消えます。残るのは、小さな光の点になった町の灯りだけです。夜はレンズが穴の位置まで回って、そのまま止まります。小さな穴では、灯りの光がわずかしか入らないからです。"
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.

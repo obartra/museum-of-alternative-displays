@@ -195,12 +195,13 @@ export function cameraObscura(): Built {
   const eye = new THREE.Vector3();
   let near = 1;
   return {
-    root, inDark: 'vanishes', view: [34, 21],
+    root, inDark: 'town', view: [34, 21],
     views: { inside: { at: [0, HY + 0.02, ZB + 0.3], to: [0, (PB + PT) / 2, ZP], fov: 50, play: 0.08 }, hole: { at: [0.46, HY + 0.2, ZB - 0.3], to: [0, HY - 0.05, ZB], play: 0.3 } },
     update: ({ t, lights, camera }) => {
       if (!painted && land) paint();
       // the disc rests with the small hole over the opening, turns the lens into its place, rests there, and turns back
-      const at = t % 18, k = ease((at - 9) / 1.4) - ease((at - 16.6) / 1.4);
+      // At night the lens turns into place and stays: through the small hole the lamps of the town are too faint to see
+      const at = t % 18, k = Math.max(ease((at - 9) / 1.4) - ease((at - 16.6) / 1.4), ease(1 - lights));
       disc.rotation.z = k * Math.PI;
       // the small hole leaves the opening early in the turn, and the lens comes over it late: between the two the chamber is shut.
       // By day the eye makes up for much of the difference between the two openings. By night it can not: the small hole passes a few hundredths of what the lens does

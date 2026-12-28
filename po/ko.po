@@ -2869,6 +2869,12 @@ msgstr "지금은 밤이고, 이 전시품은 스스로 빛을 내지 않습니�
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "지금은 밤입니다. 마을의 불빛이 종이 위에 거꾸로 비칩니다."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "이 전시품은 어두울 때 더 잘 보입니다. 햇빛을 꺼 보세요."
@@ -8378,8 +8384,8 @@ msgstr "아무것도 남기지 않는다. 상은 빛이 있는 동안에만 있�
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "모델은 널빤지로 만든 작은 방으로, 안쪽을 검게 칠했습니다. 구멍은 창을 향한 벽에 있고, 맞은편 벽은 얇은 종이 한 장입니다. 그 종이에 창밖 풍경이 거꾸로 비칩니다. 하늘이 아래에, 산과 마을이 위에 있습니다. 밖에서 볼 때는 안을 들여다볼 수 있도록 지붕과 가까운 쪽 옆벽을 떼어 두었습니다. 안으로 들어가기 버튼을 누르면 닫힌 어두운 방을 볼 수 있습니다. 바깥에서는 황동 원판이 작은 구멍에서 렌즈로, 다시 구멍으로 돕니다. 렌즈일 때 상이 더 밝고 또렷합니다. 그런 다음 햇빛을 끄세요. 이 방은 빛을 내지 않으므로 상은 낮의 빛과 함께 사라집니다. 렌즈가 제자리에 있는 동안에만 마을의 불빛이 희미한 점으로 남습니다."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "모델은 널빤지로 만든 작은 방으로, 안쪽을 검게 칠했습니다. 구멍은 창을 향한 벽에 있고, 맞은편 벽은 얇은 종이 한 장입니다. 그 종이에 창밖 풍경이 거꾸로 비칩니다. 하늘이 아래에, 산과 마을이 위에 있습니다. 밖에서 볼 때는 안을 들여다볼 수 있도록 지붕과 가까운 쪽 옆벽을 떼어 두었습니다. 안으로 들어가기 버튼을 누르면 닫힌 어두운 방을 볼 수 있습니다. 바깥에서는 황동 원판이 작은 구멍에서 렌즈로, 다시 구멍으로 돕니다. 렌즈일 때 상이 더 밝고 또렷합니다. 그런 다음 햇빛을 끄세요. 이 방은 빛을 내지 않으므로 상은 낮의 빛과 함께 사라집니다. 마을의 불빛만 작은 빛의 점으로 남습니다. 렌즈가 제자리로 돌아와 그대로 머무릅니다. 작은 구멍으로는 그 빛이 너무 적게 들어오기 때문입니다."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.

@@ -2868,6 +2868,12 @@ msgstr "Es ist Nacht, und dieses Exponat leuchtet nicht selbst."
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "Es ist Nacht. Die Lichter der Stadt liegen auf dem Papier, auf dem Kopf."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Im Dunkeln ist dieses Exponat besser zu sehen. Schalten Sie das Tageslicht aus."
@@ -8377,8 +8383,8 @@ msgstr "Hält nichts fest: Das Bild ist nur da, solange das Licht da ist"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "Das Modell ist eine kleine Kammer aus Brettern, innen geschwärzt. Das Loch ist in der Wand, die zu den Fenstern zeigt, und die Wand gegenüber ist ein Bogen dünnes Papier. Darauf liegt die Aussicht aus diesen Fenstern, auf dem Kopf: unten der Himmel, darüber der Berg und die Stadt. Von außen gesehen fehlen dem Modell das Dach und die nähere Seitenwand, damit Sie hineinsehen können. Drücken Sie auf „Hineingehen“, um die Kammer geschlossen und dunkel zu sehen. Außen dreht sich eine Messingscheibe von einem kleinen Loch zu einer Linse und zurück: Mit der Linse ist das Bild heller und schärfer. Schalten Sie dann das Tageslicht aus. Die Kammer erzeugt kein Licht, und das Bild geht mit dem Tag. Nur die Lichter der Stadt bleiben als schwache Punkte, solange die Linse an ihrem Platz ist."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "Das Modell ist eine kleine Kammer aus Brettern, innen geschwärzt. Das Loch ist in der Wand, die zu den Fenstern zeigt, und die Wand gegenüber ist ein Bogen dünnes Papier. Darauf liegt die Aussicht aus diesen Fenstern, auf dem Kopf: unten der Himmel, darüber der Berg und die Stadt. Von außen gesehen fehlen dem Modell das Dach und die nähere Seitenwand, damit Sie hineinsehen können. Drücken Sie auf „Hineingehen“, um die Kammer geschlossen und dunkel zu sehen. Außen dreht sich eine Messingscheibe von einem kleinen Loch zu einer Linse und zurück: Mit der Linse ist das Bild heller und schärfer. Schalten Sie dann das Tageslicht aus. Die Kammer erzeugt kein Licht, und das Bild geht mit dem Tag. Nur die Lichter der Stadt bleiben als kleine Lichtpunkte. Die Linse dreht sich an ihren Platz und bleibt dort, denn das kleine Loch ließe zu wenig von ihrem Licht herein."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
