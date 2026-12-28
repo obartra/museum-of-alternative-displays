@@ -176,6 +176,7 @@ parallax-barrier | Seeing depth with 2 eyes | Hide a letter behind a finger | No
 lenticular | Perspective | Accordion fold 2 drawings | Which rib changes the eye first | Strips per view of the print | More views or a sharper eye
 integral-imaging | Perspective | None, lens array | Does a layer shift vertically | Samples under each round lens | Spend pixels on vertical movement
 holography | Interference of waves | None, recording laser | Which part of the engine a corner reveals | None, no fringe spacing | Restore the recording light or change the exhibit
+reflection-hologram | Interference of waves | None, laser and fine emulsion | Whether the picture survives a lamp from another side | None, no layer spacing on the label | Which light a museum should hang over the plate
 head-mounted | Seeing depth with 2 eyes | None, see parallax barrier | Distance from screen to lens | None, no prescription | Keep the headset light or widen the view
 cave | Perspective | None, see parallax barrier for viewpoint | None, corner bend given | None, eye rate repeats shutter glasses | Move a doorway or pass the tracked glasses
 retinal-display | Lenses and focus | None, beam near eye | Which way a scan travels on the retina | None, no pupil tracking tolerance | None, real alignment absent
@@ -329,6 +330,7 @@ Barrier | Keep the pilot finger. | Columns per eye and switching for text, Copy.
 Lenticular | Argue. Repeating a stare spends views on a pause. | Folded pictures, True. Occlusion replaces refraction. First rib, Copy. They switch together. Count strips, Copy. The views already give the count.
 Integral | Work. Ng and colleagues specify lens width, sensor pitch and lens count in the camera description. Select a single direction. | Vertical motion, Copy. The label names both axes. Pixel trade, Once. Included in the camera calculation.
 Holography | Argue. Gabor limits reconstruction to a diffuse recording and a fragment large enough for the pattern. | Corner view, Model. No plate mask. Change illumination, Source. No alternative recording geometry.
+Reflection hologram | None. No classroom note added. | Try, Desk. Recording a solid object needs a laser, a very fine emulsion and darkroom chemicals, and a bank card carries another kind of hologram that would teach the wrong thing. Guess, Copy. The label says what happens when the lamp leaves its angle. Work, Source. The label gives no spacing in figures. Argue, Source. No measured choice of lamp is supplied.
 Headset | Argue. A straight edge can be wrong before the lens. | Estimate spacing, Model. The parts are laid out for display. Weight against width, Source. No optical prescription.
 CAVE | Keep the pilot doorway. | See pilot cuts.
 Retinal | None. No safe beam exercise or alignment tolerance. | Scan direction, Copy. The label describes the inverted picture.

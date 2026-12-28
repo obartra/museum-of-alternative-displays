@@ -3484,6 +3484,18 @@ msgstr "Если на этикетке что-то неверно или у ва
 
 #: interface
 #. About page.
+msgctxt "ui.about.helped"
+msgid "Thanks"
+msgstr "Благодарности"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.helped.1"
+msgid "The {a}Museum of the History of ITMO University{/a} in Saint Petersburg read the label on holography and pointed out that Yuri Denisyuk's own works were missing from it."
+msgstr "{a}Музей истории Университета ИТМО{/a} в Санкт-Петербурге прочитал этикетку о голографии и указал, что на ней не упомянуты работы самого Юрия Денисюка."
+
+#: interface
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr "Запросить удаление портрета"
@@ -5751,32 +5763,44 @@ msgid "Built a cathode ray oscillograph at Strasbourg in 1897, the Braun tube. B
 msgstr "Построил электронно-лучевой осциллограф в Страсбурге в 1897 году, трубку Брауна. Britannica называет его первым осциллографом."
 
 #: hall-2/cathode-ray-tube
-#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+#. People section: what Boris Rosing did. The names stand above this line.
 msgctxt "piece.cathode-ray-tube.people.2"
+msgid "Teacher at the Technological Institute in Saint Petersburg. In 1907 he applied for a patent on television with a cathode ray tube as the receiver. In 1911 his tube showed four white bars."
+msgstr "Преподавал в Технологическом институте в Санкт-Петербурге. В 1907 году подал заявку на патент на телевидение с электронно-лучевой трубкой в качестве приемника. В 1911 году его трубка показала четыре белые полосы."
+
+#: hall-2/cathode-ray-tube
+#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.3"
 msgid "Showed a television receiver built on a cathode ray tube, in Japan in 1926."
 msgstr "Показал телевизионный приемник на электронно-лучевой трубке в Японии в 1926 году."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Philo Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.3"
+msgctxt "piece.cathode-ray-tube.people.4"
 msgid "His team at 202 Green Street, San Francisco, sent its first television picture on 7 September 1927. California Historical Landmark 941 calls it the first all-electronic television image."
 msgstr "Его команда по адресу Грин-стрит, 202, в Сан-Франциско передала свое первое телевизионное изображение 7 сентября 1927 года. Историческая достопримечательность Калифорнии № 941 называет его первым полностью электронным телевизионным изображением."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Elma Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.4"
+msgctxt "piece.cathode-ray-tube.people.5"
 msgid "Known as Pem. On the laboratory team she kept the logbooks, made drawings and spot welded tube elements. Hers was among the first faces it sent, the Associated Press reported, citing Donald G. Godfrey."
 msgstr "Известна как Пем. В лабораторной команде она вела журналы, делала чертежи и сваривала точечной сваркой элементы трубок. Ее лицо было одним из первых, переданных системой, сообщило Associated Press со ссылкой на Дональда Г. Годфри."
 
 #: hall-2/cathode-ray-tube
+#. People section: what Vladimir Zworykin did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.6"
+msgid "Worked with Rosing as a student and moved to the United States. At Westinghouse in 1929 he showed television received on a cathode ray tube of his own, which he named the kinescope."
+msgstr "Студентом работал с Розингом, затем переехал в США. В 1929 году в компании Westinghouse показал телевидение с приемом на собственную электронно-лучевую трубку, которую назвал кинескопом."
+
+#: hall-2/cathode-ray-tube
 #. People section: what Marie Van Brittan Brown, Albert Brown did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.5"
+msgctxt "piece.cathode-ray-tube.people.7"
 msgid "A nurse in New York and her husband, an electronics technician. Their home security system of 1966 showed the caller on a television monitor, through a camera sliding between four peepholes. Patented in 1969."
 msgstr "Медсестра из Нью-Йорка и ее муж, техник-электронщик. Их домашняя охранная система 1966 года показывала посетителя на телевизионном мониторе через камеру, скользившую между четырьмя глазками. Запатентована в 1969 году."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Mark Dean did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.6"
+msgctxt "piece.cathode-ray-tube.people.8"
 msgid "Engineer at IBM. Two of his three patents on the IBM personal computer are for the adapters that drove its monochrome and its colour monitor."
 msgstr "Инженер IBM. Два из трех его патентов на персональный компьютер IBM относятся к адаптерам, которые управляли монохромным и цветным мониторами этого компьютера."
 
@@ -5887,6 +5911,18 @@ msgstr "Идея цветного кинескопа из патента Аль�
 msgctxt "piece.cathode-ray-tube.media.patent-1.alt"
 msgid "Line drawings: a picture tube with three guns in its neck and coils round it, three beams crossing at a plate before a screen, and an enlargement labelled with colours."
 msgstr "Штриховые рисунки: кинескоп с тремя пушками в горловине и катушками вокруг нее, три луча, пересекающиеся у пластины перед экраном, и увеличенный фрагмент с подписями цветов."
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.patent-2.caption"
+msgid "Boris Rosing's television receiver, from his United States patent, filed in 1911. Two magnets swing the beam of electrons across the glowing screen at the wide end. The plates in the neck shake it with the signal."
+msgstr "Телевизионный приемник Бориса Розинга, из его патента США, заявленного в 1911 году. Два магнита водят пучок электронов по светящемуся экрану на широком конце. Пластины в горловине колеблют его в такт сигналу."
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.patent-2.alt"
+msgid "Line drawing: a glass tube on its side, wide at the left, with a coil above it, a ring in front of its neck and two plates inside."
+msgstr "Штриховой рисунок: лежащая стеклянная трубка, широкая слева, над ней катушка, перед горловиной кольцо, внутри две пластины."
 
 #: hall-2/neon-sign
 #. Name of a piece.
@@ -7417,6 +7453,12 @@ msgstr "Отвечали за твердотельные дисплеи в HP As
 msgctxt "piece.led-display.people.2"
 msgid "Made efficient blue LEDs in Japan. Full-colour screens followed, and so did the 2014 Nobel Prize in Physics."
 msgstr "Создали в Японии эффективные синие светодиоды. За ними пришли полноцветные экраны, а также Нобелевская премия по физике 2014 года."
+
+#: hall-3/led-display
+#. People section: what Henry Round, Oleg Losev did. The names stand above this line.
+msgctxt "piece.led-display.people.3"
+msgid "Saw silicon carbide glow when a current ran through it, Round in 1907 and Losev in Russia in the 1920s. Nikolay Zheludev credits Round with the effect and Losev with the LED."
+msgstr "Видели, как карбид кремния светится под током: Раунд в 1907 году, Лосев в России в 1920-х. Николай Желудев приписывает Раунду открытие эффекта, а Лосеву светодиод."
 
 #: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12633,6 +12675,18 @@ msgid "Suggested the principle in 1896, in the French journal Cosmos. A paper of
 msgstr "Предложил этот принцип в 1896 году во французском журнале Cosmos. В статье 1952 года сказано, что параллаксный барьер принято приписывать ему."
 
 #: hall-7/parallax-barrier
+#. People section: what Edmond Noaillon did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.3"
+msgid "In Belgium he applied in 1927 for a patent on a barrier whose bands fan out from one point, for a cinema audience. Barry Blundell calls him its largely unrecognised inventor."
+msgstr "В Бельгии в 1927 году подал заявку на патент на барьер, полосы которого расходятся веером из одной точки, для зрителей кинозала. Барри Бланделл называет его изобретателем этого барьера, во многом непризнанным."
+
+#: hall-7/parallax-barrier
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.4"
+msgid "With co-workers he hung such a barrier, of about 30,000 enamelled copper wires, in a Moscow cinema in 1941. About 500,000 people saw a film there without glasses in four months, Blundell writes."
+msgstr "Вместе с сотрудниками повесил такой барьер, примерно из 30 000 эмалированных медных проволок, в московском кинотеатре в 1941 году. За четыре месяца фильм без очков посмотрели там около 500 000 человек, пишет Бланделл."
+
+#: hall-7/parallax-barrier
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.parallax-barrier.view.spot.label"
 msgid "Stand in front"
@@ -12667,6 +12721,18 @@ msgstr "Параллаксная стереограмма Фредерика А�
 msgctxt "piece.parallax-barrier.media.patent-1.alt"
 msgid "Line drawings: a bellows camera from above, rays from a ball and a cube crossing at its lens, small diagrams of prisms, and a ruled plate from front and side."
 msgstr "Штриховые рисунки: камера с мехами сверху, лучи от шара и куба, пересекающиеся у ее объектива, маленькие схемы призм и разлинованная пластина спереди и сбоку."
+
+#: hall-7/parallax-barrier
+#. Caption of a picture or film from an archive.
+msgctxt "piece.parallax-barrier.media.patent-2.caption"
+msgid "A cinema without glasses, from Edmond Noaillon's patent of 1930. Above, the hall from the side, with its stepped seats. Below, the grid that stands before the screen. Its bands all run toward one point."
+msgstr "Кинотеатр без очков, из патента Эдмона Ноайона 1930 года. Вверху зал сбоку, со ступенчатыми рядами. Внизу решетка, которая стоит перед экраном. Все ее полосы сходятся к одной точке."
+
+#: hall-7/parallax-barrier
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.parallax-barrier.media.patent-2.alt"
+msgid "Line drawings: a cinema cut from the side with two flights of steps and lines of light, and a frame of slanting bands hung from cords."
+msgstr "Штриховые рисунки: кинозал в разрезе сбоку с двумя лестницами рядов и линиями света и рама с наклонными полосами, подвешенная на тросах."
 
 #: hall-7/lenticular
 #. Name of a piece.
@@ -12769,6 +12835,12 @@ msgstr "Глазной врач в Рапперсвиле, Швейцария. �
 msgctxt "piece.lenticular.people.2"
 msgid "Artist in New York. His lenticular prints carry text that changes as the visitor walks past. In one, Black Imitates White becomes White Imitates Black."
 msgstr "Художник из Нью-Йорка. На его лентикулярных отпечатках есть текст, который меняется, когда посетитель проходит мимо. На одном из них «Black Imitates White» превращается в «White Imitates Black»."
+
+#: hall-7/lenticular
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.lenticular.people.3"
+msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
+msgstr "Его московский кинотеатр без очков вновь открылся 20 февраля 1947 года фильмом «Робинзон Крузо». На смену барьеру из проволок пришел лист линз, и изображение стало намного ярче, пишет Барри Бланделл."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12893,8 +12965,8 @@ msgstr "Среди его потомков есть фотокамера. В 200
 #: hall-7/integral-imaging
 #. People section: what Gabriel Lippmann did. The names stand above this line.
 msgctxt "piece.integral-imaging.people.1"
-msgid "Proposed it in France in 1908 and called it integral photography."
-msgstr "Предложил метод во Франции в 1908 году и назвал его интегральной фотографией."
+msgid "Proposed it in France in 1908 and called it integral photography. His colour photography of the 1890s led to another piece in this hall, the reflection hologram."
+msgstr "Предложил метод во Франции в 1908 году и назвал его интегральной фотографией. Его способ цветной фотографии 1890-х годов привел к другому экспонату этого зала, отражательной голограмме."
 
 #: hall-7/integral-imaging
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12953,8 +13025,8 @@ msgstr "Голограмма записывает интерференционн
 #: hall-7/holography
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.holography.how.1"
-msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
-msgstr "Лазерный луч делят на два. Одна часть освещает предмет и рассеивается на фотопластинку. Другая часть идет прямо на пластинку. Там, где две части встречаются, они интерферируют: их волны складываются или гасят друг друга. Пластинка записывает микроскопические полосы, образующие интерференционную картину световых волн."
+msgid "In the method shown here, a laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
+msgstr "В показанном здесь методе лазерный луч делят на два. Одна часть освещает предмет и рассеивается на фотопластинку. Другая часть идет прямо на пластинку. Там, где две части встречаются, они интерферируют: их волны складываются или гасят друг друга. Пластинка записывает микроскопические полосы, образующие интерференционную картину световых волн."
 
 #: hall-7/holography
 #. How it works, paragraph 2 of 3.
@@ -12965,8 +13037,8 @@ msgstr "Когда лазер светит на проявленную плас�
 #: hall-7/holography
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.holography.how.3"
-msgid "Gabor conceived the method in 1947 to improve electron microscopes and published it in 1948. The Nobel Prize of 1971 was for its invention and development. The method needed the laser. In 1962, Leith and Upatnieks in the United States and Denisyuk in the Soviet Union made the first practical holograms of solid objects."
-msgstr "Габор задумал метод в 1947 году, чтобы улучшить электронные микроскопы, и опубликовал его в 1948 году. Нобелевская премия 1971 года была присуждена за изобретение и развитие метода. Методу был нужен лазер. В 1962 году Лейт и Упатниекс в США и Денисюк в Советском Союзе создали первые практические голограммы объемных предметов."
+msgid "Gabor conceived the method in 1947 to improve electron microscopes, and tried it with a mercury lamp. In 1962 Leith and Upatnieks in the United States published an off-axis method. By 1964 they had recorded solid objects with it, by laser light. Denisyuk in the Soviet Union also published in 1962. He worked without a laser. His method records through the depth of the emulsion, and ordinary white light shows the image."
+msgstr "Габор задумал метод в 1947 году, чтобы улучшить электронные микроскопы, и опробовал его с ртутной лампой. В 1962 году Лейт и Упатниекс в США опубликовали внеосевой метод. К 1964 году они записали с его помощью объемные предметы в лазерном свете. Денисюк в Советском Союзе тоже опубликовал свою работу в 1962 году. Он работал без лазера. По его методу запись идет в толще эмульсии, а изображение видно в обычном белом свете."
 
 #: hall-7/holography
 #. What it is good at, point 1 of 2. No full stop at the end.
@@ -12989,8 +13061,8 @@ msgstr "Для движущейся версии нужны пиксели по�
 #: hall-7/holography
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.holography.bad.2"
-msgid "Usually shows one colour, with a grainy pattern called speckle"
-msgstr "Обычно показывает один цвет, с зернистым узором, который называют спеклом"
+msgid "Usually shows one colour, and laser light adds a grainy pattern called speckle"
+msgstr "Обычно показывает один цвет, а лазерный свет добавляет зернистый узор, который называют спеклом"
 
 #: hall-7/holography
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -13001,8 +13073,8 @@ msgstr "Делит свое название почти с любой карти
 #: hall-7/holography
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.holography.look"
-msgid "A laser behind the plate lights it at the angle the plate was made for. Look through the glass: a toy engine stands behind it, in one colour and grainy with speckle. Turn the model from side to side and up and down. You see around the engine smoothly, without the small steps of the Integral imaging panel in this hall. From behind the plate there is nothing to see."
-msgstr "Лазер за пластинкой освещает ее под тем углом, для которого она была сделана. Посмотрите сквозь стекло: за ним стоит игрушечный паровозик, одноцветный и зернистый от спекла. Поворачивайте модель из стороны в сторону и вверх и вниз. Вы плавно видите паровозик с разных сторон, без мелких ступенек панели «Интегральное изображение» в этом зале. Сзади пластинки ничего не видно."
+msgid "A laser behind the plate lights it at the angle the plate was made for. Look through the glass: a toy engine stands behind it, in one colour and grainy with speckle. Turn the model from side to side and up and down. You see around the engine smoothly, without the small steps of the Integral imaging panel in this hall. From behind the plate there is nothing to see. The Reflection hologram beside this piece needs only a plain lamp."
+msgstr "Лазер за пластинкой освещает ее под тем углом, для которого она была сделана. Посмотрите сквозь стекло: за ним стоит игрушечный паровозик, одноцветный и зернистый от спекла. Поворачивайте модель из стороны в сторону и вверх и вниз. Вы плавно видите паровозик с разных сторон, без мелких ступенек панели «Интегральное изображение» в этом зале. Сзади пластинки ничего не видно. Отражательной голограмме рядом с этим экспонатом нужна только обычная лампа."
 
 #: hall-7/holography
 #. A short story about the piece, under the heading Worth knowing.
@@ -13023,26 +13095,38 @@ msgid "Published the off-axis method of recording holograms in 1962."
 msgstr "Опубликовали внеосевой метод записи голограмм в 1962 году."
 
 #: hall-7/holography
-#. People section: what Margaret Benyon did. The names stand above this line.
+#. People section: what Yuri Denisyuk did. The names stand above this line.
 msgctxt "piece.holography.people.3"
+msgid "Published in 1962 a method that records a hologram through the depth of the emulsion. The reflection hologram beside this piece is made his way."
+msgstr "Опубликовал в 1962 году метод, при котором голограмма записывается в толще эмульсии. По его методу сделана отражательная голограмма рядом с этим экспонатом."
+
+#: hall-7/holography
+#. People section: what Margaret Benyon did. The names stand above this line.
+msgctxt "piece.holography.people.4"
 msgid "Painter, born in Birmingham and raised in Kenya. She made holograms as art from 1968 and showed them a year later."
 msgstr "Художница, родилась в Бирмингеме и выросла в Кении. Она создавала голограммы как произведения искусства с 1968 года и показала их год спустя."
 
 #: hall-7/holography
+#. People section: what Victor Komar did. The names stand above this line.
+msgctxt "piece.holography.people.5"
+msgid "In Moscow in 1976 he showed a holographic film in one colour, of a woman with a bouquet. Four people could watch at a time, Eduardo Kac writes. A colour film followed in 1984."
+msgstr "В Москве в 1976 году показал голографический фильм в одном цвете: женщина с букетом. Одновременно смотреть могли четыре человека, пишет Эдуардо Кац. Цветной фильм последовал в 1984 году."
+
+#: hall-7/holography
 #. People section: what Stephen Benton, Mary Lou Jepsen did. The names stand above this line.
-msgctxt "piece.holography.people.4"
+msgctxt "piece.holography.people.6"
 msgid "Jepsen's master's thesis of 1989, supervised by Benton at the MIT Media Lab, set out the design and implementation of a holographic video display."
 msgstr "Магистерская диссертация Джепсен 1989 года, написанная под руководством Бентона в MIT Media Lab, изложила проект и реализацию голографического видеодисплея."
 
 #: hall-7/holography
 #. People section: what Ali Javan did. The names stand above this line.
-msgctxt "piece.holography.people.5"
-msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Holograms are recorded with laser light."
-msgstr "Родился в Тегеране. Вместе с Уильямом Беннеттом и Доном Хэрриоттом он запустил гелий-неоновый лазер в Bell Laboratories в 1960 году, по данным MIT News, первый газовый лазер. Голограммы записывают лазерным светом."
+msgctxt "piece.holography.people.7"
+msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Most holograms are recorded with lasers."
+msgstr "Родился в Тегеране. Вместе с Уильямом Беннеттом и Доном Хэрриоттом он запустил гелий-неоновый лазер в Bell Laboratories в 1960 году, по данным MIT News, первый газовый лазер. Большинство голограмм записывают с помощью лазеров."
 
 #: hall-7/holography
 #. People section: what Nasser Peyghambarian, Pierre-Alexandre Blanche did. The names stand above this line.
-msgctxt "piece.holography.people.6"
+msgctxt "piece.holography.people.8"
 msgid "At the University of Arizona in 2010 their group showed a rewritable hologram: a sheet of polymer took a new colour picture every two seconds. In 2008 it took four minutes."
 msgstr "В 2010 году в Аризонском университете их группа показала перезаписываемую голограмму: полимерный лист принимал новое цветное изображение каждые две секунды. В 2008 году на это уходило четыре минуты."
 
@@ -13093,6 +13177,216 @@ msgstr "Запись и просмотр голограммы, из патент
 msgctxt "piece.holography.media.patent-2.alt"
 msgid "Two labelled diagrams: a light source, an object and a prism in front of a recording plate, then the plate lit by a beam, with an image on each side."
 msgstr "Две схемы с подписями: источник света, предмет и призма перед записывающей пластинкой, затем пластинка, освещенная лучом, с изображением по обе стороны."
+
+#: hall-7/reflection-hologram
+#. Name of a piece.
+msgctxt "piece.reflection-hologram.name"
+msgid "Reflection hologram"
+msgstr "Отражательная голограмма"
+
+#: hall-7/reflection-hologram
+#. Other names the piece goes by.
+msgctxt "piece.reflection-hologram.aka"
+msgid "Denisyuk hologram, Lippmann-Bragg hologram"
+msgstr "Голограмма Денисюка, голограмма Липпмана-Брэгга"
+
+#: hall-7/reflection-hologram
+#. The date of the piece, as its label gives it.
+msgctxt "piece.reflection-hologram.yearText"
+msgid "recorded 1958 or 1959, published 1962"
+msgstr "записана в 1958 или 1959 году, опубликована в 1962 году"
+
+#: hall-7/reflection-hologram
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.reflection-hologram.origin"
+msgid "Yuri Denisyuk, State Optical Institute, Leningrad, Soviet Union"
+msgstr "Юрий Денисюк, Государственный оптический институт, Ленинград, Советский Союз"
+
+#: hall-7/reflection-hologram
+#. Where this kind of display stands today.
+msgctxt "piece.reflection-hologram.statusNote"
+msgid "Made as art, and to show rare objects. The Museum of Optics of ITMO University in Saint Petersburg has holograms of museum pieces."
+msgstr "Такие голограммы делают как произведения искусства и чтобы показать редкие предметы. В Музее оптики Университета ИТМО в Санкт-Петербурге есть голограммы музейных экспонатов."
+
+#: hall-7/reflection-hologram
+#. First sentence of the label.
+msgctxt "piece.reflection-hologram.lead"
+msgid "Layers inside the emulsion pick one colour out of ordinary white light and send it back as the light waves that came from an object."
+msgstr "Слои внутри эмульсии выбирают из обычного белого света один цвет и возвращают его в виде тех световых волн, что шли от предмета."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.reflection-hologram.how.1"
+msgid "To record it, light passes through the plate, falls on the object behind it and is scattered back. Inside the emulsion, the light going out and the light coming back meet from opposite sides. Together they make standing waves, which are still layers of bright and dark. The developed emulsion keeps them as dozens of thin curved mirrors, about half a wavelength of light apart."
+msgstr "При записи свет проходит сквозь пластинку, падает на предмет за ней и рассеивается обратно. Внутри эмульсии свет, идущий туда, и свет, идущий обратно, встречаются с противоположных сторон. Вместе они образуют стоячие волны, то есть неподвижные светлые и темные слои. Проявленная эмульсия хранит их как десятки тонких изогнутых зеркал, отстоящих друг от друга примерно на половину длины волны света."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.reflection-hologram.how.2"
+msgid "A plain white lamp then shows the image, from the same side as the viewer. Every layer reflects a little of its light. Only for one colour do all these reflections fall in step. That colour comes back as the waves from the object, and the rest passes through. This is the difference from the Holography piece beside it. That plate needs light of nearly one colour, such as a laser's, because it cannot choose a colour for itself."
+msgstr "Затем обычная белая лампа показывает изображение с той же стороны, где стоит зритель. Каждый слой отражает немного ее света. Только для одного цвета все эти отражения складываются в фазе. Этот цвет возвращается как волны от предмета, а остальной свет проходит насквозь. В этом отличие от экспоната «Голография» рядом. Той пластинке нужен свет почти одного цвета, например лазерный, потому что сама она выбрать цвет не может."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.reflection-hologram.how.3"
+msgid "Gabriel Lippmann had photographed colours as layers of standing waves in the 1890s. Denisyuk wrote that this work showed him the way. He began in 1958, before there were lasers, with a mercury lamp and a filter. Its light allowed almost no depth, so he recorded curved mirrors and a fine ruled scale. His paper of 1962 says that, in light of all colours, the plate reflects only the one that exposed it."
+msgstr "Габриэль Липпман еще в 1890-х годах фотографировал цвета в виде слоев стоячих волн. Денисюк писал, что эта работа указала ему путь. Он начал в 1958 году, когда лазеров еще не было, с ртутной лампой и фильтром. Ее свет почти не допускал глубины, поэтому он записывал изогнутые зеркала и шкалу с мелкими делениями. В его статье 1962 года сказано, что при освещении светом всех цветов пластинка отражает только тот, которым ее экспонировали."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.reflection-hologram.how.4"
+msgid "The paper drew little attention at first, the historian Sean Johnston writes. With lasers, others took the method further. Gabor credited G. W. Stroke and A. Labeyrie with the first such hologram in two colours, in 1965. A year later Juris Upatnieks and two colleagues in Michigan published such holograms in three colours, and credited Denisyuk with showing that white light can rebuild such a picture. Denisyuk credited G. A. Sobolev in Moscow with the first large one, of a marble statuette, in 1967."
+msgstr "Сначала статья привлекла мало внимания, пишет историк Шон Джонстон. С появлением лазеров метод развили другие. Габор считал первой такой голограммой в двух цветах работу Дж. У. Строука и А. Лабейри 1965 года. Год спустя Юрис Упатниекс и двое его коллег в Мичигане опубликовали такие голограммы в трех цветах и отметили, что именно Денисюк показал: белый свет может восстановить такое изображение. Первой большой голограммой Денисюк называл запись мраморной статуэтки, сделанную Г. А. Соболевым в Москве в 1967 году."
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.1"
+msgid "Shows depth by the light of a plain lamp, with no laser and no glasses"
+msgstr "Показывает глубину при свете обычной лампы, без лазера и без очков"
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.2"
+msgid "Lets you look round the object from side to side and up and down"
+msgstr "Позволяет осмотреть предмет с разных сторон, справа и слева, сверху и снизу"
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.3"
+msgid "Gives one image, by Denisyuk's account, without the false second one of Gabor's holograms"
+msgstr "Дает одно изображение, по словам Денисюка, без второго, ложного, которое есть у голограмм Габора"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.1"
+msgid "Shows its picture well only when the lamp stands near the angle used to make it"
+msgstr "Хорошо показывает изображение, только когда лампа стоит близко к тому углу, под которым велась запись"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.2"
+msgid "Shows one colour, unless several were recorded, and shifts it if the emulsion shrinks: a red recording can come back green"
+msgstr "Показывает один цвет, если не записано несколько, и сдвигает его при усадке эмульсии: красная запись может стать зеленой"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.3"
+msgid "Loses sharpness in the parts that stand far from the plate"
+msgstr "Теряет резкость в тех частях, что далеки от пластинки"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.4"
+msgid "Needs an emulsion of very fine grain, which is slow to expose"
+msgstr "Требует эмульсии с очень мелким зерном, которой нужна долгая экспозиция"
+
+#: hall-7/reflection-hologram
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.reflection-hologram.look"
+msgid "A plain white lamp hangs above and in front of the plate, and black card covers its back. Two nesting dolls still seem to stand behind the glass, in green. Denisyuk drew such a doll in his diagrams of the method. Move from side to side and up and down to see round them. When the lamp swings away from its angle, the dolls slip, turn a bluer green and fade. A mercury lamp could not have recorded dolls this deep: that took a laser."
+msgstr "Обычная белая лампа висит над пластинкой и перед ней, а сзади пластинка закрыта черным картоном. И все же кажется, что за стеклом стоят две матрешки зеленого цвета. Такую матрешку Денисюк рисовал на своих схемах метода. Двигайтесь из стороны в сторону и вверх и вниз, чтобы осмотреть их с разных сторон. Когда лампа уходит от своего угла, матрешки сдвигаются, их зеленый цвет уходит в голубизну, и они гаснут. Ртутная лампа не могла бы записать матрешек такой глубины: для этого понадобился лазер."
+
+#: hall-7/reflection-hologram
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.reflection-hologram.fact"
+msgid "In December 1959 Denisyuk noted in his diary that a plate reflected a lamp in green, as a curved mirror would. When he breathed on it, the layer swelled and the reflections turned redder. The diary is at the Museum of Optics of ITMO University."
+msgstr "В декабре 1959 года Денисюк записал в рабочем дневнике, что пластинка отражает лампу зеленым бликом, как изогнутое зеркало. Когда он подышал на нее, слой расширился и блики покраснели. Дневник хранится в Музее оптики Университета ИТМО."
+
+#: hall-7/reflection-hologram
+#. People section: what Yuri Denisyuk did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.1"
+msgid "Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. He called the result a wave photograph."
+msgstr "Разрабатывал метод в Государственном оптическом институте в Ленинграде с 1958 года и опубликовал его в 1962 году. Результат он назвал волновой фотографией."
+
+#: hall-7/reflection-hologram
+#. People section: what Iva Protas did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.2"
+msgid "Specialist in photographic emulsions at the same institute. She told Denisyuk of a treatment that, by his account, made his plates a thousand times more sensitive. They published jointly on the plates in 1963."
+msgstr "Специалист по фотографическим эмульсиям в том же институте. Она рассказала Денисюку об обработке, которая, по его словам, повысила чувствительность его пластинок в тысячу раз. В 1963 году вышла их совместная работа о пластинках."
+
+#: hall-7/reflection-hologram
+#. People section: what Yulia Krakau did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.3"
+msgid "With Protas she made emulsions for Denisyuk and coated his plates. He judged their support the most important he had, Dmitry Staselko writes. They published on hologram plates with V. I. Mikhailova in 1975."
+msgstr "Вместе с Протас делала эмульсии для Денисюка и наносила их на пластинки. Как пишет Дмитрий Стаселько, их поддержку Денисюк считал самой важной. В 1975 году они вместе с В. И. Михайловой опубликовали работу о пластинках для голограмм."
+
+#: hall-7/reflection-hologram
+#. People section: what Dmitry Staselko did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.4"
+msgid "With a ruby laser he recorded holograms of a living subject, in a paper of 1968 written with Smirnov and Denisyuk. Denisyuk writes that sitters had to wear blue lipstick."
+msgstr "Рубиновым лазером записал голограммы живого объекта, о чем в 1968 году вышла статья со Смирновым и Денисюком. Денисюк пишет, что тем, кто позировал, приходилось красить губы синей помадой."
+
+#: hall-7/reflection-hologram
+#. People section: what Gabriel Lippmann did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.5"
+msgid "Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work."
+msgstr "Записывал цвета в виде слоев стоячих волн в эмульсии и получил за это Нобелевскую премию по физике 1908 года. На эту работу опирался Денисюк."
+
+#: hall-7/reflection-hologram
+#. Note under the People section.
+msgctxt "piece.reflection-hologram.note"
+msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary."
+msgstr "Денисюк считал, что нашел явление, а не только метод. В Советском Союзе оно зарегистрировано как открытие № 88 с приоритетом от 1 февраля 1962 года. Источники датируют первую пластинку по-разному. Денисюк вспоминал, что записывал зеркала в конце 1958 года. Дмитрий Стаселько, работавший с ним с 1965 года, называет 3 декабря 1959 года по записи в рабочем дневнике."
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.round.label"
+msgid "Look round the dolls"
+msgstr "Осмотрите матрешек"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.round.hint"
+msgid "Move your head: the near doll shifts against the far one. There is no grain, because no laser lights the plate."
+msgstr "Подвигайте головой: ближняя матрешка сдвигается относительно дальней. Зернистого узора нет, потому что лазер пластинку не освещает."
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.behind.label"
+msgid "Stand behind the plate"
+msgstr "Встаньте за пластинкой"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.behind.hint"
+msgid "Black card. One corner peels back, and the glass is clear. The layers send the picture back to the side the lamp is on."
+msgstr "Черный картон. Один угол отгибается, и видно, что стекло прозрачное. Слои отправляют изображение туда, где лампа."
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.layers.label"
+msgid "Look at the layers"
+msgstr "Рассмотрите слои"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.layers.hint"
+msgid "A drawing, enlarged many thousands of times. White light goes in, one colour is sent back, and the rest passes through."
+msgstr "Рисунок, увеличенный во много тысяч раз. Белый свет входит, один цвет возвращается, остальное проходит насквозь."
+
+#: hall-7/reflection-hologram
+#. Caption of a picture or film from an archive.
+msgctxt "piece.reflection-hologram.media.patent-1.caption"
+msgid "Two emulsions cut open, from Nile Hartman's patent, filed four years after Denisyuk's paper. Left: both beams came from one side, and the fringes cross the emulsion. Right: they came from opposite sides, and the fringes lie along it."
+msgstr "Две эмульсии в разрезе, из патента Найла Хартмана, заявленного через четыре года после статьи Денисюка. Слева оба луча пришли с одной стороны, и полосы пересекают эмульсию. Справа они пришли с противоположных сторон, и полосы идут вдоль нее."
+
+#: hall-7/reflection-hologram
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.reflection-hologram.media.patent-1.alt"
+msgid "Two labelled cross sections of a plate. In one, short slanting stripes cross the thin emulsion. In the other, long upright stripes run inside it."
+msgstr "Два разреза пластинки с подписями. На одном короткие наклонные полосы пересекают тонкую эмульсию. На другом длинные вертикальные полосы идут внутри нее."
+
+#: hall-7/reflection-hologram
+#. Caption of a picture or film from an archive.
+msgctxt "piece.reflection-hologram.media.patent-2.caption"
+msgid "Viewing such a plate, from the same patent. Ordinary light, marked incoherent light, falls on it from the viewer's side. The image, a vase with a flower, appears behind the plate."
+msgstr "Как рассматривают такую пластинку, из того же патента. Обычный свет, подписанный как некогерентный, падает на нее со стороны зрителя. Изображение, ваза с цветком, появляется за пластинкой."
+
+#: hall-7/reflection-hologram
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.reflection-hologram.media.patent-2.alt"
+msgid "Line drawing: an eye and three arrows of light on the left, an upright plate marked hologram, and on the right a dotted vase with a flower, marked image."
+msgstr "Штриховой рисунок: слева глаз и три стрелки света, посередине вертикальная пластинка с подписью «голограмма», справа пунктирная ваза с цветком и подписью «изображение»."
 
 #: hall-7/head-mounted
 #. Name of a piece.
@@ -13727,8 +14021,8 @@ msgstr "Женщины в музее"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "Экскурсия по всем семи залам. Шестнадцать дисплеев, от брайлевских штифтов до комнаты с экранами, и в описании каждого упомянута хотя бы одна женщина."
+msgid "A guided walk through all seven halls. Seventeen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "Экскурсия по всем семи залам. Семнадцать дисплеев, от брайлевских штифтов до комнаты с экранами, и в описании каждого упомянута хотя бы одна женщина."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13739,8 +14033,8 @@ msgstr "Перед первой остановкой"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At sixteen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
-msgstr "Добро пожаловать в музей. Следуйте по зелёной линии на полу через все семь залов. У шестнадцати дисплеев мы познакомимся с женщинами, которые нашли разные способы создавать изображения, и с теми, кто нашёл им новое применение."
+msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At seventeen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
+msgstr "Добро пожаловать в музей. Следуйте по зелёной линии на полу через все семь залов. У семнадцати дисплеев мы познакомимся с женщинами, которые нашли разные способы создавать изображения, и с теми, кто нашёл им новое применение."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14105,8 +14399,32 @@ msgstr "Деннис Габор придумал голографию в 1947 г
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
-msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
-msgstr "Этой голограмме не нужны очки. Последняя остановка, в этом же зале, окружает вас экранами со всех сторон. Пройдите в комнату под названием CAVE."
+msgid "This hologram needs no glasses. The next stop, in the same hall, is a hologram that needs only a plain lamp to show it. Go to the reflection hologram."
+msgstr "Этой голограмме не нужны очки. Следующая остановка, в этом же зале, тоже голограмма, но ей нужна только обычная лампа. Пройдите к отражательной голограмме."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: the title of this part.
+msgctxt "tour.women.reflection-hologram.title"
+msgid "The makers of the emulsion"
+msgstr "Те, кто делал эмульсию"
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.1"
+msgid "Two green dolls seem to stand behind this glass, yet black card covers its back. What shows them is a plain white lamp, on the same side as you. Watch the lamp. When it swings away from its angle, the dolls slip, turn a bluer green and fade. When it returns, so do they."
+msgstr "Кажется, что за этим стеклом стоят две зелёные матрёшки, хотя сзади оно закрыто чёрным картоном. Их показывает обычная белая лампа, с той же стороны, где стоите вы. Понаблюдайте за лампой. Когда она уходит от своего угла, матрёшки сдвигаются, их зелёный цвет уходит в голубизну, и они гаснут. Лампа возвращается, и матрёшки тоже."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.2"
+msgid "Layers inside the emulsion pick one colour out of the white light and send it back. The plate on the block names Yuri Denisyuk, who began work on the method in Leningrad in 1958 and published it in 1962. The method needs an emulsion of very fine grain, and such an emulsion is slow to expose. Iva Protas was a specialist in photographic emulsions at his institute. She told him of a treatment that, by his account, made his plates a thousand times more sensitive. She and Yulia Krakau made emulsions for him and coated his plates. Dmitry Staselko, who later worked with him, writes that Denisyuk judged their support the most important he had."
+msgstr "Слои внутри эмульсии выбирают из белого света один цвет и отправляют его обратно. На табличке на постаменте значится Юрий Денисюк, который начал работать над этим методом в Ленинграде в 1958 году и опубликовал его в 1962 году. Для этого метода нужна эмульсия с очень мелким зерном, а такая эмульсия требует долгой выдержки. Ива Протас была специалистом по фотографическим эмульсиям в его институте. Она рассказала ему об обработке, которая, по его словам, повысила чувствительность его пластинок в тысячу раз. Вместе с Юлией Кракау она делала для него эмульсии и наносила их на пластинки. Дмитрий Стаселько, который позже работал с ним, пишет, что Денисюк считал их поддержку самой важной."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.3"
+msgid "The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
+msgstr "Последняя остановка, в этом же зале, окружает вас экранами со всех сторон. Пройдите в комнату под названием CAVE."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.
@@ -14147,8 +14465,8 @@ msgstr "Здесь зелёная линия заканчивается. Она 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "The labels at these sixteen stops name twenty-one women. Some are named on patents, and some are first authors of research papers. Others made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "В описаниях на этих шестнадцати остановках названа двадцать одна женщина. Одни указаны в патентах, другие являются первыми авторами научных статей. Другие создавали искусство. Об одной мы знаем из новостного сообщения. Всего описания в этих залах называют больше ста человек."
+msgid "The labels at these seventeen stops name twenty-three women. Some are named on patents, and some on research papers. Some made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "В описаниях на этих семнадцати остановках названы двадцать три женщины. Одни указаны в патентах, другие в научных статьях. Некоторые создавали искусство. Об одной мы знаем из новостного сообщения. Всего описания в этих залах называют больше ста человек."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -17029,6 +17347,132 @@ msgstr "В том же году Эмметт Лейт пригласил его 
 msgctxt "person.juris-upatnieks.about.3"
 msgid "From 1973 to 1993 he worked at the University of Michigan, at the Environmental Research Institute and then in electrical and computer engineering. He held 19 United States patents and received the Emmett N. Leith Medal in 2010."
 msgstr "С 1973 по 1993 год он работал в Мичиганском университете, сначала в Институте экологических исследований, затем на кафедре электротехники и вычислительной техники. Ему принадлежали 19 патентов США, а в 2010 году он получил медаль Эмметта Н. Лейта."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.1"
+msgid "Born in Sochi, he graduated in 1954 from the Leningrad Institute of Fine Mechanics and Optics, now ITMO University, and joined the State Optical Institute. He was a professor at his old institute from 1980 to 1988, and lectured there on holography from 1996."
+msgstr "Родился в Сочи, в 1954 году окончил Ленинградский институт точной механики и оптики, ныне Университет ИТМО, и начал работать в Государственном оптическом институте. С 1980 по 1988 год был профессором института, который окончил, а с 1996 года читал там лекции по голографии."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.2"
+msgid "He recalled a story by Ivan Efremov in which archaeologists find a plate with a face that seems alive in its depth, and asked himself whether optics could make one. Dennis Gabor's work was unknown to him when he began. His paper cites it."
+msgstr "Он вспоминал рассказ Ивана Ефремова, в котором археологи находят пластинку с лицом, словно живым в ее глубине, и задался вопросом, может ли оптика создать такую. Когда он начинал, работа Денниса Габора была ему неизвестна. В его статье есть ссылка на нее."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.3"
+msgid "He wrote that senior scientists opposed him, and that the academician Vladimir Linnik recommended the paper for publication. His standing improved, by his account, when Emmett Leith and Juris Upatnieks made holography widely known in 1964."
+msgstr "Он писал, что ему противостояли влиятельные ученые, а статью рекомендовал к публикации академик Владимир Линник. По его словам, его положение улучшилось, когда Эмметт Лейт и Юрис Упатниекс сделали голографию широко известной в 1964 году."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.4"
+msgid "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992."
+msgstr "В 1970 году он получил Ленинскую премию. В 1983 году он и Лейт были удостоены премии Денниса Габора общества SPIE. С 1988 года руководил лабораторией в Физико-техническом институте имени Иоффе, сохраняя должности в Государственном оптическом институте. В 1992 году стал академиком."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.1"
+msgid "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates."
+msgstr "Она работала в лаборатории научной фотографии Государственного оптического института в Ленинграде. Дневник Юрия Денисюка о голограммах открывается 17 июля 1959 года записью о беседе с ней о подслое для пластинок."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.2"
+msgid "Sean Johnston writes that the two tried some 200 emulsion recipes together. She went on with the work, and Denisyuk credits her with LOI-2, a plate for holograms. Alexander Akilov writes that she led the chemists who made it."
+msgstr "Шон Джонстон пишет, что вдвоем они испытали около 200 рецептов эмульсии. Она продолжила эту работу, и Денисюк называет ее автором ЛОИ-2, пластинки для голограмм. Александр Акилов пишет, что эту пластинку создала группа химиков под ее руководством."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.3"
+msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
+msgstr "Денисюк ссылается на их совместную статью 1963 года с инициалами Р. Р. Протас, а Дмитрий Стаселько с инициалами И. Р. Протас. Стаселько называет ее Ивой Рувимовной, а Джонстон Ребеккой."
+
+#: people
+#. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yulia-krakau.about.1"
+msgid "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3."
+msgstr "Она работала рядом с Ивой Протас в лаборатории научной фотографии Государственного оптического института в Ленинграде. Очерк истории голографии в России, подписанный alexandrakilov и вышедший на Хабре в 2024 году, называет их создательницами первых советских пластинок для голограмм, Микрат ВР, ЛОИ-2 и ЛОИ-3."
+
+#: people
+#. About Edmond Noaillon, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.edmond-noaillon.about.1"
+msgid "His full name was Edmond Henri Victor Noaillon. His patent, applied for in Belgium on 27 December 1927, shows a cinema with stepped seats and a grid of slanting bands before the screen. The grid swings about the point where the bands meet."
+msgstr "Его полное имя Эдмон Анри Виктор Ноайон. В патенте, заявленном в Бельгии 27 декабря 1927 года, показан кинозал со ступенчатыми рядами и решеткой наклонных полос перед экраном. Решетка качается вокруг точки, в которой полосы сходятся."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.1"
+msgid "Barry Blundell writes that his barrier of wires weighed about six tons and hung before a screen of 5 by 3 metres. He described the cinema in the journal American Cinematographer in May 1941. War closed it in June."
+msgstr "Барри Бланделл пишет, что его барьер из проволок весил около шести тонн и висел перед экраном размером 5 на 3 метра. В мае 1941 года Иванов описал кинотеатр в журнале American Cinematographer. В июне кинотеатр закрыла война."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.2"
+msgid "Blundell names B. T. Ivanov, E. F. Savchenko and N. A. Valyus as Semyon Ivanov's co-workers."
+msgstr "Его сотрудниками Бланделл называет Б. Т. Иванова, Е. Ф. Савченко и Н. А. Валюса."
+
+#: people
+#. About Victor Komar, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.victor-komar.about.1"
+msgid "He worked at NIKFI, the institute of cinema and photography in Moscow, and described the research with O. I. Ioshin in the SMPTE Journal in 1980. Eduardo Kac writes that by Yuri Denisyuk's account of 1990 it had been cut short for want of money."
+msgstr "Работал в НИКФИ, научно-исследовательском кинофотоинституте в Москве, и в 1980 году вместе с О. И. Иошиным описал эти работы в журнале SMPTE Journal. Эдуардо Кац пишет, что, по словам Юрия Денисюка, сказанным в 1990 году, их прервали из-за нехватки денег."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.1"
+msgid "Born in Saint Petersburg, he worked at the Technological Institute there until 1917. He began in 1902 to try cathode ray tubes for pictures. Drums of mirrors scanned the scene at the sending end, so only his receiver was electronic."
+msgstr "Родился в Санкт-Петербурге и работал там в Технологическом институте до 1917 года. С 1902 года пробовал получать изображения на электронно-лучевых трубках. На передающей стороне изображение разворачивали зеркальные барабаны, так что электронным был только приемник."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.2"
+msgid "He was arrested in 1931 and exiled to the north for three years. He died in Arkhangelsk."
+msgstr "В 1931 году был арестован и сослан на север на три года. Умер в Архангельске."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.1"
+msgid "Born in Murom in 1888 or 1889, as the sources differ, he graduated in Saint Petersburg in 1912. He settled in the United States in 1919, joined Westinghouse in 1920 and moved to RCA in 1929. He died in 1982."
+msgstr "Родился в Муроме в 1888 или 1889 году, источники расходятся, и окончил институт в Санкт-Петербурге в 1912 году. В 1919 году обосновался в США, в 1920 году поступил в Westinghouse, в 1929 году перешел в RCA. Умер в 1982 году."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.2"
+msgid "He and Philo Farnsworth both claimed electronic television. The Indiana Historical Bureau writes that the Patent Office ruled for Farnsworth against RCA. The memoir of the National Academy of Sciences credits Zworykin with the iconoscope, a camera tube, and does not name Farnsworth."
+msgstr "И он, и Фило Фарнсуорт заявляли права на электронное телевидение. Историческое бюро Индианы пишет, что Патентное ведомство решило спор в пользу Фарнсуорта, против RCA. Очерк Национальной академии наук США приписывает Зворыкину иконоскоп, передающую трубку, и не упоминает Фарнсуорта."
+
+#: people
+#. About Henry Round, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.henry-round.about.1"
+msgid "He was an assistant to Guglielmo Marconi. His note of 24 lines, in Electrical World in February 1907, was signed from New York. It reported a bright glow from a crystal of carborundum. Nikolay Zheludev found nothing more by him on the subject."
+msgstr "Был помощником Гульельмо Маркони. Его заметка в 24 строки, напечатанная в журнале Electrical World в феврале 1907 года, помечена Нью-Йорком. Она сообщала о ярком свечении кристалла карборунда. Других его работ на эту тему Николай Желудев не нашел."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.1"
+msgid "He worked at a radio laboratory in Nizhny Novgorod and later as a technician in Leningrad. He published on the glow from 1927. A patent filed that year, for a light relay, meant it for fast signals and for sending pictures."
+msgstr "Работал в Нижегородской радиолаборатории, а позже техником в Ленинграде. О свечении публиковал статьи с 1927 года. В патенте на световое реле, заявленном в том же году, свечение предназначалось для быстрых сигналов и передачи изображений."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.2"
+msgid "The Ioffe Institute gave him a candidate's degree, comparable to a PhD, without a thesis in 1938. He died during the siege of Leningrad."
+msgstr "В 1938 году Физико-технический институт присудил ему степень кандидата физико-математических наук без защиты диссертации. Он умер во время блокады Ленинграда."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.1"
+msgid "He worked with Yuri Denisyuk at the State Optical Institute in Leningrad. Sean Johnston credits him with the pulsed lasers that made portraits of people possible in the late 1960s."
+msgstr "Работал с Юрием Денисюком в Государственном оптическом институте в Ленинграде. Шон Джонстон связывает с ним импульсные лазеры, с которыми в конце 1960-х годов стали возможны портреты людей."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.2"
+msgid "A history on Habr credits him and Arkady Smirnov with the beginnings of such portraits. In 2011 he published an account of the first holograms from Denisyuk's laboratory diary."
+msgstr "История голографии на Хабре связывает с ним и с Аркадием Смирновым начало таких портретов. В 2011 году Стаселько опубликовал рассказ о первых голограммах по рабочему дневнику Денисюка."
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

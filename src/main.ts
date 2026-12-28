@@ -10,6 +10,7 @@ import { esc } from './html';
 import { byName, comma, count, langNow, rich, said, standIn, t, tx, useLang, wanted } from './i18n';
 import { langMenu, wireLangMenu } from './langmenu';
 import { facts } from './data/facts';
+import { helped } from './data/helped';
 import { exhibitAt, weekAt, weeklyFacts } from './data/week';
 import { sounds } from './data/sounds';
 import { soundSection, wireSounds } from './sound';
@@ -1194,6 +1195,8 @@ function about(): void {
       ${held ? `<h2 class="h-sec">${tx('about.credits')}</h2><p>${tx('about.credits.1', { n: held })}</p>${creditsList()}` : ''}
       <h2 class="h-sec">${tx('about.corrections')}</h2>
       <p>${rich('about.corrections.1', { a: `${REPO}/issues`, b: REPO })}</p>
+      <h2 class="h-sec">${tx('about.helped')}</h2>
+      ${helped.map((x) => `<p>${rich(x.key, { a: x.url })}</p>`).join('')}
       <h2 class="h-sec">${tx('about.licence')}</h2>
       <p>${rich('about.licence.1', { a: LICENCE }, { name: AUTHOR })}</p>
       <p>${tx('about.licence.2')}</p>

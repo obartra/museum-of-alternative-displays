@@ -3488,6 +3488,18 @@ msgstr "Se algo em uma etiqueta estiver errado, ou se você tiver uma fonte melh
 
 #: interface
 #. About page.
+msgctxt "ui.about.helped"
+msgid "Thanks"
+msgstr "Agradecimentos"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.helped.1"
+msgid "The {a}Museum of the History of ITMO University{/a} in Saint Petersburg read the label on holography and pointed out that Yuri Denisyuk's own works were missing from it."
+msgstr "O {a}Museu da História da Universidade ITMO{/a}, em São Petersburgo, leu a etiqueta sobre holografia e apontou que faltavam nela os trabalhos do próprio Yuri Denisyuk."
+
+#: interface
+#. About page.
 msgctxt "ui.about.removal"
 msgid "Request portrait removal"
 msgstr "Solicitar a remoção do retrato"
@@ -5755,32 +5767,44 @@ msgid "Built a cathode ray oscillograph at Strasbourg in 1897, the Braun tube. B
 msgstr "Construiu um oscilógrafo de raios catódicos em Estrasburgo em 1897, o tubo de Braun. A Britannica o chama de primeiro osciloscópio."
 
 #: hall-2/cathode-ray-tube
-#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+#. People section: what Boris Rosing did. The names stand above this line.
 msgctxt "piece.cathode-ray-tube.people.2"
+msgid "Teacher at the Technological Institute in Saint Petersburg. In 1907 he applied for a patent on television with a cathode ray tube as the receiver. In 1911 his tube showed four white bars."
+msgstr "Professor no Instituto Tecnológico de São Petersburgo. Em 1907 pediu a patente de uma televisão com um tubo de raios catódicos como receptor. Em 1911 o seu tubo mostrou quatro barras brancas."
+
+#: hall-2/cathode-ray-tube
+#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.3"
 msgid "Showed a television receiver built on a cathode ray tube, in Japan in 1926."
 msgstr "Mostrou um receptor de televisão baseado em um tubo de raios catódicos, no Japão, em 1926."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Philo Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.3"
+msgctxt "piece.cathode-ray-tube.people.4"
 msgid "His team at 202 Green Street, San Francisco, sent its first television picture on 7 September 1927. California Historical Landmark 941 calls it the first all-electronic television image."
 msgstr "A sua equipe, no número 202 da Green Street, em São Francisco, transmitiu a sua primeira imagem de televisão em 7 de setembro de 1927. O California Historical Landmark 941 a chama de primeira imagem de televisão totalmente eletrônica."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Elma Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.4"
+msgctxt "piece.cathode-ray-tube.people.5"
 msgid "Known as Pem. On the laboratory team she kept the logbooks, made drawings and spot welded tube elements. Hers was among the first faces it sent, the Associated Press reported, citing Donald G. Godfrey."
 msgstr "Conhecida como Pem. Na equipe do laboratório, cuidava dos cadernos, fazia desenhos e soldava por pontos peças dos tubos. O rosto dela esteve entre os primeiros que o sistema transmitiu, segundo a Associated Press, citando Donald G. Godfrey."
 
 #: hall-2/cathode-ray-tube
+#. People section: what Vladimir Zworykin did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.6"
+msgid "Worked with Rosing as a student and moved to the United States. At Westinghouse in 1929 he showed television received on a cathode ray tube of his own, which he named the kinescope."
+msgstr "Trabalhou com Rosing quando era estudante e se mudou para os Estados Unidos. Na Westinghouse, em 1929, mostrou televisão recebida em um tubo de raios catódicos próprio, que chamou de cinescópio."
+
+#: hall-2/cathode-ray-tube
 #. People section: what Marie Van Brittan Brown, Albert Brown did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.5"
+msgctxt "piece.cathode-ray-tube.people.7"
 msgid "A nurse in New York and her husband, an electronics technician. Their home security system of 1966 showed the caller on a television monitor, through a camera sliding between four peepholes. Patented in 1969."
 msgstr "Enfermeira em Nova York e o marido, técnico em eletrônica. O sistema de segurança doméstico deles, de 1966, mostrava o visitante em um monitor de televisão, por uma câmera que deslizava entre quatro olhos mágicos. Patenteado em 1969."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Mark Dean did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.6"
+msgctxt "piece.cathode-ray-tube.people.8"
 msgid "Engineer at IBM. Two of his three patents on the IBM personal computer are for the adapters that drove its monochrome and its colour monitor."
 msgstr "Engenheiro da IBM. Duas das suas três patentes do computador pessoal da IBM são dos adaptadores que comandavam o monitor monocromático e o monitor em cores."
 
@@ -5891,6 +5915,18 @@ msgstr "A ideia por trás do tubo de imagem em cores, da patente de Alfred Schro
 msgctxt "piece.cathode-ray-tube.media.patent-1.alt"
 msgid "Line drawings: a picture tube with three guns in its neck and coils round it, three beams crossing at a plate before a screen, and an enlargement labelled with colours."
 msgstr "Desenhos a traço: um tubo de imagem com três canhões no pescoço e bobinas em volta, três feixes que se cruzam em uma placa diante de uma tela, e uma ampliação com as cores indicadas."
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.patent-2.caption"
+msgid "Boris Rosing's television receiver, from his United States patent, filed in 1911. Two magnets swing the beam of electrons across the glowing screen at the wide end. The plates in the neck shake it with the signal."
+msgstr "O receptor de televisão de Boris Rosing, da sua patente americana, pedida em 1911. Dois ímãs movem o feixe de elétrons pela tela luminosa na ponta larga. As placas do pescoço o fazem vibrar com o sinal."
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.patent-2.alt"
+msgid "Line drawing: a glass tube on its side, wide at the left, with a coil above it, a ring in front of its neck and two plates inside."
+msgstr "Desenho de linhas: um tubo de vidro deitado, largo à esquerda, com uma bobina acima, um anel diante do pescoço e duas placas dentro."
 
 #: hall-2/neon-sign
 #. Name of a piece.
@@ -7421,6 +7457,12 @@ msgstr "Dirigiam a área de displays de estado sólido na HP Associates e descre
 msgctxt "piece.led-display.people.2"
 msgid "Made efficient blue LEDs in Japan. Full-colour screens followed, and so did the 2014 Nobel Prize in Physics."
 msgstr "Fizeram LEDs azuis eficientes no Japão. Depois vieram as telas em cores e também o Prêmio Nobel de Física de 2014."
+
+#: hall-3/led-display
+#. People section: what Henry Round, Oleg Losev did. The names stand above this line.
+msgctxt "piece.led-display.people.3"
+msgid "Saw silicon carbide glow when a current ran through it, Round in 1907 and Losev in Russia in the 1920s. Nikolay Zheludev credits Round with the effect and Losev with the LED."
+msgstr "Viram o carbeto de silício brilhar com a passagem de corrente, Round em 1907 e Losev na Rússia nos anos 1920. Nikolay Zheludev atribui o efeito a Round e o LED a Losev."
 
 #: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12637,6 +12679,18 @@ msgid "Suggested the principle in 1896, in the French journal Cosmos. A paper of
 msgstr "Sugeriu o princípio em 1896, na revista francesa Cosmos. Um artigo de 1952 diz que a barreira de paralaxe é em geral atribuída a ele."
 
 #: hall-7/parallax-barrier
+#. People section: what Edmond Noaillon did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.3"
+msgid "In Belgium he applied in 1927 for a patent on a barrier whose bands fan out from one point, for a cinema audience. Barry Blundell calls him its largely unrecognised inventor."
+msgstr "Na Bélgica, em 1927, pediu a patente de uma barreira cujas faixas se abrem em leque a partir de um ponto, para o público de um cinema. Barry Blundell o chama de inventor dessa barreira, em grande parte não reconhecido."
+
+#: hall-7/parallax-barrier
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.4"
+msgid "With co-workers he hung such a barrier, of about 30,000 enamelled copper wires, in a Moscow cinema in 1941. About 500,000 people saw a film there without glasses in four months, Blundell writes."
+msgstr "Com seus colaboradores, pendurou uma barreira assim, de cerca de 30.000 fios de cobre esmaltado, em um cinema de Moscou em 1941. Cerca de 500.000 pessoas viram ali um filme sem óculos em quatro meses, escreve Blundell."
+
+#: hall-7/parallax-barrier
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.parallax-barrier.view.spot.label"
 msgid "Stand in front"
@@ -12671,6 +12725,18 @@ msgstr "O estereograma de paralaxe de Frederic Ives, da sua patente de 1903. Uma
 msgctxt "piece.parallax-barrier.media.patent-1.alt"
 msgid "Line drawings: a bellows camera from above, rays from a ball and a cube crossing at its lens, small diagrams of prisms, and a ruled plate from front and side."
 msgstr "Desenhos a traço: uma câmera de fole vista de cima, raios de uma bola e de um cubo cruzando-se na lente, pequenos diagramas de prismas e uma placa riscada vista de frente e de lado."
+
+#: hall-7/parallax-barrier
+#. Caption of a picture or film from an archive.
+msgctxt "piece.parallax-barrier.media.patent-2.caption"
+msgid "A cinema without glasses, from Edmond Noaillon's patent of 1930. Above, the hall from the side, with its stepped seats. Below, the grid that stands before the screen. Its bands all run toward one point."
+msgstr "Um cinema sem óculos, da patente de Edmond Noaillon de 1930. No alto, a sala de lado, com assentos em degraus. Embaixo, a grade que fica diante da tela. Todas as faixas vão para um só ponto."
+
+#: hall-7/parallax-barrier
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.parallax-barrier.media.patent-2.alt"
+msgid "Line drawings: a cinema cut from the side with two flights of steps and lines of light, and a frame of slanting bands hung from cords."
+msgstr "Desenhos de linhas: um cinema cortado de lado com duas arquibancadas e linhas de luz, e uma moldura de faixas inclinadas pendurada por cordas."
 
 #: hall-7/lenticular
 #. Name of a piece.
@@ -12773,6 +12839,12 @@ msgstr "Oftalmologista em Rapperswil, na Suíça. Pediu em 1912 a sua patente de
 msgctxt "piece.lenticular.people.2"
 msgid "Artist in New York. His lenticular prints carry text that changes as the visitor walks past. In one, Black Imitates White becomes White Imitates Black."
 msgstr "Artista em Nova York. As suas impressões lenticulares trazem um texto que muda quando o visitante passa por elas. Em uma delas, Black Imitates White (o preto imita o branco) vira White Imitates Black (o branco imita o preto)."
+
+#: hall-7/lenticular
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.lenticular.people.3"
+msgid "His Moscow cinema without glasses reopened on 20 February 1947 with Robinson Crusoe. A sheet of lenses had replaced its barrier of wires and allowed a much brighter picture, Barry Blundell writes."
+msgstr "O seu cinema sem óculos em Moscou reabriu em 20 de fevereiro de 1947 com Robinson Crusoé. Uma folha de lentes havia substituído a barreira de fios e permitia uma imagem muito mais brilhante, escreve Barry Blundell."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12897,8 +12969,8 @@ msgstr "Entre os seus descendentes há uma câmera. Em 2005, uma equipe de Stanf
 #: hall-7/integral-imaging
 #. People section: what Gabriel Lippmann did. The names stand above this line.
 msgctxt "piece.integral-imaging.people.1"
-msgid "Proposed it in France in 1908 and called it integral photography."
-msgstr "Propôs o método na França em 1908 e o chamou de fotografia integral."
+msgid "Proposed it in France in 1908 and called it integral photography. His colour photography of the 1890s led to another piece in this hall, the reflection hologram."
+msgstr "Propôs o método na França em 1908 e o chamou de fotografia integral. A sua fotografia em cores da década de 1890 levou a outra peça desta sala, o holograma de reflexão."
 
 #: hall-7/integral-imaging
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12957,8 +13029,8 @@ msgstr "Um holograma registra um padrão de interferência formado por ondas de 
 #: hall-7/holography
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.holography.how.1"
-msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
-msgstr "Um feixe de laser é dividido em dois. Uma parte ilumina o objeto e se espalha sobre uma placa fotográfica. A outra parte vai direto para a placa. Onde as duas partes se encontram, elas interferem: as suas ondas se somam ou se cancelam. A placa registra as listras microscópicas que formam o padrão de interferência das ondas de luz."
+msgid "In the method shown here, a laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
+msgstr "No método mostrado aqui, um feixe de laser é dividido em dois. Uma parte ilumina o objeto e se espalha sobre uma placa fotográfica. A outra parte vai direto para a placa. Onde as duas partes se encontram, elas interferem: as suas ondas se somam ou se cancelam. A placa registra as listras microscópicas que formam o padrão de interferência das ondas de luz."
 
 #: hall-7/holography
 #. How it works, paragraph 2 of 3.
@@ -12969,8 +13041,8 @@ msgstr "Quando o laser ilumina a placa revelada, as listras desviam a luz de vol
 #: hall-7/holography
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.holography.how.3"
-msgid "Gabor conceived the method in 1947 to improve electron microscopes and published it in 1948. The Nobel Prize of 1971 was for its invention and development. The method needed the laser. In 1962, Leith and Upatnieks in the United States and Denisyuk in the Soviet Union made the first practical holograms of solid objects."
-msgstr "Gabor concebeu o método em 1947 para melhorar os microscópios eletrônicos e o publicou em 1948. O Prêmio Nobel de 1971 foi pela invenção e pelo desenvolvimento do método. O método precisava do laser. Em 1962, Leith e Upatnieks, nos Estados Unidos, e Denisyuk, na União Soviética, fizeram os primeiros hologramas práticos de objetos sólidos."
+msgid "Gabor conceived the method in 1947 to improve electron microscopes, and tried it with a mercury lamp. In 1962 Leith and Upatnieks in the United States published an off-axis method. By 1964 they had recorded solid objects with it, by laser light. Denisyuk in the Soviet Union also published in 1962. He worked without a laser. His method records through the depth of the emulsion, and ordinary white light shows the image."
+msgstr "Gabor concebeu o método em 1947 para melhorar os microscópios eletrônicos e o testou com uma lâmpada de mercúrio. Em 1962, Leith e Upatnieks, nos Estados Unidos, publicaram um método fora do eixo. Até 1964 já tinham registrado com ele objetos sólidos, com luz de laser. Denisyuk, na União Soviética, também publicou em 1962. Ele trabalhou sem laser. O seu método registra na profundidade da emulsão, e a luz branca comum mostra a imagem."
 
 #: hall-7/holography
 #. What it is good at, point 1 of 2. No full stop at the end.
@@ -12993,8 +13065,8 @@ msgstr "Para uma versão em movimento, precisa de pixels quase tão pequenos qua
 #: hall-7/holography
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.holography.bad.2"
-msgid "Usually shows one colour, with a grainy pattern called speckle"
-msgstr "Em geral mostra uma só cor, com um padrão granulado chamado speckle"
+msgid "Usually shows one colour, and laser light adds a grainy pattern called speckle"
+msgstr "Em geral mostra uma só cor, e a luz de laser acrescenta um padrão granulado chamado speckle"
 
 #: hall-7/holography
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -13005,8 +13077,8 @@ msgstr "Divide o seu nome com quase qualquer imagem que pareça flutuar"
 #: hall-7/holography
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.holography.look"
-msgid "A laser behind the plate lights it at the angle the plate was made for. Look through the glass: a toy engine stands behind it, in one colour and grainy with speckle. Turn the model from side to side and up and down. You see around the engine smoothly, without the small steps of the Integral imaging panel in this hall. From behind the plate there is nothing to see."
-msgstr "Um laser atrás da placa a ilumina no ângulo para o qual a placa foi feita. Olhe através do vidro: uma locomotiva de brinquedo está atrás dele, em uma só cor e granulada pelo speckle. Gire o modelo para os lados e para cima e para baixo. Você vê em volta da locomotiva de modo contínuo, sem os pequenos passos do painel de Imagem integral desta sala. De trás da placa não há nada para ver."
+msgid "A laser behind the plate lights it at the angle the plate was made for. Look through the glass: a toy engine stands behind it, in one colour and grainy with speckle. Turn the model from side to side and up and down. You see around the engine smoothly, without the small steps of the Integral imaging panel in this hall. From behind the plate there is nothing to see. The Reflection hologram beside this piece needs only a plain lamp."
+msgstr "Um laser atrás da placa a ilumina no ângulo para o qual a placa foi feita. Olhe através do vidro: uma locomotiva de brinquedo está atrás dele, em uma só cor e granulada pelo speckle. Gire o modelo para os lados e para cima e para baixo. Você vê em volta da locomotiva de modo contínuo, sem os pequenos passos do painel de Imagem integral desta sala. De trás da placa não há nada para ver. O holograma de reflexão, ao lado desta peça, só precisa de uma lâmpada comum."
 
 #: hall-7/holography
 #. A short story about the piece, under the heading Worth knowing.
@@ -13027,26 +13099,38 @@ msgid "Published the off-axis method of recording holograms in 1962."
 msgstr "Publicaram em 1962 o método fora do eixo para registrar hologramas."
 
 #: hall-7/holography
-#. People section: what Margaret Benyon did. The names stand above this line.
+#. People section: what Yuri Denisyuk did. The names stand above this line.
 msgctxt "piece.holography.people.3"
+msgid "Published in 1962 a method that records a hologram through the depth of the emulsion. The reflection hologram beside this piece is made his way."
+msgstr "Publicou em 1962 um método que registra o holograma na profundidade da emulsão. O holograma de reflexão, ao lado desta peça, é feito à maneira dele."
+
+#: hall-7/holography
+#. People section: what Margaret Benyon did. The names stand above this line.
+msgctxt "piece.holography.people.4"
 msgid "Painter, born in Birmingham and raised in Kenya. She made holograms as art from 1968 and showed them a year later."
 msgstr "Pintora, nascida em Birmingham e criada no Quênia. Fez hologramas como arte a partir de 1968 e os expôs um ano depois."
 
 #: hall-7/holography
+#. People section: what Victor Komar did. The names stand above this line.
+msgctxt "piece.holography.people.5"
+msgid "In Moscow in 1976 he showed a holographic film in one colour, of a woman with a bouquet. Four people could watch at a time, Eduardo Kac writes. A colour film followed in 1984."
+msgstr "Em Moscou, em 1976, mostrou um filme holográfico de uma só cor, com uma mulher e um buquê. Quatro pessoas podiam assistir ao mesmo tempo, escreve Eduardo Kac. Um filme em cores veio em 1984."
+
+#: hall-7/holography
 #. People section: what Stephen Benton, Mary Lou Jepsen did. The names stand above this line.
-msgctxt "piece.holography.people.4"
+msgctxt "piece.holography.people.6"
 msgid "Jepsen's master's thesis of 1989, supervised by Benton at the MIT Media Lab, set out the design and implementation of a holographic video display."
 msgstr "A dissertação de mestrado de Jepsen, de 1989, orientada por Benton no MIT Media Lab, expôs o projeto e a implementação de um display de vídeo holográfico."
 
 #: hall-7/holography
 #. People section: what Ali Javan did. The names stand above this line.
-msgctxt "piece.holography.people.5"
-msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Holograms are recorded with laser light."
-msgstr "Nascido em Teerã. Com William Bennett e Don Herriott, pôs para funcionar um laser de hélio e neônio nos Bell Laboratories em 1960, segundo o MIT News o primeiro laser a gás. Os hologramas são registrados com luz de laser."
+msgctxt "piece.holography.people.7"
+msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Most holograms are recorded with lasers."
+msgstr "Nascido em Teerã. Com William Bennett e Don Herriott, pôs para funcionar um laser de hélio e neônio nos Bell Laboratories em 1960, segundo o MIT News o primeiro laser a gás. A maioria dos hologramas é registrada com lasers."
 
 #: hall-7/holography
 #. People section: what Nasser Peyghambarian, Pierre-Alexandre Blanche did. The names stand above this line.
-msgctxt "piece.holography.people.6"
+msgctxt "piece.holography.people.8"
 msgid "At the University of Arizona in 2010 their group showed a rewritable hologram: a sheet of polymer took a new colour picture every two seconds. In 2008 it took four minutes."
 msgstr "Em 2010, na Universidade do Arizona, o grupo deles mostrou um holograma regravável: uma folha de polímero recebia uma nova imagem em cores a cada dois segundos. Em 2008, levava quatro minutos."
 
@@ -13097,6 +13181,216 @@ msgstr "Como fazer e ver um holograma, da patente que Emmett Leith e Juris Upatn
 msgctxt "piece.holography.media.patent-2.alt"
 msgid "Two labelled diagrams: a light source, an object and a prism in front of a recording plate, then the plate lit by a beam, with an image on each side."
 msgstr "Dois diagramas com legendas: uma fonte de luz, um objeto e um prisma diante de uma placa de registro e, depois, a placa iluminada por um feixe, com uma imagem de cada lado."
+
+#: hall-7/reflection-hologram
+#. Name of a piece.
+msgctxt "piece.reflection-hologram.name"
+msgid "Reflection hologram"
+msgstr "Holograma de reflexão"
+
+#: hall-7/reflection-hologram
+#. Other names the piece goes by.
+msgctxt "piece.reflection-hologram.aka"
+msgid "Denisyuk hologram, Lippmann-Bragg hologram"
+msgstr "Holograma de Denisyuk, holograma de Lippmann-Bragg"
+
+#: hall-7/reflection-hologram
+#. The date of the piece, as its label gives it.
+msgctxt "piece.reflection-hologram.yearText"
+msgid "recorded 1958 or 1959, published 1962"
+msgstr "registrado em 1958 ou 1959, publicado em 1962"
+
+#: hall-7/reflection-hologram
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.reflection-hologram.origin"
+msgid "Yuri Denisyuk, State Optical Institute, Leningrad, Soviet Union"
+msgstr "Yuri Denisyuk, Instituto Óptico Estatal, Leningrado, União Soviética"
+
+#: hall-7/reflection-hologram
+#. Where this kind of display stands today.
+msgctxt "piece.reflection-hologram.statusNote"
+msgid "Made as art, and to show rare objects. The Museum of Optics of ITMO University in Saint Petersburg has holograms of museum pieces."
+msgstr "São feitos como arte e para mostrar objetos raros. O Museu de Óptica da Universidade ITMO, em São Petersburgo, tem hologramas de peças de museu."
+
+#: hall-7/reflection-hologram
+#. First sentence of the label.
+msgctxt "piece.reflection-hologram.lead"
+msgid "Layers inside the emulsion pick one colour out of ordinary white light and send it back as the light waves that came from an object."
+msgstr "Camadas dentro da emulsão escolhem uma cor da luz branca comum e a devolvem como as ondas de luz que vinham de um objeto."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.reflection-hologram.how.1"
+msgid "To record it, light passes through the plate, falls on the object behind it and is scattered back. Inside the emulsion, the light going out and the light coming back meet from opposite sides. Together they make standing waves, which are still layers of bright and dark. The developed emulsion keeps them as dozens of thin curved mirrors, about half a wavelength of light apart."
+msgstr "Para registrá-lo, a luz atravessa a placa, cai sobre o objeto que está atrás e se espalha de volta. Dentro da emulsão, a luz que vai e a luz que volta se encontram vindas de lados opostos. Juntas formam ondas estacionárias, que são camadas imóveis de claro e escuro. A emulsão revelada as guarda como dezenas de espelhos finos e curvos, separados por cerca de meio comprimento de onda da luz."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.reflection-hologram.how.2"
+msgid "A plain white lamp then shows the image, from the same side as the viewer. Every layer reflects a little of its light. Only for one colour do all these reflections fall in step. That colour comes back as the waves from the object, and the rest passes through. This is the difference from the Holography piece beside it. That plate needs light of nearly one colour, such as a laser's, because it cannot choose a colour for itself."
+msgstr "Depois, uma lâmpada branca comum mostra a imagem, do mesmo lado de quem olha. Cada camada reflete um pouco da sua luz. Só para uma cor todas essas reflexões andam no mesmo passo. Essa cor volta como as ondas do objeto, e o resto atravessa. Essa é a diferença em relação à peça Holografia, ao lado. Aquela placa precisa de luz de quase uma só cor, como a de um laser, porque não consegue escolher a cor por si mesma."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.reflection-hologram.how.3"
+msgid "Gabriel Lippmann had photographed colours as layers of standing waves in the 1890s. Denisyuk wrote that this work showed him the way. He began in 1958, before there were lasers, with a mercury lamp and a filter. Its light allowed almost no depth, so he recorded curved mirrors and a fine ruled scale. His paper of 1962 says that, in light of all colours, the plate reflects only the one that exposed it."
+msgstr "Gabriel Lippmann havia fotografado as cores como camadas de ondas estacionárias na década de 1890. Denisyuk escreveu que esse trabalho lhe mostrou o caminho. Ele começou em 1958, antes de existirem lasers, com uma lâmpada de mercúrio e um filtro. Aquela luz quase não permitia profundidade, por isso ele registrou espelhos curvos e uma escala graduada muito fina. O seu artigo de 1962 diz que, sob uma luz de todas as cores, a placa reflete só aquela que a expôs."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.reflection-hologram.how.4"
+msgid "The paper drew little attention at first, the historian Sean Johnston writes. With lasers, others took the method further. Gabor credited G. W. Stroke and A. Labeyrie with the first such hologram in two colours, in 1965. A year later Juris Upatnieks and two colleagues in Michigan published such holograms in three colours, and credited Denisyuk with showing that white light can rebuild such a picture. Denisyuk credited G. A. Sobolev in Moscow with the first large one, of a marble statuette, in 1967."
+msgstr "O artigo chamou pouca atenção no começo, escreve o historiador Sean Johnston. Com os lasers, outros levaram o método mais longe. Gabor atribuiu a G. W. Stroke e A. Labeyrie o primeiro holograma desse tipo em duas cores, em 1965. Um ano depois, Juris Upatnieks e dois colegas de Michigan os publicaram em três cores e reconheceram que Denisyuk havia mostrado que a luz branca pode reconstruir uma imagem assim. Denisyuk atribuiu a G. A. Sobolev, em Moscou, o primeiro de grande porte, de uma estatueta de mármore, em 1967."
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.1"
+msgid "Shows depth by the light of a plain lamp, with no laser and no glasses"
+msgstr "Mostra profundidade com a luz de uma lâmpada comum, sem laser e sem óculos"
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.2"
+msgid "Lets you look round the object from side to side and up and down"
+msgstr "Deixa olhar em volta do objeto, de um lado para o outro e para cima e para baixo"
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.3"
+msgid "Gives one image, by Denisyuk's account, without the false second one of Gabor's holograms"
+msgstr "Dá uma só imagem, segundo Denisyuk, sem a segunda, falsa, dos hologramas de Gabor"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.1"
+msgid "Shows its picture well only when the lamp stands near the angle used to make it"
+msgstr "Só mostra bem a sua imagem quando a lâmpada está perto do ângulo usado para fazê-lo"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.2"
+msgid "Shows one colour, unless several were recorded, and shifts it if the emulsion shrinks: a red recording can come back green"
+msgstr "Mostra uma só cor, a não ser que várias tenham sido registradas, e a desloca se a emulsão encolhe: um registro vermelho pode voltar verde"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.3"
+msgid "Loses sharpness in the parts that stand far from the plate"
+msgstr "Perde nitidez nas partes que ficam longe da placa"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.4"
+msgid "Needs an emulsion of very fine grain, which is slow to expose"
+msgstr "Precisa de uma emulsão de grão muito fino, que é lenta de expor"
+
+#: hall-7/reflection-hologram
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.reflection-hologram.look"
+msgid "A plain white lamp hangs above and in front of the plate, and black card covers its back. Two nesting dolls still seem to stand behind the glass, in green. Denisyuk drew such a doll in his diagrams of the method. Move from side to side and up and down to see round them. When the lamp swings away from its angle, the dolls slip, turn a bluer green and fade. A mercury lamp could not have recorded dolls this deep: that took a laser."
+msgstr "Uma lâmpada branca comum está pendurada acima e à frente da placa, e um cartão preto cobre a parte de trás. Mesmo assim, duas bonecas russas parecem estar atrás do vidro, em verde. Denisyuk desenhou uma boneca assim nos seus esquemas do método. Mova-se de um lado para o outro e para cima e para baixo para olhar em volta delas. Quando a lâmpada se afasta do seu ângulo, as bonecas deslizam, ficam de um verde mais azulado e se apagam. Uma lâmpada de mercúrio não poderia ter registrado bonecas com tanta profundidade: para isso foi preciso um laser."
+
+#: hall-7/reflection-hologram
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.reflection-hologram.fact"
+msgid "In December 1959 Denisyuk noted in his diary that a plate reflected a lamp in green, as a curved mirror would. When he breathed on it, the layer swelled and the reflections turned redder. The diary is at the Museum of Optics of ITMO University."
+msgstr "Em dezembro de 1959, Denisyuk anotou no seu diário que uma placa refletia uma lâmpada em verde, como faria um espelho curvo. Quando ele bafejou nela, a camada inchou e os reflexos ficaram mais vermelhos. O diário está no Museu de Óptica da Universidade ITMO."
+
+#: hall-7/reflection-hologram
+#. People section: what Yuri Denisyuk did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.1"
+msgid "Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. He called the result a wave photograph."
+msgstr "Desenvolveu o método no Instituto Óptico Estatal, em Leningrado, a partir de 1958 e o publicou em 1962. Chamou o resultado de fotografia ondulatória."
+
+#: hall-7/reflection-hologram
+#. People section: what Iva Protas did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.2"
+msgid "Specialist in photographic emulsions at the same institute. She told Denisyuk of a treatment that, by his account, made his plates a thousand times more sensitive. They published jointly on the plates in 1963."
+msgstr "Especialista em emulsões fotográficas no mesmo instituto. Falou a Denisyuk de um tratamento que, segundo ele, tornou as suas placas mil vezes mais sensíveis. Os dois publicaram juntos sobre as placas em 1963."
+
+#: hall-7/reflection-hologram
+#. People section: what Yulia Krakau did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.3"
+msgid "With Protas she made emulsions for Denisyuk and coated his plates. He judged their support the most important he had, Dmitry Staselko writes. They published on hologram plates with V. I. Mikhailova in 1975."
+msgstr "Com Protas, fez emulsões para Denisyuk e revestiu as suas placas. Ele considerava o apoio das duas o mais importante que teve, escreve Dmitry Staselko. Elas publicaram sobre placas para hologramas com V. I. Mikhailova em 1975."
+
+#: hall-7/reflection-hologram
+#. People section: what Dmitry Staselko did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.4"
+msgid "With a ruby laser he recorded holograms of a living subject, in a paper of 1968 written with Smirnov and Denisyuk. Denisyuk writes that sitters had to wear blue lipstick."
+msgstr "Com um laser de rubi, registrou hologramas de um modelo vivo, em um artigo de 1968 escrito com Smirnov e Denisyuk. Denisyuk escreve que os retratados tinham de usar batom azul."
+
+#: hall-7/reflection-hologram
+#. People section: what Gabriel Lippmann did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.5"
+msgid "Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work."
+msgstr "Registrou as cores como camadas de ondas estacionárias em uma emulsão e recebeu por isso o Prêmio Nobel de Física de 1908. Denisyuk partiu desse trabalho."
+
+#: hall-7/reflection-hologram
+#. Note under the People section.
+msgctxt "piece.reflection-hologram.note"
+msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary."
+msgstr "Denisyuk sustentava que havia encontrado um fenômeno, e não só um método. Na União Soviética ele foi registrado como a descoberta n.º 88, com prioridade de 1º de fevereiro de 1962. As fontes datam a primeira placa de modo diferente. Denisyuk lembrava ter registrado espelhos no fim de 1958. Dmitry Staselko, que trabalhou com ele a partir de 1965, indica 3 de dezembro de 1959, com base no diário de laboratório."
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.round.label"
+msgid "Look round the dolls"
+msgstr "Olhe em volta das bonecas"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.round.hint"
+msgid "Move your head: the near doll shifts against the far one. There is no grain, because no laser lights the plate."
+msgstr "Mova a cabeça: a boneca próxima se desloca em relação à distante. Não há grão, porque nenhum laser ilumina a placa."
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.behind.label"
+msgid "Stand behind the plate"
+msgstr "Fique atrás da placa"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.behind.hint"
+msgid "Black card. One corner peels back, and the glass is clear. The layers send the picture back to the side the lamp is on."
+msgstr "Cartão preto. Um canto se levanta e mostra que o vidro é transparente. As camadas devolvem a imagem para o lado onde está a lâmpada."
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.layers.label"
+msgid "Look at the layers"
+msgstr "Olhe as camadas"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.layers.hint"
+msgid "A drawing, enlarged many thousands of times. White light goes in, one colour is sent back, and the rest passes through."
+msgstr "Um desenho, ampliado muitos milhares de vezes. Entra luz branca, uma cor é devolvida e o resto atravessa."
+
+#: hall-7/reflection-hologram
+#. Caption of a picture or film from an archive.
+msgctxt "piece.reflection-hologram.media.patent-1.caption"
+msgid "Two emulsions cut open, from Nile Hartman's patent, filed four years after Denisyuk's paper. Left: both beams came from one side, and the fringes cross the emulsion. Right: they came from opposite sides, and the fringes lie along it."
+msgstr "Duas emulsões em corte, da patente de Nile Hartman, depositada quatro anos depois do artigo de Denisyuk. À esquerda, os dois feixes vinham do mesmo lado e as franjas cruzam a emulsão. À direita, vinham de lados opostos e as franjas correm ao longo dela."
+
+#: hall-7/reflection-hologram
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.reflection-hologram.media.patent-1.alt"
+msgid "Two labelled cross sections of a plate. In one, short slanting stripes cross the thin emulsion. In the other, long upright stripes run inside it."
+msgstr "Dois cortes de uma placa com legendas. Em um, listras curtas e inclinadas cruzam a emulsão fina. No outro, listras longas e verticais correm dentro dela."
+
+#: hall-7/reflection-hologram
+#. Caption of a picture or film from an archive.
+msgctxt "piece.reflection-hologram.media.patent-2.caption"
+msgid "Viewing such a plate, from the same patent. Ordinary light, marked incoherent light, falls on it from the viewer's side. The image, a vase with a flower, appears behind the plate."
+msgstr "Como se olha uma placa assim, da mesma patente. A luz comum, indicada como luz incoerente, cai sobre ela do lado de quem olha. A imagem, um vaso com uma flor, aparece atrás da placa."
+
+#: hall-7/reflection-hologram
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.reflection-hologram.media.patent-2.alt"
+msgid "Line drawing: an eye and three arrows of light on the left, an upright plate marked hologram, and on the right a dotted vase with a flower, marked image."
+msgstr "Desenho de linhas: um olho e três setas de luz à esquerda, uma placa vertical indicada como holograma e, à direita, um vaso tracejado com uma flor, indicado como imagem."
 
 #: hall-7/head-mounted
 #. Name of a piece.
@@ -13731,8 +14025,8 @@ msgstr "Mulheres no museu"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Sixteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "Uma visita guiada pelas sete salas. Dezesseis displays, dos pinos do braille a um cômodo de telas, cada um com pelo menos uma mulher na sua etiqueta."
+msgid "A guided walk through all seven halls. Seventeen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "Uma visita guiada pelas sete salas. Dezessete displays, dos pinos do braille a um cômodo de telas, cada um com pelo menos uma mulher na sua etiqueta."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13743,8 +14037,8 @@ msgstr "Antes da primeira parada"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At sixteen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
-msgstr "Boas-vindas ao museu. Siga a linha verde no chão pelas sete salas. Em dezesseis displays, vamos conhecer mulheres que descobriram diferentes maneiras de criar imagens e mulheres que encontraram novos usos para elas."
+msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At seventeen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
+msgstr "Boas-vindas ao museu. Siga a linha verde no chão pelas sete salas. Em dezessete displays, vamos conhecer mulheres que descobriram diferentes maneiras de criar imagens e mulheres que encontraram novos usos para elas."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14109,8 +14403,32 @@ msgstr "Dennis Gabor concebeu a holografia em 1947 e a publicou em 1948. Vinte a
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
-msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
-msgstr "Este holograma não precisa de óculos. A última parada, na mesma sala, rodeia de telas quem entra. Vá até o cômodo chamado CAVE."
+msgid "This hologram needs no glasses. The next stop, in the same hall, is a hologram that needs only a plain lamp to show it. Go to the reflection hologram."
+msgstr "Este holograma não precisa de óculos. A próxima parada, na mesma sala, é um holograma que só precisa de uma lâmpada comum para aparecer. Vá até o holograma de reflexão."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: the title of this part.
+msgctxt "tour.women.reflection-hologram.title"
+msgid "The makers of the emulsion"
+msgstr "As que fizeram a emulsão"
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.1"
+msgid "Two green dolls seem to stand behind this glass, yet black card covers its back. What shows them is a plain white lamp, on the same side as you. Watch the lamp. When it swings away from its angle, the dolls slip, turn a bluer green and fade. When it returns, so do they."
+msgstr "Duas bonecas russas verdes parecem estar atrás deste vidro, mas uma cartolina preta cobre o verso do vidro. O que as mostra é uma lâmpada branca comum, do mesmo lado que você. Observe a lâmpada. Quando ela se afasta do seu ângulo, as bonecas se deslocam, ficam de um verde mais azulado e vão se apagando. Quando a lâmpada volta, as bonecas voltam também."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.2"
+msgid "Layers inside the emulsion pick one colour out of the white light and send it back. The plate on the block names Yuri Denisyuk, who began work on the method in Leningrad in 1958 and published it in 1962. The method needs an emulsion of very fine grain, and such an emulsion is slow to expose. Iva Protas was a specialist in photographic emulsions at his institute. She told him of a treatment that, by his account, made his plates a thousand times more sensitive. She and Yulia Krakau made emulsions for him and coated his plates. Dmitry Staselko, who later worked with him, writes that Denisyuk judged their support the most important he had."
+msgstr "Camadas dentro da emulsão escolhem uma só cor da luz branca e a devolvem. A placa do bloco traz o nome de Yuri Denisyuk, que começou a trabalhar no método em Leningrado em 1958 e o publicou em 1962. O método precisa de uma emulsão de grão muito fino, e uma emulsão assim pede uma exposição longa. Iva Protas era especialista em emulsões fotográficas no instituto dele. Ela lhe falou de um tratamento que, segundo ele, tornou as suas placas mil vezes mais sensíveis. Ela e Yulia Krakau fizeram emulsões para ele e revestiram as suas placas. Dmitry Staselko, que mais tarde trabalhou com ele, escreve que Denisyuk considerava o apoio das duas o mais importante que teve."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.3"
+msgid "The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
+msgstr "A última parada, na mesma sala, rodeia de telas quem entra. Vá até o cômodo chamado CAVE."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.
@@ -14151,8 +14469,8 @@ msgstr "Este é o fim da linha verde. Ela começou com pinos que se leem pelo ta
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "The labels at these sixteen stops name twenty-one women. Some are named on patents, and some are first authors of research papers. Others made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "As etiquetas destas dezesseis paradas citam vinte e uma mulheres. Algumas figuram em patentes, outras são primeiras autoras de artigos científicos. Outras criaram obras de arte. Uma delas é conhecida por uma notícia. Ao todo, as etiquetas destas salas citam mais de cem pessoas."
+msgid "The labels at these seventeen stops name twenty-three women. Some are named on patents, and some on research papers. Some made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "As etiquetas destas dezessete paradas citam vinte e três mulheres. Algumas figuram em patentes, outras em artigos científicos. Algumas criaram obras de arte. Uma delas é conhecida por uma notícia. Ao todo, as etiquetas destas salas citam mais de cem pessoas."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -17033,6 +17351,132 @@ msgstr "Emmett Leith o recrutou naquele ano para os Willow Run Laboratories da U
 msgctxt "person.juris-upatnieks.about.3"
 msgid "From 1973 to 1993 he worked at the University of Michigan, at the Environmental Research Institute and then in electrical and computer engineering. He held 19 United States patents and received the Emmett N. Leith Medal in 2010."
 msgstr "De 1973 a 1993 trabalhou na Universidade de Michigan, no Environmental Research Institute e depois em engenharia elétrica e de computação. Teve 19 patentes americanas e recebeu a Emmett N. Leith Medal em 2010."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.1"
+msgid "Born in Sochi, he graduated in 1954 from the Leningrad Institute of Fine Mechanics and Optics, now ITMO University, and joined the State Optical Institute. He was a professor at his old institute from 1980 to 1988, and lectured there on holography from 1996."
+msgstr "Nascido em Sochi, formou-se em 1954 no Instituto de Mecânica de Precisão e Óptica de Leningrado, hoje Universidade ITMO, e entrou no Instituto Óptico Estatal. Foi professor no seu antigo instituto de 1980 a 1988 e deu ali aulas de holografia a partir de 1996."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.2"
+msgid "He recalled a story by Ivan Efremov in which archaeologists find a plate with a face that seems alive in its depth, and asked himself whether optics could make one. Dennis Gabor's work was unknown to him when he began. His paper cites it."
+msgstr "Ele lembrava um conto de Ivan Efremov em que arqueólogos encontram uma placa com um rosto que parece vivo na sua profundidade, e se perguntou se a óptica poderia fazer uma. Não conhecia o trabalho de Dennis Gabor quando começou. O seu artigo o cita."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.3"
+msgid "He wrote that senior scientists opposed him, and that the academician Vladimir Linnik recommended the paper for publication. His standing improved, by his account, when Emmett Leith and Juris Upatnieks made holography widely known in 1964."
+msgstr "Escreveu que cientistas de posição mais alta se opuseram a ele, e que o acadêmico Vladimir Linnik recomendou a publicação do artigo. A sua posição melhorou, segundo ele, quando Emmett Leith e Juris Upatnieks tornaram a holografia amplamente conhecida em 1964."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.4"
+msgid "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992."
+msgstr "Recebeu o Prêmio Lênin em 1970. Em 1983, ele e Leith receberam ambos o Dennis Gabor Award da SPIE. A partir de 1988 dirigiu um laboratório no Instituto Ioffe e manteve cargos no Instituto Óptico Estatal. Em 1992 tornou-se acadêmico pleno."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.1"
+msgid "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates."
+msgstr "Trabalhou no laboratório de fotografia científica do Instituto Óptico Estatal, em Leningrado. O diário de Yuri Denisyuk sobre os hologramas começa em 17 de julho de 1959 com a anotação de uma conversa com ela sobre a camada de base das placas."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.2"
+msgid "Sean Johnston writes that the two tried some 200 emulsion recipes together. She went on with the work, and Denisyuk credits her with LOI-2, a plate for holograms. Alexander Akilov writes that she led the chemists who made it."
+msgstr "Sean Johnston escreve que os dois testaram juntos cerca de 200 receitas de emulsão. Ela continuou o trabalho, e Denisyuk atribui a ela a LOI-2, uma placa para hologramas. Alexander Akilov escreve que ela liderou os químicos que a fizeram."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.3"
+msgid "Denisyuk cites their joint paper of 1963 under R. R. Protas, and Dmitry Staselko cites it under I. R. Protas. Staselko calls her Iva Ruvimovna, and Johnston calls her Rebekka."
+msgstr "Denisyuk cita o artigo conjunto de 1963 sob o nome de R. R. Protas, e Dmitry Staselko, sob o de I. R. Protas. Staselko a chama de Iva Ruvimovna, e Johnston a chama de Rebekka."
+
+#: people
+#. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yulia-krakau.about.1"
+msgid "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3."
+msgstr "Trabalhou ao lado de Iva Protas no laboratório de fotografia científica do Instituto Óptico Estatal, em Leningrado. Uma história da holografia na Rússia, assinada por alexandrakilov no Habr em 2024, atribui às duas as primeiras placas soviéticas para hologramas, Mikrat VR, LOI-2 e LOI-3."
+
+#: people
+#. About Edmond Noaillon, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.edmond-noaillon.about.1"
+msgid "His full name was Edmond Henri Victor Noaillon. His patent, applied for in Belgium on 27 December 1927, shows a cinema with stepped seats and a grid of slanting bands before the screen. The grid swings about the point where the bands meet."
+msgstr "O seu nome completo era Edmond Henri Victor Noaillon. A sua patente, pedida na Bélgica em 27 de dezembro de 1927, mostra um cinema com assentos em degraus e uma grade de faixas inclinadas diante da tela. A grade oscila em torno do ponto em que as faixas se encontram."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.1"
+msgid "Barry Blundell writes that his barrier of wires weighed about six tons and hung before a screen of 5 by 3 metres. He described the cinema in the journal American Cinematographer in May 1941. War closed it in June."
+msgstr "Barry Blundell escreve que a sua barreira de fios pesava cerca de seis toneladas e ficava diante de uma tela de 5 por 3 metros. Ivanov descreveu o cinema na revista American Cinematographer em maio de 1941. A guerra o fechou em junho."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.2"
+msgid "Blundell names B. T. Ivanov, E. F. Savchenko and N. A. Valyus as Semyon Ivanov's co-workers."
+msgstr "Blundell cita B. T. Ivanov, E. F. Savchenko e N. A. Valyus como colaboradores de Semyon Ivanov."
+
+#: people
+#. About Victor Komar, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.victor-komar.about.1"
+msgid "He worked at NIKFI, the institute of cinema and photography in Moscow, and described the research with O. I. Ioshin in the SMPTE Journal in 1980. Eduardo Kac writes that by Yuri Denisyuk's account of 1990 it had been cut short for want of money."
+msgstr "Trabalhou no NIKFI, o instituto de cinema e fotografia de Moscou, e descreveu a pesquisa com O. I. Ioshin no SMPTE Journal em 1980. Eduardo Kac escreve que, segundo lhe disse Yuri Denisyuk em 1990, ela havia sido interrompida por falta de dinheiro."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.1"
+msgid "Born in Saint Petersburg, he worked at the Technological Institute there until 1917. He began in 1902 to try cathode ray tubes for pictures. Drums of mirrors scanned the scene at the sending end, so only his receiver was electronic."
+msgstr "Nascido em São Petersburgo, trabalhou ali no Instituto Tecnológico até 1917. Em 1902 começou a testar tubos de raios catódicos para imagens. Tambores de espelhos varriam a cena na transmissão, de modo que só o receptor era eletrônico."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.2"
+msgid "He was arrested in 1931 and exiled to the north for three years. He died in Arkhangelsk."
+msgstr "Foi preso em 1931 e exilado no norte por três anos. Morreu em Arkhangelsk."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.1"
+msgid "Born in Murom in 1888 or 1889, as the sources differ, he graduated in Saint Petersburg in 1912. He settled in the United States in 1919, joined Westinghouse in 1920 and moved to RCA in 1929. He died in 1982."
+msgstr "Nascido em Murom em 1888 ou 1889, conforme a fonte, formou-se em São Petersburgo em 1912. Estabeleceu-se nos Estados Unidos em 1919, entrou na Westinghouse em 1920 e passou para a RCA em 1929. Morreu em 1982."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.2"
+msgid "He and Philo Farnsworth both claimed electronic television. The Indiana Historical Bureau writes that the Patent Office ruled for Farnsworth against RCA. The memoir of the National Academy of Sciences credits Zworykin with the iconoscope, a camera tube, and does not name Farnsworth."
+msgstr "Ele e Philo Farnsworth reivindicavam, os dois, a televisão eletrônica. O Indiana Historical Bureau escreve que o Escritório de Patentes deu razão a Farnsworth contra a RCA. A memória da Academia Nacional de Ciências atribui a Zworykin o iconoscópio, um tubo de câmera, e não cita Farnsworth."
+
+#: people
+#. About Henry Round, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.henry-round.about.1"
+msgid "He was an assistant to Guglielmo Marconi. His note of 24 lines, in Electrical World in February 1907, was signed from New York. It reported a bright glow from a crystal of carborundum. Nikolay Zheludev found nothing more by him on the subject."
+msgstr "Foi assistente de Guglielmo Marconi. A sua nota de 24 linhas, na Electrical World de fevereiro de 1907, foi assinada em Nova York. Relatava um brilho forte em um cristal de carborundum. Nikolay Zheludev não encontrou mais nada dele sobre o assunto."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.1"
+msgid "He worked at a radio laboratory in Nizhny Novgorod and later as a technician in Leningrad. He published on the glow from 1927. A patent filed that year, for a light relay, meant it for fast signals and for sending pictures."
+msgstr "Trabalhou em um laboratório de rádio em Nizhny Novgorod e depois como técnico em Leningrado. Publicou sobre o brilho a partir de 1927. Uma patente pedida naquele ano, de um relé de luz, destinava-o a sinais rápidos e ao envio de imagens."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.2"
+msgid "The Ioffe Institute gave him a candidate's degree, comparable to a PhD, without a thesis in 1938. He died during the siege of Leningrad."
+msgstr "O Instituto Ioffe lhe deu em 1938, sem tese, o grau de candidato em ciências, comparável a um doutorado. Morreu durante o cerco de Leningrado."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.1"
+msgid "He worked with Yuri Denisyuk at the State Optical Institute in Leningrad. Sean Johnston credits him with the pulsed lasers that made portraits of people possible in the late 1960s."
+msgstr "Trabalhou com Yuri Denisyuk no Instituto Óptico Estatal, em Leningrado. Sean Johnston atribui a ele os lasers de pulso que tornaram possíveis os retratos de pessoas no fim dos anos 1960."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.2"
+msgid "A history on Habr credits him and Arkady Smirnov with the beginnings of such portraits. In 2011 he published an account of the first holograms from Denisyuk's laboratory diary."
+msgstr "Uma história da holografia publicada no Habr atribui a ele e a Arkady Smirnov os começos desses retratos. Em 2011 Staselko publicou um relato dos primeiros hologramas, a partir do diário de laboratório de Denisyuk."
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

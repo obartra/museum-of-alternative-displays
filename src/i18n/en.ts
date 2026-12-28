@@ -189,6 +189,8 @@ export const en = {
   'about.credits.1': '{n} archive pictures and films, all hosted here and none changed beyond what each line says.',
   'about.corrections': 'Corrections',
   'about.corrections.1': 'If something on a label is wrong, or you hold a better source, {a}report it{/a}.',
+  'about.helped': 'Thanks',
+  'about.helped.1': "The {a}Museum of the History of ITMO University{/a} in Saint Petersburg read the label on holography and pointed out that Yuri Denisyuk's own works were missing from it.",
   'about.removal': 'Request portrait removal',
   'about.removal.1': "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request.",
   'about.thanks': "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType.",

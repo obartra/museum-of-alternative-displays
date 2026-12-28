@@ -1,5 +1,6 @@
 /** Pronunciation hints only. The museum always shows the translator's original text. */
 const names: Record<string, string> = {
+  'Yuri': 'Juri', 'Denisyuk': 'Denisjuk', 'Yulia': 'Julia', 'Krakau': 'Krakaŭ', 'Dmitry': 'Dmitri',
   'J. D.': 'jo do', 'S. K.': 'so ko', 'G. Godfrey': 'go Godfri',
   'MIT': 'mo i to', 'IBM': 'i bo mo', 'NASA': 'Nasa', 'CAVE': 'Kejv', 'SIGGRAPH': 'Sigraf',
   'MikroLED-muro': 'mikroled muro', 'LED-muro': 'led muro', 'mikroLED-o': 'mikroledo',

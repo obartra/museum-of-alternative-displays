@@ -20,6 +20,7 @@ import { captions, captionRoom, cueLead, restHold } from '../src/data/captions';
 import { tourFault, tours, mark, spoken } from '../src/data/tours';
 import { trails } from '../src/data/trails';
 import { visit } from '../src/data/visit';
+import { helped } from '../src/data/helped';
 import { media } from '../src/data/media';
 import { views } from '../src/data/views';
 import { builders } from '../src/three/models';
@@ -96,6 +97,12 @@ for (const [id, c] of Object.entries(people)) {
   if (new Set(visit).size !== visit.length) errors.push('short visit: a piece is a stop twice');
   if (visit.some((_, n) => !(`visit.note.${n + 1}` in en)) || `visit.note.${visit.length + 1}` in en) errors.push('short visit: there must be one sentence visit.note.N for each stop, and no more');
 }
+// everyone thanked on the About page has a sentence, and every such sentence is shown
+{
+  const written = Object.keys(en).filter((k) => /^about\.helped\.\d+$/.test(k));
+  if (written.join() !== helped.map((x) => x.key).join()) errors.push('about: the sentences about.helped.N and the list in src/data/helped.ts must be the same, in the same order');
+  for (const x of helped) if (!/^https:\/\//.test(x.url) || !/\{a\}.+\{\/a\}/.test(en[x.key])) errors.push(`about: ${x.key} needs an https address and an {a}link{/a}`);
+}
 // A stale script disables playback until it is recorded again. For a current
 // recording, check the actual caption boundaries, including changes of wording
 // between cues that leave the count alone.
@@ -168,7 +175,7 @@ for (const tour of tours) {
   const stops = tour ? tour.parts.map((p) => p.id).filter((id) => people[id]) : [];
   const named = new Set(Object.values(people).flatMap((c) => c.people.flatMap((e) => e.who)));
   const women = new Set(stops.flatMap((id) => people[id].people.flatMap((e) => e.she ?? [])));
-  const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one'];
+  const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five'];
   const at = /\bThe labels at these ([a-z]+(?:-[a-z]+)?) stops name ([a-z]+(?:-[a-z]+)?) women\b/i.exec(said);
   if (tour && !at) errors.push('tour women: its closing words no longer count the women at its stops, so nothing here holds them to the labels');
   if (at && WORDS[women.size] !== at[2].toLowerCase()) errors.push(`tour women: it says ${at[2].toLowerCase()} women are named at its stops, and the labels there name ${women.size}`);

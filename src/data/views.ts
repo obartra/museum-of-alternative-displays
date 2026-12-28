@@ -263,6 +263,11 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'plate', kind: 'person', label: 'Look through the plate', hint: 'The toy engine is not behind the glass. Move your head: it turns as the real one would. Best with the daylight off.' },
     { id: 'bench', kind: 'detail', label: 'Look along the bench', hint: 'Laser, lens and plate stand in one line on a rail. The lens spreads the beam so that it lights the whole plate.' },
   ],
+  'reflection-hologram': [
+    { id: 'round', kind: 'person', label: 'Look round the dolls', hint: 'Move your head: the near doll shifts against the far one. There is no grain, because no laser lights the plate.' },
+    { id: 'behind', kind: 'person', label: 'Stand behind the plate', hint: 'Black card. One corner peels back, and the glass is clear. The layers send the picture back to the side the lamp is on.' },
+    { id: 'layers', kind: 'detail', label: 'Look at the layers', hint: 'A drawing, enlarged many thousands of times. White light goes in, one colour is sent back, and the rest passes through.' },
+  ],
   'retinal-display': [
     { id: 'retina', kind: 'detail', label: 'Look in at the retina', hint: 'There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down.' },
   ],

@@ -88,6 +88,7 @@ const shots = {
   'lenticular': { hall: 7, view: [0.42, 1.05, 1.67, 0, 0.88, -0.16, 45] },
   'integral-imaging': { hall: 7, view: 'lenses' },
   'holography': { hall: 7, view: [0.95, 1.54, 0.76, 0.6, 1.37, 0, 36] },
+  'reflection-hologram': { hall: 7, view: 'layers' },
   'head-mounted': { hall: 7, view: [1.18, 0.35, -0.2, 0.91, 0.32, 0.4, 34] },
   'cave': { hall: 7, view: [0.22, 3.05, -0.24, 0.96, 3.13, -1.48, 32] },
   'retinal-display': { hall: 7, view: [1.21, 1.14, 0.55, 0, 1.05, 0.46, 40] },

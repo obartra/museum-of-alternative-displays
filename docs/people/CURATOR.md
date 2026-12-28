@@ -268,6 +268,49 @@ Jaylin Herskovitz, Yasha Iravantchi and Alanson P. Sample.
   label entries. No Black contributor to these four pieces has yet been established from primary sources; this is
   recorded as an incomplete search, not proof of absence.
 
+## 28 December 2026: Yuri Denisyuk and the reflection hologram
+
+The Museum of the History of ITMO University read the holography label and regretted that none of Denisyuk's own
+works was cited. He now has an account, a line on that label and a piece of his own. An agent with no part in the
+writing opened the sources and tried to prove the text wrong. Its findings changed the label, the account and the model.
+
+- **What the old label had wrong.** It said that the method needed the laser and that three men made the first
+  practical holograms of solid objects in 1962. Gabor and Denisyuk used mercury lamps. Leith and Upatnieks published
+  their method in 1962 and their solid objects in 1964. Denisyuk's first objects were curved mirrors.
+- **Two dates for the first plate.** Denisyuk's memoir says the end of 1958. Staselko gives 3 December 1959 from the
+  laboratory diary. The label gives both.
+- **Protas and Krakau.** Both have a line, and the piece is a stop of the green tour, by Os's decision of the same day.
+  Staselko writes that Denisyuk held their support the most important he had. Denisyuk writes R. R. Protas, Staselko
+  Iva Ruvimovna and Sean Johnston Rebekka R. Protas, and the 1975 paper with Krakau is cited under R. R. Search results show
+  I. R. Protas signing with Krakau in 1962 and alone in 1968, on a page that would not open. No source says outright
+  that these are one person. The label uses Iva, and her account gives all of these. Neither has a portrait: no photograph that names them was found.
+- **White light in 1965.** Johnston writes that three American groups found it again. Gabor names Stroke and Labeyrie
+  for the first in two colours. Upatnieks and his colleagues credited Denisyuk in 1966. The label names each witness.
+- **How the paper was received.** Johnston says it drew little attention. An account in the seminar volume of 2007
+  says it was noticed all over the world. Denisyuk's own memoir tells of opposition until 1964, so Johnston's
+  sentence stands with his name.
+- **Left out.** S. S. Shushurin's article of 1972 supports the mercury lamp and the white light. It also argues that
+  Wolfke came before Gabor and that Leith and Upatnieks's work was a particular case of Denisyuk's. Nothing on the
+  label rests on it, so it is not listed.
+- **His institute** is called the Leningrad Institute of Fine Mechanics and Optics, as ITMO University's own history
+  has it in English. Optica says Precision Mechanics.
+
+## 28 December 2026: Soviet and Russian displays
+
+Eight people were added to six labels, from `docs/proposals/soviet-and-russian-displays.md`.
+
+- **Ivanov and Noaillon.** Ivanov built the cinema and Noaillon the barrier. Both are named, and Barry Blundell is the
+  witness for Noaillon being its inventor. The first day of the cinema is disputed, 14 January or 4 February 1941, so the
+  label gives the year.
+- **Komar.** His own paper of 1977 would not open. Eduardo Kac is the witness. Reports differ on the length of the film,
+  so the label leaves it out.
+- **Rosing.** Only his receiver was electronic, and his account says so.
+- **Zworykin.** He and Farnsworth each claimed electronic television. His account gives the ruling of the Patent Office from
+  the Indiana Historical Bureau and the credit of the National Academy of Sciences, and says that the Academy does not
+  name Farnsworth. His year of birth is 1888 in one source and 1889 in another, so his plate has no years.
+- **Round and Losev.** Nikolay Zheludev divides the credit between them, and he is named.
+- **Theremin** is left out until a document of 1926 or 1927 is found.
+
 ## Ideas kept for later
 
 Two guided lines were proposed and set aside for now: **The move east**, on how the making of screens moved from

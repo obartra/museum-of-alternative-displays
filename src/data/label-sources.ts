@@ -41,6 +41,9 @@ export const auditSources: Record<string, Source[]> = {
     { kind: "archive", label: "Farnsworth's Green Street Lab, California Historical Landmark 941, California Office of Historic Preservation", url: "https://ohp.parks.ca.gov/ListedResources/Detail/941" },
     { kind: "press", label: "Woman who helped invent TV dies at 98, Associated Press via NBC News (2006)", url: "https://www.nbcnews.com/news/amp/wbna12596707" },
     { kind: "archive", label: "Elma Farnsworth passes at 98, Television Academy (2006)", url: "https://www.televisionacademy.com/news/elma-farnsworth-passes-98" },
+    {"kind":"press","label":"Inventors of Radio: Boris Rosing, Radio-Electronics (April 1966), at RF Cafe","url":"https://www.rfcafe.com/references/radio-electronics/boris-rosing-radio-electronics-april-1966.htm"},
+    {"kind":"patent","label":"Rosing, US patent 1,161,734, Art of electric telescopy (1915)","url":"https://patents.google.com/patent/US1161734A/en"},
+    {"kind":"archive","label":"Rajchman, Vladimir Kosma Zworykin, National Academy of Sciences, Biographical Memoirs (2006)","url":"https://nap.nationalacademies.org/read/11807/chapter/21"},
   ],
   "colour-wheel-television": [
     { kind: "archive", label: "1900 to 1909, Histoire de la télévision (histv.net)", url: "https://www.histv.net/1900-1909" },
@@ -150,12 +153,21 @@ export const auditSources: Record<string, Source[]> = {
     { kind: "paper", label: "Sam H. Kaplan, Theory of Parallax Barriers, Journal of the Society of Motion Picture Engineers, vol. 59 (1952)", url: "https://lantern.mediahist.org/catalog/journalofsociety59socirich_0020" },
     { kind: "patent", label: "Frederic E. Ives, Parallax stereogram and process of making same, US patent 725,567 (1903)", url: "https://patents.google.com/patent/US725567" },
     { kind: "reference", label: "Frederic Eugene Ives (Wikipedia)", url: "https://en.wikipedia.org/wiki/Frederic_Eugene_Ives" },
+    {"kind":"paper","label":"Blundell, On Aspects of Glasses-Free 3D Cinema 70 Years Ago (2013)","url":"https://www.researchgate.net/publication/258506005_On_Aspects_of_Glasses-Free_3D_Cinema_70_Years_Ago"},
+    {"kind":"patent","label":"Noaillon, US patent 1,772,782, Art of making cinematographic projections (1930)","url":"https://patents.google.com/patent/US1772782A/en"},
   ],
   "holography": [
     { kind: "paper", label: "Dennis Gabor, Holography, 1948 to 1971, Nobel Lecture (1971)", url: "https://nobelprize.org/uploads/2018/06/gabor-lecture-1.pdf" },
     { kind: "archive", label: "Dennis Gabor, Facts, The Nobel Prize", url: "https://www.nobelprize.org/prizes/physics/1971/gabor/facts" },
     { kind: "paper", label: "Jepsen, Holographic Video: Design and Implementation of a Display System, MIT (1989)", url: "https://dspace.mit.edu/entities/publication/e4d4f9f7-4453-46a3-83c4-7ba31526e0af" },
     { kind: "lab", label: "Physics professor emeritus Ali Javan dies at 89, MIT News (2016)", url: "https://news.mit.edu/2016/physics-professor-emeritus-ali-javan-dies-0929" },
+    { kind: "paper", label: "Johnston, Shifting Perspectives: Holography and the Emergence of Technical Communities, Technology and Culture (2005)", url: "https://philarchive.org/archive/JOHSPH" },
+    {"kind":"paper","label":"Kac, Beyond the Spatial Paradigm: Time and Cinematic Form in Holographic Art","url":"https://ekac.org/holotime.blimp.html"},
+    {"kind":"paper","label":"Komar and Ioshin, Motion Pictures and Holography, SMPTE Journal (1980)","url":"https://journal.smpte.org/periodicals/SMPTE%20Journal/89/12/4/"},
+  ],
+  "reflection-hologram": [
+    { kind: "paper", label: "Dennis Gabor, Holography, 1948 to 1971, Nobel Lecture (1971)", url: "https://nobelprize.org/uploads/2018/06/gabor-lecture-1.pdf" },
+    { kind: "archive", label: "Staselko, Юрий Николаевич Денисюк и становление голографии (Yuri Nikolaevich Denisyuk and the rise of holography), ITMO University museum", url: "https://museum.itmo.ru/file/227.pdf" },
   ],
   "head-mounted": [
     { kind: "archive", label: "Ivan Sutherland, A.M. Turing Award, Association for Computing Machinery", url: "https://amturing.acm.org/award_recipient/sutherland_3467412" },
@@ -172,5 +184,11 @@ export const auditSources: Record<string, Source[]> = {
   "retinal-display": [
     { kind: "patent", label: "Kazuo Yoshinaka, Display device, Japanese patent application JPS61198892A, NEC (filed 1985, published 1986)", url: "https://patents.google.com/patent/JPS61198892A/en" },
     { kind: "paper", label: "Lin, Cheng, Yao and Wang, Retinal projection head-mounted display, Frontiers of Optoelectronics (2017)", url: "https://journal.hep.com.cn/foe/EN/10.1007/s12200-016-0662-8" },
+  ],
+  "lenticular": [
+    {"kind":"paper","label":"Blundell, On Aspects of Glasses-Free 3D Cinema 70 Years Ago (2013)","url":"https://www.researchgate.net/publication/258506005_On_Aspects_of_Glasses-Free_3D_Cinema_70_Years_Ago"},
+  ],
+  "led-display": [
+    {"kind":"paper","label":"Zheludev, The life and times of the LED, a 100-year history, Nature Photonics (2007)","url":"https://museufaraday.ist.utl.pt/HistTecnology/LED_100_years_of_optoelectronics__2_.pdf"},
   ],
 };
