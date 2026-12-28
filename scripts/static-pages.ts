@@ -500,7 +500,7 @@ function forAgents(site: string): { fileName: string; source: string }[] {
   const map = [
     '# Museum of Alternative Displays',
     '',
-    `> ${en['site.description']} Every piece is a working 3D model that shows the time of day, with a sourced label: how it makes a picture, its history, what it is good at and where it fails, and the people behind it.`,
+    `> ${en['site.description']} Every piece is a working 3D model with a sourced label: how it makes a picture, its history, what it is good at and where it fails, and the people behind it.`,
     '',
     'The museum is free and runs in a browser. Every address below also serves the label as plain HTML. The full text of every label, in English, is in [llms-full.txt](' + site + 'llms-full.txt). The museum is also in Catalan, Spanish, Portuguese, German, French, Italian, Dutch, Polish, Russian, Esperanto, Japanese, Korean and Chinese.',
     '',

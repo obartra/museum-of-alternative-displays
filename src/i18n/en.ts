@@ -182,7 +182,7 @@ export const en = {
   'about.sourced.2': 'The labels cite {links} source links: {kinds}.',
   'about.sourced.3': 'Where credit for a piece is shared or disputed, its label says so under People.',
   'about.pictures': 'Models and archive pictures',
-  'about.pictures.1': 'Each piece is a model built in code and drawn live. That is why you can turn it, and why its lit surface is running. Every working piece shows the time of day, so that you can compare the same information across many kinds of physics.',
+  'about.pictures.1': 'Each piece is a model built in code and drawn live. That is why you can turn it, and why its lit surface is running.',
   'about.pictures.archive': 'Some pieces also have a strip called From the archive. It holds real photographs, patent drawings and short films of the technology, from Wikimedia Commons and other open archives. Each one is free to reuse, and each one carries its credit and its licence. The models explain how a display works. The archive shows what it looked like.',
   'about.pictures.2': 'The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so.',
   'about.credits': 'Picture credits',
