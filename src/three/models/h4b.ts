@@ -1,4 +1,4 @@
-import { G, M, Swarm, beam, halo, screen, THREE, type Built } from '../kit';
+import { G, M, NOISE, Swarm, beam, halo, screen, THREE, type Built } from '../kit';
 import { words } from '../../words';
 import { lens, screws } from '../parts';
 import { landscape, type Land } from '../vista';
@@ -558,27 +558,62 @@ export function shadowPlay(): Built {
 
 /** A night scene painted on glass, as lantern slides were: a round picture in a black mask, with a church clock that shows the time. */
 function paintSlide(c: CanvasRenderingContext2D, W: number, h: number, m: number, which: number): void {
+  // thin washes of colour on glass, so the paint is clear where it is light and dense where it is dark. The same picture by evening and by moonlight
+  const chance = (i: number) => { const v = Math.sin(i * 91.7 + which * 13.1) * 43758.5453; return v - Math.floor(v); };
+  const wash = (x0: number, y0: number, x1: number, y1: number, ...stops: string[]) => { const g = c.createLinearGradient(W * x0, W * y0, W * x1, W * y1); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); return g; };
+  const shape = (pts: [number, number][], fill: string | CanvasGradient) => { c.fillStyle = fill; c.beginPath(); pts.forEach(([x, y], i) => (i ? c.lineTo(W * x, W * y) : c.moveTo(W * x, W * y))); c.closePath(); c.fill(); };
   c.fillStyle = '#000'; c.fillRect(0, 0, W, W);
   c.save(); c.beginPath(); c.arc(W / 2, W / 2, W * 0.46, 0, Math.PI * 2); c.clip();
-  const sky = c.createLinearGradient(0, 0, 0, W);
-  sky.addColorStop(0, which ? '#1d2a5e' : '#3a2350'); sky.addColorStop(0.65, which ? '#3f5c8f' : '#a0525a'); sky.addColorStop(1, '#1c1a16');
-  c.fillStyle = sky; c.fillRect(0, 0, W, W);
-  // the moon, or a low sun
-  c.fillStyle = which ? '#f3ecc8' : '#ffcf7a'; c.beginPath(); c.arc(W * (which ? 0.74 : 0.26), W * 0.26, W * 0.07, 0, 7); c.fill();
-  // roofs and a tower, in the flat dark colours of a painted slide
-  c.fillStyle = '#20160f';
-  c.beginPath(); c.moveTo(0, W * 0.78); for (let i = 0; i <= 8; i++) { const x = (i / 8) * W; c.lineTo(x, W * (0.7 + 0.06 * Math.sin(i * 2.3))); } c.lineTo(W, W); c.lineTo(0, W); c.fill();
-  c.fillStyle = '#2b1e14'; c.fillRect(W * 0.42, W * 0.3, W * 0.16, W * 0.55);
-  c.beginPath(); c.moveTo(W * 0.4, W * 0.31); c.lineTo(W * 0.5, W * 0.16); c.lineTo(W * 0.6, W * 0.31); c.fill();
-  // lit windows
-  c.fillStyle = '#ffd27a';
-  for (const [x, y] of [[0.12, 0.76], [0.2, 0.74], [0.72, 0.75], [0.84, 0.77], [0.47, 0.62], [0.53, 0.62]]) c.fillRect(W * x, W * y, W * 0.025, W * 0.035);
-  // the clock face, and its hands at the time of day
-  const cx = W / 2, cy = W * 0.42, r = W * 0.055;
-  c.fillStyle = '#efe4c4'; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill();
-  c.strokeStyle = '#2b1e14'; c.lineWidth = W * 0.008; c.lineCap = 'round';
+  c.fillStyle = which ? wash(0, 0.04, 0, 0.8, '#0f1a44', '#223a72', '#4a6c9c', '#8aa4bc') : wash(0, 0.04, 0, 0.8, '#2c2350', '#6b3a62', '#bd5f56', '#f0a562');
+  c.fillRect(0, 0, W, W);
+  // the moon, or a low sun, and the sky lit about it
+  const mx = W * (which ? 0.74 : 0.26), my = W * (which ? 0.25 : 0.36), glow = c.createRadialGradient(mx, my, 0, mx, my, W * 0.34);
+  glow.addColorStop(0, which ? 'rgba(230,236,226,.75)' : 'rgba(255,226,150,.85)'); glow.addColorStop(0.2, which ? 'rgba(190,210,226,.3)' : 'rgba(255,190,110,.4)'); glow.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = glow; c.fillRect(0, 0, W, W);
+  c.fillStyle = which ? '#f6f1d8' : '#ffe6a4'; c.beginPath(); c.arc(mx, my, W * 0.045, 0, 7); c.fill();
+  // long clouds, each a few strokes of a soft brush
+  for (let i = 0; i < 26; i++) {
+    const x = chance(i), y = 0.14 + 0.42 * chance(i + 40), l = 0.06 + 0.13 * chance(i + 80);
+    c.fillStyle = which ? `rgba(${i % 3 ? '16,26,62' : '176,196,214'},${0.1 + 0.12 * chance(i + 9)})` : `rgba(${i % 3 ? '92,40,74' : '255,206,150'},${0.12 + 0.16 * chance(i + 9)})`;
+    c.beginPath(); c.ellipse(W * x, W * y, W * l, W * (0.006 + 0.011 * chance(i + 20)), -0.04, 0, 7); c.fill();
+  }
+  // hills, then far roofs in the haze, then the near ones
+  const hill = (y: number, a: number, f: number, fill: string) => shape([[0, 1], ...Array.from({ length: 41 }, (_, i): [number, number] => [i / 40, y - a * Math.sin(i * f + which) - a * 0.5 * Math.sin(i * f * 2.3 + 1)]), [1, 1]], fill);
+  hill(0.64, 0.03, 0.17, which ? '#36527e' : '#8c4860'); hill(0.69, 0.02, 0.23, which ? '#28406a' : '#6c3650');
+  const lamp = (x: number, y: number, w: number, tall: number) => { const g = c.createRadialGradient(W * x, W * y, 0, W * x, W * y, W * w * 3); g.addColorStop(0, 'rgba(255,196,96,.5)'); g.addColorStop(1, 'rgba(255,170,70,0)'); c.fillStyle = g; c.fillRect(W * (x - w * 3), W * (y - w * 3), W * w * 6, W * w * 6); c.fillStyle = '#ffdc8e'; c.fillRect(W * (x - w / 2), W * (y - tall / 2), W * w, W * tall); c.fillStyle = 'rgba(60,30,14,.8)'; c.fillRect(W * (x - w * 0.07), W * (y - tall / 2), W * w * 0.14, W * tall); };
+  for (const [row, base, size, walls, tiles] of [[0, 0.76, 0.06, which ? '#22365c' : '#5e3046', which ? '#1b2c4e' : '#4c2438'], [1, 0.9, 0.105, which ? '#18243c' : '#3c2028', which ? '#111a2e' : '#2a141a']] as const) {
+    for (let i = 0, x = -0.03; x < 1.02; i++) {
+      const n = i + row * 50, w = size * (0.9 + 0.7 * chance(n)), y = base - size * (0.7 + 0.7 * chance(n + 7)), peak = size * (0.4 + 0.5 * chance(n + 3));
+      shape([[x, 1], [x, y], [x + w, y], [x + w, 1]], walls); shape([[x - size * 0.08, y], [x + w * 0.22, y - peak], [x + w * 0.78, y - peak], [x + w + size * 0.08, y]], tiles);
+      // the side toward the light catches it along the roof
+      c.strokeStyle = which ? 'rgba(170,196,220,.4)' : 'rgba(255,176,112,.5)'; c.lineWidth = W * 0.0035; c.beginPath(); c.moveTo(W * (x + w * 0.22), W * (y - peak)); c.lineTo(W * (x + w * 0.78), W * (y - peak)); c.stroke();
+      if (chance(n + 11) > 0.4) shape([[x + w * 0.62, y - peak * 0.5], [x + w * 0.62, y - peak * 1.6], [x + w * 0.72, y - peak * 1.6], [x + w * 0.72, y - peak * 0.5]], tiles);
+      if (Math.abs(x + w / 2 - 0.5) > 0.12) for (const u of [0.3, 0.7]) if (chance(n * 3 + u * 10) > 0.42) lamp(x + w * u, y + size * 0.36, size * 0.15, size * 0.24);
+      x += w * 1.04;
+    }
+  }
+  // the tower: two faces, one toward the light, a string course, a belfry with its arches, and a slated spire
+  const lit = which ? '#4a5f80' : '#8a4c44', shade = which ? '#1a2742' : '#3a1d26', L = which ? 1 : 0, face = (x0: number, x1: number, y0: number, y1: number, on: boolean) => shape([[x0, y1], [x0, y0], [x1, y0], [x1, y1]], on ? lit : shade);
+  face(0.425, 0.5, 0.3, 1, !L); face(0.5, 0.575, 0.3, 1, !!L);
+  c.fillStyle = wash(0, 0.55, 0, 0.92, 'rgba(20,10,14,0)', 'rgba(14,8,12,.75)'); c.fillRect(W * 0.425, W * 0.3, W * 0.15, W * 0.7);
+  for (let i = 0; i < 46; i++) { c.fillStyle = `rgba(${i % 2 ? '255,220,190' : '10,6,12'},.09)`; c.fillRect(W * (0.43 + 0.12 * chance(i + 200)), W * (0.31 + 0.4 * chance(i + 260)), W * 0.02, W * 0.007); }
+  for (const y of [0.3, 0.505]) shape([[0.412, y + 0.012], [0.412, y - 0.006], [0.588, y - 0.006], [0.588, y + 0.012]], which ? '#7088a4' : '#c07a5c');
+  shape([[0.415, 0.295], [0.5, 0.09], [0.5, 0.295]], L ? '#101a30' : '#6c3440'); shape([[0.5, 0.295], [0.5, 0.09], [0.585, 0.295]], L ? '#3a5072' : '#26131e');
+  c.strokeStyle = which ? '#a8bccc' : '#ffc48a'; c.lineWidth = W * 0.004; c.beginPath(); c.moveTo(W * 0.5, W * 0.095); c.lineTo(W * 0.5, W * 0.06); c.moveTo(W * 0.488, W * 0.074); c.lineTo(W * 0.512, W * 0.074); c.stroke();
+  for (const x of [0.462, 0.538]) { c.fillStyle = '#150c12'; c.beginPath(); c.arc(W * x, W * 0.55, W * 0.016, Math.PI, 0); c.lineTo(W * (x + 0.016), W * 0.605); c.lineTo(W * (x - 0.016), W * 0.605); c.fill(); }
+  lamp(0.462, 0.68, 0.017, 0.032); lamp(0.538, 0.74, 0.017, 0.032);
+  // the clock face, lit from behind, and its hands at the time of day
+  const cx = W / 2, cy = W * 0.4, r = W * 0.062, halo2 = c.createRadialGradient(cx, cy, r * 0.8, cx, cy, r * 2.1);
+  halo2.addColorStop(0, 'rgba(255,220,140,.5)'); halo2.addColorStop(1, 'rgba(255,190,100,0)'); c.fillStyle = halo2; c.fillRect(cx - r * 2.2, cy - r * 2.2, r * 4.4, r * 4.4);
+  c.fillStyle = '#fff0c4'; c.beginPath(); c.arc(cx, cy, r, 0, 7); c.fill(); c.strokeStyle = '#3a2214'; c.lineWidth = W * 0.007; c.stroke();
+  c.lineCap = 'round'; c.lineWidth = W * 0.004;
+  for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6; c.beginPath(); c.moveTo(cx + Math.sin(a) * r * 0.76, cy - Math.cos(a) * r * 0.76); c.lineTo(cx + Math.sin(a) * r * 0.88, cy - Math.cos(a) * r * 0.88); c.stroke(); }
+  c.lineWidth = W * 0.008;
   const hand = (a: number, l: number) => { c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.sin(a) * l, cy - Math.cos(a) * l); c.stroke(); };
-  hand((((h % 12) + m / 60) / 12) * Math.PI * 2, r * 0.55); hand((m / 60) * Math.PI * 2, r * 0.85);
+  hand((((h % 12) + m / 60) / 12) * Math.PI * 2, r * 0.48); hand((m / 60) * Math.PI * 2, r * 0.72);
+  // a condenser lights the middle of a slide more than its rim
+  const rim = c.createRadialGradient(W / 2, W / 2, W * 0.24, W / 2, W / 2, W * 0.465); rim.addColorStop(0, 'rgba(0,0,0,0)'); rim.addColorStop(0.75, 'rgba(0,0,0,.16)'); rim.addColorStop(1, 'rgba(0,0,0,.62)');
+  c.fillStyle = rim; c.fillRect(0, 0, W, W);
   c.restore();
 }
 
@@ -620,7 +655,7 @@ export function magicLantern(): Built {
   rack.done(); fixed.add(rack.mesh, new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 16)
     .rotateZ(Math.PI / 2).translate(0.075, LY, tubeZ + 0.04), brass));
   // the slide holder: a long wooden frame with two round pictures, pushed across through the stage
-  const slideW = 256, slides = [screen(slideW, slideW), screen(slideW, slideW)];
+  const slideW = 512, slides = [screen(slideW, slideW), screen(slideW, slideW)];
   const holder = G.group(G.box(0.62, 0.17, 0.016, wood, [0, 0, 0], 0.004));
   slides.forEach((s, i) => {
     const pane = G.plane(0.13, 0.13, new THREE.MeshBasicMaterial({ map: s.tex, transparent: true, opacity: 0.95 }), [i ? 0.16 : -0.16, 0, 0.009]);
@@ -640,14 +675,46 @@ export function magicLantern(): Built {
   const shown = new THREE.MeshBasicMaterial({ map: slides[0].tex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, color: 0xfff0d8 });
   const pic = G.plane(1.05, 1.05, shown, [0, SY, SBZ + 0.004]);
   root.add(pic);
-  // the cone of light from the lens to the sheet, seen only in a dusty, dark room
-  const from = new THREE.Vector3(0, LY, tubeZ - 0.14), to = new THREE.Vector3(0, SY, SBZ);
-  const len = from.distanceTo(to);
-  const coneGeo = new THREE.CylinderGeometry(0.06, 0.6, len, 32, 1, true).translate(0, len / 2, 0);
-  const coneMat = new THREE.MeshBasicMaterial({ color: 0xffe2b0, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-  const cone = new THREE.Mesh(coneGeo, coneMat);
-  cone.position.copy(from); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
-  root.add(cone, halo(0xffb060, 0.16, [0, LY, tubeZ - 0.14], 0.5));
+  // the light on its way, seen only where dust drifts through it in a dark room. It leaves the lens narrow and widens until it fills the
+  // round of the picture, and at every point it has the colours of the part of the picture that it is about to paint
+  const from = new THREE.Vector3(0, LY, tubeZ - 0.145), R0 = 0.05, R1 = 1.05 * 0.46, END = SBZ + 0.006, LONG = from.z - END;
+  const throwGeo = new THREE.CylinderGeometry(1, 1, 1, 40, 1).rotateX(Math.PI / 2), tp = throwGeo.attributes.position;
+  for (let i = 0; i < tp.count; i++) {
+    const k = 0.5 - tp.getZ(i), r = (R0 + (R1 - R0) * k) * 1.02;
+    tp.setXYZ(i, tp.getX(i) * r, LY + (SY - LY) * k + tp.getY(i) * r, from.z - LONG * k);
+  }
+  const beamMat = new THREE.ShaderMaterial({
+    uniforms: { tSlide: { value: slides[0].tex as THREE.Texture }, uGain: { value: 0 }, uTime: { value: 0 }, uFrom: { value: from }, uTo: { value: new THREE.Vector3(0, SY, END) }, uR: { value: new THREE.Vector2(R0, R1) } },
+    vertexShader: 'varying vec3 vP, vEye; void main() { vP = position; vEye = (inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: /* glsl */ `
+      uniform sampler2D tSlide; uniform float uGain, uTime; uniform vec3 uFrom, uTo; uniform vec2 uR; varying vec3 vP, vEye;
+      ${NOISE}
+      void main() {
+        // where the line of sight enters the beam and leaves it
+        vec3 d = normalize(vP - vEye); float len = uFrom.z - uTo.z, k0 = (uFrom.z - vEye.z) / len, dk = -d.z / len;
+        vec2 slope = uTo.xy - uFrom.xy, o = vEye.xy - uFrom.xy - slope * k0, u = d.xy - slope * dk;
+        float r0 = uR.x + (uR.y - uR.x) * k0, w = (uR.y - uR.x) * dk, a = dot(u, u) - w * w, b = dot(o, u) - r0 * w, c = dot(o, o) - r0 * r0, q = b * b - a * c;
+        if (q <= 0.0) discard;
+        float far = length(vP - vEye), near = a > 0.0 ? max(0.0, (-b - sqrt(q)) / a) : 0.0;
+        // not before the lens, and not behind the sheet
+        if (dk > 0.0) near = max(near, -k0 / dk); else if (dk < 0.0) near = max(near, (1.0 - k0) / dk);
+        if (near >= far) discard;
+        float run = (far - near) / 14.0, at = near + run * h31(vec3(gl_FragCoord.xy, 1.0)); vec3 sum = vec3(0.0);
+        for (int i = 0; i < 14; i++) {
+          vec3 p = vEye + d * at; float k = clamp((uFrom.z - p.z) / len, 0.0, 1.0), r = mix(uR.x, uR.y, k); vec2 s = (p.xy - mix(uFrom.xy, uTo.xy, k)) / r;
+          // the same light spread wider is thinner, and its edge is soft
+          float edge = 1.0 - smoothstep(0.8, 1.0, length(s)), dust = 0.55 + 0.9 * vnoise(p * vec3(5.0, 7.0, 5.0) + vec3(0.0, -uTime * 0.12, uTime * 0.07));
+          vec3 tone = textureLod(tSlide, 0.5 + 0.46 * s, 3.5).rgb + vec3(0.1, 0.07, 0.035);
+          sum += tone * edge * dust * 0.035 / (r * r + 0.012); at += run;
+        }
+        gl_FragColor = vec4(sum * run * uGain, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.BackSide,
+  });
+  const light = new THREE.Mesh(throwGeo, beamMat); light.userData.noFit = light.userData.noShadow = true; light.renderOrder = 4;
+  root.add(light, halo(0xffc888, 0.2, [0, LY, tubeZ - 0.15], 0.6));
   let minute = -1, at = 0, swapAt = -10;
   return {
     root, inDark: 'glows', glow: 0xffd9a0, view: [16, 8],
@@ -672,7 +739,7 @@ export function magicLantern(): Built {
       const gap = Math.min(1, Math.abs(e - 0.5) * 2);
       const dark = 1 - env.lights;
       shown.opacity = gap * (0.25 + 0.75 * dark);
-      coneMat.opacity = gap * 0.07 * dark;
+      beamMat.uniforms.tSlide.value = slides[at].tex; beamMat.uniforms.uTime.value = env.t; beamMat.uniforms.uGain.value = gap * dark; light.visible = dark > 0.02;
       (ember as THREE.MeshStandardMaterial).emissiveIntensity = 1.2 + 0.3 * Math.sin(env.t * 9) * Math.sin(env.t * 3.1);
     },
   };

@@ -73,7 +73,7 @@ const shots = {
   'interferometric-modulator': { hall: 5, view: 'gaps' },
   'electrochromic': { hall: 5, view: [-0.72, 1.11, -0.66, -0.14, 0.66, 0.28, 43] },
   'peppers-ghost': { hall: 6, view: [0.26, 1.45, 1.17, 0.83, 0.84, 0.03, 58] },
-  'lancework': { hall: 6, view: [1.17, 1.4, 0.87, 0.86, 1.1, 0, 53] },
+  'lancework': { hall: 6, view: 'crowd' },
   'fog-screen': { hall: 6, view: [0.67, 1.47, 0.43, 0.27, 2.01, 0, 39] },
   'illusion-transmitter': { hall: 6, view: [0.07, 1.19, 2.05, -0.79, 1.02, 0.21, 44] },
   'persistence-of-vision': { hall: 6, view: [0.12, 1.31, 1.2, 0.27, 1.42, 0, 32], night: true },

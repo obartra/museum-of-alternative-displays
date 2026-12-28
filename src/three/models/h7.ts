@@ -842,7 +842,6 @@ export function reflectionHologram(): Built {
   plate.material.specularIntensity = 0.05;
   // the corner is a triangle that curls away from the glass about its bend
   const flap = new THREE.PlaneGeometry(1, 1, 4, 36), fp = flap.attributes.position, flat = Float32Array.from(fp.array), half = fold / Math.SQRT2;
-  const shine = new THREE.BufferAttribute(new Float32Array(fp.count * 3), 3), beam = new THREE.Vector3(0, 0.71, 0.71), facing = new THREE.Vector3(); flap.setAttribute('color', shine);
   let peeled = -1;
   const opening_ = { value: 0 };
   const peel = (open: number) => {
@@ -854,16 +853,15 @@ export function reflectionHologram(): Built {
       fp.setXYZ(k, 0.6475 - fold / 2 + (along - across) * q, 0.55 - fold / 2 + (across + along) * q, -0.0261 - off);
     }
     fp.needsUpdate = true; flap.computeVertexNormals();
-    // turned back, it is brightest where the light of the lamp comes through the glass and falls on it
-    for (let k = 0; k < fp.count; k++) { const lit = 1 + open * (3.2 * Math.abs(beam.dot(facing.fromBufferAttribute(flap.attributes.normal, k))) ** 1.5 - 0.4);  shine.setXYZ(k, lit, lit, lit); }
-    shine.needsUpdate = true;
   };
-  const grey = new THREE.MeshStandardMaterial({ color: 0x2c2c2e, roughness: 0.95, side: THREE.DoubleSide, vertexColors: true }), turned = new THREE.Mesh(flap, grey);
+  const grey = new THREE.MeshStandardMaterial({ color: 0x2c2c2e, roughness: 0.95, side: THREE.DoubleSide }), uLit = { value: new THREE.Color(0) }, turned = new THREE.Mesh(flap, grey);
   grey.onBeforeCompile = (sh) => { 
     // the cut edge of the card is paler than its faces
-    sh.uniforms.uOpen = opening_; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vSheet;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSheet = uv;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vSheet; uniform float uOpen;')
-      .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance *= vColor.rgb; float cut = (0.5 - abs(vSheet.x - 0.5)) * 2.0 * ${half.toFixed(4)} * (1.0 - vSheet.y);
+    sh.uniforms.uOpen = opening_; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vSheet; varying vec3 vBulb;').replace('#include <begin_vertex>', `#include <begin_vertex>\nvSheet = uv; vBulb = (modelViewMatrix * vec4(0.0, ${(Math.sin(HOME) * (R - 0.14)).toFixed(4)}, ${(Math.cos(HOME) * (R - 0.14)).toFixed(4)}, 1.0)).xyz;`);
+    sh.uniforms.uLit = uLit; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vSheet; varying vec3 vBulb; uniform float uOpen; uniform vec3 uLit;')
+      .replace('#include <emissivemap_fragment>', `// it is black card on both faces. The one that looks through the clear glass at the lamp catches its light, and the one turned away stays black
+        float toward = dot(normal, normalize(vBulb + vViewPosition)), sheen = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.0);
+        totalEmissiveRadiance += uLit * uOpen * (smoothstep(-0.75, 0.9, toward) * 1.25 + 0.16 * sheen); float cut = (0.5 - abs(vSheet.x - 0.5)) * 2.0 * ${half.toFixed(4)} * (1.0 - vSheet.y);
         float edge = uOpen * smoothstep(0.0055, 0.004, cut); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.5, 0.49, 0.46), edge); totalEmissiveRadiance *= 1.0 + 2.5 * edge;`); }; grey.customProgramCacheKey = () => 'loose-corner'; turned.position.y = y; turned.userData.moves = true; root.add(turned);
   // the glass where the corner has been turned back
   const pane = new THREE.ShaderMaterial({
@@ -1176,8 +1174,8 @@ export function reflectionHologram(): Built {
       // in the dark the metal keeps a trace of the light of the hall, so that the stand can be told from the card
       brass.emissive.setRGB(0.13 * night, 0.069 * night, 0.018 * night);
       enamel.emissive.setRGB(0.18 * night, 0.15 * night, 0.1 * night);
-      dark.emissive.setRGB(0.013 * night, 0.0125 * night, 0.0125 * night); steel.emissive.setRGB(0.026 * night, 0.027 * night, 0.029 * night); pane.uniforms.uDay.value = lights; grey.color.setHex(0x2c2c2e).lerp(warm.setHex(0x3d3d40), open);
-      grey.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night).lerp(warm.setRGB(0.024 + 0.045 * night, 0.022 + 0.04 * night, 0.018 + 0.029 * night), open); paper.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night);
+      dark.emissive.setRGB(0.013 * night, 0.0125 * night, 0.0125 * night); steel.emissive.setRGB(0.026 * night, 0.027 * night, 0.029 * night); pane.uniforms.uDay.value = lights;
+      grey.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night); uLit.value.setRGB(0.05 + 0.05 * night, 0.048 + 0.044 * night, 0.045 + 0.036 * night); paper.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night);
     },
   };
 }
