@@ -14,7 +14,7 @@ export { classSources } from './data/class';
 
 export interface Words {
   trial: boolean;
-  ui: (key: UiKey, vars?: Record<string, number>) => string;
+  ui: (key: UiKey, vars?: Record<string, string | number>) => string;
   classroom: (key: string) => string | undefined;
   pre: string;
   piece: (p: Piece) => { name: string; lead: string };

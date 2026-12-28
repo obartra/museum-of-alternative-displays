@@ -16,10 +16,10 @@ export interface Credit { people: Entry[]; note?: string; sources?: Source[] }
 
 /** Who made each piece. A piece with no named maker has no entry. */
 export const people: Record<string, Credit> = {
-  'photochromic-paint': { people: [{ who: ["Amani Alkayyali","Yasha Iravantchi","Jaylin Herskovitz","Alanson P. Sample"], did: "Presented the UbiChromics system in 2022." }] },
+  'photochromic-paint': { people: [{ who: ["Amani Alkayyali","Yasha Iravantchi","Jaylin Herskovitz","Alanson P. Sample"], did: "Presented the UbiChromics system at the University of Michigan in 2022, with Alkayyali as first author.", she: ["Amani Alkayyali", "Jaylin Herskovitz"] }] },
   'grating-light-valve': { people: [{ who: ['Olav Solgaard', 'Francisco S. A. Sandejas', 'David M. Bloom'], did: "Published the deformable grating modulator in 1992." }, { who: ['Raj B. Apte', 'Francisco S. A. Sandejas', 'William C. Banyai', 'David M. Bloom'], did: 'Published a study of grating light valves for high-resolution displays in 1994.' }], sources: [src('paper', 'Deformable Grating Light Valves for High Resolution Displays (1994)', 'https://transducer-research-foundation.org/technical_digests/HiltonHead_1994/hh1994_0001.pdf')] },
   'aerial-imaging-plate': { people: [{ who: ['Satoshi Maekawa', 'Kouichi Nitta', 'Osamu Matoba'], did: "Described and made an experimental mirror plate in 2006." }] },
-  'ferrofluid-display': { people: [{ who: ["Lubomyr T. Romankiw","Marko M. G. Slusarczuk","David A. Thompson"], did: "Named as inventors on the 1976 ferrofluid display patent." }, { who: ['Sachiko Kodama', 'Minako Takeno'], did: 'Started work together on the ferrofluid sculpture project Protrude, Flow, in 2000.', aside: true }], sources: [src('reference', 'Sachiko Kodama, artist biography', 'https://www.sachikokodama.com/en/biography-en/'), src('archive', 'Kodama and Takeno, IAMAS Interaction 2001', 'https://www.iamas.ac.jp/interaction/i01/works/E/sachiko-minako.html'), src('reference', 'Protrude, Flow, installation record', 'https://www.sachikokodama.com/en/works/protrude-flow-installation/')] },
+  'ferrofluid-display': { people: [{ who: ["Lubomyr T. Romankiw","Marko M. G. Slusarczuk","David A. Thompson"], did: "Named as inventors on the 1976 ferrofluid display patent." }, { who: ['Sachiko Kodama', 'Minako Takeno'], did: 'Started work together on the interactive installation Protrude, Flow in 2000. Its magnetic liquid rises into shapes that respond to sound.', she: ['Sachiko Kodama', 'Minako Takeno'], aside: true }], sources: [src('reference', 'Sachiko Kodama, artist biography', 'https://www.sachikokodama.com/en/biography-en/'), src('archive', 'Kodama and Takeno, IAMAS Interaction 2001', 'https://www.iamas.ac.jp/interaction/i01/works/E/sachiko-minako.html'), src('reference', 'Protrude, Flow, installation record', 'https://www.sachikokodama.com/en/works/protrude-flow-installation/')] },
   'split-flap': {
     people: [
       { who: ['Gino Valle'], did: 'Designer credited with the form of the boards made by Solari.' },
@@ -90,7 +90,7 @@ export const people: Record<string, Credit> = {
   },
   'braille-display': {
     people: [
-      { who: ['Oleg Tretiakoff', 'Andrée Tretiakoff'], she: ['Andrée Tretiakoff'], did: 'Patented braille dots raised by bending piezoelectric reeds, in a United States patent filed in 1975 and granted in 1977. A later patent of theirs claims a French application of August 1974.' },
+      { who: ['Oleg Tretiakoff', 'Andrée Tretiakoff'], she: ['Andrée Tretiakoff'], did: 'Patented braille dots raised by bending piezoelectric reeds, in a United States patent filed in 1975 and granted in 1977. The patent claims priority from a French application of August 1974.' },
       { who: ['Klaus Peter Schönherr'], did: 'Invented in 1975 a braille element that could show and erase characters, by a collector\'s history; piezoelectric, by the National Federation of the Blind. His firm\'s terminal served Tübingen University from 1976.' },
       { who: ['James Bryce'], did: 'Began at IBM a working braille display. It is the earliest in the files of the American Printing House for the Blind, which dates it around 1950. Bryce died in 1949.' },
     ],
@@ -111,9 +111,11 @@ export const people: Record<string, Credit> = {
   'cathode-ray-tube': {
     people: [
       { who: ['Ferdinand Braun'], did: 'Built a cathode ray oscillograph at Strasbourg in 1897, the Braun tube. Britannica calls it the first oscilloscope.' },
+      { who: ['Boris Rosing'], did: 'Teacher at the Technological Institute in Saint Petersburg. In 1907 he applied for a patent on television with a cathode ray tube as the receiver. In 1911 his tube showed four white bars.' },
       { who: ['Kenjiro Takayanagi'], did: 'Showed a television receiver built on a cathode ray tube, in Japan in 1926.' },
       { who: ['Philo Farnsworth'], did: 'His team at 202 Green Street, San Francisco, sent its first television picture on 7 September 1927. California Historical Landmark 941 calls it the first all-electronic television image.' },
       { who: ['Elma Farnsworth'], she: ['Elma Farnsworth'], did: 'Known as Pem. On the laboratory team she kept the logbooks, made drawings and spot welded tube elements. Hers was among the first faces it sent, the Associated Press reported, citing Donald G. Godfrey.' },
+      { who: ['Vladimir Zworykin'], did: 'Worked with Rosing as a student and moved to the United States. At Westinghouse in 1929 he showed television received on a cathode ray tube of his own, which he named the kinescope.' },
       { who: ['Marie Van Brittan Brown', 'Albert Brown'], she: ['Marie Van Brittan Brown'], did: 'A nurse in New York and her husband, an electronics technician. Their home security system of 1966 showed the caller on a television monitor, through a camera sliding between four peepholes. Patented in 1969.' },
       { who: ['Mark Dean'], did: 'Engineer at IBM. Two of his three patents on the IBM personal computer are for the adapters that drove its monochrome and its colour monitor.' },
     ],
@@ -179,6 +181,7 @@ export const people: Record<string, Credit> = {
     people: [
       { who: ['Howard Borden', 'Gerald Pighini'], did: 'Managed solid-state displays at HP Associates and described the Hewlett-Packard numeric indicator in the company\'s journal in February 1969. The journal credits its development to John Atalla\'s laboratory and others.' },
       { who: ['Isamu Akasaki', 'Hiroshi Amano', 'Shuji Nakamura'], did: 'Made efficient blue LEDs in Japan. Full-colour screens followed, and so did the 2014 Nobel Prize in Physics.' },
+      { who: ['Henry Round', 'Oleg Losev'], aside: true, did: 'Saw silicon carbide glow when a current ran through it, Round in 1907 and Losev in Russia in the 1920s. Nikolay Zheludev credits Round with the effect and Losev with the LED.' },
     ],
     sources: [src('archive', 'The Nobel Prize in Physics 2014', 'https://www.nobelprize.org/prizes/physics/2014/summary/')],
   },
@@ -230,7 +233,8 @@ export const people: Record<string, Credit> = {
       { who: ['Ibn Daniyal'], aside: true, did: 'Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing.' },
       { who: ['François Dominique Séraphin'], aside: true, did: 'Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name.' },
       { who: ['Henri Rivière'], aside: true, did: 'Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc.' },
-      { who: ['Lotte Reiniger'], she: ['Lotte Reiniger'], aside: true, did: 'Made The Adventures of Prince Achmed in 1926, the oldest surviving animated feature, from figures of black card and lead with wire-hinged limbs. The second act on this cloth is cut in her manner.' },
+      { who: ['Lotte Reiniger'], she: ['Lotte Reiniger'], aside: true, did: 'In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs.' },
+      { who: ['Lotte Reiniger'], she: ['Lotte Reiniger'], aside: true, did: 'The second act on this cloth is cut in her manner.' },
       { who: ['Kara Walker'], she: ['Kara Walker'], aside: true, did: 'American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America.' },
     ],
     note: 'No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers.',
@@ -239,6 +243,7 @@ export const people: Record<string, Credit> = {
       src('reference', 'Séraphin, World Encyclopedia of Puppetry Arts, UNIMA', 'https://wepa.unima.org/en/?p=6310'),
       src('reference', 'Dominique Séraphin, Encyclopaedia Britannica', 'https://www.britannica.com/biography/Dominique-Seraphin'),
       src('reference', 'Muḥammad Ibn Dāniyāl (Wikipedia)', 'https://en.wikipedia.org/wiki/Mu%E1%B8%A5ammad_Ibn_D%C4%81niy%C4%81l'),
+      src('reference', 'Die Abenteuer des Prinzen Achmed, Bundeszentrale für politische Bildung', 'https://www.bpb.de/lernen/filmbildung/232688/die-abenteuer-des-prinzen-achmed/'),
       src('archive', 'Lotte Reiniger: Animation Innovator, Library of Congress, Inside Adams', 'https://blogs.loc.gov/inside_adams/2025/04/lotte-reiniger/'),
       src('press', 'Scissors make films: Lotte Reiniger on creating her magical animations (1936), BFI, Sight and Sound', 'https://www.bfi.org.uk/news-opinion/sight-sound-magazine/archives/lotte-reiniger-scissors-make-films-cut-out-animation-process-description-1936'),
       src('archive', 'Kara Walker, Shadow puppet from Testimony: Narrative of a Negress Burdened by Good Intentions (2004), Museum of Modern Art', 'https://www.moma.org/collection/works/97669'),
@@ -275,10 +280,10 @@ export const people: Record<string, Credit> = {
   'scanned-laser': {
     people: [
       { who: ['Joseph Ostoja-Kotkowski'], did: 'Staged an early laser show, Sound and Image, at the Adelaide Festival of Arts in 1968.' },
-      { who: ['Elsa Garmire'], she: ['Elsa Garmire'], did: 'Physicist at the California Institute of Technology. Ivan Dryer filmed her laser images from late 1970, and the two started the company that made Laserium, with her as its president.' },
+      { who: ['Elsa Garmire'], she: ['Elsa Garmire'], did: 'Physicist at the California Institute of Technology. Ivan Dryer filmed her laser images from late 1970, and they helped start the company that made Laserium, with her as its first president.' },
       { who: ['Ivan Dryer'], did: 'Filmmaker who worked with Garmire and opened Laserium at Griffith Observatory in Los Angeles in 1973.' },
     ],
-    sources: [src('press', 'When Laser Science Was Far Out, Science Friday (2016)', 'https://www.sciencefriday.com/segments/when-laser-science-was-far-out/'), src('archive', 'Laserimage (1972), Science on Screen', 'https://scienceonscreen.org/films/laserimage')],
+    sources: [src('press', 'When Laser Science Was Far Out, Science Friday (2016)', 'https://www.sciencefriday.com/segments/when-laser-science-was-far-out/'), src('archive', 'Laserimage (1972), Science on Screen', 'https://scienceonscreen.org/films/laserimage'), src('press', 'Creatures of Light: Laserium, Sloan Science & Film', 'https://scienceandfilm.org/articles/creatures-of-light-laserium/')],
   },
   'projection-mapping': {
     people: [
@@ -307,12 +312,12 @@ export const people: Record<string, Credit> = {
   'cholesteric-lcd': { people: [{ who: ['Deng-Ke Yang', 'J. William Doane'], did: 'Made the reflective display that keeps its picture, at the Liquid Crystal Institute of Kent State University.' }] },
   'electrowetting': {
     people: [
-      { who: ['Gerardo Beni', 'Susan Hackwood'], she: ['Susan Hackwood'], did: 'Proposed electrowetting displays at Bell Laboratories in a paper of 1981, the year they filed their patent. Cambridge\'s Centre for Science and Policy credits Hackwood with naming the effect.' },
+      { who: ['Gerardo Beni', 'Susan Hackwood'], she: ['Susan Hackwood'], did: 'Proposed electrowetting displays at Bell Laboratories in 1981 and filed a patent, granted in 1983. Cambridge\'s Centre for Science and Policy credits Hackwood with naming the effect.' },
       { who: ['Robert Hayes', 'Johan Feenstra'], did: 'Made it work at video speed at Philips Research in Eindhoven in 2003.' },
     ],
     sources: [
       src('patent', 'Beni and Hackwood, US patent 4,417,786', 'https://patents.google.com/patent/US4417786'),
-      src('reference', 'Susan Hackwood (Wikipedia)', 'https://en.wikipedia.org/wiki/Susan_Hackwood'),
+      src('reference', 'Susan Hackwood, Centre for Science and Policy, University of Cambridge', 'https://www.csap.cam.ac.uk/network/susan-hackwood/'),
       src('reference', 'Gerardo Beni, Wikidata', 'https://www.wikidata.org/wiki/Q5550233'),
     ],
   },
@@ -320,10 +325,11 @@ export const people: Record<string, Credit> = {
   'electrochromic': {
     people: [
       { who: ['S. K. Deb'], did: 'Showed, in work begun in the 1960s, that thin films of tungsten oxide colour and bleach under a voltage alone. His NREL biography calls this the discovery of electrochromism in such oxides.' },
-      { who: ['Paula Hammond', 'Dean DeLongchamp'], she: ['Paula Hammond'], did: 'At MIT, Hammond supervised DeLongchamp, who built electrochromic films one molecular layer at a time. His thesis of 2003 found them generally better in contrast and switching than films made otherwise.' },
+      { who: ['Paula Hammond', 'Dean DeLongchamp'], she: ['Paula Hammond'], did: 'Their 2001 paper described layer-by-layer electrochromic devices. Hammond supervised DeLongchamp\'s 2003 thesis, which reported generally better contrast and switching than films made of the same materials by other methods.' },
     ],
     sources: [
       src('paper', 'DeLongchamp, Engineering the electrochromism and ion conduction of layer-by-layer assembled films, thesis supervised by Paula Hammond, Massachusetts Institute of Technology (2003)', 'https://dspace.mit.edu/handle/1721.1/29995'),
+      src('paper', 'DeLongchamp and Hammond, Layer-by-Layer Assembly of PEDOT/Polyaniline Electrochromic Devices (2001), Hammond Lab publications', 'https://hammondlab.mit.edu/1990-2005/'),
       src('archive', 'Paula Hammond, Science History Institute', 'https://www.sciencehistory.org/education/scientific-biographies/paula-hammond/'),
     ],
   },
@@ -391,29 +397,35 @@ export const people: Record<string, Credit> = {
     people: [
       { who: ['Frederic Ives'], did: 'Made parallax stereograms in Philadelphia. His United States patent was filed in 1902 and granted in 1903. An encyclopedia, citing his paper of 1902, has him showing one in 1901.' },
       { who: ['Auguste Berthier'], did: 'Suggested the principle in 1896, in the French journal Cosmos. A paper of 1952 says the parallax barrier is generally attributed to him.' },
+      { who: ['Edmond Noaillon'], did: 'In Belgium he applied in 1927 for a patent on a barrier whose bands fan out from one point, for a cinema audience. Barry Blundell calls him its largely unrecognised inventor.' },
+      { who: ['Semyon Ivanov'], did: 'With co-workers he hung such a barrier, of about 30,000 enamelled copper wires, in a Moscow cinema in 1941. About 500,000 people saw a film there without glasses in four months, Blundell writes.' },
     ],
   },
   'lenticular': {
     people: [
       { who: ['Walter Hess'], did: 'Eye doctor in Rapperswil, Switzerland. He filed his patent for stereoscopic pictures under a sheet of small lenses in 1912, and in 1949 won a Nobel Prize for his work on the brain.' },
       { who: ['Hank Willis Thomas'], did: 'Artist in New York. His lenticular prints carry text that changes as the visitor walks past. In one, Black Imitates White becomes White Imitates Black.' },
+      { who: ['Semyon Ivanov'], did: 'Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes.' },
     ],
     sources: [
       src('patent', 'Hess, US patent 1,128,979', 'https://patents.google.com/patent/US1128979'),
+      src('press', 'Blundell, Glasses free 3D, BCS (2013)', 'https://www.bcs.org/content-hub/glasses-free-3d'),
       src('paper', 'C. W. Hess, Walter R. Hess, Schweizer Archiv für Neurologie und Psychiatrie (2008)', 'https://mdpi-res.com/d_attachment/sanpp/sanpp-159-00255/article_deploy/sanpp-159-00255.pdf'),
       src('archive', 'Hank Willis Thomas, They are Us, Us is Them and Impossibly, SFO Museum', 'https://www.sfomuseum.org/public-art/public-collection/left-they-are-us-us-them-and-right-impossibly'),
       src('archive', 'Docent\'s Corner: Hank Willis Thomas, Blowing Rock Art and History Museum', 'https://www.blowingrockmuseum.org/athome/docent-corner-hank-willis-thomas'),
       src('archive', 'Hank Willis Thomas, Art21', 'https://art21.org/artist/hank-willis-thomas/'),
     ],
   },
-  'integral-imaging': { people: [{ who: ['Gabriel Lippmann'], did: 'Proposed it in France in 1908 and called it integral photography.' }] },
+  'integral-imaging': { people: [{ who: ['Gabriel Lippmann'], did: 'Proposed it in France in 1908 and called it integral photography. His colour photography of the 1890s led to another piece in this hall, the reflection hologram.' }] },
   'holography': {
     people: [
       { who: ['Dennis Gabor'], did: 'Conceived holography at Easter 1947 at British Thomson-Houston in Rugby, England, by his Nobel lecture, and published it in 1948. The Nobel Prize credits him with its invention.' },
       { who: ['Emmett Leith', 'Juris Upatnieks'], did: 'Published the off-axis method of recording holograms in 1962.' },
+      { who: ['Yuri Denisyuk'], did: 'Published in 1962 a method that records a hologram through the depth of the emulsion. The reflection hologram beside this piece is made his way.' },
       { who: ['Margaret Benyon'], she: ['Margaret Benyon'], did: 'Painter, born in Birmingham and raised in Kenya. She made holograms as art from 1968 and showed them a year later.' },
+      { who: ['Victor Komar'], did: 'In Moscow in 1976 he showed a holographic film in one colour, of a woman with a bouquet. Four people could watch at a time, Eduardo Kac writes. A colour film followed in 1984.' },
       { who: ['Stephen Benton', 'Mary Lou Jepsen'], she: ['Mary Lou Jepsen'], did: 'Jepsen\'s master\'s thesis of 1989, supervised by Benton at the MIT Media Lab, set out the design and implementation of a holographic video display.' },
-      { who: ['Ali Javan'], did: 'Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Holograms are recorded with laser light.' },
+      { who: ['Ali Javan'], did: 'Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Most holograms are recorded with lasers.' },
       { who: ['Nasser Peyghambarian', 'Pierre-Alexandre Blanche'], did: 'At the University of Arizona in 2010 their group showed a rewritable hologram: a sheet of polymer took a new colour picture every two seconds. In 2008 it took four minutes.' },
     ],
     sources: [
@@ -425,6 +437,22 @@ export const people: Record<string, Credit> = {
       src('archive', 'Hologram, Toy Train, National Museum of American History', 'https://www.si.edu/object/hologram-toy-train%3Anmah_1448340'),
       src('paper', 'Blanche, Peyghambarian and others, Holographic three-dimensional telepresence using large-area photorefractive polymer, Nature (2010)', 'https://www.nature.com/articles/nature09521'),
       src('press', 'Star Wars telepresence tantalisingly close, Physics World (2010)', 'https://physicsworld.com/a/star-wars-telepresence-tantalisingly-close/'),
+    ],
+  },
+  'reflection-hologram': {
+    people: [
+      { who: ['Yuri Denisyuk'], did: 'Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. He called the result a wave photograph.' },
+      { who: ['Iva Protas'], she: ['Iva Protas'], did: 'Specialist in photographic emulsions at the same institute. She told Denisyuk of a treatment that, by his account, made his plates a thousand times more sensitive. They published jointly on the plates in 1963.' },
+      { who: ['Yulia Krakau'], she: ['Yulia Krakau'], did: 'With Protas she made emulsions for Denisyuk and coated his plates. He judged their support the most important he had, Dmitry Staselko writes. They published on hologram plates with V. I. Mikhailova in 1975.' },
+      { who: ['Dmitry Staselko'], did: 'With a ruby laser he recorded holograms of a living subject, in a paper of 1968 written with Smirnov and Denisyuk. Denisyuk writes that sitters had to wear blue lipstick.' },
+      { who: ['Gabriel Lippmann'], aside: true, did: 'Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work.' },
+    ],
+    note: 'Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary.',
+    sources: [
+      src('archive', 'Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum', 'https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf'),
+      src('paper', 'Johnston, Yuri Denisyuk: An appreciation, International Symposium on Display Holography (2006)', 'https://www.academia.edu/30422135/Yuri_Denisyuk_An_appreciation'),
+      src('paper', 'Denisyuk, Holographic art with recording in three-dimensional media, Optica Applicata (1978)', 'https://www.dbc.wroc.pl//Content/41344/PDF/optappl_0802p49.pdf'),
+      src('archive', 'Gabriel Lippmann, Facts, The Nobel Prize', 'https://www.nobelprize.org/prizes/physics/1908/lippmann/facts/'),
     ],
   },
   'head-mounted': {

@@ -117,6 +117,10 @@ export const factsB: Record<string, Fact> = {
     text: 'Its descendants include a camera. In 2005 a Stanford team put a sheet of 296 by 296 tiny lenses in front of a camera sensor, recorded the direction of the light as well as its position, and refocused the photographs afterwards.',
     source: { label: 'Ng and others, Light Field Photography with a Hand-held Plenoptic Camera, Stanford Tech Report CTSR 2005-02', url: 'https://graphics.stanford.edu/papers/lfcamera/lfcamera-150dpi.pdf', kind: 'paper' },
   },
+  'reflection-hologram': {
+    text: 'In December 1959 Denisyuk noted in his diary that a plate reflected a lamp in green, as a curved mirror would. When he breathed on it, the layer swelled and the reflections turned redder. The diary is at the Museum of Optics of ITMO University.',
+    source: { label: 'Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum', url: 'https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf', kind: 'archive' },
+  },
   'holography': {
     text: 'Gabor named the hologram from the Greek holos, the whole, because it held the whole information. The name fits in another way: any small piece of a hologram of a diffusely lit scene can rebuild the entire picture, only with more noise.',
     source: { label: 'Gabor, Holography, 1948-1971, Nobel Lecture (1971)', url: 'https://www.nobelprize.org/uploads/2018/06/gabor-lecture.pdf', kind: 'paper' },

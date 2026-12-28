@@ -556,13 +556,13 @@
   },
   "lancework": {
     "camera": [
-      1.695,
-      0.434,
-      0.545,
       1.12,
-      0.206,
-      -0.039,
-      34
+      1.33,
+      0.62,
+      0.76,
+      1.17,
+      0.03,
+      38
     ],
     "note": "Paired timber braces tie each tall post to the front and back of its foot."
   },
@@ -835,6 +835,19 @@
       35
     ],
     "note": "Mirror cells and the tilted imaging plate.",
+    "time": 2.8
+  },
+  "reflection-hologram": {
+    "camera": [
+      0.12,
+      0.62,
+      1.5,
+      0.55,
+      0.3,
+      0.44,
+      34
+    ],
+    "note": "Layers in an enlarged crumb of the emulsion, and the light that meets them.",
     "time": 2.8
   }
 }

@@ -73,7 +73,7 @@ const shots = {
   'interferometric-modulator': { hall: 5, view: 'gaps' },
   'electrochromic': { hall: 5, view: [-0.72, 1.11, -0.66, -0.14, 0.66, 0.28, 43] },
   'peppers-ghost': { hall: 6, view: [0.26, 1.45, 1.17, 0.83, 0.84, 0.03, 58] },
-  'lancework': { hall: 6, view: [1.17, 1.4, 0.87, 0.86, 1.1, 0, 53] },
+  'lancework': { hall: 6, view: 'crowd' },
   'fog-screen': { hall: 6, view: [0.67, 1.47, 0.43, 0.27, 2.01, 0, 39] },
   'illusion-transmitter': { hall: 6, view: [0.07, 1.19, 2.05, -0.79, 1.02, 0.21, 44] },
   'persistence-of-vision': { hall: 6, view: [0.12, 1.31, 1.2, 0.27, 1.42, 0, 32], night: true },
@@ -88,6 +88,7 @@ const shots = {
   'lenticular': { hall: 7, view: [0.42, 1.05, 1.67, 0, 0.88, -0.16, 45] },
   'integral-imaging': { hall: 7, view: 'lenses' },
   'holography': { hall: 7, view: [0.95, 1.54, 0.76, 0.6, 1.37, 0, 36] },
+  'reflection-hologram': { hall: 7, view: 'layers' },
   'head-mounted': { hall: 7, view: [1.18, 0.35, -0.2, 0.91, 0.32, 0.4, 34] },
   'cave': { hall: 7, view: [0.22, 3.05, -0.24, 0.96, 3.13, -1.48, 32] },
   'retinal-display': { hall: 7, view: [1.21, 1.14, 0.55, 0, 1.05, 0.46, 40] },
@@ -126,7 +127,7 @@ async function checkModels({ ids, details }) {
         }
       });
     };
-    if (['ferrofluid-display', 'grating-light-valve', 'photochromic-paint', 'aerial-imaging-plate'].includes(id)) {
+    if (['grating-light-valve', 'photochromic-paint', 'aerial-imaging-plate'].includes(id)) {
       check(piece.views?.study, 'missing mechanism study');
       const study = piece.views.study;
       check([...study.at, ...study.to, study.fov].every(Number.isFinite), 'invalid study camera');
@@ -567,7 +568,7 @@ async function capture(page, ids) {
 // at every angle, ignoring virtual scenes behind windows as Stage.setPiece does.
 async function inspect(page, ids, details) {
   const studio = await page.evaluateHandle(async details => {
-    const { THREE } = await import('/src/three/kit.ts');
+    const { THREE, footprint } = await import('/src/three/kit.ts');
     const { builders } = await import('/src/three/models/index.ts');
     const { RoomEnvironment } = await import('/node_modules/three/examples/jsm/environments/RoomEnvironment.js');
     const renderer = new THREE.WebGLRenderer({ antialias: true, stencil: true, preserveDrawingBuffer: true });
@@ -591,23 +592,18 @@ async function inspect(page, ids, details) {
       fill.position.set(-3, 2, -5);
       scene.add(fill);
     }
-    return { THREE, builders, renderer, scene };
+    return { THREE, footprint, builders, renderer, scene };
   }, !!details);
   for (const id of ids) {
     if (details && !details[id]) throw new Error('Missing detail camera for ' + id);
-    const strip = await studio.evaluate(({ THREE, builders, renderer, scene }, { id, detail }) => {
+    const strip = await studio.evaluate(({ THREE, footprint, builders, renderer, scene }, { id, detail }) => {
       let seed = 42;
       const random = Math.random;
       Math.random = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
       const piece = builders[id]();
       Math.random = random;
       const root = piece.root;
-      const aside = [];
-      root.traverse(o => { if (o.userData.noFit && o.parent) aside.push([o, o.parent]); });
-      for (const [o] of aside) o.removeFromParent();
-      root.updateMatrixWorld(true);
-      const box = new THREE.Box3().setFromObject(root);
-      for (const [o, parent] of aside) parent.add(o);
+      const box = footprint(root);
       const centre = box.getCenter(new THREE.Vector3());
       scene.add(root);
       const views = detail ? [[0, 0]] : [[0, 6], [64, 17], [162, 12], [-84, 4], [24, 70], [-135, -32]];

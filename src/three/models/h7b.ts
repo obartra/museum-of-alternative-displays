@@ -1,6 +1,5 @@
 import { G, M, THREE, type Built, type V3 } from '../kit';
 import { screws, vents } from '../parts';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 /**
  * The CAVE, the room of hall 7 whose walls and floor are screens. The picture on them is worked out, for every point
@@ -36,8 +35,9 @@ function fuse(root: THREE.Object3D, keep: THREE.Object3D[] = []): void {
   };
   walk(root);
   for (const lot of lots.values()) {
-    if (lot.geos.length < 2) continue;
+    if (lot.geos.length < 2) { for (const g of lot.geos) g.dispose(); continue; }
     const all = new THREE.Mesh(G.merge(lot.geos), lot.mat);
+    for (const g of lot.geos) g.dispose();
     all.userData.noShadow = lot.quiet;
     root.add(all);
     for (const m of lot.from) { m.removeFromParent(); m.geometry.dispose(); }
@@ -55,7 +55,9 @@ function weld(g: THREE.Object3D): THREE.BufferGeometry {
     for (const name of Object.keys(geo.attributes)) if (name !== 'position' && name !== 'normal' && name !== 'uv') geo.deleteAttribute(name);
     geos.push(geo.applyMatrix4(inv.clone().multiply(m.matrixWorld)));
   });
-  return G.merge(geos);
+  const out = G.merge(geos);
+  for (const geo of geos) geo.dispose();
+  return out;
 }
 
 /** A plain cylinder for a small part. */
@@ -257,7 +259,8 @@ function projector(): THREE.Group {
     lit.push(tint(new THREE.CircleGeometry(0.058, 20).rotateY(Math.PI).translate(x, -0.03, -0.091), c));
   });
   lit.push(tint(new THREE.SphereGeometry(0.012, 10, 6).translate(0.3, 0.1, 0.922), 0x58ff8a));
-  const lamps = new THREE.Mesh(mergeGeometries(lit.map((x) => x.toNonIndexed()))!, new THREE.MeshBasicMaterial({ vertexColors: true }));
+  const lamps = new THREE.Mesh(G.merge(lit), new THREE.MeshBasicMaterial({ vertexColors: true }));
+  for (const x of lit) x.dispose();
   lamps.userData.noShadow = true;
   g.add(lamps);
   const top = vents(0.5, 0.5, 9, [0, 0.171, 0.52], false); top.rotation.x = -Math.PI / 2; top.userData.noShadow = true;
@@ -299,6 +302,7 @@ export function cave(): Built {
   const right = new THREE.PlaneGeometry(S, S).rotateY(-Math.PI / 2).translate(H, Y0 + H, 0);
   const floor = new THREE.PlaneGeometry(S, S).rotateX(-Math.PI / 2).translate(0, Y0 + 0.002, 0);
   const screens = new THREE.Mesh(G.merge([back, left, right, floor]), picture);
+  for (const g of [back, left, right, floor]) g.dispose();
   screens.userData.noShadow = true;
   root.add(screens);
 
@@ -339,7 +343,9 @@ export function cave(): Built {
       eyes.push(new THREE.CircleGeometry(0.009, 8).translate(sx * 0.9 + i * 0.031, TOP + 0.155 + dy, -O + 0.047));
     }
   }
-  const ir = new THREE.Mesh(G.merge(eyes), M.glow(0x4a0808, 0.6)); ir.userData.noShadow = true; root.add(ir);
+  const ir = new THREE.Mesh(G.merge(eyes), M.glow(0x4a0808, 0.6));
+  for (const e of eyes) e.dispose();
+  ir.userData.noShadow = true; root.add(ir);
 
   // behind the right wall: the projector on its rack throws its picture at a mirror, which folds it onto the back of the screen
   const kit = G.group();
@@ -385,7 +391,9 @@ export function cave(): Built {
   });
   const reflected = new THREE.Mesh(patch, glassPicture); reflected.userData.noShadow = true;
   root.add(reflected);
-  const beams = new THREE.Mesh(G.merge([cone(lensAt, on, beamMat), ...on.map((p, i) => cone(p, [on[(i + 1) % 4], wallC[(i + 1) % 4], wallC[i], wallC[i]], beamMat))].map((m) => m.geometry)), beamMat);
+  const beamGeos = [cone(lensAt, on, beamMat), ...on.map((p, i) => cone(p, [on[(i + 1) % 4], wallC[(i + 1) % 4], wallC[i], wallC[i]], beamMat))].map((m) => m.geometry);
+  const beams = new THREE.Mesh(G.merge(beamGeos), beamMat);
+  for (const g of beamGeos) g.dispose();
   beams.userData.noShadow = true;
   root.add(beams);
 

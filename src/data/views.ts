@@ -18,10 +18,10 @@ export interface ViewInfo {
 }
 
 export const views: Record<string, ViewInfo[]> = {
-  'photochromic-paint': [{id:'paint',kind:'detail',label:"Look at the paint",hint:"The paint changes colour rather than emitting light."}, { id: 'study', kind: 'detail', label: 'Look from the side' }],
-  'grating-light-valve': [{ id: 'ribbons', kind: 'detail', label: "Look at the ribbons", hint: "Alternate ribbons bend down, while their ends stay fixed." }, { id: 'study', kind: 'detail', label: 'Slow motion' }],
-  'aerial-imaging-plate': [{ id: 'mirrors', kind: 'detail', label: "Look at the mirrors", hint: "The enlarged cells show the two perpendicular mirror walls." }, { id: 'study', kind: 'detail', label: 'Viewing angle' }],
-  'ferrofluid-display': [{id:'drops',kind:'detail',label:"Look at the droplets",hint:"The enlarged droplets travel together along the rows."}, { id: 'study', kind: 'detail', label: 'Minute digits' }],
+  'photochromic-paint': [{id:'paint',kind:'detail',label:"Look at the paint",hint:"The paint changes colour rather than emitting light."}, { id: 'study', kind: 'detail', label: 'Look from the side', hint: 'The beam darkens one column of paint at a time, then moves on.' }],
+  'grating-light-valve': [{ id: 'ribbons', kind: 'detail', label: "Look at the ribbons", hint: "Alternate ribbons bend down, while their ends stay fixed." }, { id: 'study', kind: 'detail', label: 'Slow motion', hint: 'The ribbons move five times slower here. Where they bend, light leaves at an angle.' }],
+  'aerial-imaging-plate': [{ id: 'mirrors', kind: 'detail', label: "Look at the mirrors", hint: "The enlarged cells show the two perpendicular mirror walls." }, { id: 'study', kind: 'detail', label: 'Viewing angle', hint: 'The floating clock is visible only from some angles. It fades as you move to the side.' }],
+  'ferrofluid-display': [{id:'drops',kind:'detail',label:"Look at the droplets",hint:"The enlarged droplets travel together along the rows."}],
   'lancework': [
     { id: 'crowd', kind: 'person', label: 'Stand with the crowd', hint: 'From the lawn the flames join into figures. Up close they are separate lances, each one dot of the picture.' },
     { id: 'lances', kind: 'detail', label: 'Go close to the lances', hint: 'Each lance is a paper tube of coloured fire pinned to the cane. It shortens as it burns, for about a minute.' },
@@ -262,6 +262,11 @@ export const views: Record<string, ViewInfo[]> = {
   'holography': [
     { id: 'plate', kind: 'person', label: 'Look through the plate', hint: 'The toy engine is not behind the glass. Move your head: it turns as the real one would. Best with the daylight off.' },
     { id: 'bench', kind: 'detail', label: 'Look along the bench', hint: 'Laser, lens and plate stand in one line on a rail. The lens spreads the beam so that it lights the whole plate.' },
+  ],
+  'reflection-hologram': [
+    { id: 'round', kind: 'person', label: 'Look round the dolls', hint: 'Move your head: the near doll shifts against the far one. There is no grain, because no laser lights the plate.' },
+    { id: 'behind', kind: 'person', label: 'Stand behind the plate', hint: 'Black card. One corner peels back, and the glass is clear. The layers send the picture back to the side the lamp is on.' },
+    { id: 'layers', kind: 'detail', label: 'Look at the layers', hint: 'A drawing, enlarged many thousands of times. White light goes in, one colour is sent back, and the rest passes through.' },
   ],
   'retinal-display': [
     { id: 'retina', kind: 'detail', label: 'Look in at the retina', hint: 'There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down.' },

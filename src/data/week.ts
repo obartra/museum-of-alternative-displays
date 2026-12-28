@@ -71,6 +71,7 @@ export const weeklyFacts: Record<string, string> = {
   'thin-film-el': 'This screen works in bitter cold and in the heat of an engine compartment.',
   'split-flap': 'Boston wanted its new electronic board to play the old board’s ticking sound.',
   'photochromic-paint': "The painted surface can keep an image after the projector stops writing.",
+  'reflection-hologram': 'When Denisyuk breathed on his plate, its layers swelled and the reflections turned redder.',
 };
 
 export const rotation = Object.keys(weeklyFacts);

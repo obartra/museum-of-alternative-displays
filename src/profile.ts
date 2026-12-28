@@ -3,7 +3,7 @@ import type { PersonLink } from './data/person-links';
 import { portraits } from './data/portraits';
 import type { Source } from './data/schema';
 import { esc } from './html';
-import { comma, creditWords, said, tx } from './i18n';
+import { comma, creditWords, said, t, tx } from './i18n';
 
 /**
  * The parts of a person's profile that the person page and the sheet in the walk both show, written once so that
@@ -15,7 +15,16 @@ import { comma, creditWords, said, tx } from './i18n';
  * author and its licence, as the licence asks. A study names who published the photographs it was drawn from,
  * each as a link to the page.
  */
+export const portraitEmail = 'portraits@altdisplays.com';
+
 export const portraitCredit = (name: string): string => {
+  const pic = portraits[name];
+  if (!pic) return '';
+  const subject = encodeURIComponent(t('about.removal') + ' - ' + name).replace(/'/g, '%27');
+  return `${attribution(name)} · <a href="mailto:${portraitEmail}?subject=${esc(subject)}">${tx('about.removal')}</a>`;
+};
+
+const attribution = (name: string): string => {
   const pic = portraits[name];
   if (!pic) return '';
   if ('study' in pic) {

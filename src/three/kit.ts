@@ -30,8 +30,8 @@ export const pace = () => {
   };
 };
 
-/** How the piece behaves when the hall lights go off. */
-export type InDark = 'glows' | 'vanishes' | 'better';
+/** How the piece behaves when the hall lights go off. `town`: it makes no light, and shows the lamps of the town outside. */
+export type InDark = 'glows' | 'vanishes' | 'better' | 'town';
 
 /**
  * A place to look from, offered as a button beside the stand. Its words (the button, and a line about what to notice)
@@ -49,6 +49,8 @@ export interface Spot {
   room?: boolean;
   /** Vertical field of view in degrees. A person view defaults to 38, a detail view to 32. */
   fov?: number;
+  /** Keep at least the width of a square view when the canvas goes into portrait. */
+  keepWidth?: boolean;
   /** How far the camera may swing about `to`, in radians. A person view defaults to 0.1, a detail view to 0.5. */
   play?: number;
   /**
@@ -75,6 +77,8 @@ export interface Built {
   view?: [number, number];
   /** Extra zoom for small or flat pieces. 1 is the default framing. */
   zoom?: number;
+  /** Raise the orbit centre above the room's usual aim, in room units, for tall mechanisms. */
+  aimLift?: number;
   /** A live canvas worth showing flat as a close-up of the lit surface. */
   surface?: HTMLCanvasElement;
   /** Places to look from, by the id they have in src/data/views.ts. */
@@ -352,7 +356,13 @@ export const G = {
     return mesh(new THREE.BoxGeometry(w, h, t), [edge, edge, edge, edge, face, face], p);
   },
   group: (...kids: THREE.Object3D[]) => { const g = new THREE.Group(); if (kids.length) g.add(...kids); return g; },
-  merge: (geos: THREE.BufferGeometry[]) => mergeGeometries(geos.map((g) => (g.index ? g.toNonIndexed() : g)), false) as THREE.BufferGeometry,
+  merge: (geos: THREE.BufferGeometry[]) => {
+    const tmp: THREE.BufferGeometry[] = [];
+    const src = geos.map((g) => { if (!g.index) return g; const n = g.toNonIndexed(); tmp.push(n); return n; });
+    const out = mergeGeometries(src, false) as THREE.BufferGeometry;
+    for (const g of tmp) g.dispose();
+    return out;
+  },
 };
 
 /** A typewriter keyboard: staggered rows of sculpted caps and a space bar. Back row first; the front edge is at +z. */
@@ -614,6 +624,32 @@ export function portal(windows: THREE.Mesh[], contents: THREE.Object3D, opts: Po
   reset.frustumCulled = false; reset.renderOrder = 901; reset.userData.noShadow = true;
   contents.add(reset);
   contents.userData.noFit = true;
+}
+
+/**
+ * The room a model takes up on its stand: what `Stage.setPiece`, the walk and the room view scale it by and set it down on.
+ * Smoke and glow have no edge to stand on, and would lift a model off its stand and shrink it. What is only seen through a
+ * window (`noFit`) takes up no room, and neither do copies that have not been put in their places yet, which all lie at the origin.
+ */
+export function footprint(root: THREE.Object3D): THREE.Box3 {
+  const box = new THREE.Box3(), part = new THREE.Box3(), still = new THREE.Matrix4();
+  const waiting = (m: THREE.InstancedMesh) => {
+    if (!m.isInstancedMesh || m.count < 2) return false;
+    return [0, m.count - 1].every((i) => { m.getMatrixAt(i, _m4); return _m4.equals(still); });
+  };
+  const add = (o: THREE.Object3D) => {
+    if (o.userData.noFit || (o as THREE.Sprite).isSprite) return;
+    const m = o as THREE.InstancedMesh;
+    if (m.geometry && !waiting(m)) {
+      if (m.isInstancedMesh) { if (!m.boundingBox) m.computeBoundingBox(); part.copy(m.boundingBox!); }
+      else { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); part.copy(m.geometry.boundingBox!); }
+      box.union(part.applyMatrix4(m.matrixWorld));
+    }
+    o.children.forEach(add);
+  };
+  root.updateMatrixWorld(true);
+  add(root);
+  return box;
 }
 
 export { THREE };

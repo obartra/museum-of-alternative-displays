@@ -100,7 +100,7 @@ export const h1: Piece[] = [
     principle: 'moves', needs: ['daylight'],
     lead: 'This display is read by touch: rows of pins rise and fall to spell a line of braille.',
     how: [
-      'Under each dot is a piezo crystal, a crystal that bends under a voltage. A lever turns that small movement into the rise of a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line.',
+      'Under each dot is a thin piezoelectric reed that bends under a voltage. Its free end lifts a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line.',
       'It is the only piece in the collection that needs no light at all.',
     ],
     good: ['Works in complete darkness and in full sun', 'Is silent, private and precise', 'Rewrites its one line again and again, so that line can carry a whole book'],

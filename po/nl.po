@@ -2088,6 +2088,12 @@ msgid "Teacher preview. The desk activities still need testing. Try the setup yo
 msgstr "Voorproef voor docenten. De proeven aan tafel moeten nog worden getest. Probeer de opstelling zelf voor je die in de klas gebruikt."
 
 #: interface
+#. On the piece and teacher pages. Keep the words in curly brackets as they are.
+msgctxt "ui.teach.report"
+msgid "Have you tried an activity with a class? Write to {email} and tell us how it went."
+msgstr "Heb je een activiteit in de klas geprobeerd? Mail naar {email} en vertel ons hoe het ging."
+
+#: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.shape"
 msgid "Open a bright shape on black"
@@ -2859,6 +2865,12 @@ msgstr "Het is nacht en dit object geeft zelf geen licht."
 
 #: interface
 #. The 3D viewer of a piece.
+msgctxt "ui.stage.note.town"
+msgid "It is night. The lamps of the town are on the paper, upside down."
+msgstr "Het is nacht. De lampen van de stad staan op het papier, ondersteboven."
+
+#: interface
+#. The 3D viewer of a piece.
 msgctxt "ui.stage.note.better"
 msgid "This piece is clearer in the dark. Switch the daylight off."
 msgstr "Dit object is duidelijker in het donker. Zet het daglicht uit."
@@ -3381,6 +3393,18 @@ msgstr "Wat als object telt, waar elke datum en elke naam vandaan komt, hoe de m
 
 #: interface
 #. About page.
+msgctxt "ui.about.began"
+msgid "Where it began"
+msgstr "Waar het begon"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.began.1"
+msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
+msgstr "Dit museum begon met {a}Survey of Alternative Displays{/a} van Blair Neal, een gids over displaytechnieken voor kunstenaars en ontwerpers die sinds 2015 wordt bijgehouden."
+
+#: interface
+#. About page.
 msgctxt "ui.about.piece"
 msgid "What counts as a piece"
 msgstr "Wat als object telt"
@@ -3424,8 +3448,8 @@ msgstr "Modellen en archiefbeelden"
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.1"
-msgid "Each piece is a model built in code and drawn live. That is why you can turn it, and why its lit surface is running. Every working piece shows the time of day, so that you can compare the same information across many kinds of physics."
-msgstr "Elk object is een model dat in code is gebouwd en live wordt getekend. Daarom kun je het draaien, en daarom staat zijn verlichte oppervlak aan. Elk werkend object toont de tijd van de dag, zodat je dezelfde informatie kunt vergelijken in vele soorten natuurkunde."
+msgid "Each piece is a model built in code and drawn live. That is why you can turn it, and why its lit surface is running."
+msgstr "Elk object is een model dat in code is gebouwd en live wordt getekend. Daarom kun je het draaien, en daarom staat zijn verlichte oppervlak aan."
 
 #: interface
 #. About page.
@@ -3464,10 +3488,34 @@ msgid "If something on a label is wrong, or you hold a better source, {a}report 
 msgstr "Staat er iets fout op een tekstbordje, of heb je een betere bron, {a}meld het dan{/a}."
 
 #: interface
+#. About page.
+msgctxt "ui.about.helped"
+msgid "Thanks"
+msgstr "Dank"
+
+#: interface
 #. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.helped.1"
+msgid "The {a}Museum of the History of ITMO University{/a} in Saint Petersburg read the label on holography and pointed out that Yuri Denisyuk's own works were missing from it."
+msgstr "Het {a}Museum van de geschiedenis van de ITMO-universiteit{/a} in Sint-Petersburg heeft het tekstbordje over holografie gelezen en erop gewezen dat het werk van Yuri Denisyuk zelf erop ontbrak."
+
+#: interface
+#. About page.
+msgctxt "ui.about.removal"
+msgid "Request portrait removal"
+msgstr "Verwijdering van het portret aanvragen"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.removal.1"
+msgid "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request."
+msgstr "Mail de naam van de persoon of de link naar de pagina naar {email}. We halen het portret zo snel mogelijk offline terwijl we je verzoek beoordelen."
+
+#: interface
+#. About page.
 msgctxt "ui.about.thanks"
-msgid "The idea of surveying alternative displays is Blair Neal's, whose {a}guide of that name{/a} has run since 2015. Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
-msgstr "Het idee voor een overzicht van alternatieve displays komt van Blair Neal, van wie de {a}gids Survey of Alternative Displays{/a} sinds 2015 bestaat. Lettertypen: Sofia Sans en Sofia Sans Extra Condensed van Lettersoup, PT Mono van ParaType."
+msgid "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType."
+msgstr "Lettertypen: Sofia Sans en Sofia Sans Extra Condensed van Lettersoup, PT Mono van ParaType."
 
 #: interface
 #. About page.
@@ -5284,8 +5332,8 @@ msgstr "Dit display lees je op de tast: rijen pinnen gaan op en neer en vormen e
 #: hall-1/braille-display
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.braille-display.how.1"
-msgid "Under each dot is a piezo crystal, a crystal that bends under a voltage. A lever turns that small movement into the rise of a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line."
-msgstr "Onder elk punt zit een piëzokristal, een kristal dat buigt onder een spanning. Een hefboom zet die kleine beweging om in het oprijzen van een pin met een ronde top door een gaatje. Een cel heeft acht pinnen, en een gangbare leesregel heeft 40 of 80 cellen op één regel."
+msgid "Under each dot is a thin piezoelectric reed that bends under a voltage. Its free end lifts a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line."
+msgstr "Onder elke punt zit een dun piëzo-elektrisch stripje dat onder spanning buigt. Het vrije uiteinde tilt een pin met een afgeronde top door een gaatje omhoog. Een cel heeft acht pinnen, en een typisch display heeft 40 of 80 cellen op één regel."
 
 #: hall-1/braille-display
 #. How it works, paragraph 2 of 2.
@@ -5344,8 +5392,8 @@ msgstr "Tegen 1985 had de belastingdienst van de Verenigde Staten meer dan 100 b
 #: hall-1/braille-display
 #. People section: what Oleg Tretiakoff, Andrée Tretiakoff did. The names stand above this line.
 msgctxt "piece.braille-display.people.1"
-msgid "Patented braille dots raised by bending piezoelectric reeds, in a United States patent filed in 1975 and granted in 1977. A later patent of theirs claims a French application of August 1974."
-msgstr "Patenteerden braillepunten die door buigende piëzo-elektrische lamellen worden opgeheven, in een Amerikaans octrooi dat in 1975 werd aangevraagd en in 1977 werd verleend. Een later octrooi van hen beroept zich op een Franse aanvraag van augustus 1974."
+msgid "Patented braille dots raised by bending piezoelectric reeds, in a United States patent filed in 1975 and granted in 1977. The patent claims priority from a French application of August 1974."
+msgstr "Patenteerden braillepunten die door buigende piëzo-elektrische stripjes worden opgetild, in een Amerikaans octrooi dat in 1975 werd aangevraagd en in 1977 werd verleend. Het octrooi beroept zich op de prioriteit van een Franse aanvraag uit augustus 1974."
 
 #: hall-1/braille-display
 #. People section: what Klaus Peter Schönherr did. The names stand above this line.
@@ -5608,8 +5656,8 @@ msgstr "Genoemd als uitvinders in het octrooi voor het ferrofluïdedisplay uit 1
 #: hall-1/ferrofluid-display
 #. People section: what Sachiko Kodama, Minako Takeno did. The names stand above this line.
 msgctxt "piece.ferrofluid-display.people.2"
-msgid "Started work together on the ferrofluid sculpture project Protrude, Flow, in 2000."
-msgstr "Begonnen in 2000 samen te werken aan het ferrofluïdum-sculptuurproject Protrude, Flow."
+msgid "Started work together on the interactive installation Protrude, Flow in 2000. Its magnetic liquid rises into shapes that respond to sound."
+msgstr "Begonnen in 2000 samen te werken aan de interactieve installatie Protrude, Flow. De magnetische vloeistof ervan rijst op in vormen die op geluid reageren."
 
 #: hall-1/ferrofluid-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5622,12 +5670,6 @@ msgstr "Bekijk de druppels"
 msgctxt "piece.ferrofluid-display.view.drops.hint"
 msgid "The enlarged droplets travel together along the rows."
 msgstr "De vergrote druppels bewegen samen langs de rijen."
-
-#: hall-1/ferrofluid-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.ferrofluid-display.view.study.label"
-msgid "Minute digits"
-msgstr "Minuutcijfers"
 
 #: hall-2/cathode-ray-tube
 #. Name of a piece.
@@ -5710,8 +5752,8 @@ msgstr "Tekent zijn beeld voortdurend opnieuw en houdt het niet vast, dus het be
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 60 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "Druk op de knop Ga ervoor zitten. De heldere band die over het scherm omlaag beweegt, is waar de bundel net zijn lijnen heeft getekend. Het model vertraagt dit ongeveer 60 keer. Draai daarna het model en kijk van opzij naar de koperen spoelen op de hals, die de bundel sturen."
+msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "Druk op de knop Ga ervoor zitten. De heldere band die over het scherm omlaag beweegt, is waar de bundel net zijn lijnen heeft getekend. Het model vertraagt dit ongeveer 75 keer. Draai daarna het model en kijk van opzij naar de koperen spoelen op de hals, die de bundel sturen."
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -5726,32 +5768,44 @@ msgid "Built a cathode ray oscillograph at Strasbourg in 1897, the Braun tube. B
 msgstr "Bouwde in 1897 in Straatsburg een kathodestraaloscillograaf, de Braunbuis. Britannica noemt de Braunbuis de eerste oscilloscoop."
 
 #: hall-2/cathode-ray-tube
-#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+#. People section: what Boris Rosing did. The names stand above this line.
 msgctxt "piece.cathode-ray-tube.people.2"
+msgid "Teacher at the Technological Institute in Saint Petersburg. In 1907 he applied for a patent on television with a cathode ray tube as the receiver. In 1911 his tube showed four white bars."
+msgstr "Docent aan het Technologisch Instituut in Sint-Petersburg. In 1907 vroeg hij octrooi aan op televisie met een kathodestraalbuis als ontvanger. In 1911 toonde zijn buis vier witte balken."
+
+#: hall-2/cathode-ray-tube
+#. People section: what Kenjiro Takayanagi did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.3"
 msgid "Showed a television receiver built on a cathode ray tube, in Japan in 1926."
 msgstr "Liet in 1926 in Japan een televisieontvanger zien die op een kathodestraalbuis was gebouwd."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Philo Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.3"
+msgctxt "piece.cathode-ray-tube.people.4"
 msgid "His team at 202 Green Street, San Francisco, sent its first television picture on 7 September 1927. California Historical Landmark 941 calls it the first all-electronic television image."
 msgstr "Zijn team aan Green Street 202 in San Francisco verzond op 7 september 1927 zijn eerste televisiebeeld. California Historical Landmark 941 noemt het het eerste volledig elektronische televisiebeeld."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Elma Farnsworth did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.4"
+msgctxt "piece.cathode-ray-tube.people.5"
 msgid "Known as Pem. On the laboratory team she kept the logbooks, made drawings and spot welded tube elements. Hers was among the first faces it sent, the Associated Press reported, citing Donald G. Godfrey."
 msgstr "Bekend als Pem. In het laboratoriumteam hield ze de logboeken bij, maakte ze tekeningen en puntlaste ze onderdelen van de buizen. Haar gezicht was een van de eerste die het verzond, meldde Associated Press, met Donald G. Godfrey als bron."
 
 #: hall-2/cathode-ray-tube
+#. People section: what Vladimir Zworykin did. The names stand above this line.
+msgctxt "piece.cathode-ray-tube.people.6"
+msgid "Worked with Rosing as a student and moved to the United States. At Westinghouse in 1929 he showed television received on a cathode ray tube of his own, which he named the kinescope."
+msgstr "Werkte als student met Rosing en vertrok naar de Verenigde Staten. Bij Westinghouse toonde hij in 1929 televisie die werd ontvangen op een eigen kathodestraalbuis, die hij kinescoop noemde."
+
+#: hall-2/cathode-ray-tube
 #. People section: what Marie Van Brittan Brown, Albert Brown did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.5"
+msgctxt "piece.cathode-ray-tube.people.7"
 msgid "A nurse in New York and her husband, an electronics technician. Their home security system of 1966 showed the caller on a television monitor, through a camera sliding between four peepholes. Patented in 1969."
 msgstr "Een verpleegkundige in New York en haar man, een elektronicatechnicus. Hun huisbeveiligingssysteem uit 1966 toonde de bezoeker aan de deur op een televisiemonitor, via een camera die langs vier kijkgaatjes schoof. Gepatenteerd in 1969."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Mark Dean did. The names stand above this line.
-msgctxt "piece.cathode-ray-tube.people.6"
+msgctxt "piece.cathode-ray-tube.people.8"
 msgid "Engineer at IBM. Two of his three patents on the IBM personal computer are for the adapters that drove its monochrome and its colour monitor."
 msgstr "Ingenieur bij IBM. Twee van zijn drie octrooien op de IBM personal computer gelden de adapters die de monochrome monitor en de kleurenmonitor ervan aanstuurden."
 
@@ -5862,6 +5916,18 @@ msgstr "Het idee achter de kleurenbeeldbuis, uit het octrooi van Alfred Schroede
 msgctxt "piece.cathode-ray-tube.media.patent-1.alt"
 msgid "Line drawings: a picture tube with three guns in its neck and coils round it, three beams crossing at a plate before a screen, and an enlargement labelled with colours."
 msgstr "Lijntekeningen: een beeldbuis met drie kanonnen in de hals en spoelen eromheen, drie bundels die elkaar kruisen bij een plaat voor een scherm, en een vergroting met kleuren als bijschrift."
+
+#: hall-2/cathode-ray-tube
+#. Caption of a picture or film from an archive.
+msgctxt "piece.cathode-ray-tube.media.patent-2.caption"
+msgid "Boris Rosing's television receiver, from his United States patent, filed in 1911. Two magnets swing the beam of electrons across the glowing screen at the wide end. The plates in the neck shake it with the signal."
+msgstr "De televisieontvanger van Boris Rosing, uit zijn Amerikaanse octrooi, aangevraagd in 1911. Twee magneten zwaaien de elektronenbundel over het gloeiende scherm aan het brede eind. De platen in de hals laten hem trillen met het signaal."
+
+#: hall-2/cathode-ray-tube
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.cathode-ray-tube.media.patent-2.alt"
+msgid "Line drawing: a glass tube on its side, wide at the left, with a coil above it, a ring in front of its neck and two plates inside."
+msgstr "Lijntekening: een liggende glazen buis, links breed, met een spoel erboven, een ring voor de hals en twee platen binnenin."
 
 #: hall-2/neon-sign
 #. Name of a piece.
@@ -7394,6 +7460,12 @@ msgid "Made efficient blue LEDs in Japan. Full-colour screens followed, and so d
 msgstr "Maakten in Japan efficiënte blauwe leds. Schermen in volle kleur volgden, en ook de Nobelprijs voor de Natuurkunde van 2014."
 
 #: hall-3/led-display
+#. People section: what Henry Round, Oleg Losev did. The names stand above this line.
+msgctxt "piece.led-display.people.3"
+msgid "Saw silicon carbide glow when a current ran through it, Round in 1907 and Losev in Russia in the 1920s. Nikolay Zheludev credits Round with the effect and Losev with the LED."
+msgstr "Zagen siliciumcarbide gloeien als er stroom door liep, Round in 1907 en Losev in Rusland in de jaren 1920. Nikolay Zheludev schrijft het effect aan Round toe en de led aan Losev."
+
+#: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.led-display.view.below.label"
 msgid "Stand under it"
@@ -8308,8 +8380,8 @@ msgstr "Houdt niets vast: het beeld is er alleen zolang het licht er is"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as faint points, while the lens is in place."
-msgstr "Het model is een kleine kamer van planken, vanbinnen zwart gemaakt. Het gat zit in de wand die naar de ramen kijkt, en de wand tegenover is een vel dun papier. Daarop staat het uitzicht uit die ramen, ondersteboven: de lucht onderaan, de berg en de stad erboven. Van buitenaf zijn het dak en de dichtstbijzijnde zijwand weggelaten, zodat je naar binnen kunt kijken. Druk op de knop Stap naar binnen om de kamer gesloten en donker te zien. Een messing schijf buiten draait van een klein gat naar een lens en terug: met de lens is het beeld helderder en scherper. Zet dan het daglicht uit. De kamer maakt geen licht, en het beeld verdwijnt met de dag. Alleen de lampen van de stad blijven over, als zwakke puntjes, zolang de lens ervoor zit."
+msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "Het model is een kleine kamer van planken, vanbinnen zwart gemaakt. Het gat zit in de wand die naar de ramen kijkt, en de wand tegenover is een vel dun papier. Daarop staat het uitzicht uit die ramen, ondersteboven: de lucht onderaan, de berg en de stad erboven. Van buitenaf zijn het dak en de dichtstbijzijnde zijwand weggelaten, zodat je naar binnen kunt kijken. Druk op de knop Stap naar binnen om de kamer gesloten en donker te zien. Een messing schijf buiten draait van een klein gat naar een lens en terug: met de lens is het beeld helderder en scherper. Zet dan het daglicht uit. De kamer maakt geen licht, en het beeld verdwijnt met de dag. Alleen de lampen van de stad blijven over, als kleine lichtpuntjes. De lens draait op zijn plaats en blijft daar, want het kleine gat zou te weinig van hun licht binnenlaten."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -8506,12 +8578,18 @@ msgstr "Werkte met maximaal twintig assistenten aan de schimmenspelen van cabare
 #: hall-4/shadow-play
 #. People section: what Lotte Reiniger did. The names stand above this line.
 msgctxt "piece.shadow-play.people.4"
-msgid "Made The Adventures of Prince Achmed in 1926, the oldest surviving animated feature, from figures of black card and lead with wire-hinged limbs. The second act on this cloth is cut in her manner."
-msgstr "Maakte in 1926 De avonturen van prins Achmed, de oudste bewaarde lange animatiefilm, met figuren van zwart karton en lood waarvan de ledematen met draadscharniertjes vastzaten. Het tweede bedrijf op dit doek is op haar manier geknipt."
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "Regisseerde in Duitsland De avonturen van prins Achmed (1926), de oudste bewaarde lange animatiefilm, met figuren van zwart karton en lood waarvan de ledematen met draadscharniertjes vastzaten."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "Het tweede bedrijf op dit doek is op haar manier geknipt."
 
 #: hall-4/shadow-play
 #. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
+msgctxt "piece.shadow-play.people.6"
 msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
 msgstr "Amerikaanse kunstenaar, bekend om silhouetten die uit zwart papier zijn geknipt. Sinds 2004 maakt zij films waarin gelede papieren poppen, met de hand aan stokjes bewogen, verhalen over de slavernij in Amerika naspelen."
 
@@ -9598,8 +9676,8 @@ msgstr "Bracht in 1968 een vroege lasershow, Sound and Image, op het Adelaide Fe
 #: hall-4/scanned-laser
 #. People section: what Elsa Garmire did. The names stand above this line.
 msgctxt "piece.scanned-laser.people.2"
-msgid "Physicist at the California Institute of Technology. Ivan Dryer filmed her laser images from late 1970, and the two started the company that made Laserium, with her as its president."
-msgstr "Natuurkundige aan het California Institute of Technology. Ivan Dryer filmde vanaf eind 1970 haar laserbeelden, en samen richtten ze het bedrijf op dat Laserium maakte, met haar als president."
+msgid "Physicist at the California Institute of Technology. Ivan Dryer filmed her laser images from late 1970, and they helped start the company that made Laserium, with her as its first president."
+msgstr "Natuurkundige aan het California Institute of Technology. Ivan Dryer filmde haar laserbeelden vanaf eind 1970, en ze hielpen het bedrijf achter Laserium op te richten, waarvan zij de eerste voorzitter was."
 
 #: hall-4/scanned-laser
 #. People section: what Ivan Dryer did. The names stand above this line.
@@ -9990,6 +10068,12 @@ msgstr "Elk tweede lintje buigt omlaag, maar de uiteinden blijven vastzitten."
 msgctxt "piece.grating-light-valve.view.study.label"
 msgid "Slow motion"
 msgstr "Vertraagd afspelen"
+
+#: hall-4/grating-light-valve
+#. Line shown while the visitor is at that place.
+msgctxt "piece.grating-light-valve.view.study.hint"
+msgid "The ribbons move five times slower here. Where they bend, light leaves at an angle."
+msgstr "Hier bewegen de lintjes vijf keer langzamer. Waar ze buigen, vertrekt het licht schuin."
 
 #: hall-5/gyricon
 #. Name of a piece.
@@ -10474,8 +10558,8 @@ msgstr "Hetzelfde effect kan een camera scherpstellen. In 2004 beschreven onderz
 #: hall-5/electrowetting
 #. People section: what Gerardo Beni, Susan Hackwood did. The names stand above this line.
 msgctxt "piece.electrowetting.people.1"
-msgid "Proposed electrowetting displays at Bell Laboratories in a paper of 1981, the year they filed their patent. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect."
-msgstr "Stelden bij Bell Laboratories electrowettingdisplays voor in een artikel uit 1981, het jaar waarin ze hun octrooi aanvroegen. Volgens het Centre for Science and Policy in Cambridge heeft Hackwood het effect zijn naam gegeven."
+msgid "Proposed electrowetting displays at Bell Laboratories in 1981 and filed a patent, granted in 1983. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect."
+msgstr "Stelden in 1981 bij Bell Laboratories displays op basis van elektrobevochtiging voor en vroegen een patent aan, verleend in 1983. Het Centre for Science and Policy in Cambridge schrijft Hackwood de naamgeving toe."
 
 #: hall-5/electrowetting
 #. People section: what Robert Hayes, Johan Feenstra did. The names stand above this line.
@@ -10672,14 +10756,14 @@ msgstr "Gangbaar als dimmende spiegels en ramen. Als display is het een gedrukt 
 #: hall-5/electrochromic
 #. First sentence of the label.
 msgctxt "piece.electrochromic.lead"
-msgid "This film changes colour when a small voltage pushes charged atoms into it, and it keeps the new colour with the power off."
-msgstr "Deze film verandert van kleur als een kleine spanning geladen atomen erin duwt, en houdt de nieuwe kleur vast als de stroom uit is."
+msgid "This film changes colour when a small voltage moves ions into or out of it, and it keeps the new colour with the power off."
+msgstr "Deze film verandert van kleur als een kleine spanning ionen erin of eruit beweegt, en behoudt de nieuwe kleur zonder stroom."
 
 #: hall-5/electrochromic
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.electrochromic.how.1"
-msgid "An electrochromic material darkens when a voltage pushes ions, electrically charged atoms, into it. It clears when the voltage pulls them out again. Tungsten oxide is the classic example. The film is closer to a battery than to a screen. Charging colours it, and it holds the colour when the circuit is open."
-msgstr "Een elektrochroom materiaal wordt donkerder als een spanning ionen, elektrisch geladen atomen, erin duwt. Het wordt weer helder als de spanning ze er weer uit trekt. Wolfraamoxide is het klassieke voorbeeld. De film lijkt meer op een batterij dan op een scherm. Opladen kleurt hem, en hij houdt de kleur vast als de stroomkring open is."
+msgid "In tungsten oxide, a classic electrochromic material, a voltage drives ions, electrically charged atoms or molecules, into the film and it darkens. Reversing the voltage pulls the ions out and clears it. The film is closer to a battery than to a screen. Charging colours it, and it holds the colour when the circuit is open."
+msgstr "In wolfraamoxide, een klassiek elektrochroom materiaal, drijft een spanning ionen, elektrisch geladen atomen of moleculen, de film in, waardoor die donkerder wordt. Door de spanning om te keren gaan de ionen eruit en wordt de film weer licht. De film lijkt meer op een batterij dan op een scherm. Opladen geeft hem kleur, en hij behoudt die kleur bij een open stroomkring."
 
 #: hall-5/electrochromic
 #. How it works, paragraph 2 of 2.
@@ -10726,8 +10810,8 @@ msgstr "Biedt maar een paar kleuren"
 #: hall-5/electrochromic
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.electrochromic.look"
-msgid "The model is a printed label that shows the minutes in printed bars. Wait for the minute to change: the old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label is the same film on glass."
-msgstr "Het model is een gedrukt etiket dat de minuten toont in gedrukte balkjes. Wacht tot de minuut verspringt: het oude cijfer vervaagt en het nieuwe cijfer wordt langzaam donkerder, in een paar seconden. De ruit achter het etiket is dezelfde film op glas."
+msgid "The model is a printed label that shows the minutes in printed bars. Wait for the minute to change: the old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label works on the same principle, controlling the light that passes through it."
+msgstr "Het model is een gedrukt etiket dat de minuten met gedrukte balkjes toont. Wacht tot de minuut verandert: het oude cijfer vervaagt en het nieuwe wordt langzaam donker, in een paar seconden. De glazen ruit achter het etiket werkt volgens hetzelfde principe en regelt hoeveel licht erdoorheen komt."
 
 #: hall-5/electrochromic
 #. A short story about the piece, under the heading Worth knowing.
@@ -10744,8 +10828,8 @@ msgstr "Toonde in werk dat in de jaren 1960 begon aan dat dunne lagen wolfraamox
 #: hall-5/electrochromic
 #. People section: what Paula Hammond, Dean DeLongchamp did. The names stand above this line.
 msgctxt "piece.electrochromic.people.2"
-msgid "At MIT, Hammond supervised DeLongchamp, who built electrochromic films one molecular layer at a time. His thesis of 2003 found them generally better in contrast and switching than films made otherwise."
-msgstr "Aan het MIT begeleidde Hammond DeLongchamp, die elektrochrome films opbouwde met één moleculaire laag tegelijk. Volgens zijn proefschrift uit 2003 waren ze over het algemeen beter in contrast en schakelen dan films die op een andere manier waren gemaakt."
+msgid "Their 2001 paper described layer-by-layer electrochromic devices. Hammond supervised DeLongchamp's 2003 thesis, which reported generally better contrast and switching than films made of the same materials by other methods."
+msgstr "Hun artikel uit 2001 beschreef laag voor laag opgebouwde elektrochrome apparaten. Hammond begeleidde DeLongchamps proefschrift uit 2003, dat doorgaans beter contrast en schakelgedrag meldde dan bij films van dezelfde materialen die anders waren gemaakt."
 
 #: hall-5/electrochromic
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10840,8 +10924,8 @@ msgstr "Kijk hoe de klok op de verf verschijnt, na het schrijven blijft staan en
 #: hall-5/photochromic-paint
 #. People section: what Amani Alkayyali, Yasha Iravantchi, Jaylin Herskovitz, Alanson P. Sample did. The names stand above this line.
 msgctxt "piece.photochromic-paint.people.1"
-msgid "Presented the UbiChromics system in 2022."
-msgstr "Presenteerden het systeem UbiChromics in 2022."
+msgid "Presented the UbiChromics system at the University of Michigan in 2022, with Alkayyali as first author."
+msgstr "Presenteerden in 2022 aan de Universiteit van Michigan het systeem UbiChromics, met Alkayyali als eerste auteur."
 
 #: hall-5/photochromic-paint
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10860,6 +10944,12 @@ msgstr "De verf verandert van kleur in plaats van licht uit te zenden."
 msgctxt "piece.photochromic-paint.view.study.label"
 msgid "Look from the side"
 msgstr "Zijaanzicht"
+
+#: hall-5/photochromic-paint
+#. Line shown while the visitor is at that place.
+msgctxt "piece.photochromic-paint.view.study.hint"
+msgid "The beam darkens one column of paint at a time, then moves on."
+msgstr "De straal maakt de verf kolom voor kolom donker."
 
 #: hall-6/peppers-ghost
 #. Name of a piece.
@@ -12247,6 +12337,12 @@ msgctxt "piece.aerial-imaging-plate.view.study.label"
 msgid "Viewing angle"
 msgstr "Kijkhoek"
 
+#: hall-6/aerial-imaging-plate
+#. Line shown while the visitor is at that place.
+msgctxt "piece.aerial-imaging-plate.view.study.hint"
+msgid "The floating clock is visible only from some angles. It fades as you move to the side."
+msgstr "De zwevende klok is alleen vanuit bepaalde hoeken te zien. Hij vervaagt als je opzij beweegt."
+
 #: hall-7/stereoscope
 #. Name of a piece.
 msgctxt "piece.stereoscope.name"
@@ -12620,6 +12716,18 @@ msgid "Suggested the principle in 1896, in the French journal Cosmos. A paper of
 msgstr "Stelde het principe in 1896 voor in het Franse tijdschrift Cosmos. Een artikel uit 1952 zegt dat de parallaxbarrière doorgaans aan Berthier wordt toegeschreven."
 
 #: hall-7/parallax-barrier
+#. People section: what Edmond Noaillon did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.3"
+msgid "In Belgium he applied in 1927 for a patent on a barrier whose bands fan out from one point, for a cinema audience. Barry Blundell calls him its largely unrecognised inventor."
+msgstr "In België vroeg hij in 1927 octrooi aan op een barrière waarvan de banden vanuit één punt uitwaaieren, voor een bioscooppubliek. Barry Blundell noemt hem de grotendeels miskende uitvinder ervan."
+
+#: hall-7/parallax-barrier
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.parallax-barrier.people.4"
+msgid "With co-workers he hung such a barrier, of about 30,000 enamelled copper wires, in a Moscow cinema in 1941. About 500,000 people saw a film there without glasses in four months, Blundell writes."
+msgstr "Hing in 1941 met medewerkers zo'n barrière, van ongeveer 30.000 geëmailleerde koperdraden, in een bioscoop in Moskou. In vier maanden zagen er zo'n 500.000 mensen een film zonder bril, schrijft Blundell."
+
+#: hall-7/parallax-barrier
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.parallax-barrier.view.spot.label"
 msgid "Stand in front"
@@ -12654,6 +12762,18 @@ msgstr "Het parallaxstereogram van Frederic Ives, uit zijn octrooi van 1903. Een
 msgctxt "piece.parallax-barrier.media.patent-1.alt"
 msgid "Line drawings: a bellows camera from above, rays from a ball and a cube crossing at its lens, small diagrams of prisms, and a ruled plate from front and side."
 msgstr "Lijntekeningen: een balgcamera van boven, stralen van een bal en een kubus die elkaar in de lens kruisen, kleine schema’s van prisma’s, en een gelinieerde plaat van voren en van opzij."
+
+#: hall-7/parallax-barrier
+#. Caption of a picture or film from an archive.
+msgctxt "piece.parallax-barrier.media.patent-2.caption"
+msgid "A cinema without glasses, from Edmond Noaillon's patent of 1930. Above, the hall from the side, with its stepped seats. Below, the grid that stands before the screen. Its bands all run toward one point."
+msgstr "Een bioscoop zonder bril, uit het octrooi van Edmond Noaillon uit 1930. Boven de zaal van opzij, met oplopende stoelen. Onder het rooster dat voor het doek staat. Al zijn banden lopen naar één punt."
+
+#: hall-7/parallax-barrier
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.parallax-barrier.media.patent-2.alt"
+msgid "Line drawings: a cinema cut from the side with two flights of steps and lines of light, and a frame of slanting bands hung from cords."
+msgstr "Lijntekeningen: een bioscoop in doorsnede van opzij met twee trappen en lichtlijnen, en een raam met schuine banden, opgehangen aan koorden."
 
 #: hall-7/lenticular
 #. Name of a piece.
@@ -12756,6 +12876,12 @@ msgstr "Oogarts in Rapperswil, Zwitserland. Hij vroeg in 1912 zijn octrooi aan v
 msgctxt "piece.lenticular.people.2"
 msgid "Artist in New York. His lenticular prints carry text that changes as the visitor walks past. In one, Black Imitates White becomes White Imitates Black."
 msgstr "Kunstenaar in New York. Op zijn lenticulaire afdrukken staat tekst die verandert als de bezoeker erlangs loopt. In een ervan wordt Black Imitates White tot White Imitates Black."
+
+#: hall-7/lenticular
+#. People section: what Semyon Ivanov did. The names stand above this line.
+msgctxt "piece.lenticular.people.3"
+msgid "Glasses-free 3D films returned to Moscow on 20 February 1947 with Robinson Crusoe. Ivanov and his colleagues replaced the wire barrier with a sheet of lenses, making the picture much brighter, Barry Blundell writes."
+msgstr "Op 20 februari 1947 kon het publiek in Moskou met Robinson Crusoe weer een 3D-film zonder bril zien. Volgens Barry Blundell vervingen Ivanov en zijn medewerkers de draadbarrière door een plaat met lenzen. Dat maakte het beeld veel helderder."
 
 #: hall-7/lenticular
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12880,8 +13006,8 @@ msgstr "Tot de afstammelingen ervan hoort een camera. In 2005 zette een team van
 #: hall-7/integral-imaging
 #. People section: what Gabriel Lippmann did. The names stand above this line.
 msgctxt "piece.integral-imaging.people.1"
-msgid "Proposed it in France in 1908 and called it integral photography."
-msgstr "Stelde het in 1908 in Frankrijk voor en noemde het integrale fotografie."
+msgid "Proposed it in France in 1908 and called it integral photography. His colour photography of the 1890s led to another piece in this hall, the reflection hologram."
+msgstr "Stelde het in 1908 in Frankrijk voor en noemde het integrale fotografie. Zijn kleurenfotografie uit de jaren 1890 leidde tot een ander stuk in deze zaal, het reflectiehologram."
 
 #: hall-7/integral-imaging
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12934,14 +13060,14 @@ msgstr "Statische hologrammen zijn alledaagse voorwerpen, bijvoorbeeld op bankpa
 #: hall-7/holography
 #. First sentence of the label.
 msgctxt "piece.holography.lead"
-msgid "A hologram records the light itself, not a picture: lit correctly, the plate sends out the same light waves that the object did."
-msgstr "Een hologram legt het licht zelf vast, geen beeld: goed verlicht stuurt de plaat dezelfde lichtgolven uit als het voorwerp."
+msgid "A hologram records an interference pattern made by light waves: lit correctly, the plate sends out the same light waves that the object did."
+msgstr "Een hologram legt een interferentiepatroon van lichtgolven vast: goed verlicht stuurt de plaat dezelfde lichtgolven uit als het voorwerp."
 
 #: hall-7/holography
 #. How it works, paragraph 1 of 3.
 msgctxt "piece.holography.how.1"
-msgid "A laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records the microscopic pattern of stripes that results."
-msgstr "Een laserbundel wordt in tweeën gesplitst. Het ene deel verlicht het voorwerp en wordt verstrooid op een fotografische plaat. Het andere deel gaat rechtstreeks naar de plaat. Waar de twee delen samenkomen, interfereren ze: hun golven tellen op of doven elkaar uit. De plaat legt het microscopisch kleine streeppatroon vast dat zo ontstaat."
+msgid "In the method shown here, a laser beam is split in two. One part lights the object and scatters onto a photographic plate. The other part goes straight to the plate. Where the two parts meet, they interfere: their waves add together or cancel. The plate records microscopic stripes that form the interference pattern of the light waves."
+msgstr "Bij de methode die hier te zien is, wordt een laserbundel in tweeën gesplitst. Het ene deel verlicht het voorwerp en wordt verstrooid op een fotografische plaat. Het andere deel gaat rechtstreeks naar de plaat. Waar de twee delen samenkomen, interfereren ze: hun golven tellen op of doven elkaar uit. De plaat legt de microscopisch kleine strepen vast die het interferentiepatroon van de lichtgolven vormen."
 
 #: hall-7/holography
 #. How it works, paragraph 2 of 3.
@@ -12952,8 +13078,8 @@ msgstr "Als de laser op de ontwikkelde plaat schijnt, buigen de strepen het lich
 #: hall-7/holography
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.holography.how.3"
-msgid "Gabor conceived the method in 1947 to improve electron microscopes and published it in 1948. The Nobel Prize of 1971 was for its invention and development. The method needed the laser. In 1962, Leith and Upatnieks in the United States and Denisyuk in the Soviet Union made the first practical holograms of solid objects."
-msgstr "Gabor bedacht de methode in 1947 om elektronenmicroscopen te verbeteren en publiceerde haar in 1948. De Nobelprijs van 1971 was voor de uitvinding en ontwikkeling ervan. De methode had de laser nodig. In 1962 maakten Leith en Upatnieks in de Verenigde Staten en Denisyuk in de Sovjet-Unie de eerste bruikbare hologrammen van massieve voorwerpen."
+msgid "Gabor conceived the method in 1947 to improve electron microscopes, and tried it with a mercury lamp. In 1962 Leith and Upatnieks in the United States published an off-axis method. By 1964 they had recorded solid objects with it, by laser light. Denisyuk in the Soviet Union also published in 1962. He worked without a laser. His method records through the depth of the emulsion, and ordinary white light shows the image."
+msgstr "Gabor bedacht de methode in 1947 om elektronenmicroscopen te verbeteren en probeerde haar uit met een kwiklamp. In 1962 publiceerden Leith en Upatnieks in de Verenigde Staten een off-axismethode. In 1964 hadden ze daarmee al ruimtelijke voorwerpen opgenomen, met laserlicht. Denisyuk in de Sovjet-Unie publiceerde ook in 1962. Hij werkte zonder laser. Zijn methode legt vast in de diepte van de emulsie, en gewoon wit licht toont het beeld."
 
 #: hall-7/holography
 #. What it is good at, point 1 of 2. No full stop at the end.
@@ -12976,8 +13102,8 @@ msgstr "Heeft voor een bewegende versie pixels nodig die bijna zo klein zijn als
 #: hall-7/holography
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.holography.bad.2"
-msgid "Usually shows one colour, with a grainy pattern called speckle"
-msgstr "Toont meestal één kleur, met een korrelig patroon dat spikkel heet"
+msgid "Usually shows one colour, and laser light adds a grainy pattern called speckle"
+msgstr "Toont meestal één kleur, en laserlicht voegt een korrelig patroon toe dat spikkel heet"
 
 #: hall-7/holography
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -12988,8 +13114,8 @@ msgstr "Deelt zijn naam met bijna elk beeld dat lijkt te zweven"
 #: hall-7/holography
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.holography.look"
-msgid "A laser behind the plate lights it at the angle the plate was made for. Look through the glass: a toy engine stands behind it, in one colour and grainy with speckle. Turn the model from side to side and up and down. You see around the engine smoothly, without the small steps of the Integral imaging panel in this hall. From behind the plate there is nothing to see."
-msgstr "Een laser achter de plaat verlicht de plaat onder de hoek waarvoor ze is gemaakt. Kijk door het glas: er staat een speelgoedlocomotief achter, in één kleur en korrelig van de spikkel. Draai het model heen en weer en op en neer. Je kijkt vloeiend om de locomotief heen, zonder de kleine stapjes van het paneel van Integrale beeldvorming in deze zaal. Van achter de plaat is er niets te zien."
+msgid "A laser behind the plate lights it at the angle the plate was made for. Look through the glass: a toy engine stands behind it, in one colour and grainy with speckle. Turn the model from side to side and up and down. You see around the engine smoothly, without the small steps of the Integral imaging panel in this hall. From behind the plate there is nothing to see. The Reflection hologram beside this piece needs only a plain lamp."
+msgstr "Een laser achter de plaat verlicht de plaat onder de hoek waarvoor ze is gemaakt. Kijk door het glas: er staat een speelgoedlocomotief achter, in één kleur en korrelig van de spikkel. Draai het model heen en weer en op en neer. Je kijkt vloeiend om de locomotief heen, zonder de kleine stapjes van het paneel van Integrale beeldvorming in deze zaal. Van achter de plaat is er niets te zien. Het reflectiehologram naast dit stuk heeft alleen een gewone lamp nodig."
 
 #: hall-7/holography
 #. A short story about the piece, under the heading Worth knowing.
@@ -13010,26 +13136,38 @@ msgid "Published the off-axis method of recording holograms in 1962."
 msgstr "Publiceerden in 1962 de off-axismethode om hologrammen op te nemen."
 
 #: hall-7/holography
-#. People section: what Margaret Benyon did. The names stand above this line.
+#. People section: what Yuri Denisyuk did. The names stand above this line.
 msgctxt "piece.holography.people.3"
+msgid "Published in 1962 a method that records a hologram through the depth of the emulsion. The reflection hologram beside this piece is made his way."
+msgstr "Publiceerde in 1962 een methode die een hologram vastlegt in de diepte van de emulsie. Het reflectiehologram naast dit stuk is op zijn manier gemaakt."
+
+#: hall-7/holography
+#. People section: what Margaret Benyon did. The names stand above this line.
+msgctxt "piece.holography.people.4"
 msgid "Painter, born in Birmingham and raised in Kenya. She made holograms as art from 1968 and showed them a year later."
 msgstr "Schilder, geboren in Birmingham en opgegroeid in Kenia. Ze maakte vanaf 1968 hologrammen als kunst en stelde ze een jaar later tentoon."
 
 #: hall-7/holography
+#. People section: what Victor Komar did. The names stand above this line.
+msgctxt "piece.holography.people.5"
+msgid "In Moscow in 1976 he showed a holographic film in one colour, of a woman with a bouquet. Four people could watch at a time, Eduardo Kac writes. A colour film followed in 1984."
+msgstr "In Moskou toonde hij in 1976 een holografische film in één kleur, van een vrouw met een boeket. Vier mensen konden tegelijk kijken, schrijft Eduardo Kac. In 1984 volgde een kleurenfilm."
+
+#: hall-7/holography
 #. People section: what Stephen Benton, Mary Lou Jepsen did. The names stand above this line.
-msgctxt "piece.holography.people.4"
+msgctxt "piece.holography.people.6"
 msgid "Jepsen's master's thesis of 1989, supervised by Benton at the MIT Media Lab, set out the design and implementation of a holographic video display."
 msgstr "De masterscriptie van Jepsen uit 1989, onder begeleiding van Benton in het MIT Media Lab, beschreef het ontwerp en de bouw van een holografisch videodisplay."
 
 #: hall-7/holography
 #. People section: what Ali Javan did. The names stand above this line.
-msgctxt "piece.holography.people.5"
-msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Holograms are recorded with laser light."
-msgstr "Geboren in Teheran. Met William Bennett en Don Herriott liet hij in 1960 bij Bell Laboratories een helium-neonlaser werken, volgens MIT News de eerste gaslaser. Hologrammen worden opgenomen met laserlicht."
+msgctxt "piece.holography.people.7"
+msgid "Born in Tehran. With William Bennett and Don Herriott he ran a helium neon laser at Bell Laboratories in 1960, by MIT News the first gas laser. Most holograms are recorded with lasers."
+msgstr "Geboren in Teheran. Met William Bennett en Don Herriott liet hij in 1960 bij Bell Laboratories een helium-neonlaser werken, volgens MIT News de eerste gaslaser. De meeste hologrammen worden opgenomen met lasers."
 
 #: hall-7/holography
 #. People section: what Nasser Peyghambarian, Pierre-Alexandre Blanche did. The names stand above this line.
-msgctxt "piece.holography.people.6"
+msgctxt "piece.holography.people.8"
 msgid "At the University of Arizona in 2010 their group showed a rewritable hologram: a sheet of polymer took a new colour picture every two seconds. In 2008 it took four minutes."
 msgstr "Aan de University of Arizona toonde hun groep in 2010 een herschrijfbaar hologram: een polymeervel nam elke twee seconden een nieuw kleurenbeeld op. In 2008 duurde dat vier minuten."
 
@@ -13080,6 +13218,216 @@ msgstr "Een hologram maken en bekijken, uit het octrooi dat Emmett Leith en Juri
 msgctxt "piece.holography.media.patent-2.alt"
 msgid "Two labelled diagrams: a light source, an object and a prism in front of a recording plate, then the plate lit by a beam, with an image on each side."
 msgstr "Twee schema’s met opschriften: een lichtbron, een voorwerp en een prisma voor een opnameplaat, en dan de plaat verlicht door een bundel, met aan elke kant een beeld."
+
+#: hall-7/reflection-hologram
+#. Name of a piece.
+msgctxt "piece.reflection-hologram.name"
+msgid "Reflection hologram"
+msgstr "Reflectiehologram"
+
+#: hall-7/reflection-hologram
+#. Other names the piece goes by.
+msgctxt "piece.reflection-hologram.aka"
+msgid "Denisyuk hologram, Lippmann-Bragg hologram"
+msgstr "Denisyuk-hologram, Lippmann-Bragg-hologram"
+
+#: hall-7/reflection-hologram
+#. The date of the piece, as its label gives it.
+msgctxt "piece.reflection-hologram.yearText"
+msgid "recorded 1958 or 1959, published 1962"
+msgstr "opgenomen in 1958 of 1959, gepubliceerd in 1962"
+
+#: hall-7/reflection-hologram
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.reflection-hologram.origin"
+msgid "Yuri Denisyuk, State Optical Institute, Leningrad, Soviet Union"
+msgstr "Yuri Denisyuk, Staatsinstituut voor Optica, Leningrad, Sovjet-Unie"
+
+#: hall-7/reflection-hologram
+#. Where this kind of display stands today.
+msgctxt "piece.reflection-hologram.statusNote"
+msgid "Made as art, and to show rare objects. The Museum of Optics of ITMO University in Saint Petersburg has holograms of museum pieces."
+msgstr "Wordt gemaakt als kunst en om zeldzame voorwerpen te tonen. Het Museum voor Optica van de ITMO-universiteit in Sint-Petersburg heeft hologrammen van museumstukken."
+
+#: hall-7/reflection-hologram
+#. First sentence of the label.
+msgctxt "piece.reflection-hologram.lead"
+msgid "Layers inside the emulsion pick one colour out of ordinary white light and send it back as the light waves that came from an object."
+msgstr "Lagen in de emulsie kiezen één kleur uit gewoon wit licht en sturen die terug als de lichtgolven die van een voorwerp kwamen."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.reflection-hologram.how.1"
+msgid "To record it, light passes through the plate, falls on the object behind it and is scattered back. Inside the emulsion, the light going out and the light coming back meet from opposite sides. Together they make standing waves, which are still layers of bright and dark. The developed emulsion keeps them as dozens of thin curved mirrors, about half a wavelength of light apart."
+msgstr "Bij de opname gaat licht door de plaat, valt het op het voorwerp erachter en wordt het teruggestrooid. In de emulsie ontmoeten het heengaande en het terugkerende licht elkaar van tegenovergestelde kanten. Samen vormen ze staande golven: stilstaande lagen van licht en donker. De ontwikkelde emulsie bewaart ze als tientallen dunne, gebogen spiegels, ongeveer een halve lichtgolflengte van elkaar."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.reflection-hologram.how.2"
+msgid "A plain white lamp then shows the image, from the same side as the viewer. Every layer reflects a little of its light. Only for one colour do all these reflections fall in step. That colour comes back as the waves from the object, and the rest passes through. This is the difference from the Holography piece beside it. That plate needs light of nearly one colour, such as a laser's, because it cannot choose a colour for itself."
+msgstr "Een gewone witte lamp toont daarna het beeld, vanaf dezelfde kant als de kijker. Elke laag weerkaatst een beetje van dat licht. Alleen voor één kleur lopen al die weerkaatsingen in de pas. Die kleur komt terug als de golven van het voorwerp, en de rest gaat erdoorheen. Dat is het verschil met het stuk Holografie ernaast. Die plaat heeft licht van bijna één kleur nodig, zoals dat van een laser, omdat ze zelf geen kleur kan kiezen."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.reflection-hologram.how.3"
+msgid "Gabriel Lippmann had photographed colours as layers of standing waves in the 1890s. Denisyuk wrote that this work showed him the way. He began in 1958, before there were lasers, with a mercury lamp and a filter. Its light allowed almost no depth, so he recorded curved mirrors and a fine ruled scale. His paper of 1962 says that, in light of all colours, the plate reflects only the one that exposed it."
+msgstr "Gabriel Lippmann had in de jaren 1890 kleuren gefotografeerd als lagen van staande golven. Denisyuk schreef dat dit werk hem de weg wees. Hij begon in 1958, voordat er lasers waren, met een kwiklamp en een filter. Dat licht liet bijna geen diepte toe, dus nam hij gebogen spiegels en een fijne maatverdeling op. In zijn artikel van 1962 staat dat de plaat in licht van alle kleuren alleen de kleur weerkaatst waarmee ze is belicht."
+
+#: hall-7/reflection-hologram
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.reflection-hologram.how.4"
+msgid "The paper drew little attention at first, the historian Sean Johnston writes. With lasers, others took the method further. Gabor credited G. W. Stroke and A. Labeyrie with the first such hologram in two colours, in 1965. A year later Juris Upatnieks and two colleagues in Michigan published such holograms in three colours, and credited Denisyuk with showing that white light can rebuild such a picture. Denisyuk credited G. A. Sobolev in Moscow with the first large one, of a marble statuette, in 1967."
+msgstr "Het artikel trok eerst weinig aandacht, schrijft de historicus Sean Johnston. Met lasers brachten anderen de methode verder. Gabor schreef het eerste hologram van dit soort in twee kleuren toe aan G. W. Stroke en A. Labeyrie, in 1965. Een jaar later publiceerden Juris Upatnieks en twee collega's in Michigan ze in drie kleuren, en zij gaven Denisyuk de eer dat hij had laten zien dat wit licht zo'n beeld kan terugbrengen. Denisyuk schreef het eerste grote, van een marmeren beeldje, toe aan G. A. Sobolev in Moskou, in 1967."
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.1"
+msgid "Shows depth by the light of a plain lamp, with no laser and no glasses"
+msgstr "Toont diepte bij het licht van een gewone lamp, zonder laser en zonder bril"
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.2"
+msgid "Lets you look round the object from side to side and up and down"
+msgstr "Laat je om het voorwerp heen kijken, heen en weer en op en neer"
+
+#: hall-7/reflection-hologram
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.reflection-hologram.good.3"
+msgid "Gives one image, by Denisyuk's account, without the false second one of Gabor's holograms"
+msgstr "Geeft één beeld, volgens Denisyuk, zonder het valse tweede van Gabors hologrammen"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.1"
+msgid "Shows its picture well only when the lamp stands near the angle used to make it"
+msgstr "Toont zijn beeld alleen goed als de lamp dicht bij de hoek staat waaronder het is gemaakt"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.2"
+msgid "Shows one colour, unless several were recorded, and shifts it if the emulsion shrinks: a red recording can come back green"
+msgstr "Toont één kleur, tenzij er meer zijn opgenomen, en verschuift die als de emulsie krimpt: een rode opname kan groen terugkomen"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.3"
+msgid "Loses sharpness in the parts that stand far from the plate"
+msgstr "Verliest scherpte in de delen die ver van de plaat staan"
+
+#: hall-7/reflection-hologram
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.reflection-hologram.bad.4"
+msgid "Needs an emulsion of very fine grain, which is slow to expose"
+msgstr "Heeft een emulsie met een zeer fijne korrel nodig, die lang belicht moet worden"
+
+#: hall-7/reflection-hologram
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.reflection-hologram.look"
+msgid "A plain white lamp hangs above and in front of the plate, and black card covers its back. Two nesting dolls still seem to stand behind the glass, in green. Denisyuk drew such a doll in his diagrams of the method. Move from side to side and up and down to see round them. When the lamp swings away from its angle, the dolls slip, turn a bluer green and fade. A mercury lamp could not have recorded dolls this deep: that took a laser."
+msgstr "Een gewone witte lamp hangt boven en voor de plaat, en zwart karton bedekt de achterkant. Toch lijken er twee matroesjka's achter het glas te staan, in het groen. Denisyuk tekende zo'n pop in zijn schema's van de methode. Beweeg heen en weer en op en neer om eromheen te kijken. Als de lamp haar hoek verlaat, verschuiven de poppen, wordt hun groen blauwer en vervagen ze. Een kwiklamp had poppen met zoveel diepte niet kunnen opnemen: daar was een laser voor nodig."
+
+#: hall-7/reflection-hologram
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.reflection-hologram.fact"
+msgid "In December 1959 Denisyuk noted in his diary that a plate reflected a lamp in green, as a curved mirror would. When he breathed on it, the layer swelled and the reflections turned redder. The diary is at the Museum of Optics of ITMO University."
+msgstr "In december 1959 noteerde Denisyuk in zijn dagboek dat een plaat een lamp in het groen weerspiegelde, zoals een gebogen spiegel zou doen. Toen hij erop ademde, zwol de laag op en werden de weerspiegelingen roder. Het dagboek is in het Museum voor Optica van de ITMO-universiteit."
+
+#: hall-7/reflection-hologram
+#. People section: what Yuri Denisyuk did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.1"
+msgid "Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. He called the result a wave photograph."
+msgstr "Werkte de methode vanaf 1958 uit aan het Staatsinstituut voor Optica in Leningrad en publiceerde haar in 1962. Het resultaat noemde hij golffotografie."
+
+#: hall-7/reflection-hologram
+#. People section: what Iva Protas did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.2"
+msgid "Specialist in photographic emulsions at the same institute. She told Denisyuk of a treatment that, by his account, made his plates a thousand times more sensitive. They published jointly on the plates in 1963."
+msgstr "Specialist in fotografische emulsies aan hetzelfde instituut. Ze vertelde Denisyuk over een behandeling die zijn platen volgens hem duizend keer gevoeliger maakte. In 1963 publiceerden ze samen over de platen."
+
+#: hall-7/reflection-hologram
+#. People section: what Yulia Krakau did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.3"
+msgid "With Protas she made emulsions for Denisyuk and coated his plates. He judged their support the most important he had, Dmitry Staselko writes. They published on hologram plates with V. I. Mikhailova in 1975."
+msgstr "Met Protas maakte ze emulsies voor Denisyuk en begoot ze zijn platen. Hij vond hun steun de belangrijkste die hij had, schrijft Dmitry Staselko. In 1975 publiceerden ze met V. I. Mikhailova over platen voor hologrammen."
+
+#: hall-7/reflection-hologram
+#. People section: what Dmitry Staselko did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.4"
+msgid "With a ruby laser he recorded holograms of a living subject, in a paper of 1968 written with Smirnov and Denisyuk. Denisyuk writes that sitters had to wear blue lipstick."
+msgstr "Nam met een robijnlaser hologrammen van een levend onderwerp op, in een artikel uit 1968 met Smirnov en Denisyuk. Denisyuk schrijft dat de geportretteerden blauwe lippenstift moesten dragen."
+
+#: hall-7/reflection-hologram
+#. People section: what Gabriel Lippmann did. The names stand above this line.
+msgctxt "piece.reflection-hologram.people.5"
+msgid "Recorded colours as layers of standing waves in an emulsion, and received the Nobel Prize in Physics of 1908 for it. Denisyuk built on this work."
+msgstr "Legde kleuren vast als lagen van staande golven in een emulsie en kreeg daarvoor de Nobelprijs voor de Natuurkunde van 1908. Denisyuk bouwde voort op dit werk."
+
+#: hall-7/reflection-hologram
+#. Note under the People section.
+msgctxt "piece.reflection-hologram.note"
+msgid "Denisyuk held that he had found a phenomenon, not only a method. It was registered in the Soviet Union as discovery No. 88, with priority of 1 February 1962. The sources date the first plate differently. Denisyuk recalled recording mirrors at the end of 1958. Dmitry Staselko, who worked with him from 1965, gives 3 December 1959, from the laboratory diary."
+msgstr "Denisyuk hield vol dat hij een verschijnsel had gevonden, en niet alleen een methode. In de Sovjet-Unie werd het geregistreerd als ontdekking nr. 88, met prioriteit van 1 februari 1962. De bronnen dateren de eerste plaat verschillend. Denisyuk herinnerde zich dat hij eind 1958 spiegels had opgenomen. Dmitry Staselko, die vanaf 1965 met hem werkte, noemt op grond van het laboratoriumdagboek 3 december 1959."
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.round.label"
+msgid "Look round the dolls"
+msgstr "Kijk om de poppen heen"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.round.hint"
+msgid "Move your head: the near doll shifts against the far one. There is no grain, because no laser lights the plate."
+msgstr "Beweeg je hoofd: de dichtstbijzijnde pop verschuift ten opzichte van de verre. Er is geen korrel, omdat geen laser de plaat verlicht."
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.behind.label"
+msgid "Stand behind the plate"
+msgstr "Ga achter de plaat staan"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.behind.hint"
+msgid "Black card. One corner peels back, and the glass is clear. The layers send the picture back to the side the lamp is on."
+msgstr "Zwart karton. Eén hoek krult om en laat zien dat het glas helder is. De lagen sturen het beeld terug naar de kant waar de lamp is."
+
+#: hall-7/reflection-hologram
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.reflection-hologram.view.layers.label"
+msgid "Look at the layers"
+msgstr "Bekijk de lagen"
+
+#: hall-7/reflection-hologram
+#. Line shown while the visitor is at that place.
+msgctxt "piece.reflection-hologram.view.layers.hint"
+msgid "A drawing, enlarged many thousands of times. White light goes in, one colour is sent back, and the rest passes through."
+msgstr "Een tekening, vele duizenden keren vergroot. Wit licht gaat naar binnen, één kleur komt terug en de rest gaat erdoorheen."
+
+#: hall-7/reflection-hologram
+#. Caption of a picture or film from an archive.
+msgctxt "piece.reflection-hologram.media.patent-1.caption"
+msgid "Two emulsions cut open, from Nile Hartman's patent, filed four years after Denisyuk's paper. Left: both beams came from one side, and the fringes cross the emulsion. Right: they came from opposite sides, and the fringes lie along it."
+msgstr "Twee emulsies in doorsnede, uit het octrooi van Nile Hartman, aangevraagd vier jaar na het artikel van Denisyuk. Links kwamen beide bundels van één kant en lopen de strepen dwars door de emulsie. Rechts kwamen ze van tegenovergestelde kanten en lopen de strepen in de lengte."
+
+#: hall-7/reflection-hologram
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.reflection-hologram.media.patent-1.alt"
+msgid "Two labelled cross sections of a plate. In one, short slanting stripes cross the thin emulsion. In the other, long upright stripes run inside it."
+msgstr "Twee doorsneden van een plaat met bijschriften. In de ene lopen korte schuine strepen dwars door de dunne emulsie. In de andere lopen lange rechtopstaande strepen erin."
+
+#: hall-7/reflection-hologram
+#. Caption of a picture or film from an archive.
+msgctxt "piece.reflection-hologram.media.patent-2.caption"
+msgid "Viewing such a plate, from the same patent. Ordinary light, marked incoherent light, falls on it from the viewer's side. The image, a vase with a flower, appears behind the plate."
+msgstr "Hoe je zo'n plaat bekijkt, uit hetzelfde octrooi. Gewoon licht, aangeduid als incoherent licht, valt erop vanaf de kant van de kijker. Het beeld, een vaas met een bloem, verschijnt achter de plaat."
+
+#: hall-7/reflection-hologram
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.reflection-hologram.media.patent-2.alt"
+msgid "Line drawing: an eye and three arrows of light on the left, an upright plate marked hologram, and on the right a dotted vase with a flower, marked image."
+msgstr "Lijntekening: links een oog en drie lichtpijlen, een rechtopstaande plaat met het bijschrift hologram en rechts een gestippelde vaas met een bloem, met het bijschrift beeld."
 
 #: hall-7/head-mounted
 #. Name of a piece.
@@ -13714,8 +14062,8 @@ msgstr "Vrouwen in het museum"
 #: tour-women
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
-msgid "A guided walk through all seven halls. Fourteen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "Een rondleiding door alle zeven zalen. Veertien displays, van braillepinnen tot een ruimte vol schermen, elk met minstens één vrouw op het tekstbordje."
+msgid "A guided walk through all seven halls. Seventeen displays, from braille pins to a room of screens, each with at least one woman on its label."
+msgstr "Een rondleiding door alle zeven zalen. Zeventien displays, van braillepinnen tot een ruimte vol schermen, elk met minstens één vrouw op het tekstbordje."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13726,8 +14074,8 @@ msgstr "Voor de eerste halte"
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 1 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.1"
-msgid "Welcome to the museum. This tour follows the green line on the floor. It runs through all seven halls and stops at fourteen displays. Each has at least one woman on its label."
-msgstr "Welkom in het museum. Deze rondleiding volgt de groene lijn op de vloer. Ze loopt door alle zeven zalen en stopt bij veertien displays. Bij elk display noemt het tekstbordje minstens één vrouw."
+msgid "Welcome to the museum. Follow the green line on the floor through all seven halls. At seventeen displays, we will meet women who found different ways to make a picture, and women who found new things to do with one."
+msgstr "Welkom in het museum. Volg de groene lijn op de vloer door alle zeven zalen. Bij zeventien displays ontmoeten we vrouwen die verschillende manieren vonden om een beeld te maken, en vrouwen die nieuwe toepassingen voor beelden ontdekten."
 
 #: tour-women
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13750,14 +14098,38 @@ msgstr "Dit display lees je op de tast. Rijen pinnen gaan op en neer en vormen e
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.2"
-msgid "Under each dot is a crystal that bends when a voltage reaches it, and a lever turns that small bend into the rise of a pin. Andrée Tretiakoff's name is on the patent for it, beside Oleg Tretiakoff's: a United States patent filed in 1975, which goes back to a French filing of August 1974."
-msgstr "Onder elke punt zit een kristal dat buigt als er een spanning op komt, en een hefboom maakt van die kleine buiging het omhoogkomen van een pin. De naam van Andrée Tretiakoff staat op het octrooi, naast die van Oleg Tretiakoff: een Amerikaans octrooi, aangevraagd in 1975, dat teruggaat op een Franse aanvraag van augustus 1974."
+msgid "Under each dot is a thin piezoelectric reed that bends when a voltage reaches it. Its free end lifts the pin. Andrée and Oleg Tretiakoff applied for a United States patent in 1975, and it was granted in 1977. It claims priority from a French filing of August 1974."
+msgstr "Onder elke punt zit een dun piëzo-elektrisch stripje dat buigt als er een spanning op komt. Het vrije uiteinde tilt de pin op. Andrée en Oleg Tretiakoff vroegen in 1975 een Amerikaans octrooi aan, dat in 1977 werd verleend. Het octrooi beroept zich op de prioriteit van een Franse aanvraag uit augustus 1974."
 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.3"
-msgid "It is the only piece in the museum that needs no light at all. The next is the cathode ray tube in hall 2. The woman there is on no patent: a news agency kept her part."
-msgstr "Het is het enige stuk in het museum dat helemaal geen licht nodig heeft. De volgende is de kathodestraalbuis in zaal 2. De vrouw daar staat op geen enkel octrooi: een persbureau heeft haar aandeel bewaard."
+msgid "It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture."
+msgstr "Het is het enige stuk in het museum dat helemaal geen licht nodig heeft. Blijf in zaal 1 voor het ferrofluïdedisplay, waar vloeistofdruppels het beeld vormen."
+
+#: tour-women
+#. Guided tour, at the piece Ferrofluid display: the title of this part.
+msgctxt "tour.women.ferrofluid-display.title"
+msgid "A liquid that moves"
+msgstr "Een vloeistof die beweegt"
+
+#: tour-women
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.ferrofluid-display.text.1"
+msgid "Watch the clock. Its dark dots are drops of liquid containing tiny magnetic particles, suspended in a clear liquid. Every 12 seconds the dots slide along the rows, and a fresh clock enters from the left."
+msgstr "Kijk naar de klok. De donkere stippen zijn druppels vloeistof met piepkleine magnetische deeltjes, die in een doorzichtige vloeistof zweven. Elke 12 seconden schuiven de stippen langs de rijen en komt er van links een nieuwe klok binnen."
+
+#: tour-women
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.ferrofluid-display.text.2"
+msgid "A rotating magnetic field moves the drops along metal tracks. The plate names the inventors of an IBM patent of 1976. But a magnetic liquid can be more than a way to make a picture. In 2000 Sachiko Kodama and Minako Takeno began work together on an interactive installation called Protrude, Flow. Instead of forming a clock, the liquid rises into shapes that respond to sound."
+msgstr "Een draaiend magneetveld verplaatst de druppels langs metalen banen. Het plaatje noemt de uitvinders van een IBM-octrooi uit 1976. Maar met een magnetische vloeistof kun je meer dan beelden maken. In 2000 begonnen Sachiko Kodama en Minako Takeno samen aan een interactieve installatie met de titel Protrude, Flow. In plaats van een klok te vormen, rijst de vloeistof op in vormen die op geluid reageren."
+
+#: tour-women
+#. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.ferrofluid-display.text.3"
+msgid "The pins and the drops both move. Next is the cathode ray tube in hall 2, where a beam draws the picture. The woman there is on no patent for that invention: a news agency recorded her part."
+msgstr "Zowel de pinnen als de druppels bewegen. De volgende halte is de kathodestraalbuis in zaal 2, waar een bundel het beeld tekent. De vrouw die we daar ontmoeten staat op geen octrooi voor die uitvinding: een persbureau legde haar bijdrage vast."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: the title of this part.
@@ -13768,20 +14140,20 @@ msgstr "Een bundel die tekent"
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.1"
-msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 60 times. From the side you can see the copper coils that steer the beam."
-msgstr "Kijk naar het scherm. De heldere band die eroverheen omlaag loopt, is waar één elektronenbundel net zijn lijnen heeft getekend. Het model vertraagt hem ongeveer 60 keer. Van opzij zie je de koperen spoelen die de bundel sturen."
+msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 75 times. From the side you can see the copper coils that steer the beam."
+msgstr "Kijk naar het scherm. De heldere band die eroverheen omlaag loopt, is waar één elektronenbundel net zijn lijnen heeft getekend. Het model vertraagt hem ongeveer 75 keer. Van opzij zie je de koperen spoelen die de bundel sturen."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.2"
-msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first such picture. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
-msgstr "Het plaatje op de sokkel noemt Ferdinand Braun, die in 1897 in Straatsburg zijn kathodestraalbuis bouwde. Dertig jaar later verzond het team van Philo Farnsworth in San Francisco een televisiebeeld dat volledig elektronisch was gemaakt. Een historisch monument van Californië noemt het het eerste in zijn soort. Elma Farnsworth, bekend als Pem, hoorde bij dat team. Ze hield de logboeken bij, maakte technische tekeningen en laste onderdelen van de buizen. Haar gezicht was een van de eerste die het systeem verzond. We weten het omdat Associated Press het meldde, met de historicus Donald G. Godfrey als bron."
+msgid "The plate on the block names Ferdinand Braun, who built his cathode ray tube in Strasbourg in 1897. Thirty years later, in San Francisco, the team of Philo Farnsworth sent a television picture made entirely by electronics. A California historical landmark calls it the first all-electronic television image. Elma Farnsworth, known as Pem, was on that team. She kept the logbooks, made technical drawings and welded parts of the tubes. Her face was among the first that the system sent. We know it because the Associated Press reported it, citing the historian Donald G. Godfrey."
+msgstr "Het plaatje op de sokkel noemt Ferdinand Braun, die in 1897 in Straatsburg zijn kathodestraalbuis bouwde. Dertig jaar later verzond het team van Philo Farnsworth in San Francisco een televisiebeeld dat volledig elektronisch was gemaakt. Een historisch monument van Californië noemt dit het eerste volledig elektronische televisiebeeld. Elma Farnsworth, bekend als Pem, hoorde bij dat team. Ze hield de logboeken bij, maakte technische tekeningen en laste onderdelen van de buizen. Haar gezicht was een van de eerste die het systeem verzond. We weten het omdat Associated Press het meldde, met de historicus Donald G. Godfrey als bron."
 
 #: tour-women
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.3"
-msgid "In hall 1 the picture was made of pins. Here one beam draws all of it. The next stop is the MicroLED wall in hall 3, where the picture is made of lamps."
-msgstr "In zaal 1 bestond het beeld uit pinnen. Hier tekent één bundel het helemaal. De volgende halte is de microled in zaal 3, een wand waarin het beeld uit lampjes bestaat."
+msgid "In hall 1, pins and drops moved to make pictures. Here one beam draws the whole picture. Next is the MicroLED wall in hall 3, where the picture is made of tiny lamps."
+msgstr "In zaal 1 bewogen pinnen en druppels om beelden te maken. Hier tekent één bundel het hele beeld. De volgende halte is de microledwand in zaal 3, waar het beeld uit piepkleine lampjes bestaat."
 
 #: tour-women
 #. Guided tour, at the piece MicroLED: the title of this part.
@@ -13805,7 +14177,7 @@ msgstr "Jingyu Lin en Hongxing Jiang zijn natuurkundigen. Naar eigen zeggen zag 
 #. Guided tour, at the piece MicroLED: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.microled.text.3"
 msgid "Stay in hall 3. The next stop, the quantum-dot display, works with crystals far smaller than these lamps."
-msgstr "Blijf in zaal 3. De volgende halte, het quantumdotdisplay, werkt met kristallen die veel kleiner zijn dan deze lampjes."
+msgstr "Blijf in zaal 3. De volgende halte, het quantumdot-display, werkt met kristallen die veel kleiner zijn dan deze lampjes."
 
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: the title of this part.
@@ -13816,14 +14188,14 @@ msgstr "Kleur door grootte"
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.quantum-dot.text.1"
-msgid "This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. The size of a crystal alone sets its colour."
-msgstr "Dit is één pixel, opengesneden en sterk vergroot. Blauw licht stijgt op uit de lampjes op de printplaat. In het linker kuiltje maken grote kristallen het rood. In het middelste kuiltje maken kleine kristallen het groen. Het rechter kuiltje heeft geen kristallen, en het blauw gaat erdoorheen. Alleen de grootte van een kristal bepaalt zijn kleur."
+msgid "This is one pixel, cut open and greatly enlarged. Blue light rises from the lamps on the board. In the left well, large crystals turn it red. In the middle well, small ones turn it green. The right well has no crystals, and the blue passes through. For crystals of the same material, size alone sets the colour."
+msgstr "Dit is één pixel, opengesneden en sterk vergroot. Blauw licht stijgt op uit de lampjes op de printplaat. In het linkerkuiltje maken grote kristallen het rood. In het middelste kuiltje maken kleine kristallen het groen. Het rechterkuiltje bevat geen kristallen, en het blauw gaat erdoorheen. Bij kristallen van hetzelfde materiaal bepaalt alleen de grootte de kleur."
 
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.quantum-dot.text.2"
-msgid "The crystals are called quantum dots. Most screens use them as this model does, to turn blue light into red and green. In 1994, at Berkeley, Vicki Colvin and two colleagues took another route. They made a layer of dots glow by passing a current through it. Her name stands first on the paper of 1994."
-msgstr "De kristallen heten quantumdots. De meeste schermen gebruiken ze zoals dit model, om blauw licht om te zetten in rood en groen. In 1994 kozen Vicki Colvin en twee collega’s in Berkeley een andere weg. Ze lieten een laag quantumdots oplichten door er een stroom doorheen te sturen. Haar naam staat als eerste op het artikel van 1994."
+msgid "The crystals are called quantum dots. Most screens use them as this model does, to turn blue light into red and green. In 1994, at Berkeley, Vicki Colvin and two colleagues took another route. They made a layer of dots glow by passing a current through it. Colvin's name stands first on the 1994 paper."
+msgstr "De kristallen heten quantumdots. De meeste schermen gebruiken ze zoals dit model, om blauw licht om te zetten in rood en groen. In 1994 kozen Vicki Colvin en twee collega’s in Berkeley een andere weg. Ze lieten een laag quantumdots oplichten door er een stroom doorheen te sturen. De naam van Colvin staat als eerste op het artikel van 1994."
 
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13846,8 +14218,8 @@ msgstr "Kijk naar het doek. Er brandt een vlam achter, en tussen de vlam en het 
 #: tour-women
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.shadow-play.text.2"
-msgid "Nobody knows who first did this. It is recorded in Java and in China about a thousand years ago, and it is performed today. Holes cut through a figure let the light pass and draw an eye or a feather inside the shadow. In Berlin, Lotte Reiniger cut figures from black card and filmed them a frame at a time. Her Adventures of Prince Achmed, of 1926, is the oldest surviving animated feature, and her name is in its credits for the silhouettes. Stay a minute: the cloth plays a second act in her manner."
-msgstr "Niemand weet wie dit als eerste deed. Het is vastgelegd op Java en in China, zo'n duizend jaar geleden, en het wordt nog altijd opgevoerd. Gaatjes in een figuur laten licht door en tekenen een oog of een veer in de schaduw. In Berlijn knipte Lotte Reiniger figuren uit zwart karton en filmde ze beeld voor beeld. Haar Avonturen van prins Achmed, uit 1926, is de oudste bewaarde lange animatiefilm, en haar naam staat in de aftiteling voor de silhouetten. Blijf een minuut: het doek speelt een tweede bedrijf op haar manier."
+msgid "Nobody knows who first did this. It is recorded in Java and in China about a thousand years ago, and it is performed today. Holes cut through a figure let the light pass and draw an eye or a feather inside the shadow. In Germany, Lotte Reiniger cut figures from black card and filmed them a frame at a time. Her 1926 film, The Adventures of Prince Achmed, is the oldest surviving animated feature. She directed it and made its silhouettes. Stay a minute: the cloth plays a second act in her manner."
+msgstr "Niemand weet wie dit als eerste deed. Het is vastgelegd op Java en in China, zo’n duizend jaar geleden, en het wordt nog altijd opgevoerd. Gaatjes in een figuur laten licht door en tekenen een oog of een veer in de schaduw. In Duitsland knipte Lotte Reiniger figuren uit zwart karton en filmde ze beeld voor beeld. Haar film De avonturen van prins Achmed uit 1926 is de oudste bewaard gebleven lange animatiefilm. Ze regisseerde de film en maakte de silhouetten. Blijf een minuut: het doek speelt een tweede bedrijf in haar stijl."
 
 #: tour-women
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13864,20 +14236,20 @@ msgstr "Tekenen met een laser"
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.1"
-msgid "Follow the beams from left to right. Three lasers merge into one white beam. Two small mirrors on fast motors steer it, and your eye joins the moving dot into a drawing on the wall."
-msgstr "Volg de bundels van links naar rechts. Drie lasers komen samen in één witte bundel. Twee spiegeltjes op snelle motortjes sturen hem, en je oog voegt de bewegende stip samen tot een tekening op de muur."
+msgid "Follow the beams from left to right. Three lasers merge into one white beam. Two rapidly tilting mirrors steer it, and your eye joins the moving dot into a drawing on the wall."
+msgstr "Volg de bundels van links naar rechts. Drie lasers komen samen in één witte bundel. Twee snel kantelende spiegels sturen hem, en je oog maakt van de bewegende stip een tekening op de muur."
 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.2"
-msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. The two started the company that made Laserium, and Garmire was its president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
-msgstr "Het plaatje noemt Joseph Ostoja-Kotkowski, die in 1968 in Adelaide een vroege lasershow opvoerde. Elsa Garmire, natuurkundige aan het California Institute of Technology, maakte laserbeelden. De filmmaker Ivan Dryer filmde ze vanaf eind 1970. De twee richtten het bedrijf op dat Laserium maakte, en Garmire was de directeur. Laserium ging in 1973 van start in het Griffith Observatory in Los Angeles."
+msgid "The plate names Joseph Ostoja-Kotkowski, who staged an early laser show in Adelaide in 1968. Elsa Garmire, a physicist at the California Institute of Technology, made laser images. The filmmaker Ivan Dryer filmed them from late 1970. They helped start the company that made Laserium, and Garmire was its first president. Laserium opened at Griffith Observatory in Los Angeles in 1973."
+msgstr "Het plaatje noemt Joseph Ostoja-Kotkowski, die in 1968 in Adelaide een van de vroege lasershows opvoerde. Elsa Garmire, natuurkundige aan het California Institute of Technology, maakte laserbeelden. De filmmaker Ivan Dryer filmde ze vanaf eind 1970. Ze hielpen het bedrijf achter Laserium op te richten, en Garmire was de eerste voorzitter. Laserium ging in 1973 van start in het Griffith Observatory in Los Angeles."
 
 #: tour-women
 #. Guided tour, at the piece Scanned laser: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.scanned-laser.text.3"
-msgid "In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it can draw on anything: clouds, buildings, smoke. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes."
-msgstr "In zaal 2 tekende een elektronenbundel het beeld binnen in een buis. Deze bundel is licht, en hij kan op alles tekenen: wolken, gebouwen, rook. Een paar stappen verder, in dezelfde zaal, is een beeld op maat gesneden voor een groep witte gipsen vormen."
+msgid "In hall 2 a beam of electrons drew the picture inside a tube. This beam is light, and it needs no tube. It can draw on a wall or a dome. A few steps on, in the same hall, a picture is cut to fit a set of white plaster shapes."
+msgstr "In zaal 2 tekende een elektronenbundel het beeld binnen in een buis. Deze bundel bestaat uit licht en heeft geen buis nodig. Hij kan tekenen op een muur of een koepel. Een paar stappen verder, in dezelfde zaal, is een beeld op maat gesneden voor een groep witte gipsen vormen."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: the title of this part.
@@ -13888,14 +14260,14 @@ msgstr "Een beeld op maat gesneden"
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.projection-mapping.text.1"
-msgid "Find the switch marked Daylight and turn it off. By day this picture is barely visible. The projector on the tripod is an ordinary one. The work is in the picture, which is cut to fit the shapes it lands on. Each shape gets its own pattern, and no light falls on the floor."
-msgstr "Zoek de schakelaar Daglicht en zet hem uit. Overdag is dit beeld nauwelijks te zien. De projector op het statief is een gewone. Het werk zit in het beeld, dat op maat is gesneden voor de vormen waarop het valt. Elke vorm krijgt zijn eigen patroon, en er valt geen licht op de vloer."
+msgid "Find the daylight control with the sun or moon icon and turn the daylight off. By day this picture is barely visible. The projector on the tripod is an ordinary one. The work is in the picture, which is cut to fit the shapes it lands on. Each shape gets its own pattern, and no light falls on the floor."
+msgstr "Zoek de daglichtknop met het zon- of maansymbool en zet het daglicht uit. Overdag is dit beeld nauwelijks te zien. De projector op het statief is een gewone. Het werk zit in het beeld, dat op maat is gesneden voor de vormen waarop het valt. Elke vorm krijgt zijn eigen patroon, en er valt geen licht op de vloer."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.projection-mapping.text.2"
-msgid "In 1969 the Haunted Mansion at Disneyland used this for its singing busts. The faces of singers were filmed, and the film was projected onto plaster busts of the same faces. In the same house a crystal ball holds a blank head. Leota Toombs, an artist at the Disney design workshop, gave it her face. No paper or patent carries her name here. The film on that head is of her."
-msgstr "In 1969 gebruikte het Haunted Mansion in Disneyland dit voor zijn zingende bustes. De gezichten van zangers werden gefilmd, en de film werd geprojecteerd op gipsen bustes van dezelfde gezichten. In hetzelfde huis staat een kristallen bol met een blanco hoofd erin. Leota Toombs, kunstenaar in de ontwerpwerkplaats van Disney, gaf het haar gezicht. Geen artikel of octrooi draagt hier haar naam. De film op dat hoofd is zij."
+msgid "In 1969 the Haunted Mansion at Disneyland used this for its singing busts. The faces of singers were filmed, and the film was projected onto plaster busts of the same faces. In the same house a crystal ball holds a blank head. Leota Toombs, an artist at the Disney design workshop, gave it her face. No paper or patent carries her name here. The face projected onto that head is hers."
+msgstr "In 1969 gebruikte het Haunted Mansion in Disneyland dit voor zijn zingende bustes. De gezichten van zangers werden gefilmd, en de film werd geprojecteerd op gipsen bustes van dezelfde gezichten. In hetzelfde huis staat een kristallen bol met een hoofd zonder gelaatstrekken erin. Leota Toombs, kunstenaar in de ontwerpwerkplaats van Disney, leende het haar gezicht. Geen artikel of octrooi draagt hier haar naam. Het gezicht dat op dat hoofd wordt geprojecteerd, is van haar."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13912,20 +14284,20 @@ msgstr "Een pagina die buigt"
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.1"
-msgid "This is the page of an e-reader. It makes no light. Millions of capsules hold black and white pigment, and a voltage pulls one colour to the top. Watch the page for a moment. Every 15 seconds it resets, with a flash of black and then of white. In between, it holds the page with no power."
-msgstr "Dit is de pagina van een e-reader. Ze maakt geen licht. Miljoenen capsules bevatten zwart en wit pigment, en een spanning trekt één kleur naar boven. Kijk even naar de pagina. Elke 15 seconden ververst ze zich, met een flits van zwart en dan van wit. Daartussen houdt ze de pagina vast zonder stroom."
+msgid "This is the page of an e-reader. It makes no light. Millions of capsules hold oppositely charged black and white pigments, and a voltage pulls one colour to the top. Watch the page for a moment. Every 15 seconds it resets, with a flash of black and then of white. In between, it holds the page with no power."
+msgstr "Dit is de pagina van een e-reader. Ze maakt geen licht. Miljoenen capsules bevatten zwarte en witte pigmenten met tegengestelde elektrische ladingen, en een spanning trekt één kleur naar boven. Kijk even naar de pagina. Elke 15 seconden wordt ze ververst, met een flits van zwart en dan van wit. Daartussen blijft de pagina zichtbaar zonder stroom."
 
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.2"
-msgid "The plate names Barrett Comiskey, J. D. Albert and Joseph Jacobson, who developed this ink at the MIT Media Lab from the middle of the 1990s. In 2001, at Bell Laboratories, John Rogers and Zhenan Bao laid it on a sheet of plastic. With a rubber stamp they printed 256 plastic transistors on the sheet, one for each dot of the picture. The page could bend. Bao is a chemist who designs plastics that carry a current."
-msgstr "Het plaatje noemt Barrett Comiskey, J. D. Albert en Joseph Jacobson, die deze inkt vanaf het midden van de jaren 1990 ontwikkelden in het MIT Media Lab. In 2001 brachten John Rogers en Zhenan Bao de inkt bij Bell Laboratories aan op een vel plastic. Met een rubberen stempel drukten ze 256 plastic transistors op het vel, één voor elke stip van het beeld. De pagina kon buigen. Bao is een scheikundige die kunststoffen ontwerpt die stroom geleiden."
+msgid "The plate names Barrett Comiskey, J. D. Albert and Joseph Jacobson, who developed this ink at the MIT Media Lab from the middle of the 1990s. In 2001, at Bell Laboratories, John Rogers, Zhenan Bao and their colleagues printed 256 plastic transistors on a sheet of plastic with a rubber stamp, one for each dot of the picture. They laid the ink over them. The page could bend. Bao is a chemist who designs plastics that carry a current."
+msgstr "Het plaatje noemt Barrett Comiskey, J. D. Albert en Joseph Jacobson, die deze inkt vanaf het midden van de jaren 1990 ontwikkelden in het MIT Media Lab. In 2001 drukten John Rogers, Zhenan Bao en hun collega’s bij Bell Laboratories met een rubberen stempel 256 plastic transistors op een vel plastic, één voor elke stip van het beeld. Daaroverheen brachten ze de inkt aan. De pagina kon buigen. Bao is een scheikundige die kunststoffen ontwerpt die stroom geleiden."
 
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.3"
-msgid "The ink is slow, which suits a page. The next stop, in this hall, is a display of the same kind that became fast enough for video. Go to the electrowetting display."
-msgstr "De inkt is traag, en dat past bij een pagina. De volgende halte, in deze zaal, is een display van dezelfde soort dat snel genoeg werd voor video. Ga naar het electrowettingdisplay."
+msgid "The ink is slow, which suits a page. The next stop, in this hall, also uses reflected light, but it became fast enough for video. Go to the electrowetting display."
+msgstr "De inkt is traag, en dat past bij een pagina. De volgende halte, in deze zaal, gebruikt ook weerkaatst licht, maar werd snel genoeg voor video. Ga naar het electrowetting-display."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: the title of this part.
@@ -13936,20 +14308,20 @@ msgstr "Olie en water"
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.1"
-msgid "These are 12 cells, greatly enlarged. Each holds a drop of dyed oil under water. With no voltage, the oil spreads out and the cell shows its colour. With a voltage, the water pushes the oil into a corner. Watch one cell switch. The oil does not disappear. It gathers in the corner and stands higher."
-msgstr "Dit zijn 12 cellen, sterk vergroot. Elke cel bevat een druppel gekleurde olie onder water. Zonder spanning spreidt de olie zich uit en toont de cel haar kleur. Met spanning duwt het water de olie in een hoek. Kijk hoe één cel omschakelt. De olie verdwijnt niet. Ze verzamelt zich in de hoek en staat daar hoger."
+msgid "These are 12 cells, greatly enlarged. Each holds a drop of dyed oil under water, on a white floor. With no voltage, the oil spreads out and the cell shows its colour. With a voltage, the water spreads across the floor, pushing the oil into a corner and revealing the white underneath. Watch one cell switch. The oil does not disappear. It gathers in the corner and stands higher."
+msgstr "Dit zijn 12 cellen, sterk vergroot. Elke cel bevat een druppel gekleurde olie onder water, op een witte bodem. Zonder spanning spreidt de olie zich uit en toont de cel haar kleur. Met spanning spreidt het water zich over de bodem uit, duwt de olie in een hoek en maakt het wit eronder zichtbaar. Kijk hoe één cel omschakelt. De olie verdwijnt niet. Ze verzamelt zich in de hoek en staat daar hoger."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.2"
-msgid "At the first stop a voltage bent a crystal and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed this display at Bell Laboratories in 1981, in a paper and a patent the same year. Hackwood's name went further: Cambridge's Centre for Science and Policy credits her with naming the effect, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made it fast enough for video."
-msgstr "Bij de eerste halte boog een spanning een kristal en tilde een pin op. Hier laat een spanning water olie opzij duwen. Susan Hackwood en Gerardo Beni stelden dit display in 1981 voor bij Bell Laboratories, in een artikel en een octrooi uit hetzelfde jaar. De naam van Hackwood ging verder: het Centre for Science and Policy in Cambridge schrijft haar de naam van het effect toe, electrowetting. Het jaar op het plaatje, 2003, is het jaar waarin een laboratorium in Nederland het snel genoeg maakte voor video."
+msgid "At the first stop a voltage bent a reed and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed displays based on this effect at Bell Laboratories in 1981. They published a paper and filed their patent application that year. The patent was granted in 1983. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect itself, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made an oil-and-water display fast enough for video."
+msgstr "Bij de eerste halte boog een spanning een stripje en tilde een pin op. Hier laat een spanning water olie opzij duwen. Susan Hackwood en Gerardo Beni stelden in 1981 bij Bell Laboratories displays voor die op dit effect berusten. In dat jaar publiceerden ze een artikel en vroegen ze hun octrooi aan. Het werd in 1983 verleend. Het Centre for Science and Policy in Cambridge schrijft de naam van het effect zelf, electrowetting, aan Hackwood toe. Het jaar op het plaatje, 2003, is het jaar waarin een laboratorium in Nederland een display met olie en water snel genoeg maakte voor video."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.3"
-msgid "There is one more stop in this hall. Go to the electrochromic display, a printed label that shows the minutes."
-msgstr "Er is nog één halte in deze zaal. Ga naar het object Elektrochroom display, een gedrukt etiket dat de minuten toont."
+msgid "There are two more stops in this hall. Go to the electrochromic display, a printed label that shows the minutes."
+msgstr "Er zijn nog twee haltes in deze zaal. Ga naar het elektrochrome display, een gedrukt etiket dat de minuten toont."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: the title of this part.
@@ -13960,18 +14332,42 @@ msgstr "Laag voor laag"
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.1"
-msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves atoms. It pushes charged atoms into the printed film, and the film darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label carries the same film."
-msgstr "Dit gedrukte etiket toont de minuten na het hele uur. In deze zaal verplaatste een spanning eerst pigment en daarna olie. Hier verplaatst ze atomen. Ze duwt geladen atomen in de gedrukte film, en de film wordt donkerder. Wacht tot de minuut verandert. Het oude cijfer vervaagt, en het nieuwe wordt in een paar seconden donker. De glazen ruit achter het etiket heeft dezelfde film."
+msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves ions, electrically charged atoms or molecules. Their movement changes the chemistry of the printed film, and it darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label uses the same principle to control how much light passes through. Think of a dimming car mirror or an aircraft window that darkens at the touch of a button."
+msgstr "Dit gedrukte etiket toont de minuten na het hele uur. In deze zaal verplaatste een spanning eerst pigment en daarna olie. Hier verplaatst ze ionen, elektrisch geladen atomen of moleculen. Hun beweging verandert de chemie van de gedrukte film, die donkerder wordt. Wacht tot de minuut verandert. Het oude cijfer vervaagt, en het nieuwe wordt in een paar seconden donker. De glazen ruit achter het etiket gebruikt hetzelfde principe om te regelen hoeveel licht erdoorheen komt. Denk aan een dimmende achteruitkijkspiegel of een vliegtuigraam dat met een druk op de knop donker wordt."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.2"
-msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built such films in another way: one molecular layer at a time. His thesis of 2003 found them generally better in contrast and in switching than films made in other ways. By combining materials he also made films of more than one colour. The thesis carries his name. Hers is on it as the one who supervised it."
-msgstr "Het plaatje noemt S. K. Deb. Zijn werk aan films van wolfraamoxide, begonnen in de jaren 1960, was het begin van deze displays. Aan het Massachusetts Institute of Technology begeleidde Paula Hammond Dean DeLongchamp, die zulke films op een andere manier opbouwde: één molecuullaag tegelijk. Zijn proefschrift uit 2003 vond ze over het algemeen beter in contrast en in schakelen dan films die op andere manieren waren gemaakt. Door materialen te combineren maakte hij ook films in meer dan één kleur. Het proefschrift draagt zijn naam. Die van haar staat erop als begeleider."
+msgid "The plate names S. K. Deb. His work on films of tungsten oxide, begun in the 1960s, is where these displays began. At the Massachusetts Institute of Technology, Paula Hammond supervised Dean DeLongchamp, who built electrochromic films one molecular layer at a time. His 2003 thesis found generally better contrast and switching than in films of the same materials made by other methods. They also published research together in 2001. Hammond is named on the thesis as his supervisor."
+msgstr "Het plaatje noemt S. K. Deb. Zijn werk aan films van wolfraamoxide, begonnen in de jaren 1960, was het begin van deze displays. Aan het Massachusetts Institute of Technology was Paula Hammond de promotor van Dean DeLongchamp, die elektrochrome films opbouwde, één molecuullaag tegelijk. Zijn proefschrift uit 2003 toonde doorgaans een beter contrast en schakelgedrag dan bij films van dezelfde materialen die op andere manieren waren gemaakt. Ze publiceerden ook samen onderzoek in 2001. Hammond staat op het proefschrift als promotor."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.3"
+msgid "Stay in hall 5 for photochromic paint. There, light changes the colour, rather than a voltage."
+msgstr "Blijf in zaal 5 voor de fotochrome verf. Daar verandert licht de kleur, in plaats van een elektrische spanning."
+
+#: tour-women
+#. Guided tour, at the piece Photochromic paint: the title of this part.
+msgctxt "tour.women.photochromic-paint.title"
+msgid "Writing with light"
+msgstr "Schrijven met licht"
+
+#: tour-women
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.photochromic-paint.text.1"
+msgid "Watch the clock appear on the painted board. Watch the small violet indicator on the projector. When it goes out, the writing has stopped. The clock is still there. It fades as the paint returns to its original colour. The model speeds up this sequence."
+msgstr "Kijk hoe de klok op het geverfde bord verschijnt. Let op het kleine violette controlelampje van de projector. Als het uitgaat, is het schrijven klaar. De klok is er nog. Hij vervaagt terwijl de verf zijn oorspronkelijke kleur terugkrijgt. Het model laat dit versneld zien."
+
+#: tour-women
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.photochromic-paint.text.2"
+msgid "In 2022 Amani Alkayyali, Jaylin Herskovitz and two colleagues at the University of Michigan presented a system called UbiChromics. Alkayyali is the first author of the paper. Unlike the projection in hall 4, this picture stays after the projector stops writing. The projector's light changes the colour of the paint, and ordinary room light lets you read what it wrote. A painted surface can become a temporary display."
+msgstr "In 2022 presenteerden Amani Alkayyali, Jaylin Herskovitz en twee collega’s aan de universiteit van Michigan een systeem met de naam UbiChromics. Alkayyali is de eerste auteur van het artikel. Anders dan bij de projectie in zaal 4 blijft dit beeld zichtbaar als de projector stopt met schrijven. Het licht van de projector verandert de kleur van de verf, en bij gewoon omgevingslicht kun je lezen wat de projector heeft geschreven. Een geverfd oppervlak kan zo tijdelijk een display worden."
+
+#: tour-women
+#. Guided tour, at the piece Photochromic paint: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.photochromic-paint.text.3"
 msgid "That was the last display that works like print. Next is hall 6, Mid-air. Go to the illusion transmitter, where a picture hangs in the air."
 msgstr "Dat was het laatste display dat werkt als drukwerk. Daarna komt zaal 6, In de lucht. Ga naar de illusiezender, waar een beeld in de lucht hangt."
 
@@ -13984,20 +14380,20 @@ msgstr "Een lamp die er niet is"
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.illusion-transmitter.text.1"
-msgid "Look at the two boxes. On the left, a real bulb hangs hidden under the socket, and a curved mirror stands its picture in the empty socket above. On the right there is no bulb, only the picture, sent across by a camera and a second mirror. Watch the left bulb go dark. The picture on the right follows."
-msgstr "Kijk naar de twee kasten. Links hangt een echte lamp verborgen onder de fitting, en een gebogen spiegel zet het beeld ervan in de lege fitting erboven. Rechts is er geen lamp, alleen het beeld, doorgestuurd door een camera en een tweede spiegel. Kijk hoe de linker lamp uitgaat. Het beeld rechts volgt."
+msgid "Look at the two boxes. On the left, a real bulb hangs hidden under the socket, and a concave mirror stands its picture in the empty socket above. On the right there is no bulb, only the picture. A camera sends the image to a hidden projector, and a second concave mirror brings it into view. Watch the left bulb go dark. The picture on the right follows."
+msgstr "Kijk naar de twee kasten. Links hangt een echte lamp verborgen onder de fitting, en een holle spiegel laat het beeld ervan in de lege fitting erboven verschijnen. Rechts is er geen lamp, alleen het beeld. Een camera stuurt het beeld naar een verborgen projector, en een tweede holle spiegel maakt het zichtbaar. Kijk hoe de linkerlamp uitgaat. Het beeld rechts gaat ook uit."
 
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.illusion-transmitter.text.2"
-msgid "In hall 3 a question was asked at a dinner table. This one was asked at an exhibition, in 1976. Valerie Thomas saw a curved mirror make a bulb seem to glow after it had been taken out of its socket, and she asked whether the picture could be sent. When she invented the illusion transmitter, she was managing the image-processing systems for Landsat at NASA. Four years after that exhibition, the patent was granted in her name."
-msgstr "In zaal 3 werd een vraag gesteld aan een eettafel. Deze werd gesteld op een tentoonstelling, in 1976. Valerie Thomas zag hoe een gebogen spiegel een lamp leek te laten branden nadat die uit de fitting was gehaald, en ze vroeg of het beeld kon worden doorgestuurd. Toen ze de illusiezender uitvond, beheerde ze bij NASA de beeldverwerkingssystemen voor Landsat. Vier jaar na die tentoonstelling werd het octrooi op haar naam verleend."
+msgid "In hall 3 a question was asked at a dinner table. This one was asked at an exhibition, in 1976. Valerie Thomas saw a curved mirror make a bulb seem to glow after it had been taken out of its socket, and she asked whether the picture could be sent. When she invented the illusion transmitter, she was managing the image-processing systems for the Landsat satellites at NASA. Four years after that exhibition, the patent was granted in her name."
+msgstr "In zaal 3 werd een vraag gesteld aan een eettafel. Deze werd gesteld op een tentoonstelling, in 1976. Valerie Thomas zag hoe een gebogen spiegel een lamp leek te laten branden nadat die uit de fitting was gehaald, en ze vroeg zich af of het beeld kon worden doorgestuurd. Toen ze de illusiezender uitvond, beheerde ze bij NASA de beeldverwerkingssystemen voor de Landsat-satellieten. Vier jaar na die tentoonstelling werd het octrooi op haar naam verleend."
 
 #: tour-women
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.illusion-transmitter.text.3"
 msgid "Stay in hall 6 for the static-volume display, where the picture fills a block of space."
-msgstr "Blijf in zaal 6 voor het object Statisch volumedisplay, waar het beeld een blok ruimte vult."
+msgstr "Blijf in zaal 6 voor het statische volumedisplay, waar het beeld een blok ruimte vult."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: the title of this part.
@@ -14008,20 +14404,20 @@ msgstr "Tekenen in glas"
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.1"
-msgid "Start with the stack of clear sheets. The figure in it is a knot. One sheet at a time turns milky and catches its slice of the picture. Nothing moves."
-msgstr "Begin bij de stapel doorzichtige platen. De figuur erin is een knoop. Eén voor één wordt een plaat melkwit en vangt haar eigen plak van het beeld op. Niets beweegt."
+msgid "Start with the stack of clear sheets. The figure in it is a knot. One sheet at a time turns milky to catch its slice of the figure. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
+msgstr "Begin bij de stapel doorzichtige platen. De figuur in de stapel is een knoop. Eén voor één wordt een plaat melkwit en vangt haar eigen doorsnede van de figuur op. Kijk nu naar het blok glas ernaast. Het gloeit alleen waar twee onzichtbare infrarode laserbundels elkaar kruisen, hier in rood weergegeven. Beide displays vullen een ruimte met een beeld zonder bewegend scherm."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.2"
-msgid "Now look beside the stack, at the block of glass. It glows only where two invisible beams cross, and the model draws them in red. A beam of electrons drew in hall 2, and a laser in hall 4. Here the point where two beams cross does the drawing, in three dimensions."
-msgstr "Kijk nu naast de stapel, naar het blok glas. Het gloeit alleen waar twee onzichtbare bundels elkaar kruisen, en het model tekent ze in rood. In zaal 2 tekende een elektronenbundel, en in zaal 4 een laser. Hier tekent het punt waar twee bundels elkaar kruisen, in drie dimensies."
+msgid "Elizabeth Downing and three colleagues drew coloured points of light inside glass in this way. Their paper appeared in Science in 1996 with Downing's name first. The prototype was a cube about 15 millimetres on each side, and the model shows it many times that size."
+msgstr "Elizabeth Downing en drie collega’s tekenden op deze manier gekleurde lichtpunten in glas. Hun artikel verscheen in 1996 in het tijdschrift Science, met de naam van Downing als eerste. Het prototype was een kubus van ongeveer 15 millimeter aan elke kant, en het model toont hem vele malen zo groot."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.3"
-msgid "Elizabeth Downing and three colleagues drew coloured points of light inside glass in this way. Their paper appeared in Science in 1996 with Downing's name first. The prototype was a cube about 15 millimetres on each side, and the model shows it many times that size. The next stop is holography, in hall 7."
-msgstr "Elizabeth Downing en drie collega’s tekenden op deze manier gekleurde lichtpunten in glas. Hun artikel verscheen in 1996 in Science, met de naam van Downing als eerste. Het prototype was een kubus van ongeveer 15 millimeter aan elke kant, en het model toont hem vele malen zo groot. De volgende halte is holografie, in zaal 7."
+msgid "A beam of electrons drew in hall 2, and a laser in hall 4. Here two crossing beams do the drawing. The next stop is holography, in hall 7."
+msgstr "In zaal 2 tekende een elektronenbundel, en in zaal 4 een laser. Hier tekenen twee bundels die elkaar kruisen. De volgende halte is holografie, in zaal 7."
 
 #: tour-women
 #. Guided tour, at the piece Holography: the title of this part.
@@ -14032,20 +14428,44 @@ msgstr "Het licht zelf"
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.1"
-msgid "Look through the glass plate. A toy engine seems to stand behind it. Move to one side, and you see around the engine. It is not behind the glass. A hologram records the light itself. In hall 4 a laser drew the picture. Here a laser only lights the plate, and the plate sends out the same light waves that the engine did."
-msgstr "Kijk door de glasplaat. Er lijkt een speelgoedlocomotief achter te staan. Ga opzij staan, en je ziet om de locomotief heen. Hij staat niet achter het glas. Een hologram legt het licht zelf vast. In zaal 4 tekende een laser het beeld. Hier verlicht een laser alleen de plaat, en de plaat zendt dezelfde lichtgolven uit als de locomotief deed."
+msgid "Look through the glass plate. A toy engine seems to stand behind it. Move to one side, and you see around the engine. It is not behind the glass. A hologram records an interference pattern made by light waves. In hall 4 a laser drew the picture. Here a laser only lights the plate, and the plate sends out the same light waves that the engine did."
+msgstr "Kijk door de glasplaat. Er lijkt een speelgoedlocomotief achter te staan. Ga opzij staan, en je ziet de zijkanten van de locomotief. Hij staat niet achter het glas. Een hologram legt een interferentiepatroon van lichtgolven vast. In zaal 4 tekende een laser het beeld. Hier verlicht een laser alleen de plaat, en de plaat zendt dezelfde lichtgolven uit als de locomotief deed."
 
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.2"
-msgid "Dennis Gabor conceived holography in 1947 and published it in 1948. Twenty years after that, Margaret Benyon, a painter, began to make holograms as art, and showed them a year later. Her record is her exhibitions. A hologram like this one is static. In 1989, at the MIT Media Lab, Mary Lou Jepsen wrote a master's thesis that sets out the design and the building of a holographic video display."
-msgstr "Dennis Gabor bedacht holografie in 1947 en publiceerde erover in 1948. Twintig jaar later begon de schilder Margaret Benyon hologrammen als kunst te maken, en een jaar later stelde ze ze tentoon. Haar spoor zijn haar tentoonstellingen. Een hologram als dit is statisch. In 1989 schreef Mary Lou Jepsen aan het MIT Media Lab een masterscriptie die het ontwerp en de bouw van een holografisch videodisplay uiteenzet."
+msgid "Dennis Gabor conceived holography in 1947 and published it in 1948. Twenty years after that, Margaret Benyon, a painter, began to make holograms as art, and showed them a year later. Her exhibitions document her work. A hologram like this one is static. In 1989, at the MIT Media Lab, Mary Lou Jepsen wrote a master's thesis that sets out the design and the building of a holographic video display."
+msgstr "Dennis Gabor bedacht holografie in 1947 en publiceerde erover in 1948. Twintig jaar later begon de schilder Margaret Benyon hologrammen als kunst te maken, en een jaar later stelde ze die tentoon. Haar tentoonstellingen documenteren haar werk. Een hologram als dit is statisch. In 1989 schreef Mary Lou Jepsen aan het MIT Media Lab een masterscriptie die het ontwerp en de bouw van een holografisch videodisplay uiteenzet."
 
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.3"
-msgid "This hologram needs no glasses. The last stop, in the same hall, puts screens all round the visitor. Go to the CAVE."
-msgstr "Dit hologram heeft geen bril nodig. De laatste halte, in dezelfde zaal, zet schermen helemaal om je heen. Ga naar de CAVE."
+msgid "This hologram needs no glasses. The next stop, in the same hall, is a hologram that needs only a plain lamp to show it. Go to the reflection hologram."
+msgstr "Dit hologram heeft geen bril nodig. De volgende halte, in dezelfde zaal, is een hologram dat alleen een gewone lamp nodig heeft om zichtbaar te zijn. Ga naar het reflectiehologram."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: the title of this part.
+msgctxt "tour.women.reflection-hologram.title"
+msgid "The makers of the emulsion"
+msgstr "De maaksters van de emulsie"
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.1"
+msgid "Two green dolls seem to stand behind this glass, yet black card covers its back. What shows them is a plain white lamp, on the same side as you. Watch the lamp. When it swings away from its angle, the dolls slip, turn a bluer green and fade. When it returns, so do they."
+msgstr "Achter dit glas lijken twee groene matroesjka's te staan, maar zwart karton bedekt de achterkant van het glas. Ze zijn zichtbaar door een gewone witte lamp, aan dezelfde kant als jij. Kijk naar de lamp. Als die zijn hoek verlaat, verschuiven de poppen, wordt hun groen blauwer en vervagen ze. Komt de lamp terug, dan komen de poppen ook terug."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.2"
+msgid "Layers inside the emulsion pick one colour out of the white light and send it back. The plate on the block names Yuri Denisyuk, who began work on the method in Leningrad in 1958 and published it in 1962. The method needs an emulsion of very fine grain, and such an emulsion is slow to expose. Iva Protas was a specialist in photographic emulsions at his institute. She told him of a treatment that, by his account, made his plates a thousand times more sensitive. She and Yulia Krakau made emulsions for him and coated his plates. Dmitry Staselko, who later worked with him, writes that Denisyuk judged their support the most important he had."
+msgstr "Lagen in de emulsie kiezen één kleur uit het witte licht en sturen die terug. Het plaatje op de sokkel noemt Yuri Denisyuk, die in 1958 in Leningrad aan de methode begon te werken en haar in 1962 publiceerde. De methode vraagt een emulsie met een heel fijne korrel, en zo'n emulsie moet lang belicht worden. Iva Protas was specialist in fotografische emulsies aan zijn instituut. Ze vertelde hem over een behandeling die zijn platen volgens hem duizend keer gevoeliger maakte. Zij en Yulia Krakau maakten emulsies voor hem en begoten zijn platen. Dmitry Staselko, die later met hem werkte, schrijft dat Denisyuk hun steun de belangrijkste vond die hij had."
+
+#: tour-women
+#. Guided tour, at the piece Reflection hologram: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
+msgctxt "tour.women.reflection-hologram.text.3"
+msgid "The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE."
+msgstr "De laatste halte, in dezelfde zaal, zet schermen helemaal om je heen. Ga naar de ruimte die CAVE heet."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: the title of this part.
@@ -14056,14 +14476,14 @@ msgstr "Een ruimte getekend voor één hoofd"
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.1"
-msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears shutter glasses, and the picture is drawn for its eyes. So from where you stand, the scene breaks at the corners. Press the Take the figure's place button, and it joins up."
-msgstr "Ga aan de open kant van de ruimte staan. Drie wanden en de vloer zijn schermen. De pop binnen draagt een shutterbril, en het beeld wordt getekend voor de ogen van de pop. Daarom breekt de scène vanaf jouw plek bij de hoeken. Druk op de knop Ga op de plek van de pop, en de scène sluit aan."
+msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure's place. The scene joins up."
+msgstr "Ga aan de open kant van de ruimte staan. Drie wanden en de vloer zijn schermen. De pop binnen draagt een 3D-bril, en de schermen tekenen de scène vanuit de positie van zijn ogen, die het systeem volgt. Vanaf jouw plek breekt de scène bij de hoeken. Open de detailweergave en kies de knop ‘Ga op de plek van de pop’. De scène sluit aan."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.2"
-msgid "The plate names three people of the Electronic Visualization Laboratory, at the University of Illinois at Chicago. Carolina Cruz-Neira is the first author of both papers that set out the room. The sources then part ways. A SIGGRAPH biography of 1997 calls the room her doctoral research. One of 2022 says she invented it."
-msgstr "Het tekstbordje noemt drie mensen van het Electronic Visualization Laboratory, aan de University of Illinois at Chicago. Carolina Cruz-Neira is de eerste auteur van beide artikelen die de ruimte voorstelden. Daar lopen de bronnen uiteen. Een SIGGRAPH-biografie uit 1997 noemt de ruimte haar promotieonderzoek. Een uit 2022 zegt dat zij hem uitvond."
+msgid "The plate names three people from the Electronic Visualization Laboratory, at the University of Illinois at Chicago. Carolina Cruz-Neira is the first author of both papers that set out the room. The sources then part ways. A 1997 biography from SIGGRAPH, the computer graphics society, calls the room her doctoral research. A biography from 2022 says she invented it."
+msgstr "Het plaatje noemt drie mensen van het laboratorium voor elektronische visualisatie aan de universiteit van Illinois in Chicago. Carolina Cruz-Neira is de eerste auteur van beide artikelen die de ruimte voorstelden. Daar lopen de bronnen uiteen. Een biografie uit 1997 van SIGGRAPH, de vereniging voor computergrafiek, noemt de ruimte haar promotieonderzoek. Een biografie uit 2022 zegt dat zij de ruimte uitvond."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14080,20 +14500,20 @@ msgstr "Het einde van de groene lijn"
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.1"
-msgid "That is the end of the green line. It began with pins that are read by touch. It ends with a room whose walls are screens."
+msgid "That is the end of the green line. It began with pins that are read by touch. It ends with a room with screens for walls."
 msgstr "Dit is het einde van de groene lijn. Ze begon met pinnen die je op de tast leest. Ze eindigt met een ruimte waarvan de wanden schermen zijn."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.2"
-msgid "Seventeen women are named at these fourteen stops. Some are on patents, some lead a paper, and one is known from a news report. In all, the labels in these halls name more than a hundred people."
-msgstr "Bij deze veertien haltes worden zeventien vrouwen genoemd. Sommigen staan op octrooien, sommigen staan als eerste op een artikel, en één kennen we uit een persbericht. In totaal noemen de tekstbordjes in deze zalen meer dan honderd mensen."
+msgid "The labels at these seventeen stops name twenty-three women. Some are named on patents, and some on research papers. Some made art. One is known from a news report. In all, the labels in these halls name more than a hundred people."
+msgstr "De tekstbordjes bij deze zeventien haltes noemen drieëntwintig vrouwen. Sommigen staan op octrooien, anderen op wetenschappelijke artikelen. Sommigen maakten kunst. Eén kennen we uit een nieuwsbericht. In totaal noemen de tekstbordjes in deze zalen meer dan honderd mensen."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.3"
-msgid "The line passed more than forty other displays on the way. Leave the tour, and the halls are yours to walk. Every piece has its label, and its people are named on it. Thank you for taking the tour."
-msgstr "Onderweg passeerde de lijn meer dan veertig andere displays. Verlaat de rondleiding, en je kunt vrij door de zalen lopen. Elk object heeft zijn tekstbordje, en daarop staan de mensen die erbij horen. Bedankt dat je de rondleiding hebt gevolgd."
+msgid "The line passed more than forty other displays on the way. Leave the tour, and the halls are yours to walk. Every piece has a label that names the people associated with it, where their names are known. Thank you for taking the tour."
+msgstr "Onderweg passeerde de lijn meer dan veertig andere displays. Verlaat de rondleiding, en je kunt vrij door de zalen lopen. Elk object heeft een tekstbordje met de namen van de mensen die erbij horen, voor zover hun namen bekend zijn. Bedankt dat je de rondleiding hebt gevolgd."
 
 #: tour-black
 #. Title of a guided tour.
@@ -14140,8 +14560,8 @@ msgstr "Een camera bij de deur"
 #: tour-black
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.cathode-ray-tube.text.1"
-msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 60 times."
-msgstr "Kijk naar het scherm. De heldere band die eroverheen omlaag loopt, is waar één elektronenbundel net zijn lijnen heeft getekend. Het model vertraagt hem ongeveer 60 keer."
+msgid "Look at the screen. The bright band moving down it is where one beam of electrons has just drawn its lines. The model slows it about 75 times."
+msgstr "Kijk naar het scherm. De heldere band die eroverheen omlaag loopt, is waar één elektronenbundel net zijn lijnen heeft getekend. Het model vertraagt hem ongeveer 75 keer."
 
 #: tour-black
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -16968,6 +17388,132 @@ msgstr "Emmett Leith haalde hem dat jaar naar de Willow Run Laboratories van de 
 msgctxt "person.juris-upatnieks.about.3"
 msgid "From 1973 to 1993 he worked at the University of Michigan, at the Environmental Research Institute and then in electrical and computer engineering. He held 19 United States patents and received the Emmett N. Leith Medal in 2010."
 msgstr "Van 1973 tot 1993 werkte hij aan de University of Michigan, bij het Environmental Research Institute en daarna bij elektrotechniek en computertechniek. Hij had 19 Amerikaanse octrooien en ontving in 2010 de Emmett N. Leith Medal."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.1"
+msgid "Born in Sochi, he graduated in 1954 from the Leningrad Institute of Fine Mechanics and Optics, now ITMO University, and joined the State Optical Institute. He was a professor at his old institute from 1980 to 1988, and lectured there on holography from 1996."
+msgstr "Geboren in Sotsji studeerde hij in 1954 af aan het Leningrads Instituut voor Fijnmechanica en Optica, nu de ITMO-universiteit, en ging hij naar het Staatsinstituut voor Optica. Van 1980 tot 1988 was hij hoogleraar aan zijn oude instituut, en vanaf 1996 gaf hij er colleges holografie."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.2"
+msgid "He recalled a story by Ivan Efremov in which archaeologists find a plate with a face that seems alive in its depth, and asked himself whether optics could make one. Dennis Gabor's work was unknown to him when he began. His paper cites it."
+msgstr "Hij herinnerde zich een verhaal van Ivan Jefremov waarin archeologen een plaat vinden met een gezicht dat in de diepte van de plaat lijkt te leven, en vroeg zich af of de optica zoiets kon maken. Het werk van Dennis Gabor kende hij niet toen hij begon. Zijn artikel citeert het."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.3"
+msgid "He wrote that senior scientists opposed him, and that the academician Vladimir Linnik recommended the paper for publication. His standing improved, by his account, when Emmett Leith and Juris Upatnieks made holography widely known in 1964."
+msgstr "Hij schreef dat hooggeplaatste wetenschappers zich tegen hem keerden, en dat het academielid Vladimir Linnik het artikel voor publicatie aanbeval. Zijn positie verbeterde, naar eigen zeggen, toen Emmett Leith en Juris Upatnieks de holografie in 1964 algemeen bekend maakten."
+
+#: people
+#. About Yuri Denisyuk, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yuri-denisyuk.about.4"
+msgid "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992."
+msgstr "Hij kreeg in 1970 de Leninprijs. In 1983 kregen hij en Leith beiden de Dennis Gabor Award van SPIE. Vanaf 1988 leidde hij een laboratorium aan het Ioffe-instituut en hield hij functies aan het Staatsinstituut voor Optica. In 1992 werd hij volwaardig academielid."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.1"
+msgid "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates."
+msgstr "Ze werkte in het laboratorium voor wetenschappelijke fotografie van het Staatsinstituut voor Optica in Leningrad. Het dagboek van Yuri Denisyuk over zijn hologrammen begint op 17 juli 1959 met een notitie over een gesprek met haar over de onderlaag van de platen."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.2"
+msgid "Sean Johnston writes that the two tried some 200 emulsion recipes together. She went on with the work, and Denisyuk credits her with LOI-2, a plate for holograms. Alexander Akilov writes that she led the chemists who made it."
+msgstr "Sean Johnston schrijft dat de twee samen zo'n 200 emulsierecepten probeerden. Zij zette het werk voort, en Denisyuk schrijft LOI-2, een plaat voor hologrammen, aan haar toe. Alexander Akilov schrijft dat zij de chemici leidde die de plaat maakten."
+
+#: people
+#. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.iva-protas.about.3"
+msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
+msgstr "Denisyuk noemde R. R. Protas als medeauteur van het artikel uit 1963. Staselko vermeldde hetzelfde deel en dezelfde pagina, maar schreef I. R. Protas en 1964. Hij noemde haar Iva Ruvimovna en Sean Johnston noemde haar Rebekka. De teksten verklaren het verschil in namen niet."
+
+#: people
+#. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.yulia-krakau.about.1"
+msgid "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3."
+msgstr "Ze werkte naast Iva Protas in het laboratorium voor wetenschappelijke fotografie van het Staatsinstituut voor Optica in Leningrad. Een geschiedenis van de holografie in Rusland, in 2024 op Habr ondertekend door alexandrakilov, schrijft de eerste Sovjetplaten voor hologrammen, Mikrat VR, LOI-2 en LOI-3, aan de twee toe."
+
+#: people
+#. About Edmond Noaillon, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.edmond-noaillon.about.1"
+msgid "His full name was Edmond Henri Victor Noaillon. His patent, applied for in Belgium on 27 December 1927, shows a cinema with stepped seats and a grid of slanting bands before the screen. The grid swings about the point where the bands meet."
+msgstr "Zijn volledige naam was Edmond Henri Victor Noaillon. Zijn octrooi, aangevraagd in België op 27 december 1927, toont een bioscoop met oplopende stoelen en een rooster van schuine banden voor het doek. Het rooster zwaait om het punt waar de banden samenkomen."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.1"
+msgid "Barry Blundell writes that his barrier of wires weighed about six tons and hung before a screen of 5 by 3 metres. He described the cinema in the journal American Cinematographer in May 1941. War closed it in June."
+msgstr "Barry Blundell schrijft dat zijn barrière van draden ongeveer zes ton woog en voor een doek van 5 bij 3 meter hing. Ivanov beschreef de bioscoop in mei 1941 in het tijdschrift American Cinematographer. In juni sloot de oorlog haar."
+
+#: people
+#. About Semyon Ivanov, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.semyon-ivanov.about.2"
+msgid "Blundell names B. T. Ivanov, E. F. Savchenko and N. A. Valyus as Semyon Ivanov's co-workers."
+msgstr "Als zijn medewerkers noemt Blundell B. T. Ivanov, E. F. Savchenko en N. A. Valyus."
+
+#: people
+#. About Victor Komar, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.victor-komar.about.1"
+msgid "He worked at NIKFI, the institute of cinema and photography in Moscow, and described the research with O. I. Ioshin in the SMPTE Journal in 1980. Eduardo Kac writes that by Yuri Denisyuk's account of 1990 it had been cut short for want of money."
+msgstr "Hij werkte bij NIKFI, het instituut voor film en fotografie in Moskou, en beschreef het onderzoek in 1980 met O. I. Ioshin in het SMPTE Journal. Eduardo Kac schrijft dat het volgens Yuri Denisyuk, die hem dat in 1990 vertelde, door geldgebrek was afgebroken."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.1"
+msgid "Born in Saint Petersburg, he worked at the Technological Institute there until 1917. He began in 1902 to try cathode ray tubes for pictures. Drums of mirrors scanned the scene at the sending end, so only his receiver was electronic."
+msgstr "Geboren in Sint-Petersburg, werkte hij daar tot 1917 aan het Technologisch Instituut. Vanaf 1902 probeerde hij kathodestraalbuizen voor beelden. Trommels met spiegels tastten aan de zendkant het beeld af, dus alleen zijn ontvanger was elektronisch."
+
+#: people
+#. About Boris Rosing, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.boris-rosing.about.2"
+msgid "He was arrested in 1931 and exiled to the north for three years. He died in Arkhangelsk."
+msgstr "Hij werd in 1931 gearresteerd en voor drie jaar naar het noorden verbannen. Hij stierf in Archangelsk."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.1"
+msgid "Born in Murom in 1888 or 1889, as the sources differ, he graduated in Saint Petersburg in 1912. He settled in the United States in 1919, joined Westinghouse in 1920 and moved to RCA in 1929. He died in 1982."
+msgstr "Geboren in Moerom in 1888 of 1889, want de bronnen verschillen, studeerde hij in 1912 af in Sint-Petersburg. Hij vestigde zich in 1919 in de Verenigde Staten, kwam in 1920 bij Westinghouse en ging in 1929 naar RCA. Hij stierf in 1982."
+
+#: people
+#. About Vladimir Zworykin, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.vladimir-zworykin.about.2"
+msgid "He and Philo Farnsworth both claimed electronic television. The Indiana Historical Bureau writes that the Patent Office ruled for Farnsworth against RCA. The memoir of the National Academy of Sciences credits Zworykin with the iconoscope, a camera tube, and does not name Farnsworth."
+msgstr "Hij en Philo Farnsworth eisten allebei de elektronische televisie op. Het Indiana Historical Bureau schrijft dat het octrooibureau Farnsworth gelijk gaf tegen RCA. Het levensbericht van de National Academy of Sciences schrijft de iconoscoop, een camerabuis, aan Zworykin toe en noemt Farnsworth niet."
+
+#: people
+#. About Henry Round, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.henry-round.about.1"
+msgid "He was an assistant to Guglielmo Marconi. His note of 24 lines, in Electrical World in February 1907, was signed from New York. It reported a bright glow from a crystal of carborundum. Nikolay Zheludev found nothing more by him on the subject."
+msgstr "Hij was assistent van Guglielmo Marconi. Zijn bericht van 24 regels, in Electrical World van februari 1907, was ondertekend in New York. Het meldde een heldere gloed in een kristal van carborundum. Nikolay Zheludev vond verder niets van hem over het onderwerp."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.1"
+msgid "He worked at a radio laboratory in Nizhny Novgorod and later as a technician in Leningrad. He published on the glow from 1927. A patent filed that year, for a light relay, meant it for fast signals and for sending pictures."
+msgstr "Hij werkte in een radiolaboratorium in Nizjni Novgorod en later als technicus in Leningrad. Vanaf 1927 publiceerde hij over de gloed. Een octrooi dat hij dat jaar aanvroeg, op een lichtrelais, bedoelde die voor snelle signalen en het versturen van beelden."
+
+#: people
+#. About Oleg Losev, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.oleg-losev.about.2"
+msgid "The Ioffe Institute gave him a candidate's degree, comparable to a PhD, without a thesis in 1938. He died during the siege of Leningrad."
+msgstr "Het Ioffe-instituut gaf hem in 1938 zonder proefschrift de graad van kandidaat in de wetenschappen, vergelijkbaar met een doctoraat. Hij stierf tijdens het beleg van Leningrad."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.1"
+msgid "He worked with Yuri Denisyuk at the State Optical Institute in Leningrad. Sean Johnston credits him with the pulsed lasers that made portraits of people possible in the late 1960s."
+msgstr "Hij werkte met Yuri Denisyuk aan het Staatsinstituut voor Optica in Leningrad. Sean Johnston schrijft hem de pulslasers toe die eind jaren 1960 portretten van mensen mogelijk maakten."
+
+#: people
+#. About Dmitry Staselko, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
+msgctxt "person.dmitry-staselko.about.2"
+msgid "A history on Habr credits him and Arkady Smirnov with the beginnings of such portraits. In 2011 he published an account of the first holograms from Denisyuk's laboratory diary."
+msgstr "Een geschiedenis op Habr schrijft het begin van zulke portretten toe aan hem en Arkady Smirnov. In 2011 publiceerde hij een verslag van de eerste hologrammen, naar het laboratoriumdagboek van Denisyuk."
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.

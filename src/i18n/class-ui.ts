@@ -25,6 +25,7 @@ export const classUi = {
   'teach.title': 'Classroom activities with light and displays',
   'teach.intro': 'Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately.',
   'teach.trial': 'Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils.',
+  'teach.report': 'Have you tried an activity with a class? Write to {email} and tell us how it went.',
   'teach.shape': 'Open a bright shape on black',
   'teach.start': 'Where to start',
   'teach.list': 'Activities',

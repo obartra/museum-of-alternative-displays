@@ -38,6 +38,7 @@ import { activities, teach } from '../src/teaching';
 import { hasTeaching, inClass, notesFor, pupilPage, pupilPath } from '../src/classroom';
 import { classSources } from '../src/data/class';
 import { facts } from '../src/data/facts';
+import { helped } from '../src/data/helped';
 import { STATUS_LABEL } from '../src/data/schema';
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -312,13 +313,15 @@ ${ways}`,
     body: `<h1>${esc(w.ui('nav.about'))}</h1>
 <p>${esc(w.ui('about.lead'))}</p>
 ${teacherLink ? `<p>${teacherLink} · ${esc(w.ui('teach.about'))}</p>` : ''}
+<h2>${esc(w.ui('about.began'))}</h2><p>${rich(w.ui('about.began.1'), { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
 <h2>${esc(w.ui('about.piece'))}</h2><p>${esc(w.ui('about.piece.1'))}</p>
 <h2>${esc(w.ui('about.sourced'))}</h2><p>${esc(w.ui('about.sourced.1'))}</p><p>${esc(w.ui('about.sourced.3'))}</p>
 <h2>${esc(w.ui('about.pictures'))}</h2><p>${esc(w.ui('about.pictures.1'))}</p><p>${esc(w.ui('about.pictures.2'))}</p><p>${esc(w.ui('about.pictures.archive'))}</p>
 <h2>${esc(w.ui('about.room'))}</h2><p>${esc(w.ui('about.room.1'))}</p><p>${esc(w.ui('about.room.2'))}</p><p>${esc(w.ui('about.room.3'))}</p>
 <h2>${esc(w.ui('about.corrections'))}</h2><p>${rich(w.ui('about.corrections.1'), { a: `${REPO}/issues`, b: REPO })}</p>
+<h2>${esc(w.ui('about.helped'))}</h2>${helped.map((x) => `<p>${rich(w.ui(x.key), { a: x.url })}</p>`).join('')}
 <h2>${esc(w.ui('about.licence'))}</h2><p>${rich(w.ui('about.licence.1', { name: AUTHOR }), { a: LICENCE })}</p><p>${esc(w.ui('about.licence.2'))}</p>
-<p>${rich(w.ui('about.thanks'), { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
+<p>${esc(w.ui('about.thanks'))}</p>
 <p>${esc(w.ui('about.author', { name: AUTHOR }))}</p>
 <p>${esc(w.ui('about.counted'))}</p>
 ${ways}`,
@@ -497,7 +500,7 @@ function forAgents(site: string): { fileName: string; source: string }[] {
   const map = [
     '# Museum of Alternative Displays',
     '',
-    `> ${en['site.description']} Every piece is a working 3D model that shows the time of day, with a sourced label: how it makes a picture, its history, what it is good at and where it fails, and the people behind it.`,
+    `> ${en['site.description']} Every piece is a working 3D model with a sourced label: how it makes a picture, its history, what it is good at and where it fails, and the people behind it.`,
     '',
     'The museum is free and runs in a browser. Every address below also serves the label as plain HTML. The full text of every label, in English, is in [llms-full.txt](' + site + 'llms-full.txt). The museum is also in Catalan, Spanish, Portuguese, German, French, Italian, Dutch, Polish, Russian, Esperanto, Japanese, Korean and Chinese.',
     '',

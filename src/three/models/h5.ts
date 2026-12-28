@@ -838,7 +838,7 @@ export function photochromicPaint(): Built {
   return {
     root, inDark: 'vanishes', view: [12, 12], surface: s.canvas,
     views: {
-      paint: { at: [0.94, 1.25, 2.56], to: [-0.08, 0.76, 0.08], fov: 41 },
+      paint: { at: [0.94, 1.25, 2.72], to: [0.02, 0.76, 0.08], fov: 45 },
       study: { at: [2.27, 1.23, 1.62], to: [0.05, 0.81, 0.10], fov: 43 },
     },
     update: ({ t, view }) => {

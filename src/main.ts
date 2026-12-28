@@ -10,6 +10,7 @@ import { esc } from './html';
 import { byName, comma, count, langNow, rich, said, standIn, t, tx, useLang, wanted } from './i18n';
 import { langMenu, wireLangMenu } from './langmenu';
 import { facts } from './data/facts';
+import { helped } from './data/helped';
 import { exhibitAt, weekAt, weeklyFacts } from './data/week';
 import { sounds } from './data/sounds';
 import { soundSection, wireSounds } from './sound';
@@ -23,7 +24,7 @@ import { findKept, greet, hush, justAsked, keepTrail, preview, resumed, spokenMi
 import { classVisit, goTo, langOfAddress, leaveAsSent, pictureAddress, link, nameNow, settle, typedPath, wirePlaces } from './place';
 import { viewsOf } from './data/views';
 import { archiveCount, archiveSection, creditsList, wireArchive } from './archive';
-import { elsewhereItem, lifeOf, portraitCredit, sourceItems } from './profile';
+import { elsewhereItem, lifeOf, portraitCredit, portraitEmail, sourceItems } from './profile';
 import { appFoot, appHtml, wireApp } from './app';
 import { keepHtml, showKeep, wireKeep } from './keep';
 import { AUTHOR, LICENCE, REPO } from './site';
@@ -752,7 +753,7 @@ ${step === undefined ? '' : visitBand(step)}
   const caption = document.getElementById('stage-say')!;
   const say = (on: boolean) => {
     const d = live ? stage?.inDark : undefined;
-    note.textContent = !on && d === 'vanishes' ? t('stage.note.vanishes') : on && d === 'better' ? t('stage.note.better') : '';
+    note.textContent = !on && d === 'vanishes' ? t('stage.note.vanishes') : !on && d === 'town' ? t('stage.note.town') : on && d === 'better' ? t('stage.note.better') : '';
   };
   /** Look from one of the piece's own places. The same button again, or null, goes back to the whole piece. */
   let selected = places.find(v => v.id === params.get('view'))?.id ?? null;
@@ -1176,6 +1177,8 @@ function about(): void {
   <div class="pagehead"><h1 class="title">${tx('nav.about')}</h1><p class="lead">${tx('about.lead')}</p></div>
   <div class="split">
     <section class="stack prose" style="--gap: 12px">
+      <h2 class="h-sec">${tx('about.began')}</h2>
+      <p>${rich('about.began.1', { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
       <h2 class="h-sec">${tx('about.piece')}</h2>
       <p>${tx('about.piece.1')}</p>
       <p><a href="${link('teach')}" data-reload>${tx('teach.nav')}</a> · ${tx('teach.about')}</p>
@@ -1192,10 +1195,13 @@ function about(): void {
       ${held ? `<h2 class="h-sec">${tx('about.credits')}</h2><p>${tx('about.credits.1', { n: held })}</p>${creditsList()}` : ''}
       <h2 class="h-sec">${tx('about.corrections')}</h2>
       <p>${rich('about.corrections.1', { a: `${REPO}/issues`, b: REPO })}</p>
+      <h2 class="h-sec">${tx('about.helped')}</h2>
+      ${helped.map((x) => `<p>${rich(x.key, { a: x.url })}</p>`).join('')}
       <h2 class="h-sec">${tx('about.licence')}</h2>
       <p>${rich('about.licence.1', { a: LICENCE }, { name: AUTHOR })}</p>
       <p>${tx('about.licence.2')}</p>
-      <p class="small muted">${rich('about.thanks', { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p>
+      <p>${tx('about.removal.1', { email: portraitEmail }).replace(portraitEmail, `<a href="mailto:${portraitEmail}">${portraitEmail}</a>`)}</p>
+      <p class="small muted">${tx('about.thanks')}</p>
       <p class="small muted">${tx('about.author', { name: AUTHOR })}</p>
       <p class="small muted">${tx('about.counted')}</p>
       ${changedOn()}

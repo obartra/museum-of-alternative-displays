@@ -20,6 +20,7 @@ import { captions, captionRoom, cueLead, restHold } from '../src/data/captions';
 import { tourFault, tours, mark, spoken } from '../src/data/tours';
 import { trails } from '../src/data/trails';
 import { visit } from '../src/data/visit';
+import { helped } from '../src/data/helped';
 import { media } from '../src/data/media';
 import { views } from '../src/data/views';
 import { builders } from '../src/three/models';
@@ -96,6 +97,12 @@ for (const [id, c] of Object.entries(people)) {
   if (new Set(visit).size !== visit.length) errors.push('short visit: a piece is a stop twice');
   if (visit.some((_, n) => !(`visit.note.${n + 1}` in en)) || `visit.note.${visit.length + 1}` in en) errors.push('short visit: there must be one sentence visit.note.N for each stop, and no more');
 }
+// everyone thanked on the About page has a sentence, and every such sentence is shown
+{
+  const written = Object.keys(en).filter((k) => /^about\.helped\.\d+$/.test(k));
+  if (written.join() !== helped.map((x) => x.key).join()) errors.push('about: the sentences about.helped.N and the list in src/data/helped.ts must be the same, in the same order');
+  for (const x of helped) if (!/^https:\/\//.test(x.url) || !/\{a\}.+\{\/a\}/.test(en[x.key])) errors.push(`about: ${x.key} needs an https address and an {a}link{/a}`);
+}
 // A stale script disables playback until it is recorded again. For a current
 // recording, check the actual caption boundaries, including changes of wording
 // between cues that leave the count alone.
@@ -168,11 +175,11 @@ for (const tour of tours) {
   const stops = tour ? tour.parts.map((p) => p.id).filter((id) => people[id]) : [];
   const named = new Set(Object.values(people).flatMap((c) => c.people.flatMap((e) => e.who)));
   const women = new Set(stops.flatMap((id) => people[id].people.flatMap((e) => e.she ?? [])));
-  const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
-  const at = /\b([A-Za-z]+) women are named at these ([a-z]+) stops\b/.exec(said);
+  const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five'];
+  const at = /\bThe labels at these ([a-z]+(?:-[a-z]+)?) stops name ([a-z]+(?:-[a-z]+)?) women\b/i.exec(said);
   if (tour && !at) errors.push('tour women: its closing words no longer count the women at its stops, so nothing here holds them to the labels');
-  if (at && WORDS[women.size] !== at[1].toLowerCase()) errors.push(`tour women: it says ${at[1].toLowerCase()} women are named at its stops, and the labels there name ${women.size}`);
-  if (at && WORDS[stops.length] !== at[2]) errors.push(`tour women: it says it has ${at[2]} stops, and it has ${stops.length}`);
+  if (at && WORDS[women.size] !== at[2].toLowerCase()) errors.push(`tour women: it says ${at[2].toLowerCase()} women are named at its stops, and the labels there name ${women.size}`);
+  if (at && WORDS[stops.length] !== at[1].toLowerCase()) errors.push(`tour women: it says it has ${at[1]} stops, and it has ${stops.length}`);
   if (/\bmore than a hundred people\b/.test(said) && named.size <= 100) errors.push(`tour women: it says the labels name more than a hundred people, and they name ${named.size}`);
   // the blue line counts its people the same way: the names its trail picks from the labels at its stops
   const blue = tours.find((t) => t.id === 'black'), told = blue ? blue.parts.flatMap((p) => p.text).join(' ') : '';
@@ -522,7 +529,11 @@ for (const file of existsSync(localeDir) ? readdirSync(localeDir).filter((f) => 
   }
   for (const tour of tours) {
     const own = loc.tours?.[tour.id];
-    if (!own) { later(`tour ${tour.id}`); continue; }
+    if (!own) {
+      if (tour.id === 'women') say(`tour ${tour.id}: missing or incomplete translation`);
+      else later(`tour ${tour.id}`);
+      continue;
+    }
     for (const part of tour.parts) {
       const x = own.parts[part.id];
       if (!x?.title?.trim() || x.text?.length !== part.text.length || x.text.some((line) => !line?.trim())) { say(`tour ${tour.id}, ${part.id}: should have a title and ${part.text.length} paragraphs, as the English has`); continue; }

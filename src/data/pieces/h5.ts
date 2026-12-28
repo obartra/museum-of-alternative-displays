@@ -82,14 +82,14 @@ export const h5: Piece[] = [
     year: 1969, yearText: '1969 to 1974', origin: 'S. K. Deb, work on tungsten oxide films. Sources date it 1969, 1973 and 1974',
     status: 'niche', statusNote: 'Common as dimming mirrors and windows. As a display it is a printed label, not a screen.',
     principle: 'reflects', needs: ['daylight', 'unpowered'],
-    lead: 'This film changes colour when a small voltage pushes charged atoms into it, and it keeps the new colour with the power off.',
+    lead: 'This film changes colour when a small voltage moves ions into or out of it, and it keeps the new colour with the power off.',
     how: [
-      'An electrochromic material darkens when a voltage pushes ions, electrically charged atoms, into it. It clears when the voltage pulls them out again. Tungsten oxide is the classic example. The film is closer to a battery than to a screen. Charging colours it, and it holds the colour when the circuit is open.',
+      'In tungsten oxide, a classic electrochromic material, a voltage drives ions, electrically charged atoms or molecules, into the film and it darkens. Reversing the voltage pulls the ions out and clears it. The film is closer to a battery than to a screen. Charging colours it, and it holds the colour when the circuit is open.',
       'The common uses are not displays at all: car mirrors that dim themselves, and aircraft windows that darken when a passenger presses a button. Printed onto paper or plastic, the same chemistry makes simple indicators and labels.',
     ],
     good: ['Keeps its colour with no power', 'Can be printed like ink on paper or film', 'Runs from a very low voltage'],
     bad: ['Is slow: a change takes seconds', 'Shows fixed shapes, not a grid of pixels', 'Offers only a few colours'],
-    look: 'The model is a printed label that shows the minutes in printed bars. Wait for the minute to change: the old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label is the same film on glass.',
+    look: 'The model is a printed label that shows the minutes in printed bars. Wait for the minute to change: the old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label works on the same principle, controlling the light that passes through it.',
     sources: [wiki('Electrochromic', 'Electrochromism'), src('paper', 'Mortimer, Electrochromic Materials, Annual Review of Materials Research (2011)', 'https://doi.org/10.1146/annurev-matsci-062910-100344')],
   },
   {

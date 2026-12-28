@@ -499,6 +499,61 @@ export const personLinks: Record<string, PersonLink> = {
     "label": "Dennis Gabor, Wikipedia",
     "kind": "biography"
   },
+  "Yuri Denisyuk": {
+    "url": "https://www.optica.org/History/Biographies/bios/Yuri_N_Denisyuk",
+    "label": "Yuri N. Denisyuk, Biographies, Optica",
+    "kind": "biography"
+  },
+  "Edmond Noaillon": {
+    "url": "https://patents.google.com/patent/US1772782A/en",
+    "label": "Noaillon, US patent 1,772,782",
+    "kind": "record"
+  },
+  "Semyon Ivanov": {
+    "url": "https://www.bcs.org/articles-opinion-and-research/glasses-free-3d/",
+    "label": "Glasses-free 3D, BCS, on the cinema of Semyon Ivanov",
+    "kind": "record"
+  },
+  "Victor Komar": {
+    "url": "https://ekac.org/holotime.blimp.html",
+    "label": "Kac, Beyond the Spatial Paradigm, on the films of Victor Komar",
+    "kind": "record"
+  },
+  "Boris Rosing": {
+    "url": "https://www.rfcafe.com/references/radio-electronics/boris-rosing-radio-electronics-april-1966.htm",
+    "label": "Inventors of Radio: Boris Rosing, Radio-Electronics (1966)",
+    "kind": "biography"
+  },
+  "Vladimir Zworykin": {
+    "url": "https://nap.nationalacademies.org/read/11807/chapter/21",
+    "label": "Vladimir Kosma Zworykin, National Academy of Sciences",
+    "kind": "biography"
+  },
+  "Henry Round": {
+    "url": "https://museufaraday.ist.utl.pt/HistTecnology/LED_100_years_of_optoelectronics__2_.pdf",
+    "label": "Zheludev, The life and times of the LED, on Henry Round",
+    "kind": "record"
+  },
+  "Oleg Losev": {
+    "url": "https://par.nsf.gov/servlets/purl/10191837",
+    "label": "Weisbuch, On The Search for Efficient Solid State Light Emitters, on Oleg Losev",
+    "kind": "record"
+  },
+  "Dmitry Staselko": {
+    "url": "https://habr.com/ru/articles/827110/",
+    "label": "Развитие голографии в России (Holography in Russia), Habr, on the work of Dmitry Staselko",
+    "kind": "record"
+  },
+  "Iva Protas": {
+    "url": "https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf",
+    "label": "Staselko, Юрий Николаевич Денисюк. Как это было, 2011, on the work of Iva Protas",
+    "kind": "record"
+  },
+  "Yulia Krakau": {
+    "url": "https://habr.com/ru/articles/827110/",
+    "label": "Развитие голографии в России (Holography in Russia), Habr, on the work of Yulia Krakau",
+    "kind": "record"
+  },
   "Juris Upatnieks": {
     "url": "https://en.wikipedia.org/wiki/Juris_Upatnieks",
     "label": "Juris Upatnieks, Wikipedia",

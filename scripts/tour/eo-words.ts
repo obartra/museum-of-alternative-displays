@@ -1,5 +1,6 @@
 /** Pronunciation hints only. The museum always shows the translator's original text. */
 const names: Record<string, string> = {
+  'Yuri': 'Juri', 'Denisyuk': 'Denisjuk', 'Yulia': 'Julia', 'Krakau': 'Krakaŭ', 'Dmitry': 'Dmitri',
   'J. D.': 'jo do', 'S. K.': 'so ko', 'G. Godfrey': 'go Godfri',
   'MIT': 'mo i to', 'IBM': 'i bo mo', 'NASA': 'Nasa', 'CAVE': 'Kejv', 'SIGGRAPH': 'Sigraf',
   'MikroLED-muro': 'mikroled muro', 'LED-muro': 'led muro', 'mikroLED-o': 'mikroledo',
@@ -26,6 +27,10 @@ const names: Record<string, string> = {
   'Walter': 'Valter', 'Hess': 'Hes', 'Willis': 'Vilis', 'Black': 'Blek', 'White': 'Ŭajt',
   'Imitates': 'Imitejts', 'Sutherland': 'Saderlend', 'Sproull': 'Spraŭl', 'Achilefu': 'Aĉilefu',
   'Washington': 'Vaŝington',
+  'Sachiko Kodama': 'Saĉiko Kodama', 'Minako Takeno': 'Minako Takeno',
+  'Protrude, Flow': 'Protrud Floŭ', 'Amani Alkayyali': 'Amani Alkajali',
+  'Jaylin Herskovitz': 'Ĝejlin Herskovic', 'UbiChromics': 'Jubikromiks',
+  'Landsat': 'Landsat', 'Lotte': 'Lote',
 };
 
 const unit = ['', 'unu', 'du', 'tri', 'kvar', 'kvin', 'ses', 'sep', 'ok', 'naŭ'];

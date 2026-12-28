@@ -86,6 +86,23 @@ const HEAD = (code: string) => `Translation of the Museum of Alternative Display
 
 function build(drafts: boolean): void {
   const list = slots(), listed = linguas(), all = stems();
+  // The published women's tour is one complete story. A missing or outdated paragraph must never
+  // silently remove the tour from a shipped language or play alongside a different English source.
+  const women = list.filter(s => s.key.startsWith('tour.women.'));
+  const problems: string[] = [];
+  for (const stem of listed) {
+    if (!all.includes(stem)) { problems.push(`po/LINGUAS names ${stem}, and there is no po/${stem}.po`); continue; }
+    const book = readLanguage(stem);
+    for (const s of women) {
+      const e = book.entries.get(s.key);
+      if (!e || !e.str[0]?.trim() || e.str.length !== 1 || e.fuzzy || e.msgid !== s.en)
+        problems.push(`${stem}: missing or stale ${s.key}`);
+    }
+  }
+  const template = read(`${PO}/museum.pot`);
+  for (const s of women) if (template.entries.get(s.key)?.msgid !== s.en)
+    problems.push(`museum.pot: missing or stale ${s.key}`);
+  if (problems.length) throw new Error('Women’s tour catalogue validation failed:\n' + problems.join('\n'));
   const classes = `${OUT}/classroom`;
   mkdirSync(classes, { recursive: true });
   const made = new Set<string>();

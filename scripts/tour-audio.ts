@@ -250,7 +250,8 @@ for (const lang of langs) {
     const file = `${String(x.n).padStart(2, '0')}-${x.part}.${mark(`${m} ${voice} ${config.model} ${recipe}`).slice(0, 6)}.mp3`;
     mkdirSync(dir, { recursive: true });
     let got;
-    try { got = await assemble(raw, x.text, x.stop, `${dir}/${file}`, work); }
+    // Check the encoded peak too, as MP3 encoding can overshoot the sample limiter.
+    try { got = await assemble(raw, x.text, x.stop, `${dir}/${file}`, work, x.tour === 'women'); }
     catch (err) { note(`${lang}, ${x.part}: ${(err as Error).message}`); refusedFor.push(lang); rmSync(`${dir}/${file}`, { force: true }); continue; }
     if (was && was.file !== file) rmSync(`${dir}/${was.file}`, { force: true });
     // when each caption of these words begins. A recording without the times is still a recording: it plays without captions
