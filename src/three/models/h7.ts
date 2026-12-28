@@ -623,20 +623,27 @@ export function hologram(): Built {
 interface Replay { [name: string]: THREE.IUniform; uFrame: THREE.IUniform<THREE.Matrix4>; uHome: THREE.IUniform<THREE.Vector3>; uLamp: THREE.IUniform<THREE.Vector3>; uGain: THREE.IUniform<number> }
 const REPLAY_VERTEX = /* glsl */ `
   uniform mat4 uFrame; uniform vec3 uHome, uLamp;
-  varying vec3 vX, vE, vN; varying vec2 vUv; varying float vWave;
+  varying vec3 vX, vE, vN, vS; varying vec2 vUv; varying float vWave;
   const float INDEX = 1.52, SHRINK = 0.012;
   vec3 inside(vec3 d) { return vec3(d.xy, sign(d.z) * sqrt(INDEX * INDEX - dot(d.xy, d.xy))); }
   void main() {
     vUv = uv; vN = mat3(uFrame) * mat3(modelMatrix) * normal;
     vX = (uFrame * modelMatrix * vec4(position, 1.0)).xyz; vE = (uFrame * vec4(cameraPosition, 1.0)).xyz;
     vec3 sight = vE - vX, vP = vX + sight * (-vX.z / max(sight.z, 1e-4));
-    // the layers of the plate, in units of the wave they were made with. A little of their depth is lost in the drying
-    vec3 layers = inside(normalize(vE - vX)) - inside(normalize(vP - uHome)); layers.z /= 1.0 - SHRINK;
-    vec3 lit = inside(normalize(vP - uLamp));
-    float k = -dot(layers, layers) / (2.0 * dot(lit, layers));
-    vWave = 546.0 / k;
-    vec2 t = lit.xy + layers.xy / k; vec3 leaves = vec3(t, sqrt(max(1.0 - dot(t, t), 0.02)));
-    vec3 seen = vP - normalize(leaves) * distance(vP, vX);
+    // the layers of the plate, in units of the wave they were made with. A little of their depth is lost in the drying.
+    // The place that sends this point to the eye is found in five steps, because it moves as the picture slips
+    vec3 seen = vX;
+    for (int i = 0; i < 5; i++) {
+      vec3 layers = inside(normalize(vP - vX)) - inside(normalize(vP - uHome)); layers.z /= 1.0 - SHRINK;
+      vec3 lit = inside(normalize(vP - uLamp));
+      float k = -dot(layers, layers) / (2.0 * dot(lit, layers));
+      vWave = 546.0 / k;
+      vec2 t = lit.xy + layers.xy / k; vec3 leaves = vec3(t, sqrt(max(1.0 - dot(t, t), 0.02)));
+      seen = vP - normalize(leaves) * distance(vP, vX);
+      vec3 to = vE - seen, next = seen + to * (-seen.z / max(to.z, 1e-4));
+      if (i < 4) vP.xy = clamp(next.xy, vec2(-0.75, 0.4), vec2(0.75, 1.7));
+    }
+    vS = seen;
     gl_Position = projectionMatrix * viewMatrix * inverse(uFrame) * vec4(seen, 1.0);
   }`;
 function replay(u: Replay, part: 'doll' | 'stage' | 'veil', map?: THREE.Texture, dolls: THREE.Vector4[] = []): THREE.ShaderMaterial {
@@ -645,7 +652,7 @@ function replay(u: Replay, part: 'doll' | 'stage' | 'veil', map?: THREE.Texture,
     vertexShader: REPLAY_VERTEX,
     fragmentShader: /* glsl */ `
       uniform vec3 uHome, uLamp; uniform float uGain; uniform sampler2D uMap; uniform vec4 uDolls[DOLLS];
-      varying vec3 vX, vE, vN; varying vec2 vUv; varying float vWave;
+      varying vec3 vX, vE, vN, vS; varying vec2 vUv; varying float vWave;
       // the colour of one wavelength as a screen can show it, already weaker where the eye is weaker
       vec3 colour(float w) {
         vec3 c = mix(vec3(0.0, 0.05, 0.16), vec3(0.008, 0.31, 0.15), smoothstep(478.0, 502.0, w));
@@ -657,11 +664,13 @@ function replay(u: Replay, part: 'doll' | 'stage' | 'veil', map?: THREE.Texture,
       float lampOn(vec3 lamp, vec3 p) {
         vec3 d = p - lamp; float r2 = dot(d, d); d /= sqrt(r2);
         float off = 1.0 - dot(d, normalize(vec3(0.0, CENTRE, 0.0) - lamp));
-        return max(-d.z, 0.0) / 0.7071 * (dot(uHome - vec3(0.0, CENTRE, 0.0), uHome - vec3(0.0, CENTRE, 0.0)) / r2) * exp(-off * 7.0);
+        // the top rail of the holder throws its shadow down the plate when the lamp is steep
+        float rail = smoothstep(0.035, 0.065, lamp.z * (CENTRE + 0.55 - p.y) / max(lamp.y - p.y, 1e-3));
+        return rail * max(-d.z, 0.0) / 0.7071 * (dot(uHome - vec3(0.0, CENTRE, 0.0), uHome - vec3(0.0, CENTRE, 0.0)) / r2) * exp(-off * 7.0);
       }
       void main() {
         // the plate has a clear margin where the holder kept the light away, with an edge that is not quite straight
-        vec3 vP = vX + (vE - vX) * (-vX.z / max(vE.z - vX.z, 1e-4));
+        vec3 vP = vS + (vE - vS) * (-vS.z / max(vE.z - vS.z, 1e-4));
         vec2 e = vec2(0.622, 0.522) - abs(vP.xy - vec2(0.0, CENTRE));
         float edge = smoothstep(0.0, 0.008, min(e.x + 0.0014 * sin(vP.y * 13.0), e.y + 0.0011 * sin(vP.x * 11.0 + 1.0)));
         float now = pow(lampOn(uLamp, vP), 0.8) * edge;
@@ -669,7 +678,7 @@ function replay(u: Replay, part: 'doll' | 'stage' | 'veil', map?: THREE.Texture,
         // the emulsion itself scatters a little of the lamp, over the whole plate
         gl_FragColor = vec4((colour(vWave) * 0.03 + vec3(0.006, 0.0062, 0.0055)) * now * uGain, 1.0);
       #else
-        vec3 n = normalize(vN), toLamp = uHome - vX, toEye = normalize(vE - vX); float far = length(toLamp); toLamp /= far;
+        vec3 n = normalize(vN), toLamp = uHome - vX, toEye = normalize(vP - vX); float far = length(toLamp); toLamp /= far;
         // when the plate was made its light reached the object through the plate, and nothing outside that window was lit
         vec3 q = vX + toLamp * (-vX.z / toLamp.z); vec2 g = vec2(0.63, 0.53) - abs(q.xy - vec2(0.0, CENTRE));
         float reach = smoothstep(-0.03, 0.05, min(g.x, g.y)) * 1.7 / (far * far);
@@ -870,7 +879,11 @@ export function reflectionHologram(): Built {
   const settle = (a: number) => {
     bail.rotation.x = -a;
     const from = u.uLamp.value.copy(lampAt(a));
-    for (const { b, to } of rays) b.aim([from.x, from.y, from.z], to);
+    for (const { b, to } of rays) {
+      b.aim([from.x, from.y, from.z], to);
+      // a ray that would have to pass through the top rail is not drawn
+      (b.line.material as THREE.LineBasicMaterial).opacity = 0.16 * THREE.MathUtils.smoothstep(from.z * (y + 0.55 - to[1]) / Math.max(from.y - to[1], 1e-3), 0.035, 0.065);
+    }
   };
   settle(HOME);
   return {
