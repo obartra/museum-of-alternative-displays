@@ -1501,3 +1501,30 @@ html.embedded .piece > .stage { position: fixed; inset: 0; width: 100vw; height:
   .embed__name span { display: none; }
 }
 .embed__name:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* The reflection hologram's moving lamp and the peeled corner both use the
+   top of the picture. Let the translated hint set the height of the toolbar.
+   Keep the separate full-screen, short landscape and classroom layouts. */
+@media (min-height: 501px), (orientation: portrait) {
+  html:not(.embedded, .pupil-model) .piece > .stage:not(.is-full, .is-bare):has([data-poster="reflection-hologram"]) {
+    display: flex;
+    flex-direction: column;
+
+    .stage__hint {
+      position: static;
+      order: -1;
+      flex: none;
+      min-height: var(--key);
+      margin: var(--pt) 0 10px var(--pl);
+      overflow-wrap: anywhere;
+    }
+
+    .stage__note {
+      position: static;
+      transform: none;
+      flex: none;
+      margin: 4px auto 0;
+      text-wrap: balance;
+    }
+  }
+}
