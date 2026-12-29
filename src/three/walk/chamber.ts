@@ -14,12 +14,12 @@ export function chamber(r: RoomPlan, light: THREE.ColorRepresentation = 0xffffff
   const mouth = new THREE.Vector3(0, 1.4, 1.5), to = new THREE.Vector3(), at = new THREE.Vector3(), n = new THREE.Vector3();
   /** A stretch of wall from corner `a` along `u` and `v`, looking towards u x v, cut into squares so that the light can fall off across it. */
   const wall = (a: [number, number, number], u: [number, number, number], v: [number, number, number], base = 1, cloth = false) => {
-    const U = new THREE.Vector3(...u), V = new THREE.Vector3(...v), nu = Math.max(1, Math.ceil(U.length() / (cloth ? 0.055 : 0.45))), nv = Math.max(1, Math.ceil(V.length() / 0.45)), first = pos.length / 3;
+    const U = new THREE.Vector3(...u), V = new THREE.Vector3(...v), nu = Math.max(1, Math.ceil(U.length() / (cloth ? 0.08 : 0.45))), nv = Math.max(1, Math.ceil(V.length() / (cloth ? 0.95 : 0.45))), first = pos.length / 3;
     n.crossVectors(U, V).normalize();
     for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) {
       at.set(...a).addScaledVector(U, i / nu).addScaledVector(V, j / nv);
       // black cloth hangs in folds all round, to keep the light out
-      const s = (i / nu) * U.length(), fold = cloth ? Math.sin(s * 15) + 0.5 * Math.sin(s * 23.7 + 1.3) : 0; at.addScaledVector(n, 0.06 + 0.03 * fold); pos.push(at.x, at.y, at.z);
+      const s = (i / nu) * U.length(), fold = cloth ? Math.sin(s * 15) + 0.5 * Math.sin(s * 23.7 + 1.3) : 0; if (cloth) at.addScaledVector(n, 0.06 + 0.03 * fold); pos.push(at.x, at.y, at.z);
       to.subVectors(at, mouth); const d = Math.max(0.8, to.length()); to.divideScalar(d);
       // the open side is the lamp: it shines forward, and hardly to the sides
       const hit = Math.max(0, -to.dot(n)) * THREE.MathUtils.smoothstep(to.z, -0.45, 0.7) / (d * d);

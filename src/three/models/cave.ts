@@ -1,6 +1,6 @@
 import { G, M, THREE, screen, type Built, type V3 } from '../kit';
-import { screws, vents } from '../parts';
 import { walkIn } from '../scale';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { chamber, roomGlow } from '../walk/chamber';
 import { ROOMS } from '../walk/plan';
 import { Worlds, type Pane } from './worlds';
@@ -91,11 +91,11 @@ const PANES: Pane[] = [
   { a: [-H, Y0, H], b: [H, Y0, H], c: [-H, Y0, -H] },
 ];
 /** For each screen where its projector stands, and the middle of its mirror. The mirror is turned so that the one is seen in it from the middle of the screen. */
-const LIGHT: { from: V3; by: V3; wide: number; tall: number }[] = [
-  { from: [-2.35, 0.36, -1.75], by: [-4.1, 1.5, 0.35], wide: 1.95, tall: 1.8 },
-  { from: [1.55, 0.36, -2.55], by: [-0.35, 1.5, -4.05], wide: 1.95, tall: 1.8 },
-  { from: [2.35, 0.36, -1.75], by: [4.1, 1.5, 0.35], wide: 1.95, tall: 1.8 },
-  { from: [0, TOP + 0.52, -1.75], by: [0, TOP + 0.98, 0.72], wide: 1.6, tall: 1.4 },
+const LIGHT: { from: V3; by: V3 }[] = [
+  { from: [-2.7, 0.68, -1.6], by: [-4, 1.55, 0.25] },
+  { from: [1.55, 0.68, -4.25], by: [-0.45, 1.55, -5.15] },
+  { from: [2.7, 0.68, -1.6], by: [4, 1.55, 0.25] },
+  { from: [0, TOP + 0.52, -1.75], by: [0, TOP + 0.98, 0.72] },
 ];
 
 /**
@@ -130,6 +130,10 @@ const PICTURE = /* glsl */ `
     gl_FragColor = vec4(c, 1.0);
   }`;
 
+/** Plain ways to make boxes and cables: hardly anything here is looked at from closer than an arm's length, and there is a lot of it. */
+const soft = (w: number, h: number, d: number, r: number, mat: THREE.Material, p: V3 = [0, 0, 0]) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 1, r), mat); m.position.set(...p); return m; };
+const flex = (pts: V3[], r: number, mat: THREE.Material) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q))), pts.length * 3, r, 4), mat);
+
 /** The lay figure: a jointed dummy of turned wood, with no face. Each limb is its own part, so that it can walk. */
 function layFigure(wood: THREE.Material, steel: THREE.Material) {
   const limb = (r0: number, r1: number, len: number) => stub(r0, len, wood, [0, -len / 2, 0], 14, r1);
@@ -144,8 +148,8 @@ function layFigure(wood: THREE.Material, steel: THREE.Material) {
   const one = (mat: THREE.Material, quiet: boolean, ...parts: THREE.Object3D[]) => { const m = new THREE.Mesh(weld(G.group(...parts)), mat); m.userData.noShadow = quiet; return m; };
   // white, with the works in thick temples. The sensor stands off from them on a stalk, five and a half inches above the eyes, away from their metal
   const specs = G.group(
-    one(pale, false, G.rbox(0.196, 0.066, 0.034, 0.012, pale, [0, 1.655, 0.108]), G.rbox(0.026, 0.044, 0.19, 0.009, pale, [-0.1, 1.66, 0.02]), G.rbox(0.026, 0.044, 0.19, 0.009, pale, [0.1, 1.66, 0.02]), G.rbox(0.04, 0.03, 0.045, 0.006, pale, [0.03, 1.8, 0.075]), G.box(0.03, 0.02, 0.03, pale, [0.1, 1.688, -0.01], 0.003)),
-    one(steel, true, G.wire([[0.1, 1.69, -0.01], [0.105, 1.75, -0.02], [0.09, 1.79, 0.02], [0.05, 1.8, 0.07]], 0.004, steel, false, 6)),
+    one(pale, false, soft(0.196, 0.066, 0.034, 0.012, pale, [0, 1.655, 0.108]), soft(0.026, 0.044, 0.19, 0.009, pale, [-0.1, 1.66, 0.02]), soft(0.026, 0.044, 0.19, 0.009, pale, [0.1, 1.66, 0.02]), soft(0.04, 0.03, 0.045, 0.006, pale, [0.03, 1.8, 0.075]), G.box(0.03, 0.02, 0.03, pale, [0.1, 1.688, -0.01], 0)),
+    one(steel, true, flex([[0.1, 1.69, -0.01], [0.105, 1.75, -0.02], [0.09, 1.79, 0.02], [0.05, 1.8, 0.07]], 0.004, steel)),
     one(lens, true, ...[-1, 1].map((sx) => G.box(0.078, 0.046, 0.006, lens, [sx * 0.046, 1.655, 0.126], 0))),
   );
   body.add(specs);
@@ -168,7 +172,7 @@ function layFigure(wood: THREE.Material, steel: THREE.Material) {
   };
   const L = leg(-1), R = leg(1), LA = arm(-1), RA = arm(1);
   // the wand, held in the right hand along the line of the forearm: a long white bar with three buttons, and its cable out of the end
-  const grey = M.plastic(0x2a2c30, 0.45), wand = G.group(one(pale, false, G.rbox(0.045, 0.27, 0.036, 0.012, pale, [0, -0.4, 0])), one(grey, true, ...[0, 1, 2].map((i) => stub(0.008, 0.008, grey, [0, -0.43 - i * 0.026, 0.02], 8).rotateX(Math.PI / 2))));
+  const grey = M.plastic(0x2a2c30, 0.45), wand = G.group(one(pale, false, soft(0.045, 0.27, 0.036, 0.012, pale, [0, -0.4, 0])), one(grey, true, ...[0, 1, 2].map((i) => stub(0.008, 0.008, grey, [0, -0.43 - i * 0.026, 0.02], 8).rotateX(Math.PI / 2))));
   RA.fore.add(wand);
   // each limb, like the body, becomes one shape, so the figure costs a few draw calls
   const solid = (g: THREE.Group, keep: THREE.Object3D[] = []) => {
@@ -211,15 +215,14 @@ function litByScreens(root: THREE.Object3D, u: { uGlow: { value: THREE.Color }; 
 }
 
 /** One of the big projectors: three picture tubes behind three lenses, red, green and blue, in a pale cabinet with rounded shoulders. Its lenses face -z. */
-function projector(): THREE.Group {
-  const shell = M.plastic(0xb9b3a6, 0.5), dark = M.dark(), black = M.black(), g = G.group(G.rbox(0.68, 0.24, 0.9, 0.05, shell, [0, -0.03, 0.46]), G.rbox(0.56, 0.12, 0.8, 0.05, shell, [0, 0.11, 0.47]), G.box(0.6, 0.17, 0.02, black, [0, -0.02, 0.006], 0));
+function projector(): { body: THREE.Group; /** What shines on it: three lenses and a lamp. */ lit: THREE.BufferGeometry[] } {
+  const shell = M.plastic(0xb9b3a6, 0.5), dark = M.dark(), black = M.black(), g = G.group(soft(0.68, 0.24, 0.9, 0.05, shell, [0, -0.03, 0.46]), soft(0.56, 0.12, 0.8, 0.05, shell, [0, 0.11, 0.47]), G.box(0.6, 0.17, 0.02, black, [0, -0.02, 0.006], 0));
   const lit: THREE.BufferGeometry[] = [], col = new THREE.Color();
   const tint = (geo: THREE.BufferGeometry, c: number) => { col.set(c); const n = geo.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) col.toArray(a, i * 3); geo.setAttribute('color', new THREE.BufferAttribute(a, 3)); return geo; };
   ([[-0.19, 0xff4a3a], [0, 0x4aff7a], [0.19, 0x5a8cff]] as [number, number][]).forEach(([x, c]) => { const barrel = stub(0.07, 0.11, dark, [x, -0.02, -0.045], 20, 0.066); barrel.rotation.x = Math.PI / 2; g.add(barrel); lit.push(tint(new THREE.CircleGeometry(0.056, 20).rotateY(Math.PI).translate(x, -0.02, -0.102), c)); });
   lit.push(tint(new THREE.SphereGeometry(0.01, 10, 6).translate(0.28, 0.02, 0.912), 0x58ff8a));
-  const lamps = new THREE.Mesh(G.merge(lit), new THREE.MeshBasicMaterial({ vertexColors: true })); for (const x of lit) x.dispose(); lamps.userData.noShadow = true; g.add(lamps);
-  const slits = vents(0.42, 0.16, 7, [0, -0.02, 0.913], false); slits.userData.noShadow = true; g.add(slits);
-  return g;
+  for (let i = 0; i < 6; i++) g.add(G.box(0.42, 0.01, 0.006, black, [0, -0.09 + i * 0.03, 0.912], 0));
+  return { body: g, lit };
 }
 
 /** A beam of light from one point to four corners: its four sides. */
@@ -248,6 +251,7 @@ export function cave(): Built {
 
   // ---------- the way of the light ----------
   const rays: number[] = [], silver = new THREE.MeshStandardMaterial({ color: 0x8b8e96, roughness: 0.04, metalness: 1 });
+  const lenses: THREE.BufferGeometry[] = [];
   LIGHT.forEach((l, k) => {
     const p = PANES[k], a = v(p.a), r = v(p.b).sub(a), up = v(p.c).sub(a), on = (s: number, t: number) => a.clone().addScaledVector(r, s).addScaledVector(up, t);
     patch(k, 1, on, 0);
@@ -261,24 +265,27 @@ export function cave(): Built {
     for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; rays.push(...corners[i], ...wall[i], ...wall[j], ...corners[i], ...wall[j], ...corners[j]); }
     // the mirror is as large as the light needs, and a hand more
     const X = (k === 3 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0).cross(n)).normalize(), Y = n.clone().cross(X).normalize(), xs = corners.map((c) => v(c).sub(B).dot(X)), ys = corners.map((c) => v(c).sub(B).dot(Y));
-    const x0 = Math.min(...xs) - 0.07, x1 = Math.max(...xs) + 0.07, y0 = Math.min(...ys) - 0.07, y1 = Math.max(...ys) + 0.07, w = x1 - x0, h = y1 - y0, mir = G.group(G.plane(w, h, silver, [0, 0, 0.004]), G.box(w, h, 0.012, ply, [0, 0, -0.006], 0), G.rod([-w / 2, -h / 2, -0.03], [w / 2, h / 2, -0.03], 0.012, tube, 8), G.rod([w / 2, -h / 2, -0.03], [-w / 2, h / 2, -0.03], 0.012, tube, 8));
-    for (const s of [-1, 1]) mir.add(G.box(0.045, h + 0.09, 0.05, tube, [s * (w / 2 + 0.022), 0, -0.012], 0.005), G.box(w, 0.045, 0.05, tube, [0, s * (h / 2 + 0.022), -0.012], 0.005));
+    const x0 = Math.min(...xs) - 0.07, x1 = Math.max(...xs) + 0.07, y0 = Math.min(...ys) - 0.07, y1 = Math.max(...ys) + 0.07, w = x1 - x0, h = y1 - y0, mir = G.group(G.plane(w, h, silver, [0, 0, 0.004]), G.box(w, h, 0.012, ply, [0, 0, -0.006], 0), G.rod([-w / 2, -h / 2, -0.03], [w / 2, h / 2, -0.03], 0.012, tube, 6), G.rod([w / 2, -h / 2, -0.03], [-w / 2, h / 2, -0.03], 0.012, tube, 6));
+    for (const s of [-1, 1]) mir.add(G.box(0.045, h + 0.09, 0.05, tube, [s * (w / 2 + 0.022), 0, -0.012], 0), G.box(w, 0.045, 0.05, tube, [0, s * (h / 2 + 0.022), -0.012], 0));
     const mid = B.clone().addScaledVector(X, (x0 + x1) / 2).addScaledVector(Y, (y0 + y1) / 2);
     mir.applyMatrix4(new THREE.Matrix4().makeBasis(X, Y, n).setPosition(mid)); root.add(mir);
     const foot = (s: number, t: number, back = 0.03) => mid.clone().addScaledVector(X, s * (w / 2 + 0.022)).addScaledVector(Y, t * (h / 2 + 0.03)).addScaledVector(n, -back);
     if (k < 3) for (const s of [-1, 1]) {
       // it stands on two legs, with a strut behind each and a sandbag on its foot
-      const low = foot(s, -1), g = low.clone().setY(0.03), rear = low.clone().addScaledVector(n, -0.62).setY(0.03);
-      root.add(G.rod(arr(low), arr(g), 0.02, tube, 10), G.rod(arr(foot(s, 0.35)), arr(rear), 0.014, tube, 8), G.rod(arr(g.clone().addScaledVector(n, 0.12)), arr(rear), 0.02, tube, 8), G.rbox(0.16, 0.09, 0.26, 0.04, black, arr(rear.clone().setY(0.085))));
+      const low = foot(s, -1), g = low.clone().setY(0.03), rear = low.clone().addScaledVector(n, -0.3).setY(0.03);
+      root.add(G.rod(arr(low), arr(g), 0.02, tube, 6), G.rod(arr(foot(s, 0.35)), arr(rear), 0.014, tube, 6), G.rod(arr(g.clone().addScaledVector(n, 0.12)), arr(rear), 0.02, tube, 6), soft(0.16, 0.09, 0.26, 0.04, black, arr(rear.clone().setY(0.085))));
     } else for (const s of [-1, 1]) {
       // it hangs over the open side on four stays from the top of the frame
-      root.add(G.rod(arr(foot(s, -1)), [s * (H + 0.07), TOP + 0.09, H + 0.07], 0.012, tube, 8), G.rod(arr(foot(s, 1)), [s * (H + 0.07), TOP + 0.09, -0.35], 0.012, tube, 8));
+      root.add(G.rod(arr(foot(s, -1)), [s * (H + 0.07), TOP + 0.09, H + 0.07], 0.012, tube, 6), G.rod(arr(foot(s, 1)), [s * (H + 0.07), TOP + 0.09, -0.35], 0.012, tube, 6));
     }
     // the projector looks at it. Three stand on the floor on a low table, the fourth on a shelf on the frame
-    const pr = projector(); pr.position.copy(F); pr.lookAt(B.clone().sub(F).multiplyScalar(-1).add(F)); root.add(pr);
-    if (k < 3) { const yaw = Math.atan2(F.x - B.x, F.z - B.z), t = G.group(G.box(0.74, 0.04, 0.8, black, [0, 0.13, 0.45], 0.006), ...[-1, 1].flatMap((s) => [0.12, 0.78].map((z) => G.box(0.05, 0.12, 0.05, black, [s * 0.32, 0.06, z], 0))), G.box(0.3, 0.1, 0.05, tube, [0, 0.2, 0.1], 0.005)); t.position.set(F.x, 0, F.z); t.rotation.y = yaw; root.add(t); }
+    const made = projector(), pr = made.body; pr.position.copy(F); pr.lookAt(B.clone().sub(F).multiplyScalar(-1).add(F)); root.add(pr);
+    pr.updateMatrixWorld(true); for (const x of made.lit) lenses.push(x.applyMatrix4(pr.matrix));
+    // it tips its nose up on a stand with four legs
+    if (k < 3) for (const x of [-0.27, 0.27]) for (const z of [0.1, 0.84]) { const q = pr.localToWorld(new THREE.Vector3(x, -0.13, z)); root.add(G.rod(arr(q), [q.x, 0, q.z], 0.016, black, 6), G.box(0.09, 0.02, 0.09, black, [q.x, 0.01, q.z], 0)); }
   });
   u.uProj.value.copy(u.uLens.value[3]);
+  const lamps = new THREE.Mesh(G.merge(lenses), new THREE.MeshBasicMaterial({ vertexColors: true })); lamps.userData.noShadow = true; root.add(lamps);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('at', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('kind', new THREE.Float32BufferAttribute(kind, 1)); g.setIndex(idx);
   const screens = new THREE.Mesh(g, picture); screens.userData.noShadow = true; root.add(screens);
@@ -287,9 +294,9 @@ export function cave(): Built {
 
   // ---------- the frame ----------
   // The floor is painted board on a low deck, with a lip on the open side and a strip of grey carpet before it
-  root.add(G.box(S + 0.3, Y0 - 0.004, S + 0.42, board, [0, Y0 / 2, 0.06], 0.02), G.profile([[H + 0.27, 0], [H + 0.27, 0.025], [H + 0.42, 0]], S + 0.3, board, [0, 0, 0], 0.004), G.box(5, 0.012, 1, M.plastic(0x56585c, 0.95), [0, 0.006, H + 0.98], 0));
+  root.add(G.box(S + 0.3, Y0 - 0.004, S + 0.42, board, [0, Y0 / 2, 0.06], 0), G.profile([[H + 0.27, 0], [H + 0.27, 0.025], [H + 0.42, 0]], S + 0.3, board, [0, 0, 0], 0.004), G.box(5, 0.012, 1, board, [0, 0.006, H + 0.98], 0));
   // stainless steel, because the trackers go by magnetism: a cage round the screens, and behind it a second pair of posts that helps to carry the projector
-  const B = 0.06, O = H + 0.075, top = TOP + 0.06, REAR = -O - 0.55, bar = (a: V3, b: V3) => { const A = v(a), d = v(b).sub(A), m = G.box(Math.abs(d.x) + B, Math.abs(d.y) + B, Math.abs(d.z) + B, tube, arr(A.addScaledVector(d, 0.5)), 0.006); root.add(m); };
+  const B = 0.06, O = H + 0.075, top = TOP + 0.06, REAR = -O - 0.55, bar = (a: V3, b: V3) => { const A = v(a), d = v(b).sub(A), m = G.box(Math.abs(d.x) + B, Math.abs(d.y) + B, Math.abs(d.z) + B, tube, arr(A.addScaledVector(d, 0.5)), 0); root.add(m); };
   for (const s of [-1, 1]) {
     for (const z of [O, -O, REAR]) bar([s * O, 0.03, z], [s * O, top, z]);
     bar([s * O, top, O], [s * O, top, REAR]); bar([s * O, Y0 - 0.03, O], [s * O, Y0 - 0.03, -O]);
@@ -297,40 +304,40 @@ export function cave(): Built {
   for (const z of [O, -O, REAR]) bar([-O, top, z], [O, top, z]);
   bar([-O, Y0 - 0.03, -O], [O, Y0 - 0.03, -O]);
   // the shelf of the fourth projector
-  root.add(G.box(1.1, 0.03, 1.15, black, [0, top + 0.05, -1.55], 0.004), G.box(0.06, 0.2, 0.06, tube, [-0.3, top + 0.16, -1.6], 0), G.box(0.06, 0.2, 0.06, tube, [0.3, top + 0.16, -1.6], 0));
+  root.add(G.box(1.1, 0.03, 1.15, black, [0, top + 0.05, -1.55], 0), G.box(0.06, 0.2, 0.06, tube, [-0.3, top + 0.16, -1.6], 0), G.box(0.06, 0.2, 0.06, tube, [0.3, top + 0.16, -1.6], 0));
   // the three walls are one long sheet round two cables of an eighth of an inch, laced to the rails above
   for (const s of [-1, 1]) root.add(G.rod([s * (H + 0.008), Y0, -H - 0.008], [s * (H + 0.008), top, -H - 0.008], 0.0032, steel, 6));
   for (let i = -9; i <= 9; i++) { const t = (i * S) / 19; root.add(G.box(0.012, 0.05, 0.004, steel, [t, TOP + 0.02, -H - 0.012], 0)); for (const s of [-1, 1]) root.add(G.box(0.004, 0.05, 0.012, steel, [s * (H + 0.012), TOP + 0.02, t], 0)); }
-  const bolts: V3[] = []; for (const s of [-1, 1]) for (const y of [0.35, 1.2, 2.1, 2.95]) bolts.push([s * O, y, O + B / 2]); const nuts = screws(bolts, 0.012, 'z', steel); nuts.userData.noShadow = true; root.add(nuts);
+  const bolts: V3[] = []; for (const s of [-1, 1]) for (const y of [0.35, 1.2, 2.1, 2.95]) bolts.push([s * O, y, O + B / 2]); for (const q of bolts) root.add(G.box(0.02, 0.02, 0.012, steel, q, 0));
   // a loudspeaker in each upper corner, turned to the middle
-  for (const x of [-1, 1]) for (const z of [-1, 1]) { const box = G.group(G.rbox(0.2, 0.32, 0.19, 0.012, black), G.cyl(0.07, 0.012, dark, [0, -0.05, 0.096], 20).rotateX(Math.PI / 2), G.cyl(0.026, 0.012, dark, [0, 0.09, 0.096], 16).rotateX(Math.PI / 2)); box.position.set(x * (O - 0.12), top + 0.2, z * (O - 0.12)); box.rotation.set(0.5, Math.atan2(-x, -z), 0, 'YXZ'); root.add(box); }
+  for (const x of [-1, 1]) for (const z of [-1, 1]) { const box = G.group(soft(0.2, 0.32, 0.19, 0.012, black), stub(0.07, 0.012, dark, [0, -0.05, 0.096], 14).rotateX(Math.PI / 2), stub(0.026, 0.012, dark, [0, 0.09, 0.096], 10).rotateX(Math.PI / 2)); box.position.set(x * (O - 0.12), top + 0.2, z * (O - 0.12)); box.rotation.set(0.5, Math.atan2(-x, -z), 0, 'YXZ'); root.add(box); }
   // the source of the tracker: a pale cube of coils that hangs from threads in the middle, over everybody's head, on its own cable
-  const TY = TOP - 0.2; root.add(G.rbox(0.062, 0.062, 0.062, 0.006, pale, [0, TY, 0]));
+  const TY = TOP - 0.2; root.add(soft(0.062, 0.062, 0.062, 0.006, pale, [0, TY, 0]));
   for (const x of [-1, 1]) for (const z of [-1, 1]) root.add(G.rod([x * 0.031, TY + 0.025, z * 0.031], [x * O, top - 0.03, z * O], 0.0016, tube, 4));
-  root.add(G.wire([[0, TY + 0.03, 0], [0.03, TY + 0.16, -0.1], [0.02, TOP + 0.03, -0.7], [0.1, top + 0.04, -1.1]], 0.006, black, false, 6));
+  root.add(flex([[0, TY + 0.03, 0], [0.03, TY + 0.16, -0.1], [0.02, TOP + 0.03, -0.7], [0.1, top + 0.04, -1.1]], 0.006, black));
   // the infrared emitters that keep the shutters of the glasses in step, on the rail over the back wall
   const eyes: THREE.BufferGeometry[] = [];
-  for (const s of [-1, 1]) { root.add(G.box(0.12, 0.05, 0.05, black, [s * 0.9, top + 0.05, -O + 0.06], 0.006)); for (let i = -1; i <= 1; i++) for (const dy of [-0.01, 0.01]) eyes.push(new THREE.CircleGeometry(0.007, 8).translate(s * 0.9 + i * 0.031, top + 0.05 + dy, -O + 0.0865)); }
+  for (const s of [-1, 1]) { root.add(G.box(0.12, 0.05, 0.05, black, [s * 0.9, top + 0.05, -O + 0.06], 0)); for (let i = -1; i <= 1; i++) for (const dy of [-0.01, 0.01]) eyes.push(new THREE.CircleGeometry(0.007, 8).translate(s * 0.9 + i * 0.031, top + 0.05 + dy, -O + 0.0865)); }
   // cables tied down one of the posts, as they are in every picture of it
-  for (const [dx, dz, r] of [[0.045, 0, 0.009], [0.05, 0.02, 0.006], [0.043, -0.022, 0.007]] as V3[]) root.add(G.wire([[O + dx, top, REAR + dz], [O + dx + 0.01, 2, REAR + dz], [O + dx, 1, REAR + dz * 1.4], [O + dx + 0.05, 0.05, REAR + 0.1], [O + 0.6, 0.02, REAR + 0.5]], r, black, false, 5));
+  for (const [dx, dz, r] of [[0.045, 0, 0.009], [0.05, 0.02, 0.006], [0.043, -0.022, 0.007]] as V3[]) root.add(flex([[O + dx, top, REAR + dz], [O + dx + 0.01, 2, REAR + dz], [O + dx, 1, REAR + dz * 1.4], [O + dx + 0.05, 0.05, REAR + 0.1], [O + 0.6, 0.02, REAR + 0.5]], r, black));
 
   // ---------- what works the pictures ----------
   // four graphics workstations, one to a screen, in dark red, each the size of a small refrigerator, and a brown one that keeps them in step
-  const red = M.plastic(0x64182a, 0.45), brown = M.plastic(0x5b4a3f, 0.5), CX = -4.42;
-  for (let i = 0; i < 5; i++) { const z = 1.72 + i * 0.46, c = i === 4 ? brown : red, h = i === 4 ? 0.52 : 0.72; root.add(G.rbox(0.6, h, 0.36, 0.025, c, [CX, h / 2 + 0.03, z]), G.box(0.012, h * 0.34, 0.3, black, [CX + 0.302, h * 0.3, z], 0), G.box(0.014, 0.05, 0.2, dark, [CX + 0.302, h * 0.8, z], 0)); for (let k = 0; k < 5; k++) root.add(G.box(0.006, 0.008, 0.28, c, [CX + 0.31, h * 0.18 + k * h * 0.06, z], 0)); eyes.push(new THREE.CircleGeometry(0.008, 8).rotateY(Math.PI / 2).translate(CX + 0.312, h * 0.8, z + 0.12)); if (i < 4) root.add(G.wire([[CX + 0.1, 0.05, z - 0.18], [-3.6, 0.015, 1.5 + i * 0.05], [-2.9, 0.015, 0.4 - i * 0.12], [-2.5, 0.015, -0.6 - i * 0.2]], 0.008, black, false, 5)); }
+  const red = M.plastic(0x64182a, 0.45), CX = -4.42;
+  for (let i = 0; i < 5; i++) { const z = 2.02 + i * 0.44, c = i === 4 ? board : red, h = i === 4 ? 0.52 : 0.72; root.add(soft(0.6, h, 0.35, 0.025, c, [CX, h / 2 + 0.03, z]), G.box(0.012, h * 0.34, 0.3, black, [CX + 0.302, h * 0.3, z], 0), G.box(0.014, 0.05, 0.2, dark, [CX + 0.302, h * 0.8, z], 0)); for (let k = 0; k < 5; k++) root.add(G.box(0.006, 0.008, 0.28, c, [CX + 0.31, h * 0.18 + k * h * 0.06, z], 0)); eyes.push(new THREE.CircleGeometry(0.008, 8).rotateY(Math.PI / 2).translate(CX + 0.312, h * 0.8, z + 0.12)); if (i < 4) root.add(flex([[CX + 0.1, 0.05, z - 0.18], [-3.6, 0.015, 1.5 + i * 0.05], [-2.9, 0.015, 0.4 - i * 0.12], [-2.5, 0.015, -0.6 - i * 0.2]], 0.008, black)); }
   // the operator's table: two monitors, a keyboard, the synthesizer that makes the sounds, and its rack
-  const DX = 4.4, table = M.plastic(0x2c2d30, 0.6), ivory = M.plastic(0xe9e6de, 0.4);
-  root.add(G.box(0.74, 0.035, 2.05, table, [DX, 0.72, 2.75], 0.006)); for (const x of [-0.32, 0.32]) for (const z of [1.78, 3.72]) root.add(G.rod([DX + x, 0, z], [DX + x, 0.71, z], 0.018, black, 8));
+  const DX = 4.4, table = board;
+  root.add(G.box(0.74, 0.035, 2.05, table, [DX, 0.72, 2.75], 0)); for (const x of [-0.32, 0.32]) for (const z of [1.78, 3.72]) root.add(G.rod([DX + x, 0, z], [DX + x, 0.71, z], 0.018, black, 6));
   const view = screen(256, 128), c = view.ctx; c.fillStyle = '#3d1d86'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#c9b8ff'; for (let y = 10; y < 118; y += 7) c.fillRect(8, y, 18 + ((y * 37) % 84), 3); c.fillStyle = '#5a35b8'; c.fillRect(0, 0, 128, 6); c.fillStyle = '#050406'; c.fillRect(128, 0, 128, 128); c.strokeStyle = '#ff8a3c'; c.lineWidth = 3; for (const r of [14, 24, 34, 44]) { c.beginPath(); c.arc(192, 64, r, 0, 7); c.stroke(); } view.tex.needsUpdate = true;
   const faces: THREE.BufferGeometry[] = [];
-  [[3.4, 0], [2.86, 1]].forEach(([z, k]) => { root.add(G.rbox(0.36, 0.38, 0.44, 0.03, pale, [DX + 0.08, 0.98, z]), G.box(0.2, 0.05, 0.26, pale, [DX + 0.08, 0.765, z], 0.01), G.box(0.01, 0.31, 0.38, black, [DX - 0.102, 0.985, z], 0)); const f = new THREE.PlaneGeometry(0.34, 0.265).rotateY(-Math.PI / 2).translate(DX - 0.109, 0.988, z), uv = f.attributes.uv; for (let i = 0; i < 4; i++) uv.setX(i, (uv.getX(i) + k) / 2); faces.push(f); });
-  root.add(G.rbox(0.17, 0.03, 0.44, 0.008, pale, [DX - 0.24, 0.75, 3.36]), G.rbox(0.3, 0.08, 0.98, 0.012, black, [DX - 0.12, 0.78, 2.13]), G.box(0.13, 0.022, 0.86, ivory, [DX - 0.2, 0.828, 2.13], 0));
+  [[3.4, 0], [2.86, 1]].forEach(([z, k]) => { root.add(soft(0.36, 0.38, 0.44, 0.03, pale, [DX + 0.08, 0.98, z]), G.box(0.2, 0.05, 0.26, pale, [DX + 0.08, 0.765, z], 0), G.box(0.01, 0.31, 0.38, black, [DX - 0.102, 0.985, z], 0)); const f = new THREE.PlaneGeometry(0.34, 0.265).rotateY(-Math.PI / 2).translate(DX - 0.109, 0.988, z), uv = f.attributes.uv; for (let i = 0; i < 4; i++) uv.setX(i, (uv.getX(i) + k) / 2); faces.push(f); });
+  root.add(soft(0.17, 0.03, 0.44, 0.008, pale, [DX - 0.24, 0.75, 3.36]), soft(0.3, 0.08, 0.98, 0.012, black, [DX - 0.12, 0.78, 2.13]), G.box(0.13, 0.022, 0.86, pale, [DX - 0.2, 0.828, 2.13], 0));
   for (let i = 0; i < 35; i++) if (![2, 6].includes(i % 7)) root.add(G.box(0.08, 0.016, 0.013, black, [DX - 0.175, 0.846, 2.13 - 0.43 + ((i + 1) * 0.86) / 35], 0));
-  root.add(G.box(0.46, 0.5, 0.5, black, [DX, 0.28, 2.2], 0.008)); for (let k = 0; k < 4; k++) { root.add(G.box(0.01, 0.09, 0.44, k % 2 ? pale : dark, [DX - 0.234, 0.12 + k * 0.11, 2.2], 0)); eyes.push(new THREE.CircleGeometry(0.006, 6).rotateY(-Math.PI / 2).translate(DX - 0.241, 0.12 + k * 0.11, 2.05)); }
+  root.add(G.box(0.46, 0.5, 0.5, black, [DX, 0.28, 2.2], 0)); for (let k = 0; k < 4; k++) { root.add(G.box(0.01, 0.09, 0.44, k % 2 ? pale : dark, [DX - 0.234, 0.12 + k * 0.11, 2.2], 0)); eyes.push(new THREE.CircleGeometry(0.006, 6).rotateY(-Math.PI / 2).translate(DX - 0.241, 0.12 + k * 0.11, 2.05)); }
   const lights = new THREE.Mesh(G.merge(eyes), M.glow(0x3a0808, 0.6)), panels = new THREE.Mesh(G.merge(faces), new THREE.MeshBasicMaterial({ map: view.tex })); lights.userData.noShadow = panels.userData.noShadow = true; root.add(lights, panels);
 
   // on a block the whole of it stands on a violet floor, as it did in the laboratory's animation
-  const slab = G.box(9.6, 0.08, 8.7, M.plastic(0x4a2f86, 0.6), [0, -0.042, -0.4], 0.01); root.add(slab); slab.userData.moves = true;
+  const slab = G.box(9.9, 0.08, 10.2, M.paper(0x4a2f86), [0, -0.042, -1.05], 0); root.add(slab); slab.userData.moves = true;
 
   // the visitor inside: a lay figure in shutter glasses, with the wand
   const { fig, body, L, R, LA, RA, wand } = layFigure(wood, steel);
@@ -422,12 +429,12 @@ export function cave(): Built {
   hall.visible = false; hall.userData.noFit = true; root.add(hall);
   let housed = false, inside = false, due = false, half: 0 | 1 = 0, drawn = false, beat = 0;
   // the pictures are drawn just before the screens are, and only then: one eye's four in each frame, turn about, as the projectors showed them
-  screens.onBeforeRender = (renderer) => {
+  screens.onBeforeRender = (renderer, _scene, camera) => {
     if (!due) return;
     due = false;
-    if (inside) { worlds.draw(renderer, left, 0); drawn = false; return; }
-    if (!drawn) { worlds.draw(renderer, left, 0); worlds.draw(renderer, right, 1); drawn = true; return; }
-    worlds.draw(renderer, half ? right : left, half); half = half ? 0 : 1;
+    if (inside) { worlds.draw(renderer, camera, left, 0); drawn = false; return; }
+    if (!drawn) { worlds.draw(renderer, camera, left, 0); worlds.draw(renderer, camera, right, 1); drawn = true; return; }
+    worlds.draw(renderer, camera, half ? right : left, half); half = half ? 0 : 1;
   };
 
   return walkIn({
@@ -437,7 +444,7 @@ export function cave(): Built {
       room: { at: [1.25, 1.62, 3.9], to: [-0.25, 1.72, -0.6], fov: 72, play: 0.12 },
       inside: { at: [0.05, Y0 + 1.62, 1.05], to: [0, Y0 + 1.45, -H], fov: 74, play: 0.1 },
       // behind the right wall, between the projector and its mirror
-      behind: { at: [3.3, 1.9, -3.7], to: [2.7, 1.15, 0.2], fov: 72, play: 0.25 },
+      behind: { at: [3.95, 1.95, -3.9], to: [2.75, 1.2, 0], fov: 70, play: 0.25 },
     },
     house: (on) => { housed = on; slab.visible = !on; },
     update: ({ t, lights, camera, view }) => {
@@ -446,17 +453,18 @@ export function cave(): Built {
       hall.visible = !housed && (view === 'room' || view === 'inside' || view === 'behind'); if (!housed) slab.visible = !hall.visible;
       // only one person's eye is tracked. Inside the room that is the visitor's
       inside = Math.abs(cam.x) < H - 0.03 && Math.abs(cam.z) < H + 0.35 && cam.y > Y0 && cam.y < TOP;
-      place(t, lights, inside); worlds.at(t, inside ? cam : eye);
+      place(t, hall.visible ? 0 : lights, inside); worlds.at(t, inside ? cam : eye);
       u.uBoth.value = inside ? 0 : 1;
       root.localToWorld(lamp.uMid.value.set(0, 1.5, -0.35)); lamp.uBig.value = root.getWorldScale(size).x;
       // the paint is darkened in there against the lamps of the hall, so this light makes up for it
-      lamp.uGlow.value.copy(worlds.glow).multiplyScalar(housed ? 9 : hall.visible ? 1.5 : 1.5 * (1 - lights) + 0.1);
+      lamp.uGlow.value.copy(worlds.glow).multiplyScalar(housed ? 29 : hall.visible ? 1.5 : 1.5 * (1 - lights) + 0.1);
       root.userData.within = hall.visible;
       const dark = 1 - (hall.visible ? 0 : lights);
       beamMat.opacity = 0.006 + 0.026 * dark; beamMat.color.copy(worlds.glow).multiplyScalar(1.2);
       if (housed || hall.visible) roomGlow.copy(worlds.glow).multiplyScalar(1.5);
-      // whoever is not in its hall sees little of it, and slowly will do
-      const far = housed && cam.z > H + 3.2;
+      // from the hall outside it is seen through the doorway or not at all, and from there a slower picture will do
+      const far = housed && cam.z > ROOMS.cave.front, gate = ROOMS.cave.gate / 2;
+      if (far && ![H, -H].some((z) => { const k = (cam.z - z) / (cam.z - ROOMS.cave.front); return cam.x + (gate - cam.x) * k > -H && cam.x - (gate + cam.x) * k < H; })) { due = false; return; }
       if (!far || beat++ % 3 === 0) due = true;
     },
   }, 5, [-0.62, 0.42, 0.5], [-0.62, 0.72]);

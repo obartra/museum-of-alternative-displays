@@ -48,18 +48,24 @@ export interface Chamber {
   x0: number; x1: number; z0: number; z1: number; high: number;
   /** What stands in it and cannot be walked through: from and to along the hall, from and to across it. */
   solid: [number, number, number, number][];
+  /** The piece itself, which one steps up to by pointing at it. */
+  core: [number, number, number, number];
 }
 /**
  * The rooms, each in the measures of its piece: the piece stands at 0, 0 on the floor and is open towards +z, where the
  * doorway is. `solid` is given as x, x, z, z.
  */
-export interface RoomPlan { left: number; right: number; back: number; front: number; high: number; gate: number; gateHigh: number; solid: [number, number, number, number][] }
+export interface RoomPlan { left: number; right: number; back: number; front: number; high: number; gate: number; gateHigh: number; core: [number, number, number, number]; solid: [number, number, number, number][] }
 export const ROOMS: Record<string, RoomPlan> = {
-  // the first CAVE stood in a hall of 30 by 20 by 13 feet. Ours is a little larger, so that one can walk round behind the screens.
-  // Three walls, the second pair of posts, three projectors and three mirrors, the computers and the operator's table
-  cave: { left: -4.9, right: 4.9, back: -4.95, front: 4.05, high: 4.7, gate: 2.8, gateHigh: 3.2, solid: [
-    [-1.68, -1.5, -1.68, 1.62], [1.5, 1.68, -1.68, 1.62], [-1.68, 1.68, -2.25, -1.5],
-    [-2.85, -1.95, -2.7, -1.6], [1.95, 2.85, -2.7, -1.6], [1.1, 2.2, -3.1, -2.3], [-4.9, -3.6, -0.7, 1.35], [3.6, 4.9, -0.7, 1.35], [-1.4, 0.8, -4.95, -3.6], [-4.9, -4.05, 1.5, 3.8], [3.95, 4.9, 1.65, 3.85],
+  // the first CAVE stood in a hall of 30 by 20 by 13 feet. Ours is larger, so that one can walk all the way round behind
+  // the screens. In this order: the three walls and the posts behind them, the projectors, the mirrors on their stands,
+  // the computers and the operator's table
+  cave: { left: -4.9, right: 4.9, back: -6.3, front: 4.05, high: 4.7, gate: 2.8, gateHigh: 3.2, core: [-1.68, 1.68, -2.2, 1.62], solid: [
+    [-1.68, -1.5, -1.68, 1.62], [1.5, 1.68, -1.68, 1.62], [-1.68, 1.68, -2.2, -1.5],
+    [-3, -1.8, -2.6, -1.45], [1.8, 3, -2.6, -1.45], [1.2, 2.65, -4.65, -3.6],
+    [-4.9, -4, -0.55, 0.35], [-4.4, -3.7, 0, 0.7], [-4.2, -3.1, 0.55, 1.7], [4, 4.9, -0.55, 0.35], [3.7, 4.4, 0, 0.7], [3.1, 4.2, 0.55, 1.7],
+    [-1.75, -0.4, -6.3, -4.5], [-0.4, 0.8, -6.3, -5],
+    [-4.9, -4.05, 1.75, 4], [3.95, 4.9, 1.6, 3.85],
   ] },
 };
 export interface Bay { hall: number; from: number; to: number }
@@ -81,7 +87,8 @@ export const rooms: Chamber[] = [];
         if (side < 0) throw new Error(`${p.id} has a room of its own and must stand by the blind wall`);
         // it is turned round, like everything on this side
         const z = HALF + WALL + r.front;
-        rooms.push({ id: p.id, x: at, gate: r.gate, gateHigh: r.gateHigh, x0: at - r.right, x1: at - r.left, z0: HALF + WALL, z1: z - r.back, high: r.high, solid: r.solid.map(([a, b, c, d]) => [at - b, at - a, z - d, z - c]) });
+        const turned = ([a, b, c, d]: RoomPlan['core']): RoomPlan['core'] => [at - b, at - a, z - d, z - c];
+        rooms.push({ id: p.id, x: at, gate: r.gate, gateHigh: r.gateHigh, x0: at - r.right, x1: at - r.left, z0: HALF + WALL, z1: z - r.back, high: r.high, core: turned(r.core), solid: r.solid.map(turned) });
         places.push({ id: p.id, hall: h.id, no: no++, x: at, z, side, room: rooms[rooms.length - 1] });
       } else places.push({ id: p.id, hall: h.id, no: no++, x: at, z: side * ROW, side });
     });
@@ -128,7 +135,9 @@ function shutIn(x: number, z: number, r: number): boolean {
   // in the doorway there is a wall on either hand
   if (z < c.z0 + r) return Math.abs(x - c.x) > c.gate / 2 - r;
   if (x < c.x0 + r || x > c.x1 - r || z > c.z1 - r) return true;
-  return c.solid.some(([a, b, d, e]) => x > a - r && x < b + r && z > d - r && z < e + r);
+  // among what stands in a room one can turn sideways
+  const q = r - 0.14;
+  return c.solid.some(([a, b, d, e]) => x > a - q && x < b + q && z > d - q && z < e + q);
 }
 
 /** Whether a body of radius `r` standing here would be in a wall or a block. */
@@ -156,11 +165,11 @@ export function step(x: number, z: number, dx: number, dz: number): [number, num
 
 // ---------- finding a way ----------
 
-const CELL = 0.5, NX = Math.ceil(LENGTH / CELL), NZ = Math.ceil((Math.max(HALF, ...rooms.map((r) => r.z1)) + HALF) / CELL);
+const CELL = 0.25, NX = Math.ceil(LENGTH / CELL), NZ = Math.ceil((Math.max(HALF, ...rooms.map((r) => r.z1)) + HALF) / CELL);
 /** How far a glide keeps from walls and blocks: a little more than a walker has to. */
 const CLEAR = BODY + 0.02;
 let shut: Uint8Array | undefined;
-/** The floor as squares of half a metre, each open or shut. Worked out once. */
+/** The floor as squares of a quarter of a metre, each open or shut. Worked out once. */
 function grid(): Uint8Array {
   if (shut) return shut;
   shut = new Uint8Array(NX * NZ);
@@ -180,7 +189,7 @@ export function clear(ax: number, az: number, bx: number, bz: number): boolean {
 /** The nearest open square to a point, for a start or an end that is itself in a wall. */
 function open(x: number, z: number): [number, number] {
   const g = grid(), [ci, cj] = cellOf(x, z);
-  for (let r = 0; r < 12; r++) for (let j = cj - r; j <= cj + r; j++) for (let i = ci - r; i <= ci + r; i++) {
+  for (let r = 0; r < 24; r++) for (let j = cj - r; j <= cj + r; j++) for (let i = ci - r; i <= ci + r; i++) {
     if (i < 0 || j < 0 || i >= NX || j >= NZ || Math.max(Math.abs(i - ci), Math.abs(j - cj)) !== r) continue;
     if (!g[j * NX + i]) return [i, j];
   }
@@ -224,10 +233,11 @@ export function route(ax: number, az: number, bx: number, bz: number): [number, 
       // no squeezing between two corners
       if (di && dj && (g[j * NX + a] || g[b * NX + i])) continue;
       const m = b * NX + a, c = cost[n] + (di && dj ? 1.4142 : 1);
-      if (c < cost[m]) { cost[m] = c; from[m] = n; rank[m] = c + guess(m); push(m); }
+      if (Math.fround(c) < cost[m]) { cost[m] = c; from[m] = n; rank[m] = c + guess(m); push(m); }
     }
   }
-  if (from[goal] < 0 && goal !== start) return [[ax, az], [bx, bz]];
+  // there is no way: stay
+  if (from[goal] < 0 && goal !== start) return [[ax, az], [ax, az]];
   const cells: [number, number][] = [[bx, bz]];
   for (let n = goal; n >= 0; n = from[n]) cells.push([((n % NX) + 0.5) * CELL, (Math.floor(n / NX) + 0.5) * CELL - HALF]);
   cells.push([ax, az]);

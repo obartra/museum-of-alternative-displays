@@ -25,11 +25,12 @@ export function landing(o: THREE.Vector3, d: THREE.Vector3): { piece?: plan.Plac
   // from inside a room, what can be reached is what stands in it, and through its doorway the floor of the hall
   const inside = plan.roomAt(o.x, o.z);
   if (inside) {
-    const p = plan.placeOf(inside.id)!, [x0, x1, z0, z1] = inside.solid.reduce((a, s) => [Math.min(a[0], s[0]), Math.max(a[1], s[1]), Math.min(a[2], s[2]), Math.max(a[3], s[3])], [Infinity, -Infinity, Infinity, -Infinity]);
-    const among = o.x > x0 && o.x < x1 && o.z > z0 && o.z < z1;
-    if (!among && hitBox(o, d, x0, x1, plan.FLOOR + 0.3, plan.FLOOR + inside.high, z0, z1) < Infinity) return { piece: p };
+    const p = plan.placeOf(inside.id)!, [x0, x1, z0, z1] = inside.core, within = (x: number, z: number) => x > x0 && x < x1 && z > z0 && z < z1, among = within(o.x, o.z);
+    if (!among && hitBox(o, d, x0, x1, plan.FLOOR + 0.2, plan.FLOOR + 3.3, z0, z1) < Infinity) return { piece: p };
     if (d.y >= -1e-4) return {};
     const f = (plan.FLOOR - o.y) / d.y, x = o.x + d.x * f, z = o.z + d.z * f, k = d.z < 0 ? (plan.HALF - o.z) / d.z : Infinity;
+    // whoever stands in the piece can only point out of its open side, which is towards the hall
+    if (among && !within(x, z)) { const m = d.z < 0 ? (z0 - o.z) / d.z : Infinity, at = o.x + d.x * m; if (at < x0 || at > x1) return {}; }
     // the walls of the room are in the way, but not its doorway
     if (z < inside.z0 ? Math.abs(o.x + d.x * k - inside.x) > inside.gate / 2 : x < inside.x0 || x > inside.x1 || z > inside.z1) return {};
     return { floor: plan.free(x, z) };

@@ -181,7 +181,7 @@ export function walkIn(b: Built, times: number, who: [number, number, number?], 
       b.root.scale.setScalar(inside ? 1 : small.s);
       if (inside) b.root.position.set(0, FLOOR - TOP, 0); else b.root.position.copy(small.p);
       for (const c of beside) c.visible = !inside;
-      lit.forEach((was, m) => { m.color.copy(was.c); m.envMapIntensity = was.env; if (inside) { m.color.multiplyScalar(0.16); m.envMapIntensity *= 0.25; } });
+      lit.forEach((was, m) => { m.color.copy(was.c); m.envMapIntensity = was.env; if (inside) { m.color.multiplyScalar(0.05); m.envMapIntensity *= 0.08; } });
       out.root.updateMatrixWorld(true);
       // in the room one starts a step inside the door, at the height of one's own eyes
       if (inside) Object.assign(out, { views: placed(own, b.root, out.root), view: [14, 0], zoom: 1.3, aimLift: 0.2 });

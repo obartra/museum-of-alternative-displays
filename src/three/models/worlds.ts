@@ -23,6 +23,8 @@ export interface Pane { a: V3; b: V3; c: V3 }
 const HEAD = /* glsl */ `uniform float uT, uOn; uniform vec3 uEye;`;
 const seeded = (seed: number) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
 
+/** One straight piece of a stick or a thread. */
+interface Rod { a: V3; b: V3; c: V3; r: number; s0?: number; s1?: number; da?: V3; db?: V3; run?: V3; flat?: boolean }
 interface World { group: THREE.Group; long: number; glow: THREE.Color; tick?: (t: number, eye: THREE.Vector3) => void }
 
 export class Worlds {
@@ -32,6 +34,7 @@ export class Worlds {
   readonly glow = new THREE.Color(0.5, 0.5, 0.8);
   private sheet: THREE.WebGLRenderTarget;
   private corner = new THREE.Vector2();
+  private backdrop = new THREE.Color();
   private scene = new THREE.Scene();
   private cam = new THREE.PerspectiveCamera();
   private u = { uT: { value: 0 }, uOn: { value: 1 }, uEye: { value: new THREE.Vector3() } };
@@ -53,7 +56,7 @@ export class Worlds {
 
   dispose(): void {
     this.seen.forEach((t) => t.dispose()); this.sheet.dispose();
-    this.scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (m.material as THREE.Material | undefined)?.dispose(); });
+    this.scene.traverse((o) => { const m = o as THREE.Mesh; m.geometry?.dispose(); (o as THREE.InstancedMesh).dispose?.(); (m.material as THREE.Material | undefined)?.dispose(); });
   }
 
   /** Set the worlds to this moment. */
@@ -69,8 +72,9 @@ export class Worlds {
   }
 
   /** Draw the four pictures for one eye. */
-  draw(renderer: THREE.WebGLRenderer, eye: THREE.Vector3, which: 0 | 1): void {
-    const t = this.seen[which], n = this.cell, was = { t: renderer.getRenderTarget(), xr: renderer.xr.enabled, auto: renderer.autoClear, s: renderer.shadowMap.needsUpdate, a: renderer.shadowMap.autoUpdate };
+  draw(renderer: THREE.WebGLRenderer, camera: THREE.Camera, eye: THREE.Vector3, which: 0 | 1): void {
+    const t = this.seen[which], n = this.cell, was = { t: renderer.getRenderTarget(), xr: renderer.xr.enabled, auto: renderer.autoClear, s: renderer.shadowMap.needsUpdate, a: renderer.shadowMap.autoUpdate, clear: renderer.getClearAlpha() };
+    renderer.getClearColor(this.backdrop);
     renderer.xr.enabled = false; renderer.shadowMap.needsUpdate = renderer.shadowMap.autoUpdate = false;
     this.u.uEye.value.copy(eye); renderer.initRenderTarget(t);
     this.panes.forEach((p, i) => {
@@ -80,7 +84,10 @@ export class Worlds {
       t.texture.generateMipmaps = i === 3;
       renderer.copyTextureToTexture(this.sheet.texture, t.texture, null, this.corner.set((i % 2) * n, (i >> 1) * n));
     });
-    renderer.setRenderTarget(was.t); renderer.autoClear = was.auto; renderer.xr.enabled = was.xr; renderer.shadowMap.needsUpdate = was.s; renderer.shadowMap.autoUpdate = was.a;
+    renderer.setRenderTarget(was.t); renderer.setClearColor(this.backdrop, was.clear); renderer.autoClear = was.auto;
+    // in a headset each eye has its own part of the picture, which was forgotten on the way
+    const part = (camera as THREE.PerspectiveCamera).viewport; if (part) renderer.state.viewport(part);
+    renderer.xr.enabled = was.xr; renderer.shadowMap.needsUpdate = was.s; renderer.shadowMap.autoUpdate = was.a;
   }
 
   private v = Array.from({ length: 7 }, () => new THREE.Vector3());
@@ -111,33 +118,35 @@ export class Worlds {
     m.frustumCulled = false; return m;
   }
   /**
-   * Sticks and threads: each a strip that turns its face to the eye and is shaded like a round rod. \`along\` is how far down
-   * its line a corner lies, by which a thread can be shown in pieces that travel.
+   * Sticks and threads: each a strip that turns its face to the eye and is shaded like a round rod. A thread knows how far
+   * down its line each corner lies, and `run` says in how many pieces it is shown, how fast they travel, and which part
+   * of the way is filled. A flat one is a ribbon.
    */
-  private rods(list: { a: V3; b: V3; c: V3; r: number; s0?: number; s1?: number; da?: V3; db?: V3 }[], opts: { show?: string; colour?: string; move?: string; flat?: boolean } = {}): THREE.Mesh {
-    const n = list.length, pos = new Float32Array(n * 12), dir = new Float32Array(n * 12), col = new Float32Array(n * 12), par = new Float32Array(n * 12), idx: number[] = [];
+  private rods(list: Rod[]): THREE.Mesh {
+    const n = list.length, make = (k: number) => new Float32Array(n * 4 * k), pos = make(3), dir = make(3), col = make(3), par = make(4), run = make(3), idx: number[] = [];
     list.forEach((q, i) => {
       const d = [q.b[0] - q.a[0], q.b[1] - q.a[1], q.b[2] - q.a[2]];
-      for (let k = 0; k < 4; k++) { const end = k > 1, o = i * 12 + k * 3; pos.set(end ? q.b : q.a, o); dir.set((end ? q.db : q.da) ?? d, o); col.set(q.c, o); par.set([k % 2 ? 1 : -1, q.r, end ? q.s1 ?? 1 : q.s0 ?? 0], o); }
+      for (let k = 0; k < 4; k++) { const end = k > 1, v = i * 4 + k, o = v * 3; pos.set(end ? q.b : q.a, o); dir.set((end ? q.db : q.da) ?? d, o); col.set(q.c, o); run.set(q.run ?? [0, 0, 1], o); par.set([k % 2 ? 1 : -1, q.r, end ? q.s1 ?? 1 : q.s0 ?? 0, q.flat ? 1 : 0], v * 4); }
       const v = i * 4; idx.push(v, v + 1, v + 2, v + 2, v + 1, v + 3);
     });
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('way', new THREE.BufferAttribute(dir, 3)); g.setAttribute('tint', new THREE.BufferAttribute(col, 3)); g.setAttribute('par', new THREE.BufferAttribute(par, 3)); g.setIndex(idx);
-    const m = new THREE.Mesh(g, this.ink(`attribute vec3 way, tint, par; varying vec3 vC; varying vec2 vS; varying float vD;
+    const g = new THREE.BufferGeometry(); g.setIndex(idx);
+    ([['position', pos, 3], ['way', dir, 3], ['tint', col, 3], ['par', par, 4], ['run', run, 3]] as const).forEach(([name, a, k]) => g.setAttribute(name, new THREE.BufferAttribute(a, k)));
+    const m = new THREE.Mesh(g, this.ink(`attribute vec3 way, tint, run; attribute vec4 par; varying vec3 vC, vR; varying vec4 vS;
       void main() {
-        vec3 p = (modelMatrix * vec4(position, 1.0)).xyz, d = mat3(modelMatrix) * way; ${opts.move ?? ''}
-        vec3 to = uEye - p; float far = length(to); vD = far;
+        vec3 p = (modelMatrix * vec4(position, 1.0)).xyz, d = mat3(modelMatrix) * way, to = uEye - p; float far = length(to);
         // never thinner than a dot or so of the picture
         float r = max(par.y, far * 0.0014);
         vec3 side = normalize(cross(d, to) + 1e-6);
-        vC = tint * min(1.0, 0.45 + par.y / r * 0.55); vS = vec2(par.x, par.z);
+        vC = tint * min(1.0, 0.45 + par.y / r * 0.55); vS = vec4(par.x, par.z, far, par.w); vR = run;
         gl_Position = projectionMatrix * viewMatrix * vec4(p + side * par.x * r, 1.0);
-      }`, `varying vec3 vC; varying vec2 vS; varying float vD;
+      }`, `varying vec3 vC, vR; varying vec4 vS;
       void main() {
         // a tracer is thick at its head and runs out behind it
-        float slim = 1.0; ${opts.show ?? ''} float x = vS.x / slim, a = clamp((1.0 - abs(x)) / max(fwidth(vS.x) / slim, 1e-3) + 0.5, 0.0, 1.0); if (a < 0.1) discard;
-        float round_ = ${opts.flat ? '1.0' : 'sqrt(max(0.0, 1.0 - x * x))'}; vec3 c = vC * (0.3 + 0.7 * round_)${opts.flat ? '' : ' + vec3(0.25) * pow(round_, 14.0)'}; ${opts.colour ?? ''}
-        gl_FragColor = vec4(c * uOn * exp(-max(vD - 3.0, 0.0) * 0.05), a);
+        float wide = fwidth(vS.x), f = fract(vS.y * vR.x - uT * vR.y), k = vR.z > 0.99 ? 1.0 : (f - 1.0 + vR.z) / vR.z; if (k < 0.0) discard;
+        float slim = vS.w > 0.5 ? 1.0 : 0.12 + 0.88 * k, x = vS.x / slim, a = clamp((1.0 - abs(x)) / max(wide / slim, 1e-3) + 0.5, 0.0, 1.0); if (a < 0.1) discard;
+        float round_ = sqrt(max(0.0, 1.0 - x * x)); vec3 c = vC * (0.3 + 0.7 * round_) + vec3(0.25) * pow(round_, 14.0);
+        if (vS.w > 0.5) c = mix(vC * 0.5, vC, smoothstep(0.98, 0.86, abs(vS.x))) * (0.72 + 0.28 * sin(vS.y * 800.0));
+        gl_FragColor = vec4(c * uOn * exp(-max(vS.z - 3.0, 0.0) * 0.05), a);
       }`, { side: THREE.DoubleSide, alphaToCoverage: true }));
     m.frustumCulled = false; return m;
   }
@@ -163,23 +172,24 @@ export class Worlds {
     // Lorenz's equations, followed for a long while. The two wings stand up, over the tiles and in the middle of the room
     const walk = (x: number, y: number, z: number, n: number, dt: number): V3[] => {
       const out: V3[] = [];
-      for (let i = -400; i < n; i++) { const dx = 10 * (y - x), dy = x * (28 - z) - y, dz = x * y - (8 / 3) * z; x += dx * dt; y += dy * dt; z += dz * dt; if (i >= 0) out.push([x * 0.062, this.y0 + 0.22 + z * 0.049, -0.75 + y * 0.036]); }
+      for (let i = -200; i < n; i++) { const dx = 10 * (y - x), dy = x * (28 - z) - y, dz = x * y - (8 / 3) * z; x += dx * dt; y += dy * dt; z += dz * dt; if (i >= 0) out.push([x * 0.062, this.y0 + 0.2 + z * 0.052, -1.5 + y * 0.036]); }
       return out;
     };
     const lie = (pts: V3[], i: number): V3 => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; return [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; };
-    const thread = (pts: V3[], r: number, c: V3) => pts.slice(1).map((b, i) => ({ a: pts[i], b, c, r, s0: i / pts.length, s1: (i + 1) / pts.length, da: lie(pts, i), db: lie(pts, i + 1) }));
-    const flow = (many: number, speed: number, long: number) => `float f = fract(vS.y * ${many.toFixed(1)} - uT * ${speed.toFixed(3)}); if (f < ${(1 - long).toFixed(3)}) discard; float k = (f - ${(1 - long).toFixed(3)}) / ${long.toFixed(3)}; slim = 0.12 + 0.88 * k;`;
+    const thread = (pts: V3[], r: number, c: V3, run: V3, flat = false): Rod[] => pts.slice(1).map((b, i) => ({ run, flat, a: pts[i], b, c, r, s0: i / pts.length, s1: (i + 1) / pts.length, da: lie(pts, i), db: lie(pts, i + 1) }));
     return {
       long: 34, glow: new THREE.Color(0.62, 0.5, 0.72),
       group: G.group(this.ground(this.tiles),
-        this.rods(thread(walk(1, 1, 20, 3400, 0.0075), 0.0065, [0.9, 0.95, 1]), { show: flow(30, 0.55, 0.62) }),
-        this.rods(thread(walk(-6, -4, 26, 2600, 0.01), 0.011, [0.62, 0.8, 1]), { show: flow(420, 1.7, 0.16) }),
-        this.rods(thread(walk(3, 5, 24, 900, 0.0085), 0.055, [0.3, 0.86, 0.2]), { flat: true, show: 'float f = fract(vS.y - uT * 0.05); if (f < 0.55) discard;', colour: 'c = mix(c * 0.5, c, smoothstep(0.98, 0.86, abs(vS.x))) * (0.72 + 0.28 * sin(vS.y * 900.0));' })),
+        this.rods([
+          ...thread(walk(1, 1, 20, 1300, 0.016), 0.0065, [0.9, 0.95, 1], [24, 0.5, 0.62]),
+          ...thread(walk(-6, -4, 26, 1000, 0.018), 0.011, [0.62, 0.8, 1], [250, 1.5, 0.16]),
+          ...thread(walk(3, 5, 24, 520, 0.0135), 0.055, [0.3, 0.86, 0.2], [1, 0.05, 0.45], true),
+        ])),
     };
   }
 
   private molecule(): World {
-    const rnd = seeded(7), list: { a: V3; b: V3; c: V3; r: number }[] = [], GREEN: V3 = [0.16, 0.95, 0.28], BLUE: V3 = [0.25, 0.4, 1], RED: V3 = [1, 0.3, 0.3], PINK: V3 = [0.8, 0.45, 0.85];
+    const rnd = seeded(7), list: Rod[] = [], GREEN: V3 = [0.16, 0.95, 0.28], BLUE: V3 = [0.25, 0.4, 1], RED: V3 = [1, 0.3, 0.3], PINK: V3 = [0.8, 0.45, 0.85];
     let p = new THREE.Vector3(0.2, 0.1, 0); const d = new THREE.Vector3(1, 0, 0), q = new THREE.Vector3(), L = 0.105;
     const jump = (v: THREE.Vector3, bend: number) => v.add(q.set(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(bend)).normalize();
     const stick = (a: THREE.Vector3, b: THREE.Vector3, c: V3) => list.push({ a: a.toArray() as V3, b: b.toArray() as V3, c, r: 0.0105 });
@@ -191,7 +201,7 @@ export class Worlds {
       if (i % 3 === 1) { let s = next.clone(); const e = d.clone(); for (let k = 0, n = 1 + Math.floor(rnd() * 3); k < n; k++) { jump(e, 2.4); const f = s.clone().addScaledVector(e, L * 0.85); stick(s, f, k === n - 1 ? [RED, PINK, BLUE, GREEN][Math.floor(rnd() * 4)] : GREEN); s = f; } }
       p = next;
     }
-    const body = this.rods(list); body.position.set(0, this.y0 + 1.72, -0.45);
+    const body = this.rods(list); body.position.set(0, this.y0 + 1.72, -1.0);
     const ball = this.solid(new THREE.SphereGeometry(0.085, 28, 20), 0x3a8cff, '', '', true);
     // the net bends up towards its sides, like cloth held at its edge
     const net = new THREE.Mesh(new THREE.PlaneGeometry(9, 9, 36, 36).rotateX(-Math.PI / 2), this.ink(
@@ -203,8 +213,8 @@ export class Worlds {
       tick: (t) => {
         body.rotation.set(0.18 * Math.sin(t * 0.21), t * 0.17, 0); body.updateMatrixWorld();
         // the ball comes from far off, feels its way round and slips in
-        const k = THREE.MathUtils.smoothstep(t, 2, 24), a = t * 0.7, r = 1.45 - 1.33 * k;
-        ball.position.set(Math.cos(a) * r, this.y0 + 1.72 + 0.35 * Math.sin(t * 0.9) * (1 - k), -0.45 + Math.sin(a) * r * 0.8); ball.updateMatrixWorld();
+        const k = THREE.MathUtils.smoothstep(t, 2, 24), a = t * 0.7, r = 1.2 - 1.08 * k;
+        ball.position.set(Math.cos(a) * r, this.y0 + 1.72 + 0.35 * Math.sin(t * 0.9) * (1 - k), -1.0 + Math.sin(a) * r * 0.55); ball.updateMatrixWorld();
       },
     };
   }
@@ -230,7 +240,7 @@ export class Worlds {
   }
 
   private blueRoom(): World {
-    const N = 74, floor = this.ground(`
+    const N = 88, floor = this.ground(`
       vec2 q = p / 0.7, fw = fwidth(q); vec2 id = floor(q); float on = squares(q, 0.9, fw), h = hash(id);
       vec3 tone = mix(vec3(0.13, 0.15, 0.8), vec3(0.3, 0.16, 0.85), step(0.86, h)) * (0.72 + 0.28 * fract(h * 17.0));
       c = tone * on; float up = exp(-far * 0.055); c = mix(vec3(0.08, 0.2, 0.62), c, up);`);
@@ -245,12 +255,12 @@ export class Worlds {
     inst.frustumCulled = false;
     const rnd = seeded(5), own = Array.from({ length: N }, () => [rnd(), rnd(), rnd(), rnd(), rnd()]), spot = Array.from({ length: N }, () => new THREE.Vector3());
     let text = '', used = 0;
-    const m = new THREE.Matrix4(), e = new THREE.Euler(), quat = new THREE.Quaternion(), still = new THREE.Quaternion(), at = new THREE.Vector3(), size = new THREE.Vector3(), fly = new THREE.Vector3(), W = 0.08;
+    const m = new THREE.Matrix4(), e = new THREE.Euler(), quat = new THREE.Quaternion(), still = new THREE.Quaternion(), at = new THREE.Vector3(), size = new THREE.Vector3(), fly = new THREE.Vector3(), W = 0.095;
     return {
       long: 40, glow: new THREE.Color(0.2, 0.26, 0.82), group: G.group(sky, floor, this.solid(post, 0x9a45e6), inst),
       tick: (t, eye) => {
         const hh = now().hhmm;
-        if (hh !== text) { text = hh; const d = dots(hh); used = 0; for (let y = 0; y < 7; y++) for (let x = 0; x < d.w; x++) if (d.on(x, y) && used < N) spot[used++].set((x - (d.w - 1) / 2) * W, this.y0 + 1.95 - (y - 3) * W, -0.55); }
+        if (hh !== text) { text = hh; const d = dots(hh); used = 0; for (let y = 0; y < 7; y++) for (let x = 0; x < d.w; x++) if (d.on(x, y) && used < N) spot[used++].set((x - (d.w - 1) / 2) * W, this.y0 + 1.86 - (y - 3) * W, -1); }
         own.forEach((o, i) => {
           // out of the pillar one after the other, round and about, into line, and off again
           const born = 0.6 + (i / N) * 7, age = t - born, up = THREE.MathUtils.smoothstep(age, 0, 1.6), a = age * (0.45 + 0.5 * o[0]) * (o[1] < 0.5 ? -1 : 1) + o[2] * 6.28, r = (0.35 + 1.15 * o[3]) * THREE.MathUtils.smoothstep(age, 0, 4);
@@ -261,7 +271,7 @@ export class Worlds {
           // they shy away from the head of whoever stands among them
           const near = fly.distanceTo(eye); if (near < 0.55) fly.addScaledVector(at.subVectors(fly, eye).normalize(), 0.55 - near);
           at.lerpVectors(fly, spot[i], set); quat.setFromEuler(e.set(age * (1 + o[1] * 3), age * (1.4 + o[2] * 2), age)).slerp(still, set);
-          inst.setMatrixAt(i, m.compose(at, quat, size.setScalar(age < 0 ? 0 : (0.85 + 0.5 * o[4]) * (1 - set) + set * 0.98)));
+          inst.setMatrixAt(i, m.compose(at, quat, size.setScalar(age < 0 ? 0 : (0.85 + 0.5 * o[4]) * (1 - set) + set * 1.16)));
         });
         inst.instanceMatrix.needsUpdate = true;
       },
