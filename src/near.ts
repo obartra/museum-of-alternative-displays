@@ -1,161 +1,127 @@
-import { pieceById } from './data/pieces';
 import { viewsOf } from './data/views';
-import { arrowScrolls } from './hands';
-import { esc } from './html';
-import { said, standIn, t, tx } from './i18n';
+import { said, standIn, t } from './i18n';
+import { pieceById } from './data/pieces';
+import { inside, step, unstep } from './steps';
 import type { Look } from './three/look';
 
 /**
- * A closer look at a piece, without leaving the hall. The visitor steps up to the piece they stand in front of, and
- * from there turns it, zooms it and looks into it from its own places, as on the page of the piece. It is the very
- * model that stands in the hall, so there is nothing to load. Nothing else on the page changes: a guided tour goes on
- * being told, the daylight switch is the same switch, and one key leads back to where the visitor stood.
- *
- * This is what lies over the picture meanwhile: the way back, the places to look from, and the keys. The stepping up
- * itself is the hall's (Gallery.stepUp).
+ * The one way an object is handled, wherever it stands. A touch turns it right round, to its back and to its front
+ * again, from a close-up too. Look closer goes to a place where it was made to be looked at, and pressed again to the
+ * next of those places. Dragging and pinching do what they always did, and nothing depends on them.
  */
-export interface NearOptions {
-  /** Step up to a piece. Resolves with the way to turn it, once its model is there. */
-  stepUp(id: string): Promise<Look>;
-  stepBack(): void;
-  /** The canvas of the hall, whose name changes to that of the piece meanwhile. */
-  canvas(): HTMLCanvasElement | null;
-  /** Day or night at this moment. */
-  lights(): boolean;
-  /** The look begins, or is over. `hadFocus`: the focus was in the look, on the picture, or on the page body. */
-  onOpen(): void;
-  onShut(hadFocus: boolean): void;
-}
-export interface Near {
-  /** The piece being looked at, or nothing. */
-  readonly piece: string;
-  open(id: string): void;
-  shut(): void;
-  /** A key pressed on the picture (`focused`), or elsewhere on the page where nothing had a use for it. */
-  key(e: KeyboardEvent, focused: boolean): void;
+export interface Hand {
+  /** The object was touched, or the key on it was pressed. */
+  touch(): void;
+  /** Look closer. Pressed again, the next place to look from. */
+  closer(): void;
+  /** A close-up is on. */
+  readonly near: boolean;
+  /** An arrow key turns it by a little. */
+  nudge(az: number, el: number): void;
+  /** The visitor has turned it by hand: the key says again what a touch would show. */
+  turned(): void;
+  /** Back from a close-up to the whole of it. */
+  away(): void;
   close(): void;
 }
-
-const BACK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 5L3.5 12l7 7v-4.6h10V9.6h-10z"/></svg>';
-
-export const nearHtml = (): string => `
-<div class="near" id="walk-near" hidden>
-  <button type="button" class="walk__key near__back" aria-label="${tx('walk.near.back')}" title="${tx('walk.near.back')}">${BACK}<span class="near__short" aria-hidden="true">${tx('board.hall')}</span><span class="near__long" aria-hidden="true">${tx('walk.near.back')}</span></button>
-  <p class="near__hint"></p>
-  <div class="near__foot">
-    <p class="near__say" aria-live="polite"></p>
-    <div class="near__views" role="group" aria-label="${tx('stage.views')}"></div>
-  </div>
-</div>`;
-
-export function openNear(root: HTMLElement, o: NearOptions): Near {
-  const hint = root.querySelector<HTMLElement>('.near__hint')!, say = root.querySelector<HTMLElement>('.near__say')!, views = root.querySelector<HTMLElement>('.near__views')!;
-  const HINT = { turn: t('stage.hint.turn'), person: t('stage.hint.person'), detail: t('stage.hint.detail') };
-  let piece = '', look: Look | undefined, turn = 0;
-  const tell = (text: string) => { hint.textContent = text; hint.style.opacity = text ? '1' : '0'; };
-  const places = () => viewsOf(piece).map((v) => ({ ...v, ...said.view(piece, v) }));
-  /** The keys along the foot: the whole piece, its front, and its own places to look from. Dead until the model runs. */
-  const keys = () => {
-    const list = places();
-    return `<button type="button" class="btn" data-act="home" disabled>${tx('stage.home')}</button>${list.some((v) => v.kind === 'person') ? '' : `<button type="button" class="btn" data-act="front" disabled>${tx('stage.front')}</button>`}${list.map((v) => `<button type="button" class="btn" data-view="${v.id}" aria-pressed="false" disabled>${esc(v.label)}</button>`).join('')}`;
-  };
-
-  /** Look from one of the piece's own places. The same button again, or null, goes back to the whole piece. */
-  let darkened = false;
-  const lit = (on: boolean) => document.dispatchEvent(new CustomEvent('museum:lights', { detail: on }));
-  const setView = (id: string | null) => {
-    if (!look) return;
-    const v = id && look.inView !== id ? places().find((x) => x.id === id) : undefined;
-    if (v) look.goView(v.id, v.kind === 'detail'); else look.goHome();
-    // a view meant for the dark switches the daylight off, and leaving it puts the daylight back if it took it away
-    if (v?.dark && o.lights()) { lit(false); darkened = true; } else if (!v?.dark && darkened) { darkened = false; if (!o.lights()) lit(true); }
-    for (const b of views.querySelectorAll<HTMLElement>('[data-view]')) b.setAttribute('aria-pressed', String(b.dataset.view === v?.id));
-    tell(v ? HINT[v.kind] : HINT.turn);
-    say.textContent = v?.hint ?? '';
-    if (v && standIn.view(piece, v.id)) say.lang = 'en'; else say.removeAttribute('lang');
-  };
-
-  const run = async (id: string, mine: number) => {
-    try {
-      const got = await o.stepUp(id);
-      if (mine !== turn) return;
-      look = got;
-      look.onTouch = () => { hint.style.opacity = '0'; };
-      for (const b of views.querySelectorAll<HTMLButtonElement>('button')) b.disabled = !!b.dataset.view && !look.hasView(b.dataset.view);
-      tell(HINT.turn);
-    } catch {
-      if (mine !== turn) return;
-      tell('');
-      say.textContent = t('stage.fail.load');
-    }
-  };
-
-  const onClick = (e: MouseEvent) => {
-    const el = (e.target as Element).closest<HTMLElement>('[data-view], [data-act], .near__back');
-    if (!el || !root.contains(el)) return;
-    if (el.classList.contains('near__back')) return near.shut();
-    if (!look) return;
-    if (el.dataset.view) setView(el.dataset.view);
-    else if (el.dataset.act === 'front') { setView(null); look.goFront(); }
-    else setView(null);
-  };
-  // the keys turn the stand, as on the page of a piece: with the stand in focus, and from anywhere on the page that
-  // has no use of its own for them. Up and down stay with a page that scrolls, unless the stand has the focus
-  const turnBy = (e: KeyboardEvent, focused: boolean) => {
-    if (!piece || !look || e.altKey || e.ctrlKey || e.metaKey) return;
-    const k: Record<string, [number, number, number]> = { ArrowLeft: [-12, 0, 1], ArrowRight: [12, 0, 1], ArrowUp: [0, 8, 1], ArrowDown: [0, -8, 1], '+': [0, 0, 0.88], '=': [0, 0, 0.88], '-': [0, 0, 1.14] };
-    if (k[e.key]) {
-      if (!focused && arrowScrolls(e, false)) return;
-      e.preventDefault(); e.stopPropagation();
-      return look.nudge(...k[e.key]);
-    }
-    const key = e.key.toLowerCase();
-    if (key === 'r' || key === '0') { e.preventDefault(); return setView(null); }
-    if (/^[1-9]$/.test(key)) { e.preventDefault(); [...views.querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.disabled)[Number(key) - 1]?.click(); }
-  };
-  root.addEventListener('click', onClick);
-
-  /** The picture goes by the name of the piece while it is looked at, and by its own again after. */
-  let called: string | null = null;
-  const over = () => {
-    turn++; piece = '';
-    if (darkened) { darkened = false; if (!o.lights()) lit(true); }
-    if (look) look.onTouch = undefined;
-    look = undefined;
-    if (called !== null) { o.canvas()?.setAttribute('aria-label', called); called = null; }
-  };
-  const near: Near = {
-    get piece() { return piece; },
-    open(id) {
-      const p = pieceById(id);
-      if (!p || piece === id) return;
-      over();
-      const mine = turn, cv = o.canvas();
-      piece = id;
-      called = cv?.getAttribute('aria-label') ?? null;
-      cv?.setAttribute('aria-label', t('stage.canvas', { name: said.piece(p).name }));
-      views.innerHTML = keys();
-      say.textContent = ''; say.removeAttribute('lang');
-      root.hidden = false;
-      tell('');
-      o.onOpen();
-      void run(id, mine);
-    },
-    shut() {
-      if (!piece) return;
-      // asked before the keys go: once they are gone the focus they had is on the page body
-      const a = document.activeElement, had = root.contains(a) || !a || a === document.body || a === o.canvas();
-      over();
-      o.stepBack();
-      root.hidden = true;
-      views.innerHTML = ''; say.textContent = ''; tell('');
-      o.onShut(had);
-    },
-    key(e, focused) { turnBy(e, focused); },
-    close() {
-      over();
-      root.removeEventListener('click', onClick);
-    },
-  };
-  return near;
+export interface HandOptions {
+  look(): Look | undefined;
+  lights(): boolean;
+  setLights(on: boolean): void;
+  /** The visitor has asked for less motion: a turn is a cut. */
+  calm: boolean;
+  /** What the key on the object says now, and the line about what a close-up shows. */
+  told(chip: string, say: string, english: boolean): void;
 }
+
+/** `alone`: on a stand of its own, which has no steps to go back by, and may be asked for one of the places at once. */
+export function takeInHand(id: string, o: HandOptions, alone?: { at?: string }): Hand {
+  // a part of the object first, then the places to stand
+  const places = viewsOf(id).map((v) => ({ ...v, ...said.view(id, v) })).sort((a, b) => Number(a.kind !== 'detail') - Number(b.kind !== 'detail'));
+  let at = -1, raf = 0, turning = false, dimmed = false, home: number | undefined;
+  const az = (): number => {
+    const l = o.look();
+    return l ? (Math.atan2(l.camera.position.x - l.target.x, l.camera.position.z - l.target.z) * 180) / Math.PI : 0;
+  };
+  /** Whether its front is what is seen: within a quarter turn of where it was first seen from. */
+  const facing = (): boolean => { const d = Math.abs(az() - (home ?? az())) % 360; return Math.min(d, 360 - d) < 90; };
+  const tell = (front = facing()) => {
+    const v = places[at];
+    o.told(t(v || front ? 'm.back' : 'm.front'), v?.hint ?? '', !!v && !!standIn.view(id, v.id));
+  };
+  const turn = (deg: number, ms: number) => {
+    cancelAnimationFrame(raf);
+    if (o.calm) { o.look()?.nudge(deg, 0); return; }
+    let t0 = 0, done = 0;
+    turning = true;
+    const move = (now: number) => {
+      t0 ||= now;
+      const k = Math.min(1, (now - t0) / ms), to = deg * k * k * (3 - 2 * k);
+      o.look()?.nudge(to - done, 0); done = to;
+      turning = k < 1;
+      if (turning) raf = requestAnimationFrame(move);
+    };
+    raf = requestAnimationFrame(move);
+  };
+  /** A view meant for the dark switches the daylight off, and leaving it puts the daylight back if it took it away. */
+  const lightFor = (dark: boolean) => {
+    if (dark && o.lights()) { o.setLights(false); dimmed = true; } else if (!dark && dimmed) { dimmed = false; if (!o.lights()) o.setLights(true); }
+  };
+  const show = (n: number) => {
+    const l = o.look();
+    if (!l) return;
+    cancelAnimationFrame(raf); turning = false;
+    at = n;
+    const v = places[n];
+    if (!v) { l.goHome(); lightFor(false); tell(true); return; }
+    l.goView(v.id, v.kind === 'detail');
+    // the close-ups were composed for a wide picture. On a tall one stand a little further back, so that what is shown can be told
+    if (v.kind === 'detail' && l.camera.aspect < 0.95) l.nudge(0, 0, Math.min(1.45, 1 / l.camera.aspect));
+    lightFor(!!v.dark);
+    tell();
+  };
+  /** Right round: to its back, or to its front again. */
+  const over = () => {
+    home ??= az();
+    const front = facing();
+    let d = (home + (front ? 180 : 0) - az()) % 360;
+    if (d <= -180) d += 360; else if (d > 180) d -= 360;
+    turn(Math.abs(d) < 1 ? 180 : d, 1200);
+    tell(!front);
+  };
+  let then: (() => void) | undefined;
+  const hand: Hand = {
+    get near() { return at >= 0; },
+    touch() {
+      if (!o.look()) return;
+      if (at < 0) return over();
+      // out of the close-up first, by the step it was gone into with, and then round
+      if (alone) { show(-1); over(); } else { then = over; unstep(); }
+    },
+    closer() {
+      if (!o.look() || !places.length) return;
+      home ??= az();
+      if (at < 0 && !alone) step(() => { const f = then; then = undefined; if (at >= 0) show(-1); f?.(); });
+      show((at + 1) % places.length);
+    },
+    nudge(a, e) { home ??= az(); o.look()?.nudge(a, e); hand.turned(); },
+    turned() { if (at < 0 && !turning) tell(); },
+    away() { show(-1); },
+    close() { cancelAnimationFrame(raf); lightFor(false); },
+  };
+  tell(true);
+  const first = places.findIndex((v) => v.id === alone?.at);
+  if (first >= 0) { home = az(); show(first); }
+  return hand;
+}
+/**
+ * Some words about an object tell the visitor to press a button by name: "Press the Look in button". Those buttons are one key
+ * now, so its word stands where theirs stood. Which of them are buttons is read off the English, where it says so.
+ */
+export function named(id: string, text: string): string {
+  const look = pieceById(id)?.look ?? '', near = t('walk.near');
+  for (const v of viewsOf(id)) if (new RegExp(`ress the ${v.label} button`).test(look)) text = text.replaceAll(said.view(id, v).label, near);
+  return /ress the Whole piece button/.test(look) ? text.replaceAll(t('stage.home'), t('m.away')) : text;
+}
+/** Leave a close-up, or whatever else was the last thing opened on this screen. */
+export const stepBack = (): boolean => inside() && unstep();

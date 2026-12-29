@@ -37,18 +37,22 @@ try {
   assert.equal(await page.locator('.lesson, .class-line, [data-print-notes]').count(), 0);
   assert(!await page.evaluate(() => performance.getEntriesByType('resource')
     .some(entry => /assets\/(classroom|teaching|class)-/.test(entry.name))));
-  assert.equal(await page.locator('.foot a[href="teach/"]').count(), 1);
-  assert.equal(await page.locator('.tabs a[href="teach/"]').count(), 0);
-  await page.locator('.foot a[href="teach/"]').click();
+  // The way to the teachers' page is on the page about the museum.
+  assert.equal(await page.locator('a[href="teach/"]').count(), 0);
+  await page.goto(site + 'about/?gl=off');
+  await page.waitForSelector('body[data-ready]');
+  await page.locator('main a[href="teach/"]').first().click();
   await page.waitForSelector('.teach-filter:visible');
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 0);
   await page.goto(site + 'about/?gl=off');
   await page.waitForSelector('body[data-ready]');
   assert.equal(await page.locator('main a[href="teach/"]').count(), 2);
+  await page.goto(site + 'ca/about/?gl=off');
+  await page.waitForSelector('body[data-ready]');
+  assert.equal(await page.locator('main a[href="ca/teach/"]').count(), 2);
   await page.goto(site + 'ca/piece/eggcrate/?gl=off');
   await page.waitForSelector('body[data-ready]');
-  assert.equal(await page.locator('.lesson, .foot a[href="teach/"]').count(), 0);
-  assert.equal(await page.locator('.foot a[href="ca/teach/"]').count(), 1);
+  assert.equal(await page.locator('.lesson').count(), 0);
   assert(!await page.evaluate(() => performance.getEntriesByType('resource')
     .some(entry => /assets\/(classroom|teaching|class)-/.test(entry.name))));
   await page.goto(label + '#in-class-guess');
@@ -57,8 +61,8 @@ try {
   const shared = new URL(await share.getAttribute('data-share'), site);
   assert(shared.searchParams.has('class') && !shared.searchParams.has('gl'));
   assert.equal(shared.hash, '#in-class-guess');
-  await page.locator('.pager a[href*="news-zipper"]').click();
-  await page.waitForURL('**/piece/news-zipper/**');
+  await page.locator('.m-dock [data-key=on]').click();
+  await page.waitForURL('**/piece/led-display/**');
   assert(new URL(page.url()).searchParams.has('class'));
   await page.reload();
   await page.waitForSelector('.lesson');
@@ -236,8 +240,8 @@ try {
   await page.waitForSelector('.lesson');
   const translated = new URL(await share.getAttribute('data-share'), site);
   assert(translated.searchParams.has('class') && translated.pathname.endsWith('/ca/piece/eggcrate/'));
-  await page.locator('.pager a[href*="news-zipper"]').click();
-  await page.waitForURL('**/ca/piece/news-zipper/**');
+  await page.locator('.m-dock [data-key=on]').click();
+  await page.waitForURL('**/ca/piece/led-display/**');
   assert(new URL(page.url()).searchParams.has('class'));
   await page.reload();
   await page.waitForSelector('.lesson');

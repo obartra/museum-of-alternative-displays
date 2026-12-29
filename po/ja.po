@@ -4200,6 +4200,120 @@ msgid "Page views are counted by Cloudflare Web Analytics, without cookies."
 msgstr "ページビューはCookieを使わずにCloudflare Web Analyticsで計測しています。"
 
 #: interface
+#. Interface.
+msgctxt "ui.m.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "画像を見せるさまざまな方法を集めた博物館です。反転フラップ式の案内板からホログラムまで。"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.in"
+msgid "Come in"
+msgstr "中に入る"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.out"
+msgid "Way out"
+msgstr "出口"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.find"
+msgid "Find an object"
+msgstr "展示をさがす"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.type"
+msgid "Type a name"
+msgstr "名前を入力"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.none"
+msgid "Nothing has that name. Try another word."
+msgstr "その名前の展示はありません。別の言葉でお試しください。"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.ways"
+msgid "More ways to search"
+msgstr "ほかの探し方"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.halls"
+msgid "Choose a hall"
+msgstr "展示室をえらぶ"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.about"
+msgid "About this museum"
+msgstr "この博物館について"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.up"
+msgid "Step up to it"
+msgstr "近づく"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.away"
+msgid "Step back"
+msgstr "戻る"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.back"
+msgid "Touch it to see the back"
+msgstr "さわると裏側が見えます"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.front"
+msgid "Touch it to see the front"
+msgstr "さわると表側が見えます"
+
+#: interface
+#. Interface. Keep the words in curly brackets as they are.
+msgctxt "ui.m.place"
+msgid "{n} of {total}"
+msgstr "{total}点中{n}点目"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.again"
+msgid "Another look"
+msgstr "別の角度"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.dark"
+msgid "Make it dark"
+msgstr "暗くする"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.light"
+msgid "Make it light"
+msgstr "明るくする"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.next"
+msgid "Next object"
+msgstr "次の展示"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.more"
+msgid "Who made it, and more"
+msgstr "作った人とくわしい話"
+
+#: interface
 #. Whether a kind of display is still made. Shown in the table of facts and in the index.
 msgctxt "status.production"
 msgid "In production"

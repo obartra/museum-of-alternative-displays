@@ -1,0 +1,167 @@
+/* The museum as a visitor uses it: one object, one row of keys, and the words under it. Every key has the one face, is
+   at least 48px each way and says in words what it does. No text is smaller than 16px. */
+.m-key, .m-chip { appearance: none; border: 0; cursor: pointer; font-family: inherit; color: var(--ink); text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.m-key {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 48px; min-height: 4.6rem; padding: 7px 2px 8px;
+  border-radius: 7px; background: var(--plate); box-shadow: inset 0 0 0 2px var(--ink), 0 3px 0 var(--ink);
+  font-weight: 700; font-size: clamp(1rem, 4.4vw, 1.0625rem); line-height: 1.12; text-align: center; overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 8 3 3;
+}
+@media (hover: hover) { .m-key:hover, .m-row:hover span { text-decoration: underline; text-decoration-thickness: 2px; } }
+.m-key:active { translate: 0 3px; box-shadow: inset 0 0 0 2px var(--ink); }
+.m-key > span { max-width: 100%; }
+.m-key--go { background: var(--ink); color: var(--wash); }
+.m-key--row { flex-direction: row; width: 100%; min-height: 3.7rem; padding: 10px 16px; font-size: 1.1875rem; gap: 12px; }
+.m-key small { display: block; font-size: 1rem; font-weight: 600; margin-top: 3px; }
+.m-key[aria-pressed="true"] { background: var(--ink); color: var(--wash); }
+.m-key[aria-pressed="true"]::after { content: "\2713"; }
+:is(.m-key, .m-chip, .m-row, .m-find, .m-ways select):focus-visible { outline: 4px solid var(--signal); outline-offset: 2px; border-radius: 8px; }
+.m-ic { width: 1.7rem; height: 1.7rem; flex: none; }
+[dir="rtl"] .m-ic--way { scale: -1 1; }
+
+/* whatever the keyboard goes to comes to rest above the row of keys, not under it */
+html { scroll-padding-bottom: calc(var(--dock, 0px) + 16px); }
+/* the row of keys: at the foot of every screen, the way back first */
+.m-dock {
+  position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: clamp(5px, 2vw, 8px);
+  padding: 10px max(clamp(6px, 2.4vw, 10px), var(--safe-r)) calc(12px + var(--safe-b)) max(clamp(6px, 2.4vw, 10px), var(--safe-l)); background: var(--block); border-top: 1px solid var(--line);
+}
+:is(.m-page, .m-object, .m-sheet, main.m-frame) { display: block; min-height: 100dvh; margin: 0 auto; max-width: 62rem; padding: var(--safe-t) var(--safe-r) calc(var(--dock, 7rem) + 12px) var(--safe-l); font-size: 1.125rem; line-height: 1.45; }
+main.m-frame { max-width: 1240px; padding-inline: 16px; padding-top: 12px; }
+.teach { padding-inline: 16px; }
+.teach a:not(.btn) { display: inline-flex; align-items: center; }
+:is(.teach, .m-frame) :is(a, summary, select, input:not([type="checkbox"], [type="radio"]), .btn) { min-height: 48px; min-width: 48px; }
+.teach :is(summary, label:has([type="checkbox"], [type="radio"])) { min-height: 48px; padding-block: 12px; }
+/* a word too long for the screen is broken, and nothing pushes the page wider than the phone */
+:is(.m-page, .m-object, .m-sheet, main.m-frame) { overflow-wrap: anywhere; overflow-x: clip; }
+.is-big :is(.m-page, .m-object, .m-sheet, main.m-frame) { hyphens: auto; }
+main:focus { outline: none; }
+
+/* the door, and an object */
+.m-hello { padding: 12px 16px 10px; }
+.m-hello h1 { font: 800 clamp(1.85rem, 8.2vw, 3rem)/.98 var(--display); text-transform: uppercase; margin-bottom: 6px; overflow-wrap: break-word; }
+.m-hello p { font-size: 1.1875rem; line-height: 1.32; }
+.m-plate { margin: 8px 10px; padding: 11px 18px 10px; background: var(--hall); color: var(--hall-ink); border-radius: 7px; box-shadow: inset 0 0 0 4px var(--hall), inset 0 0 0 5.5px color-mix(in srgb, var(--hall-ink) 78%, transparent), 0 0 0 1px var(--rim); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; }
+.m-plate__name { font: 800 clamp(1.7rem, 7.4vw, 2.6rem)/1 var(--display); text-transform: uppercase; overflow-wrap: break-word; hyphens: auto; min-width: 0; }
+.m-plate__sub { font-weight: 700; font-size: 1.0625rem; line-height: 1.3; }
+.m-plate__place { white-space: nowrap; font-weight: 600; margin-inline-start: .9em; }
+.m-view { position: relative; overflow: hidden; background: var(--block); height: clamp(13rem, calc(100dvh - var(--dock, 7rem) - var(--over, 4.5rem) - 7rem), 46rem); touch-action: pan-y; cursor: grab; }
+.m-view--door { cursor: pointer; height: clamp(13rem, calc(100dvh - var(--dock, 7rem) - var(--over, 9rem)), 46rem); }
+.m-view__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.m-signs { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; font-family: var(--display); font-weight: 800; text-transform: uppercase; fill: #ddd8d4; }
+/* they are part of the picture, and as dark as it is */
+.m-signs { filter: brightness(calc(.2 + .8 * var(--seen))); }
+.m-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+.m-view canvas.is-live { opacity: 1; }
+.m-chip { position: absolute; z-index: 2; inset-inline: 0; margin-inline: auto; bottom: 12px; width: fit-content; max-width: calc(100% - 24px); min-height: 3.1rem; padding: 8px 18px; border-radius: 99px; display: flex; align-items: center; gap: 10px; background: var(--plate); box-shadow: 0 0 0 2px var(--ink); font-weight: 750; font-size: 1.125rem; line-height: 1.15; text-align: start; }
+.m-chip:focus-visible { border-radius: 99px; }
+.m-chip .m-ic { width: 1.5rem; height: 1.5rem; }
+/* in the hall the name plate of a block is low in the picture: the key stands over the wall instead */
+.m-view:not(.is-up, .m-view--door) .m-chip { bottom: auto; top: 12px; }
+.m-say { padding: 10px 16px; background: var(--plate); font-size: 1.0625rem; line-height: 1.35; }
+.m-say:empty { display: none; }
+
+/* words */
+.m-words { padding: 14px 16px 24px; display: grid; gap: 14px; max-width: 42rem; }
+.m-words > *, .m-words section > * { min-width: 0; }
+.m-lead { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
+.m-pad { padding: 0 16px 14px; }
+.m-words h2 { font-size: 1.25rem; line-height: 1.25; margin-top: 8px; }
+.m-words > ul:not([class]) { list-style: disc; padding-inline-start: 1.2em; }
+.m-words > ul:not([class]) li + li { margin-top: 6px; }
+.m-hall { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 1.25rem; }
+.m-hall b { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 5px; background: var(--hall); color: var(--hall-ink); font: 800 1.6rem/1 var(--display); box-shadow: 0 0 0 1px var(--rim); }
+.m-do { display: grid; gap: 14px; }
+.m-words.guide { background: var(--band); color: var(--band-ink); max-width: none; border-inline-start: 6px solid var(--trail); box-shadow: none; border-radius: 0; }
+.guide .guide__no { font-size: 1.0625rem; font-weight: 700; }
+.guide .guide__title { font: 800 1.9rem/1 var(--display); text-transform: uppercase; margin: 0; color: inherit; }
+/* a link in running words is as tall as a finger, and stands on lines of its own */
+:is(.m-page, .m-sheet, main.m-frame) a:not(.m-key, .m-row, .m-chip, .btn) { display: inline-block; min-width: 48px; min-height: 48px; padding-block: 12px; line-height: 1.35; text-decoration-thickness: 2px; font-size: max(1em, 1rem); }
+/* in the middle of a sentence it stays in the sentence, and is as tall all the same */
+:is(.m-page, .m-object, .m-sheet, main.m-frame) p a:not(.m-key, .m-row, .m-chip, .btn, .person__bio) { display: inline; padding-block: 16px; }
+:is(.m-page, .m-object, .m-sheet) :is(.small, small, figcaption, dt, dd, .kind, .person__did, .mount__kind, .mount__cap, .mount__credit, .tour__no, .tour__at, .muted, .credits, .btn, .person__pic figcaption, .pers__credit, .plate__sub, .crumb, .fact__text) { font-size: max(1rem, 16px); }
+:is(.m-page, .m-sheet, .m-frame) .sources { display: grid; gap: 14px; }
+:is(.m-page, .m-sheet, .m-frame) .sources li { min-height: 5.6rem; }
+:is(.m-page, .m-sheet) .btn { min-height: 48px; }
+.m-credit { min-height: 7rem; }
+
+/* lists */
+.m-head { font: 800 2.1rem/1 var(--display); text-transform: uppercase; padding: 18px 16px 12px; overflow-wrap: break-word; }
+.m-find { display: block; width: calc(100% - 32px); margin: 0 16px 14px; min-height: 3.5rem; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 7px; background: var(--plate); color: var(--ink); font: 500 1.25rem/1.2 var(--text); }
+.m-find::placeholder { color: var(--ink-2); opacity: 1; }
+.m-ways { display: grid; gap: 14px; padding: 0 16px 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.m-ways label { display: grid; gap: 5px; font-weight: 700; }
+.m-ways select { min-height: 3.4rem; width: 100%; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 7px; background: var(--plate); color: var(--ink); font: 600 1.125rem/1.2 var(--text); }
+.m-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 12px; padding: 0 12px 16px; }
+.m-row { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 16px; min-height: max(7rem, 13.5vh); padding: 0; padding-inline-end: 14px; border-radius: 8px; overflow: hidden; background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); font: 750 1.3rem/1.15 var(--text); text-align: start; text-decoration: none; }
+.m-row img { width: min(38%, 9rem); align-self: stretch; height: auto; object-fit: cover; margin: 2px; border-start-start-radius: 6px; border-end-start-radius: 6px; }
+.m-row span { flex: 1; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.m-row small { display: block; margin-top: 6px; font-size: 1rem; font-weight: 600; }
+.m-rows--lang .m-row { padding: 0 20px; }
+.m-row[aria-current="true"] { background: var(--ink); color: var(--wash); }
+.m-row--hall b { align-self: stretch; display: grid; place-items: center; width: 5.5rem; background: var(--hall); color: var(--hall-ink); font: 800 2.8rem/1 var(--display); box-shadow: inset 0 0 0 2px var(--ink); }
+
+/* an object on a stand of its own: on the page of an object for a class, and inside someone else's page */
+.piece > .stage { border-radius: 7px; overflow: hidden; background: none; }
+.piece .m-view { height: min(64dvh, 100vw); }
+.m-words .pers__wall { padding: 20px; }
+:is(html.embedded, html.pupil-model) .piece > .stage { position: fixed; inset: 0 0 var(--dock, 7rem); border-radius: 0; display: flex; flex-direction: column; height: auto; width: auto; max-height: none; }
+:is(html.embedded, html.pupil-model) .piece .m-view { flex: 1; height: auto; min-height: 0; }
+.embed__name { position: absolute; z-index: 3; top: 8px; inset-inline-start: 8px; max-width: calc(100% - 16px); }
+.embed__name.embed__name { display: flex; min-height: 48px; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 7px; background: var(--ink); color: var(--wash); font-weight: 700; font-size: 1rem; line-height: 1.2; text-decoration: none; }
+.embed__name span { font-weight: 500; }
+
+/* a window with room: the object and its keys on one side, the words on the other */
+@media (min-width: 60rem) and (min-height: 521px) {
+  .m-object:not(.m-object--door) { max-width: none; margin: 0; margin-inline-start: 56vw; padding-bottom: 24px; }
+  .m-object:not(.m-object--door) .m-plate { margin: 14px 18px; }
+  .m-object:not(.m-object--door) .m-view { position: fixed; inset: 0 auto var(--dock, 7rem) 0; inset-inline: 0 auto; width: 56vw; height: auto; }
+  .m-object:not(.m-object--door) .m-dock { inset-inline: 0 auto; width: 56vw; }
+  .m-object:not(.m-object--door) .m-words { padding-inline: 24px; }
+  .m-object--door { max-width: none; }
+  .m-hello { padding: 20px 28px 16px; }
+}
+/* a phone on its side: the same, with the keys under the words, where a thumb is */
+@media (orientation: landscape) and (max-height: 520px) {
+  .m-object.m-object { max-width: none; margin: 0; margin-inline-start: 52vw; }
+  .m-object .m-view { position: fixed; inset-block: 0; inset-inline: 0 auto; width: 52vw; height: 100dvh; }
+  .m-object .m-dock, .m-object--door + .m-dock { inset-inline: 52vw 0; }
+  /* once the words are being read the key on the picture steps aside. The picture itself can still be touched */
+  .is-read .m-chip { visibility: hidden; }
+  .m-key { min-height: 3.5rem; }
+  .m-row { min-height: 5.9rem; }
+  .m-plate { padding: 7px 14px 6px; }
+  .m-plate__name { font-size: 1.5rem; }
+  .m-plate__sub { font-size: 1rem; }
+}
+/* five keys whose words do not all fit side by side stand in two rows, three and two, with the drawing beside the word */
+.m-dock.is-two { grid-auto-flow: row; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.m-dock.is-two .m-key { grid-column: span 2; flex-direction: row; gap: 7px; min-height: 3.25rem; padding: 5px 6px; }
+.m-dock.is-two .m-key:nth-child(n+4) { grid-column: span 3; }
+.m-dock.is-two .m-ic { width: 1.35rem; height: 1.35rem; }
+/* text at twice its size on a phone (dock.ts says when): the words stay whole and the object keeps its part of the screen */
+.is-big .m-dock.m-dock { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 6px calc(8px + var(--safe-b)); }
+.is-big .m-dock .m-key.m-key { grid-column: auto; }
+.is-big .m-dock .m-key.m-key:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.is-big .m-dock .m-key { min-height: 2.2rem; padding: 4px; font-size: min(1.0625rem, 7.4vw); line-height: 1.02; }
+.is-big :is(.m-dock, .m-chip) .m-ic { display: none; }
+.is-big .m-plate { padding: 8px 12px; }
+.is-big .m-plate__name { font-size: min(1.5rem, 11vw); }
+.is-big .m-plate__sub { font-size: min(1rem, 8vw); }
+.is-big .m-hello { padding: 8px 12px; }
+.is-big .m-hello h1 { font-size: min(1.5rem, 10.5vw); }
+.is-big .m-hello p { font-size: min(1.1rem, 8.4vw); line-height: 1.12; }
+.is-big .m-view { height: clamp(11rem, calc(100dvh - var(--dock, 7rem) - var(--over, 4.5rem) - 3rem), 45dvh); }
+.is-big .m-view--door { height: clamp(11rem, calc(100dvh - var(--dock, 7rem) - var(--over, 9rem)), 46rem); }
+.is-big .m-chip { min-height: 52px; font-size: min(1.0625rem, 7.4vw); padding: 6px 14px; }
+.is-big .m-row { min-height: 5rem; gap: 10px; font-size: min(1.3rem, 7.6vw); }
+.is-big .m-row img { width: 30%; }
+.is-big .m-rows--lang .m-row { min-height: 3rem; }
+.is-big .m-row--hall b { width: 3.2rem; font-size: 2.2rem; }
+.is-big .m-head { font-size: min(1.7rem, 13vw); padding: 10px 12px; }
+.is-big .m-find { min-height: 2.4rem; font-size: min(1.25rem, 8vw); }
+.is-big .sources li { display: grid; grid-template-columns: 1fr; gap: 0; }
+.sources a { overflow-wrap: anywhere; }
+main .text-key.text-key { min-height: 48px; min-width: 48px; font-size: 1rem; }
+main.m-frame .sources li { min-height: 11.5rem; }
+@media (prefers-reduced-motion: reduce) { .m-key:active { translate: none; } .m-view canvas { transition: none; } }
+@media print { .m-dock, .m-view, .m-chip, [data-key="more"] { display: none; } }

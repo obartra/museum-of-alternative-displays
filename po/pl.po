@@ -4197,6 +4197,120 @@ msgid "Page views are counted by Cloudflare Web Analytics, without cookies."
 msgstr "Odsłony stron zlicza Cloudflare Web Analytics, bez plików cookie."
 
 #: interface
+#. Interface.
+msgctxt "ui.m.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "Muzeum wielu sposobów pokazywania obrazu, od tablic klapkowych po hologramy."
+
+#: interface
+#. Interface.
+msgctxt "ui.m.in"
+msgid "Come in"
+msgstr "Wejdź"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.out"
+msgid "Way out"
+msgstr "Wyjście"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.find"
+msgid "Find an object"
+msgstr "Znajdź obiekt"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.type"
+msgid "Type a name"
+msgstr "Wpisz nazwę"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.none"
+msgid "Nothing has that name. Try another word."
+msgstr "Nic się tak nie nazywa. Spróbuj innego słowa."
+
+#: interface
+#. Interface.
+msgctxt "ui.m.ways"
+msgid "More ways to search"
+msgstr "Więcej sposobów szukania"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.halls"
+msgid "Choose a hall"
+msgstr "Wybierz salę"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.about"
+msgid "About this museum"
+msgstr "O tym muzeum"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.up"
+msgid "Step up to it"
+msgstr "Podejdź"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.away"
+msgid "Step back"
+msgstr "Wstecz"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.back"
+msgid "Touch it to see the back"
+msgstr "Dotknij, aby zobaczyć tył"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.front"
+msgid "Touch it to see the front"
+msgstr "Dotknij, aby zobaczyć przód"
+
+#: interface
+#. Interface. Keep the words in curly brackets as they are.
+msgctxt "ui.m.place"
+msgid "{n} of {total}"
+msgstr "{n} z {total}"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.again"
+msgid "Another look"
+msgstr "Spójrz inaczej"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.dark"
+msgid "Make it dark"
+msgstr "Zrób ciemno"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.light"
+msgid "Make it light"
+msgstr "Zrób jasno"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.next"
+msgid "Next object"
+msgstr "Następny obiekt"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.more"
+msgid "Who made it, and more"
+msgstr "Kto to zrobił i więcej"
+
+#: interface
 #. Whether a kind of display is still made. Shown in the table of facts and in the index.
 msgctxt "status.production"
 msgid "In production"

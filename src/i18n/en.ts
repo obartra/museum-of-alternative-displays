@@ -311,6 +311,27 @@ export const en = {
   'about.changed': 'Last changed on {date}.',
   'about.author': 'Made by {name}.',
   'about.counted': 'Page views are counted by Cloudflare Web Analytics, without cookies.',
+
+  // the keys at the foot of every screen, and what a touch on an object does
+  'm.hello': 'A museum of the many ways to show a picture, from flipping boards to holograms.',
+  'm.in': 'Come in',
+  'm.out': 'Way out',
+  'm.find': 'Find an object',
+  'm.type': 'Type a name',
+  'm.none': 'Nothing has that name. Try another word.',
+  'm.ways': 'More ways to search',
+  'm.halls': 'Choose a hall',
+  'm.about': 'About this museum',
+  'm.up': 'Step up to it',
+  'm.away': 'Step back',
+  'm.back': 'Touch it to see the back',
+  'm.front': 'Touch it to see the front',
+  'm.place': '{n} of {total}',
+  'm.again': 'Another look',
+  'm.dark': 'Make it dark',
+  'm.light': 'Make it light',
+  'm.next': 'Next object',
+  'm.more': 'Who made it, and more',
 } as const;
 
 export type UiKey = keyof typeof en;

@@ -4200,6 +4200,120 @@ msgid "Page views are counted by Cloudflare Web Analytics, without cookies."
 msgstr "Les visites a les pàgines es compten amb Cloudflare Web Analytics, sense galetes."
 
 #: interface
+#. Interface.
+msgctxt "ui.m.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "Un museu de les moltes maneres de mostrar una imatge, dels panells de paletes als hologrames."
+
+#: interface
+#. Interface.
+msgctxt "ui.m.in"
+msgid "Come in"
+msgstr "Entrar"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.out"
+msgid "Way out"
+msgstr "Sortida"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.find"
+msgid "Find an object"
+msgstr "Trobar un objecte"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.type"
+msgid "Type a name"
+msgstr "Escriu un nom"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.none"
+msgid "Nothing has that name. Try another word."
+msgstr "Res no es diu així. Prova una altra paraula."
+
+#: interface
+#. Interface.
+msgctxt "ui.m.ways"
+msgid "More ways to search"
+msgstr "Més maneres de cercar"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.halls"
+msgid "Choose a hall"
+msgstr "Triar una sala"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.about"
+msgid "About this museum"
+msgstr "Sobre aquest museu"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.up"
+msgid "Step up to it"
+msgstr "Acostar-s'hi"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.away"
+msgid "Step back"
+msgstr "Enrere"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.back"
+msgid "Touch it to see the back"
+msgstr "Toca'l per veure el darrere"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.front"
+msgid "Touch it to see the front"
+msgstr "Toca'l per veure el davant"
+
+#: interface
+#. Interface. Keep the words in curly brackets as they are.
+msgctxt "ui.m.place"
+msgid "{n} of {total}"
+msgstr "{n} de {total}"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.again"
+msgid "Another look"
+msgstr "Una altra vista"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.dark"
+msgid "Make it dark"
+msgstr "Fer-ho fosc"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.light"
+msgid "Make it light"
+msgstr "Fer-ho clar"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.next"
+msgid "Next object"
+msgstr "Objecte següent"
+
+#: interface
+#. Interface.
+msgctxt "ui.m.more"
+msgid "Who made it, and more"
+msgstr "Qui el va fer, i més"
+
+#: interface
 #. Whether a kind of display is still made. Shown in the table of facts and in the index.
 msgctxt "status.production"
 msgid "In production"

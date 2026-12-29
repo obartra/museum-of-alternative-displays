@@ -2,6 +2,7 @@ import { brief } from './brief';
 import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
+import './styles/hall.css';
 import { en } from './i18n/en';
 import { halls, hallById } from './data/halls';
 import { inHall, inv, pieceById, pieces } from './data/pieces';
@@ -9,6 +10,7 @@ import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL, type Need, type Piece, type 
 import { esc } from './html';
 import { byName, comma, count, langNow, rich, said, standIn, t, tx, useLang, wanted } from './i18n';
 import { langMenu, wireLangMenu } from './langmenu';
+import { dock, measure, type Key } from './dock';
 import { facts } from './data/facts';
 import { helped } from './data/helped';
 import { exhibitAt, weekAt, weeklyFacts } from './data/week';
@@ -29,13 +31,13 @@ import { appFoot, appHtml, wireApp } from './app';
 import { keepHtml, showKeep, wireKeep } from './keep';
 import { AUTHOR, LICENCE, REPO } from './site';
 import { markSvg } from './mark';
-import { CUBE, FILTER, GLASSES, LEFT, LIGHTS, RESET, RIGHT, SEARCH, WALK, bareKey, daylightKey, fullKey, nameFullKey } from './icons';
-import { openBare, onTap } from './bare';
-import { arrowScrolls, keyTaken, pressOn } from './hands';
+import { FILTER, LEFT, LIGHTS, RESET, RIGHT, SEARCH, WALK } from './icons';
+import { keyTaken } from './hands';
 import { turnPage } from './dusk';
-import { calm as lowPower, setCalm, spread, wantsBeyond } from './beyond';
-import type { Stage } from './three/stage';
+import { calm as lowPower, setCalm } from './beyond';
 import { shared } from './three/shared';
+import { openStand, standHtml } from './stand';
+import { named as keyed } from './near';
 
 /** Studies for the room a piece is shown in. The original hall, and three colder ones to choose between. */
 
@@ -118,19 +120,12 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------- the one live 3D stage, kept between pieces ----------
-let stage: Stage | null = null;
 let leave: (() => void) | null = null;
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const waitsForInput = () => motion.matches || lowPower() ||
+const waitsForInput = () => lowPower() ||
   !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
 const breathe = () => new Promise<void>((done) => setTimeout(done, 0));
-const whenIdle = (fn: () => void) => { if ('requestIdleCallback' in window) window.requestIdleCallback(fn, { timeout: 1200 }); else setTimeout(fn, 200); };
-const afterPicture = (img: HTMLImageElement, fn: () => void) => {
-  if (img.complete) return fn();
-  img.addEventListener('load', fn, { once: true });
-  img.addEventListener('error', fn, { once: true });
-};
 /**
  * Whether this browser can put a piece in the visitor's own room. It asks the browser only: the code that does
  * the work is fetched when the button is pressed. iPhones have no such room view in their browsers and are not offered it.
@@ -169,6 +164,19 @@ function wants3d(): boolean {
 
 const stillPhoto = (attrs: string) => `<img class="beyond beyond--still is-on" alt="" ${attrs} decoding="async">`;
 
+/** Links in small print are taken out of a list where they would stand too close to be pressed. The full credit, with its links, is one page on. */
+const unlinked = (html: string): string => html.replace(/<a\b[^>]*>|<\/a>/g, '');
+/** The key that leads out: always the first at the foot of the screen, and always to the door. */
+const wayOut = (): Key => ({ act: 'out', icon: 'back', word: t('m.out'), href: link('') });
+/**
+ * A screen of the hall: no header and no footer, and the row of keys at its foot.
+ */
+function screen(inner: string, hall?: number, keys: Key[] = [wayOut()], cls = 'm-page'): void {
+  app.innerHTML = `<main id="main" class="${cls}" tabindex="-1"${hall ? ` data-hall="${hall}"` : ''}>${inner}</main>${keys.length ? dock(keys) : ''}`;
+  measure();
+  document.querySelector('meta[name="description"]')?.setAttribute('content', saying || t('site.description'));
+  saying = '';
+}
 function shell(inner: string, hall?: number, current?: string): void {
   const tab = (n: number) => {
     const label = tx('nav.hall', { n, name: said.hall(hallById(n)).name });
@@ -189,6 +197,7 @@ function shell(inner: string, hall?: number, current?: string): void {
 <main id="main" class="frame" tabindex="-1"${hall ? ` data-hall="${hall}"` : ''}>${inner}
 <footer class="foot"><a href="${link('teach')}" data-reload>${tx('teach.nav')}</a><a href="${link('people')}">${tx('nav.people')}</a><a href="${link('about')}">${tx('foot.sourced')}</a><a href="${REPO}/issues">${tx('foot.repo')}</a><button type="button" class="foot__keys" data-keys>${tx('keys.title')}</button><button type="button" class="foot__calm" data-calm aria-pressed="${lowPower()}" title="${tx('foot.calm.says')}">${tx('foot.calm')}</button>${current === 'about' ? '' : appFoot()}</footer>
 </main>`;
+  measure();
   document.querySelector('meta[name="description"]')?.setAttribute('content', saying || t('site.description'));
   saying = '';
 }
@@ -677,53 +686,34 @@ function linesHtml(id: string): string {
 
 // ---------- the short visit: three pieces, each with a note above it ----------
 const VISIT_NOTES = ['visit.note.1', 'visit.note.2', 'visit.note.3'] as const;
-/** The band above a piece that is a stop of the short visit: where the visitor is, what to notice, and the way on. */
-function visitBand(step: number): string {
-  const next = visit[step + 1], to = next ? pieceById(next) : undefined;
-  return `<aside class="visit" aria-label="${tx('visit.kind')}">
-  <p class="visit__step">${tx('visit.step', { n: step + 1, of: visit.length })}</p>
-  <p class="visit__note">${tx(VISIT_NOTES[step])}</p>
-  <p class="visit__go"><a class="btn" href="${link(`visit-${to ? to.id : 'end'}`)}">${to ? tx('visit.next', { name: said.piece(to).name }) : tx('visit.finish')}</a><a href="${link(`piece-${visit[step]}`)}">${tx('visit.leave')}</a></p>
-</aside>`;
-}
 /** `#visit` is the first stop, `#visit-<piece>` a stop, and `#visit-end` the page after the last one. */
 function visitView(at?: string): void {
   if (at === 'end') return visitEnd();
   const step = at ? visit.indexOf(at) : 0;
   if (step < 0) return notFound();
-  pieceView(visit[step], step);
+  hallOf({ start: visit[step], up: true, trip: { stops: visit, note: (id) => t(VISIT_NOTES[visit.indexOf(id)]), end: 'visit-end' } });
 }
 function visitEnd(): void {
   document.title = titled(t('visit.kind'));
-  shell(`
-<div class="stack">
-  <div class="stack prose" style="--gap: 12px">
-    <h1 class="title">${tx('visit.end.title')}</h1>
-    <p>${tx('visit.end.1')}</p>
-    <p>${tx('visit.end.2')}</p>
-  </div>
-  <p class="ways"><a class="btn btn--go" href="${link('walk')}">${tx('walk.title')}</a><a class="btn" href="${link('hall-1')}">${tx('entrance.start')}</a><a class="btn" href="${link('index')}">${tx('entrance.browse')}</a></p>
-  ${toursNow().map(tourCard).join('')}
-</div>`);
+  screen(`<h1 class="m-head">${tx('visit.end.title')}</h1><div class="m-words"><p>${tx('visit.end.1')}</p><p>${tx('visit.end.2')}</p></div>`, undefined,
+    [wayOut(), { act: 'find', icon: 'find', word: t('m.find'), href: link('index') }, { act: 'in', icon: 'halls', word: t('m.in'), href: link('walk'), go: true }]);
 }
 
-/** The hall whose pieces are about depth. Only there does a piece offer red and cyan glasses. */
-const DEPTH = 7;
 // Ordinary visits do not load the activities. A class address works in a new tab.
 let trial = classVisit() || nameNow().startsWith('pupil-') || new URLSearchParams(location.search).has('pupil');
 let classroom: typeof import('./classroom') | undefined;
 const school = () => ({ trial, ...said, ui: t, pre: langNow().code === 'en' ? '' : langNow().code + '/' });
-function pieceView(id: string, step?: number): void {
+/**
+ * A piece on a stand of its own, with every control beside it. Only two places still open it: a piece inside someone
+ * else's page (embedView), and a class with its activities (classroom.ts), which are written round it.
+ */
+function pieceView(id: string): void {
   const p = pieceById(id);
   if (!p) return notFound();
   const params = new URLSearchParams(location.search);
   const light = params.get('lights');
-  let shareLight = light === 'off' || light === 'on';
-  if (shareLight) setLights(light === 'on', false);
-  const hall = hallById(p.hall), x = said.piece(p);
-  const all = pieces, i = all.indexOf(p), prev = all[i - 1], next = all[i + 1];
-  // a piece made to be looked into or sat in front of gets a button that puts the visitor there, in place of the plain front view
-  const places = viewsOf(p.id).map((v) => ({ ...v, ...said.view(p.id, v) }));
+  if (light === 'off' || light === 'on') setLights(light === 'on', false);
+  const x = said.piece(p), outside = root.classList.contains('embedded');
   // the name a search engine lists the page under says what the page answers
   document.title = titled(t('title.piece', { name: x.name }));
   says(x.lead);
@@ -731,44 +721,22 @@ function pieceView(id: string, step?: number): void {
   const fact = facts[p.id];
   // the people behind the piece, and the sources that name them
   const credit = people[p.id], told = credit ? said.credit(p.id, credit) : undefined;
-  const notes = !trial || root.classList.contains('embedded') ? [] : classroom!.notesFor(school(), id);
+  const notes = !trial || outside ? [] : classroom!.notesFor(school(), id);
   const sources = [...p.sources];
   for (const extra of [...(fact ? [fact.source] : []), ...(trial ? classroom!.classSources(notes) : []), ...(credit?.sources ?? [])]) if (!sources.some((src) => src.url === extra.url)) sources.push(extra);
-  const row = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  shell(`
-${step === undefined ? '' : visitBand(step)}
+  screen(`
 <article class="piece">
-  <h1 class="plate"><span class="plate__title">${esc(x.name)}</span><span class="plate__sub">${tx('tile.no', { no: inv(p) })} · ${yearOf(p)}</span></h1>
-  <div class="stage" id="stage">
-    <!-- the keys over the picture come first, so the keyboard meets them in the order the eye does -->
-    <div class="stage__tools">${daylightKey(lightsOn, tx('switch.daylight'))}<button type="button" class="btn btn--icon" data-act="stereo" aria-pressed="false" aria-label="${tx('stage.stereo')}" title="${tx('stage.stereo')}" disabled${p.hall === DEPTH ? '' : ' hidden'}>${GLASSES}</button>${bareKey('data-act="bare"', tx('stage.clear'))}${fullKey('data-act="full"', tx('stage.expand'))}</div>
-    <div class="stage__box" id="stage-box"><img class="stage__poster" id="stage-poster" data-poster="${p.id}" src="${poster(p.id, 760)}" srcset="${posterSet(p.id)}" sizes="(min-width: 900px) 50vw, 100vw" width="760" height="760" alt="${tx('stage.poster', { name: x.name })}" fetchpriority="high" decoding="async"><button type="button" class="btn stage__start" data-act="start" hidden>${CUBE}${tx('stage.start')}</button></div>
-    <p class="stage__hint" id="stage-hint"></p>
-    <p class="stage__note" id="stage-note" role="status"></p>
-    <div class="stage__views" id="stage-views" role="group" aria-label="${tx('stage.views')}"><button type="button" class="btn" data-act="home">${tx('stage.home')}</button>${places.some((v) => v.kind === 'person') ? '' : `<button type="button" class="btn" data-act="front">${tx('stage.front')}</button>`}${places.map((v) => `<button type="button" class="btn" data-view="${v.id}" aria-pressed="false">${esc(v.label)}</button>`).join('')}<button type="button" class="btn" data-act="ar" disabled hidden>${tx('stage.ar')}</button></div>
-    <p class="stage__say" id="stage-say" aria-live="polite"></p>
-    <p class="bare__hint" id="stage-bare" aria-live="polite"></p>
-  </div>
+  <h1 class="plate"><span class="plate__title">${esc(x.name)}</span><span class="plate__sub">${yearOf(p)}</span></h1>
+  ${standHtml(p.id, poster(p.id, 760), t('stage.poster', { name: x.name }))}
   <div class="stack">
-    <p class="crumbs"><a class="crumb" href="${link(`hall-${hall.id}`)}"><b>${hall.id}</b><span>${esc(said.hall(hall).name)}</span></a><a class="crumbs__walk" href="${link(`walk-${p.id}`)}">${WALK}${tx('walk.piece')}</a></p>
     ${notes.length ? `<img class="on-paper print-picture" src="${poster(id, 760)}" srcset="${posterSet(id)}" sizes="(min-width: 900px) 50vw, 100vw" data-poster="${id}" alt="">` : ''}
     <p class="lead">${esc(x.lead)}</p>
     ${trial ? classroom!.classLine(school(), id, notes) : ''}
-    ${x.aka ? `<p class="alias muted">${tx('piece.aka', { names: x.aka })}</p>` : ''}
-    <div class="crumbs__actions"><button type="button" class="btn crumbs__share" data-share="${link(`piece-${p.id}`)}" data-title="${esc(x.name)}">${tx('piece.share')}</button><button type="button" class="btn crumbs__share" data-embed="${p.id}" data-title="${esc(x.name)}" aria-expanded="false" aria-controls="embed-code">${tx('embed.button')}</button></div>
-    <div class="embed-code" id="embed-code" hidden><p>${tx('embed.says')}</p><textarea readonly rows="3" aria-label="${tx('embed.button')}"></textarea><button type="button" class="btn" data-embed-copy>${tx('embed.copy')}</button></div>
-    <section class="stack" style="--gap: 10px"><h2 class="h-sec">${tx('piece.look')}</h2><p class="prose">${esc(x.look)}</p><div id="surface"></div></section>
+    <section class="stack" style="--gap: 10px"><h2 class="h-sec">${tx('piece.look')}</h2><p class="prose">${esc(keyed(p.id, x.look))}</p><div id="surface"></div></section>
     ${soundSection(sounds[p.id])}
-    ${fact ? `<section class="fact stack" style="--gap: 8px"><h2 class="h-sec">${tx('piece.fact')}</h2><p class="fact__text"${standIn.fact(p.id)}>${esc(said.fact(p.id, fact.text))}</p><p class="small muted">${rich('piece.fact.source', { a: fact.source.url }, { label: fact.source.label })}</p></section>` : ''}
-    <dl class="card">
-      ${row(tx('card.no'), inv(p))}
-      ${row(tx('card.year'), esc(x.yearText ?? String(p.year)))}
-      ${row(tx('card.origin'), esc(x.origin))}
-      ${row(tx('card.status'), `${esc(said.status(p.status))}. ${esc(x.statusNote)}`)}
-      ${row(tx('card.principle'), esc(said.principle(p.principle)))}
-      ${p.needs.length ? row(tx('card.properties'), esc(p.needs.map((n) => said.need(n)).join('. '))) : ''}
-    </dl>
-    ${credit && told ? `<section class="people stack" style="--gap: 8px"><h2 class="h-sec">${tx('piece.people')}</h2><ul class="people__list">${credit.people.map((e, k) => entryHtml(p.id, e, told.did[k])).join('')}</ul>${linesHtml(p.id)}${told.note ? `<p class="people__note"${standIn.people(p.id)}>${esc(told.note)}</p>` : ''}<p class="small"><a href="${link('people')}">${tx('people.more')}</a></p></section>` : ''}
+    ${factHtml(p.id)}
+    ${cardHtml(p)}
+    ${credit && told ? `<section class="people stack" style="--gap: 8px"><h2 class="h-sec">${tx('piece.people')}</h2><ul class="people__list">${credit.people.map((e, k) => entryHtml(p.id, e, told.did[k])).join('')}</ul>${linesHtml(p.id)}${told.note ? `<p class="people__note"${standIn.people(p.id)}>${esc(told.note)}</p>` : ''}</section>` : ''}
     ${archiveSection(p.id)}
     <section class="stack" style="--gap: 10px"><h2 class="h-sec">${tx('piece.how')}</h2><div class="prose">${x.how.map((par) => `<p>${esc(par)}</p>`).join('')}</div></section>
     <div class="duo">
@@ -776,323 +744,31 @@ ${step === undefined ? '' : visitBand(step)}
       <section><h3>${tx('piece.bad')}</h3><ul>${x.bad.map((li) => `<li>${esc(li)}</li>`).join('')}</ul></section>
     </div>
     ${trial ? classroom!.inClass(school(), p, notes) : ''}
+    <button type="button" class="m-key m-key--row" data-share="${pictureAddress(id, null, null, false)}" data-title="${esc(x.name)}">${tx('piece.share')}</button>
     ${notes.length ? `<button class="btn" type="button" data-print-notes>${tx('teach.printAll')}</button>` : ''}
     <section class="stack" style="--gap: 6px"><h2 class="h-sec">${tx('piece.sources')}</h2><ol class="sources">${sources.map((src) => `<li><span class="kind">${esc(said.sourceKind(src.kind))}</span><a href="${esc(src.url)}" rel="noopener">${esc(src.label)}</a></li>`).join('')}</ol></section>
-    <nav class="pager" aria-label="${tx('pager.pieces')}">
-      ${prev ? pagerLink(`piece-${prev.id}`, tx('pager.back', { name: said.piece(prev).name }), esc(said.piece(prev).name)) : backToEntrance()}
-      ${next ? pagerLink(`piece-${next.id}`, tx('pager.next', { name: said.piece(next).name }), esc(said.piece(next).name), true) : onToIndex()}
-    </nav>
   </div>
-</article>`, p.hall);
-
+</article>`, p.hall, outside ? [] : [wayOut()], 'frame m-frame');
   app.querySelector('[data-print-notes]')?.addEventListener('click', () => {
     const label = app.querySelector('main')!;
     label.classList.add('print-notes');
     window.addEventListener('afterprint', () => label.classList.remove('print-notes'), { once: true });
     window.print();
   });
-  const box = document.getElementById('stage-box')!, wrap = document.getElementById('stage')!;
-  const note = document.getElementById('stage-note')!, hint = document.getElementById('stage-hint')!;
-  const views = document.getElementById('stage-views')!, still = document.getElementById('stage-poster') as HTMLImageElement;
-  const act = (name: string) => wrap.querySelector<HTMLButtonElement>(`[data-act="${name}"]`)!;
-  const startBtn = act('start'), fullBtn = act('full'), stereoBtn = act('stereo'), arBtn = act('ar');
-  const HINT = { turn: t('stage.hint.turn'), person: t('stage.hint.person'), detail: t('stage.hint.detail') };
-  // alive: this page is still the one on screen. live: its model is running. seen: the stage is in the window.
-  let alive = true, live = false, begun = false, seen = false, wantFocus = false;
-  // made: the visitor comes from the hall, or has just been at this piece, and its model is there already: it starts by itself.
-  // hot: so is the room it stands in here, and there is nothing at all to wait for
-  const made = !!shared.engine?.has(p.id), hot = made && !!shared.engine?.stage;
-  let stageCanvas: HTMLCanvasElement | null = null;
-  const tell = (text: string) => { hint.textContent = text; hint.style.opacity = '1'; };
-  const caption = document.getElementById('stage-say')!;
-  const say = (on: boolean) => {
-    const d = live ? stage?.inDark : undefined;
-    note.textContent = !on && d === 'vanishes' ? t('stage.note.vanishes') : !on && d === 'town' ? t('stage.note.town') : on && d === 'better' ? t('stage.note.better') : '';
-  };
-  /** Look from one of the piece's own places. The same button again, or null, goes back to the whole piece. */
-  let selected = places.find(v => v.id === params.get('view'))?.id ?? null;
-  const share = app.querySelector<HTMLElement>('[data-share]')!;
-  const syncPicture = (update = true) => { share.dataset.share = pictureAddress(id, selected, shareLight || selected ? lightsOn : null, update); };
-  syncPicture(false);
-  let darkened = false;
-  const setView = (id: string | null, explicitLight = false) => {
-    if (!stage || !live) return;
-    const v = id && stage.look.inView !== id ? places.find((x) => x.id === id) : undefined;
-    if (v) stage.look.goView(v.id, v.kind === 'detail'); else stage.look.goHome();
-    // a view meant for the dark switches the daylight off, and leaving it puts the daylight back if it took it away
-    selected = v?.id ?? null;
-    if (v?.dark && lightsOn && !explicitLight) { setLights(false, false); darkened = true; } else if (!v?.dark && darkened) { darkened = false; if (!lightsOn) setLights(true, false); }
-    syncPicture();
-    for (const b of views.querySelectorAll<HTMLElement>('[data-view]')) {
-      const active = b.dataset.view === v?.id;
-      b.setAttribute('aria-pressed', String(active));
-      // A link can select a button beyond the right edge of the phone.
-      if (active && views.scrollWidth > views.clientWidth) {
-        const edge = b.getBoundingClientRect(), row = views.getBoundingClientRect();
-        if (edge.right > row.right || edge.left < row.left) views.scrollLeft += edge.left - row.left;
-      }
-    }
-    // how to move goes over the picture and fades at the first touch. What the view shows stays, under the buttons
-    tell(v ? HINT[v.kind] : HINT.turn);
-    caption.textContent = v?.hint ?? '';
-    if (v && standIn.view(p.id, v.id)) caption.lang = 'en'; else caption.removeAttribute('lang');
-  };
-  // Full view takes one step in the browser's history, so the back button of a phone closes it and stays on the page.
-  let stepped = false;
-  let priorFocus: HTMLElement | null = null;
-  const setFull = (full: boolean, byBack = false) => {
-    if (full === wrap.classList.contains('is-full')) return;
-    if (full) { try { history.pushState({ full: true }, ''); stepped = true; } catch { stepped = false; } }
-    else if (stepped) { stepped = false; if (!byBack) history.back(); }
-    wrap.classList.toggle('is-full', full);
-    nameFullKey(fullBtn, full, t(full ? 'stage.close' : 'stage.expand'));
-    document.body.style.overflow = full ? 'hidden' : '';
-    // while the stage covers the page, nothing behind it can be reached by key or by screen reader
-    if (full) priorFocus = document.activeElement as HTMLElement | null;
-    for (const el of document.querySelectorAll<HTMLElement>('body > .vh, .top, .visit, .piece > :not(.stage), .foot')) el.inert = full;
-    if (full && !wrap.contains(document.activeElement)) fullBtn.focus({ preventScroll: true });
-    if (!full && alive) {
-      const target = priorFocus && priorFocus !== document.body && priorFocus.isConnected ? priorFocus : fullBtn;
-      target.focus({ preventScroll: true });
-    }
-    stage?.setFree(full);
-    stage?.resize();
-  };
-  const press = (name: string) => { const b = wrap.querySelector<HTMLButtonElement>(`[data-act="${name}"]`); if (b && !b.disabled) b.click(); };
-  /** Turning asked for by a key before the model was running. It is taken up as soon as the model is. */
-  let owedTurn: [number, number, number] | null = null;
-  const TURN: Record<string, [number, number, number]> = { ArrowLeft: [-12, 0, 1], ArrowRight: [12, 0, 1], ArrowUp: [0, 8, 1], ArrowDown: [0, -8, 1], '+': [0, 0, 0.88], '=': [0, 0, 0.88], '-': [0, 0, 1.14] };
-  // The model is the one thing on this page that keys can move. So a key is the model's wherever on the page it is
-  // pressed, with or without the focus, unless a field or a list there has a use for it. Before the model runs, a key
-  // that turns it starts it.
-  const onKey = (e: KeyboardEvent) => {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
-    if (e.key === 'Escape' && wrap.classList.contains('is-full')) return setFull(false);
-    if (keyTaken(e)) return;
-    const key = e.key.toLowerCase();
-    // the piece before and the next one, as in the hall. Not out of full view, which has a step of its own in the
-    // history to take back first, and not inside someone else's page, where there is only this piece
-    if (key === 'p' || key === 'n') {
-      const to = key === 'p' ? prev : next;
-      if (to && !e.repeat && !wrap.classList.contains('is-full') && !document.documentElement.classList.contains('embedded')) goTo(link(`piece-${to.id}`));
-      return;
-    }
-    // the rest is for a picture that is in the window
-    if (!seen) return;
-    const turn = TURN[e.key];
-    if (turn) {
-      // an arrow that scrolls something is left to scroll it: up and down on a page that scrolls, unless the picture has the focus
-      if (arrowScrolls(e, !!stageCanvas && e.target === stageCanvas)) return;
-      e.preventDefault();
-      if (stage && live) return stage.look.nudge(...turn);
-      // each press counts once: a key held down while the model loads does not spin it round and round
-      if (!e.repeat) owedTurn = owedTurn ? [owedTurn[0] + turn[0], owedTurn[1] + turn[1], owedTurn[2] * turn[2]] : turn;
-      return void go();
-    }
-    // one key does what its button does
-    const act = ({ d: 'daylight', f: 'full', g: 'stereo', r: 'home', '0': 'home' } as Record<string, string>)[key];
-    if (act === 'daylight') setLights(!lightsOn); else if (act) press(act);
-    // a number is a key of the row as the visitor sees it: one that is put away, as the room view is without AR, is not counted
-    else if (/^[1-9]$/.test(key)) [...views.querySelectorAll<HTMLButtonElement>('button')].filter((b) => !b.disabled && !b.hidden)[Number(key) - 1]?.click();
-  };
-  // without the model there is nowhere to look from, so the row of places goes too
-  const fail = (why: string) => { hint.textContent = ''; note.textContent = why; startBtn.hidden = true; views.hidden = true; caption.textContent = ''; };
-  /** A place the visitor asked for before the model was running. It is taken up as soon as the model is. */
-  let askedFor: string | null = selected;
-
-  /** Bring the model to life over its still picture. Only this needs three.js. */
-  let unspread: (() => void) | null = null;
-  const visible = () => seen && !document.hidden;
-  // The visitor may scroll past while the scripts load. Let the observer resume the work
-  // on return, unless a key, tap or view button has explicitly asked for it in the meantime.
-  let requested = false;
-  const deferBuild = () => {
-    if (!alive) return true;
-    if (requested || visible()) return false;
-    begun = false;
-    hint.textContent = '';
-    return true;
-  };
-  const go = async (automatic = false) => {
-    if (!automatic) requested = true;
-    if (begun || !alive) return;
-    begun = true;
-    startBtn.hidden = true;
-    if (!hot) tell(t('stage.loading'));
-    try {
-      const { stageOf, builders } = await three();
-      if (deferBuild()) return;
-      try {
-        stage ??= stageOf();
-      } catch {
-        return fail(t('stage.fail.graphics'));
-      }
-      if (!hot) { await breathe(); if (deferBuild()) return; }
-      stage.attach(box);
-      const cv = stageCanvas = stage.renderer.domElement;
-      cv.setAttribute('aria-label', t('stage.canvas', { name: x.name }));
-      stage.look.onTouch = () => { hint.style.opacity = '0'; };
-      stage.setPiece(p.id, builders[p.id], hallColour(p.hall), p.hall);
-      if (!hot) {
-        // the still picture stays until the live one can show all that it shows, the town and the mountain too
-        await Promise.all([stage.warm(), stage.whole()]);
-        if (!alive) return;
-        if (!askedFor && !wrap.classList.contains('is-full')) stage.look.matchStill();
-      }
-      live = true;
-      syncStage();
-      if (wantsBeyond(hardware === false)) { unspread?.(); unspread = spread(stage, box); }
-      // the first frame is drawn: let it come up over the still picture, then take the picture away
-      requestAnimationFrame(() => {
-        if (!alive) return;
-        cv.classList.add('is-live');
-        window.setTimeout(() => { if (alive) still.hidden = true; }, 420);
-      });
-      if (hot) box.classList.add('is-hot');
-      for (const b of views.querySelectorAll<HTMLButtonElement>('button')) b.disabled = !!b.dataset.view && !stage.look.hasView(b.dataset.view);
-      const ar = await canShowInRoom();
-      if (!alive) return;
-      arBtn.hidden = !ar;
-      if (import.meta.env.DEV) for (const v of places) if (!stage.look.hasView(v.id)) console.warn(`${p.id}: the view "${v.id}" has words but the model gives it no place`);
-      stereoBtn.disabled = false;
-      // the glasses are offered in the hall about depth only: a stage that comes from there with them on takes them off
-      if (p.hall !== DEPTH && stage.isStereo) stage.setStereo(false);
-      stereoBtn.setAttribute('aria-pressed', String(stage.isStereo));
-      tell(HINT.turn);
-      say(lightsOn);
-      if (askedFor === '@front') stage.look.goFront(); else if (askedFor && stage.look.hasView(askedFor)) setView(askedFor, askedFor === selected && light === 'on');
-      askedFor = null;
-      if (owedTurn) { stage.look.nudge(...owedTurn); owedTurn = null; }
-      // a press that began on the still picture is still down: the drag it began turns the model from here on
-      const held = hand.held();
-      if (held) stage.look.grab(held);
-      if (wantFocus && document.activeElement === document.body && seen) cv.focus({ preventScroll: true });
-      const surf = stage.surface;
-      if (surf) {
-        const holder = document.getElementById('surface')!;
-        holder.className = 'surface';
-        holder.append(surf);
-        surf.setAttribute('role', 'img');
-        surf.setAttribute('aria-label', t('stage.surface', { name: x.name }));
-      }
-    } catch {
-      fail(t('stage.fail.load'));
-    }
-  };
-
-  wrap.addEventListener('click', (e) => {
-    const el = (e.target as HTMLElement).closest<HTMLElement>('[data-act], [data-view]');
-    if (!el) return;
-    const name = el.dataset.act;
-    // a place to look from starts the model if it is not running yet, and goes there once it is
-    if (el.dataset.view) { if (live) setView(el.dataset.view); else { askedFor = el.dataset.view; void go(); } }
-    if (name === 'start') { wantFocus = true; void go(); }
-    if ((name === 'front' || name === 'home') && !live) { askedFor = name === 'front' ? '@front' : null; void go(); }
-    else if (name === 'front') { setView(null); stage?.look.goFront(); }
-    else if (name === 'home') setView(null);
-    if (name === 'stereo' && stage && live && p.hall === DEPTH) {
-      stage.setStereo(!stage.isStereo);
-      stereoBtn.setAttribute('aria-pressed', String(stage.isStereo));
-      if (stage.isStereo) tell(t('stage.stereo.on')); else tell(HINT.turn);
-    }
-    if (name === 'ar' && live) {
-      // the piece is built a second time, table sized, and stands in the visitor's own room for as long as they look
-      arBtn.disabled = true;
-      tell(t('stage.ar.preparing'));
-      void import('./three/ar').then(({ showInRoom }) => showInRoom(p.id, { hint: t('stage.ar.hint'), placed: t('stage.ar.placed'), close: t('stage.close') }))
-        .then(() => tell(HINT.turn), () => { hint.textContent = ''; note.textContent = t('stage.ar.fail'); })
-        .finally(() => { arBtn.disabled = false; });
-    }
-    if (name === 'full') setFull(!wrap.classList.contains('is-full'));
-    if (name === 'bare') bare.set(!bare.on);
+  const stand = openStand(app, {
+    id: p.id, name: x.name, hall: p.hall, colour: hallColour(p.hall), lights: lightsOn, setLights: (on) => setLights(on, !outside),
+    at: params.get('view') ?? undefined, auto: wants3d(), never: params.get('gl') === 'off', ...(outside ? {} : { out: wayOut(), on: { act: 'on', icon: 'next', word: t('m.next'), go: true, href: link(`piece-${pieces[(pieces.indexOf(p) + 1) % pieces.length].id}`) } }),
+    surface: (canvas) => {
+      const holder = document.getElementById('surface');
+      if (!holder) return;
+      holder.className = 'surface'; holder.append(canvas);
+      canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', t('stage.surface', { name: x.name }));
+    },
   });
-  document.addEventListener('keydown', onKey);
-  const onBack = () => setFull(false, true);
-  window.addEventListener('popstate', onBack);
-  const heard = (on: boolean, remember: boolean) => { if (remember) shareLight = true; say(on); syncPicture(); };
+  const heard = (on: boolean) => stand.setLights(on);
   lightListeners.add(heard);
-  // An automatic start waits for the poster, an idle turn and an actual view of the piece.
-  // Returning to a scrolled label or switching tabs should not build a model nobody can see.
-  let ready = false;
-  const syncStage = () => {
-    if (!alive) return;
-    if (live) { if (visible()) stage?.start(); else stage?.stop(); }
-    else if (visible() && ready && !begun) {
-      // A named view is an explicit request. Still wait for the stage to be visible.
-      if ((askedFor || made) && params.get('gl') !== 'off') void go();
-      else if (wants3d()) void go(true); else startBtn.hidden = false;
-    }
-  };
-  document.addEventListener('visibilitychange', syncStage);
-  const watch = new IntersectionObserver((entries) => {
-    seen = entries[entries.length - 1].isIntersecting;
-    syncStage();
-  });
-  watch.observe(box);
-
-  // The still picture stands for a scene that can be turned, and nothing on it says so. Until the model runs,
-  // whatever a hand or a mouse does to the picture brings the model up and does nothing else: a press, the start
-  // of a drag, a tap, or a mouse that comes to rest on it. A mouse that only crosses the picture starts nothing,
-  // and neither does one on a device that has asked to save data: there a press is what asks.
-  let resting = 0;
-  const wake = (e: Event) => {
-    if (begun || !alive || (e.target as Element).closest('button')) return;
-    e.preventDefault();
-    void go();
-  };
-  still.draggable = false;
-  // A finger that drags sideways across the picture asks as well. And whichever press it was, if it is still down
-  // when the model comes up, the model takes it over.
-  const hand = pressOn(box, { skip: (e) => e.target === stageCanvas || !!(e.target as Element).closest('button'), swipe: () => { if (!begun && alive) void go(); } });
-  box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') wake(e); });
-  box.addEventListener('click', wake);
-  box.addEventListener('pointerenter', (e) => {
-    if (e.pointerType !== 'mouse' || begun || waitsForInput() || new URLSearchParams(location.search).get('gl') === 'off') return;
-    resting = window.setTimeout(() => { if (visible()) void go(true); }, 160);
-  });
-  box.addEventListener('pointerleave', () => window.clearTimeout(resting));
-
-  // The still picture comes first. The model follows by itself where the device draws 3D with its graphics chip
-  // and the visitor has not asked to save data. Anywhere else it waits for the button.
-  if (made) ready = true; else afterPicture(still, () => whenIdle(() => { ready = true; syncStage(); }));
-
-  const unwire = wireArchive(app, p.id, x.name);
-  // a sideways swipe across the text steps to the next piece or the one before. Rows that scroll sideways keep their own gesture
-  const words = app.querySelector<HTMLElement>('.piece > .stack')!;
-  let x0 = 0, y0 = 0, free = false;
-  words.addEventListener('touchstart', (e) => { x0 = e.changedTouches[0].clientX; y0 = e.changedTouches[0].clientY; free = !(e.target as HTMLElement).closest('.archive__row, a, button'); }, { passive: true });
-  words.addEventListener('touchend', (e) => {
-    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (!free || Math.abs(dx) < 80 || Math.abs(dx) < Math.abs(dy) * 2.2) return;
-    const to = dx < 0 ? next : prev;
-    if (to) goTo(link(`piece-${to.id}`));
-  }, { passive: true });
-
-  const unsound = wireSounds(document.querySelector('.piece')!);
-  // picture only: the piece on its stand, and nothing else on it
-  const bare = openBare({
-    root: wrap, hint: document.getElementById('stage-bare')!,
-    keys: () => [act('bare')],
-    canvas: () => wrap.querySelector<HTMLElement>('canvas.gl'),
-    active: () => alive && seen,
-  });
-  const untap = onTap(box, () => { if (bare.on) bare.set(false); });
-  leave = () => {
-    alive = false; live = false;
-    unsound(); bare.close(); untap(); hand.close();
-    window.clearTimeout(resting);
-    unwire();
-    window.removeEventListener('popstate', onBack);
-    setFull(false, true);
-    watch.disconnect();
-    document.removeEventListener('visibilitychange', syncStage);
-    document.removeEventListener('keydown', onKey);
-    lightListeners.delete(heard);
-    if (lightsOn !== preferredLights) setLights(preferredLights, false);
-    unspread?.(); unspread = null;
-    // the piece goes back to where the hall can find it, and the canvas to whichever page asks for it next
-    if (stageCanvas) stage?.rest();
-  };
+  const unwire = wireArchive(app, p.id, x.name), unsound = wireSounds(document.querySelector('.piece')!);
+  leave = () => { unsound(); unwire(); lightListeners.delete(heard); stand.close(); if (lightsOn !== preferredLights) setLights(preferredLights, false); };
 }
 
 // ---------- depot ----------
@@ -1291,7 +967,7 @@ function embedView(id: string): void {
   pieceView(id);
   if (pupil) return;
   const own = new URL(link(`piece-${p.id}`), document.baseURI).href;
-  document.getElementById('stage')?.insertAdjacentHTML('beforeend', `<a class="embed__name" href="${own}" target="_blank" rel="noopener">${esc(said.piece(p).name)}<span>${tx('site.name')}</span></a>`);
+  document.querySelector('.stage .m-view')?.insertAdjacentHTML('beforeend', `<a class="embed__name" href="${own}" target="_blank" rel="noopener">${esc(said.piece(p).name)}<span>${tx('site.name')}</span></a>`);
 }
 
 /** The code that puts a piece into another page. */
@@ -1318,35 +994,92 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/** Whether the visitor has started the walk before, in this tab. */
-const walkedHere = (): boolean => { try { return sessionStorage.getItem('walked') === '1'; } catch { return false; } };
 
-function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
+/** The words under an object. They name no control, and hold no link: whoever reads them has the object above and its keys below. */
+function pieceWords(id: string): string {
+  const x = said.piece(pieceById(id)!);
+  return `<p class="m-lead">${esc(x.lead)}</p><h2>${tx('piece.look')}</h2><p>${esc(keyed(id, x.look))}</p><h2>${tx('piece.how')}</h2>${x.how.map((l) => `<p>${esc(l)}</p>`).join('')}
+<h2>${tx('piece.good')}</h2><ul>${x.good.map((l) => `<li>${esc(l)}</li>`).join('')}</ul><h2>${tx('piece.bad')}</h2><ul>${x.bad.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`;
+}
+
+/** One thing worth repeating about an object. */
+const factHtml = (id: string): string => facts[id] ? `<section class="stack" style="--gap: 8px"><h2>${tx('piece.fact')}</h2><p class="m-lead"${standIn.fact(id)}>${esc(said.fact(id, facts[id].text))}</p></section>` : '';
+
+/** The record of an object. */
+const cardHtml = (p: Piece): string => {
+  const x = said.piece(p), hall = hallById(p.hall), row = (k: string, v: string) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
+  return `<dl class="card">${row(tx('card.no'), inv(p))}${row(tx('card.year'), esc(x.yearText ?? String(p.year)))}${row(tx('nav.halls'), `${hall.id}. ${esc(said.hall(hall).name)}`)}${x.aka ? row(tx('piece.aka', { names: '' }).replace(/[\s:.]+$/, ''), esc(x.aka)) : ''}${row(tx('card.origin'), esc(x.origin))}${row(tx('card.status'), `${esc(said.status(p.status))}. ${esc(x.statusNote)}`)}${row(tx('card.principle'), esc(said.principle(p.principle)))}${p.needs.length ? row(tx('card.properties'), esc(p.needs.map((n) => said.need(n)).join('. '))) : ''}</dl>`;
+};
+
+/** Everything else that is known of an object: its record, its people, its pictures and sounds, its sources, and what can be done with it. */
+function pieceMore(id: string): { html: string; wire(root: HTMLElement): () => void } {
+  const p = pieceById(id)!, x = said.piece(p), fact = facts[id];
+  const credit = people[id], told = credit ? said.credit(id, credit) : undefined, sources = [...p.sources];
+  for (const extra of [...(fact ? [fact.source] : []), ...(credit?.sources ?? [])]) if (!sources.some((src) => src.url === extra.url)) sources.push(extra);
+  const html = `
+${credit && told ? `<section class="people stack" style="--gap: 8px"><h2>${tx('piece.people')}</h2><ul class="people__list">${credit.people.map((e, k) => entryHtml(id, e, told.did[k])).join('')}</ul>${linesHtml(id)}${told.note ? `<p class="people__note"${standIn.people(id)}>${esc(told.note)}</p>` : ''}</section>` : ''}
+${factHtml(id)}
+${soundSection(sounds[id])}
+${unlinked(archiveSection(id))}
+${cardHtml(p)}
+<div class="m-do"><button type="button" class="m-key m-key--row" data-share="${link(`piece-${id}`)}" data-title="${esc(x.name)}">${tx('piece.share')}</button>
+<button type="button" class="m-key m-key--row" data-ar hidden>${tx('stage.ar')}</button><button type="button" class="m-key m-key--row" data-vr hidden>${tx('walk.vr')}</button>
+<button type="button" class="m-key m-key--row" data-embed="${id}" data-title="${esc(x.name)}" aria-expanded="false" aria-controls="embed-code">${tx('embed.button')}</button>
+<div class="embed-code" id="embed-code" hidden><p>${tx('embed.says')}</p><textarea readonly rows="3" aria-label="${tx('embed.button')}"></textarea><button type="button" class="m-key m-key--row" data-embed-copy>${tx('embed.copy')}</button></div></div>
+<section class="stack" style="--gap: 6px"><h2>${tx('piece.sources')}</h2><ol class="sources">${sourceItems(sources)}</ol></section>`;
+  return {
+    html,
+    wire(root) {
+      const unwire = wireArchive(root, id, x.name), unsound = wireSounds(root), ar = root.querySelector<HTMLButtonElement>('[data-ar]')!;
+      void canShowInRoom().then((yes) => { ar.hidden = !yes; });
+      ar.addEventListener('click', () => { void import('./three/ar').then(({ showInRoom }) => showInRoom(id, { hint: t('stage.ar.hint'), placed: t('stage.ar.placed'), close: t('stage.close') })).catch(() => { ar.textContent = t('stage.ar.fail'); }); });
+      return () => { unwire(); unsound(); };
+    },
+  };
+}
+
+/**
+ * The hall, where every object is looked at. The address of an object opens it up close to that object, the address
+ * of a hall in front of the first object there, and the walk at the first of all. `toured` is a guided tour to take
+ * up, at one of its parts. In a language that does not tell the tour, its address opens the hall at its first stop.
+ */
+function hallOf(at: { start?: string; up?: boolean; hall?: number; trip?: import('./walk').HallOptions['trip']; toured?: { tour: Tour; part: string } }): void {
+  const { toured } = at;
+  let start = at.start;
   if (toured) {
     if (toured.tour.draft) preview();
     const stops = tourStops(toured.tour);
-    start = toured.part === 'start' ? (said.tour(toured.tour) ? undefined : stops[0]?.id) : toured.part === 'end' ? stops[stops.length - 1]?.id : toured.part;
+    start = (toured.part === 'end' ? stops.at(-1) : stops.find((x) => x.id === toured.part) ?? stops[0])?.id;
   }
-  const title = (tour?: string) => { document.title = titled(tour ?? t('walk.title')); };
-  title(toured ? said.tour(toured.tour)?.title : undefined);
-  const from = start ? pieceById(start) : undefined;
-  // the walk starts by itself where a mouse says the device can carry it, and for a visitor who has just asked for a tour
-  // and for one who comes back to a hall that is still standing
-  const asked = !!toured && justAsked(), auto = !!shared.engine?.gallery || wants3d() && (asked || walkedHere() || !matchMedia('(pointer: coarse)').matches);
-  shell(`
-<div class="walkpage">
-  <div class="hallhead walk__lead"><h1 class="title">${tx('walk.title')}</h1><p class="lead">${tx('walk.lead')}</p></div>
-  <div class="walk" id="walk" data-hall="${from?.hall ?? 1}"><div class="walk__view"><img class="walk__still" src="${hallPic(800)}" srcset="${hallPicSet()}" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async"></div><div class="walk__wait"></div></div>
-</div>`, undefined, 'walk');
-  const host = document.getElementById('walk')!;
-  let hall: { setLights(on: boolean): void; close(): void } | null = null, gone = false;
+  const from = start ? pieceById(start) : at.hall ? inHall(at.hall)[0] : pieces[0];
+  if (!from) return notFound();
+  const gl = new URLSearchParams(location.search).get('gl'), asked = !!toured && justAsked();
+  screen(`<div id="hall"><div class="m-view"><img class="m-view__still" src="${at.up ? poster(from.id, 760) : hallPic(1600)}" alt="" fetchpriority="high" decoding="async"></div></div>`, from.hall, [], 'm-object');
+  const host = document.getElementById('hall')!;
+  let hall: import('./walk').Hall | null = null, gone = false, tourTitle = toured ? said.tour(toured.tour)?.title : undefined;
+  const title = (id: string) => { document.title = titled(tourTitle ?? t('title.piece', { name: said.piece(pieceById(id)!).name })); };
+  says(at.hall ? said.hall(hallById(at.hall)).intro.slice(0, 200) : said.piece(from).lead);
+  title(from.id);
+  // the choice between day and night comes back with the first object. A link can bring its own
+  const light = new URLSearchParams(location.search).get('lights'), want = light === 'off' || light === 'on' ? light === 'on' : preferredLights;
+  if (want !== lightsOn) setLights(want, false);
   const heard = (on: boolean) => hall?.setLights(on);
   lightListeners.add(heard);
-  void typed();
-  void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title }); })
-    .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; });
+  void import('./walk').then(({ openHall }) => {
+    if (gone) return;
+    hall = openHall(host, {
+      start: from.id, up: at.up, hall: at.hall, lights: lightsOn, setLights: (on) => setLights(on),
+      // it comes up by itself wherever the device draws 3D with its graphics chip and the visitor is not saving data or
+      // power. Anywhere else the first touch asks for it. Whoever wants less motion has it too, without the motion
+      auto: !!shared.engine?.gallery || wants3d(), never: gl === 'off',
+      tour: toured && { id: toured.tour.id, part: toured.part }, asked, trip: at.trip,
+      words: pieceWords, more: pieceMore, poster: (id, on) => poster(id, 760, on), onAt: title, onTour: (name) => { tourTitle = name; },
+    });
+    measure();
+  }).catch(() => { hush(); host.insertAdjacentHTML('beforeend', `<p class="m-say">${tx('walk.fail')}</p>${dock([wayOut()])}<div class="m-words">${pieceWords(from.id)}</div>`); measure(); });
   leave = () => { gone = true; lightListeners.delete(heard); hall?.close(); hush(); };
 }
+
 
 function notFound(): void {
   lost = true;
@@ -1451,7 +1184,7 @@ function route(): void {
   seat = typeof st?.seat === 'number' ? st.seat : ++newest;
   if (!name) entrance();
   else if (hall) hallView(Number(hall[1]));
-  else if (piece) pieceView(piece[1]);
+  else if (piece) { if (trial && classroom!.notesFor(school(), piece[1]).length) pieceView(piece[1]); else if (pieceById(piece[1])) hallOf({ start: piece[1], up: true }); else notFound(); }
   else if (name === 'index' || name === 'depot') depot();
   else if (trial && name === 'teach' && classroom!.hasTeaching(school())) {
     document.title = titled(t('teach.title'));
@@ -1482,8 +1215,8 @@ function route(): void {
   else if (name === 'about') about();
   else if (name === 'people') peopleView();
   else if (person) personView(person[1]);
-  else if (walk) walkView(walk[1]);
-  else if (toured) walkView(undefined, resumed(toured));
+  else if (walk) hallOf({ start: walk[1] });
+  else if (toured) hallOf({ toured: resumed(toured) });
   else if (words) wordsView(words[1]);
   else if (visited) visitView(visited[1]);
   else notFound();

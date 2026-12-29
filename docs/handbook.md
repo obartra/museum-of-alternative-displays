@@ -24,11 +24,25 @@ on, and the moon rises. The page goes through the same dusk. Whoever asked for l
 page that spares the battery, gets the other light at once. A hall is not a room: it is a group of pieces that make a picture in the
 same way.
 
-The museum can also be walked through. It is a building of seven halls in a row, one for each
-hall of the collection, with a doorway between each and the next and the same windows down one
-side. Every piece stands in its own hall. Arrow keys walk and turn, a click or a tap on a piece
-goes to it, and a plan of the building shows where the visitor is. On a phone the walk waits to
-be started, and runs a lighter version.
+The museum is one building of seven halls in a row, one for each hall of the collection, with a
+doorway between each and the next and the same windows down one side. Every piece stands in its
+own hall, and that is the one place where it is looked at. The address of a piece opens the hall
+up close to it.
+
+## One way to do each thing
+
+You see an object, you touch it, it responds. A visitor stands in front of an object, steps up
+to it, and a touch turns it right round. The keys at the foot of the screen are the same four
+everywhere: the way back, Look closer, Make it dark, Next object. The words are under the
+picture. There is no header and no footer: what stood in them is at the door.
+
+- At most 9 controls on a phone's screen, and 5 beside an object, counting everything that can
+  be pressed. Each is at least 48 by 48 px and says in words what it does. No text is under 16 px.
+- The first key undoes what the visitor did, and so does the back button of a phone. Whoever
+  stepped up steps back. Whoever came straight to an object by a link finds the way out there.
+- Nothing depends on a gesture. Dragging and pinching work, and a key does the same.
+- A long word breaks into two lines before it is cut, and at twice the text size the keys stand
+  two and two without their drawings (`measure` in `src/dock.ts`).
 
 ## Rules of the collection
 
@@ -81,8 +95,11 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/three/look.ts` | How a piece is turned, zoomed and looked at from its own places, on its page and up close in the hall alike. |
 | `src/three/stage.ts` | The room of a single piece, and the piece on show in it. |
 | `src/three/room.ts` | The room around the piece: glazed walls, the mirroring floor, the cast block, and the sun and moon that light it. |
-| `src/walk.ts` | The page round the walk: the plan of the hall, the line that says where the visitor is, the buttons that do what the keys do. |
-| `src/near.ts` | What lies over the picture while the visitor is up close to a piece in the hall. |
+| `src/walk.ts` | The hall on the page: the name plate, the picture, the words under it, and what each key does there. |
+| `src/near.ts` | How an object is handled: the half turn, looking closer, and one name for the key that does it. |
+| `src/dock.ts` | The row of keys at the foot of every screen, with their drawings. |
+| `src/steps.ts` | The steps that stay on one screen, such as stepping up, so that a phone's back button undoes them one at a time. |
+| `src/stand.ts` | One object on a stand of its own: inside someone else's page, and on an object's page for a class. |
 | `src/three/walk/` | The long hall and the visitor in it. `plan.ts` is the floor plan and the way round the blocks, `hall.ts` the building, `stands.ts` the blocks and what stands on them, `gallery.ts` the walking and the stepping up to a piece, `vr.ts` the headset. |
 | `public/cutouts/` | Each piece photographed alone on its block from three sides, by day and by night, and a sheet of the same pictures small. In the walk only the few pieces nearest the visitor are models. The rest are these pictures, stood upright and turned to the visitor. Made by `scripts/cutouts.mjs`, with `public/walk-*.webp`, the hall from its door. |
 | `src/three/ar.ts` | A piece in the visitor's own room: built again at table size and shown through the browser's own room view (WebXR), where there is one. |
@@ -158,13 +175,10 @@ people a stop is about, and `npm run check` holds the numbers the tour gives abo
 collection to the data.
 
 A tour is taken in the walk. Its address is `#tour-women`, or `#tour-women-microled` for
-one of its stops (its words alone are at `tour/women/`), and following the trail in the walk takes up the tour too. A band under
-the picture (`src/guide.ts`) shows the stops along the line and carries the visitor to the
-stop before or after. The guide speaks once the visitor stands there, and not on the way.
-The person the stop is about is shown in a corner of the picture, with a portrait where
-there is one. The visitor can switch her voice off and read the same words, and can leave
-the tour and go on walking. A phone gives a tour the whole screen, and folds the walking
-buttons behind one key. The words of the whole tour are also on one page, `#words-women`.
+one of its stops (its words alone are at `tour/women/`), and following the trail in the walk takes up the tour too. The words of the
+stop stand under the picture (`src/guide.ts`), with its number. Next stop carries the visitor on,
+and the back button of a phone to the stop before. The guide speaks once the visitor stands
+there, and not on the way. One key pauses her, and the first key leaves the tour in the hall. The words of the whole tour are also on one page, `#words-women`.
 
 A stop may say where the tour stands the visitor (`stand` in the tour's data), when the
 usual place in front of the block is too far back to show what the guide points at. The

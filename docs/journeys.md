@@ -177,7 +177,7 @@ Walked: hall 5 at night is a lesson in one picture (`j8-hall5-night-desk.png`). 
 - Limits, people or sources behind tabs. Jump links are enough.
 - New languages before the tour is told in the ten there are.
 - Headset and room views. No journey depends on them.
-- Dropping the pages for the walk. The pages are the fast, accessible museum.
+- Dropping the pages for the walk. The pages are the fast, accessible museum. (Decided otherwise on 29 December 2026. The words of each piece stand under the picture in the hall, and the page that the server sends is still there without 3D and without scripts.)
 
 ### Decisions for the owner
 
@@ -188,6 +188,7 @@ Walked: hall 5 at night is a lesson in one picture (`j8-hall5-night-desk.png`). 
 | Licence | CC BY. CC BY-SA, like most archive pictures. All rights reserved, with leave for classrooms. |
 | Offline | What was seen, and say so. Or the whole museum on request. |
 | "3D glasses" | Every piece, or hall 7 only. |
+| One way to look at an object | The page of a piece, the walk, or both (chosen on 29 December 2026: the building only. One hall, step up to an object, step back). |
 | Home-screen name | "Museum", or a name that says which. |
 
 ## Appendix A. Numbers
