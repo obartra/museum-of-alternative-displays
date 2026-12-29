@@ -88,6 +88,12 @@ export interface Built {
    * stand draws it with on a phone or a tablet. 0.5 is half as many each way, a quarter of the work.
    */
   thrift?: number;
+  /** The model is built in metres on the top of the block, y = 0, and is set down just as it is: see scale.ts. Any other is made as large as the block allows. */
+  metres?: boolean;
+  /** How near the visitor may come, as a share of where they first stand. 0.4 unless a small thing asks for less. */
+  nearest?: number;
+  /** For what is taller than it is wide: how much nearer to stand in a frame taller than wide, such as a phone's. 1 is no nearer. */
+  narrow?: number;
 }
 
 export interface Screen {

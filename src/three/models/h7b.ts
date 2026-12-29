@@ -1,5 +1,6 @@
 import { G, M, THREE, type Built, type V3 } from '../kit';
 import { screws, vents } from '../parts';
+import { toScale } from '../scale';
 
 /**
  * The CAVE, the room of hall 7 whose walls and floor are screens. The picture on them is worked out, for every point
@@ -500,7 +501,7 @@ export function cave(): Built {
   };
   place(0, 1, false);
 
-  return {
+  return toScale({
     root, inDark: 'glows', glow: 0xb0a8ff, view: [30, 16], zoom: 1.25,
     // every pixel of the four screens follows a ray through a small world: a phone draws half as many each way
     thrift: 0.5,
@@ -522,5 +523,5 @@ export function cave(): Built {
       const dark = 1 - lights;
       beamMat.opacity = 0.012 + 0.05 * dark; (floorBeam.material as THREE.MeshBasicMaterial).opacity = inside ? 0 : 0.01 + 0.03 * dark;
     },
-  };
+  }, 1, 3, [-0.93, 0.5, 0.35], [-0.3, 0.74], [0.09, -0.19]);
 }

@@ -1,4 +1,5 @@
 import type { Built } from '../kit';
+import * as drones from './drones';
 import * as h1 from './h1';
 import * as h2 from './h2';
 import * as h3 from './h3';
@@ -18,7 +19,7 @@ export const builders: Record<string, () => Built> = {
   'kinetic-mirror': h1.kineticMirror,
   'shape-display': h1.shapeDisplay,
   'braille-display': h1.braille,
-  'drone-show': h1.droneShow,
+  'drone-show': drones.droneShow,
   'ferrofluid-display': h1.ferrofluidDisplay,
   'cathode-ray-tube': h2.crt,
   'colour-wheel-television': h2.colourWheel,

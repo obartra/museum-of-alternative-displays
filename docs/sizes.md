@@ -1,0 +1,88 @@
+# How large each piece really is
+
+[Back to the handbook](handbook.md)
+
+Every piece belongs to one of five groups, and each group is shown in one way (`src/three/scale.ts`):
+
+- **A, real size.** The thing itself on the block, and "1:1".
+- **B, small.** The thing at its real size, and a lens that shows it enlarged: "×7".
+- **C, microscopic.** The same with a microscope, and the spot that is looked at marked: "×6000".
+- **D, larger than the block.** A model to scale with a standing person of 1.70 m at the same scale: "1:3".
+- **E, huge.** The thing outside the windows at its real size, its parts on the block at theirs, and a small model.
+
+Built so far, as samples: split-flap (A), nixie-tube (B), micromirror (C), cave (D), drone-show (E).
+
+A number is engraved only where there is a source. "Unknown" says so. **No source found** means that somebody looked, in this work or when halls 1 and 2 were rebuilt (`docs/references/`). **Not looked up yet** means just that. "Before" is the size of the model as it stood in the hall before this work, and its factor against the real thing.
+
+| Piece | Group | Real size | Example and source | Before, m | Factor before |
+| --- | --- | --- | --- | --- | --- |
+| split-flap | A | Figure 50 mm high. At that size our six-figure clock is 335 mm wide | Solari Dator 60, horizontal: [Seller's data (Solari Lineadesign): digit height 50 mm](https://shop.mohd.it/en/dator-60-clock-horizontal-white-solari-linea-design.html) | 1.95 x 0.80 x 0.36 | ×5.8 |
+| flip-disc | A | unknown | No source found | 1.95 x 0.95 x 0.35 | unknown |
+| water-curtain | D | unknown | No source found | 1.52 x 1.50 x 0.50 | unknown |
+| mechanical-television | A | unknown | No source found | 1.66 x 1.50 x 0.85 | unknown |
+| kinetic-mirror | A, tall (first sorted A: 2.03 m high: the stand-in picture ends 1.85 m above the block) | 1.70 m wide, 2.03 m high, 0.25 m deep | Wooden Mirror, Daniel Rozin: [UBC Wiki (repo reference sheet)](https://wiki.ubc.ca/Wooden_Mirror) | 1.10 x 1.50 x 0.49 | 1:1.6 |
+| shape-display | A | Field 381 x 381 mm, machine 1.10 m high | inFORM, MIT: [inFORM paper (repo reference sheet)](http://tangible.media.mit.edu/project/inform/) | 0.87 x 1.49 x 0.94 | ×1.3 |
+| braille-display | B | Cells 6.4 mm apart, dots 2.5 mm apart. Our eleven cells: 85 mm wide | Standard braille cell: Braille standard (repo reference sheet, no page cited) | 1.95 x 0.55 x 1.32 | ×23 |
+| drone-show | E | Show 150 x 140 m, flown 30 to 120 m up. One drone 384 x 384 x 93 mm | Intel, 300 drones; Intel Shooting Star: [Intel planning brief and fact sheet](https://www.intel.com/content/dam/www/public/us/en/documents/brief/planning-for-your-intel-drone-light-show-brief.pdf) | 1.95 x 1.49 x 1.95 | 1:100 (figure), 1:17 (drones) |
+| ferrofluid-display | A | Droplets 0.25 to 2.5 mm. Whole cell: unknown | [US patent 3,972,595](https://patents.google.com/patent/US3972595A/en) | 1.43 x 1.50 x 0.57 | unknown |
+| cathode-ray-tube | A | unknown | No source found | 1.22 x 1.20 x 1.95 | unknown |
+| neon-sign | A | unknown | No source found | 1.95 x 1.33 x 0.47 | unknown |
+| colour-wheel-television | A | unknown | No source found | 1.53 x 1.56 x 1.60 | unknown |
+| vector-display | A | unknown | No source found | 1.40 x 1.14 x 1.95 | unknown |
+| storage-tube | A | 1.05 m high, 0.46 m wide, 0.72 m deep | Tektronix 4010: [Maintenance manual, table 2-11 (repo reference sheet)](https://www.manualslib.com/manual/828101/Tektronix-4010.html?page=36) | 0.67 x 1.50 x 1.03 | ×1.4 |
+| nixie-tube | B | Glass 29.5 mm across, figure 40 mm high. Our six-tube clock: 229 mm wide | IN-18: [tube-tester.com; neonixie-l for the glass](https://www.tube-tester.com/sites/nixie/data/in18.htm) | 1.95 x 0.74 x 0.54 | ×8.5 |
+| vacuum-fluorescent | B | unknown | No source found | 1.95 x 0.90 x 0.70 | unknown |
+| numitron | B | Glass 20.5 mm across, 41 mm high, figure 15 mm | RCA DR2010: [tube-tester.com (repo reference sheet)](https://www.tube-tester.com/sites/nixie/data/DR2010/dr2010.htm) | 1.95 x 1.00 x 0.77 | ×18 |
+| plasma-panel | A | unknown | No source found | 1.53 x 1.50 x 1.79 | unknown |
+| field-emission | C | unknown | No source found | 1.95 x 0.92 x 1.15 | unknown |
+| news-zipper | D | Band 1.52 m high, 112 m long | Motograph News Bulletin, Times Tower, 1928: [Wikipedia (repo reference sheet)](https://en.wikipedia.org/wiki/Motograph_News_Bulletin) | 1.49 x 1.50 x 0.97 | 1:4.5 |
+| eggcrate | A | unknown | No source found | 1.95 x 0.82 x 0.35 | unknown |
+| led-display | A | unknown | Not looked up yet | 1.95 x 1.44 x 0.28 | unknown |
+| oled | A (first sorted C: our model is a whole thin screen on a stand) | For small panels only: 0.96 inch, 26.7 x 19.3 mm, dots 0.17 mm. Our large screen: unknown | [Densitron DD-12864BY-1A data sheet](https://marketplace.oled-info.com/view/52/Trl096-12864) | 1.95 x 1.38 x 0.45 | unknown |
+| microled | A or D (first sorted C: our model is a wall of tiles. A single LED would be the detail) | Single LED 5 to 20 µm. Our wall tile: unknown | Kansas State University patent, 2002 (archive caption) | 1.87 x 1.50 x 0.94 | unknown |
+| quantum-dot | C | unknown | Not looked up yet | 1.89 x 1.50 x 1.24 | unknown |
+| thin-film-el | A | unknown | Not looked up yet | 1.95 x 1.30 x 0.70 | unknown |
+| transparent-display | A | unknown | Not looked up yet | 1.35 x 1.50 x 0.93 | unknown |
+| flexible-display | A | unknown | Not looked up yet | 1.95 x 1.47 x 0.59 | unknown |
+| camera-obscura | D | unknown | Not looked up yet | 1.66 x 1.21 x 1.95 | unknown |
+| shadow-play | D | unknown | Not looked up yet | 1.90 x 1.50 x 1.09 | unknown |
+| magic-lantern | A | Length 590, height 530, breadth 320 mm | J. A. Sinclair lantern, Whipple Museum 12824: [Whipple Museum catalogue](https://collections.whipplemuseum.cam.ac.uk/objects/12824) | 1.48 x 1.50 x 1.55 | not yet |
+| liquid-crystal | C | unknown | Not looked up yet | 1.86 x 1.42 x 1.95 | unknown |
+| hidden-lcd | A | unknown | Not looked up yet | 1.63 x 1.50 x 0.66 | unknown |
+| switchable-glass | A | unknown | Not looked up yet | 1.46 x 1.50 x 0.79 | unknown |
+| micromirror | C | Mirrors 13.68 µm apart. Chip package 32.2 x 22.3 mm, mirrors 10.9 x 8.2 mm | TI DLP550HE, 800 x 600: [TI data sheet](https://www.ti.com/product/dlp550he) | 1.94 x 1.50 x 1.31 | ×10,400 (mirrors), ×58 (chip) |
+| lcos | B (first sorted C: the chip is 15 mm across, and the model shows the projector round it) | Active area 15.36 x 8.64 mm, pixels 8 µm apart | HOLOEYE PLUTO-2.1: [Maker's data](https://photonics.com/Buyers_Guide/Products/PLUTO-21_LCOS_Spatial_Light_Modulator/psp9900) | 1.95 x 1.11 x 1.01 | ×26 |
+| eidophor | D | Power supply 1095 x 683 x 650 mm. The projector: not stated | [Science Museum Group co8356533](https://collection.sciencemuseumgroup.org.uk/objects/co8356533/jovy-eidophor-television-projector-power-supply) | 1.69 x 1.50 x 0.77 | unknown |
+| scanned-laser | A | unknown | Not looked up yet | 1.86 x 1.50 x 1.67 | unknown |
+| scanning-fiber | B | Fibre 80 µm, piezo tube 0.4 mm, tip 1 mm across and under 10 mm long | 1-mm catheterscope, University of Washington: [SPIE 6852-07, 2008](https://remotesensing.spiedigitallibrary.org/conference-proceedings-of-spie/6852/685207/1-mm-catheterscope/10.1117/12.765983.full) | 1.95 x 0.89 x 1.06 | ×122 |
+| projection-mapping | D | unknown | Not looked up yet | 1.43 x 0.82 x 1.95 | unknown |
+| grating-light-valve | C | Ribbons 3 µm wide, 100 µm long, 4 µm apart | Six-ribbon GLV: [Taylor & Francis engineering reference](https://taylorandfrancis.com/knowledge/Engineering_and_technology/Electrical_%26_electronic_engineering/Grating_light_valve) | 1.95 x 0.98 x 1.13 | ×3,226 (across), ×3,728 (along) |
+| gyricon | C | Beads about 100 µm across | Gyricon sheet: [US patent 8,830,072 (cites the Gyricon patents)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8830072) | 1.95 x 1.12 x 0.46 | ×1,114 |
+| electrophoretic-ink | A (first sorted C: our model is a whole reader, not capsules) | Capsules about 100 µm. The reader itself: unknown | [US patent 6,621,766](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6621766) | 1.07 x 1.50 x 0.54 | unknown |
+| cholesteric-lcd | A (first sorted C: our model is a whole writing tablet with its pen) | unknown | Not looked up yet | 1.95 x 1.51 x 1.17 | unknown |
+| electrowetting | C | Cells 200 x 200 µm | Test sample, Micromachines 2019: [Micromachines 10, 341, figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC6562537/figure/micromachines-10-00341-f001) | 1.95 x 1.19 x 1.40 | ×2,120 |
+| interferometric-modulator | C | unknown | No source found | 1.95 x 1.09 x 0.64 | unknown |
+| electrochromic | A (first sorted C: our model is a printed label with a coin cell) | unknown | Not looked up yet | 1.95 x 1.33 x 1.10 | unknown |
+| photochromic-paint | A? (first sorted B: our model is a piece of wall with a writer. Size to be found) | unknown | Not looked up yet | 1.95 x 1.27 x 0.98 | unknown |
+| peppers-ghost | D | unknown | Not looked up yet | 1.95 x 1.42 x 1.71 | unknown |
+| lancework | E, or D (first sorted E: our frame is 10 x 5 ft, not a 200 ft set piece) | Set pieces up to 61 m (200 ft) long. Our frame: 10 x 5 ft | Brock displays, Crystal Palace: [Brock, Pyrotechnics, 1922 (label)](https://www.gutenberg.org/ebooks/64922) | 1.89 x 1.50 x 0.72 | 1:1.6 |
+| illusion-transmitter | A | unknown | Not looked up yet | 1.95 x 0.95 x 1.69 | unknown |
+| fog-screen | D | Unit 2.40 m wide, 0.59 m deep, 0.60 m high. Fog 2.20 m wide | FogScreen eMotion: [Maker's data](https://www.fogscreen.com/?p=1590) | 1.85 x 1.50 x 1.47 | 1:1.6 |
+| persistence-of-vision | A | unknown | Not looked up yet | 1.33 x 1.50 x 0.83 | unknown |
+| swept-volume | A | Dome 25 cm across | Perspecta: [Favalora 2009 (label)](https://en.wikipedia.org/wiki/Volumetric_display) | 2.20 x 1.47 x 2.20 | ×7.0 |
+| static-volume | B (first sorted A: the real cube is 15 mm: you can hold it) | Cube 15 mm on each side | Downing prototype, 1996: [Science 1996; Technology Review 1997 (label)](https://doi.org/10.1126/science.273.5279.1185) | 1.96 x 1.44 x 1.93 | ×72 |
+| optical-trap | B | Points of the picture about 10 µm. Whole device: unknown | [Smalley and others, Nature 2018 (label)](https://doi.org/10.1038/nature25176) | 1.95 x 1.45 x 1.20 | unknown |
+| acoustic-levitation | A | unknown | Not looked up yet | 1.19 x 1.50 x 1.19 | unknown |
+| laser-plasma | B | Picture a few millimetres across. Whole device: unknown | [Ochiai and others, 2015 (label)](https://arxiv.org/pdf/1506.06668.pdf) | 1.95 x 1.35 x 1.00 | unknown |
+| aerial-imaging-plate | A | unknown | Not looked up yet | 1.95 x 1.05 x 1.45 | unknown |
+| stereoscope | A | Viewer 182 mm broad, 172 mm high, 125 mm deep | Whipple Museum 12798: [Whipple Museum catalogue](https://collections.whipplemuseum.cam.ac.uk/objects/12798) | 1.80 x 1.50 x 1.78 | not yet |
+| stereo-glasses | A | unknown | Not looked up yet | 1.71 x 1.50 x 1.34 | unknown |
+| parallax-barrier | A | unknown | Not looked up yet | 1.95 x 1.43 x 0.56 | unknown |
+| lenticular | B | unknown | Not looked up yet | 1.84 x 1.50 x 0.68 | unknown |
+| integral-imaging | B | unknown | Not looked up yet | 1.71 x 1.50 x 0.56 | unknown |
+| holography | A | unknown | Not looked up yet | 1.95 x 1.44 x 1.68 | unknown |
+| reflection-hologram | A | unknown | Not looked up yet | 1.55 x 1.50 x 0.98 | unknown |
+| head-mounted | A | unknown | Not looked up yet | 1.49 x 1.50 x 1.30 | unknown |
+| cave | D | Room 3.05 x 3.05 x 3.05 m (10 ft), in a hall 9.1 x 6.1 x 4.0 m | The CAVE, EVL Chicago: [Cruz-Neira and others, SIGGRAPH 93](https://www.evl.uic.edu/documents/siggraph93-cave-cruz-neira.pdf) | 1.86 x 1.50 x 1.48 | 1:2.9 |
+| retinal-display | B | unknown | Not looked up yet | 1.10 x 1.26 x 1.95 | unknown |
+| head-up | A | unknown | Not looked up yet | 1.64 x 1.50 x 0.92 | unknown |
