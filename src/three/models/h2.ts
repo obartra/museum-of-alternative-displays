@@ -1528,95 +1528,147 @@ export function eggcrate(): Built {
  */
 export function colourWheel(): Built {
   const root = G.group();
-  const s = screen(384, 288), tube = M.lit(s, 1.5, 0.5);
-  const walnut = ink(0x5a3b22), trim = ink(0x2e1e12), steel = ink(0x9aa0a6), bakelite = ink(0x1a130d);
-  // SY: the height of the middle of the screen. AXLE: the height of the wheel's axle. R: the size of the wheel. FACE: the front of the cabinet.
-  const SY = 1.04, AXLE = 0.62, R = 0.62, FACE = 0.3, W = 384, H = 288, Q = Math.PI / 2;
+  const s = screen(384, 384), tube = M.lit(s, 1.5, 0.5);
+  const steel = ink(0x9aa0a6), bakelite = ink(0x1a130d), beech = ink(0xa98458), jet = ink(0x1b1c1e), flex = ink(0x3a2a1a), brass = ink(0xb08d4a);
+  // The receiving unit of US patent 2,296,019, figures 2, 4 and 5: a wheel of three filters on the shaft of a motor, and
+  // a bare picture tube beside the shaft, looking out through the left-hand side of the wheel.
+  // AXX and AXLE: where the shaft runs. R: the size of the wheel. FACE: the front of the tube. SX: the middle of the
+  // screen, as far from the shaft as in figure 2. SR: half the width of the screen.
+  const AXX = 0.2, AXLE = 0.68, R = 0.62, FACE = 0.3, SX = AXX - 0.62 * R, SR = 0.176, W = 384, Q = Math.PI / 2;
+  // small hexagon heads, without washers
+  const heads = (at: V3[], size: number, axis: 'x' | 'y' | 'z', c = 0xb9bcc0) => at.map((p) => { const h = new THREE.Mesh(new THREE.CylinderGeometry(size, size, size, 6), ink(c)); if (axis === 'x') h.rotation.z = Q; else if (axis === 'z') h.rotation.x = Q; h.position.set(p[0], p[1], p[2]); return h; });
   const wood: THREE.Object3D[] = [], metal: THREE.Object3D[] = [], soft: THREE.Object3D[] = [];
-  // the receiver: a veneered cabinet with rounded shoulders on a darker plinth, a moulded mask round the screen
-  const front = new THREE.Shape();
-  front.moveTo(-0.43, 0.05); front.lineTo(0.43, 0.05); front.lineTo(0.43, 1.28); front.absarc(0.36, 1.28, 0.07, 0, Q, false); front.lineTo(-0.36, 1.35); front.absarc(-0.36, 1.28, 0.07, Q, Math.PI, false);
-  wood.push(G.extruded(front, 0.84, walnut, [0, 0, -0.14], 0.012), G.box(0.92, 0.05, 0.92, trim, [0, 0.025, -0.14], 0.012));
-  // The wheel is wider than the space under the screen, so the set stands on a block that lifts its rim off the stand.
-  wood.push(G.box(0.84, 0.09, 0.78, ink(0x2a2420), [0, -0.045, -0.17], 0.006));
-  wood.push(G.bezel(0.52, 0.44, 0.36, 0.28, 0.05, 0.044, trim, [0, SY, FACE - 0.007]), G.bezel(0.58, 0.34, 0.5, 0.26, 0.02, 0.02, trim, [0, 0.36, FACE - 0.014], 0.03, 0.006));
-  root.add(G.bulge(0.37, 0.29, 0.012, tube, [0, SY, FACE - 0.0045]));
-  // the loudspeaker behind its woven cloth and three slats
-  const weave = screen(32, 32), wc = weave.ctx;
-  wc.fillStyle = '#6b5a3a'; wc.fillRect(0, 0, 32, 32);
-  for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { wc.fillStyle = (i + j) % 2 ? 'rgba(255,236,190,.2)' : 'rgba(0,0,0,.22)'; wc.fillRect(i * 4, j * 4, 3, 3); }
-  weave.tex.wrapS = weave.tex.wrapT = THREE.RepeatWrapping; weave.tex.repeat.set(14, 7); weave.tex.needsUpdate = true;
-  root.add(G.plane(0.52, 0.28, new THREE.MeshStandardMaterial({ map: weave.tex, roughness: 1 }), [0, 0.36, FACE - 0.019]));
-  for (const dy of [-0.065, 0, 0.065]) wood.push(G.box(0.5, 0.016, 0.014, trim, [0, 0.36 + dy, FACE - 0.012], 0));
-  // two knobs, turned from bakelite, each with a pointer line
-  for (const sx of [-1, 1]) {
-    const dial = G.lathe([[0.046, 0], [0.046, 0.008], [0.036, 0.014], [0.033, 0.04], [0.028, 0.046], [0, 0.046]], bakelite, 20);
-    // on the sides of the cabinet, clear of the wheel
-    dial.rotation.z = -sx * Q; dial.position.set(sx * 0.429, 0.76, 0.12);
-    soft.push(dial, G.box(0.004, 0.026, 0.006, ink(0xd8d0bc), [sx * 0.475, 0.776, 0.12], 0));
+  // `along` lays a part that was turned about y down on the shaft, or on the axis of the tube, with its foot at z
+  const TOP = 0.48, along = (m: THREE.Object3D, z: number, x = AXX) => { m.rotation.x = -Q; m.position.set(x, AXLE, z); return m; };
+  // The tube, in the proportions of figure 4: a face, a funnel painted with graphite, and a neck with the gun inside.
+  const glass = along(G.lathe([[0, -0.012], [0.09, -0.008], [0.16, 0.004], [0.184, 0.026], [0.182, 0.06], [0.06, 0.53, 1], [0.055, 0.56, 1], [0.055, 0.8, 1], [0.045, 0.82], [0, 0.822]], M.bulb(0x9fb1ae, 0.7), 36), FACE, SX);
+  const face = new THREE.CircleGeometry(SR, 40), fp = face.attributes.position;
+  for (let i = 0; i < fp.count; i++) fp.setZ(i, 0.013 * (1 - (fp.getX(i) ** 2 + fp.getY(i) ** 2) / SR ** 2));
+  root.add(glass, put(new THREE.Mesh(face, tube), SX, AXLE, FACE - 0.018));
+  const graphite = ink(0x26282a);
+  graphite.side = THREE.DoubleSide;
+  soft.push(along(G.lathe([[SR, 0.018], [0.185, 0.05, 1], [0.0635, 0.52, 1]], graphite, 36), FACE, SX), along(G.lathe([[0.06, 0.8, 1], [0.06, 0.865, 1], [0, 0.865]], bakelite, 16), FACE, SX));
+  metal.push(along(G.lathe([[0.022, 0.55], [0.034, 0.56, 1], [0.034, 0.64, 1], [0.0545, 0.642, 1], [0.0545, 0.647, 1], [0.02, 0.648, 1], [0.02, 0.67, 1], [0.034, 0.675, 1], [0.034, 0.74, 1], [0.012, 0.745, 1], [0.012, 0.81]], ink(0xc6cace), 12), FACE, SX));
+  // It lies in two cradles, under a strap each, on the board that carries its receiver.
+  wood.push(G.box(0.42, 0.04, 0.98, beech, [SX, 0.02, -0.2], 0));
+  const cradle = (w: number, open: number, rest: number, z: number) => {
+    const sh = new THREE.Shape(), a = Math.asin(Math.min(1, (w / 2 - 0.02) / rest));
+    sh.moveTo(-w / 2, 0.04); sh.lineTo(w / 2, 0.04); sh.lineTo(w / 2, AXLE - rest * Math.cos(a)); sh.absarc(0, AXLE, rest, a - Q, -Q - a, true); sh.lineTo(-w / 2, AXLE - rest * Math.cos(a)); sh.closePath();
+    const gap = new THREE.Path(); gap.moveTo(-open / 2, 0.09); gap.lineTo(-open / 2, AXLE - rest - 0.06); gap.lineTo(open / 2, AXLE - rest - 0.06); gap.lineTo(open / 2, 0.09); gap.closePath(); sh.holes.push(gap);
+    wood.push(put(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false, curveSegments: 14 }), beech), SX, 0, z));
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(rest + 0.002, 0.004, 4, 24, Math.PI + 2 * (Q - a)), ink(0x8c8f90)); strap.rotation.z = a - Q; strap.position.set(SX, AXLE, z + 0.015); strap.scale.z = 3;
+    metal.push(strap);
+  };
+  cradle(0.3, 0.2, 0.17, 0.2); cradle(0.15, 0.07, 0.056, -0.42);
+  // the receiver itself, a steel chassis with its valves on top, its transformer, and its two knobs at the side
+  metal.push(G.box(0.32, 0.12, 0.5, ink(0x7b8286), [SX, 0.1, -0.12], 0));
+  soft.push(G.box(0.11, 0.12, 0.12, jet, [SX - 0.07, 0.22, -0.29], 0));
+  for (const [x, z, h] of [[0.08, -0.3, 0.17], [0.09, -0.17, 0.12], [-0.07, -0.14, 0.12], [-0.08, 0.0, 0.12], [0.08, 0.01, 0.12]]) soft.push(put(G.lathe([[0.03, 0], [0.03, 0.022, 1], [0.026, 0.024, 1], [0.028, h * 0.7], [0.014, h * 0.88], [0, h]], ink(h > 0.15 ? 0x8f989c : 0x4a5054), 9), SX + x, 0.16, z));
+  for (const z of [0.05, -0.08]) {
+    const dial = G.lathe([[0.034, 0], [0.034, 0.008], [0.026, 0.014], [0.024, 0.038], [0, 0.04]], bakelite, 14);
+    dial.rotation.z = Q; dial.position.set(SX - 0.159, 0.1, z); soft.push(dial, G.box(0.004, 0.02, 0.005, ink(0xd8d0bc), [SX - 0.199, 0.111, z], 0));
   }
-  // the back: a perforated board with a paper label, and the two aerial terminals
-  const board = screen(256, 384), bc = board.ctx;
-  bc.fillStyle = '#4b3524'; bc.fillRect(0, 0, 256, 384);
-  bc.fillStyle = '#17100a';
-  for (let v = 40; v < 240; v += 14) for (let u = 31; u < 230; u += 14) if (v > 56 || u < 176) { bc.beginPath(); bc.arc(u, v, 3.2, 0, 7); bc.fill(); }
-  for (const u of [12, 244]) for (const v of [12, 372]) { bc.fillStyle = '#9a8f78'; bc.beginPath(); bc.arc(u, v, 4.5, 0, 7); bc.fill(); }
-  // The fibre back carries an actual wiring legend and a twin-lead symbol.
-  bc.fillStyle = '#d9d0b8'; bc.fillRect(60, 276, 136, 70);
-  bc.fillStyle = '#3d3327'; bc.font = 'bold 12px monospace'; bc.textAlign = 'center';
-  bc.fillText('FIELD SEQUENTIAL', 128, 296);
-  bc.font = '10px monospace'; bc.fillText('R  G  B  R  G  B', 128, 315);
-  bc.fillText('SYNC  /  MOTOR', 128, 334);
-  bc.fillStyle = '#eadbbb'; bc.fillText('ANT', 207, 47);
-  board.tex.needsUpdate = true;
-  const rear = G.plane(0.78, 1.17, new THREE.MeshStandardMaterial({ map: board.tex, roughness: 0.9 }), [0, 0.7, -0.5606]); rear.rotation.y = Math.PI;
-  root.add(rear);
-  soft.push(G.box(0.16, 0.05, 0.02, bakelite, [-0.24, 1.22, -0.57], 0));
-  metal.push(bolts([[-0.28, 1.22, -0.58], [-0.2, 1.22, -0.58]], 0.012, 'z', -1, 0xb08d4a));
-  // the mains lead, with its plug on the stand
-  soft.push(put(hoop(0.018, 0.008, ink(0x151515)).rotateX(Q), 0.2, 0.2, -0.561), cord([[0.2, 0.2, -0.55], [0.2, 0.17, -0.62], [0.2, -0.04, -0.68], [0.14, -0.079, -0.74], [-0.02, -0.079, -0.75]], 0.0105, ink(0x3a2a1a), 24, 5), G.box(0.06, 0.03, 0.04, bakelite, [-0.045, -0.075, -0.75], 0), prongs(0.03, 0.012, 0.028, 0xb08d4a, [-0.088, -0.075, -0.75], false));
+  // The loom from the chassis to the foot of the tube, and the two terminals that share the plates which move the beam
+  // down the screen. The receiver has its own mains lead, with its plug on the stand.
+  soft.push(cord([[SX + 0.03, 0.15, -0.36], [SX + 0.04, 0.2, -0.44], [SX + 0.03, 0.45, -0.62], [SX, AXLE - 0.03, -0.6], [SX, AXLE, -0.56]], 0.013, flex, 12, 4));
+  const PX = SX + 0.06, PY = 0.1;
+  soft.push(G.box(0.12, 0.045, 0.02, bakelite, [PX, PY, -0.38], 0));
+  metal.push(...heads([[PX - 0.03, PY, -0.392], [PX + 0.03, PY, -0.392]], 0.01, 'z', 0xb08d4a));
+  soft.push(put(hoop(0.014, 0.006, jet).rotateX(Q), SX - 0.1, 0.1, -0.371), cord([[SX - 0.1, 0.1, -0.36], [SX - 0.1, 0.085, -0.45], [SX - 0.11, 0.052, -0.58], [SX - 0.12, 0.05, -0.68], [SX - 0.16, 0.0105, -0.76], [SX - 0.28, 0.0105, -0.84]], 0.0095, flex, 18, 4), G.box(0.06, 0.03, 0.04, bakelite, [SX - 0.305, 0.015, -0.845], 0), prongs(0.03, 0.012, 0.028, 0xb08d4a, [SX - 0.348, 0.015, -0.845], false));
 
-  // The adapter. A small motor on a plate screwed to the face of the cabinet turns the wheel on its shaft: six
-  // filters, two of each colour, held between the spokes of a light steel frame.
-  metal.push(put(sheetOf(0.3, 0.18, 0.03, 0.012, steel), 0, AXLE + 0.012, FACE - 0.014), bolts([[-0.12, AXLE + 0.075, FACE - 0.008], [0.12, AXLE + 0.075, FACE - 0.008], [-0.12, AXLE - 0.051, FACE - 0.008], [0.12, AXLE - 0.051, FACE - 0.008]], 0.012, 'z'));
-  const can = G.lathe([[0.085, 0], [0.085, 0.045, 1], [0.078, 0.055], [0.04, 0.06, 1], [0.04, 0.07, 1], [0, 0.07]], ink(0x1b1c1e), 28, true); can.rotation.x = Q; can.position.set(0, AXLE, FACE - 0.008);
-  soft.push(can, cord([[0.07, AXLE - 0.05, FACE + 0.02], [0.13, AXLE - 0.07, FACE + 0.03], [0.185, AXLE - 0.05, FACE + 0.012], [0.19, AXLE - 0.045, FACE - 0.03]], 0.008, ink(0x3a2a1a), 12, 5), put(hoop(0.014, 0.006, ink(0x151515)).rotateX(Q), 0.19, AXLE - 0.045, FACE - 0.012));
-  metal.push(G.rod([0, AXLE, FACE + 0.06], [0, AXLE, FACE + 0.115], 0.012, steel, 10));
+  // THE ADAPTER. Everything on the shaft stands on one long base, here a board on two trestles that bring the shaft to
+  // the height of the screen.
+  wood.push(G.box(0.25, 0.04, 1.12, beech, [AXX, TOP - 0.02, -0.34], 0), G.box(0.06, 0.04, 0.93, beech, [AXX, 0.14, -0.34], 0));
+  for (const z of [0.14, -0.82]) wood.push(G.box(0.22, 0.4, 0.03, beech, [AXX, 0.24, z], 0), G.box(0.25, 0.04, 0.07, beech, [AXX, 0.02, z], 0));
+  // The driving motor is screwed to the base and runs a little faster than it should.
+  soft.push(along(G.lathe([[0, -0.01], [0.035, -0.01, 1], [0.105, 0, 1], [0.13, 0.03, 1], [0.13, 0.23, 1], [0.105, 0.26, 1], [0.035, 0.27], [0, 0.27]], jet, 24), 0.18), G.box(0.15, 0.09, 0.16, jet, [AXX, TOP + 0.045, 0.05], 0), G.box(0.22, 0.014, 0.2, jet, [AXX, TOP + 0.007, 0.05], 0));
+  metal.push(...heads([-1, 1].flatMap((x) => [-0.02, 0.12].map((z): V3 => [AXX + x * 0.092, TOP + 0.014, z])), 0.01, 'y'));
+  soft.push(G.box(0.012, 0.04, 0.08, ink(0xcfc6b0), [AXX + 0.08, TOP + 0.04, 0.05], 0));
+  metal.push(...heads([[AXX + 0.088, TOP + 0.04, 0.03], [AXX + 0.088, TOP + 0.04, 0.07]], 0.008, 'x', 0xb08d4a));
+  // Its shaft carries the wheel in front and the rotor of a second motor behind. The shell of that one is not screwed
+  // down. Two springs hold it, so that it can keep the wheel in step with the picture without a jolt.
+  metal.push(G.rod([AXX, AXLE, 0.18], [AXX, AXLE, FACE + 0.1], 0.014, steel, 10), G.rod([AXX, AXLE, -0.16], [AXX, AXLE, -0.07], 0.014, steel, 10));
+  metal.push(along(G.lathe([[0, -0.002], [0.11, 0, 1], [0.128, 0.012, 1], [0.128, 0.138, 1], [0.115, 0.15, 1], [0, 0.15]], ink(0x6f757b), 24), -0.15));
+  for (const q of [-1, 1]) {
+    const y = AXLE + q * 0.095, turns: V3[] = Array.from({ length: 45 }, (_, i): V3 => [AXX + 0.016 * Math.cos(i * 1.257), y + 0.016 * Math.sin(i * 1.257), -0.305 - (i / 44) * 0.108]);
+    metal.push(cord(turns, 0.0055, ink(0xc3c8cc), 46, 3), G.rod([AXX, y, -0.296], [AXX, y, -0.42], 0.004, steel, 4));
+  }
+  metal.push(G.box(0.06, 0.25, 0.012, steel, [AXX, AXLE, -0.424], 0));
+  // The springs pull on a plate at the end of a second shaft. Its current comes in through two rings with a brush on each.
+  metal.push(G.rod([AXX, AXLE, -0.42], [AXX, AXLE, -0.97], 0.012, steel, 8));
+  soft.push(along(G.cyl(0.03, 0.18, bakelite, [0, 0, 0], 14), -0.535));
+  for (const [n, z] of [-0.49, -0.58].entries()) {
+    metal.push(along(G.cyl(0.042, 0.045, brass, [0, 0, 0], 18), z));
+    const brush = G.box(0.012, 0.205, 0.022, ink(0xc7a867), [AXX + 0.059, TOP + 0.1, z], 0); brush.rotation.z = 0.12;
+    metal.push(brush, G.box(0.05, 0.012, 0.034, ink(0xc7a867), [AXX + 0.083, TOP + 0.006, z], 0), ...heads([[AXX + 0.092, TOP + 0.012, z]], 0.008, 'y'));
+    soft.push(cord(n ? [[AXX + 0.05, AXLE - 0.045, -0.295], [AXX + 0.058, AXLE - 0.05, -0.42], [AXX + 0.05, AXLE - 0.05, -0.53], [AXX + 0.02, AXLE - 0.035, -0.58]] : [[AXX + 0.05, AXLE + 0.045, -0.295], [AXX + 0.05, AXLE + 0.045, -0.42], [AXX + 0.02, AXLE + 0.036, -0.48]], 0.006, flex, 8, 4));
+  }
+  // The knob at the back turns that shell a little, to bring each filter in front of the screen at the right moment. A
+  // finger of spring steel drops into the grooves of a fixed disc and holds the knob where it was left.
+  metal.push(along(G.cyl(0.1, 0.012, steel, [0, 0, 0], 24), -0.7), G.box(0.03, 0.12, 0.012, steel, [AXX, TOP + 0.06, -0.7], 0), G.box(0.07, 0.01, 0.05, steel, [AXX, TOP + 0.005, -0.71], 0));
+  for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, rib = G.box(0.056, 0.007, 0.007, ink(0xc3c8cc), [AXX + 0.069 * Math.cos(a), AXLE + 0.069 * Math.sin(a), -0.709], 0); rib.rotation.z = a; metal.push(rib); }
+  metal.push(along(G.cyl(0.024, 0.03, steel, [0, 0, 0], 12), -0.765), cord([[AXX, AXLE + 0.02, -0.765], [AXX, AXLE + 0.06, -0.755], [AXX, AXLE + 0.085, -0.714]], 0.006, ink(0xc3c8cc), 6, 4));
+  metal.push(G.box(0.13, 0.31, 0.012, steel, [AXX, 0.595, -0.906], 0), ...heads([[AXX - 0.045, TOP - 0.02, -0.912], [AXX, TOP - 0.02, -0.912], [AXX + 0.045, TOP - 0.02, -0.912]], 0.009, 'z'));
+  soft.push(along(G.lathe([[0.035, 0], [0.038, 0.012, 1], [0.024, 0.05, 1], [0, 0.052]], bakelite, 12), -0.911));
+  // a variable resistance in one lead of the driving motor sets its speed
+  const RX = AXX + 0.125;
+  metal.push(G.box(0.01, 0.13, 0.12, steel, [RX + 0.005, TOP - 0.05, -0.2], 0), ...heads([[RX + 0.01, TOP - 0.018, -0.245], [RX + 0.01, TOP - 0.018, -0.155]], 0.007, 'x'));
+  const dial = G.lathe([[0.05, 0], [0.05, 0.035, 1], [0.012, 0.037, 1], [0.012, 0.05, 1], [0.03, 0.052], [0.022, 0.082, 1], [0, 0.082]], bakelite, 18); dial.rotation.z = -Q; dial.position.set(RX + 0.01, TOP - 0.075, -0.2); soft.push(dial);
+  // The amplifier takes the pulses that move the beam from one picture to the next, and drives the second motor with them.
+  const EX = 0.6, EZ = -0.5, EB = EZ - 0.15;
+  metal.push(G.box(0.22, 0.15, 0.3, ink(0x62686c), [EX, 0.095, EZ], 0));
+  for (const x of [-1, 1]) for (const z of [-1, 1]) soft.push(G.cyl(0.014, 0.02, jet, [EX + x * 0.085, 0.01, EZ + z * 0.125], 8));
+  soft.push(G.box(0.1, 0.11, 0.09, jet, [EX, 0.225, EZ], 0));
+  for (const [z, h] of [[-0.09, 0.12], [0.095, 0.09]]) soft.push(put(G.lathe([[0.034, 0], [0.034, 0.02, 1], [0.028, 0.022, 1], [0.028, h * 0.75], [0.016, h * 0.85], [0.012, h], [0, h]], ink(0x2c3033), 14), EX, 0.17, EZ + z));
+  const posts: V3[] = [[EX - 0.08, 0.13, EB], [EX - 0.08, 0.07, EB], [EX + 0.08, 0.13, EB], [EX + 0.08, 0.07, EB]];
+  metal.push(...heads(posts, 0.01, 'z', 0xb08d4a), ...heads([[EX, 0.1, EB]], 0.011, 'z'), G.rod([EX, 0.1, EB - 0.005], [EX, 0.118, EB - 0.035], 0.005, steel, 6));
+  // The leads. The driving motor to its resistance and to the wall, the brushes to the amplifier, and the amplifier to
+  // the receiver and to the wall. One plug serves the whole adapter.
+  const lead = (pts: V3[], r = 0.0065, n = 10) => soft.push(cord(pts, r, flex, n, 3));
+  const JX = 0.44, JZ = -0.86;
+  lead([[AXX + 0.09, TOP + 0.04, 0.03], [AXX + 0.118, TOP + 0.025, 0.02], [RX + 0.012, TOP - 0.01, -0.02], [RX + 0.02, TOP - 0.07, -0.1], [RX + 0.025, TOP - 0.075, -0.155]]);
+  lead([[AXX + 0.09, TOP + 0.04, 0.07], [AXX + 0.12, TOP + 0.025, 0.08], [RX + 0.016, TOP - 0.02, 0.08], [RX + 0.012, 0.2, 0.05], [RX + 0.04, 0.0075, -0.05], [JX, 0.0075, -0.6], [JX, 0.012, JZ + 0.03]], 0.0065, 16);
+  lead([[RX + 0.025, TOP - 0.12, -0.21], [RX + 0.02, 0.25, -0.24], [RX + 0.05, 0.0075, -0.32], [JX - 0.02, 0.0075, -0.62], [JX - 0.015, 0.012, JZ + 0.03]], 0.0065, 15);
+  for (const n of [0, 1]) lead([[AXX + 0.105, TOP + 0.006, n ? -0.58 : -0.49], [RX + 0.012, TOP - 0.005, n ? -0.6 : -0.53], [RX + 0.03, 0.3, -0.66], [0.44, 0.17 - n * 0.05, -0.72], [EX - 0.08, 0.13 - n * 0.06, EB - 0.012]], 0.0065, 13);
+  for (const n of [0, 1]) lead([[EX + 0.08, 0.13 - n * 0.06, EB - 0.012], [EX + 0.09, 0.05, EB - 0.06], [EX + 0.02, 0.0075, -0.76 - n * 0.02], [0.3, 0.0075, -0.735 - n * 0.02], [0.07, 0.0085, -0.72 - n * 0.02], [0.02, 0.052, -0.67 - n * 0.02], [PX + 0.05, 0.05, -0.56], [PX + (n ? -0.03 : 0.03), PY, -0.396]], 0.0065, 16);
+  lead([[EX + 0.02, 0.05, EB + 0.01], [EX, 0.02, EB - 0.05], [0.52, 0.0085, -0.83], [JX + 0.03, 0.012, JZ]], 0.0085);
+  soft.push(G.box(0.07, 0.03, 0.06, bakelite, [JX, 0.015, JZ], 0), G.box(0.06, 0.03, 0.04, bakelite, [JX + 0.235, 0.015, JZ - 0.09], 0), prongs(0.03, 0.012, 0.028, 0xb08d4a, [JX + 0.277, 0.015, JZ - 0.09], false));
+  lead([[JX, 0.012, JZ - 0.02], [JX + 0.02, 0.0105, JZ - 0.07], [JX + 0.12, 0.0105, JZ - 0.1], [JX + 0.21, 0.013, JZ - 0.09]], 0.0095);
+
+  // The wheel: three openings in a wooden disc, with a broad hub, three narrow arms and a ring, and a filter cemented
+  // over each. Seen from the front it turns to the left, so the filters come down past the screen: red, green, blue.
   const COLOURS = [new THREE.Color(1, 0.05, 0.03), new THREE.Color(0.04, 0.8, 0.08), new THREE.Color(0.14, 0.24, 1)], MIXED = new THREE.Color(0.46, 0.45, 0.48);
-  const wheel = G.group(), frame: THREE.Object3D[] = [], spokes: THREE.Object3D[] = [];
+  const THIRD = (Math.PI * 2) / 3, HUB = 0.31 * R, RING = 0.93 * R;
+  const wheel = G.group(), frame: THREE.Object3D[] = [];
   const filters = COLOURS.map((c, i) => {
     // a filter takes light away: what is behind it is multiplied by its colour, so a white tube looks red through red
     const m = new THREE.MeshBasicMaterial({ color: c, transparent: true, blending: THREE.MultiplyBlending, premultipliedAlpha: true, side: THREE.DoubleSide, depthWrite: false });
-    wheel.add(new THREE.Mesh(G.merge([i, i + 3].map((k) => new THREE.CircleGeometry(R, 20, (k * Math.PI) / 3, Math.PI / 3))), m));
+    wheel.add(new THREE.Mesh(new THREE.RingGeometry(HUB - 0.006, RING + 0.006, 28, 1, (1 - i) * THIRD, THIRD), m));
     return m;
   });
-  for (let i = 0; i < 6; i++) {
-    const a = (i * Math.PI) / 3, c = Math.cos(a), sn = Math.sin(a);
-    const spoke = G.box(R - 0.032, 0.022, 0.006, steel, [(c * (R + 0.048)) / 2, (sn * (R + 0.048)) / 2, 0], 0); spoke.rotation.z = a;
-    // rivets hold the edges of the two filters that meet on each spoke. Built lying down, then stood to face the hall.
-    const rivets = studs([0.16, 0.3, 0.44, 0.57].map((r): V3 => [c * r, 0.003, -sn * r]), 0.009, steel); rivets.rotation.x = Q;
-    // A pair of retaining straps sandwiches the filter edges against each spoke.
-    for (const sign of [-1, 1]) {
-      const strap = G.box(R - 0.09, 0.006, 0.004, steel, [c * 0.34 - sign * sn * 0.015, sn * 0.34 + sign * c * 0.015, 0.003], 0);
-      strap.rotation.z = a; spokes.push(strap);
-    }
-    spokes.push(spoke, rivets);
+  for (let i = 0; i < 3; i++) {
+    const a = i * THIRD, bar = G.box(RING - HUB + 0.012, 0.04, 0.02, beech, [((RING + HUB) / 2) * Math.cos(a), ((RING + HUB) / 2) * Math.sin(a), 0], 0); bar.rotation.z = a;
+    frame.push(bar);
   }
-  const rim = G.lathe([[R - 0.012, -0.012], [R + 0.006, -0.012], [R + 0.006, 0.012], [R - 0.012, 0.012]], steel, 64); rim.rotation.x = Q;
-  const hub = G.lathe([[0.075, -0.006], [0.075, 0.006, 1], [0.042, 0.008, 1], [0.042, 0.03, 1], [0, 0.03]], steel, 24, true); hub.rotation.x = Q;
-  const nuts = studs(Array.from({ length: 6 }, (_, i): V3 => [Math.cos(i * 1.047 + 0.52) * 0.058, 0.006, Math.sin(i * 1.047 + 0.52) * 0.058]), 0.008, steel); nuts.rotation.x = Q;
-  // at speed the nuts smear into a ring like the spokes, so they fade with them
-  frame.push(rim, hub); spokes.push(nuts);
-  const blur = new THREE.MeshStandardMaterial({ color: 0xa9a2b4, transparent: true, opacity: 0, roughness: 0.2, side: THREE.DoubleSide, depthWrite: false });
-  const arms = M.steel(); arms.transparent = true;
-  wheel.add(new THREE.Mesh(new THREE.CircleGeometry(R, 48), blur), weld(M.steel(), ...frame), weld(arms, ...spokes));
-  wheel.position.set(0, AXLE, FACE + 0.07);
+  const ring = G.lathe([[RING, -0.01], [R, -0.01, 1], [R, 0.01, 1], [RING, 0.01, 1], [RING, -0.01]], beech, 56); ring.rotation.x = Q;
+  const hub = G.cyl(HUB, 0.02, beech, [0, 0, 0], 40); hub.rotation.x = Q;
+  const washer = G.cyl(0.045, 0.034, steel, [0, 0, 0], 18); washer.rotation.x = Q;
+  // a nut on either face clamps the hub to the shaft
+  const nuts = [-1, 1].map((q) => { const nut = G.cyl(0.028, 0.02, steel, [0, 0, q * 0.026], 6); nut.rotation.x = Q; return nut; });
+  frame.push(ring, hub, washer, ...nuts);
+  // At speed neither the grain of the wood, nor the arms, nor the corners of the nut can be made out.
+  const boss = G.cyl(0.027, 0.07, steel, [0, 0, 0], 18); boss.rotation.x = Q;
+  const still = weld(M.wood(0xffffff), ...frame), rushing = weld(M.plastic(0xffffff, 0.6), ring.clone(), hub.clone(), washer.clone(), boss);
+  const blur = new THREE.MeshStandardMaterial({ color: 0xa9a2b4, transparent: true, opacity: 0.1, roughness: 0.2, side: THREE.DoubleSide, depthWrite: false });
+  const veil = new THREE.Mesh(new THREE.RingGeometry(HUB - 0.006, RING + 0.006, 40), blur);
+  wheel.add(veil, still, rushing);
+  wheel.position.set(AXX, AXLE, FACE + 0.07);
   root.add(wheel, weld(M.wood(0xffffff), ...wood), weld(M.steel(), ...metal), weld(M.plastic(0xffffff, 0.4), ...soft));
   // the picture: colour bars above the time. One field of it is that colour's share, shown in white light
   const BARS: [number, number, number][] = [[1, 1, 1], [1, 1, 0], [0, 1, 1], [0, 1, 0], [1, 0, 1], [1, 0, 0], [0, 0, 1]];
   const INK: [number, number, number] = [1, 0.62, 0.12];
   // the three fields and the finished picture, each drawn once a minute
-  const sheets = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; });
+  const sheets = [0, 1, 2, 3].map(() => { const c = document.createElement('canvas'); c.width = c.height = W; return c; });
   const paint = (field: number, text: string) => {
     const ctx = sheets[field].getContext('2d')!;
     const tone = (c: [number, number, number]) => {
@@ -1624,43 +1676,42 @@ export function colourWheel(): Built {
       const g = Math.round(255 * c[field]);
       return `rgb(${g},${g},${g})`;
     };
-    ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, W, H);
-    BARS.forEach((c, i) => { ctx.fillStyle = tone(c); ctx.fillRect(Math.round((i * W) / 7), 0, Math.ceil(W / 7), H * 0.5); });
-    ctx.save(); ctx.translate(0, H * 0.5); bigTime(ctx, W, H * 0.5, text, tone(INK), 800, 0.8); ctx.restore();
+    ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, W, W);
+    BARS.forEach((c, i) => { ctx.fillStyle = tone(c); ctx.fillRect(Math.round((i * W) / 7), 0, Math.ceil(W / 7), W * 0.46); });
+    ctx.save(); ctx.translate(W * 0.07, W * 0.47); bigTime(ctx, W * 0.86, W * 0.32, text, tone(INK), 800, 0.8); ctx.restore();
   };
-  // Slowed down, a spoke takes a while to cross the screen. The picture changes along the spoke, so that every part of a
+  // Slowed down, an arm takes a while to cross the screen. The picture changes along the arm, so that every part of a
   // field is seen through its own filter and through no other.
-  const AX = W / 2, AY = H / 2 + ((SY - AXLE) / 0.29) * H;
+  const AX = W / 2 + ((AXX - SX) / (2 * SR)) * W, AY = W / 2, FAR = 2600;
   const compose = (turned: number) => {
     const c = s.ctx;
-    for (let i = 0; i < 6; i++) {
-      const a0 = -(i * Math.PI) / 3 + turned, mid = a0 - Math.PI / 6;
-      if (Math.sin(mid) > 0) continue;
-      c.save(); c.beginPath(); c.moveTo(AX, AY); c.lineTo(AX + 1200 * Math.cos(a0), AY + 1200 * Math.sin(a0)); c.lineTo(AX + 1200 * Math.cos(a0 - Math.PI / 3), AY + 1200 * Math.sin(a0 - Math.PI / 3)); c.closePath(); c.clip();
-      c.drawImage(sheets[i % 3], 0, 0); c.restore();
+    for (let i = 0; i < 3; i++) {
+      const a0 = -((1 - i) * THIRD + turned), a1 = a0 - THIRD;
+      c.save(); c.beginPath(); c.moveTo(AX, AY); c.lineTo(AX + FAR * Math.cos(a0), AY + FAR * Math.sin(a0)); c.lineTo(AX + FAR * Math.cos(a1), AY + FAR * Math.sin(a1)); c.closePath(); c.clip();
+      c.drawImage(sheets[i], 0, 0); c.restore();
     }
     s.tex.needsUpdate = true;
   };
   let angle = 0, before = 0, shown = -1, label = '';
   return {
     views: {
-      set: { at: [0, 0.85, 2.6], to: [0, 0.72, 0], fov: 34, play: 0.2 },
-      // Keep opposite sectors in view together.
-      wheel: { at: [0, AXLE, 3.08], to: [0, AXLE, FACE], fov: 32, play: 0.1 },
+      set: { at: [0.05, 0.85, 2.75], to: [0.16, 0.68, 0], fov: 34, play: 0.2 },
+      // the whole wheel, so that its three filters can be counted
+      wheel: { at: [AXX - 0.1, AXLE, 3.08], to: [AXX - 0.02, AXLE, FACE], fov: 32, play: 0.1 },
     },
-    root, inDark: 'glows', glow: 0xcfd6ff, view: [20, 8], surface: s.canvas,
+    root, inDark: 'glows', glow: 0xcfd6ff, view: [36, 14], surface: s.canvas,
     update: ({ t, view }) => {
       // eight seconds slowly, then eight at speed; a view can hold either
       const fast = view === 'set' ? true : view === 'wheel' ? false : t % 16 >= 8;
       angle += (fast ? 11 : 0.85) * Math.min(0.1, Math.max(0, t - before)); before = t;
-      wheel.rotation.z = -angle;
+      wheel.rotation.z = angle;
       const text = now().hhmm;
       if (text !== label) { for (const f of [0, 1, 2, 3]) paint(f, text); label = text; shown = -1; }
       if (!fast) { compose(angle); shown = 0; }
       else if (shown !== 3) { s.ctx.drawImage(sheets[3], 0, 0); s.tex.needsUpdate = true; shown = 3; }
       filters.forEach((m, i) => m.color.copy(fast ? MIXED : COLOURS[i]));
-      // at speed the spokes are no more than a faint veil
-      arms.opacity = fast ? 0.03 : 1; blur.opacity = fast ? 0.1 : 0;
+      // at speed the arms are lost in a faint veil
+      still.visible = !fast; rushing.visible = veil.visible = fast;
     },
   };
 }
