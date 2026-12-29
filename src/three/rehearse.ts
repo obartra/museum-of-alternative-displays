@@ -21,6 +21,8 @@ const next = () => new Promise<void>((done) => { const t = setTimeout(done, 120)
  * `within` runs each drawing. A model that is not in the scene yet can be put in it there, and taken out again.
  */
 export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene, root: THREE.Object3D = scene, within: (draw: () => void) => void = (draw) => draw()): Promise<void> {
+  // in a headset every drawing is the headset's
+  if (renderer.xr.isPresenting) return;
   const todo: Drawn[] = [], met = new Set<THREE.Material>();
   root.traverse((o) => {
     const m = o as Drawn;
@@ -46,16 +48,17 @@ export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     }
     // a lamp counts wherever it stands, and how many there are is part of the code of every surface. One that is put away stays so
     scene.traverse((o) => { if ((o as THREE.Light).isLight) o.layers.enable(APART); });
-    const before = renderer.getRenderTarget();
+    // shadows that are due are for the next real picture to draw: here only a few things would throw any
+    const before = renderer.getRenderTarget(), due = renderer.shadowMap.needsUpdate; renderer.shadowMap.needsUpdate = false;
     try { renderer.setRenderTarget(target); renderer.render(scene, camera); } finally {
-      renderer.setRenderTarget(before);
+      renderer.setRenderTarget(before); renderer.shadowMap.needsUpdate = due;
       was.forEach(([o, v]) => { o.visible = v; });
       some.forEach((m, i) => { m.layers.disable(APART); m.frustumCulled = culled[i]; });
     }
     for (const m of some) for (const x of Array.isArray(m.material) ? m.material : [m.material]) known.add(x);
   });
   // more to a frame while the frames come quickly, as they do where the browser has kept this work from an earlier visit
-  for (let i = 0, some = 2, last = performance.now(); i < todo.length; ) {
+  for (let i = 0, some = 2, last = performance.now(); i < todo.length && !renderer.xr.isPresenting; ) {
     draw(todo.slice(i, i + some)); i += some;
     await next();
     const now = performance.now(), gap = now - last; last = now;
