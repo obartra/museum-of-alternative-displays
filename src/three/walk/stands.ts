@@ -112,6 +112,8 @@ export interface Viewer {
   focus: { x: number; z: number };
   /** The pieces that have to be models before any other, first things first: the one the visitor stands or will stand in front of, and the one a step on leads to. */
   first: string[];
+  /** No models for now: the hall itself comes first. */
+  hold: boolean;
   /** Daylight now, 0 to 1, and where the switch stands. */
   L: number;
   day: boolean;
@@ -482,7 +484,7 @@ export class Stands {
   }
 
   /** Which pieces should be models now: the nearest few. One that already runs is kept a little longer than its distance earns. */
-  private choose(focus: { x: number; z: number }, first: string[]): void {
+  private choose(focus: { x: number; z: number }, first: string[], hold: boolean): void {
     const REACH = 17;
     for (const s of this.stands) s.dist = Math.hypot(s.place.x - focus.x, s.place.z - focus.z);
     // Someone who looks at a piece stands back from it, and so nearer to the blocks behind them. Where only a few models run,
@@ -496,7 +498,7 @@ export class Stands {
       else if (s.state === 'making' && !wanted.has(s)) s.state = 'still';
     }
     const running = this.stands.filter((s) => s.state !== 'still').length;
-    if (!this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still' && performance.now() >= s.again); if (next) void this.make(next); }
+    if (!hold && !this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still' && performance.now() >= s.again); if (next) void this.make(next); }
 
     // the full pictures of the pieces round about, and no others. After the sheet of small ones: without that the hall does not open
     if (!this.furnished && ++this.put < 32) return;
@@ -551,7 +553,7 @@ export class Stands {
     this.settled = moving ? 0 : this.settled + dt;
     if (v.day !== this.lastDay) { this.lastDay = v.day; if (!this.far[v.day ? 'day' : 'night']) this.sheet(v.day); this.tick = 0; }
     if (v.first[0] !== this.led) { this.led = v.first[0]; this.tick = 0; }
-    if ((this.tick -= dt) <= 0) { this.tick = 0.25; this.choose(v.focus, v.first); }
+    if ((this.tick -= dt) <= 0) { this.tick = 0.25; this.choose(v.focus, v.first, v.hold); }
 
     let busy = this.busy;
     for (const s of this.stands) {

@@ -223,14 +223,14 @@ export class Gallery {
     try { await Promise.all([compiled(this.renderer, this.scene, this.camera, this.scene), compileShadows(this.renderer, this.scene, this.camera, this.scene), this.around.ready()]); this.surround(); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
   }
   /**
-   * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model nearest
-   * the visitor. Until then the page shows its still picture of the hall, and then calls `enter`. On a slow line that is not for ever.
+   * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model of the piece
+   * the visit begins in front of. From the door every piece is some way off, and turns from its picture into its model as those further on do. Until then the page shows its still picture of the hall, and then calls `enter`. On a slow line that is not for ever.
    */
   async whole(): Promise<void> {
     let until = performance.now() + 8000;
     await Promise.race([this.hall.ready.catch(() => undefined), new Promise((r) => setTimeout(r, 6000))]);
     this.hall.settle();
-    const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && !this.hall.hanging(16) && (this.o.start && plan.placeOf(this.o.start) ? this.stands.holds(this.o.start) : c.live > 0); };
+    const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && !this.hall.hanging(16) && (!this.o.start || !plan.placeOf(this.o.start) || this.stands.holds(this.o.start)); };
     while (this.here_ && !there() && performance.now() < until) {
       const t = performance.now();
       await new Promise((r) => setTimeout(r, 50));
@@ -757,7 +757,7 @@ export class Gallery {
     w.position.copy(this.eye); w.quaternion.setFromRotationMatrix(cam.matrixWorld); w.updateMatrixWorld();
     if (this.close) this.stands.glow(this.close.place.id, (1 - this.daylight.sky.L) * 0.99 * ease(this.close.t));
     const focus = this.glide ? { x: this.glide.pts[this.glide.pts.length - 1][0], z: this.glide.pts[this.glide.pts.length - 1][1] } : { x: this.eye.x, z: this.eye.z };
-    const busy = this.stands.update(dt, { eye: this.eye, focus, first: this.first, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
+    const busy = this.stands.update(dt, { eye: this.eye, focus, first: this.first, hold: this.hidden && !this.stood && !this.here.piece, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
     // what the hall cannot open without comes down the line before a hundred portraits that are too far off to be seen
     if (!this.sent && (this.stands.furnished || (this.waited += dt) > 8)) { this.sent = true; this.hall.sendForRest(); }
     const alive = !this.still && this.stands.lively;
@@ -838,10 +838,10 @@ export class Gallery {
   /** The picture before, on its way through the graphics card. Nothing waits for a picture that is not shown, and so nothing else keeps the page from sending off the next one: a slow card would still be busy with all of them when the visitor walks in. */
   private before?: Sent;
   private get still(): boolean { return this.paused || this.hidden; }
-  /** What the hall opens with is asked for and made while its surfaces are being got ready, and not after: the portraits round the visitor and the piece they look at. */
+  /** What the hall opens with is asked for and made while its surfaces are being got ready, and not after: the portraits round the visitor, and the piece they look at if they begin in front of one. */
   begin(): void {
     this.hall.sendForNear(this.eye.setFromMatrixPosition(this.camera.matrixWorld).x);
-    void this.stands.ready(this.first[0]).catch(() => undefined);
+    if (this.here.piece) void this.stands.ready(this.here.piece).catch(() => undefined);
   }
   /** Whether the hall has been up before: then there is nothing in it to get ready. */
   stood = false;
