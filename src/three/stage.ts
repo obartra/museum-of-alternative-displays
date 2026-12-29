@@ -5,7 +5,6 @@ import { render, type Engine } from './engine';
 import { THREE, ownLamps, type Built } from './kit';
 import { Look } from './look';
 import { seat, shed } from './pool';
-import { rehearse } from './rehearse';
 import { OUTSIDE, buildRoom, type Room } from './room';
 
 /** The moment of a piece's own time that its still picture shows. */
@@ -120,9 +119,9 @@ export class Stage {
   }
   get isPaused(): boolean { return this.paused; }
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 3; }
-  /** Have the shaders built off the main thread where the browser can, and draw each surface once out of sight, so the first frame does not stall the page. */
+  /** Have the shaders built off the main thread where the browser can, so the first frame does not stall the page. */
   async warm(): Promise<void> {
-    try { await this.renderer.compileAsync(this.scene, this.look.camera); await rehearse(this.renderer, this.scene); } catch { /* the first frame builds them instead */ }
+    try { await this.renderer.compileAsync(this.scene, this.look.camera); } catch { /* the first frame builds them instead */ }
   }
   /** Kept when the room has everything it shows. Still pictures wait for it. */
   get ready(): Promise<void> { return this.room.ready ?? Promise.resolve(); }
@@ -140,9 +139,6 @@ export class Stage {
     this.around = this.pmrem.fromScene(this.room.surroundings ?? new RoomEnvironment(), 0.035);
     this.scene.environment = this.around.texture;
   }
-
-  /** The graphics card was away and has come back: what it had drawn for itself is drawn again. */
-  restored(): void { this.pmrem = new THREE.PMREMGenerator(this.renderer); this.around = undefined; this.surround(); this.fresh = 8; this.owed = 8; }
 
   resize(w?: number, h?: number): void {
     const el = this.canvas.parentElement ?? this.canvas;

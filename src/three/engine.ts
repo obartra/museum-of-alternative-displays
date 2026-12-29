@@ -23,7 +23,7 @@ export class Engine {
     this.renderer = render(this.canvas);
     // A phone may take the graphics card away from a page and give it back. three.js then hands over again what it was given,
     // but not what was drawn on the card itself, and it does so before this is heard
-    this.canvas.addEventListener('webglcontextrestored', () => { this.stage?.restored(); this.gallery?.restored(); });
+    this.canvas.addEventListener('webglcontextrestored', () => this.gallery?.restored());
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
     this.pool = new Pool(matchMedia('(pointer: coarse)').matches ? 2 : memory <= 4 ? 3 : 6);
   }
