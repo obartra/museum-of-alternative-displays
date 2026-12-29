@@ -763,6 +763,8 @@ ${step === undefined ? '' : visitBand(step)}
   const HINT = { turn: t('stage.hint.turn'), person: t('stage.hint.person'), detail: t('stage.hint.detail') };
   // alive: this page is still the one on screen. live: its model is running. seen: the stage is in the window.
   let alive = true, live = false, begun = false, seen = false, wantFocus = false;
+  // a page that will bring up its model by itself has the line to itself from the start
+  const claimed = waitsForInput() || new URLSearchParams(location.search).get('gl') === 'off' ? () => undefined : pending();
   // made: the visitor comes from the hall, or has just been at this piece, and its model is there already: it starts by itself.
   // hot: so is the room it stands in here, and there is nothing at all to wait for
   const made = !!shared.engine?.has(p.id), hot = made && !!shared.engine?.stage;
@@ -946,7 +948,7 @@ ${step === undefined ? '' : visitBand(step)}
       }
     } catch {
       fail(t('stage.fail.load'));
-    } finally { there(); }
+    } finally { there(); claimed(); }
   };
 
   wrap.addEventListener('click', (e) => {
@@ -989,7 +991,7 @@ ${step === undefined ? '' : visitBand(step)}
     else if (visible() && ready && !begun) {
       // A named view is an explicit request. Still wait for the stage to be visible.
       if ((askedFor || made) && params.get('gl') !== 'off') void go();
-      else if (wants3d()) void go(true); else startBtn.hidden = false;
+      else if (wants3d()) void go(true); else { startBtn.hidden = false; claimed(); }
     }
   };
   document.addEventListener('visibilitychange', syncStage);
@@ -1047,7 +1049,7 @@ ${step === undefined ? '' : visitBand(step)}
   });
   const untap = onTap(box, () => { if (bare.on) bare.set(false); });
   leave = () => {
-    alive = false; live = false;
+    alive = false; live = false; claimed();
     unsound(); bare.close(); untap(); hand.close();
     window.clearTimeout(resting);
     unwire();
@@ -1312,8 +1314,10 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
   const relight = (on: boolean) => hall?.setLights(on);
   lightListeners.add(relight);
   void typed();
+  const claimed = auto ? pending() : () => undefined;
   void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title }); })
-    .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; });
+    .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; })
+    .finally(claimed);
   leave = () => { gone = true; lightListeners.delete(relight); hall?.close(); hush(); };
 }
 
