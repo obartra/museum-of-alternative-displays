@@ -1,0 +1,9 @@
+<!doctype html><html lang="en" data-lights="on"><head><meta charset="utf-8"></head><body><div id="app"></div><script type="module">
+// Takes the small close-up picture of every object for concept C. A workshop, not a page.
+import '../src/styles/fonts.css'; import '../src/styles/tokens.css';
+import { thumb } from '../src/three/thumbs'; import { pieces } from '../src/data/pieces'; import { viewsOf } from '../src/data/views';
+window.shoot = async (i) => { const p = pieces[i]; if (!p) return null;
+  const v = viewsOf(p.id).slice().sort((a, b) => Number(a.kind !== 'detail') - Number(b.kind !== 'detail'))[0];
+  const col = getComputedStyle(document.documentElement).getPropertyValue('--h' + p.hall).trim();
+  return [p.id, v ? await thumb(p.id, col, !v.dark, 380, { view: v.id, w: 380, h: 240 }) : '']; };
+</script></body></html>

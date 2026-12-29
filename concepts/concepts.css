@@ -1,0 +1,95 @@
+/* The three concepts. One key, one plate, one row of keys at the foot of every screen. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--wash); color: var(--ink); font: 500 1.125rem/1.45 var(--text); }
+button, input { font: inherit; color: inherit; }
+h1, h2, p, ul { margin: 0; }
+:focus-visible { outline: 4px solid var(--signal); outline-offset: 2px; }
+.scr { min-height: 100dvh; padding-bottom: var(--dock, 7rem); max-width: 60rem; margin: 0 auto; }
+
+.dock { position: fixed; inset: auto 0 0; z-index: 10; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; padding: 10px 10px calc(12px + env(safe-area-inset-bottom)); background: var(--block); border-top: 1px solid var(--line); }
+@media (min-width: 60rem) { .dock { inset-inline: calc(50% - 30rem); } }
+.key { appearance: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 48px; min-height: 4.6rem; padding: 7px 2px 8px; border-radius: 7px; background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink), 0 3px 0 var(--ink); font-weight: 700; font-size: clamp(1rem, 4.4vw, 1.0625rem); line-height: 1.12; text-align: center; overflow-wrap: break-word; hyphens: auto; touch-action: manipulation; }
+.key:active { translate: 0 3px; box-shadow: inset 0 0 0 2px var(--ink); }
+.key--go { background: var(--ink); color: var(--wash); }
+.key--row { flex-direction: row; width: 100%; min-height: 3.6rem; padding: 10px 16px; font-size: 1.1875rem; gap: 12px; }
+.ic { width: 1.7rem; height: 1.7rem; flex: none; }
+[dir="rtl"] .ic--way { scale: -1 1; }
+.key--pic { padding: 5px 5px 7px; justify-content: flex-start; }
+.key--pic img { width: 100%; height: 3.6rem; object-fit: cover; border-radius: 4px; display: block; background: var(--block); }
+.key--pic span { flex: 1; display: grid; place-items: center; }
+
+.plate { margin: 8px 10px; padding: 11px 18px 10px; background: var(--hall); color: var(--hall-ink); border-radius: 7px; box-shadow: inset 0 0 0 4px var(--hall), inset 0 0 0 5.5px color-mix(in srgb, var(--hall-ink) 78%, transparent), 0 0 0 1px var(--rim); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; }
+.plate__name { font: 800 clamp(1.7rem, 7.4vw, 2.6rem)/1 var(--display); text-transform: uppercase; overflow-wrap: break-word; hyphens: auto; }
+.plate__sub { font-weight: 700; font-size: 1.0625rem; }
+.hello { padding: 12px 16px 10px; }
+.hello h1 { font: 800 clamp(1.85rem, 8.2vw, 3rem)/.98 var(--display); text-transform: uppercase; margin-bottom: 6px; }
+.hello p { font-size: 1.1875rem; line-height: 1.32; }
+.hello .hint { font-weight: 800; margin-top: 6px; }
+
+.view { position: relative; overflow: hidden; background: var(--block); height: clamp(15rem, calc(100dvh - var(--dock, 7rem) - var(--top, 13.5rem)), 48rem); touch-action: pan-y; cursor: pointer; }
+.view__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.view canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+.view canvas.is-live { opacity: 1; }
+.chip { appearance: none; border: 0; cursor: pointer; position: absolute; z-index: 2; inset-inline: 0; margin-inline: auto; bottom: 12px; width: fit-content; max-width: calc(100% - 24px); min-height: 3.1rem; padding: 8px 18px; border-radius: 99px; display: flex; align-items: center; gap: 10px; background: var(--plate); color: var(--ink); box-shadow: 0 0 0 2px var(--ink); font-weight: 750; font-size: 1.125rem; line-height: 1.15; text-align: start; }
+.view--hall:not(.is-up, .view--door) .chip { bottom: auto; top: 12px; }
+.chip .ic { width: 1.5rem; height: 1.5rem; }
+
+.view__say { padding: 10px 16px; background: var(--plate); font-size: 1.0625rem; line-height: 1.35; }
+.view__say:empty { display: none; }
+
+.words { padding: 14px 16px 24px; display: grid; gap: 14px; max-width: 40rem; }
+.words .lead { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
+.words h2 { font-size: 1.25rem; margin-top: 8px; }
+.words ul { padding-inline-start: 1.2em; }
+.words li + li { margin-top: 6px; }
+.src { display: flex; align-items: center; min-height: 5.8rem; color: inherit; padding: 10px 0; border-bottom: 1px solid var(--line); }
+
+.head { font: 800 2.1rem/1 var(--display); text-transform: uppercase; padding: 18px 16px 12px; }
+.find { display: block; width: calc(100% - 32px); margin: 0 16px 14px; min-height: 3.5rem; padding: 8px 16px; border: 2px solid var(--ink); border-radius: 7px; background: var(--plate); font-size: 1.25rem; }
+.find::placeholder { color: var(--ink-2); opacity: 1; }
+.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 12px; padding: 0 12px 16px; }
+.row { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 16px; min-height: max(7rem, 13.5vh); padding: 0; padding-inline-end: 14px; border-radius: 8px; overflow: hidden; background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); font-weight: 750; font-size: 1.3rem; line-height: 1.15; text-align: start; }
+.row img { width: min(38%, 9rem); align-self: stretch; height: auto; min-height: 100%; object-fit: cover; margin: 2px; border-radius: 6px 0 0 6px; }
+.row span { flex: 1; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
+.rows--lang .row { padding: 0 20px; }
+.row[aria-current="true"] { background: var(--ink); color: var(--wash); }
+.row--hall b { align-self: stretch; display: grid; place-items: center; width: 5.5rem; background: var(--hall); color: var(--hall-ink); font: 800 2.8rem/1 var(--display); box-shadow: inset 0 0 0 2px var(--ink); }
+.none { padding: 0 16px; font-size: 1.1875rem; }
+.menu { display: grid; gap: 12px; padding: 0 12px 16px; }
+.menu .key { justify-content: flex-start; text-align: start; min-height: max(4rem, 8.5vh); font-size: 1.25rem; }
+.where { padding: 12px 16px; font-size: 1.25rem; font-weight: 700; display: flex; gap: 12px; align-items: center; }
+.where b { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 5px; background: var(--hall); color: var(--hall-ink); font: 800 1.6rem/1 var(--display); box-shadow: 0 0 0 1px var(--rim); }
+
+/* a phone on its side: the object on one side, the words and the keys on the other */
+@media (orientation: landscape) and (max-height: 520px) {
+  .scr--object { max-width: none; padding: 0; margin-inline-start: 52vw; min-height: 100dvh; padding-bottom: var(--dock, 11rem); }
+  .scr--object .view { position: fixed; inset-block: 0; inset-inline: 0 auto; width: 52vw; height: 100dvh; }
+  .scr--object .dock { inset-inline: 52vw 0; }
+  .key { min-height: 3.5rem; }
+  .row { min-height: 5.9rem; }
+  .key--pic img { height: 2.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .key:active { translate: none; } .view canvas { transition: none; } }
+
+/* text at twice its size on a phone (core.ts says when): the words stay whole and the object keeps at least a third of the screen, so the small drawings on the keys go */
+.is-big .dock { grid-auto-flow: row; grid-template-columns: 1fr 1fr; gap: 6px; padding: 6px 6px 8px; }
+.is-big .dock .key:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.is-big .dock .key { min-height: 2.2rem; padding: 4px; font-size: min(1.0625rem, 7.4vw); line-height: 1.02; }
+.is-big .dock .key :is(.ic, img) { display: none; }
+.is-big .plate { padding: 8px 12px; }
+.is-big .plate__name { font-size: min(1.5rem, 11vw); }
+.is-big .plate__sub { font-size: min(1rem, 8vw); }
+.is-big .hello { padding: 8px 12px; }
+.is-big .hello h1 { font-size: min(1.5rem, 10.5vw); }
+.is-big .hello p { font-size: min(1.1rem, 8.4vw); line-height: 1.12; }
+.is-big .view { height: max(15rem, 45dvh); height: 45dvh; }
+.is-big .chip { min-height: 52px; font-size: min(1.0625rem, 7.4vw); padding: 6px 14px; bottom: 8px; }
+.is-big .chip .ic { display: none; }
+.is-big .row { min-height: 5rem; gap: 10px; font-size: min(1.3rem, 7.6vw); }
+.is-big .row img { width: 30%; }
+.is-big .rows--lang .row { min-height: 3rem; }
+.is-big .words { hyphens: auto; }
+.is-big .row--hall b { width: 3.2rem; font-size: 2.2rem; }
+.is-big .head { font-size: min(1.7rem, 13vw); padding: 10px 12px; }
+.is-big .find { min-height: 2.4rem; font-size: min(1.25rem, 8vw); }

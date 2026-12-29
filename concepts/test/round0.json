@@ -1,0 +1,1458 @@
+{
+ "home": [
+  {
+   "tag": "a",
+   "name": "MUSEUM OF ALTERNATIVE DISPLAYS",
+   "word": true,
+   "w": 219,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Language: English EN",
+   "word": true,
+   "w": 63,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": true,
+   "w": 52,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, Mechanics",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 2, Glass and glow",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 3, Solid light",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 4, Light valves",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 5, Paper",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 6, Mid-air",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 7, Depth",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Index",
+   "word": true,
+   "w": 45,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "EXHIBIT OF THE WEEK No. 4.03 1659 MAGIC LANTERN In 1659 Huyg",
+   "word": true,
+   "w": 390,
+   "h": 347,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Back: Flexible display",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Next: Electrophoretic ink",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Start in hall 1",
+   "word": true,
+   "w": 174,
+   "h": 46,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Walk the museum",
+   "word": true,
+   "w": 174,
+   "h": 46,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, Mechanics, 9 pieces 1 M E C H A N I C S 9",
+   "word": true,
+   "w": 334,
+   "h": 44,
+   "dis": false
+  }
+ ],
+ "hall": [
+  {
+   "tag": "a",
+   "name": "MUSEUM OF ALTERNATIVE DISPLAYS",
+   "word": true,
+   "w": 219,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Language: English EN",
+   "word": true,
+   "w": 63,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": true,
+   "w": 52,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, Mechanics",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 2, Glass and glow",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 3, Solid light",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 4, Light valves",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 5, Paper",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 6, Mid-air",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 7, Depth",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Index",
+   "word": true,
+   "w": 45,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Walk this hall",
+   "word": true,
+   "w": 141,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "No. 1.01 SPLIT-FLAP BOARD Gino Valle, 1956 Specialist use",
+   "word": true,
+   "w": 173,
+   "h": 265,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "No. 1.02 FLIP-DISC DISPLAY Kenyon Taylor, 1960 Specialist us",
+   "word": true,
+   "w": 173,
+   "h": 265,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "No. 1.03 WATER CURTAIN DISPLAY Julius Popp, 1978 Specialist ",
+   "word": true,
+   "w": 173,
+   "h": 287,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "No. 1.04 MECHANICAL TELEVISION Paul Nipkow, 1926 No longer m",
+   "word": true,
+   "w": 173,
+   "h": 287,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Back to the entrance",
+   "word": true,
+   "w": 171,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "On to hall 2, Glass and glow",
+   "word": true,
+   "w": 171,
+   "h": 44,
+   "dis": false
+  }
+ ],
+ "index": [
+  {
+   "tag": "a",
+   "name": "MUSEUM OF ALTERNATIVE DISPLAYS",
+   "word": true,
+   "w": 219,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Language: English EN",
+   "word": true,
+   "w": 63,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": true,
+   "w": 52,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, Mechanics",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 2, Glass and glow",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 3, Solid light",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 4, Light valves",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 5, Paper",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 6, Mid-air",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 7, Depth",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Index",
+   "word": true,
+   "w": 45,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "input",
+   "name": "",
+   "word": false,
+   "w": 358,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Show",
+   "word": true,
+   "w": 169,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "select",
+   "name": "By hall Oldest first A to Z",
+   "word": true,
+   "w": 177,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, 1.01 Split-flap board A drum of hinged flaps sits at",
+   "word": true,
+   "w": 358,
+   "h": 142,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, 1.02 Flip-disc display A pulse of magnetism flips ea",
+   "word": true,
+   "w": 358,
+   "h": 142,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, 1.03 Water curtain display A row of valves lets wate",
+   "word": true,
+   "w": 358,
+   "h": 142,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, 1.04 Mechanical television Early television was mech",
+   "word": true,
+   "w": 358,
+   "h": 142,
+   "dis": false
+  }
+ ],
+ "piece-still": [
+  {
+   "tag": "a",
+   "name": "MUSEUM OF ALTERNATIVE DISPLAYS",
+   "word": true,
+   "w": 219,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Language: English EN",
+   "word": true,
+   "w": 63,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": true,
+   "w": 52,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, Mechanics",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 2, Glass and glow",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 3, Solid light",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 4, Light valves",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 5, Paper",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 6, Mid-air",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 7, Depth",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Index",
+   "word": true,
+   "w": 45,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Picture only",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Expand",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Start 3D",
+   "word": true,
+   "w": 118,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Whole piece",
+   "word": true,
+   "w": 148,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Wait on the concourse",
+   "word": true,
+   "w": 214,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Go close to the leaves",
+   "word": true,
+   "w": 370,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "1 Mechanics",
+   "word": true,
+   "w": 107,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "See it in its hall",
+   "word": true,
+   "w": 124,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Back to the entrance",
+   "word": true,
+   "w": 171,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Next: Flip-disc display",
+   "word": true,
+   "w": 171,
+   "h": 44,
+   "dis": false
+  }
+ ],
+ "piece-live": [
+  {
+   "tag": "a",
+   "name": "MUSEUM OF ALTERNATIVE DISPLAYS",
+   "word": true,
+   "w": 219,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Language: English EN",
+   "word": true,
+   "w": 63,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": true,
+   "w": 52,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, Mechanics",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 2, Glass and glow",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 3, Solid light",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 4, Light valves",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 5, Paper",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 6, Mid-air",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 7, Depth",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Index",
+   "word": true,
+   "w": 45,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Picture only",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Expand",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "canvas",
+   "name": "3D model of Split-flap board. Drag or use the arrow keys to ",
+   "word": false,
+   "w": 390,
+   "h": 390,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Whole piece",
+   "word": true,
+   "w": 148,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Wait on the concourse",
+   "word": true,
+   "w": 214,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Go close to the leaves",
+   "word": true,
+   "w": 370,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "1 Mechanics",
+   "word": true,
+   "w": 107,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "See it in its hall",
+   "word": true,
+   "w": 124,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Back to the entrance",
+   "word": true,
+   "w": 171,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Next: Flip-disc display",
+   "word": true,
+   "w": 171,
+   "h": 44,
+   "dis": false
+  }
+ ],
+ "walk-door": [
+  {
+   "tag": "a",
+   "name": "MUSEUM OF ALTERNATIVE DISPLAYS",
+   "word": true,
+   "w": 219,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Language: English EN",
+   "word": true,
+   "w": 63,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": true,
+   "w": 52,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, Mechanics",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 2, Glass and glow",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 3, Solid light",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 4, Light valves",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 5, Paper",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 6, Mid-air",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 7, Depth",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Index",
+   "word": true,
+   "w": 45,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Start the walk",
+   "word": true,
+   "w": 144,
+   "h": 46,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Start the tour",
+   "word": true,
+   "w": 118,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "1 Hall 1, Mechanics",
+   "word": true,
+   "w": 51,
+   "h": 44,
+   "dis": true
+  },
+  {
+   "tag": "button",
+   "name": "2 Hall 2, Glass and glow",
+   "word": true,
+   "w": 51,
+   "h": 44,
+   "dis": true
+  },
+  {
+   "tag": "button",
+   "name": "3 Hall 3, Solid light",
+   "word": true,
+   "w": 37,
+   "h": 44,
+   "dis": true
+  },
+  {
+   "tag": "button",
+   "name": "4 Hall 4, Light valves",
+   "word": true,
+   "w": 58,
+   "h": 44,
+   "dis": true
+  },
+  {
+   "tag": "button",
+   "name": "5 Hall 5, Paper",
+   "word": true,
+   "w": 37,
+   "h": 44,
+   "dis": true
+  },
+  {
+   "tag": "button",
+   "name": "6 Hall 6, Mid-air",
+   "word": true,
+   "w": 51,
+   "h": 44,
+   "dis": true
+  },
+  {
+   "tag": "button",
+   "name": "7 Hall 7, Depth",
+   "word": true,
+   "w": 49,
+   "h": 44,
+   "dis": true
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Picture only",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  }
+ ],
+ "walk": [
+  {
+   "tag": "a",
+   "name": "MUSEUM OF ALTERNATIVE DISPLAYS",
+   "word": true,
+   "w": 219,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Language: English EN",
+   "word": true,
+   "w": 63,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": true,
+   "w": 52,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, Mechanics",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 2, Glass and glow",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 3, Solid light",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 4, Light valves",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 5, Paper",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 6, Mid-air",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 7, Depth",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Index",
+   "word": true,
+   "w": 45,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "canvas",
+   "name": "The halls of the museum, with every piece on its block. Arro",
+   "word": false,
+   "w": 358,
+   "h": 448,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Previous piece",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Next piece",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Zoom in",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Zoom out",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": true
+  },
+  {
+   "tag": "button",
+   "name": "Walk forward",
+   "word": false,
+   "w": 50,
+   "h": 50,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Turn left",
+   "word": false,
+   "w": 50,
+   "h": 50,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Step back",
+   "word": false,
+   "w": 50,
+   "h": 50,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Turn right",
+   "word": false,
+   "w": 50,
+   "h": 50,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Look closer",
+   "word": true,
+   "w": 128,
+   "h": 46,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Start the tour",
+   "word": true,
+   "w": 118,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Split-flap board: open its page",
+   "word": true,
+   "w": 224,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "1 Hall 1, Mechanics",
+   "word": true,
+   "w": 51,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "2 Hall 2, Glass and glow",
+   "word": true,
+   "w": 51,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "3 Hall 3, Solid light",
+   "word": true,
+   "w": 37,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "4 Hall 4, Light valves",
+   "word": true,
+   "w": 58,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "5 Hall 5, Paper",
+   "word": true,
+   "w": 37,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "6 Hall 6, Mid-air",
+   "word": true,
+   "w": 51,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "7 Hall 7, Depth",
+   "word": true,
+   "w": 49,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Picture only",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  }
+ ],
+ "walk-near": [
+  {
+   "tag": "a",
+   "name": "MUSEUM OF ALTERNATIVE DISPLAYS",
+   "word": true,
+   "w": 219,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Language: English EN",
+   "word": true,
+   "w": 63,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": true,
+   "w": 52,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 1, Mechanics",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 2, Glass and glow",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 3, Solid light",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 4, Light valves",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 5, Paper",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 6, Mid-air",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Hall 7, Depth",
+   "word": false,
+   "w": 42,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Index",
+   "word": true,
+   "w": 45,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "canvas",
+   "name": "3D model of Split-flap board. Drag or use the arrow keys to ",
+   "word": false,
+   "w": 358,
+   "h": 448,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Gino Valle",
+   "word": true,
+   "w": 36,
+   "h": 45,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "JM John Myer",
+   "word": true,
+   "w": 36,
+   "h": 45,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Back to the hall",
+   "word": true,
+   "w": 78,
+   "h": 46,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Whole piece",
+   "word": true,
+   "w": 108,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Wait on the concourse",
+   "word": true,
+   "w": 175,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Go close to the leaves",
+   "word": true,
+   "w": 171,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Start the tour",
+   "word": true,
+   "w": 118,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "a",
+   "name": "Split-flap board: open its page",
+   "word": true,
+   "w": 224,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "1 Hall 1, Mechanics",
+   "word": true,
+   "w": 51,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "2 Hall 2, Glass and glow",
+   "word": true,
+   "w": 51,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "3 Hall 3, Solid light",
+   "word": true,
+   "w": 37,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "4 Hall 4, Light valves",
+   "word": true,
+   "w": 58,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "5 Hall 5, Paper",
+   "word": true,
+   "w": 37,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "6 Hall 6, Mid-air",
+   "word": true,
+   "w": 51,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "7 Hall 7, Depth",
+   "word": true,
+   "w": 49,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Daylight",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  },
+  {
+   "tag": "button",
+   "name": "Picture only",
+   "word": false,
+   "w": 44,
+   "h": 44,
+   "dis": false
+  }
+ ]
+}
