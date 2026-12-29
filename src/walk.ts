@@ -321,7 +321,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       const display = getComputedStyle(document.documentElement).getPropertyValue('--display').trim();
       try {
         gallery = openGallery({
-          lights: lightsOn, start: o.start, lite: coarse || innerWidth < 760, calm, fixed: false,
+          lights: lightsOn, start: o.start, calm, fixed: false,
           signs: halls.map((h) => ({ no: h.id, name: hallName(h.id), ground: hallCss(h.id, 'h'), ink: INK[h.id] ?? '#ffffff' })),
           names, makers, display, text: getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || undefined,
           onWhere: tell,

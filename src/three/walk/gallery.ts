@@ -24,8 +24,8 @@ export interface GalleryOptions {
   lights: boolean;
   /** Piece to begin in front of. Without one, the door. */
   start?: string;
-  /** A phone or a small tablet: fewer models, no mirror in the floor. */
-  lite: boolean;
+  /** A phone or a tablet: fewer models, no mirror in the floor. Leave it out, and the hall finds out for itself: a computer has the whole of it, however small its window. */
+  lite?: boolean;
   /** The visitor asked for less motion: every glide is a cut. */
   calm: boolean;
   /** Draw at full sharpness whatever it costs, for making pictures of the hall. */
@@ -158,7 +158,7 @@ export class Gallery {
     this.paused = o.calm;
 
     this.scene.background = new THREE.Color(OUTSIDE);
-    this.hall = buildHall({ lite: o.lite, signs: o.signs, display: o.display, names: o.names, text: o.text });
+    this.hall = buildHall({ lite: !!o.lite, signs: o.signs, display: o.display, names: o.names, text: o.text });
     this.scene.add(this.hall.group);
     this.pmrem = new THREE.PMREMGenerator(this.renderer);
     this.around = this.pmrem.fromScene(this.hall.surroundings, 0.035);
@@ -168,7 +168,7 @@ export class Gallery {
     this.scene.add(this.rig);
     // a laptop with little memory runs fewer models than a desk machine
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
-    this.stands = new Stands(this.renderer, this.scene, this.witness, engine.pool, { lite: o.lite, cap: o.lite ? 3 : memory <= 4 ? 6 : 8, names: o.names, makers: o.makers, signs: o.signs, display: o.display, text: o.text, sunward: this.hall.sunward, day: o.lights });
+    this.stands = new Stands(this.renderer, this.scene, this.witness, engine.pool, { lite: !!o.lite, cap: o.lite ? 3 : memory <= 4 ? 6 : 8, names: o.names, makers: o.makers, signs: o.signs, display: o.display, text: o.text, sunward: this.hall.sunward, day: o.lights });
     this.scene.add(this.stands.group, this.stands.models);
 
     this.look = new Look(CLOSE, this.canvas);
@@ -404,16 +404,24 @@ export class Gallery {
   }
   /** The next piece, or the one before: of the trail being followed, or of the whole collection. From nowhere in particular, the nearest. */
   next(by: 1 | -1): void {
-    const far = (p: plan.Place) => { const at = plan.standing(p, this.back); return Math.hypot(at.x - this.x, at.z - this.z); };
-    const near = (list: plan.Place[]) => list.reduce((a, p) => (far(p) < far(a) ? p : a)).no;
-    // on the way to a piece already: go on from that one
-    const on = this.glide && this.aimed >= 0 ? this.aimed : this.here.piece ? plan.placeOf(this.here.piece)!.no : -1;
-    const stops = this.stops?.length ? this.stops : undefined;
-    let no: number;
-    if (stops) no = on < 0 ? near(stops.map((n) => plan.places[n])) : by > 0 ? stops.find((n) => n > on) ?? stops[stops.length - 1] : [...stops].reverse().find((n) => n < on) ?? stops[0];
-    else no = on < 0 ? near(plan.places) : on + by;
-    this.goPiece(plan.places[Math.min(plan.places.length - 1, Math.max(0, no))].id);
+    const on = this.on;
+    this.goPiece(plan.places[on < 0 ? this.nearest : this.after(on, by)].id);
   }
+  /** The stop nearest to where the visitor is, by its number. */
+  private get nearest(): number {
+    const far = (p: plan.Place) => { const at = plan.standing(p, this.back); return Math.hypot(at.x - this.x, at.z - this.z); };
+    return (this.stops?.length ? this.stops.map((n) => plan.places[n]) : plan.places).reduce((a, p) => (far(p) < far(a) ? p : a)).no;
+  }
+  /** The piece the visitor stands in front of, or is on the way to, by its number. -1 for none. */
+  private get on(): number { return this.glide && this.aimed >= 0 ? this.aimed : this.here.piece ? plan.placeOf(this.here.piece)!.no : -1; }
+  /** Where a step on from a piece leads, or a step back. */
+  private after(on: number, by: 1 | -1): number {
+    const stops = this.stops?.length ? this.stops : undefined;
+    if (stops) return by > 0 ? stops.find((n) => n > on) ?? stops[stops.length - 1] : [...stops].reverse().find((n) => n < on) ?? stops[0];
+    return Math.min(plan.places.length - 1, Math.max(0, on + by));
+  }
+  /** What has to be ready first: see Viewer. */
+  private get first(): string[] { const on = this.on; return [...new Set(on < 0 ? [this.nearest] : [on, this.after(on, 1)])].map((n) => plan.places[n].id); }
 
   /** Buttons held down on the page: forward or back, left or right, each from -1 to 1. */
   hold(go: number, turn: number): void { this.held.go = go; this.held.turn = turn; this.owed = 4; if (go || turn) this.stir(); }
@@ -672,7 +680,7 @@ export class Gallery {
       route_ms: ROUTE_MS, warmup_ms: WARMUP_MS, warmup_elapsed_ms: Math.round(b.warmupElapsed),
       metric: 'render_loop_interval_ms',
       build: document.querySelector<HTMLMetaElement>('meta[name="build"]')?.content ?? null,
-      mobile_quality: this.o.lite, reduced_motion: this.o.calm, daylight: b.lights > 0.5,
+      mobile_quality: !!this.o.lite, reduced_motion: this.o.calm, daylight: b.lights > 0.5,
       viewport: [b.width, b.height], device_pixel_ratio: b.pixelRatio,
       render_pixel_ratios: [...b.ratios], live_model_target: this.stands.liveTarget, live_model_cap: this.stands.liveCap, max_live_models: b.maxLive,
       elapsed_ms: Math.round(b.elapsed),
@@ -737,7 +745,7 @@ export class Gallery {
     w.position.copy(this.eye); w.quaternion.setFromRotationMatrix(cam.matrixWorld); w.updateMatrixWorld();
     if (this.close) this.stands.glow(this.close.place.id, (1 - this.daylight.sky.L) * 0.99 * ease(this.close.t));
     const focus = this.glide ? { x: this.glide.pts[this.glide.pts.length - 1][0], z: this.glide.pts[this.glide.pts.length - 1][1] } : { x: this.eye.x, z: this.eye.z };
-    const busy = this.stands.update(dt, { eye: this.eye, focus, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
+    const busy = this.stands.update(dt, { eye: this.eye, focus, first: this.first, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
     // what the hall cannot open without comes down the line before a hundred portraits that are too far off to be seen
     if (!this.sent && (this.stands.furnished || (this.waited += dt) > 8)) { this.sent = true; this.hall.sendForRest(); }
     const alive = !this.paused && this.stands.lively;
@@ -763,9 +771,17 @@ export class Gallery {
     // or when the sun has moved on: on a phone the shadows follow it in steps, and end where it ends
     if (this.moved && (!this.daylight.turning || this.moved >= (this.o.lite || xr ? 4 : 1))) { this.renderer.shadowMap.needsUpdate = true; this.moved = 0; }
     if (this.stands.stale || (alive && ++this.frames % every === 0)) { this.renderer.shadowMap.needsUpdate = true; this.stands.stale = false; }
-    if (!xr) this.hall.prepare?.(this.renderer, this.scene, cam, !this.daylight.turning);
-    this.renderer.render(this.scene, cam);
+    this.eyeful(cam);
     this.cost = performance.now() - t0; this.drew = true;
+  }
+
+  /**
+   * The one place where the scene is drawn for one eye: what the floor mirrors for it, and then the picture. By now everything has
+   * been moved and lit, and the shadows, if they are due, are worked out with the first eye and hold for a second.
+   */
+  private eyeful(cam: THREE.PerspectiveCamera): void {
+    if (!this.vr?.active) this.hall.prepare?.(this.renderer, this.scene, cam, !this.daylight.turning);
+    this.renderer.render(this.scene, cam);
   }
 
   /**
@@ -850,7 +866,8 @@ export class Gallery {
 }
 
 /** The hall as the last visit left it, or a new one: the first time, and when it has to be another hall than it was. */
-export function openGallery(o: GalleryOptions): Gallery {
+export function openGallery(asked: GalleryOptions): Gallery {
+  const o = { ...asked, lite: asked.lite ?? matchMedia('(pointer: coarse)').matches };
   const on = engine(), like = (x: GalleryOptions) => JSON.stringify([x.lite, x.fixed, x.signs, x.names, x.makers, x.display, x.text]);
   if (on.gallery && like(on.gallery.options) === like(o)) on.gallery.again(o);
   else { on.gallery?.dispose(); on.gallery = new Gallery(on, o); }

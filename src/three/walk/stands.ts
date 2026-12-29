@@ -105,6 +105,8 @@ export interface Viewer {
   eye: THREE.Vector3;
   /** Where the visitor is, or is on the way to: models are made ready there. */
   focus: { x: number; z: number };
+  /** The pieces that have to be models before any other, first things first: the one the visitor stands or will stand in front of, and the one a step on leads to. */
+  first: string[];
   /** Daylight now, 0 to 1, and where the switch stands. */
   L: number;
   day: boolean;
@@ -446,11 +448,14 @@ export class Stands {
   }
 
   /** Which pieces should be models now: the nearest few. One that already runs is kept a little longer than its distance earns. */
-  private choose(focus: { x: number; z: number }): void {
+  private choose(focus: { x: number; z: number }, first: string[]): void {
     const REACH = 17;
     for (const s of this.stands) s.dist = Math.hypot(s.place.x - focus.x, s.place.z - focus.z);
-    const order = [...this.stands].sort((a, b) => (a.dist - (a.state === 'live' ? 2.5 : 0)) - (b.dist - (b.state === 'live' ? 2.5 : 0)));
-    const wanted = new Set(order.slice(0, this.o.cap).filter((s) => s.dist < REACH + (s.state === 'live' ? 2.5 : 0)));
+    // Someone who looks at a piece stands back from it, and so nearer to the blocks behind them. Where only a few models run,
+    // those would take its place: what is looked at does not go by distance
+    const rank = (s: Stand) => { const i = first.indexOf(s.place.id); return i < 0 ? s.dist - (s.state === 'live' ? 2.5 : 0) : i - 1000; };
+    const order = [...this.stands].sort((a, b) => rank(a) - rank(b));
+    const wanted = new Set(order.slice(0, this.o.cap).filter((s) => rank(s) < REACH));
     for (const s of this.stands) {
       if (s.state === 'live' && !wanted.has(s)) s.state = 'leaving';
       else if (s.state === 'leaving' && wanted.has(s)) s.state = 'live';
@@ -496,6 +501,7 @@ export class Stands {
   }
 
   private tick = 0;
+  private led?: string;
   private put = 0;
   /** There is a picture for every block. */
   get furnished(): boolean { return !!(this.far.day ?? this.far.night); }
@@ -510,7 +516,8 @@ export class Stands {
     const moving = v.day !== v.L > 0.5 || (v.L > 0.004 && v.L < 0.996);
     this.settled = moving ? 0 : this.settled + dt;
     if (v.day !== this.lastDay) { this.lastDay = v.day; if (!this.far[v.day ? 'day' : 'night']) this.sheet(v.day); this.tick = 0; }
-    if ((this.tick -= dt) <= 0) { this.tick = 0.25; this.choose(v.focus); }
+    if (v.first[0] !== this.led) { this.led = v.first[0]; this.tick = 0; }
+    if ((this.tick -= dt) <= 0) { this.tick = 0.25; this.choose(v.focus, v.first); }
 
     let busy = this.busy;
     for (const s of this.stands) {
