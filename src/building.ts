@@ -15,10 +15,11 @@ import { plateHtml, wordsHtml } from './label';
 import { doorSigns } from './door-signs';
 import { doorPic, doorSet, isDay, onLights, ownLight, poster, posterSet, setDay } from './lights';
 import { carry, hallStands, openHall } from './open-hall';
+import { placeOf } from './three/walk/plan';
 import { giveBack, link, stepNow, stepTo } from './place';
 import { asked3d, wants3d } from './power';
 import { captionAt, clipOf, hush, justAsked, keepStop, keepVoice, preview, ready, resumed, speak, tourAt, tourName, voice, wantsVoice } from './tour';
-import { fromBehind, goPlace, nextNearer, sideOf, stopTurning, turnRound, zoomIn } from './turning';
+import { comeUp, fromBehind, goPlace, inDark, nextNearer, sideOf, stopTurning, turnRound, zoomIn } from './turning';
 import type { Gallery } from './three/walk/gallery';
 
 /**
@@ -110,6 +111,7 @@ export const inHallNow = (): boolean => !!move;
 function enter(first: At): void {
   let now = first, hall: Gallery | undefined, alive = true, turn = 0;
   /** Whether the hall is opening, waits to be asked for, is there, or cannot be. */
+  let offline = false;
   let state: 'opening' | 'asks' | 'live' | 'flat' = wants3d() || (hallStands() && asked3d() !== 'off') ? 'opening' : 'asks';
   /** The visitor has walked or looked away, and stands in front of nothing. */
   let astray = false;
@@ -160,14 +162,15 @@ function enter(first: At): void {
   const speakLine = (text: string, english = false) => { line = text; if (english) say.lang = 'en'; else say.removeAttribute('lang'); say.textContent = text; };
   const sayPlace = () => {
     if (state === 'asks') return speakLine(t('say.still'));
-    if (state === 'flat') return speakLine(t('stage.fail.graphics'));
+    if (state === 'flat') return speakLine(t(offline ? 'stage.fail.load' : 'stage.fail.graphics'));
     const v = now.view ? viewsOf(now.id).find((x) => x.id === now.view) : undefined;
     if (state === 'live' && now.up >= 2 && v) {
       const dark = v.dark && isDay() ? ` ${t('say.dark')}` : '';
       return speakLine((said.view(now.id, v).hint ?? '') + dark, !!standIn.view(now.id, v.id));
     }
     if (state === 'live' && now.up === 1 && hall?.closeTo && fromBehind(hall.look)) return speakLine(t('say.behind'));
-    speakLine('');
+    // by night some objects cannot be seen at all, and that is how they are
+    speakLine(state === 'live' && now.up === 1 && !isDay() && inDark(hall?.look) === 'vanishes' ? t('stage.note.vanishes') : '');
   };
   /** The words on the keys and on the picture. */
   const sign = () => {
@@ -212,14 +215,17 @@ function enter(first: At): void {
       if (astray) goPiece(true);
       await g.stepUp(now.id);
       if (mine !== turn || !alive || g.closeTo !== now.id) return;
-      up = true; front = sideOf(g.look);
+      up = true; front = sideOf(g.look); approach();
       if (held) { g.look.grab(held); held = undefined; }
     }
-    if (now.up === 1) { if (was && was.up > 1 && !away) g.look.goHome(); } else if (now.view && (!was || away || was.view !== now.view || was.up > now.up || g.look.inView !== now.view)) goPlace(now.id, now.view, g.look);
+    if (now.up === 1) { if (was && was.up > 1 && !away) { g.look.goHome(); approach(); } } else if (now.view && (!was || away || was.view !== now.view || was.up > now.up || g.look.inView !== now.view)) goPlace(now.id, now.view, g.look);
     // an entry of the history that came nearer without going to another place
     if (now.up > 1 && was && was.up < now.up && was.view === now.view && was.id === now.id) zoomIn(g.look);
     sayPlace();
   };
+
+  /** Nearer than from the aisle, whatever the size of the object. */
+  const approach = () => { const p = placeOf(now.id); if (hall && p) comeUp(hall.look, Math.abs(hall.z - p.z), hall.camera.fov); };
 
   /** The light a class link or a shared picture asks for lasts as long as its object is on the screen. */
   const light = () => {
@@ -375,20 +381,21 @@ function enter(first: At): void {
       if (now.up) { await g.stepUp(now.id); if (!alive) return; }
       state = 'live';
       up = !!now.up && g.closeTo === now.id;
-      if (up) { front = sideOf(g.look); if (now.view && now.up > 1) goPlace(now.id, now.view, g.look); }
+      if (up) { front = sideOf(g.look); approach(); if (now.view && now.up > 1) goPlace(now.id, now.view, g.look); }
       requestAnimationFrame(() => { g.canvas.classList.add('is-live'); sign(); sayPlace(); arrived(); window.setTimeout(() => { if (alive) pic.hidden = true; }, 450); });
       const headset = (navigator as Navigator & { xr?: { isSessionSupported(mode: string): Promise<boolean> } }).xr;
       void headset?.isSessionSupported('immersive-vr').then((yes) => { xr = yes && !alone; const key = words.querySelector<HTMLElement>('[data-act="vr"]'); if (key) key.hidden = !xr; }, () => undefined);
     } catch (err) {
       if (!alive) return;
       if (import.meta.env.DEV) console.error(err);
+      offline = !/webgl|context/i.test(String(err));
       state = 'flat'; sign(); sayPlace();
       arrived();
     }
   };
   const seen = () => { if (document.hidden) hall?.stop(); else hall?.start(); };
   document.addEventListener('visibilitychange', seen);
-  const unlit = onLights((on) => { setKey('light', t(on ? 'key.dark' : 'key.light'), on ? 'dark' : 'light'); if (now.up > 1) sayPlace(); });
+  const unlit = onLights((on) => { setKey('light', t(on ? 'key.dark' : 'key.light'), on ? 'dark' : 'light'); sayPlace(); });
 
   // ---------- a guided tour, told in the hall ----------
   const a = voice();

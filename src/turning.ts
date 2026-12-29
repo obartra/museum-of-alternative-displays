@@ -40,16 +40,27 @@ export function turnRound(look: Look, front: number): Promise<void> {
 }
 
 type Spot = { at: number[]; to: number[]; fov?: number };
+/** The object a look is turned on. The look keeps it to itself: asked for in docs/interface.md. */
+const objectOf = (look?: Look) => (look as unknown as { piece?: { inDark?: string; views?: Record<string, Spot>; root: { scale: { x: number } } } } | undefined)?.piece;
+/** What becomes of the object at night, as its model says it. */
+export const inDark = (look?: Look): string | undefined => objectOf(look)?.inDark;
 /** How much of the object is in the picture, across: the less, the nearer. */
 const spread = (dist: number, fov: number): number => 2 * dist * Math.tan((fov / 2) / DEG);
 const seen = (look: Look): number => spread(look.camera.position.distanceTo(look.target), look.camera.fov) / look.camera.zoom;
+/**
+ * Stepping up to an object must bring it nearer. The usual place to see a tall one whole is further off than where a
+ * visitor stands in the aisle, so there the look comes in until the object is plainly larger than it was from there.
+ */
+export function comeUp(look: Look, back: number, fov: number): void {
+  const most = spread(back, fov) * 0.8, now = seen(look);
+  if (now > most) look.nudge(0, 0, most / now);
+}
 /**
  * The next of the object's own close-ups that is nearer than where the visitor is, the widest of them first. None
  * where the visitor is nearer than all of them already.
  */
 export function nextNearer(id: string, look: Look): string | undefined {
-  // the look keeps the places of its object to itself. Asked for in docs/interface.md: a list of them with their widths
-  const spots = (look as unknown as { piece?: { views?: Record<string, Spot>; root: { scale: { x: number } } } }).piece;
+  const spots = objectOf(look);
   const now = seen(look), size = spots?.root.scale.x ?? 1;
   return viewsOf(id).filter((v) => v.kind === 'detail' && spots?.views?.[v.id]).map((v) => {
     const s = spots!.views![v.id];

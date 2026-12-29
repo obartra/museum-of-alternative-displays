@@ -2489,52 +2489,28 @@ msgid "{name}: how it works"
 msgstr "{name} : comment ça marche"
 
 #: interface
-#. Menu at the top.
-msgctxt "ui.nav.halls"
-msgid "Halls"
-msgstr "Galeries"
-
-#: interface
-#. Menu at the top. Keep the words in curly brackets as they are.
+#. Names of pages and halls. Keep the words in curly brackets as they are.
 msgctxt "ui.nav.hall"
 msgid "Hall {n}, {name}"
 msgstr "Galerie {n}, {name}"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.depot"
 msgid "Index"
 msgstr "Index"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.about"
 msgid "About"
 msgstr "À propos"
 
 #: interface
-#. Switch at the top that turns day into night in the halls.
-msgctxt "ui.switch.daylight"
-msgid "Daylight"
-msgstr "Lumière du jour"
-
-#: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.label"
 msgid "Language"
 msgstr "Langue"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.sourced"
-msgid "Sources and credits"
-msgstr "Sources et crédits"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.repo"
-msgid "Corrections"
-msgstr "Corrections"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2543,22 +2519,10 @@ msgid "Keyboard shortcuts"
 msgstr "Raccourcis clavier"
 
 #: interface
-#. Foot of the page.
+#. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
 msgstr "Basse consommation"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.calm.says"
-msgid "Low power: the hall is not drawn behind the page, and a model waits until it is asked for."
-msgstr "Basse consommation : la galerie n'est pas dessinée derrière la page, et chaque modèle attend qu'on le demande."
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.anywhere"
-msgid "On any page"
-msgstr "Sur toutes les pages"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2574,39 +2538,9 @@ msgstr "Passer à la commande suivante"
 
 #: interface
 #. List of keyboard shortcuts.
-msgctxt "ui.keys.esc"
-msgid "Close what is open"
-msgstr "Fermer ce qui est ouvert"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.model"
-msgid "With the 3D model in focus"
-msgstr "Quand le modèle 3D a le focus"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.turn"
-msgid "Turn and tilt"
-msgstr "Tourner et incliner"
-
-#: interface
-#. List of keyboard shortcuts.
 msgctxt "ui.keys.zoom"
 msgid "Zoom in and out"
 msgstr "Zoomer et dézoomer"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.views"
-msgid "The whole piece and each of its views, in the order of their buttons"
-msgstr "La vue d’ensemble puis chacune des vues, dans l’ordre des boutons"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.full"
-msgid "Expand or close"
-msgstr "Agrandir ou fermer"
 
 #: interface
 #. A number of pieces. Give every form your language has for a number. Keep the words in curly brackets as they are.
@@ -2617,163 +2551,163 @@ msgstr[0] "{n} pièce"
 msgstr[1] "{n} pièces"
 
 #: interface
-#. Interface.
+#. The first screen: the door of the museum.
 msgctxt "ui.door.hello"
 msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
 msgstr "Un musée des nombreuses façons de montrer une image, du tableau à palettes à l’hologramme."
 
 #: interface
-#. Interface.
+#. The first screen: the door of the museum.
 msgctxt "ui.door.in"
 msgid "Come in"
 msgstr "Entrer"
 
 #: interface
-#. Interface.
+#. The first screen: the door of the museum.
 msgctxt "ui.door.picture"
 msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
 msgstr "La première galerie du musée : des objets sur des blocs de béton près de hautes fenêtres, et les portes des galeries suivantes."
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.row"
 msgid "What you can do here"
 msgstr "Ce que vous pouvez faire ici"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.find"
 msgid "Find an object"
 msgstr "Trouver un objet"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.halls"
 msgid "Choose a hall"
 msgstr "Choisir une galerie"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.about"
 msgid "About this museum"
 msgstr "À propos du musée"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.out"
 msgid "Way out"
 msgstr "Sortie"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.door"
 msgid "Go to the front door"
 msgstr "Aller à l’entrée"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.goback"
 msgid "Go back"
 msgstr "Retour"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.up"
 msgid "Step up to it"
 msgstr "S’approcher"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.back"
 msgid "Step back"
 msgstr "Reculer"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.return"
 msgid "Go back to the object"
 msgstr "Revenir à l’objet"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.dark"
 msgid "Make it dark"
 msgstr "Faire la nuit"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.light"
 msgid "Make it light"
 msgstr "Faire le jour"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.next"
 msgid "Next object"
 msgstr "Objet suivant"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.turn"
 msgid "Touch it to turn it"
 msgstr "Touchez pour le tourner"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.look"
 msgid "Touch it for another look"
 msgstr "Touchez pour une autre vue"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
 msgstr "Qui l’a fait, et sources"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.print"
 msgid "Print"
 msgstr "Imprimer"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.ready"
 msgid "Getting it ready"
 msgstr "Préparation"
 
 #: interface
-#. Interface.
+#. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
 msgstr "Ceci est une image fixe. Appuyez sur Lancer la 3D pour le voir bouger."
 
 #: interface
-#. Interface.
+#. One line under the picture of an object.
 msgctxt "ui.say.behind"
 msgid "You are looking at the back."
 msgstr "Vous voyez l’arrière."
 
 #: interface
-#. Interface.
+#. One line under the picture of an object.
 msgctxt "ui.say.nearest"
 msgid "This is as close as you can get."
 msgstr "Impossible de s’approcher davantage."
 
 #: interface
-#. Interface.
+#. One line under the picture of an object.
 msgctxt "ui.say.dark"
 msgid "You see it better in the dark."
 msgstr "On le voit mieux dans le noir."
 
 #: interface
-#. Interface.
+#. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.type"
 msgid "Type a name"
 msgstr "Tapez un nom"
 
 #: interface
-#. Interface.
+#. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
 msgstr "Rien ne porte ce nom. Essayez un mot plus court."
@@ -2809,19 +2743,19 @@ msgid "{n} minutes"
 msgstr "{n} minutes"
 
 #: interface
-#. Interface.
+#. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
 msgstr "En mode économie, la galerie attend que vous la demandiez, et rien ne glisse."
 
 #: interface
-#. Interface.
+#. Settings page.
 msgctxt "ui.settings.power.on"
 msgid "Turn low power on"
 msgstr "Activer le mode économie"
 
 #: interface
-#. Interface.
+#. Settings page.
 msgctxt "ui.settings.power.off"
 msgid "Turn low power off"
 msgstr "Désactiver le mode économie"
@@ -2845,367 +2779,175 @@ msgid "Walk through the hall"
 msgstr "Marcher dans la galerie"
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.lead"
-msgid "Welcome to the Museum of Alternative Displays"
-msgstr "Bienvenue au Musée des afficheurs alternatifs"
-
-#: interface
-#. Entrance page.
+#. About page.
 msgctxt "ui.entrance.intro"
 msgid "The collection fills seven halls, from the split-flap board to the hologram. Every piece in the museum is running. Turn each one around, look inside it, and switch the daylight off to see which of them still show a picture at night."
 msgstr "La collection occupe sept galeries, de l’afficheur à palettes à l’hologramme. Toutes les pièces du musée fonctionnent. Faites tourner chacune, regardez à l’intérieur, puis éteignez la lumière du jour pour voir lesquelles montrent encore une image la nuit."
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.start"
-msgid "Start in hall 1"
-msgstr "Commencer par la galerie 1"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.browse"
-msgid "Look through the index"
-msgstr "Consulter l’index"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.label"
-msgid "Directory of halls"
-msgstr "Tableau des galeries"
-
-#: interface
-#. Board at the entrance that lists the halls.
+#. The word for a hall, before its number.
 msgctxt "ui.board.hall"
 msgid "Hall"
 msgstr "Galerie"
 
 #: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.pieces"
-msgid "Pieces"
-msgstr "Pièces"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.clock"
-msgid "Time now"
-msgstr "Heure actuelle"
-
-#: interface
-#. Board at the entrance that lists the halls. Keep the words in curly brackets as they are.
-msgctxt "ui.board.row"
-msgid "Hall {n}, {name}, {count}"
-msgstr "Galerie {n}, {name}, {count}"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room"
-msgid "The building"
-msgstr "Le bâtiment"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.alt"
-msgid "One piece on its block in a hall of the museum: a row of glowing number tubes. Tall windows show a mountain ridge above a town."
-msgstr "Une pièce sur son bloc dans une galerie du musée : une rangée de tubes lumineux à chiffres. De hautes fenêtres laissent voir la crête d’une montagne au-dessus d’une ville."
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "Le musée est un seul bâtiment de sept galeries, chacune ouverte sur la suivante. Il a des murs blancs, un sol en béton poli et de hautes fenêtres qui donnent, par-delà une ville, sur une montagne. Chaque pièce repose sur un bloc de béton coulé, dans lequel est moulé le numéro de sa galerie."
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.2"
-msgid "Nothing lights the halls but the windows. Switch the daylight off and it is night. Only the moon and the lights of the town are left, and you can see which pieces still show a picture."
-msgstr "Rien n’éclaire les galeries, sinon les fenêtres. Éteignez la lumière du jour, et il fait nuit. Il ne reste que la lune et les lumières de la ville, et vous voyez quelles pièces montrent encore une image."
-
-#: interface
-#. Page of a hall. Keep the words in curly brackets as they are.
+#. Title of a hall. Keep the words in curly brackets as they are.
 msgctxt "ui.hall.title"
 msgid "Hall {n}, {name}"
 msgstr "Galerie {n}, {name}"
 
 #: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.halls"
-msgid "Previous and next hall"
-msgstr "Galerie précédente et galerie suivante"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.backHall"
-msgid "Back to hall {n}, {name}"
-msgstr "Retour à la galerie {n}, {name}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.entrance"
-msgid "Back to the entrance"
-msgstr "Retour à l’entrée"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.nextHall"
-msgid "On to hall {n}, {name}"
-msgstr "Vers la galerie {n}, {name}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.depot"
-msgid "On to the index"
-msgstr "Vers l’index"
-
-#: interface
-#. Tile of a piece in a hall. Keep the words in curly brackets as they are.
-msgctxt "ui.tile.no"
-msgid "No. {no}"
-msgstr "N° {no}"
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
+#. The picture of an object in 3D. Keep the words in curly brackets as they are.
 msgctxt "ui.stage.poster"
 msgid "{name}, on its stand."
 msgstr "{name}, sur son socle."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.start"
 msgid "Start 3D"
 msgstr "Lancer la 3D"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.views"
-msgid "Views"
-msgstr "Vues"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.homage"
 msgid "In memory of"
 msgstr "À la mémoire de"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.home"
-msgid "Whole piece"
-msgstr "Vue d’ensemble"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.front"
-msgid "Front"
-msgstr "De face"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo"
 msgid "3D glasses"
 msgstr "Lunettes 3D"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo.on"
 msgid "Put on red and cyan glasses, with red over the left eye."
 msgstr "Mettez des lunettes rouge et cyan, le rouge sur l’œil gauche."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar"
 msgid "In your room"
 msgstr "Chez vous"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.preparing"
 msgid "Preparing the model for your room."
 msgstr "Préparation du modèle pour l’afficher chez vous."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.fail"
 msgid "This device could not show the model in your room."
 msgstr "Cet appareil n’a pas pu afficher le modèle chez vous."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.hint"
 msgid "Move the phone until a ring shows on a table or the floor. Tap to put the piece there."
 msgstr "Déplacez le téléphone jusqu’à ce qu’un anneau apparaisse sur une table ou au sol. Touchez pour y poser la pièce."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.placed"
 msgid "Walk round it. Tap another place to move it."
 msgstr "Tournez autour. Touchez un autre endroit pour la déplacer."
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.expand"
-msgid "Expand"
-msgstr "Agrandir"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.close"
 msgid "Close"
 msgstr "Fermer"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear"
-msgid "Picture only"
-msgstr "Image seule"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear.back"
-msgid "Tap or click to bring the controls back."
-msgstr "Touchez ou cliquez pour retrouver les commandes."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.turn"
-msgid "Drag to turn. Pinch or scroll to zoom."
-msgstr "Faites glisser pour tourner. Pincez ou faites défiler pour zoomer."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.person"
-msgid "Drag to move your head."
-msgstr "Faites glisser pour bouger la tête."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.detail"
-msgid "Drag to look round it. Pinch or scroll to zoom."
-msgstr "Faites glisser pour en faire le tour. Pincez ou faites défiler pour zoomer."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.loading"
-msgid "Loading the 3D model."
-msgstr "Chargement du modèle 3D."
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.note.vanishes"
 msgid "It is night and this piece makes no light of its own."
 msgstr "Il fait nuit, et cette pièce ne produit pas de lumière par elle-même."
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.town"
-msgid "It is night. The lamps of the town are on the paper, upside down."
-msgstr "Il fait nuit. Les lumières de la ville sont sur le papier, à l’envers."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.better"
-msgid "This piece is clearer in the dark. Switch the daylight off."
-msgstr "Cette pièce se voit mieux dans le noir. Éteignez la lumière du jour."
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.graphics"
 msgid "This browser could not start 3D graphics, so the picture stays still."
 msgstr "Ce navigateur n’a pas pu lancer l’affichage 3D : l’image reste donc fixe."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.load"
 msgid "The 3D viewer did not load, so the picture stays still. Check the connection and reload."
 msgstr "La visionneuse 3D ne s’est pas chargée : l’image reste donc fixe. Vérifiez la connexion et rechargez la page."
 
 #: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.canvas"
-msgid "3D model of {name}. Drag or use the arrow keys to turn it, plus and minus to zoom."
-msgstr "Modèle 3D : {name}. Faites glisser ou utilisez les touches fléchées pour le faire tourner, et les touches plus et moins pour zoomer."
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.surface"
-msgid "The lit surface of the {name}, shown flat."
-msgstr "{name} : la surface d’affichage, montrée à plat."
-
-#: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.no"
 msgid "No."
 msgstr "N°"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.year"
 msgid "Year"
 msgstr "Année"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.origin"
 msgid "Origin"
 msgstr "Origine"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.status"
 msgid "Status"
 msgstr "Statut"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.principle"
 msgid "Principle"
 msgstr "Principe"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.properties"
 msgid "Properties"
 msgstr "Propriétés"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.how"
 msgid "How it works"
 msgstr "Comment ça marche"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.good"
 msgid "Good at"
 msgstr "Points forts"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.bad"
 msgid "Fails at"
 msgstr "Points faibles"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.look"
 msgid "What to look for"
 msgstr "À observer"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.fact"
 msgid "Worth knowing"
 msgstr "Bon à savoir"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.fact.source"
-msgid "Source: {a}{label}{/a}"
-msgstr "Source : {a}{label}{/a}"
-
-#: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sound"
 msgid "Hear it"
 msgstr "L’entendre"
@@ -3223,7 +2965,7 @@ msgid "Unknown artist"
 msgstr "Artiste inconnu"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.sound.credit"
 msgid "Recording: {a}{title}{/a} by {by}, {licence}"
 msgstr "Enregistrement : {a}{title}{/a}, par {by}, {licence}"
@@ -3259,19 +3001,19 @@ msgid "The lever of a View-Master, pressed again and again"
 msgstr "Le levier d’un View-Master, actionné encore et encore"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sources"
 msgid "Sources"
 msgstr "Sources"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.people"
 msgid "People"
 msgstr "Personnes"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.people"
 msgid "People"
 msgstr "Personnes"
@@ -3308,30 +3050,6 @@ msgstr "Toutes les personnes nommées sur les fiches, avec la pièce à laquelle
 
 #: interface
 #. People page.
-msgctxt "ui.people.show"
-msgid "Show"
-msgstr "Afficher"
-
-#: interface
-#. People page.
-msgctxt "ui.people.all"
-msgid "Everyone"
-msgstr "Toutes"
-
-#: interface
-#. People page.
-msgctxt "ui.people.women"
-msgid "Women"
-msgstr "Femmes"
-
-#: interface
-#. People page. Keep the words in curly brackets as they are.
-msgctxt "ui.people.count"
-msgid "{n} people"
-msgstr "{n} personnes"
-
-#: interface
-#. People page.
 msgctxt "ui.people.more"
 msgid "Everyone in the collection"
 msgstr "Toutes les personnes de la collection"
@@ -3361,28 +3079,10 @@ msgid "The portraits are pen drawings made with an AI image model, and the line 
 msgstr "Les portraits sont des dessins à la plume réalisés avec un modèle d’image par IA, et la ligne placée à côté de chacun dit auquel des deux genres il appartient. Un dessin d’après une image suit une photographie ou un portrait antérieur qui est dans le domaine public ou sous licence ouverte, et il est proposé aux mêmes conditions. Une étude concerne une personne dont toutes les photographies ont un propriétaire. Elle prend le visage dans des photographies publiées par ceux qui sont nommés à côté, la pose et les vêtements sont propres au dessin, et aucune de ces photographies n’est montrée ici. Tous sont des interprétations, non des images d’archives."
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.aka"
 msgid "Also called: {names}"
 msgstr "Autres noms : {names}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.pieces"
-msgid "Previous and next piece"
-msgstr "Pièce précédente et pièce suivante"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.back"
-msgid "Back: {name}"
-msgstr "Précédente : {name}"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.next"
-msgid "Next: {name}"
-msgstr "Suivante : {name}"
 
 #: interface
 #. Archive pictures and films.
@@ -3493,124 +3193,22 @@ msgid "by {author}"
 msgstr "par {author}"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.title"
 msgid "Index"
 msgstr "Index"
 
 #: interface
-#. Index page and its filters.
-msgctxt "ui.depot.lead"
-msgid "The whole collection in one list."
-msgstr "Toute la collection en une seule liste."
-
-#: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.head"
 msgid "Index of display technologies"
 msgstr "Index des technologies d’affichage"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.says"
-msgid "Every piece of the museum in one list, to sort by hall, year or name and to filter by how each one makes its picture."
-msgstr "Toutes les pièces du musée en une seule liste, à trier par galerie, année ou nom et à filtrer selon la façon dont chacune forme son image."
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.light"
-msgid "How it makes the picture"
-msgstr "Comment il forme l’image"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.any"
-msgid "Any"
-msgstr "Peu importe"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must"
-msgid "It has to"
-msgstr "Il doit"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.daylight"
-msgid "Be readable in daylight"
-msgstr "Être lisible en plein jour"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.unpowered"
-msgid "Hold its image with the power off"
-msgstr "Garder son image hors tension"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.seethrough"
-msgid "Be see-through"
-msgstr "Être transparent"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.depth"
-msgid "Give depth without glasses"
-msgstr "Donner du relief sans lunettes"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.midair"
-msgid "Put the image in mid-air"
-msgstr "Former l’image dans l’air"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.status"
-msgid "Is it still made?"
-msgstr "Est-il encore fabriqué ?"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.order"
-msgid "Order"
-msgstr "Ordre"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.hall"
-msgid "By hall"
-msgstr "Par galerie"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.year"
-msgid "Oldest first"
-msgstr "Les plus anciennes d’abord"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.name"
-msgid "A to Z"
-msgstr "De A à Z"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.all"
-msgid "All pieces"
-msgstr "Toutes les pièces"
-
-#: interface
-#. Index page and its filters. Keep the words in curly brackets as they are.
-msgctxt "ui.depot.count.some"
-msgid "{n} of {total} pieces"
-msgstr "{n} des {total} pièces"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.none"
-msgid "Nothing in the collection does all of that. Remove a requirement."
-msgstr "Aucune pièce de la collection ne fait tout cela. Retirez un critère."
+msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
+msgstr "Tous les objets du musée dans une liste. Trouvez-en un par son nom, son inventeur, son année ou sa façon de former l’image."
 
 #: interface
 #. About page.
@@ -3775,220 +3373,22 @@ msgid "The building is imagined. The view from its windows is of a real place: M
 msgstr "Le bâtiment est imaginé. La vue depuis ses fenêtres est celle d'un lieu réel : Manresa, avec Montserrat derrière, tirée d'un modèle 3D fait à partir de cartes et de relevés publics. La montagne y est dessinée deux fois plus grande qu'on ne la voit de là-bas."
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.title"
-msgid "Walk the museum"
-msgstr "Parcourir le musée"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.lead"
-msgid "Seven halls. Walk through them in order, or go straight to a piece."
-msgstr "Sept galeries. Parcourez-les dans l’ordre, ou allez droit à une pièce."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.loading"
-msgid "Opening the hall."
-msgstr "Ouverture de la visite."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail.graphics"
-msgid "This browser could not start 3D graphics, so the hall stays a picture. Every hall is also a page: the numbers at the top lead to them."
-msgstr "Ce navigateur n’a pas pu démarrer les graphismes 3D, la salle reste donc une image. Chaque galerie est aussi une page : les numéros en haut y mènent."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail"
-msgid "The hall did not load. Check the connection and reload. Every piece is also in the index."
-msgstr "La visite ne s’est pas chargée. Vérifiez la connexion et rechargez la page. Toutes les pièces sont aussi dans l’index."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.start"
-msgid "Start the walk"
-msgstr "Commencer la visite"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.still"
-msgid "The first hall of the museum: pieces on concrete blocks beside tall windows, and the doorway to the next hall."
-msgstr "La première galerie du musée : des pièces sur des blocs de béton près de hautes fenêtres, et la porte de la galerie suivante."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.canvas"
-msgid "The halls of the museum, with every piece on its block. Arrow keys walk and turn. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you."
-msgstr "Les galeries du musée, avec chaque pièce sur son bloc. Les touches fléchées font marcher et tourner. N et P mènent à la pièce suivante et à la précédente. Les touches 1 à 7 mènent à une galerie. Entrée ouvre la pièce placée devant vous."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.keys"
-msgid "Drag to look around. Scroll to zoom. Click a piece to go to it."
-msgstr "Faites glisser pour regarder autour de vous. Faites défiler pour zoomer. Cliquez sur une pièce pour y aller."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.touch"
-msgid "Drag to look around, pinch to zoom. Tap a piece to go to it, or tap the floor to walk there."
-msgstr "Faites glisser pour regarder autour de vous, pincez pour zoomer. Touchez une pièce pour y aller, ou touchez le sol pour vous y rendre."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.keys"
-msgid "Arrow keys, or W, A, S and D, walk and turn. Shift walks fast. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you. A click on a piece or on the floor takes you there. Plus and minus zoom. Shift and a drag slides you sideways."
-msgstr "Les touches fléchées, ou W, A, S et D, font marcher et tourner. Maj fait marcher vite. N et P mènent à la pièce suivante et à la précédente. Les touches 1 à 7 mènent à une galerie. Entrée ouvre la pièce placée devant vous. Un clic sur une pièce ou sur le sol vous y emmène. Plus et moins zooment. Avec Maj, faire glisser vous déplace de côté."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.in"
-msgid "Zoom in"
-msgstr "Zoomer"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.out"
-msgid "Zoom out"
-msgstr "Dézoomer"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.open"
-msgid "{name}: open its page"
-msgstr "{name} : ouvrir sa page"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.prev"
-msgid "Previous piece"
-msgstr "Pièce précédente"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.next"
-msgid "Next piece"
-msgstr "Pièce suivante"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.goto"
-msgid "Go to a piece"
-msgstr "Aller à une pièce"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.plan"
-msgid "Plan of the museum"
-msgstr "Plan du musée"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.pad"
-msgid "Walking"
-msgstr "Marche"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.walk"
-msgid "Walk"
-msgstr "Marcher"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.near"
 msgid "Look closer"
 msgstr "Voir de près"
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.near.back"
-msgid "Back to the hall"
-msgstr "Revenir à la galerie"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who"
-msgid "People of this piece"
-msgstr "Personnes de cette pièce"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.who.more"
-msgid "{n} more"
-msgstr "{n} de plus"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.back"
-msgid "Back to the list"
-msgstr "Retour à la liste"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.page"
-msgid "Open the full page"
-msgstr "Ouvrir la page complète"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.forward"
-msgid "Walk forward"
-msgstr "Avancer"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.back"
-msgid "Step back"
-msgstr "Reculer"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.left"
-msgid "Turn left"
-msgstr "Tourner à gauche"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.right"
-msgid "Turn right"
-msgstr "Tourner à droite"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr"
 msgid "Enter with a headset"
 msgstr "Entrer avec un casque"
 
 #: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr.fail"
 msgid "The headset did not start."
 msgstr "Le casque n’a pas démarré."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.piece"
-msgid "See it in its hall"
-msgstr "La voir dans sa galerie"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hall"
-msgid "Walk this hall"
-msgstr "Parcourir cette galerie"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.label"
-msgid "Trail"
-msgstr "Parcours"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.none"
-msgid "Every piece"
-msgstr "Toutes les pièces"
 
 #: interface
 #. A trail is a route through the halls.
@@ -4001,12 +3401,6 @@ msgstr "Femmes"
 msgctxt "ui.trail.black"
 msgid "Black inventors and artists"
 msgstr "Inventeurs et artistes noirs"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.walk"
-msgid "Walk this trail"
-msgstr "Suivre ce parcours"
 
 #: interface
 #. A trail is a route through the halls.
@@ -4028,39 +3422,15 @@ msgstr "Visite guidée"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.take"
-msgid "Take the guided tour"
-msgstr "Suivre la visite guidée"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.tour.spoken"
-msgid "With a spoken guide, about {n} minutes"
-msgstr "Avec la voix d’une guide, environ {n} minutes"
-
-#: interface
-#. Interface.
 msgctxt "ui.tour.follow"
 msgid "Take the tour in the halls"
 msgstr "Suivre la visite dans les galeries"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.start"
-msgid "Start the tour"
-msgstr "Commencer la visite guidée"
-
-#: interface
-#. Interface.
 msgctxt "ui.tour.leave"
 msgid "Leave the tour"
 msgstr "Quitter la visite guidée"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.prev"
-msgid "Previous stop"
-msgstr "Étape précédente"
 
 #: interface
 #. Interface.
@@ -4079,24 +3449,6 @@ msgstr "Entendre la guide"
 msgctxt "ui.tour.pause"
 msgid "Pause the guide"
 msgstr "Mettre la guide en pause"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.sound"
-msgid "Audio guide"
-msgstr "Audioguide"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.captions"
-msgid "Captions"
-msgstr "Sous-titres"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.line"
-msgid "The stops of the tour"
-msgstr "Les étapes de la visite"
 
 #: interface
 #. Interface. Keep the words in curly brackets as they are.
@@ -4123,12 +3475,6 @@ msgid "What the guide says"
 msgstr "Ce que dit la guide"
 
 #: interface
-#. Interface.
-msgctxt "ui.tour.whole"
-msgid "The whole tour on one page"
-msgstr "Toute la visite sur une page"
-
-#: interface
 #. About page.
 msgctxt "ui.about.tour"
 msgid "The guided tour was written for this museum. It adds no facts to the labels, only the thread from one to the next. Where it can be heard, the voice is synthetic: it is made with ElevenLabs from the words shown beside it."
@@ -4147,7 +3493,7 @@ msgid "Nothing at this address"
 msgstr "Rien à cette adresse"
 
 #: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.offline"
 msgid "That language needs a connection the first time it is chosen."
 msgstr "Cette langue demande une connexion la première fois qu’on la choisit."
@@ -4189,22 +3535,10 @@ msgid "On an iPhone or iPad, tap Share in Safari, then Add to Home Screen."
 msgstr "Sur un iPhone ou un iPad, touchez « Partager » dans Safari, puis « Sur l’écran d’accueil »."
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.share"
 msgid "Share"
 msgstr "Partager"
-
-#: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.line"
-msgid "Trail: {name}"
-msgstr "Parcours : {name}"
-
-#: interface
-#. People page.
-msgctxt "ui.people.jump"
-msgid "Go to hall"
-msgstr "Aller à la galerie"
 
 #: interface
 #. Interface.
@@ -4261,7 +3595,7 @@ msgid "Record"
 msgstr "Notice"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.copied"
 msgid "Address copied"
 msgstr "Adresse copiée"
@@ -4327,28 +3661,10 @@ msgid "Three pieces in three minutes"
 msgstr "Trois pièces en trois minutes"
 
 #: interface
-#. Interface.
-msgctxt "ui.visit.lead"
-msgid "One display that moves real flaps, one that makes its own light and one that borrows the light of the room."
-msgstr "Un afficheur qui fait bouger de vraies palettes, un écran qui produit sa propre lumière et un autre qui emprunte la lumière de la salle."
-
-#: interface
 #. Interface. Keep the words in curly brackets as they are.
 msgctxt "ui.visit.step"
 msgid "Short visit, {n} of {of}"
 msgstr "Visite courte, {n} sur {of}"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.visit.next"
-msgid "Next: {name}"
-msgstr "Suivante : {name}"
-
-#: interface
-#. Interface.
-msgctxt "ui.visit.finish"
-msgid "Finish the visit"
-msgstr "Terminer la visite"
 
 #: interface
 #. Interface.

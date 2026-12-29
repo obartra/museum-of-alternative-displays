@@ -2489,52 +2489,28 @@ msgid "{name}: how it works"
 msgstr "{name}のしくみ"
 
 #: interface
-#. Menu at the top.
-msgctxt "ui.nav.halls"
-msgid "Halls"
-msgstr "展示室"
-
-#: interface
-#. Menu at the top. Keep the words in curly brackets as they are.
+#. Names of pages and halls. Keep the words in curly brackets as they are.
 msgctxt "ui.nav.hall"
 msgid "Hall {n}, {name}"
 msgstr "第{n}展示室 {name}"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.depot"
 msgid "Index"
 msgstr "索引"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.about"
 msgid "About"
 msgstr "概要"
 
 #: interface
-#. Switch at the top that turns day into night in the halls.
-msgctxt "ui.switch.daylight"
-msgid "Daylight"
-msgstr "日光"
-
-#: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.label"
 msgid "Language"
 msgstr "言語"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.sourced"
-msgid "Sources and credits"
-msgstr "出典とクレジット"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.repo"
-msgid "Corrections"
-msgstr "訂正の連絡"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2543,22 +2519,10 @@ msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"
 
 #: interface
-#. Foot of the page.
+#. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
 msgstr "省電力"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.calm.says"
-msgid "Low power: the hall is not drawn behind the page, and a model waits until it is asked for."
-msgstr "省電力：展示室をページの背景に描かず、模型は求められるまで読み込みません。"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.anywhere"
-msgid "On any page"
-msgstr "どのページでも"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2574,39 +2538,9 @@ msgstr "次の操作部品へ移動"
 
 #: interface
 #. List of keyboard shortcuts.
-msgctxt "ui.keys.esc"
-msgid "Close what is open"
-msgstr "開いているものを閉じる"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.model"
-msgid "With the 3D model in focus"
-msgstr "3Dモデルを選択しているとき"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.turn"
-msgid "Turn and tilt"
-msgstr "回す、傾ける"
-
-#: interface
-#. List of keyboard shortcuts.
 msgctxt "ui.keys.zoom"
 msgid "Zoom in and out"
 msgstr "拡大、縮小"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.views"
-msgid "The whole piece and each of its views, in the order of their buttons"
-msgstr "全体と各視点。ボタンの並び順"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.full"
-msgid "Expand or close"
-msgstr "拡大表示、閉じる"
 
 #: interface
 #. A number of pieces. Give every form your language has for a number. Keep the words in curly brackets as they are.
@@ -2616,163 +2550,163 @@ msgid_plural "{n} pieces"
 msgstr[0] "{n}点"
 
 #: interface
-#. Interface.
+#. The first screen: the door of the museum.
 msgctxt "ui.door.hello"
 msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
 msgstr "画像を見せるさまざまな方法を集めた博物館です。反転フラップ式の案内板からホログラムまで。"
 
 #: interface
-#. Interface.
+#. The first screen: the door of the museum.
 msgctxt "ui.door.in"
 msgid "Come in"
 msgstr "中に入る"
 
 #: interface
-#. Interface.
+#. The first screen: the door of the museum.
 msgctxt "ui.door.picture"
 msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
 msgstr "博物館の最初の展示室。高い窓のそばにコンクリートの台が並び、その上に展示があります。奥には次の展示室への出入口が見えます。"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.row"
 msgid "What you can do here"
 msgstr "ここでできること"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.find"
 msgid "Find an object"
 msgstr "展示をさがす"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.halls"
 msgid "Choose a hall"
 msgstr "展示室をえらぶ"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.about"
 msgid "About this museum"
 msgstr "この博物館について"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.out"
 msgid "Way out"
 msgstr "出口"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.door"
 msgid "Go to the front door"
 msgstr "入口へ行く"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.goback"
 msgid "Go back"
 msgstr "戻る"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.up"
 msgid "Step up to it"
 msgstr "近づく"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.back"
 msgid "Step back"
 msgstr "一歩下がる"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.return"
 msgid "Go back to the object"
 msgstr "展示に戻る"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.dark"
 msgid "Make it dark"
 msgstr "暗くする"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.light"
 msgid "Make it light"
 msgstr "明るくする"
 
 #: interface
-#. Interface.
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.next"
 msgid "Next object"
 msgstr "次の展示"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.turn"
 msgid "Touch it to turn it"
 msgstr "さわると回ります"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.look"
 msgid "Touch it for another look"
 msgstr "さわると別の見方ができます"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
 msgstr "作った人と出典"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.print"
 msgid "Print"
 msgstr "印刷する"
 
 #: interface
-#. Interface.
+#. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.ready"
 msgid "Getting it ready"
 msgstr "準備中"
 
 #: interface
-#. Interface.
+#. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
 msgstr "これは静止画です。「3Dを開始」を押すと動きます。"
 
 #: interface
-#. Interface.
+#. One line under the picture of an object.
 msgctxt "ui.say.behind"
 msgid "You are looking at the back."
 msgstr "いま裏側を見ています。"
 
 #: interface
-#. Interface.
+#. One line under the picture of an object.
 msgctxt "ui.say.nearest"
 msgid "This is as close as you can get."
 msgstr "これ以上は近づけません。"
 
 #: interface
-#. Interface.
+#. One line under the picture of an object.
 msgctxt "ui.say.dark"
 msgid "You see it better in the dark."
 msgstr "暗くするとよく見えます。"
 
 #: interface
-#. Interface.
+#. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.type"
 msgid "Type a name"
 msgstr "名前を入力"
 
 #: interface
-#. Interface.
+#. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
 msgstr "その名前の展示はありません。短い言葉でお試しください。"
@@ -2808,19 +2742,19 @@ msgid "{n} minutes"
 msgstr "{n}分"
 
 #: interface
-#. Interface.
+#. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
 msgstr "低電力にすると、展示室は求められるまで待ち、動きもなめらかには流れません。"
 
 #: interface
-#. Interface.
+#. Settings page.
 msgctxt "ui.settings.power.on"
 msgid "Turn low power on"
 msgstr "低電力をオンにする"
 
 #: interface
-#. Interface.
+#. Settings page.
 msgctxt "ui.settings.power.off"
 msgid "Turn low power off"
 msgstr "低電力をオフにする"
@@ -2844,367 +2778,175 @@ msgid "Walk through the hall"
 msgstr "展示室を歩く"
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.lead"
-msgid "Welcome to the Museum of Alternative Displays"
-msgstr "オルタナティブ・ディスプレイ博物館へようこそ"
-
-#: interface
-#. Entrance page.
+#. About page.
 msgctxt "ui.entrance.intro"
 msgid "The collection fills seven halls, from the split-flap board to the hologram. Every piece in the museum is running. Turn each one around, look inside it, and switch the daylight off to see which of them still show a picture at night."
 msgstr "コレクションは七つの展示室にわたり、反転フラップ式表示機からホログラムまであります。館内の展示品はすべて動いています。一つひとつを回し、中をのぞき、日光を消して、夜になっても映像が見えるのはどれかを確かめてください。"
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.start"
-msgid "Start in hall 1"
-msgstr "第1展示室から見る"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.browse"
-msgid "Look through the index"
-msgstr "索引を見る"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.label"
-msgid "Directory of halls"
-msgstr "展示室の案内板"
-
-#: interface
-#. Board at the entrance that lists the halls.
+#. The word for a hall, before its number.
 msgctxt "ui.board.hall"
 msgid "Hall"
 msgstr "展示室"
 
 #: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.pieces"
-msgid "Pieces"
-msgstr "点数"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.clock"
-msgid "Time now"
-msgstr "現在時刻"
-
-#: interface
-#. Board at the entrance that lists the halls. Keep the words in curly brackets as they are.
-msgctxt "ui.board.row"
-msgid "Hall {n}, {name}, {count}"
-msgstr "第{n}展示室 {name}、{count}"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room"
-msgid "The building"
-msgstr "建物"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.alt"
-msgid "One piece on its block in a hall of the museum: a row of glowing number tubes. Tall windows show a mountain ridge above a town."
-msgstr "博物館の展示室で、台座に載った展示品。光る数字表示管が一列に並んでいます。高い窓の向こうには、町の上に山の稜線が見えます。"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "博物館は、七つの展示室が順につながる一棟の建物です。壁は白く、床は磨いたコンクリートで、高い窓からは町とその向こうの山が見えます。展示品はどれも打ち放しコンクリートの台座に載っていて、台座には展示室の番号が型で刻まれています。"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.2"
-msgid "Nothing lights the halls but the windows. Switch the daylight off and it is night. Only the moon and the lights of the town are left, and you can see which pieces still show a picture."
-msgstr "展示室を照らすのは窓の光だけです。日光を消すと夜になります。残るのは月と町の明かりだけで、どの展示品がまだ映像を見せているかが分かります。"
-
-#: interface
-#. Page of a hall. Keep the words in curly brackets as they are.
+#. Title of a hall. Keep the words in curly brackets as they are.
 msgctxt "ui.hall.title"
 msgid "Hall {n}, {name}"
 msgstr "第{n}展示室 {name}"
 
 #: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.halls"
-msgid "Previous and next hall"
-msgstr "前後の展示室"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.backHall"
-msgid "Back to hall {n}, {name}"
-msgstr "第{n}展示室「{name}」へ戻る"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.entrance"
-msgid "Back to the entrance"
-msgstr "入口へ戻る"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.nextHall"
-msgid "On to hall {n}, {name}"
-msgstr "第{n}展示室「{name}」へ進む"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.depot"
-msgid "On to the index"
-msgstr "索引へ進む"
-
-#: interface
-#. Tile of a piece in a hall. Keep the words in curly brackets as they are.
-msgctxt "ui.tile.no"
-msgid "No. {no}"
-msgstr "No. {no}"
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
+#. The picture of an object in 3D. Keep the words in curly brackets as they are.
 msgctxt "ui.stage.poster"
 msgid "{name}, on its stand."
 msgstr "台座に載った{name}。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.start"
 msgid "Start 3D"
 msgstr "3Dを開始"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.views"
-msgid "Views"
-msgstr "視点"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.homage"
 msgid "In memory of"
 msgstr "追悼"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.home"
-msgid "Whole piece"
-msgstr "全体"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.front"
-msgid "Front"
-msgstr "正面"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo"
 msgid "3D glasses"
 msgstr "3Dメガネ"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo.on"
 msgid "Put on red and cyan glasses, with red over the left eye."
 msgstr "赤とシアンのメガネをかけてください。赤が左目です。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar"
 msgid "In your room"
 msgstr "自分の部屋で見る"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.preparing"
 msgid "Preparing the model for your room."
 msgstr "部屋に置くモデルを準備しています。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.fail"
 msgid "This device could not show the model in your room."
 msgstr "この端末では、モデルを部屋に表示できませんでした。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.hint"
 msgid "Move the phone until a ring shows on a table or the floor. Tap to put the piece there."
 msgstr "机や床の上に輪が出るまで、スマートフォンを動かしてください。タップすると、そこに展示品を置きます。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.placed"
 msgid "Walk round it. Tap another place to move it."
 msgstr "周りを歩いてみてください。別の場所をタップすると移動します。"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.expand"
-msgid "Expand"
-msgstr "拡大表示"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.close"
 msgid "Close"
 msgstr "閉じる"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear"
-msgid "Picture only"
-msgstr "画像だけにする"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear.back"
-msgid "Tap or click to bring the controls back."
-msgstr "タップかクリックで操作部が戻ります。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.turn"
-msgid "Drag to turn. Pinch or scroll to zoom."
-msgstr "ドラッグで回転。ピンチかスクロールで拡大。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.person"
-msgid "Drag to move your head."
-msgstr "ドラッグで頭を動かします。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.detail"
-msgid "Drag to look round it. Pinch or scroll to zoom."
-msgstr "ドラッグで見回します。ピンチかスクロールで拡大。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.loading"
-msgid "Loading the 3D model."
-msgstr "3Dモデルを読み込んでいます。"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.note.vanishes"
 msgid "It is night and this piece makes no light of its own."
 msgstr "いまは夜で、この展示品は自分では光りません。"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.town"
-msgid "It is night. The lamps of the town are on the paper, upside down."
-msgstr "今は夜です。町の灯りが、紙の上に上下さかさまに映っています。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.better"
-msgid "This piece is clearer in the dark. Switch the daylight off."
-msgstr "この展示品は暗いほうがよく見えます。日光を消してください。"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.graphics"
 msgid "This browser could not start 3D graphics, so the picture stays still."
 msgstr "このブラウザーでは3Dグラフィックスを開始できなかったため、画像は静止したままです。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.load"
 msgid "The 3D viewer did not load, so the picture stays still. Check the connection and reload."
 msgstr "3Dビューアーを読み込めなかったため、画像は静止したままです。接続を確かめて、再読み込みしてください。"
 
 #: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.canvas"
-msgid "3D model of {name}. Drag or use the arrow keys to turn it, plus and minus to zoom."
-msgstr "{name}の3Dモデル。ドラッグか矢印キーで回転、プラスとマイナスのキーで拡大と縮小。"
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.surface"
-msgid "The lit surface of the {name}, shown flat."
-msgstr "{name}の発光面を平らに表示したもの。"
-
-#: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.no"
 msgid "No."
 msgstr "No."
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.year"
 msgid "Year"
 msgstr "年"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.origin"
 msgid "Origin"
 msgstr "起源"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.status"
 msgid "Status"
 msgstr "現状"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.principle"
 msgid "Principle"
 msgstr "原理"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.properties"
 msgid "Properties"
 msgstr "特性"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.how"
 msgid "How it works"
 msgstr "しくみ"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.good"
 msgid "Good at"
 msgstr "得意なこと"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.bad"
 msgid "Fails at"
 msgstr "苦手なこと"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.look"
 msgid "What to look for"
 msgstr "見どころ"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.fact"
 msgid "Worth knowing"
 msgstr "知っておきたいこと"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.fact.source"
-msgid "Source: {a}{label}{/a}"
-msgstr "出典：{a}{label}{/a}"
-
-#: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sound"
 msgid "Hear it"
 msgstr "音を聞く"
@@ -3222,7 +2964,7 @@ msgid "Unknown artist"
 msgstr "作者不詳"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.sound.credit"
 msgid "Recording: {a}{title}{/a} by {by}, {licence}"
 msgstr "録音：{a}{title}{/a}（{by}、{licence}）"
@@ -3258,19 +3000,19 @@ msgid "The lever of a View-Master, pressed again and again"
 msgstr "View-Masterのレバーを何度も押す音"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sources"
 msgid "Sources"
 msgstr "出典"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.people"
 msgid "People"
 msgstr "人物"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.people"
 msgid "People"
 msgstr "人物"
@@ -3307,30 +3049,6 @@ msgstr "ラベルに名前のある人すべてと、その人が携わった展
 
 #: interface
 #. People page.
-msgctxt "ui.people.show"
-msgid "Show"
-msgstr "表示"
-
-#: interface
-#. People page.
-msgctxt "ui.people.all"
-msgid "Everyone"
-msgstr "全員"
-
-#: interface
-#. People page.
-msgctxt "ui.people.women"
-msgid "Women"
-msgstr "女性"
-
-#: interface
-#. People page. Keep the words in curly brackets as they are.
-msgctxt "ui.people.count"
-msgid "{n} people"
-msgstr "{n}人"
-
-#: interface
-#. People page.
 msgctxt "ui.people.more"
 msgid "Everyone in the collection"
 msgstr "コレクションの人物一覧"
@@ -3360,28 +3078,10 @@ msgid "The portraits are pen drawings made with an AI image model, and the line 
 msgstr "肖像は画像生成AIで描いたペン画で、二つの種類があり、どちらであるかはそれぞれの横の一行に示しています。一つは一枚の絵をもとにした素描で、パブリックドメインまたはオープンライセンスの写真や過去の肖像に従って描き、同じ条件で提供します。もう一つは習作で、写真がすべて誰かの所有物である人物のためのものです。顔は横に名前を挙げた公開元の写真から取り、姿勢と服装は素描独自のもので、それらの写真そのものはここには掲載していません。いずれも解釈であって、記録写真ではありません。"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.aka"
 msgid "Also called: {names}"
 msgstr "別名：{names}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.pieces"
-msgid "Previous and next piece"
-msgstr "前後の展示品"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.back"
-msgid "Back: {name}"
-msgstr "前へ：{name}"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.next"
-msgid "Next: {name}"
-msgstr "次へ：{name}"
 
 #: interface
 #. Archive pictures and films.
@@ -3492,124 +3192,22 @@ msgid "by {author}"
 msgstr "作者：{author}"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.title"
 msgid "Index"
 msgstr "索引"
 
 #: interface
-#. Index page and its filters.
-msgctxt "ui.depot.lead"
-msgid "The whole collection in one list."
-msgstr "コレクション全体を一つの一覧で。"
-
-#: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.head"
 msgid "Index of display technologies"
 msgstr "ディスプレイ技術の索引"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.says"
-msgid "Every piece of the museum in one list, to sort by hall, year or name and to filter by how each one makes its picture."
-msgstr "博物館の展示品すべてを一つの一覧で。展示室、年、名前の順に並べ替え、映像のつくり方で絞り込めます。"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.light"
-msgid "How it makes the picture"
-msgstr "映像のつくり方"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.any"
-msgid "Any"
-msgstr "指定なし"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must"
-msgid "It has to"
-msgstr "条件"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.daylight"
-msgid "Be readable in daylight"
-msgstr "昼の光の下で読める"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.unpowered"
-msgid "Hold its image with the power off"
-msgstr "電源を切っても表示が残る"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.seethrough"
-msgid "Be see-through"
-msgstr "透けて見える"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.depth"
-msgid "Give depth without glasses"
-msgstr "メガネなしで奥行きが出る"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.midair"
-msgid "Put the image in mid-air"
-msgstr "空中に映像が浮かぶ"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.status"
-msgid "Is it still made?"
-msgstr "いまも作られているか"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.order"
-msgid "Order"
-msgstr "並び順"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.hall"
-msgid "By hall"
-msgstr "展示室順"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.year"
-msgid "Oldest first"
-msgstr "古い順"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.name"
-msgid "A to Z"
-msgstr "名前順"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.all"
-msgid "All pieces"
-msgstr "すべての展示品"
-
-#: interface
-#. Index page and its filters. Keep the words in curly brackets as they are.
-msgctxt "ui.depot.count.some"
-msgid "{n} of {total} pieces"
-msgstr "{total}点中{n}点"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.none"
-msgid "Nothing in the collection does all of that. Remove a requirement."
-msgstr "すべての条件を満たす展示品はありません。条件を一つ外してください。"
+msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
+msgstr "博物館のすべての展示を一覧にしました。名前、作った人、年、画像の作り方で探せます。"
 
 #: interface
 #. About page.
@@ -3774,220 +3372,22 @@ msgid "The building is imagined. The view from its windows is of a real place: M
 msgstr "建物は架空のものです。窓からの眺めは実在の場所、マンレザの町とその向こうのモンセラート山で、公開されている地図と測量データから作った3Dモデルを写したものです。山は、そこから見える大きさの2倍に描いてあります。"
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.title"
-msgid "Walk the museum"
-msgstr "館内を歩く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.lead"
-msgid "Seven halls. Walk through them in order, or go straight to a piece."
-msgstr "七つの展示室。順に歩いて回ることも、展示品へ直接行くこともできます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.loading"
-msgid "Opening the hall."
-msgstr "展示室を開いています。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail.graphics"
-msgid "This browser could not start 3D graphics, so the hall stays a picture. Every hall is also a page: the numbers at the top lead to them."
-msgstr "このブラウザでは3Dグラフィックスを開始できなかったため、展示室は静止画のままです。どの展示室もページとして見られます。上の番号から進んでください。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail"
-msgid "The hall did not load. Check the connection and reload. Every piece is also in the index."
-msgstr "展示室を読み込めませんでした。接続を確かめて、再読み込みしてください。展示品はすべて索引にもあります。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.start"
-msgid "Start the walk"
-msgstr "歩きはじめる"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.still"
-msgid "The first hall of the museum: pieces on concrete blocks beside tall windows, and the doorway to the next hall."
-msgstr "博物館の最初の展示室。高い窓のそばのコンクリートの台座に展示品が並び、次の展示室への出入口が見えます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.canvas"
-msgid "The halls of the museum, with every piece on its block. Arrow keys walk and turn. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you."
-msgstr "博物館の展示室。展示品はそれぞれ台座に載っています。矢印キーで歩き、向きを変えます。NとPで次と前の展示品へ。1から7のキーで各展示室へ。Enterで目の前の展示品を開きます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.keys"
-msgid "Drag to look around. Scroll to zoom. Click a piece to go to it."
-msgstr "ドラッグで見回します。スクロールで拡大。展示品をクリックすると、そこへ行きます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.touch"
-msgid "Drag to look around, pinch to zoom. Tap a piece to go to it, or tap the floor to walk there."
-msgstr "ドラッグで見回し、ピンチで拡大します。展示品をタップするとそこへ行き、床をタップするとそこまで歩きます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.keys"
-msgid "Arrow keys, or W, A, S and D, walk and turn. Shift walks fast. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you. A click on a piece or on the floor takes you there. Plus and minus zoom. Shift and a drag slides you sideways."
-msgstr "矢印キーかW、A、S、Dで歩き、向きを変えます。Shiftで速く歩きます。NとPで次と前の展示品へ。1から7のキーで各展示室へ。Enterで目の前の展示品を開きます。展示品や床をクリックすると、そこへ移動します。プラスとマイナスで拡大、縮小。Shiftを押しながらドラッグすると横に移動します。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.in"
-msgid "Zoom in"
-msgstr "拡大"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.out"
-msgid "Zoom out"
-msgstr "縮小"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.open"
-msgid "{name}: open its page"
-msgstr "{name}：ページを開く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.prev"
-msgid "Previous piece"
-msgstr "前の展示品"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.next"
-msgid "Next piece"
-msgstr "次の展示品"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.goto"
-msgid "Go to a piece"
-msgstr "展示品へ行く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.plan"
-msgid "Plan of the museum"
-msgstr "館内図"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.pad"
-msgid "Walking"
-msgstr "歩行"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.walk"
-msgid "Walk"
-msgstr "歩く"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.near"
 msgid "Look closer"
 msgstr "近くで見る"
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.near.back"
-msgid "Back to the hall"
-msgstr "展示室に戻る"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who"
-msgid "People of this piece"
-msgstr "この展示品の人々"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.who.more"
-msgid "{n} more"
-msgstr "ほか{n}人"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.back"
-msgid "Back to the list"
-msgstr "一覧に戻る"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.page"
-msgid "Open the full page"
-msgstr "ページ全体を開く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.forward"
-msgid "Walk forward"
-msgstr "前へ歩く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.back"
-msgid "Step back"
-msgstr "一歩下がる"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.left"
-msgid "Turn left"
-msgstr "左を向く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.right"
-msgid "Turn right"
-msgstr "右を向く"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr"
 msgid "Enter with a headset"
 msgstr "ヘッドセットで入る"
 
 #: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr.fail"
 msgid "The headset did not start."
 msgstr "ヘッドセットを開始できませんでした。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.piece"
-msgid "See it in its hall"
-msgstr "展示室で見る"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hall"
-msgid "Walk this hall"
-msgstr "この展示室を歩く"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.label"
-msgid "Trail"
-msgstr "順路"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.none"
-msgid "Every piece"
-msgstr "すべての展示品"
 
 #: interface
 #. A trail is a route through the halls.
@@ -4000,12 +3400,6 @@ msgstr "女性"
 msgctxt "ui.trail.black"
 msgid "Black inventors and artists"
 msgstr "黒人の発明家と芸術家"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.walk"
-msgid "Walk this trail"
-msgstr "この順路を歩く"
 
 #: interface
 #. A trail is a route through the halls.
@@ -4027,39 +3421,15 @@ msgstr "ガイドツアー"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.take"
-msgid "Take the guided tour"
-msgstr "ガイドツアーに参加する"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.tour.spoken"
-msgid "With a spoken guide, about {n} minutes"
-msgstr "音声ガイド付き、約{n}分"
-
-#: interface
-#. Interface.
 msgctxt "ui.tour.follow"
 msgid "Take the tour in the halls"
 msgstr "展示室でツアーをたどる"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.start"
-msgid "Start the tour"
-msgstr "ツアーを始める"
-
-#: interface
-#. Interface.
 msgctxt "ui.tour.leave"
 msgid "Leave the tour"
 msgstr "ツアーを終える"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.prev"
-msgid "Previous stop"
-msgstr "前のスポット"
 
 #: interface
 #. Interface.
@@ -4078,24 +3448,6 @@ msgstr "ガイドを聞く"
 msgctxt "ui.tour.pause"
 msgid "Pause the guide"
 msgstr "ガイドを一時停止"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.sound"
-msgid "Audio guide"
-msgstr "音声ガイド"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.captions"
-msgid "Captions"
-msgstr "字幕"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.line"
-msgid "The stops of the tour"
-msgstr "ツアーのスポット"
 
 #: interface
 #. Interface. Keep the words in curly brackets as they are.
@@ -4122,12 +3474,6 @@ msgid "What the guide says"
 msgstr "ガイドの言葉"
 
 #: interface
-#. Interface.
-msgctxt "ui.tour.whole"
-msgid "The whole tour on one page"
-msgstr "ツアー全体を一ページで"
-
-#: interface
 #. About page.
 msgctxt "ui.about.tour"
 msgid "The guided tour was written for this museum. It adds no facts to the labels, only the thread from one to the next. Where it can be heard, the voice is synthetic: it is made with ElevenLabs from the words shown beside it."
@@ -4146,7 +3492,7 @@ msgid "Nothing at this address"
 msgstr "このアドレスには何もありません"
 
 #: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.offline"
 msgid "That language needs a connection the first time it is chosen."
 msgstr "この言語は、初めて選ぶときに接続が必要です。"
@@ -4188,22 +3534,10 @@ msgid "On an iPhone or iPad, tap Share in Safari, then Add to Home Screen."
 msgstr "iPhoneやiPadでは、Safariで「共有」をタップし、続けて「ホーム画面に追加」をタップします。"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.share"
 msgid "Share"
 msgstr "共有"
-
-#: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.line"
-msgid "Trail: {name}"
-msgstr "順路: {name}"
-
-#: interface
-#. People page.
-msgctxt "ui.people.jump"
-msgid "Go to hall"
-msgstr "展示室へ"
 
 #: interface
 #. Interface.
@@ -4260,7 +3594,7 @@ msgid "Record"
 msgstr "記録"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.copied"
 msgid "Address copied"
 msgstr "アドレスをコピーしました"
@@ -4326,28 +3660,10 @@ msgid "Three pieces in three minutes"
 msgstr "3分で見る3つの展示品"
 
 #: interface
-#. Interface.
-msgctxt "ui.visit.lead"
-msgid "One display that moves real flaps, one that makes its own light and one that borrows the light of the room."
-msgstr "本物のフラップを動かすもの、自分で光るもの、周囲の光を借りるもの。"
-
-#: interface
 #. Interface. Keep the words in curly brackets as they are.
 msgctxt "ui.visit.step"
 msgid "Short visit, {n} of {of}"
 msgstr "短い見学 {n}/{of}"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.visit.next"
-msgid "Next: {name}"
-msgstr "次へ: {name}"
-
-#: interface
-#. Interface.
-msgctxt "ui.visit.finish"
-msgid "Finish the visit"
-msgstr "見学を終える"
 
 #: interface
 #. Interface.

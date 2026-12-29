@@ -33,7 +33,7 @@ Each label explains how the display works, what it does well and where it fails.
 
 [![Inside the museum. Green and blue lines run between the exhibits towards the next hall.](public/walk-day-1600.webp)](https://altdisplays.com/#walk)
 
-[Walk through the halls](https://altdisplays.com/#walk) with the arrow keys or the controls on your phone. Tap an exhibit to inspect it, or follow a guide to meet the [people behind the displays](https://altdisplays.com/people/).
+[Come in](https://altdisplays.com/) and go from one exhibit to the next. Step up to any of them, turn it round, look closer and make it dark, or follow a guide to meet the [people behind the displays](https://altdisplays.com/people/).
 
 * 🟢 **[Women in the museum](https://altdisplays.com/#tour-women)** · Elma Farnsworth welded parts of early television tubes. Her face was among the first images her team transmitted. [Read the tour](https://altdisplays.com/tour/women/).
 * 🔵 **[Black inventors and artists](https://altdisplays.com/#tour-black)** · How did Marie Van Brittan Brown and Albert Brown use a television to see who was at their door? [Read the tour](https://altdisplays.com/tour/black/).

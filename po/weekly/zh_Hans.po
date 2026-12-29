@@ -11,16 +11,10 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: interface
-#. Entrance page.
+#. About page.
 msgctxt "ui.entrance.week"
 msgid "Exhibit of the Week"
 msgstr "本周展品"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.thisWeek"
-msgid "This week"
-msgstr "回到本周"
 
 #: hall-1/split-flap
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.

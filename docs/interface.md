@@ -1,0 +1,81 @@
+# The interface
+
+[Back to the handbook](handbook.md)
+
+The museum has one place, the hall, and one row of keys. This page says how the screens fit together, what holds on every one of them, and how it is tested.
+
+## The screens
+
+| Screen | Address | Keys, from the left |
+| --- | --- | --- |
+| The door | `./` | Find an object, Choose a hall, Language, About this museum. "Come in" is on the picture |
+| In front of an object | `#walk-<object>`, `hall/2/` | Way out, Look closer, Make it dark, Next object. "Step up to it" is on the picture |
+| Stepped up to it | `piece/<object>/` | Step back, Look closer, Make it dark, Next object. "Touch it to turn it" is on the picture |
+| Looking closer | `piece/<object>/?view=<place>` | The same. "Touch it for another look" is on the picture where there is another |
+| Lists | `index/`, `#halls`, `#language`, `people/` | Go back |
+| Pages to read | `#more-<object>`, `person/<name>/`, `tour/<tour>/`, `about/`, `#settings`, `#credits` | Go back |
+| A guided tour, the short visit | `#tour-women-<stop>`, `#visit-<object>` | As in the hall, with "Leave the tour" and "Next stop" |
+
+The words of an object stand below its picture. "Who made it, and sources" is below the words. It holds the people, the facts in short, sounds, archive pictures, sources, sharing, printing, embedding and "In your room". The key for a headset stands below it where there is one. About this museum leads to the guided tours, the short visit, the exhibit of the week, the people, the teachers' page and the settings. The settings hold low power, installing, offline use and the list of keyboard keys.
+
+## One step at a time
+
+Where a visitor is follows from the address and from the entry of the browser's history, and from nothing else (`src/place.ts`). A key writes the next place there, and `src/building.ts` brings the hall to it. So three things always agree: the Step back key, the back button of a phone, and a link from outside.
+
+- Each step nearer is one entry. The back button gives them back one by one: closer, up, the object before, the door.
+- Next object first gives back the steps towards the object it leaves. No press of the back button is then wasted on a close-up of an object already left.
+- Next object always shows the new object from the top of the page.
+
+## Turning and looking closer
+
+`src/turning.ts` holds both.
+
+- One press on the object, or on the key on the picture, turns it until its back is in full view, from wherever it had been turned to. The next press brings the front.
+- A swipe turns the object. A swipe across the object from in front of it steps up to it first.
+- Look closer goes to the widest of the object's own close-ups that is nearer than where the visitor is, then the next, and then brings the picture nearer. It never goes further away.
+
+## Limits
+
+They hold on every screen, on a phone of 390 by 844 and of 320 by 640, on its side, on a computer, in every language and with text at 200%:
+
+- at most 9 controls in view at the door and in lists, and 7 in the hall and at an object
+- a control is at least 48 by 48 px and has a word that can be seen
+- text is at least 16 px, with a contrast of at least 4.5 to 1
+- nothing is cut off, and nothing covers something else
+
+`npm run limits` measures all of it on a built copy. Where the words of a language do not fit one row of keys, the keys stand in two rows (`lay` in `src/frame.ts`).
+
+## The door picture
+
+The picture on the door is taken by `npm run door` with the names left off its signs. The page letters them in the language in use (`src/door-signs.ts`), so one picture serves every language.
+
+## Checks in a browser
+
+After a build, with `npm run preview` running:
+
+- `node scripts/visitor-check.mjs` goes through the museum as a visitor does
+- `npm run limits` measures the screens
+- `node --import tsx scripts/classroom.mjs` checks the teachers' pages, the pupils' pages and what they print
+
+## What the 3D side is asked for
+
+The interface was built without touching `src/three`. These are the things it needs from there. None of them stops it from working today.
+
+1. **Opening the hall.** `src/open-hall.ts` is the one place that opens it. `prepareHall` and `enter` of the branch `perf/hall` go there: the hall can then be got ready behind the picture of the door, since `door()` in `src/building.ts` knows the object that "Come in" leads to, the first one. The picture of the door is now `public/door-*.webp`, taken from the same place with the same lens as `walk-*.webp`.
+2. **The places of an object.** `src/turning.ts` reads three things that `Look` keeps to itself: the object's views, the scale of its root, and what becomes of it at night. A method on `Look` that gives the width of the picture now, the width of each view, and `inDark` would do.
+3. **A turn by a set angle that eases by itself.** The page now nudges the camera a little on each frame.
+4. **How near stepping up brings the visitor.** On a phone the usual place to see a tall object is further off than the aisle, so "Step up to it" made it smaller. `comeUp` in `src/turning.ts` corrects that from outside. The right place for it is `CLOSE` in `gallery.ts`.
+5. **Whether an object has a back worth seeing.** Some are only a block and a wall from behind.
+6. **What can go once this is merged.** `Stage.beyond`, `Stage.matchStill`, `Stage.setStereo` and the rest of `stage.ts` that only the page of a single piece used. The posters and the review of the models still need `Stage`.
+
+## The 3D glasses
+
+They wait for the work on the speed of the hall, which is changing the same lines. This is what is settled and where it goes.
+
+- **The key** stands between "Make it dark" and "Next object", in the hall, at an object and up close: `act: 'glasses'`, a pair of glasses as its sign and the words `stage.stereo`. It shows its state with `aria-pressed`, which the stylesheet already draws as a filled key. When it goes on, the line under the picture shows `stage.stereo.on`. The row of keys has been measured with a fifth key as wide as this one, in every language.
+- **The state** is kept in `localStorage` under `glasses`, so it holds from object to object, in every hall and on later visits.
+- **Where it is drawn.** `Gallery` gets one method, `glasses(on)`. On `perf/hall` the scene is drawn for one eye in one place, `eyeful(cam)`, which `draw()` calls. With the glasses on, `draw()` hands `eyeful` to `Anaglyph.render` once for each eye, so the floor's mirror is prepared for each of them. The `Anaglyph` is made the first time the key goes on, and is disposed of when it goes off: until then nothing extra is created or drawn.
+- **Focus.** What lies at the focus lands on the screen itself. In the hall that is the block in front of the visitor. Up close it is the target of the look. The focus is one number that moves towards its aim a little on each frame, and while the visitor steps up or back it is mixed with the same easing as the camera (`close.t`). So the depth never jumps.
+- **The eyes** are `min(0.065, focus / 30)` metres apart. The hall is measured in metres, so 65 mm is the distance of real eyes. `Anaglyph` now allows up to 0.3, and that limit has to come down.
+- **Off for a while** in a headset and in "In your room", and back on afterwards: `enterVR` and its `onEnd` in the gallery, and `showInRoom` in `src/reading.ts`.
+- **Every object is looked at with them on**, by day and by night, and those that look wrong are listed. The key is not hidden on them.

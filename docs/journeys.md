@@ -2,6 +2,11 @@
 
 > A review of the live site as it stood on the morning of 22 November 2026, kept as it was written. Several of its findings have been acted on since: a short visit, a page of its own for every piece with a picture a chat can show, the whole museum kept on request, an author and a licence on About, and a cookieless counter of page views, named on About. That counter, Cloudflare Web Analytics, is the one request the published museum now makes to another host: where the review says there is none, a note in brackets says so. The pictures it names by file were taken for the review and are not in the repository.
 
+> **Decided since, by the owner, on 29 December 2026.** Both change what this review describes.
+>
+> 1. **One place.** Design B, "the building", is the only experience. There is one hall. A visitor comes in through the door, steps up to an object and steps back. The pages of single pieces, of halls and of the walk are gone, and their addresses open the hall at the same object. So the findings below about two museums joined by one link, about eight phrases that lead into the walk, and about pages and walk side by side no longer apply. [How the interface works](interface.md) describes what took their place.
+> 2. **The 3D glasses are always there.** The row under "Decisions for the owner" that asks whether red and cyan glasses belong to every piece or to hall 7 only is settled: they are a key in the hall, for every object, in the same place. It is off until a visitor turns it on, and then stays on.
+
 Reviewer "pm", 22 November 2026. Rests on the live site, walked with Playwright on a phone (390 x 844, touch) and a desk (1440 x 900), and on the source as cloned today. Pictures are in `shots/`. Numbers are in Appendix A.
 
 The live site was redeployed twice while I worked, at 15:06 and at 15:59 GMT. The first of those added the app manifest and a service worker. The findings on the entrance, the phone header, Back, the Index, printing, the link preview and the tour's card and words were checked again on the 15:59 build (78cb17c615a6) and still hold. The offline and no-3D findings, the tour's address on a phone, coming back to the walk and the walk's weight were measured on the 15:06 build. The pictures of the tour on a phone are from the build before that.
@@ -187,7 +192,7 @@ Walked: hall 5 at night is a lesson in one picture (`j8-hall5-night-desk.png`). 
 | Measuring | Nothing on the site. A cookieless counter named in About (chosen on 14 December 2026: Cloudflare Web Analytics). Own event counts. |
 | Licence | CC BY. CC BY-SA, like most archive pictures. All rights reserved, with leave for classrooms. |
 | Offline | What was seen, and say so. Or the whole museum on request. |
-| "3D glasses" | Every piece, or hall 7 only. |
+| "3D glasses" | Every piece (chosen on 29 December 2026). Or hall 7 only. |
 | Home-screen name | "Museum", or a name that says which. |
 
 ## Appendix A. Numbers
