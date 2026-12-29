@@ -14,9 +14,9 @@ The museum has one place, the hall, and one row of keys. This page says how the 
 | Looking closer | `piece/<object>/?view=<place>` | The same. "Touch it for another look" is on the picture where there is another |
 | Lists | `index/`, `#halls`, `#language`, `people/` | Go back |
 | Pages to read | `#more-<object>`, `person/<name>/`, `tour/<tour>/`, `about/`, `#settings`, `#credits` | Go back |
-| A guided tour, the short visit | `#tour-women-<stop>`, `#visit-<object>` | As in the hall, with "Leave the tour" and "Next stop" |
+| A guided tour, the short visit | `#tour-women-<stop>`, `#visit-<object>` | As in the hall, with "Leave the tour" and "First stop" or "Next stop" |
 
-The words of an object stand below its picture. "Who made it, and sources" is below the words. It holds the people, the facts in short, sounds, archive pictures, sources, sharing, printing, embedding and "In your room". The key for a headset stands below it where there is one. About this museum leads to the guided tours, the short visit, the exhibit of the week, the people, the teachers' page and the settings. The settings hold low power, installing, offline use and the list of keyboard keys.
+The words of an object stand below its picture. "Who made it, and sources" is below the words. It holds the people, the facts in short, sounds, archive pictures, sources, sharing, printing, embedding and "In your room". The key for a headset stands below it where there is one. About this museum leads to the guided tours, the short visit, the exhibit of the week, the people, the teachers' page and the settings. The settings hold day and night, low power, installing, offline use and the list of keyboard keys.
 
 ## One step at a time
 
@@ -25,6 +25,7 @@ Where a visitor is follows from the address and from the entry of the browser's 
 - Each step nearer is one entry. The back button gives them back one by one: closer, up, the object before, the door.
 - Next object first gives back the steps towards the object it leaves. No press of the back button is then wasted on a close-up of an object already left.
 - Next object always shows the new object from the top of the page.
+- From in front of an object, Look closer steps up to it and goes on to its first close-up: two entries.
 
 ## Turning and looking closer
 
@@ -32,6 +33,7 @@ Where a visitor is follows from the address and from the entry of the browser's 
 
 - One press on the object, or on the key on the picture, turns it until its back is in full view, from wherever it had been turned to. The next press brings the front.
 - A swipe turns the object. A swipe across the object from in front of it steps up to it first. A quick swipe goes on by itself until the back, or the front, faces the visitor. A finger that is held still before it is let go leaves the object as it is.
+- With a keyboard, the left and right arrows turn the object a quarter of the way round, after stepping up to it where the visitor has not yet. N and P go to the next object and the one before.
 - Look closer goes to the widest of the object's own close-ups that is nearer than where the visitor is, then the next, and then brings the picture nearer. It never goes further away.
 
 ## Limits
