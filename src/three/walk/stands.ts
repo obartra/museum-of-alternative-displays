@@ -467,12 +467,12 @@ export class Stands {
         }
       }
     }
-    if (this.settled > 4 && this.count.live) this.stash(NEAR);
+    if (this.settled >= 2 && this.count.live && this.stands.every((s) => s.dist >= NEAR || !!s.near[this.lastDay ? 'day' : 'night'])) for (let i = 0; i < 4; i++) this.stash(NEAR);
   }
 
   private stashed = new Set<string>();
   /**
-   * Keep the pictures of the other light at hand, one at a time, once there is nothing else to fetch: on the device, and not on
+   * Keep the pictures of the other light at hand, a few at a time, as soon as those of this one are there: on the device, and not on
    * the graphics card. The switch then turns the hall also where the line has gone meanwhile.
    */
   private stash(near: number): void {
