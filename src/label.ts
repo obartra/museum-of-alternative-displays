@@ -38,6 +38,12 @@ function withPlaces(id: string, text: string): string {
   return html;
 }
 
+/** The places to stand that the label does not name, as buttons after it. */
+function otherPlaces(id: string, text: string): string {
+  const rest = viewsOf(id).filter((v) => v.kind === 'person' && !text.includes(said.view(id, v).label));
+  return rest.length ? `<p class="places">${rest.map((v) => `<button type="button" class="inline" data-view="${v.id}">${esc(said.view(id, v).label)}</button>`).join(' ')}</p>` : '';
+}
+
 const notesOf = (id: string): Note[] => (trial && classroom ? classroom.notesFor(school(), id) : []);
 /** Everything the words of an object rest on, each source once. */
 export function sourcesOf(id: string): Source[] {
@@ -52,7 +58,7 @@ export function wordsHtml(id: string): string {
   return `<img class="on-paper print-picture" src="${poster(id, 760, true)}" srcset="${posterSet(id, true)}" sizes="400px" alt="" loading="${trial ? 'eager' : 'lazy'}">
 <p class="lead">${esc(x.lead)}</p>
 ${trial && classroom ? classroom.classLine(school(), id, notes) : ''}
-<section><h2>${tx('piece.look')}</h2><p>${withPlaces(id, x.look)}</p></section>
+<section><h2>${tx('piece.look')}</h2><p>${withPlaces(id, x.look)}</p>${otherPlaces(id, x.look)}</section>
 <section><h2>${tx('piece.how')}</h2>${x.how.map((par) => `<p>${esc(par)}</p>`).join('')}</section>
 <section><h2>${tx('piece.good')}</h2>${list(x.good)}</section>
 <section><h2>${tx('piece.bad')}</h2>${list(x.bad)}</section>

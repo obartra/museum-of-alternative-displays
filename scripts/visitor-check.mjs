@@ -43,6 +43,9 @@ try {
   await is(page, 'and comes nearer each time', (s) => s.up === '3');
   await key(page, 'back'); await rest(page);
   await is(page, 'Step back goes one step', (s) => s.up === '2');
+  await page.locator('.chip').click(); await rest(page, 5000);
+  await is(page, 'a press on the picture up close shows the whole object, from behind', (s) => s.up === '1' && s.say === 'You are looking at the back.' && s.chip === 'Touch it to turn it');
+  await key(page, 'closer'); await rest(page, 2500);
   await page.goBack(); await rest(page);
   await is(page, 'and so does the back button', (s) => s.up === '1');
   await key(page, 'closer'); await rest(page);

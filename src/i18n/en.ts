@@ -42,7 +42,6 @@ export const en = {
   'key.light': 'Make it light',
   'key.next': 'Next object',
   'key.turn': 'Touch it to turn it',
-  'key.look': 'Touch it for another look',
   'key.more': 'Who made it, and sources',
   'key.print': 'Print',
   'key.ready': 'Getting it ready',

@@ -119,6 +119,8 @@ function enter(first: At): void {
   let front = 28, up = false, borrowed = false;
   /** From in front of an object, Look closer steps up to it and then goes on to its first close-up: two steps, which the back button undoes one by one. */
   let further: string | boolean = false;
+  /** What the visitor asked for from up close, to be done once the whole object is in front of them again. */
+  let turning: 'round' | 1 | -1 | undefined;
   /** The object a step has just sent the visitor to. Until they are there, the ones they pass are not arrivals. */
   let aiming = '', aimed = 0;
 
@@ -184,9 +186,7 @@ function enter(first: At): void {
     const part = tour ? (now.by as { part: TourPart }).part.id : '';
     setKey('next', t(part === 'start' ? 'tour.first' : part && part !== 'end' ? 'tour.next' : 'key.next'), 'next');
     chip.hidden = state === 'opening' || state === 'flat';
-    const other = near && now.up >= 2 ? viewsOf(now.id).length > 1 : true;
-    if (near && !other) chip.hidden = true;
-    const [word, pict] = state === 'asks' ? [t('stage.start'), 'play' as const] : !near ? (astray ? [t('key.return'), 'back' as const] : [t('key.up'), 'up' as const]) : now.up === 1 ? [t('key.turn'), 'turn' as const] : [t('key.look'), 'turn' as const];
+    const [word, pict] = state === 'asks' ? [t('stage.start'), 'play' as const] : !near ? (astray ? [t('key.return'), 'back' as const] : [t('key.up'), 'up' as const]) : [t('key.turn'), 'turn' as const];
     chip.innerHTML = `${icon(pict)}<span>${esc(word)}</span>`;
     box.dataset.up = String(Math.min(3, now.up));
     box.dataset.state = state;
@@ -221,12 +221,12 @@ function enter(first: At): void {
       if (mine !== turn || !alive || g.closeTo !== now.id) return;
       up = true; front = sideOf(g.look); approach();
       if (held) { g.look.grab(held); held = undefined; }
-      if (quarter) { const way = quarter as 1 | -1; quarter = 0; window.setTimeout(() => { if (alive && mine === turn && up && now.up === 1) arrow(way); }, still() ? 0 : 900); }
       if (flung) { const way = flung; flung = 0; window.setTimeout(() => { if (alive && mine === turn && up && now.up === 1) goOn(way, 0); }, 900); }
       // once the visitor has arrived in front of it
       if (further && now.up === 1) window.setTimeout(() => { if (alive && mine === turn && further && up && now.up === 1) { const view = further; further = false; if (view === true) closer(); else nearer(view as string); } }, still() ? 0 : 900);
     }
     if (now.up === 1) { if (was && was.up > 1 && !away) { g.look.goHome(); approach(); } } else if (now.view && (!was || away || was.view !== now.view || was.up > now.up || g.look.inView !== now.view)) goPlace(now.id, now.view, g.look);
+    if (now.up === 1 && turning) { const how = turning; turning = undefined; window.setTimeout(() => { if (alive && mine === turn && up && now.up === 1) { if (how === 'round') touch(); else arrow(how); } }, still() ? 0 : 900); }
     // an entry of the history that came nearer without going to another place
     if (now.up > 1 && was && was.up < now.up && was.view === now.view && was.id === now.id) zoomIn(g.look);
     sayPlace();
@@ -241,7 +241,7 @@ function enter(first: At): void {
     if (asked === 'on' || asked === 'off') { borrowed = true; if (isDay() !== (asked === 'on')) setDay(asked === 'on', false); } else if (borrowed) { borrowed = false; ownLight(); }
   };
   move = (to) => {
-    if (to.up !== 1) further = false;
+    if (to.up !== 1) { further = false; turning = undefined; }
     const was = now, other = to.id !== was.id;
     now = to;
     if (other || to.up !== was.up || nameBy(to) !== nameBy(was)) { if (other || nameBy(to) !== nameBy(was)) toTop(); else if (box.getBoundingClientRect().top < -40 || say.getBoundingClientRect().top < 0) toTop(true); }
@@ -284,15 +284,19 @@ function enter(first: At): void {
     if (now.by && 'visit' in now.by) return leaveTo(now.by.visit + 1 < visit.length ? `visit-${visit[now.by.visit + 1]}` : 'visit-end');
     leaveTo(`walk-${nextOf(now.id)}`);
   };
-  /** The object was touched: step up to it, turn it round or, up close, see another of its places. */
+  /** The object was touched: step up to it, or turn it round. From up close it is seen whole again first, since it cannot be turned from there. */
   const touch = () => {
     if (state === 'asks') return void open();
     if (state !== 'live' || !hall) return;
     if (now.up === 0) { if (astray) { goPiece(false); astray = false; return sign(); } return nearer(); }
     if (!up) return;
     if (now.up === 1) { speakLine(''); return void turnRound(hall.look, front).then(() => { if (alive && now.up === 1) sided(); }); }
-    const all = viewsOf(now.id), i = all.findIndex((v) => v.id === now.view);
-    if (all.length > 1) stepTo(here(), { step: { ...stepNow(), up: 2, view: all[(i + 1) % all.length].id }, replace: true });
+    turning = 'round'; whole();
+  };
+  /** Back from a close-up to the whole object, giving back the steps that came nearer. */
+  const whole = () => {
+    const n = now.up - 1;
+    if (!alone && (stepNow().soft ?? 0) >= n) history.go(-n); else stepTo(here(), { step: { up: 1 }, replace: true });
   };
   acts({
     back, closer, next, touch,
@@ -321,7 +325,7 @@ function enter(first: At): void {
     // the look's own beginning of a swipe that it takes over
     if (!e.isTrusted) return;
     press = held = swipe = undefined; flung = 0;
-    if (e.isPrimary && state === 'live' && now.up < 2 && !(e.target as Element).closest('button')) swipe = { id: e.pointerId, from: e.clientX, x: e.clientX, at: e.timeStamp, began: e.timeStamp, moves: 0, side: now.up && hall ? sideOf(hall.look) : 0 };
+    if (e.isPrimary && state === 'live' && !(e.target as Element).closest('button')) swipe = { id: e.pointerId, from: e.clientX, x: e.clientX, at: e.timeStamp, began: e.timeStamp, moves: 0, side: now.up && hall ? sideOf(hall.look) : 0 };
     if (!e.isPrimary || state !== 'live' || astray || now.up || (e.target as Element).closest('button')) return;
     const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     if (x > 0.12 && x < 0.88 && y > 0.18 && y < 0.8) press = { id: e.pointerId, x: e.clientX, y: e.clientY };
@@ -344,7 +348,8 @@ function enter(first: At): void {
     if (held?.pointerId === e.pointerId) held = undefined;
     const s = swipe;
     swipe = undefined;
-    if (s && s.id === e.pointerId && e.type === 'pointerup' && now.up === 1 && !still() && Math.abs(s.x - s.from) >= 60 && e.timeStamp - s.at < Math.max(120, 2.5 * (s.at - s.began) / s.moves)) {
+    if (s && s.id === e.pointerId && e.type === 'pointerup' && now.up > 0 && !still() && Math.abs(s.x - s.from) >= 60 && e.timeStamp - s.at < Math.max(120, 2.5 * (s.at - s.began) / s.moves)) {
+      if (now.up > 1) { if (up) touch(); return; }
       const way = s.x > s.from ? -1 : 1;
       if (up) goOn(way, s.side); else flung = way;
       return;
@@ -362,13 +367,12 @@ function enter(first: At): void {
 
   // ---------- keys ----------
   /** An arrow does with the object what a swipe does: from in front of it the visitor steps up first, and each press is a quarter of the way round. */
-  let quarter = 0;
   const arrow = (way: 1 | -1) => {
     if (state !== 'live' || !hall) return;
     if (box.getBoundingClientRect().bottom < 60) toTop(true);
-    if (!now.up) { quarter = way; return nearer(); }
+    if (!now.up) { turning = way; return nearer(); }
     if (!up) return;
-    if (now.up > 1) { hall.look.nudge(way * 20, 0); return; }
+    if (now.up > 1) { turning = way; return whole(); }
     speakLine(''); void turnBy(hall.look, way * 90).then(() => { if (alive && now.up === 1) sided(); });
   };
   const sided = () => { box.dataset.side = fromBehind(hall!.look) ? 'back' : 'front'; sayPlace(); };
