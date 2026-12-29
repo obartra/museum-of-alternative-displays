@@ -26,7 +26,7 @@ export function thumb(id: string, hallColour: string, lightsOn: boolean, size = 
         const make = builders[id];
         if (!make) return resolve('');
         stage.setPiece(id, make, hallColour, shot?.no ?? pieceById(id)?.hall);
-        stage.setLights(lightsOn, true);
+        stage.setLights(lightsOn);
         if (shot?.view) stage.look.goView(shot.view, viewsOf(id).find((v) => v.id === shot.view)?.kind === 'detail');
         else if (shot?.az !== undefined) stage.look.goTo(shot.az, shot.el ?? 10, shot.zoom ?? 1);
         const url = stage.snapshot();
