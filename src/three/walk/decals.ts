@@ -26,7 +26,7 @@ export interface DecalOptions {
  * and the wall shows through where there is none. The ink is lit as the wall is, so it darkens with it at night.
  * Nothing hangs for a person without a portrait, nor a portrait that may only be shown at the size of a label.
  */
-export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[]; hanging: () => boolean } {
+export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[]; hanging: (near?: number) => boolean } {
   // a portrait is four wide to five tall, and its two lines of text take a third of its width more. Up to four hang
   // in the two metres of wall that a piece has, so three are a little smaller than one or two, and four smaller
   // again. Four with a stretch of wall to themselves spread over all of it that their own model leaves in view.
@@ -65,7 +65,9 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
    * What is drawn and not yet on the sheet. Each piece of it is handed to the graphics card by itself, a few to a picture:
    * the whole sheet is tens of megabytes, and handing all of it over for each portrait that arrives holds up the page.
    */
-  const waiting: (() => THREE.DataTexture)[] = [], where: THREE.Vector2[] = [];
+  const waiting: { at: THREE.Vector2; along: number; make: () => THREE.DataTexture }[] = [];
+  /** Where along the hall the visitor was last seen, and whether the wall near them has been up once. */
+  let from = 0, open = false;
   /** Take what is on the desk, as ink, to its place on the sheet. A picture handed over as plain numbers starts at the bottom. */
   const lift = (x: number, y: number, h: number, ink: (v: number) => number): THREE.DataTexture => {
     const from = c.getImageData(0, 0, CW, h).data, part = new Uint8ClampedArray(CW * h * 2);
@@ -74,14 +76,13 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     for (let r = 0; r < h; r++) all.set(part.subarray(r * CW * 2, (r + 1) * CW * 2), ((H - y - h + r) * W + x) * 2);
     return new THREE.DataTexture(part, CW, h, THREE.RGFormat);
   };
-  const add = (x: number, y: number, h: number, draw: () => void, ink: (v: number) => number) => {
-    where.push(new THREE.Vector2(x, H - y - h));
-    waiting.push(() => { c.fillStyle = '#000'; c.fillRect(0, 0, CW, PH); draw(); return lift(x, y, h, ink); });
+  const add = (along: number, x: number, y: number, h: number, draw: () => void, ink: (v: number) => number) => {
+    waiting.push({ along, at: new THREE.Vector2(x, H - y - h), make: () => { c.fillStyle = '#000'; c.fillRect(0, 0, CW, PH); draw(); return lift(x, y, h, ink); } });
   };
   const pos: number[] = [], uv: number[] = [], idx: number[] = [], hung: Hung[] = [];
   list.forEach((d, i) => {
     const cx = (i % COLS) * CW, cy = Math.floor(i / COLS) * CH, k = CW / 256;
-    add(cx, cy + PH, CH - PH, () => {
+    add(d.x, cx, cy + PH, CH - PH, () => {
       c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
       fit(d.name, (px) => `700 ${px}px ${o.text}`, 31 * k, 13 * k); c.fillText(d.name, CW / 2, 28 * k);
       c.fillStyle = '#b4b4b4';
@@ -89,7 +90,7 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     }, (v) => v);
     const img = new Image();
     // the drawing's paper counts as no ink at all and its darkest line as full ink
-    img.onload = () => add(cx, cy, PH, () => c.drawImage(img, 0, 0, CW, PH), (v) => 255 - Math.max(0, Math.min(255, ((v - 16) * 255) / 216)));
+    img.onload = () => add(d.x, cx, cy, PH, () => c.drawImage(img, 0, 0, CW, PH), (v) => 255 - Math.max(0, Math.min(255, ((v - 16) * 255) / 216)));
     img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`;
     // the wall faces the hall, so left and right are turned about for whoever stands in front of it
     const x0 = d.x + d.w / 2, x1 = d.x - d.w / 2, y0 = FOOT, y1 = FOOT + d.w * TALL, z = HALF - 0.012, n = pos.length / 3;
@@ -103,17 +104,22 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x14171a, alphaMap: tex, transparent: true, roughness: 0.9, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
   mesh.frustumCulled = false; mesh.renderOrder = 2;
-  mesh.onBeforeRender = (renderer) => {
+  mesh.onBeforeRender = (renderer, _scene, camera) => {
     if (!waiting.length) return;
-    // for a few milliseconds and no longer, and the smaller copies of the sheet are worked out once, after the last of them
-    const until = performance.now() + 4;
+    // what hangs nearest the visitor first, for a few milliseconds and no longer. Longer while the still picture is in front of the hall
+    from = camera.matrixWorld.elements[12];
+    waiting.sort((a, b) => Math.abs(a.along - from) - Math.abs(b.along - from));
+    const until = performance.now() + (open ? 4 : 12);
     do {
-      const part = waiting.shift()!(), at = where.shift()!;
+      const part = waiting.shift()!;
+      // the smaller copies of the sheet are worked out once, after the last of them
+      const made = part.make();
       tex.mipmapsAutoUpdate = !waiting.length || performance.now() >= until;
-      renderer.copyTextureToTexture(part, tex, null, at);
+      renderer.copyTextureToTexture(made, tex, null, part.at);
     } while (!tex.mipmapsAutoUpdate);
   };
-  return { mesh, hung, hanging: () => waiting.length > 0 };
+  const hanging = (near = Infinity) => { const some = waiting.some((w) => Math.abs(w.along - from) < near); if (!some) open = true; return some; };
+  return { mesh, hung, hanging };
 }
 
 /** The portrait that a ray from `o` along `d` lands on, if it reaches the blind wall inside one. */

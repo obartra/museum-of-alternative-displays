@@ -24,8 +24,8 @@ export interface Hall {
   prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, spare?: boolean) => void;
   /** The portraits on the blind wall, for finding the one under a click. */
   hung: Hung[];
-  /** Whether some of them still have to be put up: a few go up with each picture that is drawn. */
-  hanging: () => boolean;
+  /** Whether some that have arrived still have to be put up, of all of them or of those within so many metres of the visitor: a few go up with each picture that is drawn. */
+  hanging: (near?: number) => boolean;
   /** Whether the floor mirrors at all. Not in a headset, where the mirror is not redrawn for each eye. */
   reflect: (on: boolean) => void;
   /** What shiny things in the hall see around them. */

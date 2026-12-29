@@ -225,7 +225,7 @@ export class Gallery {
     const until = performance.now() + 8000;
     await Promise.race([this.hall.ready.catch(() => undefined), new Promise((r) => setTimeout(r, 6000))]);
     this.hall.settle();
-    const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && (this.o.start && plan.placeOf(this.o.start) ? this.stands.holds(this.o.start) : c.live > 0); };
+    const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && !this.hall.hanging(16) && (this.o.start && plan.placeOf(this.o.start) ? this.stands.holds(this.o.start) : c.live > 0); };
     while (this.here_ && this.running && !there() && performance.now() < until) await new Promise((r) => setTimeout(r, 50));
     // at the door, begin with the very cut that the still picture has in this window: it was taken from there, 16 to 9, with a lens of 50 degrees
     if (this.o.start || this.o.calm || this.touched || this.glide) return;
