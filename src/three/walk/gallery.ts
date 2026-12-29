@@ -235,14 +235,14 @@ export class Gallery {
       const t = performance.now();
       await new Promise((r) => setTimeout(r, 50));
       // in a tab at the back nothing is drawn, and so nothing gets there: that time does not count
-      if (!this.running) until += performance.now() - t;
+      if (document.hidden) until += performance.now() - t;
     }
     if (!this.here_) return;
     this.stood = true;
   }
   /** The visitor walks in: the hall takes the place of the still picture. */
   enter(): void {
-    this.waiting = false;
+    this.waiting = false; this.seen = true;
     // at the door, begin with the very cut that the still picture has in this window: it was taken from there, 16 to 9, with a lens of 50 degrees
     if (this.o.start || this.o.calm || this.touched || this.glide) return;
     const tan = (deg: number) => Math.tan(THREE.MathUtils.degToRad(deg / 2));
@@ -254,7 +254,7 @@ export class Gallery {
   /** Leave the canvas to someone else. The hall stays as it is, and draws nothing. */
   rest(): void {
     if (!this.here_) return;
-    this.here_ = false;
+    this.here_ = false; this.waiting = false;
     this.endBenchmark('interrupted');
     this.vr?.end();
     this.running = false; this.renderer.setAnimationLoop(null);
@@ -844,6 +844,8 @@ export class Gallery {
   }
   /** Whether the hall has been up before: then there is nothing in it to get ready. */
   stood = false;
+  /** Whether a visitor has walked in. */
+  seen = false;
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 4; }
 
   start(): void {

@@ -297,10 +297,14 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
 
   /** The hall, from when it is in the page. `gallery` is the same one, from when the visitor has asked for it. */
   let hall: Gallery | null = null, readying: Promise<Gallery | null> | undefined;
+  /** Its scripts have not come. */
+  let missing = false;
   const getReady = () => readying ??= (async () => {
     const there = pending();
     try {
+      missing = true;
       const { prepareHall } = await import('./three/walk/ahead');
+      missing = false;
       if (closed) return null;
       const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
       return hall = await prepareHall({
@@ -323,7 +327,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     if (begun || closed) return;
     begun = true;
     startBtn.hidden = true;
-    host.classList.toggle('is-hot', !!shared.engine?.gallery?.stood && shared.engine.gallery !== hall);
+    host.classList.toggle('is-hot', !!shared.engine?.gallery?.seen);
     // a visitor who has started the walk once in this tab gets it back by itself, after Back from a page opened in it
     if (!benchmark) { try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ } }
     window.clearTimeout(quieting); hint.style.opacity = '';
@@ -341,6 +345,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
         gallery.tapped = () => { if (!bare.on) return false; bare.set(false); return true; };
       } catch {
         hall?.rest(); hall = gallery = null; canvas = null;
+        if (missing) throw new Error('the hall did not come down the line');
         return fail(t('walk.fail.graphics'));
       }
       for (const b of planEl.querySelectorAll<HTMLButtonElement>('[data-bay]')) b.disabled = false;

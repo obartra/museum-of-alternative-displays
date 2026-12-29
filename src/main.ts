@@ -1335,7 +1335,7 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
   const from = start ? pieceById(start) : undefined;
   // the walk starts by itself where a mouse says the device can carry it, and for a visitor who has just asked for a tour
   // and for one who comes back to a hall that is still standing
-  const asked = !!toured && justAsked(), able = wants3d(), auto = !!shared.engine?.gallery?.stood || able && (asked || walkedHere() || !matchMedia('(pointer: coarse)').matches);
+  const asked = !!toured && justAsked(), able = wants3d(), auto = !!shared.engine?.gallery?.seen || able && (asked || walkedHere() || !matchMedia('(pointer: coarse)').matches);
   shell(`
 <div class="walkpage">
   <div class="hallhead walk__lead"><h1 class="title">${tx('walk.title')}</h1><p class="lead">${tx('walk.lead')}</p></div>

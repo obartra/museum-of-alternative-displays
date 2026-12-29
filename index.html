@@ -91,7 +91,10 @@
   var soon = function (file) { var hint = document.createElement('link'); hint.rel = 'modulepreload'; hint.crossOrigin = ''; hint.href = './' + file; document.head.appendChild(hint); };
   if (words[lang]) soon(words[lang]);
   // the walk brings up the hall at once: its scripts are asked for beside the page's own, and not after them
-  if (/^(walk|tour)(-|$)/.test(place) && !(navigator.connection && navigator.connection.saveData) && !/[?&]gl=off/.test(location.search)) __HALL_FILES__.forEach(soon);
+  // Not where 3D waits to be asked for: when saving data, in low power and with reduced motion, as `wants3d` in main.ts has it.
+  var spare = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData) || /[?&]gl=off/.test(location.search);
+  try { spare = spare || localStorage.getItem('calm') === '1'; } catch (e) {}
+  if (!spare && /^(walk|tour)(-|$)/.test(place)) __HALL_FILES__.forEach(soon);
 })();
 </script>
     <link rel="alternate" type="application/atom+xml" title="Museum of Alternative Displays: what is new" href="./feed.xml">

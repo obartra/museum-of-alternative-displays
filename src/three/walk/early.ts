@@ -19,5 +19,5 @@ export function sendEarly(start: string | undefined, day: boolean): void {
   void makerOf(first.id).catch(() => undefined);
   landPictures().catch(() => undefined);
   // the hall opens with a small picture on every block. The large ones of those nearby come after that, and do not hold it up on a slow line
-  early(sheetOf(day)).then(() => { for (const p of [first, ...round.filter((x) => x !== first)]) if (by(p) < Math.min(12, near(lite))) early(cutout(p.id, day)); }, () => undefined);
+  early(sheetOf(day)).then(() => { for (const p of [first, ...round.filter((x) => x !== first)]) if (by(p) < Math.min(12, near(lite))) early(cutout(p.id, day)).catch(() => undefined); }, () => undefined);
 }
