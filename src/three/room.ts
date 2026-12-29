@@ -365,7 +365,9 @@ function house(): Room {
   // From indoors the terraces are put away: they would lie across the view from the windows.
   const OUT = 16;
   const terraces = walls.map((w, i) => {
-    const along = i === 1 || i === 2 ? ZF - BACK : XR - XL, slabs = new THREE.MeshStandardMaterial({ map: tex(ground.map), roughness: 0.5 });
+    const along = i === 1 || i === 2 ? ZF - BACK : XR - XL, slabs = new THREE.MeshStandardMaterial({ map: (floor.material as THREE.MeshStandardMaterial).map!.clone(), roughness: 0.5 });
+    // the floor's own picture, laid at another length: the graphics card holds it once, and is not handed it again
+    slabs.map!.version = 1; slabs.map!.offset.set(0, 0);
     slabs.map!.repeat.set((along + OUT * 2) / 6.5, OUT / 6.5);
     const t = new THREE.Mesh(new THREE.PlaneGeometry(along + OUT * 2, OUT), slabs);
     t.rotation.x = -Math.PI / 2; t.position.set(i === 0 ? (XL + XR) / 2 : i === 3 ? -(XL + XR) / 2 : i === 1 ? -(BACK + ZF) / 2 : (BACK + ZF) / 2, FLOOR - 0.002 - i * 0.001, -OUT / 2); t.receiveShadow = true; t.visible = false;

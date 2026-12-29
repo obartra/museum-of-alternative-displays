@@ -2,6 +2,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { THREE, ownLamps, type Built } from '../kit';
 import { builders } from '../models';
 import { seat, shed, type Made, type Pool } from '../pool';
+import { rehearse } from '../rehearse';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, places, type Place } from './plan';
 import { glows } from './glows';
@@ -218,7 +219,7 @@ export class Stands {
         vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, premultipliedAlpha: true,
       }));
       card.position.set(p.x, CARD.y0 + CARD.h / 2, p.z); card.visible = false;
-      const shade = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, alphaTest: 0.5, side: THREE.DoubleSide }));
+      const shade = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ alphaMap: this.blank, colorWrite: false, depthWrite: false, alphaTest: 0.5, side: THREE.DoubleSide }));
       shade.position.copy(card.position); shade.rotation.y = sunYaw; shade.castShadow = true; shade.visible = false;
       this.group.add(card, shade);
       const stand: Stand = { place: p, anchor, card, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, aside: false };
@@ -329,10 +330,10 @@ export class Stands {
     // the shadow comes from whichever picture the light is nearer to, and from the piece seen straight on
     const [t, own] = this.lastDay ? day : night, c = this.corner(new THREE.Vector4(), s, own, 0);
     if (s.shade.material.alphaMap?.source !== t.source) {
-      s.shade.material.alphaMap?.dispose();
+      if (s.shade.material.alphaMap !== this.blank) s.shade.material.alphaMap?.dispose();
       const matte = t.clone();
       matte.offset.set(c.x + c.z, c.y); matte.repeat.set(c.z, c.w); matte.needsUpdate = true;
-      s.shade.material.alphaMap = matte; s.shade.material.needsUpdate = true;
+      s.shade.material.alphaMap = matte;
       this.stale = true;
     }
     this.fresh = true;
@@ -354,7 +355,11 @@ export class Stands {
       seat(b);
       b.update?.({ t: 2.6, lights: this.uL.value, camera: this.camera });
       const bringing = ownLamps(b.root);
-      try { await this.withLamp(bringing, () => this.renderer.compileAsync(b.root, this.camera, this.scene)); } catch { /* the first frame builds the shaders instead */ }
+      try {
+        await this.withLamp(bringing, () => this.renderer.compileAsync(b.root, this.camera, this.scene));
+        // it is on its block for the length of each such drawing only: the visitor goes on seeing its picture
+        await rehearse(this.renderer, this.scene, b.root, (draw) => { s.anchor.add(b.root); try { this.withLamp(bringing, draw); } finally { s.anchor.remove(b.root); } });
+      } catch { /* the first frame builds the shaders instead */ }
       if (this.gone || s.state !== 'making') { shed(b.root); return; }
       this.stand(s, { built: b, t: 2.6 }, !this.pictured(s));
     } catch (err) {

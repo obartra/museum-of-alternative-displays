@@ -30,6 +30,8 @@ export function shed(root: THREE.Object3D): void {
     const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
     for (const mat of mats as THREE.Material[]) {
       for (const v of Object.values(mat)) if (v && (v as THREE.Texture).isTexture) (v as THREE.Texture).dispose();
+      // a material with code of its own keeps its pictures there. One that something else still shows is handed over again when it is next drawn
+      for (const u of Object.values((mat as THREE.ShaderMaterial).uniforms ?? {})) if ((u?.value as THREE.Texture | null)?.isTexture) (u.value as THREE.Texture).dispose();
       mat.dispose();
     }
   });
