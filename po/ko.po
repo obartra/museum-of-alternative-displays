@@ -2671,27 +2671,9 @@ msgstr "제{n}전시실 {name}, {count}"
 
 #: interface
 #. Entrance page.
-msgctxt "ui.entrance.room"
-msgid "The building"
-msgstr "건물"
-
-#: interface
-#. Entrance page.
 msgctxt "ui.entrance.room.alt"
 msgid "One piece on its block in a hall of the museum: a row of glowing number tubes. Tall windows show a mountain ridge above a town."
 msgstr "박물관 전시실의 받침대 위에 놓인 전시품 하나. 빛나는 숫자 표시관이 한 줄로 늘어서 있습니다. 높은 창 너머로 마을 위에 솟은 산등성이가 보입니다."
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "박물관은 일곱 개의 전시실이 차례로 이어지는 한 채의 건물입니다. 벽은 희고 바닥은 광을 낸 콘크리트이며, 높은 창으로는 마을과 그 너머의 산이 보입니다. 전시품은 저마다 콘크리트를 부어 만든 받침대 위에 놓여 있고, 받침대에는 전시실 번호가 새겨져 있습니다."
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.2"
-msgid "Nothing lights the halls but the windows. Switch the daylight off and it is night. Only the moon and the lights of the town are left, and you can see which pieces still show a picture."
-msgstr "전시실을 밝히는 것은 창뿐입니다. 햇빛을 끄면 밤이 됩니다. 달과 마을의 불빛만 남고, 어느 전시품이 여전히 영상을 보여 주는지 알 수 있습니다."
 
 #: interface
 #. Page of a hall. Keep the words in curly brackets as they are.
@@ -3392,8 +3374,8 @@ msgstr "컬렉션과 그 출처, 크레디트."
 #: interface
 #. About page.
 msgctxt "ui.about.says"
-msgid "What counts as a piece, where every date and name comes from, how the models and the building were made, and the licence the museum is shared under."
-msgstr "무엇을 전시품으로 보는지, 날짜와 이름의 출처, 모형과 건물을 만든 방법, 그리고 박물관을 공유하는 라이선스를 설명합니다."
+msgid "What counts as a piece, where every date and name comes from, how the models were made, and the licence the museum is shared under."
+msgstr "무엇을 전시품으로 보는지, 날짜와 이름의 출처, 모형을 만든 방법, 그리고 박물관을 공유하는 라이선스를 설명합니다."
 
 #: interface
 #. About page.
@@ -3523,27 +3505,15 @@ msgstr "글꼴: Lettersoup의 Sofia Sans와 Sofia Sans Extra Condensed, ParaType
 
 #: interface
 #. About page.
-msgctxt "ui.about.room"
-msgid "The building"
-msgstr "건물"
+msgctxt "ui.about.view"
+msgid "The view from the windows"
+msgstr "창밖 풍경"
 
 #: interface
 #. About page.
-msgctxt "ui.about.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "박물관은 일곱 개의 전시실이 차례로 이어지는 한 채의 건물입니다. 벽은 희고, 광을 낸 콘크리트 바닥은 그 위에 선 것을 비추며, 높은 창으로는 마을과 그 너머의 산이 보입니다. 전시품은 저마다 콘크리트를 부어 만든 받침대 위에 놓여 있고, 받침대에는 전시실 번호가 새겨져 있습니다."
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One switch, marked Daylight, turns day into night."
-msgstr "전시실을 밝히는 것은 창뿐입니다. 낮에는 해, 밤에는 달과 마을의 불빛입니다. 햇빛이라고 적힌 스위치 하나가 낮을 밤으로 바꿉니다."
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.3"
-msgid "The building is imagined. The view from its windows is of a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "건물은 상상으로 지은 것입니다. 창밖 풍경은 실제 장소입니다. 만레사와 그 뒤의 몬세라트산으로, 공개된 지도와 측량 자료로 만든 3D 모형에서 가져왔습니다. 산은 그곳에서 보이는 크기의 2배로 그렸습니다."
+msgctxt "ui.about.view.1"
+msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
+msgstr "창밖의 도시는 실제 장소입니다. 만레사와 그 뒤의 몬세라트산으로, 공개된 지도와 측량 자료로 만든 3D 모형에서 가져왔습니다. 산은 그곳에서 보이는 크기의 2배로 그렸습니다."
 
 #: interface
 #. The walk through the halls in 3D.
