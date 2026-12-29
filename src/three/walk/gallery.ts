@@ -1,6 +1,7 @@
 import { Daylight, theSky } from '../../daylight';
 import { THREE } from '../kit';
 import { engine, type Engine } from '../engine';
+import { Around } from '../around';
 import { compiled, sent, type Sent } from '../card';
 import { rehearse } from '../rehearse';
 import { compileShadows } from '../shadows';
@@ -79,8 +80,7 @@ export class Gallery {
   readonly hall: Hall;
   readonly stands: Stands;
   readonly canvas: HTMLCanvasElement;
-  private pmrem: THREE.PMREMGenerator;
-  private around: THREE.WebGLRenderTarget;
+  private around: Around;
   private ro: ResizeObserver;
   private here_ = false;
 
@@ -162,8 +162,7 @@ export class Gallery {
     this.scene.background = new THREE.Color(OUTSIDE);
     this.hall = buildHall({ lite: !!o.lite, signs: o.signs, display: o.display, names: o.names, text: o.text });
     this.scene.add(this.hall.group);
-    this.pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.around = this.pmrem.fromScene(this.hall.surroundings, 0.035);
+    this.around = new Around(this.renderer, this.hall.surroundings, 0.035);
     this.scene.environment = this.around.texture;
 
     this.rig.add(this.camera);
@@ -221,7 +220,7 @@ export class Gallery {
   }
   /** Have the shaders of the hall built off the main thread where the browser can, and draw each surface once out of sight, so that the first picture does not hold up the page. */
   async warm(): Promise<void> {
-    try { await Promise.all([compiled(this.renderer, this.scene, this.camera, this.scene), compileShadows(this.renderer, this.scene, this.camera, this.scene)]); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
+    try { await Promise.all([compiled(this.renderer, this.scene, this.camera, this.scene), compileShadows(this.renderer, this.scene, this.camera, this.scene), this.around.ready()]); this.surround(); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
   }
   /**
    * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model nearest
@@ -488,8 +487,7 @@ export class Gallery {
   private stopped = false;
   /** It has come back: what it had drawn for itself is drawn again, and the hall goes on. */
   restored(): void {
-    this.pmrem = new THREE.PMREMGenerator(this.renderer);
-    this.around = this.pmrem.fromScene(this.hall.surroundings, 0.035); this.scene.environment = this.around.texture;
+    this.around.again();
     this.stands.restored(); this.stands.stale = true; this.owed = 8;
     if (this.stopped && this.here_ && !document.hidden) this.start();
     this.stopped = false;
@@ -774,7 +772,9 @@ export class Gallery {
   /** The eye the picture is drawn for. */
   private get seer(): THREE.PerspectiveCamera { return this.close && !this.vr?.active ? this.near : this.camera; }
 
+  private surround(): void { if (this.around.draw()) this.scene.environment = this.around.texture; }
   private draw(alive: boolean): void {
+    this.surround();
     const cam = this.seer, t0 = performance.now(), L = this.daylight.sky.L, xr = !!this.vr?.active;
     if (this.hall.light(this.daylight.sky, this.scene, this.still ? 0 : Math.min(0.1, this.since))) this.moved++;
     this.since = 0;
@@ -885,7 +885,6 @@ export class Gallery {
     this.stands.dispose();
     this.hall.dispose();
     this.around.dispose();
-    this.pmrem.dispose();
   }
 }
 

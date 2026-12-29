@@ -70,7 +70,7 @@ export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   // goes on being drawn in between. How long nothing takes depends on what else is being drawn, and is measured. And never so few that
   // it takes more than eight turns, which would cost a visitor on a slow phone more than it saves
   const least = Math.ceil(todo.length / 8);
-  let idle = performance.now(); await caughtUp(renderer, 500); idle = performance.now() - idle;
+  let idle = performance.now(); await caughtUp(renderer); idle = performance.now() - idle;
   for (let i = 0, some = Math.max(3, least); i < todo.length && !renderer.xr.isPresenting; ) {
     const t = performance.now();
     draw(todo.slice(i, i + some)); i += some;
