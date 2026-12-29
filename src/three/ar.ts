@@ -1,6 +1,6 @@
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { THREE, footprint } from './kit';
-import { builders } from './models';
+import { makerOf } from './roster';
 
 /**
  * A piece in the visitor's own room, through the camera of a phone or the cameras of a headset.
@@ -25,8 +25,8 @@ const WIDE = 0.5, TALL = 0.6;
 
 /** Resolves when the visitor has closed the room view. Rejects when it could not be opened. */
 export async function showInRoom(id: string, words: RoomWords): Promise<void> {
-  const xr = system(), make = builders[id];
-  if (!xr || !make) throw new Error('no room view here');
+  const xr = system(), make = await makerOf(id);
+  if (!xr) throw new Error('no room view here');
 
   // the words over the camera's picture: what to do, and the way out
   const overlay = document.createElement('div');

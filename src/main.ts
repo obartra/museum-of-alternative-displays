@@ -34,6 +34,8 @@ import { openBare, onTap } from './bare';
 import { arrowScrolls, keyTaken, pressOn } from './hands';
 import { turnPage } from './dusk';
 import { calm as lowPower, setCalm, spread, wantsBeyond } from './beyond';
+import { pending } from './hush';
+import { makerOf } from './three/roster';
 import type { Stage } from './three/stage';
 import { shared } from './three/shared';
 
@@ -920,7 +922,7 @@ ${step === undefined ? '' : visitBand(step)}
     startBtn.hidden = true;
     if (!hot) tell(t('stage.loading'));
     try {
-      const { stageOf, builders } = await three();
+      const [{ stageOf }, make] = await Promise.all([three(), makerOf(p.id)]);
       if (deferBuild()) return;
       try {
         stage ??= stageOf();
@@ -932,7 +934,7 @@ ${step === undefined ? '' : visitBand(step)}
       const cv = stageCanvas = stage.renderer.domElement;
       cv.setAttribute('aria-label', t('stage.canvas', { name: x.name }));
       stage.look.onTouch = () => { hint.style.opacity = '0'; };
-      stage.setPiece(p.id, builders[p.id], hallColour(p.hall), p.hall);
+      stage.setPiece(p.id, make, hallColour(p.hall), p.hall);
       if (!hot) {
         // the still picture stays until the live one can show all that it shows, the town and the mountain too
         await Promise.all([stage.warm(), stage.whole()]);
@@ -1343,8 +1345,11 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
   const heard = (on: boolean) => hall?.setLights(on);
   lightListeners.add(heard);
   void typed();
+  // a page that brings the hall up by itself has the line to itself from the start
+  const claimed = auto ? pending() : () => undefined;
   void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title }); })
-    .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; });
+    .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; })
+    .finally(claimed);
   leave = () => { gone = true; lightListeners.delete(heard); hall?.close(); hush(); };
 }
 

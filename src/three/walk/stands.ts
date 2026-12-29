@@ -1,6 +1,6 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { THREE, ownLamps, type Built } from '../kit';
-import { builders } from '../models';
+import { fetchRest, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
 import { rehearse } from '../rehearse';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
@@ -94,6 +94,8 @@ interface Stand {
   fade: number;
   born: number;
   dist: number;
+  /** Its model could not be had: not before this moment is it tried again. Until then its picture stands there. */
+  again: number;
   /** Out of the way of someone looking closely at the piece next to it. */
   aside: boolean;
 }
@@ -226,7 +228,7 @@ export class Stands {
       const shade = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ alphaMap: this.blank, colorWrite: false, depthWrite: false, alphaTest: 0.5, side: THREE.DoubleSide }));
       shade.position.copy(card.position); shade.rotation.y = sunYaw; shade.castShadow = true; shade.visible = false;
       this.group.add(card, shade);
-      const stand: Stand = { place: p, anchor, card, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, aside: false };
+      const stand: Stand = { place: p, anchor, card, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, again: 0, aside: false };
       this.byId.set(p.id, stand);
       return stand;
     });
@@ -361,7 +363,9 @@ export class Stands {
       if (this.gone) return;
       const made = this.pool.take(s.place.id);
       if (made) return this.stand(s, made, !this.pictured(s));
-      const b = builders[s.place.id]();
+      const make = await makerOf(s.place.id);
+      if (this.gone || s.state !== 'making') return;
+      const b = make();
       seat(b);
       b.update?.({ t: 2.6, lights: this.uL.value, camera: this.camera });
       const bringing = ownLamps(b.root);
@@ -372,9 +376,10 @@ export class Stands {
       } catch { /* the first frame builds the shaders instead */ }
       if (this.gone || s.state !== 'making') { shed(b.root); return; }
       this.stand(s, { built: b, t: 2.6 }, !this.pictured(s));
+      fetchRest();
     } catch (err) {
       console.error('the model did not start for', s.place.id, err);
-      s.state = 'still';
+      s.state = 'still'; s.again = performance.now() + 15000;
     } finally { this.busy = false; }
   }
 
@@ -452,7 +457,7 @@ export class Stands {
       else if (s.state === 'making' && !wanted.has(s)) s.state = 'still';
     }
     const running = this.stands.filter((s) => s.state !== 'still').length;
-    if (!this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still'); if (next) void this.make(next); }
+    if (!this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still' && performance.now() >= s.again); if (next) void this.make(next); }
 
     // the full pictures of the pieces round about, and no others. After the sheet of small ones: without that the hall does not open
     if (!this.furnished && ++this.put < 32) return;

@@ -12,6 +12,7 @@ import { openBare, onTap } from './bare';
 import { arrowScrolls, inWindow, keyTaken, pressOn } from './hands';
 import { pieceById, pieces } from './data/pieces';
 import { comma, said, t, tx } from './i18n';
+import { pending } from './hush';
 import * as plan from './three/walk/plan';
 import { shared } from './three/shared';
 
@@ -313,6 +314,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     if (!benchmark) { try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ } }
     window.clearTimeout(quieting); hint.style.opacity = '';
     hint.textContent = t('walk.loading');
+    const there = pending();
     try {
       const { openGallery } = await import('./three/walk/gallery');
       if (closed) return;
@@ -397,7 +399,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       void xr?.isSessionSupported('immersive-vr').then((yes) => { if (yes && !closed) vrBtn.hidden = false; }, () => undefined);
     } catch {
       fail(t('walk.fail'));
-    }
+    } finally { there(); }
   };
 
   // Full view takes one step in the browser's history, so the back button of a phone closes it and stays on the page.
