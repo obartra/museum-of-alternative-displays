@@ -109,15 +109,15 @@
   },
   "colour-wheel-television": {
     "camera": [
-      0.19,
-      0.51,
-      -0.92,
-      0,
-      0.36,
-      -0.28,
-      36
+      1.05,
+      1.02,
+      -0.72,
+      0.2,
+      0.62,
+      -0.45,
+      38
     ],
-    "note": "The rear service plate shows the six-field colour order and motor synchronisation."
+    "note": "The adapter follows figure 5 of the patent: a driving motor, a second motor held by springs, two rings with brushes and a phasing knob."
   },
   "vector-display": {
     "camera": [

@@ -73,7 +73,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
 
   host.innerHTML = `
 <div class="walk__view" id="walk-view">
-  <img class="walk__still" id="walk-still" src="${still(lightsOn, 800)}" srcset="${still(lightsOn, 800)} 800w, ${still(lightsOn, 1600)} 1600w" sizes="100vw" width="1600" height="900" alt="${tx('walk.still')}" fetchpriority="high" decoding="async">
+  <img class="walk__still" id="walk-still" data-hallpic src="${still(lightsOn, 800)}" srcset="${still(lightsOn, 800)} 800w, ${still(lightsOn, 1600)} 1600w" sizes="100vw" width="1600" height="900" alt="${tx('walk.still')}" fetchpriority="high" decoding="async">
   <button type="button" class="btn walk__start" id="walk-start"${o.auto && !benchmark ? ' hidden' : ''}>${tx('walk.start')}</button>
   <p class="walk__hint" id="walk-hint"></p>
   <p class="walk__note" id="walk-note" role="status"></p>
@@ -576,8 +576,6 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   return {
     setLights(on) {
       lightsOn = on;
-      gallery?.setLights(on);
-      if (!stillImg.hidden) { stillImg.src = still(on, 800); stillImg.srcset = `${still(on, 800)} 800w, ${still(on, 1600)} 1600w`; }
       for (const s of host.querySelectorAll('[data-lights-switch]')) s.setAttribute('aria-checked', String(on));
     },
     close() {

@@ -752,14 +752,14 @@ msgstr "Rotacia simetrio"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "Ruĝa filtrilo pasas antaŭ la ekrano. Kiun parton de turno laŭ vi faros la rado antaŭ ol alvenos la sekva ruĝa filtrilo? Elektu «Turni la radon malrapide». Rigardu trans la centron de la rado. Kiu koloro estas kontraŭ la ruĝa?"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "Ruĝa filtrilo pasas antaŭ la ekrano. Kiun parton de turno laŭ vi faros la rado antaŭ ol revenos la ruĝo? Elektu «Turni la radon malrapide». Kalkulu la filtrilojn. Kiu parto de turno alportas la sekvan koloron?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "Se vi imagas 1 filtrilon por ĉiu koloro, ŝajnas verŝajna plena turno. Kalkulu la 6 spacojn inter la radioj. Kontraŭaj sektoroj havas la saman nuancon. Duona turno revenigas ruĝon, do ĉiu turno donas 2 plenajn kolorsekvojn."
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "La ruĝo bezonas plenan turnon. La rado havas 3 filtrilojn, 1 por ĉiu koloro, do triono de turno alportas la sekvan koloron. Sen la koloroj la rado aspektus same 3 fojojn en unu turno. La koloroj rompas tiun koincidon. En la patento de 1942 la rado turniĝas unu fojon por ĉiuj 3 bildoj, 1 tra ĉiu filtrilo."
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.

@@ -750,14 +750,14 @@ msgstr "Simetria de rotació"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "Un filtre vermell passa per davant de la pantalla. Quina fracció de volta creus que falta perquè arribi el filtre vermell següent? Tria «Gira la roda a poc a poc». Mira a l’altra banda del centre de la roda. Quin color queda davant per davant del vermell?"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "Un filtre vermell passa per davant de la pantalla. Quina fracció de volta creus que falta perquè torni el vermell? Tria «Gira la roda a poc a poc». Compta els filtres. Quina fracció de volta porta el color següent?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "Si imagines 1 filtre de cada color, sembla que calgui una volta sencera. Compta els 6 espais entre radis. Els sectors oposats tenen el mateix color. Amb mitja volta torna el vermell. La roda ofereix 2 seqüències completes de colors per volta."
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "El vermell necessita una volta sencera. La roda té 3 filtres, 1 de cada color, i per això un terç de volta porta el color següent. Sense els colors, la roda es veuria igual 3 vegades per volta. Els colors trenquen aquesta coincidència. A la patent de 1942 la roda fa una volta per cada 3 imatges, 1 a través de cada filtre."
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
