@@ -184,9 +184,9 @@ export function mirror(floor: THREE.Mesh, hide: THREE.Object3D[]): { prepare: No
         float mLod = 0.3 + 4.4 * roughnessFactor;
         vec2 mStep = vec2(uTexel) * exp2(mLod);
         // a polished slab smears what it mirrors towards you more than across
-        vec3 mSeen = textureLod(tMirror, mUv, mLod).rgb * 0.34
-          + (textureLod(tMirror, mUv + vec2(0.0, mStep.y * 1.5), mLod + 0.5).rgb + textureLod(tMirror, mUv - vec2(0.0, mStep.y * 1.5), mLod + 0.5).rgb) * 0.21
-          + (textureLod(tMirror, mUv + vec2(mStep.x * 0.8, 0.0), mLod + 0.2).rgb + textureLod(tMirror, mUv - vec2(mStep.x * 0.8, 0.0), mLod + 0.2).rgb) * 0.12;
+        vec3 mSeen = sRGBTransferEOTF(textureLod(tMirror, mUv, mLod)).rgb * 0.34
+          + (sRGBTransferEOTF(textureLod(tMirror, mUv + vec2(0.0, mStep.y * 1.5), mLod + 0.5)).rgb + sRGBTransferEOTF(textureLod(tMirror, mUv - vec2(0.0, mStep.y * 1.5), mLod + 0.5)).rgb) * 0.21
+          + (sRGBTransferEOTF(textureLod(tMirror, mUv + vec2(mStep.x * 0.8, 0.0), mLod + 0.2)).rgb + sRGBTransferEOTF(textureLod(tMirror, mUv - vec2(mStep.x * 0.8, 0.0), mLod + 0.2)).rgb) * 0.12;
         float mShine = uMirrorOn * mFresnel * (1.0 - 0.5 * roughnessFactor);
         outgoingLight = outgoingLight * (1.0 - mShine * 0.7) + min(mSeen, vec3(6.0)) * mShine;
         #include <opaque_fragment>`);
@@ -213,8 +213,10 @@ export function mirror(floor: THREE.Mesh, hide: THREE.Object3D[]): { prepare: No
       if (!target || target.width !== want) {
         target?.dispose();
         const float = renderer.capabilities.isWebGL2 !== false && (renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'));
-        target = new THREE.WebGLRenderTarget(want, want, { type: float ? THREE.HalfFloatType : THREE.UnsignedByteType, stencilBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+        target = new THREE.WebGLRenderTarget(want, want, { type: float ? THREE.HalfFloatType : THREE.UnsignedByteType, colorSpace: THREE.SRGBColorSpace, stencilBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
         u.tMirror.value = target.texture; u.uTexel.value = 1 / want;
+        // drawn exactly as the screen is, tone and all, so that the mirror reuses the code already compiled for the room instead of a second copy of it
+        (target as unknown as { isXRRenderTarget: boolean }).isXRRenderTarget = true;
       }
       // the same eye, as far below the floor as it is above, looking at the same things upside down
       turn.extractRotation(camera.matrixWorld);

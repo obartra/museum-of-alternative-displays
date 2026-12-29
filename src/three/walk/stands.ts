@@ -1,5 +1,5 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { THREE, footprint, type Built } from '../kit';
+import { THREE, footprint, ownLamps, warmShadows, type Built } from '../kit';
 import { builders } from '../models';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, places, type Place } from './plan';
@@ -176,7 +176,11 @@ export class Stands {
   /** Set when something has arrived that changes the picture. */
   fresh = true;
 
+  /** Two lamps that are always in the scene, and off unless a live piece brings its own: what a piece that lights itself adds, one of these gives up in turn. */
+  private spare = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 1, 1); return l; });
+
   constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, private camera: THREE.Camera, private o: StandsOptions) {
+    this.spare.forEach((l) => this.scene.add(l));
     const n = places.length, tall = TOP - 0.03 - FLOOR;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3();
     const UPRIGHT = new THREE.Vector3(0, 1, 0), flat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
@@ -362,6 +366,14 @@ export class Stands {
     this.fresh = true;
   }
 
+  /** The last few pieces that left the walk's reach, kept as they were instead of thrown away: turning back to one is then instant, not a second loading. */
+  private kept = new Map<string, Built>();
+  private keep(id: string, b: Built): void {
+    this.kept.delete(id); this.kept.set(id, b);
+    const cap = Math.max(2, Math.round(this.o.cap * 0.6));
+    while (this.kept.size > cap) { const [oldest, old] = this.kept.entries().next().value!; this.kept.delete(oldest); shed(old.root); }
+  }
+
   /** Whether a piece has a picture to show while its model is away. */
   private pictured(s: Stand): boolean { return s.card.material.uniforms.tDay.value !== this.blank; }
 
@@ -372,13 +384,27 @@ export class Stands {
       // one turn of the page first, so that two models are never made in the same frame
       await new Promise((r) => setTimeout(r, 0));
       if (this.gone) return;
+      const cached = this.kept.get(s.place.id);
+      if (cached) {
+        this.kept.delete(s.place.id);
+        const bringing = ownLamps(cached.root);
+        s.built = cached; s.state = 'live'; s.born = this.since - 2.6;
+        s.anchor.add(cached.root);
+        if (bringing) this.lamp(bringing);
+        if (!this.pictured(s)) s.fade = 0;
+        this.stale = true; this.fresh = true;
+        return;
+      }
       const b = builders[s.place.id]();
       seat(b);
       b.update?.({ t: 2.6, lights: this.uL.value, camera: this.camera });
-      try { await this.renderer.compileAsync(b.root, this.camera, this.scene); } catch { /* the first frame builds the shaders instead */ }
+      const bringing = ownLamps(b.root);
+      try { await this.withLamp(bringing, () => this.renderer.compileAsync(b.root, this.camera, this.scene)); } catch { /* the first frame builds the shaders instead */ }
       if (this.gone || s.state !== 'making') { shed(b.root); return; }
       s.built = b; s.state = 'live'; s.born = this.since - 2.6;
       s.anchor.add(b.root);
+      if (bringing) this.lamp(bringing);
+      try { warmShadows(this.renderer, this.scene, this.camera); } catch { /* the first frame builds them instead */ }
       if (!this.pictured(s)) s.fade = 0;
       this.stale = true; this.fresh = true;
     } catch (err) {
@@ -387,8 +413,21 @@ export class Stands {
     } finally { this.busy = false; }
   }
 
+  /** One of the spare lamps goes dark for each lamp a live piece brings, and comes back when it leaves, so the count in the scene stays two. */
+  /** While `run` looks at the scene to prepare a model for it, the spare lamps its own lamp will replace are already off, so it is prepared for the count it will really see. */
+  private withLamp<T>(n: number, run: () => T): T {
+    const flip = this.spare.slice(this.lampsOut, this.lampsOut + n);
+    flip.forEach((l) => { l.visible = false; });
+    const r = run();
+    flip.forEach((l) => { l.visible = true; });
+    return r;
+  }
+  private lampsOut = 0;
+  private lamp(n: number): void { this.lampsOut = Math.min(2, this.lampsOut + n); this.spare.forEach((l, i) => { l.visible = i >= this.lampsOut; }); }
+  private unlamp(n: number): void { this.lampsOut = Math.max(0, this.lampsOut - n); this.spare.forEach((l, i) => { l.visible = i >= this.lampsOut; }); }
+
   private drop(s: Stand): void {
-    if (s.built) { s.anchor.remove(s.built.root); shed(s.built.root); s.built = undefined; }
+    if (s.built) { const bringing = ownLamps(s.built.root); if (bringing) this.unlamp(bringing); s.anchor.remove(s.built.root); this.keep(s.place.id, s.built); s.built = undefined; }
     s.state = 'still'; s.fade = 1;
     this.stale = true;
   }
@@ -514,6 +553,8 @@ export class Stands {
 
   dispose(): void {
     this.gone = true;
+    for (const b of this.kept.values()) shed(b.root);
+    this.kept.clear();
     for (const s of this.stands) {
       if (s.built) shed(s.built.root);
       s.near.day?.dispose(); s.near.night?.dispose();

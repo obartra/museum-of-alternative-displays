@@ -652,4 +652,21 @@ export function footprint(root: THREE.Object3D): THREE.Box3 {
   return box;
 }
 
+/** How many lamps of its own a model brings. The count of lamps in a scene is part of every shader it compiles, so a room keeps that count the same whichever piece stands in it. */
+export function ownLamps(root: THREE.Object3D): number {
+  let n = 0;
+  root.traverse((o) => { if ((o as THREE.PointLight).isPointLight || (o as THREE.SpotLight).isSpotLight) n++; });
+  return n;
+}
+
+let warmTarget: THREE.WebGLRenderTarget | undefined;
+/** Draw one small, thrown-away picture. What a scene already draws to the screen is prepared by compileAsync; this also prepares what casts a shadow, which it leaves out. */
+export function warmShadows(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.Camera): void {
+  if (!warmTarget) { warmTarget = new THREE.WebGLRenderTarget(4, 4, { colorSpace: THREE.SRGBColorSpace }); (warmTarget as unknown as { isXRRenderTarget: boolean }).isXRRenderTarget = true; }
+  const was = renderer.getRenderTarget(), auto = renderer.shadowMap.autoUpdate;
+  renderer.shadowMap.needsUpdate = true;
+  renderer.setRenderTarget(warmTarget); renderer.render(scene, camera); renderer.setRenderTarget(was);
+  renderer.shadowMap.autoUpdate = auto;
+}
+
 export { THREE };
