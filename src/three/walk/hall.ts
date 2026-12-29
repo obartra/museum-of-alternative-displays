@@ -125,7 +125,9 @@ export function buildHall(o: HallOptions): Hall {
   const pane = glassy(new THREE.Box3(new THREE.Vector3(0, FLOOR, -HALF), new THREE.Vector3(LENGTH, FLOOR + TALL, HALF)));
   const y0 = FLOOR - 0.2, y1 = FLOOR + TALL, mid = (y0 + y1) / 2;
   // how much of the sky each part of the building sees, bay by bay: the cross walls stand between one hall's windows and the next hall's floor
-  const wm = FLOOR + (SILL + HEAD) / 2, tall = (HEAD - SILL) / 2, bayOf = (x: number) => walls.filter((w) => w < x).length;
+  const wm = FLOOR + (SILL + HEAD) / 2, tall = (HEAD - SILL) / 2, halls = new Map<number, number>();
+  /** Which bay a place along the building lies in. Asked for every point of the grid and every window, of which few lie at different places. */
+  const bayOf = (x: number) => { let n = halls.get(x); if (n === undefined) halls.set(x, n = walls.filter((w) => w < x).length); return n; };
   const share = skylight(new THREE.Box3(new THREE.Vector3(0, FLOOR, -HALF), new THREE.Vector3(LENGTH, y1, HALF)), [Math.min(256, Math.round(LENGTH / 0.8)), 8, 14],
     [...windows.map((w) => ({ at: new THREE.Vector3((w.from + w.to) / 2, wm, -HALF), half: new THREE.Vector3((w.to - w.from) / 2, 0, 0), tall, faces: new THREE.Vector3(0, 0, 1) })),
       { at: new THREE.Vector3(LENGTH, wm, 0), half: new THREE.Vector3(0, 0, 2.1), tall, faces: new THREE.Vector3(-1, 0, 0) }],

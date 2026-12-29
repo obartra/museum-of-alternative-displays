@@ -47,6 +47,8 @@ export function render(canvas: HTMLCanvasElement, keep = false): THREE.WebGLRend
   r.shadowMap.enabled = true;
   r.shadowMap.type = THREE.PCFShadowMap;
   r.shadowMap.autoUpdate = false;
+  // asking the graphics card after every surface whether its code was in order makes the page wait for the answer. That is asked while the site is being written
+  r.debug.checkShaderErrors = import.meta.env.DEV;
   return r;
 }
 
