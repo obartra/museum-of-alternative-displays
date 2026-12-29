@@ -223,14 +223,25 @@ export class Gallery {
   }
   /**
    * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model nearest
-   * the visitor. Until then the page shows its still picture of the hall. On a slow line that is not for ever.
+   * the visitor. Until then the page shows its still picture of the hall, and then calls `enter`. On a slow line that is not for ever.
    */
   async whole(): Promise<void> {
-    const until = performance.now() + 8000;
+    let until = performance.now() + 8000;
     await Promise.race([this.hall.ready.catch(() => undefined), new Promise((r) => setTimeout(r, 6000))]);
     this.hall.settle();
     const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && !this.hall.hanging(16) && (this.o.start && plan.placeOf(this.o.start) ? this.stands.holds(this.o.start) : c.live > 0); };
-    while (this.here_ && this.running && !there() && performance.now() < until) await new Promise((r) => setTimeout(r, 50));
+    while (this.here_ && !there() && performance.now() < until) {
+      const t = performance.now();
+      await new Promise((r) => setTimeout(r, 50));
+      // in a tab at the back nothing is drawn, and so nothing gets there: that time does not count
+      if (!this.running) until += performance.now() - t;
+    }
+    if (!this.here_) return;
+    this.stood = true;
+  }
+  /** The visitor walks in: the hall takes the place of the still picture. */
+  enter(): void {
+    this.waiting = false;
     // at the door, begin with the very cut that the still picture has in this window: it was taken from there, 16 to 9, with a lens of 50 degrees
     if (this.o.start || this.o.calm || this.touched || this.glide) return;
     const tan = (deg: number) => Math.tan(THREE.MathUtils.degToRad(deg / 2));
@@ -692,7 +703,7 @@ export class Gallery {
   private frame = (): void => {
     const now = performance.now(), gap = now - this.last;
     this.last = now;
-    if (!this.o.fixed && !this.vr?.active && this.drew) this.economise(gap);
+    if (!this.o.fixed && !this.vr?.active && this.drew && !this.hidden) this.economise(gap);
     this.drew = false;
     const b = this.benchmark;
     if (b) {
@@ -733,7 +744,7 @@ export class Gallery {
   /** One turn of the loop: move, then draw if anything has changed. */
   step(dt: number, force = false): void {
     const moved = this.advance(dt);
-    if (!this.paused) this.clock += dt;
+    if (!this.still) this.clock += dt;
     if (this.daylight === theSky) this.daylight.tick();
     const turning = this.daylight.changes !== this.hour;
     this.hour = this.daylight.changes;
@@ -748,11 +759,12 @@ export class Gallery {
     const busy = this.stands.update(dt, { eye: this.eye, focus, first: this.first, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
     // what the hall cannot open without comes down the line before a hundred portraits that are too far off to be seen
     if (!this.sent && (this.stands.furnished || (this.waited += dt) > 8)) { this.sent = true; this.hall.sendForRest(); }
-    const alive = !this.paused && this.stands.lively;
+    const alive = !this.still && this.stands.lively;
     if (moved || seen || busy || turning || this.stands.fresh || this.hall.hanging() || this.glide || xr) this.owed = 4;
     // at rest, with nothing running and the light settled, there is nothing new to draw: spare the battery,
     // and look again a few times a second in case a picture has arrived since
     if (!force && !alive && --this.owed < 0 && ++this.beat % 20) return;
+    if (this.hidden && !this.done) { this.owed = Math.max(this.owed, 1); return; }
     this.stands.fresh = false;
     this.draw(alive);
   }
@@ -762,7 +774,7 @@ export class Gallery {
 
   private draw(alive: boolean): void {
     const cam = this.seer, t0 = performance.now(), L = this.daylight.sky.L, xr = !!this.vr?.active;
-    if (this.hall.light(this.daylight.sky, this.scene, this.paused ? 0 : Math.min(0.1, this.since))) this.moved++;
+    if (this.hall.light(this.daylight.sky, this.scene, this.still ? 0 : Math.min(0.1, this.since))) this.moved++;
     this.since = 0;
     this.hall.follow(this.eye);
     (this.scene.background as THREE.Color).set(OUTSIDE).multiplyScalar(0.02 + 0.98 * L);
@@ -773,6 +785,7 @@ export class Gallery {
     if (this.stands.stale || (alive && ++this.frames % every === 0)) { this.renderer.shadowMap.needsUpdate = true; this.stands.stale = false; }
     this.eyeful(cam);
     this.cost = performance.now() - t0; this.drew = true;
+    if (this.hidden) { const gl = this.renderer.getContext() as WebGL2RenderingContext; this.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); }
   }
 
   /**
@@ -820,6 +833,24 @@ export class Gallery {
   /** Day or night at once, in a hall that has a sky of its own. */
   setLights(on: boolean): void { this.daylight.set(on, true); this.owed = 4; }
   get isPaused(): boolean { return this.paused; }
+  /** Nobody sees the hall yet: a still picture is before it. Until the visitor walks in the models keep still, and it is drawn only when something in it has changed. */
+  set waiting(on: boolean) { this.hidden = on; this.canvas.inert = on; this.owed = 4; }
+  private hidden = false;
+  /**
+   * Whether the graphics card has finished the picture before. Nothing waits for a picture that is not shown, and so nothing keeps
+   * the page from sending off the next one: a slow card would still be busy with all of them when the visitor walks in.
+   */
+  private get done(): boolean {
+    if (!this.fence) return true;
+    const gl = this.renderer.getContext() as WebGL2RenderingContext;
+    if (gl.getSyncParameter(this.fence, gl.SYNC_STATUS) !== gl.SIGNALED && !gl.isContextLost()) return false;
+    gl.deleteSync(this.fence); this.fence = null;
+    return true;
+  }
+  private fence: WebGLSync | null = null;
+  private get still(): boolean { return this.paused || this.hidden; }
+  /** Whether the hall has been up before: then there is nothing in it to get ready. */
+  stood = false;
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 4; }
 
   start(): void {

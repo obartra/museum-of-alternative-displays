@@ -1334,7 +1334,7 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
   const from = start ? pieceById(start) : undefined;
   // the walk starts by itself where a mouse says the device can carry it, and for a visitor who has just asked for a tour
   // and for one who comes back to a hall that is still standing
-  const asked = !!toured && justAsked(), auto = !!shared.engine?.gallery || wants3d() && (asked || walkedHere() || !matchMedia('(pointer: coarse)').matches);
+  const asked = !!toured && justAsked(), able = wants3d(), auto = !!shared.engine?.gallery?.stood || able && (asked || walkedHere() || !matchMedia('(pointer: coarse)').matches);
   shell(`
 <div class="walkpage">
   <div class="hallhead walk__lead"><h1 class="title">${tx('walk.title')}</h1><p class="lead">${tx('walk.lead')}</p></div>
@@ -1347,7 +1347,7 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
   void typed();
   // a page that brings the hall up by itself has the line to itself from the start
   const claimed = auto ? pending() : () => undefined;
-  void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title }); })
+  void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, ahead: able, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title }); })
     .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; })
     .finally(claimed);
   leave = () => { gone = true; lightListeners.delete(heard); hall?.close(); hush(); };

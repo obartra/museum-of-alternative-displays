@@ -133,6 +133,9 @@ export interface StandsOptions {
   day: boolean;
 }
 
+/** The face of a block, as in the single room: cast concrete. */
+export const concrete = () => once('fair', () => fairFaced(21, BLOCK, TOP - 0.03 - FLOOR));
+
 export class Stands {
   readonly group = new THREE.Group();
   /** Where each running model stands. Kept apart from the blocks, so one can be shown without them. */
@@ -167,7 +170,7 @@ export class Stands {
     const UPRIGHT = new THREE.Vector3(0, 1, 0), flat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 
     // the blocks, as in the single room: cast concrete, and a steel plate floating a finger's width above
-    const cast = once('fair', () => fairFaced(21, BLOCK, tall));
+    const cast = concrete();
     const many = (geo: THREE.BufferGeometry, mat: THREE.Material, y: number, shadows = true) => {
       const im = new THREE.InstancedMesh(geo, mat, n);
       places.forEach((p, i) => im.setMatrixAt(i, m4.compose(at.set(p.x, y, p.z), q.setFromAxisAngle(UPRIGHT, p.side < 0 ? 0 : Math.PI), one)));

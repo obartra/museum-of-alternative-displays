@@ -38,6 +38,8 @@ export interface WalkOptions {
   lights: boolean;
   /** Start without being asked. Not where the picture would be drawn in software, or the visitor is saving data. */
   auto: boolean;
+  /** Where the visitor has to ask for it: get the hall ready behind the still picture all the same, so that it is there when they do. */
+  ahead?: boolean;
   /** The daylight switch, as the rest of the site draws it. */
   switchHtml: string;
   /** A guided tour to take up as the walk opens, and the part of it to be at. */
@@ -305,41 +307,52 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     void import('./three/runtime').then(({ stageOf }) => { if (!closed && !shared.engine?.stage) return stageOf().warm(); }).catch(() => undefined);
   };
 
+  /** The hall, from when it is in the page. `gallery` is the same one, from when the visitor has asked for it. */
+  let hall: Gallery | null = null, readying: Promise<Gallery | null> | undefined;
+  const getReady = () => readying ??= (async () => {
+    const there = pending();
+    try {
+      const { prepareHall } = await import('./three/walk/ahead');
+      if (closed) return null;
+      const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return hall = await prepareHall({
+        lights: lightsOn, start: o.start, calm, fixed: false,
+        signs: halls.map((h) => ({ no: h.id, name: hallName(h.id), ground: hallCss(h.id, 'h'), ink: INK[h.id] ?? '#ffffff' })),
+        names, makers, display: css('--display'), text: css('--text') || undefined,
+        onWhere: (at) => { if (gallery) tell(at); },
+        onOpen: (id) => leaveTo(link(`piece-${id}`)),
+        onRelease: () => { if (host.classList.contains('is-full')) setFull(false); else ((guide.tour ? host.querySelector<HTMLElement>('[data-guide="next"]:not(:disabled)') : null) ?? where.querySelector('a') ?? btn('next')).focus(); },
+        onTouch: () => { hint.style.opacity = '0'; },
+        onStep: (by) => guide.step(by),
+        onLook: (id) => lookAt(id),
+        // a key of the lens that has nowhere further to go is put out
+        onZoom: (zoom, most) => { for (const b of zoomEl.querySelectorAll<HTMLButtonElement>('button')) { const off = Number(b.dataset.zoom) > 1 ? zoom >= most : zoom <= 1; if (off && b === document.activeElement) canvas?.focus({ preventScroll: true }); b.disabled = off; } },
+      }, view, () => !closed) ?? null;
+    } finally { there(); }
+  })();
+
   const go = async () => {
     if (begun || closed) return;
     begun = true;
     startBtn.hidden = true;
-    host.classList.toggle('is-hot', !!shared.engine?.gallery);
+    host.classList.toggle('is-hot', !!shared.engine?.gallery?.stood && shared.engine.gallery !== hall);
     // a visitor who has started the walk once in this tab gets it back by itself, after Back from a page opened in it
     if (!benchmark) { try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ } }
     window.clearTimeout(quieting); hint.style.opacity = '';
     hint.textContent = t('walk.loading');
     const there = pending();
     try {
-      const { openGallery } = await import('./three/walk/gallery');
-      if (closed) return;
-      const display = getComputedStyle(document.documentElement).getPropertyValue('--display').trim();
       try {
-        gallery = openGallery({
-          lights: lightsOn, start: o.start, calm, fixed: false,
-          signs: halls.map((h) => ({ no: h.id, name: hallName(h.id), ground: hallCss(h.id, 'h'), ink: INK[h.id] ?? '#ffffff' })),
-          names, makers, display, text: getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || undefined,
-          onWhere: tell,
-          onOpen: (id) => leaveTo(link(`piece-${id}`)),
-          onRelease: () => { if (host.classList.contains('is-full')) setFull(false); else ((guide.tour ? host.querySelector<HTMLElement>('[data-guide="next"]:not(:disabled)') : null) ?? where.querySelector('a') ?? btn('next')).focus(); },
-          onTouch: () => { hint.style.opacity = '0'; },
-          onStep: (by) => guide.step(by),
-          onLook: (id) => lookAt(id),
-          // a key of the lens that has nowhere further to go is put out
-          onZoom: (zoom, most) => { for (const b of zoomEl.querySelectorAll<HTMLButtonElement>('button')) { const off = Number(b.dataset.zoom) > 1 ? zoom >= most : zoom <= 1; if (off && b === document.activeElement) canvas?.focus({ preventScroll: true }); b.disabled = off; } },
-        });
-        gallery.attach(view);
+        const up = await getReady();
+        if (closed) return;
+        if (!up) throw new Error('the hall did not come up');
+        gallery = up;
         canvas = gallery.canvas;
         canvas.setAttribute('aria-label', t('walk.canvas'));
         gallery.setFree(host.classList.contains('is-full'));
         gallery.tapped = () => { if (!bare.on) return false; bare.set(false); return true; };
       } catch {
-        gallery?.rest(); gallery = null; canvas = null;
+        hall?.rest(); hall = gallery = null; canvas = null;
         return fail(t('walk.fail.graphics'));
       }
       for (const b of planEl.querySelectorAll<HTMLButtonElement>('[data-bay]')) b.disabled = false;
@@ -379,14 +392,13 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
         if (document.hidden || benchmarkInterrupted) gallery.endBenchmark('interrupted');
       }
       const hot = host.classList.contains('is-hot');
-      if (!hot && !benchmark) { await gallery.warm(); if (closed) return; }
-      if (!document.hidden) gallery.start();
       const held = hand.held();
       if (held && !benchmark) gallery.grab(held);
       track();
       makeReady();
       // the still picture stays until the live hall can show all that it shows, the town and the mountain too
       if (!hot && !benchmark) { await gallery.whole(); if (closed) return; }
+      gallery.enter();
       requestAnimationFrame(() => { canvas!.classList.add('is-live'); window.setTimeout(() => { if (!closed) stillImg.hidden = true; }, 500); });
       for (const b of host.querySelectorAll<HTMLButtonElement>('[data-walk]')) b.disabled = false;
       zoomEl.hidden = false; for (const b of steps) b.hidden = false;
@@ -523,7 +535,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   const padKey = (e: KeyboardEvent) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); hold(e, e.type === 'keydown'); } };
   const onHide = () => {
     if (benchmark && begun && document.hidden) benchmarkInterrupted = true;
-    if (document.hidden) gallery?.stop(); else if (!closed) gallery?.start();
+    if (document.hidden) hall?.stop(); else if (!closed) hall?.start();
   };
 
   const onGoto = () => { if (goto.value) { near.shut(); gallery?.goPiece(goto.value); } };
@@ -574,6 +586,8 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
 
   tell({ hall: o.start ? pieceById(o.start)?.hall ?? 1 : 1 });
   if (o.auto && !benchmark) { if (guide.tour && o.asked && small()) setFull(true); else void go(); }
+  // the still picture first, and then the hall behind it. If that fails, it is tried again when the visitor asks for it
+  else if (o.ahead && !benchmark) void stillImg.decode().catch(() => undefined).then(() => { if (!closed && !begun) return getReady().then((up) => up?.whole()); }).catch(() => { if (!begun) readying = undefined; });
 
   return {
     setLights(on) {
@@ -597,7 +611,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       who.close();
       near.close();
       bare.set(false); bare.close(); untapNear();
-      gallery?.rest(); gallery = null;
+      hall?.rest(); hall = gallery = null;
     },
   };
 }
