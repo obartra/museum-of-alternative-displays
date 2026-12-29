@@ -1,0 +1,20 @@
+#!/usr/bin/env python3
+# phone NAME begin
+# phone NAME --happened "..." --see "..." --touch "..." --expect "..." --do "tap 100 200"
+import sys,socket,json,argparse,os
+sid=sys.argv[1]
+if sys.argv[2:3]==['begin']:
+    import subprocess,time
+    m=dict(cmd='begin')
+    if os.path.exists(f'/home/claude/visit/logs/{sid}.jsonl'):sys.exit('You have begun already. Go on with the picture you were given.')
+    subprocess.Popen([sys.executable,'/home/claude/visit/server.py',sid],stdout=open(f'/tmp/s-{sid}.log','w'),stderr=subprocess.STDOUT,stdin=subprocess.DEVNULL,start_new_session=True)
+    for _ in range(300):
+        if os.path.exists(f'/tmp/v-{sid}.sock'):break
+        time.sleep(.2)
+    time.sleep(.3)
+else:
+    a=argparse.ArgumentParser()
+    for k in('happened','see','touch','expect','do'):a.add_argument('--'+k,required=True)
+    m=vars(a.parse_args(sys.argv[2:]));m['cmd']='act'
+    if any(len(m[k].strip())<3 for k in('see','touch','expect')):sys.exit('Answer all of the questions first, in a few words each.')
+s=socket.socket(socket.AF_UNIX);s.settimeout(280);s.connect(f'/tmp/v-{sid}.sock');s.sendall((json.dumps(m)+'\n').encode());print(s.makefile().read().strip())

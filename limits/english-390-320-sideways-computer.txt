@@ -1,0 +1,23 @@
+390 done
+320 done
+844 side done
+desk done
+651 views
+most controls at once {'': 5, '#walk': 5, '#piece-nixie-tube': 5, '#piece-nixie-tube > closer': 5, '#piece-cathode-ray-tube > more': 10, '#hall-6': 5, '#tour-women': 5, '#visit': 5, '#visit-end': 3, ' > halls': 8, ' > lang': 13, '#index': 14, '#index > ways': 14, '#about': 9, '#people': 12, '#person-ching-wan-tang': 9, '#words-women': 8, '#embed-oled': 4, '#zzz': 3, '#glasses-stereo-glasses': 3, '#teach': 12, '?class#piece-oled': 10}
+
+ controls 77
+    390 ?class#piece-oled y0 6
+    390 ?class#piece-oled y1516 7
+    390 ?class#piece-oled y3411 8
+    390 ?class#piece-oled y3790 9
+    320 ?class#piece-oled y288 6
+    320 ?class#piece-oled y3744 8
+    320 ?class#piece-oled y4320 7
+    844 side ?class#piece-oled y0 6
+    844 side ?class#piece-oled y875 7
+    desk #piece-cathode-ray-tube > more y4680 10
+    desk  > lang y0 13
+    desk  > lang y360 12
+    desk #index y0 11
+    desk #index y360 12
+    desk #index y720 14

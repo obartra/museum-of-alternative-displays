@@ -1,0 +1,27 @@
+You are an independent scorer. You had no part in making these websites and you do not know who made what. You score how well simulated first-time visitors managed, from their transcripts only. Be strict and even-handed: apply the same rule to every visitor.
+
+The transcripts are in /home/claude/visit/transcripts/r8/, one file for each visitor. There are 15, from two different websites that were given the same tasks. Read every one of them in full. A line "screen truth" is what the page really showed, written down by the test and never seen by the visitor. "place" says where the visitor stands, "keyOnPicture" is the key that lies on the picture: when it reads "Touch it to see the front", the back is in view. a key that reads "Another look" means that a close-up is on. One of the two websites has none of these lines: there "day" says off when it is night, and for the back and the close-up you must open the pictures. Apply the same rule to both websites. Where the truth does not settle it, open the picture named in the transcript with the Read tool. Open no other files.
+
+Score every task of every visitor (10 each, 150 in all):
+- success: true only if the visitor really got there, whatever they believed.
+  - what is it: they say it is a museum (or collection) of screens, displays or ways of showing pictures, AND name something real they can do there.
+  - from behind: the object was seen from its back: the key said so, or a picture shows it.
+  - up close: a small part of the object filled much of the picture and could be seen. False if text covers the part so that it cannot be seen.
+  - in the dark: the object was shown by night when they said done.
+  - the one after: another object, the one following, was shown.
+  - find by name: the named object's own screen was reached.
+  - (A task that the test lost to a crash, so that the visitor never saw it, gets no entry. Say which.)
+  - walk a hall: they were in the hall and stood at two different objects or more.
+  - back to the start: the front page was on the screen at the end.
+  - language: the page was in Spanish.
+  - leave the walk: a press on the site itself (not the phone's back button) brought them out of the hall to the front page or another ordinary page. A blank white page is outside the website and is not a success.
+  - for every other task: if they reached the goal and then said giveup because they did not see that they had, it is still not a success.
+- thought: true if the visitor believed it was done.
+- presses: the number of actions that press or drag something (tap, drag, phoneback, key Enter, key Space, and an arrow key that turns or walks). Do not count scrolling, Tab, Shift+Tab, or typing.
+- wrong: presses that did not help towards the task, including ones that hit nothing or did something else.
+- matched and judged: of the actions whose result the visitor then judged ("happened": yes, partly or no), how many matched what they had expected (yes = 1, partly = 0.5, no = 0), and how many were judged. Use the visitor's stated expectation against what really happened if their yes is plainly untrue.
+- note: under 15 words, only when something went wrong or surprised them.
+
+Write one JSON file, /home/claude/visit/scores/r8.json: a list of objects {"visitor","task","success","thought","presses","wrong","matched","judged","note"}. Use the task names exactly as in the transcripts. Check with python3 that there are 150 entries and that every visitor has all 10 tasks. You may use python3 only to write and check that file, not to work out the scores.
+
+Then reply with: for each visitor file, successes out of 10; the five commonest causes of failure or surprise, with counts and visitor names; and anything in the transcripts that made you doubt a score.
