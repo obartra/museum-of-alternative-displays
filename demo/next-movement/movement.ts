@@ -12,12 +12,12 @@ import { Blocks, asBuilt, type Order } from './blocks';
 export interface Idea { name: string; what: string; secs: number }
 export const ideas: Idea[] = [
   { name: 'Today', what: 'The visitor turns round and walks, as in the museum now.', secs: 1.4 },
-  { name: 'One side, then the other', what: 'The pieces stand in order along the windows, then back along the blind wall. Next is a sidestep.', secs: 0.8 },
+  { name: 'One side, then the other', what: 'In order along the windows, then back along the blind wall.', secs: 0.8 },
   { name: 'Dissolve', what: 'The next view fades in over this one. Nothing moves.', secs: 0.3 },
   { name: 'Down the aisle', what: 'The visitor looks along the hall and passes each piece at an angle.', secs: 0.9 },
   { name: 'The piece comes to you', what: 'The visitor stands still and the blocks glide past.', secs: 0.8 },
   { name: 'Step back, step in', what: 'The view widens until both pieces are in it, then closes in on the next.', secs: 1.8 },
-  { name: 'Lean and fade', what: 'The next view fades in and slides the last half metre into place, from the right for Next and from the left for Previous. No turn.', secs: 0.45 },
+  { name: 'Lean and fade', what: 'The next view fades in and slides half a metre into place.', secs: 0.45 },
 ];
 const orderOf = (idea: number): Order => (idea === 1 ? 'row' : idea === 4 ? 'belt' : 'museum');
 
