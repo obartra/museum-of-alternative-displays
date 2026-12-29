@@ -1464,10 +1464,10 @@ export function ferrofluidDisplay(): Built {
   const root = G.group();
   // Laid out to figures 1 and 2 of US patent 3,972,595, turned a quarter so that the registers run from left to right.
   // Round the edge of a flat cell of clear liquid goes a reservoir, walled off by a rib with two openings. Inside it lie
-  // the registers, one to a row. The clock stands on two lines, which makes the cell nearly square, as it is drawn there.
-  const C = 11, R = 16, P = 0.0768, W = 20.4 * P, H = 22.4 * P, Y = 1.22, X0 = 0.5 * P;
+  // the registers, one to a row. The clock stands on two lines, so that the cell can be nearly square, as it is drawn there.
+  const C = 15, R = 16, P = 0.0768, W = (C + 9.4) * P, H = 22.4 * P, Y = 1.32, X0 = 0.5 * P;
   // The reservoir's own track: how large it is, the round of its corners, and how far its teeth reach on either side.
-  const RW = 1.27, RH = 1.43, RC = 0.19, REACH = 0.052, CORNER = 0.3;
+  const RW = W - 0.297, RH = 1.43, RC = 0.19, REACH = 0.052, CORNER = 0.3;
   const caseMat = M.dark(), steelMat = M.steel(), brassMat = M.brass(), Q = Math.PI / 2;
   const xAt = (c: number) => X0 + (c - (C - 1) / 2) * P, yAt = (r: number) => Y + ((R - 1) / 2 - r) * P;
   /** The way round the reservoir, from the middle of the right side and over the top. `u` runs from 0 to 1. */
@@ -1497,22 +1497,22 @@ export function ferrofluidDisplay(): Built {
 
   const frame = G.group();
   // the base, and the two legs that carry the cell by its frame, in front of the magnet
-  frame.add(G.rbox(1.9, 0.085, 0.86, 0.024, caseMat, [0, 0.0425, -0.12]));
+  frame.add(G.rbox(2.2, 0.085, 0.86, 0.024, caseMat, [0, 0.0425, -0.12]));
   frame.add(G.bezel(W + 0.07, H + 0.07, W - 0.05, H - 0.05, CORNER - 0.025, 0.02, steelMat, [0, Y, 0.127], CORNER + 0.035, 0.004), G.bezel(W + 0.07, H + 0.07, W - 0.02, H - 0.02, CORNER - 0.01, 0.018, steelMat, [0, Y, -0.0045], CORNER + 0.035, 0.004));
-  for (const x of [-0.42, 0.42]) {
-    frame.add(G.box(0.05, Y - H / 2 - 0.02, 0.05, steelMat, [x, (Y - H / 2 + 0.105) / 2 + 0.02, 0.03], 0), G.box(0.14, 0.02, 0.16, steelMat, [x, 0.095, 0.06], 0));
+  for (const x of [-0.5, 0.5]) {
+    frame.add(G.box(0.05, Y - H / 2 - 0.095, 0.05, steelMat, [x, (Y - H / 2 + 0.075) / 2, 0.03], 0), G.box(0.14, 0.02, 0.16, steelMat, [x, 0.095, 0.06], 0));
     // a plate at the head of each leg takes the bolts of the frame
-    frame.add(G.box(0.12, 0.09, 0.014, steelMat, [x, Y - H / 2 - 0.02, 0.006], 0));
+    frame.add(G.box(0.12, 0.07, 0.014, steelMat, [x, Y - H / 2 - 0.03, 0.002], 0));
     for (const s of [-1, 1]) frame.add(G.cyl(0.013, 0.012, caseMat, [x + s * 0.045, 0.11, 0.1], 6), G.cyl(0.013, 0.012, caseMat, [x + s * 0.045, 0.11, 0.015], 6));
   }
   // twelve pillars between the two halves of the frame clamp the plates on their gasket
   const fixings: V3[] = [];
   const hold = (x: number, y: number) => { fixings.push([x, Y + y, 0.1365]); frame.add(G.rod([x, Y + y, 0.0], [x, Y + y, 0.12], 0.009, steelMat, 6)); };
-  for (const s of [-1, 1]) for (const f of [-0.42, 0, 0.42]) { hold(f, s * (H / 2 + 0.0195)); hold(s * (W / 2 + 0.0195), f * 1.08); }
+  for (const s of [-1, 1]) for (const f of [-0.42, 0, 0.42]) { hold(f * 1.3, s * (H / 2 + 0.0195)); hold(s * (W / 2 + 0.0195), f * 1.08); }
 
   // THE MAGNET. A disc wider than the cell turns behind it, and its field lies across the whole of the picture. One turn
   // takes every droplet one place on. To hold a picture still, the disc stands still.
-  const RM = 0.64 * H, mz = -0.085;
+  const RM = 0.64 * W, mz = -0.085;
   const disc = new THREE.CylinderGeometry(RM, RM, 0.05, 64).rotateX(Q), collar = new THREE.CylinderGeometry(0.11, 0.11, 0.04, 24).rotateX(Q).translate(0, 0, -0.045);
   const mark = (at: number, colour: number, wide: number, z: number) => tinted(new THREE.RingGeometry(RM - 0.13, RM - 0.012, 10, 1, at - wide / 2, wide).rotateX(z < 0 ? Math.PI : 0).translate(0, 0, z).toNonIndexed(), colour);
   const bare = (g: THREE.BufferGeometry, colour: number) => tinted(g.index ? g.toNonIndexed() : g, colour);
@@ -1526,20 +1526,22 @@ export function ferrofluidDisplay(): Built {
   for (const x of [-1, 1]) for (const z of [-0.21, -0.43]) frame.add(G.cyl(0.016, 0.014, caseMat, [x * 0.14, 0.112, z], 6));
   for (const x of [-1, 1]) for (const y of [-1, 1]) frame.add(G.cyl(0.012, 0.01, brassMat, [x * 0.125, Y + y * 0.125, -0.392], 8).rotateX(Q));
   // The driver, which turns the magnet and works the switches, with its lead to the wall.
-  frame.add(G.box(0.4, 0.17, 0.2, caseMat, [-0.62, 0.17, -0.38], 0.006), G.box(0.34, 0.11, 0.006, steelMat, [-0.62, 0.17, -0.483], 0));
-  frame.add(G.wire([[-0.1, Y - 0.13, -0.38], [-0.13, Y - 0.24, -0.4], [-0.125, 0.5, -0.4], [-0.2, 0.2, -0.42], [-0.35, 0.15, -0.4], [-0.41, 0.16, -0.38]], 0.013, caseMat, false, 5));
+  frame.add(G.box(0.4, 0.17, 0.2, caseMat, [-0.78, 0.17, -0.38], 0.006), G.box(0.34, 0.11, 0.006, steelMat, [-0.78, 0.17, -0.483], 0));
+  frame.add(G.wire([[-0.1, Y - 0.13, -0.38], [-0.13, Y - 0.24, -0.4], [-0.125, 0.5, -0.4], [-0.2, 0.2, -0.42], [-0.45, 0.15, -0.4], [-0.57, 0.16, -0.38]], 0.013, caseMat, false, 5));
   frame.add(G.wire([[-0.7, 0.15, -0.48], [-0.71, 0.12, -0.54], [-0.71, 0.05, -0.6], [-0.66, 0.014, -0.66], [-0.45, 0.014, -0.7]], 0.013, caseMat, false, 5), G.box(0.09, 0.036, 0.055, caseMat, [-0.4, 0.018, -0.7], 0), blades(0.045, 0.018, 0.04, steelMat, [-0.334, 0.018, -0.7]));
   // A flat cable takes the conductors of the switches from the edge of the rear plate, past the rim of the magnet.
   const CX = -W / 2 - 0.075;
   frame.add(G.box(0.06, R * P + 0.03, 0.02, caseMat, [CX + 0.012, Y, 0.026], 0), G.box(0.045, 0.1, 0.024, caseMat, [CX, Y - R * P / 2 - 0.05, 0.022], 0));
   const low = Y - R * P / 2 - 0.1;
-  frame.add(G.box(0.04, low - 0.2, 0.004, brassMat, [CX, (low + 0.2) / 2, 0.022], 0), G.box(0.04, 0.004, 0.31, brassMat, [CX, 0.2, -0.131], 0));
-  frame.add(G.box(0.07, 0.03, 0.05, steelMat, [CX + 0.02, 0.2, -0.3], 0));
+  frame.add(G.box(0.04, low - 0.26, 0.004, brassMat, [CX, (low + 0.26) / 2, 0.022], 0), G.box(0.04, 0.004, 0.254, brassMat, [CX, 0.2, -0.163], 0));
+  const bend = G.box(0.04, 0.004, 0.086, brassMat, [CX, 0.23, -0.007], 0); bend.rotation.x = -Q / 2;
+  // a clip on a post holds the cable where it turns
+  frame.add(bend, G.box(0.07, 0.03, 0.05, steelMat, [CX + 0.02, 0.2, -0.3], 0), G.box(0.03, 0.115, 0.03, steelMat, [CX, 0.1405, -0.1], 0), G.box(0.06, 0.008, 0.03, steelMat, [CX, 0.2055, -0.1], 0));
   fuse(frame); root.add(frame);
 
   // THE TRACKS, of thin magnetic metal laid on the rear plate. Along every row goes a rib with a tooth on either side at
   // each place. As the field turns, the drops are drawn from tooth to tooth.
-  const trackMat = new THREE.MeshStandardMaterial({ color: 0xc6c8bd, roughness: 0.4, metalness: 0.55 });
+  const trackMat = new THREE.MeshStandardMaterial({ color: 0xb6b9ae, roughness: 0.4, metalness: 0.55 });
   const point = new THREE.ShapeGeometry(new THREE.Shape([new THREE.Vector2(-P * 0.42, 0), new THREE.Vector2(P * 0.42, 0), new THREE.Vector2(0, P * 0.42)]));
   const tracks = new Swarm(point, trackMat, C * R * 2), stems = new Swarm(new THREE.BoxGeometry(P, 0.008, 0.004), trackMat, R * C);
   for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
@@ -1558,17 +1560,18 @@ export function ferrofluidDisplay(): Built {
     const { x, y, nx, ny } = loop(u), turn = Math.atan2(ny, nx);
     spike(x, y, REACH, 0.021, turn); spike(x, y, REACH, 0.021, turn + Math.PI);
   }
-  // small discs of the same metal hold a stock of liquid beside it, along the top and the bottom
-  for (const q of [-1, 1]) for (let i = 0; i < 9; i++) returns.add(new THREE.Mesh(new THREE.CircleGeometry(0.013, 10).translate((i - 4) * 0.1, Y + q * (RH / 2 + 0.083), 0.0295), returnMat));
+  // small discs of the same metal hold a stock of liquid beside it, along the top and the bottom, outside the rib and inside it
+  for (const q of [-1, 1]) for (const [away, size] of [[0.083, 0.013], [-0.07, 0.01]]) for (let i = 0; i < 11; i++) returns.add(new THREE.Mesh(new THREE.CircleGeometry(size, 10).translate((i - 5) * 0.1, Y + q * (RH / 2 + away), 0.0295), returnMat));
   // At the left of each row stand its generator, which pinches a drop off the stock at every turn, and its switch: a
   // loop in a conductor, which lets the drop into the row or sends it back. At the right the row gives its drops back.
+  const wireMat = M.copper(0);
   const GX = xAt(0) - 1.95 * P, SX = xAt(0) - 0.95 * P, EX = xAt(C - 1) + 0.95 * P;
   for (let r = 0; r < R; r++) {
     const y = yAt(r);
-    returns.add(G.box(0.008, P * 0.78, 0.004, trackMat, [GX, y, 0.0305], 0));
-    for (const e of [-1, 1]) for (const q of [-1, 1]) spike(GX, y + e * P * 0.19, P * 0.34, P * 0.17, q > 0 ? 0 : Math.PI, trackMat);
-    for (const e of [-1, 1]) returns.add(G.box(SX + 0.55 * P + W / 2 + 0.03, 0.005, 0.0024, brassMat, [(SX + 0.55 * P - W / 2 - 0.03) / 2, y + e * P * 0.26, 0.0297], 0));
-    returns.add(G.box(0.005, P * 0.52, 0.0024, brassMat, [SX + 0.55 * P, y, 0.0297], 0));
+    returns.add(G.box(0.01, P * 0.84, 0.004, returnMat, [GX, y, 0.0305], 0));
+    for (const e of [-1, 1]) for (const q of [-1, 1]) spike(GX, y + e * P * 0.21, P * 0.4, P * 0.2, q > 0 ? 0 : Math.PI);
+    for (const e of [-1, 1]) returns.add(G.box(SX + 0.55 * P + W / 2 + 0.03, 0.009, 0.0024, wireMat, [(SX + 0.55 * P - W / 2 - 0.03) / 2, y + e * P * 0.26, 0.0297], 0));
+    returns.add(G.box(0.009, P * 0.52 + 0.009, 0.0024, wireMat, [SX + 0.55 * P, y, 0.0297], 0));
     spike(xAt(C - 1) + P * 0.5, y, P * 0.4, P * 0.2, 0, trackMat); returns.add(G.box(0.008, P * 0.6, 0.004, trackMat, [EX + P * 0.14, y, 0.0305], 0));
   }
   fuse(returns); root.add(returns);
@@ -1614,38 +1617,39 @@ export function ferrofluidDisplay(): Built {
   root.add(rear, front, seal, screws(fixings, 0.012, 'z', M.dark()));
 
   // hours over minutes
-  const read = (text: string) => { const over = figures(text.slice(0, 2)), under = figures(text.slice(3)); return (c: number, r: number) => (r < 7 ? over.on(c, r) : r > 8 && under.on(c, r - 9)); };
+  const read = (text: string) => { const over = figures(text.slice(0, 2)), under = figures(text.slice(3)); return (c: number, r: number) => (r < 7 ? over.on(c - 2, r) : r > 8 && under.on(c - 2, r - 9)); };
   let cycle = -1, a = read(now().hhmm), b = a;
   return {
     root, inDark: 'vanishes', view: [18, 8],
-    views: { drops: { at: [0.62, Y + 0.62, 1.2], to: [0.1, Y + 0.3, 0.05], fov: 40 } },
+    views: { drops: { at: [0.66, Y + 0.62, 1.2], to: [0.14, Y + 0.3, 0.05], fov: 40 } },
     update: ({ t }) => {
       const k = Math.floor(t / 12), phase = t % 12;
       if (k !== cycle) { a = b; b = read(now().hhmm); if (cycle < 0) a = b; cycle = k; }
       const n = Math.min(C, Math.max(0, (phase - 4) * C / 5)), shift = Math.floor(n), f = n - shift;
       // one turn of the magnet to each place, clockwise as the patent has it
       magnet.rotation.z = -2 * Math.PI * f;
-      // on its way from tooth to tooth a drop is drawn out along the field, and leans with it
-      const pull = Math.sin(f * Math.PI), sx = 1 + 0.6 * pull, sy = 1 / Math.sqrt(sx), lean = 0.5 * Math.sin(f * Math.PI * 2) * pull, dip = -0.008 * Math.sin(f * Math.PI * 2);
+      // The field lies from pole to pole. Every drop is drawn out along it and turns with it, most while it crosses from
+      // one tooth to the next, and a drop at rest still stands a little long.
+      const field = magnet.rotation.z, pull = Math.sin(f * Math.PI), tall = 1.1 + 0.42 * pull, slim = 1 / Math.sqrt(tall), dip = -0.008 * Math.sin(f * Math.PI * 2);
       let j = 0;
       for (let r = 0; r < R; r++) for (let c = -1; c < C; c++) {
         if (c < 0 && (shift >= C || f === 0)) continue;
         const from = c - shift, on = from >= 0 ? a(from, r) : b(C + from, r);
         if (!on) continue;
         const x = xAt(c + f), y = yAt(r) + dip;
-        drops.put(j, x, y, 0.066, 0, 0, lean, sx, sy, 0.49);
-        dropShadows.put(j, x + 0.005, y - 0.008, 0.036, 0, 0, lean, sx, sy, 1);
+        drops.put(j, x, y, 0.066, 0, 0, field, slim, tall, 0.49);
+        dropShadows.put(j, x + 0.005, y - 0.008, 0.036, 0, 0, field, slim, tall, 1);
         j++;
       }
       const shown = j;
       // those that have left a row go home round the edge, half of them over the top and half below
       for (let i = 0; i < BACKS; i++) {
         const u = ((i + (i % 2) * 0.5) / BACKS + (k + n / C) * 0.75) % 1, p = loop(i % 2 ? 0.02 + u * 0.46 : 0.98 - u * 0.46);
-        drops.put(j++, p.x + p.nx * 0.03, p.y + p.ny * 0.03, 0.064, 0, 0, Math.atan2(p.ny, p.nx), 1.05, 0.62, 0.5);
+        drops.put(j++, p.x + p.nx * 0.03, p.y + p.ny * 0.03, 0.064, 0, 0, field, 0.6, 1, 0.5);
       }
       for (let i = 0; i < STORE; i++) {
         const p = loop((i + 0.5) / STORE), q = i % 2 ? 0.032 : -0.032;
-        drops.put(j++, p.x + p.nx * q, p.y + p.ny * q, 0.064, 0, 0, Math.atan2(p.ny, p.nx), 0.95, 0.5, 0.5);
+        drops.put(j++, p.x + p.nx * q, p.y + p.ny * q, 0.064, 0, 0, field, 0.5, 0.9, 0.5);
       }
       drops.mesh.count = j; drops.done();
       dropShadows.mesh.count = shown; dropShadows.done();
