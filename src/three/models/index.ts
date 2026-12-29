@@ -10,6 +10,7 @@ import * as h5 from './h5';
 import * as h6 from './h6';
 import * as h7 from './h7';
 import * as room from './cave';
+import * as ghost from './ghost';
 import * as obscura from './obscura';
 import * as shadows from './shadows';
 
@@ -63,7 +64,7 @@ export const builders: Record<string, () => Built> = {
   'interferometric-modulator': h5.imod,
   'electrochromic': h5.electrochromic,
   'photochromic-paint': h5.photochromicPaint,
-  'peppers-ghost': h6.peppersGhost,
+  'peppers-ghost': ghost.peppersGhost,
   'lancework': h6.lancework,
   'fog-screen': h6.fogScreen,
   'illusion-transmitter': h6.illusionTransmitter,

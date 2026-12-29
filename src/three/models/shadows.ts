@@ -263,6 +263,7 @@ export function shadowPlay(): Built {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position.xy;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', /* glsl */ `#include <common>
       uniform sampler2D tHide, tWait, tCard; uniform vec4 uAt[${N}], uBox[${N}], uCell[${N}]; uniform vec3 uLamp, uGlow; uniform float uCard, uIris, uHall; uniform vec2 uSize; varying vec2 vAt; ${NOISE}`)
+      .replace('#include <lights_fragment_begin>', 'if (uHall > 0.0) {\n#include <lights_fragment_begin>').replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n}')
       .replace('#include <aomap_fragment>', /* glsl */ `#include <aomap_fragment>
         reflectedLight.directDiffuse *= uHall; reflectedLight.indirectDiffuse *= uHall; reflectedLight.directSpecular *= uHall; reflectedLight.indirectSpecular *= uHall;`)
       .replace('#include <emissivemap_fragment>', /* glsl */ `#include <emissivemap_fragment>

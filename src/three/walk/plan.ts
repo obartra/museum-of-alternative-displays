@@ -69,6 +69,10 @@ export const ROOMS: Record<string, RoomPlan> = {
   ] },
   // a dark chamber of boards: the wall with the picture at its back, a table to draw at, and a bench
   'camera-obscura': { left: -2.1, right: 2.1, back: -2.7, front: 2.6, high: 3.1, gate: 1.3, gateHigh: 2.2, core: [-2.1, 2.1, -2.7, -2.4], solid: [[-2.1, 2.1, -2.7, -2.5], [0.8, 1.75, -1.35, -0.55], [-2.1, -1.65, -1.4, 0.6]] },
+  // a small theatre: the stage with its pit in front, a way round behind the scenes, and three benches for the house
+  'peppers-ghost': { left: -3.9, right: 3.9, back: -5.3, front: 5, high: 4.2, gate: 2, gateHigh: 2.6, core: [-2.5, 2.5, -4.3, 0.2], solid: [
+    [-2.62, 2.62, -4.35, 0.25], [-1.72, 1.72, 1.32, 1.7], [-1.72, 1.72, 2.27, 2.65], [-1.72, 1.72, 3.22, 3.6],
+  ] },
   // a hall of boards: the platform with the play, a way round it to the puppeteer's side, and two benches
   'shadow-play': { left: -3.4, right: 3.4, back: -3.2, front: 4.3, high: 3.2, gate: 1.8, gateHigh: 2.4, core: [-1.8, 1.8, -0.4, 0.15], solid: [
     [-2.08, 2.08, -1.78, 0.33], [-0.95, 0.95, 1.4, 1.7], [-0.95, 0.95, 2.3, 2.6],
