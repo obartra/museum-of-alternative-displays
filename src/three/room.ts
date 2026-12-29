@@ -210,8 +210,10 @@ export function mirror(floor: THREE.Mesh, hide: THREE.Object3D[]): { prepare: No
       const want = Math.min(1024, Math.max(256, 2 ** Math.round(Math.log2(Math.max(size.x, size.y) * 0.62))));
       if (!target || target.width !== want) {
         target?.dispose();
-        const float = renderer.capabilities.isWebGL2 !== false && (renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'));
-        target = new THREE.WebGLRenderTarget(want, want, { type: float ? THREE.HalfFloatType : THREE.UnsignedByteType, colorSpace: THREE.SRGBColorSpace, stencilBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+        // the same kind of picture as the screen's, down to the samples at each point: a graphics card builds what it draws a
+        // surface with once for each kind, so a mirror of another kind has all of it built twice. What is kept here has been
+        // through the tone and the colours of the screen, and so has nothing above white to lose
+        target = new THREE.WebGLRenderTarget(want, want, { internalFormat: 'RGBA8', colorSpace: THREE.SRGBColorSpace, samples: renderer.getContext().getContextAttributes()?.antialias ? 4 : 0, stencilBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
         u.tMirror.value = target.texture; u.uTexel.value = 1 / want;
         // drawn exactly as the screen is, tone and all, so that the mirror reuses the code already compiled for the room instead of a second copy of it
         (target as unknown as { isXRRenderTarget: boolean }).isXRRenderTarget = true;
