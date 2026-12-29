@@ -38,6 +38,7 @@ import { pending } from './hush';
 import { makerOf } from './three/roster';
 import type { Stage } from './three/stage';
 import { shared } from './three/shared';
+import { sendEarly } from './three/walk/early';
 
 /** Studies for the room a piece is shown in. The original hall, and three colder ones to choose between. */
 
@@ -1347,6 +1348,7 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
   void typed();
   // a page that brings the hall up by itself has the line to itself from the start
   const claimed = auto ? pending() : () => undefined;
+  if (able && !shared.engine?.gallery) sendEarly(from?.id, lightsOn);
   void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, ahead: able, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title }); })
     .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; })
     .finally(claimed);

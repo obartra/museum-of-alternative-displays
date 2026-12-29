@@ -27,6 +27,7 @@ export async function prepareHall(o: GalleryOptions, into: HTMLElement, wanted: 
   hall.attach(into);
   if (hot) { hall.start(); return hall; }
   hall.waiting = true;
+  hall.begin();
   await hall.warm();
   if (!wanted()) { if (into.contains(hall.canvas)) hall.rest(); return; }
   if (!document.hidden) hall.start();

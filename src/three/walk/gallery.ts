@@ -836,6 +836,11 @@ export class Gallery {
   /** The picture before, on its way through the graphics card. Nothing waits for a picture that is not shown, and so nothing else keeps the page from sending off the next one: a slow card would still be busy with all of them when the visitor walks in. */
   private before?: Sent;
   private get still(): boolean { return this.paused || this.hidden; }
+  /** What the hall opens with is asked for and made while its surfaces are being got ready, and not after: the portraits round the visitor and the piece they look at. */
+  begin(): void {
+    this.hall.sendForNear(this.eye.setFromMatrixPosition(this.camera.matrixWorld).x);
+    void this.stands.ready(this.first[0]).catch(() => undefined);
+  }
   /** Whether the hall has been up before: then there is nothing in it to get ready. */
   stood = false;
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 4; }

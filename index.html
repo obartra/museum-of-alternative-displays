@@ -88,7 +88,10 @@
       if (code === 'en' || words[code]) lang = code;
     }
   }
-  if (words[lang]) { var hint = document.createElement('link'); hint.rel = 'modulepreload'; hint.crossOrigin = ''; hint.href = './' + words[lang]; document.head.appendChild(hint); }
+  var soon = function (file) { var hint = document.createElement('link'); hint.rel = 'modulepreload'; hint.crossOrigin = ''; hint.href = './' + file; document.head.appendChild(hint); };
+  if (words[lang]) soon(words[lang]);
+  // the walk brings up the hall at once: its scripts are asked for beside the page's own, and not after them
+  if (/^(walk|tour)(-|$)/.test(place) && !(navigator.connection && navigator.connection.saveData) && !/[?&]gl=off/.test(location.search)) __HALL_FILES__.forEach(soon);
 })();
 </script>
     <link rel="alternate" type="application/atom+xml" title="Museum of Alternative Displays: what is new" href="./feed.xml">

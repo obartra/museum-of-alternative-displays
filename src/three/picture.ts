@@ -1,7 +1,8 @@
 import { THREE } from './kit';
+import { get } from './line';
 
 /** Unpacked beside the page, and the way up a graphics card has it. Not every browser can: there the picture is handed over as it is. */
-async function unpacked(from: Blob | HTMLImageElement): Promise<ImageBitmap | undefined> {
+async function unpacked(from: Blob): Promise<ImageBitmap | undefined> {
   try {
     const b = await createImageBitmap(from, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
     return b.width ? b : undefined;
@@ -15,8 +16,8 @@ const seen = (image: ImageBitmap | HTMLImageElement, spare?: HTMLImageElement): 
   return t;
 };
 
-/** A picture on the page as a surface can carry it. It is taken from the page once more if the graphics card loses its own. */
-export async function surfaceOf(image: HTMLImageElement): Promise<THREE.Texture> { const b = await unpacked(image); return seen(b ?? image, image); }
+/** A picture that is on the page as well, as a surface can carry it. It is taken from the page once more if the graphics card loses its own. */
+export async function surfaceOf({ file, image }: { file: Blob; image: HTMLImageElement }): Promise<THREE.Texture> { const b = await unpacked(file); return seen(b ?? image, image); }
 
 /**
  * A picture from the line as a surface can carry it. An image that is handed to the graphics card as it came is unpacked at that
@@ -24,7 +25,7 @@ export async function surfaceOf(image: HTMLImageElement): Promise<THREE.Texture>
  * if that loses it, it has to be asked for again.
  */
 export async function surface(url: string): Promise<THREE.Texture> {
-  const r = await fetch(url);
+  const r = await get(url);
   if (!r.ok) throw new Error(url);
   const file = await r.blob(), b = await unpacked(file);
   if (b) return seen(b);

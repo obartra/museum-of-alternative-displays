@@ -6,6 +6,7 @@ import { surface } from '../picture';
 import { rehearse } from '../rehearse';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, places, type Place } from './plan';
+import { cutout, near as nearby, sheetOf } from './early';
 import { glows } from './glows';
 import type { Sign } from './hall';
 
@@ -32,8 +33,7 @@ export const SHEET = { cols: 5, rows: Math.ceil(places.length / 5) };
  * Where the pictures are kept: one file a piece for day and for night, and the sheet of small ones.
  * In a piece's own file the three sides are one under another. Every picture is twice as wide as it is: colour, then cover.
  */
-export const cutout = (id: string, day: boolean) => `./cutouts/${id}-${day ? 'day' : 'night'}.webp`;
-export const sheetOf = (day: boolean) => `./cutouts/far-${day ? 'day' : 'night'}.webp`;
+export { cutout, sheetOf };
 
 /** Flat rectangles gathered into one mesh, each with its own corner of one picture. */
 class Quads {
@@ -485,7 +485,7 @@ export class Stands {
 
     // the full pictures of the pieces round about, and no others. After the sheet of small ones: without that the hall does not open
     if (!this.furnished && ++this.put < 32) return;
-    const NEAR = this.o.lite ? 20 : 30;
+    const NEAR = nearby(this.o.lite);
     for (const s of this.stands) {
       for (const key of ['day', 'night'] as const) {
         const want = s.dist < NEAR && (key === (this.lastDay ? 'day' : 'night') || this.settled < 2);

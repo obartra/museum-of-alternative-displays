@@ -295,18 +295,6 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     me.style.left = `${x}%`; me.style.top = `${y}%`; me.style.setProperty('--turn', `${turn}deg`);
   };
 
-  /**
-   * Once the visitor has stood still for a moment, the room of a single piece is made ready behind the scenes, so that the
-   * page of a piece opens as fast as the piece comes up in the hall. Not on a phone, which has less room to spare.
-   */
-  let rested = 0, idling = 0;
-  const makeReady = () => {
-    if (closed || coarse || shared.engine?.stage) return;
-    rested = gallery?.settled && !document.hidden ? rested + 1 : 0;
-    if (rested < 6) { idling = window.setTimeout(makeReady, 400); return; }
-    void import('./three/runtime').then(({ stageOf }) => { if (!closed && !shared.engine?.stage) return stageOf().warm(); }).catch(() => undefined);
-  };
-
   /** The hall, from when it is in the page. `gallery` is the same one, from when the visitor has asked for it. */
   let hall: Gallery | null = null, readying: Promise<Gallery | null> | undefined;
   const getReady = () => readying ??= (async () => {
@@ -395,7 +383,6 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       const held = hand.held();
       if (held && !benchmark) gallery.grab(held);
       track();
-      makeReady();
       // the still picture stays until the live hall can show all that it shows, the town and the mountain too
       if (!hot && !benchmark) { await gallery.whole(); if (closed) return; }
       gallery.enter();
@@ -598,7 +585,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       closed = true;
       releaseBenchmark?.();
       cancelAnimationFrame(raf);
-      window.clearTimeout(quieting); window.clearTimeout(idling);
+      window.clearTimeout(quieting);
       if (host.classList.contains('is-full')) { host.classList.remove('is-full'); document.body.style.overflow = ''; for (const el of document.querySelectorAll<HTMLElement>('body > .vh, .top, .foot')) el.inert = false; }
       host.removeEventListener('click', onClick);
       window.removeEventListener('popstate', onPop);

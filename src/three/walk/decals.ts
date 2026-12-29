@@ -26,7 +26,7 @@ export interface DecalOptions {
  * and the wall shows through where there is none. The ink is lit as the wall is, so it darkens with it at night.
  * Nothing hangs for a person without a portrait, nor a portrait that may only be shown at the size of a label.
  */
-export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[]; hanging: (near?: number) => boolean; send: (near?: number) => void } {
+export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[]; hanging: (near?: number) => boolean; send: (near?: number, at?: number) => void } {
   // a portrait is four wide to five tall, and its two lines of text take a third of its width more. Up to four hang
   // in the two metres of wall that a piece has, so three are a little smaller than one or two, and four smaller
   // again. Four with a stretch of wall to themselves spread over all of it that their own model leaves in view.
