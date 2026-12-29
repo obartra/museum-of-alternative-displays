@@ -1,7 +1,8 @@
-import { G, M, THREE, screen, type Built, type V3 } from '../kit';
+import { G, M, NOISE, THREE, screen, type Built, type V3 } from '../kit';
 import { walkIn } from '../scale';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { chamber, roomGlow } from '../walk/chamber';
+import { roomLit, type Block, type Lights, type Sheet } from '../roomlight';
+import { chamber, type Finish } from '../walk/chamber';
 import { ROOMS } from '../walk/plan';
 import { Worlds, type Pane } from './worlds';
 
@@ -103,12 +104,17 @@ const LIGHT: { from: V3; by: V3 }[] = [
  * a brighter patch where the screen, the eye and the lens stand in one line, and it goes along when one walks. Those who
  * are not tracked wear no glasses either, and see the pictures for both eyes at once.
  */
+/** How bright a screen is as a whole: the smallest copy of its picture that is still its own. The pictures are kept as the eye sees them, so they are bent towards light. */
+const SHINE = /* glsl */ `uniform sampler2D tL; uniform float uAvg, uPower; uniform vec3 uView; vec3 shine(int i) { vec3 c = textureLod(tL, vec2(i == 1 || i == 3 ? 0.75 : 0.25, i > 1 ? 0.75 : 0.25), uAvg).rgb; c = mix(vec3(dot(c, vec3(0.333))), c, 0.75); return c * (0.25 + 0.75 * c) * uPower; }`;
 const PICTURE = /* glsl */ `
-  uniform sampler2D tL, tR; uniform vec3 uView, uFig, uProj, uLens[4]; uniform float uL, uBoth, uFigOn; varying vec3 vObj; varying vec3 vUv; varying float vKind;
+  ${SHINE}
+  uniform sampler2D tR; uniform vec3 uFig, uProj, uLens[4]; uniform float uL, uBoth, uFigOn; varying vec3 vObj, vUv, vOther; varying float vKind;
   vec3 at(sampler2D t, vec2 uv, float k) { return texture2D(t, (clamp(uv, 0.002, 0.998) + vec2(mod(k, 2.0), floor(k * 0.5 + 0.01))) * 0.5).rgb; }
   void main() {
     float k = floor(vUv.z + 0.5);
     vec3 c = at(tL, vUv.xy, k); if (uBoth > 0.0) c = mix(c, max(c, at(tR, vUv.xy, k)) * 0.62 + (c + at(tR, vUv.xy, k)) * 0.19, uBoth);
+    // the screens light one another too, which takes a little off the depth of the black
+    c += vOther;
     if (vKind > 0.5) { gl_FragColor = vec4(c * 0.6, 1.0); return; }
     vec3 src = k < 0.5 ? uLens[0] : k < 1.5 ? uLens[1] : k < 2.5 ? uLens[2] : uLens[3], to = normalize(uView - vObj);
     if (k < 2.5) { float line = max(0.0, dot(normalize(vObj - src), to)); c *= (gl_FrontFacing ? 0.74 : 0.34) + (gl_FrontFacing ? 0.5 : 0.1) * pow(line, 3.5); }
@@ -194,26 +200,6 @@ function layFigure(wood: THREE.Material, steel: THREE.Material) {
   return { fig, body, L, R, LA, RA, wand };
 }
 
-/**
- * The light of the screens on whatever stands about them, since the lamps of the hall are not the light in here. One soft
- * lamp in the middle of the room, in the colour of the world that is on. It is worked out where the thing is coloured, so
- * it needs no lamp that every other piece of the hall would have to reckon with.
- */
-function litByScreens(root: THREE.Object3D, u: { uGlow: { value: THREE.Color }; uMid: { value: THREE.Vector3 }; uBig: { value: number } }): void {
-  const seen = new Set<THREE.Material>();
-  root.traverse((o) => {
-    const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial; if (!m?.isMeshStandardMaterial || m.emissive.getHex() || seen.has(m)) return; seen.add(m);
-    const before = m.onBeforeCompile, key = m.customProgramCacheKey();
-    m.onBeforeCompile = (sh, r) => {
-      before.call(m, sh, r); Object.assign(sh.uniforms, u);
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRoom;').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 inRoom = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\ninRoom = instanceMatrix * inRoom;\n#endif\nvRoom = (modelMatrix * inRoom).xyz;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vRoom; uniform vec3 uGlow, uMid; uniform float uBig;')
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nvec3 toMid = (uMid - vRoom) / uBig; float off = length(toMid); totalEmissiveRadiance += diffuseColor.rgb * uGlow * (0.16 + 0.84 * max(0.0, dot(inverseTransformDirection(normal, viewMatrix), toMid / max(off, 1e-3)) * 0.8 + 0.2)) * 2.4 / (1.6 + off * off);');
-    };
-    m.customProgramCacheKey = () => `${key} cave`;
-  });
-}
-
 /** One of the big projectors: three picture tubes behind three lenses, red, green and blue, in a pale cabinet with rounded shoulders. Its lenses face -z. */
 function projector(): { body: THREE.Group; /** What shines on it: three lenses and a lamp. */ lit: THREE.BufferGeometry[] } {
   const shell = M.plastic(0xb9b3a6, 0.5), dark = M.dark(), black = M.black(), g = G.group(soft(0.68, 0.24, 0.9, 0.05, shell, [0, -0.03, 0.46]), soft(0.56, 0.12, 0.8, 0.05, shell, [0, 0.11, 0.47]), G.box(0.6, 0.17, 0.02, black, [0, -0.02, 0.006], 0));
@@ -235,11 +221,11 @@ export function cave(): Built {
   // ---------- the pictures ----------
   const worlds = new Worlds(PANES, Y0, matchMedia('(pointer: coarse)').matches ? 512 : 1024);
   const u = {
-    tL: { value: worlds.seen[0].texture }, tR: { value: worlds.seen[1].texture }, uView: { value: new THREE.Vector3(0, 1.6, 4) }, uFig: { value: new THREE.Vector3() }, uProj: { value: new THREE.Vector3() },
+    tL: { value: worlds.seen[1].texture }, tR: { value: worlds.seen[2].texture }, uAvg: { value: Math.log2(worlds.seen[1].width / 2) }, uPower: { value: 1 }, uView: { value: new THREE.Vector3(0, 1.6, 4) }, uFig: { value: new THREE.Vector3() }, uProj: { value: new THREE.Vector3() },
     uLens: { value: PANES.map(() => new THREE.Vector3()) }, uL: { value: 1 }, uBoth: { value: 1 }, uFigOn: { value: 1 },
   };
   const picture = new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, toneMapped: false, fragmentShader: PICTURE,
-    vertexShader: 'attribute vec3 at; attribute float kind; varying vec3 vObj, vUv; varying float vKind; void main() { vObj = position; vUv = at; vKind = kind; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }' });
+    vertexShader: SHINE + 'attribute vec3 at; attribute float kind; varying vec3 vObj, vUv, vOther; varying float vKind; void main() { vObj = position; vUv = at; vKind = kind; vOther = vec3(0.0); for (int i = 0; i < 4; i++) if (abs(float(i) - at.z) > 0.5) vOther += shine(i) * 0.0018; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }' });
   picture.addEventListener('dispose', () => worlds.dispose());
   const pos: number[] = [], at: number[] = [], kind: number[] = [], idx: number[] = [];
   /** A patch of picture: where the point (s, t) of screen k is seen. In squares, because on a slanted mirror the picture is slanted too. */
@@ -290,7 +276,20 @@ export function cave(): Built {
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('at', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('kind', new THREE.Float32BufferAttribute(kind, 1)); g.setIndex(idx);
   const screens = new THREE.Mesh(g, picture); screens.userData.noShadow = true; root.add(screens);
   const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rays, 3));
-  const beamMat = M.add(null, 0xffffff, 0), beams = new THREE.Mesh(rg, beamMat); beams.userData.noShadow = true; root.add(beams);
+  
+  // each beam has the colour of its picture, and is densest at the lens, where all of it goes through a hand's breadth
+  const per = rays.length / 3 / 4, dense = new Float32Array(rays.length / 3), whose = new Float32Array(rays.length / 3);
+  for (let i = 0; i < dense.length; i++) { const k = Math.floor(i / per), q = i % per; whose[i] = k; dense[i] = q < 12 ? (q % 3 ? 0.2 : 1) : [0.2, 0.045, 0.045, 0.2, 0.045, 0.2][(q - 12) % 6]; }
+  rg.setAttribute('dense', new THREE.BufferAttribute(dense, 1)); rg.setAttribute('whose', new THREE.BufferAttribute(whose, 1));
+  const beamMat = new THREE.ShaderMaterial({ uniforms: { ...u, uHaze: { value: 0 }, uDrift: { value: 0 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    vertexShader: `${SHINE} attribute float dense, whose; varying vec3 vC, vP; void main() { vP = position; vC = (shine(int(whose + 0.5)) + 0.02) * dense; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    // the air is never still: thin smoke drifts through the light
+    fragmentShader: `uniform float uHaze, uDrift; varying vec3 vC, vP; ${NOISE}
+      void main() {
+        float s = vnoise(vP * 2.4 + vec3(uDrift * 0.1, -uDrift * 0.06, uDrift * 0.04));
+        gl_FragColor = vec4(vC * uHaze * (0.35 + 1.1 * s * s), 1.0);
+        #include <colorspace_fragment>
+      }` }), beams = new THREE.Mesh(rg, beamMat); beams.userData.noShadow = true; root.add(beams);
 
   // ---------- the frame ----------
   // The floor is painted board on a low deck, with a lip on the open side and a strip of grey carpet before it
@@ -353,7 +352,19 @@ export function cave(): Built {
   });
 
   fuse(root, [fig, screens, beams, panels, slab]);
-  const lamp = { uGlow: { value: new THREE.Color() }, uMid: { value: new THREE.Vector3() }, uBig: { value: 1 } }; litByScreens(root, lamp);
+  // ---------- the light in the hall ----------
+  // each screen shines to both sides: most of it on through the cloth into the room, and some back at the projector
+  const shining: Lights = { uniforms: u, head: SHINE, light: (i) => `shine(${i})` };
+  const sheet = (of: number, out: V3): Sheet[] => { const p = PANES[of], du = v(p.b).sub(v(p.a)), dv = v(p.c).sub(v(p.a)), n = du.clone().cross(dv).normalize(), off = v(out).normalize().multiplyScalar(0.03), faces = n.dot(v(out)) > 0; return [{ of, a: arr(v(p.a).add(off)), u: arr(faces ? du : dv), v: arr(faces ? dv : du), gain: 1.1 }, { of, a: arr(v(p.a).sub(off)), u: arr(faces ? dv : du), v: arr(faces ? du : dv), gain: 1 }]; };
+  const blocks: Block[] = [
+    [-H - 0.012, -H + 0.012, Y0, TOP, -H, H], [H - 0.012, H + 0.012, Y0, TOP, -H, H], [-H, H, Y0, TOP, -H - 0.012, -H + 0.012], [-H - 0.15, H + 0.15, 0, Y0 - 0.02, -H - 0.15, H + 0.27],
+    ...ROOMS.cave.solid.slice(3, 6).map(([a, b, c, d]): Block => [a + 0.12, b - 0.12, 0.35, 0.85, c + 0.12, d - 0.12]),
+    // the mirrors lean a little and stand aslant: three slabs each come close enough
+    ...ROOMS.cave.solid.slice(6, 12).map(([a, b, c, d]): Block => [a + 0.28, b - 0.28, 0.75, 2.35, c + 0.22, d - 0.22]), [-1.4, 0.45, 0.75, 2.35, -5.3, -5.0],
+    [-4.75, -4.12, 0, 0.74, 1.85, 3.95], [4.03, 4.77, 0.7, 0.8, 1.73, 3.77],
+  ];
+  const light = { from: [...sheet(0, [-1, 0, 0]), ...sheet(1, [0, 0, -1]), ...sheet(2, [1, 0, 0]), { of: 3, a: [-H, Y0 + 0.01, H] as V3, u: [S, 0, 0] as V3, v: [0, 0, -S] as V3, gain: 0.8 }], blocks, back: 0.22 };
+  const lit = roomLit(root, shining, light, [fig], [[-H, 1.6, 0], [0, 1.6, -H], [H, 1.6, 0], [0, 0.1, 0]]);
 
   // the figure's walk: from one place to the next, a pause at each to look at one thing
   const stops: { x: number; z: number; look: V3; rest: number }[] = [
@@ -364,7 +375,7 @@ export function cave(): Built {
   const V = 0.5, TURN = 0.9;
   const legsOf = stops.map((a, i) => { const b = stops[(i + 1) % stops.length]; return Math.hypot(b.x - a.x, b.z - a.z) / V; });
   const cycle = stops.reduce((s, st, i) => s + st.rest + TURN + legsOf[i], 0);
-  const eye = new THREE.Vector3(), cam = new THREE.Vector3(), head = new THREE.Vector3(), left = new THREE.Vector3(), right = new THREE.Vector3(), size = new THREE.Vector3(), wtip = new THREE.Vector3();
+  const eye = new THREE.Vector3(), cam = new THREE.Vector3(), head = new THREE.Vector3(), left = new THREE.Vector3(), right = new THREE.Vector3(), wtip = new THREE.Vector3();
   const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
   /** Where the figure is at a moment: position, which way it faces, and how far it has walked since the cycle began. */
   const now = { x: 0, z: 0, face: 0, walked: 0 };
@@ -425,16 +436,29 @@ export function cave(): Built {
   // ---------- the hall it stands in ----------
   // On a block it is a model. Whoever steps up to the screens from there is in the hall, dark, and everything has its real
   // size: nothing of the museum is left to measure it by. In the walk it has that hall to itself
-  const hall = chamber(ROOMS.cave, 0xffffff, false);
-  hall.visible = false; hall.userData.noFit = true; root.add(hall);
-  let housed = false, inside = false, due = false, half: 0 | 1 = 0, drawn = false, beat = 0;
-  // the pictures are drawn just before the screens are, and only then: one eye's four in each frame, turn about, as the projectors showed them
+  const look: Finish = { walls: 'cloth', wall: 0x68666f, floor: 0x47464d, ceiling: 0x36363a, laid: 'carpet', sheen: `
+    // the carpet is worn smooth, and the backs of the screens stand mirrored in it, softer the higher one looks
+    vec3 r = normalize(vAt - uView); float graze = pow(1.0 + r.y, 4.0); r.y = -r.y;
+    for (int i = 0; i < 3; i++) { float t = i == 1 ? (${(-H).toFixed(4)} - vAt.z) / r.z : ((i == 0 ? ${(-H).toFixed(4)} : ${H.toFixed(4)}) - vAt.x) / r.x; if (t <= 0.0) continue;
+      vec3 p = vAt + r * t; float s = i == 0 ? ${H.toFixed(4)} - p.z : i == 1 ? p.x + ${H.toFixed(4)} : p.z + ${H.toFixed(4)}; vec2 q = vec2(s, p.y - ${Y0.toFixed(3)}) / ${S.toFixed(3)}; float e = 0.02 + t * 0.07;
+      vec2 w = smoothstep(-e, e, q) * (1.0 - smoothstep(1.0 - e, 1.0 + e, q)); vec3 m = textureLod(tL, (clamp(q, 0.05, 0.95) + vec2(i == 1 ? 1.0 : 0.0, i == 2 ? 1.0 : 0.0)) * 0.5, clamp(3.0 + t * 2.2, 3.0, uAvg - 1.0)).rgb; c += m * m * w.x * w.y * graze * 1.3; }` };
+  const hall = chamber(ROOMS.cave, look, shining, light);
+  hall.visible = false; root.add(hall);
+  let housed = false, inside = false, due = false, half: 1 | 2 = 1, drawn = false, beat = 0, wait = 0, slow = 0, last = 0;
+  const ALL = [0, 1, 2, 3], boxes = PANES.map((p) => new THREE.Box3().setFromPoints([p.a, p.b, p.c, arr(v(p.b).add(v(p.c)).sub(v(p.a)))].map(v))), frustum = new THREE.Frustum(), sight = new THREE.Matrix4();
+  // the pictures are drawn just before the screens are, and only then. For someone among them those that are in sight, and the
+  // rest now and then, for their light. From outside one eye's four in each frame, turn about, as the projectors showed them.
+  // Where the machine can not keep up, two at a time
   screens.onBeforeRender = (renderer, _scene, camera) => {
     if (!due) return;
-    due = false;
-    if (inside) { worlds.draw(renderer, camera, left, 0); drawn = false; return; }
-    if (!drawn) { worlds.draw(renderer, camera, left, 0); worlds.draw(renderer, camera, right, 1); drawn = true; return; }
-    worlds.draw(renderer, camera, half ? right : left, half); half = half ? 0 : 1;
+    due = false; beat++;
+    const share = (list: number[]) => (slow > 30 ? list.filter((i) => (i + beat) % 2) : list);
+    if (inside) {
+      frustum.setFromProjectionMatrix(sight.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse).multiply(root.matrixWorld));
+      worlds.draw(renderer, camera, left, 0, drawn || beat % 12 === 0 ? ALL : share(ALL.filter((i) => frustum.intersectsBox(boxes[i])))); drawn = false; return;
+    }
+    if (!drawn) { worlds.draw(renderer, camera, left, 1, ALL); worlds.draw(renderer, camera, right, 2, ALL); drawn = true; return; }
+    worlds.draw(renderer, camera, half === 1 ? left : right, half, share(ALL)); if (slow <= 30 || beat % 2) half = half === 1 ? 2 : 1;
   };
 
   return walkIn({
@@ -446,26 +470,25 @@ export function cave(): Built {
       // behind the right wall, between the projector and its mirror
       behind: { at: [3.95, 1.95, -3.9], to: [2.75, 1.2, 0], fov: 70, play: 0.25 },
     },
-    house: (on) => { housed = on; slab.visible = !on; },
+    house: (on) => { housed = on; slab.visible = !on; hall.visible = on; hall.children[0].visible = !on; },
     update: ({ t, lights, camera, view }) => {
       root.updateWorldMatrix(true, false);
       root.worldToLocal(cam.copy(camera.position)); u.uView.value.copy(cam);
-      hall.visible = !housed && (view === 'room' || view === 'inside' || view === 'behind'); if (!housed) slab.visible = !hall.visible;
+      const within = housed || view === 'room' || view === 'inside' || view === 'behind'; hall.visible = within; slab.visible = !within;
+      // how long a picture takes, as a tally that goes up while they are slow and down again while they are not
+      const dt = t - last; last = t; if (dt > 0 && dt < 0.4) slow = Math.max(0, Math.min(60, slow + (dt > 0.03 ? 1 : -0.5)));
       // only one person's eye is tracked. Inside the room that is the visitor's
       inside = Math.abs(cam.x) < H - 0.03 && Math.abs(cam.z) < H + 0.35 && cam.y > Y0 && cam.y < TOP;
-      place(t, hall.visible ? 0 : lights, inside); worlds.at(t, inside ? cam : eye);
+      place(t, within ? 0 : lights, inside); worlds.at(t, inside ? cam : eye);
       u.uBoth.value = inside ? 0 : 1;
-      root.localToWorld(lamp.uMid.value.set(0, 1.5, -0.35)); lamp.uBig.value = root.getWorldScale(size).x;
-      // the paint is darkened in there against the lamps of the hall, so this light makes up for it
-      lamp.uGlow.value.copy(worlds.glow).multiplyScalar(housed ? 29 : hall.visible ? 1.5 : 1.5 * (1 - lights) + 0.1);
-      root.userData.within = hall.visible;
-      const dark = 1 - (hall.visible ? 0 : lights);
-      beamMat.opacity = 0.006 + 0.026 * dark; beamMat.color.copy(worlds.glow).multiplyScalar(1.2);
-      if (housed || hall.visible) roomGlow.copy(worlds.glow).multiplyScalar(1.5);
+      const now = worlds.seen[inside ? 0 : 1]; u.tL.value = now.texture; u.uAvg.value = Math.log2(now.width / 2);
+      lit.place(); lit.hall.value = within ? 0 : 1; lit.own.value = within ? 1 : 0.25;
+      u.uPower.value = 20; root.userData.within = within && !housed;
+      beamMat.uniforms.uDrift.value = t % 1000; beamMat.uniforms.uHaze.value = 0.004 + 0.022 * (within ? 1 : 1 - lights);
       // from the hall outside it is seen through the doorway or not at all, and from there a slower picture will do
       const far = housed && cam.z > ROOMS.cave.front, gate = ROOMS.cave.gate / 2;
       if (far && ![H, -H].some((z) => { const k = (cam.z - z) / (cam.z - ROOMS.cave.front); return cam.x + (gate - cam.x) * k > -H && cam.x - (gate + cam.x) * k < H; })) { due = false; return; }
-      if (!far || beat++ % 3 === 0) due = true;
+      if (!far || ++wait % 3 === 0) due = true;
     },
   }, 5, [-0.62, 0.42, 0.5], [-0.62, 0.72]);
 }

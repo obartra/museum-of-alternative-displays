@@ -6,7 +6,7 @@ import { glassy, skylight, underSky } from '../skylight';
 import { toward, vista } from '../vista';
 import { trails } from '../../data/trails';
 import { buildDecals, type Hung } from './decals';
-import { chamber, passage } from './chamber';
+import { passage, shell as dark } from './chamber';
 import { BLOCK, DOOR, FLOOR, GATE, GATE_H, HALF, LENGTH, ROOMS, WALL, WINDOW, bays, placeOf, plateAt, rooms, walls, windows } from './plan';
 
 /**
@@ -213,9 +213,9 @@ export function buildHall(o: HallOptions): Hall {
     signs.push(m); shell.add(m);
   });
 
-  // behind each doorway its room, and over it the name of what is in there, on the enamel of the hall
+  // behind each doorway the dark, for the room itself comes with its piece. Over it the name of what is in there, on the enamel of the hall
   for (const c of rooms) {
-    const inside = chamber(ROOMS[c.id]); inside.position.set(c.x, FLOOR, c.z0 + ROOMS[c.id].front); inside.rotation.y = Math.PI; shell.add(inside);
+    const inside = dark(ROOMS[c.id]); inside.position.set(c.x, FLOOR, c.z0 + ROOMS[c.id].front); inside.rotation.y = Math.PI; shell.add(inside);
     const hall = placeOf(c.id)!.hall, m = new THREE.Mesh(new THREE.PlaneGeometry(2.16, 0.6), new THREE.MeshStandardMaterial({ map: plate({ ...o.signs[hall - 1], name: o.names?.[c.id] ?? c.id }, o.display, false), roughness: 0.34, alphaTest: 0.5 }));
     m.position.set(c.x, FLOOR + c.gateHigh + 0.6, HALF - 0.014); m.rotation.y = Math.PI; m.receiveShadow = true;
     signs.push(m); shell.add(m);

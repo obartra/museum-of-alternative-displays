@@ -126,6 +126,18 @@ export const arrival = (hall: number): { x: number; z: number; yaw: number; pitc
 export const standing = (p: Place, back: number): { x: number; z: number; yaw: number } =>
   ({ x: p.x, z: p.z - p.side * (p.room ? Math.min(back, p.z - p.room.z0 - 0.75) : back), yaw: p.side < 0 ? 0 : Math.PI });
 
+/**
+ * What can be seen through the doorway of a room by an eye on one side of it, on the other side: whether a round thing of
+ * radius `r` at (x, z) is in that wedge.
+ */
+export function through(c: Chamber, ex: number, ez: number, x: number, z: number, r: number): boolean {
+  const door = ez > HALF ? HALF : c.z0, d = door - ez, far = z - ez;
+  if (Math.abs(d) < 0.3) return true;
+  if (far / d < 1) return Math.abs(z - door) < r + 1;
+  const k = far / d, a = ex + (c.x - c.gate / 2 - ex) * k, b = ex + (c.x + c.gate / 2 - ex) * k;
+  return x + r > Math.min(a, b) && x - r < Math.max(a, b);
+}
+
 /** The room somebody is in, if they have left the hall. The doorway belongs to it. */
 export const roomAt = (x: number, z: number): Chamber | undefined => (z > HALF ? rooms.find((r) => x > r.x0 && x < r.x1) : undefined);
 /** The same for one who stands in the hall within reach of the wall, or behind it. */

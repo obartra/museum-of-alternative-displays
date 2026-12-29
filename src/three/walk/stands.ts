@@ -54,6 +54,12 @@ class Quads {
 }
 
 const VERT = /* glsl */ 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+/** The largest parts of a model that have no lamp in them. */
+function unlit(o: THREE.Object3D): THREE.Object3D[] {
+  let lamp = false; o.traverse((c) => { lamp ||= !!(c as THREE.Light).isLight; });
+  return lamp ? o.children.flatMap(unlit) : [o];
+}
+
 /**
  * A cut-out is two pictures side by side: the piece as it shows against black, and beside it how much of
  * what is behind it the piece hides. Kept apart like this, a glow can add its light to the hall and hide nothing.
@@ -396,6 +402,20 @@ export class Stands {
   }
   /** How far the model of this piece is into its own time. */
   clockOf(id: string): number | undefined { const s = this.byId.get(id); return s?.built && this.since - s.born; }
+  /**
+   * Leave the models that `hidden` names out of the next picture. The answer brings them back. A model's lamps stay,
+   * since every surface of the hall is made ready for the number of lamps there is.
+   */
+  screen(hidden: (p: Place) => boolean): () => void {
+    const gone: THREE.Object3D[] = [];
+    for (const s of this.stands) {
+      const root = s.built?.root; if (!root?.visible || !hidden(s.place)) continue;
+      const parts = (root.userData.dark ??= unlit(root)) as THREE.Object3D[];
+      for (const o of parts) if (o.visible) { o.visible = false; gone.push(o); }
+    }
+    return () => { for (const o of gone) o.visible = true; };
+  }
+
   /** Hand the model of this piece over to the room of a single piece. */
   give(id: string): Made | undefined { const s = this.byId.get(id); return s?.built ? this.lift(s) : undefined; }
   /** Someone comes back to a piece whose model is made: it is on its block when they arrive. */

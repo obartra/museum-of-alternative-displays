@@ -28,12 +28,13 @@ interface Rod { a: V3; b: V3; c: V3; r: number; s0?: number; s1?: number; da?: V
 interface World { group: THREE.Group; long: number; glow: THREE.Color; tick?: (t: number, eye: THREE.Vector3) => void }
 
 export class Worlds {
-  /** The four pictures, two by two, for the left eye and for the right. */
-  readonly seen: [THREE.WebGLRenderTarget, THREE.WebGLRenderTarget];
+  /** The four pictures, two by two: for whoever stands among them, and smaller for the left and for the right eye of the one who is watched there from outside. */
+  readonly seen: [THREE.WebGLRenderTarget, THREE.WebGLRenderTarget, THREE.WebGLRenderTarget];
   /** What colour the light of the world now on is, and how bright. */
   readonly glow = new THREE.Color(0.5, 0.5, 0.8);
   private sheet: THREE.WebGLRenderTarget;
   private corner = new THREE.Vector2();
+  private part = new THREE.Box2(new THREE.Vector2(), new THREE.Vector2());
   private backdrop = new THREE.Color();
   private scene = new THREE.Scene();
   private cam = new THREE.PerspectiveCamera();
@@ -42,10 +43,10 @@ export class Worlds {
   private whole: number;
   private last = -1;
 
-  constructor(private panes: Pane[], private y0: number, private cell: number) {
+  constructor(private panes: Pane[], private y0: number, cell: number) {
     const flat = { colorSpace: THREE.NoColorSpace, magFilter: THREE.LinearFilter };
-    const target = () => new THREE.WebGLRenderTarget(cell * 2, cell * 2, { ...flat, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 4 });
-    this.seen = [target(), target()];
+    const target = (n: number) => new THREE.WebGLRenderTarget(n * 2, n * 2, { ...flat, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 4 });
+    this.seen = [target(cell), target(cell * 0.75), target(cell * 0.75)];
     // each picture is drawn on this sheet, with soft edges, and then copied to its place among the four
     this.sheet = new THREE.WebGLRenderTarget(cell, cell, { ...flat, samples: 4, minFilter: THREE.LinearFilter });
     this.cam.matrixAutoUpdate = false; this.scene.matrixWorldAutoUpdate = true;
@@ -71,18 +72,20 @@ export class Worlds {
     this.glow.copy(w.glow).multiplyScalar(0.15 + 0.85 * on);
   }
 
-  /** Draw the four pictures for one eye. */
-  draw(renderer: THREE.WebGLRenderer, camera: THREE.Camera, eye: THREE.Vector3, which: 0 | 1): void {
-    const t = this.seen[which], n = this.cell, was = { t: renderer.getRenderTarget(), xr: renderer.xr.enabled, auto: renderer.autoClear, s: renderer.shadowMap.needsUpdate, a: renderer.shadowMap.autoUpdate, clear: renderer.getClearAlpha() };
+  /** Draw the pictures of the screens in `which` for one eye into one of the three sets. */
+  draw(renderer: THREE.WebGLRenderer, camera: THREE.Camera, eye: THREE.Vector3, set: 0 | 1 | 2, which: number[]): void {
+    if (!which.length) return;
+    const t = this.seen[set], n = t.width / 2, was = { t: renderer.getRenderTarget(), xr: renderer.xr.enabled, auto: renderer.autoClear, s: renderer.shadowMap.needsUpdate, a: renderer.shadowMap.autoUpdate, clear: renderer.getClearAlpha() };
     renderer.getClearColor(this.backdrop);
     renderer.xr.enabled = false; renderer.shadowMap.needsUpdate = renderer.shadowMap.autoUpdate = false;
     this.u.uEye.value.copy(eye); renderer.initRenderTarget(t);
-    this.panes.forEach((p, i) => {
-      this.window(p, eye);
+    this.sheet.viewport.set(0, 0, n, n); this.sheet.scissor.set(0, 0, n, n); this.part.max.set(n, n);
+    which.forEach((i, k) => {
+      this.window(this.panes[i], eye);
       renderer.setRenderTarget(this.sheet); renderer.autoClear = false; renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(this.scene, this.cam);
-      // the smaller copies for looking at it from afar are made once all four are there
-      t.texture.generateMipmaps = i === 3;
-      renderer.copyTextureToTexture(this.sheet.texture, t.texture, null, this.corner.set((i % 2) * n, (i >> 1) * n));
+      // the smaller copies for looking at it from afar are made once all of them are there
+      t.texture.generateMipmaps = k === which.length - 1;
+      renderer.copyTextureToTexture(this.sheet.texture, t.texture, this.part, this.corner.set((i % 2) * n, (i >> 1) * n));
     });
     renderer.setRenderTarget(was.t); renderer.setClearColor(this.backdrop, was.clear); renderer.autoClear = was.auto;
     // in a headset each eye has its own part of the picture, which was forgotten on the way

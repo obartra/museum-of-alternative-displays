@@ -163,10 +163,12 @@ export function toScale(b: Built, unit: number, times: number, who: [number, num
 export function walkIn(b: Built, times: number, who: [number, number, number?], tag: [number, number], at: [number, number] = [0, 0]): Built {
   const own = b.views, out = toScale(b, 1, times, who, tag, at), beside = out.root.children.filter((c) => !c.children.includes(b.root) && c !== b.root);
   const small = { s: b.root.scale.x, p: b.root.position.clone(), views: out.views, view: b.view, zoom: b.zoom, aimLift: b.aimLift };
-  // the lamps of the hall do not know that there is a wall between, so what they light is painted so much darker
+  // the lamps of the hall do not know that there is a wall between, so what they light is painted so much darker. What a room lights itself needs none of that
   const lit = new Map<THREE.MeshStandardMaterial, { c: THREE.Color; env: number }>();
-  b.root.traverse((q) => { const m = (q as THREE.Mesh).material as THREE.MeshStandardMaterial; if (m?.isMeshStandardMaterial && !lit.has(m)) lit.set(m, { c: m.color.clone(), env: m.envMapIntensity }); });
+  b.root.traverse((q) => { const m = (q as THREE.Mesh).material as THREE.MeshStandardMaterial; if (m?.isMeshStandardMaterial && !m.userData.ownLight && !lit.has(m)) lit.set(m, { c: m.color.clone(), env: m.envMapIntensity }); });
   let here = false;
+  // no sun gets in there, so nothing in there needs a shadow from it
+  let shaded: THREE.Object3D[] | undefined;
   const update = out.update!;
   return Object.assign(out, {
     // it is always night in there
@@ -178,6 +180,8 @@ export function walkIn(b: Built, times: number, who: [number, number, number?], 
     house: (inside: boolean) => {
       if (inside === here) return;
       here = inside; b.house?.(inside);
+      if (!shaded) { shaded = []; b.root.traverse((q) => { if (q.castShadow) shaded!.push(q); }); }
+      for (const q of shaded) q.castShadow = !inside;
       b.root.scale.setScalar(inside ? 1 : small.s);
       if (inside) b.root.position.set(0, FLOOR - TOP, 0); else b.root.position.copy(small.p);
       for (const c of beside) c.visible = !inside;
