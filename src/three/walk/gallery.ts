@@ -165,7 +165,7 @@ export class Gallery {
     this.scene.add(this.rig);
     // a laptop with little memory runs fewer models than a desk machine
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
-    this.stands = new Stands(this.renderer, this.scene, this.witness, engine.pool, { lite: o.lite, cap: o.lite ? 3 : memory <= 4 ? 6 : 8, names: o.names, makers: o.makers, signs: o.signs, display: o.display, text: o.text, sunward: this.hall.sunward });
+    this.stands = new Stands(this.renderer, this.scene, this.witness, engine.pool, { lite: o.lite, cap: o.lite ? 3 : memory <= 4 ? 6 : 8, names: o.names, makers: o.makers, signs: o.signs, display: o.display, text: o.text, sunward: this.hall.sunward, day: o.lights });
     this.scene.add(this.stands.group, this.stands.models);
 
     this.look = new Look(CLOSE, this.canvas);

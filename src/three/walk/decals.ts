@@ -108,6 +108,8 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x14171a, alphaMap: tex, transparent: true, roughness: 0.9, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
   mesh.frustumCulled = false; mesh.renderOrder = 2;
   mesh.onBeforeRender = (renderer, _scene, camera) => {
+    // a drawing out of sight, to make things ready, is not a visitor
+    if (!camera.layers.isEnabled(0)) return;
     if (!open) { from = camera.matrixWorld.elements[12]; send(16); }
     if (!waiting.length) return;
     // what hangs nearest the visitor first, for a few milliseconds and no longer. Longer while the still picture is in front of the hall
