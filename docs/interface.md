@@ -31,7 +31,7 @@ Where a visitor is follows from the address and from the entry of the browser's 
 `src/turning.ts` holds both.
 
 - One press on the object, or on the key on the picture, turns it until its back is in full view, from wherever it had been turned to. The next press brings the front.
-- A swipe turns the object. A swipe across the object from in front of it steps up to it first.
+- A swipe turns the object. A swipe across the object from in front of it steps up to it first. A quick swipe goes on by itself until the back, or the front, faces the visitor. A finger that is held still before it is let go leaves the object as it is.
 - Look closer goes to the widest of the object's own close-ups that is nearer than where the visitor is, then the next, and then brings the picture nearer. It never goes further away.
 
 ## Limits

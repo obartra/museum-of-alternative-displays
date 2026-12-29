@@ -3423,6 +3423,12 @@ msgstr "Esci dalla visita"
 
 #: interface
 #. Interface.
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "Prima tappa"
+
+#: interface
+#. Interface.
 msgctxt "ui.tour.next"
 msgid "Next stop"
 msgstr "Tappa successiva"

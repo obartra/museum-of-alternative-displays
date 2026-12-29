@@ -3364,7 +3364,7 @@ msgstr "这座建筑是想象出来的。窗外却是真实的地方：曼雷萨
 #. The hall in 3D.
 msgctxt "ui.walk.near"
 msgid "Look closer"
-msgstr "走近看"
+msgstr "仔细看"
 
 #: interface
 #. The hall in 3D.
@@ -3419,6 +3419,12 @@ msgstr "在展厅里跟着导览走"
 msgctxt "ui.tour.leave"
 msgid "Leave the tour"
 msgstr "退出导览"
+
+#: interface
+#. Interface.
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "第一站"
 
 #: interface
 #. Interface.

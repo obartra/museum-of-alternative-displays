@@ -3427,6 +3427,12 @@ msgstr "투어 그만두기"
 
 #: interface
 #. Interface.
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "첫 번째 지점"
+
+#: interface
+#. Interface.
 msgctxt "ui.tour.next"
 msgid "Next stop"
 msgstr "다음 지점"

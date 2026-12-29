@@ -25,6 +25,14 @@ export function turnRound(look: Look, front: number): Promise<void> {
   // the short way round. Half a turn, or nearly, always goes on in the same direction
   return turnBy(look, way > 200 ? way - 360 : way);
 }
+/**
+ * A swipe goes on by itself, the way it went, until the back, or the front, faces the visitor. Where it has gone too far for
+ * that already, the object stays as it was left.
+ */
+export function turnOn(look: Look, way: 1 | -1, toBack: boolean, front: number): Promise<void> {
+  const left = (((toBack ? BACK : front) - sideOf(look)) * way % 360 + 360) % 360;
+  return left <= 185 ? turnBy(look, left * way) : left >= 290 ? turnBy(look, (left - 360) * way) : Promise.resolve();
+}
 /** Turn the object by so many degrees, at a pace the eye can follow. */
 export function turnBy(look: Look, deg: number): Promise<void> {
   stopTurning();

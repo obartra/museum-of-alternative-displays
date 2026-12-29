@@ -174,3 +174,8 @@
   .pupil img { float: none; display: block; width: 66mm; height: auto; margin: 3mm auto; }
   .pupil > .on-paper { display: block !important; font-size: 10pt; }
 }
+
+/* large text on a small phone: a column is never wider than the window, and a word too long for its line is broken */
+.teach { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.teach :is(h1, h2, h3, strong) { hyphens: auto; }
+@media (max-width: 22em) { .teach-filter { grid-template-columns: minmax(0, 1fr); } .starters a { grid-template-columns: minmax(0, 1fr); } }

@@ -3424,6 +3424,12 @@ msgstr "Zakończ zwiedzanie"
 
 #: interface
 #. Interface.
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "Pierwszy przystanek"
+
+#: interface
+#. Interface.
 msgctxt "ui.tour.next"
 msgid "Next stop"
 msgstr "Następny przystanek"

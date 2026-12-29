@@ -3366,7 +3366,7 @@ msgstr "Здание вымышлено. Вид из его окон показ�
 #. The hall in 3D.
 msgctxt "ui.walk.near"
 msgid "Look closer"
-msgstr "Подойти ближе"
+msgstr "Крупнее"
 
 #: interface
 #. The hall in 3D.
@@ -3421,6 +3421,12 @@ msgstr "Пройти экскурсию по залам"
 msgctxt "ui.tour.leave"
 msgid "Leave the tour"
 msgstr "Выйти из экскурсии"
+
+#: interface
+#. Interface.
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "Первая остановка"
 
 #: interface
 #. Interface.

@@ -156,7 +156,7 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .person__name { display: block; font-weight: 700; color: var(--ink); }
 .person:has(.person__pic + .person__pic) .person__pics { display: flex; flex-wrap: wrap; gap: 14px; grid-column: 1 / -1; }
 .person:has(.person__pic + .person__pic) .person__pic { display: block; width: 9rem; }
-figcaption a, .credit a, .mount__credit a { display: inline-block; padding: 5px 0; }
+figcaption a, .credit a, .mount__credit a { padding: 5px 0; } figcaption:has(a), .credit, .mount__credit { line-height: 1.75 !important; }
 .card { border-top: 1px solid var(--line); }
 .card div { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .card dt { color: var(--ink-2); }
@@ -165,7 +165,7 @@ figcaption a, .credit a, .mount__credit a { display: inline-block; padding: 5px 
 .sources .kind { color: var(--ink-2); font-size: 1rem; }
 .sources .kind::first-letter { text-transform: uppercase; }
 .sources a { display: flex; align-items: center; min-height: 48px; padding: 6px 0 10px; }
-.words p > a { display: inline-block; padding: 4px 0; }
+.words p > a { padding: 4px 0; } .words a { overflow-wrap: anywhere; } :lang(ja) :is(h1, h2, .key, .chip, .row) { word-break: auto-phrase; overflow-wrap: anywhere; }
 .sound__list { display: grid; gap: 12px; }
 .sound__sign { display: contents; } .sound__sign svg { width: 1.8rem; height: 1.8rem; flex: none; fill: currentColor; }
 .sound__key { justify-content: flex-start; } .sound__key[aria-pressed="false"] .sound__sign svg:last-child, .sound__key[aria-pressed="true"] .sound__sign svg:first-child { display: none; }

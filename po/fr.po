@@ -3428,6 +3428,12 @@ msgstr "Quitter la visite guidée"
 
 #: interface
 #. Interface.
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "Première étape"
+
+#: interface
+#. Interface.
 msgctxt "ui.tour.next"
 msgid "Next stop"
 msgstr "Étape suivante"

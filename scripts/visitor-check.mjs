@@ -68,6 +68,11 @@ try {
   await is(page, 'one press shows its back', (s) => s.say === 'You are looking at the back.');
   await page.locator('.chip').click(); await rest(page, 2600);
   await is(page, 'and one more its front', (s) => s.say === '');
+  const finger = await page.context().newCDPSession(page), swipe = (type, x) => finger.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 400 }] });
+  await swipe('touchStart', 120); for (let x = 135; x <= 255; x += 15) await swipe('touchMove', x); await swipe('touchEnd');
+  await rest(page, 3000);
+  await is(page, 'a quick swipe shows its back too', (s) => s.say === 'You are looking at the back.');
+  await page.locator('.chip').click(); await rest(page, 2600);
   await page.locator('[data-more]').click();
   await is(page, 'who made it is behind the words', (s) => s.at === '/#more-nixie-tube');
   await key(page, 'goback'); await rest(page, 2500);

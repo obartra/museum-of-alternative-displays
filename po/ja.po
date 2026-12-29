@@ -3427,6 +3427,12 @@ msgstr "ツアーを終える"
 
 #: interface
 #. Interface.
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "最初のスポット"
+
+#: interface
+#. Interface.
 msgctxt "ui.tour.next"
 msgid "Next stop"
 msgstr "次のスポット"

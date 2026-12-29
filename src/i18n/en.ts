@@ -180,6 +180,7 @@ export const en = {
   'tour.label': 'Guided tour',
   'tour.follow': 'Take the tour in the halls',
   'tour.leave': 'Leave the tour',
+  'tour.first': 'First stop',
   'tour.next': 'Next stop',
   'tour.play': 'Hear the guide',
   'tour.pause': 'Pause the guide',

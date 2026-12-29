@@ -3426,6 +3426,12 @@ msgstr "Führung verlassen"
 
 #: interface
 #. Interface.
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "Erste Station"
+
+#: interface
+#. Interface.
 msgctxt "ui.tour.next"
 msgid "Next stop"
 msgstr "Nächste Station"

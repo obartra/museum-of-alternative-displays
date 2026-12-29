@@ -3423,6 +3423,12 @@ msgstr "Verlaat de rondleiding"
 
 #: interface
 #. Interface.
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "Eerste halte"
+
+#: interface
+#. Interface.
 msgctxt "ui.tour.next"
 msgid "Next stop"
 msgstr "Volgende halte"
