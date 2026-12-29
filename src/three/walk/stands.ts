@@ -91,6 +91,8 @@ interface Stand {
   /** Whether the picture now shown for day, and for night, is the piece's own file or a corner of the sheet. */
   own: { day: boolean; night: boolean };
   built?: Built;
+  /** Its swarms that have had no colours of their own so far. */
+  plain?: THREE.InstancedMesh[];
   /** The model is being made, is on its block, or is on its way out. */
   state: 'still' | 'making' | 'live' | 'leaving';
   /** 1 shows the picture, 0 the model. */
@@ -410,10 +412,21 @@ export class Stands {
   private stand(s: Stand, m: Made, now: boolean): void {
     s.built = m.built; s.state = 'live'; s.born = this.since - m.t;
     s.anchor.add(m.built.root);
+    s.plain = []; m.built.root.traverse((o) => { const x = o as THREE.InstancedMesh; if (x.isInstancedMesh && !x.instanceColor) s.plain!.push(x); });
     const bringing = ownLamps(m.built.root);
     if (bringing) this.lamp(bringing);
     if (now) s.fade = 0;
     this.stale = true; this.fresh = true;
+  }
+  /**
+   * A swarm that is given colours for the first time while it runs, as the ripples under the water curtain with the first drop that lands,
+   * is another kind of surface from then on. It stays away for the moment it takes to build that, so that the hall does not stand still.
+   */
+  private coloured(s: Stand): void {
+    const some = s.plain!.filter((x) => x.instanceColor);
+    s.plain = s.plain!.filter((x) => !x.instanceColor);
+    for (const x of some) x.layers.disable(0);
+    void Promise.all(some.map((x) => compiled(this.renderer, x, this.camera, this.scene))).catch(() => undefined).then(() => { for (const x of some) x.layers.enable(0); this.fresh = true; });
   }
   /** Take a model off its block, for whoever has a use for it now. */
   private lift(s: Stand): Made {
@@ -558,6 +571,7 @@ export class Stands {
         // a piece behind the visitor's back keeps its place in time but is not redrawn
         this.toEye.set(s.place.x - v.eye.x, 0, s.place.z - v.eye.z);
         s.built.update?.({ t: v.clock - s.born, lights: v.L, camera: v.camera, view: v.close?.id === s.place.id ? v.close.view : undefined });
+        if (s.plain?.some((x) => x.instanceColor)) this.coloured(s);
       }
       if (!show) continue;
       const k = s.fade * s.fade * (3 - 2 * s.fade);
