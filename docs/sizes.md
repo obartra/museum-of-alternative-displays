@@ -10,7 +10,7 @@ Every piece belongs to one of five groups, and each group is shown in one way (`
 - **D, larger than the block.** A model to scale with a standing person of 1.70 m at the same scale: "1:3".
 - **E, huge.** The thing outside the windows at its real size, its parts on the block at theirs, and a small model.
 
-Built so far, as samples: split-flap (A), nixie-tube (B), micromirror (C), cave (D), drone-show (E).
+Built so far, as samples: split-flap (A), nixie-tube (B), micromirror (C), cave (D), drone-show (E). The group only decides how a piece is shown. No piece changes halls because of it.
 
 A number is engraved only where there is a source. "Unknown" says so. **No source found** means that somebody looked, in this work or when halls 1 and 2 were rebuilt (`docs/references/`). **Not looked up yet** means just that. "Before" is the size of the model as it stood in the hall before this work, and its factor against the real thing.
 
@@ -38,7 +38,7 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | news-zipper | D | Band 1.52 m high, 112 m long | Motograph News Bulletin, Times Tower, 1928: [Wikipedia (repo reference sheet)](https://en.wikipedia.org/wiki/Motograph_News_Bulletin) | 1.49 x 1.50 x 0.97 | 1:4.5 |
 | eggcrate | A | unknown | No source found | 1.95 x 0.82 x 0.35 | unknown |
 | led-display | A | unknown | Not looked up yet | 1.95 x 1.44 x 0.28 | unknown |
-| oled | A (first sorted C: our model is a whole thin screen on a stand) | For small panels only: 0.96 inch, 26.7 x 19.3 mm, dots 0.17 mm. Our large screen: unknown | [Densitron DD-12864BY-1A data sheet](https://marketplace.oled-info.com/view/52/Trl096-12864) | 1.95 x 1.38 x 0.45 | unknown |
+| oled | A (moved, Os agreed: our model is a whole thin screen on a stand) | For small panels only: 0.96 inch, 26.7 x 19.3 mm, dots 0.17 mm. Our large screen: unknown | [Densitron DD-12864BY-1A data sheet](https://marketplace.oled-info.com/view/52/Trl096-12864) | 1.95 x 1.38 x 0.45 | unknown |
 | microled | A or D (first sorted C: our model is a wall of tiles. A single LED would be the detail) | Single LED 5 to 20 µm. Our wall tile: unknown | Kansas State University patent, 2002 (archive caption) | 1.87 x 1.50 x 0.94 | unknown |
 | quantum-dot | C | unknown | Not looked up yet | 1.89 x 1.50 x 1.24 | unknown |
 | thin-film-el | A | unknown | Not looked up yet | 1.95 x 1.30 x 0.70 | unknown |
@@ -51,18 +51,18 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | hidden-lcd | A | unknown | Not looked up yet | 1.63 x 1.50 x 0.66 | unknown |
 | switchable-glass | A | unknown | Not looked up yet | 1.46 x 1.50 x 0.79 | unknown |
 | micromirror | C | Mirrors 13.68 µm apart. Chip package 32.2 x 22.3 mm, mirrors 10.9 x 8.2 mm | TI DLP550HE, 800 x 600: [TI data sheet](https://www.ti.com/product/dlp550he) | 1.94 x 1.50 x 1.31 | ×10,400 (mirrors), ×58 (chip) |
-| lcos | B (first sorted C: the chip is 15 mm across, and the model shows the projector round it) | Active area 15.36 x 8.64 mm, pixels 8 µm apart | HOLOEYE PLUTO-2.1: [Maker's data](https://photonics.com/Buyers_Guide/Products/PLUTO-21_LCOS_Spatial_Light_Modulator/psp9900) | 1.95 x 1.11 x 1.01 | ×26 |
+| lcos | B (moved, Os agreed: the chip is 15 mm across, and the model shows the projector round it) | Active area 15.36 x 8.64 mm, pixels 8 µm apart | HOLOEYE PLUTO-2.1: [Maker's data](https://photonics.com/Buyers_Guide/Products/PLUTO-21_LCOS_Spatial_Light_Modulator/psp9900) | 1.95 x 1.11 x 1.01 | ×26 |
 | eidophor | D | Power supply 1095 x 683 x 650 mm. The projector: not stated | [Science Museum Group co8356533](https://collection.sciencemuseumgroup.org.uk/objects/co8356533/jovy-eidophor-television-projector-power-supply) | 1.69 x 1.50 x 0.77 | unknown |
 | scanned-laser | A | unknown | Not looked up yet | 1.86 x 1.50 x 1.67 | unknown |
 | scanning-fiber | B | Fibre 80 µm, piezo tube 0.4 mm, tip 1 mm across and under 10 mm long | 1-mm catheterscope, University of Washington: [SPIE 6852-07, 2008](https://remotesensing.spiedigitallibrary.org/conference-proceedings-of-spie/6852/685207/1-mm-catheterscope/10.1117/12.765983.full) | 1.95 x 0.89 x 1.06 | ×122 |
 | projection-mapping | D | unknown | Not looked up yet | 1.43 x 0.82 x 1.95 | unknown |
 | grating-light-valve | C | Ribbons 3 µm wide, 100 µm long, 4 µm apart | Six-ribbon GLV: [Taylor & Francis engineering reference](https://taylorandfrancis.com/knowledge/Engineering_and_technology/Electrical_%26_electronic_engineering/Grating_light_valve) | 1.95 x 0.98 x 1.13 | ×3,226 (across), ×3,728 (along) |
 | gyricon | C | Beads about 100 µm across | Gyricon sheet: [US patent 8,830,072 (cites the Gyricon patents)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8830072) | 1.95 x 1.12 x 0.46 | ×1,114 |
-| electrophoretic-ink | A (first sorted C: our model is a whole reader, not capsules) | Capsules about 100 µm. The reader itself: unknown | [US patent 6,621,766](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6621766) | 1.07 x 1.50 x 0.54 | unknown |
-| cholesteric-lcd | A (first sorted C: our model is a whole writing tablet with its pen) | unknown | Not looked up yet | 1.95 x 1.51 x 1.17 | unknown |
+| electrophoretic-ink | A (moved, Os agreed: our model is a whole reader, not capsules) | Capsules about 100 µm. The reader itself: unknown | [US patent 6,621,766](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6621766) | 1.07 x 1.50 x 0.54 | unknown |
+| cholesteric-lcd | A (moved, Os agreed: our model is a whole writing tablet with its pen) | unknown | Not looked up yet | 1.95 x 1.51 x 1.17 | unknown |
 | electrowetting | C | Cells 200 x 200 µm | Test sample, Micromachines 2019: [Micromachines 10, 341, figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC6562537/figure/micromachines-10-00341-f001) | 1.95 x 1.19 x 1.40 | ×2,120 |
 | interferometric-modulator | C | unknown | No source found | 1.95 x 1.09 x 0.64 | unknown |
-| electrochromic | A (first sorted C: our model is a printed label with a coin cell) | unknown | Not looked up yet | 1.95 x 1.33 x 1.10 | unknown |
+| electrochromic | A (moved, Os agreed: our model is a printed label with a coin cell) | unknown | Not looked up yet | 1.95 x 1.33 x 1.10 | unknown |
 | photochromic-paint | A? (first sorted B: our model is a piece of wall with a writer. Size to be found) | unknown | Not looked up yet | 1.95 x 1.27 x 0.98 | unknown |
 | peppers-ghost | D | unknown | Not looked up yet | 1.95 x 1.42 x 1.71 | unknown |
 | lancework | E, or D (first sorted E: our frame is 10 x 5 ft, not a 200 ft set piece) | Set pieces up to 61 m (200 ft) long. Our frame: 10 x 5 ft | Brock displays, Crystal Palace: [Brock, Pyrotechnics, 1922 (label)](https://www.gutenberg.org/ebooks/64922) | 1.89 x 1.50 x 0.72 | 1:1.6 |
@@ -70,7 +70,7 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | fog-screen | D | Unit 2.40 m wide, 0.59 m deep, 0.60 m high. Fog 2.20 m wide | FogScreen eMotion: [Maker's data](https://www.fogscreen.com/?p=1590) | 1.85 x 1.50 x 1.47 | 1:1.6 |
 | persistence-of-vision | A | unknown | Not looked up yet | 1.33 x 1.50 x 0.83 | unknown |
 | swept-volume | A | Dome 25 cm across | Perspecta: [Favalora 2009 (label)](https://en.wikipedia.org/wiki/Volumetric_display) | 2.20 x 1.47 x 2.20 | ×7.0 |
-| static-volume | B (first sorted A: the real cube is 15 mm: you can hold it) | Cube 15 mm on each side | Downing prototype, 1996: [Science 1996; Technology Review 1997 (label)](https://doi.org/10.1126/science.273.5279.1185) | 1.96 x 1.44 x 1.93 | ×72 |
+| static-volume | B (moved, Os agreed: the real cube is 15 mm: you can hold it) | Cube 15 mm on each side | Downing prototype, 1996: [Science 1996; Technology Review 1997 (label)](https://doi.org/10.1126/science.273.5279.1185) | 1.96 x 1.44 x 1.93 | ×72 |
 | optical-trap | B | Points of the picture about 10 µm. Whole device: unknown | [Smalley and others, Nature 2018 (label)](https://doi.org/10.1038/nature25176) | 1.95 x 1.45 x 1.20 | unknown |
 | acoustic-levitation | A | unknown | Not looked up yet | 1.19 x 1.50 x 1.19 | unknown |
 | laser-plasma | B | Picture a few millimetres across. Whole device: unknown | [Ochiai and others, 2015 (label)](https://arxiv.org/pdf/1506.06668.pdf) | 1.95 x 1.35 x 1.00 | unknown |

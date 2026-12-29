@@ -195,26 +195,30 @@ export function droneShow(): Built {
   const m4 = new THREE.Matrix4(), turn = new THREE.Matrix4(), at = new THREE.Vector3(), eye = new THREE.Vector3(), ahead = new THREE.Vector3(), where = new THREE.Vector3();
   /** Whether something so large, there, can be in the picture. The hall tells a model where the eye is and which way it looks, and not how wide its lens is. */
   const seen = (p: THREE.Vector3, r: number): boolean => { const d = p.distanceTo(eye); return d < r || where.copy(p).sub(eye).angleTo(ahead) < 0.8 + Math.asin(r / d); };
-  const night: Spot = { room: true, at: [0.62, 0.78, 1.8], to: [-3.46, 1.3, -1.5], fov: 50, sway: { rate: 0.25, reach: 0.01 } };
+  let stand: V3 = [0.62, 0.78, 1.8], gaze: V3 = [-3.46, 1.3, -1.5];
+  // asked for before the first moment has been drawn, as a link to it does, it still has to be the right window
+  const night: Spot = { room: true, get at() { settle(); return stand; }, get to() { settle(); return gaze; }, fov: 50, sway: { rate: 0.25, reach: 0.01 } };
   /**
-   * Put the show over the town. In the room of one piece it is in the window seen past the block. In the hall it is in the
-   * window across the aisle, a little to the right for whoever turns round from the block. Both have their windows to the south, -z.
+   * Put the show over the town. In the room of one piece it is in the window seen past the block. In the hall the block
+   * stands by the windows, and the show is in the one to its left, over the aircraft and clear of the model. Both have their windows to the south, -z.
    */
   const hang = () => {
     root.updateWorldMatrix(true, false); at.setFromMatrixPosition(root.matrixWorld);
-    const alone = !!(root.parent as THREE.Scene | null)?.isScene, dir = alone ? -0.873 : 0.26, base = at.clone();
+    const alone = !!(root.parent as THREE.Scene | null)?.isScene, dir = alone ? -0.873 : -0.22, base = at.clone();
     if (!alone) base.z = 0;
     at.set(base.x + Math.sin(dir) * FAR, -SUNK, base.z - Math.cos(dir) * FAR);
     over.matrix.copy(m4.copy(root.matrixWorld).invert()).multiply(turn.makeRotationY(-dir).setPosition(at)); over.matrixWorldNeedsUpdate = true;
     show.copy(at).setY(MID - SUNK);
     if (!alone) {
-      // the same two points in the measures of the block: in the aisle, looking past the block across it
-      root.worldToLocal(eye.set(base.x + 0.8, 0.65, 1)); night.at = [eye.x, 0.65, eye.z];
-      root.worldToLocal(eye.set(base.x + 2.95, 1, -7)); night.to = eye.toArray() as V3;
+      // the same two points in the measures of the block: in the aisle, looking out over the block
+      root.worldToLocal(eye.set(base.x - 0.4, 0.65, 1)); stand = [eye.x, 0.65, eye.z];
+      root.worldToLocal(eye.set(base.x - 2.2, 1, -7)); gaze = eye.toArray() as V3;
     }
   };
   const show = new THREE.Vector3();
   let home: THREE.Object3D | null = null;
+  /** Hung again whenever the block turns up in another room. */
+  const settle = () => { if (root.parent !== home) { home = root.parent; hang(); } };
   return {
     root, inDark: 'better', glow: 0x8fb4ff, view: [40, 6], metres: true, zoom: 1.12, aimLift: 0.12, nearest: 0.2, narrow: 1.1,
     views: {
@@ -225,7 +229,7 @@ export function droneShow(): Built {
       close: { at: [-0.34, 0.24, 0.86], to: [-0.6, 0.045, 0.3] },
     },
     update: (env: Env) => {
-      if (root.parent !== home) { home = root.parent; hang(); }
+      settle();
       const cam = env.camera as THREE.PerspectiveCamera;
       dark = 1 - env.lights; lightPlates([tag1, tag2], env.lights);
       // the show is up at night, for whoever is near this block and looks its way
