@@ -295,6 +295,7 @@ export class Movement {
       const end = this.station(m.to);
       this.settle(); g.glide = undefined;
       if (Math.hypot(g.x - end.x, g.z - end.z) < 0.3) this.stood = { x: end.x, z: end.z, yaw: end.yaw, piece: m.to };
+      this.locate();
       return this.own.advance(dt);
     }
     m.t = Math.min(m.T, m.t + dt);
