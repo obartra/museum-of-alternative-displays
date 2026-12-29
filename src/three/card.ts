@@ -22,3 +22,13 @@ export async function caughtUp(renderer: THREE.WebGLRenderer, most = 3000): Prom
   const work = sent(renderer), until = performance.now() + most;
   do await new Promise((r) => setTimeout(r, 0)); while (!work.done() && performance.now() < until);
 }
+
+/**
+ * Have the code of all surfaces under `root` built beside the page, and resolve when the last of it is done. three.js by itself waits
+ * for one program of each material, and a material that is on single things and on swarms of them has two.
+ */
+export async function compiled(renderer: THREE.WebGLRenderer, root: THREE.Object3D, camera: THREE.Camera, scene: THREE.Scene): Promise<void> {
+  renderer.compile(root, camera, scene);
+  const all = [...(renderer.info.programs ?? [])] as unknown as { isReady: () => boolean }[];
+  while (!all.every((p) => p.isReady())) await new Promise((r) => setTimeout(r, 6));
+}

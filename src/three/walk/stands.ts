@@ -2,8 +2,10 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { THREE, ownLamps, type Built } from '../kit';
 import { fetchRest, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
+import { compiled } from '../card';
 import { surface } from '../picture';
 import { rehearse } from '../rehearse';
+import { compileShadows } from '../shadows';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, places, type Place } from './plan';
 import { cutout, near as nearby, sheetOf } from './early';
@@ -391,7 +393,7 @@ export class Stands {
       b.update?.({ t: 2.6, lights: this.uL.value, camera: this.camera });
       const bringing = ownLamps(b.root);
       try {
-        await this.withLamp(bringing, () => this.renderer.compileAsync(b.root, this.camera, this.scene));
+        await this.withLamp(bringing, () => Promise.all([compiled(this.renderer, b.root, this.camera, this.scene), compileShadows(this.renderer, b.root, this.camera, this.scene)]));
         // it is on its block for the length of each such drawing only: the visitor goes on seeing its picture
         await rehearse(this.renderer, this.scene, b.root, (draw) => { s.anchor.add(b.root); try { this.withLamp(bringing, draw); } finally { s.anchor.remove(b.root); } });
       } catch { /* the first frame builds the shaders instead */ }

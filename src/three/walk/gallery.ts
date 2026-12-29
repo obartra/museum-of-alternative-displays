@@ -1,8 +1,9 @@
 import { Daylight, theSky } from '../../daylight';
 import { THREE } from '../kit';
 import { engine, type Engine } from '../engine';
-import { sent, type Sent } from '../card';
+import { compiled, sent, type Sent } from '../card';
 import { rehearse } from '../rehearse';
+import { compileShadows } from '../shadows';
 import { Look } from '../look';
 import { OUTSIDE, TOP } from '../room';
 import { decalAt } from './decals';
@@ -220,7 +221,7 @@ export class Gallery {
   }
   /** Have the shaders of the hall built off the main thread where the browser can, and draw each surface once out of sight, so that the first picture does not hold up the page. */
   async warm(): Promise<void> {
-    try { await this.renderer.compileAsync(this.scene, this.camera); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
+    try { await Promise.all([compiled(this.renderer, this.scene, this.camera, this.scene), compileShadows(this.renderer, this.scene, this.camera, this.scene)]); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
   }
   /**
    * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model nearest
