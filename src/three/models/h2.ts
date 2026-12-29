@@ -1545,7 +1545,7 @@ export function colourWheel(): Built {
   // `along` lays a part that was turned about y down on the shaft, or on the axis of the tube, with its foot at z
   const TOP = 0.48, along = (m: THREE.Object3D, z: number, x = AXX) => { m.rotation.x = -Q; m.position.set(x, AXLE, z); return m; };
   // The tube, in the proportions of figure 4: a face, a funnel painted with graphite, and a neck with the gun inside.
-  const glass = along(G.lathe([[0, -0.012], [0.09, -0.008], [0.16, 0.004], [0.184, 0.026], [0.182, 0.06], [0.06, 0.53, 1], [0.055, 0.56, 1], [0.055, 0.8, 1], [0.045, 0.82], [0, 0.822]], M.bulb(0x9fb1ae, 0.7), 36), FACE, SX);
+  const glass = along(G.lathe([[0, -0.012], [0.09, -0.008], [0.16, 0.004], [0.184, 0.026], [0.182, 0.06], [0.06, 0.53, 1], [0.055, 0.56, 1], [0.055, 0.8, 1], [0.045, 0.82], [0, 0.822]], M.bulb(0x9fb1ae, 0.7), 30), FACE, SX);
   const face = new THREE.CircleGeometry(SR, 40), fp = face.attributes.position;
   for (let i = 0; i < fp.count; i++) fp.setZ(i, 0.013 * (1 - (fp.getX(i) ** 2 + fp.getY(i) ** 2) / SR ** 2));
   root.add(glass, put(new THREE.Mesh(face, tube), SX, AXLE, FACE - 0.018));
@@ -1553,7 +1553,7 @@ export function colourWheel(): Built {
   graphite.side = THREE.DoubleSide;
   // the white coating of the screen, seen through the glass at the sides, closes the front of the funnel
   soft.push(along(G.lathe([[0, 0.021, 1], [SR, 0.021, 1], [0.1795, 0.03], [0.179, 0.066, 1]], ink(0xc4c8c2), 22), FACE, SX));
-  soft.push(along(G.lathe([[0.1838, 0.064, 1], [0.0645, 0.52, 1]], graphite, 36), FACE, SX), along(G.lathe([[0.06, 0.8, 1], [0.06, 0.865, 1], [0, 0.865]], bakelite, 16), FACE, SX));
+  soft.push(along(G.lathe([[0.1838, 0.064, 1], [0.0645, 0.52, 1]], graphite, 30), FACE, SX), along(G.lathe([[0.06, 0.8, 1], [0.06, 0.865, 1], [0, 0.865]], bakelite, 16), FACE, SX));
   metal.push(along(G.lathe([[0.022, 0.55], [0.034, 0.56, 1], [0.034, 0.64, 1], [0.0545, 0.642, 1], [0.0545, 0.647, 1], [0.02, 0.648, 1], [0.02, 0.67, 1], [0.034, 0.675, 1], [0.034, 0.74, 1], [0.012, 0.745, 1], [0.012, 0.81]], ink(0xc6cace), 12), FACE, SX));
   // It lies in two cradles, under a strap each, on the board that carries its receiver.
   wood.push(G.box(0.42, 0.04, 0.98, beech, [SX, 0.02, -0.2], 0));
@@ -1587,7 +1587,7 @@ export function colourWheel(): Built {
   wood.push(G.box(0.25, 0.04, 1.12, beech, [AXX, TOP - 0.02, -0.34], 0), G.box(0.06, 0.04, 0.93, beech, [AXX, 0.14, -0.34], 0));
   for (const z of [0.14, -0.82]) wood.push(G.box(0.22, 0.4, 0.03, beech, [AXX, 0.24, z], 0), G.box(0.25, 0.04, 0.07, beech, [AXX, 0.02, z], 0));
   // The driving motor is screwed to the base and runs a little faster than it should.
-  soft.push(along(G.lathe([[0, -0.01], [0.035, -0.01, 1], [0.105, 0, 1], [0.13, 0.03, 1], [0.13, 0.23, 1], [0.105, 0.26, 1], [0.035, 0.27], [0, 0.27]], jet, 24), 0.18), G.box(0.15, 0.09, 0.16, jet, [AXX, TOP + 0.045, 0.05], 0), G.box(0.22, 0.014, 0.2, jet, [AXX, TOP + 0.007, 0.05], 0));
+  soft.push(along(G.lathe([[0, -0.01], [0.035, -0.01, 1], [0.105, 0, 1], [0.13, 0.03, 1], [0.13, 0.23, 1], [0.105, 0.26, 1], [0.035, 0.27], [0, 0.27]], jet, 22), 0.18), G.box(0.15, 0.09, 0.16, jet, [AXX, TOP + 0.045, 0.05], 0), G.box(0.22, 0.014, 0.2, jet, [AXX, TOP + 0.007, 0.05], 0));
   metal.push(...heads([-1, 1].flatMap((x) => [-0.02, 0.12].map((z): V3 => [AXX + x * 0.092, TOP + 0.014, z])), 0.01, 'y'));
   soft.push(G.box(0.012, 0.04, 0.08, ink(0xcfc6b0), [AXX + 0.08, TOP + 0.04, 0.05], 0));
   metal.push(...heads([[AXX + 0.088, TOP + 0.04, 0.03], [AXX + 0.088, TOP + 0.04, 0.07]], 0.008, 'x', 0xb08d4a));
@@ -1656,17 +1656,17 @@ export function colourWheel(): Built {
     const a = i * THIRD, bar = G.box(RING - HUB + 0.012, 0.04, 0.02, beech, [((RING + HUB) / 2) * Math.cos(a), ((RING + HUB) / 2) * Math.sin(a), 0], 0); bar.rotation.z = a;
     frame.push(bar);
   }
-  const ring = G.lathe([[RING, -0.01], [R, -0.01, 1], [R, 0.01, 1], [RING, 0.01, 1], [RING, -0.01]], beech, 56); ring.rotation.x = Q;
+  const ring = G.lathe([[RING, -0.01], [R, -0.01, 1], [R, 0.01, 1], [RING, 0.01, 1], [RING, -0.01]], beech, 52); ring.rotation.x = Q;
   const hub = G.cyl(HUB, 0.02, beech, [0, 0, 0], 40); hub.rotation.x = Q;
   const washer = G.cyl(0.045, 0.034, steel, [0, 0, 0], 18); washer.rotation.x = Q;
   // a nut on either face clamps the hub to the shaft
   const nuts = [-1, 1].map((q) => { const nut = G.cyl(0.028, 0.02, steel, [0, 0, q * 0.026], 6); nut.rotation.x = Q; return nut; });
   frame.push(ring, hub, washer, ...nuts);
   // At speed neither the grain of the wood, nor the arms, nor the corners of the nut can be made out.
-  const boss = G.cyl(0.027, 0.07, steel, [0, 0, 0], 18); boss.rotation.x = Q;
+  const boss = G.cyl(0.027, 0.07, steel, [0, 0, 0], 10); boss.rotation.x = Q;
   const still = weld(M.wood(0xffffff), ...frame), rushing = weld(M.plastic(0xffffff, 0.6), ring.clone(), hub.clone(), washer.clone(), boss);
   const blur = new THREE.MeshStandardMaterial({ color: 0xa9a2b4, transparent: true, opacity: 0.1, roughness: 0.2, side: THREE.DoubleSide, depthWrite: false });
-  const veil = new THREE.Mesh(new THREE.RingGeometry(HUB - 0.006, RING + 0.006, 40), blur);
+  const veil = new THREE.Mesh(new THREE.RingGeometry(HUB - 0.006, RING + 0.006, 28), blur);
   wheel.add(veil, still, rushing);
   wheel.position.set(AXX, AXLE, FACE + 0.07);
   root.add(wheel, weld(M.wood(0xffffff), ...wood), weld(M.steel(), ...metal), weld(M.plastic(0xffffff, 0.4), ...soft));
