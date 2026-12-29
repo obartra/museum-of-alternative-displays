@@ -21,7 +21,7 @@ export interface Hall {
   /** Told where the visitor's eye is, so that the land outside stays as far away as it looks. */
   follow: (eye: THREE.Vector3) => void;
   /** What the polished floor mirrors, drawn before each picture. Only where the device can afford it. */
-  prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) => void;
+  prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, spare?: boolean) => void;
   /** The portraits on the blind wall, for finding the one under a click. */
   hung: Hung[];
   /** Whether the floor mirrors at all. Not in a headset, where the mirror is not redrawn for each eye. */
@@ -114,7 +114,7 @@ const slant = (at: { az: number; el: number }): { az: number; el: number } => { 
 
 export function buildHall(o: HallOptions): Hall {
   const g = new THREE.Group(), raw = new THREE.Group();
-  const plaster = new THREE.MeshStandardMaterial({ color: 0xf1f1ef, roughness: 0.95 });
+  const plaster = new THREE.MeshLambertMaterial({ color: 0xf1f1ef });
   const frame = new THREE.MeshStandardMaterial({ color: 0x1d2023, roughness: 0.45, metalness: 0.4 });
   const pane = glassy(new THREE.Box3(new THREE.Vector3(0, FLOOR, -HALF), new THREE.Vector3(LENGTH, FLOOR + TALL, HALF)));
   const y0 = FLOOR - 0.2, y1 = FLOOR + TALL, mid = (y0 + y1) / 2;
@@ -135,7 +135,7 @@ export function buildHall(o: HallOptions): Hall {
   const door = wall(2 * HALF + 0.4, y1 - y0); door.position.set(0, mid, 0); door.rotation.y = Math.PI / 2;
   const far = glazed(-(HALF + 0.2), HALF + 0.2, [{ from: -2.1, to: 2.1, panes: 4 }], plaster, frame, pane);
   far.wall.position.x = LENGTH; far.wall.rotation.y = -Math.PI / 2;
-  const lid = wall(LENGTH + 1.4, 2 * HALF + 1.4, underSky(new THREE.MeshStandardMaterial({ color: 0xf3f2ee, roughness: 0.96 }), share));
+  const lid = wall(LENGTH + 1.4, 2 * HALF + 1.4, underSky(new THREE.MeshLambertMaterial({ color: 0xf3f2ee }), share));
   lid.rotation.x = Math.PI / 2; lid.position.set(LENGTH / 2, y1, 0);
   raw.add(south.wall, north, door, far.wall, lid);
 

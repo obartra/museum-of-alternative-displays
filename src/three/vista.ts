@@ -33,7 +33,27 @@ const RADIUS = 90, EYE_Y = 1.7;
 export const toward = (at: { az: number; el: number }, out = new THREE.Vector3()): THREE.Vector3 =>
   out.set(-Math.sin(rad(at.az)) * Math.cos(rad(at.el)), Math.sin(rad(at.el)), Math.cos(rad(at.az)) * Math.cos(rad(at.el)));
 
-export interface Land { land: HTMLImageElement; lights: HTMLImageElement; maps: HTMLImageElement }
+/** The four strips of the maps laid over each other, one to a channel: morning sun, evening sun, nearness, and glass or leaves. */
+export interface Maps { data: Uint8Array; width: number; height: number }
+export interface Land { land: HTMLImageElement; lights: HTMLImageElement; maps: Maps }
+
+/** One look-up then finds all four, where the strips would take one each. Done a few rows at a time, so that no frame waits on it. */
+async function overlay(i: HTMLImageElement): Promise<Maps> {
+  const width = i.naturalWidth, height = i.naturalHeight / 4, data = new Uint8Array(width * height * 4), ROWS = 46;
+  const c = document.createElement('canvas'); c.width = width; c.height = ROWS;
+  const g = c.getContext('2d', { willReadFrequently: true })!;
+  for (let y = 0; y < height; y += ROWS) {
+    const rows = Math.min(ROWS, height - y);
+    for (let n = 0; n < 4; n++) {
+      g.drawImage(i, 0, n * height + y, width, rows, 0, 0, width, rows);
+      const from = g.getImageData(0, 0, width, rows).data;
+      // a picture handed over as plain numbers starts at the bottom
+      for (let r = 0; r < rows; r++) for (let x = 0, a = r * width * 4, b = (height - 1 - y - r) * width * 4 + n; x < width; x++, a += 4, b += 4) data[b] = from[a];
+    }
+    await new Promise((done) => setTimeout(done, 0));
+  }
+  return { data, width, height };
+}
 
 let fetched: Promise<Land> | undefined;
 /** The three pictures, fetched and unpacked once however many stages ask. */
@@ -41,7 +61,7 @@ export function landscape(): Promise<Land> {
   const get = async (src: string) => { const i = new Image(); i.src = src; await i.decode(); return i; };
   fetched ??= Promise.all([
     get(new URL('./window/day.webp', import.meta.url).href), get(new URL('./window/night.webp', import.meta.url).href), get(new URL('./window/maps.webp', import.meta.url).href),
-  ]).then(([land, lights, maps]) => ({ land, lights, maps }), (e) => { fetched = undefined; throw e; });
+  ]).then(async ([land, lights, maps]) => ({ land, lights, maps: await overlay(maps) })).catch((e) => { fetched = undefined; throw e; });
   return fetched;
 }
 
@@ -70,19 +90,43 @@ const AIR = /* glsl */ `
     vec3 red = mix(low, high, smoothstep(0.0, 0.42, el)) * (0.22 + 0.95 * uDay);
     return mix(mix(night, day, uDay), red, uWarm);
   }`;
+/** The same away from a dusk, when it does not matter which way one looks: worked out once for a height, and not for every point. */
+function plainAir(el: number, day: number, out: THREE.Vector3): void {
+  const up = Math.min(1, el / 1.3), a = Math.sqrt(up), b = up ** 0.45, g = Math.exp(-el * 13);
+  const by = [[0.8, 0.36], [0.85, 0.54], [0.88, 0.8]].map(([x, y]) => (x + (y - x) * a) * 1.18), dark = [[0.05, 0.008, 0.08], [0.065, 0.014, 0.044], [0.11, 0.034, 0.02]].map(([x, y, t]) => x + (y - x) * b + t * g);
+  out.fromArray(by.map((v, i) => dark[i] + (v - dark[i]) * day));
+}
 
 /** From a bearing (as a flat direction) and a height (as a tangent) to the place in the pictures. */
 const PLACE = /* glsl */ `
+  float up(float t) {
+    return t < ${LAND.foot.toFixed(5)} ? (t - ${LAND.deep.toFixed(5)}) / ${(LAND.foot - LAND.deep).toFixed(5)} * ${LAND.under}
+      : ${LAND.under} + (t - ${LAND.foot.toFixed(5)}) / ${(LAND.top - LAND.foot).toFixed(5)} * ${1 - LAND.under};
+  }
   vec2 place(vec2 n, float t) {
     float az = degrees(atan(-n.x, n.y)); az += az < 0.0 ? 360.0 : 0.0;
     float u = az < ${LAND.split.toFixed(1)} ? (az - ${LAND.from.toFixed(1)}) / ${(LAND.split - LAND.from).toFixed(1)} * ${LAND.left}
       : ${LAND.left} + (az - ${LAND.split.toFixed(1)}) / ${(LAND.to - LAND.split).toFixed(1)} * ${1 - LAND.left};
-    float v = t < ${LAND.foot.toFixed(5)} ? (t - ${LAND.deep.toFixed(5)}) / ${(LAND.foot - LAND.deep).toFixed(5)} * ${LAND.under}
-      : ${LAND.under} + (t - ${LAND.foot.toFixed(5)}) / ${(LAND.top - LAND.foot).toFixed(5)} * ${1 - LAND.under};
-    return vec2(u, v);
+    return vec2(u, up(t));
+  }`;
+
+/** High cloud, as a small tile of uneven grey that repeats without a seam. */
+let veil: THREE.DataTexture | undefined;
+function clouds(): THREE.DataTexture {
+  if (veil) return veil;
+  const S = 256, CELLS = 16, data = new Uint8Array(S * S), r = Array.from({ length: 4096 }, (_, i) => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); });
+  const noise = (x: number, y: number, n: number, salt: number) => {
+    const X = Math.floor(x), Y = Math.floor(y), f = x - X, g = y - Y, a = f * f * (3 - 2 * f), b = g * g * (3 - 2 * g), at = (i: number, j: number) => r[(((X + i) % n) + ((Y + j) % n) * n + salt) & 4095];
+    return (at(0, 0) * (1 - a) + at(1, 0) * a) * (1 - b) + (at(0, 1) * (1 - a) + at(1, 1) * a) * b;
+  };
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const u = (x / S) * CELLS, v = (y / S) * CELLS, c = noise(u, v, CELLS, 0) * 0.55 + noise(u * 2, v * 2, CELLS * 2, 977) * 0.28 + noise(u * 4, v * 4, CELLS * 4, 0) * 0.17;
+    data[y * S + x] = 255 * (0.5 + (c - 0.5) * 0.82);
   }
-  /** One of the four strips of the maps, counted from the top. */
-  vec2 strip(vec2 uv, float n) { return vec2(uv.x, (3.0 - n + clamp(uv.y, 0.006, 0.994)) * 0.25); }`;
+  veil = new THREE.DataTexture(data, S, S, THREE.RedFormat); veil.wrapS = veil.wrapT = THREE.RepeatWrapping;
+  veil.magFilter = THREE.LinearFilter; veil.minFilter = THREE.LinearMipmapLinearFilter; veil.generateMipmaps = true; veil.needsUpdate = true;
+  return veil;
+}
 
 /** The sky and the land beyond the walls. */
 export function vista(): Vista {
@@ -94,12 +138,13 @@ export function vista(): Vista {
     tLand: { value: blank as THREE.Texture }, tLights: { value: blank as THREE.Texture }, tMaps: { value: blank as THREE.Texture },
     uDay: { value: 1 }, uWarm: { value: 0 }, uLamps: { value: 0 }, uShow: { value: 0 }, uTime: { value: 0 }, uDip: { value: rad(DIP) },
     uSun: v3(), uMoon: v3(), uSunUp: { value: 1 }, uEye: v3(), uLow: { value: 0 }, uFine: { value: true },
-    uAmb: v3(), uEast: v3(), uWest: v3(),
+    uAmb: v3(), uEast: v3(), uWest: v3(), uSunFlat: { value: new THREE.Vector2(0, 1) }, uFar: v3(), uPane: v3(), tClouds: { value: clouds() },
   };
   let since = 0, still = false;
   const ready = landscape().then(({ land, lights, maps }) => {
-    const tex = (i: HTMLImageElement, colour: boolean) => { const t = new THREE.Texture(i); if (colour) t.colorSpace = THREE.SRGBColorSpace; else t.format = THREE.RedFormat; t.anisotropy = colour ? 2 : 1; t.needsUpdate = true; return t; };
-    u.tLand.value = tex(land, true); u.tLights.value = tex(lights, true); u.tMaps.value = tex(maps, false);
+    const tex = (i: HTMLImageElement, sharp: number) => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = sharp; t.needsUpdate = true; return t; };
+    const m = new THREE.DataTexture(maps.data, maps.width, maps.height); m.magFilter = THREE.LinearFilter; m.minFilter = THREE.LinearMipmapLinearFilter; m.generateMipmaps = true; m.needsUpdate = true;
+    u.tLand.value = tex(land, 2); u.tLights.value = tex(lights, 1); u.tMaps.value = m;
     since = performance.now();
   }, () => { /* no land then: the sky is there all the same */ });
 
@@ -117,7 +162,7 @@ export function vista(): Vista {
   const land = new THREE.Mesh(band, new THREE.ShaderMaterial({
     uniforms: u, vertexShader: LOOK,
     fragmentShader: /* glsl */ `
-      uniform sampler2D tLand, tLights, tMaps; uniform float uLamps, uShow, uTime, uDip, uSunUp, uLow; uniform vec3 uSun, uMoon, uEye, uAmb, uEast, uWest; varying vec3 vDir;
+      uniform sampler2D tLand, tLights, tMaps; uniform float uLamps, uShow, uTime, uDip, uSunUp, uLow; uniform vec3 uEye, uAmb, uEast, uWest, uFar, uPane; uniform vec2 uSunFlat; varying vec3 vDir;
       uniform bool uFine;
       float h31(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
       /** Slow uneven swells, 0 to 1: enough for cloud shadows and mist, and far cheaper than noise. */
@@ -125,27 +170,32 @@ export function vista(): Vista {
       ${AIR}
       ${PLACE}
       void main() {
-        vec3 d = normalize(vDir);
-        float h = max(length(d.xz), 1e-4), t = tan(atan(d.y, h) + uDip); vec2 n = d.xz / h;
+        // the height above the level as a tangent, with the land hung as low as it is
+        float h = max(length(vDir.xz), 1e-4), a = vDir.y / h, t = (a + ${Math.tan(rad(DIP)).toFixed(5)}) / (1.0 - a * ${Math.tan(rad(DIP)).toFixed(5)}); vec2 n = vDir.xz / h;
         vec2 uv = place(n, t), dx = dFdx(uv), dy = dFdy(uv);
         if (abs(dx.x) + abs(dy.x) > 0.2) { dx = vec2(0.0); dy = vec2(0.0); }
-        // what is that way as seen from where the eye now is: out to the depth of the picture there, and once more from what that finds
-        float r = textureGrad(tMaps, strip(uv, 2.0), dx * 0.5, dy * vec2(1.0, 0.25)).r;
+        vec2 mx = dx * 0.7, my = dy * 0.7;
+        vec4 m = textureGrad(tMaps, uv, mx, my);
+        // what is that way as seen from where the eye now is: out to the depth of the picture there, and once more if that finds something else.
         // the floor mirrors the land too blurred for any of that to show, and for the leaves and the mist
-        if (uFine) for (int i = 0; i < 2; i++) {
-          vec3 p = uEye + vec3(n.x, t, n.y) * (18.0 / max(r * r, 0.0009));
-          float l = length(p.xz); uv = place(p.xz / l, p.y / l);
-          r = textureGrad(tMaps, strip(uv, 2.0), dx * 0.5, dy * vec2(1.0, 0.25)).r;
+        if (uFine) {
+          float from = uv.x, per = from < ${LAND.left} ? ${((LAND.left * 180) / Math.PI / (LAND.split - LAND.from)).toFixed(5)} : ${(((1 - LAND.left) * 180) / Math.PI / (LAND.to - LAND.split)).toFixed(5)};
+          // how far the eye has gone along that way and across it. Bearings grow from the south towards the west
+          float along = dot(uEye.xz, n), across = uEye.z * -n.x + uEye.x * -n.y;
+          for (int i = 0; i < 2; i++) {
+            float w = max(m.b * m.b, 0.0009) * 0.05556, was = m.b, k = 1.0 / (1.0 + along * w);
+            uv = vec2(from + across * w * k * per, up((t + uEye.y * w) * k));
+            m = textureGrad(tMaps, uv, mx, my);
+            if (abs(m.b - was) < 0.012) break;
+          }
         }
-        float far = 18.0 / max(r * r, 0.0009), s = dot(normalize(vec3(d.x, 0.0, d.z)), normalize(vec3(uSun.x, 0.0, uSun.z)));
-        vec2 gx = dx * vec2(1.0, 0.25), gy = dy * vec2(1.0, 0.25);
-        float what = textureGrad(tMaps, strip(uv, 3.0), gx, gy).r, leaf = smoothstep(0.38, 0.12, what), glass = smoothstep(0.56, 0.62, what);
+        float far = 18.0 / max(m.b * m.b, 0.0009), s = dot(n, uSunFlat), what = m.a, leaf = smoothstep(0.38, 0.12, what), glass = smoothstep(0.56, 0.62, what);
         // the leaves are never quite still
-        float gust = sin(uTime * 1.7 + uv.x * 190.0 + uv.y * 23.0) + 0.6 * sin(uTime * 2.9 + uv.x * 420.0);
-        uv.y = max(uv.y, 0.004); vec2 at = uv + vec2(0.00022, 0.0005) * leaf * gust;
+        uv.y = max(uv.y, 0.004); vec2 at = uv;
+        if (uFine && leaf > 0.0) at += vec2(0.00022, 0.0005) * leaf * (sin(uTime * 1.7 + uv.x * 190.0 + uv.y * 23.0) + 0.6 * sin(uTime * 2.9 + uv.x * 420.0));
         // a camera set for the room leaves the far distance a touch soft
         vec4 c = textureGrad(tLand, at, dx * 1.25, dy * 1.25);
-        float east = textureGrad(tMaps, strip(uv, 0.0), gx, gy).r, west = textureGrad(tMaps, strip(uv, 1.0), gx, gy).r * 0.86;
+        float east = m.r, west = m.g * 0.86;
         // the shadows of a few clouds going over
         vec2 ground = (uEye.xz + n * min(far, 1400.0)) * 0.0045;
         float shade = 1.0 - 0.45 * smoothstep(0.55, 0.85, swell(ground * 1.6 + vec2(uTime * 0.02, 0.0)));
@@ -153,8 +203,8 @@ export function vista(): Vista {
         vec3 open = c.rgb * (1.0 - east), morning = c.rgb * east, evening = open * west / (1.0 - west);
         vec3 col = open * uAmb + (morning * uEast + evening * uWest) * shade;
         // glass: a share of the sky by day, and the low sun full in the face at either end of it
-        col += glass * air(0.35, s) * 0.1 * (uDay + uWarm);
-        col += glass * (west * uWest + east * uEast * uLow) * vec3(1.0, 0.62, 0.3) * uLow * 2.4;
+        if (glass > 0.0) col += glass * (uWarm > 0.0 ? air(0.35, s) * (uDay + uWarm) : uPane * uDay) * 0.1;
+        if (uLow > 0.0) col += glass * (west * uWest + east * uEast * uLow) * vec3(1.0, 0.62, 0.3) * uLow * 2.4;
         // the lamps come on along the streets, then the windows one by one. Through the night one goes out here and another comes on there
         if (uLamps > 0.0) {
         vec3 lamp = textureGrad(tLights, uv, dx, dy).rgb;
@@ -167,9 +217,9 @@ export function vista(): Vista {
         // air: a little by day, more towards a low sun, and a thin mist over the low ground that drifts
         float mist = 0.0;
         if (uFine) mist = smoothstep(-0.02, -0.10, t) * smoothstep(-0.31, -0.12, t) * smoothstep(60.0, 260.0, far) * (0.35 + 0.65 * swell(vec2(uv.x * 34.0 - uTime * 0.03, t * 20.0 + uTime * 0.02)));
-        float haze = min(0.42, 1.0 - exp(-far / 5200.0)) * (0.78 - 0.18 * uWarm) + mist * (0.09 + 0.07 * uWarm + 0.10 * (1.0 - uDay));
+        float haze = min(0.42, far / (far + 5200.0) * 1.12) * (0.78 - 0.18 * uWarm) + mist * (0.09 + 0.07 * uWarm + 0.10 * (1.0 - uDay));
         // against a low sun the land goes dark, and the air over it holds more violet than gold
-        col = mix(col, mix(air(0.03, s), vec3(0.42, 0.24, 0.30) * (0.12 + 0.8 * uDay), uWarm * 0.62), clamp(haze, 0.0, 0.8));
+        col = mix(col, uWarm > 0.0 ? mix(air(0.03, s), vec3(0.42, 0.24, 0.30) * (0.12 + 0.8 * uDay), uWarm * 0.62) : uFar, haze);
         float ends = smoothstep(0.0, 0.03, uv.x) * smoothstep(1.0, 0.975, uv.x) * step(uv.y, 0.999);
         gl_FragColor = vec4(col, c.a * ends * uShow);
         #include <tonemapping_fragment>
@@ -185,10 +235,9 @@ export function vista(): Vista {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(260, 48, 24), new THREE.ShaderMaterial({
     uniforms: u, vertexShader: 'varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
     fragmentShader: /* glsl */ `
-      uniform float uDip, uTime, uSunUp, uLow; uniform vec3 uSun, uMoon; varying vec3 vDir;
+      uniform float uDip, uTime, uSunUp, uLow; uniform vec3 uSun, uMoon; uniform sampler2D tClouds; varying vec3 vDir;
       ${NOISE}
       ${AIR}
-      float fbm(vec3 p) { return vnoise(p) * 0.55 + vnoise(p * 2.1 + 3.0) * 0.28 + vnoise(p * 4.3 + 9.0) * 0.17; }
       void main() {
         vec3 d = normalize(vDir);
         float el = asin(clamp(d.y, -1.0, 1.0)) + uDip, s = max(dot(d, uSun), 0.0), m = max(dot(d, uMoon), 0.0);
@@ -197,7 +246,7 @@ export function vista(): Vista {
         if (el < -0.03) col *= vec3(0.62, 0.65, 0.66);
         else {
         // high thin cloud, white by day, lit from under by a low sun, and all but gone at night
-        float cloud = fbm(vec3(d.xz / (abs(d.y) + 0.22) * 1.3 + uTime * 0.0016, 2.0)), veil = smoothstep(0.38, 0.75, cloud);
+        float cloud = texture2D(tClouds, (d.xz / (abs(d.y) + 0.22) * 1.3 + uTime * 0.0016) / 16.0).r, veil = smoothstep(0.38, 0.75, cloud);
         vec3 lit = mix(vec3(1.02, 1.02, 1.01), mix(vec3(0.62, 0.34, 0.44), vec3(1.9, 0.72, 0.28), pow(s, 3.0)) * (0.2 + 0.9 * uDay), uWarm);
         col = mix(col, lit, veil * 0.6 * max(uDay, uWarm * 0.8));
         // the sun, redder and larger the lower it stands
@@ -209,7 +258,7 @@ export function vista(): Vista {
         float dark = (1.0 - uDay) * (1.0 - 0.7 * uWarm), disc = smoothstep(0.99972, 0.99979, m);
         vec3 pale = mix(vec3(0.75, 0.82, 1.0), vec3(1.0, 0.76, 0.5), uWarm);
         col += pale * (pow(m, 6.0) * 0.035 + pow(m, 120.0) * 0.12 + pow(m, 1400.0) * 0.25) * dark;
-        col = mix(col, pale * (1.9 - 1.1 * smoothstep(0.42, 0.62, vnoise(d * 95.0 + 4.0))), disc * smoothstep(0.05, 0.5, 1.0 - uDay));
+        col = mix(col, pale * (1.9 - 1.1 * (disc > 0.0 ? smoothstep(0.42, 0.62, vnoise(d * 95.0 + 4.0)) : 0.0)), disc * smoothstep(0.05, 0.5, 1.0 - uDay));
         vec3 q = d * 230.0, qi = floor(q), qf = fract(q) - 0.5; float star = h31(qi);
         col += vec3(0.8, 0.86, 1.0) * step(0.9972, star) * smoothstep(0.24, 0.0, length(qf)) * (0.3 + 0.7 * h31(qi + 7.0)) * (0.8 + 0.2 * sin(uTime * 2.3 + star * 9000.0)) * smoothstep(0.03, 0.25, el) * (1.0 - veil * 0.6) * dark * dark * (1.0 - disc);
         }
@@ -233,7 +282,8 @@ export function vista(): Vista {
       const { day, warm, sun, moon } = now;
       if (!calm) u.uTime.value += Math.min(dt, 0.1);
       u.uDay.value = day; u.uWarm.value = warm; u.uLamps.value = now.lamps; u.uSunUp.value = sun.up;
-      toward(sun, u.uSun.value); toward(moon, u.uMoon.value);
+      toward(sun, u.uSun.value); toward(moon, u.uMoon.value); u.uSunFlat.value.set(u.uSun.value.x, u.uSun.value.z).normalize();
+      plainAir(0.03, day, u.uFar.value); plainAir(0.35, day, u.uPane.value);
       const low = 1 - Math.min(1, Math.max(0, (sun.el - 1) / 11)); u.uLow.value = low * Math.min(1, warm * 2);
       // the sky's own light, and the sun's from either side of the town as it goes over from the east to the west
       const over = Math.min(1, Math.max(0, (sun.az - 84) / 50)), mild = 1.36 * day;
@@ -301,7 +351,7 @@ function traffic(u: Record<string, THREE.IUniform>): { mesh: THREE.Mesh; drive: 
       void main() {
         float far = length(vP.xz); vec2 uv = place(vP.xz / far, vP.y / far);
         // behind a tree, a wall or a parked van
-        float near = textureLod(tMaps, strip(uv, 2.0), 0.0).r;
+        float near = textureLod(tMaps, uv, 0.0).b;
         if (near > sqrt(18.0 / far) * 1.035 + 0.004) discard;
         vec3 n = normalize(vN), sun = uEast + uWest * 1.6; float a = uShow * smoothstep(620.0, 420.0, far) * smoothstep(0.03, 0.06, uv.x) * smoothstep(0.985, 0.96, uv.x);
         vec3 light = uAmb * (0.34 + 0.3 * n.y) + sun * max(dot(n, uSun), 0.0) * 0.55 + textureLod(tLights, uv, 3.0).rgb * uLamps * (1.1 + 1.1 * n.y);

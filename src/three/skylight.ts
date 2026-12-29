@@ -38,7 +38,7 @@ export function skylight(box: THREE.Box3, cells: [number, number, number], openi
 }
 
 /** Let a surface take the light of the sky by how much of it that surface sees. `even` is the share every part gets, thrown on by the walls. */
-export function underSky<T extends THREE.MeshStandardMaterial>(mat: T, sky: Skylight, even = 0.68, gain = 0.56): T {
+export function underSky<T extends THREE.MeshStandardMaterial | THREE.MeshLambertMaterial>(mat: T, sky: Skylight, even = 0.68, gain = 0.56): T {
   const before = mat.onBeforeCompile, key = mat.customProgramCacheKey;
   const u = { tSkylight: { value: sky.texture }, uSkyMin: { value: sky.min }, uSkySize: { value: sky.size }, uSkyMix: { value: new THREE.Vector2(even, gain) } };
   mat.onBeforeCompile = (sh, renderer) => {

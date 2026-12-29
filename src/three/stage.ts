@@ -38,6 +38,9 @@ export class Stage {
   private outer?: CanvasRenderingContext2D;
   private wide = new THREE.PerspectiveCamera();
   private outerBeat = 0;
+  private shadeBeat = 0;
+  /** Pictures for which the shadows are drawn whatever happens: after a new piece, and while things are still arriving. */
+  private fresh = 8;
   private dragged = false;
   private still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** Motion that starts by itself can be stopped. A visitor who asked for less motion starts with it stopped. */
@@ -59,6 +62,9 @@ export class Stage {
   /** Pixels of the picture to one of the page, and whether this is a phone or a tablet, where a costly piece gets fewer. */
   private ratio = 1;
   private sparing = false;
+  /** How much smaller than asked the picture is drawn, when the device cannot keep up, and for how many pictures it has not. */
+  private thrift = 1;
+  private slow = 0;
 
   constructor(private canvas: HTMLCanvasElement, interactive: boolean) {
     // the stencil buffer is what lets a reflection show only inside its pane, and a scene only through its lens
@@ -69,6 +75,7 @@ export class Stage {
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;
 
     this.pmrem = new THREE.PMREMGenerator(this.renderer);
 
@@ -177,11 +184,26 @@ export class Stage {
     }
   }
 
+  /** Pixels asked for by the piece on the stand, before any thrift. */
+  private wanted = 1;
+  private sharpen(): void {
+    const ratio = Math.max(Math.min(1, this.wanted), this.wanted * this.thrift);
+    if (this.renderer.getPixelRatio() !== ratio) { this.renderer.setPixelRatio(ratio); this.owed = 3; }
+  }
+  /** Pictures that come too slowly for a while are drawn with fewer pixels, as in the walk. `gap` is the time since the one before, in milliseconds. */
+  private economise(gap: number): void {
+    if (gap > 400) return;   // the page was away, or a model was being made
+    this.slow = gap > 36 ? this.slow + 1 : 0;
+    if (this.slow > 24 && this.thrift > 0.6) { this.thrift *= 0.82; this.slow = 0; this.sharpen(); }
+  }
+
   /** Put a piece on the plinth, scaled to fit, in front of its hall colour. */
   setPiece(b: Built, hallColour: string, hallNo?: number): void {
     this.clear();
-    const ratio = this.sparing ? Math.max(1, this.ratio * (b.thrift ?? 1)) : this.ratio;
-    if (this.renderer.getPixelRatio() !== ratio) { this.renderer.setPixelRatio(ratio); this.owed = 3; }
+    this.fresh = 8;
+    // another piece may be a lighter one: try it a step finer than the last one ended
+    this.wanted = this.sparing ? Math.max(1, this.ratio * (b.thrift ?? 1)) : this.ratio; this.thrift = Math.min(1, this.thrift / 0.82); this.slow = 0;
+    this.sharpen();
     const root = b.root;
     const box = footprint(root);
     const size = box.getSize(new THREE.Vector3());
@@ -378,7 +400,7 @@ export class Stage {
   /** Advance and draw one frame. `at` pins the piece's clock, for still pictures. */
   step(at?: number): void {
     const now = performance.now(), live = at === undefined;
-    const dt = live ? Math.min(0.1, (now - this.last) / 1000) : 0;
+    const gap = now - this.last, dt = live ? Math.min(0.1, gap / 1000) : 0;
     if (!this.paused) this.clock += dt;
     this.last = now;
     const turning = this.daylight.step(dt), sky = this.daylight.sky, L = sky.L;
@@ -408,6 +430,8 @@ export class Stage {
     // paused, with the camera at rest and the light settled, there is nothing new to draw: spare the battery,
     // and look again a few times a second in case a texture has arrived since
     if (live && this.paused && !moved && !turning && --this.owed < 0 && ++this.beat % 20) return;
+    // the shadows of a piece that moves are drawn for every other picture, and for each one while the sun is moving
+    if (!live || turning || this.fresh > 0 || ++this.shadeBeat % 2 === 0) { this.renderer.shadowMap.needsUpdate = true; if (this.fresh > 0) this.fresh--; }
     this.room.light(sky, this.scene, this.paused ? 0 : dt);
     this.room.seenFrom?.(this.camera);
     this.glow.intensity = this.piece?.glow ? (1 - L) * 9 * (this.room.glow?.gain ?? 1) : 0;
@@ -421,7 +445,8 @@ export class Stage {
     }
     // the room behind the page is drawn every other frame: it is out of focus, and nobody reads motion from it
     if (this.outer && live && ++this.outerBeat % 2 === 0) this.drawBeyond();
-    this.room.prepare?.(this.renderer, this.scene, this.camera);
+    if (live && this.running) this.economise(gap);
+    this.room.prepare?.(this.renderer, this.scene, this.camera, live && !turning);
     this.renderer.render(this.scene, this.camera);
   }
 

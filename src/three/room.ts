@@ -23,7 +23,7 @@ export interface Room {
   /** Told where the camera is, so that what hangs on a wall can go when the wall is looked through from behind. */
   seenFrom?: (camera: THREE.Camera) => void;
   /** Whatever the room has to draw for itself before each picture: here, what a polished floor mirrors. */
-  prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) => void;
+  prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, spare?: boolean) => void;
   /** What shiny things in this room reflect, where the stock studio would be wrong. */
   surroundings?: THREE.Scene;
   /** Where the light a piece gives off in the dark seems to come from, and how much of it this room shows. */
@@ -74,7 +74,7 @@ export function wear(skin: Skin, size: [number, number], covers: [number, number
   const rep: [number, number] = [size[0] / covers[0], size[1] / covers[1]];
   const fit = (canvas: HTMLCanvasElement, colour: boolean) => { const t = tex(canvas, colour); t.repeat.set(rep[0], rep[1]); t.offset.set(0.5 * (1 - rep[0]), o.fromFloor ? 0 : 0.5 * (1 - rep[1])); return t; };
   return new THREE.MeshStandardMaterial({
-    map: fit(skin.map, true), bumpMap: fit(skin.bump, false), bumpScale: o.bump ?? 2.4, roughness: o.rough ?? 0.93, metalness: o.metal ?? 0,
+    map: fit(skin.map, true), bumpMap: o.bump === 0 ? null : fit(skin.bump, false), bumpScale: o.bump ?? 2.4, roughness: o.rough ?? 0.93, metalness: o.metal ?? 0,
     roughnessMap: skin.rough ? fit(skin.rough, false) : null, color: o.tint ?? 0xffffff,
   });
 }
@@ -174,6 +174,8 @@ export function mirror(floor: THREE.Mesh, hide: THREE.Object3D[]): { prepare: No
       .replace('#include <common>', '#include <common>\nuniform mat4 uMirror;\nvarying vec4 vMirror;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvMirror = uMirror * modelMatrix * vec4(transformed, 1.0);');
     sh.fragmentShader = sh.fragmentShader
+      // what the floor reflects is in the mirror: the stock surroundings would only be laid under it
+      .replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('getIBLRadiance( geometryViewDir, geometryNormal, material.roughness )', 'envMapIntensity * vec3( 0.47 )'))
       .replace('#include <common>', '#include <common>\nuniform sampler2D tMirror;\nuniform float uTexel;\nuniform float uMirrorOn;\nvarying vec4 vMirror;')
       .replace('#include <opaque_fragment>', /* glsl */ `
         vec2 mUv = vMirror.xy / vMirror.w;
@@ -191,15 +193,21 @@ export function mirror(floor: THREE.Mesh, hide: THREE.Object3D[]): { prepare: No
   };
   mat.customProgramCacheKey = () => 'mirror';
   const size = new THREE.Vector2(), at = new THREE.Vector3(), to = new THREE.Vector3(), turn = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0);
-  let primed = false;
+  let primed = false, skipped = false;
+  const seen = new THREE.Matrix4(), corner = new THREE.Vector4(), next = new THREE.Vector4();
+  floor.geometry.computeBoundingBox();
+  const { min: lo, max: hi } = floor.geometry.boundingBox!, quad = [[lo.x, lo.y], [hi.x, lo.y], [hi.x, hi.y], [lo.x, hi.y]];
   return {
     // where nothing redraws the mirror, as in a headset, the floor is plain polished concrete
     show: (on) => { u.uMirrorOn.value = on ? 1 : 0; },
-    prepare: (renderer, scene, camera) => {
+    prepare: (renderer, scene, camera, spare = false) => {
       const y = floor.position.y;
       camera.updateMatrixWorld();
       at.setFromMatrixPosition(camera.matrixWorld);
       if (at.y <= y + 0.01) return;
+      // from where it was looked at last, what the floor shows moves so little, and so blurred, that every other picture will do
+      if (spare && !skipped && primed && seen.equals(camera.matrixWorld)) { skipped = true; return; }
+      skipped = false; seen.copy(camera.matrixWorld);
       renderer.getDrawingBufferSize(size);
       const want = Math.min(1024, Math.max(256, 2 ** Math.round(Math.log2(Math.max(size.x, size.y) * 0.62))));
       if (!target || target.width !== want) {
@@ -218,6 +226,19 @@ export function mirror(floor: THREE.Mesh, hide: THREE.Object3D[]): { prepare: No
       eye.updateMatrixWorld();
       eye.projectionMatrix.copy(camera.projectionMatrix); eye.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
       toPicture.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(eye.projectionMatrix).multiply(eye.matrixWorldInverse);
+      // only the part of the picture that the floor will look up is drawn: the outline of the slab as this eye sees it, and a margin for the blur
+      let x0 = 1, x1 = 0, y0 = 1, y1 = 0; turn.multiplyMatrices(toPicture, floor.matrixWorld);
+      const take = (p: THREE.Vector4) => { const x = p.x / p.w, v = p.y / p.w; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, v); y1 = Math.max(y1, v); };
+      quad.forEach(([a, b], i) => {
+        const [c, d] = quad[(i + 1) % 4], NEAR = 0.05;
+        corner.set(a, b, 0, 1).applyMatrix4(turn); next.set(c, d, 0, 1).applyMatrix4(turn);
+        if (corner.w > NEAR) take(corner);
+        if (corner.w > NEAR !== next.w > NEAR) take(corner.lerp(next, (NEAR - corner.w) / (next.w - corner.w)));
+      });
+      const px = (v: number, by: number) => Math.min(want, Math.max(0, Math.round((v + by) * want)));
+      const left = px(x0, -0.06), low = px(y0, -0.06), wide = px(x1, 0.06) - left, high = px(y1, 0.06) - low;
+      if (wide <= 0 || high <= 0) return;
+      target.scissorTest = true; target.scissor.set(left, low, wide, high);
       const was = hide.map((o) => o.visible), before = renderer.getRenderTarget(), auto = renderer.shadowMap.autoUpdate;
       hide.forEach((o) => { o.visible = false; });
       // the shadows are already worked out for this moment: no need to do them twice
@@ -292,7 +313,8 @@ export function crease(len: number, wide: number, strength: number): THREE.Mesh 
  */
 function house(): Room {
   const g = new THREE.Group();
-  const plaster = new THREE.MeshStandardMaterial({ color: 0xf1f1ef, roughness: 0.95 });
+  // plaster and ceiling have no shine to speak of, and between them they are most of the picture: the plainer material will do
+  const plaster = new THREE.MeshLambertMaterial({ color: 0xf1f1ef });
   const frame = new THREE.MeshStandardMaterial({ color: 0x1d2023, roughness: 0.45, metalness: 0.4 });
   // from the glass behind the stand you see the east windows, and in the east glass the ones behind the stand
   const pane = glassy(new THREE.Box3(new THREE.Vector3(XL, FLOOR, BACK), new THREE.Vector3(XR, FLOOR + TALL, ZF)), { x: [-0.15, 4.05], z: [2.35, 6.55] });
@@ -314,7 +336,7 @@ function house(): Room {
   opens.push({ at: new THREE.Vector3(XL, wm, 1.95), half: new THREE.Vector3(0, 0, 2.1), tall, faces: westward });
   const seen = skylight(new THREE.Box3(new THREE.Vector3(XL, FLOOR, BACK), new THREE.Vector3(XR, FLOOR + TALL, ZF)), [22, 11, 18], opens);
   underSky(plaster, seen); underSky(white, seen);
-  const lid = new THREE.Mesh(new THREE.PlaneGeometry(XR - XL + 1.4, ZF - BACK + 1.4), underSky(new THREE.MeshStandardMaterial({ color: 0xf3f2ee, roughness: 0.96 }), seen));
+  const lid = new THREE.Mesh(new THREE.PlaneGeometry(XR - XL + 1.4, ZF - BACK + 1.4), underSky(new THREE.MeshLambertMaterial({ color: 0xf3f2ee }), seen));
   lid.rotation.x = Math.PI / 2; lid.position.set((XL + XR) / 2, FLOOR + TALL, (BACK + ZF) / 2); lid.castShadow = lid.receiveShadow = true;
   g.add(...walls.map((w) => w.wall), lid);
 
