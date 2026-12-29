@@ -2667,27 +2667,9 @@ msgstr "Zaal {n}, {name}, {count}"
 
 #: interface
 #. Entrance page.
-msgctxt "ui.entrance.room"
-msgid "The building"
-msgstr "Het gebouw"
-
-#: interface
-#. Entrance page.
 msgctxt "ui.entrance.room.alt"
 msgid "One piece on its block in a hall of the museum: a row of glowing number tubes. Tall windows show a mountain ridge above a town."
 msgstr "Eén object op zijn sokkel in een zaal van het museum: een rij gloeiende cijferbuizen. Hoge ramen tonen een bergkam boven een stad."
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "Het museum is één gebouw met zeven zalen, die elk uitkomen op de volgende. Het heeft witte muren, een gepolijste betonvloer en hoge ramen die over een stad uitkijken op een berg. Elk object staat op een sokkel van gegoten beton, met het nummer van zijn zaal erin gegoten."
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.2"
-msgid "Nothing lights the halls but the windows. Switch the daylight off and it is night. Only the moon and the lights of the town are left, and you can see which pieces still show a picture."
-msgstr "Niets verlicht de zalen behalve de ramen. Zet het daglicht uit en het is nacht. Alleen de maan en de lichten van de stad blijven over, en je ziet welke objecten nog een beeld tonen."
 
 #: interface
 #. Page of a hall. Keep the words in curly brackets as they are.
@@ -3388,8 +3370,8 @@ msgstr "De collectie, haar bronnen en haar verantwoording."
 #: interface
 #. About page.
 msgctxt "ui.about.says"
-msgid "What counts as a piece, where every date and name comes from, how the models and the building were made, and the licence the museum is shared under."
-msgstr "Wat als object telt, waar elke datum en elke naam vandaan komt, hoe de modellen en het gebouw zijn gemaakt, en onder welke licentie het museum wordt gedeeld."
+msgid "What counts as a piece, where every date and name comes from, how the models were made, and the licence the museum is shared under."
+msgstr "Wat als object telt, waar elke datum en elke naam vandaan komt, hoe de modellen zijn gemaakt, en onder welke licentie het museum wordt gedeeld."
 
 #: interface
 #. About page.
@@ -3519,27 +3501,15 @@ msgstr "Lettertypen: Sofia Sans en Sofia Sans Extra Condensed van Lettersoup, PT
 
 #: interface
 #. About page.
-msgctxt "ui.about.room"
-msgid "The building"
-msgstr "Het gebouw"
+msgctxt "ui.about.view"
+msgid "The view from the windows"
+msgstr "Het uitzicht uit de ramen"
 
 #: interface
 #. About page.
-msgctxt "ui.about.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "Het museum is één gebouw met zeven zalen, die elk uitkomen op de volgende. Het heeft witte muren, een gepolijste betonvloer die weerspiegelt wat erop staat, en hoge ramen die over een stad uitkijken op een berg. Elk object staat op een sokkel van gegoten beton, met het nummer van zijn zaal erin gegoten."
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One switch, marked Daylight, turns day into night."
-msgstr "Niets verlicht de zalen behalve de ramen: overdag de zon, en ’s nachts de maan en de stad. Eén schakelaar, met Daglicht erop, maakt van dag nacht."
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.3"
-msgid "The building is imagined. The view from its windows is of a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "Het gebouw is verzonnen. Het uitzicht uit de ramen is van een echte plek: Manresa, met de Montserrat erachter, genomen uit een 3D-model dat van openbare kaarten en metingen is gemaakt. De berg is twee keer zo groot getekend als hij er vandaar uitziet."
+msgctxt "ui.about.view.1"
+msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
+msgstr "De stad buiten de ramen is een echte plek: Manresa, met de Montserrat erachter, genomen uit een 3D-model dat van openbare kaarten en metingen is gemaakt. De berg is twee keer zo groot getekend als hij er vandaar uitziet."
 
 #: interface
 #. The walk through the halls in 3D.

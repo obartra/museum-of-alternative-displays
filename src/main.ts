@@ -266,10 +266,6 @@ function entrance(): void {
       <p class="ways"><a class="btn btn--go" href="${link('walk')}">${tx('walk.start')}</a></p>
     </div>
   </section>
-  <section class="stack" style="--gap: 12px">
-    <h2 class="h-sec">${tx('entrance.room')}</h2>
-    <div class="prose"><p>${tx('entrance.room.1')}</p><p>${tx('entrance.room.2')}</p></div>
-  </section>
 </div>`, undefined, 'entrance');
   // The two keys stay in place (and keep focus) while the link and its caption change.
   const current = app.querySelector<HTMLElement>('.showcase__current')!;
@@ -1259,10 +1255,8 @@ function about(): void {
       ${changedOn()}
     </section>
     <section class="stack prose" style="--gap: 12px">
-      <h2 class="h-sec">${tx('about.room')}</h2>
-      <p>${tx('about.room.1')}</p>
-      <p>${tx('about.room.2')}</p>
-      <p>${tx('about.room.3')}</p>
+      <h2 class="h-sec">${tx('about.view')}</h2>
+      <p>${tx('about.view.1')}</p>
       <p class="small muted">© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org/">Overture Maps</a>, <a href="https://www.scne.es/">scne.es</a>, <a href="https://www.icgc.cat/">Institut Cartogràfic i Geològic de Catalunya</a></p>
       ${appHtml()}
       ${keepHtml()}
