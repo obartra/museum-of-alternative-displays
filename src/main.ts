@@ -34,6 +34,8 @@ import { openBare, onTap } from './bare';
 import { arrowScrolls, keyTaken, pressOn } from './hands';
 import { turnPage } from './dusk';
 import { calm as lowPower, setCalm, spread, wantsBeyond } from './beyond';
+import { pending } from './hush';
+import { fetchRest, makerOf } from './three/roster';
 import type { Stage } from './three/stage';
 import { shared } from './three/shared';
 
@@ -881,8 +883,9 @@ ${step === undefined ? '' : visitBand(step)}
     begun = true;
     startBtn.hidden = true;
     if (!hot) tell(t('stage.loading'));
+    const there = pending();
     try {
-      const { stageOf, builders } = await three();
+      const [{ stageOf }, make] = await Promise.all([three(), makerOf(p.id)]);
       if (deferBuild()) return;
       try {
         stage ??= stageOf();
@@ -894,7 +897,7 @@ ${step === undefined ? '' : visitBand(step)}
       const cv = stageCanvas = stage.renderer.domElement;
       cv.setAttribute('aria-label', t('stage.canvas', { name: x.name }));
       stage.look.onTouch = () => { hint.style.opacity = '0'; };
-      stage.setPiece(p.id, builders[p.id], hallColour(p.hall), p.hall);
+      stage.setPiece(p.id, make, hallColour(p.hall), p.hall);
       stage.setLights(lightsOn, true);
       if (!hot) {
         // the still picture stays until the live one can show all that it shows, the town and the mountain too
@@ -911,7 +914,7 @@ ${step === undefined ? '' : visitBand(step)}
       requestAnimationFrame(() => {
         if (!alive) return;
         cv.classList.add('is-live');
-        window.setTimeout(() => { if (alive) still.hidden = true; }, 420);
+        window.setTimeout(() => { if (alive) still.hidden = true; fetchRest(); }, 420);
       });
       if (hot) box.classList.add('is-hot');
       for (const b of views.querySelectorAll<HTMLButtonElement>('button')) b.disabled = !!b.dataset.view && !stage.look.hasView(b.dataset.view);
@@ -942,7 +945,7 @@ ${step === undefined ? '' : visitBand(step)}
       }
     } catch {
       fail(t('stage.fail.load'));
-    }
+    } finally { window.setTimeout(there, 1000); }
   };
 
   wrap.addEventListener('click', (e) => {

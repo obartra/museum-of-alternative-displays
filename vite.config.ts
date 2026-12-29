@@ -37,6 +37,28 @@ function publicMuseum(): Plugin {
 }
 
 /**
+ * The makers of the models, each to be fetched with the rest of its file and not all at once: `virtual:models`, which
+ * `src/three/roster.ts` reads. It is made from the list in `src/three/models/index.ts`, which stays the one place where a piece is entered.
+ */
+function apart(): Plugin {
+  const list = fileURLToPath(new URL('./src/three/models/index.ts', import.meta.url)), name = 'virtual:models';
+  return {
+    name: 'models-apart',
+    resolveId: (id) => (id === name ? `\0${name}` : undefined),
+    load(id) {
+      if (id !== `\0${name}`) return;
+      this.addWatchFile(list);
+      const src = readFileSync(list, 'utf8'), from = new Map([...src.matchAll(/import \* as (\w+) from '\.\/(\w+)'/g)].map((m) => [m[1], m[2]]));
+      const body = src.slice(src.indexOf('export const builders')), makers = [...body.matchAll(/^\s*'?([\w-]+)'?: (\w+)\.(\w+),/gm)];
+      // a line written in another way would be a piece without a model: better no build than that
+      const lines = body.split('\n').slice(1).filter((line) => line.trim() && !/^\s*(\/\/|\};?\s*$)/.test(line));
+      if (!makers.length || makers.length !== lines.length || makers.some((m) => !from.has(m[2]))) return this.error('src/three/models/index.ts has a line that is not read here');
+      return `export const files = {${makers.map((m) => `${JSON.stringify(m[1])}: () => import(${JSON.stringify(fileURLToPath(new URL(`./src/three/models/${from.get(m[2])}.ts`, import.meta.url)))}).then((m) => m.${m[3]})`).join(',\n')}};`;
+    },
+  };
+}
+
+/**
  * The stylesheet is small, and every page needs all of it before it can paint anything.
  * Put it in the HTML so that a first visit costs one request less. Font files stay as files.
  */
@@ -177,5 +199,5 @@ export default defineConfig({
   base: './',
   define: { __CHANGED__: JSON.stringify(changed.slice(0, 10)) },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  plugins: [publicMuseum(), firstInHall(), inlineCss(), langFiles(), keeper()],
+  plugins: [publicMuseum(), apart(), firstInHall(), inlineCss(), langFiles(), keeper()],
 });
