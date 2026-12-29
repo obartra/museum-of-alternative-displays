@@ -3,7 +3,7 @@ import { bake, type Bake, type Lights } from '../roomlight';
 import { WALL, type Chamber, type RoomPlan } from './plan';
 
 /** What a room is made of: colours as the share of light they send back, and which of the four kinds of wall there is. */
-export interface Finish { walls: 'cloth' | 'boards' | 'plaster'; wall: number; floor: number; ceiling: number; /** How the floor is laid. */ laid: 'carpet' | 'boards' | 'mats'; /** What else a point of the floor shows: a line of GLSL that adds to `c`, for a floor that mirrors a little. */ sheen?: string }
+export interface Finish { walls: 'cloth' | 'boards' | 'plaster'; wall: number; floor: number; ceiling: number; /** How the floor is laid. */ laid: 'carpet' | 'boards' | 'mats'; /** What else falls on a surface: GLSL that adds to `c`, the colour at the point `vAt`. `k` is 3 and more for the floor, `vN` is the way it faces and `vTint` what it sends back. */ more?: string }
 
 /**
  * The inside of a room that one piece has to itself. In the measures of the piece, which is open towards +z: there is the
@@ -40,9 +40,9 @@ export function chamber(r: RoomPlan, look: Finish, lights: Lights, light: Bake):
   geo.setIndex(idx); bake(geo, { area: 2 * (w * d + w * h + d * h), ...light });
   const mat = new THREE.ShaderMaterial({
     uniforms: lights.uniforms,
-    vertexShader: `${lights.head} attribute vec4 lit; attribute vec3 tint; attribute float kind, soft; varying vec3 vLit, vAt; varying float vKind;
-      void main() { vAt = position; vKind = kind; vLit = tint * soft * (${[0, 1, 2, 3].map((i) => `lit.${'xyzw'[i]} * ${lights.light(i)}`).join(' + ')}) * 0.32; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: `${lights.head} varying vec3 vLit, vAt; varying float vKind; ${NOISE}
+    vertexShader: `${lights.head} attribute vec4 lit; attribute vec3 tint; attribute float kind, soft; varying vec3 vLit, vAt, vN, vTint; varying float vKind;
+      void main() { vAt = position; vN = normal; vTint = tint * soft; vKind = kind; vLit = tint * soft * (${[0, 1, 2, 3].map((i) => `lit.${'xyzw'[i]} * ${lights.light(i)}`).join(' + ')}) * 0.32; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `${lights.head} varying vec3 vLit, vAt, vN, vTint; varying float vKind; ${NOISE}
       void main() {
         vec3 c = vLit; float k = floor(vKind + 0.5), near = 1.0 - smoothstep(0.004, 0.03, length(fwidth(vAt)));
         if (k > 0.5 && k < 1.5) { float x = (vAt.x + vAt.z) / 0.19, e = abs(fract(x) - 0.5) * 2.0; c *= (0.86 + 0.2 * h31(vec3(floor(x), 1.0, 2.0))) * mix(1.0, 1.0 - 0.6 * smoothstep(0.95, 0.99, e), near) * (0.92 + 0.16 * vnoise(vec3(x * 6.0, vAt.y * 1.4, x))); }
@@ -50,7 +50,7 @@ export function chamber(r: RoomPlan, look: Finish, lights: Lights, light: Bake):
         else if (k < 3.5) c *= 0.8 + 0.4 * mix(0.5, vnoise(vAt * 190.0), near);
         else if (k < 4.5) { float x = vAt.x / 0.16, row = floor(x), e = abs(fract(x) - 0.5) * 2.0, y = vAt.z / 1.9 + h31(vec3(row, 3.0, 1.0)), f = abs(fract(y) - 0.5) * 2.0; c *= (0.78 + 0.4 * h31(vec3(row, floor(y), 5.0))) * mix(1.0, 1.0 - 0.7 * max(smoothstep(0.96, 0.99, e), smoothstep(0.994, 0.998, f)), near) * (0.86 + 0.28 * vnoise(vec3(vAt.x * 60.0, row, vAt.z * 3.0))); }
         else { vec2 m = vAt.xz / 0.03; float over = mod(floor(m.x) + floor(m.y), 2.0); c *= mix(1.0, 0.82 + 0.3 * mix(fract(m.x), fract(m.y), over), near) * (0.9 + 0.2 * vnoise(vec3(vAt.xz * 2.2, 1.0))); float e = min(abs(fract(vAt.x / 1.1) - 0.5), 1.0) * 2.0; c *= mix(1.0, 0.55, smoothstep(0.975, 0.985, e) * near); }
-        ${look.sheen ? `if (k > 2.5) { ${look.sheen} }` : ''}
+        ${look.more ? `{ ${look.more} }` : ''}
         gl_FragColor = vec4(c + vec3(0.0011, 0.0011, 0.0014), 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

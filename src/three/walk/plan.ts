@@ -67,6 +67,12 @@ export const ROOMS: Record<string, RoomPlan> = {
     [-1.75, -0.4, -6.3, -4.5], [-0.4, 0.8, -6.3, -5],
     [-4.9, -4.05, 1.75, 4], [3.95, 4.9, 1.6, 3.85],
   ] },
+  // a dark chamber of boards: the wall with the picture at its back, a table to draw at, and a bench
+  'camera-obscura': { left: -2.1, right: 2.1, back: -2.7, front: 2.6, high: 3.1, gate: 1.3, gateHigh: 2.2, core: [-2.1, 2.1, -2.7, -2.4], solid: [[-2.1, 2.1, -2.7, -2.5], [0.8, 1.75, -1.35, -0.55], [-2.1, -1.65, -1.4, 0.6]] },
+  // a hall of boards: the platform with the play, a way round it to the puppeteer's side, and two benches
+  'shadow-play': { left: -3.4, right: 3.4, back: -3.2, front: 4.3, high: 3.2, gate: 1.8, gateHigh: 2.4, core: [-1.8, 1.8, -0.4, 0.15], solid: [
+    [-2.08, 2.08, -1.78, 0.33], [-0.95, 0.95, 1.4, 1.7], [-0.95, 0.95, 2.3, 2.6],
+  ] },
 };
 export interface Bay { hall: number; from: number; to: number }
 

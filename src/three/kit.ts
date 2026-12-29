@@ -12,6 +12,8 @@ export interface Env {
   t: number;
   /** Hall lights, 0 (off) to 1 (on). */
   lights: number;
+  /** For a piece in a room of its own, where `lights` is always 0: how light it is in the hall outside its doorway. */
+  day?: number;
   camera: THREE.Camera;
   /** The id of the place the visitor is looking from, if any, so that a piece can hold a state for it. */
   view?: string;
@@ -92,6 +94,8 @@ export interface Built {
   metres?: boolean;
   /** For a piece that has a room of its own in the hall (walk/plan.ts): told when it is put there, at its real size on the floor, and when it is a model on a block again. */
   house?: (at: boolean) => void;
+  /** For what has pictures of its own to draw before the picture it is seen in. In a room it is told so just before each; elsewhere it has to see to it when it is drawn itself. */
+  before?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) => void;
   /** How near the visitor may come, as a share of where they first stand. 0.4 unless a small thing asks for less. */
   nearest?: number;
   /** For what is taller than it is wide: how much nearer to stand in a frame taller than wide, such as a phone's. 1 is no nearer. */

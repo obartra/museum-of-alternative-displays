@@ -436,12 +436,12 @@ export function cave(): Built {
   // ---------- the hall it stands in ----------
   // On a block it is a model. Whoever steps up to the screens from there is in the hall, dark, and everything has its real
   // size: nothing of the museum is left to measure it by. In the walk it has that hall to itself
-  const look: Finish = { walls: 'cloth', wall: 0x68666f, floor: 0x47464d, ceiling: 0x36363a, laid: 'carpet', sheen: `
+  const look: Finish = { walls: 'cloth', wall: 0x68666f, floor: 0x47464d, ceiling: 0x36363a, laid: 'carpet', more: `if (k > 2.5) {
     // the carpet is worn smooth, and the backs of the screens stand mirrored in it, softer the higher one looks
     vec3 r = normalize(vAt - uView); float graze = pow(1.0 + r.y, 4.0); r.y = -r.y;
     for (int i = 0; i < 3; i++) { float t = i == 1 ? (${(-H).toFixed(4)} - vAt.z) / r.z : ((i == 0 ? ${(-H).toFixed(4)} : ${H.toFixed(4)}) - vAt.x) / r.x; if (t <= 0.0) continue;
       vec3 p = vAt + r * t; float s = i == 0 ? ${H.toFixed(4)} - p.z : i == 1 ? p.x + ${H.toFixed(4)} : p.z + ${H.toFixed(4)}; vec2 q = vec2(s, p.y - ${Y0.toFixed(3)}) / ${S.toFixed(3)}; float e = 0.02 + t * 0.07;
-      vec2 w = smoothstep(-e, e, q) * (1.0 - smoothstep(1.0 - e, 1.0 + e, q)); vec3 m = textureLod(tL, (clamp(q, 0.05, 0.95) + vec2(i == 1 ? 1.0 : 0.0, i == 2 ? 1.0 : 0.0)) * 0.5, clamp(3.0 + t * 2.2, 3.0, uAvg - 1.0)).rgb; c += m * m * w.x * w.y * graze * 1.3; }` };
+      vec2 w = smoothstep(-e, e, q) * (1.0 - smoothstep(1.0 - e, 1.0 + e, q)); vec3 m = textureLod(tL, (clamp(q, 0.05, 0.95) + vec2(i == 1 ? 1.0 : 0.0, i == 2 ? 1.0 : 0.0)) * 0.5, clamp(3.0 + t * 2.2, 3.0, uAvg - 1.0)).rgb; c += m * m * w.x * w.y * graze * 1.3; } }` };
   const hall = chamber(ROOMS.cave, look, shining, light);
   hall.visible = false; root.add(hall);
   let housed = false, inside = false, due = false, half: 1 | 2 = 1, drawn = false, beat = 0, wait = 0, slow = 0, last = 0;

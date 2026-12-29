@@ -75,17 +75,17 @@ const sum = (l: Lights, w: string) => [0, 1, 2, 3].map((i) => `${w}.${'xyzw'[i]}
 
 /**
  * Let a model that stands in a room be lit by the room and not by the lamps of the hall. Its still parts are baked.
- * Those in \`moving\` are lit as if each source were one soft lamp at its middle, given in \`mids\`. \`hall\` is how much of the light of
+ * Those in \`moving\` are lit as if each source were one soft lamp at its middle, given in \`mids\`, times \`strong\`. \`hall\` is how much of the light of
  * the hall there is, 1 on a block and 0 in the room.
  */
-export function roomLit(root: THREE.Object3D, l: Lights, b: Bake, moving: THREE.Object3D[], mids: V3[]): { hall: { value: number }; own: { value: number }; place: () => void } {
+export function roomLit(root: THREE.Object3D, l: Lights, b: Bake, moving: THREE.Object3D[], mids: V3[], strong = 1): { hall: { value: number }; own: { value: number }; place: () => void } {
   const hall = { value: 1 }, own = { value: 1 }, toRoom = { value: new THREE.Matrix4() }, mid = { value: mids.map((m) => new THREE.Vector3(...m)) }, seen = new Map<THREE.Material, boolean>();
   root.updateMatrixWorld(true);
   const inv = root.matrixWorld.clone().invert(), at = new THREE.Matrix4(), turn = new THREE.Matrix3();
   const walk = (o: THREE.Object3D, moves: boolean): void => {
     moves ||= moving.includes(o);
     const m = o as THREE.Mesh, mat = m.material as THREE.MeshStandardMaterial;
-    if (m.isMesh && mat?.isMeshStandardMaterial && !mat.emissiveMap && (!mat.emissive.getHex() || mat.color.getHex())) {
+    if (m.isMesh && !m.userData.ownLight && mat?.isMeshStandardMaterial && !mat.emissiveMap && (!mat.emissive.getHex() || mat.color.getHex())) {
       const still = !moves && !(m as unknown as THREE.InstancedMesh).isInstancedMesh;
       if (still) {
         at.multiplyMatrices(inv, m.matrixWorld);
@@ -94,7 +94,7 @@ export function roomLit(root: THREE.Object3D, l: Lights, b: Bake, moving: THREE.
         if (plain) bake(m.geometry, { ...b, fine: 1 });
         else { const g = new THREE.BufferGeometry(); turn.getNormalMatrix(at); g.setAttribute('position', m.geometry.attributes.position.clone().applyMatrix4(at)); g.setAttribute('normal', m.geometry.attributes.normal.clone().applyNormalMatrix(turn)); bake(g, { ...b, fine: 1 }); m.geometry.setAttribute('lit', g.attributes.lit); }
       }
-      if (!seen.has(mat)) { seen.set(mat, still); lightUp(mat, l, still, { uHall: hall, uOwn: own, uToRoom: toRoom, uMid: mid }); }
+      if (!seen.has(mat)) { seen.set(mat, still); lightUp(mat, l, still, { uHall: hall, uOwn: own, uToRoom: toRoom, uMid: mid, uStrong: { value: strong } }); }
       mat.userData.ownLight = true;
     }
     for (const c of o.children) walk(c, moves);
@@ -109,13 +109,13 @@ function lightUp(m: THREE.MeshStandardMaterial, l: Lights, still: boolean, u: Re
     before.call(m, sh, r); Object.assign(sh.uniforms, l.uniforms, u);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\n${still ? `attribute vec4 lit; ${l.head} varying vec3 vOwn;` : 'uniform mat4 uToRoom; varying vec3 vRoom;'}`)
       .replace('#include <project_vertex>', `#include <project_vertex>\n${still ? `vOwn = ${sum(l, 'lit')};` : 'vec4 inRoom = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\ninRoom = instanceMatrix * inRoom;\n#endif\nvRoom = (uToRoom * modelMatrix * inRoom).xyz;'}`);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uHall, uOwn; ${still ? 'varying vec3 vOwn;' : `varying vec3 vRoom; uniform mat4 uToRoom; uniform vec3 uMid[4]; ${l.head}`}`)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uHall, uOwn; ${still ? 'varying vec3 vOwn;' : `varying vec3 vRoom; uniform mat4 uToRoom; uniform vec3 uMid[4]; uniform float uStrong; ${l.head}`}`)
       .replace('#include <aomap_fragment>', `#include <aomap_fragment>
         reflectedLight.directDiffuse *= uHall; reflectedLight.indirectDiffuse *= uHall; reflectedLight.directSpecular *= uHall; reflectedLight.indirectSpecular *= uHall;
         ${still ? 'totalEmissiveRadiance += diffuseColor.rgb * vOwn * uOwn * 0.32;' : `{
           vec3 nr = normalize(mat3(uToRoom) * inverseTransformDirection(normal, viewMatrix)), er = normalize(mat3(uToRoom) * inverseTransformDirection(normalize(vViewPosition), viewMatrix)), got = vec3(0.0), gloss = vec3(0.0);
-          ${[0, 1, 2, 3].map((i) => `{ vec3 d = uMid[${i}] - vRoom; float f = dot(d, d); d /= sqrt(f); vec3 c = ${l.light(i)} / (0.35 + f) ; got += c * max(0.0, dot(nr, d) * 0.72 + 0.28); gloss += c * pow(max(0.0, dot(reflect(-er, nr), d)), 12.0); }`).join('\n          ')}
-          totalEmissiveRadiance += (diffuseColor.rgb * got * 2.4 + gloss * 0.5 * (1.0 - roughnessFactor)) * uOwn;
+          ${[0, 1, 2, 3].map((i) => `{ vec3 d = uMid[${i}] - vRoom; float f = dot(d, d); d /= sqrt(f); vec3 c = ${l.light(i)} / (0.6 + f); got += c * max(0.0, dot(nr, d) * 0.8 + 0.2) + c * 0.03; gloss += c * pow(max(0.0, dot(reflect(-er, nr), d)), 12.0); }`).join('\n          ')}
+          totalEmissiveRadiance += (diffuseColor.rgb * got * 0.5 * uStrong + gloss * 0.35 * uStrong * (1.0 - roughnessFactor)) * uOwn;
         }`}`);
   };
   m.customProgramCacheKey = () => `${key} ${still ? 'baked' : 'near'}`;

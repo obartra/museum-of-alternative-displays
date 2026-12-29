@@ -402,6 +402,8 @@ export class Stands {
   }
   /** How far the model of this piece is into its own time. */
   clockOf(id: string): number | undefined { const s = this.byId.get(id); return s?.built && this.since - s.born; }
+  /** Let the models that draw pictures of their own do so, before the one they are seen in. */
+  before(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera): void { for (const s of this.stands) if (s.built?.before && s.built.root.visible) s.built.before(renderer, scene, camera); }
   /**
    * Leave the models that `hidden` names out of the next picture. The answer brings them back. A model's lamps stay,
    * since every surface of the hall is made ready for the number of lamps there is.

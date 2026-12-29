@@ -10,6 +10,8 @@ import * as h5 from './h5';
 import * as h6 from './h6';
 import * as h7 from './h7';
 import * as room from './cave';
+import * as obscura from './obscura';
+import * as shadows from './shadows';
 
 /** One builder per piece id. CI fails if a piece in the data has no entry here. */
 export const builders: Record<string, () => Built> = {
@@ -41,8 +43,8 @@ export const builders: Record<string, () => Built> = {
   'thin-film-el': h3.tfel,
   'transparent-display': h3.transparent,
   'flexible-display': h3.flexible,
-  'camera-obscura': h4b.cameraObscura,
-  'shadow-play': h4b.shadowPlay,
+  'camera-obscura': obscura.cameraObscura,
+  'shadow-play': shadows.shadowPlay,
   'magic-lantern': h4b.magicLantern,
   'liquid-crystal': h4.lcd,
   'hidden-lcd': h4.hiddenLcd,

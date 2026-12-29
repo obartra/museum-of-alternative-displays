@@ -809,6 +809,7 @@ export class Gallery {
     // or when the sun has moved on: on a phone the shadows follow it in steps, and end where it ends
     if (this.moved && (!this.daylight.turning || this.moved >= (this.o.lite || xr ? 4 : 1))) { this.renderer.shadowMap.needsUpdate = true; this.moved = 0; }
     if (!this.shut && (this.stands.stale || (alive && ++this.frames % every === 0))) { this.renderer.shadowMap.needsUpdate = true; this.stands.stale = false; }
+    if (!xr) this.stands.before(this.renderer, this.scene, cam);
     this.eyeful(cam);
     this.cost = performance.now() - t0; this.drew = true;
   }

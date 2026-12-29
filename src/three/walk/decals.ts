@@ -1,7 +1,7 @@
 import { people } from '../../data/people';
 import { portraits } from '../../data/portraits';
 import { THREE } from '../kit';
-import { FLOOR, HALF, PITCH, places } from './plan';
+import { FLOOR, HALF, PITCH, places, rooms } from './plan';
 
 /** One portrait on the wall: whose piece it belongs to, and the rectangle it fills, in metres along and up the wall. */
 export interface Hung { piece: string; x: number; y: number; w: number; h: number }
@@ -50,6 +50,15 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[] 
     // one stretch change sides at its middle, so that each is in plain view from its own piece
     const from = here.length === 1 ? CLEAR : PITCH / 2 + GAP / 2, top = dir > 0 ? own + from + span : own - from;
     // facing this wall, the hall runs from right to left: the first name hangs furthest along it, and so on the left
+    // where the way into a room and its plate are, nobody hangs. Those who would are moved up on the wall that is left of the stretch, all of them together
+    const holes = rooms.map((c) => [c.x - c.gate / 2 - 0.22, c.x + c.gate / 2 + 1.34]).filter(([a, b]) => a < mid + PITCH / 2 && b > mid - PITCH / 2);
+    if (holes.length) {
+      const lo = Math.max(mid - PITCH / 2, ...holes.filter(([a]) => a <= mid - PITCH / 2 + 0.01).map(([, b]) => b)), hi = Math.min(mid + PITCH / 2, ...holes.filter(([, b]) => b >= mid + PITCH / 2 - 0.01).map(([a]) => a));
+      const all = here.reduce((m, q) => m + q.who.length, 0), gaps = all - 1 + 3 * (here.length - 1), size = Math.min(0.72, (hi - lo - 0.3 - gaps * GAP) / all), wide = all * size + gaps * GAP, order = [...here].sort((a, b) => b.side - a.side);
+      let x = (lo + hi) / 2 + wide / 2; for (const q of order) { if (q === g) break; x -= q.who.length * (size + GAP) + 3 * GAP; }
+      if (size > 0.3) g.who.forEach((name, i) => list.push({ name, piece: g.piece, w: size, x: x - size / 2 - i * (size + GAP) }));
+      continue;
+    }
     g.who.forEach((name, i) => list.push({ name, piece: g.piece, w, x: top - w / 2 - i * (w + GAP) }));
   }
   if (!list.length) return { hung: [] };
