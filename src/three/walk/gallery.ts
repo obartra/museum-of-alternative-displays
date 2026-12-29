@@ -1,6 +1,7 @@
 import { Daylight } from '../../daylight';
 import { THREE } from '../kit';
 import { engine, type Engine } from '../engine';
+import { rehearse } from '../rehearse';
 import { Look } from '../look';
 import { OUTSIDE, TOP } from '../room';
 import { decalAt } from './decals';
@@ -213,9 +214,9 @@ export class Gallery {
     const p = this.here.piece ? plan.placeOf(this.here.piece) : undefined;
     if (p && was !== this.back) { this.put(plan.standing(p, this.back), this.tilt()); this.pose(); }
   }
-  /** Have the shaders of the hall built off the main thread where the browser can, so that the first picture does not hold up the page. */
+  /** Have the shaders of the hall built off the main thread where the browser can, and draw each surface once out of sight, so that the first picture does not hold up the page. */
   async warm(): Promise<void> {
-    try { await this.renderer.compileAsync(this.scene, this.camera); } catch { /* the first picture builds them instead */ }
+    try { await this.renderer.compileAsync(this.scene, this.camera); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
   }
   /**
    * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model nearest
