@@ -1,5 +1,5 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { THREE, footprint, ownLamps, warmShadows, type Built } from '../kit';
+import { THREE, footprint, ownLamps, type Built } from '../kit';
 import { builders } from '../models';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, places, type Place } from './plan';
@@ -404,7 +404,6 @@ export class Stands {
       s.built = b; s.state = 'live'; s.born = this.since - 2.6;
       s.anchor.add(b.root);
       if (bringing) this.lamp(bringing);
-      try { warmShadows(this.renderer, this.scene, this.camera); } catch { /* the first frame builds them instead */ }
       if (!this.pictured(s)) s.fade = 0;
       this.stale = true; this.fresh = true;
     } catch (err) {

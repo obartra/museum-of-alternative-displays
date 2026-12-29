@@ -2,7 +2,7 @@ import { Daylight } from '../daylight';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Anaglyph } from './anaglyph';
-import { THREE, footprint, ownLamps, warmShadows, type Built } from './kit';
+import { THREE, footprint, ownLamps, type Built } from './kit';
 import { OUTSIDE, TOP as PLINTH_TOP, buildRoom, type Room } from './room';
 
 const FOV = 30;
@@ -134,7 +134,7 @@ export class Stage {
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 3; }
   /** Have the shaders built off the main thread where the browser can, so the first frame does not stall the page. */
   async warm(): Promise<void> {
-    try { await this.renderer.compileAsync(this.scene, this.camera); warmShadows(this.renderer, this.scene, this.camera); } catch { /* the first frame builds them instead */ }
+    try { await this.renderer.compileAsync(this.scene, this.camera); } catch { /* the first frame builds them instead */ }
   }
   /** Kept when the room has everything it shows. Still pictures wait for it. */
   get ready(): Promise<void> { return this.room.ready ?? Promise.resolve(); }
