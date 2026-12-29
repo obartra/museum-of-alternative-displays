@@ -339,6 +339,10 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
         const up = await getReady();
         if (closed) return;
         if (!up) throw new Error('the hall did not come up');
+        // the graphics card may be away for a moment
+        if (up.lost) await up.whole();
+        if (closed) return;
+        if (up.lost) throw new Error('the graphics card has not come back');
         gallery = up;
         canvas = gallery.canvas;
         host.classList.toggle('is-hot', !!gallery.seen);

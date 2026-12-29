@@ -229,17 +229,19 @@ export class Gallery {
    * the visit begins in front of. From the door every piece is some way off, and turns from its picture into its model as those further on do. Until then the page shows its still picture of the hall, and then calls `enter`. On a slow line that is not for ever.
    */
   async whole(): Promise<void> {
+    // it has been waited for already
+    if (this.stood && !this.lost) return;
     let until = performance.now() + 8000;
     await Promise.race([this.hall.ready.catch(() => undefined), new Promise((r) => setTimeout(r, 6000))]);
     this.hall.settle();
     const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && !this.hall.hanging(16) && (!this.o.start || !plan.placeOf(this.o.start) || this.stands.holds(this.o.start)); };
-    while (this.here_ && !there() && performance.now() < until) {
+    while (this.here_ && (this.lost || !there()) && performance.now() < until) {
       const t = performance.now();
       await new Promise((r) => setTimeout(r, 50));
       // in a tab at the back nothing is drawn, and so nothing gets there: that time does not count
       if (document.hidden) until += performance.now() - t;
     }
-    if (!this.here_) return;
+    if (!this.here_ || this.lost) return;
     this.stood = true;
   }
   /** The visitor walks in: the hall takes the place of the still picture. */
@@ -845,6 +847,8 @@ export class Gallery {
     this.hall.sendForNear(this.eye.setFromMatrixPosition(this.camera.matrixWorld).x);
     if (this.here.piece) void this.stands.ready(this.here.piece).catch(() => undefined);
   }
+  /** The graphics card has been taken away and is not back yet. */
+  get lost(): boolean { return this.renderer.getContext().isContextLost(); }
   /** Whether the hall has been up before: then there is nothing in it to get ready. */
   stood = false;
   /** Whether a visitor has walked in, and in which language: with other words on its walls it is another hall. */

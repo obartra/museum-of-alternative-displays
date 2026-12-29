@@ -1,6 +1,7 @@
 import { people } from '../../data/people';
 import { portraits } from '../../data/portraits';
 import { THREE } from '../kit';
+import { Again } from '../line';
 import { FLOOR, HALF, PITCH, places } from './plan';
 
 /** One portrait on the wall: whose piece it belongs to, and the rectangle it fills, in metres along and up the wall. */
@@ -81,6 +82,9 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
   };
   /** The drawings that have not been sent for. */
   let wanted: { along: number; ask: () => void }[] = [];
+  /** Those that did not come. */
+  let missing: (() => void)[] = [];
+  const again = new Again();
   const send = (near = Infinity, at = from) => { const now = wanted.filter((w) => Math.abs(w.along - at) < near); wanted = wanted.filter((w) => !now.includes(w)); now.sort((a, b) => Math.abs(a.along - at) - Math.abs(b.along - at)).forEach((w) => w.ask()); };
   const pos: number[] = [], uv: number[] = [], idx: number[] = [], hung: Hung[] = [];
   list.forEach((d, i) => {
@@ -96,7 +100,7 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     img.onload = () => add(d.x, cx, cy, PH, () => c.drawImage(img, 0, 0, CW, PH), (v) => 255 - Math.max(0, Math.min(255, ((v - 16) * 255) / 216)));
     const ask = () => { img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`; };
     // the line may be back in a while
-    img.onerror = () => { setTimeout(ask, 8000); };
+    img.onerror = () => { missing.push(ask); again.failed(); };
     wanted.push({ along: d.x, ask });
     // the wall faces the hall, so left and right are turned about for whoever stands in front of it
     const x0 = d.x + d.w / 2, x1 = d.x - d.w / 2, y0 = FOOT, y1 = FOOT + d.w * TALL, z = HALF - 0.012, n = pos.length / 3;
@@ -114,7 +118,9 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     // a drawing out of sight, to make things ready, is not a visitor
     if (!camera.layers.isEnabled(0)) return;
     if (!open) { from = camera.matrixWorld.elements[12]; send(16); }
+    if (missing.length && again.now) { const some = missing; missing = []; some.forEach((ask) => ask()); }
     if (!waiting.length) return;
+    again.came();
     // what hangs nearest the visitor first, for a few milliseconds and no longer. Longer while the still picture is in front of the hall
     from = camera.matrixWorld.elements[12];
     waiting.sort((a, b) => Math.abs(a.along - from) - Math.abs(b.along - from));
