@@ -23,13 +23,19 @@ const next = () => new Promise<void>((done) => { const t = setTimeout(done, 120)
 export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene, root: THREE.Object3D = scene, within: (draw: () => void) => void = (draw) => draw()): Promise<void> {
   // in a headset every drawing is the headset's
   if (renderer.xr.isPresenting) return;
-  const todo: Drawn[] = [], met = new Set<THREE.Material>();
+  const gl = renderer.properties, todo: Drawn[] = [], met = new Set<string>();
+  /** What a graphics card tells surfaces apart by: the code, and how it is laid over what is there. */
+  const kind = (x: THREE.Material) => [(gl.get(x) as { currentProgram?: { id: number } }).currentProgram?.id ?? x.uuid, x.blending, x.transparent, x.side, x.colorWrite, x.premultipliedAlpha].join();
+  /** The pictures of a surface that have not been handed over yet, wherever it keeps them. */
+  const pictures = (x: THREE.Material) => [...Object.values(x), ...Object.values((x as THREE.ShaderMaterial).uniforms ?? {}).map((u) => u?.value)]
+    .filter((v): v is THREE.Texture => !!v && (v as THREE.Texture).isTexture === true && (gl.get(v) as { __webglTexture?: unknown }).__webglTexture === undefined);
   root.traverse((o) => {
     const m = o as Drawn;
     if (!((m as THREE.Mesh).isMesh || (m as THREE.Points).isPoints || (m as THREE.Line).isLine) || !m.geometry?.attributes.position) return;
-    const mats = Array.isArray(m.material) ? m.material : [m.material];
-    if (mats.every((x) => known.has(x) || met.has(x))) return;
-    mats.forEach((x) => met.add(x)); todo.push(m);
+    // one of each kind will do, and each picture once. A room has some eighty surfaces, and a third as many kinds
+    const news = (Array.isArray(m.material) ? m.material : [m.material]).filter((x) => !known.has(x)).flatMap((x) => [kind(x), ...pictures(x).map((t) => t.source.uuid)]).filter((k) => !met.has(k));
+    if (!news.length) return;
+    news.forEach((k) => met.add(k)); todo.push(m);
   });
   if (!todo.length) return;
   if (!hidden) {
@@ -57,11 +63,15 @@ export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     }
     for (const m of some) for (const x of Array.isArray(m.material) ? m.material : [m.material]) known.add(x);
   });
-  // more to a frame while the frames come quickly, as they do where the browser has kept this work from an earlier visit
-  for (let i = 0, some = 2, last = performance.now(); i < todo.length && !renderer.xr.isPresenting; ) {
+  // More to a frame while the frames come as quickly as this screen ever shows them, fewer after one that was held up. What is
+  // quick is measured and not assumed: a phone that spares its battery shows thirty a second. And never so few that it takes
+  // more than a dozen frames, which would cost a visitor on such a phone more than it saves
+  const least = Math.ceil(todo.length / 12);
+  for (let i = 0, some = Math.max(2, least), last = performance.now(), pace = 34; i < todo.length && !renderer.xr.isPresenting; ) {
     draw(todo.slice(i, i + some)); i += some;
     await next();
     const now = performance.now(), gap = now - last; last = now;
-    some = gap > 40 ? Math.max(1, some >> 1) : gap < 24 ? Math.min(16, some * 2) : some;
+    pace = Math.max(6, Math.min(pace, gap));
+    some = Math.max(least, gap > pace + 34 ? some >> 1 : gap < pace * 1.6 ? Math.min(16, some * 2) : some);
   }
 }
