@@ -164,6 +164,8 @@ export class Gallery {
     this.scene.add(this.hall.group);
     this.around = new Around(this.renderer, this.hall.surroundings, 0.035);
     this.scene.environment = this.around.texture;
+    // the photographer draws with this hall in ways of its own, and does not wait
+    if (o.fixed) this.surround();
 
     this.rig.add(this.camera);
     this.scene.add(this.rig);
