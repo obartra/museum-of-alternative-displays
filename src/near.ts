@@ -87,6 +87,8 @@ export function openNear(root: HTMLElement, o: NearOptions): Near {
       if (mine !== turn) return;
       tell('');
       say.textContent = t('stage.fail.load');
+      // the line may come back while the visitor is still here
+      window.addEventListener('online', () => { if (mine === turn) { say.textContent = ''; void run(id, mine); } }, { once: true });
     }
   };
 

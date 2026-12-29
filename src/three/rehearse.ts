@@ -18,9 +18,10 @@ type Drawn = THREE.Mesh | THREE.Points | THREE.Line;
  * It is done on a picture of a few points, of the same kind as the screen's, since what is made ready for another kind of
  * picture does not serve for this one. What lies behind the visitor is drawn as well, and so is what is put away for the moment, unless it brings large pictures.
  *
- * `within` runs each drawing. A model that is not in the scene yet can be put in it there, and taken out again.
+ * `within` runs each drawing. A model that is not in the scene yet can be put in it there, and taken out again. `over` says when
+ * nobody has a use for it any more: what has been put away must not be handed to the graphics card again.
  */
-export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene, root: THREE.Object3D = scene, within: (draw: () => void) => void = (draw) => draw()): Promise<void> {
+export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene, root: THREE.Object3D = scene, within: (draw: () => void) => void = (draw) => draw(), over: () => boolean = () => false): Promise<void> {
   // in a headset every drawing is the headset's
   if (renderer.xr.isPresenting) return;
   const gl = renderer.properties, todo: Drawn[] = [], met = new Set<string>();
@@ -71,7 +72,7 @@ export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   // it takes more than eight turns, which would cost a visitor on a slow phone more than it saves
   const least = Math.ceil(todo.length / 8);
   let idle = performance.now(); await caughtUp(renderer); idle = performance.now() - idle;
-  for (let i = 0, some = Math.max(3, least); i < todo.length && !renderer.xr.isPresenting; ) {
+  for (let i = 0, some = Math.max(3, least); i < todo.length && !renderer.xr.isPresenting && !over(); ) {
     const t = performance.now();
     draw(todo.slice(i, i + some)); i += some;
     await caughtUp(renderer, 500);

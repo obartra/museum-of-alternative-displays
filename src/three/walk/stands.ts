@@ -399,7 +399,7 @@ export class Stands {
       try {
         await this.withLamp(bringing, () => Promise.all([compiled(this.renderer, b.root, this.camera, this.scene), compileShadows(this.renderer, b.root, this.camera, this.scene)]));
         // it is on its block for the length of each such drawing only: the visitor goes on seeing its picture
-        await rehearse(this.renderer, this.scene, b.root, (draw) => { s.anchor.add(b.root); try { this.withLamp(bringing, draw); } finally { s.anchor.remove(b.root); } });
+        await rehearse(this.renderer, this.scene, b.root, (draw) => { s.anchor.add(b.root); try { this.withLamp(bringing, draw); } finally { s.anchor.remove(b.root); } }, () => this.gone);
       } catch { /* the first frame builds the shaders instead */ }
       if (this.gone || s.state !== 'making') { shed(b.root); return; }
       this.stand(s, { built: b, t: 2.6 }, !this.pictured(s));

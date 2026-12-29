@@ -327,7 +327,8 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     if (begun || closed) return;
     begun = true;
     startBtn.hidden = true;
-    host.classList.toggle('is-hot', !!shared.engine?.gallery?.seen);
+    // the hall as the visitor left it a moment ago stands there at once. In another language it is made anew, behind the still picture
+    host.classList.toggle('is-hot', shared.engine?.gallery?.seen === document.documentElement.lang);
     // a visitor who has started the walk once in this tab gets it back by itself, after Back from a page opened in it
     if (!benchmark) { try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ } }
     window.clearTimeout(quieting); hint.style.opacity = '';
@@ -340,6 +341,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
         if (!up) throw new Error('the hall did not come up');
         gallery = up;
         canvas = gallery.canvas;
+        host.classList.toggle('is-hot', !!gallery.seen);
         canvas.setAttribute('aria-label', t('walk.canvas'));
         gallery.setFree(host.classList.contains('is-full'));
         gallery.tapped = () => { if (!bare.on) return false; bare.set(false); return true; };

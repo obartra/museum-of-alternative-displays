@@ -220,7 +220,7 @@ export class Gallery {
   }
   /** Have the shaders of the hall built off the main thread where the browser can, and draw each surface once out of sight, so that the first picture does not hold up the page. */
   async warm(): Promise<void> {
-    try { await Promise.all([compiled(this.renderer, this.scene, this.camera, this.scene), compileShadows(this.renderer, this.scene, this.camera, this.scene), this.around.ready()]); this.surround(); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
+    try { await Promise.all([compiled(this.renderer, this.scene, this.camera, this.scene), compileShadows(this.renderer, this.scene, this.camera, this.scene), this.around.ready()]); if (this.gone) return; this.surround(); await rehearse(this.renderer, this.scene, this.scene, undefined, () => this.gone); } catch { /* the first picture builds them instead */ }
   }
   /**
    * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model of the piece
@@ -242,7 +242,7 @@ export class Gallery {
   }
   /** The visitor walks in: the hall takes the place of the still picture. */
   enter(): void {
-    this.waiting = false; this.seen = true;
+    this.waiting = false; this.seen = document.documentElement.lang;
     // at the door, begin with the very cut that the still picture has in this window: it was taken from there, 16 to 9, with a lens of 50 degrees
     if (this.o.start || this.o.calm || this.touched || this.glide) return;
     const tan = (deg: number) => Math.tan(THREE.MathUtils.degToRad(deg / 2));
@@ -845,8 +845,10 @@ export class Gallery {
   }
   /** Whether the hall has been up before: then there is nothing in it to get ready. */
   stood = false;
-  /** Whether a visitor has walked in. */
-  seen = false;
+  /** Whether a visitor has walked in, and in which language: with other words on its walls it is another hall. */
+  seen?: string;
+  /** Put away for good, for another hall. */
+  gone = false;
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 4; }
 
   start(): void {
@@ -882,6 +884,7 @@ export class Gallery {
   }
 
   dispose(): void {
+    this.gone = true;
     this.rest();
     if (this.engine.gallery === this) this.engine.gallery = undefined;
     this.look.dispose();

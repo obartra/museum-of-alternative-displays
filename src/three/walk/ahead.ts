@@ -23,12 +23,14 @@ export async function prepareHall(o: GalleryOptions, into: HTMLElement, wanted: 
     await breath(); if (!wanted()) return;
   }
   const hall = openGallery(o), hot = hall.stood;
-  await caughtUp(on.renderer); if (!wanted()) return;
+  if (!hot) await caughtUp(on.renderer);
+  if (!wanted() || hall.gone) return;
   hall.attach(into);
   hall.waiting = true;
   if (hot) { if (!document.hidden) hall.start(); return hall; }
   hall.begin();
   await hall.warm();
+  if (hall.gone) return;
   if (!wanted()) { if (into.contains(hall.canvas)) hall.rest(); return; }
   if (!document.hidden) hall.start();
   return hall;
