@@ -26,7 +26,7 @@ export const LAND = {
 /** The stage is looked at from a little above, so the land is hung low: the mountain then stands in the window and not above it. */
 export const DIP = 5.2;
 /** The town turned against the room, so that its south-south-west is what the windows behind the stand frame. */
-const TURN = rad(46);
+const TURN = rad(33);
 const RADIUS = 90, EYE_Y = 1.7;
 
 /** The way to a light, from anywhere: they are far enough for that. */

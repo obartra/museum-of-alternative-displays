@@ -1,6 +1,6 @@
 # The view from the windows
 
-Manresa seen once from above the roofs, with Montserrat behind it, and kept as three pictures. `../vista.ts` puts them together
+Manresa seen once from high over the roofs, with Montserrat behind it, and kept as three pictures. `../vista.ts` puts them together
 again for any hour of the day.
 
 | File | What it holds |
@@ -10,12 +10,12 @@ again for any hour of the day.
 | `maps.webp` | Four grey strips, top to bottom: the share of the day that is morning sun; the share an evening sun would add; how near things are, as the root of 18 m over the distance; and what is glass (light, one of eight greys to a window) or leaves (dark). |
 | `traffic.ts` | Four ways through the streets for the cars, with start times that keep every two of them more than a metre apart. |
 
-Across, the pictures run from bearing 20 to 262 of the room, which is turned 46 degrees against the town. The first tenth of the
+Across, the pictures run from bearing 20 to 262 of the room, which is turned 33 degrees against the town. The first tenth of the
 width is bearings 20 to 75. Up, they run from 20 degrees below the level to 12 above, spaced by the tangent, and the lowest
 seventh goes on down to 35 below. `LAND` in `../vista.ts` holds these numbers.
 
-Both models are at https://github.com/obartra/catalonia-3d (`builds/manresa` and `builds/montserrat`). The mountain is drawn at one
-and a half times the size it has from there, and its two ends are lowered so that they go down behind the town.
+Both models are at https://github.com/obartra/catalonia-3d (`builds/manresa` and `builds/montserrat`). The mountain and the hills beyond
+the town are drawn at twice the size they have from there, evenly in both directions, so nothing in them is stretched.
 
 ## Where it comes from
 

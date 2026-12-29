@@ -17,7 +17,7 @@ const ease = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * 
 let land: Land | undefined;
 if (typeof document !== 'undefined') void landscape().then((l) => { land = l; }, () => { /* the picture is then of the sky alone */ });
 /** The bearing straight out of the windows of the hall: the middle of the massif. The hole looks that way. */
-const AXIS = 143;
+const AXIS = 156;
 /** The hall stands above the town, so the land hangs a little below the level of the eye: this much, as a tangent. */
 const DIP = 0.08;
 
