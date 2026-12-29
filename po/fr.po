@@ -2563,8 +2563,8 @@ msgstr "Sur toutes les pages"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
-msgid "The piece or hall before, and the next one"
-msgstr "La pièce ou la galerie précédente, et la suivante"
+msgid "The next object, and the one before"
+msgstr "L’objet suivant et le précédent"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2615,6 +2615,234 @@ msgid "{n} piece"
 msgid_plural "{n} pieces"
 msgstr[0] "{n} pièce"
 msgstr[1] "{n} pièces"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "Un musée des nombreuses façons de montrer une image, du tableau à palettes à l’hologramme."
+
+#: interface
+#. Interface.
+msgctxt "ui.door.in"
+msgid "Come in"
+msgstr "Entrer"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.picture"
+msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
+msgstr "La première galerie du musée : des objets sur des blocs de béton près de hautes fenêtres, et les portes des galeries suivantes."
+
+#: interface
+#. Interface.
+msgctxt "ui.key.row"
+msgid "What you can do here"
+msgstr "Ce que vous pouvez faire ici"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.find"
+msgid "Find an object"
+msgstr "Trouver un objet"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.halls"
+msgid "Choose a hall"
+msgstr "Choisir une galerie"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.about"
+msgid "About this museum"
+msgstr "À propos du musée"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.out"
+msgid "Way out"
+msgstr "Sortie"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.door"
+msgid "Go to the front door"
+msgstr "Aller à l’entrée"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.goback"
+msgid "Go back"
+msgstr "Retour"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.up"
+msgid "Step up to it"
+msgstr "S’approcher"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.back"
+msgid "Step back"
+msgstr "Reculer"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.return"
+msgid "Go back to the object"
+msgstr "Revenir à l’objet"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.dark"
+msgid "Make it dark"
+msgstr "Faire la nuit"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.light"
+msgid "Make it light"
+msgstr "Faire le jour"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.next"
+msgid "Next object"
+msgstr "Objet suivant"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.turn"
+msgid "Touch it to turn it"
+msgstr "Touchez pour le tourner"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.look"
+msgid "Touch it for another look"
+msgstr "Touchez pour une autre vue"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.more"
+msgid "Who made it, and sources"
+msgstr "Qui l’a fait, et sources"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.print"
+msgid "Print"
+msgstr "Imprimer"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.ready"
+msgid "Getting it ready"
+msgstr "Préparation"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.still"
+msgid "This is a still picture. Press Start 3D to see it move."
+msgstr "Ceci est une image fixe. Appuyez sur Lancer la 3D pour le voir bouger."
+
+#: interface
+#. Interface.
+msgctxt "ui.say.behind"
+msgid "You are looking at the back."
+msgstr "Vous voyez l’arrière."
+
+#: interface
+#. Interface.
+msgctxt "ui.say.nearest"
+msgid "This is as close as you can get."
+msgstr "Impossible de s’approcher davantage."
+
+#: interface
+#. Interface.
+msgctxt "ui.say.dark"
+msgid "You see it better in the dark."
+msgstr "On le voit mieux dans le noir."
+
+#: interface
+#. Interface.
+msgctxt "ui.find.type"
+msgid "Type a name"
+msgstr "Tapez un nom"
+
+#: interface
+#. Interface.
+msgctxt "ui.find.none"
+msgid "Nothing has that name. Try a shorter word."
+msgstr "Rien ne porte ce nom. Essayez un mot plus court."
+
+#: interface
+#. About page.
+msgctxt "ui.about.use"
+msgid "More to do with it"
+msgstr "Autres possibilités"
+
+#: interface
+#. About page.
+msgctxt "ui.about.record"
+msgid "In short"
+msgstr "En bref"
+
+#: interface
+#. About page.
+msgctxt "ui.about.people"
+msgid "The people who made them"
+msgstr "Les personnes qui les ont faits"
+
+#: interface
+#. About page.
+msgctxt "ui.about.settings"
+msgid "Settings and offline use"
+msgstr "Réglages et usage hors connexion"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.minutes"
+msgid "{n} minutes"
+msgstr "{n} minutes"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power"
+msgid "With low power the hall waits until you ask for it, and nothing glides."
+msgstr "En mode économie, la galerie attend que vous la demandiez, et rien ne glisse."
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power.on"
+msgid "Turn low power on"
+msgstr "Activer le mode économie"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power.off"
+msgid "Turn low power off"
+msgstr "Désactiver le mode économie"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.press"
+msgid "Press the key you are on"
+msgstr "Appuyer sur le bouton où vous êtes"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.sides"
+msgid "In the hall, the object before and the next. Up close, turn the object"
+msgstr "Dans la galerie, l’objet précédent et le suivant. De près, tourner l’objet"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.walk"
+msgid "Walk through the hall"
+msgstr "Marcher dans la galerie"
 
 #: interface
 #. Entrance page.
@@ -3537,8 +3765,8 @@ msgstr "Le musée est un seul bâtiment de sept galeries, chacune ouverte sur la
 #: interface
 #. About page.
 msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One switch, marked Daylight, turns day into night."
-msgstr "Rien n’éclaire les galeries, sinon les fenêtres : le soleil le jour, la lune et la ville la nuit. Un seul interrupteur, marqué « Lumière du jour », change le jour en nuit."
+msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One key, Make it dark, turns day into night."
+msgstr "Rien n’éclaire les galeries, sinon les fenêtres : le soleil le jour, la lune et la ville la nuit. Un seul bouton, « Faire la nuit », change le jour en nuit."
 
 #: interface
 #. About page.

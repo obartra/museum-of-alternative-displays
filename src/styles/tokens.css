@@ -31,34 +31,15 @@
   /* kept for the 3D models, which draw a typed line on some of their screens. No page is set in it */
   --mono: "PT Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* labels: five sizes, each with one role */
-  --t-xs: .8125rem;     /* 13: credits and the small print of a record */
-  --t-s: .9375rem;      /* 15: keys, captions, second lines */
-  --t-m: 1.0625rem;     /* 17: the text of a label */
-  --t-l: 1.25rem;       /* 20: the opening sentence of a label, and the heads of its parts */
-  --t-xl: clamp(1.625rem, 1.2rem + 2.2vw, 2.5rem); /* the one sentence at the door */
-  /* signs: four sizes */
-  --sign-s: 1.375rem;   /* 22: door numbers and the keys of the band */
-  --sign-m: 1.75rem;    /* 28: the name of a piece in a list, the title of a tour */
-  --sign-l: clamp(2.2rem, 9vw, 4.2rem); /* a name plate */
-  --sign-xl: clamp(5rem, 22vw, 9rem);   /* the numeral of a hall */
-
-  /* the names the stylesheet used before, so that nothing set with them moves */
-  --step--1: var(--t-xs);
-  --step-0: var(--t-m);
-  --step-1: var(--t-l);
-  --step-2: var(--sign-m);
-  --step-3: 2.6rem;
-  --step-4: 4rem;
+  /* the teachers' pages set their type with these */
+  --t-m: 1.125rem;
+  --t-l: 1.25rem;
+  --sign-l: clamp(2.2rem, 9vw, 4.2rem);
 
   --gutter: clamp(16px, 4vw, 40px);
   --measure: 62ch;
-  --key: 36px;          /* the height of a key under a mouse */
   color-scheme: light;
 }
-/* under a finger every key is 44px tall */
-@media (pointer: coarse) { :root { --key: 44px; } }
-
 /* Night is the same hall with the daylight off: the wall is the deep blue of the night pictures, not black, so a
    picture of the hall at night has no edge against the page. */
 :root[data-lights="off"] {

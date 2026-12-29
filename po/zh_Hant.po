@@ -2558,8 +2558,8 @@ msgstr "在任何頁面"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
-msgid "The piece or hall before, and the next one"
-msgstr "上一件或下一件展品，上一個或下一個展廳"
+msgid "The next object, and the one before"
+msgstr "下一件展品和上一件"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2609,6 +2609,234 @@ msgctxt "ui.count.pieces"
 msgid "{n} piece"
 msgid_plural "{n} pieces"
 msgstr[0] "{n}件展品"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "這座博物館收集了顯示影像的多種方式，從翻牌顯示板到全像圖。"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.in"
+msgid "Come in"
+msgstr "進來"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.picture"
+msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
+msgstr "博物館的第一個展廳：高窗旁的混凝土台上擺著展品，後面是通往下一個展廳的門洞。"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.row"
+msgid "What you can do here"
+msgstr "在這裡可以做什麼"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.find"
+msgid "Find an object"
+msgstr "尋找展品"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.halls"
+msgid "Choose a hall"
+msgstr "選擇展廳"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.about"
+msgid "About this museum"
+msgstr "關於本館"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.out"
+msgid "Way out"
+msgstr "出口"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.door"
+msgid "Go to the front door"
+msgstr "回到入口"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.goback"
+msgid "Go back"
+msgstr "返回"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.up"
+msgid "Step up to it"
+msgstr "走近它"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.back"
+msgid "Step back"
+msgstr "退後一步"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.return"
+msgid "Go back to the object"
+msgstr "回到展品"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.dark"
+msgid "Make it dark"
+msgstr "變暗"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.light"
+msgid "Make it light"
+msgstr "變亮"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.next"
+msgid "Next object"
+msgstr "下一件"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.turn"
+msgid "Touch it to turn it"
+msgstr "觸碰即可轉動"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.look"
+msgid "Touch it for another look"
+msgstr "觸碰換個角度看"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.more"
+msgid "Who made it, and sources"
+msgstr "製作者與來源"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.print"
+msgid "Print"
+msgstr "列印"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.ready"
+msgid "Getting it ready"
+msgstr "正在準備"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.still"
+msgid "This is a still picture. Press Start 3D to see it move."
+msgstr "這是靜止的圖片。按「啟動3D」就能看到它動起來。"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.behind"
+msgid "You are looking at the back."
+msgstr "你看到的是背面。"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.nearest"
+msgid "This is as close as you can get."
+msgstr "不能再近了。"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.dark"
+msgid "You see it better in the dark."
+msgstr "暗的時候看得更清楚。"
+
+#: interface
+#. Interface.
+msgctxt "ui.find.type"
+msgid "Type a name"
+msgstr "輸入名稱"
+
+#: interface
+#. Interface.
+msgctxt "ui.find.none"
+msgid "Nothing has that name. Try a shorter word."
+msgstr "沒有這個名稱。請試試更短的詞。"
+
+#: interface
+#. About page.
+msgctxt "ui.about.use"
+msgid "More to do with it"
+msgstr "還可以做什麼"
+
+#: interface
+#. About page.
+msgctxt "ui.about.record"
+msgid "In short"
+msgstr "概要"
+
+#: interface
+#. About page.
+msgctxt "ui.about.people"
+msgid "The people who made them"
+msgstr "製作它們的人"
+
+#: interface
+#. About page.
+msgctxt "ui.about.settings"
+msgid "Settings and offline use"
+msgstr "設定與離線使用"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.minutes"
+msgid "{n} minutes"
+msgstr "{n}分鐘"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power"
+msgid "With low power the hall waits until you ask for it, and nothing glides."
+msgstr "低功耗時，展廳會等你要求才啟動，移動也不再平滑。"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power.on"
+msgid "Turn low power on"
+msgstr "開啟低功耗"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power.off"
+msgid "Turn low power off"
+msgstr "關閉低功耗"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.press"
+msgid "Press the key you are on"
+msgstr "按下目前所在的按鈕"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.sides"
+msgid "In the hall, the object before and the next. Up close, turn the object"
+msgstr "在展廳裡，切換到上一件或下一件。走近後，轉動展品"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.walk"
+msgid "Walk through the hall"
+msgstr "在展廳裡走動"
 
 #: interface
 #. Entrance page.
@@ -3531,8 +3759,8 @@ msgstr "博物館是一座建築，裡面有七個展廳，一個連著一個。
 #: interface
 #. About page.
 msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One switch, marked Daylight, turns day into night."
-msgstr "展廳裡只靠窗戶採光：白天是太陽，夜裡是月亮和小鎮的燈火。一個標著「日光」的開關，把白天變成黑夜。"
+msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One key, Make it dark, turns day into night."
+msgstr "展廳裡只靠窗戶採光：白天是太陽，夜裡是月亮和小鎮的燈火。一個「變暗」按鈕，把白天變成黑夜。"
 
 #: interface
 #. About page.

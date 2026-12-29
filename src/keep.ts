@@ -9,7 +9,7 @@ import { findKept } from './tour';
  * recording to the player itself (`tour.ts`). Archive films are not kept.
  *
  * The build writes the list of what there is into `offline.json`, with what it weighs (`vite.config.ts`).
- * The control is on the About page, and only where a worker stands behind the page: without one nothing kept
+ * The control is on the settings page, and only where a worker stands behind the page: without one nothing kept
  * would be served.
  */
 interface Offline { pictures: string[]; bytes: number; sound: Record<string, Record<string, { files: string[]; bytes: number }>> }
@@ -35,8 +35,8 @@ async function missing(store: string, urls: string[]): Promise<string[]> {
   return urls.filter((url) => !have.has(url));
 }
 
-/** The place on the About page. It is empty until the list of what can be kept has arrived, and stays so without a worker. */
-export const keepHtml = (): string => '<div class="stack" style="--gap: 12px" data-keep hidden></div>';
+/** The place on the settings page. It is empty until the list of what can be kept has arrived, and stays so without a worker. */
+export const keepHtml = (): string => '<section data-keep hidden></section>';
 
 let busy = false;
 /** Fill the place in: what can be kept, what it weighs, and what is already here. */
@@ -48,11 +48,11 @@ export async function showKeep(): Promise<void> {
   const pictures = all.pictures.map((p) => HOME + p), sound = spokenHere(all), spoken = sound.files.map((p) => HOME + p);
   const [noPicture, noSound] = await Promise.all([missing(PICTURES, pictures), missing(SOUND, spoken)]);
   const row = (what: 'pictures' | 'sound', open: boolean, bytes: number) => open
-    ? `<button type="button" class="btn" data-keep-go="${what}">${tx(`about.keep.${what}`, { mb: megabytes(bytes) })}</button>`
-    : `<span class="kept">${tx(`about.keep.${what}.done`)}</span>`;
-  place.innerHTML = `<h2 class="h-sec">${tx('about.keep')}</h2><p>${tx('about.keep.1')}</p>
-<p class="ways">${row('pictures', noPicture.length > 0, all.bytes)}${spoken.length ? row('sound', noSound.length > 0, sound.bytes) : ''}</p>
-<p class="small" data-keep-says role="status"></p>`;
+    ? `<button type="button" class="key key--row" data-keep-go="${what}"><span>${tx(`about.keep.${what}`, { mb: megabytes(bytes) })}</span></button>`
+    : `<p class="kept">${tx(`about.keep.${what}.done`)}</p>`;
+  place.innerHTML = `<h2>${tx('about.keep')}</h2><p>${tx('about.keep.1')}</p>
+${row('pictures', noPicture.length > 0, all.bytes)}${spoken.length ? row('sound', noSound.length > 0, sound.bytes) : ''}
+<p data-keep-says role="status"></p>`;
   place.hidden = false;
 }
 
@@ -94,12 +94,12 @@ async function keep(what: 'pictures' | 'sound'): Promise<void> {
   if (el) el.textContent = failed ? tx('about.keep.failed', { n: failed }) : '';
 }
 
-/** Wire the control once. The About page calls `showKeep` each time it is drawn. */
+/** Wire the control once. The settings page calls `showKeep` each time it is drawn. */
 export function wireKeep(): void {
   document.addEventListener('click', (e) => {
     const what = (e.target as Element).closest<HTMLElement>('[data-keep-go]')?.dataset.keepGo;
     if (what === 'pictures' || what === 'sound') void keep(what);
   });
-  // a worker that takes over while the About page is open makes the offer possible
+  // a worker that takes over while the settings page is open makes the offer possible
   (navigator.serviceWorker as ServiceWorkerContainer | undefined)?.addEventListener('controllerchange', () => { void showKeep(); });
 }

@@ -2563,8 +2563,8 @@ msgstr "どのページでも"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
-msgid "The piece or hall before, and the next one"
-msgstr "前後の展示品、または前後の展示室へ"
+msgid "The next object, and the one before"
+msgstr "次の展示と前の展示"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2614,6 +2614,234 @@ msgctxt "ui.count.pieces"
 msgid "{n} piece"
 msgid_plural "{n} pieces"
 msgstr[0] "{n}点"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "画像を見せるさまざまな方法を集めた博物館です。反転フラップ式の案内板からホログラムまで。"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.in"
+msgid "Come in"
+msgstr "中に入る"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.picture"
+msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
+msgstr "博物館の最初の展示室。高い窓のそばにコンクリートの台が並び、その上に展示があります。奥には次の展示室への出入口が見えます。"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.row"
+msgid "What you can do here"
+msgstr "ここでできること"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.find"
+msgid "Find an object"
+msgstr "展示をさがす"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.halls"
+msgid "Choose a hall"
+msgstr "展示室をえらぶ"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.about"
+msgid "About this museum"
+msgstr "この博物館について"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.out"
+msgid "Way out"
+msgstr "出口"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.door"
+msgid "Go to the front door"
+msgstr "入口へ行く"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.goback"
+msgid "Go back"
+msgstr "戻る"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.up"
+msgid "Step up to it"
+msgstr "近づく"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.back"
+msgid "Step back"
+msgstr "一歩下がる"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.return"
+msgid "Go back to the object"
+msgstr "展示に戻る"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.dark"
+msgid "Make it dark"
+msgstr "暗くする"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.light"
+msgid "Make it light"
+msgstr "明るくする"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.next"
+msgid "Next object"
+msgstr "次の展示"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.turn"
+msgid "Touch it to turn it"
+msgstr "さわると回ります"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.look"
+msgid "Touch it for another look"
+msgstr "さわると別の見方ができます"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.more"
+msgid "Who made it, and sources"
+msgstr "作った人と出典"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.print"
+msgid "Print"
+msgstr "印刷する"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.ready"
+msgid "Getting it ready"
+msgstr "準備中"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.still"
+msgid "This is a still picture. Press Start 3D to see it move."
+msgstr "これは静止画です。「3Dを開始」を押すと動きます。"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.behind"
+msgid "You are looking at the back."
+msgstr "いま裏側を見ています。"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.nearest"
+msgid "This is as close as you can get."
+msgstr "これ以上は近づけません。"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.dark"
+msgid "You see it better in the dark."
+msgstr "暗くするとよく見えます。"
+
+#: interface
+#. Interface.
+msgctxt "ui.find.type"
+msgid "Type a name"
+msgstr "名前を入力"
+
+#: interface
+#. Interface.
+msgctxt "ui.find.none"
+msgid "Nothing has that name. Try a shorter word."
+msgstr "その名前の展示はありません。短い言葉でお試しください。"
+
+#: interface
+#. About page.
+msgctxt "ui.about.use"
+msgid "More to do with it"
+msgstr "ほかにできること"
+
+#: interface
+#. About page.
+msgctxt "ui.about.record"
+msgid "In short"
+msgstr "概略"
+
+#: interface
+#. About page.
+msgctxt "ui.about.people"
+msgid "The people who made them"
+msgstr "作った人びと"
+
+#: interface
+#. About page.
+msgctxt "ui.about.settings"
+msgid "Settings and offline use"
+msgstr "設定とオフラインでの利用"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.minutes"
+msgid "{n} minutes"
+msgstr "{n}分"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power"
+msgid "With low power the hall waits until you ask for it, and nothing glides."
+msgstr "低電力にすると、展示室は求められるまで待ち、動きもなめらかには流れません。"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power.on"
+msgid "Turn low power on"
+msgstr "低電力をオンにする"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power.off"
+msgid "Turn low power off"
+msgstr "低電力をオフにする"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.press"
+msgid "Press the key you are on"
+msgstr "選んでいるボタンを押す"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.sides"
+msgid "In the hall, the object before and the next. Up close, turn the object"
+msgstr "展示室では前の展示と次の展示。近くでは展示を回す"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.walk"
+msgid "Walk through the hall"
+msgstr "展示室を歩く"
 
 #: interface
 #. Entrance page.
@@ -3536,8 +3764,8 @@ msgstr "博物館は、七つの展示室が順につながる一棟の建物で
 #: interface
 #. About page.
 msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One switch, marked Daylight, turns day into night."
-msgstr "展示室を照らすのは窓の光だけです。昼は太陽、夜は月と町の明かりです。「日光」と書かれたスイッチ一つで、昼が夜に変わります。"
+msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One key, Make it dark, turns day into night."
+msgstr "展示室を照らすのは窓の光だけです。昼は太陽、夜は月と町の明かりです。「暗くする」のボタン一つで、昼が夜に変わります。"
 
 #: interface
 #. About page.

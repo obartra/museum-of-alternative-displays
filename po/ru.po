@@ -2558,8 +2558,8 @@ msgstr "На любой странице"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
-msgid "The piece or hall before, and the next one"
-msgstr "Предыдущий и следующий экспонат или зал"
+msgid "The next object, and the one before"
+msgstr "Следующий предмет и предыдущий"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2611,6 +2611,234 @@ msgid_plural "{n} pieces"
 msgstr[0] "{n} экспонат"
 msgstr[1] "{n} экспоната"
 msgstr[2] "{n} экспонатов"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "Музей множества способов показать изображение, от перекидных табло до голограмм."
+
+#: interface
+#. Interface.
+msgctxt "ui.door.in"
+msgid "Come in"
+msgstr "Войти"
+
+#: interface
+#. Interface.
+msgctxt "ui.door.picture"
+msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
+msgstr "Первый зал музея: предметы на бетонных блоках у высоких окон и проходы в следующие залы."
+
+#: interface
+#. Interface.
+msgctxt "ui.key.row"
+msgid "What you can do here"
+msgstr "Что здесь можно сделать"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.find"
+msgid "Find an object"
+msgstr "Найти предмет"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.halls"
+msgid "Choose a hall"
+msgstr "Выбрать зал"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.about"
+msgid "About this museum"
+msgstr "О музее"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.out"
+msgid "Way out"
+msgstr "Выход"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.door"
+msgid "Go to the front door"
+msgstr "Ко входу"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.goback"
+msgid "Go back"
+msgstr "Назад"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.up"
+msgid "Step up to it"
+msgstr "Подойти"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.back"
+msgid "Step back"
+msgstr "Отойти назад"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.return"
+msgid "Go back to the object"
+msgstr "Вернуться к предмету"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.dark"
+msgid "Make it dark"
+msgstr "Сделать темно"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.light"
+msgid "Make it light"
+msgstr "Сделать светло"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.next"
+msgid "Next object"
+msgstr "Следующий предмет"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.turn"
+msgid "Touch it to turn it"
+msgstr "Коснитесь, чтобы повернуть"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.look"
+msgid "Touch it for another look"
+msgstr "Коснитесь, чтобы взглянуть иначе"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.more"
+msgid "Who made it, and sources"
+msgstr "Кто это сделал и источники"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.print"
+msgid "Print"
+msgstr "Печать"
+
+#: interface
+#. Interface.
+msgctxt "ui.key.ready"
+msgid "Getting it ready"
+msgstr "Готовим"
+
+#: interface
+#. Interface.
+msgctxt "ui.say.still"
+msgid "This is a still picture. Press Start 3D to see it move."
+msgstr "Это неподвижная картинка. Нажмите «Запустить 3D», чтобы увидеть движение."
+
+#: interface
+#. Interface.
+msgctxt "ui.say.behind"
+msgid "You are looking at the back."
+msgstr "Вы видите заднюю сторону."
+
+#: interface
+#. Interface.
+msgctxt "ui.say.nearest"
+msgid "This is as close as you can get."
+msgstr "Ближе подойти нельзя."
+
+#: interface
+#. Interface.
+msgctxt "ui.say.dark"
+msgid "You see it better in the dark."
+msgstr "В темноте видно лучше."
+
+#: interface
+#. Interface.
+msgctxt "ui.find.type"
+msgid "Type a name"
+msgstr "Введите название"
+
+#: interface
+#. Interface.
+msgctxt "ui.find.none"
+msgid "Nothing has that name. Try a shorter word."
+msgstr "Ничего с таким названием нет. Попробуйте слово короче."
+
+#: interface
+#. About page.
+msgctxt "ui.about.use"
+msgid "More to do with it"
+msgstr "Что ещё можно сделать"
+
+#: interface
+#. About page.
+msgctxt "ui.about.record"
+msgid "In short"
+msgstr "Коротко"
+
+#: interface
+#. About page.
+msgctxt "ui.about.people"
+msgid "The people who made them"
+msgstr "Люди, которые их создали"
+
+#: interface
+#. About page.
+msgctxt "ui.about.settings"
+msgid "Settings and offline use"
+msgstr "Настройки и работа без сети"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.minutes"
+msgid "{n} minutes"
+msgstr "{n} мин"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power"
+msgid "With low power the hall waits until you ask for it, and nothing glides."
+msgstr "В режиме экономии зал ждёт, пока вы его не включите, и ничего не скользит."
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power.on"
+msgid "Turn low power on"
+msgstr "Включить режим экономии"
+
+#: interface
+#. Interface.
+msgctxt "ui.settings.power.off"
+msgid "Turn low power off"
+msgstr "Выключить режим экономии"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.press"
+msgid "Press the key you are on"
+msgstr "Нажать выбранную кнопку"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.sides"
+msgid "In the hall, the object before and the next. Up close, turn the object"
+msgstr "В зале: предыдущий и следующий предмет. Вблизи: повернуть предмет"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.walk"
+msgid "Walk through the hall"
+msgstr "Ходить по залу"
 
 #: interface
 #. Entrance page.
@@ -3533,8 +3761,8 @@ msgstr "Музей занимает одно здание из семи зало
 #: interface
 #. About page.
 msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One switch, marked Daylight, turns day into night."
-msgstr "Залы освещают только окна: днем солнце, а ночью луна и город. Один переключатель с надписью «Дневной свет» превращает день в ночь."
+msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One key, Make it dark, turns day into night."
+msgstr "Залы освещают только окна: днем солнце, а ночью луна и город. Одна кнопка, «Сделать темно», превращает день в ночь."
 
 #: interface
 #. About page.

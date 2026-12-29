@@ -8,7 +8,6 @@ import { halls } from './src/data/halls';
 import recorded from './src/data/tour-audio.json';
 import { staticPages } from './scripts/static-pages';
 import { inHall } from './src/data/pieces';
-import { firstMonday, rotation, weekMs } from './src/data/week';
 import { en } from './src/i18n/en';
 import type { Locale } from './src/i18n/types';
 
@@ -66,7 +65,7 @@ function inlineCss(): Plugin {
 }
 
 /**
- * The page's opening script asks early for the first picture of a hall. It needs to know which piece that is.
+ * The page's opening script asks early for the picture it opens with. For a hall that is its first object, and it needs to know which that is.
  * While the site is being written, one page answers for every address, at whatever depth: its `base` then names
  * the top of the server, where the build writes the way back out of each folder.
  */
@@ -76,7 +75,6 @@ function firstInHall(): Plugin {
     name: 'first-in-hall',
     transformIndexHtml: (html, ctx) => html
       .replace('__FIRST_IN_HALL__', JSON.stringify(first))
-      .replace('__WEEKLY__', JSON.stringify({ firstMonday, rotation, weekMs }))
       .replace('<base href="./">', ctx.server ? '<base href="/">' : '<base href="./">'),
   };
 }

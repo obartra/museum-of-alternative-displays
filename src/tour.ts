@@ -86,9 +86,6 @@ export const voice = (): HTMLAudioElement => (player ??= Object.assign(new Audio
 /** Whether the visitor wants to hear the guide. They do until they say otherwise, and it is kept between visits. */
 export const wantsVoice = (): boolean => { try { return localStorage.getItem('guide-voice') !== 'off'; } catch { return true; } };
 export const keepVoice = (on: boolean): void => { try { if (on) localStorage.removeItem('guide-voice'); else localStorage.setItem('guide-voice', 'off'); } catch { /* it holds for this visit */ } };
-/** Whether the visitor wants to read what the guide says while she says it. They do not until they ask, and it is kept between visits. */
-export const wantsCaptions = (): boolean => { try { return localStorage.getItem('guide-captions') === 'on'; } catch { return false; } };
-export const keepCaptions = (on: boolean): void => { try { if (on) localStorage.setItem('guide-captions', 'on'); else localStorage.removeItem('guide-captions'); } catch { /* it holds for this visit */ } };
 /** The captions of the parts already asked for, with the time each begins and the time each paragraph ends. */
 const timed = new Map<string, { lines: Caption[]; cues: number[]; rests: number[] } | null>();
 /**
@@ -199,25 +196,15 @@ export function partHtml(tour: Tour, partId: string): string {
   if (!told || !part) return '';
   const stops = tourStops(tour), n = stops.findIndex((s) => s.id === partId) + 1, piece = n ? pieceById(partId) : undefined;
   const at = recording(tour, partId, part.text), src = at ? onDevice(new URL(at, document.baseURI).href) : '';
-  const place = piece ? `<p class="tour__at"><a href="${link(`piece-${piece.id}`)}">${tx('tour.at', { piece: said.piece(piece).name, n: piece.hall })}</a> <a class="tour__see" href="${link(tourName(tour, piece.id))}">${tx('walk.piece')}</a></p>` : '';
-  return `${n ? `<p class="tour__no">${tx('tour.stop', { n, total: stops.length })}</p>` : ''}<h2 class="tour__title">${esc(part.title)}</h2>${place}`
+  const place = piece ? `<p class="tour__at"><a href="${link(`piece-${piece.id}`)}">${tx('tour.at', { piece: said.piece(piece).name, n: piece.hall })}</a></p>` : '';
+  return `${n ? `<p class="tour__no">${tx('tour.stop', { n, total: stops.length })}</p>` : ''}<h2>${esc(part.title)}</h2>${place}`
     + (src ? `<audio class="tour__audio" controls preload="none" src="${esc(src)}" aria-label="${tx('tour.listen')}: ${esc(part.title)}"></audio>` : '')
     + `<div class="tour__words">${part.text.map((p) => `<p>${esc(p)}</p>`).join('')}</div>`;
 }
 
 /** The words of a whole tour on one page, to read or to hear from beginning to end. */
 export function tourPageHtml(tour: Tour): string {
-  const told = said.tour(tour)!;
-  return `
-<div class="stack">
-  <div class="pagehead"><h1 class="title">${esc(told.title)}</h1><p class="lead">${esc(told.lead)}</p></div>
-  <p class="ways"><a class="btn btn--go" href="${link(tourName(tour))}">${tx('tour.follow')}</a></p>
-  <ol class="tour">${tour.parts.map((part) => `<li class="tour__part" id="part-${part.id}">${partHtml(tour, part.id)}</li>`).join('')}</ol>
-</div>`;
-}
-
-/** Remember the trail of a link that leads into the walk, so that the walk opens on it. */
-export function keepTrail(ev: Event): void {
-  const id = (ev.target as HTMLElement).closest<HTMLElement>('[data-trail]')?.dataset.trail;
-  try { if (id) localStorage.setItem('trail', id); } catch { /* the walk opens without it */ }
+  return `<p class="lead">${esc(said.tour(tour)!.lead)}</p>
+<a class="key key--row" href="${link(tourName(tour))}"><span>${tx('tour.follow')}</span></a>
+<ol class="tour">${tour.parts.map((part) => `<li class="tour__part" id="part-${part.id}">${partHtml(tour, part.id)}</li>`).join('')}</ol>`;
 }

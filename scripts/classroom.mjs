@@ -37,32 +37,33 @@ try {
   assert.equal(await page.locator('.lesson, .class-line, [data-print-notes]').count(), 0);
   assert(!await page.evaluate(() => performance.getEntriesByType('resource')
     .some(entry => /assets\/(classroom|teaching|class)-/.test(entry.name))));
-  assert.equal(await page.locator('.foot a[href="teach/"]').count(), 1);
-  assert.equal(await page.locator('.tabs a[href="teach/"]').count(), 0);
-  await page.locator('.foot a[href="teach/"]').click();
-  await page.waitForSelector('.teach-filter:visible');
-  assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 0);
+  // The way to the teachers' page is behind About this museum.
   await page.goto(site + 'about/?gl=off');
   await page.waitForSelector('body[data-ready]');
-  assert.equal(await page.locator('main a[href="teach/"]').count(), 2);
+  assert.equal(await page.locator('main a[href="teach/"]').count(), 1);
+  await page.locator('main a[href="teach/"]').click();
+  await page.waitForSelector('.teach-filter:visible');
+  assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 0);
   await page.goto(site + 'ca/piece/eggcrate/?gl=off');
   await page.waitForSelector('body[data-ready]');
-  assert.equal(await page.locator('.lesson, .foot a[href="teach/"]').count(), 0);
-  assert.equal(await page.locator('.foot a[href="ca/teach/"]').count(), 1);
+  assert.equal(await page.locator('.lesson').count(), 0);
   assert(!await page.evaluate(() => performance.getEntriesByType('resource')
     .some(entry => /assets\/(classroom|teaching|class)-/.test(entry.name))));
   await page.goto(label + '#in-class-guess');
   await page.waitForSelector('.lesson');
-  const share = page.locator('[data-share]').first();
+  // A class visit goes on from object to object, and into the address that is shared.
+  const share = page.locator('[data-share]').first(), before = () => page.keyboard.press('p');
+  const zipper = () => page.waitForFunction(() => location.hash === '#walk-news-zipper' && document.querySelector('.lesson'));
+  await page.locator('[data-more]').click();
+  await share.waitFor();
   const shared = new URL(await share.getAttribute('data-share'), site);
-  assert(shared.searchParams.has('class') && !shared.searchParams.has('gl'));
-  assert.equal(shared.hash, '#in-class-guess');
-  await page.locator('.pager a[href*="news-zipper"]').click();
-  await page.waitForURL('**/piece/news-zipper/**');
+  assert(shared.searchParams.has('class') && !shared.searchParams.has('gl') && shared.pathname.endsWith('/piece/eggcrate/'));
+  await page.goBack();
+  await before();
+  await zipper();
   assert(new URL(page.url()).searchParams.has('class'));
   await page.reload();
   await page.waitForSelector('.lesson');
-  assert(new URL(await share.getAttribute('data-share'), site).searchParams.has('class'));
   await plain.goto(label);
   assert(!await plain.locator('.lesson').isVisible());
   await plain.goto(label + '#in-class-guess');
@@ -172,27 +173,14 @@ try {
     await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
     assert.equal(await page.locator('.print-notes').count(), 0);
   }
-  // The merged Index keeps its search and the trial filter together on Back.
-  await page.goto(site + 'index/?gl=off&class');
-  await page.waitForSelector('body[data-ready]');
-  const filters = page.locator('#filters');
-  await filters.locator('[name=query]').fill('eggcrate');
-  await filters.locator('[name=class]').evaluate(box => box.click());
-  await page.locator('a[href="piece/eggcrate/"]:visible').first().click();
-  await page.waitForSelector('.lesson');
-  await page.goBack();
-  await page.waitForSelector('#filters');
-  assert.equal(await filters.locator('[name=query]').inputValue(), 'eggcrate');
-  assert(await filters.locator('[name=class]').isChecked());
-
   await page.goto(site + 'teach/?gl=off');
   await page.waitForSelector('.teach-filter:visible');
   // Switching the teacher's language must keep the activities, preparation,
   // copied addresses and answer-free pupil links in the same language.
   for (const { code, tag } of LANGS.filter(l => l.code !== 'en')) {
     const { default: loc } = await import(`../src/i18n/locales/${code}.ts`);
-    await page.click('#lang');
-    await page.click(`[data-lang="${code}"]`);
+    await page.click('.dock [data-act="language"]');
+    await page.click(`[data-language="${code}"]`);
     await page.waitForURL(`**/${code}/teach/**`);
     assert.equal(await page.locator('html').getAttribute('lang'), tag);
     assert.equal(await page.locator('.teach h1').textContent(), loc.ui['teach.title']);
@@ -234,10 +222,9 @@ try {
   }
   await page.goto(site + 'ca/piece/eggcrate/?gl=off#in-class-guess');
   await page.waitForSelector('.lesson');
-  const translated = new URL(await share.getAttribute('data-share'), site);
-  assert(translated.searchParams.has('class') && translated.pathname.endsWith('/ca/piece/eggcrate/'));
-  await page.locator('.pager a[href*="news-zipper"]').click();
-  await page.waitForURL('**/ca/piece/news-zipper/**');
+  await before();
+  await zipper();
+  assert(new URL(page.url()).pathname.endsWith('/ca/'));
   assert(new URL(page.url()).searchParams.has('class'));
   await page.reload();
   await page.waitForSelector('.lesson');
