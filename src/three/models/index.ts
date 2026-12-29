@@ -9,7 +9,7 @@ import * as h4b from './h4b';
 import * as h5 from './h5';
 import * as h6 from './h6';
 import * as h7 from './h7';
-import * as h7b from './h7b';
+import * as room from './cave';
 
 /** One builder per piece id. CI fails if a piece in the data has no entry here. */
 export const builders: Record<string, () => Built> = {
@@ -80,7 +80,7 @@ export const builders: Record<string, () => Built> = {
   'holography': h7.hologram,
   'reflection-hologram': h7.reflectionHologram,
   'head-mounted': h7.hmd,
-  'cave': h7b.cave,
+  'cave': room.cave,
   'retinal-display': h7.retinal,
   'head-up': h7.hud,
 };

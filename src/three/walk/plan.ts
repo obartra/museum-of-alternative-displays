@@ -55,8 +55,12 @@ export interface Chamber {
  */
 export interface RoomPlan { left: number; right: number; back: number; front: number; high: number; gate: number; gateHigh: number; solid: [number, number, number, number][] }
 export const ROOMS: Record<string, RoomPlan> = {
-  // the hall of the first CAVE was 9.1 by 6.1 m and 4 m high. Three walls of screens, and beside the right one its projector and its mirror
-  cave: { left: -4.2, right: 4.9, back: -2.05, front: 4.05, high: 4, gate: 2.8, gateHigh: 3.2, solid: [[-1.68, -1.5, -1.68, 1.62], [1.5, 3.75, -1.68, 2.05], [-1.68, 1.68, -1.7, -1.5]] },
+  // the first CAVE stood in a hall of 30 by 20 by 13 feet. Ours is a little larger, so that one can walk round behind the screens.
+  // Three walls, the second pair of posts, three projectors and three mirrors, the computers and the operator's table
+  cave: { left: -4.9, right: 4.9, back: -4.95, front: 4.05, high: 4.7, gate: 2.8, gateHigh: 3.2, solid: [
+    [-1.68, -1.5, -1.68, 1.62], [1.5, 1.68, -1.68, 1.62], [-1.68, 1.68, -2.25, -1.5],
+    [-2.85, -1.95, -2.7, -1.6], [1.95, 2.85, -2.7, -1.6], [1.1, 2.2, -3.1, -2.3], [-4.9, -3.6, -0.7, 1.35], [3.6, 4.9, -0.7, 1.35], [-1.4, 0.8, -4.95, -3.6], [-4.9, -4.05, 1.5, 3.8], [3.95, 4.9, 1.65, 3.85],
+  ] },
 };
 export interface Bay { hall: number; from: number; to: number }
 

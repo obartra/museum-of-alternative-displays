@@ -170,7 +170,11 @@ export function walkIn(b: Built, times: number, who: [number, number, number?], 
   const update = out.update!;
   return Object.assign(out, {
     // it is always night in there
-    update: (env: Env) => update(here ? { ...env, lights: 0 } : env),
+    update: (env: Env) => {
+      update(here ? { ...env, lights: 0 } : env);
+      // nor is the person or the plate there for somebody who has stepped into the room from the model
+      for (const c of beside) c.visible = !here && !b.root.userData.within;
+    },
     house: (inside: boolean) => {
       if (inside === here) return;
       here = inside; b.house?.(inside);
