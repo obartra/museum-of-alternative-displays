@@ -53,7 +53,8 @@ function apart(): Plugin {
       // a line written in another way would be a piece without a model: better no build than that
       const lines = body.split('\n').slice(1).filter((line) => line.trim() && !/^\s*(\/\/|\};?\s*$)/.test(line));
       if (!makers.length || makers.length !== lines.length || makers.some((m) => !from.has(m[2]))) return this.error('src/three/models/index.ts has a line that is not read here');
-      return `export const files = {${makers.map((m) => `${JSON.stringify(m[1])}: () => import(${JSON.stringify(fileURLToPath(new URL(`./src/three/models/${from.get(m[2])}.ts`, import.meta.url)))}).then((m) => m.${m[3]})`).join(',\n')}};`;
+      const used = [...new Set(makers.map((m) => m[2]))], at = (file: string) => JSON.stringify(fileURLToPath(new URL(`./src/three/models/${from.get(file)}.ts`, import.meta.url)));
+      return `${used.map((file) => `const ${file} = () => import(${at(file)});`).join('\n')}\nexport const halls = [${used.join(', ')}];\nexport const files = {${makers.map((m) => `${JSON.stringify(m[1])}: () => ${m[2]}().then((m) => m.${m[3]})`).join(',\n')}};`;
     },
   };
 }

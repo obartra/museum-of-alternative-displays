@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import type { Built } from './kit';
-import { files } from 'virtual:models';
+import { files, halls } from 'virtual:models';
 
 /**
  * The makers of the models, fetched a hall at a time. All seventy together are the largest script of the site, and the page
@@ -16,12 +16,12 @@ export const makerOf = async (id: string): Promise<Maker> => {
 
 let asked = false;
 /**
- * Fetch the rest, once the visitor has what they came for: one after another, whenever the page has nothing better to do. The
- * next piece then opens as fast as if all had come at once, also where the line has gone meanwhile. Not for a visitor who saves data.
+ * Fetch the rest, as soon as what the visitor came for has come down the line: the graphics card is still busy with it then, and the
+ * line is not. The next piece opens as fast as if all had come at once, also where the line has gone meanwhile. Not for a visitor who
+ * saves data. What fails is asked for again when it is needed.
  */
 export function fetchRest(): void {
   if (asked || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
   asked = true;
-  const idle = () => new Promise<void>((done) => { if ('requestIdleCallback' in window) window.requestIdleCallback(() => done(), { timeout: 4000 }); else setTimeout(done, 400); });
-  void (async () => { for (const get of Object.values(files)) { await idle(); await get().catch(() => undefined); } })();
+  for (const get of halls) void get().catch(() => { asked = false; });
 }

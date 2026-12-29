@@ -901,6 +901,7 @@ ${step === undefined ? '' : visitBand(step)}
       stage.setLights(lightsOn, true);
       if (!hot) {
         // the still picture stays until the live one can show all that it shows, the town and the mountain too
+        void stage.ready.then(fetchRest);
         await Promise.all([stage.warm(), stage.whole()]);
         if (!alive) return;
         // the switch may have been thrown meanwhile
@@ -914,7 +915,7 @@ ${step === undefined ? '' : visitBand(step)}
       requestAnimationFrame(() => {
         if (!alive) return;
         cv.classList.add('is-live');
-        window.setTimeout(() => { if (alive) still.hidden = true; fetchRest(); }, 420);
+        window.setTimeout(() => { if (alive) still.hidden = true; }, 420);
       });
       if (hot) box.classList.add('is-hot');
       for (const b of views.querySelectorAll<HTMLButtonElement>('button')) b.disabled = !!b.dataset.view && !stage.look.hasView(b.dataset.view);
@@ -945,7 +946,7 @@ ${step === undefined ? '' : visitBand(step)}
       }
     } catch {
       fail(t('stage.fail.load'));
-    } finally { window.setTimeout(there, 1000); }
+    } finally { there(); }
   };
 
   wrap.addEventListener('click', (e) => {

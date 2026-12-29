@@ -399,7 +399,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       void xr?.isSessionSupported('immersive-vr').then((yes) => { if (yes && !closed) vrBtn.hidden = false; }, () => undefined);
     } catch {
       fail(t('walk.fail'));
-    } finally { window.setTimeout(there, 1000); }
+    } finally { there(); }
   };
 
   // Full view takes one step in the browser's history, so the back button of a phone closes it and stays on the page.
