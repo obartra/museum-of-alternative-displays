@@ -751,14 +751,14 @@ msgstr "회전 대칭"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "빨간 필터가 화면 앞을 지나갑니다. 다음 빨간 필터가 오려면 바퀴가 한 바퀴의 얼마만큼 돌아야 할까요? ‘바퀴 천천히 돌리기’를 선택하세요. 바퀴의 중심을 사이에 두고 빨간색의 정반대에는 어떤 색이 있나요?"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "빨간 필터가 화면 앞을 지나갑니다. 빨간색이 다시 오려면 바퀴가 한 바퀴의 얼마만큼 돌아야 할까요? ‘바퀴 천천히 돌리기’를 선택하세요. 필터의 수를 세어 보세요. 다음 색이 오려면 한 바퀴의 얼마만큼 돌아야 하나요?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "색마다 필터가 1개씩 있다고 생각하면 한 바퀴를 돌아야 할 것 같습니다. 바퀴살 사이의 6칸을 세어 보세요. 마주 보는 부채꼴의 색은 같습니다. 반 바퀴 만에 빨간색이 돌아오므로 한 바퀴에 모든 색이 순서대로 2번씩 나타납니다."
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "빨간색이 돌아오려면 한 바퀴를 다 돌아야 합니다. 필터는 색마다 1개씩 모두 3개이므로 3분의 1바퀴를 돌면 다음 색이 옵니다. 색이 없다면 바퀴는 한 바퀴 도는 동안 3번 똑같아 보입니다. 색이 있어서 그렇게 겹치지 않습니다. 1942년 특허에서는 화면 3장마다 바퀴가 한 바퀴 돌고, 필터마다 화면이 1장씩 지나갑니다."
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
