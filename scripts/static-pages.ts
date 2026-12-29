@@ -317,7 +317,7 @@ ${teacherLink ? `<p>${teacherLink} · ${esc(w.ui('teach.about'))}</p>` : ''}
 <h2>${esc(w.ui('about.piece'))}</h2><p>${esc(w.ui('about.piece.1'))}</p>
 <h2>${esc(w.ui('about.sourced'))}</h2><p>${esc(w.ui('about.sourced.1'))}</p><p>${esc(w.ui('about.sourced.3'))}</p>
 <h2>${esc(w.ui('about.pictures'))}</h2><p>${esc(w.ui('about.pictures.1'))}</p><p>${esc(w.ui('about.pictures.2'))}</p><p>${esc(w.ui('about.pictures.archive'))}</p>
-<h2>${esc(w.ui('about.room'))}</h2><p>${esc(w.ui('about.room.1'))}</p><p>${esc(w.ui('about.room.2'))}</p><p>${esc(w.ui('about.room.3'))}</p>
+<h2>${esc(w.ui('about.view'))}</h2><p>${esc(w.ui('about.view.1'))}</p>
 <h2>${esc(w.ui('about.corrections'))}</h2><p>${rich(w.ui('about.corrections.1'), { a: `${REPO}/issues`, b: REPO })}</p>
 <h2>${esc(w.ui('about.helped'))}</h2>${helped.map((x) => `<p>${rich(w.ui(x.key), { a: x.url })}</p>`).join('')}
 <h2>${esc(w.ui('about.licence'))}</h2><p>${rich(w.ui('about.licence.1', { name: AUTHOR }), { a: LICENCE })}</p><p>${esc(w.ui('about.licence.2'))}</p>

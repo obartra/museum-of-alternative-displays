@@ -3208,8 +3208,8 @@ msgstr "La colección, sus fuentes y sus créditos."
 #: interface
 #. About page.
 msgctxt "ui.about.says"
-msgid "What counts as a piece, where every date and name comes from, how the models and the building were made, and the licence the museum is shared under."
-msgstr "Qué cuenta como pieza, de dónde sale cada fecha y cada nombre, cómo se hicieron los modelos y el edificio, y con qué licencia se comparte el museo."
+msgid "What counts as a piece, where every date and name comes from, how the models were made, and the licence the museum is shared under."
+msgstr "Qué cuenta como pieza, de dónde sale cada fecha y cada nombre, cómo se hicieron los modelos y con qué licencia se comparte el museo."
 
 #: interface
 #. About page.
@@ -3339,27 +3339,15 @@ msgstr "Tipografías: Sofia Sans y Sofia Sans Extra Condensed, de Lettersoup, y 
 
 #: interface
 #. About page.
-msgctxt "ui.about.room"
-msgid "The building"
-msgstr "El edificio"
+msgctxt "ui.about.view"
+msgid "The view from the windows"
+msgstr "La vista desde los ventanales"
 
 #: interface
 #. About page.
-msgctxt "ui.about.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "El museo es un solo edificio de siete salas, cada una abierta a la siguiente. Tiene paredes blancas, un suelo de hormigón pulido en el que se refleja lo que tiene encima y unos ventanales altos que miran, por encima de un pueblo, hacia una montaña. Cada pieza descansa sobre un bloque de hormigón moldeado, con el número de su sala marcado en el propio hormigón."
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One key, Make it dark, turns day into night."
-msgstr "Nada ilumina las salas salvo las ventanas: el sol de día, y la luna y el pueblo de noche. Un botón, «Hacer de noche», convierte el día en noche."
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.3"
-msgid "The building is imagined. The view from its windows is of a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "El edificio es imaginado. La vista desde sus ventanales es de un lugar real: Manresa, con Montserrat al fondo, tomada de un modelo 3D hecho con mapas y levantamientos públicos. La montaña aparece el doble de grande de como se ve desde allí."
+msgctxt "ui.about.view.1"
+msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
+msgstr "La ciudad que se ve desde los ventanales es un lugar real: Manresa, con Montserrat al fondo, tomada de un modelo 3D hecho con mapas y levantamientos públicos. La montaña aparece el doble de grande de como se ve desde allí."
 
 #: interface
 #. The hall in 3D.

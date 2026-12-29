@@ -3206,8 +3206,8 @@ msgstr "コレクションと、その出典とクレジットについて。"
 #: interface
 #. About page.
 msgctxt "ui.about.says"
-msgid "What counts as a piece, where every date and name comes from, how the models and the building were made, and the licence the museum is shared under."
-msgstr "何を一つの展示品と数えるか、日付や名前の出典、モデルと建物のつくり方、そして博物館を共有するためのライセンスについて。"
+msgid "What counts as a piece, where every date and name comes from, how the models were made, and the licence the museum is shared under."
+msgstr "何を一つの展示品と数えるか、日付や名前の出典、モデルのつくり方、そして博物館を共有するためのライセンスについて。"
 
 #: interface
 #. About page.
@@ -3337,27 +3337,15 @@ msgstr "書体：Lettersoup の Sofia Sans と Sofia Sans Extra Condensed、Para
 
 #: interface
 #. About page.
-msgctxt "ui.about.room"
-msgid "The building"
-msgstr "建物"
+msgctxt "ui.about.view"
+msgid "The view from the windows"
+msgstr "窓からの眺め"
 
 #: interface
 #. About page.
-msgctxt "ui.about.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "博物館は、七つの展示室が順につながる一棟の建物です。壁は白く、磨いたコンクリートの床はその上に立つものを映し、高い窓からは町とその向こうの山が見えます。展示品はどれも打ち放しコンクリートの台座に載っていて、台座には展示室の番号が型で刻まれています。"
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One key, Make it dark, turns day into night."
-msgstr "展示室を照らすのは窓の光だけです。昼は太陽、夜は月と町の明かりです。「暗くする」のボタン一つで、昼が夜に変わります。"
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.3"
-msgid "The building is imagined. The view from its windows is of a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "建物は架空のものです。窓からの眺めは実在の場所、マンレザの町とその向こうのモンセラート山で、公開されている地図と測量データから作った3Dモデルを写したものです。山は、そこから見える大きさの2倍に描いてあります。"
+msgctxt "ui.about.view.1"
+msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
+msgstr "窓の外の町は実在の場所、マンレザとその向こうのモンセラート山で、公開されている地図と測量データから作った3Dモデルを写したものです。山は、そこから見える大きさの2倍に描いてあります。"
 
 #: interface
 #. The hall in 3D.

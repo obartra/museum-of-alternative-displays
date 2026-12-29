@@ -383,6 +383,13 @@ export class Stands {
 
   /** Whether the model of this piece is on its block. */
   holds(id: string): boolean { return !!this.byId.get(id)?.built; }
+  /** Have the model of this piece stand there at once, and not come up from its picture. False if there is no model of it yet: then one is made without delay. */
+  show(id: string): boolean {
+    const s = this.byId.get(id);
+    if (!s?.built || s.state !== 'live') { this.tick = 0; return false; }
+    if (s.fade) { s.fade = 0; this.stale = true; }
+    return true;
+  }
   /** How far the model of this piece is into its own time. */
   clockOf(id: string): number | undefined { const s = this.byId.get(id); return s?.built && this.since - s.born; }
   /** Hand the model of this piece over to the room of a single piece. */

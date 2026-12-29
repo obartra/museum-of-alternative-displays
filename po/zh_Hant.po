@@ -3201,8 +3201,8 @@ msgstr "館藏、資料來源與署名。"
 #: interface
 #. About page.
 msgctxt "ui.about.says"
-msgid "What counts as a piece, where every date and name comes from, how the models and the building were made, and the licence the museum is shared under."
-msgstr "什麼算一件展品，每個日期和名字出自哪裡，模型和建築是怎樣做的，以及博物館以什麼授權條款分享。"
+msgid "What counts as a piece, where every date and name comes from, how the models were made, and the licence the museum is shared under."
+msgstr "什麼算一件展品，每個日期和名字出自哪裡，模型是怎樣做的，以及博物館以什麼授權條款分享。"
 
 #: interface
 #. About page.
@@ -3332,27 +3332,15 @@ msgstr "字型：Lettersoup的Sofia Sans和Sofia Sans Extra Condensed，ParaType
 
 #: interface
 #. About page.
-msgctxt "ui.about.room"
-msgid "The building"
-msgstr "這座建築"
+msgctxt "ui.about.view"
+msgid "The view from the windows"
+msgstr "窗外的景色"
 
 #: interface
 #. About page.
-msgctxt "ui.about.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "博物館是一座建築，裡面有七個展廳，一個連著一個。建築有白色的牆、拋光的混凝土地面和高高的窗戶，地面映出立在上面的東西。從窗戶望出去，隔著一座小鎮，可以看見一座山。每件展品立在一塊澆鑄的混凝土台座上，台座上鑄著所屬展廳的編號。"
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One key, Make it dark, turns day into night."
-msgstr "展廳裡只靠窗戶採光：白天是太陽，夜裡是月亮和小鎮的燈火。一個「變暗」按鈕，把白天變成黑夜。"
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.3"
-msgid "The building is imagined. The view from its windows is of a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "這座建築是想像出來的。窗外卻是真實的地方：曼雷薩，背後是蒙塞拉特山，取自用公開地圖和測繪資料製作的三維模型。山畫得有從那裡看到的兩倍大。"
+msgctxt "ui.about.view.1"
+msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
+msgstr "窗外的城鎮是真實的地方：曼雷薩，背後是蒙塞拉特山，取自用公開地圖和測繪資料製作的三維模型。山畫得有從那裡看到的兩倍大。"
 
 #: interface
 #. The hall in 3D.

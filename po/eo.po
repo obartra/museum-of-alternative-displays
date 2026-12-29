@@ -3208,8 +3208,8 @@ msgstr "La kolekto, ĝiaj fontoj kaj ĝiaj atribuoj."
 #: interface
 #. About page.
 msgctxt "ui.about.says"
-msgid "What counts as a piece, where every date and name comes from, how the models and the building were made, and the licence the museum is shared under."
-msgstr "Kio estas eksponaĵo, de kie venas ĉiu dato kaj ĉiu nomo, kiel la modeloj kaj la konstruaĵo estis faritaj, kaj sub kiu permesilo la muzeo estas kunhavigata."
+msgid "What counts as a piece, where every date and name comes from, how the models were made, and the licence the museum is shared under."
+msgstr "Kio estas eksponaĵo, de kie venas ĉiu dato kaj ĉiu nomo, kiel la modeloj estis faritaj, kaj sub kiu permesilo la muzeo estas kunhavigata."
 
 #: interface
 #. About page.
@@ -3339,27 +3339,15 @@ msgstr "Tiparoj: Sofia Sans kaj Sofia Sans Extra Condensed de Lettersoup, PT Mon
 
 #: interface
 #. About page.
-msgctxt "ui.about.room"
-msgid "The building"
-msgstr "La konstruaĵo"
+msgctxt "ui.about.view"
+msgid "The view from the windows"
+msgstr "La vido el la fenestroj"
 
 #: interface
 #. About page.
-msgctxt "ui.about.room.1"
-msgid "The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block."
-msgstr "La muzeo estas unu konstruaĵo kun sep haloj, el kiuj ĉiu malfermiĝas al la sekva. Ĝi havas blankajn murojn, poluritan betonan plankon, kiu spegulas tion, kio staras sur ĝi, kaj altajn fenestrojn, kiuj rigardas trans urbeton al monto. Ĉiu eksponaĵo staras sur bloko el muldita betono, kun la numero de sia halo muldita en la blokon."
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.2"
-msgid "Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One key, Make it dark, turns day into night."
-msgstr "Nenio lumigas la halojn krom la fenestroj: la suno tage, kaj la luno kaj la urbeto nokte. Unu butono, Mallumigi, ŝanĝas la tagon en nokton."
-
-#: interface
-#. About page.
-msgctxt "ui.about.room.3"
-msgid "The building is imagined. The view from its windows is of a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "La konstruaĵo estas elpensita. La vido el ĝiaj fenestroj montras veran lokon: Manresa, kun Montserrat malantaŭe, prenitan el 3D-modelo farita laŭ publikaj mapoj kaj mezuroj. La monto estas desegnita duoble pli granda, ol ĝi aspektas de tie."
+msgctxt "ui.about.view.1"
+msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
+msgstr "La urbo ekster la fenestroj estas vera loko: Manresa, kun Montserrat malantaŭe, prenita el 3D-modelo farita laŭ publikaj mapoj kaj mezuroj. La monto estas desegnita duoble pli granda, ol ĝi aspektas de tie."
 
 #: interface
 #. The hall in 3D.

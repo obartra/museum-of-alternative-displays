@@ -142,7 +142,7 @@ export const en = {
   'depot.says': 'Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture.',
 
   'about.lead': 'The collection, its sources and its credits.',
-  'about.says': 'What counts as a piece, where every date and name comes from, how the models and the building were made, and the licence the museum is shared under.',
+  'about.says': 'What counts as a piece, where every date and name comes from, how the models were made, and the licence the museum is shared under.',
   'about.began': 'Where it began',
   'about.began.1': "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015.",
   'about.piece': 'What counts as a piece',
@@ -164,10 +164,8 @@ export const en = {
   'about.removal': 'Request portrait removal',
   'about.removal.1': "To request removal, email {email} with the person’s name or page link. We’ll promptly take the portrait down while we review your request.",
   'about.thanks': "Typefaces: Sofia Sans and Sofia Sans Extra Condensed by Lettersoup, PT Mono by ParaType.",
-  'about.room': 'The building',
-  'about.room.1': 'The museum is one building of seven halls, each opening into the next. It has white walls, a polished concrete floor that mirrors what stands on it, and tall windows that look across a town to a mountain. Each piece stands on a block of cast concrete, with the number of its hall cast into the block.',
-  'about.room.2': 'Nothing lights the halls but the windows: the sun by day, and the moon and the town by night. One key, Make it dark, turns day into night.',
-  'about.room.3': 'The building is imagined. The view from its windows is of a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there.',
+  'about.view': 'The view from the windows',
+  'about.view.1': 'The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there.',
 
   'walk.near': 'Look closer',
   'walk.vr': 'Enter with a headset',

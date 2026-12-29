@@ -30,6 +30,12 @@ doorway between each and the next and the same windows down one side. Every piec
 hall. A visitor comes in through the door, steps up to a piece and steps back. A phone has a lighter
 version of the hall. [The interface](interface.md) says how the screens and the keys work.
 
+From one piece to another nobody is carried through the hall, since most of those ways would be half
+turns. The next view fades in over the one before in 0.45 seconds and slides its last half metre into
+place, from the right on the way on and from the left on the way back (`LEAN` in `gallery.ts`). That
+holds for Next and Previous, for a piece that is chosen, and for the stops of a tour. Going to
+a hall or to a place on the floor is still a walk. Whoever asked for less motion gets a plain cut.
+
 ## Rules of the collection
 
 - A piece is a principle, never a product. A product is named only when it was the first
@@ -91,7 +97,7 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/lights.ts` | Day and night as the visitor chose it, and the still pictures that follow the sky. |
 | `src/power.ts` | Low power, less motion, and whether 3D may start by itself. |
 | `src/door-signs.ts` | The names on the signs of the door picture, in the visitor's language. `scripts/door.mjs` takes the picture. |
-| `src/three/walk/` | The long hall and the visitor in it. `plan.ts` is the floor plan and the way round the blocks, `hall.ts` the building, `stands.ts` the blocks and what stands on them, `gallery.ts` the walking and the stepping up to a piece, `vr.ts` the headset. |
+| `src/three/walk/` | The long hall and the visitor in it. `plan.ts` is the floor plan and the way round the blocks, `hall.ts` the building, `stands.ts` the blocks and what stands on them, `gallery.ts` the walking and the stepping up to a piece, `leaving.ts` the view that fades on the way to the next one, `vr.ts` the headset. |
 | `public/cutouts/` | Each piece photographed alone on its block from three sides, by day and by night, and a sheet of the same pictures small. In the walk only the few pieces nearest the visitor are models. The rest are these pictures, stood upright and turned to the visitor. Made by `scripts/cutouts.mjs`, with `public/walk-*.webp`, the hall from its door. |
 | `src/three/ar.ts` | A piece in the visitor's own room: built again at table size and shown through the browser's own room view (WebXR), where there is one. |
 | `src/three/vista.ts` | What the windows look out on: the sky, and Manresa with Montserrat behind it. The land is three small pictures in `src/three/window/`, put together again for the hour, with traffic, mist and lamps. |
