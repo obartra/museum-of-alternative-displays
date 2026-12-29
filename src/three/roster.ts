@@ -25,5 +25,6 @@ let asked = false;
 export function fetchRest(): void {
   if (asked || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
   asked = true;
-  for (const get of halls) void get().catch(() => { asked = false; });
+  // one hall after the other: a phone needs a moment to read each, and the visitor is looking about by now
+  void (async () => { for (const get of halls) { await get().catch(() => { asked = false; }); await new Promise((r) => setTimeout(r, 50)); } })();
 }
