@@ -50,6 +50,6 @@ export const glows: Record<string, number> = {
   'reflection-hologram': 0xffe2b4,
   'head-mounted': 0x9fc0ff,
   'retinal-display': 0xff5040,
-  'cave': 0xb0a8ff,
+  'cave': 0x8a7cff,
   'head-up': 0x40ff70,
 };
