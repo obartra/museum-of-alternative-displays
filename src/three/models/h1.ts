@@ -1465,7 +1465,7 @@ export function ferrofluidDisplay(): Built {
   // Laid out to figures 1 and 2 of US patent 3,972,595, turned a quarter so that the registers run from left to right.
   // Round the edge of a flat cell of clear liquid goes a reservoir, walled off by a rib with two openings. Inside it lie
   // the registers, one to a row. The clock stands on two lines, so that the cell can be nearly square, as it is drawn there.
-  const C = 15, R = 16, P = 0.0768, W = (C + 9.4) * P, H = 22.4 * P, Y = 1.32, X0 = 0.5 * P;
+  const C = 15, R = 16, P = 0.0768, W = (C + 9.4) * P, H = 22.4 * P, Y = 1.32, X0 = 0.1 * P;
   // The reservoir's own track: how large it is, the round of its corners, and how far its teeth reach on either side.
   const RW = W - 0.297, RH = 1.43, RC = 0.19, REACH = 0.052, CORNER = 0.3;
   const caseMat = M.dark(), steelMat = M.steel(), brassMat = M.brass(), Q = Math.PI / 2;
@@ -1523,6 +1523,8 @@ export function ferrofluidDisplay(): Built {
   // the stepping motor that turns it, on its own pillar
   frame.add(G.rod([0, Y, -0.13], [0, Y, -0.2], 0.022, steelMat, 12), G.box(0.3, 0.3, 0.2, caseMat, [0, Y, -0.29], 0.01), G.box(0.32, 0.32, 0.016, steelMat, [0, Y, -0.196], 0));
   frame.add(G.box(0.2, Y - 0.24, 0.05, steelMat, [0, (Y - 0.15 + 0.085) / 2, -0.36], 0), G.box(0.05, Y - 0.24, 0.12, steelMat, [0, (Y - 0.15 + 0.085) / 2, -0.29], 0), G.box(0.34, 0.02, 0.3, steelMat, [0, 0.095, -0.32], 0));
+  // a shelf at the head of the pillar takes the motor, bolted through its foot
+  frame.add(G.box(0.4, 0.016, 0.22, steelMat, [0, Y - 0.158, -0.29], 0), ...[-1, 1].flatMap((x) => [G.box(0.05, 0.05, 0.2, steelMat, [x * 0.17, Y - 0.127, -0.29], 0), G.cyl(0.013, 0.012, brassMat, [x * 0.183, Y - 0.096, -0.24], 6), G.cyl(0.013, 0.012, brassMat, [x * 0.183, Y - 0.096, -0.34], 6)]));
   for (const x of [-1, 1]) for (const z of [-0.21, -0.43]) frame.add(G.cyl(0.016, 0.014, caseMat, [x * 0.14, 0.112, z], 6));
   for (const x of [-1, 1]) for (const y of [-1, 1]) frame.add(G.cyl(0.012, 0.01, brassMat, [x * 0.125, Y + y * 0.125, -0.392], 8).rotateX(Q));
   // The driver, which turns the magnet and works the switches, with its lead to the wall.
@@ -1565,7 +1567,7 @@ export function ferrofluidDisplay(): Built {
   // At the left of each row stand its generator, which pinches a drop off the stock at every turn, and its switch: a
   // loop in a conductor, which lets the drop into the row or sends it back. At the right the row gives its drops back.
   const wireMat = M.copper(0);
-  const GX = xAt(0) - 1.95 * P, SX = xAt(0) - 0.95 * P, EX = xAt(C - 1) + 0.95 * P;
+  const GX = xAt(0) - 1.3 * P, SX = xAt(0) - P, EX = xAt(C - 1) + 0.95 * P;
   for (let r = 0; r < R; r++) {
     const y = yAt(r);
     returns.add(G.box(0.01, P * 0.84, 0.004, returnMat, [GX, y, 0.0305], 0));
