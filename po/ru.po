@@ -746,14 +746,14 @@ msgstr "Поворотная симметрия"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "Перед экраном проходит красный фильтр. Какую часть оборота, по вашему мнению, сделает колесо до появления следующего красного фильтра? Выберите «Поверните колесо медленно». Посмотрите на противоположную сторону колеса через его центр. Какой цвет находится напротив красного?"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "Перед экраном проходит красный фильтр. Какую часть оборота, по вашему мнению, сделает колесо, прежде чем вернётся красный? Выберите «Поверните колесо медленно». Сосчитайте фильтры. Через какую часть оборота появляется следующий цвет?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "Если представить по 1 фильтру каждого цвета, напрашивается полный оборот. Сосчитайте 6 промежутков между спицами. Противоположные секторы одного цвета. Красный возвращается через пол-оборота, так что за оборот проходят 2 полных цикла цветов."
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "Красному нужен полный оборот. На колесе 3 фильтра, по 1 каждого цвета, поэтому следующий цвет появляется через треть оборота. Без цветов колесо выглядело бы одинаково 3 раза за оборот. Цвета нарушают это совпадение. В патенте 1942 года колесо делает один оборот на каждые 3 изображения, по 1 через каждый фильтр."
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
