@@ -1,3 +1,4 @@
+import { caughtUp } from './card';
 import { THREE } from './kit';
 
 /** The layer on which only the camera of a rehearsal looks. Nothing else in the museum uses layers. */
@@ -8,10 +9,9 @@ let hidden: { target: THREE.WebGLRenderTarget; camera: THREE.PerspectiveCamera }
 const known = new WeakSet<THREE.Material>();
 
 type Drawn = THREE.Mesh | THREE.Points | THREE.Line;
-const next = () => new Promise<void>((done) => { const t = setTimeout(done, 120); requestAnimationFrame(() => { clearTimeout(t); done(); }); });
 
 /**
- * Draw each surface of a scene once, a few to a frame, where nobody sees it. Compiling its code beforehand is not enough:
+ * Draw each surface of a scene once, a few at a time, where nobody sees it. Compiling its code beforehand is not enough:
  * a graphics card finishes that work, and is handed the pictures and shapes, only when a surface is first drawn. When all
  * of them are drawn first in the same frame, the page stands still until the last one is done.
  *
@@ -66,15 +66,14 @@ export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     }
     for (const m of some) for (const x of Array.isArray(m.material) ? m.material : [m.material]) known.add(x);
   });
-  // More to a frame while the frames come as quickly as this screen ever shows them, fewer after one that was held up. What is
-  // quick is measured and not assumed: a phone that spares its battery shows thirty a second. And never so few that it takes
-  // more than a dozen frames, which would cost a visitor on such a phone more than it saves
-  const least = Math.ceil(todo.length / 12);
-  for (let i = 0, some = Math.max(2, least), last = performance.now(), pace = 34; i < todo.length && !renderer.xr.isPresenting; ) {
+  // More at a time while the card is quick with them, fewer after some that took it long, so that the hall goes on being drawn in
+  // between. And never so few that it takes more than sixteen turns, which would cost a visitor on a slow phone more than it saves
+  const least = Math.ceil(todo.length / 16);
+  for (let i = 0, some = Math.max(2, least); i < todo.length && !renderer.xr.isPresenting; ) {
+    const t = performance.now();
     draw(todo.slice(i, i + some)); i += some;
-    await next();
-    const now = performance.now(), gap = now - last; last = now;
-    pace = Math.max(6, Math.min(pace, gap));
-    some = Math.max(least, gap > pace + 34 ? some >> 1 : gap < pace * 1.6 ? Math.min(16, some * 2) : some);
+    await caughtUp(renderer, 500);
+    const took = performance.now() - t;
+    some = Math.max(least, took > 40 ? some >> 1 : took < 20 ? Math.min(16, some * 2) : some);
   }
 }

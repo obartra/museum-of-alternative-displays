@@ -35,6 +35,13 @@ export class Engine {
     this.canvas.className = dress;
   }
 
+  /** Have the canvas fill this box, as finely as the screen shows, or as a phone can carry. */
+  size(box: HTMLElement, lite: boolean, thrift = 1): { W: number; H: number } {
+    const W = Math.max(1, box.clientWidth), H = Math.max(1, box.clientHeight), ratio = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2) * thrift, now = this.renderer.getSize(new THREE.Vector2());
+    if (now.x !== W || now.y !== H || this.renderer.getPixelRatio() !== ratio) { this.renderer.setPixelRatio(ratio); this.renderer.setSize(W, H, false); }
+    return { W, H };
+  }
+
   /** Whether this piece is made already, wherever it stands. */
   has(id: string): boolean { return this.pool.has(id) || !!this.gallery?.stands.holds(id); }
 }

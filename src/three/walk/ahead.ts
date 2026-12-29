@@ -1,3 +1,4 @@
+import { caughtUp } from '../card';
 import { engine } from '../engine';
 import { openGallery, type Gallery, type GalleryOptions } from './gallery';
 import { shareOfSky, slab } from './hall';
@@ -16,11 +17,13 @@ export async function prepareHall(o: GalleryOptions, into: HTMLElement, wanted: 
   const on = engine();
   if (!on.gallery) {
     const lite = o.lite ?? matchMedia('(pointer: coarse)').matches;
+    // the canvas has its size before anything is asked of the graphics card. To change it later, the page has to wait until the card has done all that it was asked before
+    on.size(into, lite);
     for (const work of [shareOfSky, () => slab(lite), concrete]) { await breath(); if (!wanted()) return; work(); }
     await breath(); if (!wanted()) return;
   }
   const hall = openGallery(o), hot = hall.stood;
-  await breath(); if (!wanted()) return;
+  await caughtUp(on.renderer); if (!wanted()) return;
   hall.attach(into);
   if (hot) { hall.start(); return hall; }
   hall.waiting = true;

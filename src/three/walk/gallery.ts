@@ -1,6 +1,7 @@
 import { Daylight, theSky } from '../../daylight';
 import { THREE } from '../kit';
 import { engine, type Engine } from '../engine';
+import { caughtUp, sent, type Sent } from '../card';
 import { rehearse } from '../rehearse';
 import { Look } from '../look';
 import { OUTSIDE, TOP } from '../room';
@@ -219,7 +220,7 @@ export class Gallery {
   }
   /** Have the shaders of the hall built off the main thread where the browser can, and draw each surface once out of sight, so that the first picture does not hold up the page. */
   async warm(): Promise<void> {
-    try { await this.renderer.compileAsync(this.scene, this.camera); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
+    try { await this.renderer.compileAsync(this.scene, this.camera); await caughtUp(this.renderer); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
   }
   /**
    * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model nearest
@@ -764,7 +765,7 @@ export class Gallery {
     // at rest, with nothing running and the light settled, there is nothing new to draw: spare the battery,
     // and look again a few times a second in case a picture has arrived since
     if (!force && !alive && --this.owed < 0 && ++this.beat % 20) return;
-    if (this.hidden && !this.done) { this.owed = Math.max(this.owed, 1); return; }
+    if (this.hidden && this.before && !this.before.done()) { this.owed = Math.max(this.owed, 1); return; }
     this.stands.fresh = false;
     this.draw(alive);
   }
@@ -785,7 +786,7 @@ export class Gallery {
     if (this.stands.stale || (alive && ++this.frames % every === 0)) { this.renderer.shadowMap.needsUpdate = true; this.stands.stale = false; }
     this.eyeful(cam);
     this.cost = performance.now() - t0; this.drew = true;
-    if (this.hidden) { const gl = this.renderer.getContext() as WebGL2RenderingContext; this.fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); }
+    this.before = this.hidden ? sent(this.renderer) : undefined;
   }
 
   /**
@@ -809,11 +810,7 @@ export class Gallery {
 
   resize(): void {
     if (this.vr?.active || !this.here_) return;
-    const el = this.canvas.parentElement ?? this.canvas;
-    const W = Math.max(1, el.clientWidth), H = Math.max(1, el.clientHeight), aspect = W / H;
-    const ratio = Math.min(window.devicePixelRatio || 1, this.o.lite && !this.close ? 1.5 : 2) * this.thrift;
-    const now = this.renderer.getSize(new THREE.Vector2());
-    if (now.x !== W || now.y !== H || this.renderer.getPixelRatio() !== ratio) { this.renderer.setPixelRatio(ratio); this.renderer.setSize(W, H, false); }
+    const { W, H } = this.engine.size(this.canvas.parentElement ?? this.canvas, !!this.o.lite && !this.close, this.thrift), aspect = W / H;
     // a tall window is a narrow view: widen the lens, and stand further back from a piece
     // and a very wide window is not a wider lens, which would stretch what is at its edges: it shows less above and below
     const fov = Math.min(THREE.MathUtils.clamp(2 * THREE.MathUtils.radToDeg(Math.atan(0.5 / aspect)), 50, 74), 2 * THREE.MathUtils.radToDeg(Math.atan(1.11 / aspect)));
@@ -836,18 +833,8 @@ export class Gallery {
   /** Nobody sees the hall yet: a still picture is before it. Until the visitor walks in the models keep still, and it is drawn only when something in it has changed. */
   set waiting(on: boolean) { this.hidden = on; this.canvas.inert = on; this.owed = 4; }
   private hidden = false;
-  /**
-   * Whether the graphics card has finished the picture before. Nothing waits for a picture that is not shown, and so nothing keeps
-   * the page from sending off the next one: a slow card would still be busy with all of them when the visitor walks in.
-   */
-  private get done(): boolean {
-    if (!this.fence) return true;
-    const gl = this.renderer.getContext() as WebGL2RenderingContext;
-    if (gl.getSyncParameter(this.fence, gl.SYNC_STATUS) !== gl.SIGNALED && !gl.isContextLost()) return false;
-    gl.deleteSync(this.fence); this.fence = null;
-    return true;
-  }
-  private fence: WebGLSync | null = null;
+  /** The picture before, on its way through the graphics card. Nothing waits for a picture that is not shown, and so nothing else keeps the page from sending off the next one: a slow card would still be busy with all of them when the visitor walks in. */
+  private before?: Sent;
   private get still(): boolean { return this.paused || this.hidden; }
   /** Whether the hall has been up before: then there is nothing in it to get ready. */
   stood = false;
