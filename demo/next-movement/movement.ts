@@ -23,7 +23,7 @@ const orderOf = (idea: number): Order => (idea === 1 ? 'row' : idea === 4 ? 'bel
 
 /** What this needs to reach inside the hall for. */
 interface Inside {
-  x: number; z: number; yaw: number; pitch: number;
+  rig: THREE.Group; x: number; z: number; yaw: number; pitch: number;
   zoom: number; zoomWant: number; baseFov: number; back: number; owed: number; aimed: number;
   glide?: { pts: [number, number][]; at: number[]; len: number; t: number; T: number; yaw0: number; yaw1: number; pitch0: number; pitch1: number };
   here: { hall: number; piece?: string }; on: number; nearest: number; seer: THREE.PerspectiveCamera;
@@ -82,6 +82,8 @@ export class Movement {
     const g = this.g = gallery as unknown as Inside;
     this.blocks = new Blocks(gallery.stands, gallery.hall, words);
     this.own = { advance: g.advance.bind(g), locate: g.locate.bind(g), goPiece: g.goPiece.bind(g), eyeful: g.eyeful.bind(g), resize: g.resize.bind(g), step: g.step.bind(g) };
+    // the hall learns where the eye is from the frame before. After a cut that is somewhere else, and a picture would face the wrong way for a frame
+    const pose = g.pose.bind(g); g.pose = () => { pose(); g.rig.updateMatrixWorld(true); };
     g.advance = (dt) => this.advance(dt);
     g.locate = () => this.locate();
     g.goPiece = (id) => this.go(plan.placeOf(id)!.no);
@@ -99,7 +101,7 @@ export class Movement {
     const sheet = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
       uniforms: u, transparent: true, depthTest: false, depthWrite: false, toneMapped: false,
       vertexShader: 'varying vec2 at; void main() { at = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-      fragmentShader: 'uniform sampler2D t; uniform float k, by; varying vec2 at; void main() { gl_FragColor = vec4(texture2D(t, at + vec2(by, 0.0)).rgb, k); }',
+      fragmentShader: 'uniform sampler2D t; uniform float k, by; varying vec2 at; void main() { float x = at.x + by, edge = by == 0.0 ? 1.0 : smoothstep(0.0, 0.08, min(x, 1.0 - x)); gl_FragColor = vec4(texture2D(t, vec2(x, at.y)).rgb, k * edge); }',
     }));
     sheet.frustumCulled = false; scene.add(sheet);
     this.veil = { scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), u };
