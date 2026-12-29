@@ -155,9 +155,15 @@ function figures(text: string): ReturnType<typeof dots> {
   return { ...d, on: (x, y) => d.on(x, y) && !stroke.has(x * 10 + y) };
 }
 
-/** The pins of a mains plug, pointing along x from its body: two flat ones side by side in z, and the round one for the earth below them. */
-function blades(w: number, h: number, d: number, mat: THREE.Material, p: V3): THREE.Group {
-  return G.group(...[-1, 1].map((s) => G.box(w, h, d * 0.18, mat, [p[0], p[1] + h * 0.25, p[2] + s * d * 0.36], 0)), G.rod([p[0] - w / 2, p[1] - h * 0.55, p[2]], [p[0] + w / 2, p[1] - h * 0.55, p[2]], h * 0.22, mat, 5));
+/**
+ * A lead that goes down into the stand through a steel grommet, to where the mains and the signal come from: every piece
+ * here is running, and none has a plug lying about. The last of the points is the middle of the grommet, on the stand.
+ */
+function sunk(pts: V3[], r: number, lead: THREE.Material, ring: THREE.Material, radial = 5): THREE.Object3D[] {
+  const [x, y, z] = pts[pts.length - 1], from = pts[pts.length - 2][1];
+  const grommet = new THREE.Mesh(new THREE.LatheGeometry([[r * 2.7, 0], [r * 2.4, r * 0.8], [r * 1.25, r * 0.9], [r * 1.05, 0]].map(([q, v]) => new THREE.Vector2(q, v)), 12), ring);
+  grommet.position.set(x, y, z);
+  return [G.wire([...pts.slice(0, -1), [x, y + Math.min(r * 5, (from - y) * 0.6), z], [x, y, z]], r, lead, false, radial), grommet];
 }
 
 /** A spur gear lying in the plane of y and z, turning about x. `first` is where one of its teeth points, as an angle from +z towards +y. */
@@ -614,11 +620,12 @@ export function nipkow(): Built {
   for (const o of [0, 0.024]) run([[0.06 + o, 0.165, 0.37], [0.3 + o, 0.135, 0.2], [0.6, 0.135, -0.1 - o], [LX - 0.12, 0.135, LZ + 0.02 - o], [LX - 0.05 - o, 0.3, LZ + 0.05], [LX - 0.05 - o, CY - 0.6, LZ + 0.05], [LX - 0.05 - o * 0.5, CY - 0.465, LZ + 0.03]], 0.009);
   // A strap joins the coils to the lamp, so that one signal goes through all three. Two leads come in from the back of the
   // board, one round each end, and each splits to its two terminals: the mains for the motor and the signal for the rest.
+  // Both come up out of the stand.
   root.add(G.box(0.15, 0.006, 0.02, brass, [-0.01, 0.215, 0.38], 0));
   for (const [x, z] of [[-0.5, 0.462], [-0.36, 0.47]]) run([[x, 0.165, 0.39], [x - 0.02, 0.137, 0.45], [-0.56, 0.137, z], [-0.66, 0.137, 0.466]], 0.009);
   for (const [x, z] of [[0.2, 0.462], [-0.22, 0.47]]) run([[x, 0.165, 0.39], [x + 0.03, 0.137, 0.45], [0.28, 0.137, z], [0.38, 0.137, 0.466]], 0.009);
-  root.add(G.wire([[-0.64, 0.137, 0.466], [-0.9, 0.137, 0.465], [-1.18, 0.137, 0.3], [-1.22, 0.137, -0.45], [-1.24, 0.1, -0.63], [-1.24, -0.02, -0.72], [-1.05, -0.022, -0.86]], 0.017, rubber, false, 5), G.box(0.11, 0.045, 0.07, rubber, [-0.99, -0.0175, -0.87], 0.005), ...[-1, 1].map((q) => G.rod([-0.94, -0.0175, -0.87 + q * 0.02], [-0.87, -0.0175, -0.87 + q * 0.02], 0.0075, brass, 8)));
-  root.add(G.wire([[0.36, 0.137, 0.466], [0.9, 0.137, 0.465], [1.18, 0.137, 0.35], [1.22, 0.137, -0.45], [1.24, 0.1, -0.63], [1.24, -0.02, -0.72], [1.05, -0.024, -0.86]], 0.015, rubber, false, 5), G.rod([1.05, -0.02, -0.866], [0.95, -0.02, -0.88], 0.022, bakelite, 10), G.rod([0.95, -0.02, -0.88], [0.89, -0.02, -0.888], 0.009, brass, 6));
+  root.add(...sunk([[-0.64, 0.137, 0.466], [-0.9, 0.137, 0.465], [-1.18, 0.137, 0.3], [-1.22, 0.137, -0.45], [-1.23, 0.125, -0.63], [-1.23, 0.06, -0.69], [-1.23, -0.04, -0.7]], 0.017, rubber, steel));
+  root.add(...sunk([[0.36, 0.137, 0.466], [0.9, 0.137, 0.465], [1.18, 0.137, 0.35], [1.22, 0.137, -0.45], [1.23, 0.125, -0.63], [1.23, 0.06, -0.69], [1.23, -0.04, -0.7]], 0.015, rubber, steel));
   fuse(root);
   // the neon's orange at sixteen strengths, for a lit line and for an unlit one
   const tone = (lit: number) => Array.from({ length: 16 }, (_, k) => { const v = lit * (0.36 + 0.64 * (k / 15)); return `rgba(255,${90 + Math.round(60 * v)},30,${v})`; });
@@ -736,7 +743,7 @@ export function kineticMirror(): Built {
   const cam = G.group(G.rod([0, 0, -0.085], [0, 0, 0.004], 0.005, black, 8), new THREE.Mesh(new THREE.TorusGeometry(0.0042, 0.0012, 5, 14).translate(0, 0, 0.0045), alu));
   cam.position.set(P / 2, P / 2, 0); root.add(cam);
   // The back comes off to reach the works: a hardboard panel on screws, slots to let the heat of eight hundred
-  // motors out, a plain plate, and the mains lead down to a plug on the stand.
+  // motors out, a plain plate, and the mains lead down into the stand.
   const hard = M.paper(0x5e4c3a), ZB = BACK + 0.03, bolt = (p: V3) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.006, 8).rotateX(Math.PI / 2), alu); m.position.set(p[0], p[1], p[2]); return m; };
   root.add(G.extruded(board(0.014), 0.012, hard, [0, 0, ZB], 0), G.box(0.3, 0.12, 0.004, alu, [-0.2, -1.15, ZB - 0.008], 0), G.box(0.14, 0.09, 0.02, black, [0.3, -1.15, ZB - 0.012], 0.004));
   for (const [x, y] of octagon(FX - 0.05, FY - 0.05, DIA - 0.07)) root.add(bolt([x, y, ZB - 0.008]));
@@ -751,7 +758,7 @@ export function kineticMirror(): Built {
     root.add(G.profile([[BACK, 0], [BACK + 0.36, 0], [BACK, 0.36]], 0.03, alu, [s * UX, FLOOR + 0.038, 0], 0));
   }
   root.add(G.box(2 * UX, 0.06, 0.03, alu, [0, FLOOR + 0.3, BACK - 0.03], 0));
-  root.add(G.wire([[0.3, -1.19, ZB - 0.015], [0.3, -1.4, ZB - 0.08], [0.26, -2.1, ZB - 0.08], [0.2, FLOOR + 0.05, ZB - 0.12], [0.02, FLOOR + 0.018, ZB - 0.3], [-0.14, FLOOR + 0.022, ZB - 0.3]], 0.016, rubber, false, 5), G.box(0.13, 0.05, 0.08, rubber, [-0.2, FLOOR + 0.025, ZB - 0.3], 0.006), blades(0.06, 0.024, 0.056, alu, [-0.29, FLOOR + 0.025, ZB - 0.3]));
+  root.add(...sunk([[0.3, -1.19, ZB - 0.015], [0.3, -1.4, ZB - 0.08], [0.27, -2.1, ZB - 0.08], [0.25, FLOOR + 0.3, ZB - 0.09], [0.25, FLOOR, ZB - 0.1]], 0.016, rubber, alu));
   fuse(root);
   const put = (i: number) => tiles.put(i, cells[i][0], cells[i][1], ZP, tilt[i], 0, 0);
   for (let i = 0; i < N; i++) put(i);
@@ -883,7 +890,8 @@ export function shapeDisplay(): Built {
   for (const x of [-0.3, -0.42]) root.add(G.wire([[x, -4.26, -HALF - 0.02], [x, -4.16, -HALF - 0.03], [x, -4.1, -HALF + 0.06], [x, -4.1, -1.35]], 0.022, x < -0.35 ? rubber : red, false, 4));
   // the data cable goes on from the supply to a board at the foot of the banks
   root.add(G.wire([[0.32, -4.47, -HALF - 0.1], [0.2, -4.62, -HALF - 0.12], [0.1, -4.6, -HALF + 0.02], [0.1, -4.5, -1.37]], 0.013, rubber, false, 4));
-  for (const [x, w] of [[0.48, 0.02], [0.32, 0.013]]) root.add(G.wire([[x, -4.47, -HALF - 0.1], [x, -4.5, -HALF - 0.2], [x, -4.7, -HALF - 0.23], [x - 0.1, -DEEP - 0.07, -HALF - 0.32], [x - 0.5, -DEEP - 0.07, -HALF - 0.36]], w, rubber, false, 5), G.box(0.12, 0.05, 0.08, rubber, [x - 0.55, -DEEP - 0.065, -HALF - 0.36], 0.005), x > 0.4 ? blades(0.06, 0.026, 0.056, steel, [x - 0.64, -DEEP - 0.065, -HALF - 0.36]) : G.box(0.045, 0.026, 0.05, steel, [x - 0.63, -DEEP - 0.065, -HALF - 0.36], 0));
+  // both go down into the stand
+  for (const [x, w] of [[0.48, 0.02], [0.32, 0.013]]) root.add(...sunk([[x, -4.47, -HALF - 0.1], [x, -4.49, -HALF - 0.17], [x, -4.62, -HALF - 0.2], [x, -DEEP - 0.09, -HALF - 0.205]], w, rubber, steel));
   // the banks, seen from outside: two tiers of five boards to a side, six sliders on each, a small motor at the foot of every one
   const bank = screen(1024, 128), b = bank.ctx;
   b.fillStyle = '#0c0d0e'; b.fillRect(0, 0, 1024, 128);
@@ -1005,11 +1013,10 @@ export function braille(): Built {
   root.add(thumbs);
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(G.cyl(0.06, 0.03, rubber, [sx * 1.45, -0.145, 0.01 + sz * 0.5], 20, 0.051));
   // At the back: the power switch, and the lead, which at this scale is as thick as a thumb: out through its ribbed
-  // sleeve to a plug that lies on the stand.
+  // sleeve and down into the stand.
   const sleeve = G.lathe([[0.1, 0], [0.1, 0.04], [0.088, 0.046], [0.088, 0.09], [0.08, 0.096], [0.08, 0.14], [0.066, 0.15]], rubber, 16);
   sleeve.rotation.x = -Math.PI / 2; sleeve.position.set(-1.15, 0, -0.6);
-  root.add(sleeve, G.wire([[-1.15, 0, -0.7], [-1.12, -0.02, -0.92], [-0.95, -0.09, -1.15], [-0.8, -0.098, -1.4], [-0.86, -0.07, -1.62], [-1.0, -0.03, -1.66]], 0.062, rubber, false, 8));
-  root.add(G.rbox(0.62, 0.26, 0.62, 0.05, rubber, [-1.28, -0.03, -1.66]), G.box(0.48, 0.014, 0.48, steel, [-1.82, 0.053, -1.66], 0), G.box(0.48, 0.014, 0.48, steel, [-1.82, -0.113, -1.66], 0), G.box(0.48, 0.18, 0.014, steel, [-1.82, -0.03, -1.427], 0), G.box(0.48, 0.18, 0.014, steel, [-1.82, -0.03, -1.893], 0), G.box(0.46, 0.05, 0.42, jet, [-1.81, -0.07, -1.66], 0), ...[-0.14, -0.047, 0.047, 0.14].map((z) => G.box(0.32, 0.006, 0.045, brass, [-1.86, -0.043, -1.66 + z], 0)));
+  root.add(sleeve, ...sunk([[-1.15, 0, -0.7], [-1.15, 0.005, -0.84], [-1.15, -0.02, -0.95], [-1.15, -0.16, -1.0]], 0.062, rubber, steel, 8));
   root.add(G.box(0.2, 0.08, 0.012, jet, [-0.75, 0, -0.602], 0), G.box(0.07, 0.045, 0.024, key, [-0.78, 0, -0.608], 0.004));
 
   // the pins: round at the tip, and long enough that the foot never comes up through the cap
@@ -1364,7 +1371,7 @@ export function waterCurtain(): Built {
   root.add(screws([[PX - 0.04, CY + 0.13, 0.141], [PX + 0.12, CY + 0.13, 0.141], [PX - 0.04, CY - 0.13, 0.141], [PX + 0.12, CY - 0.13, 0.141]], 0.007));
   root.add(G.wire([[W / 2 - 0.01, TOP + 0.05, 0.036], [PX - 0.02, TOP + 0.02, 0.06], [PX + 0.0, CY + 0.6, 0.06], [PX + 0.02, CY + 0.145, 0.08]], 0.008, rubber, false, 5));
   // The pump stands on feet of its own behind the post. It draws from the basin, its hose climbs the post to the
-  // manifold and its lead goes to the controller, which has a mains lead that lies on the stand.
+  // manifold and its lead goes to the controller, whose mains lead comes up out of the stand.
   const pumpX = PX + 0.08, pumpZ = -0.33;
   root.add(G.rbox(0.2, 0.2, 0.22, 0.016, M.enamel(0x2f4858), [pumpX, 0.13, pumpZ]), G.cyl(0.05, 0.04, steel, [pumpX, 0.245, pumpZ], 24));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(G.cyl(0.016, 0.036, rubber, [pumpX + sx * 0.07, 0.016, pumpZ + sz * 0.08], 6));
@@ -1375,7 +1382,7 @@ export function waterCurtain(): Built {
   root.add(G.cyl(0.023, 0.02, steel, [W / 2 + 0.076, TOP + 0.088, -0.037], 12).rotateZ(T), G.cyl(0.023, 0.022, steel, [pumpX, 0.285, pumpZ], 12));
   root.add(G.box(0.02, 0.07, 0.07, black, [pumpX + 0.105, 0.16, pumpZ + 0.03], 0), G.cyl(0.026, 0.02, steel, [pumpX - 0.105, 0.1, pumpZ], 10).rotateZ(T), G.box(0.03, 0.03, 0.03, black, [W / 2 + 0.085, FLOOR + 0.018, 0.13], 0));
   root.add(G.wire([[pumpX + 0.095, 0.16, pumpZ + 0.03], [pumpX + 0.13, 0.3, -0.2], [PX + 0.1, 0.7, 0.03], [PX + 0.08, CY - 0.3, 0.09], [PX + 0.08, CY - 0.145, 0.09]], 0.007, rubber, false, 4));
-  root.add(G.wire([[PX + 0.12, CY - 0.145, 0.1], [PX + 0.13, 0.6, 0.11], [PX + 0.14, 0.12, 0.16], [PX + 0.13, 0.012, 0.3], [PX - 0.02, 0.012, 0.4]], 0.009, rubber, false, 4), G.box(0.07, 0.03, 0.045, rubber, [PX - 0.05, 0.016, 0.4], 0.006), blades(0.034, 0.014, 0.032, steel, [PX - 0.1, 0.016, 0.4]));
+  root.add(...sunk([[PX + 0.12, CY - 0.145, 0.1], [PX + 0.13, 0.7, 0.11], [PX + 0.18, 0.2, 0.12], [PX + 0.185, 0, 0.12]], 0.009, rubber, steel, 4));
   // the lamps under the water have a lead too, over the end of the trough and up the post
   root.add(G.wire([[W / 2 + 0.05, FLOOR - 0.036, 0.14], [W / 2 + 0.07, FLOOR + 0.012, 0.13], [PX - 0.01, FLOOR + 0.03, 0.11], [PX - 0.01, 0.5, 0.05], [PX - 0.01, CY - 0.3, 0.05], [PX - 0.02, CY - 0.145, 0.07]], 0.006, rubber, false, 4));
   // the basin: a stainless trough with a rolled rim, water in it, a grating to break the fall, and lamps under the water
@@ -1400,6 +1407,15 @@ export function waterCurtain(): Built {
   // two pictures can be in the air at once: one falling, the next just leaving the valves
   const MAX = COLS * ROWS * 2;
   const water = new THREE.MeshPhysicalMaterial({ color: 0xa9cddf, emissive: 0x4a93bd, emissiveIntensity: 0.3, roughness: 0.02, clearcoat: 1, transparent: true, opacity: 0.8 });
+  // By day a drop bends the pale wall behind it out of sight everywhere but in its middle, so it has a dark edge.
+  const day = { value: 1 };
+  water.onBeforeCompile = (sh) => {
+    sh.uniforms.uDay = day;
+    sh.fragmentShader = 'uniform float uDay;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `float edge = uDay * smoothstep(0.0, 0.16, 1.0 - abs(dot(normalize(vViewPosition), normal)));
+      outgoingLight = mix(outgoingLight, vec3(0.008, 0.06, 0.13), 0.96 * edge); diffuseColor.a = mix(diffuseColor.a, 1.0, edge);
+      #include <opaque_fragment>`);
+  };
+  water.customProgramCacheKey = () => 'water-drop';
   const drops = new Swarm(new THREE.SphereGeometry(0.0138, 10, 7), water, MAX);
   drops.mesh.userData.noShadow = true;
   root.add(drops.mesh);
@@ -1430,6 +1446,7 @@ export function waterCurtain(): Built {
       // after dark the lamps light the water from below
       pool.emissiveIntensity = 0.1 + 0.55 * (1 - env.lights);
       // and the falling drops catch it
+      day.value = env.lights;
       water.emissive.setHex(env.lights > 0.5 ? 0x4a93bd : 0xbfe6ff); water.emissiveIntensity = 0.3 + 0.6 * (1 - env.lights);
       const time = now().hhmm;
       if (time !== shownTime) { shownTime = time; pattern = bitmap(time); }
@@ -1498,7 +1515,7 @@ export function ferrofluidDisplay(): Built {
   const frame = G.group();
   // the base, and the two legs that carry the cell by its frame, in front of the magnet
   frame.add(G.rbox(2.2, 0.085, 0.86, 0.024, caseMat, [0, 0.0425, -0.12]));
-  frame.add(G.bezel(W + 0.07, H + 0.07, W - 0.05, H - 0.05, CORNER - 0.025, 0.02, steelMat, [0, Y, 0.127], CORNER + 0.035, 0.004), G.bezel(W + 0.07, H + 0.07, W - 0.02, H - 0.02, CORNER - 0.01, 0.018, steelMat, [0, Y, -0.0045], CORNER + 0.035, 0.004));
+  frame.add(G.bezel(W + 0.07, H + 0.07, W - 0.05, H - 0.05, CORNER - 0.025, 0.02, steelMat, [0, Y, 0.127], CORNER + 0.035, 0.004), G.bezel(W + 0.07, H + 0.07, W - 0.02, H - 0.02, CORNER - 0.01, 0.018, steelMat, [0, Y, -0.0045], CORNER + 0.035, 0));
   for (const x of [-0.5, 0.5]) {
     frame.add(G.box(0.05, Y - H / 2 - 0.095, 0.05, steelMat, [x, (Y - H / 2 + 0.075) / 2, 0.03], 0), G.box(0.14, 0.02, 0.16, steelMat, [x, 0.095, 0.06], 0));
     // a plate at the head of each leg takes the bolts of the frame
@@ -1527,10 +1544,10 @@ export function ferrofluidDisplay(): Built {
   frame.add(G.box(0.4, 0.016, 0.22, steelMat, [0, Y - 0.158, -0.29], 0), ...[-1, 1].flatMap((x) => [G.box(0.05, 0.05, 0.2, steelMat, [x * 0.17, Y - 0.127, -0.29], 0), G.cyl(0.013, 0.012, brassMat, [x * 0.183, Y - 0.096, -0.24], 6), G.cyl(0.013, 0.012, brassMat, [x * 0.183, Y - 0.096, -0.34], 6)]));
   for (const x of [-1, 1]) for (const z of [-0.21, -0.43]) frame.add(G.cyl(0.016, 0.014, caseMat, [x * 0.14, 0.112, z], 6));
   for (const x of [-1, 1]) for (const y of [-1, 1]) frame.add(G.cyl(0.012, 0.01, brassMat, [x * 0.125, Y + y * 0.125, -0.392], 8).rotateX(Q));
-  // The driver, which turns the magnet and works the switches, with its lead to the wall.
+  // The driver, which turns the magnet and works the switches, with its lead down into the stand.
   frame.add(G.box(0.4, 0.17, 0.2, caseMat, [-0.78, 0.17, -0.38], 0.006), G.box(0.34, 0.11, 0.006, steelMat, [-0.78, 0.17, -0.483], 0));
   frame.add(G.wire([[-0.1, Y - 0.13, -0.38], [-0.13, Y - 0.24, -0.4], [-0.125, 0.5, -0.4], [-0.2, 0.2, -0.42], [-0.45, 0.15, -0.4], [-0.57, 0.16, -0.38]], 0.013, caseMat, false, 5));
-  frame.add(G.wire([[-0.7, 0.15, -0.48], [-0.71, 0.12, -0.54], [-0.71, 0.05, -0.6], [-0.66, 0.014, -0.66], [-0.45, 0.014, -0.7]], 0.013, caseMat, false, 5), G.box(0.09, 0.036, 0.055, caseMat, [-0.4, 0.018, -0.7], 0), blades(0.045, 0.018, 0.04, steelMat, [-0.334, 0.018, -0.7]));
+  frame.add(...sunk([[-0.7, 0.15, -0.48], [-0.7, 0.145, -0.55], [-0.7, 0.1, -0.6], [-0.7, 0, -0.61]], 0.013, caseMat, steelMat));
   // A flat cable takes the conductors of the switches from the edge of the rear plate, past the rim of the magnet.
   const CX = -W / 2 - 0.075;
   frame.add(G.box(0.06, R * P + 0.03, 0.02, caseMat, [CX + 0.012, Y, 0.026], 0), G.box(0.045, 0.1, 0.024, caseMat, [CX, Y - R * P / 2 - 0.05, 0.022], 0));

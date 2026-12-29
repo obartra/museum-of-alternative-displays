@@ -26,4 +26,4 @@ Links only. No picture is copied here.
 
 ## Where the model departs from it
 
-The holes are drawn larger than one line of the picture, or they could not be seen. The amplifier that feeds the lamp and the coils is not shown: its lead ends in a plug.
+The holes are drawn larger than one line of the picture, or they could not be seen. The amplifier that feeds the lamp and the coils is not shown: its lead goes down into the stand.
