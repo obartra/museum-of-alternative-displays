@@ -17,8 +17,13 @@ body {
   content: ""; position: fixed; inset: auto 0 0; height: 62vh; z-index: -1; pointer-events: none; opacity: calc(var(--dusk, 0) * .42);
   background: radial-gradient(120% 100% at 50% 100%, #f59a4c 0, rgba(224, 116, 84, .5) 42%, rgba(140, 92, 120, 0) 78%);
 }
-/* a picture going over to its other light, over the one it was */
+/* how light it is, 1 by day and 0 by night. On the way from the one to the other src/dusk.ts sets it from the sky, a step at a time */
+:root { --seen: 1; }
+:root[data-lights="off"] { --seen: 0; }
+/* a picture going over to its other light, over the one it was: as strong as that light is in the sky */
 .is-relit.is-relit { background: var(--was) 50% 50% / cover no-repeat; }
+.is-relit > img[data-side="on"] { opacity: var(--seen); }
+.is-relit > img[data-side="off"] { opacity: calc(1 - var(--seen)); }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -305,11 +310,15 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
    the ceilings (15.5% and 17.5% to be exact). Under them the picture itself is given more contrast by day and more
    light by night, so that it reads at all: that changes what is seen, not the worst case. The blur comes last and
    is wide, which smooths the small picture the stage hands over; a wide blur costs no more than a narrow one. */
-.beyond { position: absolute; left: 0; width: 100%; z-index: -1; pointer-events: none; opacity: 0; filter: contrast(2.4) saturate(1.4) blur(24px); transition: opacity .6s ease;
+.beyond { position: absolute; left: 0; width: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .6s ease;
+  /* contrast 2.4 by day, light 6 by night, and between them whatever belongs to the light there is: this follows the sky as well */
+  --night: calc(1 - var(--seen)); filter: contrast(calc(1 + 1.4 * var(--seen))) brightness(calc(1 + 5 * var(--night) * var(--night))) saturate(calc(1.5 - .1 * var(--seen))) blur(24px);
   -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
-.beyond.is-on { opacity: .15; }
-:root[data-lights="off"] .beyond { filter: brightness(6) saturate(1.5) blur(24px); }
-:root[data-lights="off"] .beyond.is-on { opacity: .17; }
+.beyond.is-on { opacity: calc(.17 - .02 * var(--seen)); }
+/* a still picture behind the page goes over to its other light as a second picture, each as strong as its own light is */
+.beyond.is-on[data-side="on"] { opacity: calc(.15 * var(--seen)); }
+.beyond.is-on[data-side="off"] { opacity: calc(.17 * (1 - var(--seen))); }
+:root[data-turning] .beyond.is-on { transition: none; }
 body:has(.stage.is-full) .beyond { display: none; }
 /* the same room as a still picture, behind a page that has no model to draw it */
 .beyond--still { top: 0; height: min(100vh, 860px); object-fit: cover; object-position: center 30%; }

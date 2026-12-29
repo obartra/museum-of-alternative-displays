@@ -1,4 +1,4 @@
-import { Daylight } from '../daylight';
+import { Daylight, theSky } from '../daylight';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Anaglyph } from './anaglyph';
 import { render, type Engine } from './engine';
@@ -31,7 +31,9 @@ export class Stage {
   private around?: THREE.WebGLRenderTarget;
   private piece?: Built;
   private pieceId = '';
-  private daylight = new Daylight();
+  /** The sky over the museum. A stage that only makes still pictures has one of its own, to have by day or by night as it needs. */
+  private daylight: Daylight;
+  private hour = -1;
   /** The piece's own time in seconds. It stands still while the stage is paused. */
   private clock = 0;
   private last = performance.now();
@@ -65,6 +67,7 @@ export class Stage {
     this.engine = shared;
     this.canvas = shared ? shared.canvas : on as HTMLCanvasElement;
     this.renderer = shared ? shared.renderer : render(this.canvas, true);
+    this.daylight = shared ? theSky : new Daylight();
     this.ratio = shared ? Math.min(window.devicePixelRatio || 1, 2) : 1;
     this.sparing = !!shared && matchMedia('(pointer: coarse)').matches;
 
@@ -195,10 +198,8 @@ export class Stage {
   /** Full view hands every gesture to the stage. Inline, vertical swipes belong to the page. */
   setFree(free: boolean): void { this.canvas.style.touchAction = free ? 'none' : 'pan-y'; }
 
-  setLights(on: boolean, instant = false): void {
-    this.daylight.set(on, instant || this.still);
-    this.owed = 3;
-  }
+  /** Day or night at once, on a stage that has a sky of its own. */
+  setLights(on: boolean): void { this.daylight.set(on, true); this.owed = 3; }
 
   /**
    * Carry the room on past the frame. The canvas given lies behind the page, around the stage. Each frame it is
@@ -244,7 +245,9 @@ export class Stage {
     const gap = now - this.last, dt = live ? Math.min(0.1, gap / 1000) : 0;
     if (!this.paused) this.clock += dt;
     this.last = now;
-    const turning = this.daylight.step(dt), sky = this.daylight.sky, L = sky.L;
+    if (this.daylight === theSky) this.daylight.tick(now);
+    const turning = this.daylight.changes !== this.hour, sky = this.daylight.sky, L = sky.L;
+    this.hour = this.daylight.changes;
     const moved = this.look.step(this.clock, this.paused || !live), camera = this.look.camera;
     // paused, with the camera at rest and the light settled, there is nothing new to draw: spare the battery,
     // and look again a few times a second in case a texture has arrived since
