@@ -466,7 +466,7 @@ async function capture(page, ids) {
     const { Stage } = await import('/src/three/stage.ts');
     const { builders } = await import('/src/three/models/index.ts');
     const canvas = document.querySelector('canvas');
-    const stage = new Stage(canvas, false);
+    const stage = new Stage(canvas);
     await stage.ready;
     stage.settle();
     return { stage, canvas, builders };
@@ -509,9 +509,9 @@ async function capture(page, ids) {
       if (countsOnly) stage.resize(390, 844);
       else if (warmup) stage.resize(740, 650);
       else stage.resize(760, 760);
-      stage.setPiece(piece, warmup ? '#586067' : colours[hall], hall);
+      stage.setPiece(id, () => piece, warmup ? '#586067' : colours[hall], hall);
       stage.setLights(true, true);
-      const update = t => piece.update?.({ t, lights: 1, camera: stage.camera });
+      const update = t => piece.update?.({ t, lights: 1, camera: stage.look.camera });
       if (phase !== null) {
         update(0);
         // Latch the old minute before advancing the wall clock; the model shifts to the new minute during the next cycle.
@@ -523,26 +523,26 @@ async function capture(page, ids) {
       else if (warmup) for (let i = 0; i < 50; i++) update(i / 30);
       else update(2.6);
       if (countsOnly) {
-        stage.camera.updateMatrixWorld();
+        stage.look.camera.updateMatrixWorld();
         update(warmup ? 2 : 2.8);
       } else stage.step(phase ?? (warmup ? 2 : 2.8));
 
       // A separate pass excludes the room, reflections and shadow maps.
-      stage.renderer.render(piece.root, stage.camera);
+      stage.renderer.render(piece.root, stage.look.camera);
       const { calls, triangles, lines, points } = stage.renderer.info.render;
       if (!calls || stage.renderer.getContext().isContextLost()) throw new Error('Empty render for ' + id);
       if (countsOnly) return { counts: { calls, triangles, lines, points } };
       if (!warmup) stage.resize(620, 460);
-      stage.goHome();
+      stage.look.goHome();
       if (reviewLights !== null) stage.setLights(reviewLights === 'day', true);
       else if (night) stage.setLights(false, true);
       if (!reviewHome && typeof view === 'string') {
         if (!piece.views?.[view]) throw new Error('Unknown view ' + view + ' for ' + id);
-        stage.goView(view, true);
+        stage.look.goView(view, true);
       } else if (!reviewHome) {
         const [x, y, z, tx, ty, tz, fov] = view;
         piece.views = { ...piece.views, comparison: { at: [x, y, z], to: [tx, ty, tz], fov } };
-        stage.goView('comparison', true);
+        stage.look.goView('comparison', true);
       }
       stage.step(phase ?? (warmup ? 2.2 : 2.8));
       if (!calls || stage.renderer.getContext().isContextLost()) throw new Error('Empty render for ' + id);

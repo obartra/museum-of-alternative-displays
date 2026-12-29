@@ -257,6 +257,7 @@ body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto
 /* the still picture is there from the first paint. The model comes up over it once its first frame is drawn */
 .stage canvas.gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline-offset: -3px; opacity: 0; transition: opacity .35s ease; }
 .stage canvas.gl.is-live { opacity: 1; }
+.stage__box.is-hot canvas.gl { opacity: 1; transition: none; }
 .stage canvas.gl:active { cursor: grabbing; }
 /* ---------- the page of one person ---------- */
 /* Laid out as the page of a piece is: the picture on the left, where the model stands on a piece's page, and the
@@ -856,6 +857,9 @@ body:has(.stage.is-full) .beyond { display: none; }
 .walk.is-full .walk__still { touch-action: none; }
 .walk__gl { cursor: grab; outline-offset: -3px; opacity: 0; transition: opacity .45s ease; }
 .walk__gl.is-live { opacity: 1; }
+/* the hall is as the visitor left it: it is there at once, with no picture before it */
+.walk.is-hot .walk__gl { transition: none; }
+.walk.is-hot .walk__still { visibility: hidden; }
 /* over a piece or a portrait, a click leads somewhere */
 .walk__gl.is-aimed { cursor: pointer; }
 .walk__gl:active { cursor: grabbing; }
@@ -920,15 +924,9 @@ button.walk__face:focus-visible { outline: 2px solid var(--ink); outline-offset:
 .walk__view:has(.walk__look:not([hidden])) .walk__hint { top: calc(var(--t) + 54px); }
 @media (hover: hover) { :is(.walk__look, .walk__fold, .near__back):hover { background: var(--ink); color: var(--wash); } }
 /* a closer look: the piece on the stand of its own page, over the picture of the hall */
-.near { position: absolute; inset: 0; z-index: 1; background: var(--wash-2); }
+.near { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .near[hidden] { display: none; }
-.near__box { position: absolute; inset: 0; }
-.near__poster { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.near__poster[hidden] { display: none; }
-.near canvas.gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; outline-offset: -3px; opacity: 0; transition: opacity .35s ease; }
-.near canvas.gl.is-live { opacity: 1; }
-.near canvas.gl:active { cursor: grabbing; }
-.near__back { position: absolute; left: var(--l); top: var(--t); display: inline-flex; align-items: center; gap: 7px; height: 46px; padding: 0 14px 0 10px; font-weight: 700; font-size: var(--t-s); touch-action: manipulation; background: color-mix(in srgb, var(--plate) 92%, transparent); }
+.near__back { pointer-events: auto; position: absolute; left: var(--l); top: var(--t); display: inline-flex; align-items: center; gap: 7px; height: 46px; padding: 0 14px 0 10px; font-weight: 700; font-size: var(--t-s); touch-action: manipulation; background: color-mix(in srgb, var(--plate) 92%, transparent); }
 .near__long { display: none; }
 @container view (min-width: 620px) { .near__short { display: none; } .near__long { display: inline; } }
 .near__hint { position: absolute; left: calc(var(--l) + 2px); top: calc(var(--t) + 54px); max-width: calc(100% - var(--l) - var(--r) - 4px); padding: 3px 8px; border-radius: 4px; background: color-mix(in srgb, var(--plate) 86%, transparent); font-size: var(--t-xs); font-weight: 600; color: var(--ink-2); pointer-events: none; transition: opacity .6s; }
@@ -941,7 +939,6 @@ button.walk__face:focus-visible { outline: 2px solid var(--ink); outline-offset:
 .near__views { display: flex; gap: 8px; padding: 0 var(--r) 0 var(--l); overflow-x: auto; scrollbar-width: none; }
 .near__views::-webkit-scrollbar { display: none; }
 .near__views .btn { flex: none; min-height: 44px; white-space: nowrap; }
-.near__views .near__start { padding-inline: 18px; background: var(--ink); color: var(--wash); box-shadow: inset 0 0 0 1.5px var(--ink), 0 var(--edge) 0 var(--ink-2); }
 /* while the piece is up close, what belongs to the hall stands down. The plate of the tour stays: the guide is still speaking */
 .walk.is-near :is(.walk__pad, .walk__fold, .walk__look, .walk__hint, .walk__note, .walk__start, .walk__zoom, .walk__step) { display: none; }
 .walk__who { z-index: 2; }
@@ -1061,7 +1058,7 @@ button.sheet__person { cursor: pointer; }
 .walk.is-full .walk__where { min-height: 0; padding-top: 8px; }
 .walk.is-full .walk__plan { height: 44px; }
 .walk.is-full .walk__bar { padding-bottom: calc(10px + var(--safe-b)); }
-@media (prefers-reduced-motion: reduce) { .walk__gl, .walk__hint, .near canvas.gl, .near__hint { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .walk__gl, .walk__hint, .near__hint { transition: none; } }
 
 /* ---------- a piece in the visitor's own room: the words over the camera's picture ---------- */
 .roomview { position: fixed; inset: 0; z-index: 60; pointer-events: none; background: transparent; }
@@ -1473,7 +1470,7 @@ details.tour__words > summary { cursor: pointer; font-weight: 600; margin-bottom
 .bare__hint:empty { display: none; }
 .bare__hint.is-shown { opacity: 1; }
 .walk.is-bare .walk__view > :is(.walk__start, .walk__hint, .walk__note, .walk__who, .walk__fold, .walk__pad, .walk__look, .walk__cc, .walk__zoom, .walk__step) { display: none; }
-.walk.is-bare .near > :not(.near__box) { display: none; }
+.walk.is-bare .near > * { display: none; }
 .walk.is-full.is-bare > :not(.walk__view) { display: none; }
 .stage.is-bare > :is(.stage__tools, .stage__views, .stage__say, .stage__hint, .stage__note), .stage.is-bare .stage__start { display: none; }
 @media (prefers-reduced-motion: reduce) { .bare__hint { transition: none; } }

@@ -28,6 +28,8 @@ export interface Hall {
   reflect: (on: boolean) => void;
   /** What shiny things in the hall see around them. */
   surroundings: THREE.Scene;
+  /** Lay the whole shadow map over the few metres round this place along the hall, for a close look at what stands there, or over the building again. */
+  focus: (x?: number) => void;
   /** Which way the sun stands, as seen from inside the hall. */
   sunward: THREE.Vector3;
   sun: THREE.DirectionalLight;
@@ -249,21 +251,30 @@ export function buildHall(o: HallOptions): Hall {
   const cam = sun.shadow.camera;
   cam.up.set(1, 0, 0);
   const seen = new THREE.Box3(), corner = new THREE.Vector3(), inv = new THREE.Matrix4(), way = new THREE.Vector3(), was = new THREE.Vector3();
+  /** How far along the building the map reaches. */
+  let reach: [number, number] = [-1, LENGTH + 1];
   /** Turn the lamp to where the light now comes from, and lay its shadow map over the building again. True if it had moved. */
   const aim = (to: THREE.Vector3): boolean => {
     if (to.distanceToSquared(was) < 1e-7) return false;
     was.copy(to); sun.position.copy(to).multiplyScalar(120).add(centre); seen.makeEmpty();
     cam.position.copy(sun.position); cam.lookAt(centre); cam.updateMatrixWorld(); inv.copy(cam.matrixWorld).invert();
-    for (const x of [-1, LENGTH + 1]) for (const y of [FLOOR - 0.4, y1 + 0.4]) for (const z of [-HALF - 0.6, HALF + 0.4]) seen.expandByPoint(corner.set(x, y, z).applyMatrix4(inv));
+    for (const x of reach) for (const y of [FLOOR - 0.4, y1 + 0.4]) for (const z of [-HALF - 0.6, HALF + 0.4]) seen.expandByPoint(corner.set(x, y, z).applyMatrix4(inv));
     cam.left = seen.min.x; cam.right = seen.max.x; cam.bottom = seen.min.y; cam.top = seen.max.y; cam.near = -seen.max.z - 2; cam.far = -seen.min.z + 2;
     cam.updateProjectionMatrix();
     return true;
   };
   aim(sunward);
   const long = o.lite ? 2048 : 4096, across = Math.ceil((long * (seen.max.x - seen.min.x)) / (seen.max.y - seen.min.y) / 64) * 64;
-  sun.shadow.mapSize.set(across, long);
-  sun.shadow.radius = o.lite ? 1.2 : 1.6;
-  sun.shadow.bias = -0.0006; sun.shadow.normalBias = o.lite ? 0.09 : 0.05;
+  /** The fineness of the map, and the leeway a shadow needs at that fineness. Up close they are those of the room of a single piece. */
+  const grain = (near: boolean) => {
+    if (near) sun.shadow.mapSize.set(o.lite ? 1024 : 1536, o.lite ? 2048 : 3072); else sun.shadow.mapSize.set(across, long);
+    sun.shadow.radius = near ? 2 : o.lite ? 1.2 : 1.6;
+    sun.shadow.bias = near ? -0.0005 : -0.0006; sun.shadow.normalBias = near ? 0.035 : o.lite ? 0.09 : 0.05;
+    sun.shadow.intensity = near ? 2 : 1;
+    // a map of another size is another map
+    sun.shadow.map?.depthTexture?.dispose(); sun.shadow.map?.dispose(); sun.shadow.map = null;
+  };
+  grain(false);
   const sky = new THREE.HemisphereLight(0xffffff, 0xffffff, 0);
   const fill = new THREE.DirectionalLight(0xeef2f8, 0); fill.position.set(3, 3, 8);                          // what the blind wall returns
   g.add(sun, sun.target, sky, fill);
@@ -284,6 +295,13 @@ export function buildHall(o: HallOptions): Hall {
     group: g, shell, surroundings: around, sunward, sun, ready: out.ready, settle: out.settle,
     prepare: mirrored?.prepare,
     reflect: (on) => mirrored?.show(on),
+    focus: (x) => {
+      reach = x === undefined ? [-1, LENGTH + 1] : [x - 14, x + 14];
+      grain(x !== undefined);
+      const to = sun.position.clone().sub(centre).normalize();
+      centre.x = x ?? LENGTH / 2; sun.target.position.copy(centre); sun.target.updateMatrixWorld();
+      was.set(0, 0, 0); aim(to);
+    },
     follow: (eye) => {
       out.group.position.set(eye.x, 0, eye.z);
       // the land goes with whoever walks, since the hall is far longer than the view is deep. A little of the walk is let through, so that near roofs still pass before far ones

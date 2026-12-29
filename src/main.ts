@@ -35,6 +35,7 @@ import { arrowScrolls, keyTaken, pressOn } from './hands';
 import { turnPage } from './dusk';
 import { calm as lowPower, setCalm, spread, wantsBeyond } from './beyond';
 import type { Stage } from './three/stage';
+import { shared } from './three/shared';
 
 /** Studies for the room a piece is shown in. The original hall, and three colder ones to choose between. */
 
@@ -116,7 +117,6 @@ document.addEventListener('click', (e) => {
 
 // ---------- the one live 3D stage, kept between pieces ----------
 let stage: Stage | null = null;
-let stageCanvas: HTMLCanvasElement | null = null;
 let leave: (() => void) | null = null;
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -761,6 +761,10 @@ ${step === undefined ? '' : visitBand(step)}
   const HINT = { turn: t('stage.hint.turn'), person: t('stage.hint.person'), detail: t('stage.hint.detail') };
   // alive: this page is still the one on screen. live: its model is running. seen: the stage is in the window.
   let alive = true, live = false, begun = false, seen = false, wantFocus = false;
+  // made: the visitor comes from the hall, or has just been at this piece, and its model is there already: it starts by itself.
+  // hot: so is the room it stands in here, and there is nothing at all to wait for
+  const made = !!shared.engine?.has(p.id), hot = made && !!shared.engine?.stage;
+  let stageCanvas: HTMLCanvasElement | null = null;
   const tell = (text: string) => { hint.textContent = text; hint.style.opacity = '1'; };
   const caption = document.getElementById('stage-say')!;
   const say = (on: boolean) => {
@@ -775,8 +779,8 @@ ${step === undefined ? '' : visitBand(step)}
   let darkened = false;
   const setView = (id: string | null, explicitLight = false) => {
     if (!stage || !live) return;
-    const v = id && stage.inView !== id ? places.find((x) => x.id === id) : undefined;
-    if (v) stage.goView(v.id, v.kind === 'detail'); else stage.goHome();
+    const v = id && stage.look.inView !== id ? places.find((x) => x.id === id) : undefined;
+    if (v) stage.look.goView(v.id, v.kind === 'detail'); else stage.look.goHome();
     // a view meant for the dark switches the daylight off, and leaving it puts the daylight back if it took it away
     selected = v?.id ?? null;
     if (v?.dark && lightsOn && !explicitLight) { setLights(false, false); darkened = true; } else if (!v?.dark && darkened) { darkened = false; if (!lightsOn) setLights(true, false); }
@@ -840,9 +844,9 @@ ${step === undefined ? '' : visitBand(step)}
     const turn = TURN[e.key];
     if (turn) {
       // an arrow that scrolls something is left to scroll it: up and down on a page that scrolls, unless the picture has the focus
-      if (arrowScrolls(e, e.target === stageCanvas)) return;
+      if (arrowScrolls(e, !!stageCanvas && e.target === stageCanvas)) return;
       e.preventDefault();
-      if (stage && live) return stage.nudge(...turn);
+      if (stage && live) return stage.look.nudge(...turn);
       // each press counts once: a key held down while the model loads does not spin it round and round
       if (!e.repeat) owedTurn = owedTurn ? [owedTurn[0] + turn[0], owedTurn[1] + turn[1], owedTurn[2] * turn[2]] : turn;
       return void go();
@@ -869,7 +873,6 @@ ${step === undefined ? '' : visitBand(step)}
     if (requested || visible()) return false;
     begun = false;
     hint.textContent = '';
-    if (stageCanvas?.parentElement === box) stageCanvas.remove();
     return true;
   };
   const go = async (automatic = false) => {
@@ -877,29 +880,30 @@ ${step === undefined ? '' : visitBand(step)}
     if (begun || !alive) return;
     begun = true;
     startBtn.hidden = true;
-    tell(t('stage.loading'));
+    if (!hot) tell(t('stage.loading'));
     try {
-      const { Stage, builders } = await three();
+      const { stageOf, builders } = await three();
       if (deferBuild()) return;
-      if (!stageCanvas) { stageCanvas = document.createElement('canvas'); stageCanvas.className = 'gl'; stageCanvas.tabIndex = 0; }
-      const cv = stageCanvas;
-      cv.classList.remove('is-live');
-      cv.setAttribute('aria-label', t('stage.canvas', { name: x.name }));
-      box.append(cv);
       try {
-        stage ??= new Stage(cv, true);
+        stage ??= stageOf();
       } catch {
-        cv.remove();
         return fail(t('stage.fail.graphics'));
       }
-      stage.attach();
-      await breathe();
-      if (deferBuild()) return;
-      stage.onTouch = () => { hint.style.opacity = '0'; };
-      stage.setPiece(builders[p.id](), hallColour(p.hall), p.hall);
+      if (!hot) { await breathe(); if (deferBuild()) return; }
+      stage.attach(box);
+      const cv = stageCanvas = stage.renderer.domElement;
+      cv.setAttribute('aria-label', t('stage.canvas', { name: x.name }));
+      stage.look.onTouch = () => { hint.style.opacity = '0'; };
+      stage.setPiece(p.id, builders[p.id], hallColour(p.hall), p.hall);
       stage.setLights(lightsOn, true);
-      await stage.warm();
-      if (!alive) return;
+      if (!hot) {
+        // the still picture stays until the live one can show all that it shows, the town and the mountain too
+        await Promise.all([stage.warm(), stage.whole()]);
+        if (!alive) return;
+        // the switch may have been thrown meanwhile
+        stage.setLights(lightsOn, true);
+        if (!askedFor && !wrap.classList.contains('is-full')) stage.look.matchStill();
+      }
       live = true;
       syncStage();
       if (wantsBeyond(hardware === false)) { unspread?.(); unspread = spread(stage, box); }
@@ -909,23 +913,24 @@ ${step === undefined ? '' : visitBand(step)}
         cv.classList.add('is-live');
         window.setTimeout(() => { if (alive) still.hidden = true; }, 420);
       });
-      for (const b of views.querySelectorAll<HTMLButtonElement>('button')) b.disabled = !!b.dataset.view && !stage.hasView(b.dataset.view);
+      if (hot) box.classList.add('is-hot');
+      for (const b of views.querySelectorAll<HTMLButtonElement>('button')) b.disabled = !!b.dataset.view && !stage.look.hasView(b.dataset.view);
       const ar = await canShowInRoom();
       if (!alive) return;
       arBtn.hidden = !ar;
-      if (import.meta.env.DEV) for (const v of places) if (!stage.hasView(v.id)) console.warn(`${p.id}: the view "${v.id}" has words but the model gives it no place`);
+      if (import.meta.env.DEV) for (const v of places) if (!stage.look.hasView(v.id)) console.warn(`${p.id}: the view "${v.id}" has words but the model gives it no place`);
       stereoBtn.disabled = false;
       // the glasses are offered in the hall about depth only: a stage that comes from there with them on takes them off
       if (p.hall !== DEPTH && stage.isStereo) stage.setStereo(false);
       stereoBtn.setAttribute('aria-pressed', String(stage.isStereo));
       tell(HINT.turn);
       say(lightsOn);
-      if (askedFor === '@front') stage.goFront(); else if (askedFor && stage.hasView(askedFor)) setView(askedFor, askedFor === selected && light === 'on');
+      if (askedFor === '@front') stage.look.goFront(); else if (askedFor && stage.look.hasView(askedFor)) setView(askedFor, askedFor === selected && light === 'on');
       askedFor = null;
-      if (owedTurn) { stage.nudge(...owedTurn); owedTurn = null; }
+      if (owedTurn) { stage.look.nudge(...owedTurn); owedTurn = null; }
       // a press that began on the still picture is still down: the drag it began turns the model from here on
       const held = hand.held();
-      if (held) stage.grab(held);
+      if (held) stage.look.grab(held);
       if (wantFocus && document.activeElement === document.body && seen) cv.focus({ preventScroll: true });
       const surf = stage.surface;
       if (surf) {
@@ -948,7 +953,7 @@ ${step === undefined ? '' : visitBand(step)}
     if (el.dataset.view) { if (live) setView(el.dataset.view); else { askedFor = el.dataset.view; void go(); } }
     if (name === 'start') { wantFocus = true; void go(); }
     if ((name === 'front' || name === 'home') && !live) { askedFor = name === 'front' ? '@front' : null; void go(); }
-    else if (name === 'front') { setView(null); stage?.goFront(); }
+    else if (name === 'front') { setView(null); stage?.look.goFront(); }
     else if (name === 'home') setView(null);
     if (name === 'stereo' && stage && live && p.hall === DEPTH) {
       stage.setStereo(!stage.isStereo);
@@ -979,7 +984,7 @@ ${step === undefined ? '' : visitBand(step)}
     if (live) { if (visible()) stage?.start(); else stage?.stop(); }
     else if (visible() && ready && !begun) {
       // A named view is an explicit request. Still wait for the stage to be visible.
-      if (askedFor && params.get('gl') !== 'off') void go();
+      if ((askedFor || made) && params.get('gl') !== 'off') void go();
       else if (wants3d()) void go(true); else startBtn.hidden = false;
     }
   };
@@ -1014,7 +1019,7 @@ ${step === undefined ? '' : visitBand(step)}
 
   // The still picture comes first. The model follows by itself where the device draws 3D with its graphics chip
   // and the visitor has not asked to save data. Anywhere else it waits for the button.
-  afterPicture(still, () => whenIdle(() => { ready = true; syncStage(); }));
+  if (made) ready = true; else afterPicture(still, () => whenIdle(() => { ready = true; syncStage(); }));
 
   const unwire = wireArchive(app, p.id, x.name);
   // a sideways swipe across the text steps to the next piece or the one before. Rows that scroll sideways keep their own gesture
@@ -1050,8 +1055,8 @@ ${step === undefined ? '' : visitBand(step)}
     lightListeners.delete(relight);
     if (lightsOn !== preferredLights) setLights(preferredLights, false);
     unspread?.(); unspread = null;
-    if (stage) { stage.stop(); stage.onTouch = undefined; }
-    stageCanvas?.remove();
+    // the piece goes back to where the hall can find it, and the canvas to whichever page asks for it next
+    if (stageCanvas) stage?.rest();
   };
 }
 
@@ -1291,7 +1296,8 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
   title(toured ? said.tour(toured.tour)?.title : undefined);
   const from = start ? pieceById(start) : undefined;
   // the walk starts by itself where a mouse says the device can carry it, and for a visitor who has just asked for a tour
-  const asked = !!toured && justAsked(), auto = wants3d() && (asked || walkedHere() || !matchMedia('(pointer: coarse)').matches);
+  // and for one who comes back to a hall that is still standing
+  const asked = !!toured && justAsked(), auto = !!shared.engine?.gallery || wants3d() && (asked || walkedHere() || !matchMedia('(pointer: coarse)').matches);
   shell(`
 <div class="walkpage">
   <div class="hallhead walk__lead"><h1 class="title">${tx('walk.title')}</h1><p class="lead">${tx('walk.lead')}</p></div>
@@ -1301,18 +1307,8 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
   let hall: { setLights(on: boolean): void; close(): void } | null = null, gone = false;
   const relight = (on: boolean) => hall?.setLights(on);
   lightListeners.add(relight);
-  // a closer look at a piece in the hall is taken on the stand that the pages of the pieces share
-  const lend = async (into: HTMLElement) => {
-    const { Stage, builders } = await three();
-    if (!stageCanvas) { stageCanvas = document.createElement('canvas'); stageCanvas.className = 'gl'; stageCanvas.tabIndex = 0; }
-    const cv = stageCanvas;
-    into.append(cv);
-    try { stage ??= new Stage(cv, true); } catch (e) { cv.remove(); throw e; }
-    stage.attach();
-    return { stage, canvas: cv, build: (id: string) => builders[id]() };
-  };
   void typed();
-  void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title, stage: lend }); })
+  void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title }); })
     .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; });
   leave = () => { gone = true; lightListeners.delete(relight); hall?.close(); hush(); };
 }

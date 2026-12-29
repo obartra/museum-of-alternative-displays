@@ -24,7 +24,7 @@ export interface Lamp { az: number; el: number; /** How much of its light clears
 /** Where the sun and the moon stand once everything has come to rest. */
 export const SUN_AT = { az: 70, el: 14 }, MOON_AT = { az: 144, el: 4.4 };
 /** How long each takes, in seconds. */
-export const DUSK = 6.5, DAWN = 5.5;
+export const DUSK = 4, DAWN = 3.4;
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const between = (a: number, b: number, v: number) => clamp((v - a) / (b - a));
@@ -42,12 +42,13 @@ export function skyAt(arc: 'dusk' | 'dawn', p: number, s: Sky): Sky {
     s.day = 1 - soft(0.3, 0.84, p); s.warm = soft(0.14, 0.5, p) * (1 - soft(0.6, 0.97, p)); s.lamps = between(0.5, 0.98, p);
     s.L = 1 - soft(0.36, 0.8, p);
   } else {
-    const a = between(0, 0.5, p), t = a * a * (3 - 2 * a);
+    // the sky grows light while the moon is still up, and the sun is over the edge soon after it: there is no moment without either
+    const a = between(0.04, 0.5, p), t = a * a * (3 - 2 * a);
     s.moon.az = mix(MOON_AT.az, 178, t); s.moon.el = mix(MOON_AT.el, -5, t);
-    const b = between(0.36, 1, p), r = 1 - (1 - b) ** 2.2;
+    const b = between(0.26, 1, p), r = 1 - (1 - b) ** 2.2;
     s.sun.az = mix(56, SUN_AT.az, r); s.sun.el = mix(-6, SUN_AT.el, r);
-    s.day = soft(0.16, 0.9, p); s.warm = soft(0.1, 0.44, p) * (1 - soft(0.56, 1, p)); s.lamps = 1 - between(0.18, 0.62, p);
-    s.L = soft(0.22, 0.74, p);
+    s.day = soft(0, 0.86, p); s.warm = soft(0.06, 0.4, p) * (1 - soft(0.56, 1, p)); s.lamps = 1 - between(0.18, 0.62, p);
+    s.L = soft(0.18, 0.72, p);
   }
   s.sun.up = soft(-0.5, 5, s.sun.el); s.moon.up = soft(-0.5, 3.8, s.moon.el);
   return s;

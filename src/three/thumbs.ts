@@ -19,16 +19,16 @@ export function thumb(id: string, hallColour: string, lightsOn: boolean, size = 
   const job = chain.then(() => new Promise<string>((resolve) => {
     idle(async () => {
       try {
-        if (!stage) { const c = document.createElement('canvas'); stage = new Stage(c, false); }
+        if (!stage) stage = new Stage(document.createElement('canvas'));
         // a still should show the whole room: wait for whatever of it is still on its way
         await stage.ready; stage.settle();
         stage.resize(shot?.w ?? size, shot?.h ?? size);
         const make = builders[id];
         if (!make) return resolve('');
-        stage.setPiece(make(), hallColour, shot?.no ?? pieceById(id)?.hall);
+        stage.setPiece(id, make, hallColour, shot?.no ?? pieceById(id)?.hall);
         stage.setLights(lightsOn, true);
-        if (shot?.view) stage.goView(shot.view, viewsOf(id).find((v) => v.id === shot.view)?.kind === 'detail');
-        else if (shot?.az !== undefined) stage.goTo(shot.az, shot.el ?? 10, shot.zoom ?? 1);
+        if (shot?.view) stage.look.goView(shot.view, viewsOf(id).find((v) => v.id === shot.view)?.kind === 'detail');
+        else if (shot?.az !== undefined) stage.look.goTo(shot.az, shot.el ?? 10, shot.zoom ?? 1);
         const url = stage.snapshot();
         if (!shot) cache.set(key, url);
         resolve(url);
