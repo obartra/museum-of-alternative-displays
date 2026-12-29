@@ -3,7 +3,7 @@ import { THREE, ownLamps, type Built } from '../kit';
 import { fetchRest, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
 import { compiled } from '../card';
-import { surface } from '../picture';
+import { shared, surface } from '../picture';
 import { rehearse } from '../rehearse';
 import { compileShadows } from '../shadows';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
@@ -304,6 +304,8 @@ export class Stands {
     void surface(url).then((t) => {
       if (this.gone) { drop(t); return; }
       t.anisotropy = 4;
+      // at once, and as itself: its shadow shares it, and may come and go before the picture is ever in view
+      this.renderer.initTexture(t);
       this.stashed.add(url);
       done(t);
     }, () => done(undefined));
@@ -355,10 +357,8 @@ export class Stands {
     const [t, own] = this.lastDay ? day : night, c = this.corner(new THREE.Vector4(), s, own, 0);
     if (s.shade.material.alphaMap?.source !== t.source) {
       if (s.shade.material.alphaMap !== this.blank) s.shade.material.alphaMap?.dispose();
-      const matte = t.clone();
+      const matte = shared(t);
       matte.offset.set(c.x + c.z, c.y); matte.repeat.set(c.z, c.w);
-      // the same picture, which is on the graphics card already or on its way there: asking for an update would send all of it once more
-      matte.version = 1; matte.onUpdate = t.onUpdate;
       s.shade.material.alphaMap = matte;
       this.stale = true;
     }

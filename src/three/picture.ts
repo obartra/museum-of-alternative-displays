@@ -16,6 +16,13 @@ const seen = (image: ImageBitmap | HTMLImageElement, spare?: HTMLImageElement): 
   return t;
 };
 
+/** The same picture for another surface, which may lay it differently. The graphics card holds it once, and is not handed it again: three.js would, for every copy that is taken. */
+export function shared(t: THREE.Texture): THREE.Texture {
+  const { version } = t.source, copy = t.clone();
+  t.source.version = version; copy.version = Math.max(1, t.version);
+  return copy;
+}
+
 /** A picture that is on the page as well, as a surface can carry it. It is taken from the page once more if the graphics card loses its own. */
 export async function surfaceOf({ file, image }: { file: Blob; image: HTMLImageElement }): Promise<THREE.Texture> { const b = await unpacked(file); return seen(b ?? image, image); }
 

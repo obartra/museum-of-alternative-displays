@@ -10,8 +10,10 @@ export function sent(renderer: THREE.WebGLRenderer): Sent {
   const gl = renderer.getContext() as WebGL2RenderingContext;
   let mark: WebGLSync | null = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
   gl.flush();
+  const until = performance.now() + 2000;
   return { done: () => {
-    if (mark && !gl.isContextLost() && gl.getSyncParameter(mark, gl.SYNC_STATUS) !== gl.SIGNALED) return false;
+    // a card that was taken away and came back knows nothing of it, and one that never answers is not waited for
+    if (mark && !gl.isContextLost() && performance.now() < until && gl.getSyncParameter(mark, gl.SYNC_STATUS) === gl.UNSIGNALED) return false;
     if (mark) gl.deleteSync(mark);
     mark = null;
     return true;
@@ -30,5 +32,6 @@ export async function caughtUp(renderer: THREE.WebGLRenderer, most = 3000): Prom
 export async function compiled(renderer: THREE.WebGLRenderer, root: THREE.Object3D, camera: THREE.Camera, scene: THREE.Scene): Promise<void> {
   renderer.compile(root, camera, scene);
   const all = [...(renderer.info.programs ?? [])] as unknown as { isReady: () => boolean }[];
-  while (!all.every((p) => p.isReady())) await new Promise((r) => setTimeout(r, 6));
+  const until = performance.now() + 10000;
+  while (performance.now() < until && !all.every((p) => p.isReady())) await new Promise((r) => setTimeout(r, 6));
 }

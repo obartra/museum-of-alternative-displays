@@ -487,6 +487,7 @@ export class Gallery {
   private stopped = false;
   /** It has come back: what it had drawn for itself is drawn again, and the hall goes on. */
   restored(): void {
+    this.before = undefined;
     this.around.again();
     this.stands.restored(); this.stands.stale = true; this.owed = 8;
     if (this.stopped && this.here_ && !document.hidden) this.start();
