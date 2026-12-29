@@ -746,14 +746,14 @@ msgstr "Symetria obrotowa"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "Przed ekranem przesuwa się czerwony filtr. Jaką część obrotu wykona koło, zanim pojawi się następny czerwony filtr? Wybierz „Obracaj koło powoli”. Spójrz na drugą stronę koła przez jego środek. Jaki kolor leży naprzeciw czerwonego?"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "Przed ekranem przesuwa się czerwony filtr. Jaką część obrotu wykona koło, zanim czerwień powróci? Wybierz „Obracaj koło powoli”. Policz filtry. Jaka część obrotu przynosi następną barwę?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "Jeśli wyobrazisz sobie po 1 filtrze każdego koloru, spodziewasz się pełnego obrotu. Policz 6 pól między szprychami. Przeciwległe pola mają tę samą barwę. Czerwień wraca po połowie obrotu, więc na obrót przypadają 2 pełne sekwencje barw."
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "Czerwień wraca po pełnym obrocie. Koło ma 3 filtry, po 1 każdego koloru, więc następna barwa pojawia się po jednej trzeciej obrotu. Bez barw koło wyglądałoby tak samo 3 razy w ciągu obrotu. Barwy znoszą to podobieństwo. W patencie z 1942 roku koło wykonuje jeden obrót na 3 obrazy, po 1 przez każdy filtr."
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.

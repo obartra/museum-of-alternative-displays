@@ -62,12 +62,14 @@ const unhurried = () => !matchMedia('(prefers-reduced-motion: reduce)').matches 
 let lightsOn = true;
 try { lightsOn = localStorage.getItem('lights') !== 'off'; } catch { /* storage is optional */ }
 const lightListeners = new Set<(on: boolean, remember: boolean) => void>();
-/** Told when the page itself has gone over to its night or its day colours, some way into the turn of the sky. */
-const pageListeners = new Set<(on: boolean) => void>();
+/** The still pictures on the page, which go over to their other light with the sky: see further down. */
+let relight: (on: boolean, slowly: boolean) => void = () => undefined, rest: () => void = () => undefined;
 let preferredLights = lightsOn;
 function setLights(on: boolean, remember = true): void {
   lightsOn = on;
-  turnPage(on, !unhurried(), (now) => { for (const fn of pageListeners) fn(now); });
+  const slowly = unhurried() && !document.hidden;
+  relight(on, slowly);
+  turnPage(on, !slowly, () => rest());
   if (remember) {
     preferredLights = on;
     try { localStorage.setItem('lights', on ? 'on' : 'off'); } catch { /* fine */ }
@@ -284,7 +286,8 @@ function entrance(): void {
     const refocus = current.contains(document.activeElement) || back === document.activeElement;
     featured = index;
     current.innerHTML = showcase();
-    const backdrop = app.querySelector('img.beyond--still');
+    const [backdrop, ...extra] = app.querySelectorAll('img.beyond--still');
+    for (const img of extra) img.remove();
     if (backdrop) backdrop.outerHTML = stillPhoto(entrancePhoto(highlight()));
     labelKeys();
     if (refocus) current.querySelector('a')!.focus({ preventScroll: true });
@@ -365,39 +368,74 @@ const ROOM_SIZES = '(min-width: 900px) 56vw, 100vw';
 /** The long hall of the walk, seen from its door. */
 const hallPic = (w: 800 | 1600, on = lightsOn) => `./walk-${on ? 'day' : 'night'}-${w}.webp`;
 const hallPicSet = (on = lightsOn) => `${hallPic(800, on)} 800w, ${hallPic(1600, on)} 1600w`;
+type Lit = (on: boolean) => [src: string, set: string];
 /**
- * Show a picture by its other light. In sight, it does not jump: the picture it was stays behind while the picture it
- * becomes comes up over it, as slowly as the page around it changes. Out of sight, it is only swapped.
+ * The pictures that are on their way from one light to the other. The picture that was stays behind as the ground of its frame,
+ * and its other light lies over it, as strong as that light is in the sky at that moment (`--seen`, from src/dusk.ts).
+ * So a picture is never ahead of the page or of a room that is drawn, nor behind them. A switch thrown back halfway
+ * changes nothing here: the sky goes back, and the picture with it.
  */
-function relit(img: HTMLImageElement, src: string, set?: string): void {
-  const frame = img.parentElement, was = img.currentSrc, box = img.getBoundingClientRect();
-  if (frame && was && unhurried() && box.bottom > 0 && box.top < innerHeight && box.width) {
-    frame.classList.add('is-relit'); frame.style.setProperty('--was', `url("${was}")`);
-    img.style.transition = 'none'; img.style.opacity = '0';
-    void img.offsetWidth;
-    img.style.transition = 'opacity 1.8s ease';
-    const up = () => { img.style.opacity = ''; window.setTimeout(() => { if (img.style.opacity !== '') return; img.style.transition = ''; frame.classList.remove('is-relit'); frame.style.removeProperty('--was'); }, 1900); };
-    if (set) img.srcset = set;
-    img.src = src;
-    if (img.decode) img.decode().then(up, up); else up();
-    return;
-  }
-  if (set) img.srcset = set;
-  img.src = src;
+const going = new Map<HTMLImageElement, { of: Lit; side: boolean; here: boolean }>();
+const show = (img: HTMLImageElement, [src, set]: [string, string]) => { img.srcset = set; img.src = src; };
+const arrived = (img: HTMLImageElement): Promise<void> => img.decode().catch(() => undefined);
+function settled(img: HTMLImageElement): void {
+  going.delete(img);
+  delete img.dataset.side; img.style.opacity = img.style.transition = '';
+  img.parentElement?.classList.remove('is-relit'); img.parentElement?.style.removeProperty('--was');
 }
-pageListeners.add((on) => {
-  const backdrop = document.querySelector<HTMLImageElement>('img.beyond--still');
-  if (backdrop && !backdrop.dataset.poster) {
-    if (backdrop.srcset) backdrop.srcset = roomSet(on);
-    backdrop.src = room(600, on);
+function relit(img: HTMLImageElement, on: boolean, of: Lit, slowly: boolean): void {
+  if (going.has(img)) { if (!slowly) { show(img, of(on)); settled(img); } return; }
+  const frame = img.parentElement, was = img.currentSrc, box = img.getBoundingClientRect();
+  // out of sight, or in no time at all, it is only swapped
+  if (!slowly || !frame || !was || box.bottom <= 0 || box.top >= innerHeight || !box.width) return show(img, of(on));
+  const it = { of, side: on, here: false };
+  going.set(img, it);
+  frame.classList.add('is-relit'); frame.style.setProperty('--was', `url("${was}")`);
+  img.dataset.side = on ? 'on' : 'off'; img.style.opacity = '0';
+  const t0 = performance.now();
+  show(img, of(on));
+  void arrived(img).then(() => {
+    if (going.get(img) !== it) return;
+    it.here = true;
+    // one that took its time to come does not jump to where the sky is by now
+    const late = performance.now() - t0 > 500 || !('turning' in document.documentElement.dataset);
+    img.style.transition = late ? 'opacity .4s ease' : 'none'; img.style.opacity = '';
+    if (late) window.setTimeout(() => { if (going.get(img) !== it) return; img.style.transition = 'none'; if (!('turning' in document.documentElement.dataset)) settled(img); }, 420);
+  });
+}
+/** The picture behind the page has no frame of its own: its other light is a second picture, laid over it. */
+function relitBehind(on: boolean, slowly: boolean): void {
+  const layers = [...document.querySelectorAll<HTMLImageElement>('img.beyond--still')], back = layers[0];
+  if (!back) return;
+  const lit: [string, string] = back.dataset.poster ? [poster(back.dataset.poster, 760, on), posterSet(back.dataset.poster, on)] : [room(600, on), back.srcset ? roomSet(on) : ''];
+  const set = (img: HTMLImageElement) => { if (lit[1]) img.srcset = lit[1]; img.src = lit[0]; };
+  if (!slowly) { for (const extra of layers.slice(1)) extra.remove(); delete back.dataset.side; return set(back); }
+  if (layers.length > 1) return;
+  const next = back.cloneNode() as HTMLImageElement;
+  back.dataset.side = on ? 'off' : 'on'; next.dataset.side = on ? 'on' : 'off';
+  set(next); back.after(next);
+}
+relight = (on, slowly) => {
+  relitBehind(on, slowly);
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-poster]:not(.beyond)')) { const id = img.dataset.poster!; relit(img, on, (by) => [poster(id, 760, by), posterSet(id, by)], slowly); }
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-room]')) relit(img, on, (by) => [room(1200, by), roomSet(by)], slowly);
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-hallpic]')) relit(img, on, (by) => [hallPic(800, by), hallPicSet(by)], slowly);
+};
+/** The sky has come to rest: the pictures let go of the light they came from. */
+rest = () => {
+  for (const [img, it] of [...going]) {
+    if (!img.isConnected) going.delete(img);
+    else if (it.side === lightsOn) { if (it.here) settled(img); }
+    else {
+      // the switch was thrown back on the way: what lies behind is the picture that stays. It is put in its place unseen
+      img.style.transition = 'none'; img.style.opacity = '0'; it.side = lightsOn;
+      show(img, it.of(lightsOn));
+      void arrived(img).then(() => { if (going.get(img) === it && it.side === lightsOn) settled(img); });
+    }
   }
-  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-poster]')) {
-    const id = img.dataset.poster!;
-    if (img === backdrop) { img.srcset = posterSet(id, on); img.src = poster(id, 760, on); } else relit(img, poster(id, 760, on), posterSet(id, on));
-  }
-  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-room]')) relit(img, room(1200, on), roomSet(on));
-  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-hallpic]')) relit(img, hallPic(800, on), hallPicSet(on));
-});
+  const layers = [...document.querySelectorAll<HTMLImageElement>('img.beyond--still')], stays = layers.find((img) => img.dataset.side === (lightsOn ? 'on' : 'off')) ?? layers[0];
+  for (const img of layers) if (img === stays) delete img.dataset.side; else img.remove();
+};
 
 /** How wide a tile's picture is drawn: two to a row on a phone. The page that opens this one asks for the first picture early with the same words. */
 const TILE_SIZES = '(max-width: 359px) 92vw, (max-width: 900px) 46vw, 300px';
@@ -900,14 +938,11 @@ ${step === undefined ? '' : visitBand(step)}
       cv.setAttribute('aria-label', t('stage.canvas', { name: x.name }));
       stage.look.onTouch = () => { hint.style.opacity = '0'; };
       stage.setPiece(p.id, make, hallColour(p.hall), p.hall);
-      stage.setLights(lightsOn, true);
       if (!hot) {
         // the still picture stays until the live one can show all that it shows, the town and the mountain too
         void stage.ready.then(fetchRest);
         await Promise.all([stage.warm(), stage.whole()]);
         if (!alive) return;
-        // the switch may have been thrown meanwhile
-        stage.setLights(lightsOn, true);
         if (!askedFor && !wrap.classList.contains('is-full')) stage.look.matchStill();
       }
       live = true;
@@ -980,8 +1015,8 @@ ${step === undefined ? '' : visitBand(step)}
   document.addEventListener('keydown', onKey);
   const onBack = () => setFull(false, true);
   window.addEventListener('popstate', onBack);
-  const relight = (on: boolean, remember: boolean) => { if (remember) shareLight = true; if (live) stage?.setLights(on, !unhurried()); say(on); syncPicture(); };
-  lightListeners.add(relight);
+  const heard = (on: boolean, remember: boolean) => { if (remember) shareLight = true; say(on); syncPicture(); };
+  lightListeners.add(heard);
   // An automatic start waits for the poster, an idle turn and an actual view of the piece.
   // Returning to a scrolled label or switching tabs should not build a model nobody can see.
   let ready = false;
@@ -1058,7 +1093,7 @@ ${step === undefined ? '' : visitBand(step)}
     watch.disconnect();
     document.removeEventListener('visibilitychange', syncStage);
     document.removeEventListener('keydown', onKey);
-    lightListeners.delete(relight);
+    lightListeners.delete(heard);
     if (lightsOn !== preferredLights) setLights(preferredLights, false);
     unspread?.(); unspread = null;
     // the piece goes back to where the hall can find it, and the canvas to whichever page asks for it next
@@ -1311,14 +1346,14 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
 </div>`, undefined, 'walk');
   const host = document.getElementById('walk')!;
   let hall: { setLights(on: boolean): void; close(): void } | null = null, gone = false;
-  const relight = (on: boolean) => hall?.setLights(on);
-  lightListeners.add(relight);
+  const heard = (on: boolean) => hall?.setLights(on);
+  lightListeners.add(heard);
   void typed();
   const claimed = auto ? pending() : () => undefined;
   void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title }); })
     .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; })
     .finally(claimed);
-  leave = () => { gone = true; lightListeners.delete(relight); hall?.close(); hush(); };
+  leave = () => { gone = true; lightListeners.delete(heard); hall?.close(); hush(); };
 }
 
 function notFound(): void {
