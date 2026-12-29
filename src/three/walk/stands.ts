@@ -297,7 +297,8 @@ export class Stands {
   private sheet(day: boolean): void {
     const key = day ? 'day' : 'night';
     this.picture(sheetOf(day), (t) => {
-      if (!t) { setTimeout(() => { if (!this.gone && !this.far[key] && this.lastDay === day) this.sheet(day); }, 8000); return; }
+      // without the sheet there is no reason to wait for it: the pieces near the visitor get their own pictures at once
+      if (!t) { this.put = 32; this.tick = 0; setTimeout(() => { if (!this.gone && !this.far[key] && this.lastDay === day) this.sheet(day); }, 8000); return; }
       this.far[key] = t; for (const s of this.stands) this.dress(s);
       this.tick = 0;
     });
