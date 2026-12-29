@@ -125,6 +125,8 @@ export interface StandsOptions {
   /** The face for running text. */
   text?: string;
   sunward: THREE.Vector3;
+  /** Day or night to begin with: only the pictures of that light are fetched, until the switch is thrown. */
+  day: boolean;
 }
 
 export class Stands {
@@ -142,8 +144,9 @@ export class Stands {
   private since = 1;
   private busy = false;
   private gone = false;
-  private lastDay = true;
-  private settled = 0;
+  private lastDay: boolean;
+  /** Seconds since the light last changed. The hall opens in a light that has long settled. */
+  private settled = 2;
   /** Set when shadows have to be worked out again. */
   stale = true;
   /** Set when something has arrived that changes the picture. */
@@ -153,6 +156,7 @@ export class Stands {
   private spare = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 1, 1); return l; });
 
   constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, private camera: THREE.Camera, private pool: Pool, private o: StandsOptions) {
+    this.lastDay = o.day;
     this.spare.forEach((l) => this.scene.add(l));
     const n = places.length, tall = TOP - 0.03 - FLOOR;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3();
@@ -245,7 +249,7 @@ export class Stands {
       this.pools = pools;
       this.group.add(pools);
     }
-    this.sheet(true);
+    this.sheet(o.day);
   }
 
   /** One name plate, drawn into its corner of the sheet of plates. */
@@ -286,6 +290,7 @@ export class Stands {
     this.loader.load(url, (t) => {
       if (this.gone) { t.dispose(); return; }
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      this.stashed.add(url);
       done(t);
     }, undefined, () => done(undefined));
   }
@@ -293,7 +298,10 @@ export class Stands {
   /** Fetch the sheet of small pictures for day or for night. */
   private sheet(day: boolean): void {
     const key = day ? 'day' : 'night';
-    this.picture(sheetOf(day), (t) => { if (!t) return; this.far[key] = t; for (const s of this.stands) this.dress(s); });
+    this.picture(sheetOf(day), (t) => {
+      if (!t) { setTimeout(() => { if (!this.gone && !this.far[key] && this.lastDay === day) this.sheet(day); }, 8000); return; }
+      this.far[key] = t; for (const s of this.stands) this.dress(s);
+    });
   }
 
   /**
@@ -451,13 +459,32 @@ export class Stands {
         const want = s.dist < NEAR && (key === (this.lastDay ? 'day' : 'night') || this.settled < 2);
         if (want && !s.near.asked[key]) {
           s.near.asked[key] = true;
-          this.picture(cutout(s.place.id, key === 'day'), (t) => { if (!t) return; if (!s.near.asked[key]) { t.dispose(); return; } s.near[key] = t; this.dress(s); });
+          this.picture(cutout(s.place.id, key === 'day'), (t) => {
+            // a picture that did not come is asked for again after a while: the line may be back
+            if (!t) { setTimeout(() => { if (!s.near[key]) s.near.asked[key] = false; }, 8000); return; }
+            if (!s.near.asked[key]) { t.dispose(); return; }
+            s.near[key] = t; this.dress(s);
+          });
         } else if (!want && s.near.asked[key] && (s.dist > NEAR + 12 || this.settled >= 2) && s.near[key]) {
           s.near[key]!.dispose(); s.near[key] = undefined; s.near.asked[key] = false;
           this.dress(s);
         }
       }
     }
+    if (this.settled >= 2 && this.count.live && this.stands.every((s) => s.dist >= NEAR || !!s.near[this.lastDay ? 'day' : 'night'])) for (let i = 0; i < 4; i++) this.stash(NEAR);
+  }
+
+  private stashed = new Set<string>();
+  /**
+   * Keep the pictures of the other light at hand, a few at a time, as soon as those of this one are there: on the device, and not on
+   * the graphics card. The switch then turns the hall also where the line has gone meanwhile.
+   */
+  private stash(near: number): void {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const other = !this.lastDay, url = [sheetOf(other), ...this.stands.filter((s) => s.dist < near).map((s) => cutout(s.place.id, other))].find((u) => !this.stashed.has(u));
+    if (!url) return;
+    this.stashed.add(url);
+    void fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(url)))).catch(() => { setTimeout(() => this.stashed.delete(url), 8000); });
   }
 
   private tick = 0;
