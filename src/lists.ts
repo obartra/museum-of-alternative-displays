@@ -4,11 +4,11 @@ import { people } from './data/people';
 import { persons, type Person } from './data/persons';
 import { portraits } from './data/portraits';
 import { trailById, type Trail } from './data/trails';
-import { app, onLeave, screen, titled, type Key } from './frame';
+import { acts, app, onLeave, screen, titled, type Key } from './frame';
 import { esc } from './html';
 import { byName, langNow, offered, said, t, tx } from './i18n';
 import { poster } from './lights';
-import { link } from './place';
+import { link, stepTo } from './place';
 
 /** The lists: finding an object, choosing a hall, a language or a person. Each is one column of large rows. */
 export const backKey = (): Key => ({ act: 'goback', icon: 'back', word: t('key.goback') });
@@ -62,9 +62,12 @@ export function findPage(): void {
 
 export function hallsPage(): void {
   screen({
-    kind: 'list', title: titled(t('key.halls')), top: `<div class="scr__top"><h1 class="head">${tx('key.halls')}</h1></div>`, keys: [backKey()], short: true,
+    kind: 'list', title: titled(t('key.halls')), top: `<div class="scr__top"><h1 class="head">${tx('key.halls')}</h1></div>`, short: true,
+    // whoever cannot tell which hall a thing is in can look for the thing itself
+    keys: [backKey(), { act: 'find', icon: 'find', word: t('key.find') }],
     rest: `<div class="rows rows--halls">${halls.map((h) => `<a class="row row--hall" href="${link(`hall-${h.id}`)}" data-hall="${h.id}"><b aria-hidden="true">${h.id}</b><span><span class="vh">${tx('board.hall')} ${h.id}, </span>${esc(said.hall(h).name)}</span><img src="${poster(inHall(h.id)[0].id, 380, true)}" alt="" width="380" height="380" decoding="async"></a>`).join('')}</div>`,
   });
+  acts({ find: () => stepTo('index') });
 }
 
 /** `pick` puts the museum into a language, and the visitor is then back where they came from. */

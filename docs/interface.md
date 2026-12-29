@@ -12,7 +12,7 @@ The museum has one place, the hall, and one row of keys. This page says how the 
 | In front of an object | `#walk-<object>`, `hall/2/` | Way out, Look closer, Make it dark, Next object. "Step up to it" is on the picture |
 | Stepped up to it | `piece/<object>/` | Step back, Look closer, Make it dark, Next object. "Touch it to turn it" is on the picture |
 | Looking closer | `piece/<object>/?view=<place>` | The same |
-| Lists | `index/`, `#halls`, `#language`, `people/` | Go back |
+| Lists | `index/`, `#halls`, `#language`, `people/` | Go back. Choose a hall also has Find an object |
 | Pages to read | `#more-<object>`, `person/<name>/`, `tour/<tour>/`, `about/`, `#settings`, `#credits` | Go back |
 | A guided tour, the short visit | `#tour-women-<stop>`, `#visit-<object>` | As in the hall, with "Leave the tour" and "First stop" or "Next stop" |
 
