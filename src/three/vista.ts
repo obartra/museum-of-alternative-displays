@@ -1,5 +1,6 @@
 import type { Sky } from '../daylight';
 import { NOISE, THREE } from './kit';
+import { surfaceOf } from './picture';
 import { CARS, EVERY, PERIOD, WAYS } from './window/traffic';
 
 /**
@@ -141,10 +142,10 @@ export function vista(): Vista {
     uAmb: v3(), uEast: v3(), uWest: v3(), uSunFlat: { value: new THREE.Vector2(0, 1) }, uFar: v3(), uPane: v3(), tClouds: { value: clouds() },
   };
   let since = 0, still = false;
-  const ready = landscape().then(({ land, lights, maps }) => {
-    const tex = (i: HTMLImageElement, sharp: number) => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = sharp; t.needsUpdate = true; return t; };
+  const ready = landscape().then(async ({ land, lights, maps }) => {
+    const [far, lit] = await Promise.all([surfaceOf(land), surfaceOf(lights)]); far.anisotropy = 2; lit.anisotropy = 1;
     const m = new THREE.DataTexture(maps.data, maps.width, maps.height); m.magFilter = THREE.LinearFilter; m.minFilter = THREE.LinearMipmapLinearFilter; m.generateMipmaps = true; m.needsUpdate = true;
-    u.tLand.value = tex(land, 2); u.tLights.value = tex(lights, 1); u.tMaps.value = m;
+    u.tLand.value = far; u.tLights.value = lit; u.tMaps.value = m;
     since = performance.now();
   }, () => { /* no land then: the sky is there all the same */ });
 

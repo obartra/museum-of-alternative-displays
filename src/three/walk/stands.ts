@@ -2,7 +2,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { THREE, ownLamps, type Built } from '../kit';
 import { fetchRest, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
-import { caughtUp } from '../card';
+import { surface } from '../picture';
 import { rehearse } from '../rehearse';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, places, type Place } from './plan';
@@ -137,6 +137,9 @@ export interface StandsOptions {
 /** The face of a block, as in the single room: cast concrete. */
 export const concrete = () => once('fair', () => fairFaced(21, BLOCK, TOP - 0.03 - FLOOR));
 
+/** Let go of a picture, on the graphics card and beside it. */
+const drop = (t?: THREE.Texture) => { t?.dispose(); (t?.image as Partial<ImageBitmap> | undefined)?.close?.(); };
+
 export class Stands {
   readonly group = new THREE.Group();
   /** Where each running model stands. Kept apart from the blocks, so one can be shown without them. */
@@ -146,7 +149,6 @@ export class Stands {
   private uL = { value: 1 };
   private far: { day?: THREE.Texture; night?: THREE.Texture } = {};
   private blank: THREE.Texture;
-  private loader = new THREE.TextureLoader();
   /** At night, the pools of their own colour that glowing pieces throw on the floor in front of them. */
   private pools?: THREE.InstancedMesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   private since = 1;
@@ -295,12 +297,12 @@ export class Stands {
   }
 
   private picture(url: string, done: (t: THREE.Texture | undefined) => void): void {
-    this.loader.load(url, (t) => {
-      if (this.gone) { t.dispose(); return; }
-      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    void surface(url).then((t) => {
+      if (this.gone) { drop(t); return; }
+      t.anisotropy = 4;
       this.stashed.add(url);
       done(t);
-    }, undefined, () => done(undefined));
+    }, () => done(undefined));
   }
 
   /** Fetch the sheet of small pictures for day or for night. */
@@ -350,11 +352,24 @@ export class Stands {
     if (s.shade.material.alphaMap?.source !== t.source) {
       if (s.shade.material.alphaMap !== this.blank) s.shade.material.alphaMap?.dispose();
       const matte = t.clone();
-      matte.offset.set(c.x + c.z, c.y); matte.repeat.set(c.z, c.w); matte.needsUpdate = true;
+      matte.offset.set(c.x + c.z, c.y); matte.repeat.set(c.z, c.w);
+      // the same picture, which is on the graphics card already or on its way there: asking for an update would send all of it once more
+      matte.version = 1; matte.onUpdate = t.onUpdate;
       s.shade.material.alphaMap = matte;
       this.stale = true;
     }
     this.fresh = true;
+  }
+
+  /** The graphics card has lost everything, and the pictures were nowhere else: fetch them again. The models are handed over by themselves. */
+  restored(): void {
+    drop(this.far.day); drop(this.far.night); this.far = {}; this.put = 0;
+    for (const s of this.stands) {
+      drop(s.near.day); drop(s.near.night); s.near = { asked: {} }; s.own = { day: false, night: false };
+      const u = s.card.material.uniforms; u.tDay.value = u.tNight.value = this.blank;
+      if (s.shade.material.alphaMap !== this.blank) { s.shade.material.alphaMap?.dispose(); s.shade.material.alphaMap = this.blank; }
+    }
+    this.sheet(this.lastDay);
   }
 
   /** Whether a piece has a picture to show while its model is away. */
@@ -377,7 +392,6 @@ export class Stands {
       const bringing = ownLamps(b.root);
       try {
         await this.withLamp(bringing, () => this.renderer.compileAsync(b.root, this.camera, this.scene));
-        await caughtUp(this.renderer, 500);
         // it is on its block for the length of each such drawing only: the visitor goes on seeing its picture
         await rehearse(this.renderer, this.scene, b.root, (draw) => { s.anchor.add(b.root); try { this.withLamp(bringing, draw); } finally { s.anchor.remove(b.root); } });
       } catch { /* the first frame builds the shaders instead */ }
@@ -480,12 +494,12 @@ export class Stands {
           this.picture(cutout(s.place.id, key === 'day'), (t) => {
             // a picture that did not come is asked for again after a while: the line may be back
             if (!t) { setTimeout(() => { if (!s.near[key]) s.near.asked[key] = false; }, 8000); return; }
-            if (!s.near.asked[key]) { t.dispose(); return; }
+            if (!s.near.asked[key]) { drop(t); return; }
             s.near[key] = t; this.dress(s);
           });
-        } else if (!want && s.near.asked[key] && (s.dist > NEAR + 12 || this.settled >= 2) && s.near[key]) {
-          s.near[key]!.dispose(); s.near[key] = undefined; s.near.asked[key] = false;
-          this.dress(s);
+        } else if (!want && s.near.asked[key] && (s.dist > NEAR + 12 || this.settled >= 2) && s.near[key] && this.furnished) {
+          const old = s.near[key]!; s.near[key] = undefined; s.near.asked[key] = false;
+          this.dress(s); drop(old);
         }
       }
     }
@@ -614,10 +628,10 @@ export class Stands {
     this.gone = true;
     for (const s of this.stands) {
       if (s.built) shed(s.built.root);
-      s.near.day?.dispose(); s.near.night?.dispose();
+      drop(s.near.day); drop(s.near.night);
       s.shade.material.alphaMap?.dispose(); s.shade.material.dispose(); s.card.material.dispose();
     }
-    this.far.day?.dispose(); this.far.night?.dispose(); this.blank.dispose();
+    drop(this.far.day); drop(this.far.night); this.blank.dispose();
     this.group.traverse((o) => {
       const m = o as THREE.Mesh;
       m.geometry?.dispose?.();

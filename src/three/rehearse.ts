@@ -66,14 +66,16 @@ export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     }
     for (const m of some) for (const x of Array.isArray(m.material) ? m.material : [m.material]) known.add(x);
   });
-  // More at a time while the card is quick with them, fewer after some that took it long, so that the hall goes on being drawn in
-  // between. And never so few that it takes more than sixteen turns, which would cost a visitor on a slow phone more than it saves
-  const least = Math.ceil(todo.length / 16);
-  for (let i = 0, some = Math.max(2, least); i < todo.length && !renderer.xr.isPresenting; ) {
+  // More at a time while the card is about as quick with them as with nothing, fewer after some that took it long, so that the hall
+  // goes on being drawn in between. How long nothing takes depends on what else is being drawn, and is measured. And never so few that
+  // it takes more than eight turns, which would cost a visitor on a slow phone more than it saves
+  const least = Math.ceil(todo.length / 8);
+  let idle = performance.now(); await caughtUp(renderer, 500); idle = performance.now() - idle;
+  for (let i = 0, some = Math.max(3, least); i < todo.length && !renderer.xr.isPresenting; ) {
     const t = performance.now();
     draw(todo.slice(i, i + some)); i += some;
     await caughtUp(renderer, 500);
-    const took = performance.now() - t;
-    some = Math.max(least, took > 40 ? some >> 1 : took < 20 ? Math.min(16, some * 2) : some);
+    const took = performance.now() - t; idle = Math.min(idle, took);
+    some = Math.max(least, took > idle + 40 ? some >> 1 : took < idle + 20 ? Math.min(16, some * 2) : some);
   }
 }

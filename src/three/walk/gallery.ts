@@ -1,7 +1,7 @@
 import { Daylight, theSky } from '../../daylight';
 import { THREE } from '../kit';
 import { engine, type Engine } from '../engine';
-import { caughtUp, sent, type Sent } from '../card';
+import { sent, type Sent } from '../card';
 import { rehearse } from '../rehearse';
 import { Look } from '../look';
 import { OUTSIDE, TOP } from '../room';
@@ -220,7 +220,7 @@ export class Gallery {
   }
   /** Have the shaders of the hall built off the main thread where the browser can, and draw each surface once out of sight, so that the first picture does not hold up the page. */
   async warm(): Promise<void> {
-    try { await this.renderer.compileAsync(this.scene, this.camera); await caughtUp(this.renderer); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
+    try { await this.renderer.compileAsync(this.scene, this.camera); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
   }
   /**
    * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model nearest
@@ -489,7 +489,7 @@ export class Gallery {
   restored(): void {
     this.pmrem = new THREE.PMREMGenerator(this.renderer);
     this.around = this.pmrem.fromScene(this.hall.surroundings, 0.035); this.scene.environment = this.around.texture;
-    this.stands.stale = true; this.owed = 8;
+    this.stands.restored(); this.stands.stale = true; this.owed = 8;
     if (this.stopped && this.here_ && !document.hidden) this.start();
     this.stopped = false;
   }
