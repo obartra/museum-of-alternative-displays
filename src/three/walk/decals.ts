@@ -94,7 +94,10 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     const img = new Image();
     // the drawing's paper counts as no ink at all and its darkest line as full ink
     img.onload = () => add(d.x, cx, cy, PH, () => c.drawImage(img, 0, 0, CW, PH), (v) => 255 - Math.max(0, Math.min(255, ((v - 16) * 255) / 216)));
-    wanted.push({ along: d.x, ask: () => { img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`; } });
+    const ask = () => { img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`; };
+    // the line may be back in a while
+    img.onerror = () => { setTimeout(ask, 8000); };
+    wanted.push({ along: d.x, ask });
     // the wall faces the hall, so left and right are turned about for whoever stands in front of it
     const x0 = d.x + d.w / 2, x1 = d.x - d.w / 2, y0 = FOOT, y1 = FOOT + d.w * TALL, z = HALF - 0.012, n = pos.length / 3;
     pos.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y1, z);

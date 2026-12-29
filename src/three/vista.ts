@@ -140,12 +140,13 @@ export function vista(): Vista {
     uAmb: v3(), uEast: v3(), uWest: v3(), uSunFlat: { value: new THREE.Vector2(0, 1) }, uFar: v3(), uPane: v3(), tClouds: { value: clouds() },
   };
   let since = 0, still = false;
-  const ready = landscape().then(async ({ files, maps }) => {
+  const arrive = (): Promise<void> => landscape().then(async ({ files, maps }) => {
     const [far, lit] = await Promise.all(files.map(surfaceOf)); far.anisotropy = 2; lit.anisotropy = 1;
     const m = new THREE.DataTexture(maps.data, maps.width, maps.height); m.magFilter = THREE.LinearFilter; m.minFilter = THREE.LinearMipmapLinearFilter; m.generateMipmaps = true; m.needsUpdate = true;
     u.tLand.value = far; u.tLights.value = lit; u.tMaps.value = m;
     since = performance.now();
-  }, () => { /* no land then: the sky is there all the same */ });
+  }).catch(() => { /* no land then: the sky is there all the same, and the land comes up when the line is back */ setTimeout(() => void arrive(), 8000); });
+  const ready = arrive();
 
   // the land: a tall band standing in a part circle well beyond the walls. It only says where to draw; the shader finds what is there
   const N = 48, pos: number[] = [], idx: number[] = [], foot = EYE_Y - RADIUS * Math.tan(rad(38)), top = EYE_Y + RADIUS * Math.tan(rad(13));
