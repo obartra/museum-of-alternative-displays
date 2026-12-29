@@ -1547,6 +1547,8 @@ export function colourWheel(): Built {
   root.add(glass, put(new THREE.Mesh(face, tube), SX, AXLE, FACE - 0.018));
   const graphite = ink(0x26282a);
   graphite.side = THREE.DoubleSide;
+  // the white coating of the screen, seen through the glass at the sides, closes the front of the funnel
+  soft.push(along(G.lathe([[0, 0.021, 1], [SR, 0.021, 1], [0.1795, 0.03], [0.179, 0.066, 1]], ink(0xc4c8c2), 22), FACE, SX));
   soft.push(along(G.lathe([[0.1838, 0.064, 1], [0.0645, 0.52, 1]], graphite, 36), FACE, SX), along(G.lathe([[0.06, 0.8, 1], [0.06, 0.865, 1], [0, 0.865]], bakelite, 16), FACE, SX));
   metal.push(along(G.lathe([[0.022, 0.55], [0.034, 0.56, 1], [0.034, 0.64, 1], [0.0545, 0.642, 1], [0.0545, 0.647, 1], [0.02, 0.648, 1], [0.02, 0.67, 1], [0.034, 0.675, 1], [0.034, 0.74, 1], [0.012, 0.745, 1], [0.012, 0.81]], ink(0xc6cace), 12), FACE, SX));
   // It lies in two cradles, under a strap each, on the board that carries its receiver.
@@ -1556,10 +1558,10 @@ export function colourWheel(): Built {
     sh.moveTo(-w / 2, 0.04); sh.lineTo(w / 2, 0.04); sh.lineTo(w / 2, AXLE - rest * Math.cos(a)); sh.absarc(0, AXLE, rest, a - Q, -Q - a, true); sh.lineTo(-w / 2, AXLE - rest * Math.cos(a)); sh.closePath();
     const gap = new THREE.Path(); gap.moveTo(-open / 2, 0.09); gap.lineTo(-open / 2, AXLE - rest - 0.06); gap.lineTo(open / 2, AXLE - rest - 0.06); gap.lineTo(open / 2, 0.09); gap.closePath(); sh.holes.push(gap);
     wood.push(put(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.03, bevelEnabled: false, curveSegments: 14 }), beech), SX, 0, z));
-    const strap = new THREE.Mesh(new THREE.TorusGeometry(rest + 0.002, 0.004, 4, 24, Math.PI + 2 * (Q - a)), ink(0x8c8f90)); strap.rotation.z = a - Q; strap.position.set(SX, AXLE, z + 0.015); strap.scale.z = 3;
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(rest + 0.002, 0.004, 4, 24, Math.PI + 2 * (Q - a)), brass); strap.rotation.z = a - Q; strap.position.set(SX, AXLE, z + 0.015); strap.scale.z = 3;
     metal.push(strap);
   };
-  cradle(0.3, 0.2, 0.17, 0.2); cradle(0.15, 0.07, 0.056, -0.42);
+  cradle(0.3, 0.2, 0.182, 0.2); cradle(0.15, 0.07, 0.056, -0.42);
   // the receiver itself, a steel chassis with its valves on top, its transformer, and its two knobs at the side
   metal.push(G.box(0.32, 0.12, 0.5, ink(0x7b8286), [SX, 0.1, -0.12], 0));
   soft.push(G.box(0.11, 0.12, 0.12, jet, [SX - 0.07, 0.22, -0.29], 0));
@@ -1570,7 +1572,7 @@ export function colourWheel(): Built {
   }
   // The loom from the chassis to the foot of the tube, and the two terminals that share the plates which move the beam
   // down the screen. The receiver has its own mains lead, with its plug on the stand.
-  soft.push(cord([[SX + 0.03, 0.15, -0.36], [SX + 0.04, 0.2, -0.44], [SX + 0.03, 0.45, -0.62], [SX, AXLE - 0.03, -0.6], [SX, AXLE, -0.56]], 0.013, flex, 12, 4));
+  soft.push(cord([[SX + 0.115, 0.13, -0.36], [SX + 0.115, 0.17, -0.44], [SX + 0.1, 0.42, -0.6], [SX + 0.02, AXLE - 0.03, -0.62], [SX, AXLE, -0.56]], 0.013, flex, 11, 4));
   const PX = SX + 0.06, PY = 0.1;
   soft.push(G.box(0.12, 0.045, 0.02, bakelite, [PX, PY, -0.38], 0));
   metal.push(...heads([[PX - 0.03, PY, -0.392], [PX + 0.03, PY, -0.392]], 0.01, 'z', 0xb08d4a));
@@ -1619,7 +1621,7 @@ export function colourWheel(): Built {
   metal.push(G.box(0.22, 0.15, 0.3, ink(0x62686c), [EX, 0.095, EZ], 0));
   for (const x of [-1, 1]) for (const z of [-1, 1]) soft.push(G.cyl(0.014, 0.02, jet, [EX + x * 0.085, 0.01, EZ + z * 0.125], 8));
   soft.push(G.box(0.1, 0.11, 0.09, jet, [EX, 0.225, EZ], 0));
-  for (const [z, h] of [[-0.09, 0.12], [0.095, 0.09]]) soft.push(put(G.lathe([[0.034, 0], [0.034, 0.02, 1], [0.028, 0.022, 1], [0.028, h - 0.008, 1], [0.022, h, 1], [0, h]], ink(0x2c3033), 14), EX, 0.17, EZ + z));
+  for (const [z, h] of [[-0.09, 0.12], [0.095, 0.09]]) soft.push(put(G.lathe([[0.034, 0], [0.034, 0.02, 1], [0.028, 0.022, 1], [0.028, h * 0.55], [0.017, h * 0.68], [0.017, h - 0.004, 1], [0, h]], ink(0x2c3033), 10), EX, 0.17, EZ + z));
   const posts: V3[] = [[EX - 0.08, 0.13, EB], [EX - 0.08, 0.07, EB], [EX + 0.08, 0.13, EB], [EX + 0.08, 0.07, EB]];
   metal.push(...heads(posts, 0.01, 'z', 0xb08d4a), ...heads([[EX, 0.1, EB]], 0.011, 'z'), G.rod([EX, 0.1, EB - 0.005], [EX, 0.118, EB - 0.035], 0.005, steel, 6));
   // The leads. The driving motor to its resistance and to the wall, the brushes to the amplifier, and the amplifier to
