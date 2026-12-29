@@ -1407,11 +1407,11 @@ export function waterCurtain(): Built {
   // two pictures can be in the air at once: one falling, the next just leaving the valves
   const MAX = COLS * ROWS * 2;
   const water = new THREE.MeshPhysicalMaterial({ color: 0xa9cddf, emissive: 0x4a93bd, emissiveIntensity: 0.3, roughness: 0.02, clearcoat: 1, transparent: true, opacity: 0.8 });
-  // By day a drop bends the pale wall behind it out of sight everywhere but in its middle, so it has a dark edge.
+  // By day a drop bends the pale wall behind it out of sight nearly everywhere, so it looks dark, with a dark edge and a lighter middle.
   const day = { value: 1 };
   water.onBeforeCompile = (sh) => {
     sh.uniforms.uDay = day;
-    sh.fragmentShader = 'uniform float uDay;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `float edge = uDay * smoothstep(0.0, 0.16, 1.0 - abs(dot(normalize(vViewPosition), normal)));
+    sh.fragmentShader = 'uniform float uDay;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `float edge = uDay * mix(0.5, 1.0, smoothstep(0.0, 0.2, 1.0 - abs(dot(normalize(vViewPosition), normal))));
       outgoingLight = mix(outgoingLight, vec3(0.008, 0.06, 0.13), 0.96 * edge); diffuseColor.a = mix(diffuseColor.a, 1.0, edge);
       #include <opaque_fragment>`);
   };
