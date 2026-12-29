@@ -25,6 +25,8 @@ img, svg, canvas { max-width: 100%; }
 h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
 :focus-visible { outline: 4px solid var(--signal); outline-offset: 2px; border-radius: 3px; }
 h1:focus-visible { outline-offset: -4px; }
+/* typing on a phone makes the browser draw the outline after it. It is for a keyboard, and a phone has none */
+@media (hover: none) { h1:focus-visible { outline: none; } }
 main:focus-visible { outline: none; }
 [data-plain] a[hreflang] { font-family: system-ui, sans-serif; }
 main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
@@ -43,9 +45,10 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
   border-radius: 7px; background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink), 0 3px 0 var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.12; text-align: center; text-decoration: none; touch-action: manipulation; user-select: none; -webkit-user-select: none;
 }
 @media (min-width: 380px) { .key { font-size: 1.0625rem; } }
-.key:active { translate: 0 3px; box-shadow: inset 0 0 0 2px var(--ink); }
+.key:active { translate: 0 3px; box-shadow: inset 0 0 0 2px var(--ink) !important; }
 .key--go, .key[aria-pressed="true"] { background: var(--ink); color: var(--wash); }
-@media (hover: hover) { .key:hover, .chip:hover, .row:hover { background: var(--ink); color: var(--wash); } .key--go:hover { background: var(--plate); color: var(--ink); } }
+/* a filled key is one that is on, or the way on. So a mouse over a key thickens its edge, and does not fill it */
+@media (hover: hover) { .key:hover { box-shadow: inset 0 0 0 4px var(--ink), 0 3px 0 var(--ink); } .key--go:hover, .key[aria-pressed="true"]:hover { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 5px var(--plate), 0 3px 0 var(--ink); } .row:hover { box-shadow: inset 0 0 0 4px var(--ink); } .chip:not(.chip--go):hover { box-shadow: 0 0 0 4px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); } }
 .key span { max-width: 100%; hyphens: none; }
 .dock .key span { overflow-wrap: normal; }
 :lang(ko) .key span { word-break: keep-all; }
@@ -225,6 +228,7 @@ kbd { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 5p
   .dock[data-rows="1"] .key { min-height: 4rem; }
   .plate__title { font-size: 1.7rem; } .plate__no { font-size: 2.8rem; }
   .hello h1 { font-size: 1.9rem; } .hello p { font-size: 1.0625rem; }
+  .rows--language { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rows--language .row { min-height: 4.6rem; }
   .row { min-height: 5.6rem; } .row--hall img { height: 5.2rem; }
 }
 @media (min-width: 900px) and (min-height: 521px) { .dock .key { min-height: 4.2rem; } .chip { font-size: 1.25rem; } .chip--go { font-size: 1.5rem; } }

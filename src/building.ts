@@ -19,7 +19,7 @@ import { placeOf } from './three/walk/plan';
 import { giveBack, link, stepNow, stepTo } from './place';
 import { asked3d, still, wants3d } from './power';
 import { captionAt, clipOf, hush, justAsked, keepStop, keepVoice, preview, ready, resumed, speak, tourAt, tourName, voice, wantsVoice } from './tour';
-import { comeUp, fromBehind, goPlace, inDark, nextNearer, sideOf, stopTurning, turnBy, turnOn, turnRound, zoomIn } from './turning';
+import { comeUp, fromBehind, goPlace, inDark, nextNearer, pastPlace, sideOf, stopTurning, turnBy, turnOn, turnRound, zoomIn } from './turning';
 import type { Gallery } from './three/walk/gallery';
 
 /**
@@ -244,7 +244,7 @@ function enter(first: At): void {
     if (to.up !== 1) further = false;
     const was = now, other = to.id !== was.id;
     now = to;
-    if (other || to.up !== was.up || nameBy(to) !== nameBy(was)) { if (other || nameBy(to) !== nameBy(was)) toTop(); else if (box.getBoundingClientRect().top < -40) toTop(true); }
+    if (other || to.up !== was.up || nameBy(to) !== nameBy(was)) { if (other || nameBy(to) !== nameBy(was)) toTop(); else if (box.getBoundingClientRect().top < -40 || say.getBoundingClientRect().top < 0) toTop(true); }
     light(); letter(); sign();
     void follow(was);
     astray = false; sign();
@@ -270,7 +270,7 @@ function enter(first: At): void {
     if (!up || !hall) return;
     const view = nextNearer(now.id, hall.look);
     if (view) return nearer(view);
-    if (now.up < 9 && canZoom()) return nearer();
+    if (now.up < 9 && !pastPlace(hall.look, now.view) && canZoom()) return nearer();
     speakLine(t('say.nearest'));
   };
   /** Whether the look can still come nearer where it is: tried, and taken back. */

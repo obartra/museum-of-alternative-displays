@@ -80,6 +80,11 @@ export function nextNearer(id: string, look: Look): string | undefined {
     return { id: v.id, wide: spread(size * Math.hypot(...s.at.map((n, i) => n - s.to[i])), s.fov ?? 32) };
   }).filter((v) => v.wide < now * 0.86).sort((a, b) => b.wide - a.wide)[0]?.id;
 }
+/** Whether the visitor has come clearly nearer already than the close-up they are at. Nearer still there is often nothing but an empty patch. */
+export function pastPlace(look: Look, view?: string): boolean {
+  const spots = objectOf(look), s = view ? spots?.views?.[view] : undefined;
+  return !!s && seen(look) < 0.8 * spread(spots!.root.scale.x * Math.hypot(...s.at.map((n, i) => n - s.to[i])), s.fov ?? 32);
+}
 /** Come nearer without going anywhere else. Says whether there was any nearer to come. */
 export function zoomIn(look: Look): boolean {
   const was = seen(look);
