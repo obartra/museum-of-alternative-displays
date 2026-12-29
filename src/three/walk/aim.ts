@@ -30,7 +30,7 @@ export function landing(o: THREE.Vector3, d: THREE.Vector3): { piece?: plan.Plac
     if (d.y >= -1e-4) return {};
     const f = (plan.FLOOR - o.y) / d.y, x = o.x + d.x * f, z = o.z + d.z * f, k = d.z < 0 ? (plan.HALF - o.z) / d.z : Infinity;
     // whoever stands in the piece can only point out of its open side, which is towards the hall
-    if (among && !within(x, z)) { const m = d.z < 0 ? (z0 - o.z) / d.z : Infinity, at = o.x + d.x * m; if (at < x0 || at > x1) return {}; }
+    if (among && !within(x, z)) { const at = d.z < 0 ? o.x + (d.x * (z0 - o.z)) / d.z : NaN; if (!(at > x0 && at < x1)) return {}; }
     // the walls of the room are in the way, but not its doorway
     if (z < inside.z0 ? Math.abs(o.x + d.x * k - inside.x) > inside.gate / 2 : x < inside.x0 || x > inside.x1 || z > inside.z1) return {};
     return { floor: plan.free(x, z) };
