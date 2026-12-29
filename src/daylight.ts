@@ -2,7 +2,7 @@
  * The sky over the museum as it goes from day to night and back. The daylight switch does not cut from one to the other:
  * the sun crosses the south, sets behind the mountain and the moon comes up beside it. The other way round the moon
  * goes down and the sun rises in the east. The rooms, the view and the colours of the page all follow this one course,
- * each with a clock of its own started by the same switch, so they stay together.
+ * by the one clock that the switch starts, so they stay together.
  *
  * Directions are those of the room: a compass bearing in degrees (north is behind whoever faces the stand, the mountain
  * is to the south) and a height above the level.
@@ -12,6 +12,8 @@ export interface Sky {
   L: number;
   /** How much of the day is in the sky, 0 to 1. */
   day: number;
+  /** How light a room looks by it, 1 by day and 0 by night. What is not lit by the sky itself, such as the page, goes by this. */
+  seen: number;
   /** The red of a low sun in the air: nothing by day and by night, 1 in the middle of a dusk or a dawn. */
   warm: number;
   /** The lamps of the town, from none to all of them. */
@@ -30,6 +32,16 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 const between = (a: number, b: number, v: number) => clamp((v - a) / (b - a));
 const soft = (a: number, b: number, v: number) => { const t = between(a, b, v); return t * t * (3 - 2 * t); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/**
+ * How light the rooms look on the way, in even steps from the first moment to the last: measured from pictures of every
+ * piece on its stand. The sun lights a room by its height as well as by its strength, so this is not quite the course of the day.
+ */
+const LOOKS = {
+  dusk: [1, 0.98, 0.93, 0.9, 0.88, 0.85, 0.8, 0.73, 0.65, 0.55, 0.44, 0.32, 0.2, 0.1, 0.04, 0.01, 0],
+  dawn: [0, 0.02, 0.09, 0.18, 0.28, 0.38, 0.49, 0.62, 0.74, 0.82, 0.88, 0.91, 0.94, 0.97, 0.99, 1, 1],
+};
+const along = (list: number[], p: number) => { const at = clamp(p) * (list.length - 1), i = Math.min(list.length - 2, Math.floor(at)); return mix(list[i], list[i + 1], at - i); };
 
 /** The sky a share `p` of the way through a dusk or a dawn. */
 export function skyAt(arc: 'dusk' | 'dawn', p: number, s: Sky): Sky {
@@ -50,13 +62,14 @@ export function skyAt(arc: 'dusk' | 'dawn', p: number, s: Sky): Sky {
     s.day = soft(0, 0.86, p); s.warm = soft(0.06, 0.4, p) * (1 - soft(0.56, 1, p)); s.lamps = 1 - between(0.18, 0.62, p);
     s.L = soft(0.18, 0.72, p);
   }
+  s.seen = along(LOOKS[arc], p);
   s.sun.up = soft(-0.5, 5, s.sun.el); s.moon.up = soft(-0.5, 3.8, s.moon.el);
   return s;
 }
 
 /** A clock for that course. Asked to turn back halfway, it goes back the way it came. */
 export class Daylight {
-  readonly sky: Sky = { L: 1, day: 1, warm: 0, lamps: 0, sun: { ...SUN_AT, up: 1 }, moon: { ...MOON_AT, up: 0 } };
+  readonly sky: Sky = { L: 1, day: 1, seen: 1, warm: 0, lamps: 0, sun: { ...SUN_AT, up: 1 }, moon: { ...MOON_AT, up: 0 } };
   private arc: 'dusk' | 'dawn' = 'dawn';
   private p = 1;
   private way: 1 | -1 = 1;
@@ -69,8 +82,17 @@ export class Daylight {
     else if (on === this.on) return;
     else if (this.turning) this.way = -this.way as 1 | -1;
     else { this.arc = on ? 'dawn' : 'dusk'; this.p = 0; this.way = 1; }
-    this.on = on;
+    this.on = on; this.changes++;
     skyAt(this.arc, this.p, this.sky);
+  }
+  /** Goes up by one each time the sky changes. Whoever draws by a sky that others move on as well sees by it whether there is something new to draw. */
+  changes = 0;
+  private last = 0;
+  /** Bring the sky to this moment. It may be asked for by several in one frame: they all get the same sky. */
+  tick(now = performance.now()): void {
+    const dt = Math.min(0.2, Math.max(0, now - this.last) / 1000);
+    this.last = Math.max(this.last, now);
+    this.step(dt);
   }
   /** Move on by `dt` seconds. True while the sky is still changing. */
   step(dt: number): boolean {
@@ -79,10 +101,16 @@ export class Daylight {
     // back where it began: the start of a dusk is the end of a dawn
     if (this.p <= 0 && this.way < 0) { this.arc = this.on ? 'dawn' : 'dusk'; this.p = 1; this.way = 1; }
     this.p = Math.min(1, this.p);
-    skyAt(this.arc, this.p, this.sky);
+    skyAt(this.arc, this.p, this.sky); this.changes++;
     return true;
   }
 }
+
+/**
+ * The sky over the museum. There is one, and the rooms, the page and every picture on it go by it: so it is the same
+ * hour everywhere, on a slow machine too, where each would fall behind by its own amount with a clock of its own.
+ */
+export const theSky = new Daylight();
 
 /** A still sky, for pictures that are not moving: by day, by night. */
 export const restSky = (on: boolean): Sky => new Daylight(on).sky;

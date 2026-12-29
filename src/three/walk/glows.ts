@@ -5,7 +5,7 @@ export const glows: Record<string, number> = {
   'mechanical-television': 0xff5a1e,
   'drone-show': 0x8fb4ff,
   'cathode-ray-tube': 0xbfd8ff,
-  'neon-sign': 0xff4f1e,
+  'neon-sign': 0xff3006,
   'colour-wheel-television': 0xcfd6ff,
   'vector-display': 0x58ff8a,
   'storage-tube': 0x4dff86,

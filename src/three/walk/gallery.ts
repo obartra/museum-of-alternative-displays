@@ -1,4 +1,4 @@
-import { Daylight } from '../../daylight';
+import { Daylight, theSky } from '../../daylight';
 import { THREE } from '../kit';
 import { engine, type Engine } from '../engine';
 import { Look } from '../look';
@@ -109,7 +109,9 @@ export class Gallery {
   private aimed = -1;
   private touched = false;
 
+  /** The sky over the museum. A hall that pictures are made in has one of its own. */
   private daylight: Daylight;
+  private hour = -1;
   private clock = 0;
   private paused: boolean;
   private last = performance.now();
@@ -151,7 +153,7 @@ export class Gallery {
   constructor(private engine: Engine, private o: GalleryOptions) {
     this.canvas = engine.canvas;
     this.renderer = engine.renderer;
-    this.daylight = new Daylight(o.lights);
+    this.daylight = o.fixed ? new Daylight(o.lights) : theSky;
     this.paused = o.calm;
 
     this.scene.background = new THREE.Color(OUTSIDE);
@@ -189,7 +191,6 @@ export class Gallery {
   again(o: GalleryOptions): void {
     this.o = o; this.touched = false; this.stops = undefined; this.aimed = -1; this.paused = o.calm;
     this.zoomTo(1, true);
-    this.daylight.set(o.lights, true);
     this.arrive();
   }
 
@@ -714,7 +715,9 @@ export class Gallery {
   step(dt: number, force = false): void {
     const moved = this.advance(dt);
     if (!this.paused) this.clock += dt;
-    const turning = this.daylight.step(dt);
+    if (this.daylight === theSky) this.daylight.tick();
+    const turning = this.daylight.changes !== this.hour;
+    this.hour = this.daylight.changes;
     this.since += dt;
     const xr = !!this.vr?.active;
     this.camera.updateMatrixWorld();
@@ -787,7 +790,8 @@ export class Gallery {
 
   /** Full view hands every gesture to the hall. Inline, vertical swipes belong to the page. */
   setFree(free: boolean): void { this.free = free; this.canvas.style.touchAction = free ? 'none' : 'pan-y'; }
-  setLights(on: boolean, instant = false): void { this.daylight.set(on, instant || this.o.calm); this.owed = 4; }
+  /** Day or night at once, in a hall that has a sky of its own. */
+  setLights(on: boolean): void { this.daylight.set(on, true); this.owed = 4; }
   get isPaused(): boolean { return this.paused; }
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 4; }
 

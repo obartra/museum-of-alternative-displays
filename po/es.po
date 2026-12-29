@@ -752,14 +752,14 @@ msgstr "Simetría de rotación"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "Un filtro rojo pasa por delante de la pantalla. ¿Qué fracción de vuelta crees que falta para que llegue el siguiente filtro rojo? Elige «Gira la rueda despacio». Mira al otro lado del centro de la rueda. ¿Qué color queda frente al rojo?"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "Un filtro rojo pasa por delante de la pantalla. ¿Qué fracción de vuelta crees que falta para que vuelva el rojo? Elige «Gira la rueda despacio». Cuenta los filtros. ¿Qué fracción de vuelta trae el color siguiente?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "Si imaginas 1 filtro de cada color, parece que hará falta una vuelta entera. Cuenta los 6 espacios entre radios. Los sectores opuestos tienen el mismo color. Con media vuelta vuelve el rojo. La rueda ofrece 2 secuencias completas de colores por vuelta."
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "El rojo necesita una vuelta entera. La rueda tiene 3 filtros, 1 de cada color, así que un tercio de vuelta trae el color siguiente. Sin los colores, la rueda se vería igual 3 veces por vuelta. Los colores rompen esa coincidencia. En la patente de 1942 la rueda da una vuelta por cada 3 imágenes, 1 a través de cada filtro."
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
