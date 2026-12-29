@@ -292,7 +292,7 @@ export class Stands {
   /** Fetch the sheet of small pictures for day or for night. */
   private sheet(day: boolean): void {
     const key = day ? 'day' : 'night';
-    this.picture(sheetOf(day), (t) => { if (!t) return; this.far[key] = t; for (const s of this.stands) this.dress(s); });
+    this.picture(sheetOf(day), (t) => { if (!t) return; this.far[key] = t; for (const s of this.stands) this.dress(s); this.tick = 0; });
   }
 
   /**
@@ -439,7 +439,8 @@ export class Stands {
     const running = this.stands.filter((s) => s.state !== 'still').length;
     if (!this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still'); if (next) void this.make(next); }
 
-    // the full pictures of the pieces round about, and no others
+    // the full pictures of the pieces round about, and no others. After the sheet of small ones: without that the hall does not open
+    if (!this.furnished && ++this.put < 32) return;
     const NEAR = this.o.lite ? 20 : 30;
     for (const s of this.stands) {
       for (const key of ['day', 'night'] as const) {
@@ -456,6 +457,9 @@ export class Stands {
   }
 
   private tick = 0;
+  private put = 0;
+  /** There is a picture for every block. */
+  get furnished(): boolean { return !!(this.far.day ?? this.far.night); }
   private toEye = new THREE.Vector3();
   private spot = new THREE.Vector3();
 

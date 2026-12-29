@@ -133,6 +133,8 @@ export class Gallery {
   private frames = 0;
   /** Seconds since the last picture was drawn, and how often the light has moved since its shadows were. */
   private since = 0;
+  /** Whether the portraits of the whole building have been sent for, and for how long that has been put off. */
+  private sent = false; private waited = 0;
   private moved = 0;
   private eye = new THREE.Vector3();
   private aim = new THREE.Raycaster();
@@ -722,6 +724,8 @@ export class Gallery {
     if (this.close) this.stands.glow(this.close.place.id, (1 - this.daylight.sky.L) * 0.99 * ease(this.close.t));
     const focus = this.glide ? { x: this.glide.pts[this.glide.pts.length - 1][0], z: this.glide.pts[this.glide.pts.length - 1][1] } : { x: this.eye.x, z: this.eye.z };
     const busy = this.stands.update(dt, { eye: this.eye, focus, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
+    // what the hall cannot open without comes down the line before a hundred portraits that are too far off to be seen
+    if (!this.sent && (this.stands.furnished || (this.waited += dt) > 8)) { this.sent = true; this.hall.sendForRest(); }
     const alive = !this.paused && this.stands.lively;
     if (moved || seen || busy || turning || this.stands.fresh || this.hall.hanging() || this.glide || xr) this.owed = 4;
     // at rest, with nothing running and the light settled, there is nothing new to draw: spare the battery,
