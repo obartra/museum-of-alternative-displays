@@ -35,9 +35,11 @@ try {
   await is(page, 'the door has its four keys', (s) => s.keys.length === 4 && s.chip === 'Come in');
   await page.locator('.chip').click(); await rest(page);
   await is(page, 'Come in leads to the first object', (s) => s.at === '/#walk-split-flap' && s.keys[0] === 'Way out' && s.chip === 'Step up to it');
+  await page.locator('.chip').click(); await rest(page);
+  await is(page, 'the key on the picture steps up to it', (s) => s.at === '/piece/split-flap/' && s.up === '1' && s.keys[0] === 'Step back');
+  await key(page, 'back'); await rest(page); await key(page, 'closer'); await rest(page, 3000);
+  await is(page, 'Look closer steps up and goes on to its first close-up', (s) => s.at === '/piece/split-flap/?view=flaps' && s.up === '2');
   await key(page, 'closer'); await rest(page);
-  await is(page, 'Look closer steps up to it', (s) => s.at === '/piece/split-flap/' && s.up === '1' && s.keys[0] === 'Step back');
-  await key(page, 'closer'); await rest(page); await key(page, 'closer'); await rest(page);
   await is(page, 'and comes nearer each time', (s) => s.up === '3');
   await key(page, 'back'); await rest(page);
   await is(page, 'Step back goes one step', (s) => s.up === '2');
@@ -93,8 +95,10 @@ try {
   await is(k, 'Enter on the key on the picture turns the object, with no movement for whoever asked for none', (s) => s.say === 'You are looking at the back.');
   await k.keyboard.press('Escape'); await rest(k);
   await is(k, 'Escape steps back', (s) => s.up === '0');
-  await k.keyboard.press('ArrowRight'); await rest(k);
-  await is(k, 'an arrow goes to the next object', (s) => s.at === '/#walk-flip-disc');
+  await k.keyboard.press('ArrowRight'); await rest(k); await k.keyboard.press('ArrowRight'); await rest(k);
+  await is(k, 'two presses of an arrow step up and show the back', (s) => s.up === '1' && s.say === 'You are looking at the back.');
+  await k.keyboard.press('Escape'); await rest(k); await k.keyboard.press('n'); await rest(k);
+  await is(k, 'N goes to the next object', (s) => s.at === '/#walk-flip-disc');
 
   console.log('Languages, paper, no scripts, no connection');
   const l = await open(old, '?gl=off');

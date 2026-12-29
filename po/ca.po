@@ -2453,12 +2453,6 @@ msgstr "Museu de Pantalles Alternatives"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "Vés al contingut"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "Un museu de tecnologies de visualització, dels panells de lamel·les als hologrames. Fes girar cada peça i mira com forma una imatge."
@@ -2768,8 +2762,8 @@ msgstr "Prem el botó on ets"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
-msgid "In the hall, the object before and the next. Up close, turn the object"
-msgstr "A l'àmbit, l'objecte anterior i el següent. De prop, gira l'objecte"
+msgid "Turn the object"
+msgstr "Gira l'objecte"
 
 #: interface
 #. List of keyboard shortcuts.

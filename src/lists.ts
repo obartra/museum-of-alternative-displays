@@ -22,9 +22,9 @@ interface Row { href: string; text: string; html: string; attrs?: string }
 function searched(o: { name: string; title: string; says?: string; label: string; rows: Row[]; none: string; foot?: string; lead?: string }): void {
   screen({
     kind: 'list', title: titled(o.title), says: o.says,
-    top: `<div class="scr__top"><h1 class="head">${esc(o.title)}</h1>${o.lead ?? ''}</div>`, keys: [backKey()],
-    rest: `<label class="find"><span class="find__word">${esc(o.label)}</span><input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>
-<p class="none" role="status"></p><div class="rows">${o.rows.map((r) => `<a class="row" href="${r.href}"${r.attrs ?? ''}>${r.html}</a>`).join('')}</div>${o.foot ?? ''}`,
+    top: `<div class="scr__top"><h1 class="head">${esc(o.title)}</h1>${o.lead ?? ''}</div>
+<label class="find"><span class="find__word">${esc(o.label)}</span><input type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label>`, keys: [backKey()],
+    rest: `<p class="none" role="status"></p><div class="rows">${o.rows.map((r) => `<a class="row" href="${r.href}"${r.attrs ?? ''}>${r.html}</a>`).join('')}</div>${o.foot ?? ''}`,
   });
   const box = app.querySelector<HTMLInputElement>('.find input')!, none = app.querySelector('.none')!, rows = [...app.querySelectorAll<HTMLElement>('.row')];
   const texts = o.rows.map((r) => r.text.split('\n').map(plain));
@@ -59,7 +59,7 @@ export function findPage(): void {
 
 export function hallsPage(): void {
   screen({
-    kind: 'list', title: titled(t('key.halls')), top: `<div class="scr__top"><h1 class="head">${tx('key.halls')}</h1></div>`, keys: [backKey()],
+    kind: 'list', title: titled(t('key.halls')), top: `<div class="scr__top"><h1 class="head">${tx('key.halls')}</h1></div>`, keys: [backKey()], short: true,
     rest: `<div class="rows rows--halls">${halls.map((h) => `<a class="row row--hall" href="${link(`hall-${h.id}`)}" data-hall="${h.id}"><b aria-hidden="true">${h.id}</b><span><span class="vh">${tx('board.hall')} ${h.id}, </span>${esc(said.hall(h).name)}</span><img src="${poster(inHall(h.id)[0].id, 380, true)}" alt="" width="380" height="380" decoding="async"></a>`).join('')}</div>`,
   });
 }
@@ -67,7 +67,7 @@ export function hallsPage(): void {
 /** `pick` puts the museum into a language, and the visitor is then back where they came from. */
 export function languagePage(pick: (code: string) => void): void {
   screen({
-    kind: 'list', title: titled(t('lang.label')), top: `<div class="scr__top"><h1 class="head">${tx('lang.label')}</h1></div>`, keys: [backKey()],
+    kind: 'list', title: titled(t('lang.label')), top: `<div class="scr__top"><h1 class="head">${tx('lang.label')}</h1></div>`, keys: [backKey()], short: true,
     rest: `<div class="rows rows--language">${offered().map((l) => `<button type="button" class="row" data-language="${l.code}" lang="${l.tag}"${l.code === langNow().code ? ' aria-current="true"' : ''}><span>${esc(l.name)}</span></button>`).join('')}</div>`,
   });
   const fn = (e: MouseEvent) => { const el = (e.target as Element).closest<HTMLElement>('[data-language]'); if (el) pick(el.dataset.language!); };

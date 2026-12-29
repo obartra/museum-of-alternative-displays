@@ -2454,12 +2454,6 @@ msgstr "オルタナティブ・ディスプレイ博物館"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "本文へ移動"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "反転フラップ式表示機からホログラムまで、さまざまなディスプレイ技術を集めた博物館です。一つひとつを回して眺め、映像ができるしくみを確かめられます。"
@@ -2768,8 +2762,8 @@ msgstr "選んでいるボタンを押す"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
-msgid "In the hall, the object before and the next. Up close, turn the object"
-msgstr "展示室では前の展示と次の展示。近くでは展示を回す"
+msgid "Turn the object"
+msgstr "展示を回す"
 
 #: interface
 #. List of keyboard shortcuts.

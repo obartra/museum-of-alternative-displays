@@ -2449,12 +2449,6 @@ msgstr "Museum van alternatieve displays"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "Naar de inhoud"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "Een museum van displaytechnieken, van split-flapborden tot hologrammen. Draai elk object rond en zie hoe het een beeld maakt."
@@ -2764,8 +2758,8 @@ msgstr "Druk op de knop waar je bent"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
-msgid "In the hall, the object before and the next. Up close, turn the object"
-msgstr "In de zaal: het vorige en het volgende object. Dichtbij: draai het object"
+msgid "Turn the object"
+msgstr "Het object draaien"
 
 #: interface
 #. List of keyboard shortcuts.

@@ -8,7 +8,6 @@ import { classUi } from './class-ui';
 export const en = {
   ...classUi,
   'site.name': 'Museum of Alternative Displays',
-  'site.skip': 'Skip to content',
   'site.description': 'A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture.',
   'site.title': 'Museum of Alternative Displays | Display technologies in 3D',
   'site.picture.alt': 'A poster. The letters MU over AD stand above the name of the museum. Beside them, a glowing number tube shows the figure 8.',
@@ -62,7 +61,7 @@ export const en = {
   'settings.power.on': 'Turn low power on',
   'settings.power.off': 'Turn low power off',
   'keys.press': 'Press the key you are on',
-  'keys.sides': 'In the hall, the object before and the next. Up close, turn the object',
+  'keys.sides': 'Turn the object',
   'keys.walk': 'Walk through the hall',
 
   'entrance.intro': 'The collection fills seven halls, from the split-flap board to the hologram. Every piece in the museum is running. Turn each one around, look inside it, and switch the daylight off to see which of them still show a picture at night.',

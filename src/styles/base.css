@@ -24,11 +24,11 @@ button, input, textarea { font: inherit; color: inherit; }
 img, svg, canvas { max-width: 100%; }
 h1, h2, h3 { text-wrap: balance; overflow-wrap: break-word; }
 :focus-visible { outline: 4px solid var(--signal); outline-offset: 2px; border-radius: 3px; }
-h1:focus-visible, main:focus-visible { outline: none; }
+h1:focus-visible { outline-offset: -4px; }
+main:focus-visible { outline: none; }
 [data-plain] a[hreflang] { font-family: system-ui, sans-serif; }
 main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-body > a.vh:focus { left: 8px; top: 8px; z-index: 100; width: auto; height: auto; padding: 14px 18px; clip-path: none; background: var(--ink); color: var(--wash); border-radius: 4px; font-weight: 700; }
 [hidden] { display: none !important; }
 .on-paper { display: none !important; }
 
@@ -246,6 +246,7 @@ kbd { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 5p
 .is-big .dock[data-rows] .key { min-height: 52px; padding: 3px 5px; font-size: min(1.0625rem, 7vw); line-height: 1.02; } .is-big .dock .ic { display: none; } .is-big .dock .key { text-align: center; }
 .is-big .dock[data-keys="1"] .key { min-height: 60px; }
 .is-big .chip { min-height: 52px; font-size: min(1.0625rem, 7.2vw); padding: 6px 14px; bottom: 8px; } .is-big .chip .ic { display: none; }
+.is-big .view:not(.view--door) .chip { bottom: auto; top: 12px; }
 .is-big .row { min-height: 5rem; gap: 10px; font-size: min(1.25rem, 7.4vw); } .is-big .row img { width: 28%; } .is-big .row--hall b { width: 3rem; font-size: 2rem; } .is-big .row--hall img { display: none; }
 .is-big .head { font-size: min(1.7rem, 12vw); padding: 10px 12px; } .is-big .find input { min-height: 2.6rem; font-size: min(1.2rem, 8vw); } .is-big .words, .is-big .key--row { hyphens: auto; }
 .is-big .card div, .is-big .keylist dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -258,7 +259,7 @@ kbd { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 5p
   @page { margin: 16mm; }
   :root { --wash: #fff; --plate: #fff; --ink: #000; --ink-2: #333; --line: #999; }
   body { background: #fff; color: #000; font: 11pt/1.4 var(--text); }
-  .dock, .view, .view__say, .key, .skip, .embed-code, .about-hall, .find, .mount__play { display: none !important; }
+  .dock, .view, .view__say, .key, .embed-code, .about-hall, .find, .mount__play { display: none !important; }
   .scr, .scr:is(.scr--hall, .scr--door) { max-width: none; margin: 0; padding: 0; min-height: 0; }
   .words { display: block; max-width: none; padding: 0; } .words > * + * { margin-top: 5mm; } .words > section { display: block; }
   .on-paper { display: block !important; } .print-picture { width: 78mm; height: auto; margin: 0 auto; }

@@ -48,7 +48,7 @@
   var words = __LANG_FILES__, folders = location.pathname.slice(new URL(document.baseURI).pathname.length).split('/');
   var named = words[folders[0]] ? folders.shift() : '';
   var hash = location.hash.replace(/^#\/?/, '');
-  var place = (hash === 'main' ? '' : hash) || (folders[0] === 'piece' || folders[0] === 'hall' ? folders[0] + '-' + folders[1] : folders[0] || '');
+  var place = hash || (folders[0] === 'piece' || folders[0] === 'hall' ? folders[0] + '-' + folders[1] : folders[0] || '');
   var piece = /^(?:piece|walk|embed)-([a-z0-9-]+)/.exec(place), hall = /^hall-(\d)/.exec(place);
   var first = __FIRST_IN_HALL__;
   var id = piece ? piece[1] : hall ? first[hall[1]] : place === 'walk' ? first[1] : '';
@@ -85,7 +85,6 @@
     <link rel="alternate" type="application/atom+xml" title="Museum of Alternative Displays: what is new" href="./feed.xml">
 </head>
 <body>
-<a class="vh skip" href="#main">Skip to content</a>
 <div id="app"></div>
 <noscript><p style="padding:24px;font-family:sans-serif">The models, the walk through the halls and the guided tours need JavaScript. The labels can be read without it.</p></noscript>
 <script>

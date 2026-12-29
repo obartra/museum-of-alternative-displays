@@ -2449,12 +2449,6 @@ msgstr "另類顯示博物館"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "跳到正文"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "一座收藏顯示技術的博物館，從翻頁顯示板到全像圖。每件展品都可以轉著看，看它怎樣形成畫面。"
@@ -2763,8 +2757,8 @@ msgstr "按下目前所在的按鈕"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
-msgid "In the hall, the object before and the next. Up close, turn the object"
-msgstr "在展廳裡，切換到上一件或下一件。走近後，轉動展品"
+msgid "Turn the object"
+msgstr "轉動展品"
 
 #: interface
 #. List of keyboard shortcuts.

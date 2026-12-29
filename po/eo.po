@@ -2455,12 +2455,6 @@ msgstr "Muzeo de Alternativaj Vidigiloj"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "Salti al la enhavo"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "Muzeo de vidigaj teknologioj, de klapfoliaj tabuloj ĝis hologramoj. Turnu ĉiun kaj vidu, kiel ĝi faras bildon."
@@ -2770,8 +2764,8 @@ msgstr "Premi la klavon, sur kiu vi estas"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
-msgid "In the hall, the object before and the next. Up close, turn the object"
-msgstr "En la halo, la antaŭa objekto kaj la sekva. Proksime, turni la objekton"
+msgid "Turn the object"
+msgstr "Turni la objekton"
 
 #: interface
 #. List of keyboard shortcuts.

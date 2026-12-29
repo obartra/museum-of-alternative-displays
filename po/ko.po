@@ -2454,12 +2454,6 @@ msgstr "대안 디스플레이 박물관"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "본문으로 건너뛰기"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "스플릿 플랩 표시판부터 홀로그램까지, 여러 디스플레이 기술을 모은 박물관입니다. 하나하나 돌려 보며 영상이 만들어지는 원리를 확인해 보세요."
@@ -2768,8 +2762,8 @@ msgstr "지금 있는 버튼 누르기"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
-msgid "In the hall, the object before and the next. Up close, turn the object"
-msgstr "전시실에서는 이전 전시물과 다음 전시물. 가까이에서는 전시물 돌리기"
+msgid "Turn the object"
+msgstr "전시물 돌리기"
 
 #: interface
 #. List of keyboard shortcuts.

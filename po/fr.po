@@ -2454,12 +2454,6 @@ msgstr "Musée des afficheurs alternatifs"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "Aller au contenu"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "Un musée des technologies d’affichage, des afficheurs à palettes aux hologrammes. Faites tourner chaque pièce et voyez comment elle forme une image."
@@ -2769,8 +2763,8 @@ msgstr "Appuyer sur le bouton où vous êtes"
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
-msgid "In the hall, the object before and the next. Up close, turn the object"
-msgstr "Dans la galerie, l’objet précédent et le suivant. De près, tourner l’objet"
+msgid "Turn the object"
+msgstr "Tourner l’objet"
 
 #: interface
 #. List of keyboard shortcuts.

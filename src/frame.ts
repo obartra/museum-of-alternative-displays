@@ -5,7 +5,7 @@ import { t } from './i18n';
 /**
  * The frame that every screen stands in: what the screen is at the top, one row of keys at the foot, and the words
  * between. The first key is always the way back. In the page the row follows the top at once, so a keyboard and a
- * screen reader come to it before a long list.
+ * screen reader come to it before a long list, but after a short one.
  */
 export const app = document.getElementById('app')!;
 const root = document.documentElement;
@@ -34,13 +34,15 @@ export interface Screen {
   top: string;
   keys: Key[];
   rest?: string;
+  /** The rest is short, and the keyboard comes to it before the row of keys, as the eye does. */
+  short?: boolean;
 }
 export function screen(s: Screen): void {
   document.title = s.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', s.says || t('site.description'));
   app.innerHTML = `<main id="main" class="scr scr--${s.kind}" tabindex="-1"${s.hall ? ` data-hall="${s.hall}"` : ''}>${s.top}
-<nav class="dock" aria-label="${esc(t('key.row'))}">${s.keys.map(keyHtml).join('')}</nav>
-${s.rest ?? ''}</main>`;
+${s.short ? s.rest ?? '' : ''}<nav class="dock" aria-label="${esc(t('key.row'))}">${s.keys.map(keyHtml).join('')}</nav>
+${s.short ? '' : s.rest ?? ''}</main>`;
   sizes.disconnect();
   for (const el of app.querySelectorAll('.dock, .scr__top')) sizes.observe(el);
   lay();

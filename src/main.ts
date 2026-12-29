@@ -102,8 +102,6 @@ function route(): void {
   const place = name === 'depot' ? 'index' : name;
   if (shown?.startsWith('pupil-') && !name.startsWith('pupil-')) document.querySelector('meta[name="robots"][content="noindex"]')?.remove();
   settle(lost ? null : place);
-  const skip = document.querySelector<HTMLAnchorElement>('a.skip');
-  if (skip) { skip.href = new URL('#main', location.href).href; skip.textContent = t('site.skip'); }
   // A place with words of its own has a page of its own on the server. That is the address a search engine should
   // take for it. The hall in front of an object, a tour under way and the lists behind a # are states of the entrance.
   const own = !lost && !link(place).includes('#'), canon = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -144,13 +142,6 @@ document.addEventListener('click', (e) => {
   // a link into a guided tour, followed in this window: the guide may begin, since only a click lets a page start a voice
   const into = el.closest<HTMLAnchorElement>('a[href*="#tour-"]');
   if (into && !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) greet(into.hash);
-  // the skip link moves the keyboard and leaves the address alone
-  if (el.closest('a.skip')) {
-    e.preventDefault();
-    const main = document.getElementById('main');
-    if (main?.hasAttribute('data-plain')) main.style.visibility = 'visible';
-    main?.focus();
-  }
   const act = el.closest<HTMLElement>('[data-act]')?.dataset.act;
   if (act === 'goback') { if (shown === 'index' || shown === 'people') forget(); goBack(parent(shown ?? '')); }
   if (act === 'door') goTo(link(''));
@@ -228,8 +219,5 @@ void Promise.all([useLang(named || (trial ? 'en' : wanted()), { classroom: trial
   if (missing && document.querySelector('[data-plain]') && document.querySelector('script[data-place]')?.getAttribute('data-place') === `${named} ${place}`) return stay();
   // the first page is drawn in a turn of its own: two short pieces of work, where one long one would hold up a slow phone
   await new Promise<void>((done) => setTimeout(done, 0));
-  // keep a skip already made on the static page when the app replaces its main
-  const skipped = document.activeElement?.id === 'main' || location.hash === '#main';
   route();
-  if (skipped) document.getElementById('main')?.focus();
 });

@@ -9,25 +9,30 @@ import { still } from './power';
 const DEG = 180 / Math.PI;
 /** From which side the object is seen, in degrees: 0 is straight in front, 180 straight behind. */
 export const sideOf = (look: Look): number => Math.round(Math.atan2(look.camera.position.x - look.target.x, look.camera.position.z - look.target.z) * DEG);
-export const fromBehind = (look: Look): boolean => Math.abs(sideOf(look)) > 95;
+/** The back is in full view. A side of the object, or a corner of its back, is not. */
+export const fromBehind = (look: Look): boolean => Math.abs(sideOf(look)) > 135;
 
 /** Behind the object, and a little to one side, so that its back is seen whole and still has depth. */
 const BACK = 198;
 let raf = 0;
 export const stopTurning = (): void => { cancelAnimationFrame(raf); raf = 0; };
 /**
- * Turn the object until its other side faces the visitor, wherever they had turned it to before. One press is the
- * whole of the way. Answers when it is there.
+ * Turn the object until its back faces the visitor, wherever they had turned it to before, or its front if its back
+ * does already. One press is the whole of the way. Answers when it is there.
  */
 export function turnRound(look: Look, front: number): Promise<void> {
-  stopTurning();
   const to = fromBehind(look) ? front : BACK, way = ((to - sideOf(look)) % 360 + 360) % 360;
   // the short way round. Half a turn, or nearly, always goes on in the same direction
-  const deg = way > 200 ? way - 360 : way, rest = () => { const w = ((to - sideOf(look)) % 360 + 540) % 360 - 180; return w; };
+  return turnBy(look, way > 200 ? way - 360 : way);
+}
+/** Turn the object by so many degrees, at a pace the eye can follow. */
+export function turnBy(look: Look, deg: number): Promise<void> {
+  stopTurning();
+  const to = sideOf(look) + deg, rest = () => ((to - sideOf(look)) % 360 + 540) % 360 - 180;
   return new Promise((done) => {
     if (still()) { look.nudge(deg, 0); return done(); }
     let t0 = 0, told = 0;
-    const ms = 500 + Math.abs(deg) * 5;
+    const ms = 400 + Math.abs(deg) * 5;
     const step = (now: number) => {
       t0 ||= now;
       const k = Math.min(1, (now - t0) / ms), at = deg * (k * k * (3 - 2 * k));

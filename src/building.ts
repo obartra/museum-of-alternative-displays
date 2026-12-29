@@ -17,9 +17,9 @@ import { doorPic, doorSet, isDay, onLights, ownLight, poster, posterSet, setDay 
 import { carry, hallStands, openHall } from './open-hall';
 import { placeOf } from './three/walk/plan';
 import { giveBack, link, stepNow, stepTo } from './place';
-import { asked3d, wants3d } from './power';
+import { asked3d, still, wants3d } from './power';
 import { captionAt, clipOf, hush, justAsked, keepStop, keepVoice, preview, ready, resumed, speak, tourAt, tourName, voice, wantsVoice } from './tour';
-import { comeUp, fromBehind, goPlace, inDark, nextNearer, sideOf, stopTurning, turnRound, zoomIn } from './turning';
+import { comeUp, fromBehind, goPlace, inDark, nextNearer, sideOf, stopTurning, turnBy, turnRound, zoomIn } from './turning';
 import type { Gallery } from './three/walk/gallery';
 
 /**
@@ -117,6 +117,8 @@ function enter(first: At): void {
   let astray = false;
   /** Which side of the object is its front, once the visitor has stepped up to it. */
   let front = 28, up = false, borrowed = false;
+  /** From in front of an object, Look closer steps up to it and then goes on to its first close-up: two steps, which the back button undoes one by one. */
+  let further = false;
   /** The object a step has just sent the visitor to. Until they are there, the ones they pass are not arrivals. */
   let aiming = '', aimed = 0;
 
@@ -217,6 +219,9 @@ function enter(first: At): void {
       if (mine !== turn || !alive || g.closeTo !== now.id) return;
       up = true; front = sideOf(g.look); approach();
       if (held) { g.look.grab(held); held = undefined; }
+      if (quarter) { const way = quarter as 1 | -1; quarter = 0; window.setTimeout(() => { if (alive && mine === turn && up && now.up === 1) arrow(way); }, still() ? 0 : 900); }
+      // once the visitor has arrived in front of it
+      if (further && now.up === 1) window.setTimeout(() => { if (alive && mine === turn && further && up && now.up === 1) { further = false; closer(); } }, still() ? 0 : 900);
     }
     if (now.up === 1) { if (was && was.up > 1 && !away) { g.look.goHome(); approach(); } } else if (now.view && (!was || away || was.view !== now.view || was.up > now.up || g.look.inView !== now.view)) goPlace(now.id, now.view, g.look);
     // an entry of the history that came nearer without going to another place
@@ -233,6 +238,7 @@ function enter(first: At): void {
     if (asked === 'on' || asked === 'off') { borrowed = true; if (isDay() !== (asked === 'on')) setDay(asked === 'on', false); } else if (borrowed) { borrowed = false; ownLight(); }
   };
   move = (to) => {
+    if (to.up !== 1) further = false;
     const was = now, other = to.id !== was.id;
     now = to;
     if (other || to.up !== was.up || nameBy(to) !== nameBy(was)) { if (other || nameBy(to) !== nameBy(was)) toTop(); else if (box.getBoundingClientRect().top < -40) toTop(true); }
@@ -256,7 +262,8 @@ function enter(first: At): void {
   };
   const goDoor = () => stepTo('');
   const closer = () => {
-    if (state !== 'live' || now.up === 0) { if (state === 'live' || now.up < 2) return nearer(); return speakLine(t('say.nearest')); }
+    if (now.up === 0) { further = state === 'live'; return nearer(); }
+    if (state !== 'live') { if (now.up < 2) return nearer(); return speakLine(t('say.nearest')); }
     if (!up || !hall) return;
     const view = nextNearer(now.id, hall.look);
     if (view) return nearer(view);
@@ -280,7 +287,7 @@ function enter(first: At): void {
     if (state !== 'live' || !hall) return;
     if (now.up === 0) { if (astray) { goPiece(false); astray = false; return sign(); } return nearer(); }
     if (!up) return;
-    if (now.up === 1) { speakLine(''); return void turnRound(hall.look, front).then(() => { if (alive && now.up === 1) { sayPlace(); box.dataset.side = fromBehind(hall!.look) ? 'back' : 'front'; } }); }
+    if (now.up === 1) { speakLine(''); return void turnRound(hall.look, front).then(() => { if (alive && now.up === 1) sided(); }); }
     const all = viewsOf(now.id), i = all.findIndex((v) => v.id === now.view);
     if (all.length > 1) stepTo(here(), { step: { ...stepNow(), up: 2, view: all[(i + 1) % all.length].id }, replace: true });
   };
@@ -324,7 +331,7 @@ function enter(first: At): void {
     if (press?.id === e.pointerId) press = undefined;
     if (held?.pointerId === e.pointerId) held = undefined;
     // the object goes on turning for a moment after the finger has gone
-    if (up && now.up === 1) window.setTimeout(() => { if (alive && up && hall && now.up === 1) { box.dataset.side = fromBehind(hall.look) ? 'back' : 'front'; sayPlace(); } }, 700);
+    if (up && now.up === 1) window.setTimeout(() => { if (alive && up && hall && now.up === 1) sided(); }, 700);
   };
   box.addEventListener('pointerdown', down, true);
   box.addEventListener('pointermove', drag, true);
@@ -335,7 +342,17 @@ function enter(first: At): void {
   box.addEventListener('pointerdown', grabbed);
 
   // ---------- keys ----------
-  const TURN: Record<string, [number, number, number]> = { ArrowLeft: [-12, 0, 1], ArrowRight: [12, 0, 1], '+': [0, 0, 0.88], '=': [0, 0, 0.88], '-': [0, 0, 1.14] };
+  /** An arrow does with the object what a swipe does: from in front of it the visitor steps up first, and each press is a quarter of the way round. */
+  let quarter = 0;
+  const arrow = (way: 1 | -1) => {
+    if (state !== 'live' || !hall) return;
+    if (box.getBoundingClientRect().bottom < 60) toTop(true);
+    if (!now.up) { quarter = way; return nearer(); }
+    if (!up) return;
+    if (now.up > 1) { hall.look.nudge(way * 20, 0); return; }
+    speakLine(''); void turnBy(hall.look, way * 90).then(() => { if (alive && now.up === 1) sided(); });
+  };
+  const sided = () => { box.dataset.side = fromBehind(hall!.look) ? 'back' : 'front'; sayPlace(); };
   const onKey = (e: KeyboardEvent) => {
     if (keyTaken(e)) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -345,11 +362,10 @@ function enter(first: At): void {
     if (!alone && k === 'n') return own(next);
     if (!alone && k === 'p') return own(() => leaveTo(`walk-${nextOf(now.id, -1)}`));
     if (!alone && /^[1-7]$/.test(k) && Number(k) <= halls.length) return own(() => leaveTo(`hall-${k}`));
-    if (now.up && up && hall && TURN[k]) { e.preventDefault(); if (box.getBoundingClientRect().bottom < 60) toTop(true); stopTurning(); hall.look.nudge(...TURN[k]); window.clearTimeout(sided); sided = window.setTimeout(() => { if (alive) sayPlace(); }, 500); return; }
-    if (!now.up && !alone && (k === 'ArrowRight' || k === 'ArrowLeft')) return own(() => (k === 'ArrowRight' ? next() : leaveTo(`walk-${nextOf(now.id, -1)}`)));
+    if (k === 'ArrowRight' || k === 'ArrowLeft') return own(() => arrow(k === 'ArrowRight' ? 1 : -1));
+    if (now.up && up && hall && /^[+=-]$/.test(k)) { e.preventDefault(); return hall.look.nudge(0, 0, k === '-' ? 1.14 : 0.88); }
     if (!now.up && hall && /^[wasd+=-]$/.test(k)) hall.key(e, true);
   };
-  let sided = 0;
   const onKeyUp = (e: KeyboardEvent) => hall?.key(e, false);
   const onBlur = () => hall?.letGo();
   document.addEventListener('keydown', onKey); document.addEventListener('keyup', onKeyUp); window.addEventListener('blur', onBlur);
@@ -445,7 +461,7 @@ function enter(first: At): void {
 
   onLeave(() => {
     alive = false; move = undefined; turn++;
-    window.clearTimeout(aimed); window.clearTimeout(strolled); window.clearTimeout(sided);
+    window.clearTimeout(aimed); window.clearTimeout(strolled);
     stopTurning(); untap(); unlit();
     document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', onKeyUp); window.removeEventListener('blur', onBlur);
     document.removeEventListener('visibilitychange', seen);
