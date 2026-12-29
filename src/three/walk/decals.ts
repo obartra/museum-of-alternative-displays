@@ -26,7 +26,7 @@ export interface DecalOptions {
  * and the wall shows through where there is none. The ink is lit as the wall is, so it darkens with it at night.
  * Nothing hangs for a person without a portrait, nor a portrait that may only be shown at the size of a label.
  */
-export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[]; hanging: (near?: number) => boolean } {
+export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[]; hanging: (near?: number) => boolean; send: (near?: number) => void } {
   // a portrait is four wide to five tall, and its two lines of text take a third of its width more. Up to four hang
   // in the two metres of wall that a piece has, so three are a little smaller than one or two, and four smaller
   // again. Four with a stretch of wall to themselves spread over all of it that their own model leaves in view.
@@ -52,7 +52,7 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     // facing this wall, the hall runs from right to left: the first name hangs furthest along it, and so on the left
     g.who.forEach((name, i) => list.push({ name, piece: g.piece, w, x: top - w / 2 - i * (w + GAP) }));
   }
-  if (!list.length) return { hung: [], hanging: () => false };
+  if (!list.length) return { hung: [], hanging: () => false, send: () => undefined };
   // one sheet for all of them: each cell is a portrait with two lines of text under it. Two channels are enough: a surface
   // reads how much of it is there from the second
   const CW = o.lite ? 128 : 256, PH = CW * 1.25, CH = Math.round(CW * TALL), ROWS = Math.ceil(list.length / COLS), W = COLS * CW, H = ROWS * CH;
@@ -79,6 +79,9 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
   const add = (along: number, x: number, y: number, h: number, draw: () => void, ink: (v: number) => number) => {
     waiting.push({ along, at: new THREE.Vector2(x, H - y - h), make: () => { c.fillStyle = '#000'; c.fillRect(0, 0, CW, PH); draw(); return lift(x, y, h, ink); } });
   };
+  /** The drawings that have not been sent for. */
+  let wanted: { along: number; ask: () => void }[] = [];
+  const send = (near = Infinity, at = from) => { const now = wanted.filter((w) => Math.abs(w.along - at) < near); wanted = wanted.filter((w) => !now.includes(w)); now.sort((a, b) => Math.abs(a.along - at) - Math.abs(b.along - at)).forEach((w) => w.ask()); };
   const pos: number[] = [], uv: number[] = [], idx: number[] = [], hung: Hung[] = [];
   list.forEach((d, i) => {
     const cx = (i % COLS) * CW, cy = Math.floor(i / COLS) * CH, k = CW / 256;
@@ -91,7 +94,7 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     const img = new Image();
     // the drawing's paper counts as no ink at all and its darkest line as full ink
     img.onload = () => add(d.x, cx, cy, PH, () => c.drawImage(img, 0, 0, CW, PH), (v) => 255 - Math.max(0, Math.min(255, ((v - 16) * 255) / 216)));
-    img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`;
+    wanted.push({ along: d.x, ask: () => { img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`; } });
     // the wall faces the hall, so left and right are turned about for whoever stands in front of it
     const x0 = d.x + d.w / 2, x1 = d.x - d.w / 2, y0 = FOOT, y1 = FOOT + d.w * TALL, z = HALF - 0.012, n = pos.length / 3;
     pos.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y1, z);
@@ -105,6 +108,9 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x14171a, alphaMap: tex, transparent: true, roughness: 0.9, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
   mesh.frustumCulled = false; mesh.renderOrder = 2;
   mesh.onBeforeRender = (renderer, _scene, camera) => {
+    // a drawing out of sight, to make things ready, is not a visitor
+    if (!camera.layers.isEnabled(0)) return;
+    if (!open) { from = camera.matrixWorld.elements[12]; send(16); }
     if (!waiting.length) return;
     // what hangs nearest the visitor first, for a few milliseconds and no longer. Longer while the still picture is in front of the hall
     from = camera.matrixWorld.elements[12];
@@ -119,7 +125,7 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     } while (!tex.mipmapsAutoUpdate);
   };
   const hanging = (near = Infinity) => { const some = waiting.some((w) => Math.abs(w.along - from) < near); if (!some) open = true; return some; };
-  return { mesh, hung, hanging };
+  return { mesh, hung, hanging, send };
 }
 
 /** The portrait that a ray from `o` along `d` lands on, if it reaches the blind wall inside one. */

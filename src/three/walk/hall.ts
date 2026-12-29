@@ -26,6 +26,8 @@ export interface Hall {
   hung: Hung[];
   /** Whether some that have arrived still have to be put up, of all of them or of those within so many metres of the visitor: a few go up with each picture that is drawn. */
   hanging: (near?: number) => boolean;
+  /** Send for the portraits further off than those near the visitor, which come by themselves. */
+  sendForRest: () => void;
   /** Whether the floor mirrors at all. Not in a headset, where the mirror is not redrawn for each eye. */
   reflect: (on: boolean) => void;
   /** What shiny things in the hall see around them. */
@@ -293,7 +295,7 @@ export function buildHall(o: HallOptions): Hall {
   const glare = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), flat(0xffe6c0, 26));
   glare.position.copy(sunward).multiplyScalar((-HALF + 0.04) / sunward.z); around.add(glare);
 
-  return { hung: decals.hung, hanging: decals.hanging,
+  return { hung: decals.hung, hanging: decals.hanging, sendForRest: () => decals.send(),
     group: g, shell, surroundings: around, sunward, sun, ready: out.ready, settle: out.settle,
     prepare: mirrored?.prepare,
     reflect: (on) => mirrored?.show(on),
