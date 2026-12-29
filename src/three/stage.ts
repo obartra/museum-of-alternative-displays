@@ -141,6 +141,9 @@ export class Stage {
     this.scene.environment = this.around.texture;
   }
 
+  /** The graphics card was away and has come back: what it had drawn for itself is drawn again. */
+  restored(): void { this.pmrem = new THREE.PMREMGenerator(this.renderer); this.around = undefined; this.surround(); this.fresh = 8; this.owed = 8; }
+
   resize(w?: number, h?: number): void {
     const el = this.canvas.parentElement ?? this.canvas;
     const W = w ?? Math.max(1, el.clientWidth), H = h ?? Math.max(1, el.clientHeight);

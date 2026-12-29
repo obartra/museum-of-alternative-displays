@@ -462,7 +462,17 @@ export class Gallery {
   };
   private onKeyUp = (e: KeyboardEvent): void => { this.keys.delete(e.key.length === 1 ? e.key.toLowerCase() : e.key); };
   private onBlur = (): void => { this.keys.clear(); };
-  private onLost = (e: Event): void => { e.preventDefault(); this.endBenchmark('context-lost'); this.stop(); };
+  private onLost = (e: Event): void => { e.preventDefault(); this.endBenchmark('context-lost'); this.stopped = this.running; this.stop(); };
+  /** Whether the hall was being drawn when the graphics card was taken away. */
+  private stopped = false;
+  /** It has come back: what it had drawn for itself is drawn again, and the hall goes on. */
+  restored(): void {
+    this.pmrem = new THREE.PMREMGenerator(this.renderer);
+    this.around = this.pmrem.fromScene(this.hall.surroundings, 0.035); this.scene.environment = this.around.texture;
+    this.stands.stale = true; this.owed = 8;
+    if (this.stopped && this.here_ && !document.hidden) this.start();
+    this.stopped = false;
+  }
 
   private onDown = (e: PointerEvent): void => {
     if (this.closeTo) return;
