@@ -28,7 +28,7 @@
   .teach .jump-start:not([hidden]) { display: block; justify-self: start; text-decoration: underline; }
 }
 .teach summary, .teach input[type=checkbox] { cursor: pointer; }
-.teach summary { font-weight: 700; padding: 10px 0; }
+.teach summary { font-weight: 700; padding: 13px 0; min-height: 48px; }
 .teach input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); vertical-align: middle; }
 .teach .btn, .pupil .btn { min-height: 48px; text-decoration: none; white-space: normal; }
 .starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 12px; margin-top: 12px; }
@@ -82,7 +82,7 @@
 .activities .desk-guide { float: right; width: 32%; margin: 0 0 12px 18px; }
 .preview-piece { display: block; width: min(42%, 13rem); height: auto; float: right; margin: 0 0 12px 12px; border-radius: 4px; }
 .trial-prompt details, .activity-panel { clear: both; }
-.preview > summary { width: fit-content; font-size: 1rem; }
+.preview > summary { width: fit-content; min-width: 48px; font-size: 1rem; }
 .activity-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,24rem),1fr)); background: var(--plate); }
 .activity-panel > div { padding: 18px; max-width: var(--measure); }
 .activity-panel .preparation { font-size: 1rem; background: var(--wash-2); }
@@ -179,3 +179,4 @@
 .teach { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
 .teach :is(h1, h2, h3, strong) { hyphens: auto; }
 @media (max-width: 22em) { .teach-filter { grid-template-columns: minmax(0, 1fr); } .starters a { grid-template-columns: minmax(0, 1fr); } }
+.activities li > a { display: block; min-height: 48px; padding: 8px 0; }

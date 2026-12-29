@@ -166,7 +166,7 @@ figcaption a, .credit a, .mount__credit a { padding: 5px 0; } figcaption:has(a),
 .sources .kind::first-letter { text-transform: uppercase; }
 .sources a { display: flex; align-items: center; min-height: 48px; padding: 6px 0 10px; }
 .words p > a { padding: 4px 0; } .words a { overflow-wrap: anywhere; } :lang(ja) :is(h1, h2, .key, .chip, .row) { word-break: auto-phrase; overflow-wrap: anywhere; }
-.sound__list { display: grid; gap: 12px; }
+.sound__list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } .words .credit { overflow-wrap: anywhere; }
 .sound__sign { display: contents; } .sound__sign svg { width: 1.8rem; height: 1.8rem; flex: none; fill: currentColor; }
 .sound__key { justify-content: flex-start; } .sound__key[aria-pressed="false"] .sound__sign svg:last-child, .sound__key[aria-pressed="true"] .sound__sign svg:first-child { display: none; }
 .sound__key small { margin-inline-start: auto; font-size: 1rem; white-space: nowrap; }
@@ -187,10 +187,10 @@ kbd { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 5p
 
 /* ---------- from the archive ---------- */
 .archive__row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 22px 16px; }
-.mount { display: grid; gap: 6px; align-content: start; }
+.mount { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; align-content: start; }
 .mount__open { appearance: none; display: block; position: relative; width: 100%; padding: 9px; border: 0; border-radius: 6px; background: var(--plate); box-shadow: inset 0 0 0 2px var(--ink); cursor: zoom-in; }
 .mount__open img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: var(--wash-2); }
-.mount__play { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 4px; background: #101112; color: #f1efe6; font-weight: 700; font-size: 1rem; line-height: 1; }
+.mount__play { position: absolute; left: 16px; bottom: 16px; max-width: calc(100% - 32px); display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 4px; background: #101112; color: #f1efe6; font-weight: 700; font-size: 1rem; line-height: 1; }
 .mount__play::before { content: ""; border-left: 11px solid currentColor; border-block: 7px solid transparent; }
 .mount__cap { line-height: 1.4; }
 :root[data-lights="off"] :is(.mount--drawing img, .viewer__media--drawing img) { filter: brightness(.8); }
