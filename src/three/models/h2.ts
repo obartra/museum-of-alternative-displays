@@ -1547,7 +1547,7 @@ export function colourWheel(): Built {
   root.add(glass, put(new THREE.Mesh(face, tube), SX, AXLE, FACE - 0.018));
   const graphite = ink(0x26282a);
   graphite.side = THREE.DoubleSide;
-  soft.push(along(G.lathe([[SR, 0.018], [0.185, 0.05, 1], [0.0635, 0.52, 1]], graphite, 36), FACE, SX), along(G.lathe([[0.06, 0.8, 1], [0.06, 0.865, 1], [0, 0.865]], bakelite, 16), FACE, SX));
+  soft.push(along(G.lathe([[0.1838, 0.064, 1], [0.0645, 0.52, 1]], graphite, 36), FACE, SX), along(G.lathe([[0.06, 0.8, 1], [0.06, 0.865, 1], [0, 0.865]], bakelite, 16), FACE, SX));
   metal.push(along(G.lathe([[0.022, 0.55], [0.034, 0.56, 1], [0.034, 0.64, 1], [0.0545, 0.642, 1], [0.0545, 0.647, 1], [0.02, 0.648, 1], [0.02, 0.67, 1], [0.034, 0.675, 1], [0.034, 0.74, 1], [0.012, 0.745, 1], [0.012, 0.81]], ink(0xc6cace), 12), FACE, SX));
   // It lies in two cradles, under a strap each, on the board that carries its receiver.
   wood.push(G.box(0.42, 0.04, 0.98, beech, [SX, 0.02, -0.2], 0));
@@ -1563,7 +1563,7 @@ export function colourWheel(): Built {
   // the receiver itself, a steel chassis with its valves on top, its transformer, and its two knobs at the side
   metal.push(G.box(0.32, 0.12, 0.5, ink(0x7b8286), [SX, 0.1, -0.12], 0));
   soft.push(G.box(0.11, 0.12, 0.12, jet, [SX - 0.07, 0.22, -0.29], 0));
-  for (const [x, z, h] of [[0.08, -0.3, 0.17], [0.09, -0.17, 0.12], [-0.07, -0.14, 0.12], [-0.08, 0.0, 0.12], [0.08, 0.01, 0.12]]) soft.push(put(G.lathe([[0.03, 0], [0.03, 0.022, 1], [0.026, 0.024, 1], [0.028, h * 0.7], [0.014, h * 0.88], [0, h]], ink(h > 0.15 ? 0x8f989c : 0x4a5054), 9), SX + x, 0.16, z));
+  for (const [x, z, h] of [[0.08, -0.3, 0.17], [0.09, -0.17, 0.12], [-0.07, -0.14, 0.12], [-0.08, 0.0, 0.12], [0.08, 0.01, 0.12]]) soft.push(put(G.lathe([[0.03, 0], [0.03, 0.022, 1], [0.026, 0.024, 1], [0.026, h - 0.008, 1], [0.021, h, 1], [0, h]], ink(h > 0.15 ? 0x8f989c : 0x4a5054), 9), SX + x, 0.16, z));
   for (const z of [0.05, -0.08]) {
     const dial = G.lathe([[0.034, 0], [0.034, 0.008], [0.026, 0.014], [0.024, 0.038], [0, 0.04]], bakelite, 14);
     dial.rotation.z = Q; dial.position.set(SX - 0.159, 0.1, z); soft.push(dial, G.box(0.004, 0.02, 0.005, ink(0xd8d0bc), [SX - 0.199, 0.111, z], 0));
@@ -1619,7 +1619,7 @@ export function colourWheel(): Built {
   metal.push(G.box(0.22, 0.15, 0.3, ink(0x62686c), [EX, 0.095, EZ], 0));
   for (const x of [-1, 1]) for (const z of [-1, 1]) soft.push(G.cyl(0.014, 0.02, jet, [EX + x * 0.085, 0.01, EZ + z * 0.125], 8));
   soft.push(G.box(0.1, 0.11, 0.09, jet, [EX, 0.225, EZ], 0));
-  for (const [z, h] of [[-0.09, 0.12], [0.095, 0.09]]) soft.push(put(G.lathe([[0.034, 0], [0.034, 0.02, 1], [0.028, 0.022, 1], [0.028, h * 0.75], [0.016, h * 0.85], [0.012, h], [0, h]], ink(0x2c3033), 14), EX, 0.17, EZ + z));
+  for (const [z, h] of [[-0.09, 0.12], [0.095, 0.09]]) soft.push(put(G.lathe([[0.034, 0], [0.034, 0.02, 1], [0.028, 0.022, 1], [0.028, h - 0.008, 1], [0.022, h, 1], [0, h]], ink(0x2c3033), 14), EX, 0.17, EZ + z));
   const posts: V3[] = [[EX - 0.08, 0.13, EB], [EX - 0.08, 0.07, EB], [EX + 0.08, 0.13, EB], [EX + 0.08, 0.07, EB]];
   metal.push(...heads(posts, 0.01, 'z', 0xb08d4a), ...heads([[EX, 0.1, EB]], 0.011, 'z'), G.rod([EX, 0.1, EB - 0.005], [EX, 0.118, EB - 0.035], 0.005, steel, 6));
   // The leads. The driving motor to its resistance and to the wall, the brushes to the amplifier, and the amplifier to
@@ -1637,7 +1637,7 @@ export function colourWheel(): Built {
 
   // The wheel: three openings in a wooden disc, with a broad hub, three narrow arms and a ring, and a filter cemented
   // over each. Seen from the front it turns to the left, so the filters come down past the screen: red, green, blue.
-  const COLOURS = [new THREE.Color(1, 0.05, 0.03), new THREE.Color(0.04, 0.8, 0.08), new THREE.Color(0.14, 0.24, 1)], MIXED = new THREE.Color(0.46, 0.45, 0.48);
+  const COLOURS = [new THREE.Color(1, 0.05, 0.03), new THREE.Color(0.04, 0.8, 0.08), new THREE.Color(0.05, 0.11, 1)], MIXED = new THREE.Color(0.46, 0.45, 0.48);
   const THIRD = (Math.PI * 2) / 3, HUB = 0.31 * R, RING = 0.93 * R;
   const wheel = G.group(), frame: THREE.Object3D[] = [];
   const filters = COLOURS.map((c, i) => {
