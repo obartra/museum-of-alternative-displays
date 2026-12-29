@@ -16,7 +16,7 @@ const next = () => new Promise<void>((done) => { const t = setTimeout(done, 120)
  * of them are drawn first in the same frame, the page stands still until the last one is done.
  *
  * It is done on a picture of a few points, of the same kind as the screen's, since what is made ready for another kind of
- * picture does not serve for this one. What is put away for the moment, or lies behind the visitor, is drawn as well.
+ * picture does not serve for this one. What lies behind the visitor is drawn as well, and so is what is put away for the moment, unless it brings large pictures.
  *
  * `within` runs each drawing. A model that is not in the scene yet can be put in it there, and taken out again.
  */
@@ -32,6 +32,9 @@ export async function rehearse(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   root.traverse((o) => {
     const m = o as Drawn;
     if (!((m as THREE.Mesh).isMesh || (m as THREE.Points).isPoints || (m as THREE.Line).isLine) || !m.geometry?.attributes.position) return;
+    // what is put away may never be shown: it is made ready where that is cheap, and not where it would fill the card with pictures
+    let shown = true; for (let p: THREE.Object3D | null = m; p; p = p.parent) shown &&= p.visible;
+    if (!shown && (Array.isArray(m.material) ? m.material : [m.material]).some((x) => pictures(x).some((t) => (t.image as { width?: number } | undefined)?.width as number > 256))) return;
     // one of each kind will do, and each picture once. A room has some eighty surfaces, and a third as many kinds
     const news = (Array.isArray(m.material) ? m.material : [m.material]).filter((x) => !known.has(x)).flatMap((x) => [kind(x), ...pictures(x).map((t) => t.source.uuid)]).filter((k) => !met.has(k));
     if (!news.length) return;
