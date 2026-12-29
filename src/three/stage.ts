@@ -2,7 +2,7 @@ import { Daylight } from '../daylight';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Anaglyph } from './anaglyph';
-import { THREE, footprint, type Built } from './kit';
+import { THREE, footprint, ownLamps, type Built } from './kit';
 import { OUTSIDE, TOP as PLINTH_TOP, buildRoom, type Room } from './room';
 
 const FOV = 30;
@@ -18,6 +18,8 @@ export class Stage {
   private scene = new THREE.Scene();
   private controls?: OrbitControls;
   private glow = new THREE.PointLight(0xffffff, 0, 9, 1.4);
+  /** Always in the scene, always off: takes the place of a piece's own lamp when it has none, so that the count of lamps in the scene, and so the code compiled for every surface in it, never changes from one piece to the next. */
+  private spare = new THREE.PointLight(0xffffff, 0, 1, 1);
   private room!: Room;
   private pmrem: THREE.PMREMGenerator;
   private around?: THREE.WebGLRenderTarget;
@@ -80,6 +82,7 @@ export class Stage {
     this.pmrem = new THREE.PMREMGenerator(this.renderer);
 
     this.scene.add(this.glow);
+    this.scene.add(this.spare);
     this.scene.background = new THREE.Color(OUTSIDE);
     this.room = buildRoom();
     this.scene.add(this.room.group);
@@ -200,6 +203,7 @@ export class Stage {
   /** Put a piece on the plinth, scaled to fit, in front of its hall colour. */
   setPiece(b: Built, hallColour: string, hallNo?: number): void {
     this.clear();
+    this.spare.visible = ownLamps(b.root) === 0;
     this.fresh = 8;
     // another piece may be a lighter one: try it a step finer than the last one ended
     this.wanted = this.sparing ? Math.max(1, this.ratio * (b.thrift ?? 1)) : this.ratio; this.thrift = Math.min(1, this.thrift / 0.82); this.slow = 0;

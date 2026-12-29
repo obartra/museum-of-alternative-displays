@@ -652,4 +652,11 @@ export function footprint(root: THREE.Object3D): THREE.Box3 {
   return box;
 }
 
+/** How many lamps of its own a model brings. The count of lamps in a scene is part of every shader it compiles, so a room keeps that count the same whichever piece stands in it. */
+export function ownLamps(root: THREE.Object3D): number {
+  let n = 0;
+  root.traverse((o) => { if ((o as THREE.PointLight).isPointLight || (o as THREE.SpotLight).isSpotLight) n++; });
+  return n;
+}
+
 export { THREE };
