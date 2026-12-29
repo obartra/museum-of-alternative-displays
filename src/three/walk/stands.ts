@@ -296,7 +296,10 @@ export class Stands {
   /** Fetch the sheet of small pictures for day or for night. */
   private sheet(day: boolean): void {
     const key = day ? 'day' : 'night';
-    this.picture(sheetOf(day), (t) => { if (!t) return; this.far[key] = t; for (const s of this.stands) this.dress(s); });
+    this.picture(sheetOf(day), (t) => {
+      if (!t) { setTimeout(() => { if (!this.gone && !this.far[key] && this.lastDay === day) this.sheet(day); }, 8000); return; }
+      this.far[key] = t; for (const s of this.stands) this.dress(s);
+    });
   }
 
   /**
@@ -450,13 +453,32 @@ export class Stands {
         const want = s.dist < NEAR && (key === (this.lastDay ? 'day' : 'night') || this.settled < 2);
         if (want && !s.near.asked[key]) {
           s.near.asked[key] = true;
-          this.picture(cutout(s.place.id, key === 'day'), (t) => { if (!t) return; if (!s.near.asked[key]) { t.dispose(); return; } s.near[key] = t; this.dress(s); });
+          this.picture(cutout(s.place.id, key === 'day'), (t) => {
+            // a picture that did not come is asked for again after a while: the line may be back
+            if (!t) { setTimeout(() => { if (!s.near[key]) s.near.asked[key] = false; }, 8000); return; }
+            if (!s.near.asked[key]) { t.dispose(); return; }
+            s.near[key] = t; this.dress(s);
+          });
         } else if (!want && s.near.asked[key] && (s.dist > NEAR + 12 || this.settled >= 2) && s.near[key]) {
           s.near[key]!.dispose(); s.near[key] = undefined; s.near.asked[key] = false;
           this.dress(s);
         }
       }
     }
+    if (this.settled > 4 && this.count.live) this.stash(NEAR);
+  }
+
+  private stashed = new Set<string>();
+  /**
+   * Keep the pictures of the other light at hand, one at a time, once there is nothing else to fetch: on the device, and not on
+   * the graphics card. The switch then turns the hall also where the line has gone meanwhile.
+   */
+  private stash(near: number): void {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const other = !this.lastDay, url = [sheetOf(other), ...this.stands.filter((s) => s.dist < near).map((s) => cutout(s.place.id, other))].find((u) => !this.stashed.has(u));
+    if (!url) return;
+    this.stashed.add(url);
+    void fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(url)))).catch(() => { setTimeout(() => this.stashed.delete(url), 8000); });
   }
 
   private tick = 0;
