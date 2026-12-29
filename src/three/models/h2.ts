@@ -1068,7 +1068,7 @@ export function numitron(): Built {
   const coil = new THREE.TubeGeometry(new Coil(LEN, 0.0055, 14), 84, 0.0021, 3);
   // A lit filament is too bright to see as a wire from any distance: it reads as a soft bar of light. Three shells of
   // glow round the coil, each fainter than the one inside it.
-  const glare = G.merge([[0.0065, 0.95], [0.0125, 0.5], [0.022, 0.16]].map(([r, k]) => {
+  const glare = G.merge([[0.0065, 0.95], [0.0145, 0.55], [0.026, 0.2]].map(([r, k]) => {
     const geo = new THREE.CapsuleGeometry(r, LEN - 0.012, 2, 12).rotateZ(Q).toNonIndexed();
     geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(k), 3));
     return geo;
