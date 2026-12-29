@@ -429,7 +429,7 @@ an installed copy. It keeps three things:
 
 - The building, including the scripts, styles, typefaces, models and English labels. Classroom tools load on demand.
 - A language, from the first time a visitor reads in it.
-- Pictures as the visitor sees them. A cached picture appears at once while the worker checks for a newer version.
+- Pictures as the visitor sees them. The build writes a mark of every picture into the worker. A kept picture that still has it appears at once, and one that was made again since is fetched anew.
 
 The About page lets visitors save the pictures and the guide recordings for their language
 before going offline. See `src/keep.ts` and the build’s `offline.json`. Archive films still

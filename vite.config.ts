@@ -1,6 +1,6 @@
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { tsImport } from 'tsx/esm/api';
 import { defineConfig, type Plugin } from 'vite';
@@ -133,14 +133,16 @@ function keeper(): Plugin {
       const core = shell.filter((name) => name.endsWith('.css') || (opening?.type === 'chunk' && (name === opening.fileName || opening.imports.includes(name))));
       const build = createHash('sha256').update(String(page.source)).update([...shell, ...onDemand].join()).digest('hex').slice(0, 12);
       page.source = String(page.source).replace('__BUILD__', build);
-      const write: Record<string, unknown> = { __BUILD__: build, __SHELL__: shell, __CORE__: core, __OPTIONAL__: onDemand };
-      worker.code = worker.code.replace(/__(?:BUILD|SHELL|CORE|OPTIONAL)__/g, (name) => JSON.stringify(write[name]));
       // What a visitor can ask to keep on the device (`src/keep.ts`): every picture, and the recordings of each tour
       // in each language, with what they weigh. Only the recordings the list of them names: an older one may still lie in the folder.
       const pub = fileURLToPath(new URL('./public/', import.meta.url));
       const under = (dir: string): string[] => readdirSync(pub + dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? under(`${dir}${f.name}/`) : [`${dir}${f.name}`]));
       const weight = (paths: string[]) => paths.reduce((sum, path) => sum + statSync(pub + path).size, 0);
       const pictures = under('').filter((path) => /\.(?:webp|png|jpe?g|svg|avif)$/i.test(path) && !path.startsWith('icons/') && !path.startsWith('og/') && path !== 'og.jpg' && path !== 'apple-touch-icon.png').concat(under('sounds/').filter((path) => path.endsWith('.mp3'))).sort();
+      // the name of a picture does not change with its contents, so the worker is told what each one now is
+      const marks = Object.fromEntries(under('').filter((path) => /\.(?:webp|png|jpe?g|gif|svg|avif|ico)$/i.test(path)).sort().map((path) => [path, createHash('sha256').update(readFileSync(pub + path)).digest('hex').slice(0, 10)]));
+      const write: Record<string, unknown> = { __BUILD__: build, __SHELL__: shell, __CORE__: core, __OPTIONAL__: onDemand, __PICTURES__: marks };
+      worker.code = worker.code.replace(/__(?:BUILD|SHELL|CORE|OPTIONAL|PICTURES)__/g, (name) => JSON.stringify(write[name]));
       const sound: Record<string, Record<string, { files: string[]; bytes: number }>> = {};
       for (const [tour, langs] of Object.entries(recorded as Record<string, Record<string, Record<string, { file: string }>>>)) {
         for (const [lang, parts] of Object.entries(langs)) {

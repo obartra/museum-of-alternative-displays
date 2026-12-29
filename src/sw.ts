@@ -35,6 +35,8 @@ declare const self: Keeper;
  * without, and the files of the languages, which are fetched when a visitor chooses one.
  */
 declare const __BUILD__: string, __SHELL__: string[], __CORE__: string[], __OPTIONAL__: string[];
+/** And every picture of the site with a mark made from its contents, by which a kept picture is known to be the present one. */
+declare const __PICTURES__: Record<string, string>;
 
 const BUILD = __BUILD__;
 /** The address of the museum, down to its last slash. Everything the worker keeps lies under it. */
@@ -169,20 +171,33 @@ async function built(e: Asking): Promise<Response> {
   return got;
 }
 
+/** The mark of a picture, made as the build makes it: the start of the SHA-256 of its contents. */
+async function markOf(picture: Response): Promise<string> {
+  const sum = new Uint8Array(await crypto.subtle.digest('SHA-256', await picture.arrayBuffer()));
+  return [...sum.subarray(0, 5)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
 /**
- * A picture: the kept one at once, where there is one. It is fetched again behind the visitor's back, so a
- * picture that was changed on the server is the new one the next time it is shown.
+ * A picture. The name of one stays the same when it is made again, so a kept copy may be out of date: an old view
+ * from a window beside a new one. The build has written down what each picture is now. A kept copy that is that one is
+ * shown at once, and nothing is fetched. One that is not is only shown where the network has no answer, or takes too
+ * long. A picture the build knows nothing of is shown at once and fetched again behind the visitor's back.
  */
 async function picture(e: Asking): Promise<Response> {
   const pictures = await caches.open(PICTURES), url = e.request.url;
-  const held = await pictures.match(url, { ignoreVary: true });
-  const fresh = fetch(e.request).then((got) => {
+  const held = await pictures.match(url, { ignoreVary: true }), now = __PICTURES__[url.slice(HOME.length).split(/[?#]/)[0]];
+  const same = !!held && !!now && await markOf(held.clone()).catch(() => '') === now;
+  if (held && same) return held;
+  // asked of the server itself: the browser has a store of its own, and may hold the old picture there too
+  const fresh = fetch(e.request, { cache: 'no-cache' }).then((got) => {
     if (got.status === 200) e.waitUntil(keep(pictures, url, got.clone()));
     return got;
   });
   if (!held) return fresh;
   e.waitUntil(fresh.catch(() => undefined));
-  return held;
+  if (!now) return held;
+  const got = await Promise.race([fresh.catch(() => undefined), wait(PATIENCE)]);
+  return got?.ok ? got : held;
 }
 
 let kept = 0;

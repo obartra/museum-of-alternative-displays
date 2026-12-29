@@ -89,6 +89,8 @@ function settle(on: boolean): void {
 /** Turn the page to day or night: over a few seconds, or at once. `changed` is told when the ink changes over. */
 export function turnPage(on: boolean, instant: boolean, changed: (on: boolean) => void): void {
   over = changed;
+  // at rest, the clock stands where the page does: a visitor who left it at night comes back to a page that is dark already
+  if (!frame) clock.set(root.dataset.lights !== 'off', true);
   if (instant || document.hidden) { clock.set(on, true); settle(on); return; }
   clock.set(on);
   if (frame || !clock.turning) return;
