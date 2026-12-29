@@ -179,4 +179,4 @@
 .teach { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
 .teach :is(h1, h2, h3, strong) { hyphens: auto; }
 @media (max-width: 22em) { .teach-filter { grid-template-columns: minmax(0, 1fr); } .starters a { grid-template-columns: minmax(0, 1fr); } }
-.activities li > a { display: block; min-height: 48px; padding: 8px 0; }
+.activities li > a { display: grid; gap: 4px; align-content: center; min-height: 48px; padding: 8px 0; }
