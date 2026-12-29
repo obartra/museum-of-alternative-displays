@@ -28,16 +28,19 @@ function searched(o: { name: string; title: string; says?: string; label: string
   });
   const box = app.querySelector<HTMLInputElement>('.find input')!, none = app.querySelector('.none')!, rows = [...app.querySelectorAll<HTMLElement>('.row')];
   const texts = o.rows.map((r) => r.text.split('\n').map(plain));
+  const list = app.querySelector('.rows')!, dock = app.querySelector('.dock')!;
   const show = () => {
-    const q = plain(box.value);
-    let n = 0;
+    const q = plain(box.value), hits: HTMLElement[] = [], later: HTMLElement[] = [];
     // what a name begins with comes before what only holds the letters somewhere
-    rows.forEach((row, i) => { const hit = !q || texts[i].some((s) => s.includes(q)); row.hidden = !hit; row.style.order = q && !texts[i].slice(0, 5).some((s) => s.startsWith(q)) ? '1' : ''; if (hit) n++; });
-    none.textContent = n ? '' : o.none;
+    rows.forEach((row, i) => { const hit = !q || texts[i].some((s) => s.includes(q)); row.hidden = !hit; (q && !texts[i].slice(0, 5).some((s) => s.startsWith(q)) ? later : hits).push(row); });
+    list.append(...hits, ...later);
+    // the keyboard goes from the box to what was found. The whole list it comes to after the way back
+    if (q) list.after(dock); else none.before(dock);
+    none.textContent = rows.some((r) => !r.hidden) ? '' : o.none;
   };
   box.value = typed.get(o.name) ?? '';
   box.addEventListener('input', () => { typed.set(o.name, box.value); show(); });
-  box.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); rows.filter((r) => !r.hidden).sort((a, b) => Number(a.style.order) - Number(b.style.order))[0]?.focus(); } });
+  box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); list.querySelector<HTMLElement>('.row:not([hidden])')?.focus(); } });
   show();
   // with a keyboard the visitor can type at once. On a phone the letters would come up over the list
   if (matchMedia('(hover: hover)').matches && !box.value) { const id = window.setTimeout(() => box.focus({ preventScroll: true }), 60); onLeave(() => window.clearTimeout(id)); }

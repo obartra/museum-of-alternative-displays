@@ -60,6 +60,8 @@ try {
   await key(page, 'back'); await rest(page); await key(page, 'find');
   await page.locator('.find input').click(); await page.keyboard.type('nixie');
   assert.equal(await page.locator('.row:visible').count(), 1);
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('.row:not([hidden])')), true, 'Tab goes from the search box to what was found');
   await page.locator('.row:visible').click(); await rest(page, 3000);
   await is(page, 'an object found by name is stepped up to', (s) => s.at === '/piece/nixie-tube/' && s.up === '1' && s.chip === 'Touch it to turn it');
   await page.locator('.chip').click(); await rest(page, 2600);
