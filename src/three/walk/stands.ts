@@ -124,6 +124,8 @@ export interface StandsOptions {
   /** The face for running text. */
   text?: string;
   sunward: THREE.Vector3;
+  /** Day or night to begin with: only the pictures of that light are fetched, until the switch is thrown. */
+  day: boolean;
 }
 
 export class Stands {
@@ -141,8 +143,9 @@ export class Stands {
   private since = 1;
   private busy = false;
   private gone = false;
-  private lastDay = true;
-  private settled = 0;
+  private lastDay: boolean;
+  /** Seconds since the light last changed. The hall opens in a light that has long settled. */
+  private settled = 2;
   /** Set when shadows have to be worked out again. */
   stale = true;
   /** Set when something has arrived that changes the picture. */
@@ -152,6 +155,7 @@ export class Stands {
   private spare = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 1, 1); return l; });
 
   constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, private camera: THREE.Camera, private pool: Pool, private o: StandsOptions) {
+    this.lastDay = o.day;
     this.spare.forEach((l) => this.scene.add(l));
     const n = places.length, tall = TOP - 0.03 - FLOOR;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3();
@@ -244,7 +248,7 @@ export class Stands {
       this.pools = pools;
       this.group.add(pools);
     }
-    this.sheet(true);
+    this.sheet(o.day);
   }
 
   /** One name plate, drawn into its corner of the sheet of plates. */
