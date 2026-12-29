@@ -29,7 +29,7 @@ Links only. No picture is copied here.
 - Variable resistance in the lead of the driving motor
 - Amplifier with its valves, posts and switch
 - Bare picture tube beside the shaft
-- One mains plug for the adapter
+- One mains lead for the adapter
 
 ## Where the model departs from it
 

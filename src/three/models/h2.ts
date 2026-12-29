@@ -12,6 +12,17 @@ const put = <T extends THREE.Object3D>(o: T, x: number, y: number, z: number): T
 /** A bent wire through the points, with only as many sides as a thin lead needs. */
 const cord = (pts: V3[], r: number, mat: THREE.Material, seg = 24, sides = 5) =>
   new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(p[0], p[1], p[2])), false, 'catmullrom', 0.35), seg, r, sides), mat);
+/** A steel grommet set in the top of the stand, for a lead of radius `r`. */
+const grommet = (r: number, x: number, y: number, z: number, mat: THREE.Material = new THREE.MeshBasicMaterial({ color: 0xa4a9ad })) =>
+  put(new THREE.Mesh(new THREE.LatheGeometry([[r * 2.7, 0], [r * 2.4, r * 0.8], [r * 1.25, r * 0.9], [r * 1.05, 0]].map(([q, v]) => new THREE.Vector2(q, v)), 12), mat), x, y, z);
+/**
+ * A lead that goes down into the stand, where the mains and the signal come from: every piece here is running, and none
+ * has a plug lying about. The last of the points is the middle of the grommet, on the top of the stand.
+ */
+const sunk = (pts: V3[], r: number, mat: THREE.Material, seg = 18, sides = 5): THREE.Object3D[] => {
+  const [x, y, z] = pts[pts.length - 1], from = pts[pts.length - 2][1];
+  return [cord([...pts.slice(0, -1), [x, y + Math.min(r * 5, (from - y) * 0.6), z], [x, y, z]], r, mat, seg, sides), grommet(r, x, y, z)];
+};
 /** The outline of a plate with rounded corners, for cutting or extruding. */
 function rounded(w: number, h: number, r: number): THREE.Shape {
   const s = new THREE.Shape(), x = w / 2 - r, y = h / 2 - r, q = Math.PI / 2;
@@ -256,8 +267,8 @@ export function crt(): Built {
     const a = (i - 2.5) * 0.42, o = (i - 2.5) * 0.016;
     soft.push(cord([[Math.sin(a) * 0.13, AX - Math.cos(a) * 0.13, ZT - 3.13], [Math.sin(a) * 0.14, AX - Math.cos(a) * 0.2, ZT - 3.22], [o * 2, 0.62, -1.69], [o, 0.08, GS[2]]], 0.011, ink(c), 24, 4));
   });
-  // the supply, in under the back edge of the plate, with its plug on the stand
-  soft.push(cord([[0.7, 0.02, -1.6], [0.7, -0.012, -1.85], [0.6, -0.018, -2.05], [0.3, -0.018, -2.1]], 0.02, ink(0x151515), 20, 5), G.box(0.13, 0.055, 0.085, ink(0x151515), [0.25, -0.0125, -2.1], 0), prongs(0.07, 0.024, 0.058, 0x9aa0a6, [0.155, -0.0125, -2.1]));
+  // the supply leaves by a gland in the back edge of the plate and goes down into the stand
+  soft.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.05, 10).rotateX(Q), ink(0x151515)), 0.7, 0.04, -1.77), ...sunk([[0.7, 0.04, -1.76], [0.7, 0.05, -1.85], [0.7, 0.03, -1.92], [0.7, -0.04, -1.94]], 0.02, ink(0x151515)));
   for (const p of [GY, GS]) soft.push(put(hoop(0.055, 0.02, ink(0x151515)), ...p));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) soft.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.04, 12), ink(0x151515)), sx * 1.03, -0.02, sz * 1.63));
 
@@ -288,8 +299,8 @@ export function crt(): Built {
       const X = 34, Y = 90, W = 444, H = 332;
       c.save(); c.beginPath(); c.roundRect(X, Y, W, H, 30); c.clip();
       c.fillStyle = '#0a1016'; c.fillRect(X, Y, W, H);
-      c.save(); c.translate(X, Y); const lineNow = 4 * Math.floor((t * 0.8 % 1) * (H / 4)), nth = Math.floor(t * 0.8);
-      if (nth !== pass) { left = nth === pass + 1 ? text : n.hhmmss; pass = nth; text = n.hhmmss; }
+      c.save(); c.translate(X, Y); const beam = t * 0.8 + 0.44, lineNow = 4 * Math.floor((beam % 1) * (H / 4)), nth = Math.floor(beam);
+      if (nth !== pass) { left = nth === pass + 1 && text ? text : n.hhmmss; pass = nth; text = n.hhmmss; }
       // a figure changes only where the beam has crossed it
       for (const [say, y0, h] of view === 'speed' ? [[n.hhmmss, 0, H] as const] : [[text, 0, lineNow] as const, [left, lineNow, H - lineNow] as const]) {
         if (h <= 0) continue;
@@ -313,14 +324,14 @@ export function crt(): Built {
       if (view === 'speed') { c.fillStyle = `rgba(190,220,255,${0.05 + 0.015 * Math.sin(t * 40)})`; c.fillRect(X, Y, W, H); }
       else {
         // In slow motion the spot retraces at the end of each scan line.
-        const scan = (t * 0.8 % 1) * (H / 4);
+        const scan = ((t * 0.8 + 0.44) % 1) * (H / 4);
         const by = Y + 4 * Math.floor(scan);
         // Everything on the face was drawn by this beam and has been fading since it passed: what lies just above the
         // band is fresh, what lies just below it is about to be drawn again.
         for (const [y0, h, a0, a1] of [[Y, by - Y, 1 - (by - Y) / H, 1], [by, Y + H - by, 0, 1 - (by - Y) / H]]) {
           if (h < 1) continue;
           const old = c.createLinearGradient(0, y0, 0, y0 + h);
-          for (let q = 0; q <= 6; q++) { const age = 1 - (a0 + ((a1 - a0) * q) / 6); old.addColorStop(q / 6, `rgba(4,6,8,${(0.76 * age ** 0.6).toFixed(3)})`); }
+          for (let q = 0; q <= 6; q++) { const age = 1 - (a0 + ((a1 - a0) * q) / 6); old.addColorStop(q / 6, `rgba(4,6,8,${(0.3 * age ** 0.7).toFixed(3)})`); }
           c.fillStyle = old; c.fillRect(X, y0, W, h);
         }
         c.drawImage(wake, X, by - 70, W, 70);
@@ -347,12 +358,6 @@ function lever(x: number, y: number, z: number, up: boolean, mat: THREE.Material
   const g = G.group(new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.02, 6).translate(0, 0.01, 0), mat), new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.03, 8).translate(0, 0.03, 0), mat), bat);
   g.rotation.x = Math.PI / 2; g.position.set(x, y, z);
   return g;
-}
-
-/** The pins of a mains plug, pointing along x from its body: two flat ones side by side in z, and from the 1960s the round one for the earth. Made to be welded. */
-function prongs(w: number, h: number, d: number, c: number, p: V3, earth = true): THREE.Group {
-  return G.group(...[-1, 1].map((q) => G.box(w, h, d * 0.18, ink(c), [p[0], p[1] + (earth ? h * 0.25 : 0), p[2] + q * d * 0.36], 0)),
-    ...(earth ? [G.rod([p[0] - w / 2, p[1] - h * 0.55, p[2]], [p[0] + w / 2, p[1] - h * 0.55, p[2]], h * 0.22, ink(c), 5)] : []));
 }
 
 /** Vector display: a laboratory console whose beam draws lines directly, like a pen. A light pen lies on the shelf. */
@@ -429,13 +434,12 @@ export function vector(): Built {
       G.cyl(0.032, 0.06, chrome, [x, 0.8, RZ - 0.042], 28).rotateX(Q),
       G.rod([x - 0.04, 0.8, RZ - 0.058], [x + 0.04, 0.8, RZ - 0.058], 0.006, chrome));
     // the plug of the cable that brings the picture from the computer
-    soft.push(G.cyl(0.042, 0.075, black, [x, 0.8, RZ - 0.1], 14).rotateX(Q), cord([[x, 0.8, RZ - 0.13], [x, 0.77, RZ - 0.2], [0.5 + i * -0.045, 0.5, RZ - 0.24], [0.46 - i * 0.045, 0.12, RZ - 0.26], [0.42 - i * 0.045, 0.025, RZ - 0.36], [0.2, 0.025 + (i === 1 ? 0.03 : 0), RZ - 0.42 - i * 0.03]], 0.017, rubber, 22, 5));
+    soft.push(G.cyl(0.042, 0.075, black, [x, 0.8, RZ - 0.1], 14).rotateX(Q), cord([[x, 0.8, RZ - 0.13], [x, 0.77, RZ - 0.2], [0.5 + i * -0.045, 0.5, RZ - 0.24], [0.46 - i * 0.04, 0.15, RZ - 0.26], [0.455 - i * 0.035, 0.08, RZ - 0.27], [0.455 - i * 0.035, 0, RZ - 0.27]], 0.017, rubber, 22, 5));
   }
-  // the three end in one round plug, which screws into the computer: a black hood, a ring, and pins inside the shell
-  soft.push(G.box(0.2, 0.12, 0.14, black, [0.11, 0.06, RZ - 0.45], 0), G.rod([0.01, 0.06, RZ - 0.45], [-0.05, 0.06, RZ - 0.45], 0.058, ink(0xb9bdc1), 18), G.rod([-0.05, 0.06, RZ - 0.45], [-0.052, 0.06, RZ - 0.45], 0.047, black, 18),
-    ...[0, 1, 2, 3, 4, 5].map((k) => G.rod([-0.05, 0.06 + 0.028 * Math.sin(k * 1.047), RZ - 0.45 + 0.028 * Math.cos(k * 1.047)], [-0.075, 0.06 + 0.028 * Math.sin(k * 1.047), RZ - 0.45 + 0.028 * Math.cos(k * 1.047)], 0.006, ink(0xd8ad60), 5)));
+  // the three go down into the stand together, to the computer
+  soft.push(grommet(0.05, 0.42, 0, RZ - 0.27));
   soft.push(G.cyl(0.04, 0.04, black, [0.75, 0.44, RZ - 0.017], 10).rotateX(Q), G.cyl(0.05, 0.03, rubber, [-0.75, 0.42, RZ - 0.012], 12).rotateX(Q));
-  soft.push(cord([[-0.75, 0.42, RZ], [-0.75, 0.4, RZ - 0.07], [-0.75, 0.12, RZ - 0.12], [-0.7, 0.022, RZ - 0.25], [-0.5, 0.022, RZ - 0.4]], 0.02, rubber, 20, 6), G.box(0.12, 0.055, 0.085, rubber, [-0.45, 0.0275, RZ - 0.42], 0), prongs(0.065, 0.024, 0.056, 0xd9dde0, [-0.36, 0.0275, RZ - 0.42], false));
+  soft.push(...sunk([[-0.75, 0.42, RZ], [-0.75, 0.4, RZ - 0.07], [-0.75, 0.16, RZ - 0.12], [-0.75, 0, RZ - 0.13]], 0.02, rubber, 20, 6));
   // writing shelf with a dark top
   paint.push(G.profile([[0.512, 0.05], [1.3, 0.05], [1.3, 0.13], [0.512, 0.278]], 2.2, green));
   soft.push(G.box(2.0, 0.02, 0.74, ink(0x2b3a34), [0, 0.222, 0.9], 0.004).rotateX(0.186));
@@ -536,7 +540,7 @@ export function storageTube(): Built {
   // Laid out to a Tektronix 4010 of 1972. Its manual gives 41.5 in high, 18.25 wide and 28.5 deep: 0.0602 to the inch.
   const cream = ink(0xd3ccb8), grey = ink(0x6d6865), slate = ink(0x4b4e51), black = ink(0x0b0c0d), steel = ink(0x8d9194), Q = Math.PI / 2;
   const paint: THREE.Object3D[] = [], soft: THREE.Object3D[] = [];
-  const W = 1.1, IN = 1.02;
+  const W = 1.1, IN = 1.02, INCH = 0.0602;
   // The stand: two square rails on glides, two bars across them, and the pedestal, which holds the power supply. Its
   // sides are cream, its front a slate panel with two rows of slots.
   for (const sx of [-1, 1]) {
@@ -558,16 +562,17 @@ export function storageTube(): Built {
   }
   paint.push(G.profile([[TZ - 0.012, TOP - 0.006], [TZ - 0.09, TOP - 0.006], [RZ + 0.006, 2.074], [RZ + 0.006, 1.75], [RZ + 0.05, 1.75], [RZ + 0.05, 2.04], [TZ - 0.09, TOP - 0.05], [TZ - 0.012, TOP - 0.05]], IN, cream, undefined, 0));
   paint.push(G.profile([[RZ + 0.04, 1.755], [0.49, 1.555], [LIP - 0.014, 1.565], [LIP - 0.014, KY - 0.012], [HZ - 0.018, HY - 0.014], [HZ - 0.115, HY], [TZ - 0.115, TOP - 0.05], [TZ - 0.14, TOP - 0.05], [RZ + 0.04, 2.05]], IN, grey, undefined, 0.004));
-  // The front of the head leans back by fourteen degrees. A flat margin, then a funnel that slopes in to the glass.
+  // The front of the head leans back by fourteen degrees. A flat margin, then a funnel that slopes in to the glass, of
+  // which 8 1/4 by 6 3/8 inches can be seen.
   const s = screen(512, 384), lean = Math.atan2(HZ - TZ, TOP - HY), front = G.group();
-  const outer = rounded(0.86, 0.56, 0.05).getPoints(5), inner = rounded(0.62, 0.48, 0.05).getPoints(5);
+  const outer = rounded(0.86, 0.56, 0.05).getPoints(5), inner = rounded(8.25 * INCH, 6.375 * INCH, 0.04).getPoints(5);
   const margin = rounded(IN, 0.66, 0.012); margin.holes.push(new THREE.Path(outer));
   const pos: number[] = [], n = outer.length;
   for (let i = 0; i < n; i++) { const j = (i + 1) % n, A = outer[i], B = outer[j], C = inner[j], D = inner[i]; pos.push(A.x, A.y, 0, B.x, B.y, 0, C.x, C.y, -0.05, A.x, A.y, 0, C.x, C.y, -0.05, D.x, D.y, -0.05); }
   const funnel = new THREE.BufferGeometry(); funnel.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); funnel.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); funnel.computeVertexNormals();
   const surround = [put(G.extruded(margin, 0.05, grey, [0, 0, -0.025], 0.004), 0, 0, -0.025), new THREE.Mesh(funnel, grey), G.box(0.15, 0.042, 0.008, ink(0xc3c4bd), [0.35, -0.298, 0.002], 0),
     ...[-1, 1].flatMap((sx) => [-1, 1].map((sy) => G.cyl(0.011, 0.008, black, [sx * 0.47, sy * 0.285, 0.002], 10).rotateX(Q)))];
-  front.add(weld(M.plastic(0xffffff, 0.6), ...surround), G.bulge(0.64, 0.5, 0.03, M.lit(s, 1.15, 0.9), [0, 0, -0.064]));
+  front.add(weld(M.plastic(0xffffff, 0.6), ...surround), G.bulge(8.25 * INCH + 0.016, 6.375 * INCH + 0.013, 0.024, M.lit(s, 1.15, 0.9), [0, 0, -0.062]));
   front.position.set(0, (HY + TOP) / 2, (HZ + TZ) / 2 - 0.012); front.rotation.x = -lean;
   root.add(front);
   // The back of the pedestal: slots, the rating plate, the socket for the line to the computer, and the mains lead.
@@ -589,10 +594,10 @@ export function storageTube(): Built {
   for (const sx of [-1, 1]) soft.push(G.cyl(0.022, 0.012, black, [sx * 0.4, 1.83, RZ + 0.002], 12).rotateX(Q));
   for (let row = 0; row < 2; row++) for (let i = 0; i < 13 - row; i++) soft.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.008, 6).rotateX(Q), ink(0xd8ad60)), -0.16 + (i - 6 + row / 2) * 0.0093, SY + 0.007 - row * 0.014, -0.612));
   for (const x of [-0.245, -0.075]) soft.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.016, 6).rotateX(Q), tin), x, SY, -0.606));
-  // the line to the computer, in a hooded plug on that socket
-  soft.push(G.box(0.16, 0.05, 0.05, black, [-0.16, SY, -0.638], 0), cord([[-0.16, SY - 0.01, -0.66], [-0.16, SY - 0.05, -0.7], [-0.17, 0.1, -0.72], [-0.2, 0.013, -0.78], [-0.38, 0.012, -0.83]], 0.011, steel, 20, 5), G.box(0.06, 0.026, 0.05, black, [-0.41, 0.013, -0.83], 0), G.box(0.02, 0.014, 0.036, steel, [-0.45, 0.013, -0.83], 0));
+  // the line to the computer, in a hooded plug on that socket, and the mains lead: both go down into the stand
+  soft.push(G.box(0.16, 0.05, 0.05, black, [-0.16, SY, -0.638], 0), ...sunk([[-0.16, SY - 0.01, -0.66], [-0.16, SY - 0.05, -0.7], [-0.16, 0.15, -0.72], [-0.16, 0, -0.725]], 0.011, steel));
   soft.push(G.cyl(0.028, 0.04, black, [0.2, 0.4, -0.604], 10).rotateX(Q));
-  soft.push(cord([[0.2, 0.4, -0.61], [0.2, 0.36, -0.68], [0.2, 0.1, -0.74], [0.14, 0.014, -0.8], [-0.02, 0.014, -0.82]], 0.012, black, 24, 5), G.box(0.07, 0.034, 0.045, black, [-0.055, 0.017, -0.82], 0.004), prongs(0.034, 0.013, 0.03, 0x8d9194, [-0.103, 0.017, -0.82]));
+  soft.push(...sunk([[0.2, 0.4, -0.61], [0.2, 0.36, -0.68], [0.2, 0.15, -0.72], [0.2, 0, -0.725]], 0.012, black));
   // The deck of the keyboard, which slopes down to the lip. The keys stand in a well, seven inches of them at three
   // quarters of an inch, with the lamps and rocker switches in a row behind.
   const tilt = Math.atan2(HY - KY, LIP - HZ), ROWS = [14, 14, 14, 12], KP = 0.0455;
@@ -845,8 +850,8 @@ export function nixie(): Built {
   // the base: a block of dark wood under a brass plate
   metal.push(G.box(4.3, 0.014, 0.82, brass, [0, 0.302, 0], 0.004), screws([[-2.08, 0.31, 0.34], [2.08, 0.31, 0.34], [-2.08, 0.31, -0.34], [2.08, 0.31, -0.34]], 0.026, 'y', brass));
   sockets.push(feet(4.5, 1.0, 0.07, 0.04, -0.04));
-  // the lead: in through a grommet at the back of the base, with its plug lying on the stand
-  sockets.push(put(hoop(0.036, 0.014, ink(0x151515)).rotateX(Math.PI / 2), 1.7, 0.12, -0.5), cord([[1.7, 0.12, -0.47], [1.7, 0.1, -0.6], [1.66, -0.01, -0.72], [1.5, -0.018, -0.8], [1.2, -0.006, -0.8]], 0.03, ink(0x151515), 20, 6), G.rod([1.24, 0.058, -0.8], [0.9, 0.058, -0.81], 0.098, ink(0x151515), 14), G.rod([0.9, 0.058, -0.81], [0.72, 0.058, -0.815], 0.053, ink(0x9aa0a6), 12));
+  // the lead: in through a grommet at the back of the base, and from there down into the stand
+  sockets.push(put(hoop(0.036, 0.014, ink(0x151515)).rotateX(Math.PI / 2), 1.7, 0.12, -0.5), ...sunk([[1.7, 0.12, -0.47], [1.7, 0.115, -0.58], [1.7, 0.07, -0.65], [1.7, -0.04, -0.67]], 0.03, ink(0x151515), 18, 6));
   root.add(G.rbox(4.5, 0.3, 1.0, 0.05, M.wood(0x4b2f1b), [0, 0.15, 0]), weld(M.brass(), ...metal), weld(M.plastic(0xffffff, 0.4), ...sockets));
   return {
     root, inDark: 'glows', glow: 0xff6a1a, view: [20, 9], zoom: 1.12,
@@ -1003,8 +1008,8 @@ export function vfd(): Built {
   body.push(G.box(0.9, 0.24, 0.06, ink(0x141516), [0.2, 0.72, -0.2525], 0), G.box(0.5, 0.12, 0.1, ink(0xd8d4c8), [-1.0, 0.42, -0.2725], 0), G.box(0.42, 0.28, 0.012, ink(0x8a8d90), [-1.0, 0.25, -0.31], 0));
   // the ribbon goes on over the back of the stand and along the ground
   body.push(G.box(0.42, 0.012, 0.15, ink(0x8a8d90), [-1.0, 0.108, -0.379], 0), G.box(0.42, 0.132, 0.012, ink(0x8a8d90), [-1.0, 0.044, -0.45], 0), G.box(0.42, 0.012, 0.34, ink(0x8a8d90), [-1.0, -0.018, -0.62], 0), G.box(0.5, 0.12, 0.2, ink(0x16181a), [-1.0, 0.03, -0.87], 0),
-    // a small supply unit at the end of it feeds the board, and has a lead of its own
-    cord([[-0.76, 0.02, -0.87], [-0.66, 0.02, -0.87], [-0.5, 0.0, -0.87], [-0.3, 0.02, -0.88]], 0.028, ink(0x16181a), 6, 4), G.rod([-0.32, 0.035, -0.88], [0, 0.035, -0.89], 0.065, ink(0x16181a), 6), G.rod([0, 0.035, -0.89], [0.15, 0.035, -0.895], 0.042, ink(0xb9bdc1), 6));
+    // a small supply unit at the end of it feeds the board, from a lead that comes up out of the stand
+    ...sunk([[-0.76, 0.05, -0.87], [-0.64, 0.055, -0.87], [-0.55, 0.035, -0.87], [-0.52, -0.03, -0.87]], 0.024, ink(0x16181a), 5, 4));
   // two pads of foam between the glass and the board take the weight off the leads
   for (const sg of [-1, 1]) body.push(G.box(0.3, 0.56, 0.05, ink(0x1b1c1d), [sg * 0.95, y, -0.1535], 0));
   for (const sg of [-1, 1]) metal.push(G.box(0.86, 0.012, 0.04, tin, [0.2, 0.72 + sg * 0.13, -0.243], 0));
@@ -1063,7 +1068,7 @@ export function numitron(): Built {
   const coil = new THREE.TubeGeometry(new Coil(LEN, 0.0055, 14), 84, 0.0021, 3);
   // A lit filament is too bright to see as a wire from any distance: it reads as a soft bar of light. Three shells of
   // glow round the coil, each fainter than the one inside it.
-  const glare = G.merge([[0.006, 0.5], [0.0092, 0.14], [0.017, 0.05]].map(([r, k]) => {
+  const glare = G.merge([[0.0065, 0.95], [0.0125, 0.5], [0.022, 0.16]].map(([r, k]) => {
     const geo = new THREE.CapsuleGeometry(r, LEN - 0.012, 2, 12).rotateZ(Q).toNonIndexed();
     geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(k), 3));
     return geo;
@@ -1131,7 +1136,7 @@ export function numitron(): Built {
   dull.push(cord([[0.012, 0.97, 0.03], [0.02, 0.95, -0.03], [0.016, 0.9, -0.066], [0.016, 0.36, -0.066]], 0.006, ink(0x151515), 14, 4), cord([[0.012, 0.71, 0.03], [-0.014, 0.69, -0.03], [-0.016, 0.64, -0.066], [-0.016, 0.36, -0.066]], 0.006, ink(0x151515), 14, 4), G.cyl(0.04, 0.02, ink(0x151515), [0, 0.367, -0.056], 12));
   metal.push(G.rod([0, 0.36, -0.05], [0, 0.97, -0.05], 0.009, steel, 8), screws([[-1.42, 0.3, 0.476], [1.42, 0.3, 0.476], [-1.42, 0.07, 0.476], [1.42, 0.07, 0.476]], 0.02, 'z', nickel));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) dull.push(put(new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.052, 0.04, 12), ink(0x151515)), sx * 1.45, -0.02, sz * 0.38));
-  dull.push(put(hoop(0.032, 0.012, ink(0x151515)).rotateX(Q), 1.2, 0.12, -0.476), cord([[1.2, 0.12, -0.45], [1.2, 0.1, -0.57], [1.16, -0.015, -0.68], [1.0, -0.01, -0.76], [0.8, 0.02, -0.76]], 0.034, ink(0x151515), 20, 6), G.rod([0.84, 0.1, -0.76], [0.44, 0.1, -0.76], 0.138, ink(0x151515), 16), G.rod([0.44, 0.1, -0.76], [0.2, 0.1, -0.76], 0.078, ink(0x9aa0a6), 14));
+  dull.push(put(hoop(0.032, 0.012, ink(0x151515)).rotateX(Q), 1.2, 0.12, -0.476), ...sunk([[1.2, 0.12, -0.45], [1.2, 0.115, -0.56], [1.2, 0.07, -0.63], [1.2, -0.04, -0.65]], 0.03, ink(0x151515), 18, 6));
   root.add(G.rbox(3.1, 0.36, 0.95, 0.04, M.steel(), [0, 0.18, 0]), vents(1.2, 0.16, 5, [0, 0.19, 0.476]));
   root.add(weld(M.steel(), ...metal), weld(M.plastic(0xffffff, 0.85), ...dull), weld(M.ceramic(), ...paint));
   let shown = '';
@@ -1207,9 +1212,9 @@ export function plasma(): Built {
   const backFace = G.plane(2.1, 2.0, new THREE.MeshStandardMaterial({ map: rear.tex, transparent: true, roughness: 0.6 }), [0, 1.2, -1.1506]); backFace.rotation.y = Math.PI; backFace.userData.noShadow = true;
   root.add(backFace);
   soft.push(G.box(0.34, 0.1, 0.02, dark, [-0.5, 0.75, -1.152], 0), G.cyl(0.046, 0.03, black, [0.6, 0.55, -1.16], 14).rotateX(Q));
-  soft.push(cord([[0.6, 0.55, -1.14], [0.6, 0.5, -1.17], [0.6, 0.2, -1.2], [0.58, 0.022, -1.3], [0.4, 0.02, -1.42], [0.2, 0.02, -1.42]], 0.02, black, 24, 5), G.box(0.12, 0.055, 0.085, black, [0.14, 0.0275, -1.42], 0), prongs(0.065, 0.024, 0.056, 0x9aa0a6, [0.05, 0.0275, -1.42]));
-  // the line to the computer that runs the lessons, plugged in at the back
-  soft.push(G.box(0.3, 0.07, 0.07, black, [-0.5, 0.75, -1.19], 0.01), cord([[-0.5, 0.74, -1.22], [-0.5, 0.68, -1.27], [-0.5, 0.2, -1.27], [-0.52, 0.022, -1.33], [-0.7, 0.02, -1.42], [-0.9, 0.02, -1.42]], 0.016, ink(0x3a3d40), 24, 5), G.box(0.12, 0.05, 0.15, black, [-0.94, 0.027, -1.42], 0), G.box(0.03, 0.03, 0.11, ink(0x9aa0a6), [-1.015, 0.027, -1.42], 0),
+  soft.push(...sunk([[0.6, 0.55, -1.14], [0.6, 0.5, -1.17], [0.6, 0.2, -1.2], [0.6, 0, -1.205]], 0.02, black, 22));
+  // the line to the computer that runs the lessons, plugged in at the back, goes down into the stand as well
+  soft.push(G.box(0.3, 0.07, 0.07, black, [-0.5, 0.75, -1.19], 0.01), ...sunk([[-0.5, 0.74, -1.22], [-0.5, 0.68, -1.27], [-0.5, 0.2, -1.275], [-0.5, 0, -1.275]], 0.016, ink(0x3a3d40), 22),
     // and the mains switch, over the lead
     G.box(0.1, 0.07, 0.012, black, [0.6, 0.75, -1.153], 0), G.box(0.05, 0.036, 0.02, ink(0x777a7d), [0.6, 0.75, -1.158], 0).rotateX(0.15));
   // keyboard on its own lead: letter keys dark, the keys that steer a lesson lighter
@@ -1475,8 +1480,7 @@ export function eggcrate(): Built {
   // and on, down the back of one post to its foot, where the supply comes in
   bright.push(G.rod([1.5, -CH / 2 + 0.04, -0.39], [1.9, -CH / 2 + 0.04, -0.39], 0.026, steel, 10), new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 8).translate(1.9, -CH / 2 + 0.04, -0.39), steel),
     G.rod([1.9, -CH / 2 + 0.04, -0.39], [1.9, -CH / 2 - 0.65, -0.39], 0.026, steel, 10), G.cyl(0.038, 0.03, steel, [1.9, -CH / 2 - 0.63, -0.39], 6), G.cyl(0.03, 0.04, black, [1.9, -CH / 2 - 0.612, -0.425], 10).rotateX(Q));
-  dull.push(cord([[1.9, -CH / 2 - 0.62, -0.4], [1.9, -CH / 2 - 0.6, -0.47], [1.86, -CH / 2 - 0.66, -0.56], [1.6, -CH / 2 - 0.662, -0.62], [1.3, -CH / 2 - 0.662, -0.6]], 0.02, black, 20, 5), G.box(0.12, 0.05, 0.08, black, [1.25, -CH / 2 - 0.655, -0.6], 0));
-  bright.push(prongs(0.06, 0.024, 0.056, 0x9aa0a6, [1.165, -CH / 2 - 0.655, -0.6]));
+  dull.push(...sunk([[1.9, -CH / 2 - 0.612, -0.44], [1.9, -CH / 2 - 0.607, -0.5], [1.9, -CH / 2 - 0.63, -0.55], [1.9, -CH / 2 - 0.68, -0.56]], 0.02, black));
   for (const y of [-CH / 2 - 0.3, -CH / 2 - 0.5]) bright.push(G.box(0.07, 0.03, 0.18, steel, [1.9, y, -0.31], 0));
   // the stand: a rail on two posts
   bright.push(G.box(4.3, 0.1, 0.62, steel, [0, -CH / 2 - 0.11, -0.17], 0.012));
@@ -1571,12 +1575,12 @@ export function colourWheel(): Built {
     dial.rotation.z = Q; dial.position.set(SX - 0.159, 0.1, z); soft.push(dial, G.box(0.004, 0.02, 0.005, ink(0xd8d0bc), [SX - 0.199, 0.111, z], 0));
   }
   // The loom from the chassis to the foot of the tube, and the two terminals that share the plates which move the beam
-  // down the screen. The receiver has its own mains lead, with its plug on the stand.
+  // down the screen. The receiver has its own mains lead, down into the stand.
   soft.push(cord([[SX + 0.115, 0.13, -0.36], [SX + 0.115, 0.17, -0.44], [SX + 0.1, 0.42, -0.6], [SX + 0.02, AXLE - 0.03, -0.62], [SX, AXLE, -0.56]], 0.013, flex, 11, 4));
   const PX = SX + 0.06, PY = 0.1;
   soft.push(G.box(0.12, 0.045, 0.02, bakelite, [PX, PY, -0.38], 0));
   metal.push(...heads([[PX - 0.03, PY, -0.392], [PX + 0.03, PY, -0.392]], 0.01, 'z', 0xb08d4a));
-  soft.push(put(hoop(0.014, 0.006, jet).rotateX(Q), SX - 0.1, 0.1, -0.371), cord([[SX - 0.1, 0.1, -0.36], [SX - 0.1, 0.085, -0.45], [SX - 0.11, 0.052, -0.58], [SX - 0.12, 0.05, -0.68], [SX - 0.16, 0.0105, -0.76], [SX - 0.28, 0.0105, -0.84]], 0.0095, flex, 18, 4), G.box(0.06, 0.03, 0.04, bakelite, [SX - 0.305, 0.015, -0.845], 0), prongs(0.03, 0.012, 0.028, 0xb08d4a, [SX - 0.348, 0.015, -0.845], false));
+  soft.push(put(hoop(0.014, 0.006, jet).rotateX(Q), SX - 0.1, 0.1, -0.371), ...sunk([[SX - 0.1, 0.1, -0.36], [SX - 0.1, 0.085, -0.45], [SX - 0.11, 0.052, -0.58], [SX - 0.115, 0.06, -0.69], [SX - 0.12, 0.045, -0.73], [SX - 0.12, 0, -0.75]], 0.0095, flex, 14, 4));
 
   // THE ADAPTER. Everything on the shaft stands on one long base, here a board on two trestles that bring the shaft to
   // the height of the screen.
@@ -1625,7 +1629,7 @@ export function colourWheel(): Built {
   const posts: V3[] = [[EX - 0.08, 0.13, EB], [EX - 0.08, 0.07, EB], [EX + 0.08, 0.13, EB], [EX + 0.08, 0.07, EB]];
   metal.push(...heads(posts, 0.01, 'z', 0xb08d4a), ...heads([[EX, 0.1, EB]], 0.011, 'z'), G.rod([EX, 0.1, EB - 0.005], [EX, 0.118, EB - 0.035], 0.005, steel, 6));
   // The leads. The driving motor to its resistance and to the wall, the brushes to the amplifier, and the amplifier to
-  // the receiver and to the wall. One plug serves the whole adapter.
+  // the receiver and to the wall. One lead, down into the stand, serves the whole adapter.
   const lead = (pts: V3[], r = 0.0065, n = 10) => soft.push(cord(pts, r, flex, n, 3));
   const JX = 0.44, JZ = -0.86;
   lead([[AXX + 0.09, TOP + 0.04, 0.03], [AXX + 0.118, TOP + 0.025, 0.02], [RX + 0.012, TOP - 0.01, -0.02], [RX + 0.02, TOP - 0.07, -0.1], [RX + 0.025, TOP - 0.075, -0.155]]);
@@ -1634,8 +1638,8 @@ export function colourWheel(): Built {
   for (const n of [0, 1]) lead([[AXX + 0.105, TOP + 0.006, n ? -0.58 : -0.49], [RX + 0.012, TOP - 0.005, n ? -0.6 : -0.53], [RX + 0.03, 0.3, -0.66], [0.44, 0.17 - n * 0.05, -0.72], [EX - 0.08, 0.13 - n * 0.06, EB - 0.012]], 0.0065, 13);
   for (const n of [0, 1]) lead([[EX + 0.08, 0.13 - n * 0.06, EB - 0.012], [EX + 0.09, 0.05, EB - 0.06], [EX + 0.02, 0.0075, -0.76 - n * 0.02], [0.3, 0.0075, -0.735 - n * 0.02], [0.07, 0.0085, -0.72 - n * 0.02], [0.02, 0.052, -0.67 - n * 0.02], [PX + 0.05, 0.05, -0.56], [PX + (n ? -0.03 : 0.03), PY, -0.396]], 0.0065, 16);
   lead([[EX + 0.02, 0.05, EB + 0.01], [EX, 0.02, EB - 0.05], [0.52, 0.0085, -0.83], [JX + 0.03, 0.012, JZ]], 0.0085);
-  soft.push(G.box(0.07, 0.03, 0.06, bakelite, [JX, 0.015, JZ], 0), G.box(0.06, 0.03, 0.04, bakelite, [JX + 0.235, 0.015, JZ - 0.09], 0), prongs(0.03, 0.012, 0.028, 0xb08d4a, [JX + 0.277, 0.015, JZ - 0.09], false));
-  lead([[JX, 0.012, JZ - 0.02], [JX + 0.02, 0.0105, JZ - 0.07], [JX + 0.12, 0.0105, JZ - 0.1], [JX + 0.21, 0.013, JZ - 0.09]], 0.0095);
+  soft.push(G.box(0.07, 0.03, 0.06, bakelite, [JX, 0.015, JZ], 0));
+  soft.push(...sunk([[JX, 0.024, JZ - 0.02], [JX, 0.04, JZ - 0.06], [JX, 0.034, JZ - 0.09], [JX, 0, JZ - 0.105]], 0.0095, flex, 8, 4));
 
   // The wheel: three openings in a wooden disc, with a broad hub, three narrow arms and a ring, and a filter cemented
   // over each. Seen from the front it turns to the left, so the filters come down past the screen: red, green, blue.
@@ -1743,7 +1747,8 @@ export function neonSign(): Built {
   made.add(vents(0.24, 0.12, 5, [0.4, 0.17, -0.205]));
   for (const q of [-1, 1]) made.add(G.box(0.06, 0.008, 0.1, steel, [0.4 + q * 0.2, 0.034, -0.32], 0), new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.01, 6).translate(0.4 + q * 0.21, 0.042, -0.32), steel));
   root.add(jewel(0xff3020, 0.01, [0.26, 0.24, -0.205]));
-  made.add(G.wire([[0.58, 0.1, -0.32], [0.8, 0.06, -0.4], [1.0, 0.012, -0.5], [1.12, 0.012, -0.5]], 0.009, rubber, false, 5), G.rbox(0.07, 0.034, 0.045, 0.006, rubber, [1.15, 0.018, -0.5]), ...[-1, 1].map((q) => G.box(0.034, 0.014, 0.006, steel, [1.2, 0.022, -0.5 + q * 0.011], 0)), G.rod([1.18, 0.009, -0.5], [1.222, 0.009, -0.5], 0.0042, steel, 6));
+  // the mains comes up out of the stand
+  made.add(G.wire([[0.57, 0.1, -0.32], [0.64, 0.105, -0.33], [0.69, 0.08, -0.35], [0.7, 0.04, -0.355], [0.7, 0, -0.355]], 0.01, rubber, false, 5), grommet(0.01, 0.7, 0, -0.355, steel));
   // On the back, a box with the switching drum. Every tube has a contact of its own in it, and the high voltage comes
   // in from below through two glass bushings.
   made.add(G.box(0.62, 0.3, 0.12, slate, [0.3, 0.8, -0.124], 0), G.box(0.5, 0.2, 0.008, steel, [0.3, 0.8, -0.187], 0), G.box(0.7, 0.05, 0.006, steel, [0.3, 0.8, -0.0685], 0));
@@ -1960,6 +1965,8 @@ export function newsZipper(): Built {
     new THREE.BoxGeometry(0.024, 0.315, 0.018).translate(BX0 + sign * 0.88, TY + 0.08, TZ - 0.148),
     new THREE.BoxGeometry(0.024, 0.02, 0.082).translate(BX0 + sign * 0.88, TY - 0.06, TZ - 0.128),
   ]);
+  // the grommets in the stand that the leads of the lamps and of the motor come up through
+  for (const [x, z] of [[CX - 1.84, -0.22], [CX - 0.565, TZ - 0.035]]) bridge.push(grommet(0.012, 0, 0, 0).geometry.toNonIndexed().translate(x, 0, z));
   root.add(new THREE.Mesh(G.merge(bridge), M.steel(1)));
   const brushes = new Swarm(G.merge([
     new THREE.BoxGeometry(0.006, 0.174, 0.006).translate(0, 0.023, 0),
@@ -1975,10 +1982,8 @@ export function newsZipper(): Built {
     new THREE.BoxGeometry(0.2, 0.26, 0.09).translate(CX - 1.78, 0.62, -0.165).toNonIndexed(),
     G.wire([[CX - 1.78, 0.74, -0.17], [CX - 1.78, 0.9, -0.17], [CX - 1.74, 1.05, -0.17], [CX - 1.62, BY - 0.12, -0.16]], 0.014, black, false, 4).geometry,
     G.wire([[CX - 1.7, 0.5, -0.17], [CX - 1.7, 0.42, -0.2], [CX - 1.7, 0.42, TZ + 0.1], [CX - 1.7, TY - 0.08, TZ + 0.1]], 0.012, black, false, 4).geometry,
-    G.wire([[CX - 1.84, 0.5, -0.17], [CX - 1.84, 0.1, -0.18], [CX - 1.8, 0.014, -0.3], [CX - 1.55, 0.014, TZ - 0.38]], 0.012, black, false, 4).geometry,
-    new THREE.BoxGeometry(0.07, 0.034, 0.05).translate(CX - 1.51, 0.018, TZ - 0.39).toNonIndexed(),
-    G.wire([[CX - 0.44, 0.27, TZ + 0.05], [CX - 0.5, 0.2, TZ + 0.02], [CX - 0.55, 0.02, TZ - 0.02], [CX - 0.62, 0.014, TZ - 0.32], [CX - 0.8, 0.014, TZ - 0.4]], 0.011, black, false, 5).geometry,
-    new THREE.BoxGeometry(0.07, 0.034, 0.05).translate(CX - 0.83, 0.018, TZ - 0.41).toNonIndexed(),
+    G.wire([[CX - 1.84, 0.5, -0.17], [CX - 1.84, 0.2, -0.18], [CX - 1.84, 0.08, -0.22], [CX - 1.84, 0, -0.22]], 0.012, black, false, 4).geometry,
+    G.wire([[CX - 0.44, 0.27, TZ + 0.05], [CX - 0.5, 0.2, TZ + 0.02], [CX - 0.56, 0.08, TZ - 0.03], [CX - 0.565, 0, TZ - 0.035]], 0.011, black, false, 5).geometry,
   ]), M.rubber()));
   // the letters: little raised blocks of metal on a Bakelite strip, one block where a lamp is to light
   // Allow one extra column at each end as the carrier crosses a pitch.

@@ -23,4 +23,4 @@ Links only. No picture is copied here.
 
 ## Where the model departs from it
 
-A generic instrument, after no single make. The computer that draws the picture is not shown: its cable ends in a plug.
+A generic instrument, after no single make. The computer that draws the picture is not shown: its cable goes down into the stand.
