@@ -289,6 +289,7 @@ export class Stands {
     this.loader.load(url, (t) => {
       if (this.gone) { t.dispose(); return; }
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+      this.stashed.add(url);
       done(t);
     }, undefined, () => done(undefined));
   }
