@@ -6,9 +6,9 @@ Every piece belongs to one of five groups, and each group is shown in one way (`
 
 - **A, real size.** The thing itself on the block, and "1:1".
 - **B, small.** The thing at its real size, and a lens that shows it enlarged: "×7".
-- **C, microscopic.** The same with a microscope, and the spot that is looked at marked: "×6000".
-- **D, larger than the block.** A model to scale with a standing person of 1.70 m at the same scale: "1:3".
-- **E, huge.** The thing outside the windows at its real size, its parts on the block at theirs, and a small model.
+- **C, microscopic.** The same lens, with a ring round the thing on the stand: "×6000". No real lens does that: it says "enlarged", and how much.
+- **D, larger than the block.** A model to scale with a standing person of 1.70 m at the same scale: "1:3". Where one can go inside, a view of its own puts the visitor in the room at its real size.
+- **E, huge.** The thing outside the windows at its real size, its parts on the block at theirs, and a small model. One view stands at the window, by night.
 
 Built so far, as samples: split-flap (A), nixie-tube (B), micromirror (C), cave (D), drone-show (E). The group only decides how a piece is shown. No piece changes halls because of it.
 
@@ -16,7 +16,7 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 
 | Piece | Group | Real size | Example and source | Before, m | Factor before |
 | --- | --- | --- | --- | --- | --- |
-| split-flap | A | Figure 50 mm high. At that size our six-figure clock is 335 mm wide | Solari Dator 60, horizontal: [Seller's data (Solari Lineadesign): digit height 50 mm](https://shop.mohd.it/en/dator-60-clock-horizontal-white-solari-linea-design.html) | 1.95 x 0.80 x 0.36 | ×5.8 |
+| split-flap | A | One flap module 73.6 x 152.4 mm, letters 63.5 mm. Our board of 26 by 7 modules is then 1.95 m wide and 1.24 m high. A Solari board from an airport: 3305 x 1666 x 200 mm | [Oat Foundry, boards for stations](https://www.oatfoundry.com/split-flap-departure-boards/); [MoMA 500.2004, Solari di Udine, 1996](https://www.moma.org/collection/works/91954) | 1.95 x 0.80 x 0.36 | unknown (it was a clock, not a board) |
 | flip-disc | A | unknown | No source found | 1.95 x 0.95 x 0.35 | unknown |
 | water-curtain | D | unknown | No source found | 1.52 x 1.50 x 0.50 | unknown |
 | mechanical-television | A | unknown | No source found | 1.66 x 1.50 x 0.85 | unknown |

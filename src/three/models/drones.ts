@@ -195,9 +195,11 @@ export function droneShow(): Built {
   const m4 = new THREE.Matrix4(), turn = new THREE.Matrix4(), at = new THREE.Vector3(), eye = new THREE.Vector3(), ahead = new THREE.Vector3(), where = new THREE.Vector3();
   /** Whether something so large, there, can be in the picture. The hall tells a model where the eye is and which way it looks, and not how wide its lens is. */
   const seen = (p: THREE.Vector3, r: number): boolean => { const d = p.distanceTo(eye); return d < r || where.copy(p).sub(eye).angleTo(ahead) < 0.8 + Math.asin(r / d); };
-  let stand: V3 = [0.62, 0.78, 1.8], gaze: V3 = [-3.46, 1.3, -1.5];
+  // at the glass: half a metre from it, where one looks out between two bars and the show is all there is to see
+  const STAND: V3 = [-4.95, 0.65, 1.8], GAZE: V3 = [-7.25, 0.68, -0.13];
+  let stand = STAND, gaze = GAZE;
   // asked for before the first moment has been drawn, as a link to it does, it still has to be the right window
-  const night: Spot = { room: true, get at() { settle(); return stand; }, get to() { settle(); return gaze; }, fov: 50, sway: { rate: 0.25, reach: 0.01 } };
+  const night: Spot = { room: true, get at() { settle(); return stand; }, get to() { settle(); return gaze; }, fov: 36, sway: { rate: 0.25, reach: 0.01 } };
   /**
    * Put the show over the town. In the room of one piece it is in the window seen past the block. In the hall the block
    * stands by the windows, and the show is in the one to its left, over the aircraft and clear of the model. Both have their windows to the south, -z.
@@ -209,10 +211,12 @@ export function droneShow(): Built {
     at.set(base.x + Math.sin(dir) * FAR, -SUNK, base.z - Math.cos(dir) * FAR);
     over.matrix.copy(m4.copy(root.matrixWorld).invert()).multiply(turn.makeRotationY(-dir).setPosition(at)); over.matrixWorldNeedsUpdate = true;
     show.copy(at).setY(MID - SUNK);
+    // the same model goes from the hall to the room of one piece and back
+    stand = STAND; gaze = GAZE;
     if (!alone) {
-      // the same two points in the measures of the block: in the aisle, looking out over the block
-      root.worldToLocal(eye.set(base.x - 0.4, 0.65, 1)); stand = [eye.x, 0.65, eye.z];
-      root.worldToLocal(eye.set(base.x - 2.2, 1, -7)); gaze = eye.toArray() as V3;
+      // the same two points in the measures of the block: at the window beside it
+      root.worldToLocal(eye.set(base.x - 2.08, 0.65, -5.75)); stand = [eye.x, 0.65, eye.z];
+      root.worldToLocal(eye.set(base.x - 2.08 + 3 * Math.sin(dir), 0.68, -5.75 - 3 * Math.cos(dir))); gaze = eye.toArray() as V3;
     }
   };
   const show = new THREE.Vector3();

@@ -5303,6 +5303,132 @@ msgctxt "piece.shape-display.view.pins.hint"
 msgid "Every pin is driven to its own height by a motor underneath. Height is all there is: no overhangs."
 msgstr "Un motor situat a sota porta cada piu a la seva alçada. L'alçada és tot el que hi ha: no hi pot haver voladissos."
 
+#: hall-1/drone-show
+#. Name of a piece.
+msgctxt "piece.drone-show.name"
+msgid "Drone light show"
+msgstr "Espectacle de drons"
+
+#: hall-1/drone-show
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.drone-show.origin"
+msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
+msgstr "Marshmallow Laser Feast, Meet Your Creator, Canes. El 2015, Intel i l'Ars Electronica Futurelab van fer volar 100 drons prop d'Hamburg, Alemanya"
+
+#: hall-1/drone-show
+#. Where this kind of display stands today.
+msgctxt "piece.drone-show.statusNote"
+msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
+msgstr "Un servei comercial. El 2024 el rècord era de 10.197 drons, a Shenzhen."
+
+#: hall-1/drone-show
+#. First sentence of the label.
+msgctxt "piece.drone-show.lead"
+msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
+msgstr "Cada píxel és una petita aeronau que porta un llum i segueix una ruta planificada per endavant."
+
+#: hall-1/drone-show
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.drone-show.how.1"
+msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
+msgstr "Cada dron segueix la seva ruta planificada i encén o apaga el llum en moments fixats. El posicionament per satèl·lit, corregit des de terra, manté cada dron a pocs centímetres del lloc previst. Així, uns quants centenars de punts de llum poden aguantar una figura al cel i després reordenar-se per formar la següent."
+
+#: hall-1/drone-show
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.drone-show.how.2"
+msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
+msgstr "Els espectacles van passar de 100 drons el 2015 a 1.218 als Jocs Olímpics d'Hivern del 2018, i a més de 10.000 el 2024."
+
+#: hall-1/drone-show
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.1"
+msgid "Makes a picture hundreds of metres across with no screen and no structure"
+msgstr "Fa una imatge de centenars de metres d'amplada sense pantalla ni estructura"
+
+#: hall-1/drone-show
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.2"
+msgid "Is three-dimensional and visible from a whole city"
+msgstr "És tridimensional i es veu des de tota una ciutat"
+
+#: hall-1/drone-show
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.3"
+msgid "Is quieter and cleaner than fireworks, which it has started to replace"
+msgstr "És més silenciós i més net que els focs artificials, que ja ha començat a substituir"
+
+#: hall-1/drone-show
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.1"
+msgid "Has very few pixels: the record show had 10,197"
+msgstr "Té molt pocs píxels: l'espectacle del rècord en tenia 10.197"
+
+#: hall-1/drone-show
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.2"
+msgid "Rain and strong wind cancel the show"
+msgstr "La pluja i el vent fort obliguen a suspendre l'espectacle"
+
+#: hall-1/drone-show
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.3"
+msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
+msgstr "Cada bateria només dona per a uns minuts de vol, i la flota necessita manteniment"
+
+#: hall-1/drone-show
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.drone-show.look"
+msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
+msgstr "El model és una petita escena: un cel pintat al capvespre, una graella d'enlairament en un camp i 300 aeronaus. Escriuen l'hora dins d'un anell i després es reagrupen en una esfera que gira. Acosta-t'hi per veure que cada llum penja sota una petita aeronau de quatre rotors. Després apaga la llum del dia, perquè els espectacles de drons necessiten la foscor."
+
+#: hall-1/drone-show
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.drone-show.fact"
+msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
+msgstr "El vol de rècord que es va veure a la inauguració dels Jocs Olímpics d'Hivern del 2018 era un enregistrament fet amb antelació. S'havia previst un vol en directe per al públic de l'estadi, i es va cancel·lar a l'últim moment."
+
+#: hall-1/drone-show
+#. People section: what Horst Hörtner did. The names stand above this line.
+msgctxt "piece.drone-show.people.1"
+msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
+msgstr "Director de l'Ars Electronica Futurelab, a Linz. El seu equip i Intel van fer volar 100 drons il·luminats prop d'Hamburg el novembre del 2015."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.night.label"
+msgid "Watch after dark"
+msgstr "Mira-ho de nit"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.night.hint"
+msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
+msgstr "De nit els aparells desapareixen, i només en queden els llums per dibuixar la figura."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.field.label"
+msgid "Stand on the field"
+msgstr "Posa't al camp"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.field.hint"
+msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
+msgstr "Cada punt de llum és una aeronau amb la seva pròpia ruta planificada. Escriuen l'hora i després es reagrupen en una esfera."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.close.label"
+msgid "Fly up to one"
+msgstr "Vola fins a un"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.close.hint"
+msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
+msgstr "Cada llum penja d'un petit quadricòpter, que el posicionament per satèl·lit manté a centímetres del seu lloc."
+
 #: hall-1/braille-display
 #. Name of a piece.
 msgctxt "piece.braille-display.name"
@@ -5458,132 +5584,6 @@ msgstr "El mecanisme d'una cel·la braille, de la patent d'Oleg i Andree Tretiak
 msgctxt "piece.braille-display.media.patent-1.alt"
 msgid "Cross-section of a box: three upright rods pass through a stack of thin horizontal strips, with coiled wires entering at the left."
 msgstr "Secció d'una caixa: tres barretes verticals travessen una pila de tires horitzontals primes, i per l'esquerra hi entren uns cables en espiral."
-
-#: hall-1/drone-show
-#. Name of a piece.
-msgctxt "piece.drone-show.name"
-msgid "Drone light show"
-msgstr "Espectacle de drons"
-
-#: hall-1/drone-show
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.drone-show.origin"
-msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
-msgstr "Marshmallow Laser Feast, Meet Your Creator, Canes. El 2015, Intel i l'Ars Electronica Futurelab van fer volar 100 drons prop d'Hamburg, Alemanya"
-
-#: hall-1/drone-show
-#. Where this kind of display stands today.
-msgctxt "piece.drone-show.statusNote"
-msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
-msgstr "Un servei comercial. El 2024 el rècord era de 10.197 drons, a Shenzhen."
-
-#: hall-1/drone-show
-#. First sentence of the label.
-msgctxt "piece.drone-show.lead"
-msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
-msgstr "Cada píxel és una petita aeronau que porta un llum i segueix una ruta planificada per endavant."
-
-#: hall-1/drone-show
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.drone-show.how.1"
-msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
-msgstr "Cada dron segueix la seva ruta planificada i encén o apaga el llum en moments fixats. El posicionament per satèl·lit, corregit des de terra, manté cada dron a pocs centímetres del lloc previst. Així, uns quants centenars de punts de llum poden aguantar una figura al cel i després reordenar-se per formar la següent."
-
-#: hall-1/drone-show
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.drone-show.how.2"
-msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
-msgstr "Els espectacles van passar de 100 drons el 2015 a 1.218 als Jocs Olímpics d'Hivern del 2018, i a més de 10.000 el 2024."
-
-#: hall-1/drone-show
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.1"
-msgid "Makes a picture hundreds of metres across with no screen and no structure"
-msgstr "Fa una imatge de centenars de metres d'amplada sense pantalla ni estructura"
-
-#: hall-1/drone-show
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.2"
-msgid "Is three-dimensional and visible from a whole city"
-msgstr "És tridimensional i es veu des de tota una ciutat"
-
-#: hall-1/drone-show
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.3"
-msgid "Is quieter and cleaner than fireworks, which it has started to replace"
-msgstr "És més silenciós i més net que els focs artificials, que ja ha començat a substituir"
-
-#: hall-1/drone-show
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.1"
-msgid "Has very few pixels: the record show had 10,197"
-msgstr "Té molt pocs píxels: l'espectacle del rècord en tenia 10.197"
-
-#: hall-1/drone-show
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.2"
-msgid "Rain and strong wind cancel the show"
-msgstr "La pluja i el vent fort obliguen a suspendre l'espectacle"
-
-#: hall-1/drone-show
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.3"
-msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
-msgstr "Cada bateria només dona per a uns minuts de vol, i la flota necessita manteniment"
-
-#: hall-1/drone-show
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "El model és una petita escena: un cel pintat al capvespre, una graella d'enlairament en un camp i 300 aeronaus. Escriuen l'hora dins d'un anell i després es reagrupen en una esfera que gira. Acosta-t'hi per veure que cada llum penja sota una petita aeronau de quatre rotors. Després apaga la llum del dia, perquè els espectacles de drons necessiten la foscor."
-
-#: hall-1/drone-show
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.drone-show.fact"
-msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
-msgstr "El vol de rècord que es va veure a la inauguració dels Jocs Olímpics d'Hivern del 2018 era un enregistrament fet amb antelació. S'havia previst un vol en directe per al públic de l'estadi, i es va cancel·lar a l'últim moment."
-
-#: hall-1/drone-show
-#. People section: what Horst Hörtner did. The names stand above this line.
-msgctxt "piece.drone-show.people.1"
-msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
-msgstr "Director de l'Ars Electronica Futurelab, a Linz. El seu equip i Intel van fer volar 100 drons il·luminats prop d'Hamburg el novembre del 2015."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.night.label"
-msgid "Watch after dark"
-msgstr "Mira-ho de nit"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.night.hint"
-msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
-msgstr "De nit els aparells desapareixen, i només en queden els llums per dibuixar la figura."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "Posa't al camp"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "Cada punt de llum és una aeronau amb la seva pròpia ruta planificada. Escriuen l'hora i després es reagrupen en una esfera."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.close.label"
-msgid "Fly up to one"
-msgstr "Vola fins a un"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.close.hint"
-msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
-msgstr "Cada llum penja d'un petit quadricòpter, que el posicionament per satèl·lit manté a centímetres del seu lloc."
 
 #: hall-1/ferrofluid-display
 #. Name of a piece.
@@ -13711,6 +13711,18 @@ msgstr "Les fonts reparteixen el mèrit de maneres diferents. El laboratori atri
 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.room.label"
+msgid "Step into the room"
+msgstr "Entra a la sala"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.room.hint"
+msgid "This is how large it is: three metres each way, with a projection hall round it that is larger still."
+msgstr "Aquesta és la mida real: tres metres per banda, dins d'una sala de projecció encara més gran."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
 msgid "Take the figure's place"
 msgstr "Posa't on és el maniquí"
@@ -13720,18 +13732,6 @@ msgstr "Posa't on és el maniquí"
 msgctxt "piece.cave.view.inside.hint"
 msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
 msgstr "Ara la imatge es dibuixa per al teu ull. Les parets i el terra s'uneixen en una sola escena, i les cantonades desapareixen."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.beside.label"
-msgid "Stand beside the figure"
-msgstr "Posa't vora la figura"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.beside.hint"
-msgid "Only the figure's glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners."
-msgstr "Només es segueixen les ulleres de la figura, i la imatge es dibuixa per al seu ull. Des d'aquí l'escena es doblega als racons."
 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.

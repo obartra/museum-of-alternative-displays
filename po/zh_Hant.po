@@ -5298,6 +5298,132 @@ msgctxt "piece.shape-display.view.pins.hint"
 msgid "Every pin is driven to its own height by a motor underneath. Height is all there is: no overhangs."
 msgstr "每根小針都由下面的馬達推到各自的高度。能變的只有高度：做不出懸空的形狀。"
 
+#: hall-1/drone-show
+#. Name of a piece.
+msgctxt "piece.drone-show.name"
+msgid "Drone light show"
+msgstr "無人機燈光秀"
+
+#: hall-1/drone-show
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.drone-show.origin"
+msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
+msgstr "Marshmallow Laser Feast的《Meet Your Creator》，坎城。2015年，英特爾與Ars Electronica Futurelab在德國漢堡附近放飛100架無人機"
+
+#: hall-1/drone-show
+#. Where this kind of display stands today.
+msgctxt "piece.drone-show.statusNote"
+msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
+msgstr "已是一項商業服務。2024年的紀錄是10197架無人機，在深圳創下。"
+
+#: hall-1/drone-show
+#. First sentence of the label.
+msgctxt "piece.drone-show.lead"
+msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
+msgstr "每個像素都是一架帶著燈的小型飛行器，沿著事先規劃好的路線飛行。"
+
+#: hall-1/drone-show
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.drone-show.how.1"
+msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
+msgstr "每架無人機沿著各自規劃好的路線飛行，在設定的時刻開燈、關燈。衛星定位加上地面的校正，讓每架無人機偏離預定位置不超過幾公分。所以幾百個光點可以在空中保持一個圖形，然後重新排成下一個圖形。"
+
+#: hall-1/drone-show
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.drone-show.how.2"
+msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
+msgstr "表演的規模從2015年的100架，增加到2018年冬季奧運會上的1218架，到2024年已超過10000架。"
+
+#: hall-1/drone-show
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.1"
+msgid "Makes a picture hundreds of metres across with no screen and no structure"
+msgstr "不用螢幕，也不用任何支架，就能形成幾百公尺寬的畫面"
+
+#: hall-1/drone-show
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.2"
+msgid "Is three-dimensional and visible from a whole city"
+msgstr "畫面是立體的，全城都看得見"
+
+#: hall-1/drone-show
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.3"
+msgid "Is quieter and cleaner than fireworks, which it has started to replace"
+msgstr "比煙火更安靜、更乾淨，已經開始取代煙火"
+
+#: hall-1/drone-show
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.1"
+msgid "Has very few pixels: the record show had 10,197"
+msgstr "像素非常少：創紀錄的那場表演也只有10197個"
+
+#: hall-1/drone-show
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.2"
+msgid "Rain and strong wind cancel the show"
+msgstr "遇到下雨和大風，表演就得取消"
+
+#: hall-1/drone-show
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.3"
+msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
+msgstr "每塊電池只夠飛幾分鐘，整個機隊還需要維護"
+
+#: hall-1/drone-show
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.drone-show.look"
+msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
+msgstr "模型是一個小場景：一片畫出來的黃昏天空，空地上的起飛方陣，還有300架飛行器。它們先在一個圓環裡寫出時間，再重新編隊，組成一個轉動的球體。拉近看，每個光點都掛在一架四旋翼的小型飛行器下面。然後關掉日光，因為無人機表演需要黑夜。"
+
+#: hall-1/drone-show
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.drone-show.fact"
+msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
+msgstr "2018年冬奧開幕式上播出的那場創紀錄的飛行，是事先錄好的。原本計畫為體育場裡的觀眾實地飛一場，在最後一刻取消了。"
+
+#: hall-1/drone-show
+#. People section: what Horst Hörtner did. The names stand above this line.
+msgctxt "piece.drone-show.people.1"
+msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
+msgstr "林茲Ars Electronica Futurelab的負責人。2015年11月，他的團隊與英特爾在漢堡附近放飛了100架帶燈的無人機。"
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.night.label"
+msgid "Watch after dark"
+msgstr "天黑後觀看"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.night.hint"
+msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
+msgstr "天黑後看不見無人機，只剩燈光畫出圖形。"
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.field.label"
+msgid "Stand on the field"
+msgstr "站到場地上"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.field.hint"
+msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
+msgstr "每個光點都是一架飛行器，各有規劃好的航線。它們先寫出時間，再重新編隊，組成一個球體。"
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.close.label"
+msgid "Fly up to one"
+msgstr "飛到一架跟前"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.close.hint"
+msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
+msgstr "每盞燈都掛在一架小型四旋翼飛行器下面，靠衛星定位把它保持在離預定位置幾公分以內。"
+
 #: hall-1/braille-display
 #. Name of a piece.
 msgctxt "piece.braille-display.name"
@@ -5453,132 +5579,6 @@ msgstr "一個點字單元的機構，出自Oleg Tretiakoff和Andree Tretiakoff 
 msgctxt "piece.braille-display.media.patent-1.alt"
 msgid "Cross-section of a box: three upright rods pass through a stack of thin horizontal strips, with coiled wires entering at the left."
 msgstr "一個盒子的剖面圖：三根豎直的小桿穿過一疊水平的薄片，左邊有幾根螺旋狀的導線伸進來。"
-
-#: hall-1/drone-show
-#. Name of a piece.
-msgctxt "piece.drone-show.name"
-msgid "Drone light show"
-msgstr "無人機燈光秀"
-
-#: hall-1/drone-show
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.drone-show.origin"
-msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
-msgstr "Marshmallow Laser Feast的《Meet Your Creator》，坎城。2015年，英特爾與Ars Electronica Futurelab在德國漢堡附近放飛100架無人機"
-
-#: hall-1/drone-show
-#. Where this kind of display stands today.
-msgctxt "piece.drone-show.statusNote"
-msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
-msgstr "已是一項商業服務。2024年的紀錄是10197架無人機，在深圳創下。"
-
-#: hall-1/drone-show
-#. First sentence of the label.
-msgctxt "piece.drone-show.lead"
-msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
-msgstr "每個像素都是一架帶著燈的小型飛行器，沿著事先規劃好的路線飛行。"
-
-#: hall-1/drone-show
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.drone-show.how.1"
-msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
-msgstr "每架無人機沿著各自規劃好的路線飛行，在設定的時刻開燈、關燈。衛星定位加上地面的校正，讓每架無人機偏離預定位置不超過幾公分。所以幾百個光點可以在空中保持一個圖形，然後重新排成下一個圖形。"
-
-#: hall-1/drone-show
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.drone-show.how.2"
-msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
-msgstr "表演的規模從2015年的100架，增加到2018年冬季奧運會上的1218架，到2024年已超過10000架。"
-
-#: hall-1/drone-show
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.1"
-msgid "Makes a picture hundreds of metres across with no screen and no structure"
-msgstr "不用螢幕，也不用任何支架，就能形成幾百公尺寬的畫面"
-
-#: hall-1/drone-show
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.2"
-msgid "Is three-dimensional and visible from a whole city"
-msgstr "畫面是立體的，全城都看得見"
-
-#: hall-1/drone-show
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.3"
-msgid "Is quieter and cleaner than fireworks, which it has started to replace"
-msgstr "比煙火更安靜、更乾淨，已經開始取代煙火"
-
-#: hall-1/drone-show
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.1"
-msgid "Has very few pixels: the record show had 10,197"
-msgstr "像素非常少：創紀錄的那場表演也只有10197個"
-
-#: hall-1/drone-show
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.2"
-msgid "Rain and strong wind cancel the show"
-msgstr "遇到下雨和大風，表演就得取消"
-
-#: hall-1/drone-show
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.3"
-msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
-msgstr "每塊電池只夠飛幾分鐘，整個機隊還需要維護"
-
-#: hall-1/drone-show
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "模型是一個小場景：一片畫出來的黃昏天空，空地上的起飛方陣，還有300架飛行器。它們先在一個圓環裡寫出時間，再重新編隊，組成一個轉動的球體。拉近看，每個光點都掛在一架四旋翼的小型飛行器下面。然後關掉日光，因為無人機表演需要黑夜。"
-
-#: hall-1/drone-show
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.drone-show.fact"
-msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
-msgstr "2018年冬奧開幕式上播出的那場創紀錄的飛行，是事先錄好的。原本計畫為體育場裡的觀眾實地飛一場，在最後一刻取消了。"
-
-#: hall-1/drone-show
-#. People section: what Horst Hörtner did. The names stand above this line.
-msgctxt "piece.drone-show.people.1"
-msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
-msgstr "林茲Ars Electronica Futurelab的負責人。2015年11月，他的團隊與英特爾在漢堡附近放飛了100架帶燈的無人機。"
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.night.label"
-msgid "Watch after dark"
-msgstr "天黑後觀看"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.night.hint"
-msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
-msgstr "天黑後看不見無人機，只剩燈光畫出圖形。"
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "站到場地上"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "每個光點都是一架飛行器，各有規劃好的航線。它們先寫出時間，再重新編隊，組成一個球體。"
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.close.label"
-msgid "Fly up to one"
-msgstr "飛到一架跟前"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.close.hint"
-msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
-msgstr "每盞燈都掛在一架小型四旋翼飛行器下面，靠衛星定位把它保持在離預定位置幾公分以內。"
 
 #: hall-1/ferrofluid-display
 #. Name of a piece.
@@ -13706,6 +13706,18 @@ msgstr "各個來源對功勞的劃分各不相同。實驗室把構想CAVE的�
 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.room.label"
+msgid "Step into the room"
+msgstr "走進房間"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.room.hint"
+msgid "This is how large it is: three metres each way, with a projection hall round it that is larger still."
+msgstr "這就是它的真實大小：長、寬、高各三公尺，外面的放映廳還要更大。"
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
 msgid "Take the figure's place"
 msgstr "站到人偶的位置"
@@ -13715,18 +13727,6 @@ msgstr "站到人偶的位置"
 msgctxt "piece.cave.view.inside.hint"
 msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
 msgstr "現在畫面是按你的眼睛繪製的。牆壁和地板連成一個場景，牆角消失了。"
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.beside.label"
-msgid "Stand beside the figure"
-msgstr "站在人偶旁邊"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.beside.hint"
-msgid "Only the figure's glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners."
-msgstr "只有人偶的眼鏡被追蹤，所以畫面是為它的眼睛畫的。從這裡看，場景在牆角處折彎。"
 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.

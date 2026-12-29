@@ -1,4 +1,5 @@
 import type { Built } from '../kit';
+import * as board from './board';
 import * as drones from './drones';
 import * as h1 from './h1';
 import * as h2 from './h2';
@@ -12,7 +13,7 @@ import * as h7b from './h7b';
 
 /** One builder per piece id. CI fails if a piece in the data has no entry here. */
 export const builders: Record<string, () => Built> = {
-  'split-flap': h1.splitFlap,
+  'split-flap': board.splitFlap,
   'flip-disc': h1.flipDisc,
   'water-curtain': h1.waterCurtain,
   'mechanical-television': h1.nipkow,

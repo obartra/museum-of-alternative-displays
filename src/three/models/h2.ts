@@ -878,7 +878,7 @@ export function nixie(): Built {
   sockets.push(put(hoop(0.036, 0.014, ink(0x151515)).rotateX(Math.PI / 2), 1.7, 0.12, -0.5), ...sunk([[1.7, 0.12, -0.47], [1.7, 0.115, -0.58], [1.7, 0.07, -0.65], [1.7, -0.04, -0.67]], 0.03, ink(0x151515), 18, 6));
   root.add(G.rbox(4.5, 0.3, 1.0, 0.05, M.wood(0x4b2f1b), [0, 0.15, 0]), weld(M.brass(), ...metal), weld(M.plastic(0xffffff, 0.4), ...sockets));
   // An IN-18 is 29.5 mm across, and our glass is 0.58 of our units
-  return under('lens', {
+  return under({
     root, inDark: 'glows', glow: 0xff6a1a, view: [20, 9], zoom: 1.12,
     // the tube that counts seconds, from far enough round that the stack shows as a stack, and far enough back that a
     // square frame holds the whole numeral between its two micas

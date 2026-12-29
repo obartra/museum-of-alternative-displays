@@ -76,7 +76,7 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `public/og/` | The day poster of every piece as a JPEG: the picture a chat shows beside a link to the piece's own page. Made by `python3 scripts/og.py` (needs Pillow). Run it again when the posters change. The same script cuts `public/og.jpg`, the picture for every page with none of its own, from `docs/brand/museum-poster.jpg`. |
 | `src/three/models/h1.ts` to `h7.ts` | One model builder per piece. |
 | `src/three/kit.ts` | Materials and shapes shared by every model: glass, finishes, eased edges, glow, and portals for things seen through other things. |
-| `src/three/scale.ts` | How a piece says how large it really is: at real size, under a lens or a microscope, to scale with a standing person. The lens, the microscope, the person and the engraved figures are each made once. The sizes and their sources are in [`docs/sizes.md`](sizes.md). |
+| `src/three/scale.ts` | How a piece says how large it really is: at real size, under a lens, to scale with a standing person. The lens, the person and the engraved figures are each made once. The sizes and their sources are in [`docs/sizes.md`](sizes.md). |
 | `src/three/parts.ts` | Small hardware: screws, louvres, knobs, feet, lenses, posts, breadboards. |
 | `src/three/engine.ts` | The one 3D engine of the site: a canvas, a renderer and the models already made (`pool.ts`). The walk and the page of a piece take turns with it, so what one has compiled and any model it has made is there for the other. |
 | `src/three/look.ts` | How a piece is turned, zoomed and looked at from its own places, on its page and up close in the hall alike. |

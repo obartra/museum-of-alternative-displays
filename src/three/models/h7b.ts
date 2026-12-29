@@ -501,21 +501,34 @@ export function cave(): Built {
   };
   place(0, 1, false);
 
+  // The hall that the first one stood in was 9.1 by 6.1 m and 4 m high, and dark. Whoever steps up to the screens is in it, and
+  // everything has its real size: nothing of the museum is left to measure it by. Its walls catch a little of the light of the screens
+  const room = new THREE.BoxGeometry(9.1, 4, 6.1, 18, 8, 12).translate(0.35, 2.004, 1.15), rp = room.attributes.position, tones = new Float32Array(rp.count * 3), rn = room.attributes.normal, mouth = new THREE.Vector3(0, 1.4, H), to = new THREE.Vector3(), tone = new THREE.Color();
+  for (let i = 0; i < rp.count; i++) {
+    to.fromBufferAttribute(rp, i).sub(mouth); const d = Math.max(0.6, to.length()); to.normalize();
+    const hit = Math.max(0, to.x * rn.getX(i) + to.y * rn.getY(i) + to.z * rn.getZ(i)) * THREE.MathUtils.smoothstep(to.z, -0.5, 0.6) / (d * d);
+    tone.setRGB(0.016 + 0.42 * hit, 0.017 + 0.4 * hit, 0.026 + 0.7 * hit).toArray(tones, i * 3);
+  }
+  room.setAttribute('color', new THREE.BufferAttribute(tones, 3));
+  const hall = new THREE.Mesh(room, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }));
+  hall.visible = false; hall.userData.noFit = hall.userData.noShadow = true; root.add(hall);
+
   return toScale({
     root, inDark: 'glows', glow: 0xb0a8ff, view: [30, 16], zoom: 1.25,
     // every pixel of the four screens follows a ray through a small world: a phone draws half as many each way
     thrift: 0.5,
     views: {
+      // just inside the door of its hall, at the height of one's own eyes
+      room: { at: [1.5, 1.6, 4.0], to: [-0.45, 1.62, -0.6], fov: 64, play: 0.12 },
       inside: { at: [0.05, Y0 + 1.62, 1.2], to: [0, Y0 + 1.3, -H], fov: 72, play: 0.1 },
       behind: { at: [MX + 1.9, Y0 + 4.6, 5.6], to: [MX - 0.75, MY - 0.2, -0.4], fov: 46, play: 0.25 },
-      // inside, in a back corner, while the figure keeps the glasses: the picture stays drawn for the figure's eye
-      beside: { at: [H * 0.72, Y0 + 1.6, H * 0.78], to: [-H * 0.35, Y0 + 1.15, -H], fov: 72, play: 0.15 },
     },
     update: ({ t, lights, camera, view }) => {
       root.updateWorldMatrix(true, false);
       root.worldToLocal(cam.copy(camera.position));
-      // only one person's eye is tracked. Inside the room that is the visitor's, unless they stand beside the figure
-      const inside = Math.abs(cam.x) < H && Math.abs(cam.z) < H + 0.4 && cam.y > Y0 && cam.y < TOP && view !== 'beside';
+      hall.visible = view === 'room' || view === 'inside';
+      // only one person's eye is tracked. Inside the room that is the visitor's
+      const inside = Math.abs(cam.x) < H && Math.abs(cam.z) < H + 0.4 && cam.y > Y0 && cam.y < TOP;
       place(t, lights, inside);
       // the cube in the picture turns slowly in the air
       eu.set(0.5, t * 0.35, 0.25 + 0.2 * Math.sin(t * 0.2)); rot.makeRotationFromEuler(eu); rot3.setFromMatrix4(rot).transpose();

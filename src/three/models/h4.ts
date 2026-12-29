@@ -1,5 +1,5 @@
 import { G, M, Swarm, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
-import { STAGE, under as seenUnder } from '../scale';
+import { under as seenUnder } from '../scale';
 import { breadboard, lens, screws, toggle, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -332,16 +332,16 @@ export function dmd(): Built {
   // the spot on the chip that the patch is taken from, marked by a small ring on the window
   fixed.push(new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0045, 5, 24).rotateX(Math.PI / 2).translate(0, 0.207, 0), gold));
   root.add(lifted);
-  // The chip itself, at its real size on the table of the microscope: Texas Instruments' DLP550HE is 32.2 mm long, and ours 1.7 of our units
+  // The chip itself, at its real size on the stand: Texas Instruments' DLP550HE is 32.2 mm long, and ours 1.7 of our units
   const chip = G.group(weld(...fixed), win), REAL = 0.0322 / 1.7;
-  chip.scale.setScalar(REAL); chip.position.y = STAGE;
+  chip.scale.setScalar(REAL); 
   const eye = new THREE.Vector3();
   let seconds = '', d = dots('00');
   let first = true;
   const pc = pace();
   // the mirrors of that chip stand 13.68 thousandths of a millimetre apart, and ours 0.13
-  return seenUnder('microscope', {
-    root, views: { chip: { at: [0.65 * REAL, STAGE + 0.75 * REAL, 1.3 * REAL], to: [0, STAGE + 0.15 * REAL, 0], fov: 32, play: 0.1 }, mirrors: { at: [0.6, 1.6, 1.1], to: [0, 1.1, 0.05], fov: 30 } }, inDark: 'vanishes', view: [16, 12],
+  return seenUnder({
+    root, views: { chip: { at: [0.65 * REAL, 0.75 * REAL, 1.3 * REAL], to: [0, 0.15 * REAL, 0], fov: 32, play: 0.1 }, mirrors: { at: [0.6, 1.6, 1.1], to: [0, 1.1, 0.05], fov: 30 } }, inDark: 'vanishes', view: [16, 12],
     update: (env) => { const { camera } = env; pc.at(env.t);
       const digits = now().hhmmss.slice(6);
       if (digits !== seconds) { seconds = digits; d = dots(digits); }

@@ -2,7 +2,6 @@ import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { dots, now } from '../../sims/draw';
 import { jewel, screws, toggle, vents } from '../parts';
-import { realSize } from '../scale';
 
 const FONT = '"Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif';
 
@@ -177,8 +176,8 @@ function gear(teeth: number, pitch: number, deep: number, thick: number, first =
   return geo;
 }
 
-/** Split-flap: six digit modules, HH MM SS, in one steel case. The top leaf of each falls forward to show the next numeral. */
-export function splitFlap(): Built {
+/** The clock on top of the split-flap board (board.ts): six digit modules, HH MM SS, in one steel case. The top leaf of each falls forward to show the next numeral. */
+export function flapClock(): { root: THREE.Group; update: (t: number) => void } {
   const root = G.group();
   // The ten numerals are printed in five columns and two rows, and the next numeral is always one column on and one
   // row on, round the edges. Sliding the whole sheet by one place then moves every waiting leaf one numeral forward.
@@ -332,15 +331,9 @@ export function splitFlap(): Built {
 
   const set = (t: THREE.Texture, d: number, top = false) => { t.offset.set((d % 5) / 5, (d % 2) / 2 + (top ? 0.25 : 0)); };
   let last = 0;
-  // Solari's Dator 60 has figures 50 mm high, and so has this clock: 0.566 of our units are 50 mm
-  return realSize({
-    root, inDark: 'vanishes', view: [22, 12], zoom: 1.6, nearest: 0.16, narrow: 1.35, aimLift: -0.08,
-    views: {
-      // a stool in front of the stand, low and to one side
-      hall: { room: true, at: [0.62, 0.26, 1.2], to: [0, 0.1, 0], fov: 26 },
-      flaps: { at: [2.3, 1.25, 1.05], to: [1.4, 0.15, -0.05] },
-    },
-    update: ({ t }) => {
+  return {
+    root,
+    update: (t) => {
       const dt = THREE.MathUtils.clamp(t - last, 0, 0.1); last = t;
       const d = now().digits;
       mods.forEach((m, i) => {
@@ -360,7 +353,7 @@ export function splitFlap(): Built {
         }
       });
     },
-  }, 0.05 / 0.566);
+  };
 }
 
 /** Flip-disc: a board of two-faced discs, each turned over by a magnetic pulse and then left alone. */

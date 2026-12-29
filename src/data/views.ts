@@ -276,8 +276,8 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'kit', kind: 'detail', label: "Look at one eye's parts", hint: "A lens and the small screen it looks at. The picture on the panel is drawn bulging, so that the lens shows it straight." },
   ],
   'cave': [
-    { id: 'inside', kind: 'person', label: 'Take the figure\'s place', hint: 'Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish.' },
-    { id: 'beside', kind: 'person', label: 'Stand beside the figure', hint: 'Only the figure\'s glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners.' },
+    { id: 'room', kind: 'person', label: 'Step into the room', hint: 'This is how large it is: three metres each way, with a projection hall round it that is larger still.', dark: true },
+    { id: 'inside', kind: 'person', label: 'Take the figure\'s place', hint: 'Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish.', dark: true },
     { id: 'behind', kind: 'detail', label: 'Go behind the wall', hint: 'The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow.' },
   ],
   'head-up': [

@@ -1,15 +1,16 @@
+import { TessellateModifier } from 'three/addons/modifiers/TessellateModifier.js';
 import { G, M, THREE, footprint, pace, portal, type Built, type Env, type Spot, type V3 } from './kit';
 
 /**
  * How large a piece really is, said in the same five ways everywhere:
  *   real size        the thing itself on the block, and "1:1"
- *   under a lens     the thing at its real size, and in front of it a lens in which it is seen enlarged: "×7"
- *   under a microscope   the same for what no eye can see, with the spot that is looked at marked on the thing: "×6000"
+ *   under a lens     the thing at its real size, and in front of it a lens in which it is seen enlarged: "×7". It is one
+ *                    lens for all of them, also for what no real one could show ("×6000"): it says "enlarged", and how much
  *   a model          to a scale, with a standing person at the same scale beside it: "1:3"
  *   out of doors     what is too large for any hall is shown outside the windows (see the drone show in models/drones.ts)
  *
  * Everything here is in metres. The top of the block is y = 0, its middle x = z = 0, and the visitor comes from +z.
- * The lens, the microscope, the person and the figures are each one shape, made the first time a piece asks for it and
+ * The lens, the person and the figures are each one shape, made the first time a piece asks for it and
  * drawn by all of them. docs/sizes.md holds the sizes and where each was read.
  */
 
@@ -148,7 +149,9 @@ const lit = (b: Built, ...plates: THREE.Mesh[]): Built['update'] => (env) => { b
 /** The thing at its real size. `unit` is how many metres one unit of the model really is. */
 export function realSize(b: Built, unit: number): Built {
   const root = stood(b, unit, [0, 0]), box = footprint(root), tag = plate('1:1', 0.07, true);
-  tag.position.set(box.max.x + 0.13, 0, box.max.z + 0.06); root.add(tag);
+  // beside it, or in front where it fills the block from side to side
+  if (box.max.x < 0.85) tag.position.set(box.max.x + 0.13, 0, box.max.z + 0.06); else tag.position.set(0.9, 0, Math.min(0.95, box.max.z + 0.4));
+  root.add(tag);
   return { ...b, root, metres: true, update: lit(b, tag), views: placed(b.views, b.root) };
 }
 
@@ -160,93 +163,83 @@ export function toScale(b: Built, unit: number, times: number, who: [number, num
   return { ...b, root, metres: true, update: lit(b, t), views: placed(b.views, b.root) };
 }
 
-// ---------- the lens and the microscope ----------
+// ---------- the lens ----------
 
-type Kind = 'lens' | 'microscope';
 /** Radius of the glass, how high its middle is, and how far in front of the thing it stands. */
-const GLASS: Record<Kind, { r: number; y: number; z: number }> = { lens: { r: 0.75, y: 1.0, z: 0.08 }, microscope: { r: 0.62, y: 1.08, z: 0.3 } };
-const RIM = 0.07, STEEL = 0x3a3f45, DARK = 0x1c1f23, BRASS = 0xb99653, PALE = 0xd9dbd8;
+const GLASS = { r: 0.75, y: 1.0, z: 0.08 };
+const RIM = 0.07, STEEL = 0x3a3f45, BRASS = 0xb99653;
 
 /** The rim, with its two trunnions. Its middle is the origin and it faces +z. */
-const rim = (kind: Kind): THREE.BufferGeometry => shared(`rim ${kind}`, () => {
-  const { r } = GLASS[kind], c = kind === 'lens' ? BRASS : DARK, ring = (pts: [number, number][], col: Paint): [THREE.BufferGeometry, Paint] => [new THREE.LatheGeometry(pts.map(([a, z]) => new THREE.Vector2(a, z)), 72).rotateX(Math.PI / 2), col];
-  const parts: [THREE.BufferGeometry, Paint][] = [ring([[r, -0.035], [r + RIM, -0.035], [r + RIM + 0.008, -0.02], [r + RIM + 0.008, 0.02], [r + RIM, 0.035], [r + 0.012, 0.035], [r, 0.02], [r, -0.035]], c)];
-  // the head of a microscope is behind its round screen and tips with it
-  if (kind === 'microscope') parts.push([new THREE.CylinderGeometry(r * 0.5, r + 0.03, 0.16, 48, 1, true).rotateX(-Math.PI / 2).translate(0, 0, -0.115), c], [new THREE.CircleGeometry(r * 0.5, 40).rotateY(Math.PI).translate(0, 0, -0.195), c]);
-  else for (const s of [-1, 1]) parts.push([new THREE.CylinderGeometry(0.03, 0.03, 0.07, 20).rotateZ(Math.PI / 2).translate(s * (r + RIM + 0.03), 0, 0), STEEL]);
-  return coloured(...parts);
+const rim = (): THREE.BufferGeometry => shared('rim', () => {
+  const { r } = GLASS;
+  return coloured(
+    [new THREE.LatheGeometry(([[r, -0.035], [r + RIM, -0.035], [r + RIM + 0.008, -0.02], [r + RIM + 0.008, 0.02], [r + RIM, 0.035], [r + 0.012, 0.035], [r, 0.02], [r, -0.035]] as [number, number][]).map(([x, z]) => new THREE.Vector2(x, z)), 72).rotateX(Math.PI / 2), BRASS],
+    ...[-1, 1].map((s): [THREE.BufferGeometry, Paint] => [new THREE.CylinderGeometry(0.03, 0.03, 0.07, 20).rotateZ(Math.PI / 2).translate(s * (r + RIM + 0.03), 0, 0), STEEL]),
+  );
 });
 
-/** What carries the glass and goes round the thing with it. The middle of the thing is the origin. */
-const carrier = (kind: Kind): THREE.BufferGeometry => shared(`carrier ${kind}`, () => {
-  const { r, y, z } = GLASS[kind], parts: [THREE.BufferGeometry, Paint][] = [];
-  if (kind === 'lens') {
-    // a fork: a post either side of the glass with a knob at the pivot, on a foot that runs on a ring let into the top of the stand
-    const x = r + RIM + 0.06, R = Math.hypot(x, z);
-    parts.push([new THREE.RingGeometry(R - 0.014, R + 0.014, 96).rotateX(-Math.PI / 2).translate(0, 0.0015, 0), BRASS]);
-    for (const s of [-1, 1]) {
-      parts.push([rodAt([s * x, 0.02, z], [s * x, y + 0.045, z], 0.017), STEEL], [turnedAt([[0, 0.004], [0.075, 0.004], [0.075, 0.018], [0.03, 0.03], [0.02, 0.055], [0, 0.055]], [s * x, 0, z]), STEEL]);
-      parts.push([new THREE.CylinderGeometry(0.042, 0.042, 0.05, 20).rotateZ(Math.PI / 2).translate(s * (x + 0.012), y, z), BRASS]);
-    }
-  } else {
-    // a horseshoe foot behind, a limb that curves up beside the thing and carries the head, a stage, and the nosepiece with its objectives over it
-    const top = y - r - RIM, B = -0.34;
-    const shoe = new THREE.Shape(); shoe.absarc(0, 0, 0.36, 0, Math.PI, false); shoe.lineTo(-0.36, -0.3); shoe.lineTo(-0.22, -0.3); shoe.lineTo(-0.22, 0); shoe.absarc(0, 0, 0.22, Math.PI, 0, true); shoe.lineTo(0.22, -0.3); shoe.lineTo(0.36, -0.3);
-    parts.push([new THREE.ExtrudeGeometry(shoe, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2, curveSegments: 20 }).rotateX(-Math.PI / 2).translate(0, 0.008, 0.02), DARK]);
-    const limb = new THREE.CatmullRomCurve3([[0, 0.04, B + 0.05], [0, 0.3, B - 0.08], [0, 0.7, B - 0.1], [0, y - 0.05, B + 0.05], [0, y, z - 0.16]].map((p) => new THREE.Vector3(...(p as V3))));
-    parts.push([new THREE.TubeGeometry(limb, 28, 0.055, 14), DARK]);
-    // the coarse and fine focus on either side of the limb, wide enough to be seen past it
-    parts.push([rodAt([-0.26, 0.2, B - 0.04], [0.26, 0.2, B - 0.04], 0.02), STEEL]);
-    for (const s of [-1, 1]) parts.push([new THREE.CylinderGeometry(0.075, 0.075, 0.05, 28).rotateZ(Math.PI / 2).translate(s * 0.24, 0.2, B - 0.04), STEEL], [new THREE.CylinderGeometry(0.045, 0.045, 0.06, 24).rotateZ(Math.PI / 2).translate(s * 0.295, 0.2, B - 0.04), PALE]);
-    // the tube is held by a bracket from the limb and carries the turret. One objective points at the spot, two are swung out of the way
-    parts.push([rodAt([0, y - 0.36, 0], [0, top - 0.085, 0], 0.07, 24), DARK], [rodAt([0, y - 0.41, 0], [0, y - 0.41, B - 0.1], 0.045, 14), DARK]);
-    parts.push([turnedAt([[0, 0], [0.095, 0], [0.115, 0.022], [0.115, 0.04], [0.075, 0.066], [0, 0.066]], [0, top - 0.14, 0], 32), PALE]);
-    const objective = (len: number, band: Paint, turn: number, lean: number) => {
-      for (const [pts, c] of [[[[0, 0], [0.012, 0], [0.026, -0.002 + len * 0.25], [0.034, len * 0.32], [0.034, len], [0, len]], PALE], [[[0.0345, len * 0.55], [0.0352, len * 0.55], [0.0352, len * 0.66], [0.0345, len * 0.66]], band]] as [[number, number][], Paint][]) {
-        const g = turnedAt(pts, [0, -len, 0], 20);
-        parts.push([g.rotateX(lean).rotateY(turn).translate(Math.sin(turn) * (lean ? -0.062 : 0), top - 0.135, Math.cos(turn) * (lean ? -0.062 : 0)), c]);
-      }
-    };
-    objective(top - 0.135 - 0.07, 0xc9402c, 0, 0); objective(0.13, 0x3d7ec2, 1.9, 0.8); objective(0.11, 0xd9b13a, -1.9, 0.8);
-    // the stage: a square table on the foot, open in the middle, with two spring clips
-    const table = new THREE.Shape(); table.absarc(0, 0, 0.2, 0, Math.PI * 2, false);
-    parts.push([new THREE.ExtrudeGeometry(table, { depth: 0.014, bevelEnabled: false, curveSegments: 40 }).rotateX(-Math.PI / 2).translate(0, 0.0, 0), STEEL]);
-    // a red ring on the table with four marks: here, in the middle, lies what is being looked at
-    parts.push([new THREE.RingGeometry(0.034, 0.038, 48).rotateX(-Math.PI / 2).translate(0, 0.0146, 0), 0xd23a22]);
-    for (let q = 0; q < 4; q++) parts.push([new THREE.PlaneGeometry(0.004, 0.022).rotateX(-Math.PI / 2).translate(0, 0.0146, 0.049).rotateY(q * Math.PI / 2), 0xd23a22]);
-    for (const s of [-1, 1]) parts.push([rodAt([s * 0.15, 0.014, -0.06], [s * 0.15, 0.03, -0.06], 0.011), PALE], [new THREE.BoxGeometry(0.1, 0.003, 0.012).rotateY(s * 0.5).translate(s * 0.105, 0.026, -0.036), PALE]);
+/** What carries the glass and goes round the thing with it: a fork, a post either side with a knob at the pivot, on a foot that runs on a ring let into the top of the stand. The middle of the thing is the origin. */
+const carrier = (): THREE.BufferGeometry => shared('carrier', () => {
+  const { r, y, z } = GLASS, x = r + RIM + 0.06, R = Math.hypot(x, z), parts: [THREE.BufferGeometry, Paint][] = [[new THREE.RingGeometry(R - 0.014, R + 0.014, 96).rotateX(-Math.PI / 2).translate(0, 0.0015, 0), BRASS]];
+  for (const s of [-1, 1]) {
+    parts.push([rodAt([s * x, 0.02, z], [s * x, y + 0.045, z], 0.017), STEEL], [turnedAt([[0, 0.004], [0.075, 0.004], [0.075, 0.018], [0.03, 0.03], [0.02, 0.055], [0, 0.055]], [s * x, 0, z]), STEEL]);
+    parts.push([new THREE.CylinderGeometry(0.042, 0.042, 0.05, 20).rotateZ(Math.PI / 2).translate(s * (x + 0.012), y, z), BRASS]);
   }
   return coloured(...parts);
 });
-/** How high the table of the microscope is. What it looks at lies on it. */
-export const STAGE = 0.014;
 
-/** The glass: a shallow dome that faces +z. */
-const disc = (kind: Kind): THREE.BufferGeometry => shared(`disc ${kind}`, () => { const r = GLASS[kind].r, R = 5 * r, pts: THREE.Vector2[] = []; for (let i = 0; i <= 5; i++) { const a = (r + 0.004) * (i / 5); pts.push(new THREE.Vector2(a, Math.sqrt(R * R - a * a) - Math.sqrt(R * R - r * r))); } return new THREE.LatheGeometry(pts.reverse(), 64).rotateX(Math.PI / 2); });
+/** The glass: a dome that faces +z. */
+const disc = (): THREE.BufferGeometry => shared('disc', () => { const r = GLASS.r, R = 2.2 * r, pts: THREE.Vector2[] = []; for (let i = 0; i <= 12; i++) { const a = (r + 0.004) * (i / 12); pts.push(new THREE.Vector2(a, Math.sqrt(R * R - a * a) - Math.sqrt(R * R - r * r))); } return new THREE.LatheGeometry(pts.reverse(), 72).rotateX(Math.PI / 2); });
 
 /**
  * What lies behind the enlarged thing in the glass, too far out of focus to be anything: the light of the hall over the
- * dark top of the stand. A microscope looks into the dark. It covers the whole of the glass and is drawn first, over
- * whatever is there, so that nothing of the hall is left in front of the image.
+ * dark top of the stand. It covers the whole of the glass and is drawn first, over whatever is there, so that nothing of
+ * the hall is left in front of the image.
  */
-const beyond = (kind: Kind): THREE.BufferGeometry => shared(`beyond ${kind}`, () => {
-  // seen from inside: the ball is turned inside out. Then the ground, which lies nearer than any of the ball under it
-  const ball = new THREE.SphereGeometry(4, 32, 20).scale(-1, 1, 1), pos = ball.attributes.position, uv = ball.attributes.uv, n = kind === 'lens' ? 0.25 : 0.75;
-  for (let i = 0; i < pos.count; i++) uv.setXY(i, n, 0.5 + pos.getY(i) / 8.2);
-  if (kind === 'microscope') return ball;
-  const floor = new THREE.CircleGeometry(3.96, 32).rotateX(-Math.PI / 2);
-  for (let i = 0; i < floor.attributes.uv.count; i++) floor.attributes.uv.setXY(i, 0.25, 0.02);
+const beyond = (): THREE.BufferGeometry => shared('beyond', () => {
+  // seen from inside: the ball is turned inside out. Then the ground, which lies nearer than any of the ball under it, in rings, so that the glass can bend its edge
+  const ball = new THREE.SphereGeometry(4, 48, 32).scale(-1, 1, 1), pos = ball.attributes.position, uv = ball.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, 0.5, 0.5 + pos.getY(i) / 8.2);
+  const floor = new THREE.RingGeometry(0.01, 3.96, 48, 14).rotateX(-Math.PI / 2);
+  for (let i = 0; i < floor.attributes.uv.count; i++) floor.attributes.uv.setXY(i, 0.5, 0.02);
   return G.merge([ball, floor]);
 });
 const haze = (): THREE.CanvasTexture => shared('haze', () => {
-  const c = document.createElement('canvas'); c.width = 8; c.height = 128;
-  const g = c.getContext('2d')!, day = g.createLinearGradient(0, 0, 0, 128), dark = g.createLinearGradient(0, 0, 0, 128);
+  const c = document.createElement('canvas'); c.width = 4; c.height = 128;
+  const g = c.getContext('2d')!, day = g.createLinearGradient(0, 0, 0, 128);
   day.addColorStop(0, '#ccd1d4'); day.addColorStop(0.25, '#ccd1d4'); day.addColorStop(0.49, '#aeb0af'); day.addColorStop(0.505, '#2a2f34'); day.addColorStop(1, '#2a2f34');
-  dark.addColorStop(0.1, '#6d7479'); dark.addColorStop(0.9, '#43494e');
-  g.fillStyle = day; g.fillRect(0, 0, 4, 128); g.fillStyle = dark; g.fillRect(4, 0, 4, 128);
+  g.fillStyle = day; g.fillRect(0, 0, 4, 128);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter;
   return t;
 });
+
+/** How much further from the middle than it should be a thing at the edge of the glass is seen, as part of the radius, and how much smaller all of it is drawn to make room for that. */
+const BEND = 0.42, ROOM = 0.84;
+type Bend = { value: THREE.Vector4 };
+/**
+ * A strong lens enlarges more towards its edge, so that straight lines bow. Every corner of what is seen in the glass is
+ * moved outwards on the picture, by the square of how far it is from the middle of the glass. `lens` is that middle, in
+ * the measures of the building, and the radius; with a radius of 0 nothing is moved. It costs no second picture.
+ */
+function bent(m: THREE.Material, lens: Bend): void {
+  const before = m.onBeforeCompile, key = m.customProgramCacheKey();
+  m.onBeforeCompile = (sh, renderer) => {
+    before.call(m, sh, renderer);
+    sh.uniforms.uLens = lens;
+    const end = sh.vertexShader.lastIndexOf('}');
+    sh.vertexShader = `uniform vec4 uLens;\n${sh.vertexShader.slice(0, end)}
+      vec4 lensAt = viewMatrix * vec4(uLens.xyz, 1.0);
+      if (uLens.w > 0.0 && lensAt.z < 0.0 && gl_Position.w > 0.0) {
+        vec2 lensP = vec2(projectionMatrix[0][0], projectionMatrix[1][1]), lensO = vec2(projectionMatrix[2][0], projectionMatrix[2][1]);
+        vec2 lensC = lensAt.xy / -lensAt.z, lensD = (gl_Position.xy / gl_Position.w + lensO) / lensP - lensC;
+        float lensR = uLens.w / -lensAt.z;
+        lensD *= ${ROOM.toFixed(3)} * (1.0 + ${BEND.toFixed(3)} * min(dot(lensD, lensD) / (lensR * lensR), 6.0));
+        gl_Position.xy = ((lensC + lensD) * lensP - lensO) * gl_Position.w;
+      }
+    }`;
+  };
+  m.customProgramCacheKey = () => `${key}|bent`;
+}
 
 export interface Under {
   /** How many metres one unit of the model really is. */
@@ -263,24 +256,30 @@ export interface Under {
 }
 
 /**
- * The thing at its real size, and today's model of it seen in a lens or in a microscope. The glass goes round the thing
+ * The thing at its real size, and today's model of it seen in a lens. The glass goes round the thing
  * to face whoever looks, so the piece can be turned and looked into from every side. From the piece's own places, which
- * are closer than the glass, the glass is out of the way and the enlarged model stands there by itself.
+ * are closer than the glass, the glass is gone and the enlarged model stands there by itself.
  */
-export function under(kind: Kind, b: Built, o: Under): Built {
-  const g = GLASS[kind], k = o.unit * o.times, root = G.group(o.real);
+export function under(b: Built, o: Under): Built {
+  const g = GLASS, k = o.unit * o.times, root = G.group(o.real);
   const turning = G.group(), tilting = G.group();
-  const frame = new THREE.Mesh(rim(kind), painted(0.38, 0.45)), stand = new THREE.Mesh(carrier(kind), frame.material);
-  const glass = new THREE.Mesh(disc(kind), M.bulb(0xb9c9c6, 0.4)); (glass.material as THREE.MeshPhysicalMaterial).opacity = 0.06; (glass.material as THREE.MeshPhysicalMaterial).envMapIntensity = 0.14; glass.renderOrder = 910;
+  const frame = new THREE.Mesh(rim(), painted(0.38, 0.45)), stand = new THREE.Mesh(carrier(), frame.material);
+  const glass = new THREE.Mesh(disc(), M.bulb(0xb9c9c6, 0.4)); (glass.material as THREE.MeshPhysicalMaterial).opacity = 0.06; (glass.material as THREE.MeshPhysicalMaterial).envMapIntensity = 0.14; glass.renderOrder = 910;
   const tag = plate(`×${o.times}`, 0.11); tag.position.set(0, -g.r + 0.04, 0.05); tag.userData.noShadow = true;
   tilting.position.set(0, g.y, g.z); tilting.add(frame, glass, tag);
-  const own = plate('1:1', 0.045, true); own.position.set(kind === 'lens' ? 0.23 : 0.29, 0, 0.16);
+  const own = plate('1:1', 0.045, true); own.position.set(0.23, 0, 0.16);
   turning.add(stand, tilting, own); root.add(turning);
+  // what is so small that it could be a crumb on the stand gets a ring of brass round it
+  const small = footprint(o.real).getSize(new THREE.Vector3());
+  if (Math.max(small.x, small.z) < 0.06) {
+    const ring = new THREE.Mesh(shared('here', () => coloured([new THREE.RingGeometry(0.05, 0.058, 48).rotateX(-Math.PI / 2).translate(0, 0.0015, 0), BRASS])), frame.material);
+    own.position.set(0.14, 0, 0.05); turning.add(ring);
+  }
 
   // the model as the glass shows it. It is drawn by the lamps of the hall, in the shade of its walls, and throws no shadow: it is an image
-  const image = G.group(b.root), back = new THREE.Mesh(beyond(kind), new THREE.MeshBasicMaterial({ map: haze() }));
+  const image = G.group(b.root), back = new THREE.Mesh(beyond(), new THREE.MeshBasicMaterial({ map: haze() }));
   b.root.scale.setScalar(k); b.root.position.set(-o.centre[0] * k, -o.centre[1] * k, -o.centre[2] * k);
-  back.position.y = kind === 'lens' ? -o.centre[1] * k : 0;
+  back.position.y = -o.centre[1] * k;
   image.position.y = g.y; image.add(back); root.add(image);
   const solid: THREE.Mesh[] = [];
   b.root.traverse((q) => { const m = q as THREE.Mesh; if (m.isMesh && !m.userData.noShadow) solid.push(m); });
@@ -291,6 +290,27 @@ export function under(kind: Kind, b: Built, o: Under): Built {
   (back.material as THREE.MeshBasicMaterial).depthFunc = THREE.AlwaysDepth; back.renderOrder = 901;
   const masks: THREE.Material[] = [];
   b.root.traverse((q) => { const m = (q as THREE.Mesh).material; if (m) for (const x of Array.isArray(m) ? m : [m]) if (!masks.includes(x)) masks.push(x); });
+
+  // a long straight part has corners at its ends alone: it is cut into lengths, or the glass could not bow it
+  const piece = g.r / 5 / k, A = new THREE.Vector3(), B = new THREE.Vector3(), cut = new TessellateModifier(piece, 9);
+  b.root.traverse((q) => {
+    const m = q as THREE.Mesh;
+    if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh) return;
+    m.geometry.computeBoundingBox();
+    if (m.geometry.boundingBox!.getSize(A).length() < piece * 2 || m.geometry.morphAttributes.position) return;
+    const { index, attributes: { position: pos } } = m.geometry, n = index?.count ?? pos.count, at = (i: number) => index?.getX(i) ?? i;
+    let long = false;
+    for (let i = 0; i < n && !long; i++) long = A.fromBufferAttribute(pos, at(i)).distanceToSquared(B.fromBufferAttribute(pos, at(i % 3 === 2 ? i - 2 : i + 1))) > (piece * 2) ** 2;
+    if (long) m.geometry = cut.modify(m.geometry);
+  });
+  // the glass can bring into the picture what stands just outside it: each part is looked for in a somewhat wider ball
+  b.root.traverse((q) => { const m = q as THREE.Mesh; if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh) return; m.geometry.computeBoundingSphere(); m.geometry.boundingSphere!.radius = m.geometry.boundingSphere!.radius * 1.15 + piece * 0.5; });
+  const lens: Bend = { value: new THREE.Vector4() };
+  for (const m of [...masks, back.material as THREE.Material]) bent(m, lens);
+  // the thing itself, the rim and the plates are drawn by the same programs, with a glass of no size: the piece then brings hardly a new one
+  const plain = new Set<THREE.Material>(), none: Bend = { value: new THREE.Vector4(0, 0, 0, 0) };
+  root.traverse((q) => { const m = (q as THREE.Mesh).material as THREE.Material | undefined; if (m && !Array.isArray(m) && m.colorWrite && !masks.includes(m) && m !== back.material) plain.add(m); });
+  plain.forEach((m) => bent(m, none));
 
   image.updateMatrixWorld(true);
   // The image lies far behind the glass, further than a window behind the stand may be. Its panes and the sky are drawn later
@@ -312,6 +332,7 @@ export function under(kind: Kind, b: Built, o: Under): Built {
       for (const m of masks) { m.stencilFunc = aside ? THREE.AlwaysStencilFunc : THREE.EqualStencilFunc; shift(m, !aside); }
       back.visible = turning.visible = o.real.visible = !aside;
     }
+    lens.value.w = aside ? 0 : g.r;
     if (aside) { image.position.set(0, g.y, 0); image.quaternion.identity(); return; }
     // someone further off than the next block sees the glass from round its side, as it stands. For who is near it turns
     root.worldToLocal(eye.setFromMatrixPosition(env.camera.matrixWorld)); eye.y -= g.y;
@@ -322,12 +343,13 @@ export function under(kind: Kind, b: Built, o: Under): Built {
     turning.rotation.y = yaw; tilting.rotation.x = -tilt;
     // the glass stands higher than the thing, and shows it as the eye sees the thing itself: from as far above
     image.quaternion.setFromAxisAngle(axis.set(Math.cos(yaw), 0, -Math.sin(yaw)), Math.atan2(eye.y + g.y, flat) - Math.atan2(eye.y, flat));
+    lens.value.copy(root.localToWorld(axis.set(Math.sin(yaw) * g.z, g.y, Math.cos(yaw) * g.z)) as unknown as THREE.Vector4).w = g.r;
     // the image lies behind the glass whichever way round it is, on the line from the eye through its middle
     const deep = (Math.abs(Math.sin(yaw)) * o.reach[0] + Math.abs(Math.cos(yaw)) * o.reach[1]) * k + 0.04;
     image.position.set(Math.sin(yaw) * g.z, 0, Math.cos(yaw) * g.z); eye.sub(image.position).normalize();
     image.position.addScaledVector(eye, -deep); image.position.y += g.y;
-    (back.material as THREE.MeshBasicMaterial).color.setScalar(kind === 'lens' ? 0.035 + 0.965 * env.lights : 0.35 + 0.65 * env.lights);
+    (back.material as THREE.MeshBasicMaterial).color.setScalar(0.035 + 0.965 * env.lights);
   };
   for (const id of o.near ?? []) if (views && b.views) views[id] = b.views[id];
-  return { ...b, root, metres: true, update, views, zoom: 1.02, aimLift: 0.33, narrow: kind === 'lens' ? 1.28 : 1.5 };
+  return { ...b, root, metres: true, update, views, zoom: 1.02, aimLift: 0.33, narrow: 1.28 };
 }
