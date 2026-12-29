@@ -10,6 +10,15 @@ body {
   transition: background-color .5s ease, color .5s ease;
   min-height: 100vh;
 }
+/* from day to night the page takes its colours a step at a time from src/dusk.ts, so nothing here may lag behind them */
+:root[data-turning] :is(body, .who__hall) { transition: none; }
+/* the last and the first light, low along the foot of the window */
+:root[data-turning] body::after {
+  content: ""; position: fixed; inset: auto 0 0; height: 62vh; z-index: -1; pointer-events: none; opacity: calc(var(--dusk, 0) * .42);
+  background: radial-gradient(120% 100% at 50% 100%, #f59a4c 0, rgba(224, 116, 84, .5) 42%, rgba(140, 92, 120, 0) 78%);
+}
+/* a picture going over to its other light, over the one it was */
+.is-relit.is-relit { background: var(--was) 50% 50% / cover no-repeat; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }

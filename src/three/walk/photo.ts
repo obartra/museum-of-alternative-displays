@@ -1,3 +1,4 @@
+import { restSky } from '../../daylight';
 import { halls } from '../../data/halls';
 import { pieces } from '../../data/pieces';
 import { THREE } from '../kit';
@@ -76,7 +77,7 @@ export async function shoot(id: string, day: boolean): Promise<[string, number |
 
   const ground = g.scene.background as THREE.Color;
   const [out, ox] = pad(2 * W, H * VIEWS.length), [, dx] = pad(W, H), [, px] = pad(W, H);
-  g.hall.light(L, g.scene);
+  g.hall.light(restSky(day), g.scene);
   try {
     VIEWS.forEach((turn, view) => {
       cam.position.set(Math.sin(turn) * CARD.back, eyeY, Math.cos(turn) * CARD.back).applyMatrix4(anchor.matrixWorld);

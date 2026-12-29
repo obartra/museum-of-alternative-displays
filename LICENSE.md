@@ -21,6 +21,8 @@ your version under the same licence.
 - the recordings of the guided tour in `public/tour`
 - the archive pictures and films in `public/media`, each of which keeps the licence named in
   its credit on the About page
+- the view from the windows in `src/three/window`, which carries the terms of the maps and surveys it was
+  made from, named in its [README](src/three/window/README.md)
 - the typefaces, which are under the SIL Open Font License
 
 ## Code

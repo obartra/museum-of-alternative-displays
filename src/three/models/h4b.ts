@@ -1,29 +1,23 @@
 import { G, M, NOISE, Swarm, beam, halo, screen, THREE, type Built } from '../kit';
 import { words } from '../../words';
 import { lens, screws } from '../parts';
-import { landscape, type Land } from '../vista';
+import { LAND, landscape, type Land } from '../vista';
 import { now } from '../../sims/draw';
 import { fused } from './h3';
 
 /** The two oldest pieces of hall 4: a picture made with a hole and a sheet of paper, and one made with a flame, a cloth and flat figures. */
 
-const rad = (d: number) => (d * Math.PI) / 180;
 /** 0 below 0, 1 above 1, and an eased step between. */
 const ease = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
 
 /**
- * The land outside the windows, once it has been painted. It is asked for as soon as this file is loaded in a
+ * The land outside the windows, once it has arrived. It is asked for as soon as this file is loaded in a
  * browser, so that a still picture taken the moment the room is ready already has it.
  */
 let land: Land | undefined;
-if (typeof document !== 'undefined') void landscape().then((l) => { land = l; });
-/**
- * How that land lies in its painted picture: bearings 112 to 262 across the western four fifths of the width,
- * and heights from 19 degrees below the level to 7.5 above, spaced by their tangent. Keep in step with vista.ts.
- */
-const LAND = { from: 112, to: 262, left: 0.2, top: Math.tan(rad(7.5)), foot: Math.tan(rad(-19)) };
+if (typeof document !== 'undefined') void landscape().then((l) => { land = l; }, () => { /* the picture is then of the sky alone */ });
 /** The bearing straight out of the windows of the hall: the middle of the massif. The hole looks that way. */
-const AXIS = 147;
+const AXIS = 156;
 /** The hall stands above the town, so the land hangs a little below the level of the eye: this much, as a tangent. */
 const DIP = 0.08;
 
@@ -131,8 +125,10 @@ export function cameraObscura(): Built {
     l.fillStyle = '#000'; l.fillRect(0, 0, CW / 2, CH / 2);
     if (land) {
       // one upright strip of paper at a time: its bearing, and how far it is from the hole, which is what stretches the land up it
-      const N = 256, col = (x: number) => { const az = AXIS - Math.atan(x / D) * (180 / Math.PI); return LAND.left + ((az - LAND.from) / (LAND.to - LAND.from)) * (1 - LAND.left); };
+      const N = 256, col = (x: number) => { const az = AXIS - Math.atan(x / D) * (180 / Math.PI); return LAND.left + ((az - LAND.split) / (LAND.to - LAND.split)) * (1 - LAND.left); };
       for (const [g, from, k] of [[c, land.land, 1], [l, land.lights, 0.5]] as const) {
+        // the ground close by, at the foot of the picture, is spaced differently and lies below what the hole sees
+        const tall = from.height * (1 - LAND.under);
         g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
         for (let i = 0; i < N; i++) {
           const x0 = (i / N - 0.5) * PW, x1 = ((i + 1) / N - 0.5) * PW, far = Math.hypot((x0 + x1) / 2, D);
@@ -140,7 +136,7 @@ export function cameraObscura(): Built {
           const low = row(HY - far * (LAND.top - DIP)) * k, high = row(HY - far * (LAND.foot - DIP)) * k;
           // turned about the hole: the east of the land goes to the west of the paper, and its top to the bottom
           g.setTransform(-1, 0, 0, -1, ((i + 1) / N) * CW * k + 0.3, low);
-          g.drawImage(from, sx, 0, sw, from.height, 0, 0, (CW / N) * k + 0.6, low - high);
+          g.drawImage(from, sx, 0, sw, tall, 0, 0, (CW / N) * k + 0.6, low - high);
         }
         g.setTransform(1, 0, 0, 1, 0, 0);
       }

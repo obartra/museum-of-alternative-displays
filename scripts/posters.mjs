@@ -12,6 +12,8 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const when of ['day', 'night']) {
   const page = await browser.newPage({ viewport: { width: 1300, height: 900 } });
+  // every clock in the museum shows the same minute, whenever this is run
+  await page.clock.setFixedTime(new Date(2026, 0, 1, 12, 38, 56));
   page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
   await page.goto(`${base}#sheet?size=${BIG}${when === 'night' ? '&lights=off' : ''}${only}`, { waitUntil: 'load' });
   await page.waitForSelector('body[data-ready="1"]', { timeout: 1500000 });

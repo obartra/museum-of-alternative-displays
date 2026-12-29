@@ -18,8 +18,10 @@ File paths below start at the repository root.
 
 Every piece is shown in the same room. It has a polished concrete floor that mirrors what
 stands on it, white walls, a cast concrete block for a stand, and tall windows that look
-across a town to a mountain. Nothing lights it but those windows. One switch turns
-day into night. A hall is not a room: it is a group of pieces that make a picture in the
+across Manresa to Montserrat. Nothing lights it but those windows. One switch turns
+day into night: the sun crosses the south and sets behind the mountain, the lamps of the town come
+on, and the moon rises. The page goes through the same dusk. Whoever asked for less motion, or for a
+page that spares the battery, gets the other light at once. A hall is not a room: it is a group of pieces that make a picture in the
 same way.
 
 The museum can also be walked through. It is a building of seven halls in a row, one for each
@@ -81,7 +83,10 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/three/walk/` | The long hall and the visitor in it. `plan.ts` is the floor plan and the way round the blocks, `hall.ts` the building, `stands.ts` the blocks and what stands on them, `gallery.ts` the renderer and the walking, `vr.ts` the headset. |
 | `public/cutouts/` | Each piece photographed alone on its block from three sides, by day and by night, and a sheet of the same pictures small. In the walk only the few pieces nearest the visitor are models. The rest are these pictures, stood upright and turned to the visitor. Made by `scripts/cutouts.mjs`, with `public/walk-*.webp`, the hall from its door. |
 | `src/three/ar.ts` | A piece in the visitor's own room: built again at table size and shown through the browser's own room view (WebXR), where there is one. |
-| `src/three/vista.ts` | What the windows look out on: the sky, and a painted panorama of a mountain ridge over a town, by day and by night. |
+| `src/three/vista.ts` | What the windows look out on: the sky, and Manresa with Montserrat behind it. The land is three small pictures in `src/three/window/`, put together again for the hour, with traffic, mist and lamps. |
+| `src/daylight.ts` | The course of the sky from day to night and back: where the sun and the moon stand, how much day is left, and the clock that runs it. The rooms and the page follow the same one. |
+| `src/dusk.ts` | The same dusk for the colours of the page. The ink changes over once, at the moment both inks read equally well. |
+| `src/three/skylight.ts` | How much of the sky each part of a room sees through its windows, worked out once, and what the glass reflects. |
 | `src/sims/draw.ts` | The shared test signal: the time of day as digits, dots and segments. |
 | `src/main.ts` | Pages and routing. |
 | `src/place.ts` | The addresses of the museum: which place an address stands for, the address of each place, and following a link without loading a page. |

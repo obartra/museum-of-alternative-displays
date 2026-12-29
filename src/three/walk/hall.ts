@@ -1,7 +1,9 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { THREE } from '../kit';
-import { HEAD, SILL, TALL, crease, glazed, mirror, once, polished, sheet, wear } from '../room';
-import { SUN, vista } from '../vista';
+import { DAY, DUSK, HEAD, NIGHT, SILL, TALL, crease, glazed, lampAt, mirror, once, polished, sheet, shine, wear } from '../room';
+import { SUN_AT, type Sky } from '../../daylight';
+import { glassy, skylight, underSky } from '../skylight';
+import { toward, vista } from '../vista';
 import { trails } from '../../data/trails';
 import { buildDecals, type Hung } from './decals';
 import { BLOCK, DOOR, FLOOR, GATE, GATE_H, HALF, LENGTH, WALL, WINDOW, bays, placeOf, plateAt, walls, windows } from './plan';
@@ -14,12 +16,12 @@ import { BLOCK, DOOR, FLOOR, GATE, GATE_H, HALF, LENGTH, WALL, WINDOW, bays, pla
  */
 export interface Hall {
   group: THREE.Group;
-  /** Daylight, 0 to 1. */
-  light: (L: number, scene: THREE.Scene) => void;
+  /** Light the hall for this sky. True if the light now comes from somewhere else, so that the shadows are out of date. */
+  light: (sky: Sky, scene: THREE.Scene, dt?: number) => boolean;
   /** Told where the visitor's eye is, so that the land outside stays as far away as it looks. */
   follow: (eye: THREE.Vector3) => void;
   /** What the polished floor mirrors, drawn before each picture. Only where the device can afford it. */
-  prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) => void;
+  prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, spare?: boolean) => void;
   /** The portraits on the blind wall, for finding the one under a click. */
   hung: Hung[];
   /** Whether the floor mirrors at all. Not in a headset, where the mirror is not redrawn for each eye. */
@@ -104,12 +106,25 @@ function plate(s: Sign, display: string): THREE.CanvasTexture {
   return t;
 }
 
+/**
+ * The hall lies along the morning sun, which would pass all its windows and come in at none. So here the sun stands further
+ * round to the south, and higher, and lays the shape of every window across the floor. It still sets where it sets.
+ */
+const slant = (at: { az: number; el: number }): { az: number; el: number } => { const k = 1 - Math.min(1, Math.max(0, (at.az - SUN_AT.az) / 70)); return { az: at.az + 40 * k, el: at.el + 12 * k }; };
+
 export function buildHall(o: HallOptions): Hall {
   const g = new THREE.Group(), raw = new THREE.Group();
-  const plaster = new THREE.MeshStandardMaterial({ color: 0xf1f1ef, roughness: 0.95 });
+  const plaster = new THREE.MeshLambertMaterial({ color: 0xf1f1ef });
   const frame = new THREE.MeshStandardMaterial({ color: 0x1d2023, roughness: 0.45, metalness: 0.4 });
-  const pane = new THREE.MeshStandardMaterial({ color: 0xdfeaec, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.07, depthWrite: false });
+  const pane = glassy(new THREE.Box3(new THREE.Vector3(0, FLOOR, -HALF), new THREE.Vector3(LENGTH, FLOOR + TALL, HALF)));
   const y0 = FLOOR - 0.2, y1 = FLOOR + TALL, mid = (y0 + y1) / 2;
+  // how much of the sky each part of the building sees, bay by bay: the cross walls stand between one hall's windows and the next hall's floor
+  const wm = FLOOR + (SILL + HEAD) / 2, tall = (HEAD - SILL) / 2, bayOf = (x: number) => walls.filter((w) => w < x).length;
+  const share = skylight(new THREE.Box3(new THREE.Vector3(0, FLOOR, -HALF), new THREE.Vector3(LENGTH, y1, HALF)), [Math.min(256, Math.round(LENGTH / 0.8)), 8, 14],
+    [...windows.map((w) => ({ at: new THREE.Vector3((w.from + w.to) / 2, wm, -HALF), half: new THREE.Vector3((w.to - w.from) / 2, 0, 0), tall, faces: new THREE.Vector3(0, 0, 1) })),
+      { at: new THREE.Vector3(LENGTH, wm, 0), half: new THREE.Vector3(0, 0, 2.1), tall, faces: new THREE.Vector3(-1, 0, 0) }],
+    (p, o) => bayOf(p.x) === bayOf(Math.min(o.at.x, LENGTH - 0.1)));
+  underSky(plaster, share);
   const wall = (w: number, h: number, mat: THREE.Material = plaster) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.castShadow = m.receiveShadow = true; return m; };
 
   // the long walls: windows the whole length of the south one, the north one blind
@@ -120,7 +135,7 @@ export function buildHall(o: HallOptions): Hall {
   const door = wall(2 * HALF + 0.4, y1 - y0); door.position.set(0, mid, 0); door.rotation.y = Math.PI / 2;
   const far = glazed(-(HALF + 0.2), HALF + 0.2, [{ from: -2.1, to: 2.1, panes: 4 }], plaster, frame, pane);
   far.wall.position.x = LENGTH; far.wall.rotation.y = -Math.PI / 2;
-  const lid = wall(LENGTH + 1.4, 2 * HALF + 1.4, new THREE.MeshStandardMaterial({ color: 0xf3f2ee, roughness: 0.96 }));
+  const lid = wall(LENGTH + 1.4, 2 * HALF + 1.4, underSky(new THREE.MeshLambertMaterial({ color: 0xf3f2ee }), share));
   lid.rotation.x = Math.PI / 2; lid.position.set(LENGTH / 2, y1, 0);
   raw.add(south.wall, north, door, far.wall, lid);
 
@@ -191,6 +206,7 @@ export function buildHall(o: HallOptions): Hall {
   floor.rotation.x = -Math.PI / 2; floor.position.set(LENGTH / 2, FLOOR, 0); floor.receiveShadow = true;
   shell.add(floor);
   const mirrored = o.lite ? undefined : mirror(floor, [floor]);
+  underSky(floor.material as THREE.MeshStandardMaterial, share);
   // the people: ink portraits on the blind wall, opposite the pieces they worked on
   const decals = buildDecals({ lite: o.lite, names: o.names ?? {}, text: o.text ?? o.display });
   if (decals.mesh) shell.add(decals.mesh);
@@ -223,20 +239,27 @@ export function buildHall(o: HallOptions): Hall {
   const out = vista();
   out.group.rotation.y = TURN; out.group.scale.setScalar(2.6);
   g.add(out.group);
-  const sunward = SUN.clone().applyAxisAngle(UP, TURN);
+  const sunward = toward(slant(SUN_AT)).applyAxisAngle(UP, TURN);
 
   // light: the sun through the south windows, and the sky. One shadow map for the whole building, laid along it.
   const sun = new THREE.DirectionalLight(0xffffff, 0);
   const centre = new THREE.Vector3(LENGTH / 2, FLOOR + TALL / 2, 0);
-  sun.position.copy(sunward).multiplyScalar(120).add(centre); sun.target.position.copy(centre);
+  sun.target.position.copy(centre);
   sun.castShadow = true;
   const cam = sun.shadow.camera;
   cam.up.set(1, 0, 0);
-  cam.position.copy(sun.position); cam.lookAt(centre); cam.updateMatrixWorld();
-  const seen = new THREE.Box3(), corner = new THREE.Vector3(), inv = cam.matrixWorld.clone().invert();
-  for (const x of [-1, LENGTH + 1]) for (const y of [FLOOR - 0.4, y1 + 0.4]) for (const z of [-HALF - 0.6, HALF + 0.4]) seen.expandByPoint(corner.set(x, y, z).applyMatrix4(inv));
-  cam.left = seen.min.x; cam.right = seen.max.x; cam.bottom = seen.min.y; cam.top = seen.max.y; cam.near = -seen.max.z - 2; cam.far = -seen.min.z + 2;
-  cam.updateProjectionMatrix();
+  const seen = new THREE.Box3(), corner = new THREE.Vector3(), inv = new THREE.Matrix4(), way = new THREE.Vector3(), was = new THREE.Vector3();
+  /** Turn the lamp to where the light now comes from, and lay its shadow map over the building again. True if it had moved. */
+  const aim = (to: THREE.Vector3): boolean => {
+    if (to.distanceToSquared(was) < 1e-7) return false;
+    was.copy(to); sun.position.copy(to).multiplyScalar(120).add(centre); seen.makeEmpty();
+    cam.position.copy(sun.position); cam.lookAt(centre); cam.updateMatrixWorld(); inv.copy(cam.matrixWorld).invert();
+    for (const x of [-1, LENGTH + 1]) for (const y of [FLOOR - 0.4, y1 + 0.4]) for (const z of [-HALF - 0.6, HALF + 0.4]) seen.expandByPoint(corner.set(x, y, z).applyMatrix4(inv));
+    cam.left = seen.min.x; cam.right = seen.max.x; cam.bottom = seen.min.y; cam.top = seen.max.y; cam.near = -seen.max.z - 2; cam.far = -seen.min.z + 2;
+    cam.updateProjectionMatrix();
+    return true;
+  };
+  aim(sunward);
   const long = o.lite ? 2048 : 4096, across = Math.ceil((long * (seen.max.x - seen.min.x)) / (seen.max.y - seen.min.y) / 64) * 64;
   sun.shadow.mapSize.set(across, long);
   sun.shadow.radius = o.lite ? 1.2 : 1.6;
@@ -244,8 +267,6 @@ export function buildHall(o: HallOptions): Hall {
   const sky = new THREE.HemisphereLight(0xffffff, 0xffffff, 0);
   const fill = new THREE.DirectionalLight(0xeef2f8, 0); fill.position.set(3, 3, 8);                          // what the blind wall returns
   g.add(sun, sun.target, sky, fill);
-  const DAY = { sun: new THREE.Color(1, 0.93, 0.82), sky: new THREE.Color(0.9, 0.95, 1), ground: new THREE.Color(0.76, 0.74, 0.7) };
-  const NIGHT = { sun: new THREE.Color(0.58, 0.72, 1), sky: new THREE.Color(0.11, 0.16, 0.3), ground: new THREE.Color(0.03, 0.04, 0.06) };
 
   // what polished things on a block see around them: a row of bright windows to the south, pale walls, a grey floor
   const around = new THREE.Scene();
@@ -263,18 +284,23 @@ export function buildHall(o: HallOptions): Hall {
     group: g, shell, surroundings: around, sunward, sun, ready: out.ready, settle: out.settle,
     prepare: mirrored?.prepare,
     reflect: (on) => mirrored?.show(on),
-    follow: (eye) => { out.group.position.set(eye.x, 0, eye.z); },
-    light: (L, scene) => {
-      const e = L * L * (3 - 2 * L);
+    follow: (eye) => {
+      out.group.position.set(eye.x, 0, eye.z);
+      // the land goes with whoever walks, since the hall is far longer than the view is deep. A little of the walk is let through, so that near roofs still pass before far ones
+      way.set((eye.x - LENGTH / 2) * 0.09, 0, eye.z * 0.3).applyAxisAngle(UP, -TURN); out.walk(way.x, 0, way.z);
+    },
+    light: (now, scene, dt) => {
+      const e = now.day;
       // by night the moon and the sky are a little brighter than in the room of one piece: a hall this long has to be read to its far end
-      sun.color.copy(NIGHT.sun).lerp(DAY.sun, e); sun.intensity = 0.85 + 2.55 * e;
-      sky.color.copy(NIGHT.sky).lerp(DAY.sky, e); sky.groundColor.copy(NIGHT.ground).lerp(DAY.ground, e); sky.intensity = 0.9 + 1.02 * e;
-      fill.intensity = 0.2 * e;
+      shine(sun, now, 3.4, 0.95); const moved = aim(toward(slant(lampAt(now)), way).applyAxisAngle(UP, TURN));
+      sky.color.copy(NIGHT.sky).lerp(DAY.sky, e).lerp(DUSK.sky, now.warm * 0.8); sky.groundColor.copy(NIGHT.ground).lerp(DAY.ground, e).lerp(DUSK.ground, now.warm * 0.6); sky.intensity = 0.9 + 1.02 * e;
+      fill.color.copy(DAY.sky).lerp(DUSK.sun, now.warm); fill.intensity = 0.2 * e + 0.34 * now.warm * (0.25 + 0.75 * e);
       scene.environmentIntensity = 0.035 + 0.5 * e;
-      out.set(e);
+      out.set({ ...now, sun: { ...now.sun, ...slant(now.sun) } }, dt); pane.hour(now);
+      return moved;
     },
     dispose: () => {
-      mirrored?.dispose();
+      mirrored?.dispose(); share.texture.dispose();
       sun.shadow.dispose();
       g.traverse((obj) => {
         const m = obj as THREE.Mesh;

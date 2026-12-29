@@ -1,0 +1,103 @@
+import type { Sky } from '../daylight';
+import { THREE } from './kit';
+
+/**
+ * How much of the sky each part of a room can see. One light for the whole sky falls the same on every wall, which is what
+ * makes a drawn room look flat: in a real one the wall by the window is bright, and the far corner and the ceiling are not.
+ *
+ * It is worked out once, when the room is built, at the points of a coarse grid: from which way the light of the windows
+ * comes there, and how much of it. That fits a very small block of a picture, which the walls, the floor and the ceiling
+ * then look up. It costs one look-up for each point drawn, whatever the number of windows, and holds for every hour.
+ */
+
+/** A window, as a rectangle: its middle, half its width as a vector along the wall, half its height, and the way it faces, into the room. */
+export interface Opening { at: THREE.Vector3; half: THREE.Vector3; tall: number; faces: THREE.Vector3 }
+export interface Skylight { texture: THREE.Data3DTexture; min: THREE.Vector3; size: THREE.Vector3 }
+
+/** `sees` says whether a window can be seen from a point at all, where walls stand between them. */
+export function skylight(box: THREE.Box3, cells: [number, number, number], openings: Opening[], sees: (p: THREE.Vector3, o: Opening) => boolean = () => true): Skylight {
+  const [nx, ny, nz] = cells, data = new Uint16Array(nx * ny * nz * 4), min = box.min.clone(), size = box.getSize(new THREE.Vector3());
+  const p = new THREE.Vector3(), d = new THREE.Vector3(), sum = new THREE.Vector3(), A = 5, B = 4;
+  for (let k = 0, i = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let n = 0; n < nx; n++, i += 4) {
+    p.set(min.x + ((n + 0.5) / nx) * size.x, min.y + ((j + 0.5) / ny) * size.y, min.z + ((k + 0.5) / nz) * size.z);
+    let all = 0; sum.set(0, 0, 0);
+    for (const o of openings) {
+      if (!sees(p, o)) continue;
+      const area = (4 * o.half.length() * o.tall) / (A * B);
+      for (let a = 0; a < A; a++) for (let b = 0; b < B; b++) {
+        d.copy(o.at).addScaledVector(o.half, ((a + 0.5) / A) * 2 - 1); d.y += (((b + 0.5) / B) * 2 - 1) * o.tall; d.sub(p);
+        const l2 = d.lengthSq() + 0.12, l = Math.sqrt(l2), w = (area * Math.max(0, -d.dot(o.faces) / l)) / l2;   // the piece of window, as large as it looks from here
+        all += w; sum.addScaledVector(d, w / l);
+      }
+    }
+    data[i] = THREE.DataUtils.toHalfFloat(sum.x); data[i + 1] = THREE.DataUtils.toHalfFloat(sum.y); data[i + 2] = THREE.DataUtils.toHalfFloat(sum.z); data[i + 3] = THREE.DataUtils.toHalfFloat(all);
+  }
+  const texture = new THREE.Data3DTexture(data, nx, ny, nz);
+  texture.format = THREE.RGBAFormat; texture.type = THREE.HalfFloatType; texture.minFilter = texture.magFilter = THREE.LinearFilter; texture.needsUpdate = true;
+  return { texture, min, size };
+}
+
+/** Let a surface take the light of the sky by how much of it that surface sees. `even` is the share every part gets, thrown on by the walls. */
+export function underSky<T extends THREE.MeshStandardMaterial | THREE.MeshLambertMaterial>(mat: T, sky: Skylight, even = 0.68, gain = 0.56): T {
+  const before = mat.onBeforeCompile, key = mat.customProgramCacheKey;
+  const u = { tSkylight: { value: sky.texture }, uSkyMin: { value: sky.min }, uSkySize: { value: sky.size }, uSkyMix: { value: new THREE.Vector2(even, gain) } };
+  mat.onBeforeCompile = (sh, renderer) => {
+    before.call(mat, sh, renderer);
+    Object.assign(sh.uniforms, u);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vSkyAt, vSkyN;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nvSkyAt = (modelMatrix * vec4(transformed, 1.0)).xyz; vSkyN = mat3(modelMatrix) * objectNormal;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', '#include <common>\nprecision highp sampler3D;\nuniform sampler3D tSkylight; uniform vec3 uSkyMin, uSkySize; uniform vec2 uSkyMix; varying vec3 vSkyAt, vSkyN;')
+      .replace('#include <aomap_fragment>', /* glsl */ `#include <aomap_fragment>
+        vec3 skyN = normalize(vSkyN) * (gl_FrontFacing ? 1.0 : -1.0);
+        vec4 seen = texture(tSkylight, (vSkyAt + skyN * 0.22 - uSkyMin) / uSkySize);
+        // light from one side falls on what faces it, and a little round the edge
+        float skyShare = uSkyMix.x + uSkyMix.y * max(0.0, dot(seen.xyz, skyN) * 0.8 + seen.w * 0.2);
+        reflectedLight.indirectDiffuse *= skyShare;`);
+  };
+  mat.customProgramCacheKey = () => `${key.call(mat)}|sky`;
+  return mat;
+}
+
+/** Heights of the windows above the floor, as a share of the room: a dark band under them and one over. */
+const LOW = 0.34, HIGH = 4.2;
+
+/**
+ * The glass of the windows. It shows a little of the room, as glass does, more the flatter you look along it, and most at
+ * night, when the room is the brighter side. Nothing is drawn twice for that: the shader follows the reflected look to the
+ * wall of a plain box as large as the room, and works out what is there, wall, floor, or another window.
+ */
+export function glassy(box: THREE.Box3, windows?: { /** From where to where along z, in the wall at the low end of x. */ x: [number, number]; /** Along x, in the wall at the low end of z. */ z: [number, number] }): THREE.ShaderMaterial & { hour: (now: Sky) => void } {
+  const u = {
+    uMin: { value: box.min.clone() }, uMax: { value: box.max.clone() }, uWall: { value: new THREE.Vector3() }, uOut: { value: new THREE.Vector3() },
+    uX: { value: new THREE.Vector2(...(windows?.x ?? [1, 0])) }, uZ: { value: new THREE.Vector2(...(windows?.z ?? [1, 0])) },
+  };
+  const mat = new THREE.ShaderMaterial({
+    uniforms: u, transparent: true, depthWrite: false,
+    vertexShader: 'varying vec3 vAt, vN; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vAt = w.xyz; vN = mat3(modelMatrix) * normal; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: /* glsl */ `
+      uniform vec3 uMin, uMax, uWall, uOut; uniform vec2 uX, uZ; varying vec3 vAt, vN;
+      float within(vec2 r, float v) { return smoothstep(r.x - 0.06, r.x + 0.06, v) * smoothstep(r.y + 0.06, r.y - 0.06, v); }
+      void main() {
+        vec3 n = normalize(vN), look = normalize(vAt - cameraPosition); if (dot(look, n) > 0.0) n = -n;
+        float face = 1.0 - abs(dot(look, n)), some = 0.045 + 0.955 * pow(face, 5.0);
+        vec3 d = reflect(look, n), t3 = max((uMin - vAt) / d, (uMax - vAt) / d); t3 = mix(t3, vec3(1e3), lessThan(t3, vec3(0.05)));
+        float t = min(t3.x, min(t3.y, t3.z)); vec3 p = vAt + d * t;
+        float up = (p.y - uMin.y) / (uMax.y - uMin.y);
+        vec3 c = uWall * mix(0.62, 1.0, smoothstep(0.0, 0.5, up) * smoothstep(1.25, 0.6, up));
+        if (t == t3.y) c = p.y < uMin.y + 0.1 ? uWall * 0.42 : uWall * 0.8;
+        float open = within(vec2(${LOW}, ${HIGH}), p.y - uMin.y) * (t == t3.x && d.x < 0.0 ? within(uX, p.z) : t == t3.z && d.z < 0.0 ? within(uZ, p.x) : 0.0);
+        c = mix(c, uOut, open);
+        gl_FragColor = vec4(c, clamp(some * 1.5, 0.0, 0.85));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  return Object.assign(mat, {
+    hour: ({ day, warm }: Sky) => {
+      u.uWall.value.set(0.012 + 0.5 * day + 0.16 * warm, 0.018 + 0.5 * day + 0.08 * warm, 0.036 + 0.5 * day + 0.05 * warm);
+      u.uOut.value.set(0.05 + 0.95 * day + 0.5 * warm, 0.07 + 0.98 * day + 0.1 * warm, 0.14 + 0.98 * day - 0.2 * warm * day);
+    },
+  });
+}
