@@ -12,6 +12,7 @@ import { buildHall, type Hall, type Sign } from './hall';
 import * as plan from './plan';
 import { Stands } from './stands';
 import { landing } from './aim';
+import { Leaving } from './leaving';
 import { enterVR, type VR } from './vr';
 import { ROUTE_MS, WARMUP_MS, completeRoute, routeClock, routePose, summarise } from './benchmark';
 
@@ -61,13 +62,21 @@ const WALK = 1.6, RUN = 4.3, TURN = 1.25;
 const CLOSE = { targetY: 0.42, reach: 1.05, reachTall: 1.36, fov: 44 };
 /** How long the visitor takes to step up to a piece, or back, in seconds, and how near the camera may come to a wall. */
 const STEP_UP = 0.85, SHY = 0.3;
+/**
+ * From one piece to another nobody is carried through the hall: the next view fades in over this one and slides its last half metre into place,
+ * from the right on the way on and from the left on the way back. For how many seconds, over how many metres, and how much of that time the view
+ * that is left can still be seen. If the next piece has no model yet, the view that is left stays until it has, but no longer than `wait` seconds.
+ */
+const LEAN = { T: 0.45, by: 0.5, seen: 0.7, wait: 0.35 };
 /** How many times nearer the lens can bring things than they stand. */
 const ZOOM = 4;
 const wrap = (a: number) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
 const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const KEYS: Record<string, [number, number]> = { ArrowUp: [1, 0], w: [1, 0], ArrowDown: [-1, 0], s: [-1, 0], ArrowLeft: [0, 1], a: [0, 1], ArrowRight: [0, -1], d: [0, -1] };
 
-interface Glide { pts: [number, number][]; at: number[]; len: number; t: number; T: number; yaw0: number; yaw1: number; pitch0: number; pitch1: number }
+interface Glide { pts: [number, number][]; at: number[]; len: number; t: number; T: number; yaw0: number; yaw1: number; pitch0: number; pitch1: number; lean?: Lean }
+/** A glide that is a lean: which way, which piece it leads to, how long it may still wait for the model of that, and how much of the view that was left there is and where. */
+interface Lean { way: 1 | -1; id: string; wait: number; k: number; by: number }
 
 export class Gallery {
   readonly renderer: THREE.WebGLRenderer;
@@ -110,6 +119,8 @@ export class Gallery {
   private here: Where = { hall: 0 };
   /** The piece a glide is heading for, by its number in the collection. */
   private aimed = -1;
+  /** The view that is left on the way from one piece to another. */
+  private leaving = new Leaving();
   private touched = false;
 
   /** The sky over the museum. A hall that pictures are made in has one of its own. */
@@ -220,7 +231,7 @@ export class Gallery {
   }
   /** Have the shaders of the hall built off the main thread where the browser can, and draw each surface once out of sight, so that the first picture does not hold up the page. */
   async warm(): Promise<void> {
-    try { await Promise.all([compiled(this.renderer, this.scene, this.camera, this.scene), compileShadows(this.renderer, this.scene, this.camera, this.scene), this.around.ready()]); this.surround(); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
+    try { await Promise.all([compiled(this.renderer, this.scene, this.camera, this.scene), compileShadows(this.renderer, this.scene, this.camera, this.scene), compiled(this.renderer, this.leaving.scene, this.leaving.camera, this.leaving.scene), this.around.ready()]); this.surround(); await rehearse(this.renderer, this.scene); } catch { /* the first picture builds them instead */ }
   }
   /**
    * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model of the piece
@@ -351,6 +362,8 @@ export class Gallery {
     this.rig.rotation.set(0, this.yaw, 0);
     this.camera.position.set(0, plan.EYE, 0);
     this.camera.rotation.set(this.pitch, 0, 0);
+    // whatever turns to the eye does so by where the eye is now, and not where it was in the last picture: a lean begins somewhere else
+    this.rig.updateMatrixWorld();
   }
 
   /** Work out which hall the visitor is in and which piece, if any, they are standing in front of. */
@@ -380,7 +393,7 @@ export class Gallery {
 
   // ---------- going somewhere ----------
 
-  /** Carry the visitor to a place: a quick eased glide round whatever is in the way, or a cut. */
+  /** Carry the visitor to a place in the hall: a quick eased glide round whatever is in the way, or a cut. */
   goTo(to: { x: number; z: number; yaw: number }, pitch = 0, cut = false): void {
     this.owed = 4; this.aimed = -1;
     if (this.vr?.active) { this.vr.land(to.x, to.z, to.yaw); return; }
@@ -395,6 +408,32 @@ export class Gallery {
   }
 
   /**
+   * Take the visitor to a place in front of another piece, as LEAN says. The view they leave is kept as it is on the screen at this moment, also
+   * from close up or half way through such a change, and they stand at the new place at once.
+   */
+  private leanTo(p: plan.Place, to: { x: number; z: number; yaw: number }, pitch: number): void {
+    const from = this.on, midway = !!this.glide?.lean;
+    this.pose(); this.camera.updateMatrixWorld();
+    this.eyeful(this.seer); this.leaving.keep(this.renderer);
+    this.letClose(); this.zoomTo(1, true);
+    this.put(to, pitch); this.owed = 4; this.aimed = p.no;
+    this.glide = {
+      pts: [[to.x, to.z]], at: [0], len: 0, t: 0, T: LEAN.T, yaw0: to.yaw, yaw1: to.yaw, pitch0: pitch, pitch1: pitch,
+      // someone who presses on is not kept waiting
+      lean: { way: from >= 0 && p.no < from ? -1 : 1, id: p.id, wait: midway ? 0 : LEAN.wait, k: 1, by: 0 },
+    };
+    this.leaned(this.glide, this.glide.lean!); this.pose(); this.locate();
+  }
+  /** Put the visitor, and what there is left of the view before, where they are at this moment of a lean. */
+  private leaned(g: Glide, l: Lean): void {
+    const t = Math.min(1, g.t / g.T), gone = 1 - (1 - t) ** 3, off = -LEAN.by * l.way * (1 - gone), fade = Math.min(1, t / LEAN.seen);
+    this.x = g.pts[0][0] + Math.cos(g.yaw1) * off; this.z = g.pts[0][1] - Math.sin(g.yaw1) * off;
+    l.k = 1 - fade * fade * (3 - 2 * fade);
+    // the view that is left goes the same way at the same speed: half a metre, at the distance of a piece, in widths of the picture
+    l.by = (LEAN.by * l.way * gone) / (2 * this.back * Math.tan(THREE.MathUtils.degToRad(this.baseFov / 2)) * this.camera.aspect);
+  }
+
+  /**
    * Stand the visitor in front of a piece. A guided tour may ask for a nearer place than the usual one, by saying
    * how much of the block's width should fill the picture, and for a lower or higher gaze, where that is what
    * shows the thing its guide is talking about.
@@ -406,7 +445,12 @@ export class Gallery {
     const reach = Math.tan(THREE.MathUtils.degToRad(this.baseFov / 2)) * this.camera.aspect;
     // never nearer than a body can stand to the block, and never further than the usual place
     const back = how?.wide ? Math.min(this.back, Math.max(plan.BLOCK / 2 + 0.65, 0.4 + how.wide / 2 / reach)) : this.back;
-    this.goTo(plan.standing(p, back), how ? Math.atan2(TOP + (how.aim ?? 0.62) - (plan.FLOOR + plan.EYE), back) : this.tilt(), cut);
+    const to = plan.standing(p, back), pitch = how ? Math.atan2(TOP + (how.aim ?? 0.62) - (plan.FLOOR + plan.EYE), back) : this.tilt();
+    // on the way there already: only the place may be another, as when a tour asks for a nearer one
+    if (this.glide?.lean?.id === id && !cut) { Object.assign(this.glide, { pts: [[to.x, to.z]], pitch0: pitch, pitch1: pitch }); this.pitch = pitch; return; }
+    // in front of the piece already there is only a step to take. And there is no fade in a headset, where nobody sees the hall, or for whoever asked for less motion
+    if (cut || this.o.calm || this.vr?.active || this.closeTo || this.hidden || !this.running || p.no === this.on) this.goTo(to, pitch, cut);
+    else this.leanTo(p, to, pitch);
     this.aimed = p.no;
   }
   goHall(n: number, cut = false): void { if (plan.bayOf(n)) { const at = plan.arrival(n); this.goTo(at, at.pitch ?? 0, cut); } }
@@ -488,6 +532,7 @@ export class Gallery {
   /** It has come back: what it had drawn for itself is drawn again, and the hall goes on. */
   restored(): void {
     this.before = undefined;
+    this.leaving.drop();
     this.around.again();
     this.stands.restored(); this.stands.stale = true; this.owed = 8;
     if (this.stopped && this.here_ && !document.hidden) this.start();
@@ -641,7 +686,15 @@ export class Gallery {
       this.zoom = Math.abs(this.zoomWant - this.zoom) < 0.004 ? this.zoomWant : this.zoom + (this.zoomWant - this.zoom) * (1 - Math.exp(-dt * (this.opened ? 4 : 14)));
       this.lens();
     }
-    if (g) {
+    if (g?.lean) {
+      const l = g.lean;
+      // behind the view that is left the model takes the place of its picture at once
+      if (g.t === 0 && !this.stands.show(l.id) && (l.wait -= dt) > 0) { this.leaned(g, l); this.pose(); return true; }
+      // the frame of the press took as long as keeping the view did: that is not a part of the movement
+      g.t = Math.min(g.T, g.t + (g.t ? dt : Math.min(dt, 0.02)));
+      this.leaned(g, l);
+      if (g.t >= g.T) this.glide = undefined;
+    } else if (g) {
       g.t = Math.min(g.T, g.t + dt);
       const k = ease(g.t / g.T), s = k * g.len;
       let i = 1;
@@ -798,6 +851,8 @@ export class Gallery {
   private eyeful(cam: THREE.PerspectiveCamera): void {
     if (!this.vr?.active) this.hall.prepare?.(this.renderer, this.scene, cam, !this.daylight.turning);
     this.renderer.render(this.scene, cam);
+    const l = this.glide?.lean;
+    if (l && !this.vr?.active) this.leaving.over(this.renderer, l.k, l.by);
   }
 
   /**
@@ -888,6 +943,7 @@ export class Gallery {
     this.stands.dispose();
     this.hall.dispose();
     this.around.dispose();
+    this.leaving.dispose();
   }
 }
 
