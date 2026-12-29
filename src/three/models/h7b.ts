@@ -1,6 +1,8 @@
 import { G, M, THREE, type Built, type V3 } from '../kit';
 import { screws, vents } from '../parts';
-import { toScale } from '../scale';
+import { walkIn } from '../scale';
+import { chamber } from '../walk/chamber';
+import { ROOMS } from '../walk/plan';
 
 /**
  * The CAVE, the room of hall 7 whose walls and floor are screens. The picture on them is worked out, for every point
@@ -501,32 +503,27 @@ export function cave(): Built {
   };
   place(0, 1, false);
 
-  // The hall that the first one stood in was 9.1 by 6.1 m and 4 m high, and dark. Whoever steps up to the screens is in it, and
-  // everything has its real size: nothing of the museum is left to measure it by. Its walls catch a little of the light of the screens
-  const room = new THREE.BoxGeometry(9.1, 4, 6.1, 18, 8, 12).translate(0.35, 2.004, 1.15), rp = room.attributes.position, tones = new Float32Array(rp.count * 3), rn = room.attributes.normal, mouth = new THREE.Vector3(0, 1.4, H), to = new THREE.Vector3(), tone = new THREE.Color();
-  for (let i = 0; i < rp.count; i++) {
-    to.fromBufferAttribute(rp, i).sub(mouth); const d = Math.max(0.6, to.length()); to.normalize();
-    const hit = Math.max(0, to.x * rn.getX(i) + to.y * rn.getY(i) + to.z * rn.getZ(i)) * THREE.MathUtils.smoothstep(to.z, -0.5, 0.6) / (d * d);
-    tone.setRGB(0.016 + 0.42 * hit, 0.017 + 0.4 * hit, 0.026 + 0.7 * hit).toArray(tones, i * 3);
-  }
-  room.setAttribute('color', new THREE.BufferAttribute(tones, 3));
-  const hall = new THREE.Mesh(room, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }));
-  hall.visible = false; hall.userData.noFit = hall.userData.noShadow = true; root.add(hall);
+  // On its block it is a model. Whoever steps up to the screens from there is in the hall that the first one stood in, dark, and
+  // everything has its real size: nothing of the museum is left to measure it by. In the walk it has that hall to itself
+  const hall = chamber(ROOMS.cave, 0xb0a8ff, false);
+  hall.visible = false; hall.userData.noFit = true; root.add(hall);
+  let housed = false;
 
-  return toScale({
+  return walkIn({
     root, inDark: 'glows', glow: 0xb0a8ff, view: [30, 16], zoom: 1.25,
     // every pixel of the four screens follows a ray through a small world: a phone draws half as many each way
     thrift: 0.5,
     views: {
       // just inside the door of its hall, at the height of one's own eyes
-      room: { at: [1.5, 1.6, 4.0], to: [-0.45, 1.62, -0.6], fov: 64, play: 0.12 },
+      room: { at: [1.5, 1.6, 3.7], to: [-0.45, 1.62, -0.6], fov: 64, play: 0.12 },
       inside: { at: [0.05, Y0 + 1.62, 1.2], to: [0, Y0 + 1.3, -H], fov: 72, play: 0.1 },
       behind: { at: [MX + 1.9, Y0 + 4.6, 5.6], to: [MX - 0.75, MY - 0.2, -0.4], fov: 46, play: 0.25 },
     },
+    house: (at) => { housed = at; },
     update: ({ t, lights, camera, view }) => {
       root.updateWorldMatrix(true, false);
       root.worldToLocal(cam.copy(camera.position));
-      hall.visible = view === 'room' || view === 'inside';
+      hall.visible = !housed && (view === 'room' || view === 'inside');
       // only one person's eye is tracked. Inside the room that is the visitor's
       const inside = Math.abs(cam.x) < H && Math.abs(cam.z) < H + 0.4 && cam.y > Y0 && cam.y < TOP;
       place(t, lights, inside);
@@ -536,5 +533,5 @@ export function cave(): Built {
       const dark = 1 - lights;
       beamMat.opacity = 0.012 + 0.05 * dark; (floorBeam.material as THREE.MeshBasicMaterial).opacity = inside ? 0 : 0.01 + 0.03 * dark;
     },
-  }, 1, 3, [-0.93, 0.5, 0.35], [-0.3, 0.74], [0.09, -0.19]);
+  }, 3, [-0.93, 0.5, 0.35], [-0.3, 0.74], [0.09, -0.19]);
 }

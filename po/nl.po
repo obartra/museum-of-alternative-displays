@@ -13555,6 +13555,144 @@ msgctxt "piece.head-mounted.media.patent-1.alt"
 msgid "Line drawings: a side view of a head with a lens against the eye and a cone-shaped tube behind it, and a box-shaped mask with two round eyepieces."
 msgstr "Lijntekeningen: een zijaanzicht van een hoofd met een lens tegen het oog en een kegelvormige buis erachter, en een doosvormig masker met twee ronde oculairs."
 
+#: hall-7/retinal-display
+#. Name of a piece.
+msgctxt "piece.retinal-display.name"
+msgid "Virtual retinal display"
+msgstr "Virtueel netvliesdisplay"
+
+#: hall-7/retinal-display
+#. Other names the piece goes by.
+msgctxt "piece.retinal-display.aka"
+msgid "Retinal scan display"
+msgstr "Netvliesscandisplay"
+
+#: hall-7/retinal-display
+#. The date of the piece, as its label gives it.
+msgctxt "piece.retinal-display.yearText"
+msgid "filed 1985, published 1986"
+msgstr "aangevraagd in 1985, gepubliceerd in 1986"
+
+#: hall-7/retinal-display
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.retinal-display.origin"
+msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
+msgstr "Kazuo Yoshinaka, NEC, Japan, in een octrooiaanvraag. Een vergelijkbaar systeem volgde vanaf 1991 aan de University of Washington"
+
+#: hall-7/retinal-display
+#. Where this kind of display stands today.
+msgctxt "piece.retinal-display.statusNote"
+msgid "A few products, including eyewear aimed at people with low vision."
+msgstr "Een paar producten, waaronder brillen bedoeld voor slechtziende mensen."
+
+#: hall-7/retinal-display
+#. First sentence of the label.
+msgctxt "piece.retinal-display.lead"
+msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
+msgstr "Er is geen scherm: een lichtbundel die door de pupil scant, tekent het beeld rechtstreeks op het netvlies, achter in het oog."
+
+#: hall-7/retinal-display
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.retinal-display.how.1"
+msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
+msgstr "Een bundel met weinig vermogen zwaait regel voor regel heen en weer, zoals de bundel in een beeldbuis, maar hij wijst het oog in. De ooglens is het laatste deel van de optiek. Het netvlies, de lichtgevoelige laag achter in het oog, is het scherm."
+
+#: hall-7/retinal-display
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.retinal-display.how.2"
+msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
+msgstr "Al het licht gaat het oog in, dus het display heeft heel weinig licht nodig, en het beeld kan toch helder genoeg zijn voor daglicht. Er is geen paneel om te verkleinen, dus de hardware kan piepklein zijn."
+
+#: hall-7/retinal-display
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.1"
+msgid "Is bright enough to show over a sunny scene"
+msgstr "Is helder genoeg om over een zonnige omgeving heen te tonen"
+
+#: hall-7/retinal-display
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.2"
+msgid "Needs only very small optics"
+msgstr "Heeft maar heel kleine optiek nodig"
+
+#: hall-7/retinal-display
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.3"
+msgid "Is sold as an aid for people with low vision"
+msgstr "Wordt verkocht als hulpmiddel voor slechtziende mensen"
+
+#: hall-7/retinal-display
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.1"
+msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
+msgstr "Kan het beeld verliezen als het oog beweegt, omdat de bundel door de pupil moet"
+
+#: hall-7/retinal-display
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.2"
+msgid "Has to stay far below the power that could harm the eye"
+msgstr "Moet ver onder het vermogen blijven dat het oog kan beschadigen"
+
+#: hall-7/retinal-display
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.3"
+msgid "Is hard to get right, and few products exist"
+msgstr "Is moeilijk goed te krijgen, en er bestaan weinig producten"
+
+#: hall-7/retinal-display
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.retinal-display.look"
+msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
+msgstr "Het model is een lesmodel van een oog, met een kwart weggesneden. Kijk in de opening. Eén bundel komt binnen door de pupil, en het beeld ontstaat regel voor regel op de achterwand van het oog. Het beeld staat op zijn kop, zoals elk beeld in een oog."
+
+#: hall-7/retinal-display
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.retinal-display.fact"
+msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
+msgstr "Al het licht dat een oog binnenkomt van een gewoon computerscherm op een bureau, is samen minder dan een miljoenste watt. Dat is weinig naast wat één lichtgevende diode kan leveren."
+
+#: hall-7/retinal-display
+#. People section: what Kazuo Yoshinaka did. The names stand above this line.
+msgctxt "piece.retinal-display.people.1"
+msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
+msgstr "In een Japanse octrooiaanvraag voor een display dat licht op het netvlies scant, in 1985 ingediend door NEC en in 1986 gepubliceerd, wordt de uitvinding op naam van Kazuo Yoshinaka gesteld."
+
+#: hall-7/retinal-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.retinal-display.view.retina.label"
+msgid "Look in at the retina"
+msgstr "Kijk naar het netvlies"
+
+#: hall-7/retinal-display
+#. Line shown while the visitor is at that place.
+msgctxt "piece.retinal-display.view.retina.hint"
+msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
+msgstr "Er is geen scherm. De bundel gaat door de pupil naar binnen en schildert het beeld op de achterwand van het oog, op zijn kop."
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-1.caption"
+msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
+msgstr "Een virtueel netvliesdisplay als blokschema, uit het octrooi van de University of Washington van 1995. Licht wordt gemoduleerd, dwars en omlaag gescand en het oog in gestuurd. De ooglens zelf focust het op het netvlies."
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-1.alt"
+msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
+msgstr "Blokschema’s: vakjes gemarkeerd met photon generator, modulator, scanner en projection optics leiden naar een tekening van een oog, met erboven een eye tracker. Een tweede schema voegt videoschakelingen toe."
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-2.caption"
+msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
+msgstr "Een van de scanners uit hetzelfde octrooi. Een gebogen spiegel op een blok piëzo-elektrisch materiaal laat de bundel de ene kant op zwaaien, en een tweede, draaiende spiegel de andere kant op. Samen tekenen ze een raster."
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-2.alt"
+msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
+msgstr "Perspectieftekening: een lichtbundel raakt de gebogen trede van een blok met het opschrift piezoelectric material, stijgt op naar een schuine vierkante spiegel en waaiert uit naar een gestippeld kader gemarkeerd met raster."
+
 #: hall-7/cave
 #. Name of a piece.
 msgctxt "piece.cave.name"
@@ -13740,144 +13878,6 @@ msgstr "Ga achter de wand"
 msgctxt "piece.cave.view.behind.hint"
 msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
 msgstr "De projector werpt zijn beeld op een spiegel, die het naar de achterkant van het scherm leidt. Niemand binnen werpt een schaduw."
-
-#: hall-7/retinal-display
-#. Name of a piece.
-msgctxt "piece.retinal-display.name"
-msgid "Virtual retinal display"
-msgstr "Virtueel netvliesdisplay"
-
-#: hall-7/retinal-display
-#. Other names the piece goes by.
-msgctxt "piece.retinal-display.aka"
-msgid "Retinal scan display"
-msgstr "Netvliesscandisplay"
-
-#: hall-7/retinal-display
-#. The date of the piece, as its label gives it.
-msgctxt "piece.retinal-display.yearText"
-msgid "filed 1985, published 1986"
-msgstr "aangevraagd in 1985, gepubliceerd in 1986"
-
-#: hall-7/retinal-display
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.retinal-display.origin"
-msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
-msgstr "Kazuo Yoshinaka, NEC, Japan, in een octrooiaanvraag. Een vergelijkbaar systeem volgde vanaf 1991 aan de University of Washington"
-
-#: hall-7/retinal-display
-#. Where this kind of display stands today.
-msgctxt "piece.retinal-display.statusNote"
-msgid "A few products, including eyewear aimed at people with low vision."
-msgstr "Een paar producten, waaronder brillen bedoeld voor slechtziende mensen."
-
-#: hall-7/retinal-display
-#. First sentence of the label.
-msgctxt "piece.retinal-display.lead"
-msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
-msgstr "Er is geen scherm: een lichtbundel die door de pupil scant, tekent het beeld rechtstreeks op het netvlies, achter in het oog."
-
-#: hall-7/retinal-display
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.retinal-display.how.1"
-msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
-msgstr "Een bundel met weinig vermogen zwaait regel voor regel heen en weer, zoals de bundel in een beeldbuis, maar hij wijst het oog in. De ooglens is het laatste deel van de optiek. Het netvlies, de lichtgevoelige laag achter in het oog, is het scherm."
-
-#: hall-7/retinal-display
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.retinal-display.how.2"
-msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
-msgstr "Al het licht gaat het oog in, dus het display heeft heel weinig licht nodig, en het beeld kan toch helder genoeg zijn voor daglicht. Er is geen paneel om te verkleinen, dus de hardware kan piepklein zijn."
-
-#: hall-7/retinal-display
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.1"
-msgid "Is bright enough to show over a sunny scene"
-msgstr "Is helder genoeg om over een zonnige omgeving heen te tonen"
-
-#: hall-7/retinal-display
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.2"
-msgid "Needs only very small optics"
-msgstr "Heeft maar heel kleine optiek nodig"
-
-#: hall-7/retinal-display
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.3"
-msgid "Is sold as an aid for people with low vision"
-msgstr "Wordt verkocht als hulpmiddel voor slechtziende mensen"
-
-#: hall-7/retinal-display
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.1"
-msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
-msgstr "Kan het beeld verliezen als het oog beweegt, omdat de bundel door de pupil moet"
-
-#: hall-7/retinal-display
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.2"
-msgid "Has to stay far below the power that could harm the eye"
-msgstr "Moet ver onder het vermogen blijven dat het oog kan beschadigen"
-
-#: hall-7/retinal-display
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.3"
-msgid "Is hard to get right, and few products exist"
-msgstr "Is moeilijk goed te krijgen, en er bestaan weinig producten"
-
-#: hall-7/retinal-display
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.retinal-display.look"
-msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
-msgstr "Het model is een lesmodel van een oog, met een kwart weggesneden. Kijk in de opening. Eén bundel komt binnen door de pupil, en het beeld ontstaat regel voor regel op de achterwand van het oog. Het beeld staat op zijn kop, zoals elk beeld in een oog."
-
-#: hall-7/retinal-display
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.retinal-display.fact"
-msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
-msgstr "Al het licht dat een oog binnenkomt van een gewoon computerscherm op een bureau, is samen minder dan een miljoenste watt. Dat is weinig naast wat één lichtgevende diode kan leveren."
-
-#: hall-7/retinal-display
-#. People section: what Kazuo Yoshinaka did. The names stand above this line.
-msgctxt "piece.retinal-display.people.1"
-msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
-msgstr "In een Japanse octrooiaanvraag voor een display dat licht op het netvlies scant, in 1985 ingediend door NEC en in 1986 gepubliceerd, wordt de uitvinding op naam van Kazuo Yoshinaka gesteld."
-
-#: hall-7/retinal-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.retinal-display.view.retina.label"
-msgid "Look in at the retina"
-msgstr "Kijk naar het netvlies"
-
-#: hall-7/retinal-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.retinal-display.view.retina.hint"
-msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
-msgstr "Er is geen scherm. De bundel gaat door de pupil naar binnen en schildert het beeld op de achterwand van het oog, op zijn kop."
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-1.caption"
-msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
-msgstr "Een virtueel netvliesdisplay als blokschema, uit het octrooi van de University of Washington van 1995. Licht wordt gemoduleerd, dwars en omlaag gescand en het oog in gestuurd. De ooglens zelf focust het op het netvlies."
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-1.alt"
-msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
-msgstr "Blokschema’s: vakjes gemarkeerd met photon generator, modulator, scanner en projection optics leiden naar een tekening van een oog, met erboven een eye tracker. Een tweede schema voegt videoschakelingen toe."
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-2.caption"
-msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
-msgstr "Een van de scanners uit hetzelfde octrooi. Een gebogen spiegel op een blok piëzo-elektrisch materiaal laat de bundel de ene kant op zwaaien, en een tweede, draaiende spiegel de andere kant op. Samen tekenen ze een raster."
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-2.alt"
-msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
-msgstr "Perspectieftekening: een lichtbundel raakt de gebogen trede van een blok met het opschrift piezoelectric material, stijgt op naar een schuine vierkante spiegel en waaiert uit naar een gestippeld kader gemarkeerd met raster."
 
 #: hall-7/head-up
 #. Name of a piece.

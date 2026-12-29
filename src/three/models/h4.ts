@@ -1,5 +1,5 @@
 import { G, M, Swarm, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
-import { under as seenUnder } from '../scale';
+import { under as seenUnder } from '../lens';
 import { breadboard, lens, screws, toggle, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';

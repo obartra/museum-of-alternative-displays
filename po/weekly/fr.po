@@ -424,17 +424,17 @@ msgctxt "piece.head-mounted.weekly"
 msgid "The headset distorts the picture so the lens can straighten it out."
 msgstr "Le casque déforme l’image pour que la lentille la redresse."
 
-#: hall-7/cave
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.cave.weekly"
-msgid "Take the figure's place and the corners of the room disappear."
-msgstr "Prenez la place du mannequin et les coins de la pièce disparaissent."
-
 #: hall-7/retinal-display
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.retinal-display.weekly"
 msgid "The last lens in this display is the one inside your eye."
 msgstr "La dernière lentille de cet écran est celle qui se trouve dans votre œil."
+
+#: hall-7/cave
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.cave.weekly"
+msgid "Take the figure's place and the corners of the room disappear."
+msgstr "Prenez la place du mannequin et les coins de la pièce disparaissent."
 
 #: hall-7/head-up
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.

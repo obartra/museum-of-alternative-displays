@@ -302,8 +302,8 @@ export class Gallery {
     const at = out(this.spotAt.copy(look.camera.position)), to = out(this.spotTo.copy(look.target));
     this.quat.copy(look.camera.quaternion); if (turn) this.quat.premultiply(this.own.set(0, 1, 0, 0));
     // the walls and the roof stop the camera: it comes in along its own line of sight, with a lens that much wider
-    const bay = plan.bayOf(c.place.hall), pull = (a: number, b: number, lo: number, hi: number) => (b > hi ? (hi - a) / (b - a) : b < lo ? (lo - a) / (b - a) : 1);
-    const k = Math.max(0.05, Math.min(pull(to.x, at.x, bay.from + plan.WALL / 2 + SHY, bay.to - plan.WALL / 2 - SHY), pull(to.z, at.z, -plan.HALF + SHY, plan.HALF - SHY), pull(to.y, at.y, -Infinity, plan.FLOOR + 6 - SHY)));
+    const own = c.place.room, bay = own ? { from: own.x0 - plan.WALL / 2, to: own.x1 + plan.WALL / 2 } : plan.bayOf(c.place.hall), pull = (a: number, b: number, lo: number, hi: number) => (b > hi ? (hi - a) / (b - a) : b < lo ? (lo - a) / (b - a) : 1);
+    const k = Math.max(0.05, Math.min(pull(to.x, at.x, bay.from + plan.WALL / 2 + SHY, bay.to - plan.WALL / 2 - SHY), pull(to.z, at.z, own ? own.z0 + SHY : -plan.HALF + SHY, (own ? own.z1 : plan.HALF) - SHY), pull(to.y, at.y, -Infinity, plan.FLOOR + (own ? own.high : 6) - SHY)));
     at.sub(to).multiplyScalar(k).add(to);
     let lens = Math.min(half(look.camera) / k, Math.max(half(look.camera), 0.75)), near = look.camera.near;
     if (c.t < 1) {
@@ -341,8 +341,16 @@ export class Gallery {
   /** Work out which hall the visitor is in and which piece, if any, they are standing in front of. */
   private locate(): void {
     const hall = plan.bayAt(this.x).hall, fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw);
-    let piece: plan.Place | undefined, best = 0;
-    for (const p of plan.places) {
+    // in a room of its own a piece is all round the visitor, wherever they look
+    const room = plan.roomAt(this.x, this.z);
+    let piece = room && plan.placeOf(room.id), best = 0;
+    if (!piece) for (const p of plan.places) {
+      if (p.room) {
+        // seen from the hall it is what lies behind its doorway
+        const dx = p.room.x - this.x, dz = plan.HALF - this.z, d = Math.hypot(dx, dz), facing = (dx * fx + dz * fz) / d;
+        if (d < 5.6 && Math.abs(dx) < 1.7 && facing > 0.7 && facing - d * 0.02 > best) { best = facing - d * 0.02; piece = p; }
+        continue;
+      }
       if (p.hall !== hall && Math.abs(p.x - this.x) > 3) continue;
       const dx = p.x - this.x, dz = p.z - this.z, d = Math.hypot(dx, dz);
       // in front of it means on its aisle side, near enough, and looking its way. Once there, a little more is forgiven
@@ -530,7 +538,7 @@ export class Gallery {
     this.stir();
     if (portrait) this.goPiece(portrait.piece);
     // the piece one already stands in front of: a closer look. Any other: go and stand in front of it
-    else if (hit.piece) { if (hit.piece.id === this.here.piece && !this.glide && this.o.onLook) this.o.onLook(hit.piece.id); else this.goPiece(hit.piece.id); }
+    else if (hit.piece) { if (hit.piece.id === this.here.piece && !this.glide && this.o.onLook && (!hit.piece.room || plan.roomAt(this.x, this.z))) this.o.onLook(hit.piece.id); else this.goPiece(hit.piece.id); }
     else if (hit.floor) {
       const [x, z] = hit.floor, far = Math.hypot(x - this.x, z - this.z);
       // arrive looking the way one came, unless it was only a step

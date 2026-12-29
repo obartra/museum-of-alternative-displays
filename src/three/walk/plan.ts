@@ -33,12 +33,37 @@ export interface Place {
   z: number;
   /** -1 stands by the windows and faces north. +1 stands by the blind wall and faces south. Both face the aisle. */
   side: -1 | 1;
+  /** The room this piece has to itself. It has no block in the hall, only the way in. */
+  room?: Chamber;
 }
+/**
+ * A room that one piece has to itself, behind the blind wall, for what is entered and not looked at from outside. A
+ * doorway leads to it from the place where the piece's block would have stood.
+ */
+export interface Chamber {
+  id: string;
+  /** The middle of the doorway along the hall, how wide it is and how high. */
+  x: number; gate: number; gateHigh: number;
+  /** The inside of the room, and how high it is. */
+  x0: number; x1: number; z0: number; z1: number; high: number;
+  /** What stands in it and cannot be walked through: from and to along the hall, from and to across it. */
+  solid: [number, number, number, number][];
+}
+/**
+ * The rooms, each in the measures of its piece: the piece stands at 0, 0 on the floor and is open towards +z, where the
+ * doorway is. `solid` is given as x, x, z, z.
+ */
+export interface RoomPlan { left: number; right: number; back: number; front: number; high: number; gate: number; gateHigh: number; solid: [number, number, number, number][] }
+export const ROOMS: Record<string, RoomPlan> = {
+  // the hall of the first CAVE was 9.1 by 6.1 m and 4 m high. Three walls of screens, and beside the right one its projector and its mirror
+  cave: { left: -4.2, right: 4.9, back: -2.05, front: 4.05, high: 4, gate: 2.8, gateHigh: 3.2, solid: [[-1.68, -1.5, -1.68, 1.62], [1.5, 3.75, -1.68, 2.05], [-1.68, 1.68, -1.7, -1.5]] },
+};
 export interface Bay { hall: number; from: number; to: number }
 
 /** One bay for each hall of the collection. Pieces go down it in pairs, left then right, as a visitor would look. */
 export const bays: Bay[] = [];
 export const places: Place[] = [];
+export const rooms: Chamber[] = [];
 {
   let x = 0, no = 0;
   for (const h of halls) {
@@ -47,7 +72,14 @@ export const places: Place[] = [];
     const lead = bays.length ? 1 : 2, from = x, to = x + (cols + lead) * PITCH;
     list.forEach((p, i) => {
       const side = i % 2 ? 1 : -1;
-      places.push({ id: p.id, hall: h.id, no: no++, x: from + (Math.floor(i / 2) + lead) * PITCH, z: side * ROW, side });
+      const at = from + (Math.floor(i / 2) + lead) * PITCH, r = ROOMS[p.id];
+      if (r) {
+        if (side < 0) throw new Error(`${p.id} has a room of its own and must stand by the blind wall`);
+        // it is turned round, like everything on this side
+        const z = HALF + WALL + r.front;
+        rooms.push({ id: p.id, x: at, gate: r.gate, gateHigh: r.gateHigh, x0: at - r.right, x1: at - r.left, z0: HALF + WALL, z1: z - r.back, high: r.high, solid: r.solid.map(([a, b, c, d]) => [at - b, at - a, z - d, z - c]) });
+        places.push({ id: p.id, hall: h.id, no: no++, x: at, z, side, room: rooms[rooms.length - 1] });
+      } else places.push({ id: p.id, hall: h.id, no: no++, x: at, z: side * ROW, side });
     });
     bays.push({ hall: h.id, from, to });
     x = to;
@@ -79,16 +111,29 @@ export const arrival = (hall: number): { x: number; z: number; yaw: number; pitc
   // facing the blind wall, the rest of the hall is on the left
   return { x, z, yaw: Math.atan2(-1.1, -(HALF - z)), pitch: 0.08 };
 };
-/** The place to stand to look at a piece, `back` metres from the middle of its block, on the aisle side. */
+/** The place to stand to look at a piece, `back` metres from the middle of its block, on the aisle side. A piece with a room is looked at from inside it. */
 export const standing = (p: Place, back: number): { x: number; z: number; yaw: number } =>
-  ({ x: p.x, z: p.z - p.side * back, yaw: p.side < 0 ? 0 : Math.PI });
+  ({ x: p.x, z: p.z - p.side * (p.room ? Math.min(back, p.z - p.room.z0 - 0.75) : back), yaw: p.side < 0 ? 0 : Math.PI });
+
+/** The room somebody is in, if they have left the hall. The doorway belongs to it. */
+export const roomAt = (x: number, z: number): Chamber | undefined => (z > HALF ? rooms.find((r) => x > r.x0 && x < r.x1) : undefined);
+/** The same for one who stands in the hall within reach of the wall, or behind it. */
+function shutIn(x: number, z: number, r: number): boolean {
+  const c = rooms.find((q) => x > q.x0 && x < q.x1);
+  if (!c || z < 0) return true;
+  // in the doorway there is a wall on either hand
+  if (z < c.z0 + r) return Math.abs(x - c.x) > c.gate / 2 - r;
+  if (x < c.x0 + r || x > c.x1 - r || z > c.z1 - r) return true;
+  return c.solid.some(([a, b, d, e]) => x > a - r && x < b + r && z > d - r && z < e + r);
+}
 
 /** Whether a body of radius `r` standing here would be in a wall or a block. */
 export function blocked(x: number, z: number, r = BODY): boolean {
-  if (x < r || x > LENGTH - r || Math.abs(z) > HALF - r) return true;
+  if (x < r || x > LENGTH - r) return true;
+  if (Math.abs(z) > HALF - r) return shutIn(x, z, r);
   for (const w of walls) if (Math.abs(x - w) < WALL / 2 + r && Math.abs(z) > GATE / 2 - r) return true;
   const reach = BLOCK / 2 + r;
-  for (const p of places) if (Math.abs(x - p.x) < reach && Math.abs(z - p.z) < reach) return true;
+  for (const p of places) if (!p.room && Math.abs(x - p.x) < reach && Math.abs(z - p.z) < reach) return true;
   return false;
 }
 
@@ -107,7 +152,7 @@ export function step(x: number, z: number, dx: number, dz: number): [number, num
 
 // ---------- finding a way ----------
 
-const CELL = 0.5, NX = Math.ceil(LENGTH / CELL), NZ = Math.ceil((2 * HALF) / CELL);
+const CELL = 0.5, NX = Math.ceil(LENGTH / CELL), NZ = Math.ceil((Math.max(HALF, ...rooms.map((r) => r.z1)) + HALF) / CELL);
 /** How far a glide keeps from walls and blocks: a little more than a walker has to. */
 const CLEAR = BODY + 0.02;
 let shut: Uint8Array | undefined;

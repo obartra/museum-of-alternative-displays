@@ -13559,6 +13559,144 @@ msgctxt "piece.head-mounted.media.patent-1.alt"
 msgid "Line drawings: a side view of a head with a lens against the eye and a cone-shaped tube behind it, and a box-shaped mask with two round eyepieces."
 msgstr "선 그림: 눈에 렌즈를 대고 그 뒤에 원뿔 모양의 관이 달린 머리의 옆모습, 그리고 둥근 접안부 두 개가 달린 상자 모양의 마스크."
 
+#: hall-7/retinal-display
+#. Name of a piece.
+msgctxt "piece.retinal-display.name"
+msgid "Virtual retinal display"
+msgstr "가상 망막 디스플레이"
+
+#: hall-7/retinal-display
+#. Other names the piece goes by.
+msgctxt "piece.retinal-display.aka"
+msgid "Retinal scan display"
+msgstr "망막 주사 디스플레이"
+
+#: hall-7/retinal-display
+#. The date of the piece, as its label gives it.
+msgctxt "piece.retinal-display.yearText"
+msgid "filed 1985, published 1986"
+msgstr "1985년 출원, 1986년 공개"
+
+#: hall-7/retinal-display
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.retinal-display.origin"
+msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
+msgstr "요시나카 가즈오, 일본 전기, 일본, 특허 출원. 1991년부터 워싱턴 대학교에서 뒤이은 비슷한 방식"
+
+#: hall-7/retinal-display
+#. Where this kind of display stands today.
+msgctxt "piece.retinal-display.statusNote"
+msgid "A few products, including eyewear aimed at people with low vision."
+msgstr "제품이 몇 가지 있고, 저시력자를 위한 안경형 기기도 있습니다."
+
+#: hall-7/retinal-display
+#. First sentence of the label.
+msgctxt "piece.retinal-display.lead"
+msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
+msgstr "화면이 없습니다. 눈동자를 지나며 주사하는 빛의 빔이, 눈 뒤쪽의 망막에 그림을 바로 그립니다."
+
+#: hall-7/retinal-display
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.retinal-display.how.1"
+msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
+msgstr "약한 빔이 수상관의 빔처럼 한 줄씩 훑지만, 향하는 곳은 눈 안입니다. 눈의 수정체가 광학계의 마지막 부품입니다. 눈 뒤쪽의 빛을 느끼는 층인 망막이 화면입니다."
+
+#: hall-7/retinal-display
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.retinal-display.how.2"
+msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
+msgstr "빛이 모두 눈으로 들어가므로, 이 디스플레이에는 빛이 아주 조금만 있으면 되고, 그러면서도 그림은 햇빛 속에서 볼 만큼 밝을 수 있습니다. 줄여야 할 패널이 없어서, 장치는 아주 작을 수 있습니다."
+
+#: hall-7/retinal-display
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.1"
+msgid "Is bright enough to show over a sunny scene"
+msgstr "햇빛이 비치는 풍경 위에 겹쳐 보여도 될 만큼 밝다"
+
+#: hall-7/retinal-display
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.2"
+msgid "Needs only very small optics"
+msgstr "아주 작은 광학계만 있으면 된다"
+
+#: hall-7/retinal-display
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.3"
+msgid "Is sold as an aid for people with low vision"
+msgstr "저시력자를 위한 보조 기기로 팔린다"
+
+#: hall-7/retinal-display
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.1"
+msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
+msgstr "빔이 눈동자로 들어가야 해서, 눈이 움직이면 그림을 놓칠 수 있다"
+
+#: hall-7/retinal-display
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.2"
+msgid "Has to stay far below the power that could harm the eye"
+msgstr "눈을 다치게 할 수 있는 세기보다 훨씬 낮게 머물러야 한다"
+
+#: hall-7/retinal-display
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.3"
+msgid "Is hard to get right, and few products exist"
+msgstr "제대로 만들기 어렵고, 제품이 드물다"
+
+#: hall-7/retinal-display
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.retinal-display.look"
+msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
+msgstr "모델은 4분의 1을 잘라 낸, 교실에서 쓰는 눈 모형입니다. 잘린 곳을 들여다보세요. 빔 한 줄기가 눈동자로 들어가고, 눈의 뒤쪽 벽에 그림이 한 줄씩 맺힙니다. 그림은 거꾸로입니다. 눈 안의 상은 모두 그렇습니다."
+
+#: hall-7/retinal-display
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.retinal-display.fact"
+msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
+msgstr "보통의 책상 위 화면에서 눈으로 들어오는 빛을 모두 더해도 백만분의 1와트가 되지 않습니다. 발광 다이오드 하나가 낼 수 있는 양에 견주면 작습니다."
+
+#: hall-7/retinal-display
+#. People section: what Kazuo Yoshinaka did. The names stand above this line.
+msgctxt "piece.retinal-display.people.1"
+msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
+msgstr "망막에 빛을 주사하는 디스플레이에 관한 일본 특허 출원에 발명자로 이름이 올라 있습니다. 이 출원은 일본 전기가 1985년에 냈고, 1986년에 공개되었습니다."
+
+#: hall-7/retinal-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.retinal-display.view.retina.label"
+msgid "Look in at the retina"
+msgstr "망막 들여다보기"
+
+#: hall-7/retinal-display
+#. Line shown while the visitor is at that place.
+msgctxt "piece.retinal-display.view.retina.hint"
+msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
+msgstr "화면이 없습니다. 빔은 눈동자로 들어가, 눈의 뒤쪽 벽에 거꾸로 선 그림을 그립니다."
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-1.caption"
+msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
+msgstr "블록 도해로 그린 가상 망막 디스플레이. 워싱턴 대학교의 1995년 특허에서. 빛은 변조되고, 가로와 세로로 주사되어, 눈 안으로 보내집니다. 눈의 수정체 자체가 그 빛을 망막에 모읍니다."
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-1.alt"
+msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
+msgstr "블록 도해: photon generator, modulator, scanner, projection optics라고 적힌 상자들이 눈 그림으로 이어지고, 위에는 시선 추적기가 있습니다. 두 번째 도해에는 영상 회로가 더해져 있습니다."
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-2.caption"
+msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
+msgstr "같은 특허에 나오는 스캐너 하나. 압전 재료 덩어리에 얹힌 굽은 거울이 빔을 한 방향으로 훑고, 도는 두 번째 거울이 다른 방향으로 훑습니다. 둘이 함께 주사 면을 그립니다."
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-2.alt"
+msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
+msgstr "투시도: 빛의 빔이 piezoelectric material이라고 적힌 덩어리의 굽은 단에 부딪히고, 기울어진 네모난 거울로 올라가, raster라고 적힌 점선 틀로 퍼집니다."
+
 #: hall-7/cave
 #. Name of a piece.
 msgctxt "piece.cave.name"
@@ -13744,144 +13882,6 @@ msgstr "벽 뒤로 가기"
 msgctxt "piece.cave.view.behind.hint"
 msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
 msgstr "프로젝터가 그림을 거울에 던지고, 거울이 그것을 화면 뒷면으로 꺾어 보냅니다. 안에 있는 누구도 그림자를 드리우지 않습니다."
-
-#: hall-7/retinal-display
-#. Name of a piece.
-msgctxt "piece.retinal-display.name"
-msgid "Virtual retinal display"
-msgstr "가상 망막 디스플레이"
-
-#: hall-7/retinal-display
-#. Other names the piece goes by.
-msgctxt "piece.retinal-display.aka"
-msgid "Retinal scan display"
-msgstr "망막 주사 디스플레이"
-
-#: hall-7/retinal-display
-#. The date of the piece, as its label gives it.
-msgctxt "piece.retinal-display.yearText"
-msgid "filed 1985, published 1986"
-msgstr "1985년 출원, 1986년 공개"
-
-#: hall-7/retinal-display
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.retinal-display.origin"
-msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
-msgstr "요시나카 가즈오, 일본 전기, 일본, 특허 출원. 1991년부터 워싱턴 대학교에서 뒤이은 비슷한 방식"
-
-#: hall-7/retinal-display
-#. Where this kind of display stands today.
-msgctxt "piece.retinal-display.statusNote"
-msgid "A few products, including eyewear aimed at people with low vision."
-msgstr "제품이 몇 가지 있고, 저시력자를 위한 안경형 기기도 있습니다."
-
-#: hall-7/retinal-display
-#. First sentence of the label.
-msgctxt "piece.retinal-display.lead"
-msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
-msgstr "화면이 없습니다. 눈동자를 지나며 주사하는 빛의 빔이, 눈 뒤쪽의 망막에 그림을 바로 그립니다."
-
-#: hall-7/retinal-display
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.retinal-display.how.1"
-msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
-msgstr "약한 빔이 수상관의 빔처럼 한 줄씩 훑지만, 향하는 곳은 눈 안입니다. 눈의 수정체가 광학계의 마지막 부품입니다. 눈 뒤쪽의 빛을 느끼는 층인 망막이 화면입니다."
-
-#: hall-7/retinal-display
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.retinal-display.how.2"
-msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
-msgstr "빛이 모두 눈으로 들어가므로, 이 디스플레이에는 빛이 아주 조금만 있으면 되고, 그러면서도 그림은 햇빛 속에서 볼 만큼 밝을 수 있습니다. 줄여야 할 패널이 없어서, 장치는 아주 작을 수 있습니다."
-
-#: hall-7/retinal-display
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.1"
-msgid "Is bright enough to show over a sunny scene"
-msgstr "햇빛이 비치는 풍경 위에 겹쳐 보여도 될 만큼 밝다"
-
-#: hall-7/retinal-display
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.2"
-msgid "Needs only very small optics"
-msgstr "아주 작은 광학계만 있으면 된다"
-
-#: hall-7/retinal-display
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.3"
-msgid "Is sold as an aid for people with low vision"
-msgstr "저시력자를 위한 보조 기기로 팔린다"
-
-#: hall-7/retinal-display
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.1"
-msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
-msgstr "빔이 눈동자로 들어가야 해서, 눈이 움직이면 그림을 놓칠 수 있다"
-
-#: hall-7/retinal-display
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.2"
-msgid "Has to stay far below the power that could harm the eye"
-msgstr "눈을 다치게 할 수 있는 세기보다 훨씬 낮게 머물러야 한다"
-
-#: hall-7/retinal-display
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.3"
-msgid "Is hard to get right, and few products exist"
-msgstr "제대로 만들기 어렵고, 제품이 드물다"
-
-#: hall-7/retinal-display
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.retinal-display.look"
-msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
-msgstr "모델은 4분의 1을 잘라 낸, 교실에서 쓰는 눈 모형입니다. 잘린 곳을 들여다보세요. 빔 한 줄기가 눈동자로 들어가고, 눈의 뒤쪽 벽에 그림이 한 줄씩 맺힙니다. 그림은 거꾸로입니다. 눈 안의 상은 모두 그렇습니다."
-
-#: hall-7/retinal-display
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.retinal-display.fact"
-msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
-msgstr "보통의 책상 위 화면에서 눈으로 들어오는 빛을 모두 더해도 백만분의 1와트가 되지 않습니다. 발광 다이오드 하나가 낼 수 있는 양에 견주면 작습니다."
-
-#: hall-7/retinal-display
-#. People section: what Kazuo Yoshinaka did. The names stand above this line.
-msgctxt "piece.retinal-display.people.1"
-msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
-msgstr "망막에 빛을 주사하는 디스플레이에 관한 일본 특허 출원에 발명자로 이름이 올라 있습니다. 이 출원은 일본 전기가 1985년에 냈고, 1986년에 공개되었습니다."
-
-#: hall-7/retinal-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.retinal-display.view.retina.label"
-msgid "Look in at the retina"
-msgstr "망막 들여다보기"
-
-#: hall-7/retinal-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.retinal-display.view.retina.hint"
-msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
-msgstr "화면이 없습니다. 빔은 눈동자로 들어가, 눈의 뒤쪽 벽에 거꾸로 선 그림을 그립니다."
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-1.caption"
-msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
-msgstr "블록 도해로 그린 가상 망막 디스플레이. 워싱턴 대학교의 1995년 특허에서. 빛은 변조되고, 가로와 세로로 주사되어, 눈 안으로 보내집니다. 눈의 수정체 자체가 그 빛을 망막에 모읍니다."
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-1.alt"
-msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
-msgstr "블록 도해: photon generator, modulator, scanner, projection optics라고 적힌 상자들이 눈 그림으로 이어지고, 위에는 시선 추적기가 있습니다. 두 번째 도해에는 영상 회로가 더해져 있습니다."
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-2.caption"
-msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
-msgstr "같은 특허에 나오는 스캐너 하나. 압전 재료 덩어리에 얹힌 굽은 거울이 빔을 한 방향으로 훑고, 도는 두 번째 거울이 다른 방향으로 훑습니다. 둘이 함께 주사 면을 그립니다."
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-2.alt"
-msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
-msgstr "투시도: 빛의 빔이 piezoelectric material이라고 적힌 덩어리의 굽은 단에 부딪히고, 기울어진 네모난 거울로 올라가, raster라고 적힌 점선 틀로 퍼집니다."
 
 #: hall-7/head-up
 #. Name of a piece.

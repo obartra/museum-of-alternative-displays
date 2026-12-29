@@ -13554,6 +13554,144 @@ msgctxt "piece.head-mounted.media.patent-1.alt"
 msgid "Line drawings: a side view of a head with a lens against the eye and a cone-shaped tube behind it, and a box-shaped mask with two round eyepieces."
 msgstr "線描圖：一個人頭的側面，一片透鏡貼著眼睛，後面是一支錐形的管子。還有一個盒形面罩的透視圖，上面有兩個圓形目鏡。"
 
+#: hall-7/retinal-display
+#. Name of a piece.
+msgctxt "piece.retinal-display.name"
+msgid "Virtual retinal display"
+msgstr "虛擬視網膜顯示器"
+
+#: hall-7/retinal-display
+#. Other names the piece goes by.
+msgctxt "piece.retinal-display.aka"
+msgid "Retinal scan display"
+msgstr "視網膜掃描顯示器"
+
+#: hall-7/retinal-display
+#. The date of the piece, as its label gives it.
+msgctxt "piece.retinal-display.yearText"
+msgid "filed 1985, published 1986"
+msgstr "1985年申請，1986年公開"
+
+#: hall-7/retinal-display
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.retinal-display.origin"
+msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
+msgstr "日本電氣公司（NEC）的Kazuo Yoshinaka，見於一份專利申請。1991年起，華盛頓大學也出現了類似的系統"
+
+#: hall-7/retinal-display
+#. Where this kind of display stands today.
+msgctxt "piece.retinal-display.statusNote"
+msgid "A few products, including eyewear aimed at people with low vision."
+msgstr "有少數幾種產品，其中包括面向低視能者的眼鏡。"
+
+#: hall-7/retinal-display
+#. First sentence of the label.
+msgctxt "piece.retinal-display.lead"
+msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
+msgstr "這裡沒有螢幕：一束光穿過瞳孔來回掃描，直接把畫面畫在眼底的視網膜上。"
+
+#: hall-7/retinal-display
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.retinal-display.how.1"
+msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
+msgstr "一束低功率的光一行一行地掃描，就像映像管裡的電子束，只不過它是射進眼睛裡的。眼睛的水晶體是這套光學系統的最後一個部件。視網膜是眼底那層感光的組織，它就是螢幕。"
+
+#: hall-7/retinal-display
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.retinal-display.how.2"
+msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
+msgstr "所有的光都進入眼睛，所以這種顯示器只需要很少的光，畫面的亮度卻仍然足以在日光下使用。沒有需要縮小的面板，硬體因此可以做得極小。"
+
+#: hall-7/retinal-display
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.1"
+msgid "Is bright enough to show over a sunny scene"
+msgstr "亮度足以疊加在陽光明媚的景物上顯示"
+
+#: hall-7/retinal-display
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.2"
+msgid "Needs only very small optics"
+msgstr "只需要很小的光學元件"
+
+#: hall-7/retinal-display
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.3"
+msgid "Is sold as an aid for people with low vision"
+msgstr "作為低視能者的輔助器具出售"
+
+#: hall-7/retinal-display
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.1"
+msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
+msgstr "眼睛一轉動，畫面就可能丟失，因為光束必須射進瞳孔"
+
+#: hall-7/retinal-display
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.2"
+msgid "Has to stay far below the power that could harm the eye"
+msgstr "功率必須遠遠低於可能傷害眼睛的水平"
+
+#: hall-7/retinal-display
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.3"
+msgid "Is hard to get right, and few products exist"
+msgstr "很難做好，現有的產品很少"
+
+#: hall-7/retinal-display
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.retinal-display.look"
+msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
+msgstr "模型是一個教學用的眼球模型，切掉了四分之一。往切口裡看。一束光穿過瞳孔射進去，畫面一行一行地在眼球的後壁上形成。畫面是上下顛倒的，眼睛裡成的每一個像都是這樣。"
+
+#: hall-7/retinal-display
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.retinal-display.fact"
+msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
+msgstr "從一台普通的桌上型螢幕進入一隻眼睛的全部光，加起來還不到百萬分之一瓦。和一顆發光二極體所能提供的光相比，這很少。"
+
+#: hall-7/retinal-display
+#. People section: what Kazuo Yoshinaka did. The names stand above this line.
+msgctxt "piece.retinal-display.people.1"
+msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
+msgstr "在一份日本專利申請中被列為發明人，這項申請針對一種把光掃描到視網膜上的顯示器，由NEC於1985年提交，1986年公開。"
+
+#: hall-7/retinal-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.retinal-display.view.retina.label"
+msgid "Look in at the retina"
+msgstr "往裡看視網膜"
+
+#: hall-7/retinal-display
+#. Line shown while the visitor is at that place.
+msgctxt "piece.retinal-display.view.retina.hint"
+msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
+msgstr "這裡沒有螢幕。光束穿過瞳孔射進去，把畫面上下顛倒地畫在眼球的後壁上。"
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-1.caption"
+msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
+msgstr "虛擬視網膜顯示器的框圖，出自華盛頓大學1995年的專利。光經過調變，沿橫向和縱向掃描，然後送進眼睛。把它聚焦到視網膜上的，是眼睛自己的水晶體。"
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-1.alt"
+msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
+msgstr "框圖：標著photon generator、modulator、scanner和projection optics的方框通向一隻眼睛的圖，上方是eye tracker。第二幅框圖裡多了視訊電路。"
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-2.caption"
+msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
+msgstr "同一項專利裡的一種掃描器。壓電材料塊上的一面曲面鏡讓光束沿一個方向掃描，第二面轉動的鏡子讓它沿另一個方向掃描。兩者合起來畫出光柵。"
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-2.alt"
+msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
+msgstr "透視圖：一束光打在一個方塊的弧形臺階上，方塊標著piezoelectric material。光向上射到一面傾斜的方形鏡子，再呈扇形射向一個標著raster的虛線框。"
+
 #: hall-7/cave
 #. Name of a piece.
 msgctxt "piece.cave.name"
@@ -13739,144 +13877,6 @@ msgstr "繞到牆後"
 msgctxt "piece.cave.view.behind.hint"
 msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
 msgstr "投影機把畫面投到一面反射鏡上，反射鏡再把它折到螢幕背面。裡面的人都不會投下影子。"
-
-#: hall-7/retinal-display
-#. Name of a piece.
-msgctxt "piece.retinal-display.name"
-msgid "Virtual retinal display"
-msgstr "虛擬視網膜顯示器"
-
-#: hall-7/retinal-display
-#. Other names the piece goes by.
-msgctxt "piece.retinal-display.aka"
-msgid "Retinal scan display"
-msgstr "視網膜掃描顯示器"
-
-#: hall-7/retinal-display
-#. The date of the piece, as its label gives it.
-msgctxt "piece.retinal-display.yearText"
-msgid "filed 1985, published 1986"
-msgstr "1985年申請，1986年公開"
-
-#: hall-7/retinal-display
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.retinal-display.origin"
-msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
-msgstr "日本電氣公司（NEC）的Kazuo Yoshinaka，見於一份專利申請。1991年起，華盛頓大學也出現了類似的系統"
-
-#: hall-7/retinal-display
-#. Where this kind of display stands today.
-msgctxt "piece.retinal-display.statusNote"
-msgid "A few products, including eyewear aimed at people with low vision."
-msgstr "有少數幾種產品，其中包括面向低視能者的眼鏡。"
-
-#: hall-7/retinal-display
-#. First sentence of the label.
-msgctxt "piece.retinal-display.lead"
-msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
-msgstr "這裡沒有螢幕：一束光穿過瞳孔來回掃描，直接把畫面畫在眼底的視網膜上。"
-
-#: hall-7/retinal-display
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.retinal-display.how.1"
-msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
-msgstr "一束低功率的光一行一行地掃描，就像映像管裡的電子束，只不過它是射進眼睛裡的。眼睛的水晶體是這套光學系統的最後一個部件。視網膜是眼底那層感光的組織，它就是螢幕。"
-
-#: hall-7/retinal-display
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.retinal-display.how.2"
-msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
-msgstr "所有的光都進入眼睛，所以這種顯示器只需要很少的光，畫面的亮度卻仍然足以在日光下使用。沒有需要縮小的面板，硬體因此可以做得極小。"
-
-#: hall-7/retinal-display
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.1"
-msgid "Is bright enough to show over a sunny scene"
-msgstr "亮度足以疊加在陽光明媚的景物上顯示"
-
-#: hall-7/retinal-display
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.2"
-msgid "Needs only very small optics"
-msgstr "只需要很小的光學元件"
-
-#: hall-7/retinal-display
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.3"
-msgid "Is sold as an aid for people with low vision"
-msgstr "作為低視能者的輔助器具出售"
-
-#: hall-7/retinal-display
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.1"
-msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
-msgstr "眼睛一轉動，畫面就可能丟失，因為光束必須射進瞳孔"
-
-#: hall-7/retinal-display
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.2"
-msgid "Has to stay far below the power that could harm the eye"
-msgstr "功率必須遠遠低於可能傷害眼睛的水平"
-
-#: hall-7/retinal-display
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.3"
-msgid "Is hard to get right, and few products exist"
-msgstr "很難做好，現有的產品很少"
-
-#: hall-7/retinal-display
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.retinal-display.look"
-msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
-msgstr "模型是一個教學用的眼球模型，切掉了四分之一。往切口裡看。一束光穿過瞳孔射進去，畫面一行一行地在眼球的後壁上形成。畫面是上下顛倒的，眼睛裡成的每一個像都是這樣。"
-
-#: hall-7/retinal-display
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.retinal-display.fact"
-msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
-msgstr "從一台普通的桌上型螢幕進入一隻眼睛的全部光，加起來還不到百萬分之一瓦。和一顆發光二極體所能提供的光相比，這很少。"
-
-#: hall-7/retinal-display
-#. People section: what Kazuo Yoshinaka did. The names stand above this line.
-msgctxt "piece.retinal-display.people.1"
-msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
-msgstr "在一份日本專利申請中被列為發明人，這項申請針對一種把光掃描到視網膜上的顯示器，由NEC於1985年提交，1986年公開。"
-
-#: hall-7/retinal-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.retinal-display.view.retina.label"
-msgid "Look in at the retina"
-msgstr "往裡看視網膜"
-
-#: hall-7/retinal-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.retinal-display.view.retina.hint"
-msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
-msgstr "這裡沒有螢幕。光束穿過瞳孔射進去，把畫面上下顛倒地畫在眼球的後壁上。"
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-1.caption"
-msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
-msgstr "虛擬視網膜顯示器的框圖，出自華盛頓大學1995年的專利。光經過調變，沿橫向和縱向掃描，然後送進眼睛。把它聚焦到視網膜上的，是眼睛自己的水晶體。"
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-1.alt"
-msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
-msgstr "框圖：標著photon generator、modulator、scanner和projection optics的方框通向一隻眼睛的圖，上方是eye tracker。第二幅框圖裡多了視訊電路。"
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-2.caption"
-msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
-msgstr "同一項專利裡的一種掃描器。壓電材料塊上的一面曲面鏡讓光束沿一個方向掃描，第二面轉動的鏡子讓它沿另一個方向掃描。兩者合起來畫出光柵。"
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-2.alt"
-msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
-msgstr "透視圖：一束光打在一個方塊的弧形臺階上，方塊標著piezoelectric material。光向上射到一面傾斜的方形鏡子，再呈扇形射向一個標著raster的虛線框。"
 
 #: hall-7/head-up
 #. Name of a piece.

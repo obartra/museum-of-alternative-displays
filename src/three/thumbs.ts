@@ -1,3 +1,4 @@
+import { lensReady } from './lens';
 import { Stage } from './stage';
 import { builders } from './models';
 import { pieceById } from '../data/pieces';
@@ -27,6 +28,7 @@ export function thumb(id: string, hallColour: string, lightsOn: boolean, size = 
         if (!make) return resolve('');
         stage.setPiece(id, make, hallColour, shot?.no ?? pieceById(id)?.hall);
         stage.setLights(lightsOn);
+        await lensReady();
         if (shot?.view) stage.look.goView(shot.view, viewsOf(id).find((v) => v.id === shot.view)?.kind === 'detail');
         else if (shot?.az !== undefined) stage.look.goTo(shot.az, shot.el ?? 10, shot.zoom ?? 1);
         const url = stage.snapshot();

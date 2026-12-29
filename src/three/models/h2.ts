@@ -1,5 +1,6 @@
 import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
-import { coloured, painted, under, type Paint } from '../scale';
+import { under } from '../lens';
+import { coloured, painted, type Paint } from '../scale';
 import { fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -891,7 +892,7 @@ export function nixie(): Built {
         tb.hot[d[i]].visible = true; tb.lit = d[i];
       });
     },
-  }, { unit: 0.0295 / 0.58, times: 7, real: nixieClock(0.0295 / 0.58), centre: [0, 0.98, 0], reach: [2.25, 0.5] });
+  }, { unit: 0.0295 / 0.58, times: 5, real: nixieClock(0.0295 / 0.58), centre: [0, 0.98, 0], reach: [2.25, 0.5] });
 }
 
 /** Vacuum fluorescent display: hot filaments in front, mesh grids, phosphor segments behind, all in a flat glass box. */
