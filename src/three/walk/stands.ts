@@ -406,7 +406,7 @@ export class Stands {
         await rehearse(this.renderer, this.scene, b.root, (draw) => { s.anchor.add(b.root); try { this.withLamp(bringing, draw); } finally { s.anchor.remove(b.root); } }, () => this.gone);
       } catch { /* the first frame builds the shaders instead */ }
       if (this.gone || s.state !== 'making') { shed(b.root); return; }
-      this.stand(s, { built: b, t: 2.6 }, !this.pictured(s));
+      this.stand(s, { built: b, t: 2.6 }, !this.pictured(s) || this.unseen);
       fetchRest();
     } catch (err) {
       console.error('the model did not start for', s.place.id, err);
@@ -414,6 +414,8 @@ export class Stands {
     } finally { this.busy = false; }
   }
 
+  /** Whether the hall still waits behind a picture of it: nobody would see one thing give way to another. */
+  unseen = false;
   /** Put a model on its block, at the moment of its own time that it had come to. `now`: at once, where there is no picture for it to come up from. */
   private stand(s: Stand, m: Made, now: boolean): void {
     s.built = m.built; s.state = 'live'; s.born = this.since - m.t;

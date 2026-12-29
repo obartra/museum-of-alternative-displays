@@ -230,11 +230,12 @@ export class Gallery {
    */
   async whole(): Promise<void> {
     // it has been waited for already
-    if (this.stood && !this.lost) return;
+    const first = this.o.start && plan.placeOf(this.o.start) ? this.o.start : undefined;
+    if (this.stood && !this.lost && (!first || this.stands.holds(first))) return;
     let until = performance.now() + 8000;
     await Promise.race([this.hall.ready.catch(() => undefined), new Promise((r) => setTimeout(r, 6000))]);
     this.hall.settle();
-    const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && !this.hall.hanging(16) && (!this.o.start || !plan.placeOf(this.o.start) || this.stands.holds(this.o.start)); };
+    const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && !this.hall.hanging(16) && (!first || this.stands.holds(first)); };
     while (this.here_ && (this.lost || !there()) && performance.now() < until) {
       const t = performance.now();
       await new Promise((r) => setTimeout(r, 50));
@@ -767,8 +768,8 @@ export class Gallery {
     const alive = !this.still && this.stands.lively;
     if (moved || seen || busy || turning || this.stands.fresh || this.hall.hanging() || this.glide || xr) this.owed = 4;
     // at rest, with nothing running and the light settled, there is nothing new to draw: spare the battery,
-    // and look again a few times a second in case a picture has arrived since
-    if (!force && !alive && --this.owed < 0 && ++this.beat % 20) return;
+    // and look again a few times a second in case a picture has arrived since. Behind the still picture nobody would see it
+    if (!force && !alive && --this.owed < 0 && (this.hidden || ++this.beat % 20)) return;
     if (this.hidden && this.before && !this.before.done()) { this.owed = Math.max(this.owed, 1); return; }
     this.stands.fresh = false;
     this.draw(alive);
@@ -837,7 +838,7 @@ export class Gallery {
   setLights(on: boolean): void { this.daylight.set(on, true); this.owed = 4; }
   get isPaused(): boolean { return this.paused; }
   /** Nobody sees the hall yet: a still picture is before it. Until the visitor walks in the models keep still, and it is drawn only when something in it has changed. */
-  set waiting(on: boolean) { this.hidden = on; this.canvas.inert = on; this.owed = 4; }
+  set waiting(on: boolean) { this.hidden = this.stands.unseen = on; this.canvas.inert = on; this.owed = 4; }
   private hidden = false;
   /** The picture before, on its way through the graphics card. Nothing waits for a picture that is not shown, and so nothing else keeps the page from sending off the next one: a slow card would still be busy with all of them when the visitor walks in. */
   private before?: Sent;

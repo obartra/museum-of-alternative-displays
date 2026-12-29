@@ -79,7 +79,7 @@ export function openNear(root: HTMLElement, o: NearOptions): Near {
     try {
       const got = await o.stepUp(id);
       if (mine !== turn) return;
-      look = got;
+      look = got; say.textContent = '';
       look.onTouch = () => { hint.style.opacity = '0'; };
       for (const b of views.querySelectorAll<HTMLButtonElement>('button')) b.disabled = !!b.dataset.view && !look.hasView(b.dataset.view);
       tell(HINT.turn);
@@ -87,8 +87,10 @@ export function openNear(root: HTMLElement, o: NearOptions): Near {
       if (mine !== turn) return;
       tell('');
       say.textContent = t('stage.fail.load');
-      // the line may come back while the visitor is still here
-      window.addEventListener('online', () => { if (mine === turn) { say.textContent = ''; void run(id, mine); } }, { once: true });
+      // the line, or whatever else held it up, may come back while the visitor is still here
+      const again = () => { clearTimeout(soon); window.removeEventListener('online', again); if (mine === turn) void run(id, mine); };
+      const soon = setTimeout(again, 15_000);
+      window.addEventListener('online', again);
     }
   };
 
