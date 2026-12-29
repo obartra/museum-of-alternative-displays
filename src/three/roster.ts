@@ -11,6 +11,8 @@ export type Maker = () => Built;
 export const makerOf = async (id: string): Promise<Maker> => {
   const get = files[id];
   if (!get) throw new Error(`no model of ${id}`);
+  // a request can fail once on a phone's line and work a moment later
+  for (const wait of [300, 1200]) try { return await get(); } catch { await new Promise((r) => setTimeout(r, wait)); }
   return get();
 };
 
