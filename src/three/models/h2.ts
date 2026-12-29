@@ -1966,8 +1966,8 @@ export function newsZipper(): Built {
     new THREE.BoxGeometry(0.024, 0.02, 0.082).translate(BX0 + sign * 0.88, TY - 0.06, TZ - 0.128),
   ]);
   // the grommets in the stand that the leads of the lamps and of the motor come up through
-  for (const [x, z] of [[CX - 1.84, -0.22], [CX - 0.565, TZ - 0.035]]) bridge.push(grommet(0.012, 0, 0, 0).geometry.toNonIndexed().translate(x, 0, z));
-  root.add(new THREE.Mesh(G.merge(bridge), M.steel(1)));
+  const rings = [[CX - 1.84, -0.22], [CX - 0.565, TZ - 0.035]].map(([x, z]) => grommet(0.012, 0, 0, 0).geometry.translate(x, 0, z));
+  root.add(new THREE.Mesh(G.merge([...bridge, ...rings]), M.steel(1)));
   const brushes = new Swarm(G.merge([
     new THREE.BoxGeometry(0.006, 0.174, 0.006).translate(0, 0.023, 0),
     new THREE.BoxGeometry(0.013, 0.008, 0.009).translate(0, -0.068, 0),
