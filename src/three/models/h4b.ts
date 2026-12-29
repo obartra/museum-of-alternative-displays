@@ -197,11 +197,12 @@ export function cameraObscura(): Built {
       if (!painted && land) paint();
       // the disc rests with the small hole over the opening, turns the lens into its place, rests there, and turns back
       // At night the lens turns into place and stays: through the small hole the lamps of the town are too faint to see
-      const at = t % 18, k = Math.max(ease((at - 9) / 1.4) - ease((at - 16.6) / 1.4), ease(1 - lights));
+      const at = t % 18, turn = ease((at - 9) / 1.4) - ease((at - 16.6) / 1.4), night = ease(1 - lights), k = Math.max(turn, night);
       disc.rotation.z = k * Math.PI;
       // the small hole leaves the opening early in the turn, and the lens comes over it late: between the two the chamber is shut.
       // By day the eye makes up for much of the difference between the two openings. By night it can not: the small hole passes a few hundredths of what the lens does
-      const hole = 1 - ease((k - 0.1) / 0.06), glass = ease((k - 0.72) / 0.28), e = lights * lights * (3 - 2 * lights);
+      // That is for the disc as a hand turns it. A dusk is a slow one: there the one opening gives way to the other with the light, and the picture is never lost
+      const hole = (1 - ease((turn - 0.1) / 0.06)) * (1 - night), glass = Math.max(ease((turn - 0.72) / 0.28), night), e = lights * lights * (3 - 2 * lights);
       u.uL.value = e; u.uGain.value = 0.62 * hole + 1.02 * glass; u.uNight.value = 0.04 * hole + glass; u.uBlur.value = glass > 0 ? 2.3 * (1 - glass) * (1 - glass) : 2.3;
       day.color.setRGB(2.6 * e, 2.7 * e, 2.9 * e);
       // from outside, the roof and the nearer side wall are away. Inside, the chamber is whole and the bundle of light is not drawn across the view

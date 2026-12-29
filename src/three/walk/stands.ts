@@ -1,6 +1,7 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { THREE, footprint, ownLamps, type Built } from '../kit';
+import { THREE, ownLamps, type Built } from '../kit';
 import { builders } from '../models';
+import { seat, shed, type Made, type Pool } from '../pool';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, places, type Place } from './plan';
 import { glows } from './glows';
@@ -31,39 +32,6 @@ export const SHEET = { cols: 5, rows: Math.ceil(places.length / 5) };
  */
 export const cutout = (id: string, day: boolean) => `./cutouts/${id}-${day ? 'day' : 'night'}.webp`;
 export const sheetOf = (day: boolean) => `./cutouts/far-${day ? 'day' : 'night'}.webp`;
-
-/**
- * Scale a model to the top of its block and set it down there. The same rule as the stand of the single
- * room, so a piece is the same size in both. Keep in step with `Stage.setPiece`.
- */
-export function seat(b: Built): void {
-  const root = b.root;
-  const box = footprint(root);
-  const size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-  const s = Math.min(1.95 / Math.max(size.x, size.z, 0.001), 1.5 / Math.max(size.y, 0.001));
-  root.scale.setScalar(s);
-  root.position.set(-c.x * s, -box.min.y * s + TOP, -c.z * s);
-  root.traverse((o) => {
-    const m = o as THREE.Mesh;
-    if (!m.isMesh) return;
-    const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
-    const solid = !mat.transparent && mat.blending === THREE.NormalBlending && mat.colorWrite && !m.userData.noShadow;
-    m.castShadow = solid; m.receiveShadow = solid;
-  });
-}
-
-/** Let go of everything a model holds on the graphics card. Keep in step with `Stage.clear`. */
-export function shed(root: THREE.Object3D): void {
-  root.traverse((o) => {
-    const m = o as THREE.Mesh;
-    m.geometry?.dispose?.();
-    const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
-    for (const mat of mats as THREE.Material[]) {
-      for (const v of Object.values(mat)) if (v && (v as THREE.Texture).isTexture) (v as THREE.Texture).dispose();
-      mat.dispose();
-    }
-  });
-}
 
 /** Flat rectangles gathered into one mesh, each with its own corner of one picture. */
 class Quads {
@@ -125,6 +93,8 @@ interface Stand {
   fade: number;
   born: number;
   dist: number;
+  /** Out of the way of someone looking closely at the piece next to it. */
+  aside: boolean;
 }
 
 export interface Viewer {
@@ -138,6 +108,8 @@ export interface Viewer {
   /** Seconds of the pieces' own time, which stands still when paused. */
   clock: number;
   camera: THREE.Camera;
+  /** The piece being looked at up close, and the place it is being looked at from. */
+  close?: { id: string; view?: string };
 }
 
 export interface StandsOptions {
@@ -179,7 +151,7 @@ export class Stands {
   /** Two lamps that are always in the scene, and off unless a live piece brings its own: what a piece that lights itself adds, one of these gives up in turn. */
   private spare = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 1, 1); return l; });
 
-  constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, private camera: THREE.Camera, private o: StandsOptions) {
+  constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, private camera: THREE.Camera, private pool: Pool, private o: StandsOptions) {
     this.spare.forEach((l) => this.scene.add(l));
     const n = places.length, tall = TOP - 0.03 - FLOOR;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3();
@@ -249,7 +221,7 @@ export class Stands {
       const shade = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, alphaTest: 0.5, side: THREE.DoubleSide }));
       shade.position.copy(card.position); shade.rotation.y = sunYaw; shade.castShadow = true; shade.visible = false;
       this.group.add(card, shade);
-      const stand: Stand = { place: p, anchor, card, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0 };
+      const stand: Stand = { place: p, anchor, card, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, aside: false };
       this.byId.set(p.id, stand);
       return stand;
     });
@@ -366,14 +338,6 @@ export class Stands {
     this.fresh = true;
   }
 
-  /** The last few pieces that left the walk's reach, kept as they were instead of thrown away: turning back to one is then instant, not a second loading. */
-  private kept = new Map<string, Built>();
-  private keep(id: string, b: Built): void {
-    this.kept.delete(id); this.kept.set(id, b);
-    const cap = Math.max(2, Math.round(this.o.cap * 0.6));
-    while (this.kept.size > cap) { const [oldest, old] = this.kept.entries().next().value!; this.kept.delete(oldest); shed(old.root); }
-  }
-
   /** Whether a piece has a picture to show while its model is away. */
   private pictured(s: Stand): boolean { return s.card.material.uniforms.tDay.value !== this.blank; }
 
@@ -384,32 +348,62 @@ export class Stands {
       // one turn of the page first, so that two models are never made in the same frame
       await new Promise((r) => setTimeout(r, 0));
       if (this.gone) return;
-      const cached = this.kept.get(s.place.id);
-      if (cached) {
-        this.kept.delete(s.place.id);
-        const bringing = ownLamps(cached.root);
-        s.built = cached; s.state = 'live'; s.born = this.since - 2.6;
-        s.anchor.add(cached.root);
-        if (bringing) this.lamp(bringing);
-        if (!this.pictured(s)) s.fade = 0;
-        this.stale = true; this.fresh = true;
-        return;
-      }
+      const made = this.pool.take(s.place.id);
+      if (made) return this.stand(s, made, !this.pictured(s));
       const b = builders[s.place.id]();
       seat(b);
       b.update?.({ t: 2.6, lights: this.uL.value, camera: this.camera });
       const bringing = ownLamps(b.root);
       try { await this.withLamp(bringing, () => this.renderer.compileAsync(b.root, this.camera, this.scene)); } catch { /* the first frame builds the shaders instead */ }
       if (this.gone || s.state !== 'making') { shed(b.root); return; }
-      s.built = b; s.state = 'live'; s.born = this.since - 2.6;
-      s.anchor.add(b.root);
-      if (bringing) this.lamp(bringing);
-      if (!this.pictured(s)) s.fade = 0;
-      this.stale = true; this.fresh = true;
+      this.stand(s, { built: b, t: 2.6 }, !this.pictured(s));
     } catch (err) {
       console.error('the model did not start for', s.place.id, err);
       s.state = 'still';
     } finally { this.busy = false; }
+  }
+
+  /** Put a model on its block, at the moment of its own time that it had come to. `now`: at once, where there is no picture for it to come up from. */
+  private stand(s: Stand, m: Made, now: boolean): void {
+    s.built = m.built; s.state = 'live'; s.born = this.since - m.t;
+    s.anchor.add(m.built.root);
+    const bringing = ownLamps(m.built.root);
+    if (bringing) this.lamp(bringing);
+    if (now) s.fade = 0;
+    this.stale = true; this.fresh = true;
+  }
+  /** Take a model off its block, for whoever has a use for it now. */
+  private lift(s: Stand): Made {
+    const built = s.built!, bringing = ownLamps(built.root);
+    if (bringing) this.unlamp(bringing);
+    s.anchor.remove(built.root); s.built = undefined; s.state = 'still'; s.fade = 1; this.stale = true;
+    built.root.visible = true;
+    return { built, t: this.since - s.born };
+  }
+
+  /** Whether the model of this piece is on its block. */
+  holds(id: string): boolean { return !!this.byId.get(id)?.built; }
+  /** How far the model of this piece is into its own time. */
+  clockOf(id: string): number | undefined { const s = this.byId.get(id); return s?.built && this.since - s.born; }
+  /** Hand the model of this piece over to the room of a single piece. */
+  give(id: string): Made | undefined { const s = this.byId.get(id); return s?.built ? this.lift(s) : undefined; }
+  /** Someone comes back to a piece whose model is made: it is on its block when they arrive. */
+  greet(id: string): void { const s = this.byId.get(id), m = s && !s.built ? this.pool.take(id) : undefined; if (s && m) this.stand(s, m, true); }
+  /** The model of the piece the visitor stands in front of, as soon as it is on its block. */
+  async ready(id: string): Promise<Built> {
+    const s = this.byId.get(id)!;
+    for (let tries = 0; !this.gone && tries < 3; ) {
+      if (s.built && s.state === 'live') return s.built;
+      if (s.state === 'still' && !this.busy) { tries++; await this.make(s); } else await new Promise((r) => setTimeout(r, 40));
+    }
+    throw new Error(`no model of ${id}`);
+  }
+  /** The light a piece throws on its own block in the dark, for as long as it is looked at up close. One of the spare lamps gives it. */
+  glow(id: string | undefined, strength = 0): void {
+    const l = this.spare[1], s = id ? this.byId.get(id) : undefined, colour = s?.built?.glow;
+    l.intensity = colour !== undefined ? strength : 0;
+    if (!s || colour === undefined) return;
+    l.distance = 9; l.decay = 1.4; l.color.set(colour); l.position.set(s.place.x, 2.2, s.place.z - s.place.side * 1.5);
   }
 
   /** One of the spare lamps goes dark for each lamp a live piece brings, and comes back when it leaves, so the count in the scene stays two. */
@@ -426,7 +420,7 @@ export class Stands {
   private unlamp(n: number): void { this.lampsOut = Math.max(0, this.lampsOut - n); this.spare.forEach((l, i) => { l.visible = i >= this.lampsOut; }); }
 
   private drop(s: Stand): void {
-    if (s.built) { const bringing = ownLamps(s.built.root); if (bringing) this.unlamp(bringing); s.anchor.remove(s.built.root); this.keep(s.place.id, s.built); s.built = undefined; }
+    if (s.built) { const m = this.lift(s); this.pool.put(s.place.id, m.built, m.t); }
     s.state = 'still'; s.fade = 1;
     this.stale = true;
   }
@@ -484,13 +478,15 @@ export class Stands {
         if (s.fade === to) this.stale = true;
       }
       if (s.state === 'leaving' && s.fade === 1) this.drop(s);
-      const show = has && s.fade > 0;
+      const aside = !!v.close && s.place.id !== v.close.id && this.between(s.place, v);
+      if (aside !== s.aside) { s.aside = aside; this.stale = true; busy = true; }
+      const show = has && s.fade > 0 && !aside;
       s.card.visible = show; s.shade.visible = show && !s.built;
       if (s.built) {
-        s.built.root.visible = s.fade < 1;
+        s.built.root.visible = s.fade < 1 && !aside;
         // a piece behind the visitor's back keeps its place in time but is not redrawn
         this.toEye.set(s.place.x - v.eye.x, 0, s.place.z - v.eye.z);
-        s.built.update?.({ t: v.clock - s.born, lights: v.L, camera: v.camera });
+        s.built.update?.({ t: v.clock - s.born, lights: v.L, camera: v.camera, view: v.close?.id === s.place.id ? v.close.view : undefined });
       }
       if (!show) continue;
       const k = s.fade * s.fade * (3 - 2 * s.fade);
@@ -513,6 +509,15 @@ export class Stands {
     return busy || this.stands.some((s) => s.state === 'making');
   }
 
+  /** Whether a block stands between someone looking closely at a piece and that piece, or right where they are. */
+  private between(p: Place, v: Viewer): boolean {
+    const at = this.byId.get(v.close!.id)!.place, dx = v.eye.x - at.x, dz = v.eye.z - at.z, len = dx * dx + dz * dz;
+    const k = len > 0 ? Math.min(1, Math.max(0, ((p.x - at.x) * dx + (p.z - at.z) * dz) / len)) : 0;
+    return Math.hypot(at.x + dx * k - p.x, at.z + dz * k - p.z) < 1.5;
+  }
+
+  /** A model is being made. */
+  get making(): boolean { return this.busy; }
   /** Whether any model is running: if so there is always something moving to draw. */
   get lively(): boolean { return this.stands.some((s) => s.built); }
   /** Count attached models, including those fading out, not the empty anchors on all blocks. */
@@ -552,8 +557,6 @@ export class Stands {
 
   dispose(): void {
     this.gone = true;
-    for (const b of this.kept.values()) shed(b.root);
-    this.kept.clear();
     for (const s of this.stands) {
       if (s.built) shed(s.built.root);
       s.near.day?.dispose(); s.near.night?.dispose();

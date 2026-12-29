@@ -1,11 +1,13 @@
 import { restSky } from '../../daylight';
 import { halls } from '../../data/halls';
 import { pieces } from '../../data/pieces';
+import { Engine } from '../engine';
 import { THREE } from '../kit';
 import { builders } from '../models';
 import { Gallery, type GalleryOptions } from './gallery';
 import * as plan from './plan';
-import { CARD, SHEET, VIEWS, cutout, seat, shed } from './stands';
+import { seat, shed } from '../pool';
+import { CARD, SHEET, VIEWS, cutout } from './stands';
 
 /**
  * The workshop behind the walk, not a part of the museum: `scripts/cutouts.mjs` opens it and saves what it makes.
@@ -45,7 +47,7 @@ let studio: Gallery | undefined;
 /** The hall the pieces are photographed in. It is never shown: only its lights, its shadows and its blocks are wanted. */
 function hall(): Gallery {
   if (studio) return studio;
-  studio = new Gallery(document.createElement('canvas'), options(true));
+  studio = new Gallery(new Engine(), options(true));
   return studio;
 }
 
@@ -134,10 +136,11 @@ export async function sheet(day: boolean): Promise<string> {
 export async function still(day: boolean, w = 1600, h = 900, reference = false): Promise<[string, string]> {
   const box = document.createElement('div');
   box.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;opacity:0;pointer-events:none`;
-  const canvas = document.createElement('canvas');
+  const on = new Engine(), canvas = on.canvas;
   canvas.style.cssText = 'display:block;width:100%;height:100%';
-  box.append(canvas); document.body.append(box);
-  const g = new Gallery(canvas, options(day));
+  document.body.append(box);
+  const g = new Gallery(on, options(day));
+  g.attach(box);
   try {
     await g.hall.ready;
     // wait for the models nearest the door, and for the pictures of everything else, to arrive and settle
@@ -162,7 +165,7 @@ export async function still(day: boolean, w = 1600, h = 900, reference = false):
     hx.drawImage(canvas, 0, 0, w / 2, h / 2);
     return [big, half.toDataURL('image/webp', 0.84)];
   } finally {
-    g.dispose(); box.remove();
+    g.dispose(); on.renderer.dispose(); box.remove();
   }
 }
 

@@ -18,8 +18,6 @@ export interface Room {
   /** Height the camera looks at, and how far back it stands compared with the original hall. */
   targetY: number;
   reach: number;
-  /** A room with real walls: the camera can pass through them, so nothing turns by itself. */
-  walled: boolean;
   /** Told where the camera is, so that what hangs on a wall can go when the wall is looked through from behind. */
   seenFrom?: (camera: THREE.Camera) => void;
   /** Whatever the room has to draw for itself before each picture: here, what a polished floor mirrors. */
@@ -417,7 +415,7 @@ function house(): Room {
 
   const local = new THREE.Vector3();
   return {
-    group: g, targetY: 0.42, reach: 1.3, walled: true, surroundings: around, glow: { at: [0, 2.2, 1.5], gain: 0.11 },
+    group: g, targetY: 0.42, reach: 1.3, surroundings: around, glow: { at: [0, 2.2, 1.5], gain: 0.11 },
     headroom: FLOOR + TALL - 0.32, ready: out.ready, settle: out.settle,
     prepare: mirrored.prepare, dispose: () => { mirrored.dispose(); seen.texture.dispose(); },
     seenFrom: (camera) => { out.walk(camera.position.x, camera.position.y - 1.2, camera.position.z - 3); walls.forEach((w, i) => { w.wall.updateMatrixWorld(); const indoors = w.wall.worldToLocal(local.copy(camera.position)).z > 0.02; w.fit.visible = indoors; terraces[i].visible = !indoors; }); },

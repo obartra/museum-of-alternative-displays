@@ -77,10 +77,13 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/three/models/h1.ts` to `h7.ts` | One model builder per piece. |
 | `src/three/kit.ts` | Materials and shapes shared by every model: glass, finishes, eased edges, glow, and portals for things seen through other things. |
 | `src/three/parts.ts` | Small hardware: screws, louvres, knobs, feet, lenses, posts, breadboards. |
-| `src/three/stage.ts` | The renderer, the camera and the piece on show. |
+| `src/three/engine.ts` | The one 3D engine of the site: a canvas, a renderer and the models already made (`pool.ts`). The walk and the page of a piece take turns with it, so what one has compiled and any model it has made is there for the other. |
+| `src/three/look.ts` | How a piece is turned, zoomed and looked at from its own places, on its page and up close in the hall alike. |
+| `src/three/stage.ts` | The room of a single piece, and the piece on show in it. |
 | `src/three/room.ts` | The room around the piece: glazed walls, the mirroring floor, the cast block, and the sun and moon that light it. |
 | `src/walk.ts` | The page round the walk: the plan of the hall, the line that says where the visitor is, the buttons that do what the keys do. |
-| `src/three/walk/` | The long hall and the visitor in it. `plan.ts` is the floor plan and the way round the blocks, `hall.ts` the building, `stands.ts` the blocks and what stands on them, `gallery.ts` the renderer and the walking, `vr.ts` the headset. |
+| `src/near.ts` | What lies over the picture while the visitor is up close to a piece in the hall. |
+| `src/three/walk/` | The long hall and the visitor in it. `plan.ts` is the floor plan and the way round the blocks, `hall.ts` the building, `stands.ts` the blocks and what stands on them, `gallery.ts` the walking and the stepping up to a piece, `vr.ts` the headset. |
 | `public/cutouts/` | Each piece photographed alone on its block from three sides, by day and by night, and a sheet of the same pictures small. In the walk only the few pieces nearest the visitor are models. The rest are these pictures, stood upright and turned to the visitor. Made by `scripts/cutouts.mjs`, with `public/walk-*.webp`, the hall from its door. |
 | `src/three/ar.ts` | A piece in the visitor's own room: built again at table size and shown through the browser's own room view (WebXR), where there is one. |
 | `src/three/vista.ts` | What the windows look out on: the sky, and Manresa with Montserrat behind it. The land is three small pictures in `src/three/window/`, put together again for the hour, with traffic, mist and lamps. |

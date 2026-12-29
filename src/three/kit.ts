@@ -659,4 +659,14 @@ export function ownLamps(root: THREE.Object3D): number {
   return n;
 }
 
+/**
+ * A sun whose shadow map covers only a part of a building says so with a shadow stronger than 1: then whatever lies
+ * outside the map is in the shade and not, as three.js has it, in full sun with no roof over it. See the hall's `focus`.
+ * It is written here, where every model starts, so that nothing is ever compiled without it.
+ */
+{
+  const key = 'shadowmap_pars_fragment', was = THREE.ShaderChunk[key];
+  THREE.ShaderChunk[key] = was.replaceAll('float shadow = 1.0;', 'float shadow = shadowIntensity > 1.0 ? 0.0 : 1.0;').replaceAll('mix( 1.0, shadow, shadowIntensity )', 'mix( 1.0, shadow, min( shadowIntensity, 1.0 ) )');
+}
+
 export { THREE };

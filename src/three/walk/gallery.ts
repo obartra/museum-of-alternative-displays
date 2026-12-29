@@ -1,5 +1,7 @@
 import { Daylight } from '../../daylight';
 import { THREE } from '../kit';
+import { engine, type Engine } from '../engine';
+import { Look } from '../look';
 import { OUTSIDE, TOP } from '../room';
 import { decalAt } from './decals';
 import { buildHall, type Hall, type Sign } from './hall';
@@ -10,8 +12,10 @@ import { enterVR, type VR } from './vr';
 import { ROUTE_MS, WARMUP_MS, completeRoute, routeClock, routePose, summarise } from './benchmark';
 
 /**
- * The hall and a visitor in it. One renderer, one loop, and a visitor who walks, turns, looks about and can be
- * carried quickly to any piece. Everything about the page round the picture is left to whoever opens it.
+ * The hall and a visitor in it. One loop, and a visitor who walks, turns, looks about and can be carried quickly to any
+ * piece, and who can step up to the piece in front of them and turn it, just as in the room of a single piece (look.ts).
+ * It draws with the engine that room draws with too (engine.ts), and stays as it was while that room is on the screen.
+ * Everything about the page round the picture is left to whoever opens it.
  */
 export interface Where { hall: number; piece?: string }
 export interface GalleryOptions {
@@ -49,6 +53,10 @@ export interface GalleryOptions {
 }
 
 const WALK = 1.6, RUN = 4.3, TURN = 1.25;
+/** How a piece is looked at up close: with a wider lens than in a room of its own, and so from nearer, since there is another row of blocks across the aisle. */
+const CLOSE = { targetY: 0.42, reach: 1.05, reachTall: 1.36, fov: 44 };
+/** How long the visitor takes to step up to a piece, or back, in seconds, and how near the camera may come to a wall. */
+const STEP_UP = 0.85, SHY = 0.3;
 /** How many times nearer the lens can bring things than they stand. */
 const ZOOM = 4;
 const wrap = (a: number) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
@@ -67,9 +75,18 @@ export class Gallery {
   private witness = new THREE.PerspectiveCamera();
   readonly hall: Hall;
   readonly stands: Stands;
+  readonly canvas: HTMLCanvasElement;
   private pmrem: THREE.PMREMGenerator;
   private around: THREE.WebGLRenderTarget;
   private ro: ResizeObserver;
+  private here_ = false;
+
+  /** The piece the visitor has stepped up to or is stepping back from, how far along they are, 0 to 1, and which way. */
+  private close?: { place: plan.Place; t: number; way: 1 | -1 };
+  /** How that piece is turned and looked at. */
+  readonly look: Look;
+  /** The eye that sees it: the visitor's own on the way there, and then the look's, carried over to where the block stands. */
+  private near = new THREE.PerspectiveCamera(50, 1, 0.1, 900);
 
   // the visitor
   x = plan.DOOR.x; z = plan.DOOR.z; yaw = plan.DOOR.yaw; pitch = 0;
@@ -129,13 +146,9 @@ export class Gallery {
     width: number; height: number; lights: number; pixelRatio: number;
   };
 
-  constructor(readonly canvas: HTMLCanvasElement, private o: GalleryOptions) {
-    // the stencil buffer is what lets a reflection show only inside its pane, and a scene only through its lens
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true, powerPreference: 'high-performance' });
-    this.renderer.toneMapping = THREE.NeutralToneMapping;
-    this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFShadowMap;
-    this.renderer.shadowMap.autoUpdate = false;
+  constructor(private engine: Engine, private o: GalleryOptions) {
+    this.canvas = engine.canvas;
+    this.renderer = engine.renderer;
     this.daylight = new Daylight(o.lights);
     this.paused = o.calm;
 
@@ -150,30 +163,159 @@ export class Gallery {
     this.scene.add(this.rig);
     // a laptop with little memory runs fewer models than a desk machine
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
-    this.stands = new Stands(this.renderer, this.scene, this.witness, { lite: o.lite, cap: o.lite ? 3 : memory <= 4 ? 6 : 8, names: o.names, makers: o.makers, signs: o.signs, display: o.display, text: o.text, sunward: this.hall.sunward });
+    this.stands = new Stands(this.renderer, this.scene, this.witness, engine.pool, { lite: o.lite, cap: o.lite ? 3 : memory <= 4 ? 6 : 8, names: o.names, makers: o.makers, signs: o.signs, display: o.display, text: o.text, sunward: this.hall.sunward });
     this.scene.add(this.stands.group, this.stands.models);
 
-    const start = o.start ? plan.placeOf(o.start) : undefined;
-    this.resize();
-    if (start) this.put(plan.standing(start, this.back), this.tilt());
-    this.pose();
-    this.locate();
-
-    canvas.style.touchAction = 'pan-y';
-    canvas.addEventListener('pointerdown', this.onDown);
-    canvas.addEventListener('pointermove', this.onMove);
-    canvas.addEventListener('pointerup', this.onUp);
-    canvas.addEventListener('pointercancel', this.onCancel);
-    canvas.addEventListener('wheel', this.onWheel, { passive: false });
-    window.addEventListener('scroll', this.onScroll, { passive: true });
-    canvas.addEventListener('keydown', this.onKey);
-    canvas.addEventListener('keyup', this.onKeyUp);
-    canvas.addEventListener('blur', this.onBlur);
-    canvas.addEventListener('webglcontextlost', this.onLost);
+    this.look = new Look(CLOSE, this.canvas);
+    this.look.onMove = () => { this.owed = 4; };
     this.ro = new ResizeObserver(() => this.resize());
-    if (canvas.parentElement) this.ro.observe(canvas.parentElement);
+    this.arrive();
     // the land outside arrives a moment after the walls: draw it coming in
     void this.hall.ready.then(() => { this.owed = 70; });
+  }
+
+  /** Stand the visitor where this visit begins: in front of a piece, or at the door. */
+  private arrive(): void {
+    const start = this.o.start ? plan.placeOf(this.o.start) : undefined;
+    if (start) { this.stands.greet(start.id); this.put(plan.standing(start, this.back), this.tilt()); } else this.put(plan.DOOR);
+    this.pose();
+    this.here = { hall: 0 };
+    this.locate();
+  }
+
+  /** The same hall for another visit: someone else is told what happens in it, and the visitor stands where they begin. */
+  again(o: GalleryOptions): void {
+    this.o = o; this.touched = false; this.stops = undefined; this.aimed = -1; this.paused = o.calm;
+    this.zoomTo(1, true);
+    this.daylight.set(o.lights, true);
+    this.arrive();
+  }
+
+  /** Come up in this box: the canvas goes into it, before what is there, and the engine is the hall's until someone else takes it. */
+  attach(into: HTMLElement): void {
+    this.engine.use(this, 'walk__gl');
+    into.prepend(this.canvas);
+    if (!this.here_) {
+      this.here_ = true;
+      const c = this.canvas;
+      c.addEventListener('pointerdown', this.onDown); c.addEventListener('pointermove', this.onMove); c.addEventListener('pointerup', this.onUp); c.addEventListener('pointercancel', this.onCancel);
+      c.addEventListener('wheel', this.onWheel, { passive: false });
+      window.addEventListener('scroll', this.onScroll, { passive: true });
+      c.addEventListener('keydown', this.onKey); c.addEventListener('keyup', this.onKeyUp); c.addEventListener('blur', this.onBlur);
+      c.addEventListener('webglcontextlost', this.onLost);
+    }
+    this.canvas.style.touchAction = 'pan-y';
+    this.ro.disconnect(); this.ro.observe(into);
+    this.stands.stale = true;
+    const was = this.back;
+    this.resize();
+    // the window is only known now: stand as far back as it asks for
+    const p = this.here.piece ? plan.placeOf(this.here.piece) : undefined;
+    if (p && was !== this.back) { this.put(plan.standing(p, this.back), this.tilt()); this.pose(); }
+  }
+  /** Have the shaders of the hall built off the main thread where the browser can, so that the first picture does not hold up the page. */
+  async warm(): Promise<void> {
+    try { await this.renderer.compileAsync(this.scene, this.camera); } catch { /* the first picture builds them instead */ }
+  }
+  /**
+   * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model nearest
+   * the visitor. Until then the page shows its still picture of the hall. On a slow line that is not for ever.
+   */
+  async whole(): Promise<void> {
+    const until = performance.now() + 8000;
+    await Promise.race([this.hall.ready.catch(() => undefined), new Promise((r) => setTimeout(r, 6000))]);
+    this.hall.settle();
+    const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && (this.o.start && plan.placeOf(this.o.start) ? this.stands.holds(this.o.start) : c.live > 0); };
+    while (this.here_ && this.running && !there() && performance.now() < until) await new Promise((r) => setTimeout(r, 50));
+    // at the door, begin with the very cut that the still picture has in this window: it was taken from there, 16 to 9, with a lens of 50 degrees
+    if (this.o.start || this.o.calm || this.touched || this.glide) return;
+    const tan = (deg: number) => Math.tan(THREE.MathUtils.degToRad(deg / 2));
+    this.zoom = tan(this.baseFov) / (tan(50) * Math.min(1, 16 / 9 / this.camera.aspect)); this.opened = performance.now() + 450; this.lens(); this.owed = 4;
+  }
+  /** Until when the lens stays as the still picture has it. After that it comes back gently, once. */
+  private opened = 0;
+
+  /** Leave the canvas to someone else. The hall stays as it is, and draws nothing. */
+  rest(): void {
+    if (!this.here_) return;
+    this.here_ = false;
+    this.endBenchmark('interrupted');
+    this.vr?.end();
+    this.running = false; this.renderer.setAnimationLoop(null);
+    this.letClose();
+    this.keys.clear(); this.at.clear(); this.held = { go: 0, turn: 0 }; this.drag = undefined; this.twin = undefined; this.glide = undefined; this.free = false; this.tapped = undefined;
+    this.ro.disconnect();
+    const c = this.canvas;
+    c.removeEventListener('pointerdown', this.onDown); c.removeEventListener('pointermove', this.onMove); c.removeEventListener('pointerup', this.onUp); c.removeEventListener('pointercancel', this.onCancel);
+    c.removeEventListener('wheel', this.onWheel);
+    window.removeEventListener('scroll', this.onScroll);
+    c.removeEventListener('keydown', this.onKey); c.removeEventListener('keyup', this.onKeyUp); c.removeEventListener('blur', this.onBlur); c.removeEventListener('webglcontextlost', this.onLost);
+    c.remove();
+  }
+
+  // ---------- up close ----------
+
+  /** The piece the visitor has stepped up to, if any. */
+  get closeTo(): string | undefined { return this.close && this.close.way > 0 ? this.close.place.id : undefined; }
+
+  private asked = '';
+  /** Step up to a piece: from here on every hand on the picture turns it. Resolves once its model is there to be turned. */
+  async stepUp(id: string): Promise<void> {
+    const place = plan.placeOf(id);
+    if (!place) throw new Error(`no such piece: ${id}`);
+    this.asked = id;
+    const b = await this.stands.ready(id);
+    // they may have turned away again while the model was being made
+    if (!this.here_ || this.asked !== id) return;
+    this.zoomTo(1, true); this.keys.clear(); this.speed = this.spin = 0; this.drag = undefined; this.twin = undefined; this.at.clear();
+    this.canvas.classList.remove('is-aimed');
+    const same = this.close?.place === place;
+    if (!same) { this.look.take(b); this.hall.focus(place.x); this.stands.stale = true; }
+    this.close = { place, t: this.o.calm ? 1 : same ? this.close!.t : 0, way: 1 };
+    this.look.listen(true); this.setFree(this.free);
+    this.owed = 4; this.resize();
+  }
+  /** Step back to where the visitor stood. */
+  stepBack(): void {
+    this.asked = '';
+    if (!this.close) return;
+    this.close.way = -1; this.look.listen(false); this.look.onTouch = undefined; this.setFree(this.free); this.owed = 4;
+    if (this.o.calm) this.letClose();
+  }
+  private letClose(): void {
+    if (!this.close) return;
+    this.close = undefined; this.look.listen(false); this.look.onTouch = undefined; this.look.take(undefined);
+    this.hall.focus(); this.stands.glow(undefined); this.stands.stale = true; this.owed = 4;
+    if (this.here_) this.resize();
+  }
+
+  private spotAt = new THREE.Vector3(); private spotTo = new THREE.Vector3(); private quat = new THREE.Quaternion(); private own = new THREE.Quaternion();
+  /** Set the near eye for this moment. True while it is on its way, or has been moved. */
+  private see(dt: number): boolean {
+    const c = this.close!, look = this.look, half = (cam: THREE.PerspectiveCamera) => Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) / cam.zoom;
+    const born = this.stands.clockOf(c.place.id) ?? this.clock, moved = look.step(born, this.paused), going = c.t < 1 || c.way < 0;
+    c.t = THREE.MathUtils.clamp(c.t + (c.way * dt) / STEP_UP, 0, 1);
+    if (c.way < 0 && c.t === 0) { this.letClose(); return true; }
+    // from the measures of the stand to those of the building
+    const turn = c.place.side < 0 ? 0 : Math.PI, out = (v: THREE.Vector3) => { if (turn) { v.x = -v.x; v.z = -v.z; } v.x += c.place.x; v.z += c.place.z; return v; };
+    const at = out(this.spotAt.copy(look.camera.position)), to = out(this.spotTo.copy(look.target));
+    this.quat.copy(look.camera.quaternion); if (turn) this.quat.premultiply(this.own.set(0, 1, 0, 0));
+    // the walls and the roof stop the camera: it comes in along its own line of sight, with a lens that much wider
+    const bay = plan.bayOf(c.place.hall), pull = (a: number, b: number, lo: number, hi: number) => (b > hi ? (hi - a) / (b - a) : b < lo ? (lo - a) / (b - a) : 1);
+    const k = Math.max(0.05, Math.min(pull(to.x, at.x, bay.from + plan.WALL / 2 + SHY, bay.to - plan.WALL / 2 - SHY), pull(to.z, at.z, -plan.HALF + SHY, plan.HALF - SHY), pull(to.y, at.y, -Infinity, plan.FLOOR + 6 - SHY)));
+    at.sub(to).multiplyScalar(k).add(to);
+    let lens = Math.min(half(look.camera) / k, Math.max(half(look.camera), 0.75)), near = look.camera.near;
+    if (c.t < 1) {
+      // on the way there: from the visitor's own eye, which may itself be walking off meanwhile
+      const e = ease(c.t); this.camera.updateMatrixWorld();
+      at.lerp(this.spotTo.setFromMatrixPosition(this.camera.matrixWorld), 1 - e);
+      this.quat.slerp(this.own.setFromRotationMatrix(this.camera.matrixWorld), 1 - e);
+      lens = half(this.camera) + (lens - half(this.camera)) * e; near = Math.min(0.1, near + (0.1 - near) * (1 - e));
+    }
+    const n = this.near;
+    n.position.copy(at); n.quaternion.copy(this.quat); n.near = near; n.aspect = this.camera.aspect; n.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(lens));
+    n.updateProjectionMatrix(); n.updateMatrixWorld();
+    return moved || going;
   }
 
   // ---------- where the visitor is ----------
@@ -214,8 +356,11 @@ export class Gallery {
   }
 
   get where(): Where { return this.here; }
+  get options(): GalleryOptions { return this.o; }
   /** The visitor is being carried somewhere, and has not yet come to a stand. */
   get gliding(): boolean { return !!this.glide; }
+  /** Nothing is on its way: the visitor stands still, by day or by night, and every model near them is there. */
+  get settled(): boolean { return !this.glide && !this.speed && !this.spin && !this.drag && !this.keys.size && !this.daylight.turning && !this.vr?.active && (!this.close || this.close.t === 1) && !this.stands.making; }
 
   // ---------- going somewhere ----------
 
@@ -293,12 +438,12 @@ export class Gallery {
     this.o.onZoom?.(want, ZOOM);
   }
   /** Bring things nearer, or let them go back, by a factor. For keys and buttons. */
-  zoomBy(by: number): void { this.stir(); this.zoomTo(this.zoomWant * by, this.o.calm); }
+  zoomBy(by: number): void { if (this.closeTo) return; this.stir(); this.zoomTo(this.zoomWant * by, this.o.calm); }
 
   // ---------- keys and pointers ----------
 
   private onKey = (e: KeyboardEvent): void => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || this.closeTo) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (KEYS[k] || k === 'Shift') { this.keys.add(k); this.owed = 4; if (KEYS[k]) { e.preventDefault(); this.stir(); } return; }
     if (k === '+' || k === '=' || k === '-') { e.preventDefault(); this.zoomBy(k === '-' ? 0.8 : 1.25); return; }
@@ -316,6 +461,7 @@ export class Gallery {
   private onLost = (e: Event): void => { e.preventDefault(); this.endBenchmark('context-lost'); this.stop(); };
 
   private onDown = (e: PointerEvent): void => {
+    if (this.closeTo) return;
     // a second finger makes it a pinch: it brings things nearer or lets them go, and it is never a tap
     if (this.drag) {
       this.drag.two = true;
@@ -402,7 +548,7 @@ export class Gallery {
   }
   /** A mouse that moves with no button down: the cursor says where a click would lead somewhere. A few times a second is enough. */
   private point(e: PointerEvent): void {
-    if (e.pointerType !== 'mouse' || this.vr?.active) return;
+    if (e.pointerType !== 'mouse' || this.vr?.active || this.closeTo) return;
     const now = performance.now();
     if (now - this.aimedAt < 70) return;
     this.aimedAt = now;
@@ -431,7 +577,7 @@ export class Gallery {
    * the hall, and at either end of the lens the wheel is the page's again, so the hall never holds a page fast.
    */
   private onWheel = (e: WheelEvent): void => {
-    if (this.vr?.active) return;
+    if (this.vr?.active || this.closeTo) return;
     const lines = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * 600 : e.deltaY;
     const want = THREE.MathUtils.clamp(this.zoomWant * Math.exp(-lines * (e.ctrlKey ? 0.012 : 0.0016)), 1, ZOOM);
     if (!this.free && !e.ctrlKey && (want === this.zoomWant || performance.now() - this.scrolledAt < 400)) return;
@@ -456,8 +602,9 @@ export class Gallery {
     }
     if ((go || turn) && this.glide) this.glide = undefined;
     const g = this.glide, x0 = this.x, z0 = this.z, yaw0 = this.yaw, pitch0 = this.pitch, zoom0 = this.zoom;
-    if (this.zoom !== this.zoomWant) {
-      this.zoom = Math.abs(this.zoomWant - this.zoom) < 0.004 ? this.zoomWant : this.zoom + (this.zoomWant - this.zoom) * (1 - Math.exp(-dt * 14));
+    if (this.zoom === this.zoomWant) this.opened = 0;
+    else if (performance.now() > this.opened) {
+      this.zoom = Math.abs(this.zoomWant - this.zoom) < 0.004 ? this.zoomWant : this.zoom + (this.zoomWant - this.zoom) * (1 - Math.exp(-dt * (this.opened ? 4 : 14)));
       this.lens();
     }
     if (g) {
@@ -569,12 +716,14 @@ export class Gallery {
     this.since += dt;
     const xr = !!this.vr?.active;
     this.camera.updateMatrixWorld();
-    this.eye.setFromMatrixPosition(this.camera.matrixWorld);
-    this.witness.position.copy(this.eye); this.witness.quaternion.setFromRotationMatrix(this.camera.matrixWorld); this.witness.updateMatrixWorld();
+    const seen = !xr && !!this.close && this.see(dt), cam = this.seer, w = this.witness;
+    this.eye.setFromMatrixPosition(cam.matrixWorld);
+    w.position.copy(this.eye); w.quaternion.setFromRotationMatrix(cam.matrixWorld); w.updateMatrixWorld();
+    if (this.close) this.stands.glow(this.close.place.id, (1 - this.daylight.sky.L) * 0.99 * ease(this.close.t));
     const focus = this.glide ? { x: this.glide.pts[this.glide.pts.length - 1][0], z: this.glide.pts[this.glide.pts.length - 1][1] } : { x: this.eye.x, z: this.eye.z };
-    const busy = this.stands.update(dt, { eye: this.eye, focus, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: this.witness });
+    const busy = this.stands.update(dt, { eye: this.eye, focus, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
     const alive = !this.paused && this.stands.lively;
-    if (moved || busy || turning || this.stands.fresh || this.glide || xr) this.owed = 4;
+    if (moved || seen || busy || turning || this.stands.fresh || this.glide || xr) this.owed = 4;
     // at rest, with nothing running and the light settled, there is nothing new to draw: spare the battery,
     // and look again a few times a second in case a picture has arrived since
     if (!force && !alive && --this.owed < 0 && ++this.beat % 20) return;
@@ -582,19 +731,22 @@ export class Gallery {
     this.draw(alive);
   }
 
+  /** The eye the picture is drawn for. */
+  private get seer(): THREE.PerspectiveCamera { return this.close && !this.vr?.active ? this.near : this.camera; }
+
   private draw(alive: boolean): void {
-    const t0 = performance.now(), L = this.daylight.sky.L, xr = !!this.vr?.active;
+    const cam = this.seer, t0 = performance.now(), L = this.daylight.sky.L, xr = !!this.vr?.active;
     if (this.hall.light(this.daylight.sky, this.scene, this.paused ? 0 : Math.min(0.1, this.since))) this.moved++;
     this.since = 0;
     this.hall.follow(this.eye);
     (this.scene.background as THREE.Color).set(OUTSIDE).multiplyScalar(0.02 + 0.98 * L);
     // shadows: when something has come or gone, and now and then for whatever is moving on a block
-    const every = this.o.lite || xr ? 9 : 2;
+    const every = (this.o.lite && !this.close) || xr ? 9 : 2;
     // or when the sun has moved on: on a phone the shadows follow it in steps, and end where it ends
     if (this.moved && (!this.daylight.turning || this.moved >= (this.o.lite || xr ? 4 : 1))) { this.renderer.shadowMap.needsUpdate = true; this.moved = 0; }
     if (this.stands.stale || (alive && ++this.frames % every === 0)) { this.renderer.shadowMap.needsUpdate = true; this.stands.stale = false; }
-    if (!xr) this.hall.prepare?.(this.renderer, this.scene, this.camera, !this.daylight.turning);
-    this.renderer.render(this.scene, this.camera);
+    if (!xr) this.hall.prepare?.(this.renderer, this.scene, cam, !this.daylight.turning);
+    this.renderer.render(this.scene, cam);
     this.cost = performance.now() - t0; this.drew = true;
   }
 
@@ -609,16 +761,16 @@ export class Gallery {
   }
 
   resize(): void {
-    if (this.vr?.active) return;
+    if (this.vr?.active || !this.here_) return;
     const el = this.canvas.parentElement ?? this.canvas;
     const W = Math.max(1, el.clientWidth), H = Math.max(1, el.clientHeight), aspect = W / H;
-    const ratio = Math.min(window.devicePixelRatio || 1, this.o.lite ? 1.5 : 2) * this.thrift;
+    const ratio = Math.min(window.devicePixelRatio || 1, this.o.lite && !this.close ? 1.5 : 2) * this.thrift;
     const now = this.renderer.getSize(new THREE.Vector2());
     if (now.x !== W || now.y !== H || this.renderer.getPixelRatio() !== ratio) { this.renderer.setPixelRatio(ratio); this.renderer.setSize(W, H, false); }
     // a tall window is a narrow view: widen the lens, and stand further back from a piece
     // and a very wide window is not a wider lens, which would stretch what is at its edges: it shows less above and below
     const fov = Math.min(THREE.MathUtils.clamp(2 * THREE.MathUtils.radToDeg(Math.atan(0.5 / aspect)), 50, 74), 2 * THREE.MathUtils.radToDeg(Math.atan(1.11 / aspect)));
-    this.baseFov = fov; this.camera.aspect = aspect; this.lens();
+    this.baseFov = fov; this.camera.aspect = aspect; this.lens(); this.look.shape(aspect);
     const was = this.back;
     // far enough for the piece to fit across the window, and for the name plate on its block to be in the picture under it
     const half = THREE.MathUtils.degToRad(fov / 2);
@@ -636,7 +788,7 @@ export class Gallery {
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 4; }
 
   start(): void {
-    if (this.running) return;
+    if (this.running || !this.here_) return;
     this.running = true; this.last = performance.now(); this.owed = 4;
     this.renderer.setAnimationLoop(this.frame);
   }
@@ -650,6 +802,7 @@ export class Gallery {
 
   /** Put the visitor in a headset, standing where they stand now. Resolves when they are in. */
   async enterVR(onEnd: () => void): Promise<void> {
+    this.letClose();
     this.endBenchmark('interrupted');
     if (this.vr?.active) return;
     this.vr = await enterVR(this, () => {
@@ -667,22 +820,22 @@ export class Gallery {
   }
 
   dispose(): void {
-    this.benchmark = undefined;
-    this.vr?.end();
-    this.running = false;
-    this.renderer.setAnimationLoop(null);
-    this.ro.disconnect();
-    const c = this.canvas;
-    c.removeEventListener('pointerdown', this.onDown); c.removeEventListener('pointermove', this.onMove); c.removeEventListener('pointerup', this.onUp); c.removeEventListener('pointercancel', this.onCancel);
-    c.removeEventListener('wheel', this.onWheel);
-    window.removeEventListener('scroll', this.onScroll);
-    c.removeEventListener('keydown', this.onKey); c.removeEventListener('keyup', this.onKeyUp); c.removeEventListener('blur', this.onBlur); c.removeEventListener('webglcontextlost', this.onLost);
+    this.rest();
+    if (this.engine.gallery === this) this.engine.gallery = undefined;
+    this.look.dispose();
     this.stands.dispose();
     this.hall.dispose();
     this.around.dispose();
     this.pmrem.dispose();
-    this.renderer.dispose();
   }
+}
+
+/** The hall as the last visit left it, or a new one: the first time, and when it has to be another hall than it was. */
+export function openGallery(o: GalleryOptions): Gallery {
+  const on = engine(), like = (x: GalleryOptions) => JSON.stringify([x.lite, x.fixed, x.signs, x.names, x.makers, x.display, x.text]);
+  if (on.gallery && like(on.gallery.options) === like(o)) on.gallery.again(o);
+  else { on.gallery?.dispose(); on.gallery = new Gallery(on, o); }
+  return on.gallery;
 }
 
 /** Round the corners of a way, so that a glide swings through them and does not jerk. */
