@@ -32,8 +32,8 @@
   --mono: "PT Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* labels: five sizes, each with one role */
-  --t-xs: .8125rem;     /* 13: credits and the small print of a record */
-  --t-s: .9375rem;      /* 15: keys, captions, second lines */
+  --t-xs: 1rem;         /* 16: the smallest text there is: credits and the small print of a record */
+  --t-s: 1rem;          /* 16: captions and second lines */
   --t-m: 1.0625rem;     /* 17: the text of a label */
   --t-l: 1.25rem;       /* 20: the opening sentence of a label, and the heads of its parts */
   --t-xl: clamp(1.625rem, 1.2rem + 2.2vw, 2.5rem); /* the one sentence at the door */

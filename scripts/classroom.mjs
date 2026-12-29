@@ -41,15 +41,15 @@ try {
   assert.equal(await page.locator('a[href="teach/"]').count(), 0);
   await page.goto(site + 'about/?gl=off');
   await page.waitForSelector('body[data-ready]');
-  await page.locator('main a[href="teach/"]').first().click();
+  await page.locator('main a[href="teach/"]').click();
   await page.waitForSelector('.teach-filter:visible');
   assert.equal(await page.locator('meta[name=robots][content=noindex]').count(), 0);
   await page.goto(site + 'about/?gl=off');
   await page.waitForSelector('body[data-ready]');
-  assert.equal(await page.locator('main a[href="teach/"]').count(), 2);
+  assert.equal(await page.locator('main a[href="teach/"]').count(), 1);
   await page.goto(site + 'ca/about/?gl=off');
   await page.waitForSelector('body[data-ready]');
-  assert.equal(await page.locator('main a[href="ca/teach/"]').count(), 2);
+  assert.equal(await page.locator('main a[href="ca/teach/"]').count(), 1);
   await page.goto(site + 'ca/piece/eggcrate/?gl=off');
   await page.waitForSelector('body[data-ready]');
   assert.equal(await page.locator('.lesson').count(), 0);
@@ -181,13 +181,14 @@ try {
   await page.waitForSelector('body[data-ready]');
   const filters = page.locator('#filters');
   await filters.locator('[name=query]').fill('eggcrate');
-  await filters.locator('[name=class]').evaluate(box => box.click());
+  await page.click('[data-key=ways]');
+  await filters.locator('[name=class]').selectOption('1');
   await page.locator('a[href="piece/eggcrate/"]:visible').first().click();
   await page.waitForSelector('.lesson');
   await page.goBack();
   await page.waitForSelector('#filters');
   assert.equal(await filters.locator('[name=query]').inputValue(), 'eggcrate');
-  assert(await filters.locator('[name=class]').isChecked());
+  assert.equal(await filters.locator('[name=class]').inputValue(), '1');
 
   await page.goto(site + 'teach/?gl=off');
   await page.waitForSelector('.teach-filter:visible');
@@ -195,7 +196,9 @@ try {
   // copied addresses and answer-free pupil links in the same language.
   for (const { code, tag } of LANGS.filter(l => l.code !== 'en')) {
     const { default: loc } = await import(`../src/i18n/locales/${code}.ts`);
-    await page.click('#lang');
+    await page.click('[data-key=lang]');
+    // the last languages of the list lie under the row of keys until they are scrolled to
+    await page.locator(`[data-lang="${code}"]`).evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await page.click(`[data-lang="${code}"]`);
     await page.waitForURL(`**/${code}/teach/**`);
     assert.equal(await page.locator('html').getAttribute('lang'), tag);

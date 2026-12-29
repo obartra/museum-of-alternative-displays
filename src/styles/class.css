@@ -96,15 +96,6 @@
   .activities .desk-guide { float: none; margin: 0 auto 10px; width: 100%; max-width: 24rem; }
   .class-actions { gap: 10px; }
 }
-/* Full window pupil views have no label gutter. Leave ordinary museum embeds alone. */
-html.pupil-model .piece > .stage:not(.is-full) {
-  position: fixed; inset: 0; margin: 0; display: flex; flex-direction: column;
-  height: 100dvh; border-radius: 0;
-}
-html.pupil-model .piece > .stage:not(.is-full) .stage__box {
-  min-height: 0; flex: 0 1 auto; aspect-ratio: 1; max-height: 100%;
-}
-html.pupil-model .stage:not(.is-full) :is(.stage__views, .stage__say) { flex-shrink: 0; }
 .pupil { margin: auto; max-width: 70rem; padding: 3vh var(--gutter); }
 .pupil header, .pupil footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
 .pupil header { border-bottom: 2px solid; padding-bottom: 12px; }
