@@ -723,7 +723,7 @@ export class Gallery {
     const focus = this.glide ? { x: this.glide.pts[this.glide.pts.length - 1][0], z: this.glide.pts[this.glide.pts.length - 1][1] } : { x: this.eye.x, z: this.eye.z };
     const busy = this.stands.update(dt, { eye: this.eye, focus, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
     const alive = !this.paused && this.stands.lively;
-    if (moved || seen || busy || turning || this.stands.fresh || this.glide || xr) this.owed = 4;
+    if (moved || seen || busy || turning || this.stands.fresh || this.hall.hanging() || this.glide || xr) this.owed = 4;
     // at rest, with nothing running and the light settled, there is nothing new to draw: spare the battery,
     // and look again a few times a second in case a picture has arrived since
     if (!force && !alive && --this.owed < 0 && ++this.beat % 20) return;

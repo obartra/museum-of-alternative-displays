@@ -26,7 +26,7 @@ export interface DecalOptions {
  * and the wall shows through where there is none. The ink is lit as the wall is, so it darkens with it at night.
  * Nothing hangs for a person without a portrait, nor a portrait that may only be shown at the size of a label.
  */
-export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[] } {
+export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[]; hanging: () => boolean } {
   // a portrait is four wide to five tall, and its two lines of text take a third of its width more. Up to four hang
   // in the two metres of wall that a piece has, so three are a little smaller than one or two, and four smaller
   // again. Four with a stretch of wall to themselves spread over all of it that their own model leaves in view.
@@ -52,35 +52,49 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[] 
     // facing this wall, the hall runs from right to left: the first name hangs furthest along it, and so on the left
     g.who.forEach((name, i) => list.push({ name, piece: g.piece, w, x: top - w / 2 - i * (w + GAP) }));
   }
-  if (!list.length) return { hung: [] };
-  // one sheet for all of them: each cell is a portrait with two lines of text under it
-  const CW = o.lite ? 128 : 256, PH = CW * 1.25, CH = Math.round(CW * TALL), ROWS = Math.ceil(list.length / COLS);
-  const canvas = document.createElement('canvas'); canvas.width = COLS * CW; canvas.height = ROWS * CH;
-  const c = canvas.getContext('2d', { willReadFrequently: true })!;
-  c.fillStyle = '#000'; c.fillRect(0, 0, canvas.width, canvas.height);
-  const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8;
+  if (!list.length) return { hung: [], hanging: () => false };
+  // one sheet for all of them: each cell is a portrait with two lines of text under it. Two channels are enough: a surface
+  // reads how much of it is there from the second
+  const CW = o.lite ? 128 : 256, PH = CW * 1.25, CH = Math.round(CW * TALL), ROWS = Math.ceil(list.length / COLS), W = COLS * CW, H = ROWS * CH;
+  const all = new Uint8Array(W * H * 2), tex = new THREE.DataTexture(all, W, H, THREE.RGFormat);
+  tex.colorSpace = THREE.NoColorSpace; tex.anisotropy = 8; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.needsUpdate = true;
+  const desk = document.createElement('canvas'); desk.width = CW; desk.height = PH;
+  const c = desk.getContext('2d', { willReadFrequently: true })!;
   const fit = (text: string, font: (px: number) => string, px: number, least: number) => { do { c.font = font(px); px -= 1; } while (px > least && c.measureText(text).width > CW - 8); };
+  /**
+   * What is drawn and not yet on the sheet. Each piece of it is handed to the graphics card by itself, a few to a picture:
+   * the whole sheet is tens of megabytes, and handing all of it over for each portrait that arrives holds up the page.
+   */
+  const waiting: (() => THREE.DataTexture)[] = [], where: THREE.Vector2[] = [];
+  /** Take what is on the desk, as ink, to its place on the sheet. A picture handed over as plain numbers starts at the bottom. */
+  const lift = (x: number, y: number, h: number, ink: (v: number) => number): THREE.DataTexture => {
+    const from = c.getImageData(0, 0, CW, h).data, part = new Uint8ClampedArray(CW * h * 2);
+    for (let r = 0; r < h; r++) for (let n = 0, a = (h - 1 - r) * CW * 4, b = r * CW * 2; n < CW; n++, a += 4, b += 2) part[b] = part[b + 1] = ink(from[a]);
+    // kept here as well, for a graphics card that has lost its own copy
+    for (let r = 0; r < h; r++) all.set(part.subarray(r * CW * 2, (r + 1) * CW * 2), ((H - y - h + r) * W + x) * 2);
+    return new THREE.DataTexture(part, CW, h, THREE.RGFormat);
+  };
+  const add = (x: number, y: number, h: number, draw: () => void, ink: (v: number) => number) => {
+    where.push(new THREE.Vector2(x, H - y - h));
+    waiting.push(() => { c.fillStyle = '#000'; c.fillRect(0, 0, CW, PH); draw(); return lift(x, y, h, ink); });
+  };
   const pos: number[] = [], uv: number[] = [], idx: number[] = [], hung: Hung[] = [];
   list.forEach((d, i) => {
     const cx = (i % COLS) * CW, cy = Math.floor(i / COLS) * CH, k = CW / 256;
-    c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    fit(d.name, (px) => `700 ${px}px ${o.text}`, 31 * k, 13 * k); c.fillText(d.name, cx + CW / 2, cy + PH + 28 * k);
-    c.fillStyle = '#b4b4b4';
-    fit(o.names[d.piece] ?? d.piece, (px) => `500 ${px}px ${o.text}`, 22 * k, 11 * k); c.fillText(o.names[d.piece] ?? d.piece, cx + CW / 2, cy + PH + 60 * k);
+    add(cx, cy + PH, CH - PH, () => {
+      c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      fit(d.name, (px) => `700 ${px}px ${o.text}`, 31 * k, 13 * k); c.fillText(d.name, CW / 2, 28 * k);
+      c.fillStyle = '#b4b4b4';
+      fit(o.names[d.piece] ?? d.piece, (px) => `500 ${px}px ${o.text}`, 22 * k, 11 * k); c.fillText(o.names[d.piece] ?? d.piece, CW / 2, 60 * k);
+    }, (v) => v);
     const img = new Image();
-    img.onload = () => {
-      c.drawImage(img, cx, cy, CW, PH);
-      // the drawing's paper counts as no ink at all and its darkest line as full ink
-      const px = c.getImageData(cx, cy, CW, PH), q = px.data;
-      for (let j = 0; j < q.length; j += 4) { const v = 255 - Math.max(0, Math.min(255, ((q[j] - 16) * 255) / 216)); q[j] = q[j + 1] = q[j + 2] = v; }
-      c.putImageData(px, cx, cy);
-      tex.needsUpdate = true;
-    };
+    // the drawing's paper counts as no ink at all and its darkest line as full ink
+    img.onload = () => add(cx, cy, PH, () => c.drawImage(img, 0, 0, CW, PH), (v) => 255 - Math.max(0, Math.min(255, ((v - 16) * 255) / 216)));
     img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`;
     // the wall faces the hall, so left and right are turned about for whoever stands in front of it
     const x0 = d.x + d.w / 2, x1 = d.x - d.w / 2, y0 = FOOT, y1 = FOOT + d.w * TALL, z = HALF - 0.012, n = pos.length / 3;
     pos.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y1, z);
-    const u0 = cx / canvas.width, u1 = (cx + CW) / canvas.width, v1 = 1 - cy / canvas.height, v0 = 1 - (cy + CH) / canvas.height;
+    const u0 = cx / W, u1 = (cx + CW) / W, v1 = 1 - cy / H, v0 = 1 - (cy + CH) / H;
     uv.push(u0, v0, u1, v0, u1, v1, u0, v1);
     idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
     hung.push({ piece: d.piece, x: d.x - d.w / 2, y: y0, w: d.w, h: d.w * TALL });
@@ -89,7 +103,17 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[] 
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x14171a, alphaMap: tex, transparent: true, roughness: 0.9, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
   mesh.frustumCulled = false; mesh.renderOrder = 2;
-  return { mesh, hung };
+  mesh.onBeforeRender = (renderer) => {
+    if (!waiting.length) return;
+    // for a few milliseconds and no longer, and the smaller copies of the sheet are worked out once, after the last of them
+    const until = performance.now() + 4;
+    do {
+      const part = waiting.shift()!(), at = where.shift()!;
+      tex.mipmapsAutoUpdate = !waiting.length || performance.now() >= until;
+      renderer.copyTextureToTexture(part, tex, null, at);
+    } while (!tex.mipmapsAutoUpdate);
+  };
+  return { mesh, hung, hanging: () => waiting.length > 0 };
 }
 
 /** The portrait that a ray from `o` along `d` lands on, if it reaches the blind wall inside one. */

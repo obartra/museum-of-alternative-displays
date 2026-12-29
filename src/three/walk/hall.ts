@@ -24,6 +24,8 @@ export interface Hall {
   prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, spare?: boolean) => void;
   /** The portraits on the blind wall, for finding the one under a click. */
   hung: Hung[];
+  /** Whether some of them still have to be put up: a few go up with each picture that is drawn. */
+  hanging: () => boolean;
   /** Whether the floor mirrors at all. Not in a headset, where the mirror is not redrawn for each eye. */
   reflect: (on: boolean) => void;
   /** What shiny things in the hall see around them. */
@@ -291,7 +293,7 @@ export function buildHall(o: HallOptions): Hall {
   const glare = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), flat(0xffe6c0, 26));
   glare.position.copy(sunward).multiplyScalar((-HALF + 0.04) / sunward.z); around.add(glare);
 
-  return { hung: decals.hung, 
+  return { hung: decals.hung, hanging: decals.hanging,
     group: g, shell, surroundings: around, sunward, sun, ready: out.ready, settle: out.settle,
     prepare: mirrored?.prepare,
     reflect: (on) => mirrored?.show(on),
