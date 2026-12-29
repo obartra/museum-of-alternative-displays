@@ -751,14 +751,14 @@ msgstr "回転対称"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "赤いフィルターが画面の前を通ります。次の赤いフィルターが来るまでに、円板は1回転の何分のいくつ回ると思いますか。「円板をゆっくり回す」を選びます。円板の中心を挟んで赤の反対側にあるのは何色ですか。"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "赤いフィルターが画面の前を通ります。赤が戻ってくるまでに、円板は1回転の何分のいくつ回ると思いますか。「円板をゆっくり回す」を選びます。フィルターの数を数えましょう。次の色が来るまでに、円板は1回転の何分のいくつ回りますか。"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "各色のフィルターが1枚ずつなら、ひと回りが必要に思えます。スポークの間の6区画を数えましょう。向かい合う区画は同じ色です。半回転で赤が戻るので、ひと回りで全色が2巡します。"
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "赤が戻るには、ちょうどひと回りが必要です。フィルターは各色1枚ずつ、全部で3枚なので、3分の1回転で次の色が来ます。色がなければ、円板はひと回りの間に3回同じ形に見えます。色があるので、その重なりはなくなります。1942年の特許では、3枚の画像ごとに円板がひと回りし、各フィルターを1枚ずつ通します。"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.

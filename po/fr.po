@@ -751,14 +751,14 @@ msgstr "Symétrie de rotation"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "Un filtre rouge passe devant l’écran. Quelle fraction de tour prévoyez-vous avant le prochain filtre rouge ? Choisissez « Tourner la roue lentement ». Regardez de l’autre côté du centre de la roue. Quelle couleur est à l’opposé du rouge ?"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "Un filtre rouge passe devant l’écran. Quelle fraction de tour prévoyez-vous avant le retour du rouge ? Choisissez « Tourner la roue lentement ». Comptez les filtres. Quelle fraction de tour amène la couleur suivante ?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "On pourrait prévoir un tour entier en imaginant 1 filtre par couleur. Comptez les 6 espaces entre les rayons. Les secteurs opposés ont la même teinte. Un demi-tour ramène le rouge. La roue propose donc 2 suites complètes de couleurs par tour."
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "Il faut un tour entier pour le rouge. La roue porte 3 filtres, 1 par couleur : un tiers de tour amène donc la couleur suivante. Sans ses couleurs, la roue aurait le même aspect 3 fois par tour. Les couleurs rompent cette coïncidence. Dans le brevet de 1942, la roue fait un tour pour 3 images, 1 à travers chaque filtre."
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.

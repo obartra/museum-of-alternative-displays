@@ -749,14 +749,14 @@ msgstr "Drehsymmetrie"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "Ein roter Filter zieht am Bildschirm vorbei. Welchen Bruchteil einer Umdrehung erwarten Sie bis zum nächsten roten Filter? Wählen Sie „Das Rad langsam drehen“. Schauen Sie über die Radmitte hinweg. Welche Farbe liegt Rot gegenüber?"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "Ein roter Filter zieht am Bildschirm vorbei. Welchen Bruchteil einer Umdrehung erwarten Sie, bis Rot wiederkommt? Wählen Sie „Das Rad langsam drehen“. Zählen Sie die Filter. Nach welchem Bruchteil einer Umdrehung kommt die nächste Farbe?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "Wer sich 1 Filter pro Farbe vorstellt, erwartet vielleicht eine ganze Umdrehung. Zählen Sie die 6 Felder zwischen den Speichen. Gegenüberliegende Felder haben dieselbe Farbe. Nach einer halben Drehung ist Rot zurück. Pro Umdrehung gibt es also 2 vollständige Farbfolgen."
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "Rot braucht eine ganze Umdrehung. Das Rad hat 3 Filter, 1 pro Farbe. Eine Dritteldrehung bringt also die nächste Farbe. Ohne die Farben sähe das Rad pro Umdrehung 3 Mal gleich aus. Die Farben heben diese Übereinstimmung auf. Im Patent von 1942 dreht sich das Rad einmal pro 3 Bilder, 1 durch jeden Filter."
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.

@@ -746,14 +746,14 @@ msgstr "旋轉對稱"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "一片紅色濾光片經過螢幕。你猜色輪還要轉幾分之一圈，下一片紅色濾光片才會到達螢幕？選擇「慢慢轉動色輪」。隔著圓心看過去，紅色正對面是什麼顏色？"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "一片紅色濾光片經過螢幕。你猜色輪還要轉幾分之一圈，紅色才會回來？選擇「慢慢轉動色輪」。數數有幾片濾光片。轉幾分之一圈，下一種顏色就會到來？"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "如果以為每種顏色只有1片濾光片，可能會猜一整圈。數數輻條之間的6個扇區。相對的扇區同色。轉半圈紅色就回來了，所以每圈有2輪完整的顏色序列。"
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "紅色要轉一整圈才會回來。色輪有3片濾光片，每種顏色1片，所以轉三分之一圈就到下一種顏色。如果沒有顏色，色輪轉一圈會有3次看起來一模一樣。有了顏色，就不再重合。在1942年的專利中，每3幅畫面色輪轉一圈，每片濾光片通過1幅。"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.

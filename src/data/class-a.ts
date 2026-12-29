@@ -130,8 +130,8 @@ export const early: Record<string, Lesson> = {
       kind: 'guess', ages: [10, 16], minutes: 4, view: 'wheel',
       subject: 'maths', practice: 'Rotational symmetry',
       hook: 'How far must the wheel turn to bring back red?',
-      pupil: 'A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?',
-      teacher: 'A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn.',
+      pupil: 'A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?',
+      teacher: 'Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter.',
     }],
   },
   'vector-display': {

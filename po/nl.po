@@ -746,14 +746,14 @@ msgstr "Draaisymmetrie"
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Speak to pupils directly.
 msgctxt "piece.colour-wheel-television.class.guess.pupil"
-msgid "A red filter passes the screen. How much of a turn do you expect before the next red filter arrives? Choose Turn the wheel slowly. Look across the centre of the wheel. Which colour sits opposite red?"
-msgstr "Een rood filter schuift voor het scherm langs. Welk deel van een omwenteling verwacht je tot het volgende rode filter komt? Kies ‘Draai het wiel langzaam’. Kijk over het middelpunt van het wiel heen. Welke kleur ligt tegenover rood?"
+msgid "A red filter passes the screen. How much of a turn do you expect before red comes back? Choose Turn the wheel slowly. Count the filters. How much of a turn brings the next colour?"
+msgstr "Een rood filter schuift voor het scherm langs. Welk deel van een omwenteling verwacht je tot rood terugkomt? Kies ‘Draai het wiel langzaam’. Tel de filters. Welk deel van een omwenteling brengt de volgende kleur?"
 
 #: piece/colour-wheel-television/
 #. Prediction before looking. Use the wording of the model button. Answer for the teacher.
 msgctxt "piece.colour-wheel-television.class.guess.teacher"
-msgid "A whole turn seems likely if you picture 1 filter of each colour. Count the 6 spaces between the spokes. Opposite sectors have the same tint. A half turn brings red back, so the wheel offers 2 complete colour sequences per turn."
-msgstr "Wie zich 1 filter per kleur voorstelt, verwacht misschien een hele omwenteling. Tel de 6 vakken tussen de spaken. Tegenoverliggende vakken hebben dezelfde tint. Na een halve slag is rood terug. Het wiel geeft dus 2 volledige kleurreeksen per omwenteling."
+msgid "Red needs a whole turn. The wheel has 3 filters, 1 of each colour, so a third of a turn brings the next colour. Without its colours the wheel would look the same 3 times in a turn. The colours break that match. In the patent of 1942 the wheel turns once for every 3 pictures, 1 through each filter."
+msgstr "Rood heeft een hele omwenteling nodig. Het wiel heeft 3 filters, 1 per kleur, dus een derde omwenteling brengt de volgende kleur. Zonder de kleuren zou het wiel er 3 keer per omwenteling hetzelfde uitzien. De kleuren verbreken die gelijkenis. In het patent van 1942 draait het wiel één keer rond per 3 beelden, 1 door elk filter."
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
