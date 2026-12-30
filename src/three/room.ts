@@ -16,6 +16,8 @@ export interface Room {
   light: (sky: Sky, scene: THREE.Scene, dt?: number) => void;
   /** Whatever in the room carries the hall's colour and number. */
   hall: (colour: string, no?: number) => void;
+  /** Whether the stand is a low plinth, for a thing as large as a person. */
+  low: (on: boolean) => void;
   /** Height the camera looks at, and how far back it stands compared with the original hall. */
   targetY: number;
   reach: number;
@@ -38,6 +40,8 @@ export interface Room {
 /** Top of every stand. Pieces are set down here. */
 export const TOP = 0.22;
 export const FLOOR = -0.95, BACK = -1.5;
+/** How high a low plinth is, for a thing as large as a person that is met standing in front of it. */
+export const PLINTH = 0.12;
 
 // ---------- surfaces, drawn rather than photographed ----------
 
@@ -386,10 +390,13 @@ function house(): Room {
   const [nc, nx] = sheet(256, 320), cut = new THREE.CanvasTexture(nc); cut.colorSpace = THREE.SRGBColorSpace;
   const cutMat = new THREE.MeshStandardMaterial({ map: cut, transparent: true, roughness: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   underSky(cutMat, seen);
+  const numbers: THREE.Mesh[] = [];
   for (const [x, z, ry] of [[-0.55, 1.1004, 0], [0.55, -1.1004, Math.PI]] as const) {
-    const n = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.45), cutMat); n.position.set(x, TOP - 0.03 - 0.51 * (TOP - 0.03 - FLOOR), z); n.rotation.y = ry; n.receiveShadow = true; g.add(n);
+    const n = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.45), cutMat); n.position.set(x, TOP - 0.03 - 0.51 * (TOP - 0.03 - FLOOR), z); n.rotation.y = ry; n.receiveShadow = true; numbers.push(n);
   }
-  g.add(block, spacer, plate, contact(3.2, 3.2, 0, 0, 0.42));
+  // the block goes down into the floor as far as a low plinth asks for
+  const stand = new THREE.Group(); stand.add(block, spacer, plate, ...numbers);
+  g.add(stand, contact(3.2, 3.2, 0, 0, 0.42));
 
   // outside
   const out = vista();
@@ -433,6 +440,7 @@ function house(): Room {
       scene.environmentIntensity = 0.035 + 0.5 * e;
       out.set(now, dt); pane.hour(now);
     },
+    low: (on) => { stand.position.y = on ? FLOOR + PLINTH - TOP : 0; for (const n of numbers) n.visible = !on; },
     hall: (_colour, no) => {
       nx.clearRect(0, 0, 256, 320);
       if (no) {

@@ -2,7 +2,7 @@ import { G, M, Swarm, creased, pace, screen, THREE, type Built, type V3 } from '
 import { dots, now } from '../../sims/draw';
 import { underItself } from '../lens';
 import { jewel, screws, toggle, vents } from '../parts';
-import { realSize, toScale } from '../scale';
+import { lifeSize, realSize, toScale } from '../scale';
 
 const FONT = '"Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif';
 
@@ -767,7 +767,7 @@ export function kineticMirror(): Built {
   // the colour of each piece of wood, to be darkened as it tips down into the shade of its neighbours
   const own = (tiles.mesh.instanceColor!.array as Float32Array).slice();
   // the Wooden Mirror is 1.70 m wide, and with its stand taller than a person
-  return toScale({
+  return lifeSize({
     root, inDark: 'vanishes', view: [18, 6],
     views: {
       // level with the middle, as a mirror is met, and free to move the head a good way
@@ -777,12 +777,15 @@ export function kineticMirror(): Built {
     update: (env) => { const { t, camera } = env; pc.at(env.t);
       // from across the room it shows a visitor passing. Stand close in front and the visitor is you
       root.worldToLocal(eye.copy(camera.position));
-      const near = eye.z > 0 ? THREE.MathUtils.smoothstep(11 - Math.hypot(eye.x, eye.z), 0, 0.9) : 0;
-      const cx = THREE.MathUtils.lerp(0.42 * Math.sin(t * 0.55), THREE.MathUtils.clamp(eye.x, -0.7, 0.7), near);
+      const away = Math.hypot(eye.x, eye.z), near = eye.z > 0 ? THREE.MathUtils.smoothstep(11 - away, 0, 0.9) : 0;
+      // At its real size it is met as a mirror is: the shape stands where one's own reflection would, half as far to the side
+      // as the visitor, may leave at the edge, and grows as one comes nearer
+      const life = root.scale.x > 0.4, own_ = life ? THREE.MathUtils.clamp(eye.x / 2, -1.9, 1.9) : THREE.MathUtils.clamp(eye.x, -0.7, 0.7);
+      const cx = THREE.MathUtils.lerp(0.42 * Math.sin(t * 0.55), own_, near), big = life ? THREE.MathUtils.lerp(1, THREE.MathUtils.clamp(6.6 / away, 0.8, 1.35), near) : 1;
       for (let i = 0; i < N; i++) {
-        const [x, y] = cells[i];
+        const x = cells[i][0], y = (cells[i][1] + 0.3) / big - 0.3;
         // A figure lit from one side, as the camera sees it: each tile takes one of many angles between bright and dark.
-        const u = x - cx, face = Math.hypot(u / 0.38, (y - 0.56) / 0.46), chest = Math.hypot(u / 0.92, (y + 1.12) / 1.0);
+        const u = (x - cx) / big, face = Math.hypot(u / 0.38, (y - 0.56) / 0.46), chest = Math.hypot(u / 0.92, (y + 1.12) / 1.0);
         const inside = face < 1 || chest < 1 || (Math.abs(u) < 0.2 && y < 0.3 && y > -0.4);
         // As in a photograph: hair and coat are darkest, the face is lit from one side, with the eyes and the mouth in shadow, and
         // the coat has a pale collar.
@@ -798,7 +801,7 @@ export function kineticMirror(): Built {
       tiles.mesh.instanceMatrix.needsUpdate = tiles.mesh.instanceColor!.needsUpdate = true;
       first = false;
     },
-  }, 1.7 / 3.37, 2, [0.86, 0.35, -0.5], [-0.8, 0.6]);
+  }, 1.7 / 3.37, 2, [0.86, 0.35, -0.5], [-0.8, 0.6], 0.6);
 }
 
 /** Shape display: a table of motorised pins that rise into whatever form is asked for. */

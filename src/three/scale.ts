@@ -1,6 +1,6 @@
-import { FLOOR, TOP } from './room';
+import { FLOOR, PLINTH, TOP } from './room';
 import { words, type PartName } from '../words';
-import { G, THREE, footprint, type Built, type Env, type Spot, type V3 } from './kit';
+import { G, M, THREE, footprint, type Built, type Env, type Spot, type V3 } from './kit';
 
 /**
  * How large a piece really is, said in the same five ways everywhere:
@@ -209,6 +209,32 @@ export function toScale(b: Built, unit: number, times: number, who: [number, num
 }
 
 /**
+ * For what a visitor should stand in front of, at its real size and nearly on the floor: a model on a block with somebody
+ * beside it until the hall has a low plinth for it and says so (`house(true)`). Then it stands there by itself, with the
+ * plate that says 1:1 at its foot. `front` is how far in front of its middle that plate is laid.
+ */
+export function lifeSize(b: Built, unit: number, times: number, who: [number, number, number?], tag: [number, number], front: number): Built {
+  const own = b.views, out = toScale(b, unit, times, who, tag), beside = out.root.children.filter((c) => c !== b.root && !c.children.includes(b.root));
+  const small = { s: b.root.scale.x, p: b.root.position.clone(), views: out.views, view: b.view, zoom: b.zoom, aimLift: b.aimLift };
+  const real = plate('1:1', 0.07, true), down = FLOOR - TOP + PLINTH, update = out.update!;
+  real.position.set(-0.8, down, front); real.visible = false;
+  // what holds the name plate up on the edge of the plinth, before and behind
+  const sheets = new THREE.Mesh(G.merge([1, -1].map((s) => new THREE.BoxGeometry(0.95, 0.3, 0.008).translate(s * 0.506, down + 0.15, s * 1.0175))), M.dark()); sheets.visible = false;
+  out.root.add(real, sheets);
+  return Object.assign(out, {
+    update: (env: Env) => { update(env); lightPlates([real], env.lights); },
+    house: (on: boolean) => {
+      b.root.scale.setScalar(on ? unit : small.s);
+      if (on) b.root.position.set(small.p.x * times, small.p.y * times + down, small.p.z * times); else b.root.position.copy(small.p);
+      for (const c of beside) c.visible = !on; real.visible = sheets.visible = on;
+      out.root.updateMatrixWorld(true);
+      if (on) Object.assign(out, { views: placed(own, b.root, out.root), view: [0, 6], zoom: 1.15, aimLift: 0, narrow: 1.35 });
+      else Object.assign(out, { views: small.views, view: small.view, zoom: small.zoom, aimLift: small.aimLift, narrow: undefined });
+    },
+  });
+}
+
+/**
  * For what is entered and not looked at from outside: a model on a block with somebody beside it, and in the hall, where it
  * has a room of its own, the thing at its real size on the floor. The model is built in metres.
  */
@@ -241,7 +267,7 @@ export function walkIn(b: Built, times: number, who: [number, number, number?], 
       out.root.updateMatrixWorld(true);
       // in the room one starts a step inside the door, at the height of one's own eyes
       if (inside) Object.assign(out, { views: placed(own, b.root, out.root), view: [14, 0], zoom: 1.3, aimLift: 0.2 });
-      else Object.assign(out, { views: small.views, view: small.view, zoom: small.zoom, aimLift: small.aimLift });
+      else Object.assign(out, { views: small.views, view: small.view, zoom: small.zoom, aimLift: small.aimLift, narrow: undefined });
     },
   });
 }

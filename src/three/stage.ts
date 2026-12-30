@@ -5,6 +5,7 @@ import { THREE, ownLamps, type Built } from './kit';
 import { Look } from './look';
 import { seat, shed } from './pool';
 import { OUTSIDE, buildRoom, type Room } from './room';
+import { LOW } from './walk/plan';
 
 /** The moment of a piece's own time that its still picture shows. */
 const POSE = 2.8;
@@ -157,6 +158,8 @@ export class Stage {
     this.clear();
     const gallery = this.engine?.gallery, made = this.engine?.pool.take(id) ?? gallery?.stands.give(id), b = made?.built ?? make();
     seat(b);
+    // as large as a person: on a low plinth, as in the hall
+    this.room.low(LOW.has(id)); if (LOW.has(id)) b.house?.(true);
     this.spare.visible = ownLamps(b.root) === 0;
     this.fresh = 8;
     // another piece may be a lighter one: try it a step finer than the last one ended
@@ -176,6 +179,7 @@ export class Stage {
     const p = this.piece;
     if (!p) return;
     this.scene.remove(p.root);
+    if (LOW.has(this.pieceId)) p.house?.(false);
     if (this.engine) this.engine.pool.put(this.pieceId, p, this.clock); else shed(p.root);
     this.piece = undefined;
     this.look.take(undefined);

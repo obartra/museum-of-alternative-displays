@@ -8,6 +8,7 @@ Every piece belongs to one of five groups, and each group is shown in one way (`
 - **B, small.** The thing at its real size on the block, and "1:1". Over it leans a lens that shows it enlarged: "×5".
 - **C, microscopic.** The same lens: "×6000". No real lens does that: it says "enlarged", and how much.
 - **D, larger than the block.** A model to scale with a standing person of 1.70 m at the same scale: "1:5". What one can go into has a room of its own behind the blind wall of its hall, at its real size, with a doorway to walk through (`ROOMS` in `src/three/walk/plan.ts`). Four have one: the camera obscura, the shadow play, Pepper's ghost and the CAVE.
+- **On a plinth.** What is as large as a person and is met standing in front of it: at its real size on a plinth of 0.12 m, without a figure, "1:1" (`LOW` in `src/three/walk/plan.ts`, `lifeSize` in `src/three/scale.ts`).
 - **E, huge.** The thing outside the windows at its real size, its parts on the block at theirs, and a small model. One view stands at the window, by night.
 
 Built so far, 47 of 70:
@@ -15,7 +16,8 @@ Built so far, 47 of 70:
 - A: split-flap, flip-disc, mechanical-television, shape-display, storage-tube, transparent-display, magic-lantern, switchable-glass, persistence-of-vision
 - B: braille-display, ferrofluid-display, nixie-tube, numitron, led-display, thin-film-el, lcos, scanning-fiber, cholesteric-lcd, swept-volume, acoustic-levitation, stereoscope, parallax-barrier, head-mounted, vacuum-fluorescent, electrophoretic-ink, lenticular, retinal-display, electrochromic, optical-trap, laser-plasma. Whatever would be less than about 0.4 m wide on its block goes under the lens, however large it is in the hand
 - C: micromirror, gyricon, electrowetting, field-emission, quantum-dot, grating-light-valve, interferometric-modulator
-- D: kinetic-mirror, water-curtain, news-zipper, lancework, fog-screen, and with a room camera-obscura, shadow-play, peppers-ghost, cave
+- On a plinth: kinetic-mirror
+- D: water-curtain, news-zipper, lancework, fog-screen, and with a room camera-obscura, shadow-play, peppers-ghost, cave
 - E: drone-show
 - Of these, some show a thing of which only one part has a published size, or in which the parts are not to one scale. Their plate names the part and says how many times larger it is seen, and nothing beside them says 1:1 (`part` in `lens.ts`). The thing on the stand has a likely size. Numbers are rounded:
   - field-emission, "pixel ×250": 78 mm in the lens, 0.300 to 0.325 mm in truth, so ×240 to ×260. There is one tip under each colour stripe, three to a dot, where a real pixel has very many
@@ -34,7 +36,7 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | flip-disc | A | Disc 13.5 mm across. Our board of 29 by 9 is then 0.48 m wide | [AlfaZeta XY5](https://flipdots.com/en/products-services/flip-dot-boards-xy5/) | 1.95 x 0.95 x 0.35 | unknown |
 | water-curtain | D | Modules of 1 m side by side, fall of 3 to 15 m. Ours: 2.6 m wide, 3.0 m of fall, 3.7 m with its frame | [digitalwatercurtain.com](https://www.digitalwatercurtain.com/faqs/) | 1.52 x 1.50 x 0.50 | unknown |
 | mechanical-television | A | Disc about 0.50 m (20 inches) across. The whole set: 695 x 550 x 320 mm | Baird Televisor, 1930: [Graces Guide](https://www.gracesguide.co.uk/John_Logie_Baird), [Radiomuseum](https://www.radiomuseum.org/r/plessey_baird_televisor.html) | 1.66 x 1.50 x 0.85 | unknown |
-| kinetic-mirror | D (first sorted A: with its stand it is more than 2 m high, and the stand-in picture ends 1.85 m above the block) | 1.70 m wide, 2.03 m high, 0.25 m deep | Wooden Mirror, Daniel Rozin: [UBC Wiki (repo reference sheet)](https://wiki.ubc.ca/Wooden_Mirror) | 1.10 x 1.50 x 0.49 | 1:1.6 |
+| kinetic-mirror | On a plinth | 1.70 m wide, 2.03 m high, 0.25 m deep | Wooden Mirror, Daniel Rozin: [UBC Wiki (repo reference sheet)](https://wiki.ubc.ca/Wooden_Mirror) | 1.10 x 1.50 x 0.49 | 1:1.6 |
 | shape-display | A | Field 381 x 381 mm, machine 1.10 m high | inFORM, MIT: [inFORM paper (repo reference sheet)](http://tangible.media.mit.edu/project/inform/) | 0.87 x 1.49 x 0.94 | ×1.3 |
 | braille-display | B | Cells 6.4 mm apart, dots 2.5 mm apart. Our eleven cells: 85 mm wide | Standard braille cell: Braille standard (repo reference sheet, no page cited) | 1.95 x 0.55 x 1.32 | ×23 |
 | drone-show | E | Show 150 x 140 m, flown 30 to 120 m up. One drone 384 x 384 x 93 mm | Intel, 300 drones; Intel Shooting Star: [Intel planning brief and fact sheet](https://www.intel.com/content/dam/www/public/us/en/documents/brief/planning-for-your-intel-drone-light-show-brief.pdf) | 1.95 x 1.49 x 1.95 | 1:100 (figure), 1:17 (drones) |

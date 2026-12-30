@@ -33,6 +33,8 @@ export interface Place {
   z: number;
   /** -1 stands by the windows and faces north. +1 stands by the blind wall and faces south. Both face the aisle. */
   side: -1 | 1;
+  /** It is as large as a person and stands at its real size on a low plinth, not on a block. */
+  low?: boolean;
   /** The room this piece has to itself. It has no block in the hall, only the way in. */
   room?: Chamber;
 }
@@ -78,6 +80,8 @@ export const ROOMS: Record<string, RoomPlan> = {
     [-2.08, 2.08, -1.78, 0.33], [-0.95, 0.95, 1.4, 1.7], [-0.95, 0.95, 2.3, 2.6],
   ] },
 };
+/** What is met standing in front of it, as a mirror is: at its real size, on a low plinth. */
+export const LOW = new Set(['kinetic-mirror']);
 export interface Bay { hall: number; from: number; to: number }
 
 /** One bay for each hall of the collection. Pieces go down it in pairs, left then right, as a visitor would look. */
@@ -100,7 +104,7 @@ export const rooms: Chamber[] = [];
         const turned = ([a, b, c, d]: RoomPlan['core']): RoomPlan['core'] => [at - b, at - a, z - d, z - c];
         rooms.push({ id: p.id, x: at, gate: r.gate, gateHigh: r.gateHigh, x0: at - r.right, x1: at - r.left, z0: HALF + WALL, z1: z - r.back, high: r.high, core: turned(r.core), solid: r.solid.map(turned) });
         places.push({ id: p.id, hall: h.id, no: no++, x: at, z, side, room: rooms[rooms.length - 1] });
-      } else places.push({ id: p.id, hall: h.id, no: no++, x: at, z: side * ROW, side });
+      } else places.push({ id: p.id, hall: h.id, no: no++, x: at, z: side * ROW, side, low: LOW.has(p.id) || undefined });
     });
     bays.push({ hall: h.id, from, to });
     x = to;
