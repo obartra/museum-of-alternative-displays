@@ -1,0 +1,614 @@
+#!/usr/bin/env python3
+"""
+Takes the time out of the photographs of the clocks, and lays the ten figures beside them.
+
+A photograph of a clock is right for one minute of the day. So each clock is photographed without its hours and minutes, and once with
+each figure. What a figure changes is kept below the photograph, in the same file. The hall puts the time of the visitor together from
+that while it draws (`src/three/walk/clocks.ts`), and nothing more is fetched when the minute changes.
+
+    npm run dev                              (in one terminal)
+    python3 scripts/clocks.py                (in another; needs playwright, numpy and Pillow for Python)
+
+The still pictures are made the same way with WHAT=stills, each with its figures in a file of its own beside it: public/posters, public/stands (the
+view in front of a piece in the hall) and public/door-*. There src/clock/face.ts puts them together. Their names for IDS are the id of the piece, the
+id with `.tall` or `.wide` behind it, and `door`.
+
+SITE points it at another address, CHROME at a browser to use, IDS limits it to some pieces, KEEP is a folder for the raw photographs.
+Run it after scripts/cutouts.mjs, and then once more with WHAT=sheets for the sheet of small pictures.
+"""
+import base64, hashlib, itertools, io, json, math, os, re, sys, tempfile
+import numpy as np
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.environ.get('SITE', 'http://localhost:5173/')
+KEEP = os.environ.get('KEEP') or tempfile.mkdtemp()
+W, H, VIEWS = 512, 384, 3
+AT = [0, 1, 3, 4]          # where the hours and minutes stand in 12:38:56
+# clocks whose figures differ from place to place, by their colour or by what is behind them: each place gets figures of its own
+OWN = {'lcos', 'drone-show', 'oled', 'led-display', 'projection-mapping'}
+# clocks that are seen in a lens, and once more beside it at their real size. Each figure is bent by the glass in its own way, and changes more than one part of the picture
+LENS = {'ferrofluid-display', 'nixie-tube', 'vacuum-fluorescent', 'numitron', 'led-display', 'thin-film-el', 'grating-light-valve', 'electrochromic'}
+OWN |= LENS
+# without a figure these show something else in its place: they are photographed with noughts instead
+ZERO = {'split-flap', 'drone-show'}
+NEED = {0: '012', 1: '0123456789', 2: ':', 3: '012345', 4: '0123456789', 5: ':', 6: '012345', 7: '0123456789'}
+# what is behind the figures on these changes its colour from one side to the other, and the figures do not: how much they cover is kept, and their colour
+PAINT = {'liquid-crystal', 'microled', 'quantum-dot'}
+# the small print on this one counts the seconds of the day, and is taken as the mean of ten times: it is too small to be read
+MEAN = {'electrophoretic-ink'}
+# something else on these changes with the time as well, and stays as it is: only what lies in this part of each side counts
+ALL = (0, 0, 512, 384)
+WITHIN = {'drone-show': [(271, 270, 364, 302), (314, 266, 354, 306), (136, 266, 178, 306)], 'quantum-dot': [(204, 104, 308, 156), None, None], 'lcos': [(334, 100, 376, 138), None, None], 'electrophoretic-ink': [(200, 74, 312, 130), None, None],
+    'lancework': [(128, 146, 388, 270), None, None], 'liquid-crystal': [ALL, (72, 60, 150, 330), (361, 60, 440, 330)]}
+# a figure on these throws a light round it, which is not counted with it
+BRIGHT = {'vacuum-fluorescent': 90}
+# with one figure the others move a little on this one: in each place only what lies where that figure is counts. From in front that is here
+APART = {'drone-show': [(271, 270, 292, 302), (293, 270, 313, 302), (321, 270, 341, 302), (343, 270, 363, 302)]}
+# the place the ten figures are taken from, where it is not the second: this one shows the minutes only
+FROM = {'electrochromic': 4}
+# nothing can be left out of these. What lies behind the figures is what is there when some other figure is lit, and where they stand is said here
+BEHIND = {'lancework': [(130, 146, 190, 270), (193, 146, 250, 270), (264, 146, 322, 270), (326, 146, 386, 270)]}
+# these cannot be without a figure either, or show a nought instead, and are photographed with every figure in every place: what is darkest there is the place with nothing lit
+DARK = {'split-flap', 'drone-show', 'numitron', 'water-curtain', 'neon-sign', 'nixie-tube', 'vacuum-fluorescent'}
+# and on the pictures with a light wall behind it the figures of this one are darker than what they hide
+LIGHT = {'water-curtain'}
+# they change with the time, and show none that could be read
+SKIP = {'lenticular', 'magic-lantern', 'head-mounted', 'scanning-fiber'}
+# a board of many signs, whose rows follow from the time, with a clock on it. The board is taken with every sign on every flap, and laid on in one piece
+BOARD = {'split-flap'}; COLS, ROWS, DRUM = 26, 7, ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:'
+# clocks with hands: how long the one of the hours is and how far both reach back past the middle, as shares of the one of the minutes
+HANDS = {'vector-display': (0.5 / 0.78, 0), 'scanned-laser': (0.5 / 0.78, 0), 'transparent-display': (56 / 84, 14 / 84)}
+CROP = 8                   # how much room is left round a figure, in dots
+ARGS = ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+
+
+class Camera:
+    """Photographs a clock with any figures on it, and keeps every photograph it has taken."""
+    how = 'shoot'
+    def __init__(self, browser): self.browser, self.page, self.n = browser, None, 0
+    def open(self):
+        if self.page: self.page.close()
+        self.page = self.browser.new_page(viewport={'width': 1600, 'height': 900}); self.page.set_default_timeout(240000); self.n = 0
+        self.page.goto(SITE + '#cutouts'); self.page.wait_for_selector('body[data-ready="1"]')
+        # without its letters a clock would be photographed in others
+        self.page.evaluate("""Promise.all(['800 40px "Sofia Sans Extra Condensed Variable"', '500 16px "Sofia Sans Variable"', '16px "PT Mono"'].map((f) => document.fonts.load(f)))""")
+    def shoot(self, id, day, say, only=None):
+        # with nothing said about the board its flaps are empty, and `#!` leaves it as it is at that time
+        if id.split('.')[0].split('@')[-1] in BOARD and '#' not in say: say += '# '
+        say = say.removesuffix('#!')
+        bare = id.split('.')[0] in HANDS and only not in (None, 8) and '-' not in say
+        name = f"{KEEP}/{'' if self.how == 'shoot' else 'still-'}{id}-{'day' if day else 'night'}-{say.replace(':', '.')}{'' if only is None else f'-{only}'}{'-bare' if bare else ''}"
+        if not os.path.exists(name + '.png'):
+            if os.path.exists(name + '.no'): return None, None
+            for go in range(2):
+                try:
+                    if not self.page or self.n > 70 and id != 'door' and '.' not in id: self.open()
+                    shot = self.page.evaluate('([i, d, s, o, b, p]) => window.cutouts.' + self.how + '(i, d, s, o ?? undefined, b, p)', [id, day, say, only, bare, [*several(id).values()]]); self.n += 1
+                    open(name + '.png', 'wb').write(base64.b64decode(shot[0].split(',')[1])); json.dump(shot[2] if len(shot) > 2 else None, open(name + '.json', 'w')); break
+                except Exception as e:
+                    self.page.close(); self.page = None
+                    if '_' in say or go: open(name + '.no', 'w').write(str(e)[:300]); return None, None
+        return np.asarray(Image.open(name + '.png').convert('RGB')).astype(np.int16), json.load(open(name + '.json'))
+
+class Painter(Camera):
+    """The same for the still pictures: a piece on its stand, and the hall in front of a piece or from its door, of which only the part with one clock is taken."""
+    how = 'pose'; part = None
+    def shoot(self, id, day, say, only=None):
+        a, how = super().shoot(id.split('@')[0], day, say, only)
+        if a is None: return a, how
+        if '@' in id: x0, y0, x1, y1 = several(id.split('@')[0])[id.split('@')[1]]; a = a[y0:y1, x0:x1]
+        return np.concatenate([a, np.zeros_like(a)], 1), how
+
+
+def part(a, v): return a[v * H:(v + 1) * H, :]
+def only(a, base, parts):
+    """The photograph with nothing changed outside these parts of its sides."""
+    if a is None: return None
+    out = base.copy()
+    for v, p in enumerate(parts):
+        if p:
+            for half in (0, W): out[v * H + p[1]:v * H + p[3], half + p[0]:half + p[2]] = a[v * H + p[1]:v * H + p[3], half + p[0]:half + p[2]]
+    return out
+def box(a, b, least=10):
+    """What differs between two pictures, as a box round it: left, top, right, bottom."""
+    d = np.abs(a - b).max(2) > least
+    if d.sum() < 6: return None
+    y, x = np.where(d); return [int(x.min()), int(y.min()), int(x.max()) + 1, int(y.max()) + 1]
+def lumps(d, least=12, gap=7, dots=5):
+    """The parts in which a picture has changed, each as a box round it, the largest first. What lies nearer together than this is one part."""
+    from scipy import ndimage as nd
+    m = d > least; far = nd.binary_dilation(m, iterations=gap); names, n = nd.label(far); out = []
+    for k, (ys, xs) in enumerate(nd.find_objects(names)):
+        y, x = np.where(m[ys, xs] & (names[ys, xs] == k + 1))
+        if len(y) >= dots: out.append((len(y), [int(xs.start + x.min()), int(ys.start + y.min()), int(xs.start + x.max()) + 1, int(ys.start + y.max()) + 1]))
+    # one that reaches into another belongs to it, or what they share would be laid on twice
+    out = [b for _, b in sorted(out, reverse=True)]; k = 0
+    while k < len(out):
+        a = out[k]; more = [b for b in out[k + 1:] if a[0] - 7 < b[2] and b[0] < a[2] + 7 and a[1] - 7 < b[3] and b[1] < a[3] + 7]
+        if more: out[k] = join(a, *more); out = [b for b in out if b not in more]; k = 0
+        else: k += 1
+    return out
+def join(*b):
+    b = [x for x in b if x]; return [min(x[0] for x in b), min(x[1] for x in b), max(x[2] for x in b), max(x[3] for x in b)] if b else None
+
+ADVANCE = {}
+def advance(weight):
+    """How wide each character is, as a share of the height of the type."""
+    if weight not in ADVANCE:
+        from fontTools.ttLib import TTFont
+        from fontTools.varLib.instancer import instantiateVariableFont
+        f = instantiateVariableFont(TTFont(f'{ROOT}/node_modules/@fontsource-variable/sofia-sans-extra-condensed/files/sofia-sans-extra-condensed-latin-wght-normal.woff2'), {'wght': weight})
+        ADVANCE[weight] = [f['hmtx'][f.getBestCmap()[ord(c)]][0] / f['head'].unitsPerEm for c in '0123456789:']
+    return ADVANCE[weight]
+def line(text, weight, most):
+    """Where each character of a line of type begins and ends, from its middle."""
+    adv = [advance(weight)['0123456789:'.index(c)] for c in text]; total = sum(adv); k = min(1, most / total) if most else 1
+    at, out = -total / 2, []
+    for a in adv: out.append((at * k, (at + a) * k)); at += a
+    return out
+
+
+def hands(cam, id):
+    """Where the hands turn on each side, how wide they are and what colour, from photographs with one at a quarter after another."""
+    hour, tail = HANDS[id.split('@')[0].split('.')[0]]; none = {d: cam.shoot(id, d, '--:--:20', 8)[0] for d in (True, False)}; sides, wide, ink = [], [], {}
+    at = {(d, m): cam.shoot(id, d, f'--:{m}:20', 8)[0] for d in none for m in ('00', '15', '30', '45')}; three = {d: cam.shoot(id, d, '03:00:20', 8)[0] for d in none}
+    def seen(a, b, v): return np.abs(part(a, v)[:, :W] - part(b, v)[:, :W]).max(2).astype(float)
+    def across(k, p, a):
+        n = np.array([-a[1], a[0]]) / np.hypot(*a); q = p + n * np.arange(-8, 8.01, 0.5)[:, None]; i, j = np.floor(q - .5).astype(int).T; fx, fy = (q - .5 - np.floor(q - .5)).T
+        g = lambda i, j: k[np.clip(j, 0, H - 1), np.clip(i, 0, W - 1)]; r = ((g(i, j) * (1 - fx) + g(i + 1, j) * fx) * (1 - fy) + (g(i, j + 1) * (1 - fx) + g(i + 1, j + 1) * fx) * fy) / 2; r[r < 4] = 0; return r
+    for v in range(VIEWS):
+        masks = {m: np.maximum(*[seen(at[d, m], none[d], v) for d in none]) for m in ('00', '15', '30', '45')}
+        dots = {m: np.argwhere(k > 0.4 * k.max())[:, ::-1] + 0.5 if k.max() > 40 else np.zeros((0, 2)) for m, k in masks.items()}
+        if any(len(x) < 6 for x in dots.values()): sides.append(None); wide.append(None); continue
+        middle = (dots['00'].mean(0) + dots['15'].mean(0) + dots['30'].mean(0) + dots['45'].mean(0)) / 4
+        # the one of the seconds stands at twenty, out of the way, and has taken the one of the minutes on a third of one
+        go = [(int(m) + 1 / 3) / 30 * np.pi for m in dots]
+        for _ in range(4): middle, up, right = np.linalg.lstsq(np.array([[1, np.cos(g), np.sin(g)] for g in go]), np.array([x[np.argsort(np.hypot(*(x - middle).T))[-3:]].mean(0) for x in dots.values()]), rcond=None)[0]
+        turned = lambda m: up * np.cos(go[m]) + right * np.sin(go[m])
+        sides.append([*map(float, (*middle, *up, *right))])
+        # across the hand, at some places along it: what it changes there in all, over what it changes in the middle, is how wide it is
+        over = lambda k, a, e: float(np.median([across(k, middle + a * e * q, a).sum() / max(1, 2 * across(k, middle + a * e * q, a).max()) for q in (0.3, 0.45, 0.6, 0.75)]))
+        h = np.maximum(*[seen(three[d], at[d, '00'], v) for d in none]); wide.append([over(h, right, hour), (over(masks['45'], turned(3), 1) + over(masks['30'], turned(2), 1)) / 2])
+    for d in none:
+        got = []; x, y, *a = sides[0]
+        for new, old, e, g in ((three[d], at[d, '00'], hour, 15), (at[d, '45'], none[d], 1, 45 + 1 / 3)):
+            k = (part(new, 0) - part(old, 0))[:, :W].astype(float); some = []
+            for q in np.linspace(0.3, 0.85, 12):
+                sn, cs = np.sin(g / 30 * np.pi), np.cos(g / 30 * np.pi); px, py = x + (a[0] * cs + a[2] * sn) * e * q, y + (a[1] * cs + a[3] * sn) * e * q; box_ = k[int(py) - 2:int(py) + 3, int(px)]; some.append(box_[np.abs(box_).sum(1).argmax()])
+            got.append([float(q) for q in np.median(some, 0) / 255])
+        ink['day' if d else 'night'] = got
+    # from the side the one of the hours is too short to be measured across: it narrows as much as the other. And a face that is hardly to be seen has no hands
+    for v in range(VIEWS):
+        if sides[v] and (np.hypot(*sides[v][2:4]) < 12 or not wide[v][1]): sides[v] = wide[v] = None
+        elif sides[v]: wide[v][0] = wide[0][0] * wide[v][1] / wide[0][1]
+    return {'sides': sides, 'wide': wide, 'long': hour, 'back': tail, 'ink': ink}
+
+
+HERE = {}
+def clock(cam, id):
+    c = clock_(cam, id)
+    if c and not isinstance(c, str) and id.split('.')[0].split('@')[-1] in BOARD: c['board'] = board(cam, id)
+    return c
+def clock_(cam, id):
+    """Everything the hall needs to put a time on this clock, or None if it shows none."""
+    lights = (True, False); piece, _, part_ = id.partition('@'); kind = part_ if piece == 'door' else piece.split('.')[0]; key = piece if '.' in piece else kind; within = WITHIN.get(id) or WITHIN.get(key); behind = BEHIND.get(key)
+    if kind in SKIP: return None
+    a = {d: cam.shoot(id, d, '18:30:42')[0] for d in lights}; b = {d: cam.shoot(id, d, '07:59:42') for d in lights}
+    if kind in HANDS and not (b[True][0] is not None and b[True][1]): return {'own': False, 'type': None, 'at': 1, 'base': {d: cam.shoot(id, d, '--:--:56', 9)[0] for d in lights}, 'cuts': {}, 'sides': [None] * VIEWS, 'hands': hands(cam, id)}
+    if ('.' in id or piece == 'door') and not within and b[True][0] is not None:
+        # in a view a neighbour shows a time as well, and a dot here and there changes with nothing: only the clock itself counts, which is where most of it is
+        far = lumps(np.max([np.abs(a[d] - b[d][0])[:, :W].max(2) for d in lights], 0), 24, 8, 20 if '.' in id else 6)
+        if not far: return None
+        x0, y0, x1, y1 = join(*[f for f in far if piece == 'door' or f[0] > 14 and f[2] < W - 14 and f[3] < H - 14] or far); gx, gy = int((x1 - x0) * 0.15) + 8, int((y1 - y0) * 0.15) + 8; within = [(max(0, x0 - gx), max(0, y0 - gy), min(W, x1 + gx), min(H, y1 + gy))]; HERE[id if piece == 'door' else key] = within[0]
+    if any(b[d][0] is None for d in lights) or not any(box(a[d][:, :W], b[d][0][:, :W], 14) for d in lights): return None
+    set_ = b[True][1]
+    if set_:
+        weight, most, n = set_; say = lambda c: f'{c}{c}:{c}{c}:{c}{c}'
+        base = {d: cam.shoot(id, d, '88:88:88', 9)[0] for d in lights}
+        spots = [p for p in (0, 1, 3, 4, 6, 7) if p < n]; ones = {(d, p): cam.shoot(id, d, '88:88:88', p)[0] for d in lights for p in spots}
+        cuts = {(d, c): cam.shoot(id, d, say(c), 3)[0] for d in lights for c in '0123456789'}
+        for d in lights: cuts[d, ':'] = cam.shoot(id, d, '88:88:88', 2)[0]
+        if kind in OWN: cuts = {(d, (q, c)): cam.shoot(id, d, '88:88:88' if c == ':' else say(c), q)[0] for d in lights for q in range(n) for c in NEED[q]}
+        if kind in MEAN and within:
+            for d in lights: mean = np.mean([cuts[d, c] for c in '0123456789'], 0).round().astype(np.int16); base[d] = only(base[d], mean, within); cuts, ones = ({k: only(a, base[d], within) if k[0] == d else a for k, a in x.items()} for x in (cuts, ones))
+        if within: cuts, ones = ({k: only(a, base[k[0]], within) for k, a in x.items()} for x in (cuts, ones))
+        where = line('88:88:88'[:n], weight, most)
+        sides = []
+        for v in range(VIEWS):
+            u, x, end, m, y0, y1 = [], [], [], [], [], []
+            for p in spots:
+                q = join(*[box(part(ones[d, p], v)[:, :W], part(base[d], v)[:, :W], 40) for d in lights])
+                if not q or q[2] - q[0] < 2: continue
+                u += [where[p][0] + 0.02, where[p][1] - 0.02]; x += [q[0], q[2]]; end += [-0.5, 0.5]; m += [(where[p][0] + where[p][1]) / 2] * 2; y0 += [q[1]] * 2; y1 += [q[3]] * 2
+            if len(u) < 6: sides.append(None); continue
+            u, x, end, m, y0, y1 = (np.array(z, float) for z in (u, x, end, m, y0, y1))
+            # x = (a + b u) / (1 + c u): a line of type seen at a slant. If the figures lean over as well, each reaches further than that at both ends. What something
+            # else stands in front of does not end where it should: the line is the one that most of the ends agree on
+            rows_ = np.stack([np.ones_like(u), u, -u * x, end], 1); best = None
+            for four in itertools.combinations(range(len(u)), 4):
+                try: sol = np.linalg.solve(rows_[list(four)], x[list(four)])
+                except np.linalg.LinAlgError: continue
+                off = np.abs((sol[0] + sol[1] * u) / (1 + sol[2] * u) + end * sol[3] - x)
+                if sol[3] < -2 or np.min(1 + sol[2] * u) < 0.3: continue
+                good = off < 1.6; mark = (good.sum(), -off[good].sum())
+                if best is None or mark > best[0]: best = (mark, good)
+            good = best[1]; sol = np.linalg.lstsq(rows_[good], x[good], rcond=None)[0]
+            whole = np.array([good[k ^ 1] and good[k] for k in range(len(u))]); whole = whole if whole.sum() >= 4 else good
+            f0, f1 = np.polyfit(m[whole], y0[whole], 1), np.polyfit(m[whole], y1[whole], 1)
+            sides.append({'line': [*map(float, sol[:3]), max(0.0, float(sol[3]) / 2)], 'top': [float(f0[1]), float(f0[0])], 'foot': [float(f1[1]), float(f1[0])], 'clip': [float(x.min()) - 3, float(x.max()) + 3]})
+        paint = {}
+        if kind in PAINT:
+            for d in lights:
+                paint['day' if d else 'night'] = inks = []
+                for v in range(VIEWS):
+                    a, b = part(cuts[d, '8'], v)[:, :W].astype(float), part(base[d], v)[:, :W].astype(float); much = np.abs(a - b).max(2); inks.append([float(z) for z in np.median(a[much > 0.8 * much.max()], 0) / 255] if much.max() > 24 else None)
+        return {'own': kind in OWN, 'type': [weight, most, n], 'base': base, 'cuts': cuts, 'sides': sides, **({'paint': paint} if paint else {}), **({'hands': hands(cam, id)} if kind in HANDS else {})}
+    empty = '__:__:56'; base = {d: cam.shoot(id, d, empty)[0] for d in lights}
+    if kind in ZERO or any(base[d] is None for d in lights): empty = '00:00:56'; base = {d: cam.shoot(id, d, empty)[0] for d in lights}
+    put = lambda p, c: empty[:p] + c + empty[p + 1:]
+    at = FROM.get(kind, 1); cuts = {(d, c): cam.shoot(id, d, put(at, c))[0] for d in lights for c in '0123456789'}; shots = {(d, p, c): cam.shoot(id, d, put(p, c))[0] for d in lights for p in AT for c in '18'}
+    if any(x is None for x in [*cuts.values(), *shots.values()]): return 'odd'
+    if kind in OWN: cuts = {(d, (q, c)): cam.shoot(id, d, put(q, c))[0] for d in lights for q in AT for c in NEED[q]}
+    if kind in DARK:
+        every = {(d, p, c): cam.shoot(id, d, put(p, c))[0] for d in lights for p in AT for c in '0123456789'}; nought = base; base = {}
+        if kind in APART:
+            every = {k: only(a, nought[k[0]], within) for k, a in every.items()}; clear = {d: cam.shoot(id, d, '__:__:56')[0] for d in lights}; bare = {}
+            for p in AT:
+                area = [join(*[box(part(every[d, p, c], v)[:, :W], part(every[d, p, e], v)[:, :W], 100) for d in lights for c, e in ('81', '70', '45')]) for v in range(VIEWS)]; area = [b and [b[0] - 1, b[1] - 1, b[2] + 1, b[3] + 1] for b in area]
+                slots = APART.get(key); area[0] = slots[AT.index(p)] if slots else area[0]
+                for d in lights:
+                    bare[d, p] = only(clear[d], nought[d], area)
+                    for c in '0123456789': every[d, p, c] = only(every[d, p, c], nought[d], area)
+        out = bare if kind in APART else {(d, p): (np.max if VIEWS == 1 and kind in LIGHT else np.min)([every[d, p, c] for c in '0123456789'], 0) for d in lights for p in AT}
+        for d in lights: base[d] = np.clip(nought[d] + sum(out[d, p] - nought[d] for p in AT), 0, 255).astype(np.int16); base[d] = only(base[d], nought[d], within) if within else base[d]
+        one = lambda d, p, c: np.clip(base[d] + every[d, p, c] - out[d, p], 0, 255).astype(np.int16)
+        cuts = {(d, (q, c)): one(d, q, c) for d in lights for q in AT for c in NEED[q]} if kind in OWN else {(d, c): one(d, 1, c) for d in lights for c in '0123456789'}; shots = {(d, p, c): base[d] + every[d, p, c] - out[d, p] for d in lights for p in AT for c in '18'}
+    if behind:
+        full = {(d, c): cam.shoot(id, d, f'{c}{c}:{c}{c}:56')[0] for d in lights for c in '0123456789'}
+        for d in lights:
+            some = np.stack([full[d, c] for c in '0123456789']); dark = np.take_along_axis(some, some.sum(3).argmin(0)[None, ..., None], 0)[0]; base[d] = base[d].copy()
+            for x0, y0, x1, y1 in behind:
+                for half in (0, W): base[d][y0:y1, half + x0:half + x1] = dark[y0:y1, half + x0:half + x1]
+        if VIEWS == 1:
+            # and what is behind them there is brighter than some of it: each place has figures of its own, with what is seen between them
+            cuts = {(d, (q, c)): only(full[d, c], base[d], [behind[i]]) for d in lights for i, q in enumerate(AT) for c in NEED[q]}
+            return {'own': True, 'type': None, 'at': 1, 'base': base, 'cuts': cuts, 'sides': [{'places': [[b[0] + CROP, b[1] + CROP, b[2] - CROP, b[3] - CROP] for b in behind]}]}
+        cuts = {k: only(a, base[k[0]], [behind[1], None, None]) for k, a in full.items()}
+        return {'own': False, 'type': None, 'at': 1, 'base': base, 'cuts': cuts, 'sides': [{'places': [list(b) for b in behind]}, None, None]}
+    if within: cuts, shots = ({k: only(a, base[k[0]], within) for k, a in x.items()} for x in (cuts, shots))
+    if kind in LENS: return {'own': True, 'each': True, 'type': None, 'at': 1, 'base': base, 'cuts': cuts, 'sides': [{}] * VIEWS}
+    sides = []
+    for v in range(VIEWS): sides.append({'places': [join(*[box(part(shots[d, p, c], v)[:, :W], part(base[d], v)[:, :W], BRIGHT.get(kind, 24)) for d in lights for c in '18']) for p in AT]})
+    if APART.get(key): sides[0]['places'] = [list(b) for b in APART[key]]
+    return {'own': kind in OWN, 'type': None, 'at': AT.index(at), 'base': base, 'cuts': cuts, 'sides': sides}
+
+
+def on(grid, x, y):
+    a, b, c, d, e, f, p, q, r = grid; z = p * x + q * y + r; return (a * x + b * y + c) / z, (d * x + e * y + f) / z
+def solve(cells, dots):
+    """Three rows of three numbers that lead from each of these dots of the picture to its place on the board."""
+    m = [r for (u, v), (x, y) in zip(cells, dots) for r in ([x, y, 1, 0, 0, 0, -u * x, -u * y, -u], [0, 0, 0, x, y, 1, -v * x, -v * y, -v])]
+    even = np.array([W, W, 1] * 3, float); g = np.linalg.svd(np.array(m, float) / even)[2][-1] / even
+    return g / g[8]
+def board(cam, id):
+    """The board of the split-flap: where it is on each side, and what each sign changes on a flap."""
+    lights = (True, False); say = lambda c, some='': cam.shoot(id, True, f'00:00:56#{c}{some}')[0].astype(float)
+    corners = [(0, 0), (COLS - 1, 0), (0, ROWS - 1), (COLS - 1, ROWS - 1)]; spread = [(c, r) for r in range(0, ROWS, 3) for c in range(0, COLS, 5)]; blank = say(' ')
+    at = lambda cells: ','.join(str(r * COLS + c) for c, r in cells); few, many = say('8', at(corners)), say('8', at(spread)); sides = []
+    middle = lambda k, X, Y: (float((k * X).sum() / k.sum()), float((k * Y).sum() / k.sum()))
+    for v in range(VIEWS):
+        d, e = (np.abs(part(a, v) - part(blank, v))[:, :W].max(2) for a in (few, many)); Y, X = np.mgrid[0:H, 0:W] + 0.5; found = lumps(d, 24, 3)[:4]
+        # from round the sides the bars of the case hide the letters
+        if len(found) < 4: sides.append(None); continue
+        dots = []
+        for x0, y0, x1, y1 in found: k = d * (X > x0) * (X < x1) * (Y > y0) * (Y < y1); dots.append(middle(k, X, Y))
+        dots.sort(key=lambda p: p[0]); dots = [*sorted(dots[:2], key=lambda p: p[1]), *sorted(dots[2:], key=lambda p: p[1])]; dots = [dots[0], dots[2], dots[1], dots[3]]
+        grid = solve([(c + .5, r + .5) for c, r in corners], dots); e[e < 16] = 0
+        for _ in range(3):
+            U, V = on(grid, X, Y); some = [(q, middle(e * (np.abs(U - q[0] - .5) < 0.7) * (np.abs(V - q[1] - .5) < 0.6), X, Y)) for q in spread]; grid = solve([(c + .5, r + .5) for (c, r), _ in some], [p for _, p in some])
+        far = max(np.hypot(*(np.subtract(on(grid, *p), (c + .5, r + .5)))) for (c, r), p in some)
+        x0, x1 = dots[0][0], dots[1][0]; print(f'  the board from side {v}: a flap is {(x1 - x0) / (COLS - 1):.1f} dots wide, and the furthest is off by {far:.3f} of one', flush=True); sides.append(grid)
+    wide = max((on(np.linalg.inv(np.reshape(g, (3, 3))).ravel(), COLS, ROWS / 2)[0] - on(np.linalg.inv(np.reshape(g, (3, 3))).ravel(), 0, ROWS / 2)[0]) / COLS for g in sides if g is not None)
+    cw = max(8, min(2 * W // len(DRUM) // 8 * 8, int(np.ceil(wide * 1.2 / 8)) * 8)); ch = 2 * cw; strip = {}
+    from scipy import ndimage as nd
+    for d in lights:
+        none = cam.shoot(id, d, '00:00:56# ')[0].astype(float); strip[d] = np.zeros((VIEWS, ch, cw * len(DRUM), 3))
+        for i, c in enumerate(DRUM):
+            if not i: continue
+            a = cam.shoot(id, d, f'00:00:56#{c}')[0] - none
+            for v, g in enumerate(sides):
+                if g is None: continue
+                back = np.linalg.inv(np.reshape(g, (3, 3))); C, R, y, x = np.meshgrid(np.arange(COLS), np.arange(ROWS), (np.arange(ch) + .5) / ch, (np.arange(cw) + .5) / cw, indexing='ij'); X, Y = on(back.ravel(), C + x, R + y)
+                for k in range(3): strip[d][v, :, i * cw:(i + 1) * cw, k] = nd.map_coordinates(part(a, v)[:, :W, k], [Y - .5, X - .5], order=1, mode='nearest').mean((0, 1))
+    return {'grids': sides, 'cell': (cw, ch), 'strip': strip}
+
+
+def signs(text):
+    """Which sign stands on each flap at this time, as src/clock/board.ts has it."""
+    h, m, s = map(int, text.split(':')); code = open(f'{ROOT}/src/clock/board.ts').read(); names = lambda k: re.findall(r"'([^']+)'", re.search(rf'const {k} = \[(.*?)\]', code)[1]); cities, lines = names('CITIES'), names('LINES')
+    some = lambda n, salt: (lambda x: x - math.floor(x))(math.sin(n * 12.9898 + salt * 78.233) * 43758.5453); at = h * 60 + m; rows = []; k = at
+    while len(rows) < ROWS:
+        k += 1; t = k % 1440
+        if some(t, 1) < 0.34: continue
+        moved = int(s >= 30 and math.floor(some(at, 5) * ROWS) == len(rows)); rows.append(f'{t // 60:02}:{t % 60:02} {cities[(t * 7 + t // 20) % len(cities)]:14} {lines[math.floor(some(t, 2) * len(lines))]:3} {1 + (math.floor(some(t, 3) * 9) + moved * 4) % 9}')
+    return np.array([[DRUM.index(c) for c in r.ljust(COLS)] for r in rows])
+
+
+def areas(cam, id, c, data):
+    """Where the time can be read in each side of a picture, now or at any other moment."""
+    from scipy import ndimage as nd
+    times = ('00:00:00', '11:11:11', '18:30:42', '07:59:42', '12:38:56'); real = [(d, cam.shoot(id, d, t)[0]) for d in (True, False) for t in ('18:30:42', '07:59:42')]; out = []
+    for v in range(VIEWS):
+        # what lies along the edges of a view belongs to a neighbour
+        m = np.max([np.abs(part(a, v) - part(c['base'][d], v))[:, :W].max(2) for d, a in real if a is not None] or [np.zeros((H, W))], 0) > 14
+        if '.' in id or id in HERE or id in WITHIN: at = id if id in HERE or id in WITHIN else id.split('@')[0]; x0, y0, x1, y1 = WITHIN[at][0] if WITHIN.get(at) else HERE.get(at, (14, 0, W - 14, H - 14)); own = np.zeros_like(m); own[y0:y1, x0:x1] = True; m &= own
+        m = nd.binary_dilation(m, iterations=6); Y, X = np.mgrid[0:H, 0:W] + 0.5; side = data['sides'][v]
+        for t in times:
+            for _, (x, y, w, h) in places(data, v, t) if side else (): m |= (X > x) & (X < x + w) & (Y > y) & (Y < y + h)
+        if side and 'grid' in side: U, V = on(side['grid'], X, Y); m |= (U > 0) & (V > 0) & (U < COLS) & (V < ROWS)
+        if data.get('hands') and data['hands']['sides'][v]: x, y, *a = data['hands']['sides'][v]; m |= np.hypot(X - x, Y - y) < max(np.hypot(*a[:2]), np.hypot(*a[2:])) + 6
+        out.append(m)
+    return np.concatenate(out)
+def onto(was, base, m, soft=10):
+    """The picture there is, with nothing changed but where the time can be read. There the clock without its time is put in, in the light of what is round it."""
+    from scipy import ndimage as nd
+    was, base = was.astype(float), base.astype(float); off = was - base; free = (~nd.binary_dilation(m, iterations=3)).astype(float); near = 0; much = 0
+    for s, k in ((soft, 1), (8 * soft, 1e-3)): near = near + k * np.stack([nd.gaussian_filter(off[..., i] * free, s) for i in range(3)], 2); much = much + k * nd.gaussian_filter(free, s)
+    edge = np.clip(nd.gaussian_filter(m.astype(float), 1.2) * 2, 0, 1)[..., None]; new = base + near / np.maximum(much, 1e-9)[..., None]
+    return np.clip(np.round(was * (1 - edge) + new * edge), 0, 255).astype(np.uint8)
+
+
+def keep(d):
+    """How a change is kept in a picture: grey is none, and small ones are drawn out, so that packing the file does not blur them."""
+    return np.clip(np.round(127.5 + 127.5 * np.sign(d) * np.sqrt(np.abs(d) / 255.0)), 0, 255).astype(np.uint8)
+
+
+def kind_of(c): return 'each' if c.get('each') else 'type' if c['type'] else 'places'
+def pack(c):
+    """Lay the figures out below the photograph. The same places by day and by night."""
+    if not c['cuts']: return {'rows': 0, 'cover': False, 'type': None, 'sides': [None] * VIEWS, 'hands': c['hands']}, {d: a.astype(np.uint8) for d, a in c['base'].items()}
+    lights = (True, False); n = c['type'][2] if c['type'] else 8; each = {}
+    chars = [(q, ch) for q in (range(n) if c['type'] else AT) for ch in NEED[q]] if c['own'] else [*('0123456789:' if c['type'] else '0123456789')]; rects = []
+    for v, side in enumerate(c['sides']):
+        if kind_of(c) == 'each':
+            for gap in (7, 12, 18, 26):
+                found = [(q, b) for q in AT for b in lumps(np.max([np.abs(part(c['cuts'][d, (q, ch)], v) - part(c['base'][d], v))[:, :W].max(2) for d in lights for ch in NEED[q]], 0), gap=gap)]
+                if len(found) <= 12 or VIEWS == 1: break
+            found = sorted(found, key=lambda f: -(f[1][2] - f[1][0]) * (f[1][3] - f[1][1])); each[v] = [(q, k, b) for k, (q, b) in enumerate(found[:12 if VIEWS > 1 else 40])]
+            if len(found) > 12 and VIEWS > 1: print('  more parts than there is room for:', len(found), 'from side', v, [b for _, b in found[12:]])
+            for q, k, b in each[v]: rects += [(v, (q, k, ch), b[0] - 3, b[1] - 3, b[2] + 3, b[3] + 3) for ch in NEED[q]]
+            continue
+        if not side or not c['type'] and (not (any(side['places']) if c['own'] else side['places'][c['at']]) or not c['own'] and not any(box(part(c['cuts'][d, ch], v)[:, :W], part(c['base'][d], v)[:, :W], 24) for d in lights for ch in chars)): continue
+        if c['type']:
+            weight, most, n = c['type']; a, b, k, lean = side['line']; X = lambda u: (a + b * u) / (1 + k * u)
+            for key in chars:
+                q, ch = key if c['own'] else (2 if key == ':' else 3, key)
+                text = '88:88:88' if ch == ':' else f'{ch}{ch}:{ch}{ch}:{ch}{ch}'; u0, u1 = line(text[:n], weight, most)[q]
+                m = (u0 + u1) / 2; ends = sorted((X(u0 - 0.06), X(u1 + 0.06))); ends = [ends[0] - lean, ends[1] + lean]; rects.append((v, key, ends[0], side['top'][0] + side['top'][1] * m - CROP, ends[1], side['foot'][0] + side['foot'][1] * m + CROP))
+        elif c['own']:
+            for q, ch in chars:
+                s = side['places'][AT.index(q)]
+                if not s: continue
+                rects.append((v, (q, ch), s[0] - CROP, s[1] - CROP, s[2] + CROP, s[3] + CROP))
+        else:
+            x0, y0, x1, y1 = join(*[box(part(c['cuts'][d, ch], v)[:, :W], part(c['base'][d], v)[:, :W], 24) for d in lights for ch in chars])
+            q = side['places'][c['at']]; pad = CROP
+            for ch in chars: rects.append((v, ch, min(x0, q[0]) - pad, min(y0, q[1]) - pad, max(x1, q[2]) + pad, max(y1, q[3]) + pad))
+    diff = lambda d, v, ch: part(c['cuts'][d, (ch[0], ch[2]) if len(ch) == 3 else ch], v) - part(c['base'][d], v)
+    cover = any(np.abs(diff(d, v, ch)[:, W:]).max() > 24 for d in lights for v, ch, *_ in rects); wide = W if cover else 2 * W
+    out, x, y, row, cells = [], 0, 0, 0, {}
+    for v, ch, x0, y0, x1, y1 in rects:
+        ix, iy, jx, jy = int(np.floor(x0)) - 1, int(np.floor(y0)) - 1, int(np.ceil(x1)) + 1, int(np.ceil(y1)) + 1
+        if x + jx - ix > wide: x, y, row = 0, y + row, 0
+        out.append((v, ch, ix, iy, jx, jy, x, y)); cells[v, ch] = [round(x + x0 - ix, 1), round(y + y0 - iy, 1), round(x1 - x0, 1), round(y1 - y0, 1)]; x += jx - ix; row = max(row, jy - iy)
+    S = -(-(y + row) // 8) * 8; pics = {}
+    for d in lights:
+        strip = np.full((S, 2 * W, 3), 128, np.uint8)
+        for v, ch, ix, iy, jx, jy, x, y in out:
+            for half in ((0, W) if cover else (0,)):
+                src = np.zeros((jy - iy, jx - ix, 3)); a0, b0, a1, b1 = max(ix, 0), max(iy, 0), min(jx, W), min(jy, H)
+                src[b0 - iy:b1 - iy, a0 - ix:a1 - ix] = diff(d, v, ch)[b0:b1, half + a0:half + a1]; src[np.abs(src).max(2) < 3] = 0
+                paint = c.get('paint', {}).get('day' if d else 'night', [None] * VIEWS)[v]
+                if paint: under = np.zeros_like(src); under[b0 - iy:b1 - iy, a0 - ix:a1 - ix] = part(c['base'][d], v)[b0:b1, a0:a1]; far = np.array(paint) * 255 - under; src = np.repeat(np.clip((src * far).sum(2) / np.maximum((far * far).sum(2), 400), 0, 1)[..., None] * 255, 3, 2)
+                strip[y:y + jy - iy, half + x:half + x + jx - ix] = keep(src)
+        pics[d] = np.concatenate([c['base'][d].astype(np.uint8), strip])
+    r = lambda l: [round(float(z), 3) for z in l]
+    data = {'rows': S, 'cover': cover, 'type': c['type'], 'sides': []}
+    if each:
+        for v in range(VIEWS):
+            at, all_ = [], []
+            for q, k, b in each[v]: at.append([q, b[0] - 3, b[1] - 3, b[2] - b[0] + 6, b[3] - b[1] + 6, len(all_)]); all_ += [cells[v, (q, k, ch)] for ch in NEED[q]]
+            data['sides'].append({'each': at, 'cells': all_} if at else None)
+        return data, pics
+    if c['own']: data['own'] = [[next(i for i, k in enumerate(chars) if k[0] == q), 0] for q in (range(n) if c['type'] else AT)]
+    for v, side in enumerate(c['sides']):
+        if not any((v, ch) in cells for ch in chars): data['sides'].append(None); continue
+        if c['type']: data['sides'].append({'line': r(side['line']), 'clip': r(side['clip']), 'top': r(side['top']), 'foot': r(side['foot']), 'cells': [cells[v, ch] for ch in chars]})
+        else:
+            q = side['places']
+            if c['own']: data['sides'].append({'places': [r([p[0] - CROP, p[1] - CROP, p[2] - p[0] + 2 * CROP, p[3] - p[1] + 2 * CROP]) if p else None for p in q], 'cells': [cells.get((v, ch), [0, 0, 0, 0]) for ch in chars]}); continue
+            at = next((x0, y0, x1, y1) for w, ch, x0, y0, x1, y1 in rects if w == v)
+            # each place is the reference place, moved and drawn larger or smaller by as much as the figure 8 is there
+            def to(p):
+                f = q[c['at']]
+                if not p: return None
+                kx, ky = (p[2] - p[0]) / (f[2] - f[0]), (p[3] - p[1]) / (f[3] - f[1])
+                return r([p[0] + (at[0] - f[0]) * kx, p[1] + (at[1] - f[1]) * ky, (at[2] - at[0]) * kx, (at[3] - at[1]) * ky])
+            data['sides'].append({'places': [to(p) for p in q], 'cells': [cells[v, ch] for ch in chars]})
+    if 'hands' in c: data['hands'] = c['hands']
+    if 'paint' in c: data['paint'] = c['paint']
+    if 'board' in c:
+        cw, ch = c['board']['cell']; y = data['rows']; more = {d: [] for d in lights}
+        for v, g in enumerate(c['board']['grids']):
+            if g is None: continue
+            data['sides'][v] = {**(data['sides'][v] or {'places': [None] * 4, 'cells': []}), 'grid': [float(f'{x:.7g}') for x in g], 'sign': [0, y, cw, ch]}; y += ch
+            for d in lights: s = c['board']['strip'][d][v].copy(); s[np.abs(s).max(2) < 3] = 0; full = np.full((ch, 2 * W, 3), 128, np.uint8); full[:, :s.shape[1]] = keep(s); more[d].append(full)
+        data['rows'] = y; pics = {d: np.concatenate([p, *more[d]]) for d, p in pics.items()}
+    return data, pics
+
+
+def places(data, v, text):
+    """Which part of the strip goes where in the picture, for this time. As `figuresOf` in clocks.ts does it."""
+    side = data['sides'][v]
+    if not side: return []
+    if 'each' in side: return [(side['cells'][first + int(text[q])], [x, y, w, h]) for q, x, y, w, h, first in side['each']]
+    cell = lambda i, ch: side['cells'][(data['own'][i][0] if 'own' in data else 0) + (int(ch) if ch != ':' else 0 if 'own' in data else 10)]
+    if not data['type']: return [(cell(i, text[p]), side['places'][i]) for i, p in enumerate(AT) if side['places'][i]]
+    weight, most, n = data['type']; a, b, k, lean = side['line']; X = lambda u: (a + b * u) / (1 + k * u); out = []; lo, hi = side['clip']
+    for i, (ch, (u0, u1)) in enumerate(zip(text[:n], line(text[:n], weight, most))):
+        m = (u0 + u1) / 2; e = sorted((X(u0 - 0.06), X(u1 + 0.06))); t, f = side['top'][0] + side['top'][1] * m - CROP, side['foot'][0] + side['foot'][1] * m + CROP
+        x0, x1 = e[0] - lean, e[1] + lean; g0, g1 = max(x0, lo), min(x1, hi); c = cell(i, ch)
+        if g1 > g0: out.append(([c[0] + (g0 - x0) / (x1 - x0) * c[2], c[1], (g1 - g0) / (x1 - x0) * c[2], c[3]], [g0, t, g1 - g0, f - t]))
+    return out
+def tell(data, pic, text, day=True):
+    """The photograph with this time on it, as the hall draws it: to check the figures against a real photograph."""
+    img = pic[:VIEWS * H].astype(float); strip = pic[VIEWS * H:].astype(float) / 127.5 - 1; strip = strip * np.abs(strip) * 255
+    for v in range(VIEWS):
+        for (sx, sy, sw, sh), (x, y, w, h) in places(data, v, text):
+            X, Y = np.meshgrid(np.arange(max(0, int(np.ceil(x - .5))), min(W, int(x + w + .5))), np.arange(max(0, int(np.ceil(y - .5))), min(H, int(y + h + .5))))
+            if not X.size: continue
+            for half in ((0, W) if data['cover'] else (0,)):
+                u, t = sx + (X + .5 - x) / w * sw - .5 + half, sy + (Y + .5 - y) / h * sh - .5; i, j = np.floor(u).astype(int), np.floor(t).astype(int); fu, ft = (u - i)[..., None], (t - j)[..., None]
+                g = lambda a, b: strip[np.clip(b, 0, strip.shape[0] - 1), np.clip(a, 0, 2 * W - 1)]
+                there = img[v * H + Y, half + X]; paint = (data.get('paint') or {}).get('day' if day else 'night', [None] * VIEWS)[v]
+                img[v * H + Y, half + X] += (1 if not paint else np.array(paint) - there / 255) * ((g(i, j) * (1 - fu) + g(i + 1, j) * fu) * (1 - ft) + (g(i, j + 1) * (1 - fu) + g(i + 1, j + 1) * fu) * ft)
+        if data['sides'][v] and 'grid' in data['sides'][v]:
+            Y, X = np.mgrid[0:H, 0:W]; U, V = on(data['sides'][v]['grid'], X + .5, Y + .5); here = (U > 0) & (V > 0) & (U < COLS) & (V < ROWS); u, t = U[here], V[here]; sx, sy, sw, sh = data['sides'][v]['sign']
+            which = signs(text)[t.astype(int), u.astype(int)]; a, b = sx + (which + u % 1) * sw - .5, sy + (t % 1) * sh - .5; i, j = np.floor(a).astype(int), np.floor(b).astype(int); fu, ft = (a - i)[:, None], (b - j)[:, None]; g = lambda p, q: strip[np.clip(q, 0, strip.shape[0] - 1), np.clip(p, 0, 2 * W - 1)]
+            img[v * H + Y[here], X[here]] += ((g(i, j) * (1 - fu) + g(i + 1, j) * fu) * (1 - ft) + (g(i, j + 1) * (1 - fu) + g(i + 1, j + 1) * fu) * ft) * (which > 0)[:, None]
+        turn = data.get('hands')
+        if turn and turn['sides'][v]:
+            x, y, *a = turn['sides'][v]; h, m = int(text[:2]), int(text[3:5]); Y, X = np.mgrid[0:H, 0:W] + 0.5; ink = turn['ink']['day' if day else 'night']
+            for i, (go, long) in enumerate((((h % 12 + m / 60) / 12, turn['long']), (m / 60, 1))):
+                s, c, r = np.sin(go * 2 * np.pi), np.cos(go * 2 * np.pi), turn['wide'][v][i] / 2; d = np.array([a[0] * c + a[2] * s, a[1] * c + a[3] * s])
+                p = np.stack([X - x, Y - y], -1); k = np.clip(p @ d / (d @ d), -turn['back'], long); far = np.hypot(*(p - k[..., None] * d).transpose(2, 0, 1)); cover = np.clip(r + 0.5 - far, 0, 1)
+                img[v * H:(v + 1) * H, :W] += cover[..., None] * np.array(ink[i]) * 255
+    return np.clip(img, 0, 255).astype(np.uint8)
+
+
+def took(names):
+    """Write down which ordinary pictures these were made from, for scripts/old-pictures.ts: the site does not use a picture without a time that is older than the ordinary one."""
+    path = f'{ROOT}/src/clock/taken.json'; all_ = json.load(open(path)) if os.path.exists(path) else {}
+    for n in names: all_[n] = hashlib.sha256(open(f'{ROOT}/public/{n}.webp', 'rb').read()).hexdigest()[:10]
+    open(path, 'w').write('{\n' + ',\n'.join(f'  {json.dumps(k)}: {json.dumps(v)}' for k, v in sorted(all_.items())) + '\n}\n')
+def sheets(cam):
+    """The sheets of small pictures, from the photographs as they now are."""
+    cam.open()
+    for when in ('day', 'night'): open(f'{ROOT}/public/timed/cutouts/far-{when}.webp', 'wb').write(base64.b64decode(cam.page.evaluate('(day) => window.cutouts.sheet(day, true)', when == 'day').split(',')[1])); took([f'cutouts/far-{when}'])
+
+
+def write(done, what='figures'):
+    """The table for the hall, or for the still pictures. A clock that was not photographed this time keeps what it had."""
+    tables = {'figures': f'{ROOT}/src/three/walk/figures.ts', 'stills': f'{ROOT}/src/clock/stills.ts'}
+    def read(path): return dict(re.findall(r"^  '([a-z0-9.-]+)': (.*),$", open(path).read(), re.M)) if os.path.exists(path) else {}
+    old = read(tables[what])
+    short = lambda x: {k: short(v) for k, v in x.items()} if isinstance(x, dict) else [short(v) for v in x] if isinstance(x, list) else (round(x, 4) if abs(x) >= 0.05 else float(f'{x:.4g}')) if isinstance(x, float) else x
+    def said(data):
+        o = {'rows': data['rows'], **({'cover': True} if data['cover'] else {}), **({'type': data['type']} if data['type'] else {}), **({'own': data['own']} if 'own' in data else {}), **({'hands': data['hands']} if 'hands' in data else {}), **({'paint': data['paint']} if 'paint' in data else {}), 'sides': data['sides']}
+        return re.sub(r'"(\w+)":', r'\1: ', json.dumps(short(o), separators=(', ', ':'))).replace('.0,', ',').replace('.0]', ']')
+    for id, data in done.items():
+        if not data: old.pop(id, None)
+        else: old[id] = '[' + ', '.join(map(said, data)) + ']' if isinstance(data, list) else said(data)
+    made = '// Written by scripts/clocks.py from the models themselves. Do not edit: run it again.\n'; rows = ''.join(f"  '{k}': {v},\n" for k, v in sorted(old.items()))
+    if what == 'figures': head = "import type { Clock } from '../../clock/lay';\n\n/** The clocks among the photographs in the hall, and where their figures lie and go. */\nexport const figures: Record<string, Clock> = {\n"
+    else: head = "import type { Clock } from './lay';\n\n/** The clocks in the still pictures: of each piece on its stand, of the view in front of each in the hall, for a tall window and for a wide one, and of the hall from its door. */\nexport const stills: Record<string, Clock[]> = {\n"
+    open(tables[what], 'w').write(made + head + rows + '};\n')
+    # the pictures that have a table are asked for by a mark of it, so that a table never meets a picture of another time
+    now = {k: read(p) for k, p in tables.items()}; sets = {'posters': [k for k in now['stills'] if '.' not in k and k != 'door'], 'stands': sorted({k.split('.')[0] for k in now['stills'] if '.' in k}), 'cutouts': [*now['figures'], 'far']}
+    mark = hashlib.sha256(json.dumps(now, sort_keys=True).encode()).hexdigest()[:6]
+    open(f'{ROOT}/src/clock/edition.ts', 'w').write(made + "\n/** The mark of the tables that say where the figures go. The pictures without a time, in public/timed, are asked for with it: one that a browser has kept from before would not fit them. */\nexport const edition = '" + mark + "';\n/** The pieces with such a picture. */\nexport const timed: Record<'posters' | 'stands' | 'cutouts', string> = {\n" + ''.join(f"  {k}: ' {' '.join(v)} ',\n" for k, v in sets.items()) + "};\n/** Written in by the build (scripts/old-pictures.ts): the pieces whose ordinary picture has been taken again since. Until they are done again they go by that one, with no time laid on it. */\ndeclare const __OLD__: string | undefined;\n/** Whether a piece goes by its picture without a time. In the hall it is all or none. */\nexport const isTimed = (kind: keyof typeof timed, id: string): boolean => { const old = typeof __OLD__ === 'string' ? __OLD__ : ''; return timed[kind].includes(` ${id} `) && !old.includes(kind === 'cutouts' ? ' cutouts ' : ` ${kind}/${id} `); };\n/** And the hall from its door. */\nexport const doorTimed = (): boolean => !(typeof __OLD__ === 'string' && __OLD__.includes(' door '));\n/** What the address of a picture is: that of a clock is in the folder of its own, with the mark behind it. */\nexport const address = (kind: keyof typeof timed, id: string, rest: string): string => (isTimed(kind, id) ? `./timed/${kind}/${id}-${rest}.webp?${edition}` : `./${kind}/${id}-${rest}.webp`);\n")
+    used = sorted({int(x) for p in tables.values() for v in read(p).values() for x in re.findall(r'type: \[(\d+)', v)})
+    open(f'{ROOT}/src/clock/wide.ts', 'w').write(made + "/** How wide the characters `0` to `9` and `:` are, as a share of the height of the type, by its weight. */\nexport const wide: Record<number, number[]> = {\n" + ''.join(f"  {w}: {[round(x, 3) for x in advance(w)]},\n" for w in used) + '};\n')
+
+
+# Still pictures with more than one clock in them, and where each is: the hall from its door, and a piece that throws the picture on its chip on a screen as well
+SEVERAL = {'door': {'split-flap': (262, 310, 426, 520), 'water-curtain': (504, 374, 556, 490), 'flip-disc': (1220, 466, 1278, 508)}, 'lcos': {'chip': (336, 310, 402, 346)}}
+# the views in front of a piece: how large they are, and where the piece can be in them. Its neighbours are cut off by the edges, and none of them can be read
+STANDS = {'tall': (640, 964, (80, 180, 560, 700)), 'wide': (1520, 760, (450, 20, 1070, 600))}
+def size_of(id): return (1600, 900) if id == 'door' else STANDS[id.split('.')[1]][:2] if '.' in id else (760, 760)
+def several(id): return SEVERAL.get(id) or ({'piece': STANDS[id.split('.')[1]][2]} if '.' in id else {})
+# the same as above, in the still pictures
+STILL_WITHIN = {'door@split-flap': [(106, 2, 150, 38)], 'grating-light-valve': [(362, 250, 455, 300)], 'grating-light-valve.tall': [(300, 380, 388, 414)], 'grating-light-valve.wide': [(735, 252, 842, 292)],
+    'vacuum-fluorescent': [(280, 245, 410, 305)], 'vacuum-fluorescent.tall': [(228, 378, 352, 432)], 'vacuum-fluorescent.wide': [(645, 252, 798, 314)],
+    'lancework': [(228, 188, 512, 326)], 'lancework.tall': [(189, 384, 453, 504)], 'lancework.wide': [(597, 258, 927, 408)],
+    'liquid-crystal': [(150, 205, 405, 330)], 'liquid-crystal.tall': [(140, 368, 500, 470)], 'liquid-crystal.wide': [(530, 236, 990, 362)],
+    'quantum-dot': [(350, 207, 452, 262)], 'quantum-dot.tall': [(273, 350, 367, 395)], 'quantum-dot.wide': [(701, 213, 818, 267)],
+    'electrophoretic-ink': [(326, 180, 437, 245)], 'electrophoretic-ink.tall': [(266, 317, 374, 371)], 'electrophoretic-ink.wide': [(692, 171, 828, 239)],
+    'lcos.tall': [(388, 345, 441, 381)], 'lcos.wide': [(845, 207, 912, 250)],
+    'drone-show': [(433, 338, 532, 385)], 'news-zipper': [(292, 222, 534, 318)], 'drone-show.tall': [(334, 510, 420, 542)], 'drone-show.wide': [(779, 421, 886, 463)]}
+STILL_BEHIND = {'lancework': [(231, 190, 294, 326), (299, 190, 363, 326), (373, 190, 438, 326), (443, 190, 509, 326)],
+    'lancework.tall': [(191, 384, 246, 504), (256, 384, 311, 504), (331, 384, 386, 504), (396, 384, 451, 504)], 'lancework.wide': [(599, 258, 667, 408), (680, 258, 748, 408), (775, 258, 843, 408), (857, 258, 925, 408)]}
+STILL_APART = {'drone-show': [(434, 339, 458, 384), (458, 339, 481, 384), (484, 340, 507, 385), (508, 340, 531, 385)],
+    'drone-show.tall': [(335, 511, 353, 541), (355, 511, 372, 541), (382, 511, 399, 541), (401, 511, 419, 541)], 'drone-show.wide': [(780, 422, 801, 462), (805, 422, 826, 462), (839, 422, 860, 462), (864, 422, 885, 462)]}
+for table in (STILL_WITHIN, STILL_BEHIND, STILL_APART):
+    for k, all_ in table.items():
+        if '.' in k and '@' not in k: x, y, *_ = STANDS[k.split('.')[1]][2]; table[k] = [(a - x, b - y, c - x, d - y) for a, b, c, d in all_]
+
+def stills(cam, ids):
+    """The still pictures of the clocks: the picture without its time, and beside it a file with the figures. The page puts them together (src/clock/face.ts)."""
+    global W, H, VIEWS, WITHIN, BEHIND, APART, OWN
+    VIEWS, WITHIN, BEHIND, APART, OWN = 1, STILL_WITHIN, STILL_BEHIND, STILL_APART, OWN | {'mechanical-television', 'split-flap'}
+    for id in ids:
+        size = size_of(id); parts = [f'{id}@{k}' for k in several(id)] or [id]; all_ = []
+        for one in parts:
+            box_ = several(id)[one.split('@')[1]] if '@' in one else (0, 0, *size); W, H = box_[2] - box_[0], box_[3] - box_[1]
+            c = clock(cam, one)
+            if c is None or isinstance(c, str): print(one, 'shows no time' if c is None else 'CANNOT BE TAKEN APART', flush=True); continue
+            data, pics = pack(c); all_.append((box_, data, {d: p[:H, :W] for d, p in pics.items()}, {d: p[H:] for d, p in pics.items()}, areas(cam, one, c, data)))
+        if not all_:
+            if not os.environ.get('DRY'): write({id: None}, 'stills')
+            continue
+        wide = max(p[True].shape[1] for *_, p, _ in all_); rows = [x[1]['rows'] for x in all_]; clocks = []; y = 0
+        for (x0, y0, *_), data, *_ in all_:
+            for s in data['sides']:
+                if not s: continue
+                s['cells'] = [[c[0], c[1] + y, c[2], c[3]] for c in s['cells']]
+                if 'each' in s: s['each'] = [[q, x + x0, y_ + y0, *rest] for q, x, y_, *rest in s['each']]
+                if 'grid' in s: a, b, c_, d_, e, f, p, q, r = s['grid']; s['sign'][1] += y; s['grid'] = [a, b, c_ - a * x0 - b * y0, d_, e, f - d_ * x0 - e * y0, p, q, r - p * x0 - q * y0]
+                if 'places' in s: s['places'] = [p and [p[0] + x0, p[1] + y0, p[2], p[3]] for p in s['places']]
+                if 'line' in s: a, b, k, lean = s['line']; s['line'] = [a + x0, b + k * x0, k, lean]; s['clip'] = [c + x0 for c in s['clip']]; s['top'] = [s['top'][0] + y0, s['top'][1]]; s['foot'] = [s['foot'][0] + y0, s['foot'][1]]
+            if 'hands' in data: data['hands']['sides'] = [h and [h[0] + x0, h[1] + y0, *h[2:]] for h in data['hands']['sides']]
+            y += data['rows']; clocks.append(data)
+        for d in (True, False):
+            when = 'day' if d else 'night'; whole = np.zeros((size[1], size[0], 3)); m = np.zeros((size[1], size[0]), bool)
+            for (x0, y0, x1, y1), _, base, _, mine in all_: whole[y0:y1, x0:x1] = base[d]; m[y0:y1, x0:x1] = mine
+            strip = np.full((sum(rows), wide, 3), 128, np.uint8); y = 0
+            for *_, p, _ in all_: strip[y:y + p[d].shape[0], :p[d].shape[1]] = p[d]; y += p[d].shape[0]
+            name = f'door-{when}-%s' if id == 'door' else f"stands/{id.split('.')[0]}-{when}-%s" if '.' in id else f'posters/{id}-{when}-%s'
+            for k in (1,) if '.' in id else (1, 2):
+                w = id.split('.')[1] if '.' in id else size[0] // k; s = strip; was = np.asarray(Image.open(f'{ROOT}/public/{name % w}.webp').convert('RGB'))
+                if k == 2:
+                    e = s.astype(float) / 127.5 - 1; e = e * np.abs(e); e = e.reshape(e.shape[0] // 2, 2, e.shape[1] // 2, 2, 3).mean((1, 3)); s = np.round(127.5 + 127.5 * np.sign(e) * np.sqrt(np.abs(e))).astype(np.uint8)
+                # the picture there is stays as it is, but for the clock
+                a, b, at = whole, m, 10 // k
+                if k == 2: a = a.reshape(size[1] // 2, 2, size[0] // 2, 2, 3).mean((1, 3)); b = b.reshape(size[1] // 2, 2, size[0] // 2, 2).any((1, 3))
+                img = Image.fromarray(onto(was, np.where(b[..., None] | (a > 0).any(2)[..., None], a, was), b, at))
+                if not os.environ.get('DRY'):
+                    img.save(f'{ROOT}/public/timed/{name % w}.webp', 'webp', quality=86, method=6); took([name % w])
+                    if s.size: Image.fromarray(s).save(f'{ROOT}/public/timed/{name % w}-time.webp', 'webp', quality=86, method=6)
+        print(id, sum(rows), 'rows', flush=True)
+        if not os.environ.get('DRY'): write({id: clocks}, 'stills')
+
+
+if __name__ == '__main__':
+    from playwright.sync_api import sync_playwright
+    ids = os.environ['IDS'].split(',') if os.environ.get('IDS') else None; done = {}
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path=os.environ.get('CHROME'), args=ARGS)
+        if os.environ.get('WHAT') == 'sheets': sheets(Camera(b)); b.close(); sys.exit()
+        if os.environ.get('WHAT') == 'stills':
+            cam = Painter(b); cam.open(); all_ = cam.page.evaluate('window.cutouts.ids'); stills(cam, ids or [*cam.page.evaluate('window.cutouts.clocks'), 'door', *(f'{x}.{shape}' for shape in STANDS for x in all_)]); b.close()
+            sys.exit()
+        cam = Camera(b); cam.open()
+        for id in ids or cam.page.evaluate('window.cutouts.ids'):
+            c = clock(cam, id); shows = c is not None and not isinstance(c, str)
+            done[id] = None
+            if shows:
+                done[id], pics = pack(c); m = areas(cam, id, c, done[id]); m = np.concatenate([m, m], 1)
+                for day in pics: was = np.asarray(Image.open(f"{ROOT}/public/cutouts/{id}-{'day' if day else 'night'}.webp").convert('RGB')); pics[day][:VIEWS * H] = onto(was[:VIEWS * H], pics[day][:VIEWS * H], m)
+                if not os.environ.get('DRY'):
+                    for day in pics: Image.fromarray(pics[day]).save(f"{ROOT}/public/timed/cutouts/{id}-{'day' if day else 'night'}.webp", 'webp', quality=88, method=6); took([f"cutouts/{id}-{'day' if day else 'night'}"])
+            print(id, 'shows no time' if c is None else 'CANNOT BE TAKEN APART' if not shows else f"{'set in type' if c['type'] else 'fixed places'}, {done[id]['rows']} rows", flush=True)
+        b.close()
+    if not os.environ.get('DRY'): write(done)

@@ -47,10 +47,8 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 @media (min-width: 380px) { .key { font-size: 1.0625rem; } }
 .key:active { translate: 0 3px; box-shadow: inset 0 0 0 2px var(--ink) !important; }
 .key--go, .key[aria-pressed="true"] { background: var(--ink); color: var(--wash); }
-/* the glasses are on: a red and a cyan strip along the foot of the key, which are there too where there is no room for its sign */
-.key[data-act="glasses"][aria-pressed="true"] { background: linear-gradient(90deg, #ff4a3d 50%, #19d3e6 50%) bottom / 100% 7px no-repeat var(--ink); }
 /* a filled key is one that is on, or the way on. So a mouse over a key thickens its edge, and does not fill it */
-@media (hover: hover) { .key:hover { box-shadow: inset 0 0 0 4px var(--ink), 0 3px 0 var(--ink); } .key--go:hover, .key[aria-pressed="true"]:hover { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 5px var(--plate), 0 3px 0 var(--ink); } .row:hover { box-shadow: inset 0 0 0 4px var(--ink); } .chip:not(.chip--go):hover { box-shadow: 0 0 0 4px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); } }
+@media (hover: hover) { .key:hover { box-shadow: inset 0 0 0 4px var(--ink), 0 3px 0 var(--ink); } .key--go:hover, .key[aria-pressed="true"]:hover { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 5px var(--plate), 0 3px 0 var(--ink); } .row:hover { box-shadow: inset 0 0 0 4px var(--ink); } :is(.chip:not(.chip--go), .round):hover { box-shadow: 0 0 0 4px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); } }
 .key span { max-width: 100%; hyphens: none; }
 .dock .key span { overflow-wrap: normal; }
 :lang(ko) .key span { word-break: keep-all; }
@@ -118,6 +116,23 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .chip { appearance: none; border: 0; cursor: pointer; position: absolute; z-index: 2; inset-inline: 0; margin-inline: auto; bottom: 12px; width: fit-content; max-width: calc(100% - 24px); min-height: 3.2rem; padding: 8px 20px; border-radius: 99px; display: flex; align-items: center; gap: 10px; background: var(--plate); color: var(--ink); box-shadow: 0 0 0 2px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); font-weight: 750; font-size: 1.125rem; line-height: 1.15; text-align: start; touch-action: manipulation; }
 .chip--go { font-size: 1.375rem; min-height: 4rem; padding-inline: 28px; background: var(--ink); color: var(--wash); box-shadow: 0 0 0 2px var(--plate), 0 4px 14px rgba(0, 0, 0, .3); bottom: 18px; }
 .chip .ic { width: 1.5rem; height: 1.5rem; }
+/* the corner of the picture: the whole screen, and there the 3D glasses. Small, and out of the way of the keys. The key on the picture leaves it room */
+.corner { position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top)); inset-inline-end: max(12px, env(safe-area-inset-right)); display: flex; gap: 10px; }
+.round { appearance: none; border: 0; padding: 0; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; display: grid; place-content: center; justify-items: center; background: var(--plate); color: var(--ink); box-shadow: 0 0 0 2px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); font-size: 16px; font-weight: 700; line-height: 1; }
+.round .ic { width: 26px; height: 26px; }
+/* the object before and the next one: an arrow at each side of the picture, halfway down */
+.step { position: absolute; z-index: 2; top: calc(50% - 24px); inset-inline-start: 8px; width: 48px; height: 48px; }
+.step--next { inset-inline: auto 8px; }
+.round[data-act="glasses"] .ic { width: 30px; height: 30px; margin-block: -6px -7px; }
+.round[data-act="glasses"][aria-pressed="true"] { background: var(--ink); color: var(--wash); }
+.view:has(.corner) .chip { max-width: calc(100% - 144px); }
+/* the picture on the whole screen: nothing else is there, except the line that says what is to be seen */
+.is-full .scr.scr--hall .view { position: fixed; inset: 0; height: auto; z-index: 20; }
+.is-full .scr--hall :is(.scr__top, .dock, .words) { display: none; }
+@media (max-width: 699px) { .is-full .scr.scr--hall .view .chip { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); max-width: calc(100% - 24px); } }
+.is-full .scr--hall .view__say { position: fixed; z-index: 21; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px); inset-inline: 12px; margin-inline: auto; width: fit-content; max-width: 34rem; border: 0; border-radius: 10px; text-align: center; pointer-events: none; }
+@media (min-width: 700px) { .is-full .scr.scr--hall .view .chip { max-width: calc(100% - 276px); } }
+.is-full .embed__name { max-width: calc(100% - 146px); }
 /* in front of an object its name plate on the block is at the foot of the picture: the key stands above */
 .view:is([data-up="0"]):not([data-state="asks"], .view--door) .chip { bottom: auto; top: 12px; }
 .door__pic { position: absolute; top: 50%; left: 50%; translate: -50% -50%; height: 100%; min-width: 100%; aspect-ratio: 16 / 9; }
@@ -270,7 +285,7 @@ kbd { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 5p
 .embedded .scr--hall :is(.scr__top, .words) { display: none; }
 .embedded .scr--hall .view { position: relative; inset: auto; flex: 1; min-height: 0; height: auto; }
 .embedded .scr--hall .dock { position: static; inset: auto; padding-inline: 8px; }
-.embed__name { position: absolute; z-index: 3; top: 10px; inset-inline-start: 10px; min-height: 48px; padding: 7px 14px; border-radius: 7px; background: var(--plate); box-shadow: 0 0 0 1.5px var(--ink); font-weight: 700; line-height: 1.15; text-decoration: none; }
+.embed__name { position: absolute; z-index: 3; top: 10px; inset-inline-start: 10px; max-width: calc(100% - 84px); min-height: 48px; padding: 7px 14px; border-radius: 7px; background: var(--plate); box-shadow: 0 0 0 1.5px var(--ink); font-weight: 700; line-height: 1.15; text-decoration: none; }
 .embed__name span { display: block; font-size: 1rem; font-weight: 500; }
 
 /* ---------- letters twice the size on a phone (frame.ts says when) ---------- */

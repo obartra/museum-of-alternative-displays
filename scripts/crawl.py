@@ -57,7 +57,7 @@ def check_images(path, node, body):
     images = node.get('image', [])
     primary = node.get('primaryImageOfPage')
     if node['@type'] == 'ItemPage':
-        poster = one(r'<img src="(posters/[^"]+)"', body)
+        poster = one(r'<img src="((?:timed/)?posters/[^"]+)"', body)
         if not poster or not primary or primary.get('contentUrl') != site + poster:
             wrong.append(f'{path}: primary image does not match the visible poster')
         archive = {site + name for name in re.findall(r'href="(media/[^"]+\.webp)"', body)}
@@ -172,7 +172,7 @@ for path, html in sorted(pages.items()):
         elif lang_of(to) != lang_of(path) and not tongue:
             wrong.append(f'{path}: a link leaves the language: {href}')
     for src in re.findall(r'<img src="([^"]+)"', body):
-        if not os.path.exists(os.path.join(dist, src)):
+        if not os.path.exists(os.path.join(dist, src.split('?')[0])):
             wrong.append(f'{path}: a picture that is not there: {src}')
 
 # every page is reached from the entrance of its language by links in the plain words

@@ -5,7 +5,7 @@
 > **Decided since, by the owner, on 29 December 2026.** Both change what this review describes.
 >
 > 1. **One place.** Design B, "the building", is the only experience. There is one hall. A visitor comes in through the door, steps up to an object and steps back. The pages of single pieces, of halls and of the walk are gone, and their addresses open the hall at the same object. So the findings below about two museums joined by one link, about eight phrases that lead into the walk, and about pages and walk side by side no longer apply. [How the interface works](interface.md) describes what took their place.
-> 2. **The 3D glasses are always there.** The row under "Decisions for the owner" that asks whether red and cyan glasses belong to every piece or to hall 7 only is settled: they are a key in the hall, for every object, in the same place. It is off until a visitor turns it on, and then stays on.
+> 2. **The 3D glasses are always there.** The row under "Decisions for the owner" that asks whether red and cyan glasses belong to every piece or to hall 7 only is settled: they are a button on the whole screen, which a small button in the corner of the picture gives, for every object, in the same place, and not in the row of keys. They are off until a visitor turns them on, and come off with the large picture.
 
 Reviewer "pm", 22 November 2026. Rests on the live site, walked with Playwright on a phone (390 x 844, touch) and a desk (1440 x 900), and on the source as cloned today. Pictures are in `shots/`. Numbers are in Appendix A.
 

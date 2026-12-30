@@ -33,6 +33,8 @@ export interface GalleryOptions {
   lite?: boolean;
   /** The visitor asked for less motion: every glide is a cut. */
   calm: boolean;
+  /** How many models run at once. For making pictures only: otherwise the device decides. */
+  cap?: number;
   /** Draw at full sharpness whatever it costs, for making pictures of the hall. */
   fixed: boolean;
   signs: Sign[];
@@ -183,7 +185,7 @@ export class Gallery {
     this.scene.add(this.rig);
     // a laptop with little memory runs fewer models than a desk machine
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
-    this.stands = new Stands(this.renderer, this.scene, this.witness, engine.pool, { lite: !!o.lite, cap: o.lite ? 3 : memory <= 4 ? 6 : 8, names: o.names, makers: o.makers, signs: o.signs, display: o.display, text: o.text, sunward: this.hall.sunward, day: this.daylight.on });
+    this.stands = new Stands(this.renderer, this.scene, this.witness, engine.pool, { lite: !!o.lite, cap: o.cap ?? (o.lite ? 3 : memory <= 4 ? 6 : 8), names: o.names, makers: o.makers, signs: o.signs, display: o.display, text: o.text, sunward: this.hall.sunward, day: this.daylight.on });
     this.scene.add(this.stands.group, this.stands.models);
 
     this.look = new Look(CLOSE, this.canvas);

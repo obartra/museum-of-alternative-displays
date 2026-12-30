@@ -7,7 +7,7 @@ import { visit } from './data/visit';
 import { onTap } from './tap';
 import { brief } from './brief';
 import { acts, app, lay, leaveScreen, onLeave, screen, setKey, titled, toTop, type Key } from './frame';
-import { glassesAhead, putOn, wear, wearing } from './glasses';
+import { putOn, wear, wearing } from './glasses';
 import { keyTaken } from './hands';
 import { esc } from './html';
 import { icon } from './icons';
@@ -189,19 +189,18 @@ function enter(first: At): void {
     { act: 'back', icon: 'out', word: t('key.out') },
     { act: 'closer', icon: 'closer', word: t('walk.near') },
     { act: 'light', icon: isDay() ? 'dark' : 'light', word: t(isDay() ? 'key.dark' : 'key.light') },
-    { act: 'glasses', icon: wearing() ? 'worn' : 'glasses', word: t('stage.stereo'), on: wearing() },
     ...(alone ? [] : [{ act: 'next', icon: 'next', word: t('key.next'), go: true } as Key]),
   ];
   screen({
     kind: 'hall', title: '', keys, hall: pieceById(now.id)!.hall,
     top: `<div class="scr__top"></div>
-<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button></div>
+<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button>${alone ? '' : `<button type="button" class="round step" data-act="prev" aria-label="${esc(t('archive.previous'))}" title="${esc(t('archive.previous'))}">${icon('left')}</button><button type="button" class="round step step--next" data-act="next">${icon('right')}</button>`}<div class="corner"><button type="button" class="round" data-act="glasses" aria-pressed="false" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}" hidden>${icon('glasses')}<span aria-hidden="true">3D</span></button><button type="button" class="round" data-act="full" aria-pressed="false" aria-label="${esc(t('key.full'))}" title="${esc(t('key.full'))}">${icon('full')}</button></div></div>
 <p class="view__say" aria-live="polite"></p>`,
     rest: '<div class="words"></div>',
   });
   // in someone else's page: the name of the object, and the way into the museum. Not on a pupil's page
   if (alone && !new URLSearchParams(location.search).has('pupil')) document.getElementById('view')!.insertAdjacentHTML('beforeend', `<a class="embed__name" href="${new URL(link(`piece-${now.id}`), document.baseURI).href}" target="_blank" rel="noopener">${esc(nameOf(now.id))}<span>${tx('site.name')}</span></a>`);
-  const box = document.getElementById('view')!, pic = box.querySelector<HTMLElement>('.view__still')!, chip = box.querySelector<HTMLButtonElement>('.chip')!;
+  const box = document.getElementById('view')!, pic = box.querySelector<HTMLElement>('.view__still')!, chip = box.querySelector<HTMLButtonElement>('.chip')!, specs = box.querySelector<HTMLButtonElement>('[data-act="glasses"]')!, large = box.querySelector<HTMLButtonElement>('[data-act="full"]')!;
   const wait = box.querySelector<HTMLElement>('.view__wait')!, say = app.querySelector<HTMLElement>('.view__say')!, top = app.querySelector<HTMLElement>('.scr__top')!, words = app.querySelector<HTMLElement>('.words')!;
   const main = app.querySelector<HTMLElement>('main')!;
 
@@ -235,7 +234,9 @@ function enter(first: At): void {
   const fitted = new ResizeObserver(() => { evenPlates(plateHtml, now.id); draw(); });
   /** One line under the picture: what is to be seen from here. */
   let line = '';
-  /** The 3D glasses have just gone on, or the hall has come up for somebody who left them on: until the next step the line says which ones to wear. */
+  /** The picture has the whole window, and the screen too where the browser lets it. */
+  let full = false;
+  /** The 3D glasses have just gone on, or the hall has come up again for somebody who wears them: until the next step the line says which ones to wear. */
   let paired = false;
   const speakLine = (text: string, english = false) => { line = text; if (english) say.lang = 'en'; else say.removeAttribute('lang'); say.textContent = text; };
   const sayPlace = () => {
@@ -255,13 +256,20 @@ function enter(first: At): void {
     const near = now.up > 0;
     const tour = now.by && 'tour' in now.by, visiting = now.by && 'visit' in now.by;
     if (alone) { const key = app.querySelector<HTMLElement>('.dock [data-act="back"]')!; if (key.hidden !== now.up < 2) { key.hidden = now.up < 2; lay(); } }
-    // the glasses need the hall itself: before a still picture there is no key for them
-    const pair = app.querySelector<HTMLElement>('.dock [data-act="glasses"]')!, none = state !== 'live' && state !== 'opening';
-    if (pair.hidden !== none) { if (document.activeElement === pair) app.querySelector<HTMLElement>('.dock [data-act="light"]')!.focus({ preventScroll: true }); pair.hidden = none; lay(); }
+    // the whole screen is for the hall itself, and not for a still picture
+    const none = state !== 'live' && state !== 'opening';
+    if (none) fill(false);
+    if (none && document.activeElement === large) app.querySelector<HTMLElement>('.dock [data-act="light"]')!.focus({ preventScroll: true });
+    large.hidden = none;
     setKey('back', t(near ? 'key.back' : tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out'), near ? 'back' : 'out', [t('key.back'), t(tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out')]);
     setKey('light', t(isDay() ? 'key.dark' : 'key.light'), undefined, [t('key.dark'), t('key.light')]);
     const part = tour ? (now.by as { part: TourPart }).part.id : '';
-    setKey('next', t(part === 'start' ? 'tour.first' : part && part !== 'end' ? 'tour.next' : 'key.next'), 'next', tour ? [t('tour.first'), t('tour.next'), t('key.next')] : []);
+    const on = t(part === 'start' ? 'tour.first' : part && part !== 'end' ? 'tour.next' : 'key.next');
+    // a tour says in words where it goes on. Everywhere else, and on the whole screen, there are two arrows beside the picture
+    const guided = !!(tour || visiting), key = app.querySelector<HTMLElement>('.dock [data-act="next"]');
+    if (key) { if (key.hidden === guided) { key.hidden = !guided; lay(); } setKey('next', on, 'next', tour ? [t('tour.first'), t('tour.next'), t('key.next')] : []); }
+    for (const step of box.querySelectorAll<HTMLElement>('.step')) step.hidden = guided && !full;
+    const way = box.querySelector<HTMLElement>('.step--next'); if (way) { way.setAttribute('aria-label', on); way.title = on; }
     const [word, pict] = state === 'opening' && eager ? [t('key.ready'), 'turn' as const] : state === 'flat' ? (offline ? [t('stage.start'), 'play' as const] : near ? [t('key.back'), 'back' as const] : [t('key.up'), 'up' as const]) : state === 'asks' ? [t('stage.start'), 'play' as const] : !near ? (astray ? [t('key.return'), 'back' as const] : [t('key.up'), 'up' as const]) : [t('key.turn'), 'turn' as const];
     chip.innerHTML = `${icon(pict)}<span>${esc(word)}</span>`;
     box.dataset.up = String(Math.min(3, now.up));
@@ -430,15 +438,30 @@ function enter(first: At): void {
   const glasses = () => {
     const on = !wearing();
     wear(on);
-    const key = app.querySelector<HTMLElement>('.dock [data-act="glasses"]')!;
-    key.setAttribute('aria-pressed', String(on)); setKey('glasses', t('stage.stereo'), on ? 'worn' : 'glasses');
+    specs.setAttribute('aria-pressed', String(on)); specs.querySelector('svg')!.outerHTML = icon(on ? 'worn' : 'glasses');
     if (hall) fit(hall);
     paired = on; sayPlace();
     // up close the line has words of its own, which make way for once
     if (on && !line.startsWith(t('stage.stereo.on'))) speakLine(t('stage.stereo.on'));
   };
+  /** Give the picture the whole screen, or the page its place back. An iPhone gives no page the whole screen, so there the picture fills the window. The glasses are only for the large picture, and come off with it. */
+  const fill = (on: boolean) => {
+    if (full === on) return;
+    full = on;
+    const root = document.documentElement;
+    if (!on && wearing()) glasses();
+    root.classList.toggle('is-full', on);
+    if (!on && document.activeElement === specs) large.focus({ preventScroll: true });
+    if (now.by) sign();
+    specs.hidden = !on; large.setAttribute('aria-pressed', String(on)); large.querySelector('svg')!.outerHTML = icon(on ? 'small' : 'full');
+    if (on) void root.requestFullscreen?.().catch(() => undefined);
+    else { if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined); lay(); }
+  };
+  /** The browser has its own ways out of the whole screen. */
+  const filled = () => { if (!document.fullscreenElement) fill(false); };
+  document.addEventListener('fullscreenchange', filled);
   acts({
-    back, closer: () => closer(), next, touch,
+    back, closer: () => closer(), next, prev: () => goBeyond(-1), touch, full: () => fill(!full),
     light: () => setDay(!isDay()), glasses: () => glasses(),
     listen: () => { if (telling()) { keepVoice(false); hush(); } else { keepVoice(true); tell(); } },
     vr: () => { if (!hall) return; if (now.up) stepTo(stand(), { step: { up: 0 }, replace: true }); void hall.enterVR(() => undefined).catch(() => speakLine(t('walk.vr.fail'))); },
@@ -528,13 +551,14 @@ function enter(first: At): void {
     if (keyTaken(e)) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     const own = (fn: () => void) => { e.preventDefault(); if (!e.repeat) fn(); };
-    if (k === 'Escape') { if (now.up) own(back); return; }
+    if (k === 'Escape') { if (full) own(() => fill(false)); else if (now.up) own(back); return; }
     if (k === 'l') return own(() => setDay(!isDay()));
-    if (k === 'g' && (state === 'live' || state === 'opening')) return own(glasses);
-    if (!alone && k === 'n') return own(next);
-    if (!alone && k === 'p') return own(() => goBeyond(-1));
+    if (/^[fg]$/.test(k) && (state === 'live' || state === 'opening')) return own(() => { if (k === 'f') return fill(!full); fill(true); glasses(); });
+    if (!alone && /^(?:n|ArrowRight)$/.test(k)) return own(next);
+    if (!alone && /^(?:p|ArrowLeft)$/.test(k)) return own(() => goBeyond(-1));
     if (!alone && /^[1-7]$/.test(k) && Number(k) <= halls.length) return own(() => stepTo(`hall-${k}`));
-    if (k === 'ArrowRight' || k === 'ArrowLeft') return own(() => arrow(k === 'ArrowRight' ? 1 : -1));
+    // in the hall A and D walk, and up close they turn the object. In someone else's page the arrows do that as well
+    if ((now.up && /^[ad]$/.test(k)) || k === 'ArrowRight' || k === 'ArrowLeft') return own(() => arrow(k === 'ArrowRight' || k === 'd' ? 1 : -1));
     if (state !== 'live' && /^[+=-]$/.test(k)) return own(() => { if (k === '-') { if (now.up) back(); else if (state !== 'opening') cannot(); } else closer(); });
     if (now.up && up && hall && /^[+=-]$/.test(k)) { e.preventDefault(); return hall.look.nudge(0, 0, k === '-' ? 1.14 : 0.88); }
     if (!now.up && hall && /^[wasd+=-]$/.test(k)) hall.key(e, true);
@@ -573,7 +597,7 @@ function enter(first: At): void {
   /** What a bad line cost is tried once more by itself. After that the key on the picture asks for it again. */
   let tried = 0;
   const open = async () => {
-    state = 'opening'; speakLine(''); sign(); glassesAhead();
+    state = 'opening'; speakLine(''); sign();
     try {
       const g = await openHall(box, {
         start: now.id, at: () => now.id, day: isDay(), picture: pic.querySelector('img'), onWhere, onTouched: () => { if (!now.up) touch(); },
@@ -662,6 +686,7 @@ function enter(first: At): void {
 
   fitted.observe(box);
   onLeave(() => {
+    document.removeEventListener('fullscreenchange', filled); fill(false);
     fitted.disconnect();
     alive = false; move = undefined; turn++;
     window.clearTimeout(aimed); window.clearTimeout(strolled);

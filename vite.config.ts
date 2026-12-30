@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { tsImport } from 'tsx/esm/api';
+import { edition, timed } from './src/clock/edition';
+import { old } from './scripts/old-pictures';
 import { defineConfig, type Plugin } from 'vite';
 import { halls } from './src/data/halls';
 import recorded from './src/data/tour-audio.json';
@@ -117,6 +119,10 @@ function noSecondStyles(): Plugin {
   };
 }
 
+/** The clocks that go by their ordinary picture for now. The pages for search engines are made here as well, and ask the same question as the site. */
+const OLD = old();
+Object.assign(globalThis, { __OLD__: OLD });
+
 /**
  * The page's opening script asks early for the picture it opens with. For a hall that is its first object, and it needs to know which that is.
  * While the site is being written, one page answers for every address, at whatever depth: its `base` then names
@@ -127,7 +133,8 @@ function firstInHall(): Plugin {
   return {
     name: 'first-in-hall',
     transformIndexHtml: (html, ctx) => html
-      .replace('__FIRST_IN_HALL__', JSON.stringify(first))
+      .replace('__FIRST_IN_HALL__', JSON.stringify(first)).replace('__TIMED_STANDS__', timed.stands.split(' ').filter((id) => !OLD.includes(` stands/${id} `)).join(' ')).replaceAll('__EDITION__', edition)
+      .replaceAll('__DOOR__', OLD.includes(' door ') ? './door' : './timed/door').replaceAll('__MARK__', OLD.includes(' door ') ? '' : `?${edition}`)
       .replace('<base href="./">', ctx.server ? '<base href="/">' : '<base href="./">'),
   };
 }
@@ -194,7 +201,9 @@ function keeper(): Plugin {
       const pub = fileURLToPath(new URL('./public/', import.meta.url));
       const under = (dir: string): string[] => readdirSync(pub + dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? under(`${dir}${f.name}/`) : [`${dir}${f.name}`]));
       const weight = (paths: string[]) => paths.reduce((sum, path) => sum + statSync(pub + path).size, 0);
-      const pictures = under('').filter((path) => /\.(?:webp|png|jpe?g|svg|avif|bin)$/i.test(path) && !path.startsWith('icons/') && !path.startsWith('og/') && path !== 'og.jpg' && path !== 'apple-touch-icon.png').concat(under('sounds/').filter((path) => path.endsWith('.mp3'))).sort();
+      // (the clocks have pictures without a time in `timed`, and those with one are for other sites)
+      const every = under(''), timed = new Set(every.filter((path) => path.startsWith('timed/') && !OLD.trim()).map((path) => path.slice(6)));
+      const pictures = every.filter((path) => !timed.has(path) && /\.(?:webp|png|jpe?g|svg|avif|bin)$/i.test(path) && !path.startsWith('icons/') && !path.startsWith('og/') && path !== 'og.jpg' && path !== 'apple-touch-icon.png').concat(under('sounds/').filter((path) => path.endsWith('.mp3'))).sort();
       // the name of a picture does not change with its contents, so the worker is told what each one now is
       const marks = Object.fromEntries(under('').filter((path) => /\.(?:webp|png|jpe?g|gif|svg|avif|ico|bin)$/i.test(path)).sort().map((path) => [path, createHash('sha256').update(readFileSync(pub + path)).digest('hex').slice(0, 10)]));
       const write: Record<string, unknown> = { __BUILD__: build, __SHELL__: shell, __CORE__: core, __OPTIONAL__: onDemand, __PICTURES__: marks };
@@ -206,7 +215,7 @@ function keeper(): Plugin {
           ((sound[tour] ??= {})[lang] = { files, bytes: weight(files) });
         }
       }
-      this.emitFile({ type: 'asset', fileName: 'offline.json', source: JSON.stringify({ pictures, bytes: weight(pictures), sound }) });
+      this.emitFile({ type: 'asset', fileName: 'offline.json', source: JSON.stringify({ pictures: pictures.map((path) => (path.startsWith('timed/') ? `${path}?${edition}` : path)), bytes: weight(pictures), sound }) });
       // A page for every place that has words, in every language, made from the page as it now is, and the sitemap.
       // The languages are the files `scripts/i18n.ts` has written from the translations.
       const locales: Record<string, Locale> = {};
@@ -231,7 +240,7 @@ const changed = ((): string => {
 // Relative base so the same build works at any GitHub Pages path.
 export default defineConfig({
   base: './',
-  define: { __CHANGED__: JSON.stringify(changed.slice(0, 10)) },
+  define: { __CHANGED__: JSON.stringify(changed.slice(0, 10)), __OLD__: JSON.stringify(OLD) },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
   plugins: [quietShaders(), publicMuseum(), apart(), firstInHall(), inlineCss(), langFiles(), keeper(), noSecondStyles()],
 });

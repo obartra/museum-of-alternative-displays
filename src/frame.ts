@@ -19,8 +19,8 @@ export function leaveScreen(): void {
   for (const fn of all) fn();
 }
 
-export interface Key { act: string; icon: Icon; word: string; go?: boolean; /** A key that goes on and off, and whether it is on. */ on?: boolean }
-const keyHtml = (k: Key): string => `<button type="button" class="key${k.go ? ' key--go' : ''}" data-act="${k.act}"${k.on === undefined ? '' : ` aria-pressed="${k.on}"`}>${icon(k.icon)}<span>${esc(k.word)}</span></button>`;
+export interface Key { act: string; icon: Icon; word: string; go?: boolean }
+const keyHtml = (k: Key): string => `<button type="button" class="key${k.go ? ' key--go' : ''}" data-act="${k.act}">${icon(k.icon)}<span>${esc(k.word)}</span></button>`;
 /** A key as wide as the column, for a page among the words. */
 export const rowKey = (href: string, word: string, attrs = ''): string => `<a class="key key--row" href="${esc(href)}"${attrs}><span>${esc(word)}</span>${icon('next')}</a>`;
 
@@ -79,7 +79,8 @@ export function setKey(act: string, word: string, sign?: Icon, or?: string[]): v
  */
 export function lay(): void {
   const dock = app.querySelector<HTMLElement>('.dock');
-  if (!dock) return;
+  // with the picture on the whole screen there is no row to be measured
+  if (!dock || root.classList.contains('is-full')) return;
   const text = parseFloat(getComputedStyle(root).fontSize);
   // text as large as this leaves a phone fifteen letters wide. Counted from the letters, so that it holds for a browser set to large text as well
   root.classList.toggle('is-low', innerWidth > innerHeight && innerHeight / text < 18);

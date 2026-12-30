@@ -140,7 +140,9 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x14171a, alphaMap: tex, transparent: true, roughness: 0.9, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
-  mesh.frustumCulled = false; mesh.renderOrder = 2;
+  mesh.frustumCulled = false;
+  // before all else that can be seen through: the photographs of the pieces stand in front of the wall
+  mesh.renderOrder = -1;
   /** Whether the graphics card has the sheet. Until then what comes is only put on it, which costs the card nothing. */
   let handed = false; tex.onUpdate = () => { handed = true; tex.onUpdate = null; };
   /** Before a picture for someone at `x` is drawn: hang what has come. Not while it is drawn, since the graphics card then has to answer first. */

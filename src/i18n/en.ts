@@ -45,6 +45,7 @@ export const en = {
   'key.more': 'Who made it, and sources',
   'key.print': 'Print',
   'key.ready': 'Getting it ready',
+  'key.full': 'Full screen',
   'say.still': 'This is a still picture. Press Start 3D to see it move.',
   'say.behind': 'You are looking at the back.',
   'say.nearest': 'This is as close as you can get.',

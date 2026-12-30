@@ -11,7 +11,7 @@ File paths below start at the repository root.
 | Write or translate | [Exhibit of the Week](#exhibit-of-the-week) · [Languages](#languages) · [Class notes](class/WRITING.md) |
 | Check a credit | [People](#people) · [Archive pictures](#archive-pictures) · [Missing sources](#sources-that-go-away) · [Licence](#licence) |
 | Make a tour | [Guided tours](#guided-tours) · [Recording a tour](#having-a-tour-spoken) |
-| Work on the site | [How the hall gets ready](#how-the-hall-gets-ready) · [Addresses](#addresses-and-what-a-search-engine-finds) · [Offline use](#the-museum-as-an-app) · [Updates](#how-a-new-build-reaches-an-installed-copy) |
+| Work on the site | [How the hall gets ready](#how-the-hall-gets-ready) · [The time on a picture](#the-time-on-a-picture) · [Addresses](#addresses-and-what-a-search-engine-finds) · [Offline use](#the-museum-as-an-app) · [Updates](#how-a-new-build-reaches-an-installed-copy) |
 | Change a screen or a key | [The interface](interface.md) |
 | Look at the design | [The mark](#the-mark) · [Brand study](brand/) |
 
@@ -61,6 +61,8 @@ npm run build      # static site in dist/
 npm run stands     # re-take the view in front of every piece in the hall (the same)
 npm run posters    # re-render the still pictures (dev server running, Playwright installed)
 npm run cutouts    # re-photograph the pieces for the walk, and the hall from its door (the same)
+python3 scripts/clocks.py   # the same for the pieces that show the time, and WHAT=stills for all their still pictures and the door
+python3 scripts/time-check.py   # whether every clock tells the visitor's own time
 ```
 
 Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to check the static pages.
@@ -82,6 +84,7 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `public/posters/` | A still picture of every piece by day and by night, in two sizes. Lists show these. Made by `scripts/posters.mjs`. |
 | `public/stands/` | What a visitor sees standing in front of every piece in the hall, by day and by night, for a tall window and for a wide one. The hall comes up in the place of this picture. Made by `scripts/stands.mjs`. |
 | `public/og/` | The day poster of every piece as a JPEG: the picture a chat shows beside a link to the piece's own page. Made by `python3 scripts/og.py` (needs Pillow). Run it again when the posters change. The same script cuts `public/og.jpg`, the picture for every page with none of its own, from `docs/brand/museum-poster.jpg`. |
+| `public/timed/` | The same pictures of the clocks (posters, views in front of a piece, photographs of the hall, the sheet of small ones and the door) without the time, and the figures. The site shows these. Made by `scripts/clocks.py` from the ones above. See [The time on a picture](#the-time-on-a-picture). |
 | `src/three/models/h1.ts` to `h7.ts` | One model builder per piece. |
 | `src/three/kit.ts` | Materials and shapes shared by every model: glass, finishes, eased edges, glow, and portals for things seen through other things. |
 | `src/three/craft.ts` | The one material of all plain solid parts: paint, metal, wood, cloth. `crafted`, the last step of a builder, puts the model into a small block of cells once, and from it the shader knows where little light gets in: joints, slots, the ground under a foot. What stands still is drawn in one go. A part that moves is marked with `userData.moves`, a shape bent anew as it moves with `userData.own`. The builders of halls 3 to 7 use it. |
@@ -116,6 +119,7 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/dusk.ts` | The same dusk for the colours of the page. The ink changes over once, at the moment both inks read equally well. |
 | `src/three/skylight.ts` | How much of the sky each part of a room sees through its windows, worked out once, and what the glass reflects. |
 | `src/sims/draw.ts` | The shared test signal: the time of day as digits, dots and segments. |
+| `src/clock/` | The visitor's own time on the pictures of clocks. `lay.ts` works out where each figure goes, `face.ts` sets the still pictures of the pages, and the two tables are written by `scripts/clocks.py`. |
 | `src/place.ts` | The addresses of the museum: which place an address stands for, the address of each place, and following a link without loading a page. |
 | `src/data/persons.ts` | Everyone named on a label, each once, with the address of their page (`person/<name>/`) and their lines. |
 | `src/data/person-bios.ts` | A short sourced account of a person, where one has been written. `docs/people/VOICE.md` sets its voice and `docs/people/CURATOR.md` records each reading of the set. |
@@ -331,7 +335,7 @@ says which of those things was done to it.
    Any other is made as large as the block allows. Use the ways of `src/three/scale.ts`, and give a number only with a
    source in `docs/sizes.md`.
 3. Run `npm run posters` and `npm run stands` so the new piece has its still pictures, `npm run cutouts` so
-   it has its place in the walk, and `python3 scripts/og.py` so a link to its own page
+   it has its place in the walk, `scripts/clocks.py` if it shows the time, and `python3 scripts/og.py` so a link to its own page
    shows its picture.
 4. `npm run check`.
 
@@ -546,6 +550,24 @@ What keeps the page from standing still, and what new work has to keep to:
 - **Pictures are unpacked beside the page** (`picture.ts`), handed over once, and then kept by the graphics card only. After a lost graphics card they are fetched again.
 - **Models go to what the visitor looks at**, then to the next stop, and only then to what is near.
 - **One place draws the scene for one eye**: `eyeful` in `gallery.ts`.
+
+## The time on a picture
+
+Most pieces show the time of day, and most of them are pictures at any moment: photographs in the hall, and still pictures on the pages, at the door and in front of each piece until the hall is there. A photograph of a clock is right for one minute of the day. So a clock is photographed without its hours and minutes, and once with each of the ten figures. What a figure changes in the picture is cut out and kept in a strip: below the photograph in `public/timed/cutouts/`, and in a `-time.webp` beside each still picture there. Where each figure goes at a given time is in two tables, `src/three/walk/figures.ts` and `src/clock/stills.ts`. The hands of a clock with hands are drawn.
+
+- The picture without the time is the ordinary one of the same name, changed only where the time can be read. The ordinary ones show 12:38 and stay for other sites, search engines and pages still open from an older build.
+- The two tables have a mark (`src/clock/edition.ts`), and the pictures in `public/timed/` are asked for with it. A picture that a browser kept from before a change does not fit the new tables, and is never shown under them.
+- `src/clock/taken.json` says which ordinary picture each was made from. When an ordinary one has been taken again since, the site goes by that one, with no time laid on it, until `scripts/clocks.py` has been run (`scripts/old-pictures.ts`; `npm run validate` says for how many). In the hall it is all or none, because the photographs share a sheet.
+- In the hall the graphics card lays the figures on while it draws (`FIGURES` in `src/three/walk/clocks.ts`). The hall looks once a frame whether the minute has changed. Nothing is fetched or drawn for it.
+- On the pages `src/clock/face.ts` puts them together for each still picture near the window, and again when the minute changes. Until the figures have come the display is empty: it never shows a wrong time.
+- The seconds in a photograph stand still where they are figures of their own, and the pieces that show nothing but seconds are photographs like any other. The small print on the electrophoretic page counts the seconds of the day: in its pictures it is the mean of ten times, and too small to be read.
+- The cholesteric tablet shows the time only at some moments. It is photographed, and its model begins, at a moment when it does not (`moments.ts`).
+- Under a lens the glass bends every figure in its own way. There each place has ten figures of its own, and one may change more than one part of the picture (`each` in `src/clock/lay.ts`).
+- The split-flap is a board of 182 flaps, and what stands on it follows from the time. It is photographed empty, and once with each of its 38 signs on every flap. `src/clock/board.ts` says which sign stands where. It is a copy of `timetable` in the model, and `npm run validate` compares the two.
+- Where the ground behind the figures changes its colour, the strip says how much a figure covers, and the table has its colour (`paint`).
+- The pictures for link previews in `public/og/` stand by themselves and show 12:38.
+
+After changing a model that shows the time, take its ordinary pictures again as for any piece (`npm run cutouts`, `npm run posters`, `npm run stands`). Then, with the dev server running: `IDS=<piece> python3 scripts/clocks.py`, `WHAT=sheets python3 scripts/clocks.py`, and `WHAT=stills IDS=<piece>,<piece>.tall,<piece>.wide python3 scripts/clocks.py`. A piece under a lens has only its photographs of the hall there so far: its posters and views in front of it still show 12:38. For one of the three near the door (split-flap board, flip-disc display, water curtain) also `WHAT=stills IDS=door`. A new clock may need a line in one of the tables at the top of the script, which say what is special about some of them. Then `python3 scripts/time-check.py` stands before every piece and looks.
 
 ## Measuring the walk on a phone
 

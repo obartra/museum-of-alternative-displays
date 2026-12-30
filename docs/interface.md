@@ -9,8 +9,8 @@ The museum has one place, the hall, and one row of keys. This page says how the 
 | Screen | Address | Keys, from the left |
 | --- | --- | --- |
 | The door | `./` | Find an object, Choose a hall, Language, About this museum. "Come in" is on the picture. When it is dark, "Make it light" is the fifth |
-| In front of an object | `#walk-<object>`, `hall/2/` | Way out, Look closer, Make it dark, Next object. "Step up to it" is on the picture |
-| Stepped up to it | `piece/<object>/` | Step back, Look closer, Make it dark, Next object. "Touch it to turn it" is on the picture |
+| In front of an object | `#walk-<object>`, `hall/2/` | Way out, Look closer, Make it dark. "Step up to it" is on the picture, and an arrow at each side of it |
+| Stepped up to it | `piece/<object>/` | Step back, Look closer, Make it dark. "Touch it to turn it" is on the picture, and an arrow at each side of it |
 | Looking closer | `piece/<object>/?view=<place>` | The same |
 | Lists | `index/`, `#halls`, `#language`, `people/` | Go back. Choose a hall also has Find an object |
 | Pages to read | `#more-<object>`, `person/<name>/`, `tour/<tour>/`, `about/`, `#settings`, `#credits` | Go back |
@@ -22,6 +22,7 @@ The words of an object stand below its picture. "Who made it, and sources" is be
 
 Where a visitor is follows from the address and from the entry of the browser's history, and from nothing else (`src/place.ts`). A key writes the next place there, and `src/building.ts` brings the hall to it. So three things always agree: the Step back key, the back button of a phone, and a link from outside.
 
+- **The two arrows** at the sides of the picture lead to the object before and the next one, also on the whole screen (Os, 30 December 2026). "Next object" is their name for whoever cannot see them, and below. On a tour and on the short visit the row has a key with words instead, "First stop", "Next stop", and the arrows are only there on the whole screen.
 - One press, one entry. The back button undoes what the last press did: from a close-up that Look closer opened from the hall it leads to the hall, and after Next object to what was seen before it.
 - Next object first gives back the steps towards the object it leaves. No press of the back button is then wasted on a close-up of an object already left.
 - Next object always shows the new object from the top of the page.
@@ -35,7 +36,7 @@ Where a visitor is follows from the address and from the entry of the browser's 
 - One press on the object, or on the key on the picture, turns it until its back is in full view, from wherever it had been turned to. The next press brings the front.
 - From a close-up the same press, or a swipe, shows the whole object again and turns it. So a touch on the picture means one thing wherever the visitor stands. The places to stand that an object has are buttons in its words.
 - A swipe turns the object. A swipe across the object from in front of it steps up to it first. A quick swipe goes on by itself until the back, or the front, faces the visitor. A finger that is held still before it is let go leaves the object as it is.
-- With a keyboard, the left and right arrows do what a quick swipe does: one press shows the back, the next the front, after stepping up to the object where the visitor has not yet. N and P go to the next object and the one before.
+- With a keyboard, the left and right arrows go to the object before and the next one, as the arrows on the picture do, and so do P and N. Up close A and D do what a quick swipe does: one press shows the back, the next the front. In someone else's page, where there is only one object, the arrows turn it.
 - Look closer goes to the widest of the object's own close-ups that is nearer than where the visitor is, then the next, and then brings the picture nearer. It never goes further away.
 
 ## Limits
@@ -86,15 +87,15 @@ The interface was built without touching `src/three`. These are the things it ne
 
 ## The 3D glasses
 
-A key draws the hall for paper glasses with a red and a cyan lens, in the hall, at an object and up close, for every object.
+On the whole screen, a button draws the hall for paper glasses with a red and a cyan lens, in the hall, at an object and up close, for every object.
 
-- **The key** stands between "Make it dark" and "Next object": `act: 'glasses'`, or G on a keyboard. Off, its sign is the outline of a pair of glasses. On, the key is filled (`aria-pressed`), its two lenses are red and cyan, and a red and a cyan strip run along its foot, which tell it from Next object where there is no room for signs. The line under the picture says which glasses to put on and which way round, until the next step, and again when the hall opens for somebody who left them on. It is only there while the hall is there or on its way: a still picture has no depth.
-- **The state** is kept in `localStorage` under `glasses` (`src/glasses.ts`), so it holds from object to object, in every hall and on later visits.
-- **Where it is drawn.** `src/three/walk/glasses.ts` is fetched when the key goes on, and `Gallery.wear` hands it the renderer. `Gallery.view` then has `eyeful(cam)` draw each eye into the same target, one after the other, and the two are mixed onto the canvas. The target is of the same kind as the canvas, as the floor's mirror is, so that nothing has to be compiled again. When the key goes off, all of it is disposed of. Without the glasses there is no extra picture, no extra memory and no extra code.
+- **The whole screen first.** In the upper corner of the picture there is one small round button, at the same spot for every object: the whole screen (`act: 'full'`, or F). The picture then has the window to itself, without plate, words and keys, and the screen too where the browser allows it. An iPhone does not, so there the picture fills the window. The same button, or Escape, brings the page back. Next to it, and only there, is the button for the glasses (`act: 'glasses'`; G does both at once). Os wants both to be seen, but out of the way of the four keys (30 December 2026).
+- **On**, the button of the glasses is filled (`aria-pressed`) and its two lenses are red and cyan. The line over the picture says which glasses to put on and which way round, until the next step. They come off with the large picture, so that nobody is left with a double picture and no button for it. A still picture has no depth, so it has neither button.
+- **Where it is drawn.** `src/three/walk/glasses.ts` is fetched when they go on, and `Gallery.wear` hands it the renderer. `Gallery.view` then has `eyeful(cam)` draw each eye into the same target, one after the other, and the two are mixed onto the canvas. The target is of the same kind as the canvas, as the floor's mirror is, so that nothing has to be compiled again. When they come off, all of it is disposed of. Without the glasses there is no extra picture, no extra memory and no extra code.
 - **What every eye has for itself**: the mirror in the floor and the picture inside a magnifying lens (`userData.apart` in `lens.ts`). The pictures that other models draw, such as the walls of the CAVE, are drawn once, for the point between the eyes. The view that fades out is a finished picture and goes over the mixed one.
 - **Focus.** What lies at the focus lands on the screen itself. In the hall that is the middle of the block in front of the visitor, and in a room of its own the middle of what there is to be seen. Up close it is the target of the look. While the visitor steps up or back the two are mixed with the same easing as the camera, and from one object to the next on foot the focus follows softly.
 - **The eyes** are 65 mm apart at most, like real ones, since the hall is measured in metres. Close up they come nearer to each other, so that the two pictures of the far wall are never further apart than 2% of the width of the picture on a desk and 3% on a phone, and those of the block's nearest edge neither. On a phone held at 30 cm that is less than half a degree.
-- **Fewer points.** On a phone each eye gets 0.75 times the points across, and on a screen with very fine points no more than 1.5 to each point of the page. If that is still too slow, the hall draws even fewer, as it does without the glasses, and gives them back when the key goes off.
+- **Fewer points.** On a phone each eye gets 0.75 times the points across, and on a screen with very fine points no more than 1.5 to each point of the page. If that is still too slow, the hall draws even fewer, as it does without the glasses, and gives them back when they come off.
 - **Off for a while** in a headset, which has two eyes of its own, and back on afterwards. "In your room" draws its own picture without them.
 - **What they cannot do.** The object "Glasses that pick an eye" (`stereo-glasses`) shows a red and cyan drawing of its own, and the mixing takes its colours away: it turns black. In the first close-ups of the magic lantern and the shape display a part of the model stands further out of the screen than anything elsewhere, since only the block is held back and not the model.
-- **The row of keys** has five keys. `lay` in `src/frame.ts` tries every word that each key can come to say on the screen, so the row and the picture keep their height from press to press.
+- **The row of keys** does not change with them. `lay` in `src/frame.ts` tries every word that each key can come to say on the screen, so the row and the picture keep their height from press to press.

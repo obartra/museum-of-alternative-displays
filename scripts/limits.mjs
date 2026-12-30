@@ -3,11 +3,11 @@
 // contrast of 4.5 to 1, and that nothing is cut off, lies under something else or widens the page.
 //   npm run preview        (in one terminal, after a build)
 //   npm run limits         (in another; SITE, CHROME and PLAYWRIGHT work as in scripts/cutouts.mjs)
-// LANGS=en,de measures some languages. The 3D is left out: `?gl=off`. The key for the 3D glasses, which is only there with 3D, is shown all the same.
+// LANGS=en,de measures some languages. The 3D is left out: `?gl=off`. The button for the whole screen, which is only there with 3D, is shown all the same.
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 const site = process.env.SITE ?? 'http://localhost:4173/';
 const all = ['en', 'ca', 'es', 'de', 'pt', 'fr', 'ja', 'zh', 'zh-hant', 'ko', 'eo', 'nl', 'it', 'pl', 'ru'], langs = process.env.LANGS?.split(',') ?? all;
-const SCREENS = [['door', '', 9], ['hall', '#walk-holography', 7], ['object', 'piece/holography/', 7], ['long name', 'piece/colour-wheel-television/', 7], ['find', 'index/', 9], ['halls', '#halls', 9], ['language', '#language', 9], ['about', 'about/', 9], ['tour', '#tour-women-braille-display', 7], ['more', '#more-cathode-ray-tube', 99], ['settings', '#settings', 99], ['credits', '#credits', 99], ['people', 'people/', 99], ['teach', 'teach/', 99], ['person', 'person/kenyon-taylor/', 99], ['lost', '#missing', 99]];
+const SCREENS = [['door', '', 9], ['hall', '#walk-holography', 8], ['object', 'piece/holography/', 8], ['long name', 'piece/colour-wheel-television/', 8], ['find', 'index/', 9], ['halls', '#halls', 9], ['language', '#language', 9], ['about', 'about/', 9], ['tour', '#tour-women-braille-display', 8], ['more', '#more-cathode-ray-tube', 99], ['settings', '#settings', 99], ['credits', '#credits', 99], ['people', 'people/', 99], ['teach', 'teach/', 99], ['person', 'person/kenyon-taylor/', 99], ['lost', '#missing', 99]];
 const SIZES = [['390', 390, 844], ['320', 320, 640], ['side', 844, 390], ['desk', 1440, 900], ['laptop', 1280, 720], ['small window', 900, 620], ['390 200%', 390, 844, '200%'], ['320 200%', 320, 640, '200%'], ['side 200%', 844, 390, '200%']];
 const look = (across) => {
   const dock = document.querySelector('.dock')?.getBoundingClientRect(), out = { over: [] };
@@ -38,10 +38,13 @@ const look = (across) => {
   const chip = document.querySelector('.chip:not([hidden])')?.getBoundingClientRect(), view = document.querySelector('.view')?.getBoundingClientRect();
   if (chip && scrollY < 2 && dock && chip.bottom > dock.top && chip.right > dock.left) out.over.push('the key on the picture lies under the row');
   if (chip && view && (chip.top < view.top - 1 || chip.bottom > view.bottom + 1)) out.over.push('the key on the picture leaves the picture');
+  const specs = document.querySelector('.corner')?.getBoundingClientRect(), apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
+  if (specs?.width && chip && !apart(specs, chip)) out.over.push('the corner lies on the key on the picture');
+  if (specs?.width && view && (specs.bottom > view.bottom || specs.right > view.right)) out.over.push('the corner leaves the picture');
   if (dock && (dock.bottom > innerHeight + 1 || dock.top < 0)) out.over.push('the row leaves the window');
   if (dock && view && dock.height > innerHeight * 0.42) out.over.push(`the row takes ${Math.round(dock.height / innerHeight * 100)}%`);
   if (view && scrollY < 2 && view.height < innerHeight * 0.3) out.over.push(`the picture is ${Math.round(view.height)} px`);
-  return { ...out, n: cs.length, small: cs.filter((e) => { const [w, h] = size(e); return !inText(e) && (w < 47.5 || h < 47.5); }).map(name), wordless: cs.filter((e) => !(e.innerText || '').trim() && !['INPUT', 'TEXTAREA', 'AUDIO'].includes(e.tagName)).map((e) => e.className), tiny, low, cut: cut.map(name), wide: document.documentElement.scrollWidth > across + 1, tall: document.documentElement.scrollHeight, rows: document.querySelector('.dock')?.dataset.rows };
+  return { ...out, n: cs.length, small: cs.filter((e) => { const [w, h] = size(e); return !inText(e) && (w < 47.5 || h < 47.5); }).map(name), wordless: cs.filter((e) => !(e.innerText || '').trim() && !e.matches('.round[aria-label]') && !['INPUT', 'TEXTAREA', 'AUDIO'].includes(e.tagName)).map((e) => e.className), tiny, low, cut: cut.map(name), wide: document.documentElement.scrollWidth > across + 1, tall: document.documentElement.scrollHeight, rows: document.querySelector('.dock')?.dataset.rows };
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox'] }), bad = new Map(), rows = {};
 const fault = (kind, where, what) => { const k = `${kind}`; if (!bad.has(k)) bad.set(k, []); bad.get(k).push(`${where}: ${what}`); };
@@ -56,7 +59,7 @@ for (const [size, width, height, text] of SIZES) for (const lang of langs) {
     await page.goto('about:blank');
     await page.goto(site + at);
     await page.waitForSelector('body[data-ready="1"]', { state: 'attached' });
-    await page.evaluate(() => { const k = document.querySelector('.dock [data-act="glasses"]'); if (k) k.hidden = false; });
+    await page.evaluate(() => { const k = document.querySelector('.corner [data-act="full"]'); if (k) k.hidden = false; });
     await page.evaluate(() => dispatchEvent(new Event('resize')));
     await page.waitForTimeout(120);
     for (const night of size === '390' && lang === 'en' ? [false, true] : [false]) {
