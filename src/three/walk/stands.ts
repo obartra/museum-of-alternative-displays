@@ -1,3 +1,4 @@
+import { deep } from '../plinths';
 import { THREE, ownLamps, type Built } from '../kit';
 import { fetchRest, makerNow, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
@@ -200,14 +201,14 @@ export class Stands {
     const blocks = places.filter((p) => !p.room);
     const cast = concrete();
     // Each as large as its piece asks for, and all of them one shape
-    const shape = stones(blocks.map((p) => ({ x: p.x, z: p.z, turn: p.side < 0 ? 0 : Math.PI, w: p.plinth.w, h: p.plinth.h })));
+    const shape = stones(blocks.map((p) => ({ x: p.x, z: p.z, turn: p.side < 0 ? 0 : Math.PI, w: p.plinth.w, d: p.plinth.d, h: p.plinth.h })));
     const many = (geo: THREE.BufferGeometry, mat: THREE.Material, shadows = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = shadows; m.frustumCulled = false; this.group.add(m); };
     many(shape.cast, wear(cast, [1, 1], [1, 1], { bump: 0.9, rough: 0.82 }));
     many(shape.gap, new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 1 }), false);
     many(shape.steel, new THREE.MeshStandardMaterial({ color: 0x2a2e32, roughness: 0.4, metalness: 0.55 }));
     // the darkening of the floor where a block meets it
     const patch = contact(3.2, 3.2, 0, 0, 0.42), under = new THREE.InstancedMesh(patch.geometry, patch.material, blocks.length);
-    blocks.forEach((p, i) => under.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.0015, p.z), flat, as.setScalar(p.plinth.w / BLOCK))));
+    blocks.forEach((p, i) => under.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.0015, p.z), flat, as.set(p.plinth.w / BLOCK, deep(p.plinth) / BLOCK, 1))));
     under.instanceMatrix.needsUpdate = true; under.frustumCulled = false;
     this.group.add(under);
 
@@ -230,8 +231,8 @@ export class Stands {
       if (p.room) labels.add(face.set(p.x + p.room.gate / 2 + 0.72, FLOOR + 1.55, HALF - 0.012), Math.PI, 0.94, PLATE, (i % COLS) / COLS, 1 - (Math.floor(i / COLS) + 1) / ROWS, ((i % COLS) + 1) / COLS, 1 - Math.floor(i / COLS) / ROWS);
       // on the face towards the aisle and on the one behind, as the single room has them
       else for (const [f, ry] of [[1, 0], [-1, Math.PI]] as const) {
-        const { number: a, plate: b } = lettering(p.plinth.w, p.plinth.h);
-        if (a.k) numerals.add(face.set(f * a.x, FLOOR + a.y, f * (p.plinth.w / 2 + 0.0004)).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.36 * a.k, 0.45 * a.k, u, 0, u + 1 / o.signs.length, 1);
+        const { number: a, plate: b } = lettering(p.plinth.w, p.plinth.h, deep(p.plinth));
+        if (a.k) numerals.add(face.set(f * a.x, FLOOR + a.y, f * (deep(p.plinth) / 2 + 0.0004)).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.36 * a.k, 0.45 * a.k, u, 0, u + 1 / o.signs.length, 1);
         if (f === 1) this.plateAt.set(p.id, [labels.count, a.k ? numerals.count - 1 : -1]);
         labels.add(face.set(f * b.x, FLOOR + b.y, f * b.z).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.94 * b.k, PLATE * b.k, (i % COLS) / COLS, 1 - (Math.floor(i / COLS) + 1) / ROWS, ((i % COLS) + 1) / COLS, 1 - Math.floor(i / COLS) / ROWS);
       }
@@ -282,7 +283,7 @@ export class Stands {
       const tint = new THREE.Color();
       lit.forEach((p, i) => {
         // in front of the block, on its aisle side, or before the doorway of its room
-        pools.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.006, p.room ? HALF - 1.5 : p.z - p.side * (p.plinth.w / 2 + 0.75)), flat, as.setScalar(1)));
+        pools.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.006, p.room ? HALF - 1.5 : p.z - p.side * (deep(p.plinth) / 2 + 0.75)), flat, as.setScalar(1)));
         pools.setColorAt(i, tint.setHex(glows[p.id]));
       });
       pools.instanceMatrix.needsUpdate = true; pools.instanceColor!.needsUpdate = true; pools.frustumCulled = false; pools.visible = false; pools.renderOrder = 1;
@@ -738,7 +739,7 @@ export class Stands {
     if (!s?.built || s.state !== 'live') return true;
     const p = s.place;
     if (p.room) return true;
-    const block = new THREE.Box3(new THREE.Vector3(p.x - p.plinth.w / 2, FLOOR, p.z - p.plinth.w / 2), new THREE.Vector3(p.x + p.plinth.w / 2, TOP + p.rise, p.z + p.plinth.w / 2));
+    const block = new THREE.Box3(new THREE.Vector3(p.x - p.plinth.w / 2, FLOOR, p.z - deep(p.plinth) / 2), new THREE.Vector3(p.x + p.plinth.w / 2, TOP + p.rise, p.z + deep(p.plinth) / 2));
     if (ray.ray.intersectsBox(block)) return true;
     // a line or a cloud of points is not struck by coming within a metre of it, which is what the rule would otherwise be
     const was = { line: ray.params.Line.threshold, points: ray.params.Points.threshold };

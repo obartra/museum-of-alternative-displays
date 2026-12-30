@@ -2,8 +2,8 @@ import { G, M, NOISE, Swarm, beam, glows, halo, screen, spline, voxels, THREE, t
 import { underItself } from '../lens';
 import { crafted, fuse } from '../craft';
 import { outdoors } from '../outdoors';
-import { MIDDLE, plinthOf } from '../plinths';
-import { inHand, realSize, toScale } from '../scale';
+import { plinthOf, MIDDLE } from '../plinths';
+import { realSize, inHand } from '../scale';
 import { breadboard, feet, jewel, post, screws, vents } from '../parts';
 import { bigTime, dotMatrix, now } from '../../sims/draw';
 import { BURN, BX, CYCLE, DW, FOOT, H, HUES, LEFTS, SWEEP, W, WAIT, Y, chance, picture, reach, setPiece, steps } from './fire';
@@ -105,7 +105,7 @@ export function fogScreen(): Built {
   root.add(proj, new THREE.Mesh(cone, throwMat), post([-0.12, py - 0.12, pz], 0, 0.03), G.cyl(0.24, 0.03, dark, [-0.12, 0.015, pz], 32));
   fuse(root);
   // the curtain of fog is 2.20 m wide
-  return toScale(crafted({
+  return realSize(crafted({
     root, views: { projector: { at: [0.3, 1.3, -2.2], to: [0, 1.05, 0], fov: 40, play: 0.12 }, slot: { at: [0.5, 1.45, 1.6], to: [0, 2, 0], fov: 50, play: 0.1 }, fog: { at: [0.1, 1.3, 1.9], to: [0, 1.05, 0], fov: 46, play: 0.12 } }, inDark: 'better', glow: 0xcfe8ff, view: [22, 10], surface: img.canvas,
     update: ({ t, lights, camera }) => {
       uT.value = t;
@@ -121,7 +121,7 @@ export function fogScreen(): Built {
       imgMat.opacity = (1 - 0.78 * lights) * (0.4 + 0.6 * facing);
       throwMat.opacity = 0.06 - 0.045 * lights;
     },
-  }), 2.2 / W, 2, [0.95, 0.45, -0.5], [-0.88, 0.86]);
+  }), 2.2 / W, plinthOf('fog-screen'));
 }
 
 /** Persistence of vision: one bar of LEDs, spun fast enough that the eye fills in the disc. */
@@ -1062,7 +1062,7 @@ export function lancework(): Built {
   };
   draw(now().hhmm);
   // a frame of ten feet by five
-  const made = toScale(crafted({
+  const made = realSize(crafted({
     root, inDark: 'glows', glow: 0xffa040, view: [14, 5],
     views: {
       crowd: { at: [0.35, 1.15, 4.6], to: [0, 1.0, 0], fov: 32, play: 0.15 },
@@ -1087,7 +1087,7 @@ export function lancework(): Built {
       uShare.value = burning / Math.max(1, pinned.length);
       uSmoke.value = Math.min(1, Math.max(0, (ph - WAIT - 0.6) / 2.2)) * Math.min(1, Math.max(0, (WAIT + SWEEP + BURN + 7 - ph) / 6));
     },
-  }, { cells: 34 }), 0.3048 / FOOT, 2, [0.96, 0.5, -0.5], [-0.85, 0.62]);
+  }, { cells: 34 }), 0.3048 / FOOT, plinthOf('lancework'));
   const show = setPiece(), run = made.update!;
   // after dark the same picture burns at 200 feet over the edge of the town. In the hall it is in the window to the left of the block, in the room of one piece in the one past it
   const out = outdoors(made.root, show.group, (at, alone) => ({ from: alone ? at : at.setZ(0), dir: alone ? -0.873 : -0.37, far: 340, sunk: 34, high: 34 }));

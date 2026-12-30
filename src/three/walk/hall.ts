@@ -1,3 +1,4 @@
+import { deep } from '../plinths';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { THREE } from '../kit';
 import { DAY, DUSK, HEAD, NIGHT, SILL, TALL, crease, glazed, lampAt, mirror, once, polished, sheet, shine, wear, type Skin } from '../room';
@@ -264,7 +265,7 @@ export function buildHall(o: HallOptions): Hall {
     const parts: THREE.BufferGeometry[] = [strip(DOOR.x, trail.lane, Math.max(...stops.map((p) => p.x + trail.spur)), trail.lane)];
     for (const p of stops) {
       // each trail has its own place in front of a block, so that two that stop there lie side by side
-      const x = p.x + trail.spur, end = p.room ? p.room.z0 + 0.9 : p.z - p.side * (p.plinth.w / 2 + 0.34);
+      const x = p.x + trail.spur, end = p.room ? p.room.z0 + 0.9 : p.z - p.side * (deep(p.plinth) / 2 + 0.34);
       parts.push(strip(x, trail.lane, x, end));
       const dot = new THREE.CircleGeometry(0.21, 32); dot.rotateX(-Math.PI / 2); dot.translate(x, FLOOR + 0.015, end);
       parts.push(dot);

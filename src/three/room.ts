@@ -18,7 +18,7 @@ export interface Room {
   /** Whatever in the room carries the hall's colour and number. */
   hall: (colour: string, no?: number) => void;
   /** Make the stand as wide and as high as this. Its top is always where the pieces are set down: a lower one stands on a floor that much nearer. */
-  stand: (w: number, h: number) => void;
+  stand: (w: number, h: number, d?: number) => void;
   /** Height the camera looks at, and how far back it stands compared with the original hall. */
   targetY: number;
   reach: number;
@@ -82,14 +82,14 @@ export function wear(skin: Skin, size: [number, number], covers: [number, number
 }
 
 /** Where the number of the hall is cast into the front of a block, and where its name plate is: beside each other on a wide one, one under the other on a narrow one. `y` is above the floor, `k` how large against those of the widest. On a plinth too low for either there is no number, and the plate stands on its edge. */
-export function lettering(w: number, h: number): { number: { x: number; y: number; k: number }; plate: { x: number; y: number; z: number; k: number } } {
+export function lettering(w: number, h: number, d = w): { number: { x: number; y: number; k: number }; plate: { x: number; y: number; z: number; k: number } } {
   const high = 0.94 * (152 / 512), top = h - 0.07;
-  if (h < 0.6) { const k = w > 1.9 ? 1 : 0.72; return { number: { x: 0, y: 0, k: 0 }, plate: { x: w / 2 - 0.1 - 0.47 * k, y: h + 0.01 + (high * k) / 2, z: w / 2 - 0.076, k } }; }
+  if (h < 0.6) { const k = w > 1.9 ? 1 : 0.72; return { number: { x: 0, y: 0, k: 0 }, plate: { x: w / 2 - 0.1 - 0.47 * k, y: h + 0.01 + (high * k) / 2, z: d / 2 - 0.076, k } }; }
   const beside = w > 1.4, k = w > 1.9 ? 1 : beside ? 0.78 : (w * 0.82) / 0.94;
   return { number: beside ? { x: -w / 4, y: h - 0.03 - 0.51 * (h - 0.03), k: w > 1.9 ? 1 : 0.86 } : w > 0.8 ? { x: 0, y: (top - high * k) * 0.56, k: 0.8 } : { x: -w * 0.32, y: top - high * k - 0.058, k: 0.17 }, plate: { x: beside ? w > 1.9 ? 0.506 : w * 0.236 : 0, y: top - (high * k) / 2, z: w / 2 + 0.0048, k } };
 }
 /** Where a block stands, which way it is turned, and how wide and high it is. */
-export interface Stone { x: number; z: number; turn: number; w: number; h: number }
+export interface Stone { x: number; z: number; turn: number; w: number; h: number; d?: number }
 /**
  * All the blocks there are, as three shapes: the concrete, the dark gap over it, and the steel plate that floats a finger's width
  * above. The picture of the concrete is laid on at its true size, so that a small block shows a smaller piece of it, and not
@@ -99,18 +99,18 @@ export function stones(list: Stone[]): { cast: THREE.BufferGeometry; gap: THREE.
   const WIDE = 2.2, HIGH = TOP - 0.03 - FLOOR, m = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0), lots: [THREE.BufferGeometry[], THREE.BufferGeometry[], THREE.BufferGeometry[]] = [[], [], []];
   const put = (g: THREE.BufferGeometry, s: Stone, y: number, into: THREE.BufferGeometry[]) => into.push(g.applyMatrix4(m.makeRotationAxis(up, s.turn).setPosition(s.x, FLOOR + y, s.z)));
   list.forEach((s, n) => {
-    const tall = s.h - 0.03, cast = mergeVertices(new RoundedBoxGeometry(s.w, tall, s.w, 1, 0.014)), P = cast.attributes.position, N = cast.attributes.normal, U = cast.attributes.uv;
+    const tall = s.h - 0.03, d = s.d ?? s.w, wide = Math.max(WIDE, s.w), cast = mergeVertices(new RoundedBoxGeometry(s.w, tall, d, 1, 0.014)), P = cast.attributes.position, N = cast.attributes.normal, U = cast.attributes.uv;
     // the piece of the picture: the joint in the middle of a wide face, and on a narrow one a place with a hole or two
     const from = s.w > 1.9 ? 0 : s.w > 1.4 ? 0.114 : s.w > 0.8 ? (n % 2) / 2 : 0.27;
     for (let i = 0; i < P.count; i++) {
       const nx = N.getX(i), ny = N.getY(i), nz = N.getZ(i), side = Math.abs(nx) > Math.abs(nz), a = side ? -Math.sign(nx) * P.getZ(i) : (Math.sign(nz) || 1) * P.getX(i);
-      U.setXY(i, from + (a + s.w / 2) / WIDE, Math.abs(ny) > 0.9 ? 0.5 + P.getZ(i) / WIDE : (P.getY(i) + tall / 2) / HIGH);
+      U.setXY(i, from + (a + (side ? d : s.w) / 2) / wide, Math.abs(ny) > 0.9 ? 0.5 + P.getZ(i) / wide : (P.getY(i) + tall / 2) / HIGH);
     }
     put(cast, s, tall / 2, lots[0]);
-    put(new THREE.BoxGeometry(s.w - 0.2, 0.014, s.w - 0.2), s, s.h - 0.023, lots[1]);
-    put(mergeVertices(new RoundedBoxGeometry(s.w - 0.1, 0.016, s.w - 0.1, 1, 0.004)), s, s.h - 0.008, lots[2]);
+    put(new THREE.BoxGeometry(s.w - 0.2, 0.014, d - 0.2), s, s.h - 0.023, lots[1]);
+    put(mergeVertices(new RoundedBoxGeometry(s.w - 0.1, 0.016, d - 0.1, 1, 0.004)), s, s.h - 0.008, lots[2]);
     // what holds up the name plate on the edge of a low one, before and behind
-    if (s.h < 0.6) { const { plate: q } = lettering(s.w, s.h); for (const f of [1, -1]) put(new THREE.BoxGeometry(0.96 * q.k, 0.3 * q.k, 0.008).translate(f * q.x, 0, f * (q.z - 0.005)), s, s.h + 0.15 * q.k, lots[2]); }
+    if (s.h < 0.6) { const { plate: q } = lettering(s.w, s.h, d); for (const f of [1, -1]) put(new THREE.BoxGeometry(0.96 * q.k, 0.3 * q.k, 0.008).translate(f * q.x, 0, f * (q.z - 0.005)), s, s.h + 0.15 * q.k, lots[2]); }
   });
   const [cast, gap, steel] = lots.map((l) => mergeGeometries(l, false)!);
   return { cast, gap, steel };
@@ -473,10 +473,10 @@ function house(): Room {
       scene.environmentIntensity = 0.035 + 0.5 * e;
       out.set(now, dt); pane.hour(now);
     },
-    stand: (w, h) => {
-      const g = stones([{ x: 0, z: 0, turn: 0, w, h: TOP - FLOOR }]);
+    stand: (w, h, d = w) => {
+      const g = stones([{ x: 0, z: 0, turn: 0, w, d, h: TOP - FLOOR }]);
       [block, spacer, plate].forEach((m, i) => { m.geometry.dispose(); m.geometry = [g.cast, g.gap, g.steel][i]; });
-      const k = w / 2.2; under.scale.set(k, k, 1);
+      under.scale.set(w / 2.2, d / 2.2, 1);
       numbers.forEach((n, i) => { const s = i ? -1 : 1, at = lettering(w, TOP - FLOOR).number; n.position.set(s * at.x, FLOOR + at.y, s * (w / 2 + 0.0004)); n.scale.setScalar(h < 0.6 ? 0 : at.k); });
     },
     hall: (_colour, no) => {

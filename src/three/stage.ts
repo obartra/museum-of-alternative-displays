@@ -166,7 +166,7 @@ export class Stage {
     this.sharpen();
     this.scene.add(b.root);
     this.piece = b; this.pieceId = id;
-    { const p = plinthOf(id); this.room.stand(p.w, p.h); }
+    { const p = plinthOf(id); this.room.stand(p.w, p.h, p.d); }
     this.room.hall(hallColour, hallNo);
     this.glow.color.set(b.glow ?? 0x000000);
     // a piece begins a few seconds into its cycle, at the moment its still picture was taken: at zero many have nothing lit yet

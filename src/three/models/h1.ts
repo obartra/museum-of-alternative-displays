@@ -3,7 +3,7 @@ import { dots, now } from '../../sims/draw';
 import { underItself } from '../lens';
 import { jewel, screws, toggle, vents } from '../parts';
 import { plinthOf } from '../plinths';
-import { realSize, toScale } from '../scale';
+import { realSize } from '../scale';
 
 const FONT = '"Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif';
 
@@ -1253,8 +1253,8 @@ export function waterCurtain(): Built {
   };
   const EVERY = 2.5, FALL = 1.05, G2 = (2 * (TOP - FLOOR)) / (FALL * FALL), LAND = Math.sqrt((2 * (TOP - 0.04 - FLOOR)) / G2), SPREAD = 0.7;
   let shownTime = '', pattern: [number, number][] = [];
-  // under three metres of fall no letters can form. Ours is a little more than that
-  return toScale({
+  // under three metres of fall no letters can form. Ours is a little more than that, and stands in the hall as large as it is
+  return realSize({
     root, views: {
       across: { at: [0, 1.35, 4.2], to: [0, 1.15, 0], fov: 36, play: 0.25 },
       under: { at: [0.3, 1.6, 0.9], to: [0, 2.0, 0], fov: 42, play: 0.15 },
@@ -1289,7 +1289,7 @@ export function waterCurtain(): Built {
       drops.mesh.count = k; rings.mesh.count = n;
       drops.done(); rings.done();
     },
-  }, 1.65, 3, [0.84, 0.05, -0.5], [-0.76, 0.3]);
+  }, 1.65, plinthOf('water-curtain'));
 }
 
 /** Enlarged droplet shift register after US3972595A. The edge reservoir and

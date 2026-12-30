@@ -414,7 +414,7 @@ export class Gallery {
       const dx = p.x - this.x, dz = p.z - this.z, d = Math.hypot(dx, dz);
       // in front of it means on its aisle side, near enough, and looking its way. Once there, a little more is forgiven
       const held = this.here.piece === p.id ? 1 : 0;
-      if (d < p.plinth.w / 2 + 0.3 || d > 5.6 + held * 0.6 || Math.abs(dx) > 1.7 + held * 0.5 || dz * p.side < p.plinth.w / 2 + 0.2) continue;
+      if (d < plan.deep(p.plinth) / 2 + 0.3 || d > 5.6 + held * 0.6 || Math.abs(dx) > 1.7 + held * 0.5 || dz * p.side < plan.deep(p.plinth) / 2 + 0.2) continue;
       const facing = (dx * fx + dz * fz) / d;
       if (facing < 0.62 - held * 0.2) continue;
       const score = facing - d * 0.02 + held * 0.1;
@@ -484,7 +484,7 @@ export class Gallery {
     // how much is seen to either side of the middle of the picture, for each metre of distance
     const reach = Math.tan(THREE.MathUtils.degToRad(this.baseFov / 2)) * this.camera.aspect;
     // never nearer than a body can stand to the block, and never further than the usual place
-    const usual = plan.backFrom(p, this.back), k = p.plinth.seen / plan.BLOCK, back = how?.wide ? Math.min(usual, Math.max(p.plinth.w / 2 + 0.65, (0.4 + how.wide / 2 / reach) * k)) : usual;
+    const usual = plan.backFrom(p, this.back), k = p.plinth.seen / plan.BLOCK, back = how?.wide ? Math.min(usual, Math.max(plan.deep(p.plinth) / 2 + 0.65, (0.4 + how.wide / 2 / reach) * k)) : usual;
     const to = plan.standing(p, back), pitch = this.tilt(p, how?.aim === undefined ? undefined : how.aim * k, back);
     // on the way there already: only the place may be another, as when a tour asks for a nearer one
     if (this.glide?.lean?.id === id && !cut) { Object.assign(this.glide, { pts: [[to.x, to.z]], pitch0: pitch, pitch1: pitch }); this.pitch = pitch; return; }

@@ -1,4 +1,4 @@
-import { LARGE, SMALL, type Plinth } from './plinths';
+import { LARGE, SMALL, deep, type Plinth } from './plinths';
 import { FLOOR, TOP } from './room';
 import { words, type PartName } from '../words';
 import { G, THREE, footprint, type Built, type Env, type Spot, type V3 } from './kit';
@@ -195,9 +195,9 @@ const lit = (b: Built, ...plates: THREE.Mesh[]): Built['update'] => (env) => { b
  * large as things of its kind are, and has no plate (`likely`).
  */
 export function realSize(b: Built, unit: number, on: Plinth = LARGE, likely = false): Built {
-  const root = stood(b, unit, [0, 0]), box = footprint(root), edge = on.w / 2 - 0.05, high = on === LARGE ? 0.07 : on.w < 1 ? 0.04 : 0.055, tag = plate('1:1', high, true);
+  const root = stood(b, unit, [0, 0]), box = footprint(root), edge = on.w / 2 - 0.05, front = deep(on) / 2 - 0.05, high = on === LARGE ? 0.07 : on.w < 1 ? 0.04 : 0.055, tag = plate('1:1', high, true);
   // beside it, or in front where it fills the block from side to side
-  if (on.w < 1) tag.position.set(edge - 0.05, 0, edge - 0.02); else if (box.max.x < edge - 0.2) tag.position.set(Math.min(edge - 0.1, box.max.x + 0.13), 0, Math.min(edge - 0.06, box.max.z + 0.06)); else tag.position.set(edge - 0.1, 0, Math.min(edge - 0.06, box.max.z + 0.4));
+  if (on.w < 1) tag.position.set(edge - 0.05, 0, front - 0.02); else if (box.max.x < edge - 0.2) tag.position.set(Math.min(edge - 0.1, box.max.x + 0.13), 0, Math.min(front - 0.06, box.max.z + 0.06)); else tag.position.set(edge - 0.1, 0, Math.min(front - 0.06, box.max.z + 0.4));
   // on the right of a low plinth stands its name
   if (on.h < 0.6) tag.position.x *= -1;
   if (!likely) root.add(tag);
@@ -207,7 +207,7 @@ export function realSize(b: Built, unit: number, on: Plinth = LARGE, likely = fa
 }
 
 /** How a thing `wide` and `high`, standing `at` above the block, is seen whole and fills the picture: from as near as its size asks for. */
-export const framed = (wide: number, high: number, at: number, fills = 1.9): { zoom: number; aimLift: number } => ({ zoom: THREE.MathUtils.clamp(fills / Math.max(wide, high * 1.25), 1, 13), aimLift: TOP + at + high / 2 - 0.42 });
+export const framed = (wide: number, high: number, at: number, fills = 1.9): { zoom: number; aimLift: number } => ({ zoom: THREE.MathUtils.clamp(fills / Math.max(wide, high * 1.25), Math.max(wide, high) > 2.6 ? 0.6 : 1, 13), aimLift: TOP + at + high / 2 - 0.42 });
 
 /** A thing at its real size that one could hold: by itself on a small plinth, with "1:1" at its foot. Stepping up brings the visitor as near as its size asks for. */
 export function inHand(b: Built, unit: number): Built {
@@ -219,8 +219,8 @@ export function inHand(b: Built, unit: number): Built {
   return { ...b, root, metres: true, update: lit(b, tag), views: placed(b.views, b.root), narrow: undefined, nearest: 0.3, ...framed(Math.max(size.x + 0.05, size.z * 0.8), size.y, 0) };
 }
 
-/** A model one to `times`, with a standing person at the same scale at `who`, and the scale on a plate at `tag`. */
-export function toScale(b: Built, unit: number, times: number, who: [number, number, number?], tag: [number, number], at: [number, number] = [0, 0]): Built {
+/** A model one to `times`, with a standing person at the same scale at `who`, and the scale on a plate at `tag`. Only for a piece with a room, on its own page: nothing in the hall stands beside a figure. */
+function toScale(b: Built, unit: number, times: number, who: [number, number, number?], tag: [number, number], at: [number, number] = [0, 0]): Built {
   const root = stood(b, unit / times, at), p = new THREE.Mesh(person(), painted(0.9, 0)), t = plate(`1:${times}`, 0.1, true);
   p.scale.setScalar(1 / times); p.position.set(who[0], 0, who[1]); p.rotation.y = who[2] ?? 0; t.position.set(tag[0], 0, tag[1]);
   root.add(p, t);

@@ -1,6 +1,7 @@
 import { halls } from '../../data/halls';
 import { inHall } from '../../data/pieces';
-import { LARGE, plinthOf, type Plinth } from '../plinths';
+import { LARGE, deep, plinthOf, type Plinth } from '../plinths';
+export { deep };
 
 /**
  * The plan of the museum, in metres, with nothing drawn in it: where the walls stand, where each piece
@@ -139,7 +140,7 @@ export const arrival = (hall: number): { x: number; z: number; yaw: number; pitc
 /** How far across the hall the middle of a piece is: of its block, or of what there is to be seen in its room. */
 export const middleOf = (p: Place): number => (p.room ? (p.room.core[2] + p.room.core[3]) / 2 : p.z);
 /** How far back one stands from a piece, where `back` is how far that is from the largest block: as near as the size of it asks for, with room for a body before it. */
-export const backFrom = (p: Place, back: number): number => Math.max(p.plinth.w / 2 + (p.plinth.w < 0.6 ? 0.52 : 0.62), (back * p.plinth.seen) / LARGE.w);
+export const backFrom = (p: Place, back: number): number => Math.max(deep(p.plinth) / 2 + (p.plinth.w < 0.6 ? 0.52 : 0.62), Math.min((back * p.plinth.seen) / LARGE.w, p.room ? Infinity : 2 * ROW - LARGE.w / 2 - BODY - 0.1));
 /** How far one stands from a piece on the largest block, in a window of this shape: far enough for the piece to fit across it, and for the name plate under it to be in the picture. `half` is half of the height that the lens takes in, at one metre. */
 export const backIn = (half: number, aspect: number): number => Math.min(4.9, Math.max(3.3, 0.4 + 1.25 / (half * aspect), 1.1 + 0.85 / Math.tan(Math.max(0.1, Math.atan(half) - 0.05))));
 /** How much closer whoever stands before a small thing looks at it, and at nothing round it: as many times nearer as makes the thing and its name fill the picture. */
@@ -190,7 +191,7 @@ export function blocked(x: number, z: number, r = BODY): boolean {
   if (x < r || x > LENGTH - r) return true;
   if (Math.abs(z) > HALF - r) return shutIn(x, z, r);
   for (const w of walls) if (Math.abs(x - w) < WALL / 2 + r && Math.abs(z) > GATE / 2 - r) return true;
-  for (const p of places) { const reach = p.plinth.w / 2 + r; if (!p.room && Math.abs(x - p.x) < reach && Math.abs(z - p.z) < reach) return true; }
+  for (const p of places) if (!p.room && Math.abs(x - p.x) < p.plinth.w / 2 + r && Math.abs(z - p.z) < deep(p.plinth) / 2 + r) return true;
   return false;
 }
 
