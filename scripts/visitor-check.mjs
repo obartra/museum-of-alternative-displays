@@ -36,15 +36,15 @@ try {
   await page.locator('.chip').click(); await rest(page);
   await is(page, 'Come in leads to the first object', (s) => s.at === '/#walk-split-flap' && s.keys[0] === 'Way out' && s.chip === 'Step up to it');
   // the glasses: off at first, then two pictures in one, a red and a cyan, for every object until they come off
-  const pair = () => page.locator('.dock [data-act="glasses"]').getAttribute('aria-pressed');
+  const pair = () => page.locator('.specs').getAttribute('aria-pressed');
   /** How much of the picture has a red or a cyan edge, in thousandths. */
   const edged = async () => { const shot = (await page.locator('.view').screenshot()).toString('base64'); return page.evaluate(async (b) => { const im = new Image(); im.src = `data:image/png;base64,${b}`; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - d[i + 1]) > 60 && Math.abs(d[i + 1] - d[i + 2]) < 50) n++; return (1000 * n) / (c.width * c.height); }, shot); };
   assert.equal(await pair(), 'false', 'the glasses are off at first'); const usual = await edged();
-  await key(page, 'glasses'); await rest(page, 2500);
-  await is(page, 'the 3D glasses go on, and the line says which ones', (s) => s.say === 'Put on red and cyan glasses, with red over the left eye.' && s.keys[3] === '3D glasses');
+  await page.locator('.specs').click(); await rest(page, 2500);
+  await is(page, 'the 3D glasses go on, and the line says which ones', (s) => s.say === 'Put on red and cyan glasses, with red over the left eye.' && s.keys.length === 4);
   assert.equal(await pair(), 'true'); assert((await edged()) > usual + 4, 'the picture is drawn for two eyes');
   await key(page, 'next'); await rest(page, 3000); assert.equal(await pair(), 'true'); assert((await edged()) > usual + 4, 'and so is the next object');
-  await page.goBack(); await rest(page, 2500); await key(page, 'glasses'); await rest(page, 1500);
+  await page.goBack(); await rest(page, 2500); await page.locator('.specs').click(); await rest(page, 1500);
   await is(page, 'and come off again', (s) => s.say === ''); assert.equal(await pair(), 'false'); assert(Math.abs((await edged()) - usual) < 3, 'the picture is as it was');
   await page.locator('.chip').click(); await rest(page);
   await is(page, 'the key on the picture steps up to it', (s) => s.at === '/piece/split-flap/' && s.up === '1' && s.keys[0] === 'Step back');
