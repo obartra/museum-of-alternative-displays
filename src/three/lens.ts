@@ -1,4 +1,5 @@
 import { G, THREE, footprint, pace, type Built, type Env, type V3 } from './kit';
+import { fuse } from './models/h6';
 import { lightPlates, placed, plate } from './scale';
 
 /**
@@ -236,4 +237,40 @@ export function under(b: Built, o: Under): Built {
   };
   for (const id of o.near ?? []) if (views && b.views) views[id] = b.views[id];
   return { ...b, root, metres: true, update, views, zoom: 1.02, aimLift: 0.33, narrow: 1.28 };
+}
+
+/**
+ * A small thing whose model in the glass serves for the thing itself as well: the same parts, drawn a second time at their
+ * real size, with their shapes, colours and pictures shared. What stands still is drawn in one go. What moves in the glass
+ * moves in the thing. `moving` are the parts that do.
+ */
+export function underItself(b: Built, o: Omit<Under, 'real'> & { /** Its glass is a part of what it is, and is drawn in the thing as well. */ clear?: boolean }, moving: THREE.Object3D[] = []): Built {
+  const from: THREE.Object3D[] = [], to: THREE.Object3D[] = [];
+  const twin = (q: THREE.Object3D): THREE.Object3D | undefined => {
+    // one lamp is enough, and a halo is only there for what is large enough to be looked into
+    if ((q as THREE.Light).isLight || (q as THREE.Sprite).isSprite) return undefined;
+    const c = q.clone(false), i = q as THREE.InstancedMesh, d = c as THREE.InstancedMesh;
+    if (!o.clear && (q as THREE.Mesh).isMesh && [i.material].flat().every((m) => m.transparent)) return undefined;
+    if (i.isInstancedMesh) {
+      d.instanceMatrix = i.instanceMatrix; d.instanceColor = i.instanceColor; d.count = i.count;
+      // a hundred things of the size of a pin's head need no more shape than a box
+      const g = i.geometry;
+      if (!g.attributes.color && (g.index?.count ?? g.attributes.position.count) > 120) {
+        g.computeBoundingBox(); const a = g.boundingBox!.getSize(new THREE.Vector3()), c0 = g.boundingBox!.getCenter(new THREE.Vector3());
+        d.geometry = new THREE.BoxGeometry(a.x, a.y, a.z).translate(c0.x, c0.y, c0.z); d.geometry.deleteAttribute('uv'); d.geometry.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(48).fill(0.5), 2));
+      }
+    }
+    if (moving.includes(q)) { c.userData = { ...q.userData, moves: true }; from.push(q); to.push(c); }
+    for (const k of q.children) { const t = twin(k); if (t) c.add(t); }
+    return c;
+  };
+  const real = twin(b.root)!;
+  fuse(real);
+  // it lies on the stand, and only its larger parts throw a shadow that anybody could see
+  const box = footprint(real), size = box.getSize(new THREE.Vector3()).length(), r = new THREE.Vector3();
+  real.traverse((q) => { const m = q as THREE.Mesh; if (!m.isMesh) return; m.geometry.computeBoundingBox(); if (m.geometry.boundingBox!.getSize(r).length() < size * 0.45) m.userData.noShadow = true; });
+  real.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+  const small = G.group(G.group(real)); small.children[0].scale.setScalar(o.unit);
+  const update = b.update;
+  return under({ ...b, update: (env) => { update?.(env); from.forEach((q, i) => { to[i].position.copy(q.position); to[i].quaternion.copy(q.quaternion); to[i].scale.copy(q.scale); }); } }, { ...o, real: small });
 }

@@ -17,14 +17,14 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | Piece | Group | Real size | Example and source | Before, m | Factor before |
 | --- | --- | --- | --- | --- | --- |
 | split-flap | A | One flap module 73.6 x 152.4 mm, letters 63.5 mm. Our board of 26 by 7 modules is then 1.95 m wide and 1.24 m high. A Solari board from an airport: 3305 x 1666 x 200 mm | [Oat Foundry, boards for stations](https://www.oatfoundry.com/split-flap-departure-boards/); [MoMA 500.2004, Solari di Udine, 1996](https://www.moma.org/collection/works/91954) | 1.95 x 0.80 x 0.36 | unknown (it was a clock, not a board) |
-| flip-disc | A | unknown | No source found | 1.95 x 0.95 x 0.35 | unknown |
-| water-curtain | D | unknown | No source found | 1.52 x 1.50 x 0.50 | unknown |
-| mechanical-television | A | unknown | No source found | 1.66 x 1.50 x 0.85 | unknown |
-| kinetic-mirror | A, tall (first sorted A: 2.03 m high: the stand-in picture ends 1.85 m above the block) | 1.70 m wide, 2.03 m high, 0.25 m deep | Wooden Mirror, Daniel Rozin: [UBC Wiki (repo reference sheet)](https://wiki.ubc.ca/Wooden_Mirror) | 1.10 x 1.50 x 0.49 | 1:1.6 |
+| flip-disc | A | Disc 13.5 mm across. Our board of 29 by 9 is then 0.48 m wide | [AlfaZeta XY5](https://flipdots.com/en/products-services/flip-dot-boards-xy5/) | 1.95 x 0.95 x 0.35 | unknown |
+| water-curtain | D | Modules of 1 m side by side, fall of 3 to 15 m. Ours: 2.6 m wide, 3.4 m of fall and frame | [digitalwatercurtain.com](https://www.digitalwatercurtain.com/faqs/) | 1.52 x 1.50 x 0.50 | unknown |
+| mechanical-television | A | Disc about 0.50 m (20 inches) across. The whole set: 695 x 550 x 320 mm | Baird Televisor, 1930: [Graces Guide](https://www.gracesguide.co.uk/John_Logie_Baird), [Radiomuseum](https://www.radiomuseum.org/r/plessey_baird_televisor.html) | 1.66 x 1.50 x 0.85 | unknown |
+| kinetic-mirror | D (first sorted A: with its stand it is 2.3 m high, and the stand-in picture ends 1.85 m above the block) | 1.70 m wide, 2.03 m high, 0.25 m deep | Wooden Mirror, Daniel Rozin: [UBC Wiki (repo reference sheet)](https://wiki.ubc.ca/Wooden_Mirror) | 1.10 x 1.50 x 0.49 | 1:1.6 |
 | shape-display | A | Field 381 x 381 mm, machine 1.10 m high | inFORM, MIT: [inFORM paper (repo reference sheet)](http://tangible.media.mit.edu/project/inform/) | 0.87 x 1.49 x 0.94 | ×1.3 |
 | braille-display | B | Cells 6.4 mm apart, dots 2.5 mm apart. Our eleven cells: 85 mm wide | Standard braille cell: Braille standard (repo reference sheet, no page cited) | 1.95 x 0.55 x 1.32 | ×23 |
 | drone-show | E | Show 150 x 140 m, flown 30 to 120 m up. One drone 384 x 384 x 93 mm | Intel, 300 drones; Intel Shooting Star: [Intel planning brief and fact sheet](https://www.intel.com/content/dam/www/public/us/en/documents/brief/planning-for-your-intel-drone-light-show-brief.pdf) | 1.95 x 1.49 x 1.95 | 1:100 (figure), 1:17 (drones) |
-| ferrofluid-display | A | Droplets 0.25 to 2.5 mm. Whole cell: unknown | [US patent 3,972,595](https://patents.google.com/patent/US3972595A/en) | 1.43 x 1.50 x 0.57 | unknown |
+| ferrofluid-display | B (first sorted A: with droplets of the size the patent gives, the cell lies in a hand) | Droplets 0.25 to 2.5 mm. Our cell, with droplets of 2.5 mm: 71 mm wide | [US patent 3,972,595](https://patents.google.com/patent/US3972595A/en) | 1.43 x 1.50 x 0.57 | unknown |
 | cathode-ray-tube | A | unknown | No source found | 1.22 x 1.20 x 1.95 | unknown |
 | neon-sign | A | unknown | No source found | 1.95 x 1.33 x 0.47 | unknown |
 | colour-wheel-television | A | unknown | No source found | 1.53 x 1.56 x 1.60 | unknown |
