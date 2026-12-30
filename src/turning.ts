@@ -31,7 +31,7 @@ export function turnRound(look: Look, front: number): Promise<void> {
  */
 export function turnOn(look: Look, way: 1 | -1, toBack: boolean, front: number): Promise<void> {
   const left = (((toBack ? BACK : front) - sideOf(look)) * way % 360 + 360) % 360;
-  return left <= 185 ? turnBy(look, left * way) : left >= 290 ? turnBy(look, (left - 360) * way) : Promise.resolve();
+  return left <= 215 ? turnBy(look, left * way) : left >= 290 ? turnBy(look, (left - 360) * way) : Promise.resolve();
 }
 /** Turn the object by so many degrees, at a pace the eye can follow. */
 export function turnBy(look: Look, deg: number): Promise<void> {

@@ -42,7 +42,7 @@ function searched(o: { name: string; title: string; says?: string; label: string
   box.addEventListener('input', () => { typed.set(o.name, box.value); show(); });
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === 'ArrowDown') { e.preventDefault(); list.querySelector<HTMLElement>('.row:not([hidden])')?.focus(); } });
   show();
-  // with a keyboard the visitor can type at once. On a phone the letters would come up over the list
+  // with a keyboard the visitor can type at once. On a phone the letters would come up over the list: there only a press on Find an object brings them (main.ts)
   if (matchMedia('(hover: hover)').matches && !box.value) { const id = window.setTimeout(() => box.focus({ preventScroll: true }), 60); onLeave(() => window.clearTimeout(id)); }
 }
 /** What was typed into a list is forgotten once the visitor has left it by its own key. */

@@ -20,7 +20,7 @@ import { placeOf } from './three/walk/plan';
 import { giveBack, link, stepNow, stepTo } from './place';
 import { asked3d, still, wants3d } from './power';
 import { captionAt, clipOf, hush, justAsked, keepStop, keepVoice, preview, ready, resumed, speak, tourAt, tourName, voice, wantsVoice } from './tour';
-import { comeUp, fromBehind, goPlace, inDark, nextNearer, pastPlace, sideOf, stopTurning, turnBy, turnOn, turnRound, zoomIn } from './turning';
+import { comeUp, fromBehind, goPlace, inDark, nextNearer, pastPlace, sideOf, stopTurning, turnOn, turnRound, zoomIn } from './turning';
 import type { Gallery } from './three/walk/gallery';
 
 /**
@@ -432,7 +432,7 @@ function enter(first: At): void {
   box.addEventListener('pointerdown', grabbed);
 
   // ---------- keys ----------
-  /** An arrow does with the object what a swipe does: from in front of it the visitor steps up first, and each press is a quarter of the way round. */
+  /** An arrow does with the object what a quick swipe does: from in front of it the visitor steps up first, and each press shows its other side. */
   const arrow = (way: 1 | -1) => {
     // without the hall there is nothing to turn: the line under the picture says so
     if (state !== 'live' || !hall) { if (state !== 'opening') { sayPlace(); flash(); } return; }
@@ -440,7 +440,7 @@ function enter(first: At): void {
     if (!now.up) { turning = way; return nearer(); }
     if (!up) return;
     if (now.up > 1) { turning = way; return whole(); }
-    speakLine(''); void turnBy(hall.look, way * 90).then(() => { if (alive && now.up === 1) sided(); });
+    goOn(way, sideOf(hall.look));
   };
   /** Draw the eye to the line under the picture. */
   const flash = () => { toTop(true); if (!still()) say.animate([{ background: 'var(--signal)' }, {}], { duration: 900 }); };

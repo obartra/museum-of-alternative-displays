@@ -35,7 +35,7 @@ Where a visitor is follows from the address and from the entry of the browser's 
 - One press on the object, or on the key on the picture, turns it until its back is in full view, from wherever it had been turned to. The next press brings the front.
 - From a close-up the same press, or a swipe, shows the whole object again and turns it. So a touch on the picture means one thing wherever the visitor stands. The places to stand that an object has are buttons in its words.
 - A swipe turns the object. A swipe across the object from in front of it steps up to it first. A quick swipe goes on by itself until the back, or the front, faces the visitor. A finger that is held still before it is let go leaves the object as it is.
-- With a keyboard, the left and right arrows turn the object a quarter of the way round, after stepping up to it where the visitor has not yet. N and P go to the next object and the one before.
+- With a keyboard, the left and right arrows do what a quick swipe does: one press shows the back, the next the front, after stepping up to the object where the visitor has not yet. N and P go to the next object and the one before.
 - Look closer goes to the widest of the object's own close-ups that is nearer than where the visitor is, then the next, and then brings the picture nearer. It never goes further away.
 
 ## Limits

@@ -67,7 +67,8 @@ try {
   await key(page, 'halls'); await page.locator('.row').nth(2).click(); await rest(page, 2500);
   await is(page, 'a hall opens at its first object and says which hall it is', (s) => s.at === '/hall/3/' && s.h1.includes('Hall 3') && s.up === '0');
   await key(page, 'back'); await rest(page); await key(page, 'find');
-  await page.locator('.find input').click(); await page.keyboard.type('nixie');
+  // no press on the box is needed: the one on the key is enough
+  await page.waitForTimeout(300); await page.keyboard.type('nixie');
   assert.equal(await page.locator('.row:visible').count(), 1);
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement === document.querySelector('.row:not([hidden])')), true, 'Tab goes from the search box to what was found');
@@ -111,8 +112,8 @@ try {
   await is(k, 'Enter on the key on the picture turns the object, with no movement for whoever asked for none', (s) => s.say === 'You are looking at the back.');
   await k.keyboard.press('Escape'); await rest(k);
   await is(k, 'Escape steps back', (s) => s.up === '0');
-  await k.keyboard.press('ArrowRight'); await rest(k); await k.keyboard.press('ArrowRight'); await rest(k);
-  await is(k, 'two presses of an arrow step up and show the back', (s) => s.up === '1' && s.say === 'You are looking at the back.');
+  await k.keyboard.press('ArrowRight'); await rest(k, 4000);
+  await is(k, 'one press of an arrow steps up and shows the back', (s) => s.up === '1' && s.say === 'You are looking at the back.');
   await k.keyboard.press('Escape'); await rest(k); await k.keyboard.press('n'); await rest(k);
   await is(k, 'N goes to the next object', (s) => s.at === '/#walk-flip-disc');
 

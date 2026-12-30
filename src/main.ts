@@ -115,6 +115,10 @@ function route(): void {
   if (inside && stayed) return;
   // a new place opens at its top. One the visitor comes back to opens where they left it
   if (!location.hash.startsWith('#in-class-')) window.scrollTo({ top: back ? places.get(seat) ?? keptY(seat) ?? 0 : 0, behavior: 'instant' });
+  // Whoever has pressed Find an object can type at once: a phone brings up its letters only while the press lasts.
+  // Whoever comes back to the list sees the list, and no letters over it
+  const box = name === 'index' && !back && was !== null ? app.querySelector<HTMLInputElement>('.find input') : null;
+  if (box && !box.value) box.focus({ preventScroll: true });
   const active = document.activeElement;
   if (was !== null && (!active || active === document.body || !active.isConnected)) {
     // A screen reader or a keyboard starts at the new heading, or back on the row the visitor had chosen.
