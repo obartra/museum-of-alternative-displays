@@ -164,7 +164,8 @@ try {
   for (const [id, notes] of shown) {
     await page.goto(site + 'piece/' + id + '/?gl=off#in-class-' + notes[0].kind);
     await page.waitForSelector('body[data-ready]');
-    await page.evaluate(() => Promise.all([document.fonts.ready, document.querySelector('.print-picture').decode()]));
+    // a clock on the sheet gets the visitor's time, and its picture is then another one
+    await page.evaluate(async () => { await document.fonts.ready; const img = document.querySelector('.print-picture'); for (let i = 0; ; i++) { const was = img.src; try { await img.decode(); } catch (err) { if (img.src === was && i > 20) throw err; } await new Promise((r) => setTimeout(r, 250)); if (img.src === was && (img.dataset.time || i > 8)) return; } });
     const raw = execFileSync('pdftotext', ['-', '-'], { input: await page.pdf({ format: 'A4' }) }).toString();
     assert(normal(raw).includes('howitworks') && normal(raw).includes('sources'), id);
     assert(!normal(raw).includes(normal(notes[0].teacher)), id);
