@@ -102,23 +102,9 @@ function public_(): THREE.InstancedMesh {
   return all.mesh;
 }
 
-/** Drone light show: one aircraft as large as it is, the show in miniature, and at night the show itself over the town. */
-export function droneShow(): Built {
-  const root = G.group(), one = aircraft(), small = G.group(ground(), public_()), lights = glows(N, 3.4);
-  one.position.set(-0.6, 0, 0.3); one.rotation.y = 0.35;
-  small.scale.setScalar(1 / SCALE); small.position.set(0.32, 0.02, -0.3);
-  const tag1 = plate('1:1', 0.07, true), tag2 = plate(`1:${SCALE}`, 0.07, true);
-  tag1.position.set(-0.6, 0, 0.88); tag2.position.set(0.84, 0, 0.2);
-  // by day a light is seen as a small ball in its own colour, by night as light
-  const balls = new Swarm(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }), N);
-  balls.mesh.userData.noShadow = true;
-  for (let i = 0; i < N; i++) balls.tint(i, 1, 1, 1);
-  small.add(balls.mesh, lights.points);
-  // the show itself. It is not a part of what stands on the block, and is put where it belongs whatever the block does
-  const sky = new THREE.Points(lights.points.geometry, lights.points.material), over = G.group(sky);
-  sky.frustumCulled = false; sky.onBeforeRender = lights.points.onBeforeRender; over.matrixAutoUpdate = false; over.userData.noFit = true; over.visible = false;
-  root.add(one, small, tag1, tag2, over);
-
+interface Place { p: V3; hue: number; sat: number; lum: number }
+/** Where every aircraft is in a figure: `spell` the time first, then ask for each `place`. */
+function figure(): { spell: (text: string) => void; place: (globe: boolean, i: number, held: number) => Place } {
   // The ring is an ellipse. Its angles are worked out so that every aircraft is as far from the next all the way round,
   // and they fly in two rows, one just outside the other, to leave room between them.
   const RX = 1.34 * K, RY = 0.47 * K, way = [0];
@@ -128,7 +114,6 @@ export function droneShow(): Built {
     let a = 0, b = 360; while (b - a > 1) { const m = (a + b) >> 1; if (way[m] <= want) a = m; else b = m; }
     return ((a + (want - way[a]) / (way[b] - way[a])) / 360) * Math.PI * 2;
   };
-  interface Place { p: V3; hue: number; sat: number; lum: number }
   let word: V3[] = [];
   const spell = (text: string) => {
     const d = figures(text); word = [];
@@ -146,6 +131,40 @@ export function droneShow(): Built {
     const n = i - word.length, a = evenly(n / (N - word.length) + held * 0.008), wide = 1 + (i % 2 ? 0.024 : -0.024);
     return { p: [Math.cos(a) * RX * wide, MID + Math.sin(a) * (RY + (i % 2 ? 0.033 : -0.033) * K), 0], hue: 0.55 + 0.08 * Math.sin(a * 3), sat: 1, lum: 0.56 };
   };
+  return { spell, place };
+}
+
+/** The show by itself, with the time in the air, for a window that looks out on it. In metres, with the ground under it at 0. */
+export function overTown(): { points: THREE.Points; update: (t: number, dark: number) => void } {
+  const { spell, place } = figure(), lights = glows(N, 3.4), col = new THREE.Color(); let stamp = '';
+  return {
+    points: lights.points,
+    update: (t, dark) => {
+      const text = now().hhmm, moved = text !== stamp; if (moved) { stamp = text; spell(text); }
+      for (let i = 0; i < N; i++) { const at = place(false, i, t % 125); lights.pos.set(at.p, i * 3); col.setHSL(at.hue, at.sat, at.lum).multiplyScalar(dark); lights.col.set([col.r, col.g, col.b], i * 3); }
+      lights.flush(true);
+    },
+  };
+}
+
+/** Drone light show: one aircraft as large as it is, the show in miniature, and at night the show itself over the town. */
+export function droneShow(): Built {
+  const root = G.group(), one = aircraft(), small = G.group(ground(), public_()), lights = glows(N, 3.4);
+  one.position.set(-0.6, 0, 0.3); one.rotation.y = 0.35;
+  small.scale.setScalar(1 / SCALE); small.position.set(0.32, 0.02, -0.3);
+  const tag1 = plate('1:1', 0.07, true), tag2 = plate(`1:${SCALE}`, 0.07, true);
+  tag1.position.set(-0.6, 0, 0.88); tag2.position.set(0.84, 0, 0.2);
+  // by day a light is seen as a small ball in its own colour, by night as light
+  const balls = new Swarm(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }), N);
+  balls.mesh.userData.noShadow = true;
+  for (let i = 0; i < N; i++) balls.tint(i, 1, 1, 1);
+  small.add(balls.mesh, lights.points);
+  // the show itself. It is not a part of what stands on the block, and is put where it belongs whatever the block does
+  const sky = new THREE.Points(lights.points.geometry, lights.points.material), over = G.group(sky);
+  sky.frustumCulled = false; sky.onBeforeRender = lights.points.onBeforeRender; over.matrixAutoUpdate = false; over.userData.noFit = true; over.visible = false;
+  root.add(one, small, tag1, tag2, over);
+
+  const { spell, place } = figure();
   // Who goes where. Two aircraft whose ways would cross change places, until no two do: then all can fly straight and at the same time
   // and none comes near another on the way
   const cur = new Float32Array(N * 3), from = new Float32Array(N * 3), slot = Uint16Array.from({ length: N }, (_, i) => i), was = Array.from({ length: N }, () => new THREE.Color());

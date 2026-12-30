@@ -10640,6 +10640,18 @@ msgstr "Depuis la pelouse, les flammes se rejoignent en chiffres. De près, ce s
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.night.label"
+msgid "Watch after dark"
+msgstr "Regarder à la nuit"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.night.hint"
+msgid "The same picture over the town, 200 feet long, with shells above it. The largest at the Crystal Palace were this size."
+msgstr "La même image au bord de la ville, longue de 61 mètres, avec des bombes qui éclatent au-dessus. Les plus grandes du Crystal Palace avaient cette taille."
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "S’approcher des lances"

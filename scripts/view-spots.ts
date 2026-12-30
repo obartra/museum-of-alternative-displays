@@ -38,8 +38,8 @@ for (const m of index.matchAll(/^\s*'?([\w-]+)'?: (\w+)\.(\w+),/gm)) {
   if (start < 0) { wrong.push(`${id}: no builder ${mod}.${fn}`); continue; }
   const next = src.slice(start + 10).search(/\nexport (?:function|const) /);
   const body = src.slice(start, next < 0 ? undefined : start + 10 + next);
-  const v = /\bviews: \{/.exec(body);
-  const has = v ? keys(body, v.index + v[0].length) : [];
+  // a place out of doors is added to those of the model after it has been put on its block
+  const has = [...new Set([...body.matchAll(/\bviews: \{/g)].flatMap((v) => keys(body, v.index + v[0].length)))];
   seen++;
   const offered = (views[id] ?? []).map((x) => x.id);
   for (const o of offered) if (!has.includes(o)) wrong.push(`${id}: the label offers "${o}", and the model has no such place`);
