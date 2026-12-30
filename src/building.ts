@@ -189,19 +189,18 @@ function enter(first: At): void {
     { act: 'back', icon: 'out', word: t('key.out') },
     { act: 'closer', icon: 'closer', word: t('walk.near') },
     { act: 'light', icon: isDay() ? 'dark' : 'light', word: t(isDay() ? 'key.dark' : 'key.light') },
-    { act: 'glasses', icon: wearing() ? 'worn' : 'glasses', word: t('stage.stereo'), on: wearing() },
     ...(alone ? [] : [{ act: 'next', icon: 'next', word: t('key.next'), go: true } as Key]),
   ];
   screen({
     kind: 'hall', title: '', keys, hall: pieceById(now.id)!.hall,
     top: `<div class="scr__top"></div>
-<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button></div>
+<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button><button type="button" class="specs" data-act="glasses" aria-pressed="${wearing()}" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}">${icon(wearing() ? 'worn' : 'glasses')}<span aria-hidden="true">3D</span></button></div>
 <p class="view__say" aria-live="polite"></p>`,
     rest: '<div class="words"></div>',
   });
   // in someone else's page: the name of the object, and the way into the museum. Not on a pupil's page
   if (alone && !new URLSearchParams(location.search).has('pupil')) document.getElementById('view')!.insertAdjacentHTML('beforeend', `<a class="embed__name" href="${new URL(link(`piece-${now.id}`), document.baseURI).href}" target="_blank" rel="noopener">${esc(nameOf(now.id))}<span>${tx('site.name')}</span></a>`);
-  const box = document.getElementById('view')!, pic = box.querySelector<HTMLElement>('.view__still')!, chip = box.querySelector<HTMLButtonElement>('.chip')!;
+  const box = document.getElementById('view')!, pic = box.querySelector<HTMLElement>('.view__still')!, chip = box.querySelector<HTMLButtonElement>('.chip')!, specs = box.querySelector<HTMLButtonElement>('.specs')!;
   const wait = box.querySelector<HTMLElement>('.view__wait')!, say = app.querySelector<HTMLElement>('.view__say')!, top = app.querySelector<HTMLElement>('.scr__top')!, words = app.querySelector<HTMLElement>('.words')!;
   const main = app.querySelector<HTMLElement>('main')!;
 
@@ -255,9 +254,10 @@ function enter(first: At): void {
     const near = now.up > 0;
     const tour = now.by && 'tour' in now.by, visiting = now.by && 'visit' in now.by;
     if (alone) { const key = app.querySelector<HTMLElement>('.dock [data-act="back"]')!; if (key.hidden !== now.up < 2) { key.hidden = now.up < 2; lay(); } }
-    // the glasses need the hall itself: before a still picture there is no key for them
-    const pair = app.querySelector<HTMLElement>('.dock [data-act="glasses"]')!, none = state !== 'live' && state !== 'opening';
-    if (pair.hidden !== none) { if (document.activeElement === pair) app.querySelector<HTMLElement>('.dock [data-act="light"]')!.focus({ preventScroll: true }); pair.hidden = none; lay(); }
+    // the glasses need the hall itself: before a still picture there is no button for them
+    const none = state !== 'live' && state !== 'opening';
+    if (none && document.activeElement === specs) app.querySelector<HTMLElement>('.dock [data-act="light"]')!.focus({ preventScroll: true });
+    specs.hidden = none;
     setKey('back', t(near ? 'key.back' : tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out'), near ? 'back' : 'out', [t('key.back'), t(tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out')]);
     setKey('light', t(isDay() ? 'key.dark' : 'key.light'), undefined, [t('key.dark'), t('key.light')]);
     const part = tour ? (now.by as { part: TourPart }).part.id : '';
@@ -430,8 +430,7 @@ function enter(first: At): void {
   const glasses = () => {
     const on = !wearing();
     wear(on);
-    const key = app.querySelector<HTMLElement>('.dock [data-act="glasses"]')!;
-    key.setAttribute('aria-pressed', String(on)); setKey('glasses', t('stage.stereo'), on ? 'worn' : 'glasses');
+    specs.setAttribute('aria-pressed', String(on)); specs.querySelector('svg')!.outerHTML = icon(on ? 'worn' : 'glasses');
     if (hall) fit(hall);
     paired = on; sayPlace();
     // up close the line has words of its own, which make way for once
