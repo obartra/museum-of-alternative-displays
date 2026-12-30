@@ -1,5 +1,8 @@
 import type { Sky } from '../daylight';
 import { NOISE, THREE } from './kit';
+import { landPictures, type LandPicture } from './land';
+import { Again } from './line';
+import { surfaceOf } from './picture';
 import { CARS, EVERY, PERIOD, WAYS } from './window/traffic';
 
 /**
@@ -35,7 +38,7 @@ export const toward = (at: { az: number; el: number }, out = new THREE.Vector3()
 
 /** The four strips of the maps laid over each other, one to a channel: morning sun, evening sun, nearness, and glass or leaves. */
 export interface Maps { data: Uint8Array; width: number; height: number }
-export interface Land { land: HTMLImageElement; lights: HTMLImageElement; maps: Maps }
+export interface Land { land: HTMLImageElement; lights: HTMLImageElement; maps: Maps; /** The first two as files. */ files: [LandPicture, LandPicture] }
 
 /** One look-up then finds all four, where the strips would take one each. Done a few rows at a time, so that no frame waits on it. */
 async function overlay(i: HTMLImageElement): Promise<Maps> {
@@ -58,10 +61,7 @@ async function overlay(i: HTMLImageElement): Promise<Maps> {
 let fetched: Promise<Land> | undefined;
 /** The three pictures, fetched and unpacked once however many stages ask. */
 export function landscape(): Promise<Land> {
-  const get = async (src: string) => { const i = new Image(); i.src = src; await i.decode(); return i; };
-  fetched ??= Promise.all([
-    get(new URL('./window/day.webp', import.meta.url).href), get(new URL('./window/night.webp', import.meta.url).href), get(new URL('./window/maps.webp', import.meta.url).href),
-  ]).then(async ([land, lights, maps]) => ({ land, lights, maps: await overlay(maps) })).catch((e) => { fetched = undefined; throw e; });
+  fetched ??= landPictures().then(async ([land, lights, maps]) => ({ land: land.image, lights: lights.image, maps: await overlay(maps.image), files: [land, lights] as [LandPicture, LandPicture] })).catch((e) => { fetched = undefined; throw e; });
   return fetched;
 }
 
@@ -141,12 +141,14 @@ export function vista(): Vista {
     uAmb: v3(), uEast: v3(), uWest: v3(), uSunFlat: { value: new THREE.Vector2(0, 1) }, uFar: v3(), uPane: v3(), tClouds: { value: clouds() },
   };
   let since = 0, still = false;
-  const ready = landscape().then(({ land, lights, maps }) => {
-    const tex = (i: HTMLImageElement, sharp: number) => { const t = new THREE.Texture(i); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = sharp; t.needsUpdate = true; return t; };
+  const again = new Again();
+  const arrive = (): Promise<void> => landscape().then(async ({ files, maps }) => {
+    const [far, lit] = await Promise.all(files.map(surfaceOf)); far.anisotropy = 2; lit.anisotropy = 1;
     const m = new THREE.DataTexture(maps.data, maps.width, maps.height); m.magFilter = THREE.LinearFilter; m.minFilter = THREE.LinearMipmapLinearFilter; m.generateMipmaps = true; m.needsUpdate = true;
-    u.tLand.value = tex(land, 2); u.tLights.value = tex(lights, 1); u.tMaps.value = m;
+    u.tLand.value = far; u.tLights.value = lit; u.tMaps.value = m;
     since = performance.now();
-  }, () => { /* no land then: the sky is there all the same */ });
+  }).catch(() => { /* no land then: the sky is there all the same, and it is asked for again after a while */ again.failed(); });
+  const ready = arrive();
 
   // the land: a tall band standing in a part circle well beyond the walls. It only says where to draw; the shader finds what is there
   const N = 48, pos: number[] = [], idx: number[] = [], foot = EYE_Y - RADIUS * Math.tan(rad(38)), top = EYE_Y + RADIUS * Math.tan(rad(13));
@@ -279,6 +281,7 @@ export function vista(): Vista {
   return {
     group, ready,
     set: (now, dt = 0) => {
+      if (again.now) void arrive();
       const { day, warm, sun, moon } = now;
       if (!calm) u.uTime.value += Math.min(dt, 0.1);
       u.uDay.value = day; u.uWarm.value = warm; u.uLamps.value = now.lamps; u.uSunUp.value = sun.up;

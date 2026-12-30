@@ -36,6 +36,29 @@ function publicMuseum(): Plugin {
 }
 
 /**
+ * The makers of the models, each to be fetched with the rest of its file and not all at once: `virtual:models`, which
+ * `src/three/roster.ts` reads. It is made from the list in `src/three/models/index.ts`, which stays the one place where a piece is entered.
+ */
+function apart(): Plugin {
+  const list = fileURLToPath(new URL('./src/three/models/index.ts', import.meta.url)), name = 'virtual:models';
+  return {
+    name: 'models-apart',
+    resolveId: (id) => (id === name ? `\0${name}` : undefined),
+    load(id) {
+      if (id !== `\0${name}`) return;
+      this.addWatchFile(list);
+      const src = readFileSync(list, 'utf8'), from = new Map([...src.matchAll(/import \* as (\w+) from '\.\/(\w+)'/g)].map((m) => [m[1], m[2]]));
+      const body = src.slice(src.indexOf('export const builders')), makers = [...body.matchAll(/^\s*'?([\w-]+)'?: (\w+)\.(\w+),/gm)];
+      // a line written in another way would be a piece without a model: better no build than that
+      const lines = body.split('\n').slice(1).filter((line) => line.trim() && !/^\s*(\/\/|\};?\s*$)/.test(line));
+      if (!makers.length || makers.length !== lines.length || makers.some((m) => !from.has(m[2]))) return this.error('src/three/models/index.ts has a line that is not read here');
+      const used = [...new Set(makers.map((m) => m[2]))], at = (file: string) => JSON.stringify(fileURLToPath(new URL(`./src/three/models/${from.get(file)}.ts`, import.meta.url)));
+      return `${used.map((file) => `const ${file} = () => import(${at(file)});`).join('\n')}\nexport const halls = [${used.join(', ')}];\nexport const files = {${makers.map((m) => `${JSON.stringify(m[1])}: () => ${m[2]}().then((m) => m.${m[3]})`).join(',\n')}};`;
+    },
+  };
+}
+
+/**
  * The stylesheet is small, and every page needs all of it before it can paint anything.
  * Put it in the HTML so that a first visit costs one request less. Font files stay as files.
  */
@@ -55,12 +78,26 @@ function inlineCss(): Plugin {
         // inside the stylesheet, fonts are addressed from the assets folder. From the page they are one level down
         const css = String(file.source).replace(/url\(\.\//g, 'url(./assets/').trim();
         page = page.replace(link, () => `<style>${css}</style>`);
-        // The file stays in the build although no page links to it. A part of the site that loads later from a part
-        // that itself loaded later (the hall of the walk, from the walk's page) is told to fetch the stylesheet of
-        // the opening script first, and gives up if that fetch fails.
+        // The file stays in the build although no page links to it, for a page kept from before that still asks for it.
       }
       html.source = page;
     },
+  };
+}
+
+/**
+ * A part of the site that loads later has the stylesheet of the opening script among what must be there before it. It is there already,
+ * in the page itself. The opening script is named in its place, so that nobody waits for a second copy.
+ */
+function noSecondStyles(): Plugin {
+  return {
+    name: 'no-second-styles',
+    apply: 'build',
+    generateBundle: { order: 'post', handler(_, bundle) {
+      const chunks = Object.values(bundle).filter((f) => f.type === 'chunk'), short = (name: string) => name.replace('assets/', './') + '"';
+      const opening = chunks.find((f) => f.isEntry && f.name === 'index'), css = Object.keys(bundle).filter((n) => /^assets\/index-[^/]+\.css$/.test(n));
+      if (opening && css.length === 1) for (const f of chunks) f.code = f.code.replaceAll(short(css[0]), short(opening.fileName));
+    } },
   };
 }
 
@@ -81,13 +118,13 @@ function firstInHall(): Plugin {
 
 /**
  * The page's opening script asks early for the words of the visitor's language, so it needs the name the build gave
- * to each language's file. While the site is being written there are no such files, and it asks for nothing.
+ * to each language's file, and for the scripts of the hall where the page is the hall's. While the site is being written there are no such files, and it asks for nothing.
  */
 function langFiles(): Plugin {
   return {
     name: 'lang-files',
     enforce: 'post',
-    transformIndexHtml: (html, ctx) => (ctx.server ? html.replace('__LANG_FILES__', '{}') : html),
+    transformIndexHtml: (html, ctx) => (ctx.server ? html.replace('__LANG_FILES__', '{}').replace('__HALL_FILES__', '[]') : html),
     generateBundle(_, bundle) {
       const html = bundle['index.html'];
       if (!html || html.type !== 'asset') return;
@@ -96,7 +133,12 @@ function langFiles(): Plugin {
         const code = file.type === 'chunk' ? /\/src\/i18n\/locales\/([a-z-]+)\.ts$/.exec(file.facadeModuleId ?? '')?.[1] : undefined;
         if (code) files[code] = name;
       }
-      html.source = String(html.source).replace('__LANG_FILES__', () => JSON.stringify(files));
+      // and by the same way, on the page that opens the hall, for the hall: its scripts, with all that they stand on and the page has not
+      const hall = new Set<string>(), had = new Set<string>();
+      const take = (name: string, into: Set<string>) => { const f = bundle[name]; if (f?.type !== 'chunk' || into.has(name)) return; into.add(name); f.imports.forEach((n) => take(n, into)); };
+      for (const f of Object.values(bundle)) if (f.type === 'chunk' && f.isEntry && f.name === 'index') take(f.fileName, had);
+      for (const f of Object.values(bundle)) if (f.type === 'chunk' && /\/src\/(walk|three\/walk\/ahead)\.ts$/.test(f.facadeModuleId ?? '')) take(f.fileName, hall);
+      html.source = String(html.source).replace('__LANG_FILES__', () => JSON.stringify(files)).replace('__HALL_FILES__', () => JSON.stringify([...hall].filter((n) => !had.has(n))));
     },
   };
 }
@@ -175,5 +217,5 @@ export default defineConfig({
   base: './',
   define: { __CHANGED__: JSON.stringify(changed.slice(0, 10)) },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  plugins: [publicMuseum(), firstInHall(), inlineCss(), langFiles(), keeper()],
+  plugins: [publicMuseum(), apart(), firstInHall(), inlineCss(), langFiles(), keeper(), noSecondStyles()],
 });

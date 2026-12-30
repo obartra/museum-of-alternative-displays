@@ -14,7 +14,7 @@ import { said, standIn, t, tx } from './i18n';
 import { plateHtml, wordsHtml } from './label';
 import { doorSigns } from './door-signs';
 import { doorPic, doorSet, isDay, onLights, ownLight, poster, posterSet, setDay } from './lights';
-import { carry, carryClose, clearLeft, hallStands, openHall, prepareHall, stepUpTo } from './open-hall';
+import { beenInHall, carry, carryClose, clearLeft, hallAhead, hallStands, openHall, stepUpTo } from './open-hall';
 import { drawStand, evenPlates } from './still';
 import { placeOf } from './three/walk/plan';
 import { giveBack, link, stepNow, stepTo } from './place';
@@ -32,15 +32,12 @@ import type { Gallery } from './three/walk/gallery';
  * back key and a link from outside all arrive at the same places in the same way.
  */
 
-/**
- * Bring the hall up while the visitor looks at something else, so that nobody waits for it. The picture that is there to be looked at comes
- * first, and then a moment in which the page has nothing to do. Not where the hall waits to be asked for: with low power or saved data.
- */
-export function hallAhead(first?: HTMLImageElement): void {
+/** Bring the hall up while the visitor looks at something else, so that nobody waits for it. Not where it waits to be asked for: with low power or saved data. */
+export function getReady(picture?: HTMLImageElement): void {
   if (hallStands()) return;
+  // the page comes first, with whatever the visitor does at once
   const idle = window.requestIdleCallback ?? ((fn: () => void) => window.setTimeout(fn, 200));
-  void Promise.race([Promise.resolve(first?.decode()).catch(() => undefined), new Promise((done) => setTimeout(done, 2500))])
-    .then(() => new Promise((done) => setTimeout(done, 300))).then(() => idle(() => { if (!inHallNow() && wants3d()) void prepareHall(pieces[0].id, isDay); }));
+  idle(() => { if (!inHallNow() && wants3d()) void hallAhead({ start: pieces[0].id, day: isDay(), picture }); });
 }
 
 // ---------- the door ----------
@@ -63,7 +60,7 @@ export function door(): void {
     key.hidden = isDay(); lay();
   };
   key.hidden = false; need(); onLeave(onLights(need));
-  hallAhead(app.querySelector<HTMLImageElement>('[data-door]')!);
+  getReady(app.querySelector<HTMLImageElement>('[data-door]')!);
   acts({ light: () => setDay(true), in: () => stepTo(`walk-${pieces[0].id}`), find: () => stepTo('index'), halls: () => stepTo('halls'), language: () => stepTo('language'), about: () => stepTo('about') });
 }
 
@@ -134,7 +131,7 @@ function enter(first: At): void {
   let now = first, hall: Gallery | undefined, alive = true, turn = 0;
   /** Whether the hall is opening, waits to be asked for, is there, or cannot be. */
   let offline = false;
-  let state: 'opening' | 'asks' | 'live' | 'flat' = wants3d() || (hallStands() && asked3d() !== 'off') ? 'opening' : 'asks';
+  let state: 'opening' | 'asks' | 'live' | 'flat' = wants3d() || (beenInHall() && asked3d() !== 'off') ? 'opening' : 'asks';
   /** The visitor has walked or looked away, and stands in front of nothing. */
   let astray = false;
   /** Which side of the object is its front, once the visitor has stepped up to it. */
@@ -248,7 +245,8 @@ function enter(first: At): void {
     });
   };
   /** Bring the hall to where the visitor is said to be. `was` is where they were, or nothing when the hall has just opened. */
-  const follow = async (was: At | undefined) => {
+  const follow = (was: At | undefined) => go(was).catch((err) => { console.warn('the hall did not follow', err); if (alive && state === 'live') speakLine(t('stage.fail.load')); });
+  const go = async (was: At | undefined) => {
     const mine = ++turn, g = hall;
     if (!g) return sayPlace();
     stopTurning();
@@ -497,14 +495,31 @@ function enter(first: At): void {
       if (astray !== !at) { astray = !at; sign(); }
     }, 350);
   };
+  /** The graphics card was taken away while the visitor is in the hall. The picture of the object stands there again, and the hall comes up behind it once more. */
+  const cardGone = () => {
+    const g = hall;
+    if (!g || !alive) return;
+    stopTurning(); turn++;
+    box.querySelector('.view__left')?.remove(); g.canvas.classList.remove('is-live');
+    // whoever was up close steps up again when the hall is back
+    g.rest(); g.attach(box); g.waiting = true;
+    hall = undefined; up = astray = false;
+    pic.hidden = false;
+    void open();
+  };
   /** What a bad line cost is tried once more by itself. After that the key on the picture asks for it again. */
   let tried = 0;
   const open = async () => {
     state = 'opening'; speakLine(''); sign();
     try {
-      const g = await openHall(box, { start: now.id, day: isDay(), onWhere, onTouched: () => { if (!now.up) touch(); } }, () => alive);
+      const g = await openHall(box, {
+        start: now.id, day: isDay(), picture: pic.querySelector('img'), onWhere, onTouched: () => { if (!now.up) touch(); },
+        // the pictures stay, and say why nothing moves
+        onAway: () => { if (alive && state === 'opening') { state = 'flat'; eager = offline = false; sign(); sayPlace(); } },
+      }, () => alive);
       if (!g || !alive) return;
       hall = g;
+      g.canvas.addEventListener('webglcontextlost', cardGone, { once: true });
       g.canvas.tabIndex = -1; g.canvas.setAttribute('role', 'img'); g.canvas.setAttribute('aria-label', nameOf(now.id));
       // the visitor may have gone on while the hall was opening
       if (g.where.piece !== now.id) carry(g, now.id, { cut: true });
@@ -513,7 +528,7 @@ function enter(first: At): void {
       state = 'live'; up = eager = false;
       requestAnimationFrame(() => {
         g.canvas.classList.add('is-live'); sign(); sayPlace(); arrived();
-        window.setTimeout(() => { if (alive) pic.hidden = true; }, 300);
+        window.setTimeout(() => { if (alive && hall === g) pic.hidden = true; }, 300);
         if (now.up) window.setTimeout(() => { if (alive && now.up && !up) void follow(undefined); }, 500);
       });
       const headset = (navigator as Navigator & { xr?: { isSessionSupported(mode: string): Promise<boolean> } }).xr;
@@ -529,6 +544,9 @@ function enter(first: At): void {
   };
   const seen = () => { if (document.hidden) hall?.stop(); else hall?.start(); };
   document.addEventListener('visibilitychange', seen);
+  /** The line is back, and the visitor is still in front of a picture. */
+  const online = () => { if (state === 'flat' && offline) void open(); };
+  window.addEventListener('online', online);
   const unlit = onLights((on) => { setKey('light', t(on ? 'key.dark' : 'key.light'), on ? 'dark' : 'light'); sayPlace(); });
 
   // ---------- a guided tour, told in the hall ----------
@@ -584,11 +602,12 @@ function enter(first: At): void {
     window.clearTimeout(aimed); window.clearTimeout(strolled);
     stopTurning(); untap(); unlit();
     document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', onKeyUp); window.removeEventListener('blur', onBlur);
-    document.removeEventListener('visibilitychange', seen);
+    document.removeEventListener('visibilitychange', seen); window.removeEventListener('online', online);
     for (const name of ['play', 'pause', 'timeupdate', 'ended', 'error'] as const) a.removeEventListener(name, listening);
     hush();
     if (borrowed) ownLight();
     if (hall && box.contains(hall.canvas)) hall.rest();
+    hall?.canvas.removeEventListener('webglcontextlost', cardGone);
     document.documentElement.removeAttribute('data-busy');
   });
 
