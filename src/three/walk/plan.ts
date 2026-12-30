@@ -133,8 +133,15 @@ export const arrival = (hall: number): { x: number; z: number; yaw: number; pitc
   return { x, z, yaw: Math.atan2(-1.1, -(HALF - z)), pitch: 0.08 };
 };
 /** The place to stand to look at a piece, `back` metres from the middle of its block, on the aisle side. A piece with a room is looked at from inside it. */
-export const standing = (p: Place, back: number): { x: number; z: number; yaw: number } =>
-  ({ x: p.x, z: p.z - p.side * (p.room ? Math.min(back, p.z - p.room.z0 - 0.75) : back), yaw: p.side < 0 ? 0 : Math.PI });
+export const standing = (p: Place, back: number): { x: number; z: number; yaw: number } => {
+  let d = back;
+  if (p.room) {
+    // where a bench stands in the way, behind it, or else before it
+    const most = p.z - p.room.z0 - 0.75, free = (q: number) => !blocked(p.x, p.z - q); d = Math.min(back, most);
+    for (let i = 0; !free(d) && i < 40; i++) { const near = Math.min(back, most) - i * 0.1, far = near + i * 0.2; d = far <= most && free(far) ? far : near; }
+  }
+  return { x: p.x, z: p.z - p.side * d, yaw: p.side < 0 ? 0 : Math.PI };
+};
 
 /**
  * What can be seen through the doorway of a room by an eye on one side of it, on the other side: whether a round thing of

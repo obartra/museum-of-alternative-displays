@@ -209,15 +209,16 @@ export function cameraObscura(): Built {
     },
     // what is in front of the hole is drawn from there, now and then: little of it moves
     before: (renderer, scene) => {
-      if (!housed || !inside) return;
+      if (!housed) return;
+      // from the hall one sees a strip of it between the curtains: there it is enough that there is a picture, and that it is of the right time of day
       const turning = Math.abs(day - drawn) > 0.004;
-      if (drawn >= 0 && ++beat % (turning ? 3 : few ? 40 : 12)) return;
+      if (drawn >= 0 && ((!inside && !turning) || ++beat % (!inside ? 20 : turning ? 3 : few ? 40 : 12))) return;
       drawn = day; root.updateWorldMatrix(true, false);
       out.position.copy(root.localToWorld(at.set(HX, HY, FRONT + 0.45))); out.lookAt(root.localToWorld(to.set(HX, HY, FRONT + 5))); out.updateMatrixWorld();
-      const was = { t: renderer.getRenderTarget(), xr: renderer.xr.enabled, n: renderer.shadowMap.needsUpdate, a: renderer.shadowMap.autoUpdate, v: root.visible };
-      root.visible = false; renderer.xr.enabled = false; renderer.shadowMap.needsUpdate = renderer.shadowMap.autoUpdate = false;
+      const was = { t: renderer.getRenderTarget(), xr: renderer.xr.enabled, a: renderer.shadowMap.autoUpdate, v: root.visible };
+      root.visible = false; renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
       renderer.setRenderTarget(view); renderer.clear(); renderer.render(scene, out);
-      renderer.setRenderTarget(was.t); renderer.xr.enabled = was.xr; renderer.shadowMap.needsUpdate = was.n; renderer.shadowMap.autoUpdate = was.a; root.visible = was.v;
+      renderer.setRenderTarget(was.t); renderer.xr.enabled = was.xr; renderer.shadowMap.autoUpdate = was.a; root.visible = was.v;
     },
     update: ({ t, lights: L, day: D, camera, view: from }) => {
       if (!painted && land) paint();

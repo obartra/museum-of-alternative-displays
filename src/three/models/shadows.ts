@@ -305,6 +305,8 @@ export function shadowPlay(): Built {
       }`);
   };
   cotton.customProgramCacheKey = () => 'shadow-play';
+  // the sheets that are not on show at the time go with the cloth
+  cotton.addEventListener('dispose', () => { for (const s of [art, card, title, wait]) s.tex.dispose(); });
   const cloth = new THREE.Mesh(new THREE.PlaneGeometry(SW, CH), cotton).translateY(SY); cloth.userData.ownLight = true; stand.add(cloth);
   for (const sy of [-1, 1]) stand.add(G.plane(SW, HEM, M.cloth(0x7a211c), [0, SY + sy * (SH - HEM) / 2, 0]));
 
@@ -324,7 +326,7 @@ export function shadowPlay(): Built {
         float y = (vP.y + 0.012) / (0.088 * uTall), x = (vP.x - uLean * y * y * 0.02 - (vnoise(vec3(0.0, y * 2.0 - uT * 5.0, 1.0)) - 0.5) * 0.013 * y) / 0.0135;
         float w = y < 0.0 ? 0.0 : pow(clamp(y * 3.2, 0.0, 1.0), 0.6) * pow(max(0.0, 1.0 - y), 0.75) * 1.25, e = 1.0 - smoothstep(w * 0.55, w + 0.12, abs(x));
         vec3 c = mix(vec3(1.0, 0.38, 0.06), vec3(1.0, 0.86, 0.55), smoothstep(0.1, 0.8, e * (1.0 - 0.45 * y))) * 2.6;
-        c *= mix(0.25, 1.0, smoothstep(0.02, 0.32, y)); c += vec3(0.05, 0.16, 0.9) * smoothstep(0.24, 0.04, y) * 0.8;
+        c *= mix(0.25, 1.0, smoothstep(0.02, 0.32, y)); c += vec3(0.05, 0.16, 0.9) * (1.0 - smoothstep(0.04, 0.24, y)) * 0.8;
         gl_FragColor = vec4(mix(c, vec3(dot(c, vec3(0.4))) * uHue, step(0.01, uHue.z)) * e * step(0.0, y), 1.0);
         #include <colorspace_fragment>
       }` }));
@@ -353,7 +355,8 @@ export function shadowPlay(): Built {
   // the chest the figures travel in, open, at his left hand, and behind him a gong on its stand and a row of kettles
   const box = M.wood(0x7a3f22, 0), dark = M.wood(0x3a2216, 0), chest = G.group(G.box(0.95, 0.4, 0.5, box, [0, 0.2, 0], 0.01), G.box(0.89, 0.02, 0.44, M.black(), [0, 0.395, 0], 0), G.box(0.98, 0.05, 0.53, dark, [0, 0.025, 0], 0), ...[-0.3, 0.3].map((x) => G.box(0.05, 0.41, 0.51, dark, [x, 0.2, 0], 0)), G.box(0.95, 0.5, 0.03, box, [0, 0.62, -0.32], 0.006).rotateX(-0.22));
   chest.position.set(-1.35, 0, -0.95); chest.rotation.y = 0.5; stand.add(fused(chest));
-  const ring = (R: number, thick: number) => G.lathe([[0, 0.1 * R], [0.1 * R, 0.09 * R], [0.17 * R, 0.02 * R], [0.2 * R, 0], [0.72 * R, 0], [0.92 * R, -0.03 * R], [R, -0.12 * R], [0.97 * R, -thick], [0.9 * R, -thick]], bronze, 28, true);
+  const beaten = bronze.clone(); beaten.side = THREE.DoubleSide;
+  const ring = (R: number, thick: number) => G.lathe([[0, 0.1 * R], [0.1 * R, 0.09 * R], [0.17 * R, 0.02 * R], [0.2 * R, 0], [0.72 * R, 0], [0.92 * R, -0.03 * R], [R, -0.12 * R], [0.97 * R, -thick], [0.9 * R, -thick]], beaten, 28, true);
   const gong = ring(0.36, 0.16); gong.rotation.x = Math.PI / 2; gong.position.set(1.32, 0.62, -1.38); gong.rotation.z = 0;
   const gongs = G.group(gong), rack = G.group();
   for (const s of [-1, 1]) rack.add(G.box(0.05, 1.12, 0.05, teak, [1.32 + s * 0.46, 0.56, -1.43], 0), G.box(0.07, 0.05, 0.4, sill, [1.32 + s * 0.46, 0.025, -1.43], 0), G.rod([1.32 + s * 0.2, 1.1, -1.43], [1.32 + s * 0.2, 0.92, -1.43], 0.006, horn, 4));
@@ -409,7 +412,7 @@ export function shadowPlay(): Built {
   play(2.6, 1);
   const P = ROOMS['shadow-play'], blocks: Block[] = [
     [-SW / 2, SW / 2, PH + SY - SH / 2, PH + HIGH, -0.006, 0.006], [-SW / 2, SW / 2, PH, PH + DECK, -0.26, 0.0], [-PX, PX, 0, PH - 0.02, PB, PF],
-    [-0.17, 0.17, PH + 0.1, PH + 0.7, -0.95, -0.66], [-1.8, -0.95, PH, PH + 0.4, -1.2, -0.7], [0.98, 1.66, PH + 0.28, PH + 0.96, -1.44, -1.36],
+    [-0.13, 0.13, PH + 0.3, PH + 0.8, -0.86, -0.66], [-1.8, -0.95, PH, PH + 0.4, -1.2, -0.7], [0.98, 1.66, PH + 0.28, PH + 0.96, -1.44, -1.36],
     [-0.95, 0.95, 0.33, 0.4, 1.4, 1.7], [-0.95, 0.95, 0.33, 0.4, 2.3, 2.6],
   ];
   const light: Bake = { blocks, back: 0.16, fine: 4, from: [{ of: 0, at: [0, PH + FY + 0.01, -L], gain: 1 }, { of: 1, a: [-0.85, PH + SY - 0.45, 0.02], u: [1.7, 0, 0], v: [0, 1, 0], gain: 1 }, { of: 3, a: [P.gate / 2, 0.05, P.front], u: [-P.gate, 0, 0], v: [0, P.gateHigh - 0.05, 0] }] };

@@ -170,7 +170,7 @@ export function peppersGhost(): Built {
   // what the house sees: the same figure, mirrored in the plane of the glass, and only where the glass is
   // glass has two faces, and both mirror. The second image stands a finger's breadth behind the first, and shows as a second edge
   const MIRROR = mirror([0, FLOOR, FRONT], [0, -1, 1]), SECOND = mirror([0, FLOOR - 0.0062, FRONT + 0.0062], [0, -1, 1]);
-  const ghostMat = limelit(true), secondMat = limelit(true); ghostMat.uniforms.uShare.value = 0.58; secondMat.uniforms.uShare.value = 0.42;
+  const ghostMat = limelit(true), secondMat = limelit(true); ghostMat.uniforms.uShare.value = 0.5; secondMat.uniforms.uShare.value = 0.36;
   const ghosts = ([[ghostMat, 0], [secondMat, 1]] as const).map(([mat]) => { const m = new THREE.Mesh(geo, mat); m.matrixAutoUpdate = false; m.frustumCulled = false; return m; });
   const image = G.group(ghosts[0]), second = G.group(ghosts[1]);
   portal([win], image, { additive: true, solid: true }); portal([win], second, { additive: true });
@@ -205,10 +205,10 @@ export function peppersGhost(): Built {
   set.add(dentils.mesh);
   const gas = new THREE.MeshBasicMaterial({ color: 0xffffff });
   // the float: a trough of lamps along the front of the stage, each behind a brass hood that keeps its glare off the house
-  set.add(G.box(2.2, 0.05, 0.07, brass, [0, 0.805, APRON + 0.02], 0.01), G.box(2.1, 0.02, 0.006, gas, [0, 0.81, APRON - 0.018], 0));
+  set.add(G.box(1.7, 0.05, 0.07, brass, [0, 0.805, APRON + 0.02], 0.01), G.box(1.66, 0.02, 0.006, gas, [0, 0.81, APRON - 0.018], 0));
   const shade = M.brass(); shade.side = THREE.DoubleSide;
-  const hoods = new Swarm(new THREE.SphereGeometry(0.036, 10, 5, 0, Math.PI), shade, 13);
-  for (let i = 0; i < 13; i++) hoods.put(i, (i - 6) * 0.165, 0.832, APRON + 0.02);
+  const hoods = new Swarm(new THREE.SphereGeometry(0.036, 10, 5, 0, Math.PI), shade, 11);
+  for (let i = 0; i < 11; i++) hoods.put(i, (i - 5) * 0.155, 0.832, APRON + 0.02);
   hoods.done(); hoods.mesh.userData.noShadow = true;
   set.add(hoods.mesh);
   // ---------- the light of the theatre ----------
@@ -222,15 +222,18 @@ export function peppersGhost(): Built {
       void main() {
         // a cone of light has no skin: it is brightest where one looks through the most of it, and thins out as it widens
         float edge = pow(abs(dot(normalize(vN), normalize(vE))), 1.6), k = vP.y / ${long.toFixed(3)}, s = vnoise(vP * 7.0 + vec3(uT * 0.12, -uT * 0.3, uT * 0.07));
-        gl_FragColor = vec4(vec3(1.0, 0.96, 0.86) * uPower * edge * (0.25 + 0.9 * s) * 0.2 * pow(1.0 - 0.75 * k, 2.0) * smoothstep(1.0, 0.8, k), 1.0);
+        gl_FragColor = vec4(vec3(1.0, 0.96, 0.86) * uPower * edge * (0.25 + 0.9 * s) * 0.2 * pow(1.0 - 0.75 * k, 2.0) * (1.0 - smoothstep(0.8, 1.0, k)), 1.0);
         #include <colorspace_fragment>
       }` }));
-  smoke.position.set(...LENS); smoke.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.normalize()); smoke.userData.moves = true;
+  smoke.position.set(...LENS); smoke.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.normalize()); smoke.userData.moves = smoke.userData.noFit = true;
   set.add(lensGlow, glare, smoke);
   fuse(set, [actor, smoke, lensGlow]);
   set.scale.setScalar(K); set.position.z = OZ; root.add(set);
   // for the house, three benches
   const bench = G.group(); for (const z of [1.5, 2.45, 3.4]) { bench.add(G.box(3.4, 0.05, 0.32, M.wood(0x5a3b24), [0, 0.44, z], 0.008), G.box(3.4, 0.16, 0.03, M.wood(0x5a3b24), [0, 0.74, z + 0.17], 0.006)); for (const x of [-1.55, 0, 1.55]) bench.add(G.box(0.05, 0.82, 0.3, M.wood(0x3a2616, 1), [x, 0.41, z + 0.03], 0)); }
+  // behind the stage a gas jet burns low on the back wall, for those who work there
+  const WORK: V3 = [-1.5, 1.75, ROOMS['peppers-ghost'].back + 0.14];
+  bench.add(G.rod([WORK[0], WORK[1], ROOMS['peppers-ghost'].back], WORK, 0.008, brass, 8), G.rod(WORK, [WORK[0], WORK[1] + 0.06, WORK[2]], 0.006, brass, 8), stub(0.03, 0.012, brass, [WORK[0], WORK[1], WORK[2] - 0.13], 14).rotateX(T), new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8).scale(0.7, 2.2, 0.7).translate(WORK[0], WORK[1] + 0.09, WORK[2]), gas));
   fuse(bench); root.add(bench);
 
   // four sources: the gas of the float and of the batten overhead, the limelight in the pit, the candle on the table, and by day the doorway
@@ -246,7 +249,7 @@ export function peppersGhost(): Built {
     // the float throws its light up and back at the stage, and the batten behind the top of the glass throws it down
     { of: 0, a: at(-1.05, 0.83, APRON - 0.01), u: [0, 0.05, 0.05], v: [wide, 0, 0], gain: 26 }, { of: 0, a: at(-1.05, 1.86, -0.12), u: [wide, 0, 0], v: [0, -0.14, 0.3], gain: 16 },
     // the lantern shines one way, down at the figure, which is white and throws half of it about
-    { of: 1, a: LENS.map((q, i) => (q + axis.toArray()[i] * 0.03) * K + (i === 2 ? OZ : 0)) as V3, u: across.toArray() as V3, v: over.toArray() as V3, gain: 60 }, { of: 1, at: at(AIM[0], AIM[1] + 0.22, AIM[2]), gain: 0.32 }, { of: 2, at: at(table.position.x + 0.1, FLOOR + 0.66, table.position.z), gain: 1 },
+    { of: 1, a: LENS.map((q, i) => (q + axis.toArray()[i] * 0.03) * K + (i === 2 ? OZ : 0)) as V3, u: across.toArray() as V3, v: over.toArray() as V3, gain: 60 }, { of: 1, at: at(AIM[0], AIM[1] + 0.22, AIM[2]), gain: 0.32 }, { of: 2, at: at(table.position.x + 0.1, FLOOR + 0.66, table.position.z), gain: 1 }, { of: 0, at: [WORK[0], WORK[1] + 0.1, WORK[2] + 0.12], gain: 0.1 },
     { of: 3, a: [P.gate / 2, 0.02, P.front], u: [-P.gate, 0, 0], v: [0, P.gateHigh - 0.04, 0] },
   ] };
   const lit = roomLit(root, shining, light, [], [at(0, 0.9, APRON), at(0.8, 0.5, 1.1), at(0.8, 1.2, -0.6), [0, 1.2, P.front]]);

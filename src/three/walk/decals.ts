@@ -31,8 +31,8 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[] 
   // in the two metres of wall that a piece has, so three are a little smaller than one or two, and four smaller
   // again. Four with a stretch of wall to themselves spread over all of it that their own model leaves in view.
   // All stand on one line.
-  const GAP = 0.1, FOOT = FLOOR + 1.32, TALL = 1.25 + 0.33, COLS = 8, CLEAR = 1.85;
-  const list: { name: string; piece: string; x: number; w: number }[] = [];
+  const GAP = 0.1, FOOT = FLOOR + 1.32, TALL = 1.25 + 0.33, COLS = 8, CLEAR = 1.85, BESIDE = 1.05;
+  const list: { name: string; piece: string; x: number; w: number; up?: number }[] = [];
   // the groups, by the stretch of wall each hangs in: a stretch is known by its middle, half way from one block to the next
   const groups = new Map<number, { piece: string; who: string[]; side: number }[]>();
   for (const p of places) {
@@ -53,10 +53,14 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[] 
     // where the way into a room and its plate are, nobody hangs. Those who would are moved up on the wall that is left of the stretch, all of them together
     const holes = rooms.map((c) => [c.x - c.gate / 2 - 0.22, c.x + c.gate / 2 + 1.34]).filter(([a, b]) => a < mid + PITCH / 2 && b > mid - PITCH / 2);
     if (holes.length) {
-      const lo = Math.max(mid - PITCH / 2, ...holes.filter(([a]) => a <= mid - PITCH / 2 + 0.01).map(([, b]) => b)), hi = Math.min(mid + PITCH / 2, ...holes.filter(([, b]) => b >= mid + PITCH / 2 - 0.01).map(([a]) => a));
-      const all = here.reduce((m, q) => m + q.who.length, 0), gaps = all - 1 + 3 * (here.length - 1), size = Math.min(0.72, (hi - lo - 0.3 - gaps * GAP) / all), wide = all * size + gaps * GAP, order = [...here].sort((a, b) => b.side - a.side);
-      let x = (lo + hi) / 2 + wide / 2; for (const q of order) { if (q === g) break; x -= q.who.length * (size + GAP) + 3 * GAP; }
-      if (size > 0.3) g.who.forEach((name, i) => list.push({ name, piece: g.piece, w: size, x: x - size / 2 - i * (size + GAP) }));
+      // and nobody hangs behind what stands on a block of this wall
+      const west = holes.find(([a]) => a <= mid - PITCH / 2 + 0.01), east = holes.find(([, b]) => b >= mid + PITCH / 2 - 0.01), lo = west ? west[1] : mid - PITCH / 2 + BESIDE, hi = east ? east[0] : mid + PITCH / 2 - BESIDE;
+      // in one line if they fit, or else in two: a line for each piece, or half of them all in each
+      const order = [...here].sort((a, b) => b.side - a.side), one = order.flatMap((q) => q.who.map((name) => ({ name, piece: q.piece }))), half = Math.ceil(one.length / 2);
+      const fits = (lines: (typeof one)[]) => { const most = Math.max(...lines.map((l) => l.length + (l.length - 1) * 0.18)); return Math.min(lines.length > 1 ? 0.5 : 0.72, (hi - lo - 0.1) / most); };
+      const even = [one.slice(0, half), one.slice(half)], each = order.map((q) => one.filter((d) => d.piece === q.piece)), two = each.length === 2 && fits(each) > fits(even) - 0.02 ? each : even;
+      const lines = one.length > 1 && fits([one]) < 0.42 && fits(two) > fits([one]) ? two : [one], size = fits(lines);
+      if (g === here[0]) lines.forEach((l, k) => l.forEach((d, i) => list.push({ ...d, w: size, up: lines.length > 1 ? (1 - k) * size * (TALL + 0.1) - 0.2 : 0, x: (lo + hi) / 2 + ((l.length - 1) / 2 - i) * size * 1.18 })));
       continue;
     }
     g.who.forEach((name, i) => list.push({ name, piece: g.piece, w, x: top - w / 2 - i * (w + GAP) }));
@@ -87,7 +91,7 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[] 
     };
     img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`;
     // the wall faces the hall, so left and right are turned about for whoever stands in front of it
-    const x0 = d.x + d.w / 2, x1 = d.x - d.w / 2, y0 = FOOT, y1 = FOOT + d.w * TALL, z = HALF - 0.012, n = pos.length / 3;
+    const x0 = d.x + d.w / 2, x1 = d.x - d.w / 2, y0 = FOOT + (d.up ?? 0), y1 = y0 + d.w * TALL, z = HALF - 0.012, n = pos.length / 3;
     pos.push(x0, y0, z, x1, y0, z, x1, y1, z, x0, y1, z);
     const u0 = cx / canvas.width, u1 = (cx + CW) / canvas.width, v1 = 1 - cy / canvas.height, v0 = 1 - (cy + CH) / canvas.height;
     uv.push(u0, v0, u1, v0, u1, v1, u0, v1);

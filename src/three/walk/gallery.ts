@@ -805,15 +805,27 @@ export class Gallery {
     this.hall.follow(this.eye);
     (this.scene.background as THREE.Color).set(OUTSIDE).multiplyScalar(0.02 + 0.98 * L);
     // shadows: when something has come or gone, and now and then for whatever is moving on a block
-    const every = (this.o.lite && !this.close) || xr ? 9 : 2;
+    // and seen from a room, which shows a strip of the hall at most, no oftener than on a phone
+    this.eye.setFromMatrixPosition(cam.matrixWorld);
+    const room = xr ? undefined : plan.roomAt(this.eye.x, this.eye.z), every = (this.o.lite && !this.close) || xr || room ? 9 : 2, maps = this.renderer.shadowMap;
     // or when the sun has moved on: on a phone the shadows follow it in steps, and end where it ends
-    if (this.moved && (!this.daylight.turning || this.moved >= (this.o.lite || xr ? 4 : 1))) { this.renderer.shadowMap.needsUpdate = true; this.moved = 0; }
-    if (!this.shut && (this.stands.stale || (alive && ++this.frames % every === 0))) { this.renderer.shadowMap.needsUpdate = true; this.stands.stale = false; }
-    if (!xr) this.stands.before(this.renderer, this.scene, cam);
+    if ((this.moved && (!this.daylight.turning || this.moved >= (this.o.lite || xr ? 4 : 1))) || this.stands.stale || (alive && ++this.frames % every === 0)) { this.late = true; this.moved = 0; this.stands.stale = false; }
+    maps.needsUpdate = this.late;
+    // the pictures that models draw of the hall are drawn from elsewhere, and what the floor mirrors is only right for the visitor
+    this.hall.reflect(false); this.stands.before(this.renderer, this.scene, cam); this.hall.reflect(!xr);
+    // from a room most of the hall is not drawn, and its shadows would be wrong without what throws them: they are drawn first, on their own.
+    // Where the hall is out of sight altogether they wait until one looks at it again
+    this.late = !!room && maps.needsUpdate && !this.doorway(cam, room);
+    if (room && maps.needsUpdate && !this.late) { this.renderer.setRenderTarget(this.speck); this.renderer.render(this.scene, this.blind); this.renderer.setRenderTarget(null); }
+    if (this.late) maps.needsUpdate = false;
     this.eyeful(cam);
     this.cost = performance.now() - t0; this.drew = true;
   }
 
+  /** Whether the shadows in the hall still have to be brought up to date. */
+  private late = false;
+  /** An eye that looks away from everything, and one dot for it to be drawn on: with it only the shadows are drawn. */
+  private blind = new THREE.PerspectiveCamera(1, 1, 0.1, 1).rotateX(Math.PI / 2).translateZ(-900); private speck = new THREE.WebGLRenderTarget(1, 1);
   /** Whether the visitor is in a room and does not see its doorway. */
   private shut = false;
   private sight = new THREE.Frustum(); private toSight = new THREE.Matrix4(); private gap = new THREE.Box3();
@@ -825,16 +837,21 @@ export class Gallery {
     this.shut = false;
     if (!plan.rooms.length) return undefined;
     const e = this.eye.setFromMatrixPosition(cam.matrixWorld), here = plan.roomAt(e.x, e.z);
-    this.sight.setFromProjectionMatrix(this.toSight.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
-    const open = (c: plan.Chamber) => { this.gap.min.set(c.x - c.gate / 2, plan.FLOOR, plan.HALF - 0.1); this.gap.max.set(c.x + c.gate / 2, plan.FLOOR + c.gateHigh, c.z0 + 0.1); return this.sight.intersectsBox(this.gap); };
-    if (!here) return this.stands.screen((p) => !!p.room && !open(p.room));
-    const door = e.z < here.z0 + 0.3 || open(here);
+    this.sighted(cam);
+    if (!here) return this.stands.screen((p) => !!p.room && !this.open(p.room));
+    const door = this.doorway(cam, here);
     this.shut = !door;
     const models = this.stands.screen((p) => p.room !== here && (!door || !!p.room || !plan.through(here, e.x, e.z, p.x, p.z, 1.9)));
     if (door) return models;
     this.hall.shell.visible = this.stands.group.visible = false;
     return () => { models(); this.hall.shell.visible = this.stands.group.visible = true; };
   }
+
+  private sighted(cam: THREE.PerspectiveCamera): void { this.sight.setFromProjectionMatrix(this.toSight.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); }
+  /** Whether the doorway of a room is in the picture that was last asked about. */
+  private open(c: plan.Chamber): boolean { this.gap.min.set(c.x - c.gate / 2, plan.FLOOR, plan.HALF - 0.1); this.gap.max.set(c.x + c.gate / 2, plan.FLOOR + c.gateHigh, c.z0 + 0.1); return this.sight.intersectsBox(this.gap); }
+  /** The same for one who stands in that room, or in its doorway. */
+  private doorway(cam: THREE.PerspectiveCamera, here: plan.Chamber): boolean { this.sighted(cam); return cam.matrixWorld.elements[14] < here.z0 + 0.3 || this.open(here); }
 
   /** Draw the hall for one eye: what the floor mirrors for it, the picture, and over that what there still is of the view that was left. */
   private eyeful(cam: THREE.PerspectiveCamera): void {

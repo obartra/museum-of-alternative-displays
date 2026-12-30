@@ -79,7 +79,16 @@ const sum = (l: Lights, w: string) => [0, 1, 2, 3].map((i) => `${w}.${'xyzw'[i]}
  * the hall there is, 1 on a block and 0 in the room.
  */
 export function roomLit(root: THREE.Object3D, l: Lights, b: Bake, moving: THREE.Object3D[], mids: V3[], strong = 1): { hall: { value: number }; own: { value: number }; place: () => void } {
-  const hall = { value: 1 }, own = { value: 1 }, toRoom = { value: new THREE.Matrix4() }, mid = { value: mids.map((m) => new THREE.Vector3(...m)) }, seen = new Map<THREE.Material, boolean>();
+  const hall = { value: 1 }, own = { value: 1 }, toRoom = { value: new THREE.Matrix4() }, mid = { value: mids.map((m) => new THREE.Vector3(...m)) }, ways = new Map<THREE.Material, { plain: () => THREE.MeshStandardMaterial; still?: THREE.MeshStandardMaterial; near?: THREE.MeshStandardMaterial }>();
+  const u = { uHall: hall, uOwn: own, uToRoom: toRoom, uMid: mid, uStrong: { value: strong } };
+  // a material can be on something still and on something that moves. The two are lit in different ways, so the second gets a copy of it
+  const way = (mat: THREE.MeshStandardMaterial, still: boolean): THREE.MeshStandardMaterial => {
+    const how = still ? 'still' : 'near';
+    let w = ways.get(mat);
+    if (!w) { const { onBeforeCompile, customProgramCacheKey } = mat; w = { plain: () => { const c = mat.clone(); c.defines = { ...mat.defines }; c.onBeforeCompile = onBeforeCompile; c.customProgramCacheKey = customProgramCacheKey; return c; } }; ways.set(mat, w); w[how] = mat; lightUp(mat, l, still, u); mat.userData.ownLight = true; }
+    if (!w[how]) { const c = w.plain(); lightUp(c, l, still, u); c.userData.ownLight = true; ways.set(c, w); w[how] = c; }
+    return w[how];
+  };
   root.updateMatrixWorld(true);
   const inv = root.matrixWorld.clone().invert(), at = new THREE.Matrix4(), turn = new THREE.Matrix3();
   const walk = (o: THREE.Object3D, moves: boolean): void => {
@@ -95,10 +104,8 @@ export function roomLit(root: THREE.Object3D, l: Lights, b: Bake, moving: THREE.
         if (plain) bake(m.geometry, { ...b, fine: 1 });
         else { const g = new THREE.BufferGeometry(); turn.getNormalMatrix(at); g.setAttribute('position', m.geometry.attributes.position.clone().applyMatrix4(at)); g.setAttribute('normal', m.geometry.attributes.normal.clone().applyNormalMatrix(turn)); bake(g, { ...b, fine: 1 }); m.geometry.setAttribute('lit', g.attributes.lit); }
       }
-      for (const mat of those) {
-        if (!seen.has(mat)) { seen.set(mat, still); lightUp(mat, l, still, { uHall: hall, uOwn: own, uToRoom: toRoom, uMid: mid, uStrong: { value: strong } }); }
-        mat.userData.ownLight = true;
-      }
+      const lit = mats.map((q) => (those.includes(q) ? way(q, still) : q));
+      m.material = Array.isArray(m.material) ? lit : lit[0];
     }
     for (const c of o.children) walk(c, moves);
   };
@@ -119,9 +126,11 @@ function lightUp(m: THREE.MeshStandardMaterial, l: Lights, still: boolean, u: Re
         reflectedLight.directDiffuse *= uHall; reflectedLight.indirectDiffuse *= uHall; reflectedLight.directSpecular *= uHall; reflectedLight.indirectSpecular *= uHall;
         ${still ? 'totalEmissiveRadiance += diffuseColor.rgb * vOwn * uOwn * 0.32;' : `{
           vec3 nr = normalize(mat3(uToRoom) * inverseTransformDirection(normal, viewMatrix)), er = normalize(mat3(uToRoom) * inverseTransformDirection(normalize(vViewPosition), viewMatrix)), got = vec3(0.0), gloss = vec3(0.0);
-          ${[0, 1, 2, 3].map((i) => `{ vec3 d = uMid[${i}] - vRoom; float f = dot(d, d); d /= sqrt(f); vec3 c = ${l.light(i)} / (0.6 + f); got += c * max(0.0, dot(nr, d) * 0.8 + 0.2) + c * 0.03; gloss += c * pow(max(0.0, dot(reflect(-er, nr), d)), 12.0); }`).join('\n          ')}
+          ${[0, 1, 2, 3].map((i) => `{ vec3 d = uMid[${i}] - vRoom; float f = dot(d, d); d /= sqrt(f); vec3 c = ${l.light(i)} / (0.6 + f); got += c * max(0.0, dot(nr, d) * 0.9 + 0.1) + c * 0.03; gloss += c * pow(max(0.0, dot(reflect(-er, nr), d)), 12.0); }`).join('\n          ')}
           totalEmissiveRadiance += (diffuseColor.rgb * got * 0.5 * uStrong + gloss * 0.35 * uStrong * (1.0 - roughnessFactor)) * uOwn;
         }`}`);
   };
-  m.customProgramCacheKey = () => `${key} ${still ? 'baked' : 'near'}`;
+  // every room has lights of its own, written in lines of its own
+  const mine = `${key} ${still ? 'baked' : 'near'} ${l.head} ${[0, 1, 2, 3].map(l.light).join()}`;
+  m.customProgramCacheKey = () => mine;
 }

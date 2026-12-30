@@ -42,14 +42,14 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | microled | A or D (first sorted C: our model is a wall of tiles. A single LED would be the detail) | Single LED 5 to 20 µm. Our wall tile: unknown | Kansas State University patent, 2002 (archive caption) | 1.87 x 1.50 x 0.94 | unknown |
 | quantum-dot | C | unknown | Not looked up yet | 1.89 x 1.50 x 1.24 | unknown |
 | thin-film-el | A | Lit area 80 x 40 mm, 160 x 80 dots | Lumineq ELT160.80.50: [maker's data](https://www.lumineq.com/hubfs/transparent-displays/datasheet/ELT%20160.80.50.pdf) | 1.95 x 1.30 x 0.70 | unknown |
-| transparent-display | A | unknown | Not looked up yet | 1.35 x 1.50 x 0.93 | unknown |
-| flexible-display | A | unknown | Not looked up yet | 1.95 x 1.47 x 0.59 | unknown |
+| transparent-display | A | 1225.5 x 810.1 x 4.9 mm | LG 55EW5G: [LG](https://www.lg.com/my/business/information-display/oled-signage/55ew5g-a) | 1.35 x 1.50 x 0.93 | unknown |
+| flexible-display | A | Open 158.4 x 143.2 x 4.2 mm, folded 158.4 x 72.8 x 8.9 mm | Samsung Galaxy Z Fold7: [Samsung](https://image-us.samsung.com/us/smartphones/galaxy-z-fold7/pdf/Q7_B2B_Spec_Sheet_R3Lc.pdf) | 1.95 x 1.47 x 0.59 | unknown |
 | camera-obscura | D | A dark room of any size. With a table: 1.37 m across (Kirriemuir). Our room: 4.2 x 5.3 x 3.1 m | [Kirriemuir Camera Obscura](https://www.kirriemuircameraobscura.com/history-camera-obscuras) | 1.66 x 1.21 x 1.95 | 1:2.5 (our room) |
 | shadow-play | D | Cloth 2 to 12 m long and 1.5 to 2.5 m high. Ours: 3.3 x 1.36 m | Kelir of Java: [Balik Kelir](https://balikkelir.com/kelir/) | 1.90 x 1.50 x 1.09 | 1:1.9 (cloth) |
 | magic-lantern | A | Length 590, height 530, breadth 320 mm | J. A. Sinclair lantern, Whipple Museum 12824: [Whipple Museum catalogue](https://collections.whipplemuseum.cam.ac.uk/objects/12824) | 1.48 x 1.50 x 1.55 | not yet |
-| liquid-crystal | C | unknown | Not looked up yet | 1.86 x 1.42 x 1.95 | unknown |
+| liquid-crystal | C | Gap filled with liquid crystal: 4 to 8 µm | [Liquid Crystal Technologies](https://irkr.fei.tuke.sk/DigitalnaTelevizia/prednasky/15_11_2016/Basic%20Operation%20of%20an%20LCD%20Display.pdf) | 1.86 x 1.42 x 1.95 | unknown |
 | hidden-lcd | A | unknown | Not looked up yet | 1.63 x 1.50 x 0.66 | unknown |
-| switchable-glass | A | unknown | Not looked up yet | 1.46 x 1.50 x 0.79 | unknown |
+| switchable-glass | A | Made to order, panels up to 1.8 x 4 m, 6 to 12 mm thick | [Pro Display](https://prodisplay.com/wp-content/uploads/2022/04/Switchable-Smart-Glass-Datasheet.pdf) | 1.46 x 1.50 x 0.79 | unknown |
 | micromirror | C | Mirrors 13.68 µm apart. Chip package 32.2 x 22.3 mm, mirrors 10.9 x 8.2 mm | TI DLP550HE, 800 x 600: [TI data sheet](https://www.ti.com/product/dlp550he) | 1.94 x 1.50 x 1.31 | ×10,400 (mirrors), ×58 (chip) |
 | lcos | B (moved, Os agreed: the chip is 15 mm across, and the model shows the projector round it) | Active area 15.36 x 8.64 mm, pixels 8 µm apart | HOLOEYE PLUTO-2.1: [Maker's data](https://photonics.com/Buyers_Guide/Products/PLUTO-21_LCOS_Spatial_Light_Modulator/psp9900) | 1.95 x 1.11 x 1.01 | ×26 |
 | eidophor | D | Power supply 1095 x 683 x 650 mm. The projector: not stated | [Science Museum Group co8356533](https://collection.sciencemuseumgroup.org.uk/objects/co8356533/jovy-eidophor-television-projector-power-supply) | 1.69 x 1.50 x 0.77 | unknown |
@@ -68,7 +68,7 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | lancework | E, or D (first sorted E: our frame is 10 x 5 ft, not a 200 ft set piece) | Set pieces up to 61 m (200 ft) long. Our frame: 10 x 5 ft | Brock displays, Crystal Palace: [Brock, Pyrotechnics, 1922 (label)](https://www.gutenberg.org/ebooks/64922) | 1.89 x 1.50 x 0.72 | 1:1.6 |
 | illusion-transmitter | A | unknown | Not looked up yet | 1.95 x 0.95 x 1.69 | unknown |
 | fog-screen | D | Unit 2.40 m wide, 0.59 m deep, 0.60 m high. Fog 2.20 m wide | FogScreen eMotion: [Maker's data](https://www.fogscreen.com/?p=1590) | 1.85 x 1.50 x 1.47 | 1:1.6 |
-| persistence-of-vision | A | unknown | Not looked up yet | 1.33 x 1.50 x 0.83 | unknown |
+| persistence-of-vision | A | Circle 42 cm across, 1000 to 1200 turns a minute | LED fan: [Huake](https://www.scribd.com/document/430103017/Manual-Hologram-Led-Fan) | 1.33 x 1.50 x 0.83 | unknown |
 | swept-volume | A | Dome 25 cm across | Perspecta: [Favalora 2009 (label)](https://en.wikipedia.org/wiki/Volumetric_display) | 2.20 x 1.47 x 2.20 | ×7.0 |
 | static-volume | B (moved, Os agreed: the real cube is 15 mm: you can hold it) | Cube 15 mm on each side | Downing prototype, 1996: [Science 1996; Technology Review 1997 (label)](https://doi.org/10.1126/science.273.5279.1185) | 1.96 x 1.44 x 1.93 | ×72 |
 | optical-trap | B | Points of the picture about 10 µm. Whole device: unknown | [Smalley and others, Nature 2018 (label)](https://doi.org/10.1038/nature25176) | 1.95 x 1.45 x 1.20 | unknown |
