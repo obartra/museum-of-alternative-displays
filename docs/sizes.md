@@ -18,7 +18,7 @@ Built so far, 36 of 70:
 - D: kinetic-mirror, water-curtain, news-zipper, lancework, fog-screen, and with a room camera-obscura, shadow-play, peppers-ghost, cave
 - E: drone-show
 
-The other 34 stand as they were: most have no size that anybody has written down, a few (flexible-display, static-volume, grating-light-valve) are models of something else than what the source measured. 
+The other 34 stand as they were: for most no size with a source has been found yet, and a few (flexible-display, static-volume, grating-light-valve) are models of something else than what the source measured. 
 A number is engraved only where there is a source. "Unknown" says so. **No source found** means that somebody looked, in this work or when halls 1 and 2 were rebuilt (`docs/references/`). **Not looked up yet** means just that. "Before" is the size of the model as it stood in the hall before this work, and its factor against the real thing.
 
 | Piece | Group | Real size | Example and source | Before, m | Factor before |
