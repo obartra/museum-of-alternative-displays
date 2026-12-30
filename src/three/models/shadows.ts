@@ -5,6 +5,7 @@ import { walkIn } from '../scale';
 import { chamber } from '../walk/chamber';
 import { ROOMS } from '../walk/plan';
 import { fused } from './h3';
+import { fuse } from './h6';
 
 /** 0 below 0, 1 above 1, and an eased step between. */
 const ease = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };
@@ -195,12 +196,12 @@ export function shadowPlay(): Built {
   // the platform, planked, and a mat on it for the puppeteer
   root.add(G.box(2 * PX, PH - 0.05, PF - PB, M.wood(0x3f2a18, 0), [0, (PH - 0.05) / 2, (PF + PB) / 2], 0));
   for (let i = 0; i < 14; i++) root.add(G.box((2 * PX + 0.06) / 14 - 0.006, 0.05, PF - PB + 0.06, sill, [-PX - 0.03 + (i + 0.5) * (2 * PX + 0.06) / 14, PH - 0.025, (PF + PB) / 2], 0));
-  root.add(G.box(1.5, 0.012, 1.0, M.cloth(0x9a7f4e), [0, PH + 0.006, -0.95], 0));
+  const rug = G.box(1.5, 0.012, 1.0, M.cloth(0x9a7f4e), [0, PH + 0.006, -0.95], 0); rug.userData.noShadow = true; root.add(rug);
   // the frame: two posts on feet, two rails, and the arm the lamp hangs from, strapped to the top rail
   const frame = G.group(), HIGH = SY + SH / 2;
   for (const sx of [-1, 1]) frame.add(G.box(0.07, HIGH + 0.16, 0.07, teak, [sx * (SW / 2 + 0.05), (HIGH + 0.16) / 2, 0], 0.006), G.box(0.09, 0.06, 0.8, sill, [sx * (SW / 2 + 0.05), 0.03, -0.12], 0.006), stub(0.05, 0.05, teak, [sx * (SW / 2 + 0.05), HIGH + 0.18, 0], 10), G.sph(0.05, teak, [sx * (SW / 2 + 0.05), HIGH + 0.23, 0], 12));
   frame.add(G.box(SW + 0.3, 0.06, 0.06, rail, [0, HIGH + 0.03, 0], 0.006), G.box(SW + 0.06, 0.05, 0.05, rail, [0, SY - SH / 2 - 0.025, 0], 0));
-  frame.add(G.box(0.05, 0.05, 0.86, sill, [0, HIGH + 0.085, -0.36], 0), G.box(0.066, 0.058, 0.03, M.dark(), [0, HIGH + 0.06, 0.0], 0));
+  frame.add(G.box(0.05, 0.05, 0.86, sill, [0, HIGH + 0.085, -0.36], 0), G.box(0.066, 0.058, 0.03, horn, [0, HIGH + 0.06, 0.0], 0));
   // Loops lace both hems to the rails without crossing the picture.
   const ties = new Swarm(new THREE.TorusGeometry(0.036, 0.003, 3, 8).scale(1, 1.35, 1).rotateY(Math.PI / 2), M.cloth(0xdbbd8a), 48);
   for (let k = 0; k < 48; k++) ties.put(k, ((k % 24) - 11.5) * SW / 24, SY + (k < 24 ? -1 : 1) * (SH / 2 + 0.004), 0);
@@ -217,7 +218,7 @@ export function shadowPlay(): Built {
   const uAt = Array.from({ length: N }, () => new THREE.Vector4()), uBox = Array.from({ length: N }, () => new THREE.Vector4()), uCell = Array.from({ length: N }, () => new THREE.Vector4());
   const hide = new THREE.MeshStandardMaterial({ map: art.tex, alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.55 });
   const made: THREE.Mesh[] = [], boxes: number[][] = [];
-  const keep = (mesh: THREE.Mesh, box: number[], cell: number[]) => { const i = made.push(mesh) - 1; boxes.push(box); uCell[i].set(cell[0] / SIDE, 1 - (cell[1] + cell[3]) / SIDE, cell[2] / SIDE, cell[3] / SIDE); stand.add(mesh); return i; };
+  const keep = (mesh: THREE.Mesh, box: number[], cell: number[]) => { if (mesh.material === horn) mesh.userData.noShadow = true; const i = made.push(mesh) - 1; boxes.push(box); uCell[i].set(cell[0] / SIDE, 1 - (cell[1] + cell[3]) / SIDE, cell[2] / SIDE, cell[3] / SIDE); stand.add(mesh); return i; };
   /** A flat figure or one jointed part of one: its corner of the hide, where in that corner it is held, and what is drawn there. */
   const figure = (x: number, y: number, w: number, h: number, px: number, py: number, draw: (c: Ctx) => void) => {
     art.ctx.save(); art.ctx.translate(x, y); draw(art.ctx); art.ctx.restore();
@@ -331,20 +332,20 @@ export function shadowPlay(): Built {
         #include <colorspace_fragment>
       }` }));
   fire.frustumCulled = false; fire.renderOrder = 3; fire.position.y = -0.028;
-  const aura = halo(0xffa050, 0.62, [0, 0, 0], 0.4);
+  const aura = halo(0xffa050, 0.62, [0, 0, 0], 0.4); fire.userData.noShadow = aura.userData.noShadow = true;
   lamp.add(fire, aura); lamp.position.set(0, FY, -L); stand.add(lamp);
 
   // ---------- the puppeteer, and what is round him ----------
   // a lay figure, cross-legged under the lamp. His hands go where the rods are that he works
-  const skin = M.wood(0xc79a68, 1), HIP: V3 = [0, 0.14, -0.86], UP = 0.33, FORE = 0.33;
+  const hair = M.cloth(0x17100f), skin = M.wood(0xc79a68, 1), HIP: V3 = [0, 0.14, -0.86], UP = 0.33, FORE = 0.33;
   const blob = (r: number, p: V3, s: V3 = [1, 1, 1]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 14, 10), skin); m.position.set(...p); m.scale.set(...s); return m; };
   const legs = G.group(...[-1, 1].flatMap((s) => [G.rod([s * 0.1, 0.13, -0.86], [s * 0.36, 0.13, -0.62], 0.07, skin, 12), blob(0.068, [s * 0.36, 0.13, -0.62]), G.rod([s * 0.36, 0.12, -0.62], [-s * 0.02, 0.06, -0.5 - 0.05 * s], 0.05, skin, 12), blob(0.05, [-s * 0.05, 0.055, -0.5 - 0.05 * s], [1.6, 0.8, 0.9])]), blob(0.16, HIP, [1.1, 0.75, 0.8]));
   stand.add(fused(legs));
   const torso = fused(blob(0.1, [0, 0.13, 0]), blob(0.17, [0, 0.36, 0.01], [1.02, 1.15, 0.68]), stub(0.045, 0.1, skin, [0, 0.58, 0.01], 12), blob(0.1, [0, 0.7, 0.02], [0.92, 1.2, 1.05]), blob(0.056, [-0.2, 0.48, 0.01]), blob(0.056, [0.2, 0.48, 0.01]),
     // the folded cap of a Javanese puppeteer, with its knot behind
-    new THREE.Mesh(new THREE.SphereGeometry(0.106, 14, 8, 0, Math.PI * 2, 0, 1.45).scale(0.95, 1.1, 1.06).translate(0, 0.725, 0.015), M.cloth(0x17100f)), new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6).translate(0, 0.72, -0.1), M.cloth(0x17100f)));
+    new THREE.Mesh(new THREE.SphereGeometry(0.106, 14, 8, 0, Math.PI * 2, 0, 1.45).scale(0.95, 1.1, 1.06).translate(0, 0.725, 0.015), hair), new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 6).translate(0, 0.72, -0.1), hair));
   const trunkman = G.group(torso); trunkman.position.set(...HIP); stand.add(trunkman);
-  const arm = () => { const upper = fused(G.rod([0, 0, 0], [0, UP, 0], 0.042, skin, 10), blob(0.042, [0, UP, 0])), fore = fused(G.rod([0, 0, 0], [0, FORE - 0.04, 0], 0.034, skin, 10), blob(0.046, [0, FORE - 0.01, 0], [0.75, 1.3, 1])); const g = G.group(upper, fore); stand.add(g); return { upper, fore }; };
+  const arm = () => { const upper = fused(G.rod([0, 0, 0], [0, UP, 0], 0.042, skin, 10), blob(0.042, [0, UP, 0])), fore = fused(G.rod([0, 0, 0], [0, FORE - 0.04, 0], 0.034, skin, 10), blob(0.046, [0, FORE - 0.01, 0], [0.75, 1.3, 1])); const g = G.group(upper, fore); g.traverse((o) => { o.userData.noShadow = true; }); stand.add(g); return { upper, fore }; };
   const arms = [arm(), arm()], sh = new THREE.Vector3(), hand = new THREE.Vector3(), way = new THREE.Vector3(), knee = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   /** Two bones from the shoulder to the hand, with the elbow down and outwards. */
   const reach = (k: 0 | 1, x: number, y: number, z: number) => {
@@ -353,7 +354,7 @@ export function shadowPlay(): Built {
     const { upper, fore } = arms[k]; upper.position.copy(sh); upper.quaternion.setFromUnitVectors(Y, way.copy(knee).sub(sh).normalize()); fore.position.copy(knee); fore.quaternion.setFromUnitVectors(Y, way.copy(hand).sub(knee).normalize());
   };
   // the chest the figures travel in, open, at his left hand, and behind him a gong on its stand and a row of kettles
-  const box = M.wood(0x7a3f22, 0), dark = M.wood(0x3a2216, 0), chest = G.group(G.box(0.95, 0.4, 0.5, box, [0, 0.2, 0], 0.01), G.box(0.89, 0.02, 0.44, M.black(), [0, 0.395, 0], 0), G.box(0.98, 0.05, 0.53, dark, [0, 0.025, 0], 0), ...[-0.3, 0.3].map((x) => G.box(0.05, 0.41, 0.51, dark, [x, 0.2, 0], 0)), G.box(0.95, 0.5, 0.03, box, [0, 0.62, -0.32], 0.006).rotateX(-0.22));
+  const box = M.wood(0x7a3f22, 0), dark = M.wood(0x3a2216, 0), chest = G.group(G.box(0.95, 0.4, 0.5, box, [0, 0.2, 0], 0.01), G.box(0.89, 0.02, 0.44, dark, [0, 0.395, 0], 0), G.box(0.98, 0.05, 0.53, dark, [0, 0.025, 0], 0), ...[-0.3, 0.3].map((x) => G.box(0.05, 0.41, 0.51, dark, [x, 0.2, 0], 0)), G.box(0.95, 0.5, 0.03, box, [0, 0.62, -0.32], 0.006).rotateX(-0.22));
   chest.position.set(-1.35, 0, -0.95); chest.rotation.y = 0.5; stand.add(fused(chest));
   const beaten = bronze.clone(); beaten.side = THREE.DoubleSide;
   const ring = (R: number, thick: number) => G.lathe([[0, 0.1 * R], [0.1 * R, 0.09 * R], [0.17 * R, 0.02 * R], [0.2 * R, 0], [0.72 * R, 0], [0.92 * R, -0.03 * R], [R, -0.12 * R], [0.97 * R, -thick], [0.9 * R, -thick]], beaten, 28, true);
@@ -362,7 +363,7 @@ export function shadowPlay(): Built {
   for (const s of [-1, 1]) rack.add(G.box(0.05, 1.12, 0.05, teak, [1.32 + s * 0.46, 0.56, -1.43], 0), G.box(0.07, 0.05, 0.4, sill, [1.32 + s * 0.46, 0.025, -1.43], 0), G.rod([1.32 + s * 0.2, 1.1, -1.43], [1.32 + s * 0.2, 0.92, -1.43], 0.006, horn, 4));
   rack.add(G.box(1.08, 0.06, 0.06, rail, [1.32, 1.13, -1.43], 0), G.box(1.3, 0.05, 0.26, rail, [-0.1, 0.18, -1.5], 0), ...[-0.65, 0.45].map((x) => G.box(0.05, 0.17, 0.24, teak, [x, 0.085, -1.5], 0)));
   for (let i = 0; i < 5; i++) { const pot = ring(0.105, 0.11); pot.position.set(-0.58 + i * 0.245, 0.31, -1.5); gongs.add(pot); }
-  stand.add(fused(rack)); const brass = fused(gongs); stand.add(brass);
+  stand.add(fused(rack)); const brass = fused(gongs); brass.userData.noShadow = true; stand.add(brass);
   // for the audience, two low benches
   const benches = G.group(); for (const z of [1.55, 2.45]) { benches.add(G.box(1.9, 0.05, 0.3, rail, [0, 0.37, z], 0.008)); for (const x of [-0.75, 0.75]) benches.add(G.box(0.06, 0.35, 0.26, teak, [x, 0.175, z], 0)); }
   const seats = fused(benches); root.add(seats);
@@ -416,6 +417,8 @@ export function shadowPlay(): Built {
     [-0.95, 0.95, 0.33, 0.4, 1.4, 1.7], [-0.95, 0.95, 0.33, 0.4, 2.3, 2.6],
   ];
   const light: Bake = { blocks, back: 0.16, fine: 4, from: [{ of: 0, at: [0, PH + FY + 0.01, -L], gain: 1 }, { of: 1, a: [-0.85, PH + SY - 0.45, 0.02], u: [1.7, 0, 0], v: [0, 1, 0], gain: 1 }, { of: 3, a: [P.gate / 2, 0.05, P.front], u: [-P.gate, 0, 0], v: [0, P.gateHigh - 0.05, 0] }] };
+  // what stands still and is of one stuff is drawn in one go
+  fuse(root, [trunkman, arms[0].upper.parent!, arms[1].upper.parent!, brass, ...made, lamp, seats, cloth, parked]);
   const lit = roomLit(root, shining, light, [trunkman, arms[0].upper.parent!, arms[1].upper.parent!, brass, ...made, lamp], [[0, PH + FY, -L], [0, PH + SY, 0.3], [0, -50, 0], [0, 1.3, P.front]]);
   u.uHall = lit.hall;
   const hall = chamber(P, { walls: 'boards', wall: 0x7a5a40, floor: 0xa08a5e, ceiling: 0x4a3626, laid: 'mats' }, shining, light); hall.visible = false; root.add(hall);

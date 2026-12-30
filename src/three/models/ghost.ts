@@ -132,7 +132,7 @@ export function peppersGhost(): Built {
   const chair = G.group(G.rbox(0.26, 0.03, 0.26, 0.01, oak, [0, 0.25, 0]));
   for (const sx of [-1, 1]) { chair.add(G.cyl(0.016, 0.25, oakY, [sx * 0.11, 0.125, 0.11], 12), G.cyl(0.016, 0.62, oakY, [sx * 0.11, 0.31, -0.11], 12)); }
   chair.add(G.rbox(0.26, 0.07, 0.022, 0.008, oak, [0, 0.56, -0.11]), G.rbox(0.26, 0.04, 0.02, 0.008, oak, [0, 0.43, -0.11]));
-  chair.position.set(0.5, FLOOR, -0.25); chair.rotation.y = 2.5;
+  fuse(chair); chair.position.set(0.5, FLOOR, -0.25); chair.rotation.y = 2.5;
   set.add(table, chair);
   // the pit: lined in black, open to the glass above, hidden from the house by the front wall
   set.add(G.box(2.44, 0.03, APRON - FRONT, black, [0, 0.015, (APRON + FRONT) / 2], 0), G.box(2.4, FLOOR - 0.04, 0.01, pitch, [0, FLOOR / 2, FRONT + 0.006], 0));
@@ -262,7 +262,7 @@ export function peppersGhost(): Built {
     views: { seat: { at: [0.1, 1.62, 3.5], to: [0, 1.98, OZ - 0.4], fov: 46, play: 0.11 }, pit: { at: at(0.42, 1.5, 1.72), to: at(-0.05, 0.12, 0.62), fov: 58, play: 0.1 } },
     house: (on) => { housed = on; hall.visible = on; hall.children[0].visible = !on; bench.visible = on; },
     update: ({ t, lights, day, camera, view }) => {
-      const within = housed || view === 'seat' || view === 'pit'; hall.visible = bench.visible = within; root.userData.within = within && !housed;
+      const within = housed || view === 'seat' || view === 'pit'; hall.visible = bench.visible = second.visible = within; root.userData.within = within && !housed;
       // the limelight comes up, stays while the figure walks, and goes down again: that is how the ghost comes and goes
       const w = t % 26, on = Math.min(1, Math.max(0, w / 2.6), Math.max(0, (24.4 - w) / 2.2)), power = on * on * (3 - 2 * on) * (1 + 0.025 * Math.sin(t * 9.1) * Math.sin(t * 3.7));
       // gas burns a little unsteadily, a candle more so
