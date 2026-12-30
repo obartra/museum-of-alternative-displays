@@ -12,7 +12,7 @@ import { cutout, near as nearby, sheetOf } from './early';
 import { BESIDE, FIGURES, H, MOST, SMALL, boarded, clockOf, lay, point, signs, strips, timeNow } from './clocks';
 import type { Clock } from '../../clock/lay';
 import { glows } from './glows';
-import { momentOf } from './moments';
+import { beginsAt } from './moments';
 import type { Sign } from './hall';
 
 /**
@@ -444,7 +444,7 @@ export class Stands {
       if (this.gone || s.state !== 'making') return;
       const b = make();
       seat(b);
-      const t = momentOf(s.place.id);
+      const t = beginsAt(s.place.id);
       b.update?.({ t, lights: this.uL.value, camera: this.camera });
       const bringing = ownLamps(b.root);
       try {

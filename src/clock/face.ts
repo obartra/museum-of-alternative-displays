@@ -30,7 +30,7 @@ export function meet(img: HTMLImageElement): void {
   // one without the mark of these tables may be from before them, and shows the time it was taken at
   if (!m || m[5] !== edition) return;
   const [, kind, id, light, size] = m, clocks = stills[kind === 'door' ? kind : kind === 'stands' ? `${id}.${size}` : id];
-  if (!clocks) return;
+  if (!clocks?.length) return;
   // two of them are kept at two sizes, and the table is for the larger one
   faces.set(img, { url, broad: img.getBoundingClientRect().width * devicePixelRatio, ...(kind === 'stands' ? { k: 1 } : { k: Number(size) / (kind === 'door' ? 1600 : 760), wide: Number(size) }), day: light === 'day', clocks, src: img.src, set: img.srcset, now: img.src });
   tend();
