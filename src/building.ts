@@ -343,7 +343,7 @@ function enter(first: At): void {
   };
 
   // ---------- what the keys do ----------
-  const here = () => nameBy(now) ?? `piece-${now.id}`;
+  const here = () => nameBy(now) ?? `${alone ? 'embed' : 'piece'}-${now.id}`;
   const stand = () => nameBy(now) ?? `walk-${now.id}`;
   /**
    * One step nearer: a new entry in the history, which the back button gives back. The second half of a press that has already come

@@ -4,7 +4,8 @@
 // much as any window of its kind can show, and src/still.ts cuts out of it what this window shows.
 // The plates on the blocks are left without their names, because the page letters them in the visitor's language. This also writes
 // where the plate of the piece hangs in each picture, in src/data/stand-plate.json: the same place for every piece. And it writes
-// where the sign of the hall hangs on the wall behind, and how much of it the piece leaves in view, in src/data/stand-signs.json.
+// where the sign of the hall hangs on the wall behind, and that over the doorway of a room, and how much of them the piece leaves in
+// view, in src/data/stand-signs.json. A piece with a room of its own is taken from inside it, where no plate hangs.
 // Run it again after a change to a model, the hall or its light:
 //   npm run dev            (in one terminal)
 //   npm run stands         (in another; needs Playwright, as scripts/cutouts.mjs does. SITE, CHROME, PLAYWRIGHT and IDS work the same.
@@ -15,11 +16,13 @@ const root = new URL('../', import.meta.url).pathname, base = process.env.SITE ?
 mkdirSync(`${root}public/stands`, { recursive: true });
 const args = ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--disable-dev-shm-usage'];
 const table = `${root}src/data/stand-plate.json`, plates = existsSync(table) ? JSON.parse(readFileSync(table, 'utf8')) : {};
-const hangs = `${root}src/data/stand-signs.json`, signs = existsSync(hangs) ? JSON.parse(readFileSync(hangs, 'utf8')) : {};
+const hangs = `${root}src/data/stand-signs.json`; let signs = existsSync(hangs) ? JSON.parse(readFileSync(hangs, 'utf8')) : {};
 const SHAPES = { tall: [640, 964], wide: [1520, 760] };
 for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, false]) {
   if (process.env.ONLY && process.env.ONLY !== `${shape}-${day ? 'day' : 'night'}`) continue;
   let browser, page, ids;
+  // kept until the end: the page that is being photographed is loaded anew when a file of the site changes
+  const found = {};
   const open = async () => {
   await browser?.close().catch(() => undefined);
   browser = await chromium.launch({ executablePath: process.env.CHROME, args });
@@ -29,7 +32,9 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
   await page.goto(`${base}?gl=off#settings`, { waitUntil: 'load' });
   await page.waitForSelector('body[data-ready]', { timeout: 120000 });
   ids = await page.evaluate(async ([day, lite, w, h]) => {
-    const [{ Gallery }, { Engine }, plan, { halls }, THREE] = await Promise.all([import('/src/three/walk/gallery.ts'), import('/src/three/engine.ts'), import('/src/three/walk/plan.ts'), import('/src/data/halls.ts'), import('/src/three/kit.ts').then((m) => m.THREE)]);
+    const [{ words }, { lensReady }, { Gallery }, { Engine }, plan, { halls }, THREE] = await Promise.all([import('/src/words.ts'), import('/src/three/lens.ts'), import('/src/three/walk/gallery.ts'), import('/src/three/engine.ts'), import('/src/three/walk/plan.ts'), import('/src/data/halls.ts'), import('/src/three/kit.ts').then((m) => m.THREE)]);
+    // the pictures serve every language: the plate on a lens has its number, and no word
+    words.parts = null;
     const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     await Promise.all([document.fonts.load('900 40px "Sofia Sans Extra Condensed Variable"'), document.fonts.load('500 16px "Sofia Sans Variable"')]);
     const box = document.createElement('div');
@@ -42,7 +47,7 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
       signs: halls.map((s) => ({ no: s.id, name: ' ', ground: css(`--h${s.id}`), ink: s.id === 4 || s.id === 5 ? '#14171a' : '#ffffff' })), onWhere: none, onOpen: none, onRelease: none, onTouch: none });
     g.attach(box);
     await g.hall.ready;
-    /** The sign of the hall on the wall behind the piece: where it hangs in the picture, in percent, and the outline of what can be seen of it past the piece. */
+    /** The signs on the wall behind the piece: where each hangs in the picture, in percent, the outline of what can be seen of it past the piece, and whose doorway it is over, if it is not that of the hall. */
     const signOf = (id) => {
       const loud = new THREE.MeshBasicMaterial({ color: 0xff00ff, toneMapped: false, fog: false }), pad = document.createElement('canvas');
       pad.width = w; pad.height = h;
@@ -54,14 +59,16 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
         if (!img || img.width !== 1152 || img.height !== 320) return;
         const box = new THREE.Box3().setFromObject(o);
         if (box.max.x - box.min.x < 2) return;
+        const { width, height } = o.geometry.parameters, room = width < 3 ? plan.rooms.find((c) => Math.abs(c.x - (box.min.x + box.max.x) / 2) < 0.1) : undefined;
         const away = new THREE.Vector3(0, 0, 1).transformDirection(o.matrixWorld), eye = g.camera.getWorldPosition(new THREE.Vector3());
         if (away.dot(eye.sub(o.getWorldPosition(new THREE.Vector3()))) < 0) return;
-        const at = [[-1.8, 0.5], [1.8, -0.5]].map(([x, y]) => new THREE.Vector3(x, y, 0).applyMatrix4(o.matrixWorld).project(g.camera));
+        const at = [[-width / 2, height / 2], [width / 2, -height / 2]].map(([x, y]) => new THREE.Vector3(x, y, 0).applyMatrix4(o.matrixWorld).project(g.camera));
         if (at.some((v) => v.z > 1)) return;
         const x0 = (at[0].x + 1) / 2, y0 = (1 - at[0].y) / 2, x1 = (at[1].x + 1) / 2, y1 = (1 - at[1].y) / 2;
-        if (x1 > 0.02 && x0 < 0.98 && y1 > 0 && y0 < 1) found.push([o, x0, y0, x1, y1]);
+        if (x1 > 0.02 && x0 < 0.98 && y1 > 0 && y0 < 1) found.push([o, x0, y0, x1, y1, room?.id]);
       });
-      for (const [o, x0, y0, x1, y1] of found) {
+      const out = [];
+      for (const [o, x0, y0, x1, y1, room] of found) {
         const own = o.material; o.material = loud; g.step(0, true); c.drawImage(on.canvas, 0, 0); o.material = own;
         const px = c.getImageData(0, 0, w, h).data, pink = (x, y) => { const i = (y * w + x) * 4; return px[i] > 200 && px[i + 1] < 90 && px[i + 2] > 200; };
         // the name begins at 264 of 1152. Down each of 60 columns, where the sign can be seen from and to
@@ -74,13 +81,14 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
         // columns alike stand for one stretch: [from, to, top, bottom], in sixtieths and in percent
         const runs = [];
         cols.forEach((v, k) => { const last = runs[runs.length - 1]; if (!v) return; if (last && last[1] === k && Math.abs(last[2] - v[0]) <= 2 && Math.abs(last[3] - v[1]) <= 2) last[1] = k + 1; else runs.push([k, k + 1, ...v]); });
-        if (runs.length) return [...[x0, y0, x1 - x0, y1 - y0].map((v) => +(v * 100).toFixed(2)), runs];
+        if (runs.length) out.push([...[x0, y0, x1 - x0, y1 - y0].map((v) => +(v * 100).toFixed(2)), runs, ...(room ? [room] : [])]);
       }
-      return null;
+      return out.length ? out : null;
     };
     window.shoot = async ([id, sign]) => {
       g.goPiece(id, true);
       await g.stands.ready(id);
+      await lensReady();
       let same = 0, last = '';
       for (let i = 0; i < 1500 && same < 24; i++) {
         g.step(0.05);
@@ -97,10 +105,13 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
         still = now === url ? still + 1 : 0; url = now;
         await new Promise((done) => setTimeout(done, 250));
       }
+      // out of memory, the browser takes the graphics away without a word, and what is taken then is black
+      if (on.renderer.getContext().isContextLost()) throw new Error('the graphics were taken away');
       const hung = sign ? signOf(id) : undefined;
       // the plate on the block: 0.94 m wide, on the side of the aisle
       const p = plan.placeOf(id), t = p.side < 0 ? 1 : -1, H = 0.94 * (152 / 512), top = 0.0;
       let at;
+      if (p.room) return [url, undefined, hung];
       g.stands.group.updateMatrixWorld(true); g.camera.updateMatrixWorld(true);
       g.stands.group.traverse((o) => {
         const a = o.isMesh && o.geometry.attributes.position;
@@ -119,13 +130,19 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
   let n = 0;
   for (const id of ids.filter((x) => !wanted || wanted.includes(x))) {
     if (process.env.MISSING && plates[shape] && existsSync(`${root}public/stands/${id}-${day ? 'day' : 'night'}-${shape}.webp`)) continue;
-    // a browser drawing in software tires: after a failure, start a fresh one and take the view once more
-    const [url, at, hung] = await page.evaluate((x) => window.shoot(x), [id, day]).catch(async (err) => { console.log('again:', id, String(err).slice(0, 100)); await open(); return page.evaluate((x) => window.shoot(x), [id, day]); });
-    if (day) { if (hung) (signs[id] ??= {})[shape] = hung; else if (signs[id]) { delete signs[id][shape]; if (!Object.keys(signs[id]).length) delete signs[id]; } writeFileSync(hangs, JSON.stringify(signs) + '\n'); }
+    // a browser drawing in software tires and swells: a fresh one now and then, and after a failure, which is tried again
+    if (n && n % 10 === 0) await open();
+    let shot;
+    for (let tries = 0; !shot; tries++) try { shot = await page.evaluate((x) => window.shoot(x), [id, day]); } catch (err) { console.log('again:', id, String(err).slice(0, 100)); if (tries > 4) throw err; await open(); }
+    const [url, at, hung] = shot;
+    if (day) found[id] = hung;
     writeFileSync(`${root}public/stands/${id}-${day ? 'day' : 'night'}-${shape}.webp`, Buffer.from(url.split(',')[1], 'base64'));
     if (at) { if (plates[shape] && plates[shape].some((v, i) => Math.abs(v - at[i]) > 0.1)) console.log('another place for the plate of', id, at, plates[shape]); plates[shape] ??= at; }
     console.log(shape, day ? 'day' : 'night', ++n, id);
   }
   await browser.close();
+  signs = existsSync(hangs) ? JSON.parse(readFileSync(hangs, 'utf8')) : {};
+  for (const [id, hung] of Object.entries(found)) { if (hung) (signs[id] ??= {})[shape] = hung; else if (signs[id]) { delete signs[id][shape]; if (!Object.keys(signs[id]).length) delete signs[id]; } }
+  if (day) writeFileSync(hangs, JSON.stringify(signs) + '\n');
 }
 writeFileSync(table, JSON.stringify(plates) + '\n');

@@ -1,5 +1,6 @@
 import at from './data/door-signs.json';
 import { hallById, halls } from './data/halls';
+import { pieceById } from './data/pieces';
 import { esc } from './html';
 import { said } from './i18n';
 
@@ -16,6 +17,13 @@ export function signText(no: number): string {
   pad.font = `800 ${BIG}px ${face}`;
   const size = Math.min(BIG, Math.floor((BIG * ROOM) / pad.measureText(name).width));
   return `<text x="${LEFT}" y="${160 + size * 0.36}" font-size="${size}" fill="${no === 4 || no === 5 ? '#14171a' : '#fff'}">${esc(name)}</text>`;
+}
+/** The name over the doorway of a room, which is that of the piece in it, in the same measures. */
+export function roomText(id: string): string {
+  const face = getComputedStyle(document.documentElement).getPropertyValue('--display').trim(), piece = pieceById(id)!, name = said.piece(piece).name.toLocaleUpperCase(document.documentElement.lang), big = 260, room = 1152 - 74 + 60 - 60 - 70;
+  pad.font = `800 ${big}px ${face}`;
+  const wide = pad.measureText(name).width, size = wide > room ? Math.floor((big * room) / wide) : big;
+  return `<text x="576" y="${160 + size * 0.36}" font-size="${size}" text-anchor="middle" fill="${piece.hall === 4 || piece.hall === 5 ? '#14171a' : '#fff'}">${esc(name)}</text>`;
 }
 export const doorSigns = (): string => at.map(([x, y, w, h], i) => (
   // past the third doorway a sign is a few dots wide

@@ -2798,6 +2798,30 @@ msgid "In memory of"
 msgstr "Ter nagedachtenis aan"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "pixel"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "lintjes"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "spiegel"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "beeld"
+
+#: interface
 #. The picture of an object in 3D.
 msgctxt "ui.stage.stereo"
 msgid "3D glasses"
@@ -3280,8 +3304,8 @@ msgstr "Sommige objecten hebben ook een strook die Uit het archief heet. Daarin 
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so."
-msgstr "De modellen zijn vereenvoudigd en niet op schaal. Waar een model vergroot of vertraagd is, staat dat in de tekst."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "De modellen zijn vereenvoudigd. Een klein bordje geeft bij de meeste de grootte aan: 1:1 is de ware grootte, 1:5 is een vijfde daarvan, en ×10 voor een lens is tien keer zo groot. Staat er een woord voor het getal, dan geldt het alleen voor dat deel. Een rode figuur staat voor een mens van 1,70 meter. De vier kamers waar je in kunt lopen zijn op ware grootte. Elk ander model zonder bordje is niet op schaal. Waar een model vertraagd is, staat dat in de tekst."
 
 #: interface
 #. About page.
@@ -4024,8 +4048,8 @@ msgstr "Heeft bewegende delen die slijten en met de hand onderhouden moeten word
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.split-flap.look"
-msgid "Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second."
-msgstr "Kijk van boven in de open kast. Op elke trommel waaieren de wachtende klepjes uit achter de twee die naar je toe staan. De laatste twee posities tellen seconden, dus elke seconde valt er een klepje."
+msgid "Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left."
+msgstr "Druk op de knop Ga dicht bij de klepjes om van boven in de open kast van de klok boven het bord te kijken. Op elke trommel waaieren de wachtende klepjes uit achter de twee die naar je toe staan. De laatste twee posities tellen seconden, dus elke seconde valt er een klepje. Op het bord eronder veranderen de rijen als er een trein vertrokken is."
 
 #: hall-1/split-flap
 #. A short story about the piece, under the heading Worth knowing.
@@ -4831,6 +4855,132 @@ msgctxt "piece.shape-display.view.pins.hint"
 msgid "Every pin is driven to its own height by a motor underneath. Height is all there is: no overhangs."
 msgstr "Elke pin wordt door een motor eronder naar zijn eigen hoogte gedreven. Hoogte is alles wat er is: geen overhangen."
 
+#: hall-1/drone-show
+#. Name of a piece.
+msgctxt "piece.drone-show.name"
+msgid "Drone light show"
+msgstr "Lichtshow met drones"
+
+#: hall-1/drone-show
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.drone-show.origin"
+msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
+msgstr "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 lieten Intel en Ars Electronica Futurelab 100 drones vliegen bij Hamburg, Duitsland"
+
+#: hall-1/drone-show
+#. Where this kind of display stands today.
+msgctxt "piece.drone-show.statusNote"
+msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
+msgstr "Een commerciële dienst. In 2024 stond het record op 10.197 drones, in Shenzhen."
+
+#: hall-1/drone-show
+#. First sentence of the label.
+msgctxt "piece.drone-show.lead"
+msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
+msgstr "Elke pixel is een klein toestel dat een lamp draagt en een vooraf geplande route vliegt."
+
+#: hall-1/drone-show
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.drone-show.how.1"
+msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
+msgstr "Elke drone volgt zijn eigen geplande route en schakelt zijn licht op vaste momenten. Satellietplaatsbepaling, vanaf de grond gecorrigeerd, houdt elke drone tot op centimeters op zijn geplande plek. Zo kunnen enkele honderden lichtpunten een figuur aan de hemel vasthouden en zich daarna herschikken tot de volgende figuur."
+
+#: hall-1/drone-show
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.drone-show.how.2"
+msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
+msgstr "Shows groeiden van 100 drones in 2015 tot 1.218 op de Olympische Winterspelen van 2018, en tot meer dan 10.000 tegen 2024."
+
+#: hall-1/drone-show
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.1"
+msgid "Makes a picture hundreds of metres across with no screen and no structure"
+msgstr "Maakt een beeld van honderden meters breed zonder scherm en zonder constructie"
+
+#: hall-1/drone-show
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.2"
+msgid "Is three-dimensional and visible from a whole city"
+msgstr "Is driedimensionaal en zichtbaar vanuit een hele stad"
+
+#: hall-1/drone-show
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.3"
+msgid "Is quieter and cleaner than fireworks, which it has started to replace"
+msgstr "Is stiller en schoner dan vuurwerk, dat het begint te vervangen"
+
+#: hall-1/drone-show
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.1"
+msgid "Has very few pixels: the record show had 10,197"
+msgstr "Heeft heel weinig pixels: de recordshow had er 10.197"
+
+#: hall-1/drone-show
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.2"
+msgid "Rain and strong wind cancel the show"
+msgstr "Regen en harde wind laten de show niet doorgaan"
+
+#: hall-1/drone-show
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.3"
+msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
+msgstr "Vliegt maar enkele minuten op elke accu, en de vloot heeft onderhoud nodig"
+
+#: hall-1/drone-show
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.drone-show.look"
+msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
+msgstr "Hier staat één toestel op ware grootte, met ernaast de hele show als klein model: een opstijgraster op een veld en 300 toestellen. Ze schrijven de tijd binnen een ring en hergroeperen zich daarna tot een draaiende wereldbol. In het model is elk toestel een lichtpuntje. In de echte show hangt elk lichtje onder een toestel zoals het grote, met vier rotors. Zet daarna het daglicht uit en kijk uit de ramen: daar vliegt de show zelf."
+
+#: hall-1/drone-show
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.drone-show.fact"
+msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
+msgstr "De recordvlucht die bij de opening van de Olympische Winterspelen van 2018 werd getoond, was een vooraf gemaakte opname. Een live vlucht voor het publiek in het stadion was gepland en werd op het laatste moment geschrapt."
+
+#: hall-1/drone-show
+#. People section: what Horst Hörtner did. The names stand above this line.
+msgctxt "piece.drone-show.people.1"
+msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
+msgstr "Directeur van het Ars Electronica Futurelab in Linz. Zijn team en Intel lieten in november 2015 bij Hamburg 100 verlichte drones vliegen."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.night.label"
+msgid "Watch after dark"
+msgstr "Kijk na het donker"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.night.hint"
+msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
+msgstr "In het donker verdwijnen de toestellen, en alleen hun lampjes blijven over om de figuur te tekenen."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.field.label"
+msgid "Stand on the field"
+msgstr "Ga op het veld staan"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.field.hint"
+msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
+msgstr "Elk lichtpunt is een toestel op zijn eigen geplande route. Ze schrijven de tijd en hergroeperen zich dan tot een wereldbol."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.close.label"
+msgid "Fly up to one"
+msgstr "Vlieg naar een drone toe"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.close.hint"
+msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
+msgstr "Elk lichtje hangt onder een kleine quadcopter, die door satellietplaatsbepaling tot op centimeters op zijn plek blijft."
+
 #: hall-1/braille-display
 #. Name of a piece.
 msgctxt "piece.braille-display.name"
@@ -4986,132 +5136,6 @@ msgstr "Het binnenwerk van een braillecel, uit het octrooi van Oleg en Andree Tr
 msgctxt "piece.braille-display.media.patent-1.alt"
 msgid "Cross-section of a box: three upright rods pass through a stack of thin horizontal strips, with coiled wires entering at the left."
 msgstr "Doorsnede van een kastje: drie rechtopstaande staafjes gaan door een stapel dunne horizontale strips, met opgerolde draden die links binnenkomen."
-
-#: hall-1/drone-show
-#. Name of a piece.
-msgctxt "piece.drone-show.name"
-msgid "Drone light show"
-msgstr "Lichtshow met drones"
-
-#: hall-1/drone-show
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.drone-show.origin"
-msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
-msgstr "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 lieten Intel en Ars Electronica Futurelab 100 drones vliegen bij Hamburg, Duitsland"
-
-#: hall-1/drone-show
-#. Where this kind of display stands today.
-msgctxt "piece.drone-show.statusNote"
-msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
-msgstr "Een commerciële dienst. In 2024 stond het record op 10.197 drones, in Shenzhen."
-
-#: hall-1/drone-show
-#. First sentence of the label.
-msgctxt "piece.drone-show.lead"
-msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
-msgstr "Elke pixel is een klein toestel dat een lamp draagt en een vooraf geplande route vliegt."
-
-#: hall-1/drone-show
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.drone-show.how.1"
-msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
-msgstr "Elke drone volgt zijn eigen geplande route en schakelt zijn licht op vaste momenten. Satellietplaatsbepaling, vanaf de grond gecorrigeerd, houdt elke drone tot op centimeters op zijn geplande plek. Zo kunnen enkele honderden lichtpunten een figuur aan de hemel vasthouden en zich daarna herschikken tot de volgende figuur."
-
-#: hall-1/drone-show
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.drone-show.how.2"
-msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
-msgstr "Shows groeiden van 100 drones in 2015 tot 1.218 op de Olympische Winterspelen van 2018, en tot meer dan 10.000 tegen 2024."
-
-#: hall-1/drone-show
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.1"
-msgid "Makes a picture hundreds of metres across with no screen and no structure"
-msgstr "Maakt een beeld van honderden meters breed zonder scherm en zonder constructie"
-
-#: hall-1/drone-show
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.2"
-msgid "Is three-dimensional and visible from a whole city"
-msgstr "Is driedimensionaal en zichtbaar vanuit een hele stad"
-
-#: hall-1/drone-show
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.3"
-msgid "Is quieter and cleaner than fireworks, which it has started to replace"
-msgstr "Is stiller en schoner dan vuurwerk, dat het begint te vervangen"
-
-#: hall-1/drone-show
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.1"
-msgid "Has very few pixels: the record show had 10,197"
-msgstr "Heeft heel weinig pixels: de recordshow had er 10.197"
-
-#: hall-1/drone-show
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.2"
-msgid "Rain and strong wind cancel the show"
-msgstr "Regen en harde wind laten de show niet doorgaan"
-
-#: hall-1/drone-show
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.3"
-msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
-msgstr "Vliegt maar enkele minuten op elke accu, en de vloot heeft onderhoud nodig"
-
-#: hall-1/drone-show
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "Het model is een klein tafereel: een geschilderde hemel bij schemering, een opstijgraster op een veld en 300 toestellen. Ze schrijven de tijd binnen een ring en hergroeperen zich daarna tot een draaiende wereldbol. Zoom in om te zien dat elk lichtje onder een klein toestel met vier rotors hangt. Zet daarna het daglicht uit, want droneshows hebben het donker nodig."
-
-#: hall-1/drone-show
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.drone-show.fact"
-msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
-msgstr "De recordvlucht die bij de opening van de Olympische Winterspelen van 2018 werd getoond, was een vooraf gemaakte opname. Een live vlucht voor het publiek in het stadion was gepland en werd op het laatste moment geschrapt."
-
-#: hall-1/drone-show
-#. People section: what Horst Hörtner did. The names stand above this line.
-msgctxt "piece.drone-show.people.1"
-msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
-msgstr "Directeur van het Ars Electronica Futurelab in Linz. Zijn team en Intel lieten in november 2015 bij Hamburg 100 verlichte drones vliegen."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.night.label"
-msgid "Watch after dark"
-msgstr "Kijk na het donker"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.night.hint"
-msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
-msgstr "In het donker verdwijnen de toestellen, en alleen hun lampjes blijven over om de figuur te tekenen."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "Ga op het veld staan"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "Elk lichtpunt is een toestel op zijn eigen geplande route. Ze schrijven de tijd en hergroeperen zich dan tot een wereldbol."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.close.label"
-msgid "Fly up to one"
-msgstr "Vlieg naar een drone toe"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.close.hint"
-msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
-msgstr "Elk lichtje hangt onder een kleine quadcopter, die door satellietplaatsbepaling tot op centimeters op zijn plek blijft."
 
 #: hall-1/ferrofluid-display
 #. Name of a piece.
@@ -7378,8 +7402,8 @@ msgstr "Blauwe dots die door een stroom worden aangestuurd, slijten nog te snel"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "Vooraan staat één pixel, opengesneden en vele duizenden keren vergroot. Blauw licht stijgt op uit de lampjes op de printplaat. In het linkervakje maken grote dots er rood van. In het middelste vakje maken kleine dots er groen van. Het rechtervakje heeft geen dots, en het blauw gaat erdoorheen. De balk bovenop toont de drie kleuren gemengd, zoals het oog ze ziet."
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "De lens toont één pixel, opengesneden en ongeveer 3000 keer vergroot. Blauw licht stijgt op uit de lampjes op de printplaat. In het linkervakje maken grote dots er rood van. In het middelste vakje maken kleine dots er groen van. Het rechtervakje heeft geen dots, en het blauw gaat erdoorheen. De balk bovenop toont de drie kleuren gemengd, zoals het oog ze ziet."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.
@@ -7807,354 +7831,6 @@ msgctxt "piece.flexible-display.view.back.hint"
 msgid "Behind the picture there is only the film: no lamp, no glass and no frame."
 msgstr "Achter het beeld is alleen de film: geen lamp, geen glas en geen lijst."
 
-#: hall-4/camera-obscura
-#. Name of a piece.
-msgctxt "piece.camera-obscura.name"
-msgid "Camera obscura"
-msgstr "Camera obscura"
-
-#: hall-4/camera-obscura
-#. Other names the piece goes by.
-msgctxt "piece.camera-obscura.aka"
-msgid "Dark chamber, pinhole image"
-msgstr "Donkere kamer, beeld van een gaatjescamera"
-
-#: hall-4/camera-obscura
-#. The date of the piece, as its label gives it.
-msgctxt "piece.camera-obscura.yearText"
-msgid "about 300 BCE"
-msgstr "omstreeks 300 voor Christus"
-
-#: hall-4/camera-obscura
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.camera-obscura.origin"
-msgid "One of the earliest known accounts is in the Mohist Canons, compiled in China, by one dating between the late fourth and the middle of the third century BCE. No inventor is known"
-msgstr "Een van de vroegst bekende beschrijvingen staat in de Mohist Canons, samengesteld in China, volgens één datering tussen het eind van de vierde en het midden van de derde eeuw v.Chr. Er is geen uitvinder bekend"
-
-#: hall-4/camera-obscura
-#. Where this kind of display stands today.
-msgctxt "piece.camera-obscura.statusNote"
-msgid "Built today as a school science project and used by artists. The photographic camera descends from it."
-msgstr "Wordt nu gebouwd als natuurkundeproject op school en gebruikt door kunstenaars. De fotocamera stamt ervan af."
-
-#: hall-4/camera-obscura
-#. First sentence of the label.
-msgctxt "piece.camera-obscura.lead"
-msgid "A small hole in the wall of a dark room lets in light from outside, and the view appears on the opposite wall, upside down."
-msgstr "Een klein gat in de wand van een donkere kamer laat licht van buiten binnen, en het uitzicht verschijnt ondersteboven op de wand tegenover."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.camera-obscura.how.1"
-msgid "Light travels in straight lines. Every point of the scene outside sends light in all directions, but only a narrow bundle from each point passes the hole, and it lands on its own spot on the far wall. The spots together are the picture. All the lines cross in the hole. So what is high outside lands low, and what lies to one side of the hole lands on the other."
-msgstr "Licht gaat in rechte lijnen. Elk punt van het tafereel buiten zendt licht in alle richtingen uit, maar van elk punt komt maar een smalle bundel door het gat, en die valt op een eigen plek op de achterwand. Samen vormen de plekken het beeld. Alle lijnen kruisen elkaar in het gat. Wat buiten hoog is, valt dus laag, en wat aan de ene kant van het gat ligt, valt aan de andere kant."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.camera-obscura.how.2"
-msgid "The size of the hole is a compromise. A small hole gives a sharp picture, because each point outside lights only a small spot, but it lets in little light. A larger hole gives a brighter picture and a more blurred one. A hole that is too small blurs the picture again, because light spreads when it passes a very narrow opening."
-msgstr "De grootte van het gat is een compromis. Een klein gat geeft een scherp beeld, omdat elk punt buiten maar een klein plekje verlicht, maar het laat weinig licht door. Een groter gat geeft een helderder en waziger beeld. Een gat dat te klein is, maakt het beeld weer wazig, omdat licht uitwaaiert als het door een heel nauwe opening gaat."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.camera-obscura.how.3"
-msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "Een lens in de opening verandert de voorwaarden. De opening kan wijd zijn, en de lens brengt het licht van elk punt weer samen in één plek. In een boek gedateerd 1568 of 1569 beschreef de Venetiaan Daniele Barbaro het bolle glas uit de bril van een oude man, in het gat gezet, en een afdekking over een deel van de lens om het beeld duidelijker te maken."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.camera-obscura.how.4"
-msgid "The Mohist Canons say that the shadow is turned over because the light crosses at a point, travelling like arrows shot from a bow. Early in the eleventh century Ibn al-Haytham, writing in Cairo, described candles set in front of an opening into a dark place: each spot of light they cast appears directly opposite one candle. He also studied the crescent that the sun casts through a small hole during an eclipse. The Latin name means dark chamber. The 1911 Encyclopaedia Britannica says Johannes Kepler was the first to use it."
-msgstr "De Mohist Canons zeggen dat de schaduw omgekeerd wordt doordat het licht in een punt kruist, en reist als pijlen die met een boog zijn afgeschoten. Begin elfde eeuw beschreef Ibn al-Haytham, die in Caïro schreef, kaarsen voor een opening naar een donkere ruimte: elke lichtvlek die ze werpen, verschijnt recht tegenover één kaars. Hij bestudeerde ook de sikkel die de zon tijdens een verduistering door een klein gat werpt. De Latijnse naam betekent donkere kamer. Volgens de Encyclopaedia Britannica van 1911 was Johannes Kepler de eerste die hem gebruikte."
-
-#: hall-4/camera-obscura
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.1"
-msgid "Needs no power and has no part that moves or wears out"
-msgstr "Heeft geen stroom nodig en heeft geen onderdeel dat beweegt of slijt"
-
-#: hall-4/camera-obscura
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.2"
-msgid "Shows the scene in its own colours and with all its movement"
-msgstr "Toont het tafereel in zijn eigen kleuren en met al zijn beweging"
-
-#: hall-4/camera-obscura
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.3"
-msgid "Shows near and far things equally sharp when the opening is a bare hole"
-msgstr "Toont dichtbij en veraf even scherp als de opening een kaal gat is"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 1 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.1"
-msgid "Gives a dim picture, because a hole small enough for a sharp picture lets in very little light"
-msgstr "Geeft een zwak beeld, omdat een gat dat klein genoeg is voor een scherp beeld heel weinig licht doorlaat"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 2 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.2"
-msgid "Works only in a darkened room and only while there is light outside"
-msgstr "Werkt alleen in een verduisterde ruimte en alleen zolang het buiten licht is"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 3 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.3"
-msgid "Turns the picture upside down"
-msgstr "Zet het beeld op zijn kop"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 4 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.4"
-msgid "Keeps nothing: the picture is there only while the light is"
-msgstr "Houdt niets vast: het beeld is er alleen zolang het licht er is"
-
-#: hall-4/camera-obscura
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
-msgstr "Het model is een kleine kamer van planken, vanbinnen zwart gemaakt. Het gat zit in de wand die naar de ramen kijkt, en de wand tegenover is een vel dun papier. Daarop staat het uitzicht uit die ramen, ondersteboven: de lucht onderaan, de berg en de stad erboven. Van buitenaf zijn het dak en de dichtstbijzijnde zijwand weggelaten, zodat je naar binnen kunt kijken. Druk op de knop Stap naar binnen om de kamer gesloten en donker te zien. Een messing schijf buiten draait van een klein gat naar een lens en terug: met de lens is het beeld helderder en scherper. Zet dan het daglicht uit. De kamer maakt geen licht, en het beeld verdwijnt met de dag. Alleen de lampen van de stad blijven over, als kleine lichtpuntjes. De lens draait op zijn plaats en blijft daar, want het kleine gat zou te weinig van hun licht binnenlaten."
-
-#: hall-4/camera-obscura
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.camera-obscura.fact"
-msgid "A gap between the leaves of a tree works as the hole of a camera obscura. During a partial eclipse of the sun, the patches of light on the ground under the tree turn into crescents, each one a picture of the sun."
-msgstr "Een opening tussen de bladeren van een boom werkt als het gat van een camera obscura. Tijdens een gedeeltelijke zonsverduistering worden de lichtvlekken op de grond onder de boom sikkels, elk een beeld van de zon."
-
-#: hall-4/camera-obscura
-#. People section: what Mozi did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.1"
-msgid "Taught in China about 430 BCE, and the Mohist school is named after him. Its later members wrote the Canons, which hold an early account of a picture turned over by a small hole."
-msgstr "Gaf omstreeks 430 v.Chr. les in China, en de school van de mohisten is naar hem genoemd. Latere leden ervan schreven de Canons, met een vroege beschrijving van een beeld dat door een klein gat wordt omgekeerd."
-
-#: hall-4/camera-obscura
-#. People section: what Ibn al-Haytham did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.2"
-msgid "Born in Basra about 965, died in Cairo about 1040. In a dark chamber he studied how light passes through an opening, and how the sun in eclipse looks through a small hole."
-msgstr "Geboren in Basra omstreeks 965, gestorven in Caïro omstreeks 1040. In een donkere kamer bestudeerde hij hoe licht door een opening gaat, en hoe de zon tijdens een verduistering eruitziet door een klein gat."
-
-#: hall-4/camera-obscura
-#. People section: what Gemma Frisius did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.3"
-msgid "Physician and instrument maker. He watched the solar eclipse of 24 January 1544 at Leuven in a darkened room, and described the method in his book of 1545, with a drawing."
-msgstr "Arts en instrumentmaker. Hij bekeek de zonsverduistering van 24 januari 1544 in Leuven in een verduisterde kamer, en beschreef de methode in zijn boek van 1545, met een tekening."
-
-#: hall-4/camera-obscura
-#. People section: what Daniele Barbaro did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.4"
-msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "Venetiaans edelman. Zijn boek over perspectief, gedateerd 1568 of 1569, beschrijft een brillenglas in het gat, en een afdekking over een deel van de lens om het beeld duidelijker te maken."
-
-#: hall-4/camera-obscura
-#. People section: what Johannes Kepler did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.5"
-msgid "The 1911 Encyclopaedia Britannica calls him the first to use the name camera obscura. A letter of 1620 tells of his portable dark tent with a lens, for sketching landscapes."
-msgstr "De Encyclopaedia Britannica van 1911 noemt hem de eerste die de naam camera obscura gebruikte. Een brief uit 1620 vertelt over zijn draagbare donkere tent met een lens, om landschappen te schetsen."
-
-#: hall-4/camera-obscura
-#. Note under the People section.
-msgctxt "piece.camera-obscura.note"
-msgid "No inventor is known. The Mohist text speaks of the turned shadow and the crossing light, and does not describe a chamber."
-msgstr "Er is geen uitvinder bekend. De mohistische tekst spreekt over de omgekeerde schaduw en het kruisende licht, en beschrijft geen kamer."
-
-#: hall-4/camera-obscura
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.camera-obscura.view.inside.label"
-msgid "Step inside"
-msgstr "Stap naar binnen"
-
-#: hall-4/camera-obscura
-#. Line shown while the visitor is at that place.
-msgctxt "piece.camera-obscura.view.inside.hint"
-msgid "The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above."
-msgstr "De kamer is gesloten en donker. Het uitzicht uit de ramen ligt ondersteboven op het papier: lucht onder, stad boven."
-
-#: hall-4/camera-obscura
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.camera-obscura.view.hole.label"
-msgid "Go close to the hole"
-msgstr "Ga dicht bij het gat"
-
-#: hall-4/camera-obscura
-#. Line shown while the visitor is at that place.
-msgctxt "piece.camera-obscura.view.hole.hint"
-msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
-msgstr "Een messing schijf draait tussen een klein gat en een lens. De lens heeft de wijdere opening, dus hij laat meer licht door."
-
-#: hall-4/shadow-play
-#. Name of a piece.
-msgctxt "piece.shadow-play.name"
-msgid "Shadow play"
-msgstr "Schimmenspel"
-
-#: hall-4/shadow-play
-#. Other names the piece goes by.
-msgctxt "piece.shadow-play.aka"
-msgid "Shadow theatre, shadow puppets"
-msgstr "Schaduwtheater, schaduwpoppen"
-
-#: hall-4/shadow-play
-#. The date of the piece, as its label gives it.
-msgctxt "piece.shadow-play.yearText"
-msgid "about 1000 CE or earlier"
-msgstr "omstreeks 1000 n.Chr. of eerder"
-
-#: hall-4/shadow-play
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.shadow-play.origin"
-msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
-msgstr "Ongeveer duizend jaar geleden vastgelegd op Java en in China. Waar het begon, en hoeveel ouder het is, staat niet vast. Er is geen uitvinder bekend"
-
-#: hall-4/shadow-play
-#. Where this kind of display stands today.
-msgctxt "piece.shadow-play.statusNote"
-msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
-msgstr "Wordt nu opgevoerd in Indonesië, China, Turkije en andere landen. UNESCO heeft wayang, het Chinese schimmenspel en Karagöz op de lijst van immaterieel cultureel erfgoed staan."
-
-#: hall-4/shadow-play
-#. First sentence of the label.
-msgctxt "piece.shadow-play.lead"
-msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
-msgstr "Een lamp schijnt van achteren op een doek, en platte figuren die ertussen worden gehouden, werpen de schaduwen waar het publiek naar kijkt."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.shadow-play.how.1"
-msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
-msgstr "Het scherm is dun doek, gespannen in een frame, en erachter brandt één lamp. De poppenspeler houdt platte figuren aan stokjes tussen de lamp en het doek. Waar een figuur het licht tegenhoudt, blijft het doek donker, en het publiek aan de andere kant ziet de omtrek. Gaten in een figuur laten het licht door en tekenen een oog, een veer of het patroon van een kledingstuk als heldere lijnen."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.shadow-play.how.2"
-msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
-msgstr "De afstand doet de rest. Een figuur tegen het doek werpt een schaduw van zijn eigen grootte, met een scherpe rand. Hoe verder van het doek, hoe groter de schaduw. De rand wordt ook zacht, omdat een vlam geen punt is: naast de volle schaduw ligt een band die een deel van de vlam nog bereikt. Een vlam beweegt bovendien, dus de schaduwen staan nooit helemaal stil."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.shadow-play.how.3"
-msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
-msgstr "Op Java en Bali heet het theater wayang kulit. De figuren zijn van buffelhuid, geperforeerd en beschilderd, en één poppenspeler, de dalang, bespeelt ze allemaal bij een kokosolielamp, tegenwoordig meestal een elektrische. Chinese figuren worden uit gekleurd leer of papier gesneden, met twaalf tot vierentwintig beweegbare gewrichten. In het Turkse theater, genoemd naar zijn held Karagöz, wordt de huid bewerkt tot er licht doorheen valt en daarna gekleurd, zodat de schaduwen kleur hebben."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.shadow-play.how.4"
-msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
-msgstr "Waar het begon en hoe oud het is, staat niet vast. Eén encyclopedie noemt China en de eilanden Java en Bali als waarschijnlijke plaatsen. Een andere noemt India, of Centraal-Azië en China, meer dan tweeduizend jaar geleden. Wat is vastgelegd, is later. Een Javaans gedicht uit de elfde eeuw beschrijft een leren schaduwfiguur, en de eerste duidelijke vermelding in China stamt uit de Noordelijke Song-dynastie, 960 tot 1127. De oudste bewaarde teksten van het Arabische schaduwtheater zijn drie stukken van Ibn Daniyal, die zich in Caïro vestigde en omstreeks 1311 stierf. Karagöz zou voor het eerst zijn gespeeld in Egypte, voor de Ottomaanse sultan Selim I, die regeerde van 1512 tot 1520."
-
-#: hall-4/shadow-play
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.1"
-msgid "Needs only a lamp, a cloth and figures that one person can carry"
-msgstr "Heeft alleen een lamp, een doek en figuren nodig die één persoon kan dragen"
-
-#: hall-4/shadow-play
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.2"
-msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
-msgstr "Verandert de grootte van een figuur in een oogwenk, door de figuur tussen doek en lamp te verplaatsen"
-
-#: hall-4/shadow-play
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.3"
-msgid "Lets one performer work a whole cast of figures"
-msgstr "Laat één speler alle figuren van een stuk bespelen"
-
-#: hall-4/shadow-play
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.1"
-msgid "Shows outlines only: whatever is not cut through the figure is not seen"
-msgstr "Toont alleen omtrekken: wat niet uit de figuur is gesneden, is niet te zien"
-
-#: hall-4/shadow-play
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.2"
-msgid "Needs darkness on the side of the audience"
-msgstr "Heeft duisternis nodig aan de kant van het publiek"
-
-#: hall-4/shadow-play
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.3"
-msgid "Depends on a living performer, and has to compete with television and video for its audience"
-msgstr "Hangt af van een levende speler, en moet met televisie en video om zijn publiek concurreren"
-
-#: hall-4/shadow-play
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. From the front you see only their shadows. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. By day the shadows are pale, so switch the daylight off. Then press the Go behind the screen button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "Het model toont een doek in een houten frame, met een olielamp die erachter hangt. Drie platte figuren staan op stokjes tussen de lamp en het doek: een boom, een hert en een vogel. Van voren zie je alleen hun schaduwen. De boom en het hert worden tegen het doek gehouden, dus hun schaduwen zijn scherp. De vogel komt dicht langs het doek en gaat dan terug naar de lamp: zijn schaduw wordt groot en zacht, en het hert heft zijn kop. Kijk hoe de randen trillen met de vlam. Overdag zijn de schaduwen bleek, dus zet het daglicht uit. Druk dan op de knop Ga achter het scherm om de figuren zelf te zien, geperforeerd en beschilderd. Elke minuut sluit het irisdiafragma, verschijnt een titelkaart ter nagedachtenis aan Lotte Reiniger, en een tweede bedrijf speelt in zwart karton onder blauw licht, zoals de getinte kopieën van haar tijd de nacht lieten zien."
-
-#: hall-4/shadow-play
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.shadow-play.fact"
-msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
-msgstr "Op Java heeft de lamp een eigen naam, de blencong, en een eigen hoeder: een toneelassistent verzorgt de vlam zodat de schaduwen op het scherm helder blijven. Bij veel voorstellingen heeft elektrisch licht nu zijn plaats ingenomen."
-
-#: hall-4/shadow-play
-#. People section: what Ibn Daniyal did. The names stand above this line.
-msgctxt "piece.shadow-play.people.1"
-msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
-msgstr "Oogarts, geboren in Mosul in 1248. Hij vestigde zich in Caïro en schreef daar drie schimmenspelen. Een studie in Muqarnas noemt ze de enige toneelstukken uit die tijd die op schrift bewaard zijn gebleven."
-
-#: hall-4/shadow-play
-#. People section: what François Dominique Séraphin did. The names stand above this line.
-msgctxt "piece.shadow-play.people.2"
-msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
-msgstr "Opende een schimmentheater in Versailles en verhuisde het in 1784 naar Parijs, al laat Britannica hem in 1776 in Parijs beginnen. Zijn Franse stukken werden aangekondigd als ombres chinoises, Chinese schaduwen, een handelsnaam."
-
-#: hall-4/shadow-play
-#. People section: what Henri Rivière did. The names stand above this line.
-msgctxt "piece.shadow-play.people.3"
-msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
-msgstr "Werkte met maximaal twintig assistenten aan de schimmenspelen van cabaret Le Chat Noir in Parijs, dat er tussen 1885 en 1896 45 opvoerde. Vanaf 1887 waren de figuren van zink."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.4"
-msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
-msgstr "Regisseerde in Duitsland De avonturen van prins Achmed (1926), de oudste bewaarde lange animatiefilm, met figuren van zwart karton en lood waarvan de ledematen met draadscharniertjes vastzaten."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
-msgid "The second act on this cloth is cut in her manner."
-msgstr "Het tweede bedrijf op dit doek is op haar manier geknipt."
-
-#: hall-4/shadow-play
-#. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.6"
-msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
-msgstr "Amerikaanse kunstenaar, bekend om silhouetten die uit zwart papier zijn geknipt. Sinds 2004 maakt zij films waarin gelede papieren poppen, met de hand aan stokjes bewogen, verhalen over de slavernij in Amerika naspelen."
-
-#: hall-4/shadow-play
-#. Note under the People section.
-msgctxt "piece.shadow-play.note"
-msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
-msgstr "Voor wayang, het Chinese schimmentheater en Karagöz is geen uitvinder vastgelegd. Op Java is het ambacht doorgegeven binnen families van poppenspelers, muzikanten en poppenmakers."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.audience.label"
-msgid "Sit with the audience"
-msgstr "Ga bij het publiek zitten"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.audience.hint"
-msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
-msgstr "Alleen schaduwen bereiken deze kant. Tegen het doek is een figuur klein en scherp. Bij de lamp wordt hij groot en wazig."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.behind.label"
-msgid "Sit by the puppeteer"
-msgstr "Zit bij de poppenspeler"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.behind.hint"
-msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
-msgstr "Een deel van het publiek zat aan deze kant, en keek naar de poppenspeler, de lamp en de beschilderde figuren."
-
 #: hall-4/magic-lantern
 #. Name of a piece.
 msgctxt "piece.magic-lantern.name"
@@ -8292,6 +7968,168 @@ msgstr "Ga dicht bij het plaatje"
 msgctxt "piece.magic-lantern.view.slide.hint"
 msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
 msgstr "Het plaatje is klein en ondersteboven geschilderd. De lens zet het rechtop en maakt het groot op het laken."
+
+#: hall-4/eidophor
+#. Name of a piece.
+msgctxt "piece.eidophor.name"
+msgid "Eidophor"
+msgstr "Eidophor"
+
+#: hall-4/eidophor
+#. Other names the piece goes by.
+msgctxt "piece.eidophor.aka"
+msgid "Oil film projector"
+msgstr "Oliefilmprojector"
+
+#: hall-4/eidophor
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.eidophor.origin"
+msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
+msgstr "Fritz Fischer, ETH Zürich, Zwitserland. Eerste prototype in werking in 1944"
+
+#: hall-4/eidophor
+#. Where this kind of display stands today.
+msgctxt "piece.eidophor.statusNote"
+msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
+msgstr "Gebruikt voor schermen in arena’s en in controlekamers tot vloeibaarkristal- en microspiegelprojectoren het in de jaren 1990 vervingen."
+
+#: hall-4/eidophor
+#. First sentence of the label.
+msgctxt "piece.eidophor.lead"
+msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
+msgstr "De Eidophor, een televisieprojector die fel genoeg was voor een bioscoopscherm, schreef met een elektronenstraal rimpels in een laagje olie."
+
+#: hall-4/eidophor
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.eidophor.how.1"
+msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
+msgstr "Een krachtige lamp schijnt op een rooster van spiegelende staven. De staven weerkaatsen het licht omlaag op een langzaam draaiende spiegel met een dun laagje olie. Als de olie glad is, gaat het licht recht terug naar de staven en verlaat het de machine nooit."
+
+#: hall-4/eidophor
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.eidophor.how.2"
+msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
+msgstr "Een elektronenstraal tast de olie af en laat een patroon van elektrische lading achter, dat het oppervlak doet rimpelen. Gerimpelde olie buigt het licht een beetje af. Op de terugweg gaat dat licht tussen de staven door, door de lens en op het scherm. Hoe dieper de rimpel, hoe helderder de plek."
+
+#: hall-4/eidophor
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.1"
+msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
+msgstr "Haalt zijn helderheid uit een lamp, niet uit een gloeiende buis, en dat is genoeg voor een bioscoop of een stadion"
+
+#: hall-4/eidophor
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.2"
+msgid "Was decades ahead of any alternative for large-screen video"
+msgstr "Was elk alternatief voor video op groot scherm tientallen jaren voor"
+
+#: hall-4/eidophor
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.1"
+msgid "Was the size of a wardrobe and needed a vacuum pump"
+msgstr "Was zo groot als een kledingkast en had een vacuümpomp nodig"
+
+#: hall-4/eidophor
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.2"
+msgid "Needed engineers to set it up, and industrial three-phase power"
+msgstr "Had technici nodig om hem op te stellen, en industriële driefasenstroom"
+
+#: hall-4/eidophor
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.3"
+msgid "Showed any dust or contamination in the oil on the screen"
+msgstr "Toonde elk stofje en elke verontreiniging in de olie op het scherm"
+
+#: hall-4/eidophor
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.eidophor.look"
+msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
+msgstr "Het model toont de machine zonder panelen. Volg het licht van het lamphuis links naar de staven. Het gaat omlaag naar de schaal met olie, die onder een glazen stolp draait, en weer omhoog door de lens. De bovenste spiegel stuurt het dan naar het kleine scherm."
+
+#: hall-4/eidophor
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.eidophor.fact"
+msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
+msgstr "Drie Eidophors werkten achter de grote schermen van de Apollo Mission Control-zaal in Houston. NASA beschrijft ze als het belangrijkste middel om video op het grote scherm voor de vluchtleiders te krijgen."
+
+#: hall-4/eidophor
+#. People section: what Fritz Fischer did. The names stand above this line.
+msgctxt "piece.eidophor.people.1"
+msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
+msgstr "Vroeg in november 1939 aan de ETH Zürich octrooi aan op de projector. Volgens een verslag uit 1953 werkte het eerste prototype in 1944."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.screen.label"
+msgid "Watch the screen"
+msgstr "Kijk naar het scherm"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.screen.hint"
+msgid "The audience saw only this: a television picture bright enough for a large hall."
+msgstr "Het publiek zag alleen dit: een televisiebeeld dat fel genoeg was voor een grote zaal."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.oil.label"
+msgid "Go close to the oil"
+msgstr "Ga dicht bij de olie"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.oil.hint"
+msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
+msgstr "Een laagje olie op een draaiende spiegel. De elektronenstraal maakt er deukjes in, en alleen licht dat door een deukje is afgebogen, komt langs de staven."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.prototype.caption"
+msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
+msgstr "Het tweede prototype van de Eidophor, de televisieprojector voor groot scherm, omstreeks 1948. De beschrijving van de ETH-bibliotheek noemt de beeldbuis, de Eidophor-cassette, de schlierenoptiek, een hoogvacuümpomp en een koelmachine."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.prototype.alt"
+msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
+msgstr "Zwart-witfoto van een machine die een kamer vult: rekken met elektronica links, buizen, pompen en meters rechts, een hoge zuil in het midden."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.mission-control.caption"
+msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
+msgstr "Mission Control in Houston op 22 juli 1969, tijdens de terugkeer van Apollo 11. De bestandspagina geeft aan dat het grote beeld vooraan in de zaal een display van een Eidophor is."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.mission-control.alt"
+msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
+msgstr "Een schemerige controlekamer. Vluchtleiders, van achteren gezien, zitten aan consoles met kleine schermen, met hun gezicht naar een wand waar een groot geprojecteerd beeld figuren op de maan toont."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.machine.caption"
+msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
+msgstr "Een Eidophor-projector met zijn voeding en zijn projectielens, van opzij gezien. Eén paneel staat open en toont het binnenwerk."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.machine.alt"
+msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
+msgstr "Een hoge blauwgrijze kast met het opschrift Eidophor, met een bedieningspaneel met schakelaars en meters, een open vak en een grote zwarte lensbuis op vloerhoogte."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.patent-1.caption"
+msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
+msgstr "De Eidophor, uit het Amerikaanse octrooi van Fritz Fischer van 1945. Een elektronenstraal schrijft op een laagje vloeistof dat op een draaiende plaat wordt rondgevoerd, en licht van een lamp gaat op weg naar het scherm door dat laagje."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.patent-1.alt"
+msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
+msgstr "Lijntekeningen: een glazen vat met twee schuine elektronenkanonnen boven een ronde schaal, een lichtweg die erdoorheen omhoog loopt naar een spiegel en een scherm, en een draaitafel."
 
 #: hall-4/liquid-crystal
 #. Name of a piece.
@@ -8454,6 +8292,180 @@ msgstr "De gedraaide cel, uit het octrooi van James Fergason van 1973. De tweede
 msgctxt "piece.liquid-crystal.media.patent-1.alt"
 msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
 msgstr "Lijntekeningen: een cel in doorsnede aangesloten op een batterij, twee platen met lijnen in gekruiste richtingen, en een vierkante cel tussen twee schijven voor een lichtbron."
+
+#: hall-4/camera-obscura
+#. Name of a piece.
+msgctxt "piece.camera-obscura.name"
+msgid "Camera obscura"
+msgstr "Camera obscura"
+
+#: hall-4/camera-obscura
+#. Other names the piece goes by.
+msgctxt "piece.camera-obscura.aka"
+msgid "Dark chamber, pinhole image"
+msgstr "Donkere kamer, beeld van een gaatjescamera"
+
+#: hall-4/camera-obscura
+#. The date of the piece, as its label gives it.
+msgctxt "piece.camera-obscura.yearText"
+msgid "about 300 BCE"
+msgstr "omstreeks 300 voor Christus"
+
+#: hall-4/camera-obscura
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.camera-obscura.origin"
+msgid "One of the earliest known accounts is in the Mohist Canons, compiled in China, by one dating between the late fourth and the middle of the third century BCE. No inventor is known"
+msgstr "Een van de vroegst bekende beschrijvingen staat in de Mohist Canons, samengesteld in China, volgens één datering tussen het eind van de vierde en het midden van de derde eeuw v.Chr. Er is geen uitvinder bekend"
+
+#: hall-4/camera-obscura
+#. Where this kind of display stands today.
+msgctxt "piece.camera-obscura.statusNote"
+msgid "Built today as a school science project and used by artists. The photographic camera descends from it."
+msgstr "Wordt nu gebouwd als natuurkundeproject op school en gebruikt door kunstenaars. De fotocamera stamt ervan af."
+
+#: hall-4/camera-obscura
+#. First sentence of the label.
+msgctxt "piece.camera-obscura.lead"
+msgid "A small hole in the wall of a dark room lets in light from outside, and the view appears on the opposite wall, upside down."
+msgstr "Een klein gat in de wand van een donkere kamer laat licht van buiten binnen, en het uitzicht verschijnt ondersteboven op de wand tegenover."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.camera-obscura.how.1"
+msgid "Light travels in straight lines. Every point of the scene outside sends light in all directions, but only a narrow bundle from each point passes the hole, and it lands on its own spot on the far wall. The spots together are the picture. All the lines cross in the hole. So what is high outside lands low, and what lies to one side of the hole lands on the other."
+msgstr "Licht gaat in rechte lijnen. Elk punt van het tafereel buiten zendt licht in alle richtingen uit, maar van elk punt komt maar een smalle bundel door het gat, en die valt op een eigen plek op de achterwand. Samen vormen de plekken het beeld. Alle lijnen kruisen elkaar in het gat. Wat buiten hoog is, valt dus laag, en wat aan de ene kant van het gat ligt, valt aan de andere kant."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.camera-obscura.how.2"
+msgid "The size of the hole is a compromise. A small hole gives a sharp picture, because each point outside lights only a small spot, but it lets in little light. A larger hole gives a brighter picture and a more blurred one. A hole that is too small blurs the picture again, because light spreads when it passes a very narrow opening."
+msgstr "De grootte van het gat is een compromis. Een klein gat geeft een scherp beeld, omdat elk punt buiten maar een klein plekje verlicht, maar het laat weinig licht door. Een groter gat geeft een helderder en waziger beeld. Een gat dat te klein is, maakt het beeld weer wazig, omdat licht uitwaaiert als het door een heel nauwe opening gaat."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.camera-obscura.how.3"
+msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
+msgstr "Een lens in de opening verandert de voorwaarden. De opening kan wijd zijn, en de lens brengt het licht van elk punt weer samen in één plek. In een boek gedateerd 1568 of 1569 beschreef de Venetiaan Daniele Barbaro het bolle glas uit de bril van een oude man, in het gat gezet, en een afdekking over een deel van de lens om het beeld duidelijker te maken."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.camera-obscura.how.4"
+msgid "The Mohist Canons say that the shadow is turned over because the light crosses at a point, travelling like arrows shot from a bow. Early in the eleventh century Ibn al-Haytham, writing in Cairo, described candles set in front of an opening into a dark place: each spot of light they cast appears directly opposite one candle. He also studied the crescent that the sun casts through a small hole during an eclipse. The Latin name means dark chamber. The 1911 Encyclopaedia Britannica says Johannes Kepler was the first to use it."
+msgstr "De Mohist Canons zeggen dat de schaduw omgekeerd wordt doordat het licht in een punt kruist, en reist als pijlen die met een boog zijn afgeschoten. Begin elfde eeuw beschreef Ibn al-Haytham, die in Caïro schreef, kaarsen voor een opening naar een donkere ruimte: elke lichtvlek die ze werpen, verschijnt recht tegenover één kaars. Hij bestudeerde ook de sikkel die de zon tijdens een verduistering door een klein gat werpt. De Latijnse naam betekent donkere kamer. Volgens de Encyclopaedia Britannica van 1911 was Johannes Kepler de eerste die hem gebruikte."
+
+#: hall-4/camera-obscura
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.1"
+msgid "Needs no power and has no part that moves or wears out"
+msgstr "Heeft geen stroom nodig en heeft geen onderdeel dat beweegt of slijt"
+
+#: hall-4/camera-obscura
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.2"
+msgid "Shows the scene in its own colours and with all its movement"
+msgstr "Toont het tafereel in zijn eigen kleuren en met al zijn beweging"
+
+#: hall-4/camera-obscura
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.3"
+msgid "Shows near and far things equally sharp when the opening is a bare hole"
+msgstr "Toont dichtbij en veraf even scherp als de opening een kaal gat is"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.1"
+msgid "Gives a dim picture, because a hole small enough for a sharp picture lets in very little light"
+msgstr "Geeft een zwak beeld, omdat een gat dat klein genoeg is voor een scherp beeld heel weinig licht doorlaat"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.2"
+msgid "Works only in a darkened room and only while there is light outside"
+msgstr "Werkt alleen in een verduisterde ruimte en alleen zolang het buiten licht is"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.3"
+msgid "Turns the picture upside down"
+msgstr "Zet het beeld op zijn kop"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.4"
+msgid "Keeps nothing: the picture is there only while the light is"
+msgstr "Houdt niets vast: het beeld is er alleen zolang het licht er is"
+
+#: hall-4/camera-obscura
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.camera-obscura.look"
+msgid "This is a dark room with a small hole in one wall. On the wall opposite lies the view outside, upside down: the sky at the bottom, the ground at the top. In the hall, that view is the hall itself. On the page of the piece it is the mountain and the town, and there the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only what gives its own light stays, such as the lamps of the town. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "Dit is een donkere kamer met een klein gat in één wand. Op de wand ertegenover staat het uitzicht buiten, ondersteboven: de lucht onderaan, de grond bovenaan. In de zaal is dat uitzicht de zaal zelf. Op de pagina van het object zijn het de berg en de stad, en daar zijn het dak en de dichtstbijzijnde zijwand weggelaten, zodat je naar binnen kunt kijken. Druk op de knop Stap naar binnen om de kamer gesloten en donker te zien. Een messing schijf draait van een klein gat naar een lens en terug: met de lens is het beeld helderder en scherper. Zet dan het daglicht uit. De kamer maakt geen licht, en het beeld verdwijnt met de dag. Alleen wat zelf licht geeft blijft over, zoals de lampen van de stad. De lens draait op zijn plaats en blijft daar, want het kleine gat zou te weinig van hun licht binnenlaten."
+
+#: hall-4/camera-obscura
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.camera-obscura.fact"
+msgid "A gap between the leaves of a tree works as the hole of a camera obscura. During a partial eclipse of the sun, the patches of light on the ground under the tree turn into crescents, each one a picture of the sun."
+msgstr "Een opening tussen de bladeren van een boom werkt als het gat van een camera obscura. Tijdens een gedeeltelijke zonsverduistering worden de lichtvlekken op de grond onder de boom sikkels, elk een beeld van de zon."
+
+#: hall-4/camera-obscura
+#. People section: what Mozi did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.1"
+msgid "Taught in China about 430 BCE, and the Mohist school is named after him. Its later members wrote the Canons, which hold an early account of a picture turned over by a small hole."
+msgstr "Gaf omstreeks 430 v.Chr. les in China, en de school van de mohisten is naar hem genoemd. Latere leden ervan schreven de Canons, met een vroege beschrijving van een beeld dat door een klein gat wordt omgekeerd."
+
+#: hall-4/camera-obscura
+#. People section: what Ibn al-Haytham did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.2"
+msgid "Born in Basra about 965, died in Cairo about 1040. In a dark chamber he studied how light passes through an opening, and how the sun in eclipse looks through a small hole."
+msgstr "Geboren in Basra omstreeks 965, gestorven in Caïro omstreeks 1040. In een donkere kamer bestudeerde hij hoe licht door een opening gaat, en hoe de zon tijdens een verduistering eruitziet door een klein gat."
+
+#: hall-4/camera-obscura
+#. People section: what Gemma Frisius did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.3"
+msgid "Physician and instrument maker. He watched the solar eclipse of 24 January 1544 at Leuven in a darkened room, and described the method in his book of 1545, with a drawing."
+msgstr "Arts en instrumentmaker. Hij bekeek de zonsverduistering van 24 januari 1544 in Leuven in een verduisterde kamer, en beschreef de methode in zijn boek van 1545, met een tekening."
+
+#: hall-4/camera-obscura
+#. People section: what Daniele Barbaro did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.4"
+msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
+msgstr "Venetiaans edelman. Zijn boek over perspectief, gedateerd 1568 of 1569, beschrijft een brillenglas in het gat, en een afdekking over een deel van de lens om het beeld duidelijker te maken."
+
+#: hall-4/camera-obscura
+#. People section: what Johannes Kepler did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.5"
+msgid "The 1911 Encyclopaedia Britannica calls him the first to use the name camera obscura. A letter of 1620 tells of his portable dark tent with a lens, for sketching landscapes."
+msgstr "De Encyclopaedia Britannica van 1911 noemt hem de eerste die de naam camera obscura gebruikte. Een brief uit 1620 vertelt over zijn draagbare donkere tent met een lens, om landschappen te schetsen."
+
+#: hall-4/camera-obscura
+#. Note under the People section.
+msgctxt "piece.camera-obscura.note"
+msgid "No inventor is known. The Mohist text speaks of the turned shadow and the crossing light, and does not describe a chamber."
+msgstr "Er is geen uitvinder bekend. De mohistische tekst spreekt over de omgekeerde schaduw en het kruisende licht, en beschrijft geen kamer."
+
+#: hall-4/camera-obscura
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.camera-obscura.view.inside.label"
+msgid "Step inside"
+msgstr "Stap naar binnen"
+
+#: hall-4/camera-obscura
+#. Line shown while the visitor is at that place.
+msgctxt "piece.camera-obscura.view.inside.hint"
+msgid "The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above."
+msgstr "De kamer is gesloten en donker. Het uitzicht buiten ligt ondersteboven op de wand: lucht onder, grond boven."
+
+#: hall-4/camera-obscura
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.camera-obscura.view.hole.label"
+msgid "Go close to the hole"
+msgstr "Ga dicht bij het gat"
+
+#: hall-4/camera-obscura
+#. Line shown while the visitor is at that place.
+msgctxt "piece.camera-obscura.view.hole.hint"
+msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
+msgstr "Een messing schijf draait tussen een klein gat en een lens. De lens heeft de wijdere opening, dus hij laat meer licht door."
 
 #: hall-4/hidden-lcd
 #. Name of a piece.
@@ -8827,6 +8839,180 @@ msgctxt "piece.micromirror.media.patent-1.alt"
 msgid "Three line drawings of one square plate with four small holes, joined to its frame at a corner: in perspective over a hollow, in cross-section, and from above."
 msgstr "Drie lijntekeningen van één vierkant plaatje met vier gaatjes, op een hoek aan zijn frame vastgemaakt: in perspectief boven een holte, in doorsnede en van bovenaf."
 
+#: hall-4/shadow-play
+#. Name of a piece.
+msgctxt "piece.shadow-play.name"
+msgid "Shadow play"
+msgstr "Schimmenspel"
+
+#: hall-4/shadow-play
+#. Other names the piece goes by.
+msgctxt "piece.shadow-play.aka"
+msgid "Shadow theatre, shadow puppets"
+msgstr "Schaduwtheater, schaduwpoppen"
+
+#: hall-4/shadow-play
+#. The date of the piece, as its label gives it.
+msgctxt "piece.shadow-play.yearText"
+msgid "about 1000 CE or earlier"
+msgstr "omstreeks 1000 n.Chr. of eerder"
+
+#: hall-4/shadow-play
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.shadow-play.origin"
+msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
+msgstr "Ongeveer duizend jaar geleden vastgelegd op Java en in China. Waar het begon, en hoeveel ouder het is, staat niet vast. Er is geen uitvinder bekend"
+
+#: hall-4/shadow-play
+#. Where this kind of display stands today.
+msgctxt "piece.shadow-play.statusNote"
+msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
+msgstr "Wordt nu opgevoerd in Indonesië, China, Turkije en andere landen. UNESCO heeft wayang, het Chinese schimmenspel en Karagöz op de lijst van immaterieel cultureel erfgoed staan."
+
+#: hall-4/shadow-play
+#. First sentence of the label.
+msgctxt "piece.shadow-play.lead"
+msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
+msgstr "Een lamp schijnt van achteren op een doek, en platte figuren die ertussen worden gehouden, werpen de schaduwen waar het publiek naar kijkt."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.shadow-play.how.1"
+msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
+msgstr "Het scherm is dun doek, gespannen in een frame, en erachter brandt één lamp. De poppenspeler houdt platte figuren aan stokjes tussen de lamp en het doek. Waar een figuur het licht tegenhoudt, blijft het doek donker, en het publiek aan de andere kant ziet de omtrek. Gaten in een figuur laten het licht door en tekenen een oog, een veer of het patroon van een kledingstuk als heldere lijnen."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.shadow-play.how.2"
+msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
+msgstr "De afstand doet de rest. Een figuur tegen het doek werpt een schaduw van zijn eigen grootte, met een scherpe rand. Hoe verder van het doek, hoe groter de schaduw. De rand wordt ook zacht, omdat een vlam geen punt is: naast de volle schaduw ligt een band die een deel van de vlam nog bereikt. Een vlam beweegt bovendien, dus de schaduwen staan nooit helemaal stil."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.shadow-play.how.3"
+msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
+msgstr "Op Java en Bali heet het theater wayang kulit. De figuren zijn van buffelhuid, geperforeerd en beschilderd, en één poppenspeler, de dalang, bespeelt ze allemaal bij een kokosolielamp, tegenwoordig meestal een elektrische. Chinese figuren worden uit gekleurd leer of papier gesneden, met twaalf tot vierentwintig beweegbare gewrichten. In het Turkse theater, genoemd naar zijn held Karagöz, wordt de huid bewerkt tot er licht doorheen valt en daarna gekleurd, zodat de schaduwen kleur hebben."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.shadow-play.how.4"
+msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
+msgstr "Waar het begon en hoe oud het is, staat niet vast. Eén encyclopedie noemt China en de eilanden Java en Bali als waarschijnlijke plaatsen. Een andere noemt India, of Centraal-Azië en China, meer dan tweeduizend jaar geleden. Wat is vastgelegd, is later. Een Javaans gedicht uit de elfde eeuw beschrijft een leren schaduwfiguur, en de eerste duidelijke vermelding in China stamt uit de Noordelijke Song-dynastie, 960 tot 1127. De oudste bewaarde teksten van het Arabische schaduwtheater zijn drie stukken van Ibn Daniyal, die zich in Caïro vestigde en omstreeks 1311 stierf. Karagöz zou voor het eerst zijn gespeeld in Egypte, voor de Ottomaanse sultan Selim I, die regeerde van 1512 tot 1520."
+
+#: hall-4/shadow-play
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.1"
+msgid "Needs only a lamp, a cloth and figures that one person can carry"
+msgstr "Heeft alleen een lamp, een doek en figuren nodig die één persoon kan dragen"
+
+#: hall-4/shadow-play
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.2"
+msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
+msgstr "Verandert de grootte van een figuur in een oogwenk, door de figuur tussen doek en lamp te verplaatsen"
+
+#: hall-4/shadow-play
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.3"
+msgid "Lets one performer work a whole cast of figures"
+msgstr "Laat één speler alle figuren van een stuk bespelen"
+
+#: hall-4/shadow-play
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.1"
+msgid "Shows outlines only: whatever is not cut through the figure is not seen"
+msgstr "Toont alleen omtrekken: wat niet uit de figuur is gesneden, is niet te zien"
+
+#: hall-4/shadow-play
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.2"
+msgid "Needs darkness on the side of the audience"
+msgstr "Heeft duisternis nodig aan de kant van het publiek"
+
+#: hall-4/shadow-play
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.3"
+msgid "Depends on a living performer, and has to compete with television and video for its audience"
+msgstr "Hangt af van een levende speler, en moet met televisie en video om zijn publiek concurreren"
+
+#: hall-4/shadow-play
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.shadow-play.look"
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "Het model toont een doek in een houten frame, met een olielamp die erachter hangt. Drie platte figuren staan op stokjes tussen de lamp en het doek: een boom, een hert en een vogel. De andere figuren wachten in rijen aan beide kanten, en de poppenspeler zit onder de lamp. Van voren zie je alleen de schaduwen van de figuren. De boom en het hert worden tegen het doek gehouden, dus hun schaduwen zijn scherp. De vogel komt dicht langs het doek en gaat dan terug naar de lamp: zijn schaduw wordt groot en zacht, en het hert heft zijn kop. Kijk hoe de randen trillen met de vlam. Maakt het daglicht de schaduwen bleek, zet het dan uit. Druk dan op de knop Zit bij de poppenspeler om de figuren zelf te zien, geperforeerd en beschilderd. Elke minuut sluit het irisdiafragma, verschijnt een titelkaart ter nagedachtenis aan Lotte Reiniger, en een tweede bedrijf speelt in zwart karton onder blauw licht, zoals de getinte kopieën van haar tijd de nacht lieten zien."
+
+#: hall-4/shadow-play
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.shadow-play.fact"
+msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
+msgstr "Op Java heeft de lamp een eigen naam, de blencong, en een eigen hoeder: een toneelassistent verzorgt de vlam zodat de schaduwen op het scherm helder blijven. Bij veel voorstellingen heeft elektrisch licht nu zijn plaats ingenomen."
+
+#: hall-4/shadow-play
+#. People section: what Ibn Daniyal did. The names stand above this line.
+msgctxt "piece.shadow-play.people.1"
+msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
+msgstr "Oogarts, geboren in Mosul in 1248. Hij vestigde zich in Caïro en schreef daar drie schimmenspelen. Een studie in Muqarnas noemt ze de enige toneelstukken uit die tijd die op schrift bewaard zijn gebleven."
+
+#: hall-4/shadow-play
+#. People section: what François Dominique Séraphin did. The names stand above this line.
+msgctxt "piece.shadow-play.people.2"
+msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
+msgstr "Opende een schimmentheater in Versailles en verhuisde het in 1784 naar Parijs, al laat Britannica hem in 1776 in Parijs beginnen. Zijn Franse stukken werden aangekondigd als ombres chinoises, Chinese schaduwen, een handelsnaam."
+
+#: hall-4/shadow-play
+#. People section: what Henri Rivière did. The names stand above this line.
+msgctxt "piece.shadow-play.people.3"
+msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
+msgstr "Werkte met maximaal twintig assistenten aan de schimmenspelen van cabaret Le Chat Noir in Parijs, dat er tussen 1885 en 1896 45 opvoerde. Vanaf 1887 waren de figuren van zink."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.4"
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "Regisseerde in Duitsland De avonturen van prins Achmed (1926), de oudste bewaarde lange animatiefilm, met figuren van zwart karton en lood waarvan de ledematen met draadscharniertjes vastzaten."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "Het tweede bedrijf op dit doek is op haar manier geknipt."
+
+#: hall-4/shadow-play
+#. People section: what Kara Walker did. The names stand above this line.
+msgctxt "piece.shadow-play.people.6"
+msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
+msgstr "Amerikaanse kunstenaar, bekend om silhouetten die uit zwart papier zijn geknipt. Sinds 2004 maakt zij films waarin gelede papieren poppen, met de hand aan stokjes bewogen, verhalen over de slavernij in Amerika naspelen."
+
+#: hall-4/shadow-play
+#. Note under the People section.
+msgctxt "piece.shadow-play.note"
+msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
+msgstr "Voor wayang, het Chinese schimmentheater en Karagöz is geen uitvinder vastgelegd. Op Java is het ambacht doorgegeven binnen families van poppenspelers, muzikanten en poppenmakers."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.audience.label"
+msgid "Sit with the audience"
+msgstr "Ga bij het publiek zitten"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.audience.hint"
+msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
+msgstr "Alleen schaduwen bereiken deze kant. Tegen het doek is een figuur klein en scherp. Bij de lamp wordt hij groot en wazig."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.behind.label"
+msgid "Sit by the puppeteer"
+msgstr "Zit bij de poppenspeler"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.behind.hint"
+msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
+msgstr "Een deel van het publiek zat aan deze kant, en keek naar de poppenspeler, de lamp en de beschilderde figuren."
+
 #: hall-4/lcos
 #. Name of a piece.
 msgctxt "piece.lcos.name"
@@ -8952,168 +9138,6 @@ msgstr "De vloeibaarkristallichtklep van Hughes in doorsnede, uit een octrooi va
 msgctxt "piece.lcos.media.patent-1.alt"
 msgid "Cross-section of a thick sandwich of hatched layers round a central fluid layer. Arrows point in from the right, and double-headed arrows stand on the left."
 msgstr "Doorsnede van een dikke sandwich van gearceerde lagen rond een vloeistoflaag in het midden. Pijlen wijzen van rechts naar binnen, en links staan dubbele pijlen."
-
-#: hall-4/eidophor
-#. Name of a piece.
-msgctxt "piece.eidophor.name"
-msgid "Eidophor"
-msgstr "Eidophor"
-
-#: hall-4/eidophor
-#. Other names the piece goes by.
-msgctxt "piece.eidophor.aka"
-msgid "Oil film projector"
-msgstr "Oliefilmprojector"
-
-#: hall-4/eidophor
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.eidophor.origin"
-msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
-msgstr "Fritz Fischer, ETH Zürich, Zwitserland. Eerste prototype in werking in 1944"
-
-#: hall-4/eidophor
-#. Where this kind of display stands today.
-msgctxt "piece.eidophor.statusNote"
-msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
-msgstr "Gebruikt voor schermen in arena’s en in controlekamers tot vloeibaarkristal- en microspiegelprojectoren het in de jaren 1990 vervingen."
-
-#: hall-4/eidophor
-#. First sentence of the label.
-msgctxt "piece.eidophor.lead"
-msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
-msgstr "De Eidophor, een televisieprojector die fel genoeg was voor een bioscoopscherm, schreef met een elektronenstraal rimpels in een laagje olie."
-
-#: hall-4/eidophor
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.eidophor.how.1"
-msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
-msgstr "Een krachtige lamp schijnt op een rooster van spiegelende staven. De staven weerkaatsen het licht omlaag op een langzaam draaiende spiegel met een dun laagje olie. Als de olie glad is, gaat het licht recht terug naar de staven en verlaat het de machine nooit."
-
-#: hall-4/eidophor
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.eidophor.how.2"
-msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
-msgstr "Een elektronenstraal tast de olie af en laat een patroon van elektrische lading achter, dat het oppervlak doet rimpelen. Gerimpelde olie buigt het licht een beetje af. Op de terugweg gaat dat licht tussen de staven door, door de lens en op het scherm. Hoe dieper de rimpel, hoe helderder de plek."
-
-#: hall-4/eidophor
-#. What it is good at, point 1 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.1"
-msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
-msgstr "Haalt zijn helderheid uit een lamp, niet uit een gloeiende buis, en dat is genoeg voor een bioscoop of een stadion"
-
-#: hall-4/eidophor
-#. What it is good at, point 2 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.2"
-msgid "Was decades ahead of any alternative for large-screen video"
-msgstr "Was elk alternatief voor video op groot scherm tientallen jaren voor"
-
-#: hall-4/eidophor
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.1"
-msgid "Was the size of a wardrobe and needed a vacuum pump"
-msgstr "Was zo groot als een kledingkast en had een vacuümpomp nodig"
-
-#: hall-4/eidophor
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.2"
-msgid "Needed engineers to set it up, and industrial three-phase power"
-msgstr "Had technici nodig om hem op te stellen, en industriële driefasenstroom"
-
-#: hall-4/eidophor
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.3"
-msgid "Showed any dust or contamination in the oil on the screen"
-msgstr "Toonde elk stofje en elke verontreiniging in de olie op het scherm"
-
-#: hall-4/eidophor
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.eidophor.look"
-msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
-msgstr "Het model toont de machine zonder panelen. Volg het licht van het lamphuis links naar de staven. Het gaat omlaag naar de schaal met olie, die onder een glazen stolp draait, en weer omhoog door de lens. De bovenste spiegel stuurt het dan naar het kleine scherm."
-
-#: hall-4/eidophor
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.eidophor.fact"
-msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
-msgstr "Drie Eidophors werkten achter de grote schermen van de Apollo Mission Control-zaal in Houston. NASA beschrijft ze als het belangrijkste middel om video op het grote scherm voor de vluchtleiders te krijgen."
-
-#: hall-4/eidophor
-#. People section: what Fritz Fischer did. The names stand above this line.
-msgctxt "piece.eidophor.people.1"
-msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
-msgstr "Vroeg in november 1939 aan de ETH Zürich octrooi aan op de projector. Volgens een verslag uit 1953 werkte het eerste prototype in 1944."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "Kijk naar het scherm"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "Het publiek zag alleen dit: een televisiebeeld dat fel genoeg was voor een grote zaal."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.oil.label"
-msgid "Go close to the oil"
-msgstr "Ga dicht bij de olie"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.oil.hint"
-msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
-msgstr "Een laagje olie op een draaiende spiegel. De elektronenstraal maakt er deukjes in, en alleen licht dat door een deukje is afgebogen, komt langs de staven."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.prototype.caption"
-msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
-msgstr "Het tweede prototype van de Eidophor, de televisieprojector voor groot scherm, omstreeks 1948. De beschrijving van de ETH-bibliotheek noemt de beeldbuis, de Eidophor-cassette, de schlierenoptiek, een hoogvacuümpomp en een koelmachine."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.prototype.alt"
-msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
-msgstr "Zwart-witfoto van een machine die een kamer vult: rekken met elektronica links, buizen, pompen en meters rechts, een hoge zuil in het midden."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.mission-control.caption"
-msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
-msgstr "Mission Control in Houston op 22 juli 1969, tijdens de terugkeer van Apollo 11. De bestandspagina geeft aan dat het grote beeld vooraan in de zaal een display van een Eidophor is."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.mission-control.alt"
-msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
-msgstr "Een schemerige controlekamer. Vluchtleiders, van achteren gezien, zitten aan consoles met kleine schermen, met hun gezicht naar een wand waar een groot geprojecteerd beeld figuren op de maan toont."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.machine.caption"
-msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
-msgstr "Een Eidophor-projector met zijn voeding en zijn projectielens, van opzij gezien. Eén paneel staat open en toont het binnenwerk."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.machine.alt"
-msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
-msgstr "Een hoge blauwgrijze kast met het opschrift Eidophor, met een bedieningspaneel met schakelaars en meters, een open vak en een grote zwarte lensbuis op vloerhoogte."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.patent-1.caption"
-msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
-msgstr "De Eidophor, uit het Amerikaanse octrooi van Fritz Fischer van 1945. Een elektronenstraal schrijft op een laagje vloeistof dat op een draaiende plaat wordt rondgevoerd, en licht van een lamp gaat op weg naar het scherm door dat laagje."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.patent-1.alt"
-msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
-msgstr "Lijntekeningen: een glazen vat met twee schuine elektronenkanonnen boven een ronde schaal, een lichtweg die erdoorheen omhoog loopt naar een spiegel en een scherm, en een draaitafel."
 
 #: hall-4/scanned-laser
 #. Name of a piece.
@@ -9322,8 +9346,8 @@ msgstr "Is als display geen product geworden"
 #: hall-4/scanning-fiber
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.scanning-fiber.look"
-msgid "The model is enlarged and slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
-msgstr "Het model is vergroot en vele duizenden keren vertraagd, zodat de spiraal te volgen is. De vlek schildert de tijd op het scherm ervoor, ring voor ring."
+msgid "The lens shows the device at 80 times its real size. It is also slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
+msgstr "De lens toont het apparaat op 80 keer de ware grootte. Het is ook vele duizenden keren vertraagd, zodat de spiraal te volgen is. De vlek schildert de tijd op het scherm ervoor, ring voor ring."
 
 #: hall-4/scanning-fiber
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
@@ -10483,138 +10507,6 @@ msgctxt "piece.photochromic-paint.view.study.hint"
 msgid "The beam darkens one column of paint at a time, then moves on."
 msgstr "De straal maakt de verf kolom voor kolom donker."
 
-#: hall-6/peppers-ghost
-#. Name of a piece.
-msgctxt "piece.peppers-ghost.name"
-msgid "Pepper's ghost"
-msgstr "Pepper’s ghost"
-
-#: hall-6/peppers-ghost
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.peppers-ghost.origin"
-msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
-msgstr "Henry Dircks en John Henry Pepper, Royal Polytechnic Institution, Londen"
-
-#: hall-6/peppers-ghost
-#. Where this kind of display stands today.
-msgctxt "piece.peppers-ghost.statusNote"
-msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
-msgstr "Gebruikt in pretparken, musea en teleprompters, en bij concerten die als hologram worden aangeprezen."
-
-#: hall-6/peppers-ghost
-#. First sentence of the label.
-msgctxt "piece.peppers-ghost.lead"
-msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
-msgstr "Een schuin geplaatste glasplaat weerkaatst iets fel verlichts dat het publiek niet rechtstreeks kan zien."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.peppers-ghost.how.1"
-msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
-msgstr "Glas laat het meeste licht door en weerkaatst een beetje. Een grote, schone glasplaat staat schuin over de breedte van een schemerig toneel. Een lamp verlicht een figuur die eronder of opzij verborgen is. Het publiek kijkt door het glas naar het toneel. Het ziet ook de zwakke weerspiegeling van de verborgen figuur, die tussen het meubilair lijkt te staan."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.peppers-ghost.how.2"
-msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
-msgstr "Het effect werd in de 16e eeuw beschreven. Dircks ontwikkelde vanaf 1858 een versie voor het theater. Pepper paste die aan en toonde die naar eigen zeggen voor het eerst aan genodigde vrienden, vlak voor Kerstmis 1862. De twee mannen lieten het effect het jaar daarop octrooieren. De toneelshows van nu vervangen de verborgen acteur door een videoscherm en het glas door gespannen folie."
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.1"
-msgid "Shows a bright, full-colour figure that seems to stand in real space"
-msgstr "Toont een felle figuur in volle kleur die in de echte ruimte lijkt te staan"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.2"
-msgid "Needs no special glasses, and a whole audience can see it"
-msgstr "Heeft geen speciale bril nodig, en een heel publiek kan het zien"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.3"
-msgid "Mixes with real actors and scenery"
-msgstr "Gaat samen met echte acteurs en decors"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.1"
-msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
-msgstr "Geeft een platte weerspiegeling op één vaste diepte, geen driedimensionaal beeld"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.2"
-msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
-msgstr "Heeft een donker toneel nodig, een verborgen fel verlichte plek en zorgvuldige controle over wat het publiek kan zien"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.3"
-msgid "Is not a hologram, although concerts that use it are advertised as holograms"
-msgstr "Is geen hologram, al worden concerten die het gebruiken als hologram aangeprezen"
-
-#: hall-6/peppers-ghost
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "Druk op de knop Ga zitten voor een stoel in het publiek. Een bleke figuur loopt over het toneel, en de stoel is erdoorheen te zien. Beweeg je hoofd: de figuur blijft op dezelfde plek, zoals een echt spiegelbeeld doet, en houdt op bij de rand van het glas. Druk dan op de knop Kijk in de put. De echte figuur ligt daar in kalklicht, een felle toneellamp, onder het schuine glas."
-
-#: hall-6/peppers-ghost
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.peppers-ghost.fact"
-msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
-msgstr "Pepper schreef dat zelfs Michael Faraday, die achter de schermen was meegenomen, zei dat hij niet begreep hoe de geest werd gemaakt. Pepper legde de hand van Faraday op een van de enorme glasplaten, en pas toen zei Faraday dat hij het begreep."
-
-#: hall-6/peppers-ghost
-#. People section: what Henry Dircks did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.1"
-msgid "Engineer who devised the illusion."
-msgstr "Ingenieur die de illusie bedacht."
-
-#: hall-6/peppers-ghost
-#. People section: what John Henry Pepper did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.2"
-msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
-msgstr "Bracht de illusie op het toneel in de Royal Polytechnic Institution in Londen, en ze kreeg zijn naam. Naar eigen zeggen was de eerste voorstelling vlak voor Kerstmis 1862."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.seat.label"
-msgid "Sit down"
-msgstr "Ga zitten"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.seat.hint"
-msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
-msgstr "Beweeg je hoofd: de figuur houdt zijn plaats tussen de meubels, zoals een spiegelbeeld doet."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.pit.label"
-msgid "Look into the pit"
-msgstr "Kijk in de put"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.pit.hint"
-msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
-msgstr "Onder de voorrand van het toneel ligt de verlichte figuur. Het schuine glas weerspiegelt hem, en hij lijkt op het toneel te staan."
-
-#: hall-6/peppers-ghost
-#. Caption of a picture or film from an archive.
-msgctxt "piece.peppers-ghost.media.stage-1865.caption"
-msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
-msgstr "De opstelling op het toneel voor Pepper’s ghost, uit Le Monde Illustré van 21 januari 1865. Een figuur in het wit onder het toneel, verlicht door een lamp, wordt weerkaatst in een schuine glasplaat en verschijnt naast de acteur."
-
-#: hall-6/peppers-ghost
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.peppers-ghost.media.stage-1865.alt"
-msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
-msgstr "Gravure in doorsnede: een publiek, een schuine glasruit, een acteur tegenover een bleke figuur op het toneel, onder het toneel een man die een lantaarn richt op een gedrapeerde figuur."
-
 #: hall-6/lancework
 #. Name of a piece.
 msgctxt "piece.lancework.name"
@@ -11016,6 +10908,138 @@ msgstr "Het principe van het mistscherm, uit het octrooi van Karri Palovuori en 
 msgctxt "piece.fog-screen.media.patent-1.alt"
 msgid "Perspective line drawing: a flat dotted sheet stretched between two box shapes inside an outlined slab, with a small lamp shape above sending rays toward it."
 msgstr "Perspectivische lijntekening: een vlakke gestippelde laag gespannen tussen twee doosvormen in een omlijnde plaat, met daarboven een kleine lampvorm die er stralen naartoe stuurt."
+
+#: hall-6/peppers-ghost
+#. Name of a piece.
+msgctxt "piece.peppers-ghost.name"
+msgid "Pepper's ghost"
+msgstr "Pepper’s ghost"
+
+#: hall-6/peppers-ghost
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.peppers-ghost.origin"
+msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
+msgstr "Henry Dircks en John Henry Pepper, Royal Polytechnic Institution, Londen"
+
+#: hall-6/peppers-ghost
+#. Where this kind of display stands today.
+msgctxt "piece.peppers-ghost.statusNote"
+msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
+msgstr "Gebruikt in pretparken, musea en teleprompters, en bij concerten die als hologram worden aangeprezen."
+
+#: hall-6/peppers-ghost
+#. First sentence of the label.
+msgctxt "piece.peppers-ghost.lead"
+msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
+msgstr "Een schuin geplaatste glasplaat weerkaatst iets fel verlichts dat het publiek niet rechtstreeks kan zien."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.peppers-ghost.how.1"
+msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
+msgstr "Glas laat het meeste licht door en weerkaatst een beetje. Een grote, schone glasplaat staat schuin over de breedte van een schemerig toneel. Een lamp verlicht een figuur die eronder of opzij verborgen is. Het publiek kijkt door het glas naar het toneel. Het ziet ook de zwakke weerspiegeling van de verborgen figuur, die tussen het meubilair lijkt te staan."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.peppers-ghost.how.2"
+msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
+msgstr "Het effect werd in de 16e eeuw beschreven. Dircks ontwikkelde vanaf 1858 een versie voor het theater. Pepper paste die aan en toonde die naar eigen zeggen voor het eerst aan genodigde vrienden, vlak voor Kerstmis 1862. De twee mannen lieten het effect het jaar daarop octrooieren. De toneelshows van nu vervangen de verborgen acteur door een videoscherm en het glas door gespannen folie."
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.1"
+msgid "Shows a bright, full-colour figure that seems to stand in real space"
+msgstr "Toont een felle figuur in volle kleur die in de echte ruimte lijkt te staan"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.2"
+msgid "Needs no special glasses, and a whole audience can see it"
+msgstr "Heeft geen speciale bril nodig, en een heel publiek kan het zien"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.3"
+msgid "Mixes with real actors and scenery"
+msgstr "Gaat samen met echte acteurs en decors"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.1"
+msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
+msgstr "Geeft een platte weerspiegeling op één vaste diepte, geen driedimensionaal beeld"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.2"
+msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
+msgstr "Heeft een donker toneel nodig, een verborgen fel verlichte plek en zorgvuldige controle over wat het publiek kan zien"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.3"
+msgid "Is not a hologram, although concerts that use it are advertised as holograms"
+msgstr "Is geen hologram, al worden concerten die het gebruiken als hologram aangeprezen"
+
+#: hall-6/peppers-ghost
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.peppers-ghost.look"
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "Druk op de knop Ga zitten voor een stoel in het publiek. Een bleke figuur loopt over het toneel, en de stoel is erdoorheen te zien. Beweeg je hoofd: de figuur blijft op dezelfde plek, zoals een echt spiegelbeeld doet, en houdt op bij de rand van het glas. Druk dan op de knop Kijk in de put. De echte figuur ligt daar in kalklicht, een felle toneellamp, onder het schuine glas."
+
+#: hall-6/peppers-ghost
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.peppers-ghost.fact"
+msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
+msgstr "Pepper schreef dat zelfs Michael Faraday, die achter de schermen was meegenomen, zei dat hij niet begreep hoe de geest werd gemaakt. Pepper legde de hand van Faraday op een van de enorme glasplaten, en pas toen zei Faraday dat hij het begreep."
+
+#: hall-6/peppers-ghost
+#. People section: what Henry Dircks did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.1"
+msgid "Engineer who devised the illusion."
+msgstr "Ingenieur die de illusie bedacht."
+
+#: hall-6/peppers-ghost
+#. People section: what John Henry Pepper did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.2"
+msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
+msgstr "Bracht de illusie op het toneel in de Royal Polytechnic Institution in Londen, en ze kreeg zijn naam. Naar eigen zeggen was de eerste voorstelling vlak voor Kerstmis 1862."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.seat.label"
+msgid "Sit down"
+msgstr "Ga zitten"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.seat.hint"
+msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
+msgstr "Beweeg je hoofd: de figuur houdt zijn plaats tussen de meubels, zoals een spiegelbeeld doet."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.pit.label"
+msgid "Look into the pit"
+msgstr "Kijk in de put"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.pit.hint"
+msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
+msgstr "Onder de voorrand van het toneel ligt de verlichte figuur. Het schuine glas weerspiegelt hem, en hij lijkt op het toneel te staan."
+
+#: hall-6/peppers-ghost
+#. Caption of a picture or film from an archive.
+msgctxt "piece.peppers-ghost.media.stage-1865.caption"
+msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
+msgstr "De opstelling op het toneel voor Pepper’s ghost, uit Le Monde Illustré van 21 januari 1865. Een figuur in het wit onder het toneel, verlicht door een lamp, wordt weerkaatst in een schuine glasplaat en verschijnt naast de acteur."
+
+#: hall-6/peppers-ghost
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.peppers-ghost.media.stage-1865.alt"
+msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
+msgstr "Gravure in doorsnede: een publiek, een schuine glasruit, een acteur tegenover een bleke figuur op het toneel, onder het toneel een man die een lantaarn richt op een gedrapeerde figuur."
 
 #: hall-6/persistence-of-vision
 #. Name of a piece.
@@ -11548,8 +11572,8 @@ msgstr "Heeft lasers en precisieoptiek nodig voor een heel klein beeld"
 #: hall-6/optical-trap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.optical-trap.look"
-msgid "Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
-msgstr "Zoek de violette bundel uit de lens: die houdt het stofje vast en beweegt mee. De gekleurde figuur is de baan die het stofje net heeft afgelegd. Zet het daglicht uit, want de figuur is het best te zien in het donker."
+msgid "Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
+msgstr "Zoek de violette bundel uit de kleine lens van het apparaat: die houdt het stofje vast en beweegt mee. De gekleurde figuur is de baan die het stofje net heeft afgelegd. Zet het daglicht uit, want de figuur is het best te zien in het donker."
 
 #: hall-6/optical-trap
 #. A short story about the piece, under the heading Worth knowing.
@@ -13087,192 +13111,6 @@ msgctxt "piece.head-mounted.media.patent-1.alt"
 msgid "Line drawings: a side view of a head with a lens against the eye and a cone-shaped tube behind it, and a box-shaped mask with two round eyepieces."
 msgstr "Lijntekeningen: een zijaanzicht van een hoofd met een lens tegen het oog en een kegelvormige buis erachter, en een doosvormig masker met twee ronde oculairs."
 
-#: hall-7/cave
-#. Name of a piece.
-msgctxt "piece.cave.name"
-msgid "CAVE"
-msgstr "CAVE"
-
-#: hall-7/cave
-#. Other names the piece goes by.
-msgctxt "piece.cave.aka"
-msgid "CAVE Automatic Virtual Environment, projection room"
-msgstr "CAVE Automatic Virtual Environment, projectieruimte"
-
-#: hall-7/cave
-#. The date of the piece, as its label gives it.
-msgctxt "piece.cave.yearText"
-msgid "conceived 1991, shown 1992"
-msgstr "bedacht in 1991, getoond in 1992"
-
-#: hall-7/cave
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.cave.origin"
-msgid "Carolina Cruz-Neira, Daniel Sandin and Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, USA"
-msgstr "Carolina Cruz-Neira, Daniel Sandin en Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, VS"
-
-#: hall-7/cave
-#. Where this kind of display stands today.
-msgctxt "piece.cave.statusNote"
-msgid "Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors."
-msgstr "Mechdyne, dat het ontwerp in 1994 in licentie nam, noemt toepassingen van nu, van training en ontwerp tot musea en entertainment. Nieuwere ruimtes gebruiken platte panelen of ledtegels in plaats van projectors."
-
-#: hall-7/cave
-#. First sentence of the label.
-msgctxt "piece.cave.lead"
-msgid "A small room whose walls and floor are screens: the picture is drawn for the place where one visitor's head is, and glasses give each eye its own view."
-msgstr "Een kleine ruimte waarvan de wanden en de vloer schermen zijn: het beeld wordt getekend voor de plek waar het hoofd van één bezoeker is, en een bril geeft elk oog zijn eigen beeld."
-
-#: hall-7/cave
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.cave.how.1"
-msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
-msgstr "Drie wanden en de vloer zijn schermen. In de ruimte die in juli 1992 op SIGGRAPH in Chicago werd getoond, was elk scherm ongeveer 3 bij 3 meter. Projectors achter de wanden verlichten de achterkant van elk scherm, zodat mensen binnen er geen schaduw op werpen. Spiegels leiden de bundels om en besparen zo ruimte."
-
-#: hall-7/cave
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.cave.how.2"
-msgid "The floor is lit from above, from the front, so a visitor's shadow falls mostly behind them. Each screen shows the picture for the left eye and then for the right, 120 pictures a second. Glasses with liquid crystal shutters close one eye and then the other in step, kept in time by an infrared signal."
-msgstr "De vloer wordt van bovenaf verlicht, vanaf de voorkant, zodat de schaduw van wie erin staat vooral naar achteren valt. Elk scherm toont het beeld voor het linkeroog en daarna voor het rechteroog, 120 beelden per seconde. Een bril met sluiters van vloeibaar kristal sluit in hetzelfde ritme het ene oog en dan het andere, in de maat gehouden door een infraroodsignaal."
-
-#: hall-7/cave
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.cave.how.3"
-msgid "A sensor on the glasses reports where the head is, and the computers redraw all four pictures for that point. As the visitor moves, the scene seems to stay in place. A wand held in the hand is tracked in the same way. Notes of the laboratory from 1997 give it three buttons and a small joystick. Up to ten people fit inside, but the picture is right only for the one who is tracked."
-msgstr "Een sensor op de bril meldt waar het hoofd is, en de computers tekenen alle vier de beelden opnieuw voor dat punt. Als de bezoeker beweegt, lijkt de scène op zijn plaats te blijven. Een staaf in de hand wordt op dezelfde manier gevolgd. Aantekeningen van het laboratorium uit 1997 geven hem drie knoppen en een kleine joystick. Er passen tot tien mensen in, maar het beeld klopt alleen voor degene die wordt gevolgd."
-
-#: hall-7/cave
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.cave.how.4"
-msgid "The paper of 1992 spells the name out as Audio Visual Experience Automatic Virtual Environment, reminiscent of Plato's allegory of the cave. The paper of 1993 makes it CAVE Automatic Virtual Environment and points to the cave in Plato's Republic, where reality is inferred from shadows on a wall. The laboratory's retrospective of 2024 calls it the first widely replicated walk-in virtual reality system based on projection."
-msgstr "Het artikel van 1992 schrijft de naam voluit als Audio Visual Experience Automatic Virtual Environment, wat doet denken aan Plato’s allegorie van de grot. Het artikel van 1993 maakt er CAVE Automatic Virtual Environment van en verwijst naar de grot in Plato’s Politeia, waar de werkelijkheid wordt afgeleid uit schaduwen op een muur. De terugblik van het laboratorium uit 2024 noemt de CAVE het eerste op projectie gebaseerde virtual-realitysysteem om in te lopen dat op grote schaal werd nagebouwd."
-
-#: hall-7/cave
-#. What it is good at, point 1 of 4. No full stop at the end.
-msgctxt "piece.cave.good.1"
-msgid "Lets several people stand inside together, each in light glasses"
-msgstr "Laat meerdere mensen samen binnen staan, elk met een lichte bril"
-
-#: hall-7/cave
-#. What it is good at, point 2 of 4. No full stop at the end.
-msgctxt "piece.cave.good.2"
-msgid "Keeps the visitor's own body and hands in view"
-msgstr "Houdt het eigen lichaam en de handen van de bezoeker in beeld"
-
-#: hall-7/cave
-#. What it is good at, point 3 of 4. No full stop at the end.
-msgctxt "piece.cave.good.3"
-msgid "Keeps the screens still when the head turns, so a slow tracker matters less than in a headset"
-msgstr "Houdt de schermen stil als het hoofd draait, zodat een trage tracker minder uitmaakt dan in een headset"
-
-#: hall-7/cave
-#. What it is good at, point 4 of 4. No full stop at the end.
-msgctxt "piece.cave.good.4"
-msgid "Puts the edges of the screens mostly out of sight"
-msgstr "Houdt de randen van de schermen grotendeels uit het zicht"
-
-#: hall-7/cave
-#. Where it fails, point 1 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.1"
-msgid "Draws the correct view for one tracked person only, so the others see a shifted scene"
-msgstr "Tekent het juiste beeld voor maar één gevolgde persoon, zodat de anderen een verschoven scène zien"
-
-#: hall-7/cave
-#. Where it fails, point 2 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.2"
-msgid "Needs a dark room much larger than the screens, and in 1993 four high-end workstations"
-msgstr "Heeft een donkere ruimte nodig die veel groter is dan de schermen, en in 1993 vier high-end werkstations"
-
-#: hall-7/cave
-#. Where it fails, point 3 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.3"
-msgid "Lets a hand hide a virtual object that should appear in front of it"
-msgstr "Laat een hand een virtueel voorwerp verbergen dat voor die hand zou moeten verschijnen"
-
-#: hall-7/cave
-#. Where it fails, point 4 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.4"
-msgid "Has an open side and no ceiling in its first form, so the scene stops there"
-msgstr "Heeft in de eerste vorm een open kant en geen plafond, zodat de scène daar ophoudt"
-
-#: hall-7/cave
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "De ruimte is aan jouw kant open, zoals de eerste dat was. Binnen loopt een ledenpop met een shutterbril rond, en het beeld wordt getekend voor de ogen van de pop. Van hieruit breken de lijnen van de scène bij de hoeken. Druk op de knop Ga op de plek van de pop: dan wordt het beeld voor jouw oog getekend, verdwijnen de hoeken en staat de scène in de ruimte. Druk op de knop Ga achter de wand om de projector te zien en de spiegel die zijn bundel naar de achterkant van het scherm leidt. Het model toont alleen de projector van één wand."
-
-#: hall-7/cave
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.cave.fact"
-msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
-msgstr "Groene fosfor in de projectiebuizen van die tijd gloeide te lang na voor shutterbrillen, zodat elk oog beide beelden zag. Tot er speciale buizen kwamen, werden de experimenten van 1991 gedaan in blauw, rood en tinten magenta."
-
-#: hall-7/cave
-#. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
-msgctxt "piece.cave.people.1"
-msgid "Wrote both papers that set out the CAVE, in 1992 and 1993, with Cruz-Neira as first author. Their laboratory showed it at SIGGRAPH in Chicago in July 1992."
-msgstr "Schreven in 1992 en 1993 de beide artikelen waarin de CAVE werd beschreven, met Cruz-Neira als eerste auteur. Hun laboratorium toonde de CAVE in juli 1992 op SIGGRAPH in Chicago."
-
-#: hall-7/cave
-#. People section: what Carolina Cruz-Neira did. The names stand above this line.
-msgctxt "piece.cave.people.2"
-msgid "Made its design and implementation her doctoral research, by a SIGGRAPH biography of 1997. A SIGGRAPH biography of 2022 says she invented it, and UCF says she created it."
-msgstr "Maakte het ontwerp en de realisatie van de CAVE tot haar promotieonderzoek, volgens een SIGGRAPH-biografie uit 1997. Een SIGGRAPH-biografie uit 2022 zegt dat zij de CAVE uitvond, en UCF zegt dat zij hem creëerde."
-
-#: hall-7/cave
-#. People section: what Daniel Sandin, Thomas DeFanti did. The names stand above this line.
-msgctxt "piece.cave.people.3"
-msgid "Conceived the CAVE in 1991, by the account of the Electronic Visualization Laboratory, which the two set up in 1973."
-msgstr "Bedachten de CAVE in 1991, volgens de lezing van het Electronic Visualization Laboratory, dat de twee in 1973 hadden opgericht."
-
-#: hall-7/cave
-#. People section: what Greg Dawe did. The names stand above this line.
-msgctxt "piece.cave.people.4"
-msgid "Staff member of the laboratory. The laboratory's retrospective of 2024 says Dawe designed and built its CAVE, and a portable one for SIGGRAPH 92."
-msgstr "Staflid van het laboratorium. De terugblik van het laboratorium uit 2024 zegt dat Dawe de CAVE van het laboratorium ontwierp en bouwde, en een draagbare voor SIGGRAPH 92."
-
-#: hall-7/cave
-#. Note under the People section.
-msgctxt "piece.cave.note"
-msgid "The sources share the credit differently. The laboratory credits Sandin and DeFanti with conceiving the CAVE, with graduate students. SIGGRAPH and university biographies credit Cruz-Neira with inventing or creating it. The laboratory's retrospective says its staff member Greg Dawe designed and built the room. The paper of 1992 has two more authors, Robert Kenyon and John Hart."
-msgstr "De bronnen verdelen de eer verschillend. Het laboratorium schrijft het bedenken van de CAVE toe aan Sandin en DeFanti, met masterstudenten en promovendi. SIGGRAPH- en universiteitsbiografieën schrijven het uitvinden of creëren ervan toe aan Cruz-Neira. De terugblik van het laboratorium zegt dat Greg Dawe, staflid van het laboratorium, de ruimte ontwierp en bouwde. Het artikel van 1992 heeft nog twee auteurs, Robert Kenyon en John Hart."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
-msgstr "Ga op de plek van de pop"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.inside.hint"
-msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
-msgstr "Nu wordt het beeld voor jouw oog getekend. De wanden en de vloer sluiten aan tot één scène, en de hoeken verdwijnen."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.beside.label"
-msgid "Stand beside the figure"
-msgstr "Ga naast de figuur staan"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.beside.hint"
-msgid "Only the figure's glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners."
-msgstr "Alleen de bril van de figuur wordt gevolgd, dus het beeld wordt voor zijn oog getekend. Van hieruit knikt de scène in de hoeken."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.behind.label"
-msgid "Go behind the wall"
-msgstr "Ga achter de wand"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.behind.hint"
-msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
-msgstr "De projector werpt zijn beeld op een spiegel, die het naar de achterkant van het scherm leidt. Niemand binnen werpt een schaduw."
-
 #: hall-7/retinal-display
 #. Name of a piece.
 msgctxt "piece.retinal-display.name"
@@ -13410,6 +13248,192 @@ msgstr "Een van de scanners uit hetzelfde octrooi. Een gebogen spiegel op een bl
 msgctxt "piece.retinal-display.media.patent-2.alt"
 msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
 msgstr "Perspectieftekening: een lichtbundel raakt de gebogen trede van een blok met het opschrift piezoelectric material, stijgt op naar een schuine vierkante spiegel en waaiert uit naar een gestippeld kader gemarkeerd met raster."
+
+#: hall-7/cave
+#. Name of a piece.
+msgctxt "piece.cave.name"
+msgid "CAVE"
+msgstr "CAVE"
+
+#: hall-7/cave
+#. Other names the piece goes by.
+msgctxt "piece.cave.aka"
+msgid "CAVE Automatic Virtual Environment, projection room"
+msgstr "CAVE Automatic Virtual Environment, projectieruimte"
+
+#: hall-7/cave
+#. The date of the piece, as its label gives it.
+msgctxt "piece.cave.yearText"
+msgid "conceived 1991, shown 1992"
+msgstr "bedacht in 1991, getoond in 1992"
+
+#: hall-7/cave
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.cave.origin"
+msgid "Carolina Cruz-Neira, Daniel Sandin and Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, USA"
+msgstr "Carolina Cruz-Neira, Daniel Sandin en Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, VS"
+
+#: hall-7/cave
+#. Where this kind of display stands today.
+msgctxt "piece.cave.statusNote"
+msgid "Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors."
+msgstr "Mechdyne, dat het ontwerp in 1994 in licentie nam, noemt toepassingen van nu, van training en ontwerp tot musea en entertainment. Nieuwere ruimtes gebruiken platte panelen of ledtegels in plaats van projectors."
+
+#: hall-7/cave
+#. First sentence of the label.
+msgctxt "piece.cave.lead"
+msgid "A small room whose walls and floor are screens: the picture is drawn for the place where one visitor's head is, and glasses give each eye its own view."
+msgstr "Een kleine ruimte waarvan de wanden en de vloer schermen zijn: het beeld wordt getekend voor de plek waar het hoofd van één bezoeker is, en een bril geeft elk oog zijn eigen beeld."
+
+#: hall-7/cave
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.cave.how.1"
+msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
+msgstr "Drie wanden en de vloer zijn schermen. In de ruimte die in juli 1992 op SIGGRAPH in Chicago werd getoond, was elk scherm ongeveer 3 bij 3 meter. Projectors achter de wanden verlichten de achterkant van elk scherm, zodat mensen binnen er geen schaduw op werpen. Spiegels leiden de bundels om en besparen zo ruimte."
+
+#: hall-7/cave
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.cave.how.2"
+msgid "The floor is lit from above, from the front, so a visitor's shadow falls mostly behind them. Each screen shows the picture for the left eye and then for the right, 120 pictures a second. Glasses with liquid crystal shutters close one eye and then the other in step, kept in time by an infrared signal."
+msgstr "De vloer wordt van bovenaf verlicht, vanaf de voorkant, zodat de schaduw van wie erin staat vooral naar achteren valt. Elk scherm toont het beeld voor het linkeroog en daarna voor het rechteroog, 120 beelden per seconde. Een bril met sluiters van vloeibaar kristal sluit in hetzelfde ritme het ene oog en dan het andere, in de maat gehouden door een infraroodsignaal."
+
+#: hall-7/cave
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.cave.how.3"
+msgid "A sensor on the glasses reports where the head is, and the computers redraw all four pictures for that point. As the visitor moves, the scene seems to stay in place. A wand held in the hand is tracked in the same way. Notes of the laboratory from 1997 give it three buttons and a small joystick. Up to ten people fit inside, but the picture is right only for the one who is tracked."
+msgstr "Een sensor op de bril meldt waar het hoofd is, en de computers tekenen alle vier de beelden opnieuw voor dat punt. Als de bezoeker beweegt, lijkt de scène op zijn plaats te blijven. Een staaf in de hand wordt op dezelfde manier gevolgd. Aantekeningen van het laboratorium uit 1997 geven hem drie knoppen en een kleine joystick. Er passen tot tien mensen in, maar het beeld klopt alleen voor degene die wordt gevolgd."
+
+#: hall-7/cave
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.cave.how.4"
+msgid "The paper of 1992 spells the name out as Audio Visual Experience Automatic Virtual Environment, reminiscent of Plato's allegory of the cave. The paper of 1993 makes it CAVE Automatic Virtual Environment and points to the cave in Plato's Republic, where reality is inferred from shadows on a wall. The laboratory's retrospective of 2024 calls it the first widely replicated walk-in virtual reality system based on projection."
+msgstr "Het artikel van 1992 schrijft de naam voluit als Audio Visual Experience Automatic Virtual Environment, wat doet denken aan Plato’s allegorie van de grot. Het artikel van 1993 maakt er CAVE Automatic Virtual Environment van en verwijst naar de grot in Plato’s Politeia, waar de werkelijkheid wordt afgeleid uit schaduwen op een muur. De terugblik van het laboratorium uit 2024 noemt de CAVE het eerste op projectie gebaseerde virtual-realitysysteem om in te lopen dat op grote schaal werd nagebouwd."
+
+#: hall-7/cave
+#. What it is good at, point 1 of 4. No full stop at the end.
+msgctxt "piece.cave.good.1"
+msgid "Lets several people stand inside together, each in light glasses"
+msgstr "Laat meerdere mensen samen binnen staan, elk met een lichte bril"
+
+#: hall-7/cave
+#. What it is good at, point 2 of 4. No full stop at the end.
+msgctxt "piece.cave.good.2"
+msgid "Keeps the visitor's own body and hands in view"
+msgstr "Houdt het eigen lichaam en de handen van de bezoeker in beeld"
+
+#: hall-7/cave
+#. What it is good at, point 3 of 4. No full stop at the end.
+msgctxt "piece.cave.good.3"
+msgid "Keeps the screens still when the head turns, so a slow tracker matters less than in a headset"
+msgstr "Houdt de schermen stil als het hoofd draait, zodat een trage tracker minder uitmaakt dan in een headset"
+
+#: hall-7/cave
+#. What it is good at, point 4 of 4. No full stop at the end.
+msgctxt "piece.cave.good.4"
+msgid "Puts the edges of the screens mostly out of sight"
+msgstr "Houdt de randen van de schermen grotendeels uit het zicht"
+
+#: hall-7/cave
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.1"
+msgid "Draws the correct view for one tracked person only, so the others see a shifted scene"
+msgstr "Tekent het juiste beeld voor maar één gevolgde persoon, zodat de anderen een verschoven scène zien"
+
+#: hall-7/cave
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.2"
+msgid "Needs a dark room much larger than the screens, and in 1993 four high-end workstations"
+msgstr "Heeft een donkere ruimte nodig die veel groter is dan de schermen, en in 1993 vier high-end werkstations"
+
+#: hall-7/cave
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.3"
+msgid "Lets a hand hide a virtual object that should appear in front of it"
+msgstr "Laat een hand een virtueel voorwerp verbergen dat voor die hand zou moeten verschijnen"
+
+#: hall-7/cave
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.4"
+msgid "Has an open side and no ceiling in its first form, so the scene stops there"
+msgstr "Heeft in de eerste vorm een open kant en geen plafond, zodat de scène daar ophoudt"
+
+#: hall-7/cave
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.cave.look"
+msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "De ruimte is aan jouw kant open, zoals de eerste dat was. Binnen loopt een ledenpop met een shutterbril rond, en het beeld wordt getekend voor de ogen van de pop. Van hieruit breken de lijnen van de scène bij de hoeken. Druk op de knop Ga op de plek van de pop: dan wordt het beeld voor jouw oog getekend, verdwijnen de hoeken en staat de scène in de ruimte. Druk op de knop Ga achter de wand om de projector te zien en de spiegel die zijn bundel naar de achterkant van het scherm leidt. Elke wand heeft een eigen projector en spiegel, en een vierde paar verlicht de vloer."
+
+#: hall-7/cave
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.cave.fact"
+msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
+msgstr "Groene fosfor in de projectiebuizen van die tijd gloeide te lang na voor shutterbrillen, zodat elk oog beide beelden zag. Tot er speciale buizen kwamen, werden de experimenten van 1991 gedaan in blauw, rood en tinten magenta."
+
+#: hall-7/cave
+#. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
+msgctxt "piece.cave.people.1"
+msgid "Wrote both papers that set out the CAVE, in 1992 and 1993, with Cruz-Neira as first author. Their laboratory showed it at SIGGRAPH in Chicago in July 1992."
+msgstr "Schreven in 1992 en 1993 de beide artikelen waarin de CAVE werd beschreven, met Cruz-Neira als eerste auteur. Hun laboratorium toonde de CAVE in juli 1992 op SIGGRAPH in Chicago."
+
+#: hall-7/cave
+#. People section: what Carolina Cruz-Neira did. The names stand above this line.
+msgctxt "piece.cave.people.2"
+msgid "Made its design and implementation her doctoral research, by a SIGGRAPH biography of 1997. A SIGGRAPH biography of 2022 says she invented it, and UCF says she created it."
+msgstr "Maakte het ontwerp en de realisatie van de CAVE tot haar promotieonderzoek, volgens een SIGGRAPH-biografie uit 1997. Een SIGGRAPH-biografie uit 2022 zegt dat zij de CAVE uitvond, en UCF zegt dat zij hem creëerde."
+
+#: hall-7/cave
+#. People section: what Daniel Sandin, Thomas DeFanti did. The names stand above this line.
+msgctxt "piece.cave.people.3"
+msgid "Conceived the CAVE in 1991, by the account of the Electronic Visualization Laboratory, which the two set up in 1973."
+msgstr "Bedachten de CAVE in 1991, volgens de lezing van het Electronic Visualization Laboratory, dat de twee in 1973 hadden opgericht."
+
+#: hall-7/cave
+#. People section: what Greg Dawe did. The names stand above this line.
+msgctxt "piece.cave.people.4"
+msgid "Staff member of the laboratory. The laboratory's retrospective of 2024 says Dawe designed and built its CAVE, and a portable one for SIGGRAPH 92."
+msgstr "Staflid van het laboratorium. De terugblik van het laboratorium uit 2024 zegt dat Dawe de CAVE van het laboratorium ontwierp en bouwde, en een draagbare voor SIGGRAPH 92."
+
+#: hall-7/cave
+#. Note under the People section.
+msgctxt "piece.cave.note"
+msgid "The sources share the credit differently. The laboratory credits Sandin and DeFanti with conceiving the CAVE, with graduate students. SIGGRAPH and university biographies credit Cruz-Neira with inventing or creating it. The laboratory's retrospective says its staff member Greg Dawe designed and built the room. The paper of 1992 has two more authors, Robert Kenyon and John Hart."
+msgstr "De bronnen verdelen de eer verschillend. Het laboratorium schrijft het bedenken van de CAVE toe aan Sandin en DeFanti, met masterstudenten en promovendi. SIGGRAPH- en universiteitsbiografieën schrijven het uitvinden of creëren ervan toe aan Cruz-Neira. De terugblik van het laboratorium zegt dat Greg Dawe, staflid van het laboratorium, de ruimte ontwierp en bouwde. Het artikel van 1992 heeft nog twee auteurs, Robert Kenyon en John Hart."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.room.label"
+msgid "Step into the room"
+msgstr "Stap de ruimte in"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.room.hint"
+msgid "This is how large it is: three metres each way, with a projection hall round it that is larger still."
+msgstr "Zo groot is hij echt: drie meter in elke richting, in een projectiezaal die nog groter is."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.inside.label"
+msgid "Take the figure's place"
+msgstr "Ga op de plek van de pop"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.inside.hint"
+msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
+msgstr "Nu wordt het beeld voor jouw oog getekend. De wanden en de vloer sluiten aan tot één scène, en de hoeken verdwijnen."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.behind.label"
+msgid "Go behind the wall"
+msgstr "Ga achter de wand"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.behind.hint"
+msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
+msgstr "De projector werpt zijn beeld op een spiegel, die het naar de achterkant van het scherm leidt. Niemand binnen werpt een schaduw."
 
 #: hall-7/head-up
 #. Name of a piece.

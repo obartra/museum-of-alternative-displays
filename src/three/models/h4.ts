@@ -1,4 +1,6 @@
 import { G, M, Swarm, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
+import { realSize } from '../scale';
+import { under, under as seenUnder, underItself } from '../lens';
 import { breadboard, lens, screws, toggle, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -275,19 +277,19 @@ export function lcd(): Built {
 /** Digital micromirror device: the chip, and a corner of its mirror field enlarged. Each mirror tips one way for light, the other for dark. */
 export function dmd(): Built {
   const root = G.group();
-  const brass = M.brass(), black = M.black(), steel = M.steel();
+  const brass = M.brass(), gold = M.brass(), black = M.black();
   const fixed: THREE.Object3D[] = [];
   const flat = <T extends THREE.Object3D>(o: T): T => { o.rotation.x = -Math.PI / 2; return o; };
   // the chip in its ceramic carrier: gold lands along two edges, a seal ring with a lip, and the die under a thick window.
   // A dark border on the glass leaves only the mirror field in view
   fixed.push(G.rbox(1.7, 0.13, 1.2, 0.02, M.ceramic(), [0, 0.065, 0]), G.box(1.0, 0.03, 0.68, black, [0, 0.145, 0], 0));
-  for (let i = 0; i < 26; i++) for (const s of [-1, 1]) fixed.push(G.box(0.032, 0.012, 0.07, brass, [(i - 12.5) * 0.058, 0.132, s * 0.55], 0));
-  fixed.push(flat(frame(1.2, 0.84, 1.02, 0.7, 0.07, brass, [0, 0.165, 0], 0.03, 0.006)), flat(frame(1.2, 0.84, 0.97, 0.65, 0.014, brass, [0, 0.207, 0], 0.03, 0.004)), flat(frame(1.02, 0.7, 0.89, 0.55, 0.003, black, [0, 0.176, 0], 0.004, 0)));
+  for (let i = 0; i < 26; i++) for (const s of [-1, 1]) fixed.push(G.box(0.032, 0.012, 0.07, gold, [(i - 12.5) * 0.058, 0.132, s * 0.55], 0));
+  fixed.push(flat(frame(1.2, 0.84, 1.02, 0.7, 0.07, gold, [0, 0.165, 0], 0.03, 0.006)), flat(frame(1.2, 0.84, 0.97, 0.65, 0.014, gold, [0, 0.207, 0], 0.03, 0.004)), flat(frame(1.02, 0.7, 0.59, 0.445, 0.003, black, [0, 0.176, 0], 0.004, 0)));
   // the mark of the first contact, and two holes that locate the chip in its socket
-  fixed.push(can(0.022, 0.003, brass, [-0.79, 0.1315, -0.52], 12), can(0.032, 0.003, black, [-0.73, 0.1315, 0], 14), can(0.032, 0.003, black, [0.73, 0.1315, 0], 14));
-  // hundreds of thousands of mirrors, too small to see one by one: together they look like a mirror with a sheen of colour
+  fixed.push(can(0.022, 0.003, gold, [-0.79, 0.1315, -0.52], 12), can(0.032, 0.003, black, [-0.73, 0.1315, 0], 14), can(0.032, 0.003, black, [0.73, 0.1315, 0], 14));
+  // 800 by 600 mirrors, 10.9 by 8.2 mm, too small to see one by one: together they look like a mirror with a sheen of colour
   const field = new THREE.MeshPhysicalMaterial({ color: 0xdfe4e8, metalness: 1, roughness: 0.14, iridescence: 0.7, iridescenceIOR: 1.35 });
-  fixed.push(G.box(0.86, 0.004, 0.52, field, [0, 0.162, 0], 0));
+  fixed.push(G.box(0.578, 0.004, 0.433, field, [0, 0.162, 0], 0));
   const win = flat(sheet(1.02, 0.7, 0.03, M.glass(0xb9c9c6, 0.08), groundEdge(), [0, 0.19, 0]));
 
   // a few mirrors enlarged several thousand times. Each stands by a hollow post, which shows as a pit in its middle, on a
@@ -328,21 +330,19 @@ export function dmd(): Built {
   }
   const lifted = G.group(mirrors.mesh, works.mesh, weld(slice));
   lifted.position.set(0, 1.08, 0.05); lifted.rotation.x = 0.62;
-  // the patch is held over the spot it was taken from: four rods spring from a small ring on the window
-  const a = COLS * P / 2, b = ROWS * P / 2;
-  lifted.updateMatrixWorld(true);
-  fixed.push(turned([[0.016, 0.205], [0.026, 0.205], [0.026, 0.213], [0.016, 0.213]], brass, 14));
-  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-    const top = new THREE.Vector3(sx * a, FLOOR - 0.05, sz * b).applyMatrix4(lifted.matrixWorld);
-    fixed.push(G.rod([sx * 0.016, 0.21, sz * 0.016], [top.x, top.y, top.z], 0.005, steel, 6));
-  }
-  root.add(weld(...fixed), win, lifted);
+  // the spot on the chip that the patch is taken from, marked by a small ring on the window
+  fixed.push(new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0045, 5, 24).rotateX(Math.PI / 2).translate(0, 0.207, 0), gold));
+  root.add(lifted);
+  // The chip itself, at its real size on the stand: Texas Instruments' DLP550HE is 32.2 mm long, and ours 1.7 of our units
+  const chip = G.group(weld(...fixed), win), REAL = 0.0322 / 1.7;
+  chip.scale.setScalar(REAL); 
   const eye = new THREE.Vector3();
   let seconds = '', d = dots('00');
   let first = true;
   const pc = pace();
-  return {
-    root, views: { chip: { at: [0.65, 0.75, 1.3], to: [0, 0.25, 0], fov: 32, play: 0.1 }, mirrors: { at: [0.6, 1.6, 1.1], to: [0, 1.1, 0.05], fov: 30 } }, inDark: 'vanishes', view: [24, 16],
+  // the mirrors of that chip stand 13.68 thousandths of a millimetre apart, and ours 0.13
+  return seenUnder({
+    root, views: { chip: { at: [0.65 * REAL, 0.75 * REAL, 1.3 * REAL], to: [0, 0.15 * REAL, 0], fov: 32, play: 0.1 }, mirrors: { at: [0.6, 1.6, 1.1], to: [0, 1.1, 0.05], fov: 30 } }, inDark: 'vanishes', view: [16, 12],
     update: (env) => { const { camera } = env; pc.at(env.t);
       const digits = now().hhmmss.slice(6);
       if (digits !== seconds) { seconds = digits; d = dots(digits); }
@@ -362,7 +362,7 @@ export function dmd(): Built {
       mirrors.mesh.instanceMatrix.needsUpdate = true;
       if (mirrors.mesh.instanceColor) mirrors.mesh.instanceColor.needsUpdate = true;
     },
-  };
+  }, { unit: 13.68e-6 / P, times: 6000, real: chip, centre: [0, 1.08, 0.05], reach: [0.9, 0.35], near: ['chip'] });
 }
 
 /** Liquid crystal on silicon: a mirror-backed liquid crystal chip under a splitter cube, a lamp beside it, and above it a mirror that turns the picture into the lens. */
@@ -437,7 +437,8 @@ export function lcos(): Built {
   fixed.push(card, stand([1.12, MY - 0.32, -0.3], B, steel, dark, brass, 2.2));
   root.add(base, weld(...fixed), face, cover, cube, coat, glass, shown);
   root.add(rays([[[-0.82, AX, 0], [CX, AX, 0], 0xffffff], [[CX, AX, 0], [CX, B + 0.1, 0], 0xffffff], [[CX + 0.02, B + 0.1, 0], [CX + 0.02, MY, 0], 0xffd27a], [[CX + 0.02, MY, 0], [0.82, MY, 0], 0xffd27a], [[0.82, MY, 0], [1.02, MY + 0.2, -0.2], 0xffd27a], [[0.82, MY, 0], [1.2, MY - 0.16, -0.4], 0xffd27a]], 0.006, 0.7));
-  return {
+  // the lit part of a chip is 15.36 mm wide
+  return underItself({
     root, views: { chip: { at: [0.35, 0.42, 0.6], to: [-0.08, 0.22, 0], fov: 36, play: 0.1 }, cube: { at: [0.62, 1.12, 1.15], to: [-0.08, 0.56, 0], fov: 36 } }, inDark: 'glows', glow: 0xffe2b0, view: [28, 16], zoom: 1.08, surface: s.canvas,
     update: ({ lights }) => {
       const hhmm = now().hhmm;
@@ -445,7 +446,7 @@ export function lcos(): Built {
       shot.ctx.fillStyle = '#000'; shot.ctx.fillRect(0, 0, 320, 240); bigTime(shot.ctx, 320, 240, hhmm, '#ffd27a', 800, 0.6, 300); shot.tex.needsUpdate = true;
       thrown.opacity = 1 - 0.6 * lights;
     },
-  };
+  }, { unit: 0.01536 / 0.54, times: 16, centre: [0.02, 0.68, 0], reach: [1.32, 0.69], clear: true });
 }
 
 /** Eidophor: an electron beam dimples a film of oil on a mirror, and a grille of bars turns the dimples into light. The machine with its panels off. */
@@ -1092,7 +1093,8 @@ export function switchableGlass(): Built {
   root.add(film);
   const pilot = { material: lamp };
   let shown = '';
-  return {
+  // panes are made to order. This one is 1.30 m wide
+  return realSize({
     root, views: {
             close: { at: [1.2, 0.74, 1.05], to: [0.78, 0.34, 0.05], fov: 42, play: 0.1 },
     },
@@ -1111,7 +1113,7 @@ export function switchableGlass(): Built {
         face.tex.needsUpdate = true;
       }
     },
-  };
+  }, 1);
 }
 
 /**
@@ -1204,7 +1206,8 @@ export function scanningFiber(): Built {
   };
   let steady = false;
   let last = -1;
-  return {
+  // the fibre is 80 micrometres thick
+  return underItself({
     root, inDark: 'glows', glow: 0xd8f0ff, view: [20, 10], surface: paint.canvas,
     views: {
       tip: { at: [AX + TL + 0.45, Y + 0.3, 0.85], to: [AX + TL + FL * 0.5, Y, 0.1], fov: 32, play: 0.12 },
@@ -1258,7 +1261,7 @@ export function scanningFiber(): Built {
       if (ph0 < ph) paintSpan(ph0, ph, 0.95);
       paint.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.00008 / 0.011, times: 80, centre: [0, 0.52, 0.1], reach: [1.1, 0.6], clear: true });
 }
 
 /** Seven enlarged pixels of a linear reflective grating, plus the image built by scanning it.
@@ -1560,7 +1563,8 @@ export function gratingLightValve(): Built {
   const out = { zero: zero.line.material as THREE.LineBasicMaterial, plus: plus.line.material as THREE.LineBasicMaterial, minus: minus.line.material as THREE.LineBasicMaterial };
   // A sweep latches its input. Columns ahead of the beam retain the previous pass.
   let previous = dots(now().hhmmss), current = previous, sweep = -1, lastColumn = -1;
-  return {
+  // the ribbons lie on a chip in its housing
+  return under({
     root, inDark: 'better', glow: 0x80ffab, view: [18, 16],
     views: {
       ribbons: { at: [X + 0.94, Y + 0.50, 1.06], to: [X, Y, Z + 0.26], fov: 42 },
@@ -1631,5 +1635,11 @@ export function gratingLightValve(): Built {
       diffTubeMat.uniforms.uOpacity.value = 0.24 + 0.18 * (1 - lights);
       scanFanMat.opacity = 0.16 + 0.22 * (1 - lights);
     },
-  };
+  }, { part: { name: 'ribbons', times: 2300 }, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0], reach: [1.36, 0.79] });
+}
+
+/** The chip with the ribbons as it leaves the factory: a flat housing with gold contacts, and in its window a strip that shines. */
+function ribbonChip(): THREE.Object3D {
+  const gold = G.merge([-1, 1].flatMap((s) => Array.from({ length: 9 }, (_, i) => new THREE.BoxGeometry(0.0016, 0.0006, 0.003).translate((i - 4) * 0.0034, 0.0008, s * 0.0105))));
+  return G.group(G.box(0.034, 0.003, 0.02, M.ceramic(), [0, 0.0015, 0], 0), new THREE.Mesh(gold, M.brass()), G.box(0.028, 0.0004, 0.007, M.black(), [0, 0.0032, 0], 0), G.box(0.025, 0.0004, 0.0016, M.chrome(), [0, 0.0035, 0], 0));
 }

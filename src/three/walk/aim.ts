@@ -22,8 +22,26 @@ export function landing(o: THREE.Vector3, d: THREE.Vector3): { piece?: plan.Plac
     for (const s of [-1, 1]) wall = Math.min(wall, hitBox(o, d, x - plan.WALL / 2, x + plan.WALL / 2, plan.FLOOR, top, s > 0 ? plan.GATE / 2 : -plan.HALF, s > 0 ? plan.HALF : -plan.GATE / 2));
     wall = Math.min(wall, hitBox(o, d, x - plan.WALL / 2, x + plan.WALL / 2, plan.FLOOR + plan.GATE_H, top, -plan.GATE / 2, plan.GATE / 2));
   }
+  // from inside a room, what can be reached is what stands in it, and through its doorway the floor of the hall
+  const inside = plan.roomAt(o.x, o.z);
+  if (inside) {
+    const p = plan.placeOf(inside.id)!, [x0, x1, z0, z1] = inside.core, within = (x: number, z: number) => x > x0 && x < x1 && z > z0 && z < z1, among = within(o.x, o.z);
+    if (!among && hitBox(o, d, x0, x1, plan.FLOOR + 0.2, plan.FLOOR + 3.3, z0, z1) < Infinity) return { piece: p };
+    if (d.y >= -1e-4) return {};
+    const f = (plan.FLOOR - o.y) / d.y, x = o.x + d.x * f, z = o.z + d.z * f, k = d.z < 0 ? (plan.HALF - o.z) / d.z : Infinity;
+    // whoever stands in the piece can only point out of its open side, which is towards the hall
+    if (among && !within(x, z)) { const at = d.z < 0 ? o.x + (d.x * (z0 - o.z)) / d.z : NaN; if (!(at > x0 && at < x1)) return {}; }
+    // the walls of the room are in the way, but not its doorway
+    if (z < inside.z0 ? Math.abs(o.x + d.x * k - inside.x) > inside.gate / 2 : x < inside.x0 || x > inside.x1 || z > inside.z1) return {};
+    return { floor: plan.free(x, z) };
+  }
   let best: plan.Place | undefined, t = wall;
   for (const p of plan.places) {
+    if (p.room) {
+      const h = hitBox(o, d, p.x - p.room.gate / 2, p.x + p.room.gate / 2, plan.FLOOR, plan.FLOOR + p.room.gateHigh, plan.HALF - 0.01, plan.HALF);
+      if (h < t) { t = h; best = p; }
+      continue;
+    }
     const h = hitBox(o, d, p.x - plan.BLOCK / 2, p.x + plan.BLOCK / 2, plan.FLOOR, TOP + 1.6, p.z - plan.BLOCK / 2, p.z + plan.BLOCK / 2);
     if (h < t) { t = h; best = p; }
   }

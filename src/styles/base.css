@@ -233,11 +233,12 @@ kbd { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 5p
   .scr--hall > *, .scr--door > * { max-width: 100%; }
   .scr:is(.scr--hall, .scr--door) .view { position: fixed; inset-block: 0 var(--dock); inset-inline: 0 var(--side); height: auto; }
   .scr--hall .words { padding-inline: 20px; }
+  .scr--door .hello h1 { font-size: min(3.4rem, calc(var(--side) * .144)); }
   .scr--door .hello { min-height: calc(100dvh - var(--dock)); display: grid; align-content: center; gap: 14px; padding-inline: 28px; }
   .scr--hall .dock, .scr--door .dock { padding-inline: max(8px, 50vw - 30rem); }
   .plate { margin: 14px 14px 6px; }
 }
-@media (min-width: 1200px) and (min-height: 521px) { .scr--door .hello h1 { font-size: 4.4rem; } .scr--door .hello p { font-size: 1.5rem; } }
+@media (min-width: 1200px) and (min-height: 521px) { .scr--door .hello h1 { font-size: min(4.4rem, calc(var(--side) * .144)); } .scr--door .hello p { font-size: 1.5rem; } }
 @media (orientation: landscape) and (max-height: 520px) {
   .scr:is(.scr--hall, .scr--door) { --side: 48vw; }
   .scr:is(.scr--hall, .scr--door) .view { inset-block: 0; }

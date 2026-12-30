@@ -31,7 +31,7 @@ export async function caughtUp(renderer: THREE.WebGLRenderer, most = 3000): Prom
  */
 export async function compiled(renderer: THREE.WebGLRenderer, root: THREE.Object3D, camera: THREE.Camera, scene: THREE.Scene): Promise<void> {
   renderer.compile(root, camera, scene);
-  const all = [...(renderer.info.programs ?? [])] as unknown as { isReady: () => boolean }[];
+  const all = [...(renderer.info.programs ?? [])] as unknown as { program?: unknown; isReady: () => boolean }[];
   const until = performance.now() + 10000;
-  while (performance.now() < until && !all.every((p) => p.isReady())) await new Promise((r) => setTimeout(r, 6));
+  while (performance.now() < until && !all.every((p) => !p.program || p.isReady())) await new Promise((r) => setTimeout(r, 6));
 }

@@ -1,6 +1,7 @@
 import { inv, pieces } from './data/pieces';
 import { viewsOf } from './data/views';
 import { app } from './frame';
+import { words } from './words';
 
 /** The workshop: pages that scripts and model makers open, and no visitor is led to. */
 const root = document.documentElement;
@@ -19,6 +20,7 @@ export function workshop(name: string, query = ''): boolean {
 
 /** The contact sheet, for checking every model at once. */
 async function sheet(q: URLSearchParams): Promise<void> {
+  words.parts = null;
   const on = q.get('lights') !== 'off';
   const size = Number(q.get('size') ?? 240);
   const only = q.get('ids')?.split(',');

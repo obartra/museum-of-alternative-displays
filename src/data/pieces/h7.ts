@@ -127,6 +127,21 @@ export const h7: Piece[] = [
     sources: [wiki('Head-mounted_display', 'Head-mounted display'), src('paper', 'Sutherland, A head-mounted three dimensional display, AFIPS Fall Joint Computer Conference (1968)', 'https://www.cise.ufl.edu/research/lok/teaching/ve-s07/papers/sutherland-headmount.pdf')],
   },
   {
+    id: 'retinal-display', hall: 7, name: 'Virtual retinal display', aka: 'Retinal scan display',
+    year: 1986, yearText: 'filed 1985, published 1986', origin: 'Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991',
+    status: 'niche', statusNote: 'A few products, including eyewear aimed at people with low vision.',
+    principle: 'directs', needs: ['seethrough'],
+    lead: 'There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye.',
+    how: [
+      'A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen.',
+      'All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny.',
+    ],
+    good: ['Is bright enough to show over a sunny scene', 'Needs only very small optics', 'Is sold as an aid for people with low vision'],
+    bad: ['Can lose the picture when the eye moves, because the beam must enter the pupil', 'Has to stay far below the power that could harm the eye', 'Is hard to get right, and few products exist'],
+    look: 'The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is.',
+    sources: [wiki('Virtual_retinal_display', 'Virtual retinal display'), src('press', 'In the Eye of the Beholder, IEEE Spectrum (2004)', 'https://spectrum.ieee.org/in-the-eye-of-the-beholder')],
+  },
+  {
     id: 'cave', hall: 7, name: 'CAVE', aka: 'CAVE Automatic Virtual Environment, projection room',
     year: 1992, yearText: 'conceived 1991, shown 1992', origin: 'Carolina Cruz-Neira, Daniel Sandin and Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, USA',
     status: 'niche', statusNote: 'Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors.',
@@ -150,7 +165,7 @@ export const h7: Piece[] = [
       'Lets a hand hide a virtual object that should appear in front of it',
       'Has an open side and no ceiling in its first form, so the scene stops there',
     ],
-    look: 'The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure\'s place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only.',
+    look: "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor.",
     sources: [
       src('paper', 'Cruz-Neira, Sandin, DeFanti, Kenyon and Hart, The CAVE: Audio Visual Experience Automatic Virtual Environment, Communications of the ACM 35 (6), pp. 64 to 72 (1992)', 'https://www.evl.uic.edu/documents/cacm92-cave-cruz-neira.pdf'),
       src('paper', 'Cruz-Neira, Sandin and DeFanti, Surround-Screen Projection-Based Virtual Reality: The Design and Implementation of the CAVE, Proceedings of SIGGRAPH 93, pp. 135 to 142', 'https://www.evl.uic.edu/documents/siggraph93-cave-cruz-neira.pdf'),
@@ -164,21 +179,6 @@ export const h7: Piece[] = [
       src('maker', 'CAVE, Mechdyne Corporation', 'https://www.mechdyne.com/av-vr-solutions/immersive-virtual-augmented-reality/cave/'),
       wiki('Cave_automatic_virtual_environment', 'Cave automatic virtual environment'),
     ],
-  },
-  {
-    id: 'retinal-display', hall: 7, name: 'Virtual retinal display', aka: 'Retinal scan display',
-    year: 1986, yearText: 'filed 1985, published 1986', origin: 'Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991',
-    status: 'niche', statusNote: 'A few products, including eyewear aimed at people with low vision.',
-    principle: 'directs', needs: ['seethrough'],
-    lead: 'There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye.',
-    how: [
-      'A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen.',
-      'All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny.',
-    ],
-    good: ['Is bright enough to show over a sunny scene', 'Needs only very small optics', 'Is sold as an aid for people with low vision'],
-    bad: ['Can lose the picture when the eye moves, because the beam must enter the pupil', 'Has to stay far below the power that could harm the eye', 'Is hard to get right, and few products exist'],
-    look: 'The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is.',
-    sources: [wiki('Virtual_retinal_display', 'Virtual retinal display'), src('press', 'In the Eye of the Beholder, IEEE Spectrum (2004)', 'https://spectrum.ieee.org/in-the-eye-of-the-beholder')],
   },
   {
     id: 'head-up', hall: 7, name: 'Head-up display', aka: 'HUD',

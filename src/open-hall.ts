@@ -69,12 +69,17 @@ function bringUp(into: HTMLElement, v: Visitor, wanted: () => boolean): Promise<
   return mine;
 }
 
+/** The ring and the posts of the magnifying lenses, if there is one to be seen. A line that hangs is not waited for. */
+const lens = async (): Promise<unknown> => Promise.race([(await import('./three/lens')).lensReady(), new Promise((done) => setTimeout(done, 5000))]);
+/** The first second of the hall, before anyone sees it: a lens turns to whoever stands in front of it. The pictures are taken after the same four steps (scripts/stands.mjs). */
+const firstSecond = (hall: Gallery): void => { for (let i = 0; i < 4; i++) hall.step(0.25); };
 /** Wait until nothing in the hall will come up late. While the page is at the back nothing is drawn, and so nothing gets there: it goes on when the page is seen again. */
 async function whole(hall: Gallery, wanted: () => boolean): Promise<void> {
   const seen = () => { if (!wanted()) return; if (document.hidden) hall.stop(); else hall.start(); };
   document.addEventListener('visibilitychange', seen);
   seen();
-  try { await hall.whole(); } finally { document.removeEventListener('visibilitychange', seen); }
+  // and the brass of a lens, which comes in a file of its own
+  try { await hall.whole(); await lens(); } finally { document.removeEventListener('visibilitychange', seen); }
 }
 
 /** Counts the visitors who have asked to come in. Whoever gets the hall ready ahead lets go of it as soon as somebody does. */
@@ -122,6 +127,7 @@ export async function openHall(into: HTMLElement, v: Visitor, wanted: () => bool
     // the card has gone meanwhile, and what was made on it is lost: once more, when it is back
     if (hall.lost) continue;
     hall.enter();
+    hall.setPaused(false); firstSecond(hall); hall.setPaused(still());
     if (!document.hidden) hall.start();
     return hall;
   }

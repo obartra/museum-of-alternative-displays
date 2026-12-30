@@ -2797,6 +2797,30 @@ msgid "In memory of"
 msgstr "纪念"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "像素"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "微带"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "镜子"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "画面"
+
+#: interface
 #. The picture of an object in 3D.
 msgctxt "ui.stage.stereo"
 msgid "3D glasses"
@@ -3279,8 +3303,8 @@ msgstr "有些展品还有一栏叫“档案资料”。里面是这项技术的
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so."
-msgstr "模型经过简化，也没有按实际比例制作。凡是放大或放慢了的地方，文字里都有说明。"
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "模型经过简化。多数模型有一块小牌标明大小：1:1是实物大小，1:5是实物的五分之一，透镜前的×10表示放大到十倍。数字前面有词的，倍数只适用于那个部分。红色人形代表一个身高1.70米的人。可以走进去的四个房间是实物大小。其他没有小牌的模型不按比例制作。凡是放慢了的地方，文字里都有说明。"
 
 #: interface
 #. About page.
@@ -4023,8 +4047,8 @@ msgstr "活动部件会磨损，需要人工维护"
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.split-flap.look"
-msgid "Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second."
-msgstr "从机箱敞开的顶部往下看。每个转鼓上，待用的页片在朝向你的那两片后面呈扇形散开。最后两个字位显示秒数，所以每秒都有一片页片翻落。"
+msgid "Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left."
+msgstr "按“凑近看页片”按钮，从上往下看显示牌上方那座时钟敞开的机箱。每个转鼓上，待用的页片在朝向你的那两片后面呈扇形散开。最后两个字位显示秒数，所以每秒都有一片页片翻落。下面的显示牌上，列车开走后各行就会更换。"
 
 #: hall-1/split-flap
 #. A short story about the piece, under the heading Worth knowing.
@@ -4830,6 +4854,132 @@ msgctxt "piece.shape-display.view.pins.hint"
 msgid "Every pin is driven to its own height by a motor underneath. Height is all there is: no overhangs."
 msgstr "每根小针都由下面的电机推到各自的高度。能变的只有高度：做不出悬空的形状。"
 
+#: hall-1/drone-show
+#. Name of a piece.
+msgctxt "piece.drone-show.name"
+msgid "Drone light show"
+msgstr "无人机灯光秀"
+
+#: hall-1/drone-show
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.drone-show.origin"
+msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
+msgstr "Marshmallow Laser Feast的《Meet Your Creator》，戛纳。2015年，英特尔与Ars Electronica Futurelab在德国汉堡附近放飞100架无人机"
+
+#: hall-1/drone-show
+#. Where this kind of display stands today.
+msgctxt "piece.drone-show.statusNote"
+msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
+msgstr "已是一项商业服务。2024年的纪录是10197架无人机，在深圳创下。"
+
+#: hall-1/drone-show
+#. First sentence of the label.
+msgctxt "piece.drone-show.lead"
+msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
+msgstr "每个像素都是一架带着灯的小型飞行器，沿着事先规划好的路线飞行。"
+
+#: hall-1/drone-show
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.drone-show.how.1"
+msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
+msgstr "每架无人机沿着各自规划好的路线飞行，在设定的时刻开灯、关灯。卫星定位加上地面的校正，让每架无人机偏离预定位置不超过几厘米。所以几百个光点可以在空中保持一个图形，然后重新排成下一个图形。"
+
+#: hall-1/drone-show
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.drone-show.how.2"
+msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
+msgstr "表演的规模从2015年的100架，增加到2018年冬季奥运会上的1218架，到2024年已超过10000架。"
+
+#: hall-1/drone-show
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.1"
+msgid "Makes a picture hundreds of metres across with no screen and no structure"
+msgstr "不用屏幕，也不用任何支架，就能形成几百米宽的画面"
+
+#: hall-1/drone-show
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.2"
+msgid "Is three-dimensional and visible from a whole city"
+msgstr "画面是立体的，全城都看得见"
+
+#: hall-1/drone-show
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.3"
+msgid "Is quieter and cleaner than fireworks, which it has started to replace"
+msgstr "比烟花更安静、更干净，已经开始取代烟花"
+
+#: hall-1/drone-show
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.1"
+msgid "Has very few pixels: the record show had 10,197"
+msgstr "像素非常少：创纪录的那场表演也只有10197个"
+
+#: hall-1/drone-show
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.2"
+msgid "Rain and strong wind cancel the show"
+msgstr "遇到下雨和大风，表演就得取消"
+
+#: hall-1/drone-show
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.3"
+msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
+msgstr "每块电池只够飞几分钟，整个机队还需要维护"
+
+#: hall-1/drone-show
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.drone-show.look"
+msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
+msgstr "这里有一架实物大小的飞行器，旁边是整场表演的小模型：空地上的起飞方阵和300架飞行器。它们先在一个圆环里写出时间，再重新编队，组成一个转动的球体。在模型里，每架飞行器只是一个光点。在真正的表演中，每个光点都挂在一架四旋翼飞行器下面，和那架大的一样。然后关掉日光，看看窗外：真正大小的表演就在那里飞行。"
+
+#: hall-1/drone-show
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.drone-show.fact"
+msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
+msgstr "2018年冬奥会开幕式上播出的那场创纪录的飞行，是事先录好的。原本计划为现场观众实地飞一场，在最后一刻取消了。"
+
+#: hall-1/drone-show
+#. People section: what Horst Hörtner did. The names stand above this line.
+msgctxt "piece.drone-show.people.1"
+msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
+msgstr "林茨Ars Electronica Futurelab的负责人。2015年11月，他的团队与英特尔在汉堡附近放飞了100架带灯的无人机。"
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.night.label"
+msgid "Watch after dark"
+msgstr "天黑后观看"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.night.hint"
+msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
+msgstr "天黑后看不见无人机，只剩灯光画出图形。"
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.field.label"
+msgid "Stand on the field"
+msgstr "站到场地上"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.field.hint"
+msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
+msgstr "每个光点都是一架飞行器，各有规划好的航线。它们先写出时间，再重新编队，组成一个球体。"
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.close.label"
+msgid "Fly up to one"
+msgstr "飞到一架跟前"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.close.hint"
+msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
+msgstr "每盏灯都挂在一架小型四旋翼飞行器下面，靠卫星定位把它保持在离预定位置几厘米以内。"
+
 #: hall-1/braille-display
 #. Name of a piece.
 msgctxt "piece.braille-display.name"
@@ -4985,132 +5135,6 @@ msgstr "一个盲文单元的机构，出自Oleg Tretiakoff和Andree Tretiakoff 
 msgctxt "piece.braille-display.media.patent-1.alt"
 msgid "Cross-section of a box: three upright rods pass through a stack of thin horizontal strips, with coiled wires entering at the left."
 msgstr "一个盒子的剖面图：三根竖直的小杆穿过一叠水平的薄片，左边有几根螺旋状的导线伸进来。"
-
-#: hall-1/drone-show
-#. Name of a piece.
-msgctxt "piece.drone-show.name"
-msgid "Drone light show"
-msgstr "无人机灯光秀"
-
-#: hall-1/drone-show
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.drone-show.origin"
-msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
-msgstr "Marshmallow Laser Feast的《Meet Your Creator》，戛纳。2015年，英特尔与Ars Electronica Futurelab在德国汉堡附近放飞100架无人机"
-
-#: hall-1/drone-show
-#. Where this kind of display stands today.
-msgctxt "piece.drone-show.statusNote"
-msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
-msgstr "已是一项商业服务。2024年的纪录是10197架无人机，在深圳创下。"
-
-#: hall-1/drone-show
-#. First sentence of the label.
-msgctxt "piece.drone-show.lead"
-msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
-msgstr "每个像素都是一架带着灯的小型飞行器，沿着事先规划好的路线飞行。"
-
-#: hall-1/drone-show
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.drone-show.how.1"
-msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
-msgstr "每架无人机沿着各自规划好的路线飞行，在设定的时刻开灯、关灯。卫星定位加上地面的校正，让每架无人机偏离预定位置不超过几厘米。所以几百个光点可以在空中保持一个图形，然后重新排成下一个图形。"
-
-#: hall-1/drone-show
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.drone-show.how.2"
-msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
-msgstr "表演的规模从2015年的100架，增加到2018年冬季奥运会上的1218架，到2024年已超过10000架。"
-
-#: hall-1/drone-show
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.1"
-msgid "Makes a picture hundreds of metres across with no screen and no structure"
-msgstr "不用屏幕，也不用任何支架，就能形成几百米宽的画面"
-
-#: hall-1/drone-show
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.2"
-msgid "Is three-dimensional and visible from a whole city"
-msgstr "画面是立体的，全城都看得见"
-
-#: hall-1/drone-show
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.3"
-msgid "Is quieter and cleaner than fireworks, which it has started to replace"
-msgstr "比烟花更安静、更干净，已经开始取代烟花"
-
-#: hall-1/drone-show
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.1"
-msgid "Has very few pixels: the record show had 10,197"
-msgstr "像素非常少：创纪录的那场表演也只有10197个"
-
-#: hall-1/drone-show
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.2"
-msgid "Rain and strong wind cancel the show"
-msgstr "遇到下雨和大风，表演就得取消"
-
-#: hall-1/drone-show
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.3"
-msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
-msgstr "每块电池只够飞几分钟，整个机队还需要维护"
-
-#: hall-1/drone-show
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "模型是一个小场景：一片画出来的黄昏天空，空地上的起飞方阵，还有300架飞行器。它们先在一个圆环里写出时间，再重新编队，组成一个转动的球体。拉近看，每个光点都挂在一架四旋翼的小型飞行器下面。然后关掉日光，因为无人机表演需要黑夜。"
-
-#: hall-1/drone-show
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.drone-show.fact"
-msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
-msgstr "2018年冬奥会开幕式上播出的那场创纪录的飞行，是事先录好的。原本计划为现场观众实地飞一场，在最后一刻取消了。"
-
-#: hall-1/drone-show
-#. People section: what Horst Hörtner did. The names stand above this line.
-msgctxt "piece.drone-show.people.1"
-msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
-msgstr "林茨Ars Electronica Futurelab的负责人。2015年11月，他的团队与英特尔在汉堡附近放飞了100架带灯的无人机。"
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.night.label"
-msgid "Watch after dark"
-msgstr "天黑后观看"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.night.hint"
-msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
-msgstr "天黑后看不见无人机，只剩灯光画出图形。"
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "站到场地上"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "每个光点都是一架飞行器，各有规划好的航线。它们先写出时间，再重新编队，组成一个球体。"
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.close.label"
-msgid "Fly up to one"
-msgstr "飞到一架跟前"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.close.hint"
-msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
-msgstr "每盏灯都挂在一架小型四旋翼飞行器下面，靠卫星定位把它保持在离预定位置几厘米以内。"
 
 #: hall-1/ferrofluid-display
 #. Name of a piece.
@@ -7377,8 +7401,8 @@ msgstr "用电流驱动的蓝色量子点，寿命仍然太短"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "前面是一个像素，剖开后放大了几千倍。蓝光从电路板上的灯升起。在左边的小格里，大的量子点把它变成红光；在中间的小格里，小的量子点把它变成绿光；右边的小格里没有量子点，蓝光直接穿过。顶上的横条显示三种颜色混合后眼睛看到的颜色。"
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "透镜里是一个像素，剖开后放大到约3000倍。蓝光从电路板上的灯升起。在左边的小格里，大的量子点把它变成红光；在中间的小格里，小的量子点把它变成绿光；右边的小格里没有量子点，蓝光直接穿过。顶上的横条显示三种颜色混合后眼睛看到的颜色。"
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.
@@ -7806,354 +7830,6 @@ msgctxt "piece.flexible-display.view.back.hint"
 msgid "Behind the picture there is only the film: no lamp, no glass and no frame."
 msgstr "画面后面只有薄膜，没有灯，没有玻璃，也没有框。"
 
-#: hall-4/camera-obscura
-#. Name of a piece.
-msgctxt "piece.camera-obscura.name"
-msgid "Camera obscura"
-msgstr "暗箱"
-
-#: hall-4/camera-obscura
-#. Other names the piece goes by.
-msgctxt "piece.camera-obscura.aka"
-msgid "Dark chamber, pinhole image"
-msgstr "Camera obscura，小孔成像"
-
-#: hall-4/camera-obscura
-#. The date of the piece, as its label gives it.
-msgctxt "piece.camera-obscura.yearText"
-msgid "about 300 BCE"
-msgstr "约公元前300年"
-
-#: hall-4/camera-obscura
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.camera-obscura.origin"
-msgid "One of the earliest known accounts is in the Mohist Canons, compiled in China, by one dating between the late fourth and the middle of the third century BCE. No inventor is known"
-msgstr "已知最早的记述之一见于《墨经》，这部书在中国编成，按一种断代，成书于公元前4世纪末至公元前3世纪中叶之间。发明者不详"
-
-#: hall-4/camera-obscura
-#. Where this kind of display stands today.
-msgctxt "piece.camera-obscura.statusNote"
-msgid "Built today as a school science project and used by artists. The photographic camera descends from it."
-msgstr "今天，学校把它当作科学课上的手工来做，艺术家也在用它。照相机就是从它演变来的。"
-
-#: hall-4/camera-obscura
-#. First sentence of the label.
-msgctxt "piece.camera-obscura.lead"
-msgid "A small hole in the wall of a dark room lets in light from outside, and the view appears on the opposite wall, upside down."
-msgstr "暗室的墙上开一个小孔，外面的光从小孔进来，外面的景象就出现在对面的墙上，上下颠倒。"
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.camera-obscura.how.1"
-msgid "Light travels in straight lines. Every point of the scene outside sends light in all directions, but only a narrow bundle from each point passes the hole, and it lands on its own spot on the far wall. The spots together are the picture. All the lines cross in the hole. So what is high outside lands low, and what lies to one side of the hole lands on the other."
-msgstr "光沿直线传播。外面景物上的每一点都向四面八方发光，但每一点只有窄窄的一束光能穿过小孔，落在里墙上属于它自己的位置。这些位置合在一起，就是图像。所有的光线都在小孔处交叉。所以外面高处的东西落在低处，在小孔一侧的东西落到另一侧。"
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.camera-obscura.how.2"
-msgid "The size of the hole is a compromise. A small hole gives a sharp picture, because each point outside lights only a small spot, but it lets in little light. A larger hole gives a brighter picture and a more blurred one. A hole that is too small blurs the picture again, because light spreads when it passes a very narrow opening."
-msgstr "小孔的大小是一种折中。孔小，图像清晰，因为外面每一点只照亮一个小斑，但进来的光很少。孔大一些，图像更亮，也更模糊。孔太小，图像又会变模糊，因为光穿过很窄的开口时会散开。"
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.camera-obscura.how.3"
-msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "在开口上装一片透镜，情况就不同了。开口可以开大，透镜会把每一点发出的光重新聚到一点。在一本标注为1568年或1569年的书中，威尼斯人Daniele Barbaro记述了把老人眼镜上的凸透镜装在孔里的做法，还说到用盖片遮住透镜的一部分，让图像更清楚。"
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.camera-obscura.how.4"
-msgid "The Mohist Canons say that the shadow is turned over because the light crosses at a point, travelling like arrows shot from a bow. Early in the eleventh century Ibn al-Haytham, writing in Cairo, described candles set in front of an opening into a dark place: each spot of light they cast appears directly opposite one candle. He also studied the crescent that the sun casts through a small hole during an eclipse. The Latin name means dark chamber. The 1911 Encyclopaedia Britannica says Johannes Kepler was the first to use it."
-msgstr "《墨经》说，影之所以颠倒，是因为光在一点交叉，光的行进像射出的箭。11世纪初，在开罗著书的Ibn al-Haytham记述了这样的做法：在通向暗处的开口前摆上几支蜡烛，它们投下的每一个光斑，都正对着其中一支蜡烛。他还研究了日食时太阳透过小孔投下的月牙形。它的拉丁文名字意思是暗室。1911年版的Encyclopaedia Britannica说，最早使用这个名字的是Johannes Kepler。"
-
-#: hall-4/camera-obscura
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.1"
-msgid "Needs no power and has no part that moves or wears out"
-msgstr "不用电，也没有会动或会磨损的零件"
-
-#: hall-4/camera-obscura
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.2"
-msgid "Shows the scene in its own colours and with all its movement"
-msgstr "按景物本来的颜色显示，景物怎么动，它就怎么动"
-
-#: hall-4/camera-obscura
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.3"
-msgid "Shows near and far things equally sharp when the opening is a bare hole"
-msgstr "只开一个小孔时，远近的东西一样清晰"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 1 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.1"
-msgid "Gives a dim picture, because a hole small enough for a sharp picture lets in very little light"
-msgstr "图像暗淡，因为小到足以成清晰图像的孔，只放得进很少的光"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 2 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.2"
-msgid "Works only in a darkened room and only while there is light outside"
-msgstr "只能在遮暗的房间里用，而且外面要有光"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 3 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.3"
-msgid "Turns the picture upside down"
-msgstr "图像上下颠倒"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 4 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.4"
-msgid "Keeps nothing: the picture is there only while the light is"
-msgstr "什么也留不住：光在，图像才在"
-
-#: hall-4/camera-obscura
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
-msgstr "模型是一间用木板钉成的小室，里面涂成黑色。小孔开在朝着窗户的那面墙上，对面的墙是一张薄纸。纸上是窗外的景色，上下颠倒：天空在下，山和小镇在上。从外面看时，模型去掉了屋顶和靠近你的那面侧墙，好让你看到里面。按“走进去”按钮，可以看到封闭而黑暗的小室。室外有一块黄铜圆盘，从小孔转到透镜，再转回来：用透镜时，图像更亮、更清晰。然后关掉日光。小室自己不发光，图像随着白天一起消失。只有小镇的灯火还留着，是些小小的光点。透镜会转到位并停在那里，因为小孔能放进来的灯光太少。"
-
-#: hall-4/camera-obscura
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.camera-obscura.fact"
-msgid "A gap between the leaves of a tree works as the hole of a camera obscura. During a partial eclipse of the sun, the patches of light on the ground under the tree turn into crescents, each one a picture of the sun."
-msgstr "树叶之间的缝隙，作用就像暗箱的小孔。日偏食的时候，树下地面上的光斑会变成一个个月牙，每一个都是太阳的像。"
-
-#: hall-4/camera-obscura
-#. People section: what Mozi did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.1"
-msgid "Taught in China about 430 BCE, and the Mohist school is named after him. Its later members wrote the Canons, which hold an early account of a picture turned over by a small hole."
-msgstr "公元前430年前后在中国讲学，墨家因他得名。墨家后学写成的《墨经》里，有关于小孔使图像颠倒的早期记述。"
-
-#: hall-4/camera-obscura
-#. People section: what Ibn al-Haytham did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.2"
-msgid "Born in Basra about 965, died in Cairo about 1040. In a dark chamber he studied how light passes through an opening, and how the sun in eclipse looks through a small hole."
-msgstr "约965年生于巴士拉，约1040年卒于开罗。他在一间暗室里研究光怎样穿过开口，以及日食时的太阳透过小孔是什么样子。"
-
-#: hall-4/camera-obscura
-#. People section: what Gemma Frisius did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.3"
-msgid "Physician and instrument maker. He watched the solar eclipse of 24 January 1544 at Leuven in a darkened room, and described the method in his book of 1545, with a drawing."
-msgstr "医生，也是仪器制作者。1544年1月24日，他在鲁汶一间遮暗的房间里观察了日食，并在1545年的书中描述了这种方法，附有一幅图。"
-
-#: hall-4/camera-obscura
-#. People section: what Daniele Barbaro did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.4"
-msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "威尼斯贵族。他论透视的书标注为1568年或1569年，书中记述了装在孔里的眼镜片，以及为了让图像更清楚而遮住透镜一部分的盖片。"
-
-#: hall-4/camera-obscura
-#. People section: what Johannes Kepler did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.5"
-msgid "The 1911 Encyclopaedia Britannica calls him the first to use the name camera obscura. A letter of 1620 tells of his portable dark tent with a lens, for sketching landscapes."
-msgstr "1911年版的Encyclopaedia Britannica称他是最早使用camera obscura这个名字的人。1620年的一封信讲到他那顶带透镜的便携暗帐，用来画风景。"
-
-#: hall-4/camera-obscura
-#. Note under the People section.
-msgctxt "piece.camera-obscura.note"
-msgid "No inventor is known. The Mohist text speaks of the turned shadow and the crossing light, and does not describe a chamber."
-msgstr "发明者不详。墨家的文字讲的是颠倒的影和交叉的光，没有描述暗室。"
-
-#: hall-4/camera-obscura
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.camera-obscura.view.inside.label"
-msgid "Step inside"
-msgstr "走进去"
-
-#: hall-4/camera-obscura
-#. Line shown while the visitor is at that place.
-msgctxt "piece.camera-obscura.view.inside.hint"
-msgid "The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above."
-msgstr "小室封闭而黑暗。窗外的景色上下颠倒地落在纸上：天空在下，小镇在上。"
-
-#: hall-4/camera-obscura
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.camera-obscura.view.hole.label"
-msgid "Go close to the hole"
-msgstr "凑近看小孔"
-
-#: hall-4/camera-obscura
-#. Line shown while the visitor is at that place.
-msgctxt "piece.camera-obscura.view.hole.hint"
-msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
-msgstr "黄铜圆盘在小孔和透镜之间转动。透镜那边的开口更大，所以进来的光更多。"
-
-#: hall-4/shadow-play
-#. Name of a piece.
-msgctxt "piece.shadow-play.name"
-msgid "Shadow play"
-msgstr "影戏"
-
-#: hall-4/shadow-play
-#. Other names the piece goes by.
-msgctxt "piece.shadow-play.aka"
-msgid "Shadow theatre, shadow puppets"
-msgstr "皮影戏，影子戏"
-
-#: hall-4/shadow-play
-#. The date of the piece, as its label gives it.
-msgctxt "piece.shadow-play.yearText"
-msgid "about 1000 CE or earlier"
-msgstr "约公元1000年或更早"
-
-#: hall-4/shadow-play
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.shadow-play.origin"
-msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
-msgstr "大约一千年前，爪哇和中国已有记载。它起源于何处，实际上还要早多少，尚无定论。发明者不详"
-
-#: hall-4/shadow-play
-#. Where this kind of display stands today.
-msgctxt "piece.shadow-play.statusNote"
-msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
-msgstr "今天仍在印度尼西亚、中国、土耳其等国演出。联合国教科文组织已把哇扬戏（wayang）、中国皮影戏和卡拉格兹（Karagöz）列入非物质文化遗产名录。"
-
-#: hall-4/shadow-play
-#. First sentence of the label.
-msgctxt "piece.shadow-play.lead"
-msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
-msgstr "一盏灯从后面照亮布幕，举在灯和幕之间的扁平影人，投下观众看到的影子。"
-
-#: hall-4/shadow-play
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.shadow-play.how.1"
-msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
-msgstr "幕是绷在框架上的一块薄布，幕后只点一盏灯。艺人把装在杆上的扁平影人举在灯和布之间。影人挡住光的地方，布是暗的，另一边的观众就看到它的轮廓。影人上刻出的孔让光透过去，用明亮的线条画出眼睛、羽毛或衣服的花纹。"
-
-#: hall-4/shadow-play
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.shadow-play.how.2"
-msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
-msgstr "其余的事由距离来做。影人贴着布，投下的影子和它一样大，边缘清晰。离布越远，影子越大。边缘也会变软，因为火焰不是一个点：在全黑的影子旁边，还有一条只被部分火焰照到的带子。火焰还会晃动，所以影子从来不会完全静止。"
-
-#: hall-4/shadow-play
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.shadow-play.how.3"
-msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
-msgstr "在爪哇和巴厘岛，这种戏叫哇扬皮影戏（wayang kulit）。影人用水牛皮制成，镂空并上色，由一位叫作达朗（dalang）的艺人在椰子油灯下操纵全部影人，如今这盏灯多半是电灯。中国的影人用皮革或纸刻成，施以彩色，有十二到二十四个活动关节。土耳其的影戏以主角卡拉格兹（Karagöz）命名，皮子要加工到能透光，再上色，所以影子也有颜色。"
-
-#: hall-4/shadow-play
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.shadow-play.how.4"
-msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
-msgstr "它起源于何处、有多古老，尚无定论。一部百科全书认为中国以及爪哇岛和巴厘岛是可能的发源地。另一部则认为是两千多年前的印度，或者中亚和中国。有记载可查的要晚一些。11世纪的一首爪哇诗描写了皮制的影人，中国最早的明确记载见于北宋（960年至1127年）。阿拉伯影戏现存最早的剧本是Ibn Daniyal的三部作品，他定居开罗，约1311年去世。据说卡拉格兹最早是在埃及为奥斯曼苏丹Selim I演出的，这位苏丹1512年至1520年在位。"
-
-#: hall-4/shadow-play
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.1"
-msgid "Needs only a lamp, a cloth and figures that one person can carry"
-msgstr "只需要一盏灯、一块布和一个人就拿得动的影人"
-
-#: hall-4/shadow-play
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.2"
-msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
-msgstr "把影人在布和灯之间挪一挪，影子的大小立刻改变"
-
-#: hall-4/shadow-play
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.3"
-msgid "Lets one performer work a whole cast of figures"
-msgstr "一位艺人就能操纵全部角色"
-
-#: hall-4/shadow-play
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.1"
-msgid "Shows outlines only: whatever is not cut through the figure is not seen"
-msgstr "只能显示轮廓：影人上没有刻出来的东西，就看不到"
-
-#: hall-4/shadow-play
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.2"
-msgid "Needs darkness on the side of the audience"
-msgstr "观众这一侧必须是暗的"
-
-#: hall-4/shadow-play
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.3"
-msgid "Depends on a living performer, and has to compete with television and video for its audience"
-msgstr "离不开活生生的艺人，还要同电视和录像争夺观众"
-
-#: hall-4/shadow-play
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. From the front you see only their shadows. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. By day the shadows are pale, so switch the daylight off. Then press the Go behind the screen button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "模型里有一个木框，框上绷着布幕，幕后吊着一盏油灯。灯和布之间有三个装在杆上的扁平影人：一棵树、一头鹿和一只鸟。从正面只能看到它们的影子。树和鹿贴着布，所以影子清晰。鸟先贴着布飞过，然后从靠灯的一侧飞回来：它的影子变得又大又软，鹿也抬起了头。留意影子的边缘怎样随着火焰颤动。白天影子很淡，所以请关掉日光。然后按“绕到幕后”按钮，看看镂空并上色的影人本身。每过一分钟，光圈就会合上，出现一张纪念Lotte Reiniger的字幕卡，接着在蓝光下用黑卡纸演出第二幕，就像她那个时代的染色胶片表现夜晚那样。"
-
-#: hall-4/shadow-play
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.shadow-play.fact"
-msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
-msgstr "在爪哇，这盏灯有自己的名字，叫blencong，也有专人照看：一位舞台助手负责看护火焰，好让幕上的影子保持清晰。如今在许多演出里，电灯已经取代了它。"
-
-#: hall-4/shadow-play
-#. People section: what Ibn Daniyal did. The names stand above this line.
-msgctxt "piece.shadow-play.people.1"
-msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
-msgstr "眼科医生，1248年生于摩苏尔。他定居开罗，在那里写了三部影戏剧本。Muqarnas上的一篇研究称，它们是那个时代仅有的以文字形式留存下来的剧本。"
-
-#: hall-4/shadow-play
-#. People section: what François Dominique Séraphin did. The names stand above this line.
-msgctxt "piece.shadow-play.people.2"
-msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
-msgstr "在凡尔赛开设影戏剧场，1784年把它迁到巴黎，不过Britannica说他1776年就已在巴黎开始演出。他的法国剧目打出的名号是ombres chinoises，意思是中国影子，这是一个商业名号。"
-
-#: hall-4/shadow-play
-#. People section: what Henri Rivière did. The names stand above this line.
-msgctxt "piece.shadow-play.people.3"
-msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
-msgstr "在巴黎的Le Chat Noir卡巴莱，他和多达二十名助手一起制作影戏，这家卡巴莱在1885年至1896年间上演了45部。从1887年起，影人改用锌板制作。"
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.4"
-msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
-msgstr "她在德国执导了《阿赫迈德王子历险记》（1926年），这是现存最早的动画长片，人物用黑卡纸和铅片做成，四肢用铁丝铰链相连。"
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
-msgid "The second act on this cloth is cut in her manner."
-msgstr "这块幕布上的第二幕，是照她的方式剪出来的。"
-
-#: hall-4/shadow-play
-#. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.6"
-msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
-msgstr "美国艺术家，以黑纸剪出的剪影闻名。自2004年起，她拍摄影片：用手操纵装在杆上的活动关节纸偶，演出美国奴隶制的故事。"
-
-#: hall-4/shadow-play
-#. Note under the People section.
-msgctxt "piece.shadow-play.note"
-msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
-msgstr "哇扬戏、中国皮影戏和卡拉格兹的发明者都没有记载。在爪哇，这门手艺在艺人、乐师和影人制作者的家族内部代代相传。"
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.audience.label"
-msgid "Sit with the audience"
-msgstr "坐到观众席"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.audience.hint"
-msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
-msgstr "到这一侧来的只有影子。贴着布时，影人的影子小而清晰。靠近灯时，它变大、变模糊。"
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.behind.label"
-msgid "Sit by the puppeteer"
-msgstr "坐在操偶师旁边"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.behind.hint"
-msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
-msgstr "有些观众坐在这一边，看着操偶师、油灯和彩绘的皮影。"
-
 #: hall-4/magic-lantern
 #. Name of a piece.
 msgctxt "piece.magic-lantern.name"
@@ -8291,6 +7967,168 @@ msgstr "走近幻灯片"
 msgctxt "piece.magic-lantern.view.slide.hint"
 msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
 msgstr "幻灯片很小，而且是倒着画的。镜头把它正过来，大大地投在幕布上。"
+
+#: hall-4/eidophor
+#. Name of a piece.
+msgctxt "piece.eidophor.name"
+msgid "Eidophor"
+msgstr "Eidophor投影机"
+
+#: hall-4/eidophor
+#. Other names the piece goes by.
+msgctxt "piece.eidophor.aka"
+msgid "Oil film projector"
+msgstr "油膜投影机"
+
+#: hall-4/eidophor
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.eidophor.origin"
+msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
+msgstr "瑞士苏黎世联邦理工学院的Fritz Fischer。第一台样机于1944年运行"
+
+#: hall-4/eidophor
+#. Where this kind of display stands today.
+msgctxt "piece.eidophor.statusNote"
+msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
+msgstr "曾用于体育馆大屏幕和控制室，直到1990年代被液晶投影机和微镜投影机取代。"
+
+#: hall-4/eidophor
+#. First sentence of the label.
+msgctxt "piece.eidophor.lead"
+msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
+msgstr "Eidophor投影机是一种亮度够得上影院银幕的电视投影机，它用电子束在一层油膜上写出波纹。"
+
+#: hall-4/eidophor
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.eidophor.how.1"
+msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
+msgstr "一盏大功率的灯照在一排镜面栅条上。栅条把光向下反射到一面缓慢转动的镜子上，镜面涂着薄薄一层油。如果油面是平的，光就原路回到栅条上，永远出不了机器。"
+
+#: hall-4/eidophor
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.eidophor.how.2"
+msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
+msgstr "电子束扫过油面，留下一片电荷图案，油面因此起了波纹。起了波纹的油面让光稍稍偏折。这部分光在返回的路上从栅条之间穿过，再穿过镜头，落到银幕上。波纹越深，光点越亮。"
+
+#: hall-4/eidophor
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.1"
+msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
+msgstr "亮度来自一盏灯，而不是一只发光的管子，足够影院或体育场使用"
+
+#: hall-4/eidophor
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.2"
+msgid "Was decades ahead of any alternative for large-screen video"
+msgstr "在大屏幕视频方面，比任何替代方案都早了几十年"
+
+#: hall-4/eidophor
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.1"
+msgid "Was the size of a wardrobe and needed a vacuum pump"
+msgstr "有衣柜那么大，还需要一台真空泵"
+
+#: hall-4/eidophor
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.2"
+msgid "Needed engineers to set it up, and industrial three-phase power"
+msgstr "要工程师来安装调试，还要用工业三相电"
+
+#: hall-4/eidophor
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.3"
+msgid "Showed any dust or contamination in the oil on the screen"
+msgstr "油里有一点灰尘或杂质，都会显示在银幕上"
+
+#: hall-4/eidophor
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.eidophor.look"
+msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
+msgstr "模型展示的是卸掉了外壳面板的机器。跟着光走：它从左边的灯室出发，横着照到栅条上。光向下射到油盘上，油盘在玻璃钟罩下面转动；然后光向上穿过镜头。最后，顶部的镜子把它送到小银幕上。"
+
+#: hall-4/eidophor
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.eidophor.fact"
+msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
+msgstr "休斯敦阿波罗任务控制室的大屏幕后面，有三台Eidophor在工作。按美国国家航空航天局（NASA）的说法，它们是把视频画面投到飞行控制员面前大屏幕上的主要手段。"
+
+#: hall-4/eidophor
+#. People section: what Fritz Fischer did. The names stand above this line.
+msgctxt "piece.eidophor.people.1"
+msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
+msgstr "1939年11月在苏黎世联邦理工学院为这种投影机申请专利。据1953年的一份记述，第一台样机于1944年开始运行。"
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.screen.label"
+msgid "Watch the screen"
+msgstr "看银幕"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.screen.hint"
+msgid "The audience saw only this: a television picture bright enough for a large hall."
+msgstr "观众看到的只有这个：一幅亮到足以照满大礼堂的电视画面。"
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.oil.label"
+msgid "Go close to the oil"
+msgstr "凑近看油膜"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.oil.hint"
+msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
+msgstr "转动的镜面上有一层油膜。电子束在油膜上压出小坑，只有被小坑偏折的光才能穿过栅条。"
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.prototype.caption"
+msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
+msgstr "Eidophor大屏幕电视投影机的第二台样机，约1948年。苏黎世联邦理工学院（ETH）图书馆的记录列出了显像管、Eidophor暗盒、纹影光学系统、高真空泵和制冷机。"
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.prototype.alt"
+msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
+msgstr "黑白照片：一台占满整个房间的机器，左边是成排的电子设备机架，右边是管道、泵和仪表，中间立着一根高柱。"
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.mission-control.caption"
+msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
+msgstr "1969年7月22日，阿波罗11号返航期间的休斯敦任务控制中心。文件页面说明，房间前方的大画面是Eidophor投影的。"
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.mission-control.alt"
+msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
+msgstr "一间昏暗的控制室。从背后看去，飞行控制员坐在带小屏幕的控制台前，面对一面墙，墙上投影出的大画面里是月球上的人影。"
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.machine.caption"
+msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
+msgstr "一台Eidophor投影机，连同它的电源和投影镜头，从侧面看。一块面板开着，露出里面的机件。"
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.machine.alt"
+msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
+msgstr "一只高大的蓝灰色机柜，上面标着Eidophor，有一块带开关和仪表的控制面板、一个敞开的隔间，靠近地面处有一只粗大的黑色镜头筒。"
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.patent-1.caption"
+msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
+msgstr "Eidophor投影机，出自Fritz Fischer 1945年的美国专利。电子束在一层液膜上书写，液膜由一个转动的圆盘带着走，一盏灯的光穿过这层液膜射向银幕。"
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.patent-1.alt"
+msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
+msgstr "线描图：一个玻璃容器，两支斜装的电子枪对着一个圆盘。一条光路穿过容器向上，经过镜子射到银幕。旁边是一个转盘。"
 
 #: hall-4/liquid-crystal
 #. Name of a piece.
@@ -8453,6 +8291,180 @@ msgstr "扭曲液晶盒，出自James Fergason 1973年的专利。第二幅图�
 msgctxt "piece.liquid-crystal.media.patent-1.alt"
 msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
 msgstr "线描图：一个接着电池的液晶盒剖面，两块板上的线条方向互相交叉，还有一个方形液晶盒立在光源前的两个圆片之间。"
+
+#: hall-4/camera-obscura
+#. Name of a piece.
+msgctxt "piece.camera-obscura.name"
+msgid "Camera obscura"
+msgstr "暗箱"
+
+#: hall-4/camera-obscura
+#. Other names the piece goes by.
+msgctxt "piece.camera-obscura.aka"
+msgid "Dark chamber, pinhole image"
+msgstr "Camera obscura，小孔成像"
+
+#: hall-4/camera-obscura
+#. The date of the piece, as its label gives it.
+msgctxt "piece.camera-obscura.yearText"
+msgid "about 300 BCE"
+msgstr "约公元前300年"
+
+#: hall-4/camera-obscura
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.camera-obscura.origin"
+msgid "One of the earliest known accounts is in the Mohist Canons, compiled in China, by one dating between the late fourth and the middle of the third century BCE. No inventor is known"
+msgstr "已知最早的记述之一见于《墨经》，这部书在中国编成，按一种断代，成书于公元前4世纪末至公元前3世纪中叶之间。发明者不详"
+
+#: hall-4/camera-obscura
+#. Where this kind of display stands today.
+msgctxt "piece.camera-obscura.statusNote"
+msgid "Built today as a school science project and used by artists. The photographic camera descends from it."
+msgstr "今天，学校把它当作科学课上的手工来做，艺术家也在用它。照相机就是从它演变来的。"
+
+#: hall-4/camera-obscura
+#. First sentence of the label.
+msgctxt "piece.camera-obscura.lead"
+msgid "A small hole in the wall of a dark room lets in light from outside, and the view appears on the opposite wall, upside down."
+msgstr "暗室的墙上开一个小孔，外面的光从小孔进来，外面的景象就出现在对面的墙上，上下颠倒。"
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.camera-obscura.how.1"
+msgid "Light travels in straight lines. Every point of the scene outside sends light in all directions, but only a narrow bundle from each point passes the hole, and it lands on its own spot on the far wall. The spots together are the picture. All the lines cross in the hole. So what is high outside lands low, and what lies to one side of the hole lands on the other."
+msgstr "光沿直线传播。外面景物上的每一点都向四面八方发光，但每一点只有窄窄的一束光能穿过小孔，落在里墙上属于它自己的位置。这些位置合在一起，就是图像。所有的光线都在小孔处交叉。所以外面高处的东西落在低处，在小孔一侧的东西落到另一侧。"
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.camera-obscura.how.2"
+msgid "The size of the hole is a compromise. A small hole gives a sharp picture, because each point outside lights only a small spot, but it lets in little light. A larger hole gives a brighter picture and a more blurred one. A hole that is too small blurs the picture again, because light spreads when it passes a very narrow opening."
+msgstr "小孔的大小是一种折中。孔小，图像清晰，因为外面每一点只照亮一个小斑，但进来的光很少。孔大一些，图像更亮，也更模糊。孔太小，图像又会变模糊，因为光穿过很窄的开口时会散开。"
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.camera-obscura.how.3"
+msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
+msgstr "在开口上装一片透镜，情况就不同了。开口可以开大，透镜会把每一点发出的光重新聚到一点。在一本标注为1568年或1569年的书中，威尼斯人Daniele Barbaro记述了把老人眼镜上的凸透镜装在孔里的做法，还说到用盖片遮住透镜的一部分，让图像更清楚。"
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.camera-obscura.how.4"
+msgid "The Mohist Canons say that the shadow is turned over because the light crosses at a point, travelling like arrows shot from a bow. Early in the eleventh century Ibn al-Haytham, writing in Cairo, described candles set in front of an opening into a dark place: each spot of light they cast appears directly opposite one candle. He also studied the crescent that the sun casts through a small hole during an eclipse. The Latin name means dark chamber. The 1911 Encyclopaedia Britannica says Johannes Kepler was the first to use it."
+msgstr "《墨经》说，影之所以颠倒，是因为光在一点交叉，光的行进像射出的箭。11世纪初，在开罗著书的Ibn al-Haytham记述了这样的做法：在通向暗处的开口前摆上几支蜡烛，它们投下的每一个光斑，都正对着其中一支蜡烛。他还研究了日食时太阳透过小孔投下的月牙形。它的拉丁文名字意思是暗室。1911年版的Encyclopaedia Britannica说，最早使用这个名字的是Johannes Kepler。"
+
+#: hall-4/camera-obscura
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.1"
+msgid "Needs no power and has no part that moves or wears out"
+msgstr "不用电，也没有会动或会磨损的零件"
+
+#: hall-4/camera-obscura
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.2"
+msgid "Shows the scene in its own colours and with all its movement"
+msgstr "按景物本来的颜色显示，景物怎么动，它就怎么动"
+
+#: hall-4/camera-obscura
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.3"
+msgid "Shows near and far things equally sharp when the opening is a bare hole"
+msgstr "只开一个小孔时，远近的东西一样清晰"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.1"
+msgid "Gives a dim picture, because a hole small enough for a sharp picture lets in very little light"
+msgstr "图像暗淡，因为小到足以成清晰图像的孔，只放得进很少的光"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.2"
+msgid "Works only in a darkened room and only while there is light outside"
+msgstr "只能在遮暗的房间里用，而且外面要有光"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.3"
+msgid "Turns the picture upside down"
+msgstr "图像上下颠倒"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.4"
+msgid "Keeps nothing: the picture is there only while the light is"
+msgstr "什么也留不住：光在，图像才在"
+
+#: hall-4/camera-obscura
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.camera-obscura.look"
+msgid "This is a dark room with a small hole in one wall. On the wall opposite lies the view outside, upside down: the sky at the bottom, the ground at the top. In the hall, that view is the hall itself. On the page of the piece it is the mountain and the town, and there the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only what gives its own light stays, such as the lamps of the town. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "这是一间黑暗的房间，一面墙上有个小孔。对面的墙上是外面的景色，上下颠倒：天空在下，地面在上。在展厅里，这景色就是展厅本身。在展品页面上，它是山和小镇，那里的模型去掉了屋顶和靠近你的那面侧墙，好让你看到里面。按“走进去”按钮，可以看到封闭而黑暗的小室。有一块黄铜圆盘，从小孔转到透镜，再转回来：用透镜时，图像更亮、更清晰。然后关掉日光。小室自己不发光，图像随着白天一起消失。只有自己发光的东西还留着，比如小镇的灯火。透镜会转到位并停在那里，因为小孔能放进来的灯光太少。"
+
+#: hall-4/camera-obscura
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.camera-obscura.fact"
+msgid "A gap between the leaves of a tree works as the hole of a camera obscura. During a partial eclipse of the sun, the patches of light on the ground under the tree turn into crescents, each one a picture of the sun."
+msgstr "树叶之间的缝隙，作用就像暗箱的小孔。日偏食的时候，树下地面上的光斑会变成一个个月牙，每一个都是太阳的像。"
+
+#: hall-4/camera-obscura
+#. People section: what Mozi did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.1"
+msgid "Taught in China about 430 BCE, and the Mohist school is named after him. Its later members wrote the Canons, which hold an early account of a picture turned over by a small hole."
+msgstr "公元前430年前后在中国讲学，墨家因他得名。墨家后学写成的《墨经》里，有关于小孔使图像颠倒的早期记述。"
+
+#: hall-4/camera-obscura
+#. People section: what Ibn al-Haytham did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.2"
+msgid "Born in Basra about 965, died in Cairo about 1040. In a dark chamber he studied how light passes through an opening, and how the sun in eclipse looks through a small hole."
+msgstr "约965年生于巴士拉，约1040年卒于开罗。他在一间暗室里研究光怎样穿过开口，以及日食时的太阳透过小孔是什么样子。"
+
+#: hall-4/camera-obscura
+#. People section: what Gemma Frisius did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.3"
+msgid "Physician and instrument maker. He watched the solar eclipse of 24 January 1544 at Leuven in a darkened room, and described the method in his book of 1545, with a drawing."
+msgstr "医生，也是仪器制作者。1544年1月24日，他在鲁汶一间遮暗的房间里观察了日食，并在1545年的书中描述了这种方法，附有一幅图。"
+
+#: hall-4/camera-obscura
+#. People section: what Daniele Barbaro did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.4"
+msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
+msgstr "威尼斯贵族。他论透视的书标注为1568年或1569年，书中记述了装在孔里的眼镜片，以及为了让图像更清楚而遮住透镜一部分的盖片。"
+
+#: hall-4/camera-obscura
+#. People section: what Johannes Kepler did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.5"
+msgid "The 1911 Encyclopaedia Britannica calls him the first to use the name camera obscura. A letter of 1620 tells of his portable dark tent with a lens, for sketching landscapes."
+msgstr "1911年版的Encyclopaedia Britannica称他是最早使用camera obscura这个名字的人。1620年的一封信讲到他那顶带透镜的便携暗帐，用来画风景。"
+
+#: hall-4/camera-obscura
+#. Note under the People section.
+msgctxt "piece.camera-obscura.note"
+msgid "No inventor is known. The Mohist text speaks of the turned shadow and the crossing light, and does not describe a chamber."
+msgstr "发明者不详。墨家的文字讲的是颠倒的影和交叉的光，没有描述暗室。"
+
+#: hall-4/camera-obscura
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.camera-obscura.view.inside.label"
+msgid "Step inside"
+msgstr "走进去"
+
+#: hall-4/camera-obscura
+#. Line shown while the visitor is at that place.
+msgctxt "piece.camera-obscura.view.inside.hint"
+msgid "The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above."
+msgstr "小室封闭而黑暗。外面的景色上下颠倒地落在墙上：天空在下，地面在上。"
+
+#: hall-4/camera-obscura
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.camera-obscura.view.hole.label"
+msgid "Go close to the hole"
+msgstr "凑近看小孔"
+
+#: hall-4/camera-obscura
+#. Line shown while the visitor is at that place.
+msgctxt "piece.camera-obscura.view.hole.hint"
+msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
+msgstr "黄铜圆盘在小孔和透镜之间转动。透镜那边的开口更大，所以进来的光更多。"
 
 #: hall-4/hidden-lcd
 #. Name of a piece.
@@ -8826,6 +8838,180 @@ msgctxt "piece.micromirror.media.patent-1.alt"
 msgid "Three line drawings of one square plate with four small holes, joined to its frame at a corner: in perspective over a hollow, in cross-section, and from above."
 msgstr "三幅线描图，画的是一片带四个小孔的方形薄板，一角连在边框上：一幅是悬在凹坑上的透视图，一幅是剖面图，一幅是俯视图。"
 
+#: hall-4/shadow-play
+#. Name of a piece.
+msgctxt "piece.shadow-play.name"
+msgid "Shadow play"
+msgstr "影戏"
+
+#: hall-4/shadow-play
+#. Other names the piece goes by.
+msgctxt "piece.shadow-play.aka"
+msgid "Shadow theatre, shadow puppets"
+msgstr "皮影戏，影子戏"
+
+#: hall-4/shadow-play
+#. The date of the piece, as its label gives it.
+msgctxt "piece.shadow-play.yearText"
+msgid "about 1000 CE or earlier"
+msgstr "约公元1000年或更早"
+
+#: hall-4/shadow-play
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.shadow-play.origin"
+msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
+msgstr "大约一千年前，爪哇和中国已有记载。它起源于何处，实际上还要早多少，尚无定论。发明者不详"
+
+#: hall-4/shadow-play
+#. Where this kind of display stands today.
+msgctxt "piece.shadow-play.statusNote"
+msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
+msgstr "今天仍在印度尼西亚、中国、土耳其等国演出。联合国教科文组织已把哇扬戏（wayang）、中国皮影戏和卡拉格兹（Karagöz）列入非物质文化遗产名录。"
+
+#: hall-4/shadow-play
+#. First sentence of the label.
+msgctxt "piece.shadow-play.lead"
+msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
+msgstr "一盏灯从后面照亮布幕，举在灯和幕之间的扁平影人，投下观众看到的影子。"
+
+#: hall-4/shadow-play
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.shadow-play.how.1"
+msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
+msgstr "幕是绷在框架上的一块薄布，幕后只点一盏灯。艺人把装在杆上的扁平影人举在灯和布之间。影人挡住光的地方，布是暗的，另一边的观众就看到它的轮廓。影人上刻出的孔让光透过去，用明亮的线条画出眼睛、羽毛或衣服的花纹。"
+
+#: hall-4/shadow-play
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.shadow-play.how.2"
+msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
+msgstr "其余的事由距离来做。影人贴着布，投下的影子和它一样大，边缘清晰。离布越远，影子越大。边缘也会变软，因为火焰不是一个点：在全黑的影子旁边，还有一条只被部分火焰照到的带子。火焰还会晃动，所以影子从来不会完全静止。"
+
+#: hall-4/shadow-play
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.shadow-play.how.3"
+msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
+msgstr "在爪哇和巴厘岛，这种戏叫哇扬皮影戏（wayang kulit）。影人用水牛皮制成，镂空并上色，由一位叫作达朗（dalang）的艺人在椰子油灯下操纵全部影人，如今这盏灯多半是电灯。中国的影人用皮革或纸刻成，施以彩色，有十二到二十四个活动关节。土耳其的影戏以主角卡拉格兹（Karagöz）命名，皮子要加工到能透光，再上色，所以影子也有颜色。"
+
+#: hall-4/shadow-play
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.shadow-play.how.4"
+msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
+msgstr "它起源于何处、有多古老，尚无定论。一部百科全书认为中国以及爪哇岛和巴厘岛是可能的发源地。另一部则认为是两千多年前的印度，或者中亚和中国。有记载可查的要晚一些。11世纪的一首爪哇诗描写了皮制的影人，中国最早的明确记载见于北宋（960年至1127年）。阿拉伯影戏现存最早的剧本是Ibn Daniyal的三部作品，他定居开罗，约1311年去世。据说卡拉格兹最早是在埃及为奥斯曼苏丹Selim I演出的，这位苏丹1512年至1520年在位。"
+
+#: hall-4/shadow-play
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.1"
+msgid "Needs only a lamp, a cloth and figures that one person can carry"
+msgstr "只需要一盏灯、一块布和一个人就拿得动的影人"
+
+#: hall-4/shadow-play
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.2"
+msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
+msgstr "把影人在布和灯之间挪一挪，影子的大小立刻改变"
+
+#: hall-4/shadow-play
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.3"
+msgid "Lets one performer work a whole cast of figures"
+msgstr "一位艺人就能操纵全部角色"
+
+#: hall-4/shadow-play
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.1"
+msgid "Shows outlines only: whatever is not cut through the figure is not seen"
+msgstr "只能显示轮廓：影人上没有刻出来的东西，就看不到"
+
+#: hall-4/shadow-play
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.2"
+msgid "Needs darkness on the side of the audience"
+msgstr "观众这一侧必须是暗的"
+
+#: hall-4/shadow-play
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.3"
+msgid "Depends on a living performer, and has to compete with television and video for its audience"
+msgstr "离不开活生生的艺人，还要同电视和录像争夺观众"
+
+#: hall-4/shadow-play
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.shadow-play.look"
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "模型里有一个木框，框上绷着布幕，幕后吊着一盏油灯。灯和布之间有三个装在杆上的扁平影人：一棵树、一头鹿和一只鸟。其余的影人在两侧排队等候，操偶师坐在灯下。从正面只能看到影人的影子。树和鹿贴着布，所以影子清晰。鸟先贴着布飞过，然后从靠灯的一侧飞回来：它的影子变得又大又软，鹿也抬起了头。留意影子的边缘怎样随着火焰颤动。如果日光让影子变淡，就把日光关掉。然后按“坐在操偶师旁边”按钮，看看镂空并上色的影人本身。每过一分钟，光圈就会合上，出现一张纪念Lotte Reiniger的字幕卡，接着在蓝光下用黑卡纸演出第二幕，就像她那个时代的染色胶片表现夜晚那样。"
+
+#: hall-4/shadow-play
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.shadow-play.fact"
+msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
+msgstr "在爪哇，这盏灯有自己的名字，叫blencong，也有专人照看：一位舞台助手负责看护火焰，好让幕上的影子保持清晰。如今在许多演出里，电灯已经取代了它。"
+
+#: hall-4/shadow-play
+#. People section: what Ibn Daniyal did. The names stand above this line.
+msgctxt "piece.shadow-play.people.1"
+msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
+msgstr "眼科医生，1248年生于摩苏尔。他定居开罗，在那里写了三部影戏剧本。Muqarnas上的一篇研究称，它们是那个时代仅有的以文字形式留存下来的剧本。"
+
+#: hall-4/shadow-play
+#. People section: what François Dominique Séraphin did. The names stand above this line.
+msgctxt "piece.shadow-play.people.2"
+msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
+msgstr "在凡尔赛开设影戏剧场，1784年把它迁到巴黎，不过Britannica说他1776年就已在巴黎开始演出。他的法国剧目打出的名号是ombres chinoises，意思是中国影子，这是一个商业名号。"
+
+#: hall-4/shadow-play
+#. People section: what Henri Rivière did. The names stand above this line.
+msgctxt "piece.shadow-play.people.3"
+msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
+msgstr "在巴黎的Le Chat Noir卡巴莱，他和多达二十名助手一起制作影戏，这家卡巴莱在1885年至1896年间上演了45部。从1887年起，影人改用锌板制作。"
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.4"
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "她在德国执导了《阿赫迈德王子历险记》（1926年），这是现存最早的动画长片，人物用黑卡纸和铅片做成，四肢用铁丝铰链相连。"
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "这块幕布上的第二幕，是照她的方式剪出来的。"
+
+#: hall-4/shadow-play
+#. People section: what Kara Walker did. The names stand above this line.
+msgctxt "piece.shadow-play.people.6"
+msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
+msgstr "美国艺术家，以黑纸剪出的剪影闻名。自2004年起，她拍摄影片：用手操纵装在杆上的活动关节纸偶，演出美国奴隶制的故事。"
+
+#: hall-4/shadow-play
+#. Note under the People section.
+msgctxt "piece.shadow-play.note"
+msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
+msgstr "哇扬戏、中国皮影戏和卡拉格兹的发明者都没有记载。在爪哇，这门手艺在艺人、乐师和影人制作者的家族内部代代相传。"
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.audience.label"
+msgid "Sit with the audience"
+msgstr "坐到观众席"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.audience.hint"
+msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
+msgstr "到这一侧来的只有影子。贴着布时，影人的影子小而清晰。靠近灯时，它变大、变模糊。"
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.behind.label"
+msgid "Sit by the puppeteer"
+msgstr "坐在操偶师旁边"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.behind.hint"
+msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
+msgstr "有些观众坐在这一边，看着操偶师、油灯和彩绘的皮影。"
+
 #: hall-4/lcos
 #. Name of a piece.
 msgctxt "piece.lcos.name"
@@ -8951,168 +9137,6 @@ msgstr "休斯公司的液晶光阀剖面，出自1974年的一项专利。图�
 msgctxt "piece.lcos.media.patent-1.alt"
 msgid "Cross-section of a thick sandwich of hatched layers round a central fluid layer. Arrows point in from the right, and double-headed arrows stand on the left."
 msgstr "剖面图：厚厚的一叠带剖面线的层，中间夹着一层液体。箭头从右边射入，左边是双向箭头。"
-
-#: hall-4/eidophor
-#. Name of a piece.
-msgctxt "piece.eidophor.name"
-msgid "Eidophor"
-msgstr "Eidophor投影机"
-
-#: hall-4/eidophor
-#. Other names the piece goes by.
-msgctxt "piece.eidophor.aka"
-msgid "Oil film projector"
-msgstr "油膜投影机"
-
-#: hall-4/eidophor
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.eidophor.origin"
-msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
-msgstr "瑞士苏黎世联邦理工学院的Fritz Fischer。第一台样机于1944年运行"
-
-#: hall-4/eidophor
-#. Where this kind of display stands today.
-msgctxt "piece.eidophor.statusNote"
-msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
-msgstr "曾用于体育馆大屏幕和控制室，直到1990年代被液晶投影机和微镜投影机取代。"
-
-#: hall-4/eidophor
-#. First sentence of the label.
-msgctxt "piece.eidophor.lead"
-msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
-msgstr "Eidophor投影机是一种亮度够得上影院银幕的电视投影机，它用电子束在一层油膜上写出波纹。"
-
-#: hall-4/eidophor
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.eidophor.how.1"
-msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
-msgstr "一盏大功率的灯照在一排镜面栅条上。栅条把光向下反射到一面缓慢转动的镜子上，镜面涂着薄薄一层油。如果油面是平的，光就原路回到栅条上，永远出不了机器。"
-
-#: hall-4/eidophor
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.eidophor.how.2"
-msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
-msgstr "电子束扫过油面，留下一片电荷图案，油面因此起了波纹。起了波纹的油面让光稍稍偏折。这部分光在返回的路上从栅条之间穿过，再穿过镜头，落到银幕上。波纹越深，光点越亮。"
-
-#: hall-4/eidophor
-#. What it is good at, point 1 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.1"
-msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
-msgstr "亮度来自一盏灯，而不是一只发光的管子，足够影院或体育场使用"
-
-#: hall-4/eidophor
-#. What it is good at, point 2 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.2"
-msgid "Was decades ahead of any alternative for large-screen video"
-msgstr "在大屏幕视频方面，比任何替代方案都早了几十年"
-
-#: hall-4/eidophor
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.1"
-msgid "Was the size of a wardrobe and needed a vacuum pump"
-msgstr "有衣柜那么大，还需要一台真空泵"
-
-#: hall-4/eidophor
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.2"
-msgid "Needed engineers to set it up, and industrial three-phase power"
-msgstr "要工程师来安装调试，还要用工业三相电"
-
-#: hall-4/eidophor
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.3"
-msgid "Showed any dust or contamination in the oil on the screen"
-msgstr "油里有一点灰尘或杂质，都会显示在银幕上"
-
-#: hall-4/eidophor
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.eidophor.look"
-msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
-msgstr "模型展示的是卸掉了外壳面板的机器。跟着光走：它从左边的灯室出发，横着照到栅条上。光向下射到油盘上，油盘在玻璃钟罩下面转动；然后光向上穿过镜头。最后，顶部的镜子把它送到小银幕上。"
-
-#: hall-4/eidophor
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.eidophor.fact"
-msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
-msgstr "休斯敦阿波罗任务控制室的大屏幕后面，有三台Eidophor在工作。按美国国家航空航天局（NASA）的说法，它们是把视频画面投到飞行控制员面前大屏幕上的主要手段。"
-
-#: hall-4/eidophor
-#. People section: what Fritz Fischer did. The names stand above this line.
-msgctxt "piece.eidophor.people.1"
-msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
-msgstr "1939年11月在苏黎世联邦理工学院为这种投影机申请专利。据1953年的一份记述，第一台样机于1944年开始运行。"
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "看银幕"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "观众看到的只有这个：一幅亮到足以照满大礼堂的电视画面。"
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.oil.label"
-msgid "Go close to the oil"
-msgstr "凑近看油膜"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.oil.hint"
-msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
-msgstr "转动的镜面上有一层油膜。电子束在油膜上压出小坑，只有被小坑偏折的光才能穿过栅条。"
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.prototype.caption"
-msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
-msgstr "Eidophor大屏幕电视投影机的第二台样机，约1948年。苏黎世联邦理工学院（ETH）图书馆的记录列出了显像管、Eidophor暗盒、纹影光学系统、高真空泵和制冷机。"
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.prototype.alt"
-msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
-msgstr "黑白照片：一台占满整个房间的机器，左边是成排的电子设备机架，右边是管道、泵和仪表，中间立着一根高柱。"
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.mission-control.caption"
-msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
-msgstr "1969年7月22日，阿波罗11号返航期间的休斯敦任务控制中心。文件页面说明，房间前方的大画面是Eidophor投影的。"
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.mission-control.alt"
-msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
-msgstr "一间昏暗的控制室。从背后看去，飞行控制员坐在带小屏幕的控制台前，面对一面墙，墙上投影出的大画面里是月球上的人影。"
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.machine.caption"
-msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
-msgstr "一台Eidophor投影机，连同它的电源和投影镜头，从侧面看。一块面板开着，露出里面的机件。"
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.machine.alt"
-msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
-msgstr "一只高大的蓝灰色机柜，上面标着Eidophor，有一块带开关和仪表的控制面板、一个敞开的隔间，靠近地面处有一只粗大的黑色镜头筒。"
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.patent-1.caption"
-msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
-msgstr "Eidophor投影机，出自Fritz Fischer 1945年的美国专利。电子束在一层液膜上书写，液膜由一个转动的圆盘带着走，一盏灯的光穿过这层液膜射向银幕。"
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.patent-1.alt"
-msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
-msgstr "线描图：一个玻璃容器，两支斜装的电子枪对着一个圆盘。一条光路穿过容器向上，经过镜子射到银幕。旁边是一个转盘。"
 
 #: hall-4/scanned-laser
 #. Name of a piece.
@@ -9321,8 +9345,8 @@ msgstr "作为显示器始终没成为产品"
 #: hall-4/scanning-fiber
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.scanning-fiber.look"
-msgid "The model is enlarged and slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
-msgstr "为了让眼睛跟得上螺旋，模型放大并放慢了几千倍。光点在前面的屏幕上一圈一圈画出时间。"
+msgid "The lens shows the device at 80 times its real size. It is also slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
+msgstr "透镜里的装置放大到实物的80倍。为了让眼睛跟得上螺旋，它还放慢了几千倍。光点在前面的屏幕上一圈一圈画出时间。"
 
 #: hall-4/scanning-fiber
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
@@ -10482,138 +10506,6 @@ msgctxt "piece.photochromic-paint.view.study.hint"
 msgid "The beam darkens one column of paint at a time, then moves on."
 msgstr "光束逐列使涂料变深。"
 
-#: hall-6/peppers-ghost
-#. Name of a piece.
-msgctxt "piece.peppers-ghost.name"
-msgid "Pepper's ghost"
-msgstr "佩珀尔幻象"
-
-#: hall-6/peppers-ghost
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.peppers-ghost.origin"
-msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
-msgstr "伦敦皇家理工学院的Henry Dircks和John Henry Pepper"
-
-#: hall-6/peppers-ghost
-#. Where this kind of display stands today.
-msgctxt "piece.peppers-ghost.statusNote"
-msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
-msgstr "用于主题公园、博物馆和提词器，也用于那些宣传成“全息”的演唱会。"
-
-#: hall-6/peppers-ghost
-#. First sentence of the label.
-msgctxt "piece.peppers-ghost.lead"
-msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
-msgstr "一块倾斜的玻璃，反射出观众无法直接看到的某个明亮的东西。"
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.peppers-ghost.how.1"
-msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
-msgstr "玻璃让大部分光透过，只反射一小部分。一大块干净的玻璃斜立着，横在昏暗的舞台前。一盏灯照亮藏在下方或侧面的一个人物。观众透过玻璃看舞台。同时，他们还看到那个隐藏人物淡淡的反射像，它仿佛就站在舞台上的家具之间。"
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.peppers-ghost.how.2"
-msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
-msgstr "这种效果在16世纪就有人描述过。Dircks从1858年起研制一个供剧场使用的版本。Pepper对它加以改造，据他自己所述，1862年圣诞节前夕首次向受邀的朋友展示。第二年，两人为它取得了专利。今天的舞台演出用视频屏幕代替了藏起来的演员，用绷紧的薄膜代替了玻璃。"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.1"
-msgid "Shows a bright, full-colour figure that seems to stand in real space"
-msgstr "呈现一个明亮的全彩人物，仿佛就站在真实的空间里"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.2"
-msgid "Needs no special glasses, and a whole audience can see it"
-msgstr "不需要特殊的眼镜，全场观众都看得到"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.3"
-msgid "Mixes with real actors and scenery"
-msgstr "可以和真人演员、实物布景融在一起"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.1"
-msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
-msgstr "得到的只是位于一个固定深度上的平面反射像，不是立体的画面"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.2"
-msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
-msgstr "需要昏暗的舞台、一块藏起来的明亮区域，还要严格控制观众能看到什么"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.3"
-msgid "Is not a hologram, although concerts that use it are advertised as holograms"
-msgstr "它不是全息图，尽管用它的演唱会都宣传成“全息”"
-
-#: hall-6/peppers-ghost
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "按“入座”按钮，坐到观众席上。一个淡淡的人影在舞台上走动，椅子从它身上透了出来。动一动头：人影待在原处不动，和真正的镜像一样，而且到玻璃的边缘就没有了。然后按“看进台坑”按钮。真正的人物就躺在那里，在倾斜的玻璃下面，被石灰灯照着，那是一种很亮的舞台灯。"
-
-#: hall-6/peppers-ghost
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.peppers-ghost.fact"
-msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
-msgstr "Pepper写道，连法拉第（Michael Faraday）被他带到后台时，也说自己看不懂这个鬼魂是怎么变出来的。Pepper拉起法拉第的手，放到一块巨大的玻璃板上，法拉第这才说明白了。"
-
-#: hall-6/peppers-ghost
-#. People section: what Henry Dircks did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.1"
-msgid "Engineer who devised the illusion."
-msgstr "想出这一幻术的工程师。"
-
-#: hall-6/peppers-ghost
-#. People section: what John Henry Pepper did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.2"
-msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
-msgstr "在伦敦Royal Polytechnic Institution把它搬上舞台，幻术也因他得名。据他自己所述，首次展示是在1862年圣诞节前夕。"
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.seat.label"
-msgid "Sit down"
-msgstr "入座"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.seat.hint"
-msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
-msgstr "移动头部。人影像镜中的倒影一样，稳稳地待在家具之间。"
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.pit.label"
-msgid "Look into the pit"
-msgstr "看进台坑"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.pit.hint"
-msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
-msgstr "台口下面躺着一个被照亮的人。斜放的玻璃把他反射出来，看起来就像站在台上。"
-
-#: hall-6/peppers-ghost
-#. Caption of a picture or film from an archive.
-msgctxt "piece.peppers-ghost.media.stage-1865.caption"
-msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
-msgstr "佩珀尔幻象的舞台布置，出自1865年1月21日的《Le Monde Illustré》。舞台下方一个身穿白衣的人被灯照亮，映在一块倾斜的玻璃上，出现在演员身旁。"
-
-#: hall-6/peppers-ghost
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.peppers-ghost.media.stage-1865.alt"
-msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
-msgstr "剖面版画：观众席，一块倾斜的玻璃，舞台上一名演员面对一个苍白的人影，舞台下方一个男子拿着灯照向一个披着布的人。"
-
 #: hall-6/lancework
 #. Name of a piece.
 msgctxt "piece.lancework.name"
@@ -11015,6 +10907,138 @@ msgstr "雾幕的原理，出自Karri Palovuori和Ismo Rakkolainen 2004年的专
 msgctxt "piece.fog-screen.media.patent-1.alt"
 msgid "Perspective line drawing: a flat dotted sheet stretched between two box shapes inside an outlined slab, with a small lamp shape above sending rays toward it."
 msgstr "透视线描图：一层带点的薄片张在两个箱体之间，外面是一个只画了轮廓的长方体，上方有一盏小灯向它射出光线。"
+
+#: hall-6/peppers-ghost
+#. Name of a piece.
+msgctxt "piece.peppers-ghost.name"
+msgid "Pepper's ghost"
+msgstr "佩珀尔幻象"
+
+#: hall-6/peppers-ghost
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.peppers-ghost.origin"
+msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
+msgstr "伦敦皇家理工学院的Henry Dircks和John Henry Pepper"
+
+#: hall-6/peppers-ghost
+#. Where this kind of display stands today.
+msgctxt "piece.peppers-ghost.statusNote"
+msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
+msgstr "用于主题公园、博物馆和提词器，也用于那些宣传成“全息”的演唱会。"
+
+#: hall-6/peppers-ghost
+#. First sentence of the label.
+msgctxt "piece.peppers-ghost.lead"
+msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
+msgstr "一块倾斜的玻璃，反射出观众无法直接看到的某个明亮的东西。"
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.peppers-ghost.how.1"
+msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
+msgstr "玻璃让大部分光透过，只反射一小部分。一大块干净的玻璃斜立着，横在昏暗的舞台前。一盏灯照亮藏在下方或侧面的一个人物。观众透过玻璃看舞台。同时，他们还看到那个隐藏人物淡淡的反射像，它仿佛就站在舞台上的家具之间。"
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.peppers-ghost.how.2"
+msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
+msgstr "这种效果在16世纪就有人描述过。Dircks从1858年起研制一个供剧场使用的版本。Pepper对它加以改造，据他自己所述，1862年圣诞节前夕首次向受邀的朋友展示。第二年，两人为它取得了专利。今天的舞台演出用视频屏幕代替了藏起来的演员，用绷紧的薄膜代替了玻璃。"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.1"
+msgid "Shows a bright, full-colour figure that seems to stand in real space"
+msgstr "呈现一个明亮的全彩人物，仿佛就站在真实的空间里"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.2"
+msgid "Needs no special glasses, and a whole audience can see it"
+msgstr "不需要特殊的眼镜，全场观众都看得到"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.3"
+msgid "Mixes with real actors and scenery"
+msgstr "可以和真人演员、实物布景融在一起"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.1"
+msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
+msgstr "得到的只是位于一个固定深度上的平面反射像，不是立体的画面"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.2"
+msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
+msgstr "需要昏暗的舞台、一块藏起来的明亮区域，还要严格控制观众能看到什么"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.3"
+msgid "Is not a hologram, although concerts that use it are advertised as holograms"
+msgstr "它不是全息图，尽管用它的演唱会都宣传成“全息”"
+
+#: hall-6/peppers-ghost
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.peppers-ghost.look"
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "按“入座”按钮，坐到观众席上。一个淡淡的人影在舞台上走动，椅子从它身上透了出来。动一动头：人影待在原处不动，和真正的镜像一样，而且到玻璃的边缘就没有了。然后按“看进台坑”按钮。真正的人物就躺在那里，在倾斜的玻璃下面，被石灰灯照着，那是一种很亮的舞台灯。"
+
+#: hall-6/peppers-ghost
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.peppers-ghost.fact"
+msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
+msgstr "Pepper写道，连法拉第（Michael Faraday）被他带到后台时，也说自己看不懂这个鬼魂是怎么变出来的。Pepper拉起法拉第的手，放到一块巨大的玻璃板上，法拉第这才说明白了。"
+
+#: hall-6/peppers-ghost
+#. People section: what Henry Dircks did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.1"
+msgid "Engineer who devised the illusion."
+msgstr "想出这一幻术的工程师。"
+
+#: hall-6/peppers-ghost
+#. People section: what John Henry Pepper did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.2"
+msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
+msgstr "在伦敦Royal Polytechnic Institution把它搬上舞台，幻术也因他得名。据他自己所述，首次展示是在1862年圣诞节前夕。"
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.seat.label"
+msgid "Sit down"
+msgstr "入座"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.seat.hint"
+msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
+msgstr "移动头部。人影像镜中的倒影一样，稳稳地待在家具之间。"
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.pit.label"
+msgid "Look into the pit"
+msgstr "看进台坑"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.pit.hint"
+msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
+msgstr "台口下面躺着一个被照亮的人。斜放的玻璃把他反射出来，看起来就像站在台上。"
+
+#: hall-6/peppers-ghost
+#. Caption of a picture or film from an archive.
+msgctxt "piece.peppers-ghost.media.stage-1865.caption"
+msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
+msgstr "佩珀尔幻象的舞台布置，出自1865年1月21日的《Le Monde Illustré》。舞台下方一个身穿白衣的人被灯照亮，映在一块倾斜的玻璃上，出现在演员身旁。"
+
+#: hall-6/peppers-ghost
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.peppers-ghost.media.stage-1865.alt"
+msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
+msgstr "剖面版画：观众席，一块倾斜的玻璃，舞台上一名演员面对一个苍白的人影，舞台下方一个男子拿着灯照向一个披着布的人。"
 
 #: hall-6/persistence-of-vision
 #. Name of a piece.
@@ -11547,8 +11571,8 @@ msgstr "为了一幅很小的画面，要动用激光器和精密光学器件"
 #: hall-6/optical-trap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.optical-trap.look"
-msgid "Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
-msgstr "找到从透镜射出的那束紫色光：它抓着微粒，和微粒一起移动。那个彩色的图形，就是微粒刚刚走过的路径。关掉日光，因为图形在黑暗中最清楚。"
+msgid "Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
+msgstr "找到从装置的小透镜射出的那束紫色光：它抓着微粒，和微粒一起移动。那个彩色的图形，就是微粒刚刚走过的路径。关掉日光，因为图形在黑暗中最清楚。"
 
 #: hall-6/optical-trap
 #. A short story about the piece, under the heading Worth knowing.
@@ -13086,192 +13110,6 @@ msgctxt "piece.head-mounted.media.patent-1.alt"
 msgid "Line drawings: a side view of a head with a lens against the eye and a cone-shaped tube behind it, and a box-shaped mask with two round eyepieces."
 msgstr "线描图：一个人头的侧面，一片透镜贴着眼睛，后面是一只锥形的管子。还有一个盒形面罩的透视图，上面有两个圆形目镜。"
 
-#: hall-7/cave
-#. Name of a piece.
-msgctxt "piece.cave.name"
-msgid "CAVE"
-msgstr "CAVE"
-
-#: hall-7/cave
-#. Other names the piece goes by.
-msgctxt "piece.cave.aka"
-msgid "CAVE Automatic Virtual Environment, projection room"
-msgstr "CAVE Automatic Virtual Environment、投影室"
-
-#: hall-7/cave
-#. The date of the piece, as its label gives it.
-msgctxt "piece.cave.yearText"
-msgid "conceived 1991, shown 1992"
-msgstr "1991年构想，1992年展出"
-
-#: hall-7/cave
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.cave.origin"
-msgid "Carolina Cruz-Neira, Daniel Sandin and Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, USA"
-msgstr "Carolina Cruz-Neira、Daniel Sandin和Thomas DeFanti，美国伊利诺伊大学芝加哥分校Electronic Visualization Laboratory"
-
-#: hall-7/cave
-#. Where this kind of display stands today.
-msgctxt "piece.cave.statusNote"
-msgid "Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors."
-msgstr "Mechdyne在1994年取得了这一设计的许可，它列出的现今用途从培训和设计一直到博物馆和娱乐。较新的房间用平板显示屏或LED模块代替投影机。"
-
-#: hall-7/cave
-#. First sentence of the label.
-msgctxt "piece.cave.lead"
-msgid "A small room whose walls and floor are screens: the picture is drawn for the place where one visitor's head is, and glasses give each eye its own view."
-msgstr "一个小房间，墙壁和地板都是屏幕：画面按一位参观者头部所在的位置绘制，眼镜让每只眼睛看到各自的画面。"
-
-#: hall-7/cave
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.cave.how.1"
-msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
-msgstr "三面墙和地板都是屏幕。1992年7月在芝加哥SIGGRAPH上展出的那个房间里，每块屏幕大约3米见方。墙后的投影机照亮每块屏幕的背面，所以里面的人不会在屏幕上投下影子。反射镜把光束折起来，以节省空间。"
-
-#: hall-7/cave
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.cave.how.2"
-msgid "The floor is lit from above, from the front, so a visitor's shadow falls mostly behind them. Each screen shows the picture for the left eye and then for the right, 120 pictures a second. Glasses with liquid crystal shutters close one eye and then the other in step, kept in time by an infrared signal."
-msgstr "地板从上方、从前面照亮，所以参观者的影子大多落在身后。每块屏幕先显示给左眼的画面，再显示给右眼的画面，每秒120幅。眼镜上装着液晶快门，跟着画面先遮住一只眼睛，再遮住另一只，一个红外信号让它们保持同步。"
-
-#: hall-7/cave
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.cave.how.3"
-msgid "A sensor on the glasses reports where the head is, and the computers redraw all four pictures for that point. As the visitor moves, the scene seems to stay in place. A wand held in the hand is tracked in the same way. Notes of the laboratory from 1997 give it three buttons and a small joystick. Up to ten people fit inside, but the picture is right only for the one who is tracked."
-msgstr "眼镜上的传感器报告头部的位置，计算机按这个点重新绘制全部四幅画面。参观者走动时，场景看起来停在原处。手里拿的操纵棒也用同样的方式跟踪。实验室1997年的笔记说它有三个按钮和一个小摇杆。里面最多能容纳十个人，但画面只对被跟踪的那一个人是正确的。"
-
-#: hall-7/cave
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.cave.how.4"
-msgid "The paper of 1992 spells the name out as Audio Visual Experience Automatic Virtual Environment, reminiscent of Plato's allegory of the cave. The paper of 1993 makes it CAVE Automatic Virtual Environment and points to the cave in Plato's Republic, where reality is inferred from shadows on a wall. The laboratory's retrospective of 2024 calls it the first widely replicated walk-in virtual reality system based on projection."
-msgstr "1992年的论文把这个名字拼写为Audio Visual Experience Automatic Virtual Environment，让人联想到柏拉图的洞穴寓言。1993年的论文把它改为CAVE Automatic Virtual Environment，并提到柏拉图《理想国》中的洞穴，在那里，人们从墙上的影子推断现实。实验室2024年的回顾称它是第一个被广泛复制的、基于投影的步入式虚拟现实系统。"
-
-#: hall-7/cave
-#. What it is good at, point 1 of 4. No full stop at the end.
-msgctxt "piece.cave.good.1"
-msgid "Lets several people stand inside together, each in light glasses"
-msgstr "能让几个人一起站在里面，每人只戴一副轻便的眼镜"
-
-#: hall-7/cave
-#. What it is good at, point 2 of 4. No full stop at the end.
-msgctxt "piece.cave.good.2"
-msgid "Keeps the visitor's own body and hands in view"
-msgstr "参观者自己的身体和双手一直看得见"
-
-#: hall-7/cave
-#. What it is good at, point 3 of 4. No full stop at the end.
-msgctxt "piece.cave.good.3"
-msgid "Keeps the screens still when the head turns, so a slow tracker matters less than in a headset"
-msgstr "头部转动时屏幕不动，所以跟踪器反应慢的影响比头显小"
-
-#: hall-7/cave
-#. What it is good at, point 4 of 4. No full stop at the end.
-msgctxt "piece.cave.good.4"
-msgid "Puts the edges of the screens mostly out of sight"
-msgstr "屏幕的边缘大多在视线之外"
-
-#: hall-7/cave
-#. Where it fails, point 1 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.1"
-msgid "Draws the correct view for one tracked person only, so the others see a shifted scene"
-msgstr "只为一个被跟踪的人画出正确的视图，其他人看到的场景是错位的"
-
-#: hall-7/cave
-#. Where it fails, point 2 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.2"
-msgid "Needs a dark room much larger than the screens, and in 1993 four high-end workstations"
-msgstr "需要一间比屏幕大得多的暗室，1993年还需要四台高端工作站"
-
-#: hall-7/cave
-#. Where it fails, point 3 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.3"
-msgid "Lets a hand hide a virtual object that should appear in front of it"
-msgstr "手会挡住本应出现在它前面的虚拟物体"
-
-#: hall-7/cave
-#. Where it fails, point 4 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.4"
-msgid "Has an open side and no ceiling in its first form, so the scene stops there"
-msgstr "最初的形式有一面敞开，也没有天花板，场景到那里就断了"
-
-#: hall-7/cave
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "房间朝你这一面是敞开的，和最早的那个一样。一个戴着快门眼镜的人偶在里面走动，画面是按它的眼睛绘制的。从这里看，场景的线条在墙角处折断。按“站到人偶的位置”按钮：这时画面按你的眼睛绘制，墙角消失，场景立在房间里。按“绕到墙后”按钮，看看投影机和把光束折到屏幕背面的反射镜。模型只展示了一面墙的投影机。"
-
-#: hall-7/cave
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.cave.fact"
-msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
-msgstr "当时投影管里的绿色荧光粉余辉太长，不适合快门眼镜，所以每只眼睛都会看到两幅画面。在特制的投影管出现之前，1991年的实验都是用蓝色、红色和深浅不一的品红色做的。"
-
-#: hall-7/cave
-#. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
-msgctxt "piece.cave.people.1"
-msgid "Wrote both papers that set out the CAVE, in 1992 and 1993, with Cruz-Neira as first author. Their laboratory showed it at SIGGRAPH in Chicago in July 1992."
-msgstr "共同撰写了1992年和1993年阐述CAVE的两篇论文，Cruz-Neira是第一作者。他们的实验室1992年7月在芝加哥SIGGRAPH上展出了它。"
-
-#: hall-7/cave
-#. People section: what Carolina Cruz-Neira did. The names stand above this line.
-msgctxt "piece.cave.people.2"
-msgid "Made its design and implementation her doctoral research, by a SIGGRAPH biography of 1997. A SIGGRAPH biography of 2022 says she invented it, and UCF says she created it."
-msgstr "据SIGGRAPH 1997年的一篇人物简介，她把CAVE的设计与实现作为自己的博士研究课题。SIGGRAPH 2022年的一篇人物简介说是她发明了CAVE，中佛罗里达大学则说是她创造了CAVE。"
-
-#: hall-7/cave
-#. People section: what Daniel Sandin, Thomas DeFanti did. The names stand above this line.
-msgctxt "piece.cave.people.3"
-msgid "Conceived the CAVE in 1991, by the account of the Electronic Visualization Laboratory, which the two set up in 1973."
-msgstr "据Electronic Visualization Laboratory的记述，两人于1991年构想了CAVE。这个实验室是两人在1973年创办的。"
-
-#: hall-7/cave
-#. People section: what Greg Dawe did. The names stand above this line.
-msgctxt "piece.cave.people.4"
-msgid "Staff member of the laboratory. The laboratory's retrospective of 2024 says Dawe designed and built its CAVE, and a portable one for SIGGRAPH 92."
-msgstr "实验室的工作人员。实验室2024年的回顾称，Dawe设计并建造了该实验室的CAVE，以及一个用于SIGGRAPH 92的便携式CAVE。"
-
-#: hall-7/cave
-#. Note under the People section.
-msgctxt "piece.cave.note"
-msgid "The sources share the credit differently. The laboratory credits Sandin and DeFanti with conceiving the CAVE, with graduate students. SIGGRAPH and university biographies credit Cruz-Neira with inventing or creating it. The laboratory's retrospective says its staff member Greg Dawe designed and built the room. The paper of 1992 has two more authors, Robert Kenyon and John Hart."
-msgstr "各个来源对功劳的划分各不相同。实验室把构想CAVE的功劳归于Sandin和DeFanti，以及与他们一起工作的研究生。SIGGRAPH和大学的人物简介把发明或创造CAVE的功劳归于Cruz-Neira。实验室的回顾说，是实验室的工作人员Greg Dawe设计并建造了这个房间。1992年的论文另有两位作者，Robert Kenyon和John Hart。"
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
-msgstr "站到人偶的位置"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.inside.hint"
-msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
-msgstr "现在画面是按你的眼睛绘制的。墙壁和地板连成一个场景，墙角消失了。"
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.beside.label"
-msgid "Stand beside the figure"
-msgstr "站在人偶旁边"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.beside.hint"
-msgid "Only the figure's glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners."
-msgstr "只有人偶的眼镜被追踪，所以画面是为它的眼睛画的。从这里看，场景在墙角处折弯。"
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.behind.label"
-msgid "Go behind the wall"
-msgstr "绕到墙后"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.behind.hint"
-msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
-msgstr "投影机把画面投到一面反射镜上，反射镜再把它折到屏幕背面。里面的人都不会投下影子。"
-
 #: hall-7/retinal-display
 #. Name of a piece.
 msgctxt "piece.retinal-display.name"
@@ -13409,6 +13247,192 @@ msgstr "同一项专利里的一种扫描器。压电材料块上的一面曲面
 msgctxt "piece.retinal-display.media.patent-2.alt"
 msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
 msgstr "透视图：一束光打在一个方块的弧形台阶上，方块标着piezoelectric material。光向上射到一面倾斜的方形镜子，再呈扇形射向一个标着raster的虚线框。"
+
+#: hall-7/cave
+#. Name of a piece.
+msgctxt "piece.cave.name"
+msgid "CAVE"
+msgstr "CAVE"
+
+#: hall-7/cave
+#. Other names the piece goes by.
+msgctxt "piece.cave.aka"
+msgid "CAVE Automatic Virtual Environment, projection room"
+msgstr "CAVE Automatic Virtual Environment、投影室"
+
+#: hall-7/cave
+#. The date of the piece, as its label gives it.
+msgctxt "piece.cave.yearText"
+msgid "conceived 1991, shown 1992"
+msgstr "1991年构想，1992年展出"
+
+#: hall-7/cave
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.cave.origin"
+msgid "Carolina Cruz-Neira, Daniel Sandin and Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, USA"
+msgstr "Carolina Cruz-Neira、Daniel Sandin和Thomas DeFanti，美国伊利诺伊大学芝加哥分校Electronic Visualization Laboratory"
+
+#: hall-7/cave
+#. Where this kind of display stands today.
+msgctxt "piece.cave.statusNote"
+msgid "Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors."
+msgstr "Mechdyne在1994年取得了这一设计的许可，它列出的现今用途从培训和设计一直到博物馆和娱乐。较新的房间用平板显示屏或LED模块代替投影机。"
+
+#: hall-7/cave
+#. First sentence of the label.
+msgctxt "piece.cave.lead"
+msgid "A small room whose walls and floor are screens: the picture is drawn for the place where one visitor's head is, and glasses give each eye its own view."
+msgstr "一个小房间，墙壁和地板都是屏幕：画面按一位参观者头部所在的位置绘制，眼镜让每只眼睛看到各自的画面。"
+
+#: hall-7/cave
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.cave.how.1"
+msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
+msgstr "三面墙和地板都是屏幕。1992年7月在芝加哥SIGGRAPH上展出的那个房间里，每块屏幕大约3米见方。墙后的投影机照亮每块屏幕的背面，所以里面的人不会在屏幕上投下影子。反射镜把光束折起来，以节省空间。"
+
+#: hall-7/cave
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.cave.how.2"
+msgid "The floor is lit from above, from the front, so a visitor's shadow falls mostly behind them. Each screen shows the picture for the left eye and then for the right, 120 pictures a second. Glasses with liquid crystal shutters close one eye and then the other in step, kept in time by an infrared signal."
+msgstr "地板从上方、从前面照亮，所以参观者的影子大多落在身后。每块屏幕先显示给左眼的画面，再显示给右眼的画面，每秒120幅。眼镜上装着液晶快门，跟着画面先遮住一只眼睛，再遮住另一只，一个红外信号让它们保持同步。"
+
+#: hall-7/cave
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.cave.how.3"
+msgid "A sensor on the glasses reports where the head is, and the computers redraw all four pictures for that point. As the visitor moves, the scene seems to stay in place. A wand held in the hand is tracked in the same way. Notes of the laboratory from 1997 give it three buttons and a small joystick. Up to ten people fit inside, but the picture is right only for the one who is tracked."
+msgstr "眼镜上的传感器报告头部的位置，计算机按这个点重新绘制全部四幅画面。参观者走动时，场景看起来停在原处。手里拿的操纵棒也用同样的方式跟踪。实验室1997年的笔记说它有三个按钮和一个小摇杆。里面最多能容纳十个人，但画面只对被跟踪的那一个人是正确的。"
+
+#: hall-7/cave
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.cave.how.4"
+msgid "The paper of 1992 spells the name out as Audio Visual Experience Automatic Virtual Environment, reminiscent of Plato's allegory of the cave. The paper of 1993 makes it CAVE Automatic Virtual Environment and points to the cave in Plato's Republic, where reality is inferred from shadows on a wall. The laboratory's retrospective of 2024 calls it the first widely replicated walk-in virtual reality system based on projection."
+msgstr "1992年的论文把这个名字拼写为Audio Visual Experience Automatic Virtual Environment，让人联想到柏拉图的洞穴寓言。1993年的论文把它改为CAVE Automatic Virtual Environment，并提到柏拉图《理想国》中的洞穴，在那里，人们从墙上的影子推断现实。实验室2024年的回顾称它是第一个被广泛复制的、基于投影的步入式虚拟现实系统。"
+
+#: hall-7/cave
+#. What it is good at, point 1 of 4. No full stop at the end.
+msgctxt "piece.cave.good.1"
+msgid "Lets several people stand inside together, each in light glasses"
+msgstr "能让几个人一起站在里面，每人只戴一副轻便的眼镜"
+
+#: hall-7/cave
+#. What it is good at, point 2 of 4. No full stop at the end.
+msgctxt "piece.cave.good.2"
+msgid "Keeps the visitor's own body and hands in view"
+msgstr "参观者自己的身体和双手一直看得见"
+
+#: hall-7/cave
+#. What it is good at, point 3 of 4. No full stop at the end.
+msgctxt "piece.cave.good.3"
+msgid "Keeps the screens still when the head turns, so a slow tracker matters less than in a headset"
+msgstr "头部转动时屏幕不动，所以跟踪器反应慢的影响比头显小"
+
+#: hall-7/cave
+#. What it is good at, point 4 of 4. No full stop at the end.
+msgctxt "piece.cave.good.4"
+msgid "Puts the edges of the screens mostly out of sight"
+msgstr "屏幕的边缘大多在视线之外"
+
+#: hall-7/cave
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.1"
+msgid "Draws the correct view for one tracked person only, so the others see a shifted scene"
+msgstr "只为一个被跟踪的人画出正确的视图，其他人看到的场景是错位的"
+
+#: hall-7/cave
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.2"
+msgid "Needs a dark room much larger than the screens, and in 1993 four high-end workstations"
+msgstr "需要一间比屏幕大得多的暗室，1993年还需要四台高端工作站"
+
+#: hall-7/cave
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.3"
+msgid "Lets a hand hide a virtual object that should appear in front of it"
+msgstr "手会挡住本应出现在它前面的虚拟物体"
+
+#: hall-7/cave
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.4"
+msgid "Has an open side and no ceiling in its first form, so the scene stops there"
+msgstr "最初的形式有一面敞开，也没有天花板，场景到那里就断了"
+
+#: hall-7/cave
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.cave.look"
+msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "房间朝你这一面是敞开的，和最早的那个一样。一个戴着快门眼镜的人偶在里面走动，画面是按它的眼睛绘制的。从这里看，场景的线条在墙角处折断。按“站到人偶的位置”按钮：这时画面按你的眼睛绘制，墙角消失，场景立在房间里。按“绕到墙后”按钮，看看投影机和把光束折到屏幕背面的反射镜。每面墙都有自己的投影机和反射镜，第四组照亮地面。"
+
+#: hall-7/cave
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.cave.fact"
+msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
+msgstr "当时投影管里的绿色荧光粉余辉太长，不适合快门眼镜，所以每只眼睛都会看到两幅画面。在特制的投影管出现之前，1991年的实验都是用蓝色、红色和深浅不一的品红色做的。"
+
+#: hall-7/cave
+#. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
+msgctxt "piece.cave.people.1"
+msgid "Wrote both papers that set out the CAVE, in 1992 and 1993, with Cruz-Neira as first author. Their laboratory showed it at SIGGRAPH in Chicago in July 1992."
+msgstr "共同撰写了1992年和1993年阐述CAVE的两篇论文，Cruz-Neira是第一作者。他们的实验室1992年7月在芝加哥SIGGRAPH上展出了它。"
+
+#: hall-7/cave
+#. People section: what Carolina Cruz-Neira did. The names stand above this line.
+msgctxt "piece.cave.people.2"
+msgid "Made its design and implementation her doctoral research, by a SIGGRAPH biography of 1997. A SIGGRAPH biography of 2022 says she invented it, and UCF says she created it."
+msgstr "据SIGGRAPH 1997年的一篇人物简介，她把CAVE的设计与实现作为自己的博士研究课题。SIGGRAPH 2022年的一篇人物简介说是她发明了CAVE，中佛罗里达大学则说是她创造了CAVE。"
+
+#: hall-7/cave
+#. People section: what Daniel Sandin, Thomas DeFanti did. The names stand above this line.
+msgctxt "piece.cave.people.3"
+msgid "Conceived the CAVE in 1991, by the account of the Electronic Visualization Laboratory, which the two set up in 1973."
+msgstr "据Electronic Visualization Laboratory的记述，两人于1991年构想了CAVE。这个实验室是两人在1973年创办的。"
+
+#: hall-7/cave
+#. People section: what Greg Dawe did. The names stand above this line.
+msgctxt "piece.cave.people.4"
+msgid "Staff member of the laboratory. The laboratory's retrospective of 2024 says Dawe designed and built its CAVE, and a portable one for SIGGRAPH 92."
+msgstr "实验室的工作人员。实验室2024年的回顾称，Dawe设计并建造了该实验室的CAVE，以及一个用于SIGGRAPH 92的便携式CAVE。"
+
+#: hall-7/cave
+#. Note under the People section.
+msgctxt "piece.cave.note"
+msgid "The sources share the credit differently. The laboratory credits Sandin and DeFanti with conceiving the CAVE, with graduate students. SIGGRAPH and university biographies credit Cruz-Neira with inventing or creating it. The laboratory's retrospective says its staff member Greg Dawe designed and built the room. The paper of 1992 has two more authors, Robert Kenyon and John Hart."
+msgstr "各个来源对功劳的划分各不相同。实验室把构想CAVE的功劳归于Sandin和DeFanti，以及与他们一起工作的研究生。SIGGRAPH和大学的人物简介把发明或创造CAVE的功劳归于Cruz-Neira。实验室的回顾说，是实验室的工作人员Greg Dawe设计并建造了这个房间。1992年的论文另有两位作者，Robert Kenyon和John Hart。"
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.room.label"
+msgid "Step into the room"
+msgstr "走进房间"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.room.hint"
+msgid "This is how large it is: three metres each way, with a projection hall round it that is larger still."
+msgstr "这就是它的真实大小：长、宽、高各三米，外面的放映厅还要更大。"
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.inside.label"
+msgid "Take the figure's place"
+msgstr "站到人偶的位置"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.inside.hint"
+msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
+msgstr "现在画面是按你的眼睛绘制的。墙壁和地板连成一个场景，墙角消失了。"
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.behind.label"
+msgid "Go behind the wall"
+msgstr "绕到墙后"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.behind.hint"
+msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
+msgstr "投影机把画面投到一面反射镜上，反射镜再把它折到屏幕背面。里面的人都不会投下影子。"
 
 #: hall-7/head-up
 #. Name of a piece.

@@ -6,7 +6,7 @@ const UP = new THREE.Vector3(0, 1, 0);
 const LENS = 30;
 
 /** How much further back one stands in a frame that is taller than wide, to keep the whole piece in it. A square one, as the still pictures are, has a hair to spare. */
-const fit = (aspect: number) => 1.02 / Math.min(1, aspect);
+const fit = (aspect: number, narrow = 1) => 1.02 / Math.min(1, aspect) / (1 + (narrow - 1) * THREE.MathUtils.clamp((1 - aspect) / 0.4, 0, 1));
 /** After the still picture has given way: how long the camera stays just as it was taken, and how long it then takes to come to rest, in milliseconds. */
 const HOLD = 400, EASE = 900;
 
@@ -135,7 +135,7 @@ export class Look {
 
   /** The picture has another shape. */
   shape(aspect: number): void {
-    const k = fit(aspect) / fit(this.camera.aspect);
+    const slim = this.piece?.narrow, k = fit(aspect, slim) / fit(this.camera.aspect, slim);
     this.release();
     this.camera.aspect = aspect;
     this.project();
@@ -155,9 +155,9 @@ export class Look {
     this.camera.fov = this.fov; this.camera.near = 0.05;
     this.project();
     const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el), half = (deg: number) => Math.tan(THREE.MathUtils.degToRad(deg / 2));
-    // a metre high is still an ordinary height: from there to a metre and a half, the tallest there is, one steps back by degrees
+    // a metre high is still an ordinary height: from there to a metre and a half, and for the glasses that stand higher, one steps back by degrees
     const tall = THREE.MathUtils.clamp(((this.piece?.root.userData.tall ?? 0) - 0.95) / 0.45, 0, 1), reach = this.at.reach + ((this.at.reachTall ?? this.at.reach) - this.at.reach) * tall;
-    const d = dist * reach * fit(this.camera.aspect) * (half(LENS) / half(this.fov)), ty = this.orbitY;
+    const d = dist * reach * fit(this.camera.aspect, this.piece?.narrow) * (half(LENS) / half(this.fov)), ty = this.orbitY;
     this.camera.position.set(Math.sin(a) * Math.cos(e) * d, ty + Math.sin(e) * d, Math.cos(a) * Math.cos(e) * d);
     this.camera.lookAt(0, ty, 0);
     const c = this.controls;
@@ -165,7 +165,7 @@ export class Look {
       c.target.set(0, ty, 0);
       c.minAzimuthAngle = -Infinity; c.maxAzimuthAngle = Infinity;
       c.minPolarAngle = 0.2; c.maxPolarAngle = Math.PI / 2 - 0.03;
-      c.minDistance = d * 0.4; c.maxDistance = d * 1.45;
+      c.minDistance = d * (this.piece?.nearest ?? 0.4); c.maxDistance = d * 1.45;
       c.update();
     }
   }

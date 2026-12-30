@@ -4,21 +4,22 @@ import { TOP } from './room';
 /**
  * Scale a model to the top of its block and set it down there. The rule is one for the hall and for the room of a single
  * piece, so a piece is the same size in both and can be handed from the one to the other as it stands.
+ * A piece that is already in metres keeps its size.
  */
 export function seat(b: Built): void {
   const root = b.root;
   if (root.userData.seated) return;
   root.userData.seated = true;
   const box = footprint(root), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-  const s = Math.min(1.95 / Math.max(size.x, size.z, 0.001), 1.5 / Math.max(size.y, 0.001));
-  root.scale.setScalar(s); root.userData.tall = size.y * s;
-  root.position.set(-c.x * s, -box.min.y * s + TOP, -c.z * s);
+  const s = b.metres ? 1 : Math.min(1.95 / Math.max(size.x, size.z, 0.001), 1.5 / Math.max(size.y, 0.001));
+  root.scale.setScalar(s); root.userData.tall = b.metres ? box.max.y : size.y * s;
+  if (b.metres) root.position.set(0, TOP, 0); else root.position.set(-c.x * s, -box.min.y * s + TOP, -c.z * s);
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     if (!m.isMesh) return;
     const mat = (Array.isArray(m.material) ? m.material[0] : m.material) as THREE.Material;
     const solid = !mat.transparent && mat.blending === THREE.NormalBlending && mat.colorWrite && !m.userData.noShadow;
-    m.castShadow = solid; m.receiveShadow = solid;
+    m.castShadow = solid; m.receiveShadow = solid || !!m.userData.shaded;
   });
 }
 

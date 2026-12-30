@@ -6,7 +6,8 @@ import { glassy, skylight, underSky, type Skylight } from '../skylight';
 import { toward, vista } from '../vista';
 import { trails } from '../../data/trails';
 import { buildDecals, type Hung } from './decals';
-import { BLOCK, DOOR, FLOOR, GATE, GATE_H, HALF, LENGTH, WALL, WINDOW, bays, placeOf, plateAt, walls, windows } from './plan';
+import { passage, shell as dark } from './chamber';
+import { BLOCK, DOOR, FLOOR, GATE, GATE_H, HALF, LENGTH, ROOMS, WALL, WINDOW, bays, placeOf, plateAt, rooms, walls, windows } from './plan';
 
 /**
  * The museum as a building: seven halls in a row, one for each hall of the collection, with a wall and a
@@ -90,7 +91,7 @@ function fuse(root: THREE.Object3D): THREE.Group {
 }
 
 /** The plate over an opening: the number and name of the hall beyond, in white on that hall's enamel. */
-function plate(s: Sign, display: string): THREE.CanvasTexture {
+function plate(s: Sign, display: string, numbered = true): THREE.CanvasTexture {
   const W = 1152, H = 320, [cv, c] = sheet(W, H);
   const round = (x: number, y: number, w: number, h: number, r: number) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
   c.fillStyle = s.ground; round(0, 0, W, H, 22); c.fill();
@@ -99,15 +100,16 @@ function plate(s: Sign, display: string): THREE.CanvasTexture {
   c.globalAlpha = 0.78; c.strokeStyle = s.ink; c.lineWidth = 5; round(17, 17, W - 34, H - 34, 10); c.stroke(); c.globalAlpha = 1;
   c.fillStyle = s.ink; c.textBaseline = 'alphabetic';
   c.font = `900 330px ${display}`;
-  const no = String(s.no), nw = c.measureText(no).width;
-  c.fillText(no, 74, 276);
+  const no = String(s.no), nw = numbered ? c.measureText(no).width : -60;
+  if (numbered) c.fillText(no, 74, 276);
   // the name is set as large as the plate allows, and no larger than the number is tall
   const name = s.name.toLocaleUpperCase(), room = W - 74 - nw - 60 - 70;
-  let size = 150;
+  let size = numbered ? 150 : 260;
   c.font = `800 ${size}px ${display}`;
   const w = c.measureText(name).width;
   if (w > room) { size = Math.floor((size * room) / w); c.font = `800 ${size}px ${display}`; }
-  c.fillText(name, 74 + nw + 60, 160 + size * 0.36);
+  if (numbered) c.fillText(name, 74 + nw + 60, 160 + size * 0.36);
+  else { c.textAlign = 'center'; c.fillText(name, W / 2, 160 + size * 0.36); }
   for (const x of [40, W - 40]) { const g = c.createRadialGradient(x - 2, H / 2 - 2, 1, x, H / 2, 10); g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(0,0,0,.5)'); c.fillStyle = g; c.beginPath(); c.arc(x, H / 2, 9, 0, 7); c.fill(); }
   const t = new THREE.CanvasTexture(cv);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
@@ -145,7 +147,11 @@ export function buildHall(o: HallOptions): Hall {
   // the long walls: windows the whole length of the south one, the north one blind
   const south = glazed(-0.2, LENGTH + 0.2, windows, plaster, frame, pane);
   south.wall.position.z = -HALF;
-  const north = wall(LENGTH + 0.4, y1 - y0); north.position.set(LENGTH / 2, mid, HALF); north.rotation.y = Math.PI;
+  // the blind one is whole but for the doorways of the rooms behind it
+  const north = new THREE.Group(), stretch = (a: number, b: number, low = y0) => { const m = wall(b - a, y1 - low); m.position.set((a + b) / 2, (low + y1) / 2, HALF); m.rotation.y = Math.PI; north.add(m); };
+  let from = -0.2;
+  for (const c of rooms) { stretch(from, c.x - c.gate / 2); from = c.x + c.gate / 2; stretch(c.x - c.gate / 2, from, FLOOR + c.gateHigh); }
+  stretch(from, LENGTH + 0.2);
   // the ends: the door behind the visitor, and one more window at the far end of the centre line
   const door = wall(2 * HALF + 0.4, y1 - y0); door.position.set(0, mid, 0); door.rotation.y = Math.PI / 2;
   const far = glazed(-(HALF + 0.2), HALF + 0.2, [{ from: -2.1, to: 2.1, panes: 4 }], plaster, frame, pane);
@@ -163,6 +169,9 @@ export function buildHall(o: HallOptions): Hall {
   box(0.1, 0.07, DW + 0.14, 0.05, FLOOR + DH + 0.035, 0, frame);
   box(0.062, DH - 0.04, 0.012, 0.03, FLOOR + DH / 2, 0, frame);
   for (const z of [-0.09, 0.09]) box(0.05, 0.9, 0.028, 0.085, FLOOR + 1.25, z, new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: 0.3, metalness: 0.9 }));
+
+  // the way into each room: a dark lining through the thickness of the wall
+  for (const c of rooms) for (const geo of passage(c)) { const m = new THREE.Mesh(geo, frame); m.position.set(c.x, FLOOR, HALF); m.castShadow = m.receiveShadow = true; raw.add(m); }
 
   // cross walls: a panel either side of the opening and a deep beam over it
   const side = HALF - GATE / 2;
@@ -186,7 +195,10 @@ export function buildHall(o: HallOptions): Hall {
   edges(2 * HALF, 0, 0, Math.PI / 2); edges(2 * HALF, LENGTH, 0, -Math.PI / 2);
   bays.forEach((b) => {
     const a = b.from + (b.from ? WALL / 2 : 0), z = b.to - (b.to < LENGTH ? WALL / 2 : 0);
-    edges(z - a, (a + z) / 2, -HALF, 0); edges(z - a, (a + z) / 2, HALF, Math.PI);
+    edges(z - a, (a + z) / 2, -HALF, 0); edges(z - a, (a + z) / 2, HALF, Math.PI, true, false);
+    // along the foot of the blind wall, but not across a doorway
+    let on = a;
+    for (const c of [...rooms.filter((q) => q.x > a && q.x < z), undefined]) { const end = c ? c.x - c.gate / 2 - 0.07 : z; strip(feet, end - on, 0.3, (on + end) / 2, FLOOR + 0.15, HALF - 0.004, Math.PI, Math.PI); if (c) on = c.x + c.gate / 2 + 0.07; }
   });
   for (const x of walls) for (const [f, ry] of [[-1, -Math.PI / 2], [1, Math.PI / 2]] as const) {
     edges(2 * HALF, x + (f * WALL) / 2, 0, ry, true, false);
@@ -214,6 +226,14 @@ export function buildHall(o: HallOptions): Hall {
     signs.push(m); shell.add(m);
   });
 
+  // behind each doorway the dark, for the room itself comes with its piece. Over it the name of what is in there, on the enamel of the hall
+  for (const c of rooms) {
+    const inside = dark(ROOMS[c.id]); inside.position.set(c.x, FLOOR, c.z0 + ROOMS[c.id].front); inside.rotation.y = Math.PI; shell.add(inside);
+    const hall = placeOf(c.id)!.hall, m = new THREE.Mesh(new THREE.PlaneGeometry(2.16, 0.6), new THREE.MeshStandardMaterial({ map: plate({ ...o.signs[hall - 1], name: o.names?.[c.id] ?? c.id }, o.display, false), roughness: 0.34, alphaTest: 0.5 }));
+    m.position.set(c.x, FLOOR + c.gateHigh + 0.6, HALF - 0.014); m.rotation.y = Math.PI; m.receiveShadow = true;
+    signs.push(m); shell.add(m);
+  }
+
   // the floor: one slab, polished, the whole length
   const ground = slab(o.lite);
   const fw = LENGTH + 0.3, fd = 2 * HALF + 0.3;
@@ -240,7 +260,7 @@ export function buildHall(o: HallOptions): Hall {
     const parts: THREE.BufferGeometry[] = [strip(DOOR.x, trail.lane, Math.max(...stops.map((p) => p.x + trail.spur)), trail.lane)];
     for (const p of stops) {
       // each trail has its own place in front of a block, so that two that stop there lie side by side
-      const x = p.x + trail.spur, end = p.z - p.side * (BLOCK / 2 + 0.34);
+      const x = p.x + trail.spur, end = p.room ? p.room.z0 + 0.9 : p.z - p.side * (BLOCK / 2 + 0.34);
       parts.push(strip(x, trail.lane, x, end));
       const dot = new THREE.CircleGeometry(0.21, 32); dot.rotateX(-Math.PI / 2); dot.translate(x, FLOOR + 0.015, end);
       parts.push(dot);

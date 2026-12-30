@@ -1,3 +1,4 @@
+import { words } from '../../words';
 import { restSky } from '../../daylight';
 import { halls } from '../../data/halls';
 import { pieces } from '../../data/pieces';
@@ -5,6 +6,7 @@ import { Engine } from '../engine';
 import { THREE } from '../kit';
 import { makerOf } from '../roster';
 import { Gallery, type GalleryOptions } from './gallery';
+import { lensReady } from '../lens';
 import * as plan from './plan';
 import { seat, shed } from '../pool';
 import { CARD, SHEET, VIEWS, cutout } from './stands';
@@ -63,6 +65,7 @@ export async function shoot(id: string, day: boolean): Promise<[string, number |
   const L = day ? 1 : 0, r = g.renderer, anchor = g.stands.models.children[p.no];
   const b = make();
   seat(b);
+  await lensReady();
   anchor.add(b.root);
   anchor.updateMatrixWorld(true);
 
@@ -171,6 +174,7 @@ export async function still(day: boolean, w = 1600, h = 900, reference = false):
 
 /** The page of the workshop: it says what it can do and waits to be told. */
 export function workshop(app: HTMLElement): void {
+  words.parts = null;
   app.innerHTML = '<p style="padding:24px;font:16px/1.5 system-ui">The workshop of the walk. <code>scripts/cutouts.mjs</code> drives this page and saves the pictures it makes.</p>';
   Object.assign(window, { cutouts: { ids: plan.places.map((p) => p.id), shoot, sheet, still } });
   document.body.dataset.ready = '1';

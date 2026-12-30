@@ -3,21 +3,6 @@ import { src, wiki } from './src';
 
 export const h6: Piece[] = [
   {
-    id: 'peppers-ghost', hall: 6, name: 'Pepper\'s ghost',
-    year: 1862, origin: 'Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London',
-    status: 'production', statusNote: 'Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms.',
-    principle: 'directs', needs: ['seethrough', 'dark'],
-    lead: 'A tilted sheet of glass reflects something bright that the audience cannot see directly.',
-    how: [
-      'Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture.',
-      'The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film.',
-    ],
-    good: ['Shows a bright, full-colour figure that seems to stand in real space', 'Needs no special glasses, and a whole audience can see it', 'Mixes with real actors and scenery'],
-    bad: ['Gives a flat reflection at one fixed depth, not a three-dimensional picture', 'Needs a dark stage, a hidden bright area and careful control of what the audience can see', 'Is not a hologram, although concerts that use it are advertised as holograms'],
-    look: 'Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass.',
-    sources: [wiki('Pepper%27s_ghost', 'Pepper\'s ghost'), src('archive', 'Ghosts and pantos at the Royal Polytechnic Institution, University of Westminster archive', 'https://web.archive.org/web/20240812140705/https://recordsandarchives.westminster.ac.uk/ghosts-and-pantos-at-the-rpi/'), src('archive', 'J. H. Pepper, The True History of the Ghost', 'https://archive.org/details/truehistoryofgho00pepp')],
-  },
-  {
     id: 'lancework', hall: 6, name: 'Firework set piece', aka: 'Lancework, fire picture',
     year: 1879, yearText: 'portraits in fire from 1879', origin: "C. T. Brock & Co., at the Crystal Palace, London. Displays there from 1865, and portraits in fire from 1879 by the firm's own account",
     status: 'niche', statusNote: 'Still made by hand for weddings, anniversaries and launches, mostly as names, messages and logos that burn for about a minute.',
@@ -62,6 +47,21 @@ export const h6: Piece[] = [
     bad: ['Smears fine detail, because the fog is turbulent', 'Has a narrow viewing angle and needs a dim room', 'Suffers from draughts and needs a steady supply of water'],
     look: 'Look through the sheet toward the projector. Then turn the model until you see the sheet from the side, and watch the picture fade. By day there is almost nothing to see, so switch the daylight off.',
     sources: [src('paper', 'DiVerdi, Olwal, Rakkolainen and Höllerer, An Immaterial Pseudo-3D Display with 3D Interaction (2008)', 'http://www.olwal.com/projects/research/immaterial/diverdi_immaterial_3dtv_book_chapter_2008.pdf'), wiki('Fog_display', 'Fog display')],
+  },
+  {
+    id: 'peppers-ghost', hall: 6, name: 'Pepper\'s ghost',
+    year: 1862, origin: 'Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London',
+    status: 'production', statusNote: 'Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms.',
+    principle: 'directs', needs: ['seethrough', 'dark'],
+    lead: 'A tilted sheet of glass reflects something bright that the audience cannot see directly.',
+    how: [
+      'Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture.',
+      'The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film.',
+    ],
+    good: ['Shows a bright, full-colour figure that seems to stand in real space', 'Needs no special glasses, and a whole audience can see it', 'Mixes with real actors and scenery'],
+    bad: ['Gives a flat reflection at one fixed depth, not a three-dimensional picture', 'Needs a dark stage, a hidden bright area and careful control of what the audience can see', 'Is not a hologram, although concerts that use it are advertised as holograms'],
+    look: 'Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass.',
+    sources: [wiki('Pepper%27s_ghost', 'Pepper\'s ghost'), src('archive', 'Ghosts and pantos at the Royal Polytechnic Institution, University of Westminster archive', 'https://web.archive.org/web/20240812140705/https://recordsandarchives.westminster.ac.uk/ghosts-and-pantos-at-the-rpi/'), src('archive', 'J. H. Pepper, The True History of the Ghost', 'https://archive.org/details/truehistoryofgho00pepp')],
   },
   {
     id: 'persistence-of-vision', hall: 6, name: 'Persistence of vision display', aka: 'POV display, LED fan',
@@ -120,7 +120,7 @@ export const h6: Piece[] = [
     ],
     good: ['Makes a picture that is really there in mid-air, visible from all around', 'Gives fine detail and strong laser colour', 'Puts nothing between you and the picture'],
     bad: ['Draws only a limited length of line each second with one particle, so pictures are small and simple', 'Fails in a draught', 'Needs lasers and precision optics for a very small picture'],
-    look: 'Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark.',
+    look: 'Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark.',
     sources: [src('paper', 'Smalley and others, A photophoretic-trap volumetric display, Nature (2018)', 'https://doi.org/10.1038/nature25176'), src('lab', 'BYU study produces 3D images, Brigham Young University', 'https://physics.byu.edu/department/news/2018-12-byu-study-produces-3d-images')],
   },
   {

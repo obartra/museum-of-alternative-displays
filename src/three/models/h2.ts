@@ -1,4 +1,6 @@
 import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
+import { littlePanel, under, underItself } from '../lens';
+import { coloured, painted, realSize, toScale, type Paint } from '../scale';
 import { fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -626,7 +628,8 @@ export function storageTube(): Built {
   // The crosshair is not stored. Once the plot is finished it is drawn over a copy of it, wherever the wheels have it.
   const kept = document.createElement('canvas'); kept.width = 512; kept.height = 384;
   let cycle = -1, done = 0, saved = false;
-  return {
+  // the terminal of 1972 is 1.05 m high
+  return realSize({
     root, inDark: 'glows', glow: 0x4dff86, view: [26, 9], surface: s.canvas,
     views: { wheels: { at: [0.72, 2.12, 1.18], to: [0.38, 1.74, 0.62], fov: 32, play: 0.1 }, seat: { at: [0, 2.5, 2.7], to: [0, 2.02, 0.3], fov: 36 } },
     update: ({ t }) => {
@@ -668,7 +671,7 @@ export function storageTube(): Built {
       }
       s.tex.needsUpdate = true;
     },
-  };
+  }, 0.0254 / INCH);
 }
 
 const NIXIE: Record<number, [number, number][]> = {
@@ -750,6 +753,32 @@ function envelopeGeo(r: number, h: number, seg = 52): THREE.BufferGeometry {
   return new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), seg);
 }
 
+/** The same clock at its real size, as it is seen from a few steps away: wood, brass, six dark tubes and the lit figures. `k` is metres to a unit. */
+function nixieClock(k: number): THREE.Object3D {
+  const xs = [-1.78, -1.12, -0.33, 0.33, 1.12, 1.78], tube = (r: number, h: number, y: number, seg = 14) => xs.map((x) => new THREE.CylinderGeometry(r, r, h, seg).translate(x, y, 0));
+  const body = new THREE.Mesh(coloured([new THREE.BoxGeometry(4.5, 0.3, 1).translate(0, 0.15, 0), 0x4b2f1b], [new THREE.BoxGeometry(4.3, 0.014, 0.82).translate(0, 0.302, 0), 0xb08d4a],
+    ...tube(0.32, 0.1, 0.35).map((g): [THREE.BufferGeometry, Paint] => [g, 0x15130f]), ...xs.map((x): [THREE.BufferGeometry, Paint] => [new THREE.LatheGeometry([[0.29, 0.4], [0.29, 1.4], [0.25, 1.53], [0.14, 1.63], [0, 1.66]].map(([r, y]) => new THREE.Vector2(r, y)), 14).translate(x, 0, 0), 0x6a6f75])), painted(0.1, 0.1));
+  // the six figures and the two colons on one strip, drawn again each second
+  const s = screen(1024, 208), c = s.ctx, lit = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 0.874).translate(0, 0.98, 0.3), M.add(s, 0xffffff, 1));
+  lit.userData.noShadow = true;
+  let shown = '';
+  lit.onBeforeRender = () => {
+    const d = now().digits, key = d.join('');
+    if (key === shown) return;
+    shown = key; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, 1024, 208);
+    const px = (x: number) => (x / 4.3 + 0.5) * 1024, u = 1024 / 4.3;
+    for (const [w, ink] of [[13, 'rgba(255,72,8,.5)'], [6, '#ffa24a']] as const) {
+      c.strokeStyle = c.fillStyle = ink; c.lineWidth = w; c.lineCap = c.lineJoin = 'round';
+      d.forEach((n, i) => { for (const line of strokesOf(n)) { c.beginPath(); line.forEach(([x, y], q) => { const X = px(xs[i] + (x - 0.5) * 0.42), Y = 104 + (0.4 - y * 0.5) * u; if (q) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); } });
+      for (const x of [-0.725, 0.725]) for (const y of [-0.24, 0.06]) { c.beginPath(); c.arc(px(x), 104 - y * u, w / 2, 0, 7); c.fill(); }
+    }
+    s.tex.needsUpdate = true;
+  };
+  const g = G.group(body, lit);
+  g.scale.setScalar(k);
+  return g;
+}
+
 /** Nixie tubes: ten shaped cathodes stacked in neon behind a mesh anode. The one that is energised glows. */
 export function nixie(): Built {
   const root = G.group();
@@ -797,9 +826,6 @@ export function nixie(): Built {
   for (const sw of [allNumerals, allBacks, allCages, allMicas, allShells]) { sw.done(); root.add(sw.mesh); }
   const tubes = xs.map((x) => {
     const g = G.group(); g.position.set(x, 0.36, 0);
-    // the numerals themselves throw no shadow worth drawing through glass and gauze, and a glow throws none at all
-    const numerals = new THREE.Mesh(stack, sheet); numerals.userData.noShadow = true;
-    g.add(numerals);
     // the glow is a sheath of excited neon a little way off the metal, so the lit numeral looks fatter than its strip
     const hot = ORDER.map((_, d) => {
       const lit = new THREE.Mesh(core[d], on); lit.userData.noShadow = true;
@@ -853,7 +879,8 @@ export function nixie(): Built {
   // the lead: in through a grommet at the back of the base, and from there down into the stand
   sockets.push(put(hoop(0.036, 0.014, ink(0x151515)).rotateX(Math.PI / 2), 1.7, 0.12, -0.5), ...sunk([[1.7, 0.12, -0.47], [1.7, 0.115, -0.58], [1.7, 0.07, -0.65], [1.7, -0.04, -0.67]], 0.03, ink(0x151515), 18, 6));
   root.add(G.rbox(4.5, 0.3, 1.0, 0.05, M.wood(0x4b2f1b), [0, 0.15, 0]), weld(M.brass(), ...metal), weld(M.plastic(0xffffff, 0.4), ...sockets));
-  return {
+  // An IN-18 is 29.5 mm across, and our glass is 0.58 of our units
+  return under({
     root, inDark: 'glows', glow: 0xff6a1a, view: [20, 9], zoom: 1.12,
     // the tube that counts seconds, from far enough round that the stack shows as a stack, and far enough back that a
     // square frame holds the whole numeral between its two micas
@@ -866,7 +893,7 @@ export function nixie(): Built {
         tb.hot[d[i]].visible = true; tb.lit = d[i];
       });
     },
-  };
+  }, { unit: 0.0295 / 0.58, times: 5, real: nixieClock(0.0295 / 0.58), centre: [0, 0.98, 0], reach: [2.25, 0.5] });
 }
 
 /** Vacuum fluorescent display: hot filaments in front, mesh grids, phosphor segments behind, all in a flat glass box. */
@@ -1026,7 +1053,8 @@ export function vfd(): Built {
   }
   root.add(weld(M.steel(), ...metal), weld(M.plastic(0xffffff, 0.55), ...body));
   let shown = '';
-  return {
+  // a display module of this kind is 103 mm wide
+  return underItself({
     root, inDark: 'glows', glow: 0x58ffd8, view: [18, 8], zoom: 1.08, surface: s.canvas,
     views: { grid: { at: [-1.75, 1, 0.75], to: [-0.95, 0.78, 0], play: 0.3 } },
     update: ({ lights }) => {
@@ -1040,7 +1068,7 @@ export function vfd(): Built {
       s.ctx.shadowBlur = 0;
       s.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.103 / 3.22, times: 10, centre: [0, 0.71, -0.3], reach: [1.62, 0.6], clear: true });
 }
 
 /** A coil of wire lying along x: `turns` turns of radius `r` over the length `len`. */
@@ -1140,7 +1168,8 @@ export function numitron(): Built {
   root.add(G.rbox(3.1, 0.36, 0.95, 0.04, M.steel(), [0, 0.18, 0]), vents(1.2, 0.16, 5, [0, 0.19, 0.476]));
   root.add(weld(M.steel(), ...metal), weld(M.plastic(0xffffff, 0.85), ...dull), weld(M.ceramic(), ...paint));
   let shown = '';
-  return {
+  // the glass of a DR2010 is 20.5 mm across
+  return underItself({
     root, inDark: 'glows', glow: 0xffc98a, view: [20, 9], zoom: 1.1,
     // far enough back that a square frame holds the whole figure
     views: { filaments: { at: [1.82, 1.17, 1.08], to: [1.14, 0.97, 0.02] } },
@@ -1160,7 +1189,7 @@ export function numitron(): Built {
         m.computeBoundingBox(); m.computeBoundingSphere();
       }
     },
-  };
+  }, { unit: 0.0205 / 0.58, times: 10, centre: [0, 0.72, 0], reach: [1.55, 0.6], clear: true });
 }
 
 /** Plasma panel: the flat orange terminal screen of the early 1970s. Every dot is a tiny neon discharge. */
@@ -1349,7 +1378,8 @@ export function fed(): Built {
   const beams = new THREE.LineSegments(bg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
   root.add(beams);
   let stamp = -1;
-  return {
+  // the tips stand closer together than anyone could see. What one sees of the thing is a small flat screen
+  return under({
     root, inDark: 'glows', glow: 0x9db8ff, view: [28, 20],
     // from the open side, low enough to see the tips in their wells at the cut edge, and up to the phosphor
     views: { phosphor: { at: [0.35, 1.95, 0.95], to: [0, 0.94, 0], fov: 36, play: 0.1 }, tips: { at: [1.8, 0.56, 0.55], to: [0.42, 0.3, 0], play: 0.35 } },
@@ -1369,7 +1399,7 @@ export function fed(): Built {
       }
       ph.tex.needsUpdate = true; bg.attributes.color.needsUpdate = true;
     },
-  };
+  }, { part: { name: 'pixel', times: 250 }, unit: 0.52, times: 1, real: littlePanel(0.11, 0.082, 'grey'), centre: [0, 0.52, 0], reach: [1.1, 0.64] });
 }
 
 /** Eggcrate: a matrix of ordinary lamps, each in its own cell of a baffle so its light does not spill. */
@@ -2017,7 +2047,8 @@ export function newsZipper(): Built {
   };
   let lastColumn = -1;
   const SPEED = 9;
-  return {
+  // the band on the Times Tower was five feet high
+  return toScale({
     root, inDark: 'glows', glow: 0xffc26a, view: [-24, 6],
     views: {
       square: { at: [2.6, 1.0, 3.2], to: [0.2, 1.15, -0.2], fov: 34, play: 0.15 },
@@ -2057,5 +2088,5 @@ export function newsZipper(): Built {
       metal.mesh.count = k;
       metal.done();
     },
-  };
+  }, 1.52 / (ROWS * P), 5, [0.86, 0.35, -0.5], [-0.8, 0.62]);
 }

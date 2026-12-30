@@ -1,4 +1,5 @@
 import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
+import { littlePanel, under, underItself } from '../lens';
 import { block, can, flatLead, fused, groundEdge, heads, lead, patch, put, roundedRect, sheetOfGlass } from './h3';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SEG, SEG_LINES, bigTime, dots, now } from '../../sims/draw';
@@ -56,7 +57,8 @@ export function gyricon(): Built {
   root.add(fused(made));
   let first = true, sec = -1, d = dots('00');
   const pc = pace();
-  return {
+  // the beads are a tenth of a millimetre across
+  return under({
     root, views: { beads: { at: [0.6, 1.05, 1.0], to: [0.1, 0.8, 0], fov: 28 } }, inDark: 'vanishes', view: [20, 6],
     update: (env) => { pc.at(env.t);
       const n = now();
@@ -72,7 +74,7 @@ export function gyricon(): Built {
       first = false;
       if (turned) beads.mesh.instanceMatrix.needsUpdate = true;
     },
-  };
+  }, { unit: 0.0001 / 0.144, times: 700, real: sheetOfBeads(), centre: [0, 0.72, 0], reach: [1.26, 0.3] });
 }
 
 /** The label moulded and printed on the back of the reader. */
@@ -147,7 +149,8 @@ export function eink(): Built {
     c.font = '16px "PT Mono", monospace'; c.textAlign = 'left'; c.fillText(`page set at ${stamp}`, 40, 484);
   };
   let slot = -1, stamp = '', flashAt = -9, shown = -1;
-  return {
+  // a reader with a page of 7 inches is 127.6 mm wide
+  return underItself({
     root, views: { night: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 }, page: { at: [0.15, 1.3, 1.7], to: [0, 1.15, 0], fov: 32, play: 0.1 }, read: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 } }, inDark: 'vanishes', view: [22, 8], surface: s.canvas,
     update: ({ t }) => {
       const n = now(), q = Math.floor((n.h * 3600 + n.m * 60 + n.s) / 15);
@@ -162,7 +165,7 @@ export function eink(): Built {
       else page(s.ctx, stamp, '#1b1b1a', '#d9d6cb');
       s.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.1276 / 1.5, times: 6, centre: [0, 1.04, -0.08], reach: [0.75, 0.38] });
 }
 
 /** Cholesteric writing tablet: pressure flips the crystal to its reflecting state and the stroke stays, unpowered. */
@@ -233,7 +236,8 @@ export function chlcd(): Built {
     });
     for (const p of path) { for (let i = 1; i < p.length; i++) total += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); total += 30; }
   };
-  return {
+  // a writing slate of 8.5 inches is 227 mm wide
+  return underItself({
     root, views: { stroke: { at: [0.3, 1.05, 0.65], to: [0, 0.75, 0.05], fov: 34, play: 0.1 }, slate: { at: [0, 2.2, 1.12], to: [0, 0.7, 0.02], fov: 38, play: 0.1 } }, inDark: 'vanishes', view: [18, 18], surface: s.canvas,
     update: ({ t }) => {
       const T = 13, u = t % T, k = Math.floor(t / T);
@@ -260,7 +264,7 @@ export function chlcd(): Built {
       s.tex.needsUpdate = true;
       if (writing) { pen.position.set((tx / 512 - 0.5) * 1.57, 0.03 + (0.5 - ty / 340) * 1.03, 0.028); pen.rotation.set(0.5, 0, -0.45); } else park();
     },
-  };
+  }, { unit: 0.227 / 1.8, times: 5, centre: [0, 0.5, 0], reach: [0.98, 0.57] }, [pen]);
 }
 
 /** The floor of the cells: white, with the faint outline of the clear electrode that lies under each one. */
@@ -412,7 +416,8 @@ export function electrowetting(): Built {
   root.add(fused(made));
   let first = true;
   const pc = pace();
-  return {
+  // the cells of the test sample are 0.2 mm wide
+  return under({
     root, views: { oil: { at: [1.8, 0.95, 0.6], to: [0, 0.75, 0.1], fov: 32, play: 0.1 }, cells: { at: [0.5, 1.6, 1.2], to: [0, 0.85, 0.15], fov: 30 } }, inDark: 'vanishes', view: [22, 16],
     update: (env) => { const { t } = env; pc.at(env.t);
       for (let i = 0; i < N; i++) {
@@ -424,7 +429,7 @@ export function electrowetting(): Built {
       first = false;
       gathered.needsUpdate = true;
     },
-  };
+  }, { unit: 0.0002 / C, times: 1300, real: testSlide(), centre: [0, 0.66, 0], reach: [1.15, 0.83] });
 }
 
 /** Interferometric modulator, magnified: a mirror on springs behind glass. The gap picks the colour, collapsing it gives black. */
@@ -516,7 +521,8 @@ export function imod(): Built {
   const palette = [[1, 1, 1], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1], [1, 0, 1], [0, 0, 0]], open = new Float32Array(N).fill(1);
   let first = true;
   const pc = pace();
-  return {
+  // the mirrors are too small to see. What one sees of the thing is a small screen, as on a watch
+  return under({
     // from above the top row: the eye goes in behind the glass and finds a mirror at a different depth behind each colour
     root, views: { gaps: { at: [1.08, 2.07, 0.59], to: [0.56, 1.12, -0.08], fov: 30 } }, inDark: 'vanishes', view: [40, 10],
     update: (env) => { const { t } = env; pc.at(env.t);
@@ -531,7 +537,7 @@ export function imod(): Built {
       first = false;
       if (colour.mesh.instanceColor) colour.mesh.instanceColor.needsUpdate = true;
     },
-  };
+  }, { part: { name: 'mirror', times: 5500 }, unit: 0.508, times: 1, real: littlePanel(0.036, 0.03, 'cells'), centre: [0, 0.61, -0.1], reach: [1.15, 0.38] });
 }
 
 /** Electrochromic: ions soak into a printed film and darken it. Slow, cheap, and it keeps its state. */
@@ -609,7 +615,8 @@ export function electrochromic(): Built {
   // the words are printed again once their typeface has arrived
   void document.fonts?.ready.then(() => { printBlank(); settled = false; });
   const pc = pace();
-  return {
+  // the label is as wide as one with two figures that its maker sells: 46 mm
+  return underItself({
     root, views: { label: { at: [-0.1, 1.15, 1.75], to: [-0.38, 0.62, 0.32], fov: 30 } }, inDark: 'vanishes', view: [20, 12], surface: s.canvas,
     update: (env) => { const { t } = env; pc.at(env.t);
       tint.opacity = 0.42 + 0.36 * Math.sin(t * 0.5);
@@ -633,7 +640,7 @@ export function electrochromic(): Built {
       c.globalAlpha = 1;
       s.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.046 / 1.5, times: 15, centre: [0.05, 0.8, 0], reach: [1.2, 0.68] });
 }
 
 function segment(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, seg: string): void {
@@ -897,4 +904,16 @@ export function photochromicPaint(): Built {
       s.tex.needsUpdate = true;
     },
   };
+}
+
+/** A piece of the sheet with the beads in it, at its real size: a grey card on a little easel. */
+function sheetOfBeads(): THREE.Object3D {
+  const card = G.box(0.09, 0.06, 0.0006, M.plastic(0xc9c8c0, 0.7), [0, 0.034, 0], 0), dark = G.merge([[-0.024, 0.012], [-0.012, 0.012], [0.012, 0.012], [0.026, 0.012]].map(([x, w]) => new THREE.BoxGeometry(w * 0.6, 0.026, 0.0002).translate(x, 0.034, 0.0004)));
+  const lean = G.group(card, new THREE.Mesh(dark, M.plastic(0x1b1c1e, 0.7))); lean.rotation.x = -0.22;
+  return G.group(lean, G.box(0.1, 0.006, 0.03, M.wood(0x4b2f1b), [0, 0.003, 0.004], 0));
+}
+/** The test sample at its real size: a slide of glass, on it the small dark field of the cells, and two clips. */
+function testSlide(): THREE.Object3D {
+  return G.group(G.box(0.076, 0.001, 0.026, M.glass(0xbfd0cc, 0.35), [0, 0.0045, 0], 0), G.box(0.012, 0.0008, 0.012, M.plastic(0x173a5c, 0.3), [0, 0.0055, 0], 0),
+    G.box(0.09, 0.004, 0.034, M.black(), [0, 0.002, 0], 0), ...[-1, 1].map((s) => G.box(0.006, 0.002, 0.02, M.brass(), [s * 0.03, 0.006, 0], 0)));
 }

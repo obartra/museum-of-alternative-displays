@@ -14,7 +14,7 @@ export const h1: Piece[] = [
     ],
     good: ['Is as easy to read as print, even in full daylight and across a station hall', 'Holds its message with no power at all', 'Announces every change by its sound'],
     bad: ['Shows only what is printed on its flaps', 'Takes seconds, not milliseconds, to change a row', 'Has moving parts that wear and need maintenance by hand'],
-    look: 'Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second.',
+    look: 'Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left.',
     sources: [wiki('Split-flap_display'), wiki('Solari_di_Udine'), src('archive', 'Cifra 5 electro-mechanical clock, ADI Design Museum', 'https://www.adidesignmuseum.org/en/collection/cifra-5-electro-mechanical-clock/')],
   },
   {
@@ -94,6 +94,21 @@ export const h1: Piece[] = [
     sources: [src('lab', 'inFORM, Tangible Media Group', 'http://tangible.media.mit.edu/project/inform/'), src('paper', 'inFORM: Dynamic Physical Affordances and Constraints through Shape and Object Actuation', 'https://trackr-media.tangiblemedia.org/publishedmedia/Papers/527-inFORM%20Dynamic%20Physical%20Affordances/Published/PDF')],
   },
   {
+    id: 'drone-show', hall: 1, name: 'Drone light show',
+    year: 2012, origin: 'Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany',
+    status: 'production', statusNote: 'A commercial service. In 2024 the record was 10,197 drones, in Shenzhen.',
+    principle: 'emits', needs: ['midair', 'dark'],
+    lead: 'Every pixel is a small aircraft that carries a lamp and flies a path planned in advance.',
+    how: [
+      'Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure.',
+      'Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024.',
+    ],
+    good: ['Makes a picture hundreds of metres across with no screen and no structure', 'Is three-dimensional and visible from a whole city', 'Is quieter and cleaner than fireworks, which it has started to replace'],
+    bad: ['Has very few pixels: the record show had 10,197', 'Rain and strong wind cancel the show', 'Flies for only minutes on each battery, and the fleet needs maintenance'],
+    look: 'One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there.',
+    sources: [wiki('Drone_art', 'Drone art'), src('press', 'KMel Robotics Uses Vicon System for Live Robotic Light Show, Computer Graphics World (2012)', 'https://cgw.com/Press-Center/Web-Exclusives/2012/KMel-Robotics-Uses-Vicon-System-for-Live-Robotic.aspx'), src('maker', 'Meet your creator (2012), Memo Akten', 'https://www.memo.tv/?p=73172'), src('lab', 'Drone 100: A World Record with 100 Points, Ars Electronica', 'https://ars.electronica.art/aeblog/?p=20615')],
+  },
+  {
     id: 'braille-display', hall: 1, name: 'Refreshable braille display',
     year: 1974, yearText: 'French application 1974, United States patent 1977', origin: 'Oleg and Andrée Tretiakoff, France: braille dots raised by piezoelectric reeds. The firm of Klaus Peter Schönherr built a braille terminal in use in Germany from 1976',
     status: 'production', statusNote: 'In daily use. Still expensive, because every dot is a separate moving part that must survive years of touch.',
@@ -107,21 +122,6 @@ export const h1: Piece[] = [
     bad: ['Costs a lot for every cell', 'Usually shows one line at a time, so it has no page layout and no graphics', 'Is mechanical, and the fingers that read it wear it out'],
     look: 'The model spells the time as braille writes it: first the sign that announces numbers, then the digits, with that sign repeated after each colon. Watch the cells on the right, which change every second.',
     sources: [wiki('Refreshable_Braille_display', 'Refreshable braille display'), wiki('History_of_display_technology', 'History of display technology'), src('patent', 'Tretiakoff and Tretiakoff, US patent 4,044,350', 'https://patents.google.com/patent/US4044350'), src('archive', 'A Brief History of the Refreshable Braille Display, American Printing House for the Blind', 'https://aph.org/blog/blindness-history-basics-a-brief-history-of-the-refreshable-braille-display/')],
-  },
-  {
-    id: 'drone-show', hall: 1, name: 'Drone light show',
-    year: 2012, origin: 'Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany',
-    status: 'production', statusNote: 'A commercial service. In 2024 the record was 10,197 drones, in Shenzhen.',
-    principle: 'emits', needs: ['midair', 'dark'],
-    lead: 'Every pixel is a small aircraft that carries a lamp and flies a path planned in advance.',
-    how: [
-      'Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure.',
-      'Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024.',
-    ],
-    good: ['Makes a picture hundreds of metres across with no screen and no structure', 'Is three-dimensional and visible from a whole city', 'Is quieter and cleaner than fireworks, which it has started to replace'],
-    bad: ['Has very few pixels: the record show had 10,197', 'Rain and strong wind cancel the show', 'Flies for only minutes on each battery, and the fleet needs maintenance'],
-    look: 'The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark.',
-    sources: [wiki('Drone_art', 'Drone art'), src('press', 'KMel Robotics Uses Vicon System for Live Robotic Light Show, Computer Graphics World (2012)', 'https://cgw.com/Press-Center/Web-Exclusives/2012/KMel-Robotics-Uses-Vicon-System-for-Live-Robotic.aspx'), src('maker', 'Meet your creator (2012), Memo Akten', 'https://www.memo.tv/?p=73172'), src('lab', 'Drone 100: A World Record with 100 Points, Ars Electronica', 'https://ars.electronica.art/aeblog/?p=20615')],
   },
   {
     id: 'ferrofluid-display', hall: 1, name: "Ferrofluid display", year: 1976, origin: "IBM, USA",

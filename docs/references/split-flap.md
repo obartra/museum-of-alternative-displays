@@ -12,7 +12,8 @@ Links only. No picture is copied here.
 
 | What | Size | Source |
 | --- | --- | --- |
-| Board, flap and figure sizes | unknown | none found for a board of this kind |
+| A board for an airport, 1996 | 3305 x 1666 x 200 mm | [MoMA 500.2004](https://www.moma.org/collection/works/91954) |
+| One module of a board made today | 73.6 x 152.4 x 127 mm, letters 63.5 mm | [Oat Foundry](https://www.oatfoundry.com/split-flap-departure-boards/) |
 
 ## Parts that must be visible
 
@@ -25,4 +26,4 @@ Links only. No picture is copied here.
 
 ## Where the model departs from it
 
-It is a clock of six positions and not a board of many rows. The case is open at the top and front so that the drums, gears and motors can be seen. Neighbouring modules are built left and right handed, to make room for the gears; real modules are alike. The electronics that choose each flap are not shown.
+It is a board of seven rows of twenty-six modules at real size, smaller than most that hung in a station. Its trains are invented. The size of the flap within the module is ours. On top stands a clock of six positions whose case is open at the top and front, so that the drums, gears and motors can be seen. In the clock neighbouring modules are built left and right handed, to make room for the gears; real modules are alike. The electronics that choose each flap are not shown.
