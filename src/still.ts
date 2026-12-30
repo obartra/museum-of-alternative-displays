@@ -1,12 +1,13 @@
 import at from './data/stand-plate.json';
 import signs from './data/stand-signs.json';
-import { signText } from './door-signs';
+import { roomText, signText } from './door-signs';
 import { hallById } from './data/halls';
 import { pieceById, pieces } from './data/pieces';
 import { people } from './data/people';
 import { esc } from './html';
 import { comma, said } from './i18n';
 import { standPic, type Shape } from './lights';
+import { placeOf } from './three/walk/plan';
 
 /**
  * The picture that stands where the hall will be, until it is there. It was taken from where the visitor will stand,
@@ -52,14 +53,10 @@ function plate(id: string, shape: Shape): string {
   return `<svg class="stand__plate" viewBox="0 0 512 152" preserveAspectRatio="none" style="left:${x0}%;top:${y0}%;width:${x1 - x0}%;height:${y1 - y0}%" fill="${ink}" text-anchor="middle" aria-hidden="true">${lines.map((l, i) => `<text x="256" y="${mid + 3 + (i - (lines.length - 1) / 2) * size * 0.95}" dominant-baseline="central" font-size="${size}">${esc(l)}</text>`).join('')}<text class="stand__who" x="256" y="126" dominant-baseline="central" font-size="30">${esc(line)}</text></svg>`;
 }
 
-type Hung = [x: number, y: number, w: number, h: number, seen: number[][]];
-/** The name on the sign of the hall, on the wall behind the object, as far as the object leaves it in view. */
-function hallSign(id: string, shape: Shape): string {
-  const hung = (signs as unknown as Record<string, Partial<Record<Shape, Hung>>>)[id]?.[shape];
-  if (!hung) return '';
-  const [x, y, w, h, seen] = hung;
-  return `<svg class="stand__sign" viewBox="0 0 1152 320" preserveAspectRatio="none" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-hidden="true"><clipPath id="stand-seen">${seen.map(([a, b, top, foot]) => `<rect x="${a * 19.2}" y="${top * 3.2}" width="${(b - a) * 19.2}" height="${(foot - top) * 3.2}"/>`).join('')}</clipPath><g clip-path="url(#stand-seen)">${signText(pieceById(id)!.hall)}</g></svg>`;
-}
+type Hung = [x: number, y: number, w: number, h: number, seen: number[][], room?: string];
+/** The names on the signs behind the object, that of the hall and those over the doorways of rooms, as far as the object leaves them in view. */
+const wallSigns = (id: string, shape: Shape): string => ((signs as unknown as Record<string, Partial<Record<Shape, Hung[]>>>)[id]?.[shape] ?? []).map(([x, y, w, h, seen, room], i) => (
+  `<svg class="stand__sign" viewBox="0 0 1152 320" preserveAspectRatio="none" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%" aria-hidden="true"><clipPath id="stand-seen-${i}">${seen.map(([a, b, top, foot]) => `<rect x="${a * 19.2}" y="${top * 3.2}" width="${(b - a) * 19.2}" height="${(foot - top) * 3.2}"/>`).join('')}</clipPath><g clip-path="url(#stand-seen-${i})">${room ? roomText(room) : signText(pieceById(id)!.hall)}</g></svg>`)).join('');
 
 /** Cut the picture to what the hall shows in this window. */
 export function fitStand(frame: HTMLElement): void {
@@ -75,7 +72,7 @@ export function drawStand(frame: HTMLElement, id: string, alt: string): void {
   img.alt = alt;
   // lettered again when the object, the shape or the language is another
   const mark = `${id} ${shape} ${document.documentElement.lang}`;
-  if (frame.dataset.lettered !== mark) { frame.dataset.lettered = mark; frame.querySelectorAll('svg').forEach((e) => e.remove()); frame.insertAdjacentHTML('beforeend', hallSign(id, shape) + plate(id, shape)); }
+  if (frame.dataset.lettered !== mark) { frame.dataset.lettered = mark; frame.querySelectorAll('svg').forEach((e) => e.remove()); frame.insertAdjacentHTML('beforeend', wallSigns(id, shape) + (placeOf(id)?.room ? '' : plate(id, shape))); }
   fitStand(frame);
 }
 /**

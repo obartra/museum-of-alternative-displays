@@ -20,7 +20,7 @@ export async function roomViewOffered(): Promise<boolean> {
   try { return !!(await system()?.isSessionSupported('immersive-ar')); } catch { return false; }
 }
 
-/** How wide and how tall the piece may stand in the room, in metres: it should fit on a table. */
+/** How wide and how tall a piece without a size of its own may stand in the room, in metres: it should fit on a table. */
 const WIDE = 0.5, TALL = 0.6;
 
 /** Resolves when the visitor has closed the room view. Rejects when it could not be opened. */
@@ -60,7 +60,8 @@ export async function showInRoom(id: string, words: RoomWords): Promise<void> {
   const b = make(), root = b.root, holder = new THREE.Group();
   const box = footprint(root);
   const size = box.getSize(new THREE.Vector3()), mid = box.getCenter(new THREE.Vector3());
-  const s = Math.min(WIDE / Math.max(size.x, size.z, 1e-3), TALL / Math.max(size.y, 1e-3));
+  // a piece that says how large it is stands in the room just so large
+  const s = b.metres ? 1 : Math.min(WIDE / Math.max(size.x, size.z, 1e-3), TALL / Math.max(size.y, 1e-3));
   root.scale.setScalar(s);
   root.position.set(-mid.x * s, -box.min.y * s, -mid.z * s);
   // a soft shadow under it, so that it stands on the table and does not float over it

@@ -84,6 +84,12 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `public/og/` | The day poster of every piece as a JPEG: the picture a chat shows beside a link to the piece's own page. Made by `python3 scripts/og.py` (needs Pillow). Run it again when the posters change. The same script cuts `public/og.jpg`, the picture for every page with none of its own, from `docs/brand/museum-poster.jpg`. |
 | `src/three/models/h1.ts` to `h7.ts` | One model builder per piece. |
 | `src/three/kit.ts` | Materials and shapes shared by every model: glass, finishes, eased edges, glow, and portals for things seen through other things. |
+| `src/three/scale.ts` | How a piece says how large it really is: at real size, to scale with a standing person. The person and the engraved figures are each made once. The sizes and their sources are in [`docs/sizes.md`](sizes.md). |
+| `src/three/lens.ts`, `public/parts/` | The magnifying lens over a small thing. What is in the glass is drawn as a picture of its own and then bent, blurred and split into colours at the rim. The brass ring and posts were made in Meshy; `lens.bin` holds their shapes (5,500 triangles) and three pictures their surface. |
+| `ROOMS` in `src/three/walk/plan.ts`, `src/three/walk/chamber.ts` | A room that one piece has to itself behind the blind wall, with a doorway in place of its block. The piece must stand on that side, in second place of its pair. Its model says with `walkIn` (`scale.ts`) how it stands there, and brings its walls with it. From a room only what its doorway shows is drawn of the hall, and from the hall a room only while its doorway is in sight (`screen` in `gallery.ts`). |
+| `src/three/models/cave.ts`, `src/three/models/worlds.ts` | The CAVE and what its screens show. Each screen is a window: the same small world is drawn once for each, with a skewed view from the tracked eye, just before the screens themselves are drawn. A world is a group, a length in seconds and the colour of its light. |
+| `src/three/roomlight.ts` | The light of the rooms. How much of each of up to four sources reaches each corner of each surface is worked out once, with soft shadows (`bake`). What the sources give out changes from picture to picture. `roomLit` puts a whole model in that light and leaves the lamps of the hall out of it. |
+| `src/three/models/obscura.ts`, `shadows.ts`, `ghost.ts` | The other three pieces with a room. The camera obscura draws the hall itself from its hole (`before`, called by the walk just before each picture). |
 | `src/three/parts.ts` | Small hardware: screws, louvres, knobs, feet, lenses, posts, breadboards. |
 | `src/three/engine.ts` | The one 3D engine of the site: a canvas, a renderer and the models already made (`pool.ts`). |
 | `src/three/look.ts` | How a piece is turned, zoomed and looked at from its own places. |
@@ -318,6 +324,9 @@ says which of those things was done to it.
    be looked into or sat in front of, or has a part worth going close to, give it `views`:
    the camera's two points under an id, with the words for that id in `src/data/views.ts`.
    The page then offers a button that puts the visitor there.
+   A builder that sets `metres` has built its piece in metres on the top of the block, and it is shown just as large.
+   Any other is made as large as the block allows. Use the ways of `src/three/scale.ts`, and give a number only with a
+   source in `docs/sizes.md`.
 3. Run `npm run posters` and `npm run stands` so the new piece has its still pictures, `npm run cutouts` so
    it has its place in the walk, and `python3 scripts/og.py` so a link to its own page
    shows its picture.

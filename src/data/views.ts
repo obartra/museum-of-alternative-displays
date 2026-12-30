@@ -145,7 +145,7 @@ export const views: Record<string, ViewInfo[]> = {
   ],
   // hall 4, light valves
   'camera-obscura': [
-    { id: 'inside', kind: 'person', label: 'Step inside', hint: 'The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above.' },
+    { id: 'inside', kind: 'person', label: 'Step inside', hint: 'The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above.' },
     { id: 'hole', kind: 'detail', label: 'Go close to the hole', hint: 'A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light.' },
   ],
   'shadow-play': [
@@ -276,9 +276,9 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'kit', kind: 'detail', label: "Look at one eye's parts", hint: "A lens and the small screen it looks at. The picture on the panel is drawn bulging, so that the lens shows it straight." },
   ],
   'cave': [
-    { id: 'inside', kind: 'person', label: 'Take the figure\'s place', hint: 'Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish.' },
-    { id: 'beside', kind: 'person', label: 'Stand beside the figure', hint: 'Only the figure\'s glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners.' },
-    { id: 'behind', kind: 'detail', label: 'Go behind the wall', hint: 'The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow.' },
+    { id: 'room', kind: 'person', label: 'Step into the room', hint: 'This is how large it is: three metres each way, with a projection hall round it that is larger still.', dark: true },
+    { id: 'inside', kind: 'person', label: 'Take the figure\'s place', hint: 'Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish.', dark: true },
+    { id: 'behind', kind: 'detail', label: 'Go behind the wall', hint: 'The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow.', dark: true },
   ],
   'head-up': [
     { id: 'seat', kind: 'person', label: 'Sit down', hint: 'Move your head: the symbols stay out on the far wall, and lean too far and they are cut off.' },

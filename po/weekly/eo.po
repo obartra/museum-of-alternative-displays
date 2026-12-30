@@ -52,17 +52,17 @@ msgctxt "piece.shape-display.weekly"
 msgid "A wave of rising pins rolls a real ball across the table."
 msgstr "Ondo de leviĝantaj stangetoj ruligas veran pilkon trans la tablon."
 
-#: hall-1/braille-display
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.braille-display.weekly"
-msgid "One line of moving dots can carry a whole book."
-msgstr "Unu linio de moviĝantaj punktoj povas prezenti tutan libron."
-
 #: hall-1/drone-show
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.drone-show.weekly"
 msgid "The drones had already landed when TV viewers saw them open the 2018 Winter Olympics."
 msgstr "La dronoj jam surteriĝis, kiam televidantoj vidis ilin malfermi la Vintrajn Olimpikojn de 2018."
+
+#: hall-1/braille-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.braille-display.weekly"
+msgid "One line of moving dots can carry a whole book."
+msgstr "Unu linio de moviĝantaj punktoj povas prezenti tutan libron."
 
 #: hall-1/ferrofluid-display
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -184,29 +184,29 @@ msgctxt "piece.flexible-display.weekly"
 msgid "A flexible OLED is built on rigid glass. A laser lifts it off."
 msgstr "Fleksebla OLED-ekrano ekestas sur rigida vitro. Lasero liberigas ĝin."
 
-#: hall-4/camera-obscura
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.camera-obscura.weekly"
-msgid "During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun."
-msgstr "Dum parta suna eklipso la lunarkoj sub arbo estas etaj bildoj de la suno."
-
-#: hall-4/shadow-play
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.shadow-play.weekly"
-msgid "In Java the lamp has its own name, the blencong, and its own keeper."
-msgstr "En Javo la lampo havas propran nomon, blencong, kaj propran prizorganton."
-
 #: hall-4/magic-lantern
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.magic-lantern.weekly"
 msgid "In 1659 Huygens sketched a skeleton taking off its own skull."
 msgstr "En 1659 Huygens skizis skeleton, kiu demetas sian propran kranion."
 
+#: hall-4/eidophor
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.eidophor.weekly"
+msgid "At Apollo Mission Control, three projectors drew pictures in oil."
+msgstr "En la flugregadejo de Apollo tri projekciiloj desegnis bildojn en oleo."
+
 #: hall-4/liquid-crystal
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.liquid-crystal.weekly"
 msgid "Why does rubbing a thin film make molecules line up? Scientists debated it for decades."
 msgstr "Kial froti maldikan filmon vicigas la molekulojn? Sciencistoj diskutis pri tio dum jardekoj."
+
+#: hall-4/camera-obscura
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.camera-obscura.weekly"
+msgid "During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun."
+msgstr "Dum parta suna eklipso la lunarkoj sub arbo estas etaj bildoj de la suno."
 
 #: hall-4/hidden-lcd
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -226,17 +226,17 @@ msgctxt "piece.micromirror.weekly"
 msgid "This chip’s first job was printing airline tickets with a row of 840 mirrors."
 msgstr "La unua tasko de ĉi tiu blato estis presi flugbiletojn per vico de 840 speguloj."
 
+#: hall-4/shadow-play
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.shadow-play.weekly"
+msgid "In Java the lamp has its own name, the blencong, and its own keeper."
+msgstr "En Javo la lampo havas propran nomon, blencong, kaj propran prizorganton."
+
 #: hall-4/lcos
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.lcos.weekly"
 msgid "Light hits a tiny mirror and passes through the same pixel twice."
 msgstr "Lumo trafas speguleton kaj dufoje trapasas la saman bilderon."
-
-#: hall-4/eidophor
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.eidophor.weekly"
-msgid "At Apollo Mission Control, three projectors drew pictures in oil."
-msgstr "En la flugregadejo de Apollo tri projekciiloj desegnis bildojn en oleo."
 
 #: hall-4/scanned-laser
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -304,12 +304,6 @@ msgctxt "piece.photochromic-paint.weekly"
 msgid "The painted surface can keep an image after the projector stops writing."
 msgstr "La farbita surfaco povas konservi bildon post kiam la projekciilo ĉesas skribi."
 
-#: hall-6/peppers-ghost
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.peppers-ghost.weekly"
-msgid "Pepper said Faraday only understood the ghost when he touched the glass."
-msgstr "Laŭ Pepper, Faraday komprenis la fantomon nur kiam li tuŝis la vitron."
-
 #: hall-6/lancework
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.lancework.weekly"
@@ -327,6 +321,12 @@ msgstr "Valerie Thomas vidis ampolon, kiu ŝajnis plu lumi eĉ ekster sia ingo."
 msgctxt "piece.fog-screen.weekly"
 msgid "You can walk through the picture and it forms again behind you."
 msgstr "Vi povas trairi la bildon. Ĝi reformiĝas malantaŭ vi."
+
+#: hall-6/peppers-ghost
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.peppers-ghost.weekly"
+msgid "Pepper said Faraday only understood the ghost when he touched the glass."
+msgstr "Laŭ Pepper, Faraday komprenis la fantomon nur kiam li tuŝis la vitron."
 
 #: hall-6/persistence-of-vision
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -418,17 +418,17 @@ msgctxt "piece.head-mounted.weekly"
 msgid "The headset distorts the picture so the lens can straighten it out."
 msgstr "La okulvitroj misformas la bildon por ke la lenso reĝustigu ĝin."
 
-#: hall-7/cave
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.cave.weekly"
-msgid "Take the figure's place and the corners of the room disappear."
-msgstr "Okupu la lokon de la pupo kaj la anguloj de la ĉambro malaperos."
-
 #: hall-7/retinal-display
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.retinal-display.weekly"
 msgid "The last lens in this display is the one inside your eye."
 msgstr "La lasta lenso de ĉi tiu ekrano estas tiu en via propra okulo."
+
+#: hall-7/cave
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.cave.weekly"
+msgid "Take the figure's place and the corners of the room disappear."
+msgstr "Okupu la lokon de la pupo kaj la anguloj de la ĉambro malaperos."
 
 #: hall-7/head-up
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.

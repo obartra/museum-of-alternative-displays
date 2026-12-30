@@ -1,7 +1,9 @@
-import { G, M, Swarm, pace, glows, screen, THREE, type Built, type V3 } from '../kit';
+import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
 import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { dots, now } from '../../sims/draw';
+import { underItself } from '../lens';
 import { jewel, screws, toggle, vents } from '../parts';
+import { realSize, toScale } from '../scale';
 
 const FONT = '"Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif';
 
@@ -176,8 +178,8 @@ function gear(teeth: number, pitch: number, deep: number, thick: number, first =
   return geo;
 }
 
-/** Split-flap: six digit modules, HH MM SS, in one steel case. The top leaf of each falls forward to show the next numeral. */
-export function splitFlap(): Built {
+/** The clock on top of the split-flap board (board.ts): six digit modules, HH MM SS, in one steel case. The top leaf of each falls forward to show the next numeral. */
+export function flapClock(): { root: THREE.Group; update: (t: number) => void } {
   const root = G.group();
   // The ten numerals are printed in five columns and two rows, and the next numeral is always one column on and one
   // row on, round the edges. Sliding the whole sheet by one place then moves every waiting leaf one numeral forward.
@@ -332,13 +334,8 @@ export function splitFlap(): Built {
   const set = (t: THREE.Texture, d: number, top = false) => { t.offset.set((d % 5) / 5, (d % 2) / 2 + (top ? 0.25 : 0)); };
   let last = 0;
   return {
-    root, inDark: 'vanishes', view: [22, 12], zoom: 1.12,
-    views: {
-      // a seat in the hall, low and to one side, so that the board is overhead as it is in a station
-      hall: { room: true, at: [2.3, 0, 2.1], to: [0.4, 0.2, 0], fov: 52 },
-      flaps: { at: [2.3, 1.25, 1.05], to: [1.4, 0.15, -0.05] },
-    },
-    update: ({ t }) => {
+    root,
+    update: (t) => {
       const dt = THREE.MathUtils.clamp(t - last, 0, 0.1); last = t;
       const d = now().digits;
       mods.forEach((m, i) => {
@@ -446,10 +443,11 @@ export function flipDisc(): Built {
   }
   fuse(root);
   let last = 0, first = true, stamp = '', d = figures('');
-  return {
+  // a disc of 13.5 mm, as AlfaZeta makes them
+  return realSize({
     root, inDark: 'vanishes', view: [20, 8], zoom: 1.06,
-    views: { night: { room: true, at: [-2.3, 0, 2.1], to: [-0.4, 0.15, 0], fov: 52 },
-      kerb: { room: true, at: [-2.3, 0, 2.1], to: [-0.4, 0.15, 0], fov: 52 },
+    views: { night: { at: [-3.2, 1.1, 4.4], to: [-0.1, 0, 0], fov: 40 },
+      kerb: { at: [-3.2, 1.1, 4.4], to: [-0.1, 0, 0], fov: 40 },
       discs: { at: [-1.5, -0.62, 0.62], to: [-1, -0.28, 0] },
     },
     update: ({ t }) => {
@@ -475,7 +473,7 @@ export function flipDisc(): Built {
       if (moved) discs.mesh.instanceMatrix.needsUpdate = true;
       first = false;
     },
-  };
+  }, 0.0135 / 0.088);
 }
 
 /** Mechanical television: a spinning disc with thirty holes in a spiral, a neon lamp behind it and a lens in front. */
@@ -631,7 +629,8 @@ export function nipkow(): Built {
   const tone = (lit: number) => Array.from({ length: 16 }, (_, k) => { const v = lit * (0.36 + 0.64 * (k / 15)); return `rgba(255,${90 + Math.round(60 * v)},30,${v})`; });
   const bright = tone(1), dim = tone(0.12);
   let stamp = '', top = figures('00'), bottom = figures('00');
-  return {
+  // the disc of a Televisor was 20 inches across
+  return realSize({
     root, inDark: 'glows', glow: 0xff5a1e, view: [30, 10], surface: img.canvas,
     views: { sync: { at: [0.9, 1.9, -1.1], to: [0.34, 1.3, -0.15], fov: 34, play: 0.12 },
       eyepiece: { at: [LX, CY, 1.5], to: [LX, CY, 0.01], fov: 32, play: 0.04 },
@@ -657,7 +656,7 @@ export function nipkow(): Built {
       }
       img.tex.needsUpdate = true;
     },
-  };
+  }, 0.508 / 1.992);
 }
 
 /** Kinetic mirror: wooden tiles on servos. Tilted up they catch the light, tilted down they go dark. */
@@ -768,7 +767,8 @@ export function kineticMirror(): Built {
   const pc = pace();
   // the colour of each piece of wood, to be darkened as it tips down into the shade of its neighbours
   const own = (tiles.mesh.instanceColor!.array as Float32Array).slice();
-  return {
+  // the Wooden Mirror is 1.70 m wide, and with its stand taller than a person
+  return toScale({
     root, inDark: 'vanishes', view: [18, 6],
     views: {
       // level with the middle, as a mirror is met, and free to move the head a good way
@@ -778,7 +778,7 @@ export function kineticMirror(): Built {
     update: (env) => { const { t, camera } = env; pc.at(env.t);
       // from across the room it shows a visitor passing. Stand close in front and the visitor is you
       root.worldToLocal(eye.copy(camera.position));
-      const near = eye.z > 0 ? THREE.MathUtils.smoothstep(7.4 - Math.hypot(eye.x, eye.z), 0, 0.9) : 0;
+      const near = eye.z > 0 ? THREE.MathUtils.smoothstep(11 - Math.hypot(eye.x, eye.z), 0, 0.9) : 0;
       const cx = THREE.MathUtils.lerp(0.42 * Math.sin(t * 0.55), THREE.MathUtils.clamp(eye.x, -0.7, 0.7), near);
       for (let i = 0; i < N; i++) {
         const [x, y] = cells[i];
@@ -799,7 +799,7 @@ export function kineticMirror(): Built {
       tiles.mesh.instanceMatrix.needsUpdate = tiles.mesh.instanceColor!.needsUpdate = true;
       first = false;
     },
-  };
+  }, 1.7 / 3.37, 2, [0.86, 0.35, -0.5], [-0.8, 0.6]);
 }
 
 /** Shape display: a table of motorised pins that rise into whatever form is asked for. */
@@ -958,7 +958,8 @@ export function shapeDisplay(): Built {
     }
   };
   draw(0); pins.done(); rods.done();
-  return {
+  // thirty pins 12.7 mm apart
+  return realSize({
     root, inDark: 'vanishes', view: [30, 26], zoom: 1.05,
     views: {
       table: { at: [0, 1, 2], to: [0, 0.1, 0], fov: 42 },
@@ -966,7 +967,7 @@ export function shapeDisplay(): Built {
       pins: { at: [0.9, 0.62, 0.7], to: [0.15, 0.1, 0.05] },
     },
     update: ({ t }) => { draw(t); pins.mesh.instanceMatrix.needsUpdate = true; rods.mesh.instanceMatrix.needsUpdate = true; },
-  };
+  }, 0.0127 / P);
 }
 
 const BRAILLE: Record<string, number[]> = {
@@ -1104,8 +1105,9 @@ export function braille(): Built {
   fuse(root);
   let settled = false;
   const pc = pace();
-  return {
-    root, inDark: 'vanishes', view: [14, 32], zoom: 1.3,
+  // two dots of a cell are 2.5 mm apart
+  return underItself({
+    root, inDark: 'vanishes', view: [14, 15],
     views: { dark: { at: [0.84, 0.4, 0.46], to: [1.17, 0.14, -0.1], play: 0.4 },
       // low over the cells that count seconds, where a reading finger would be
       touch: { at: [0.84, 0.4, 0.46], to: [1.17, 0.14, -0.1], play: 0.4 },
@@ -1122,194 +1124,7 @@ export function braille(): Built {
       work(); heads.mesh.instanceMatrix.needsUpdate = true; stems.mesh.instanceMatrix.needsUpdate = true; reeds.mesh.instanceMatrix.needsUpdate = true;
       settled = true;
     },
-  };
-}
-
-/** Drone show: every pixel is an aircraft with a lamp. A diorama of a night field: they write the time, then regroup as a globe. */
-export function droneShow(): Built {
-  const root = G.group();
-  const N = 300, R = 1.75;
-  const rnd = (i: number, s: number) => Math.abs(Math.sin(i * s) * 43758.5453) % 1;
-  const part = (geo: THREE.BufferGeometry, mat: THREE.Material, p: V3) => { const m = new THREE.Mesh(geo, mat); m.position.set(p[0], p[1], p[2]); return m; };
-  const block = (w: number, h: number, d: number, mat: THREE.Material, p: V3) => part(new THREE.BoxGeometry(w, h, d), mat, p);
-  // One quadcopter, far smaller than the light it carries: a pale pod on two crossed arms, a motor at the end of
-  // each with its propeller a haze above it, four legs to stand on, a stub of an aerial for the satellites, and under
-  // the belly the dome of the lamp. They are too small to throw a shadow worth working out.
-  const SHELL = 0xd5d8da, DARK = 0x1b1d20, MOTOR = 0x474a50, Q = 0.0106, FOUR = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
-  const can = (r: number, h: number, seg: number) => new THREE.CylinderGeometry(r, r, h, seg);
-  const quad = G.merge([
-    tinted(new THREE.BoxGeometry(0.03, 0.0013, 0.0019).rotateY(Math.PI / 4), DARK), tinted(new THREE.BoxGeometry(0.03, 0.0013, 0.0019).rotateY(-Math.PI / 4), DARK),
-    tinted(new THREE.SphereGeometry(1, 8, 3).scale(0.0046, 0.0025, 0.0068).translate(0, 0.0006, 0), SHELL),
-    tinted(can(0.0009, 0.0056, 5).translate(0, 0.0032, -0.0036), DARK),
-    ...FOUR.flatMap(([a, b]) => [tinted(can(0.0021, 0.0028, 6).translate(a * Q, 0.002, b * Q), MOTOR), tinted(new THREE.CylinderGeometry(0.0005, 0.0005, 0.0052, 3, 1, true).translate(a * Q, -0.0032, b * Q), DARK)]),
-  ]);
-  const skin = M.plastic(0xffffff, 0.5); skin.vertexColors = true;
-  const bodies = new Swarm(quad, skin, N);
-  bodies.mesh.userData.noShadow = true;
-  // the dome of the lamp is the brightest thing on it
-  const domes = new Swarm(new THREE.SphereGeometry(0.0034, 6, 3, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).translate(0, -0.0012, 0), new THREE.MeshBasicMaterial({ color: 0xffffff }), N);
-  for (let i = 0; i < N; i++) domes.tint(i, 1, 1, 1);
-  domes.mesh.userData.noShadow = true;
-  // a turning propeller is a pale haze, thickest at the hub and at the tips
-  const blur = screen(64, 64), haze = blur.ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  haze.addColorStop(0, 'rgba(255,255,255,.8)'); haze.addColorStop(0.2, 'rgba(255,255,255,.5)'); haze.addColorStop(0.8, 'rgba(255,255,255,.26)'); haze.addColorStop(0.93, 'rgba(255,255,255,.45)'); haze.addColorStop(1, 'rgba(255,255,255,0)');
-  blur.ctx.fillStyle = haze; blur.ctx.fillRect(0, 0, 64, 64); blur.tex.needsUpdate = true;
-  const rotors = new Swarm(G.merge(FOUR.map(([a, b]) => new THREE.CircleGeometry(0.0092, 10).rotateX(-Math.PI / 2).translate(a * Q, 0.0038, b * Q))), new THREE.MeshStandardMaterial({ map: blur.tex, color: 0xc9cdd1, transparent: true, depthWrite: false, side: THREE.DoubleSide, roughness: 0.6 }), N);
-  // the hazes go wherever the aircraft go
-  rotors.mesh.instanceMatrix = domes.mesh.instanceMatrix = bodies.mesh.instanceMatrix;
-  const lights = glows(N, 0.075);
-  // Painted backdrop: dusk over a town. Stars thin out towards the glow on the horizon, a few bars of cloud catch
-  // the last light, and in front of a far ridge stand the blocks of the town with some windows lit, and one mast.
-  const sky = screen(1024, 512), c = sky.ctx;
-  const grad = c.createLinearGradient(0, 0, 0, 512); grad.addColorStop(0, '#050816'); grad.addColorStop(0.6, '#141c3c'); grad.addColorStop(0.84, '#3b2a4a'); grad.addColorStop(0.95, '#6a4046'); grad.addColorStop(1, '#8a5540');
-  c.fillStyle = grad; c.fillRect(0, 0, 1024, 512);
-  c.fillStyle = '#dfe6ff';
-  for (let i = 0; i < 220; i++) { const y = rnd(i, 12.9898) * 360, s = rnd(i, 3.31) < 0.12 ? 2.4 : 1.5; c.globalAlpha = (0.25 + 0.6 * rnd(i, 7.77)) * (1 - y / 420); c.fillRect(rnd(i, 78.233) * 1024, y, s, s); }
-  c.globalAlpha = 1;
-  for (let i = 0; i < 7; i++) {
-    const x = rnd(i, 5.1) * 1024, y = 330 + rnd(i, 9.7) * 90, w = 120 + rnd(i, 2.3) * 200, bar = c.createLinearGradient(x, 0, x + w, 0);
-    bar.addColorStop(0, 'rgba(150,96,110,0)'); bar.addColorStop(0.5, 'rgba(150,96,110,.3)'); bar.addColorStop(1, 'rgba(150,96,110,0)');
-    c.fillStyle = bar; c.fillRect(x, y, w, 3 + rnd(i, 1.9) * 4);
-  }
-  c.fillStyle = '#0c1024'; c.beginPath(); c.moveTo(0, 512);
-  for (let x = 0; x <= 1024; x += 32) c.lineTo(x, 452 - 16 * Math.sin(x * 0.011) - 9 * Math.sin(x * 0.037 + 2));
-  c.lineTo(1024, 512); c.fill();
-  for (let x = 0, k = 0; x < 1024; k++) {
-    const w = 12 + rnd(k, 12.9898) * 26, h = 20 + rnd(k, 78.233) ** 2 * 62;
-    c.fillStyle = '#05060c'; c.fillRect(x, 512 - h, w, h);
-    if (rnd(k, 5.5) < 0.3) c.fillRect(x + w * 0.3, 512 - h - 5, w * 0.4, 5);
-    for (let wy = 512 - h + 4; wy < 498; wy += 6) for (let wx = x + 2.5; wx < x + w - 3; wx += 5) { const r = rnd(wx * 7 + wy, 9.1); if (r < 0.2) { c.fillStyle = r < 0.04 ? '#cfe0ff' : '#ffd98a'; c.fillRect(wx, wy, 2, 2.6); } }
-    x += w + (rnd(k, 3.7) < 0.35 ? 3 : 0);
-  }
-  c.fillStyle = '#05060c'; c.fillRect(473, 392, 5, 120); c.fillRect(466, 384, 19, 9); c.fillRect(474.5, 356, 2, 30);
-  c.fillStyle = '#ff5a4a'; c.fillRect(474, 353, 3, 3);
-  // a hedge along the far side of the field hides where the painting meets the ground
-  c.fillStyle = '#0a120c'; c.beginPath(); c.moveTo(0, 512);
-  for (let x = 0; x <= 1024; x += 8) c.lineTo(x, 503 - 4 * rnd(x, 1.7));
-  c.lineTo(1024, 512); c.fill();
-  sky.tex.needsUpdate = true;
-  // The backdrop is a sheet of hardboard bent to a half round and held to four ribs behind. It is tall enough that
-  // someone standing on the field sees the whole figure against it.
-  const hard = M.paper(0x5e4c3a), ply = M.wood(0xb89868, 1), pole = M.steel(1);
-  const wall = part(new THREE.CylinderGeometry(1.72, 1.72, 2.62, 64, 1, true, Math.PI * 0.5, Math.PI), new THREE.MeshStandardMaterial({ map: sky.tex, side: THREE.BackSide, roughness: 1 }), [0, 1.31, 0]);
-  root.add(wall, part(new THREE.CylinderGeometry(1.745, 1.745, 2.62, 64, 1, true, Math.PI * 0.5, Math.PI), hard, [0, 1.31, 0]), part(new THREE.RingGeometry(1.72, 1.745, 64, 1, 0, Math.PI).rotateX(-Math.PI / 2), hard, [0, 2.62, 0]));
-  for (const s of [-1, 1]) root.add(block(0.025, 2.62, 0.004, hard, [s * 1.7325, 1.31, 0.002]));
-  for (const deg of [-65, -25, 25, 65]) { const a = (deg * Math.PI) / 180, rib = block(0.03, 2.65, 0.06, ply, [Math.sin(a) * 1.775, 1.275, -Math.cos(a) * 1.775]); rib.rotation.y = Math.PI - a; root.add(rib);
-    // each stands on the mat and is screwed to the edge of the base and to the sheet
-    for (const y of [-0.025, 0.6, 1.3, 2, 2.5]) { const m = part(new THREE.CylinderGeometry(0.009, 0.009, 0.006, 8).rotateX(Math.PI / 2), pole, [Math.sin(a) * 1.807, y, -Math.cos(a) * 1.807]); m.rotation.y = Math.PI - a; root.add(m); }
-  }
-  // The field, on a black base: grass mown in stripes, and on it the take-off grid, a marked square for every
-  // aircraft inside a sprayed line. The ground is trodden round the tent, and a lead runs to it from the base station.
-  const padAt = (i: number): V3 => [((i % 25) - 12) * 0.07, 0.002, 0.55 + Math.floor(i / 25) * 0.07];
-  const turf = screen(1024, 1024), g = turf.ctx, px = (v: number) => (v / (2 * R) + 0.5) * 1024;
-  g.fillStyle = '#1c281b'; g.fillRect(0, 0, 1024, 1024);
-  g.fillStyle = 'rgba(70,96,58,.2)'; for (let s = 0; s < 1024; s += 82) g.fillRect(s, 0, 41, 1024);
-  for (let i = 0; i < 1400; i++) { const r = rnd(i, 3.7); g.fillStyle = r < 0.5 ? 'rgba(8,14,8,.1)' : 'rgba(96,120,70,.07)'; g.beginPath(); g.ellipse(rnd(i, 12.9898) * 1024, rnd(i, 78.233) * 1024, 3 + r * 12, 2 + r * 6, r * 6, 0, 7); g.fill(); }
-  g.fillStyle = 'rgba(88,82,60,.28)'; g.beginPath(); g.ellipse(px(-1.12), px(1.0), 48, 36, 0, 0, 7); g.fill();
-  g.strokeStyle = 'rgba(214,211,196,.5)'; g.lineWidth = 2; g.strokeRect(px(-0.9), px(0.49), px(0.9) - px(-0.9), px(1.38) - px(0.49));
-  // Each launch pad has a heading stripe. Break the grid into banks of five.
-  for (let i = 0; i < N; i++) {
-    const p = padAt(i), x = px(p[0]), y = px(p[2]);
-    g.fillStyle = '#a8a79e'; g.fillRect(x - 7, y - 7, 14, 14);
-    g.fillStyle = '#292c31'; g.fillRect(x - 5, y - 5, 10, 10);
-    g.fillStyle = i % 5 ? '#dddcd4' : '#ffad31'; g.fillRect(x - 2, y - 8, 4, 7);
-  }
-  g.strokeStyle = '#0b0c0d'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(px(-0.93), px(0.82)); g.quadraticCurveTo(px(-1.0), px(0.93), px(-1.1), px(0.98)); g.stroke();
-  g.strokeStyle = '#111213'; g.lineWidth = 9; g.beginPath(); g.arc(512, 512, 508, 0, 7); g.stroke();
-  turf.tex.needsUpdate = true;
-  root.add(part(new THREE.CircleGeometry(R, 72).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: turf.tex, roughness: 1 }), [0, 0, 0]), part(G.merge([
-    new THREE.CylinderGeometry(R, R, 0.05, 72, 1, true),
-    new THREE.CircleGeometry(R, 72).rotateX(Math.PI / 2).translate(0, -0.025, 0),
-  ]), M.plastic(0x141516, 0.6), [0, -0.025, 0]));
-  // The control point at the edge of the field: an open tent over the pilot's table and laptop, two flight cases and
-  // a generator beside it, and on a tripod the base station. It listens to the same satellites as the aircraft from a
-  // place that is known, and sends them the difference: that is the correction from the ground.
-  const TX = -1.15, TZ = 1.0, cloth = M.cloth(0xe9e6dc), dark = M.plastic(0x1d1f22, 0.6), white = M.plastic(0xecebe4, 0.5), cone = M.plastic(0xe0601c, 0.6);
-  for (const [sx, sz] of FOUR) root.add(block(0.006, 0.1, 0.006, pole, [TX + sx * 0.094, 0.05, TZ + sz * 0.074]));
-  root.add(part(new THREE.ConeGeometry(Math.SQRT1_2, 0.05, 4, 1, true).rotateY(Math.PI / 4).scale(0.2, 1, 0.16), cloth, [TX, 0.125, TZ]), part(new THREE.CylinderGeometry(Math.SQRT1_2, Math.SQRT1_2, 0.016, 4, 1, true).rotateY(Math.PI / 4).scale(0.2, 1, 0.16), cloth, [TX, 0.093, TZ]));
-  root.add(block(0.05, 0.004, 0.12, white, [TX - 0.02, 0.042, TZ]), block(0.044, 0.04, 0.004, pole, [TX - 0.02, 0.02, TZ - 0.05]), block(0.044, 0.04, 0.004, pole, [TX - 0.02, 0.02, TZ + 0.05]));
-  root.add(block(0.016, 0.0016, 0.022, dark, [TX - 0.02, 0.0448, TZ]), part(new THREE.BoxGeometry(0.0012, 0.015, 0.022).translate(0, 0.0075, 0).rotateZ(-0.25), dark, [TX - 0.012, 0.0456, TZ]));
-  root.add(G.rod([TX + 0.094, 0.1, TZ - 0.074], [TX + 0.094, 0.21, TZ - 0.074], 0.0018, pole, 4), part(new THREE.CylinderGeometry(0.004, 0.004, 0.028, 5), white, [TX + 0.094, 0.224, TZ - 0.074]));
-  root.add(block(0.055, 0.03, 0.035, dark, [-0.97, 0.015, 1.13]), block(0.056, 0.003, 0.036, pole, [-0.97, 0.021, 1.13]), block(0.05, 0.028, 0.035, dark, [-0.974, 0.044, 1.132]), block(0.051, 0.003, 0.036, pole, [-0.974, 0.05, 1.132]));
-  root.add(block(0.06, 0.03, 0.03, M.plastic(0x8a1f16, 0.5), [-0.98, 0.017, 1.05]), block(0.064, 0.004, 0.034, dark, [-0.98, 0.002, 1.05]), block(0.05, 0.003, 0.006, dark, [-0.98, 0.036, 1.05]));
-  for (let k = 0; k < 3; k++) { const a = k * 2.094 + 0.4; root.add(G.rod([-0.93, 0.085, 0.82], [-0.93 + Math.cos(a) * 0.032, 0, 0.82 + Math.sin(a) * 0.032], 0.0022, pole, 4)); }
-  root.add(part(new THREE.CylinderGeometry(0.015, 0.015, 0.007, 10), white, [-0.93, 0.0905, 0.82]));
-  // The antenna tripod and power case share the desk under the awning.
-  root.add(G.wire([[-0.93, 0.088, 0.82], [-0.94, 0.009, 0.83], [-1.02, 0.003, 0.88],
-    [TX, 0.003, TZ - 0.07], [TX, 0.044, TZ - 0.04], [TX - 0.02, 0.045, TZ]], 0.0016, dark, false, 6));
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    root.add(G.rod([TX + sx * 0.094, 0.065, TZ + sz * 0.074],
-      [TX + sx * 0.06, 0.1, TZ + sz * 0.074], 0.002, pole, 6));
-  }
-  // two of the crew, as plain figures for scale
-  const figure = G.merge([new THREE.LatheGeometry([[0.0055, 0], [0.007, 0.03], [0.0095, 0.054], [0.004, 0.061]].map(([r, y]) => new THREE.Vector2(r, y)), 6), new THREE.SphereGeometry(0.0065, 6, 4).translate(0, 0.069, 0)]);
-  const grey = M.plastic(0x8f9498, 0.8);
-  root.add(part(figure, grey, [TX - 0.062, 0, TZ + 0.01]), part(figure.clone(), grey, [-0.99, 0, 0.9]));
-  for (const x of [-0.9, 0.9]) for (const z of [0.49, 1.38]) root.add(part(new THREE.ConeGeometry(0.009, 0.024, 6, 1, true), cone, [x, 0.014, z]), block(0.022, 0.002, 0.022, cone, [x, 0.001, z]));
-  fuse(root);
-  root.add(bodies.mesh, domes.mesh, rotors.mesh, lights.points);
-
-  const globe = new Float32Array(N * 3), cur = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; globe.set([Math.cos(a) * r * 0.66, 1.25 + y * 0.66, Math.sin(a) * r * 0.66], i * 3); cur.set(padAt(i), i * 3); }
-  // The ring is an ellipse. Its angles are worked out so that every aircraft is as far from the next all the way round,
-  // and they fly in two rows, one just outside the other, to leave room between them.
-  const RX = 1.34, RY = 0.47, way = [0];
-  for (let i = 1; i <= 360; i++) { const p = ((i - 0.5) / 360) * Math.PI * 2; way.push(way[i - 1] + Math.hypot(RX * Math.sin(p), RY * Math.cos(p))); }
-  const evenly = (part: number): number => {
-    const want = (((part % 1) + 1) % 1) * way[360];
-    let a = 0, b = 360; while (b - a > 1) { const m = (a + b) >> 1; if (way[m] <= want) a = m; else b = m; }
-    return ((a + (want - way[a]) / (way[b] - way[a])) / 360) * Math.PI * 2;
-  };
-  let stamp = '', word: V3[] = [];
-  const col = new THREE.Color();
-  // One step of every aircraft towards where it should be at this moment, or as far as `steps` of them would bring it.
-  const fly = (t: number, steps = 1) => {
-    const n = now();
-    if (n.hhmm !== stamp) {
-      stamp = n.hhmm; word = [];
-      const d = figures(stamp);
-      // two aircraft to every dot of the figure, so the strokes read as lines of light
-      for (let y = 0; y < 7; y++) for (let x = 0; x < d.w; x++) if (d.on(x, y)) for (const o of [-0.25, 0.25]) word.push([(x - (d.w - 1) / 2) * 0.069, 1.545 - (y + o) * 0.077, 0]);
-      word.length = Math.min(word.length, N - 60);
-    }
-    const phase = (t % 18) / 18, asGlobe = phase > 0.6, spin = t * 0.45;
-    const ringN = N - word.length;
-    for (let i = 0; i < N; i++) {
-      const j = i * 3;
-      let tx: number, ty: number, tz: number, hue: number, sat = 1, lum = 0.56;
-      if (asGlobe) {
-        const x = globe[j], z = globe[j + 2];
-        tx = x * Math.cos(spin) - z * Math.sin(spin); ty = globe[j + 1]; tz = x * Math.sin(spin) + z * Math.cos(spin);
-        hue = 0.52 + 0.3 * ((ty - 0.6) / 1.3);
-      } else if (i < word.length) { const w = word[i]; tx = w[0]; ty = w[1]; tz = w[2]; hue = 0.1; sat = 0.55; lum = 0.7; }
-      else { const a = evenly((i - word.length) / ringN + t * 0.019); const wide = 1 + (i % 2 ? 0.024 : -0.024); tx = Math.cos(a) * RX * wide; ty = 1.31 + Math.sin(a) * (RY + (i % 2 ? 0.033 : -0.033)); tz = 0; hue = 0.55 + 0.08 * Math.sin(a * 3); }
-      const k = 1 - (1 - 0.042) ** steps;
-      cur[j] += (tx - cur[j]) * k; cur[j + 1] += (ty - cur[j + 1]) * k; cur[j + 2] += (tz - cur[j + 2]) * k;
-      // no aircraft holds perfectly still
-      const x = cur[j] + Math.sin(t * 1.7 + i * 1.3) * 0.004, y = cur[j + 1] + Math.sin(t * 2.1 + i) * 0.005;
-      bodies.put(i, x, y, cur[j + 2], 0, 0.06 * Math.sin(i * 1.7), 0); // they all face the same way
-      lights.pos[j] = x; lights.pos[j + 1] = y - 0.004; lights.pos[j + 2] = cur[j + 2];
-      col.setHSL(hue, sat, lum);
-      lights.col[j] = col.r; lights.col[j + 1] = col.g; lights.col[j + 2] = col.b;
-      domes.tint(i, 0.55 + 0.45 * col.r, 0.55 + 0.45 * col.g, 0.55 + 0.45 * col.b);
-    }
-    bodies.mesh.instanceMatrix.needsUpdate = true; domes.mesh.instanceColor!.needsUpdate = true; lights.flush(true);
-  };
-  // the show is already under way when the visitor arrives, with the aircraft on station
-  fly(0, 400);
-  let last = 0;
-  bodies.done();
-  return {
-    root, inDark: 'better', glow: 0x8fb4ff, view: [10, 5],
-    views: { night: { at: [0, 0.12, 3.5], to: [0, 1.2, 0], fov: 56 },
-      // at the edge of the field, a little above the grass
-      field: { at: [0, 0.12, 3.5], to: [0, 1.2, 0], fov: 56 },
-      // the colon of the time: there are always aircraft here while the figures are up
-      close: { at: [0.2, 1.25, 0.35], to: [0, 1.31, 0] },
-    },
-    // as fast on a slow machine as on a quick one
-    update: ({ t }) => { const dt = t - last; last = t; fly(t, THREE.MathUtils.clamp(dt * 60, 0, 6)); },
-  };
+  }, { unit: 0.0025 / DP, times: 14, centre: [0, 0.05, 0], reach: [1.75, 0.65] });
 }
 
 /** Five by seven dots for the digits and the colon, row by row from the top: the time is spelled in falling water. */
@@ -1436,7 +1251,8 @@ export function waterCurtain(): Built {
   };
   const EVERY = 2.5, FALL = 1.05, G2 = (2 * (TOP - FLOOR)) / (FALL * FALL), LAND = Math.sqrt((2 * (TOP - 0.04 - FLOOR)) / G2), SPREAD = 0.7;
   let shownTime = '', pattern: [number, number][] = [];
-  return {
+  // under three metres of fall no letters can form. Ours is a little more than that
+  return toScale({
     root, views: {
       across: { at: [0, 1.35, 4.2], to: [0, 1.15, 0], fov: 36, play: 0.25 },
       under: { at: [0.3, 1.6, 0.9], to: [0, 2.0, 0], fov: 42, play: 0.15 },
@@ -1471,7 +1287,7 @@ export function waterCurtain(): Built {
       drops.mesh.count = k; rings.mesh.count = n;
       drops.done(); rings.done();
     },
-  };
+  }, 1.65, 3, [0.84, 0.05, -0.5], [-0.76, 0.3]);
 }
 
 /** Enlarged droplet shift register after US3972595A. The edge reservoir and
@@ -1638,7 +1454,8 @@ export function ferrofluidDisplay(): Built {
   // hours over minutes
   const read = (text: string) => { const over = figures(text.slice(0, 2)), under = figures(text.slice(3)); return (c: number, r: number) => (r < 7 ? over.on(c - 2, r) : r > 8 && under.on(c - 2, r - 9)); };
   let cycle = -1, a = read(now().hhmm), b = a;
-  return {
+  // the patent's largest droplets are 2.5 mm
+  return underItself({
     root, inDark: 'vanishes', view: [18, 8],
     views: { drops: { at: [0.66, Y + 0.62, 1.2], to: [0.14, Y + 0.3, 0.05], fov: 40 } },
     update: ({ t }) => {
@@ -1673,5 +1490,5 @@ export function ferrofluidDisplay(): Built {
       drops.mesh.count = j; drops.done();
       dropShadows.mesh.count = shown; dropShadows.done();
     },
-  };
+  }, { unit: 0.0025 / (2 * radius), times: 15, centre: [0, Y - 0.1, 0], reach: [1, 0.4] }, [magnet]);
 }

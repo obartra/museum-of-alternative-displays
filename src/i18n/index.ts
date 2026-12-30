@@ -59,6 +59,7 @@ export async function useLang(code: Lang, { keep, signal, classroom }: {
   }
   document.documentElement.lang = langNow().tag;
   words.homage = t('stage.homage');
+  if (words.parts !== null) words.parts = { pixel: t('stage.part.pixel'), ribbons: t('stage.part.ribbons'), mirror: t('stage.part.mirror'), picture: t('stage.part.picture') };
   if (keep && got) try { localStorage.setItem('lang', lang); } catch { /* fine */ }
   return got;
 }

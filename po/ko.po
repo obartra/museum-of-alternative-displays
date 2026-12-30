@@ -2802,6 +2802,30 @@ msgid "In memory of"
 msgstr "추모"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "화소"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "리본"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "거울"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "그림"
+
+#: interface
 #. The picture of an object in 3D.
 msgctxt "ui.stage.stereo"
 msgid "3D glasses"
@@ -3284,8 +3308,8 @@ msgstr "일부 전시품에는 아카이브에서라는 띠도 있습니다. 여
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so."
-msgstr "모델은 단순화했고 축척도 맞지 않습니다. 모델을 확대했거나 느리게 한 경우에는 글에서 밝혔습니다."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "모델은 단순화했습니다. 대부분은 작은 명판에 크기가 적혀 있습니다. 1:1은 실제 크기, 1:5는 그 5분의 1이고, 렌즈 앞의 ×10은 열 배 크다는 뜻입니다. 숫자 앞에 낱말이 있으면 그 부분에만 해당하는 배율입니다. 빨간 인물은 키 1.70미터인 사람을 나타냅니다. 들어갈 수 있는 방 네 개는 실제 크기입니다. 그 밖에 명판이 없는 모델은 축척이 맞지 않습니다. 모델을 느리게 한 경우에는 글에서 밝혔습니다."
 
 #: interface
 #. About page.
@@ -4028,8 +4052,8 @@ msgstr "닳는 가동 부품이 있어 손으로 정비해야 한다"
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.split-flap.look"
-msgid "Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second."
-msgstr "위가 열린 케이스 안을 위에서 내려다보세요. 드럼마다, 이쪽을 향한 두 장 뒤로 차례를 기다리는 플랩들이 부채처럼 펼쳐져 있습니다. 마지막 두 자리는 초를 세기 때문에, 1초마다 플랩이 한 장씩 떨어집니다."
+msgid "Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left."
+msgstr "플랩 가까이 가기 버튼을 누르면 안내판 위에 있는 시계의 열린 케이스 안을 위에서 내려다볼 수 있습니다. 드럼마다, 이쪽을 향한 두 장 뒤로 차례를 기다리는 플랩들이 부채처럼 펼쳐져 있습니다. 마지막 두 자리는 초를 세기 때문에, 1초마다 플랩이 한 장씩 떨어집니다. 아래 안내판에서는 열차가 떠나면 줄이 바뀝니다."
 
 #: hall-1/split-flap
 #. A short story about the piece, under the heading Worth knowing.
@@ -4835,6 +4859,132 @@ msgctxt "piece.shape-display.view.pins.hint"
 msgid "Every pin is driven to its own height by a motor underneath. Height is all there is: no overhangs."
 msgstr "핀은 저마다 아래의 모터로 자기 높이까지 움직입니다. 있는 것은 높이뿐이고, 튀어나온 부분은 없습니다."
 
+#: hall-1/drone-show
+#. Name of a piece.
+msgctxt "piece.drone-show.name"
+msgid "Drone light show"
+msgstr "드론 라이트 쇼"
+
+#: hall-1/drone-show
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.drone-show.origin"
+msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
+msgstr "마시멜로 레이저 피스트, Meet Your Creator, 칸. 2015년에는 인텔과 아르스 일렉트로니카 퓨처랩이 독일 함부르크 근처에서 드론 100대를 띄웠습니다"
+
+#: hall-1/drone-show
+#. Where this kind of display stands today.
+msgctxt "piece.drone-show.statusNote"
+msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
+msgstr "상업 서비스가 되었습니다. 2024년의 기록은 선전에서 세운 10,197대였습니다."
+
+#: hall-1/drone-show
+#. First sentence of the label.
+msgctxt "piece.drone-show.lead"
+msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
+msgstr "화소 하나하나가 램프를 싣고 미리 짜 놓은 경로를 나는 작은 비행체입니다."
+
+#: hall-1/drone-show
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.drone-show.how.1"
+msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
+msgstr "드론은 저마다 자기 경로를 따라가며 정해진 순간에 불을 켜고 끕니다. 지상에서 보정하는 위성 측위가 모든 드론을 정해진 자리에서 몇 센티미터 안에 붙들어 둡니다. 그래서 수백 개의 빛점이 하늘에 한 형상을 유지하다가 다음 형상으로 다시 늘어설 수 있습니다."
+
+#: hall-1/drone-show
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.drone-show.how.2"
+msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
+msgstr "쇼의 규모는 2015년의 100대에서 2018년 동계 올림픽의 1,218대로, 2024년에는 1만 대 이상으로 커졌습니다."
+
+#: hall-1/drone-show
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.1"
+msgid "Makes a picture hundreds of metres across with no screen and no structure"
+msgstr "화면도 구조물도 없이 폭이 수백 미터인 그림을 만든다"
+
+#: hall-1/drone-show
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.2"
+msgid "Is three-dimensional and visible from a whole city"
+msgstr "입체적이고, 도시 전체에서 보인다"
+
+#: hall-1/drone-show
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.3"
+msgid "Is quieter and cleaner than fireworks, which it has started to replace"
+msgstr "불꽃놀이보다 조용하고 깨끗하며, 불꽃놀이를 대신하기 시작했다"
+
+#: hall-1/drone-show
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.1"
+msgid "Has very few pixels: the record show had 10,197"
+msgstr "화소가 아주 적다. 기록을 세운 쇼도 10,197개였다"
+
+#: hall-1/drone-show
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.2"
+msgid "Rain and strong wind cancel the show"
+msgstr "비와 강한 바람이 쇼를 취소시킨다"
+
+#: hall-1/drone-show
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.3"
+msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
+msgstr "배터리 하나로 몇 분밖에 날지 못하고, 기체들을 정비해야 한다"
+
+#: hall-1/drone-show
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.drone-show.look"
+msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
+msgstr "여기에는 실물 크기의 비행체 한 대가 있고, 그 옆에 쇼 전체가 작은 모형으로 있습니다. 들판 위의 이륙용 격자와 비행체 300대입니다. 비행체들은 고리 안에 시각을 쓰고, 이어서 도는 지구 모양으로 다시 모입니다. 모형에서는 비행체 하나하나가 빛의 점입니다. 실제 쇼에서는 빛 하나하나가 큰 것과 같은, 회전 날개 네 개짜리 비행체 아래에 달려 있습니다. 그런 다음 햇빛을 끄고 창밖을 보세요. 그곳에서 실제 크기의 쇼가 날고 있습니다."
+
+#: hall-1/drone-show
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.drone-show.fact"
+msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
+msgstr "2018년 동계 올림픽 개막식에서 방영된 기록적인 비행은 미리 찍어 둔 영상이었습니다. 경기장 관중을 위한 실제 비행도 계획했지만, 마지막 순간에 취소되었습니다."
+
+#: hall-1/drone-show
+#. People section: what Horst Hörtner did. The names stand above this line.
+msgctxt "piece.drone-show.people.1"
+msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
+msgstr "린츠에 있는 아르스 일렉트로니카 퓨처랩의 소장. 그의 팀과 인텔은 2015년 11월 함부르크 근처에서 불을 밝힌 드론 100대를 띄웠습니다."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.night.label"
+msgid "Watch after dark"
+msgstr "어두워진 뒤 보기"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.night.hint"
+msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
+msgstr "어두워지면 기체는 보이지 않고, 그 불빛만 남아 형상을 그립니다."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.field.label"
+msgid "Stand on the field"
+msgstr "들판에 서기"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.field.hint"
+msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
+msgstr "빛점 하나하나가 자기 경로를 나는 비행체입니다. 시각을 쓰고, 이어서 지구 모양으로 다시 모입니다."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.close.label"
+msgid "Fly up to one"
+msgstr "한 대 곁으로 날아가기"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.close.hint"
+msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
+msgstr "빛은 저마다 작은 쿼드콥터 아래에 달려 있고, 위성 측위로 제자리에서 몇 센티미터 안에 머뭅니다."
+
 #: hall-1/braille-display
 #. Name of a piece.
 msgctxt "piece.braille-display.name"
@@ -4990,132 +5140,6 @@ msgstr "점자 셀의 기구. 올레그 트레티아코프와 앙드레 트레�
 msgctxt "piece.braille-display.media.patent-1.alt"
 msgid "Cross-section of a box: three upright rods pass through a stack of thin horizontal strips, with coiled wires entering at the left."
 msgstr "상자의 단면도: 세로 막대 세 개가 얇은 가로 띠를 쌓은 묶음을 꿰뚫고, 감긴 전선이 왼쪽에서 들어옵니다."
-
-#: hall-1/drone-show
-#. Name of a piece.
-msgctxt "piece.drone-show.name"
-msgid "Drone light show"
-msgstr "드론 라이트 쇼"
-
-#: hall-1/drone-show
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.drone-show.origin"
-msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
-msgstr "마시멜로 레이저 피스트, Meet Your Creator, 칸. 2015년에는 인텔과 아르스 일렉트로니카 퓨처랩이 독일 함부르크 근처에서 드론 100대를 띄웠습니다"
-
-#: hall-1/drone-show
-#. Where this kind of display stands today.
-msgctxt "piece.drone-show.statusNote"
-msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
-msgstr "상업 서비스가 되었습니다. 2024년의 기록은 선전에서 세운 10,197대였습니다."
-
-#: hall-1/drone-show
-#. First sentence of the label.
-msgctxt "piece.drone-show.lead"
-msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
-msgstr "화소 하나하나가 램프를 싣고 미리 짜 놓은 경로를 나는 작은 비행체입니다."
-
-#: hall-1/drone-show
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.drone-show.how.1"
-msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
-msgstr "드론은 저마다 자기 경로를 따라가며 정해진 순간에 불을 켜고 끕니다. 지상에서 보정하는 위성 측위가 모든 드론을 정해진 자리에서 몇 센티미터 안에 붙들어 둡니다. 그래서 수백 개의 빛점이 하늘에 한 형상을 유지하다가 다음 형상으로 다시 늘어설 수 있습니다."
-
-#: hall-1/drone-show
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.drone-show.how.2"
-msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
-msgstr "쇼의 규모는 2015년의 100대에서 2018년 동계 올림픽의 1,218대로, 2024년에는 1만 대 이상으로 커졌습니다."
-
-#: hall-1/drone-show
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.1"
-msgid "Makes a picture hundreds of metres across with no screen and no structure"
-msgstr "화면도 구조물도 없이 폭이 수백 미터인 그림을 만든다"
-
-#: hall-1/drone-show
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.2"
-msgid "Is three-dimensional and visible from a whole city"
-msgstr "입체적이고, 도시 전체에서 보인다"
-
-#: hall-1/drone-show
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.3"
-msgid "Is quieter and cleaner than fireworks, which it has started to replace"
-msgstr "불꽃놀이보다 조용하고 깨끗하며, 불꽃놀이를 대신하기 시작했다"
-
-#: hall-1/drone-show
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.1"
-msgid "Has very few pixels: the record show had 10,197"
-msgstr "화소가 아주 적다. 기록을 세운 쇼도 10,197개였다"
-
-#: hall-1/drone-show
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.2"
-msgid "Rain and strong wind cancel the show"
-msgstr "비와 강한 바람이 쇼를 취소시킨다"
-
-#: hall-1/drone-show
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.3"
-msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
-msgstr "배터리 하나로 몇 분밖에 날지 못하고, 기체들을 정비해야 한다"
-
-#: hall-1/drone-show
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "모델은 작은 장면입니다. 해 질 녘 하늘을 그린 그림, 들판 위의 이륙용 격자, 그리고 비행체 300대. 비행체들은 고리 안에 시각을 쓰고, 이어서 도는 지구 모양으로 다시 모입니다. 확대하면 빛 하나하나가 회전 날개 네 개짜리 작은 비행체 아래에 달려 있는 것이 보입니다. 그런 다음 햇빛을 끄세요. 드론 쇼에는 어둠이 필요합니다."
-
-#: hall-1/drone-show
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.drone-show.fact"
-msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
-msgstr "2018년 동계 올림픽 개막식에서 방영된 기록적인 비행은 미리 찍어 둔 영상이었습니다. 경기장 관중을 위한 실제 비행도 계획했지만, 마지막 순간에 취소되었습니다."
-
-#: hall-1/drone-show
-#. People section: what Horst Hörtner did. The names stand above this line.
-msgctxt "piece.drone-show.people.1"
-msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
-msgstr "린츠에 있는 아르스 일렉트로니카 퓨처랩의 소장. 그의 팀과 인텔은 2015년 11월 함부르크 근처에서 불을 밝힌 드론 100대를 띄웠습니다."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.night.label"
-msgid "Watch after dark"
-msgstr "어두워진 뒤 보기"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.night.hint"
-msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
-msgstr "어두워지면 기체는 보이지 않고, 그 불빛만 남아 형상을 그립니다."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "들판에 서기"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "빛점 하나하나가 자기 경로를 나는 비행체입니다. 시각을 쓰고, 이어서 지구 모양으로 다시 모입니다."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.close.label"
-msgid "Fly up to one"
-msgstr "한 대 곁으로 날아가기"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.close.hint"
-msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
-msgstr "빛은 저마다 작은 쿼드콥터 아래에 달려 있고, 위성 측위로 제자리에서 몇 센티미터 안에 머뭅니다."
 
 #: hall-1/ferrofluid-display
 #. Name of a piece.
@@ -7382,8 +7406,8 @@ msgstr "전류로 구동하는 파란 점은 아직 너무 빨리 닳는다"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "앞에 있는 것은 잘라 열어 수천 배로 확대한 화소 하나입니다. 기판의 램프에서 파란빛이 올라옵니다. 왼쪽 우물에서는 큰 점이 그 빛을 빨강으로 바꿉니다. 가운데 우물에서는 작은 점이 초록으로 바꿉니다. 오른쪽 우물에는 점이 없어서 파란빛이 그대로 지나갑니다. 위의 막대는 세 가지 색이 섞여 눈에 보이는 색을 나타냅니다."
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "렌즈가 보여 주는 것은 잘라 열어 약 3000배로 확대한 화소 하나입니다. 기판의 램프에서 파란빛이 올라옵니다. 왼쪽 우물에서는 큰 점이 그 빛을 빨강으로 바꿉니다. 가운데 우물에서는 작은 점이 초록으로 바꿉니다. 오른쪽 우물에는 점이 없어서 파란빛이 그대로 지나갑니다. 위의 막대는 세 가지 색이 섞여 눈에 보이는 색을 나타냅니다."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.
@@ -7811,354 +7835,6 @@ msgctxt "piece.flexible-display.view.back.hint"
 msgid "Behind the picture there is only the film: no lamp, no glass and no frame."
 msgstr "영상 뒤에는 막뿐입니다. 램프도, 유리도, 틀도 없습니다."
 
-#: hall-4/camera-obscura
-#. Name of a piece.
-msgctxt "piece.camera-obscura.name"
-msgid "Camera obscura"
-msgstr "카메라 옵스큐라"
-
-#: hall-4/camera-obscura
-#. Other names the piece goes by.
-msgctxt "piece.camera-obscura.aka"
-msgid "Dark chamber, pinhole image"
-msgstr "어둠상자, 바늘구멍 상"
-
-#: hall-4/camera-obscura
-#. The date of the piece, as its label gives it.
-msgctxt "piece.camera-obscura.yearText"
-msgid "about 300 BCE"
-msgstr "기원전 300년경"
-
-#: hall-4/camera-obscura
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.camera-obscura.origin"
-msgid "One of the earliest known accounts is in the Mohist Canons, compiled in China, by one dating between the late fourth and the middle of the third century BCE. No inventor is known"
-msgstr "알려진 가장 오래된 기록 가운데 하나가 중국에서 엮인 『묵경』에 있으며, 한 연대 추정으로는 기원전 4세기 말에서 기원전 3세기 중반 사이입니다. 발명자는 알려져 있지 않습니다"
-
-#: hall-4/camera-obscura
-#. Where this kind of display stands today.
-msgctxt "piece.camera-obscura.statusNote"
-msgid "Built today as a school science project and used by artists. The photographic camera descends from it."
-msgstr "오늘날에는 학교의 과학 실습으로 만들고, 미술가들도 씁니다. 사진기는 여기에서 나왔습니다."
-
-#: hall-4/camera-obscura
-#. First sentence of the label.
-msgctxt "piece.camera-obscura.lead"
-msgid "A small hole in the wall of a dark room lets in light from outside, and the view appears on the opposite wall, upside down."
-msgstr "어두운 방의 벽에 뚫린 작은 구멍으로 바깥의 빛이 들어오고, 맞은편 벽에 바깥 풍경이 거꾸로 나타납니다."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.camera-obscura.how.1"
-msgid "Light travels in straight lines. Every point of the scene outside sends light in all directions, but only a narrow bundle from each point passes the hole, and it lands on its own spot on the far wall. The spots together are the picture. All the lines cross in the hole. So what is high outside lands low, and what lies to one side of the hole lands on the other."
-msgstr "빛은 곧게 나아갑니다. 바깥 풍경의 모든 점은 사방으로 빛을 보내지만, 구멍을 지나는 것은 점마다 가느다란 빛다발 하나뿐이고, 그 빛다발은 안쪽 벽의 제자리에 떨어집니다. 그 자리들이 모여 상이 됩니다. 모든 선은 구멍에서 엇갈립니다. 그래서 바깥에서 높은 것은 낮은 곳에, 구멍의 한쪽에 있는 것은 반대쪽에 떨어집니다."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.camera-obscura.how.2"
-msgid "The size of the hole is a compromise. A small hole gives a sharp picture, because each point outside lights only a small spot, but it lets in little light. A larger hole gives a brighter picture and a more blurred one. A hole that is too small blurs the picture again, because light spreads when it passes a very narrow opening."
-msgstr "구멍의 크기는 절충입니다. 구멍이 작으면 바깥의 한 점이 작은 자리만 비추므로 상이 또렷하지만, 들어오는 빛이 적습니다. 구멍이 크면 상이 더 밝고 더 흐립니다. 구멍이 너무 작아도 상은 다시 흐려집니다. 빛은 아주 좁은 틈을 지나면 퍼지기 때문입니다."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.camera-obscura.how.3"
-msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "구멍에 렌즈를 끼우면 조건이 달라집니다. 구멍을 넓혀도 렌즈가 각 점에서 온 빛을 다시 한 점으로 모읍니다. 1568년 또는 1569년으로 날짜가 적힌 책에서, 베네치아의 다니엘레 바르바로는 노인용 안경의 볼록 렌즈를 구멍에 끼우는 것과, 상을 더 선명하게 하려고 렌즈의 일부를 가리는 덮개를 기록했습니다."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.camera-obscura.how.4"
-msgid "The Mohist Canons say that the shadow is turned over because the light crosses at a point, travelling like arrows shot from a bow. Early in the eleventh century Ibn al-Haytham, writing in Cairo, described candles set in front of an opening into a dark place: each spot of light they cast appears directly opposite one candle. He also studied the crescent that the sun casts through a small hole during an eclipse. The Latin name means dark chamber. The 1911 Encyclopaedia Britannica says Johannes Kepler was the first to use it."
-msgstr "『묵경』은 빛이 한 점에서 엇갈리기 때문에 그림자가 뒤집힌다고 말하며, 빛이 활에서 쏜 화살처럼 나아간다고 합니다. 11세기 초 카이로에서 글을 쓰던 이븐 알하이삼은 어두운 곳으로 난 구멍 앞에 촛불들을 놓는 일을 기록했습니다. 촛불이 만드는 빛의 점은 저마다 촛불 하나의 바로 맞은편에 나타납니다. 그는 일식 때 해가 작은 구멍으로 드리우는 초승달 모양도 연구했습니다. 라틴어 이름은 어두운 방이라는 뜻입니다. 1911년판 브리태니커 백과사전은 요하네스 케플러가 이 이름을 처음 썼다고 합니다."
-
-#: hall-4/camera-obscura
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.1"
-msgid "Needs no power and has no part that moves or wears out"
-msgstr "전력이 필요 없고, 움직이거나 닳는 부품이 없다"
-
-#: hall-4/camera-obscura
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.2"
-msgid "Shows the scene in its own colours and with all its movement"
-msgstr "풍경을 제 빛깔 그대로, 움직임까지 모두 보여 준다"
-
-#: hall-4/camera-obscura
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.3"
-msgid "Shows near and far things equally sharp when the opening is a bare hole"
-msgstr "구멍만 있을 때는 가까운 것과 먼 것이 똑같이 또렷하다"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 1 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.1"
-msgid "Gives a dim picture, because a hole small enough for a sharp picture lets in very little light"
-msgstr "상이 어둡다. 또렷한 상을 낼 만큼 작은 구멍은 빛을 아주 조금만 들여보낸다"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 2 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.2"
-msgid "Works only in a darkened room and only while there is light outside"
-msgstr "어둡게 한 방에서만, 그리고 바깥이 밝은 동안에만 쓸 수 있다"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 3 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.3"
-msgid "Turns the picture upside down"
-msgstr "상이 거꾸로 뒤집힌다"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 4 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.4"
-msgid "Keeps nothing: the picture is there only while the light is"
-msgstr "아무것도 남기지 않는다. 상은 빛이 있는 동안에만 있다"
-
-#: hall-4/camera-obscura
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
-msgstr "모델은 널빤지로 만든 작은 방으로, 안쪽을 검게 칠했습니다. 구멍은 창을 향한 벽에 있고, 맞은편 벽은 얇은 종이 한 장입니다. 그 종이에 창밖 풍경이 거꾸로 비칩니다. 하늘이 아래에, 산과 마을이 위에 있습니다. 밖에서 볼 때는 안을 들여다볼 수 있도록 지붕과 가까운 쪽 옆벽을 떼어 두었습니다. 안으로 들어가기 버튼을 누르면 닫힌 어두운 방을 볼 수 있습니다. 바깥에서는 황동 원판이 작은 구멍에서 렌즈로, 다시 구멍으로 돕니다. 렌즈일 때 상이 더 밝고 또렷합니다. 그런 다음 햇빛을 끄세요. 이 방은 빛을 내지 않으므로 상은 낮의 빛과 함께 사라집니다. 마을의 불빛만 작은 빛의 점으로 남습니다. 렌즈가 제자리로 돌아와 그대로 머무릅니다. 작은 구멍으로는 그 빛이 너무 적게 들어오기 때문입니다."
-
-#: hall-4/camera-obscura
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.camera-obscura.fact"
-msgid "A gap between the leaves of a tree works as the hole of a camera obscura. During a partial eclipse of the sun, the patches of light on the ground under the tree turn into crescents, each one a picture of the sun."
-msgstr "나뭇잎 사이의 틈은 카메라 옵스큐라의 구멍과 같은 구실을 합니다. 부분 일식 때 나무 아래 땅에 떨어지는 빛의 점들은 초승달 모양이 됩니다. 그 하나하나가 해의 상입니다."
-
-#: hall-4/camera-obscura
-#. People section: what Mozi did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.1"
-msgid "Taught in China about 430 BCE, and the Mohist school is named after him. Its later members wrote the Canons, which hold an early account of a picture turned over by a small hole."
-msgstr "기원전 430년경 중국에서 가르쳤고, 묵가는 그의 이름을 딴 학파입니다. 후대의 묵가가 엮은 『묵경』에는 작은 구멍 때문에 뒤집히는 상에 관한 이른 기록이 있습니다."
-
-#: hall-4/camera-obscura
-#. People section: what Ibn al-Haytham did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.2"
-msgid "Born in Basra about 965, died in Cairo about 1040. In a dark chamber he studied how light passes through an opening, and how the sun in eclipse looks through a small hole."
-msgstr "965년경 바스라에서 태어나 1040년경 카이로에서 세상을 떠났습니다. 어두운 방에서 빛이 구멍을 지나는 모습과, 일식 때의 해가 작은 구멍을 통해 어떻게 보이는지를 연구했습니다."
-
-#: hall-4/camera-obscura
-#. People section: what Gemma Frisius did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.3"
-msgid "Physician and instrument maker. He watched the solar eclipse of 24 January 1544 at Leuven in a darkened room, and described the method in his book of 1545, with a drawing."
-msgstr "의사이자 기구 제작자. 1544년 1월 24일의 일식을 뢰번에서 어둡게 한 방 안에서 관측했고, 1545년에 낸 책에서 그림과 함께 그 방법을 기술했습니다."
-
-#: hall-4/camera-obscura
-#. People section: what Daniele Barbaro did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.4"
-msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "베네치아의 귀족. 1568년 또는 1569년으로 날짜가 적힌 그의 원근법 책은 구멍에 끼운 안경 렌즈와, 상을 더 선명하게 하려고 렌즈의 일부를 가리는 덮개를 기술합니다."
-
-#: hall-4/camera-obscura
-#. People section: what Johannes Kepler did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.5"
-msgid "The 1911 Encyclopaedia Britannica calls him the first to use the name camera obscura. A letter of 1620 tells of his portable dark tent with a lens, for sketching landscapes."
-msgstr "1911년판 브리태니커 백과사전은 그를 카메라 옵스큐라라는 이름을 처음 쓴 사람이라고 부릅니다. 1620년의 한 편지는 풍경을 스케치하려고 렌즈를 단 그의 휴대용 어두운 천막에 관해 전합니다."
-
-#: hall-4/camera-obscura
-#. Note under the People section.
-msgctxt "piece.camera-obscura.note"
-msgid "No inventor is known. The Mohist text speaks of the turned shadow and the crossing light, and does not describe a chamber."
-msgstr "발명자는 알려져 있지 않습니다. 묵가의 글은 뒤집힌 그림자와 엇갈리는 빛을 말할 뿐, 방은 묘사하지 않습니다."
-
-#: hall-4/camera-obscura
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.camera-obscura.view.inside.label"
-msgid "Step inside"
-msgstr "안으로 들어가기"
-
-#: hall-4/camera-obscura
-#. Line shown while the visitor is at that place.
-msgctxt "piece.camera-obscura.view.inside.hint"
-msgid "The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above."
-msgstr "방은 닫혀 있고 어둡습니다. 창밖 풍경이 종이 위에 거꾸로 비칩니다. 하늘이 아래, 마을이 위입니다."
-
-#: hall-4/camera-obscura
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.camera-obscura.view.hole.label"
-msgid "Go close to the hole"
-msgstr "구멍 가까이 가기"
-
-#: hall-4/camera-obscura
-#. Line shown while the visitor is at that place.
-msgctxt "piece.camera-obscura.view.hole.hint"
-msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
-msgstr "황동 원판이 작은 구멍과 렌즈 사이를 돕니다. 렌즈 쪽 구멍이 더 넓어서 빛이 더 많이 들어옵니다."
-
-#: hall-4/shadow-play
-#. Name of a piece.
-msgctxt "piece.shadow-play.name"
-msgid "Shadow play"
-msgstr "그림자극"
-
-#: hall-4/shadow-play
-#. Other names the piece goes by.
-msgctxt "piece.shadow-play.aka"
-msgid "Shadow theatre, shadow puppets"
-msgstr "그림자 연극, 그림자 인형"
-
-#: hall-4/shadow-play
-#. The date of the piece, as its label gives it.
-msgctxt "piece.shadow-play.yearText"
-msgid "about 1000 CE or earlier"
-msgstr "서기 1000년경 또는 그 이전"
-
-#: hall-4/shadow-play
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.shadow-play.origin"
-msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
-msgstr "약 천 년 전 자와와 중국에 기록이 있습니다. 어디에서 시작되었는지, 그보다 얼마나 더 오래되었는지는 밝혀지지 않았습니다. 발명자는 알려져 있지 않습니다"
-
-#: hall-4/shadow-play
-#. Where this kind of display stands today.
-msgctxt "piece.shadow-play.statusNote"
-msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
-msgstr "오늘날에도 인도네시아, 중국, 튀르키예 등 여러 나라에서 공연됩니다. 유네스코는 와양, 중국 그림자극, 카라괴즈를 무형문화유산으로 등재했습니다."
-
-#: hall-4/shadow-play
-#. First sentence of the label.
-msgctxt "piece.shadow-play.lead"
-msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
-msgstr "램프가 천으로 된 막을 뒤에서 비추고, 그 사이에 든 납작한 인형이 관객이 보는 그림자를 드리웁니다."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.shadow-play.how.1"
-msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
-msgstr "막은 틀에 팽팽하게 맨 얇은 천이고, 그 뒤에 등불 하나가 탑니다. 인형사는 막대에 단 납작한 인형을 등불과 천 사이에 듭니다. 인형이 빛을 가린 곳은 천이 어두운 채로 남고, 반대편의 관객은 그 윤곽을 봅니다. 인형에 뚫은 구멍은 빛을 통과시켜 눈이나 깃털이나 옷의 무늬를 밝은 선으로 그립니다."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.shadow-play.how.2"
-msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
-msgstr "나머지는 거리가 합니다. 천에 바짝 댄 인형은 제 크기 그대로, 가장자리가 또렷한 그림자를 드리웁니다. 천에서 멀어질수록 그림자는 커집니다. 가장자리도 부드러워집니다. 불꽃은 점이 아니어서, 온전한 그림자 옆에 불꽃의 일부만 닿는 띠가 생기기 때문입니다. 불꽃은 움직이기도 하므로, 그림자는 결코 완전히 멈추지 않습니다."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.shadow-play.how.3"
-msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
-msgstr "자와와 발리에서는 이 연극을 와양 쿨릿이라고 합니다. 인형은 물소 가죽에 구멍을 뚫고 색을 칠한 것이며, 달랑이라는 인형사 한 사람이 코코넛 기름 등불 아래에서 모든 인형을 놀립니다. 오늘날 등불은 대개 전등입니다. 중국의 인형은 가죽이나 종이를 오려 색을 입힌 것으로, 움직이는 관절이 열두 개에서 스물네 개 있습니다. 주인공 카라괴즈의 이름으로 불리는 튀르키예의 연극에서는 가죽을 빛이 비칠 때까지 다듬은 뒤 색을 입히므로, 그림자에도 색이 있습니다."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.shadow-play.how.4"
-msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
-msgstr "어디에서 시작되었고 얼마나 오래되었는지는 밝혀지지 않았습니다. 한 백과사전은 중국과 자와섬, 발리섬을 유력한 곳으로 꼽습니다. 다른 백과사전은 이천 년도 더 전의 인도, 또는 중앙아시아와 중국을 꼽습니다. 기록으로 남은 것은 그보다 뒤의 일입니다. 11세기 자와의 시에 가죽 그림자 인형이 묘사되어 있고, 중국에서 분명한 언급이 처음 나오는 것은 북송(960년부터 1127년) 때입니다. 아랍 그림자극에서 지금까지 전하는 가장 오래된 대본은 이븐 다니얄의 작품 세 편입니다. 그는 카이로에 정착했고 1311년경에 세상을 떠났습니다. 카라괴즈는 1512년부터 1520년까지 재위한 오스만 제국의 술탄 셀림 1세 앞에서, 이집트에서 처음 공연되었다고 전해집니다."
-
-#: hall-4/shadow-play
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.1"
-msgid "Needs only a lamp, a cloth and figures that one person can carry"
-msgstr "등불과 천, 그리고 한 사람이 들고 다닐 수 있는 인형만 있으면 된다"
-
-#: hall-4/shadow-play
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.2"
-msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
-msgstr "인형을 천과 등불 사이에서 움직이기만 하면 크기가 곧바로 바뀐다"
-
-#: hall-4/shadow-play
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.3"
-msgid "Lets one performer work a whole cast of figures"
-msgstr "연희자 한 사람이 등장하는 인형을 모두 놀릴 수 있다"
-
-#: hall-4/shadow-play
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.1"
-msgid "Shows outlines only: whatever is not cut through the figure is not seen"
-msgstr "윤곽만 보여 준다. 인형에 뚫어 놓지 않은 것은 보이지 않는다"
-
-#: hall-4/shadow-play
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.2"
-msgid "Needs darkness on the side of the audience"
-msgstr "관객 쪽이 어두워야 한다"
-
-#: hall-4/shadow-play
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.3"
-msgid "Depends on a living performer, and has to compete with television and video for its audience"
-msgstr "살아 있는 연희자가 있어야 하고, 텔레비전이나 비디오와 관객을 두고 겨루어야 한다"
-
-#: hall-4/shadow-play
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. From the front you see only their shadows. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. By day the shadows are pale, so switch the daylight off. Then press the Go behind the screen button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "모델은 나무 틀에 맨 천 막과, 그 뒤에 매단 기름 등불을 보여 줍니다. 등불과 천 사이에는 막대에 단 납작한 인형 셋이 있습니다. 나무와 사슴과 새입니다. 앞에서는 그림자만 보입니다. 나무와 사슴은 천에 바짝 대어 있어서 그림자가 또렷합니다. 새는 천 가까이를 지나갔다가 등불 쪽으로 돌아옵니다. 그러면 새의 그림자가 크고 부드러워지고, 사슴이 고개를 듭니다. 그림자의 가장자리가 불꽃을 따라 떨리는 것을 보세요. 낮에는 그림자가 옅으니 햇빛을 끄세요. 그런 다음 막 뒤로 가기 버튼을 누르면, 구멍을 뚫고 색을 칠한 인형 자체를 볼 수 있습니다. 1분마다 아이리스가 닫히고, Lotte Reiniger를 추모하는 타이틀 카드가 나오고, 파란 빛 아래 검은 판지로 된 제2막이 펼쳐집니다. 그녀의 시대에 착색 필름은 밤을 그렇게 보여 주었습니다."
-
-#: hall-4/shadow-play
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.shadow-play.fact"
-msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
-msgstr "자와에서는 이 등불에 블렌총이라는 이름이 있고, 돌보는 사람도 따로 있습니다. 무대 조수가 불꽃을 살펴서 막의 그림자가 또렷하게 보이도록 합니다. 오늘날에는 많은 공연에서 전등이 그 자리를 대신합니다."
-
-#: hall-4/shadow-play
-#. People section: what Ibn Daniyal did. The names stand above this line.
-msgctxt "piece.shadow-play.people.1"
-msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
-msgstr "안과 의사. 1248년 모술에서 태어났습니다. 카이로에 정착해 그곳에서 그림자극 세 편을 썼습니다. Muqarnas에 실린 한 연구는 이것들을 그 시대의 극 가운데 글로 남아 전하는 유일한 작품이라고 부릅니다."
-
-#: hall-4/shadow-play
-#. People section: what François Dominique Séraphin did. The names stand above this line.
-msgctxt "piece.shadow-play.people.2"
-msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
-msgstr "베르사유에서 그림자 극장을 열었고, 1784년에 파리로 옮겼습니다. 다만 브리태니커는 그의 시작을 1776년 파리로 봅니다. 그의 프랑스 극은 상표명인 옹브르 시누아즈, 곧 중국 그림자라는 이름으로 광고되었습니다."
-
-#: hall-4/shadow-play
-#. People section: what Henri Rivière did. The names stand above this line.
-msgctxt "piece.shadow-play.people.3"
-msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
-msgstr "파리의 카바레 르 샤 누아르의 그림자극을 많게는 스무 명의 조수와 함께 만들었습니다. 이 카바레는 1885년부터 1896년 사이에 그림자극 45편을 올렸습니다. 1887년부터는 인형을 아연판으로 만들었습니다."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.4"
-msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
-msgstr "독일에서 현존하는 가장 오래된 장편 애니메이션 「아흐메드 왕자의 모험」(1926)을 연출했습니다. 인형은 검은 판지와 납으로 만들고 팔다리를 철사 경첩으로 이었습니다."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
-msgid "The second act on this cloth is cut in her manner."
-msgstr "이 천의 제2막은 그녀의 방식으로 오려 낸 것입니다."
-
-#: hall-4/shadow-play
-#. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.6"
-msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
-msgstr "미국의 미술가. 검은 종이를 오려 만든 실루엣으로 알려져 있습니다. 2004년부터, 막대에 달린 관절 있는 종이 인형을 손으로 움직여 미국 노예제의 이야기를 펼치는 영상 작품을 만들고 있습니다."
-
-#: hall-4/shadow-play
-#. Note under the People section.
-msgctxt "piece.shadow-play.note"
-msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
-msgstr "와양에도, 중국 그림자극에도, 카라괴즈에도 발명자의 기록은 없습니다. 자와에서는 이 기술이 인형사, 악사, 인형 제작자의 집안 안에서 전해져 왔습니다."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.audience.label"
-msgid "Sit with the audience"
-msgstr "관객과 함께 앉기"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.audience.hint"
-msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
-msgstr "이쪽에는 그림자만 옵니다. 천에 바짝 댄 인형은 작고 또렷합니다. 등불 가까이에서는 커지고 흐려집니다."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.behind.label"
-msgid "Sit by the puppeteer"
-msgstr "인형 놀리는 이 옆에 앉기"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.behind.hint"
-msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
-msgstr "관객의 일부는 이쪽에 앉아 인형 놀리는 이와 등불과 색칠한 인형들을 보았습니다."
-
 #: hall-4/magic-lantern
 #. Name of a piece.
 msgctxt "piece.magic-lantern.name"
@@ -8296,6 +7972,168 @@ msgstr "슬라이드 가까이 가기"
 msgctxt "piece.magic-lantern.view.slide.hint"
 msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
 msgstr "슬라이드는 작고 거꾸로 그려져 있습니다. 렌즈가 그것을 바로 세우고 천 위에 크게 비춥니다."
+
+#: hall-4/eidophor
+#. Name of a piece.
+msgctxt "piece.eidophor.name"
+msgid "Eidophor"
+msgstr "아이도포르"
+
+#: hall-4/eidophor
+#. Other names the piece goes by.
+msgctxt "piece.eidophor.aka"
+msgid "Oil film projector"
+msgstr "유막 프로젝터"
+
+#: hall-4/eidophor
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.eidophor.origin"
+msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
+msgstr "프리츠 피셔, 취리히 연방 공과대학교, 스위스. 1944년 첫 시제품 가동"
+
+#: hall-4/eidophor
+#. Where this kind of display stands today.
+msgctxt "piece.eidophor.statusNote"
+msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
+msgstr "경기장의 대형 화면과 관제실에서 쓰이다가, 1990년대에 액정과 마이크로미러 프로젝터로 바뀌었습니다."
+
+#: hall-4/eidophor
+#. First sentence of the label.
+msgctxt "piece.eidophor.lead"
+msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
+msgstr "영화관 스크린에 쓸 만큼 밝은 텔레비전 프로젝터인 아이도포르는, 전자 빔으로 기름 막에 잔물결을 썼습니다."
+
+#: hall-4/eidophor
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.eidophor.how.1"
+msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
+msgstr "강한 램프가 거울 막대를 늘어놓은 격자를 비춥니다. 막대는 빛을 아래로, 기름을 얇게 입히고 천천히 도는 거울 위로 반사합니다. 기름이 매끄러우면 빛은 곧장 막대로 돌아가고, 기계 밖으로 나가지 못합니다."
+
+#: hall-4/eidophor
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.eidophor.how.2"
+msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
+msgstr "전자 빔이 기름을 주사하며 전하의 무늬를 남기고, 그 무늬가 표면에 잔물결을 일으킵니다. 물결친 기름은 빛을 살짝 꺾습니다. 그 빛은 돌아가는 길에 막대 사이를 빠져나가, 렌즈를 지나 스크린에 닿습니다. 물결이 깊을수록 그 점은 더 밝습니다."
+
+#: hall-4/eidophor
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.1"
+msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
+msgstr "밝기를 빛나는 관이 아니라 램프에서 얻으므로, 영화관이나 경기장에도 충분하다"
+
+#: hall-4/eidophor
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.2"
+msgid "Was decades ahead of any alternative for large-screen video"
+msgstr "대형 화면 영상에서는 다른 어떤 방식보다 수십 년 앞서 있었다"
+
+#: hall-4/eidophor
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.1"
+msgid "Was the size of a wardrobe and needed a vacuum pump"
+msgstr "옷장만 한 크기였고 진공 펌프가 필요했다"
+
+#: hall-4/eidophor
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.2"
+msgid "Needed engineers to set it up, and industrial three-phase power"
+msgstr "설치하려면 기술자가, 전원으로는 산업용 삼상 전력이 필요했다"
+
+#: hall-4/eidophor
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.3"
+msgid "Showed any dust or contamination in the oil on the screen"
+msgstr "기름 속의 먼지나 오염이 그대로 스크린에 비쳤다"
+
+#: hall-4/eidophor
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.eidophor.look"
+msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
+msgstr "모델은 덮개를 벗긴 기계를 보여 줍니다. 왼쪽의 램프 함에서 막대까지 빛을 따라가 보세요. 빛은 유리 덮개 아래에서 도는 기름 접시까지 내려갔다가, 렌즈를 지나 다시 올라옵니다. 그러면 위의 거울이 그 빛을 작은 스크린으로 보냅니다."
+
+#: hall-4/eidophor
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.eidophor.fact"
+msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
+msgstr "휴스턴의 아폴로 임무 관제실에서는 대형 스크린 뒤에서 아이도포르 세 대가 일했습니다. NASA는 이것을, 비행 관제사들 앞의 큰 화면에 영상을 올리는 주된 수단이었다고 설명합니다."
+
+#: hall-4/eidophor
+#. People section: what Fritz Fischer did. The names stand above this line.
+msgctxt "piece.eidophor.people.1"
+msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
+msgstr "1939년 11월 취리히 연방 공과대학교에서 이 프로젝터의 특허를 출원했습니다. 1953년의 한 기록에 따르면 첫 시제품은 1944년에 가동되었습니다."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.screen.label"
+msgid "Watch the screen"
+msgstr "스크린 보기"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.screen.hint"
+msgid "The audience saw only this: a television picture bright enough for a large hall."
+msgstr "관객이 본 것은 이것뿐이었습니다. 큰 강당에 충분할 만큼 밝은 텔레비전 영상입니다."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.oil.label"
+msgid "Go close to the oil"
+msgstr "기름 가까이 가기"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.oil.hint"
+msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
+msgstr "도는 거울 위의 기름 막입니다. 전자 빔이 거기에 오목한 자국을 내고, 그 자국에서 꺾인 빛만 막대 사이를 지나갑니다."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.prototype.caption"
+msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
+msgstr "대형 화면 텔레비전 프로젝터 아이도포르의 두 번째 시제품, 1948년경. 취리히 연방 공과대학교 도서관의 기록에는 수상관, 아이도포르 카세트, 슐리렌 광학계, 고진공 펌프, 냉각기가 적혀 있습니다."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.prototype.alt"
+msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
+msgstr "방을 가득 채운 기계를 찍은 흑백 사진. 왼쪽에 전자 장비 선반, 오른쪽에 배관과 펌프와 계기, 가운데에 높은 기둥이 있습니다."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.mission-control.caption"
+msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
+msgstr "1969년 7월 22일, 아폴로 11호가 돌아오는 동안의 휴스턴 임무 관제실. 파일 페이지는 방 앞쪽의 큰 그림을 아이도포르 화면이라고 밝힙니다."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.mission-control.alt"
+msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
+msgstr "어둑한 관제실. 뒷모습이 보이는 비행 관제사들이 작은 화면이 달린 콘솔 앞에 앉아, 벽을 향해 있습니다. 벽에는 달 위의 사람 모습을 비춘 큰 투사 영상이 있습니다."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.machine.caption"
+msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
+msgstr "전원 장치와 투사 렌즈를 갖춘 아이도포르 프로젝터를 옆에서 본 모습. 덮개 하나가 열려 있어 안의 기구가 보입니다."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.machine.alt"
+msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
+msgstr "Eidophor라고 적힌 키 큰 청회색 함. 스위치와 계기가 달린 조작반, 열린 칸, 바닥 높이에 달린 크고 검은 렌즈 통이 있습니다."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.patent-1.caption"
+msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
+msgstr "아이도포르. 프리츠 피셔의 1945년 미국 특허에서. 전자 빔이 도는 판에 실려 가는 액체 막에 쓰고, 램프의 빛이 그 막을 지나 스크린으로 갑니다."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.patent-1.alt"
+msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
+msgstr "선 그림: 둥근 접시 위로 비스듬한 전자총 두 개가 있는 유리 용기, 그것을 지나 거울과 스크린으로 올라가는 빛의 길, 그리고 회전판."
 
 #: hall-4/liquid-crystal
 #. Name of a piece.
@@ -8458,6 +8296,180 @@ msgstr "비틀린 셀. 제임스 퍼거슨의 1973년 특허에서. 두 번째 �
 msgctxt "piece.liquid-crystal.media.patent-1.alt"
 msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
 msgstr "선 그림: 전지에 배선된 셀의 단면, 엇갈린 방향으로 선을 그은 판 두 장, 광원 앞에서 원판 두 장 사이에 놓인 네모난 셀."
+
+#: hall-4/camera-obscura
+#. Name of a piece.
+msgctxt "piece.camera-obscura.name"
+msgid "Camera obscura"
+msgstr "카메라 옵스큐라"
+
+#: hall-4/camera-obscura
+#. Other names the piece goes by.
+msgctxt "piece.camera-obscura.aka"
+msgid "Dark chamber, pinhole image"
+msgstr "어둠상자, 바늘구멍 상"
+
+#: hall-4/camera-obscura
+#. The date of the piece, as its label gives it.
+msgctxt "piece.camera-obscura.yearText"
+msgid "about 300 BCE"
+msgstr "기원전 300년경"
+
+#: hall-4/camera-obscura
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.camera-obscura.origin"
+msgid "One of the earliest known accounts is in the Mohist Canons, compiled in China, by one dating between the late fourth and the middle of the third century BCE. No inventor is known"
+msgstr "알려진 가장 오래된 기록 가운데 하나가 중국에서 엮인 『묵경』에 있으며, 한 연대 추정으로는 기원전 4세기 말에서 기원전 3세기 중반 사이입니다. 발명자는 알려져 있지 않습니다"
+
+#: hall-4/camera-obscura
+#. Where this kind of display stands today.
+msgctxt "piece.camera-obscura.statusNote"
+msgid "Built today as a school science project and used by artists. The photographic camera descends from it."
+msgstr "오늘날에는 학교의 과학 실습으로 만들고, 미술가들도 씁니다. 사진기는 여기에서 나왔습니다."
+
+#: hall-4/camera-obscura
+#. First sentence of the label.
+msgctxt "piece.camera-obscura.lead"
+msgid "A small hole in the wall of a dark room lets in light from outside, and the view appears on the opposite wall, upside down."
+msgstr "어두운 방의 벽에 뚫린 작은 구멍으로 바깥의 빛이 들어오고, 맞은편 벽에 바깥 풍경이 거꾸로 나타납니다."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.camera-obscura.how.1"
+msgid "Light travels in straight lines. Every point of the scene outside sends light in all directions, but only a narrow bundle from each point passes the hole, and it lands on its own spot on the far wall. The spots together are the picture. All the lines cross in the hole. So what is high outside lands low, and what lies to one side of the hole lands on the other."
+msgstr "빛은 곧게 나아갑니다. 바깥 풍경의 모든 점은 사방으로 빛을 보내지만, 구멍을 지나는 것은 점마다 가느다란 빛다발 하나뿐이고, 그 빛다발은 안쪽 벽의 제자리에 떨어집니다. 그 자리들이 모여 상이 됩니다. 모든 선은 구멍에서 엇갈립니다. 그래서 바깥에서 높은 것은 낮은 곳에, 구멍의 한쪽에 있는 것은 반대쪽에 떨어집니다."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.camera-obscura.how.2"
+msgid "The size of the hole is a compromise. A small hole gives a sharp picture, because each point outside lights only a small spot, but it lets in little light. A larger hole gives a brighter picture and a more blurred one. A hole that is too small blurs the picture again, because light spreads when it passes a very narrow opening."
+msgstr "구멍의 크기는 절충입니다. 구멍이 작으면 바깥의 한 점이 작은 자리만 비추므로 상이 또렷하지만, 들어오는 빛이 적습니다. 구멍이 크면 상이 더 밝고 더 흐립니다. 구멍이 너무 작아도 상은 다시 흐려집니다. 빛은 아주 좁은 틈을 지나면 퍼지기 때문입니다."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.camera-obscura.how.3"
+msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
+msgstr "구멍에 렌즈를 끼우면 조건이 달라집니다. 구멍을 넓혀도 렌즈가 각 점에서 온 빛을 다시 한 점으로 모읍니다. 1568년 또는 1569년으로 날짜가 적힌 책에서, 베네치아의 다니엘레 바르바로는 노인용 안경의 볼록 렌즈를 구멍에 끼우는 것과, 상을 더 선명하게 하려고 렌즈의 일부를 가리는 덮개를 기록했습니다."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.camera-obscura.how.4"
+msgid "The Mohist Canons say that the shadow is turned over because the light crosses at a point, travelling like arrows shot from a bow. Early in the eleventh century Ibn al-Haytham, writing in Cairo, described candles set in front of an opening into a dark place: each spot of light they cast appears directly opposite one candle. He also studied the crescent that the sun casts through a small hole during an eclipse. The Latin name means dark chamber. The 1911 Encyclopaedia Britannica says Johannes Kepler was the first to use it."
+msgstr "『묵경』은 빛이 한 점에서 엇갈리기 때문에 그림자가 뒤집힌다고 말하며, 빛이 활에서 쏜 화살처럼 나아간다고 합니다. 11세기 초 카이로에서 글을 쓰던 이븐 알하이삼은 어두운 곳으로 난 구멍 앞에 촛불들을 놓는 일을 기록했습니다. 촛불이 만드는 빛의 점은 저마다 촛불 하나의 바로 맞은편에 나타납니다. 그는 일식 때 해가 작은 구멍으로 드리우는 초승달 모양도 연구했습니다. 라틴어 이름은 어두운 방이라는 뜻입니다. 1911년판 브리태니커 백과사전은 요하네스 케플러가 이 이름을 처음 썼다고 합니다."
+
+#: hall-4/camera-obscura
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.1"
+msgid "Needs no power and has no part that moves or wears out"
+msgstr "전력이 필요 없고, 움직이거나 닳는 부품이 없다"
+
+#: hall-4/camera-obscura
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.2"
+msgid "Shows the scene in its own colours and with all its movement"
+msgstr "풍경을 제 빛깔 그대로, 움직임까지 모두 보여 준다"
+
+#: hall-4/camera-obscura
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.3"
+msgid "Shows near and far things equally sharp when the opening is a bare hole"
+msgstr "구멍만 있을 때는 가까운 것과 먼 것이 똑같이 또렷하다"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.1"
+msgid "Gives a dim picture, because a hole small enough for a sharp picture lets in very little light"
+msgstr "상이 어둡다. 또렷한 상을 낼 만큼 작은 구멍은 빛을 아주 조금만 들여보낸다"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.2"
+msgid "Works only in a darkened room and only while there is light outside"
+msgstr "어둡게 한 방에서만, 그리고 바깥이 밝은 동안에만 쓸 수 있다"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.3"
+msgid "Turns the picture upside down"
+msgstr "상이 거꾸로 뒤집힌다"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.4"
+msgid "Keeps nothing: the picture is there only while the light is"
+msgstr "아무것도 남기지 않는다. 상은 빛이 있는 동안에만 있다"
+
+#: hall-4/camera-obscura
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.camera-obscura.look"
+msgid "This is a dark room with a small hole in one wall. On the wall opposite lies the view outside, upside down: the sky at the bottom, the ground at the top. In the hall, that view is the hall itself. On the page of the piece it is the mountain and the town, and there the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only what gives its own light stays, such as the lamps of the town. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "이곳은 한쪽 벽에 작은 구멍이 난 어두운 방입니다. 맞은편 벽에 바깥 풍경이 거꾸로 비칩니다. 하늘이 아래에, 땅이 위에 있습니다. 전시실에서는 그 풍경이 전시실 자체입니다. 작품 페이지에서는 산과 마을이며, 거기서는 안을 들여다볼 수 있도록 지붕과 가까운 쪽 옆벽을 떼어 두었습니다. 안으로 들어가기 버튼을 누르면 닫힌 어두운 방을 볼 수 있습니다. 황동 원판이 작은 구멍에서 렌즈로, 다시 구멍으로 돕니다. 렌즈일 때 상이 더 밝고 또렷합니다. 그런 다음 햇빛을 끄세요. 이 방은 빛을 내지 않으므로 상은 낮의 빛과 함께 사라집니다. 마을의 불빛처럼 스스로 빛나는 것만 남습니다. 렌즈가 제자리로 돌아와 그대로 머무릅니다. 작은 구멍으로는 그 빛이 너무 적게 들어오기 때문입니다."
+
+#: hall-4/camera-obscura
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.camera-obscura.fact"
+msgid "A gap between the leaves of a tree works as the hole of a camera obscura. During a partial eclipse of the sun, the patches of light on the ground under the tree turn into crescents, each one a picture of the sun."
+msgstr "나뭇잎 사이의 틈은 카메라 옵스큐라의 구멍과 같은 구실을 합니다. 부분 일식 때 나무 아래 땅에 떨어지는 빛의 점들은 초승달 모양이 됩니다. 그 하나하나가 해의 상입니다."
+
+#: hall-4/camera-obscura
+#. People section: what Mozi did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.1"
+msgid "Taught in China about 430 BCE, and the Mohist school is named after him. Its later members wrote the Canons, which hold an early account of a picture turned over by a small hole."
+msgstr "기원전 430년경 중국에서 가르쳤고, 묵가는 그의 이름을 딴 학파입니다. 후대의 묵가가 엮은 『묵경』에는 작은 구멍 때문에 뒤집히는 상에 관한 이른 기록이 있습니다."
+
+#: hall-4/camera-obscura
+#. People section: what Ibn al-Haytham did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.2"
+msgid "Born in Basra about 965, died in Cairo about 1040. In a dark chamber he studied how light passes through an opening, and how the sun in eclipse looks through a small hole."
+msgstr "965년경 바스라에서 태어나 1040년경 카이로에서 세상을 떠났습니다. 어두운 방에서 빛이 구멍을 지나는 모습과, 일식 때의 해가 작은 구멍을 통해 어떻게 보이는지를 연구했습니다."
+
+#: hall-4/camera-obscura
+#. People section: what Gemma Frisius did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.3"
+msgid "Physician and instrument maker. He watched the solar eclipse of 24 January 1544 at Leuven in a darkened room, and described the method in his book of 1545, with a drawing."
+msgstr "의사이자 기구 제작자. 1544년 1월 24일의 일식을 뢰번에서 어둡게 한 방 안에서 관측했고, 1545년에 낸 책에서 그림과 함께 그 방법을 기술했습니다."
+
+#: hall-4/camera-obscura
+#. People section: what Daniele Barbaro did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.4"
+msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
+msgstr "베네치아의 귀족. 1568년 또는 1569년으로 날짜가 적힌 그의 원근법 책은 구멍에 끼운 안경 렌즈와, 상을 더 선명하게 하려고 렌즈의 일부를 가리는 덮개를 기술합니다."
+
+#: hall-4/camera-obscura
+#. People section: what Johannes Kepler did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.5"
+msgid "The 1911 Encyclopaedia Britannica calls him the first to use the name camera obscura. A letter of 1620 tells of his portable dark tent with a lens, for sketching landscapes."
+msgstr "1911년판 브리태니커 백과사전은 그를 카메라 옵스큐라라는 이름을 처음 쓴 사람이라고 부릅니다. 1620년의 한 편지는 풍경을 스케치하려고 렌즈를 단 그의 휴대용 어두운 천막에 관해 전합니다."
+
+#: hall-4/camera-obscura
+#. Note under the People section.
+msgctxt "piece.camera-obscura.note"
+msgid "No inventor is known. The Mohist text speaks of the turned shadow and the crossing light, and does not describe a chamber."
+msgstr "발명자는 알려져 있지 않습니다. 묵가의 글은 뒤집힌 그림자와 엇갈리는 빛을 말할 뿐, 방은 묘사하지 않습니다."
+
+#: hall-4/camera-obscura
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.camera-obscura.view.inside.label"
+msgid "Step inside"
+msgstr "안으로 들어가기"
+
+#: hall-4/camera-obscura
+#. Line shown while the visitor is at that place.
+msgctxt "piece.camera-obscura.view.inside.hint"
+msgid "The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above."
+msgstr "방은 닫혀 있고 어둡습니다. 바깥 풍경이 벽 위에 거꾸로 비칩니다. 하늘이 아래, 땅이 위입니다."
+
+#: hall-4/camera-obscura
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.camera-obscura.view.hole.label"
+msgid "Go close to the hole"
+msgstr "구멍 가까이 가기"
+
+#: hall-4/camera-obscura
+#. Line shown while the visitor is at that place.
+msgctxt "piece.camera-obscura.view.hole.hint"
+msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
+msgstr "황동 원판이 작은 구멍과 렌즈 사이를 돕니다. 렌즈 쪽 구멍이 더 넓어서 빛이 더 많이 들어옵니다."
 
 #: hall-4/hidden-lcd
 #. Name of a piece.
@@ -8831,6 +8843,180 @@ msgctxt "piece.micromirror.media.patent-1.alt"
 msgid "Three line drawings of one square plate with four small holes, joined to its frame at a corner: in perspective over a hollow, in cross-section, and from above."
 msgstr "작은 구멍 네 개가 뚫린 네모난 판을 그린 선 그림 세 개. 판은 한 모서리에서 틀과 이어져 있습니다. 우묵한 곳 위의 투시도, 단면도, 위에서 본 그림입니다."
 
+#: hall-4/shadow-play
+#. Name of a piece.
+msgctxt "piece.shadow-play.name"
+msgid "Shadow play"
+msgstr "그림자극"
+
+#: hall-4/shadow-play
+#. Other names the piece goes by.
+msgctxt "piece.shadow-play.aka"
+msgid "Shadow theatre, shadow puppets"
+msgstr "그림자 연극, 그림자 인형"
+
+#: hall-4/shadow-play
+#. The date of the piece, as its label gives it.
+msgctxt "piece.shadow-play.yearText"
+msgid "about 1000 CE or earlier"
+msgstr "서기 1000년경 또는 그 이전"
+
+#: hall-4/shadow-play
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.shadow-play.origin"
+msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
+msgstr "약 천 년 전 자와와 중국에 기록이 있습니다. 어디에서 시작되었는지, 그보다 얼마나 더 오래되었는지는 밝혀지지 않았습니다. 발명자는 알려져 있지 않습니다"
+
+#: hall-4/shadow-play
+#. Where this kind of display stands today.
+msgctxt "piece.shadow-play.statusNote"
+msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
+msgstr "오늘날에도 인도네시아, 중국, 튀르키예 등 여러 나라에서 공연됩니다. 유네스코는 와양, 중국 그림자극, 카라괴즈를 무형문화유산으로 등재했습니다."
+
+#: hall-4/shadow-play
+#. First sentence of the label.
+msgctxt "piece.shadow-play.lead"
+msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
+msgstr "램프가 천으로 된 막을 뒤에서 비추고, 그 사이에 든 납작한 인형이 관객이 보는 그림자를 드리웁니다."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.shadow-play.how.1"
+msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
+msgstr "막은 틀에 팽팽하게 맨 얇은 천이고, 그 뒤에 등불 하나가 탑니다. 인형사는 막대에 단 납작한 인형을 등불과 천 사이에 듭니다. 인형이 빛을 가린 곳은 천이 어두운 채로 남고, 반대편의 관객은 그 윤곽을 봅니다. 인형에 뚫은 구멍은 빛을 통과시켜 눈이나 깃털이나 옷의 무늬를 밝은 선으로 그립니다."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.shadow-play.how.2"
+msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
+msgstr "나머지는 거리가 합니다. 천에 바짝 댄 인형은 제 크기 그대로, 가장자리가 또렷한 그림자를 드리웁니다. 천에서 멀어질수록 그림자는 커집니다. 가장자리도 부드러워집니다. 불꽃은 점이 아니어서, 온전한 그림자 옆에 불꽃의 일부만 닿는 띠가 생기기 때문입니다. 불꽃은 움직이기도 하므로, 그림자는 결코 완전히 멈추지 않습니다."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.shadow-play.how.3"
+msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
+msgstr "자와와 발리에서는 이 연극을 와양 쿨릿이라고 합니다. 인형은 물소 가죽에 구멍을 뚫고 색을 칠한 것이며, 달랑이라는 인형사 한 사람이 코코넛 기름 등불 아래에서 모든 인형을 놀립니다. 오늘날 등불은 대개 전등입니다. 중국의 인형은 가죽이나 종이를 오려 색을 입힌 것으로, 움직이는 관절이 열두 개에서 스물네 개 있습니다. 주인공 카라괴즈의 이름으로 불리는 튀르키예의 연극에서는 가죽을 빛이 비칠 때까지 다듬은 뒤 색을 입히므로, 그림자에도 색이 있습니다."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.shadow-play.how.4"
+msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
+msgstr "어디에서 시작되었고 얼마나 오래되었는지는 밝혀지지 않았습니다. 한 백과사전은 중국과 자와섬, 발리섬을 유력한 곳으로 꼽습니다. 다른 백과사전은 이천 년도 더 전의 인도, 또는 중앙아시아와 중국을 꼽습니다. 기록으로 남은 것은 그보다 뒤의 일입니다. 11세기 자와의 시에 가죽 그림자 인형이 묘사되어 있고, 중국에서 분명한 언급이 처음 나오는 것은 북송(960년부터 1127년) 때입니다. 아랍 그림자극에서 지금까지 전하는 가장 오래된 대본은 이븐 다니얄의 작품 세 편입니다. 그는 카이로에 정착했고 1311년경에 세상을 떠났습니다. 카라괴즈는 1512년부터 1520년까지 재위한 오스만 제국의 술탄 셀림 1세 앞에서, 이집트에서 처음 공연되었다고 전해집니다."
+
+#: hall-4/shadow-play
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.1"
+msgid "Needs only a lamp, a cloth and figures that one person can carry"
+msgstr "등불과 천, 그리고 한 사람이 들고 다닐 수 있는 인형만 있으면 된다"
+
+#: hall-4/shadow-play
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.2"
+msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
+msgstr "인형을 천과 등불 사이에서 움직이기만 하면 크기가 곧바로 바뀐다"
+
+#: hall-4/shadow-play
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.3"
+msgid "Lets one performer work a whole cast of figures"
+msgstr "연희자 한 사람이 등장하는 인형을 모두 놀릴 수 있다"
+
+#: hall-4/shadow-play
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.1"
+msgid "Shows outlines only: whatever is not cut through the figure is not seen"
+msgstr "윤곽만 보여 준다. 인형에 뚫어 놓지 않은 것은 보이지 않는다"
+
+#: hall-4/shadow-play
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.2"
+msgid "Needs darkness on the side of the audience"
+msgstr "관객 쪽이 어두워야 한다"
+
+#: hall-4/shadow-play
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.3"
+msgid "Depends on a living performer, and has to compete with television and video for its audience"
+msgstr "살아 있는 연희자가 있어야 하고, 텔레비전이나 비디오와 관객을 두고 겨루어야 한다"
+
+#: hall-4/shadow-play
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.shadow-play.look"
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "모델은 나무 틀에 맨 천 막과, 그 뒤에 매단 기름 등불을 보여 줍니다. 등불과 천 사이에는 막대에 단 납작한 인형 셋이 있습니다. 나무와 사슴과 새입니다. 나머지 인형들은 양쪽에 줄지어 기다리고, 인형 놀리는 이는 등불 아래에 앉아 있습니다. 앞에서는 인형의 그림자만 보입니다. 나무와 사슴은 천에 바짝 대어 있어서 그림자가 또렷합니다. 새는 천 가까이를 지나갔다가 등불 쪽으로 돌아옵니다. 그러면 새의 그림자가 크고 부드러워지고, 사슴이 고개를 듭니다. 그림자의 가장자리가 불꽃을 따라 떨리는 것을 보세요. 햇빛 때문에 그림자가 옅으면 햇빛을 끄세요. 그런 다음 인형 놀리는 이 옆에 앉기 버튼을 누르면, 구멍을 뚫고 색을 칠한 인형 자체를 볼 수 있습니다. 1분마다 아이리스가 닫히고, Lotte Reiniger를 추모하는 타이틀 카드가 나오고, 파란 빛 아래 검은 판지로 된 제2막이 펼쳐집니다. 그녀의 시대에 착색 필름은 밤을 그렇게 보여 주었습니다."
+
+#: hall-4/shadow-play
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.shadow-play.fact"
+msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
+msgstr "자와에서는 이 등불에 블렌총이라는 이름이 있고, 돌보는 사람도 따로 있습니다. 무대 조수가 불꽃을 살펴서 막의 그림자가 또렷하게 보이도록 합니다. 오늘날에는 많은 공연에서 전등이 그 자리를 대신합니다."
+
+#: hall-4/shadow-play
+#. People section: what Ibn Daniyal did. The names stand above this line.
+msgctxt "piece.shadow-play.people.1"
+msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
+msgstr "안과 의사. 1248년 모술에서 태어났습니다. 카이로에 정착해 그곳에서 그림자극 세 편을 썼습니다. Muqarnas에 실린 한 연구는 이것들을 그 시대의 극 가운데 글로 남아 전하는 유일한 작품이라고 부릅니다."
+
+#: hall-4/shadow-play
+#. People section: what François Dominique Séraphin did. The names stand above this line.
+msgctxt "piece.shadow-play.people.2"
+msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
+msgstr "베르사유에서 그림자 극장을 열었고, 1784년에 파리로 옮겼습니다. 다만 브리태니커는 그의 시작을 1776년 파리로 봅니다. 그의 프랑스 극은 상표명인 옹브르 시누아즈, 곧 중국 그림자라는 이름으로 광고되었습니다."
+
+#: hall-4/shadow-play
+#. People section: what Henri Rivière did. The names stand above this line.
+msgctxt "piece.shadow-play.people.3"
+msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
+msgstr "파리의 카바레 르 샤 누아르의 그림자극을 많게는 스무 명의 조수와 함께 만들었습니다. 이 카바레는 1885년부터 1896년 사이에 그림자극 45편을 올렸습니다. 1887년부터는 인형을 아연판으로 만들었습니다."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.4"
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "독일에서 현존하는 가장 오래된 장편 애니메이션 「아흐메드 왕자의 모험」(1926)을 연출했습니다. 인형은 검은 판지와 납으로 만들고 팔다리를 철사 경첩으로 이었습니다."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "이 천의 제2막은 그녀의 방식으로 오려 낸 것입니다."
+
+#: hall-4/shadow-play
+#. People section: what Kara Walker did. The names stand above this line.
+msgctxt "piece.shadow-play.people.6"
+msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
+msgstr "미국의 미술가. 검은 종이를 오려 만든 실루엣으로 알려져 있습니다. 2004년부터, 막대에 달린 관절 있는 종이 인형을 손으로 움직여 미국 노예제의 이야기를 펼치는 영상 작품을 만들고 있습니다."
+
+#: hall-4/shadow-play
+#. Note under the People section.
+msgctxt "piece.shadow-play.note"
+msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
+msgstr "와양에도, 중국 그림자극에도, 카라괴즈에도 발명자의 기록은 없습니다. 자와에서는 이 기술이 인형사, 악사, 인형 제작자의 집안 안에서 전해져 왔습니다."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.audience.label"
+msgid "Sit with the audience"
+msgstr "관객과 함께 앉기"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.audience.hint"
+msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
+msgstr "이쪽에는 그림자만 옵니다. 천에 바짝 댄 인형은 작고 또렷합니다. 등불 가까이에서는 커지고 흐려집니다."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.behind.label"
+msgid "Sit by the puppeteer"
+msgstr "인형 놀리는 이 옆에 앉기"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.behind.hint"
+msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
+msgstr "관객의 일부는 이쪽에 앉아 인형 놀리는 이와 등불과 색칠한 인형들을 보았습니다."
+
 #: hall-4/lcos
 #. Name of a piece.
 msgctxt "piece.lcos.name"
@@ -8956,168 +9142,6 @@ msgstr "휴스 액정 라이트 밸브의 단면. 1974년 특허에서. 한쪽�
 msgctxt "piece.lcos.media.patent-1.alt"
 msgid "Cross-section of a thick sandwich of hatched layers round a central fluid layer. Arrows point in from the right, and double-headed arrows stand on the left."
 msgstr "가운데의 액체 층을 빗금 친 층들이 두껍게 감싼 단면도. 오른쪽에서 화살표들이 안쪽을 가리키고, 왼쪽에는 양쪽 화살표가 서 있습니다."
-
-#: hall-4/eidophor
-#. Name of a piece.
-msgctxt "piece.eidophor.name"
-msgid "Eidophor"
-msgstr "아이도포르"
-
-#: hall-4/eidophor
-#. Other names the piece goes by.
-msgctxt "piece.eidophor.aka"
-msgid "Oil film projector"
-msgstr "유막 프로젝터"
-
-#: hall-4/eidophor
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.eidophor.origin"
-msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
-msgstr "프리츠 피셔, 취리히 연방 공과대학교, 스위스. 1944년 첫 시제품 가동"
-
-#: hall-4/eidophor
-#. Where this kind of display stands today.
-msgctxt "piece.eidophor.statusNote"
-msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
-msgstr "경기장의 대형 화면과 관제실에서 쓰이다가, 1990년대에 액정과 마이크로미러 프로젝터로 바뀌었습니다."
-
-#: hall-4/eidophor
-#. First sentence of the label.
-msgctxt "piece.eidophor.lead"
-msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
-msgstr "영화관 스크린에 쓸 만큼 밝은 텔레비전 프로젝터인 아이도포르는, 전자 빔으로 기름 막에 잔물결을 썼습니다."
-
-#: hall-4/eidophor
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.eidophor.how.1"
-msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
-msgstr "강한 램프가 거울 막대를 늘어놓은 격자를 비춥니다. 막대는 빛을 아래로, 기름을 얇게 입히고 천천히 도는 거울 위로 반사합니다. 기름이 매끄러우면 빛은 곧장 막대로 돌아가고, 기계 밖으로 나가지 못합니다."
-
-#: hall-4/eidophor
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.eidophor.how.2"
-msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
-msgstr "전자 빔이 기름을 주사하며 전하의 무늬를 남기고, 그 무늬가 표면에 잔물결을 일으킵니다. 물결친 기름은 빛을 살짝 꺾습니다. 그 빛은 돌아가는 길에 막대 사이를 빠져나가, 렌즈를 지나 스크린에 닿습니다. 물결이 깊을수록 그 점은 더 밝습니다."
-
-#: hall-4/eidophor
-#. What it is good at, point 1 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.1"
-msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
-msgstr "밝기를 빛나는 관이 아니라 램프에서 얻으므로, 영화관이나 경기장에도 충분하다"
-
-#: hall-4/eidophor
-#. What it is good at, point 2 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.2"
-msgid "Was decades ahead of any alternative for large-screen video"
-msgstr "대형 화면 영상에서는 다른 어떤 방식보다 수십 년 앞서 있었다"
-
-#: hall-4/eidophor
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.1"
-msgid "Was the size of a wardrobe and needed a vacuum pump"
-msgstr "옷장만 한 크기였고 진공 펌프가 필요했다"
-
-#: hall-4/eidophor
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.2"
-msgid "Needed engineers to set it up, and industrial three-phase power"
-msgstr "설치하려면 기술자가, 전원으로는 산업용 삼상 전력이 필요했다"
-
-#: hall-4/eidophor
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.3"
-msgid "Showed any dust or contamination in the oil on the screen"
-msgstr "기름 속의 먼지나 오염이 그대로 스크린에 비쳤다"
-
-#: hall-4/eidophor
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.eidophor.look"
-msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
-msgstr "모델은 덮개를 벗긴 기계를 보여 줍니다. 왼쪽의 램프 함에서 막대까지 빛을 따라가 보세요. 빛은 유리 덮개 아래에서 도는 기름 접시까지 내려갔다가, 렌즈를 지나 다시 올라옵니다. 그러면 위의 거울이 그 빛을 작은 스크린으로 보냅니다."
-
-#: hall-4/eidophor
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.eidophor.fact"
-msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
-msgstr "휴스턴의 아폴로 임무 관제실에서는 대형 스크린 뒤에서 아이도포르 세 대가 일했습니다. NASA는 이것을, 비행 관제사들 앞의 큰 화면에 영상을 올리는 주된 수단이었다고 설명합니다."
-
-#: hall-4/eidophor
-#. People section: what Fritz Fischer did. The names stand above this line.
-msgctxt "piece.eidophor.people.1"
-msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
-msgstr "1939년 11월 취리히 연방 공과대학교에서 이 프로젝터의 특허를 출원했습니다. 1953년의 한 기록에 따르면 첫 시제품은 1944년에 가동되었습니다."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "스크린 보기"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "관객이 본 것은 이것뿐이었습니다. 큰 강당에 충분할 만큼 밝은 텔레비전 영상입니다."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.oil.label"
-msgid "Go close to the oil"
-msgstr "기름 가까이 가기"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.oil.hint"
-msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
-msgstr "도는 거울 위의 기름 막입니다. 전자 빔이 거기에 오목한 자국을 내고, 그 자국에서 꺾인 빛만 막대 사이를 지나갑니다."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.prototype.caption"
-msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
-msgstr "대형 화면 텔레비전 프로젝터 아이도포르의 두 번째 시제품, 1948년경. 취리히 연방 공과대학교 도서관의 기록에는 수상관, 아이도포르 카세트, 슐리렌 광학계, 고진공 펌프, 냉각기가 적혀 있습니다."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.prototype.alt"
-msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
-msgstr "방을 가득 채운 기계를 찍은 흑백 사진. 왼쪽에 전자 장비 선반, 오른쪽에 배관과 펌프와 계기, 가운데에 높은 기둥이 있습니다."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.mission-control.caption"
-msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
-msgstr "1969년 7월 22일, 아폴로 11호가 돌아오는 동안의 휴스턴 임무 관제실. 파일 페이지는 방 앞쪽의 큰 그림을 아이도포르 화면이라고 밝힙니다."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.mission-control.alt"
-msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
-msgstr "어둑한 관제실. 뒷모습이 보이는 비행 관제사들이 작은 화면이 달린 콘솔 앞에 앉아, 벽을 향해 있습니다. 벽에는 달 위의 사람 모습을 비춘 큰 투사 영상이 있습니다."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.machine.caption"
-msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
-msgstr "전원 장치와 투사 렌즈를 갖춘 아이도포르 프로젝터를 옆에서 본 모습. 덮개 하나가 열려 있어 안의 기구가 보입니다."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.machine.alt"
-msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
-msgstr "Eidophor라고 적힌 키 큰 청회색 함. 스위치와 계기가 달린 조작반, 열린 칸, 바닥 높이에 달린 크고 검은 렌즈 통이 있습니다."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.patent-1.caption"
-msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
-msgstr "아이도포르. 프리츠 피셔의 1945년 미국 특허에서. 전자 빔이 도는 판에 실려 가는 액체 막에 쓰고, 램프의 빛이 그 막을 지나 스크린으로 갑니다."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.patent-1.alt"
-msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
-msgstr "선 그림: 둥근 접시 위로 비스듬한 전자총 두 개가 있는 유리 용기, 그것을 지나 거울과 스크린으로 올라가는 빛의 길, 그리고 회전판."
 
 #: hall-4/scanned-laser
 #. Name of a piece.
@@ -9326,8 +9350,8 @@ msgstr "디스플레이로는 제품이 되지 못했다"
 #: hall-4/scanning-fiber
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.scanning-fiber.look"
-msgid "The model is enlarged and slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
-msgstr "나선을 눈으로 따라갈 수 있도록 모형은 확대하고 수천 배 느리게 했습니다. 빛점이 앞의 화면에 고리를 하나씩 그리며 시각을 칠합니다."
+msgid "The lens shows the device at 80 times its real size. It is also slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
+msgstr "렌즈는 장치를 실제 크기의 80배로 보여 줍니다. 나선을 눈으로 따라갈 수 있도록 수천 배 느리게 하기도 했습니다. 빛점이 앞의 화면에 고리를 하나씩 그리며 시각을 칠합니다."
 
 #: hall-4/scanning-fiber
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
@@ -10487,138 +10511,6 @@ msgctxt "piece.photochromic-paint.view.study.hint"
 msgid "The beam darkens one column of paint at a time, then moves on."
 msgstr "빛줄기가 페인트를 한 열씩 어둡게 만듭니다."
 
-#: hall-6/peppers-ghost
-#. Name of a piece.
-msgctxt "piece.peppers-ghost.name"
-msgid "Pepper's ghost"
-msgstr "페퍼의 유령"
-
-#: hall-6/peppers-ghost
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.peppers-ghost.origin"
-msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
-msgstr "헨리 더크스, 존 헨리 페퍼. 런던 왕립 폴리테크닉"
-
-#: hall-6/peppers-ghost
-#. Where this kind of display stands today.
-msgctxt "piece.peppers-ghost.statusNote"
-msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
-msgstr "테마파크, 박물관, 프롬프터에 쓰이고, 홀로그램이라고 광고하는 공연에도 쓰입니다."
-
-#: hall-6/peppers-ghost
-#. First sentence of the label.
-msgctxt "piece.peppers-ghost.lead"
-msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
-msgstr "비스듬히 세운 유리판이, 관객이 직접 볼 수 없는 밝은 무언가를 비춥니다."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.peppers-ghost.how.1"
-msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
-msgstr "유리는 빛의 대부분을 통과시키고 조금만 반사합니다. 크고 깨끗한 유리판 한 장을 어둑한 무대를 가로질러 비스듬히 세웁니다. 램프가 아래나 옆에 숨은 인물을 비춥니다. 관객은 유리 너머로 무대를 봅니다. 동시에 숨은 인물의 희미한 반사도 보게 되고, 그 인물은 가구 사이에 서 있는 것처럼 보입니다."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.peppers-ghost.how.2"
-msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
-msgstr "이 효과는 16세기에 기록되었습니다. 더크스는 1858년부터 극장용 방식을 개발했습니다. 페퍼가 그것을 고쳐 만들었고, 본인의 말에 따르면 1862년 크리스마스 직전에 초대한 친구들에게 처음 선보였습니다. 두 사람은 이듬해에 특허를 받았습니다. 오늘날의 무대 공연은 숨은 배우 대신 영상 화면을, 유리 대신 팽팽하게 당긴 필름을 씁니다."
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.1"
-msgid "Shows a bright, full-colour figure that seems to stand in real space"
-msgstr "실제 공간에 서 있는 듯한, 밝은 컬러의 인물을 보여 준다"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.2"
-msgid "Needs no special glasses, and a whole audience can see it"
-msgstr "특수 안경이 필요 없고, 관객 전체가 볼 수 있다"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.3"
-msgid "Mixes with real actors and scenery"
-msgstr "실제 배우와 무대 장치와 어우러진다"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.1"
-msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
-msgstr "정해진 한 깊이에 있는 평평한 반사일 뿐, 입체 영상이 아니다"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.2"
-msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
-msgstr "어두운 무대와 숨긴 밝은 공간, 그리고 관객이 무엇을 볼 수 있는지에 대한 세심한 통제가 필요하다"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.3"
-msgid "Is not a hologram, although concerts that use it are advertised as holograms"
-msgstr "이것을 쓰는 공연이 홀로그램이라고 광고되지만, 홀로그램이 아니다"
-
-#: hall-6/peppers-ghost
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "자리에 앉기 버튼을 누르면 객석에 앉습니다. 창백한 인물이 무대를 걷고, 그 몸 너머로 의자가 비쳐 보입니다. 머리를 움직여 보세요. 인물은 진짜 거울상처럼 제자리를 지키고, 유리의 가장자리에서 끊깁니다. 그런 다음 구덩이 들여다보기 버튼을 누르세요. 진짜 인물은 거기, 기울어진 유리 아래에서, 라임라이트라는 밝은 무대 조명을 받으며 누워 있습니다."
-
-#: hall-6/peppers-ghost
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.peppers-ghost.fact"
-msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
-msgstr "페퍼는, 무대 뒤로 안내받은 마이클 패러데이조차 유령이 어떻게 만들어지는지 모르겠다고 말했다고 썼습니다. 페퍼가 패러데이의 손을 커다란 유리판 한 장에 대어 주자, 그제야 패러데이는 알겠다고 말했습니다."
-
-#: hall-6/peppers-ghost
-#. People section: what Henry Dircks did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.1"
-msgid "Engineer who devised the illusion."
-msgstr "이 착시를 고안한 기술자."
-
-#: hall-6/peppers-ghost
-#. People section: what John Henry Pepper did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.2"
-msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
-msgstr "런던의 왕립 폴리테크닉에서 이것을 무대에 올렸고, 여기에 그의 이름이 붙었습니다. 본인의 말에 따르면 첫 공연은 1862년 크리스마스 직전이었습니다."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.seat.label"
-msgid "Sit down"
-msgstr "자리에 앉기"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.seat.hint"
-msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
-msgstr "고개를 움직여 보세요. 형상은 거울에 비친 모습처럼 가구들 사이에서 제자리를 지킵니다."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.pit.label"
-msgid "Look into the pit"
-msgstr "구덩이 들여다보기"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.pit.hint"
-msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
-msgstr "무대 앞 가장자리 아래에 불 밝힌 인물이 누워 있습니다. 기울어진 유리가 그것을 비추어, 인물이 무대에 서 있는 것처럼 보입니다."
-
-#: hall-6/peppers-ghost
-#. Caption of a picture or film from an archive.
-msgctxt "piece.peppers-ghost.media.stage-1865.caption"
-msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
-msgstr "페퍼의 유령을 위한 무대 배치. 르 몽드 일뤼스트레 1865년 1월 21일 자에서. 무대 아래에서 램프를 받는 흰옷의 인물이 비스듬한 유리판에 비쳐, 배우 옆에 나타납니다."
-
-#: hall-6/peppers-ghost
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.peppers-ghost.media.stage-1865.alt"
-msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
-msgstr "단면으로 그린 판화: 관객, 비스듬한 유리판, 무대 위에서 창백한 인물과 마주한 배우, 그리고 무대 아래에서 천을 두른 인물에게 등불을 겨눈 남자."
-
 #: hall-6/lancework
 #. Name of a piece.
 msgctxt "piece.lancework.name"
@@ -11020,6 +10912,138 @@ msgstr "포그 스크린의 원리. 카리 팔로부오리와 이스모 라콜�
 msgctxt "piece.fog-screen.media.patent-1.alt"
 msgid "Perspective line drawing: a flat dotted sheet stretched between two box shapes inside an outlined slab, with a small lamp shape above sending rays toward it."
 msgstr "선으로 그린 투시도: 윤곽만 그린 판 안에서, 점선으로 된 평평한 막이 상자 모양 두 개 사이에 걸려 있고, 위의 작은 램프 모양에서 광선이 그쪽으로 향합니다."
+
+#: hall-6/peppers-ghost
+#. Name of a piece.
+msgctxt "piece.peppers-ghost.name"
+msgid "Pepper's ghost"
+msgstr "페퍼의 유령"
+
+#: hall-6/peppers-ghost
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.peppers-ghost.origin"
+msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
+msgstr "헨리 더크스, 존 헨리 페퍼. 런던 왕립 폴리테크닉"
+
+#: hall-6/peppers-ghost
+#. Where this kind of display stands today.
+msgctxt "piece.peppers-ghost.statusNote"
+msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
+msgstr "테마파크, 박물관, 프롬프터에 쓰이고, 홀로그램이라고 광고하는 공연에도 쓰입니다."
+
+#: hall-6/peppers-ghost
+#. First sentence of the label.
+msgctxt "piece.peppers-ghost.lead"
+msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
+msgstr "비스듬히 세운 유리판이, 관객이 직접 볼 수 없는 밝은 무언가를 비춥니다."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.peppers-ghost.how.1"
+msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
+msgstr "유리는 빛의 대부분을 통과시키고 조금만 반사합니다. 크고 깨끗한 유리판 한 장을 어둑한 무대를 가로질러 비스듬히 세웁니다. 램프가 아래나 옆에 숨은 인물을 비춥니다. 관객은 유리 너머로 무대를 봅니다. 동시에 숨은 인물의 희미한 반사도 보게 되고, 그 인물은 가구 사이에 서 있는 것처럼 보입니다."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.peppers-ghost.how.2"
+msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
+msgstr "이 효과는 16세기에 기록되었습니다. 더크스는 1858년부터 극장용 방식을 개발했습니다. 페퍼가 그것을 고쳐 만들었고, 본인의 말에 따르면 1862년 크리스마스 직전에 초대한 친구들에게 처음 선보였습니다. 두 사람은 이듬해에 특허를 받았습니다. 오늘날의 무대 공연은 숨은 배우 대신 영상 화면을, 유리 대신 팽팽하게 당긴 필름을 씁니다."
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.1"
+msgid "Shows a bright, full-colour figure that seems to stand in real space"
+msgstr "실제 공간에 서 있는 듯한, 밝은 컬러의 인물을 보여 준다"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.2"
+msgid "Needs no special glasses, and a whole audience can see it"
+msgstr "특수 안경이 필요 없고, 관객 전체가 볼 수 있다"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.3"
+msgid "Mixes with real actors and scenery"
+msgstr "실제 배우와 무대 장치와 어우러진다"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.1"
+msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
+msgstr "정해진 한 깊이에 있는 평평한 반사일 뿐, 입체 영상이 아니다"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.2"
+msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
+msgstr "어두운 무대와 숨긴 밝은 공간, 그리고 관객이 무엇을 볼 수 있는지에 대한 세심한 통제가 필요하다"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.3"
+msgid "Is not a hologram, although concerts that use it are advertised as holograms"
+msgstr "이것을 쓰는 공연이 홀로그램이라고 광고되지만, 홀로그램이 아니다"
+
+#: hall-6/peppers-ghost
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.peppers-ghost.look"
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "자리에 앉기 버튼을 누르면 객석에 앉습니다. 창백한 인물이 무대를 걷고, 그 몸 너머로 의자가 비쳐 보입니다. 머리를 움직여 보세요. 인물은 진짜 거울상처럼 제자리를 지키고, 유리의 가장자리에서 끊깁니다. 그런 다음 구덩이 들여다보기 버튼을 누르세요. 진짜 인물은 거기, 기울어진 유리 아래에서, 라임라이트라는 밝은 무대 조명을 받으며 누워 있습니다."
+
+#: hall-6/peppers-ghost
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.peppers-ghost.fact"
+msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
+msgstr "페퍼는, 무대 뒤로 안내받은 마이클 패러데이조차 유령이 어떻게 만들어지는지 모르겠다고 말했다고 썼습니다. 페퍼가 패러데이의 손을 커다란 유리판 한 장에 대어 주자, 그제야 패러데이는 알겠다고 말했습니다."
+
+#: hall-6/peppers-ghost
+#. People section: what Henry Dircks did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.1"
+msgid "Engineer who devised the illusion."
+msgstr "이 착시를 고안한 기술자."
+
+#: hall-6/peppers-ghost
+#. People section: what John Henry Pepper did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.2"
+msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
+msgstr "런던의 왕립 폴리테크닉에서 이것을 무대에 올렸고, 여기에 그의 이름이 붙었습니다. 본인의 말에 따르면 첫 공연은 1862년 크리스마스 직전이었습니다."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.seat.label"
+msgid "Sit down"
+msgstr "자리에 앉기"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.seat.hint"
+msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
+msgstr "고개를 움직여 보세요. 형상은 거울에 비친 모습처럼 가구들 사이에서 제자리를 지킵니다."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.pit.label"
+msgid "Look into the pit"
+msgstr "구덩이 들여다보기"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.pit.hint"
+msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
+msgstr "무대 앞 가장자리 아래에 불 밝힌 인물이 누워 있습니다. 기울어진 유리가 그것을 비추어, 인물이 무대에 서 있는 것처럼 보입니다."
+
+#: hall-6/peppers-ghost
+#. Caption of a picture or film from an archive.
+msgctxt "piece.peppers-ghost.media.stage-1865.caption"
+msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
+msgstr "페퍼의 유령을 위한 무대 배치. 르 몽드 일뤼스트레 1865년 1월 21일 자에서. 무대 아래에서 램프를 받는 흰옷의 인물이 비스듬한 유리판에 비쳐, 배우 옆에 나타납니다."
+
+#: hall-6/peppers-ghost
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.peppers-ghost.media.stage-1865.alt"
+msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
+msgstr "단면으로 그린 판화: 관객, 비스듬한 유리판, 무대 위에서 창백한 인물과 마주한 배우, 그리고 무대 아래에서 천을 두른 인물에게 등불을 겨눈 남자."
 
 #: hall-6/persistence-of-vision
 #. Name of a piece.
@@ -11552,8 +11576,8 @@ msgstr "아주 작은 그림을 위해 레이저와 정밀 광학계가 필요�
 #: hall-6/optical-trap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.optical-trap.look"
-msgid "Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
-msgstr "렌즈에서 나오는 보랏빛 빔을 찾아보세요. 그것이 알갱이를 붙잡고 함께 움직입니다. 색이 있는 도형은 알갱이가 방금 지나간 길입니다. 도형은 어두울 때 가장 잘 보이니 햇빛을 끄세요."
+msgid "Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
+msgstr "장치의 작은 렌즈에서 나오는 보랏빛 빔을 찾아보세요. 그것이 알갱이를 붙잡고 함께 움직입니다. 색이 있는 도형은 알갱이가 방금 지나간 길입니다. 도형은 어두울 때 가장 잘 보이니 햇빛을 끄세요."
 
 #: hall-6/optical-trap
 #. A short story about the piece, under the heading Worth knowing.
@@ -13091,192 +13115,6 @@ msgctxt "piece.head-mounted.media.patent-1.alt"
 msgid "Line drawings: a side view of a head with a lens against the eye and a cone-shaped tube behind it, and a box-shaped mask with two round eyepieces."
 msgstr "선 그림: 눈에 렌즈를 대고 그 뒤에 원뿔 모양의 관이 달린 머리의 옆모습, 그리고 둥근 접안부 두 개가 달린 상자 모양의 마스크."
 
-#: hall-7/cave
-#. Name of a piece.
-msgctxt "piece.cave.name"
-msgid "CAVE"
-msgstr "CAVE"
-
-#: hall-7/cave
-#. Other names the piece goes by.
-msgctxt "piece.cave.aka"
-msgid "CAVE Automatic Virtual Environment, projection room"
-msgstr "CAVE Automatic Virtual Environment, 프로젝션 룸"
-
-#: hall-7/cave
-#. The date of the piece, as its label gives it.
-msgctxt "piece.cave.yearText"
-msgid "conceived 1991, shown 1992"
-msgstr "1991년 구상, 1992년 공개"
-
-#: hall-7/cave
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.cave.origin"
-msgid "Carolina Cruz-Neira, Daniel Sandin and Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, USA"
-msgstr "Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti, 일리노이 대학교 시카고 Electronic Visualization Laboratory, 미국"
-
-#: hall-7/cave
-#. Where this kind of display stands today.
-msgctxt "piece.cave.statusNote"
-msgid "Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors."
-msgstr "1994년에 이 설계의 라이선스를 받은 Mechdyne은 오늘날의 용도로 훈련과 설계에서 박물관과 오락까지를 꼽습니다. 새로운 방은 프로젝터 대신 평판 패널이나 LED 타일을 씁니다."
-
-#: hall-7/cave
-#. First sentence of the label.
-msgctxt "piece.cave.lead"
-msgid "A small room whose walls and floor are screens: the picture is drawn for the place where one visitor's head is, and glasses give each eye its own view."
-msgstr "벽과 바닥이 화면인 작은 방입니다. 그림은 관람객 한 사람의 머리가 있는 자리에 맞춰 그려지고, 안경이 두 눈에 저마다의 그림을 보여 줍니다."
-
-#: hall-7/cave
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.cave.how.1"
-msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
-msgstr "벽 세 면과 바닥이 화면입니다. 1992년 7월 시카고의 SIGGRAPH에서 선보인 방에서는 각 화면이 가로세로 약 3미터였습니다. 벽 뒤의 프로젝터가 각 화면의 뒷면을 비추므로, 안에 있는 사람의 그림자는 화면에 지지 않습니다. 거울이 빔을 꺾어 공간을 아낍니다."
-
-#: hall-7/cave
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.cave.how.2"
-msgid "The floor is lit from above, from the front, so a visitor's shadow falls mostly behind them. Each screen shows the picture for the left eye and then for the right, 120 pictures a second. Glasses with liquid crystal shutters close one eye and then the other in step, kept in time by an infrared signal."
-msgstr "바닥은 위에서, 앞쪽에서 비추므로 관람객의 그림자는 대부분 몸 뒤로 떨어집니다. 각 화면은 왼쪽 눈의 그림과 오른쪽 눈의 그림을 번갈아, 1초에 120장 보여 줍니다. 액정 셔터가 달린 안경이 이에 맞춰 한쪽 눈과 다른 쪽 눈을 번갈아 가리고, 적외선 신호가 그 박자를 맞춥니다."
-
-#: hall-7/cave
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.cave.how.3"
-msgid "A sensor on the glasses reports where the head is, and the computers redraw all four pictures for that point. As the visitor moves, the scene seems to stay in place. A wand held in the hand is tracked in the same way. Notes of the laboratory from 1997 give it three buttons and a small joystick. Up to ten people fit inside, but the picture is right only for the one who is tracked."
-msgstr "안경에 달린 센서가 머리의 위치를 알리면, 컴퓨터가 그 지점에 맞춰 네 그림을 모두 다시 그립니다. 관람객이 움직여도 장면은 제자리에 머무는 것처럼 보입니다. 손에 드는 완드도 같은 방식으로 추적됩니다. 연구실의 1997년 기록에는 완드에 버튼 세 개와 작은 조이스틱이 달려 있습니다. 안에는 열 명까지 들어갈 수 있지만, 그림은 추적되는 한 사람에게만 맞습니다."
-
-#: hall-7/cave
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.cave.how.4"
-msgid "The paper of 1992 spells the name out as Audio Visual Experience Automatic Virtual Environment, reminiscent of Plato's allegory of the cave. The paper of 1993 makes it CAVE Automatic Virtual Environment and points to the cave in Plato's Republic, where reality is inferred from shadows on a wall. The laboratory's retrospective of 2024 calls it the first widely replicated walk-in virtual reality system based on projection."
-msgstr "1992년 논문에서 이름은 플라톤의 동굴 비유를 떠올리게 하는 Audio Visual Experience Automatic Virtual Environment(시청각 체험 자동 가상 환경)로 풀어 쓰여 있습니다. 1993년 논문은 이것을 CAVE Automatic Virtual Environment로 바꾸고, 벽에 비친 그림자로 실재를 미루어 아는 플라톤의 『국가』 속 동굴을 가리킵니다. 연구실의 2024년 회고는 이것을 처음으로 널리 복제된, 투사 방식의 걸어 들어가는 가상 현실 시스템이라고 부릅니다."
-
-#: hall-7/cave
-#. What it is good at, point 1 of 4. No full stop at the end.
-msgctxt "piece.cave.good.1"
-msgid "Lets several people stand inside together, each in light glasses"
-msgstr "여러 사람이 가벼운 안경을 쓰고 함께 안에 설 수 있다"
-
-#: hall-7/cave
-#. What it is good at, point 2 of 4. No full stop at the end.
-msgctxt "piece.cave.good.2"
-msgid "Keeps the visitor's own body and hands in view"
-msgstr "관람객 자신의 몸과 손이 계속 보인다"
-
-#: hall-7/cave
-#. What it is good at, point 3 of 4. No full stop at the end.
-msgctxt "piece.cave.good.3"
-msgid "Keeps the screens still when the head turns, so a slow tracker matters less than in a headset"
-msgstr "머리를 돌려도 화면은 그대로이므로, 추적기가 느려도 헤드셋보다 덜 문제가 된다"
-
-#: hall-7/cave
-#. What it is good at, point 4 of 4. No full stop at the end.
-msgctxt "piece.cave.good.4"
-msgid "Puts the edges of the screens mostly out of sight"
-msgstr "화면의 가장자리가 대부분 눈에 띄지 않는다"
-
-#: hall-7/cave
-#. Where it fails, point 1 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.1"
-msgid "Draws the correct view for one tracked person only, so the others see a shifted scene"
-msgstr "추적되는 한 사람에게만 올바른 시점을 그리므로, 다른 사람들은 어긋난 장면을 본다"
-
-#: hall-7/cave
-#. Where it fails, point 2 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.2"
-msgid "Needs a dark room much larger than the screens, and in 1993 four high-end workstations"
-msgstr "화면보다 훨씬 큰 어두운 방과, 1993년에는 고성능 워크스테이션 네 대가 필요하다"
-
-#: hall-7/cave
-#. Where it fails, point 3 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.3"
-msgid "Lets a hand hide a virtual object that should appear in front of it"
-msgstr "손 앞에 보여야 할 가상의 물체를 손이 가린다"
-
-#: hall-7/cave
-#. Where it fails, point 4 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.4"
-msgid "Has an open side and no ceiling in its first form, so the scene stops there"
-msgstr "첫 형태에서는 한쪽 면이 열려 있고 천장이 없어서, 장면이 거기서 끊긴다"
-
-#: hall-7/cave
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "방은 첫 방이 그랬듯이 여러분 쪽이 열려 있습니다. 셔터 안경을 쓴 인형이 안에서 걸어 다니고, 그림은 인형의 눈에 맞춰 그려집니다. 여기서 보면 장면의 선이 모서리에서 꺾입니다. 인형 자리에 서기 버튼을 누르세요. 그러면 그림이 여러분의 눈에 맞춰 그려지고, 모서리가 사라지며 장면이 방 안에 섭니다. 벽 뒤로 가기 버튼을 누르면 프로젝터와, 그 빔을 화면 뒷면으로 꺾어 보내는 거울이 보입니다. 모델은 한 벽의 프로젝터만 보여 줍니다."
-
-#: hall-7/cave
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.cave.fact"
-msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
-msgstr "당시 투사관의 녹색 형광체는 셔터 안경에 쓰기에는 너무 오래 빛나서, 각 눈에 두 그림이 모두 보였습니다. 특수한 관이 나오기 전까지 1991년의 실험은 파랑, 빨강, 그리고 여러 색조의 마젠타로 이루어졌습니다."
-
-#: hall-7/cave
-#. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
-msgctxt "piece.cave.people.1"
-msgid "Wrote both papers that set out the CAVE, in 1992 and 1993, with Cruz-Neira as first author. Their laboratory showed it at SIGGRAPH in Chicago in July 1992."
-msgstr "1992년과 1993년에 CAVE를 설명한 두 논문을 모두 썼고, 제1저자는 Cruz-Neira입니다. 이들의 연구실은 1992년 7월 시카고의 SIGGRAPH에서 이것을 선보였습니다."
-
-#: hall-7/cave
-#. People section: what Carolina Cruz-Neira did. The names stand above this line.
-msgctxt "piece.cave.people.2"
-msgid "Made its design and implementation her doctoral research, by a SIGGRAPH biography of 1997. A SIGGRAPH biography of 2022 says she invented it, and UCF says she created it."
-msgstr "1997년 SIGGRAPH 약력에 따르면 그 설계와 구현을 박사 연구로 삼았습니다. 2022년 SIGGRAPH 약력은 그녀가 이것을 발명했다고 하고, 센트럴 플로리다 대학교는 그녀가 이것을 만들었다고 합니다."
-
-#: hall-7/cave
-#. People section: what Daniel Sandin, Thomas DeFanti did. The names stand above this line.
-msgctxt "piece.cave.people.3"
-msgid "Conceived the CAVE in 1991, by the account of the Electronic Visualization Laboratory, which the two set up in 1973."
-msgstr "Electronic Visualization Laboratory의 설명에 따르면 1991년에 CAVE를 구상했습니다. 이 연구실은 두 사람이 1973년에 세웠습니다."
-
-#: hall-7/cave
-#. People section: what Greg Dawe did. The names stand above this line.
-msgctxt "piece.cave.people.4"
-msgid "Staff member of the laboratory. The laboratory's retrospective of 2024 says Dawe designed and built its CAVE, and a portable one for SIGGRAPH 92."
-msgstr "연구실의 직원. 연구실의 2024년 회고는 Dawe가 연구실의 CAVE와, SIGGRAPH 92를 위한 이동식 CAVE를 설계하고 만들었다고 합니다."
-
-#: hall-7/cave
-#. Note under the People section.
-msgctxt "piece.cave.note"
-msgid "The sources share the credit differently. The laboratory credits Sandin and DeFanti with conceiving the CAVE, with graduate students. SIGGRAPH and university biographies credit Cruz-Neira with inventing or creating it. The laboratory's retrospective says its staff member Greg Dawe designed and built the room. The paper of 1992 has two more authors, Robert Kenyon and John Hart."
-msgstr "자료마다 공을 다르게 나눕니다. 연구실은 대학원생들과 함께 CAVE를 구상한 공을 Sandin과 DeFanti에게 돌립니다. SIGGRAPH와 대학의 약력은 이것을 발명했거나 만든 공을 Cruz-Neira에게 돌립니다. 연구실의 회고는 소속 직원 Greg Dawe가 이 방을 설계하고 만들었다고 합니다. 1992년 논문에는 Robert Kenyon과 John Hart라는 저자가 두 명 더 있습니다."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
-msgstr "인형 자리에 서기"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.inside.hint"
-msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
-msgstr "이제 그림이 여러분의 눈에 맞춰 그려집니다. 벽과 바닥이 하나의 장면으로 이어지고, 모서리가 사라집니다."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.beside.label"
-msgid "Stand beside the figure"
-msgstr "인형 옆에 서기"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.beside.hint"
-msgid "Only the figure's glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners."
-msgstr "추적되는 것은 인형의 안경뿐이라, 영상은 인형의 눈에 맞춰 그려집니다. 여기서는 장면이 모서리에서 꺾여 보입니다."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.behind.label"
-msgid "Go behind the wall"
-msgstr "벽 뒤로 가기"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.behind.hint"
-msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
-msgstr "프로젝터가 그림을 거울에 던지고, 거울이 그것을 화면 뒷면으로 꺾어 보냅니다. 안에 있는 누구도 그림자를 드리우지 않습니다."
-
 #: hall-7/retinal-display
 #. Name of a piece.
 msgctxt "piece.retinal-display.name"
@@ -13414,6 +13252,192 @@ msgstr "같은 특허에 나오는 스캐너 하나. 압전 재료 덩어리에 
 msgctxt "piece.retinal-display.media.patent-2.alt"
 msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
 msgstr "투시도: 빛의 빔이 piezoelectric material이라고 적힌 덩어리의 굽은 단에 부딪히고, 기울어진 네모난 거울로 올라가, raster라고 적힌 점선 틀로 퍼집니다."
+
+#: hall-7/cave
+#. Name of a piece.
+msgctxt "piece.cave.name"
+msgid "CAVE"
+msgstr "CAVE"
+
+#: hall-7/cave
+#. Other names the piece goes by.
+msgctxt "piece.cave.aka"
+msgid "CAVE Automatic Virtual Environment, projection room"
+msgstr "CAVE Automatic Virtual Environment, 프로젝션 룸"
+
+#: hall-7/cave
+#. The date of the piece, as its label gives it.
+msgctxt "piece.cave.yearText"
+msgid "conceived 1991, shown 1992"
+msgstr "1991년 구상, 1992년 공개"
+
+#: hall-7/cave
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.cave.origin"
+msgid "Carolina Cruz-Neira, Daniel Sandin and Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, USA"
+msgstr "Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti, 일리노이 대학교 시카고 Electronic Visualization Laboratory, 미국"
+
+#: hall-7/cave
+#. Where this kind of display stands today.
+msgctxt "piece.cave.statusNote"
+msgid "Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors."
+msgstr "1994년에 이 설계의 라이선스를 받은 Mechdyne은 오늘날의 용도로 훈련과 설계에서 박물관과 오락까지를 꼽습니다. 새로운 방은 프로젝터 대신 평판 패널이나 LED 타일을 씁니다."
+
+#: hall-7/cave
+#. First sentence of the label.
+msgctxt "piece.cave.lead"
+msgid "A small room whose walls and floor are screens: the picture is drawn for the place where one visitor's head is, and glasses give each eye its own view."
+msgstr "벽과 바닥이 화면인 작은 방입니다. 그림은 관람객 한 사람의 머리가 있는 자리에 맞춰 그려지고, 안경이 두 눈에 저마다의 그림을 보여 줍니다."
+
+#: hall-7/cave
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.cave.how.1"
+msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
+msgstr "벽 세 면과 바닥이 화면입니다. 1992년 7월 시카고의 SIGGRAPH에서 선보인 방에서는 각 화면이 가로세로 약 3미터였습니다. 벽 뒤의 프로젝터가 각 화면의 뒷면을 비추므로, 안에 있는 사람의 그림자는 화면에 지지 않습니다. 거울이 빔을 꺾어 공간을 아낍니다."
+
+#: hall-7/cave
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.cave.how.2"
+msgid "The floor is lit from above, from the front, so a visitor's shadow falls mostly behind them. Each screen shows the picture for the left eye and then for the right, 120 pictures a second. Glasses with liquid crystal shutters close one eye and then the other in step, kept in time by an infrared signal."
+msgstr "바닥은 위에서, 앞쪽에서 비추므로 관람객의 그림자는 대부분 몸 뒤로 떨어집니다. 각 화면은 왼쪽 눈의 그림과 오른쪽 눈의 그림을 번갈아, 1초에 120장 보여 줍니다. 액정 셔터가 달린 안경이 이에 맞춰 한쪽 눈과 다른 쪽 눈을 번갈아 가리고, 적외선 신호가 그 박자를 맞춥니다."
+
+#: hall-7/cave
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.cave.how.3"
+msgid "A sensor on the glasses reports where the head is, and the computers redraw all four pictures for that point. As the visitor moves, the scene seems to stay in place. A wand held in the hand is tracked in the same way. Notes of the laboratory from 1997 give it three buttons and a small joystick. Up to ten people fit inside, but the picture is right only for the one who is tracked."
+msgstr "안경에 달린 센서가 머리의 위치를 알리면, 컴퓨터가 그 지점에 맞춰 네 그림을 모두 다시 그립니다. 관람객이 움직여도 장면은 제자리에 머무는 것처럼 보입니다. 손에 드는 완드도 같은 방식으로 추적됩니다. 연구실의 1997년 기록에는 완드에 버튼 세 개와 작은 조이스틱이 달려 있습니다. 안에는 열 명까지 들어갈 수 있지만, 그림은 추적되는 한 사람에게만 맞습니다."
+
+#: hall-7/cave
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.cave.how.4"
+msgid "The paper of 1992 spells the name out as Audio Visual Experience Automatic Virtual Environment, reminiscent of Plato's allegory of the cave. The paper of 1993 makes it CAVE Automatic Virtual Environment and points to the cave in Plato's Republic, where reality is inferred from shadows on a wall. The laboratory's retrospective of 2024 calls it the first widely replicated walk-in virtual reality system based on projection."
+msgstr "1992년 논문에서 이름은 플라톤의 동굴 비유를 떠올리게 하는 Audio Visual Experience Automatic Virtual Environment(시청각 체험 자동 가상 환경)로 풀어 쓰여 있습니다. 1993년 논문은 이것을 CAVE Automatic Virtual Environment로 바꾸고, 벽에 비친 그림자로 실재를 미루어 아는 플라톤의 『국가』 속 동굴을 가리킵니다. 연구실의 2024년 회고는 이것을 처음으로 널리 복제된, 투사 방식의 걸어 들어가는 가상 현실 시스템이라고 부릅니다."
+
+#: hall-7/cave
+#. What it is good at, point 1 of 4. No full stop at the end.
+msgctxt "piece.cave.good.1"
+msgid "Lets several people stand inside together, each in light glasses"
+msgstr "여러 사람이 가벼운 안경을 쓰고 함께 안에 설 수 있다"
+
+#: hall-7/cave
+#. What it is good at, point 2 of 4. No full stop at the end.
+msgctxt "piece.cave.good.2"
+msgid "Keeps the visitor's own body and hands in view"
+msgstr "관람객 자신의 몸과 손이 계속 보인다"
+
+#: hall-7/cave
+#. What it is good at, point 3 of 4. No full stop at the end.
+msgctxt "piece.cave.good.3"
+msgid "Keeps the screens still when the head turns, so a slow tracker matters less than in a headset"
+msgstr "머리를 돌려도 화면은 그대로이므로, 추적기가 느려도 헤드셋보다 덜 문제가 된다"
+
+#: hall-7/cave
+#. What it is good at, point 4 of 4. No full stop at the end.
+msgctxt "piece.cave.good.4"
+msgid "Puts the edges of the screens mostly out of sight"
+msgstr "화면의 가장자리가 대부분 눈에 띄지 않는다"
+
+#: hall-7/cave
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.1"
+msgid "Draws the correct view for one tracked person only, so the others see a shifted scene"
+msgstr "추적되는 한 사람에게만 올바른 시점을 그리므로, 다른 사람들은 어긋난 장면을 본다"
+
+#: hall-7/cave
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.2"
+msgid "Needs a dark room much larger than the screens, and in 1993 four high-end workstations"
+msgstr "화면보다 훨씬 큰 어두운 방과, 1993년에는 고성능 워크스테이션 네 대가 필요하다"
+
+#: hall-7/cave
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.3"
+msgid "Lets a hand hide a virtual object that should appear in front of it"
+msgstr "손 앞에 보여야 할 가상의 물체를 손이 가린다"
+
+#: hall-7/cave
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.4"
+msgid "Has an open side and no ceiling in its first form, so the scene stops there"
+msgstr "첫 형태에서는 한쪽 면이 열려 있고 천장이 없어서, 장면이 거기서 끊긴다"
+
+#: hall-7/cave
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.cave.look"
+msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "방은 첫 방이 그랬듯이 여러분 쪽이 열려 있습니다. 셔터 안경을 쓴 인형이 안에서 걸어 다니고, 그림은 인형의 눈에 맞춰 그려집니다. 여기서 보면 장면의 선이 모서리에서 꺾입니다. 인형 자리에 서기 버튼을 누르세요. 그러면 그림이 여러분의 눈에 맞춰 그려지고, 모서리가 사라지며 장면이 방 안에 섭니다. 벽 뒤로 가기 버튼을 누르면 프로젝터와, 그 빔을 화면 뒷면으로 꺾어 보내는 거울이 보입니다. 벽마다 프로젝터와 거울이 따로 있고, 네 번째 한 쌍이 바닥을 비춥니다."
+
+#: hall-7/cave
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.cave.fact"
+msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
+msgstr "당시 투사관의 녹색 형광체는 셔터 안경에 쓰기에는 너무 오래 빛나서, 각 눈에 두 그림이 모두 보였습니다. 특수한 관이 나오기 전까지 1991년의 실험은 파랑, 빨강, 그리고 여러 색조의 마젠타로 이루어졌습니다."
+
+#: hall-7/cave
+#. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
+msgctxt "piece.cave.people.1"
+msgid "Wrote both papers that set out the CAVE, in 1992 and 1993, with Cruz-Neira as first author. Their laboratory showed it at SIGGRAPH in Chicago in July 1992."
+msgstr "1992년과 1993년에 CAVE를 설명한 두 논문을 모두 썼고, 제1저자는 Cruz-Neira입니다. 이들의 연구실은 1992년 7월 시카고의 SIGGRAPH에서 이것을 선보였습니다."
+
+#: hall-7/cave
+#. People section: what Carolina Cruz-Neira did. The names stand above this line.
+msgctxt "piece.cave.people.2"
+msgid "Made its design and implementation her doctoral research, by a SIGGRAPH biography of 1997. A SIGGRAPH biography of 2022 says she invented it, and UCF says she created it."
+msgstr "1997년 SIGGRAPH 약력에 따르면 그 설계와 구현을 박사 연구로 삼았습니다. 2022년 SIGGRAPH 약력은 그녀가 이것을 발명했다고 하고, 센트럴 플로리다 대학교는 그녀가 이것을 만들었다고 합니다."
+
+#: hall-7/cave
+#. People section: what Daniel Sandin, Thomas DeFanti did. The names stand above this line.
+msgctxt "piece.cave.people.3"
+msgid "Conceived the CAVE in 1991, by the account of the Electronic Visualization Laboratory, which the two set up in 1973."
+msgstr "Electronic Visualization Laboratory의 설명에 따르면 1991년에 CAVE를 구상했습니다. 이 연구실은 두 사람이 1973년에 세웠습니다."
+
+#: hall-7/cave
+#. People section: what Greg Dawe did. The names stand above this line.
+msgctxt "piece.cave.people.4"
+msgid "Staff member of the laboratory. The laboratory's retrospective of 2024 says Dawe designed and built its CAVE, and a portable one for SIGGRAPH 92."
+msgstr "연구실의 직원. 연구실의 2024년 회고는 Dawe가 연구실의 CAVE와, SIGGRAPH 92를 위한 이동식 CAVE를 설계하고 만들었다고 합니다."
+
+#: hall-7/cave
+#. Note under the People section.
+msgctxt "piece.cave.note"
+msgid "The sources share the credit differently. The laboratory credits Sandin and DeFanti with conceiving the CAVE, with graduate students. SIGGRAPH and university biographies credit Cruz-Neira with inventing or creating it. The laboratory's retrospective says its staff member Greg Dawe designed and built the room. The paper of 1992 has two more authors, Robert Kenyon and John Hart."
+msgstr "자료마다 공을 다르게 나눕니다. 연구실은 대학원생들과 함께 CAVE를 구상한 공을 Sandin과 DeFanti에게 돌립니다. SIGGRAPH와 대학의 약력은 이것을 발명했거나 만든 공을 Cruz-Neira에게 돌립니다. 연구실의 회고는 소속 직원 Greg Dawe가 이 방을 설계하고 만들었다고 합니다. 1992년 논문에는 Robert Kenyon과 John Hart라는 저자가 두 명 더 있습니다."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.room.label"
+msgid "Step into the room"
+msgstr "방 안으로 들어가기"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.room.hint"
+msgid "This is how large it is: three metres each way, with a projection hall round it that is larger still."
+msgstr "실제 크기입니다. 가로, 세로, 높이가 각각 3미터이고, 이를 둘러싼 영사실은 더 큽니다."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.inside.label"
+msgid "Take the figure's place"
+msgstr "인형 자리에 서기"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.inside.hint"
+msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
+msgstr "이제 그림이 여러분의 눈에 맞춰 그려집니다. 벽과 바닥이 하나의 장면으로 이어지고, 모서리가 사라집니다."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.behind.label"
+msgid "Go behind the wall"
+msgstr "벽 뒤로 가기"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.behind.hint"
+msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
+msgstr "프로젝터가 그림을 거울에 던지고, 거울이 그것을 화면 뒷면으로 꺾어 보냅니다. 안에 있는 누구도 그림자를 드리우지 않습니다."
 
 #: hall-7/head-up
 #. Name of a piece.

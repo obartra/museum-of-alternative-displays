@@ -24,6 +24,9 @@ const css = (name: string): string => getComputedStyle(document.documentElement)
 /** Whether the hall is standing already, as the visitor left it: then there is nothing to wait for. */
 export const hallStands = (): boolean => !!shared.engine?.gallery;
 
+/** The ring and the posts of the magnifying lenses, if there is one to be seen: they come in a file of their own. A line that hangs is not waited for. */
+const lens = async (): Promise<unknown> => Promise.race([(await import('./three/lens')).lensReady(), new Promise((done) => setTimeout(done, 5000))]);
+
 /**
  * Bring the hall up in `into`, and answer once nothing in it will come up late. Where it is no longer `wanted` by
  * then, nothing is left there. Fails where 3D cannot start.
@@ -45,7 +48,7 @@ export async function openHall(into: HTMLElement, v: Visitor, wanted: () => bool
   hall.attach(into);
   if (hall !== was) { await hall.warm(); if (!wanted()) return; }
   if (!document.hidden) hall.start();
-  if (hall !== was) await hall.whole();
+  if (hall !== was) { await hall.whole(); await lens(); }
   return wanted() ? hall : undefined;
 }
 

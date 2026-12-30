@@ -56,6 +56,7 @@ const UI_NOTE: [RegExp, string][] = [
   [/^settings\./, 'Settings page.'], [/^lang\./, 'Language list.'], [/^foot\./, 'Settings page.'],
   [/^keys\./, 'List of keyboard shortcuts.'], [/^entrance\./, 'About page.'], [/^board\./, 'The word for a hall, before its number.'],
   [/^hall\./, 'Title of a hall.'],
+  [/^stage\.part\./, 'One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.'],
   [/^stage\./, 'The picture of an object in 3D.'], [/^card\./, 'Table of facts about an object.'], [/^piece\./, 'Headings among the words of an object.'],
   [/^people\./, 'People page.'], [/^archive\./, 'Archive pictures and films.'], [/^depot\./, 'The list of all objects.'],
   [/^about\./, 'About page.'], [/^walk\./, 'The hall in 3D.'], [/^trail\./, 'A trail is a route through the halls.'],

@@ -136,9 +136,9 @@ function keeper(): Plugin {
       const pub = fileURLToPath(new URL('./public/', import.meta.url));
       const under = (dir: string): string[] => readdirSync(pub + dir, { withFileTypes: true }).flatMap((f) => (f.isDirectory() ? under(`${dir}${f.name}/`) : [`${dir}${f.name}`]));
       const weight = (paths: string[]) => paths.reduce((sum, path) => sum + statSync(pub + path).size, 0);
-      const pictures = under('').filter((path) => /\.(?:webp|png|jpe?g|svg|avif)$/i.test(path) && !path.startsWith('icons/') && !path.startsWith('og/') && path !== 'og.jpg' && path !== 'apple-touch-icon.png').concat(under('sounds/').filter((path) => path.endsWith('.mp3'))).sort();
+      const pictures = under('').filter((path) => /\.(?:webp|png|jpe?g|svg|avif|bin)$/i.test(path) && !path.startsWith('icons/') && !path.startsWith('og/') && path !== 'og.jpg' && path !== 'apple-touch-icon.png').concat(under('sounds/').filter((path) => path.endsWith('.mp3'))).sort();
       // the name of a picture does not change with its contents, so the worker is told what each one now is
-      const marks = Object.fromEntries(under('').filter((path) => /\.(?:webp|png|jpe?g|gif|svg|avif|ico)$/i.test(path)).sort().map((path) => [path, createHash('sha256').update(readFileSync(pub + path)).digest('hex').slice(0, 10)]));
+      const marks = Object.fromEntries(under('').filter((path) => /\.(?:webp|png|jpe?g|gif|svg|avif|ico|bin)$/i.test(path)).sort().map((path) => [path, createHash('sha256').update(readFileSync(pub + path)).digest('hex').slice(0, 10)]));
       const write: Record<string, unknown> = { __BUILD__: build, __SHELL__: shell, __CORE__: core, __OPTIONAL__: onDemand, __PICTURES__: marks };
       worker.code = worker.code.replace(/__(?:BUILD|SHELL|CORE|OPTIONAL|PICTURES)__/g, (name) => JSON.stringify(write[name]));
       const sound: Record<string, Record<string, { files: string[]; bytes: number }>> = {};

@@ -293,7 +293,7 @@ function enter(first: At): void {
   };
 
   // ---------- what the keys do ----------
-  const here = () => nameBy(now) ?? `piece-${now.id}`;
+  const here = () => nameBy(now) ?? `${alone ? 'embed' : 'piece'}-${now.id}`;
   const stand = () => nameBy(now) ?? `walk-${now.id}`;
   /** One step nearer: a new entry in the history, which the back button gives back. */
   const nearer = (view = now.view) => stepTo(here(), { step: { up: view ? Math.max(2, now.up + 1) : now.up + 1, view, soft: (now.up ? stepNow().soft ?? 0 : 0) + 1 }, replace: alone });
@@ -307,7 +307,7 @@ function enter(first: At): void {
   const goDoor = () => stepTo('');
   const closer = () => {
     if (now.up === 0) { further = state === 'live'; return nearer(); }
-    if (state !== 'live') { if (now.up < 2) return nearer(); return speakLine(t('say.nearest')); return flash(); }
+    if (state !== 'live') { if (now.up < 2) return nearer(); speakLine(t('say.nearest')); return flash(); }
     if (!up || !hall) return;
     const view = nextNearer(now.id, hall.look);
     if (view) return nearer(view);

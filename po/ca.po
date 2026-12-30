@@ -2802,6 +2802,30 @@ msgid "In memory of"
 msgstr "En record de"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "píxel"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "cintes"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "mirall"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "imatge"
+
+#: interface
 #. The picture of an object in 3D.
 msgctxt "ui.stage.stereo"
 msgid "3D glasses"
@@ -3284,8 +3308,8 @@ msgstr "Algunes peces també tenen una franja anomenada «De l'arxiu». Conté f
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so."
-msgstr "Els models són simplificats i no estan fets a escala. Quan un model està ampliat o alentit, el text ho diu."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "Els models són simplificats. Una plaqueta indica la mida de la majoria: 1:1 és la mida real, 1:5 n'és una cinquena part, i ×10 davant d'una lent vol dir deu vegades més gran. Si hi ha una paraula davant del número, el número només val per a aquella part. Una figura vermella representa una persona d'1,70 metres. Les quatre sales on es pot entrar són a mida real. Qualsevol altre model sense plaqueta no està fet a escala. Quan un model està alentit, el text ho diu."
 
 #: interface
 #. About page.
@@ -4028,8 +4052,8 @@ msgstr "Té peces mòbils que es gasten i que cal mantenir a mà"
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.split-flap.look"
-msgid "Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second."
-msgstr "Mira des de dalt dins la caixa, que és oberta. A cada tambor, les lamel·les que esperen s'obren en ventall darrere les dues que tens de cara. Les dues últimes posicions compten els segons, o sigui que cada segon cau una lamel·la."
+msgid "Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left."
+msgstr "Prem el botó «Acosta't a les lamel·les» per mirar des de dalt dins la caixa oberta del rellotge que hi ha sobre el tauler. A cada tambor, les lamel·les que esperen s'obren en ventall darrere les dues que tens de cara. Les dues últimes posicions compten els segons, o sigui que cada segon cau una lamel·la. Al tauler de sota, les files canvien quan un tren ha marxat."
 
 #: hall-1/split-flap
 #. A short story about the piece, under the heading Worth knowing.
@@ -4835,6 +4859,132 @@ msgctxt "piece.shape-display.view.pins.hint"
 msgid "Every pin is driven to its own height by a motor underneath. Height is all there is: no overhangs."
 msgstr "Un motor situat a sota porta cada piu a la seva alçada. L'alçada és tot el que hi ha: no hi pot haver voladissos."
 
+#: hall-1/drone-show
+#. Name of a piece.
+msgctxt "piece.drone-show.name"
+msgid "Drone light show"
+msgstr "Espectacle de drons"
+
+#: hall-1/drone-show
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.drone-show.origin"
+msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
+msgstr "Marshmallow Laser Feast, Meet Your Creator, Canes. El 2015, Intel i l'Ars Electronica Futurelab van fer volar 100 drons prop d'Hamburg, Alemanya"
+
+#: hall-1/drone-show
+#. Where this kind of display stands today.
+msgctxt "piece.drone-show.statusNote"
+msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
+msgstr "Un servei comercial. El 2024 el rècord era de 10.197 drons, a Shenzhen."
+
+#: hall-1/drone-show
+#. First sentence of the label.
+msgctxt "piece.drone-show.lead"
+msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
+msgstr "Cada píxel és una petita aeronau que porta un llum i segueix una ruta planificada per endavant."
+
+#: hall-1/drone-show
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.drone-show.how.1"
+msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
+msgstr "Cada dron segueix la seva ruta planificada i encén o apaga el llum en moments fixats. El posicionament per satèl·lit, corregit des de terra, manté cada dron a pocs centímetres del lloc previst. Així, uns quants centenars de punts de llum poden aguantar una figura al cel i després reordenar-se per formar la següent."
+
+#: hall-1/drone-show
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.drone-show.how.2"
+msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
+msgstr "Els espectacles van passar de 100 drons el 2015 a 1.218 als Jocs Olímpics d'Hivern del 2018, i a més de 10.000 el 2024."
+
+#: hall-1/drone-show
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.1"
+msgid "Makes a picture hundreds of metres across with no screen and no structure"
+msgstr "Fa una imatge de centenars de metres d'amplada sense pantalla ni estructura"
+
+#: hall-1/drone-show
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.2"
+msgid "Is three-dimensional and visible from a whole city"
+msgstr "És tridimensional i es veu des de tota una ciutat"
+
+#: hall-1/drone-show
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.3"
+msgid "Is quieter and cleaner than fireworks, which it has started to replace"
+msgstr "És més silenciós i més net que els focs artificials, que ja ha començat a substituir"
+
+#: hall-1/drone-show
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.1"
+msgid "Has very few pixels: the record show had 10,197"
+msgstr "Té molt pocs píxels: l'espectacle del rècord en tenia 10.197"
+
+#: hall-1/drone-show
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.2"
+msgid "Rain and strong wind cancel the show"
+msgstr "La pluja i el vent fort obliguen a suspendre l'espectacle"
+
+#: hall-1/drone-show
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.3"
+msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
+msgstr "Cada bateria només dona per a uns minuts de vol, i la flota necessita manteniment"
+
+#: hall-1/drone-show
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.drone-show.look"
+msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
+msgstr "Aquí hi ha una aeronau a mida real i, al costat, tot l'espectacle en un model petit: una graella d'enlairament en un camp i 300 aeronaus. Escriuen l'hora dins d'un anell i després es reagrupen en una esfera que gira. Al model, cada aeronau és un punt de llum. A l'espectacle real, cada llum penja sota una aeronau com la gran, de quatre rotors. Després apaga la llum del dia i mira per les finestres: l'espectacle de debò vola allà fora."
+
+#: hall-1/drone-show
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.drone-show.fact"
+msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
+msgstr "El vol de rècord que es va veure a la inauguració dels Jocs Olímpics d'Hivern del 2018 era un enregistrament fet amb antelació. S'havia previst un vol en directe per al públic de l'estadi, i es va cancel·lar a l'últim moment."
+
+#: hall-1/drone-show
+#. People section: what Horst Hörtner did. The names stand above this line.
+msgctxt "piece.drone-show.people.1"
+msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
+msgstr "Director de l'Ars Electronica Futurelab, a Linz. El seu equip i Intel van fer volar 100 drons il·luminats prop d'Hamburg el novembre del 2015."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.night.label"
+msgid "Watch after dark"
+msgstr "Mira-ho de nit"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.night.hint"
+msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
+msgstr "De nit els aparells desapareixen, i només en queden els llums per dibuixar la figura."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.field.label"
+msgid "Stand on the field"
+msgstr "Posa't al camp"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.field.hint"
+msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
+msgstr "Cada punt de llum és una aeronau amb la seva pròpia ruta planificada. Escriuen l'hora i després es reagrupen en una esfera."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.close.label"
+msgid "Fly up to one"
+msgstr "Vola fins a un"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.close.hint"
+msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
+msgstr "Cada llum penja d'un petit quadricòpter, que el posicionament per satèl·lit manté a centímetres del seu lloc."
+
 #: hall-1/braille-display
 #. Name of a piece.
 msgctxt "piece.braille-display.name"
@@ -4990,132 +5140,6 @@ msgstr "El mecanisme d'una cel·la braille, de la patent d'Oleg i Andree Tretiak
 msgctxt "piece.braille-display.media.patent-1.alt"
 msgid "Cross-section of a box: three upright rods pass through a stack of thin horizontal strips, with coiled wires entering at the left."
 msgstr "Secció d'una caixa: tres barretes verticals travessen una pila de tires horitzontals primes, i per l'esquerra hi entren uns cables en espiral."
-
-#: hall-1/drone-show
-#. Name of a piece.
-msgctxt "piece.drone-show.name"
-msgid "Drone light show"
-msgstr "Espectacle de drons"
-
-#: hall-1/drone-show
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.drone-show.origin"
-msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
-msgstr "Marshmallow Laser Feast, Meet Your Creator, Canes. El 2015, Intel i l'Ars Electronica Futurelab van fer volar 100 drons prop d'Hamburg, Alemanya"
-
-#: hall-1/drone-show
-#. Where this kind of display stands today.
-msgctxt "piece.drone-show.statusNote"
-msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
-msgstr "Un servei comercial. El 2024 el rècord era de 10.197 drons, a Shenzhen."
-
-#: hall-1/drone-show
-#. First sentence of the label.
-msgctxt "piece.drone-show.lead"
-msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
-msgstr "Cada píxel és una petita aeronau que porta un llum i segueix una ruta planificada per endavant."
-
-#: hall-1/drone-show
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.drone-show.how.1"
-msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
-msgstr "Cada dron segueix la seva ruta planificada i encén o apaga el llum en moments fixats. El posicionament per satèl·lit, corregit des de terra, manté cada dron a pocs centímetres del lloc previst. Així, uns quants centenars de punts de llum poden aguantar una figura al cel i després reordenar-se per formar la següent."
-
-#: hall-1/drone-show
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.drone-show.how.2"
-msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
-msgstr "Els espectacles van passar de 100 drons el 2015 a 1.218 als Jocs Olímpics d'Hivern del 2018, i a més de 10.000 el 2024."
-
-#: hall-1/drone-show
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.1"
-msgid "Makes a picture hundreds of metres across with no screen and no structure"
-msgstr "Fa una imatge de centenars de metres d'amplada sense pantalla ni estructura"
-
-#: hall-1/drone-show
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.2"
-msgid "Is three-dimensional and visible from a whole city"
-msgstr "És tridimensional i es veu des de tota una ciutat"
-
-#: hall-1/drone-show
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.3"
-msgid "Is quieter and cleaner than fireworks, which it has started to replace"
-msgstr "És més silenciós i més net que els focs artificials, que ja ha començat a substituir"
-
-#: hall-1/drone-show
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.1"
-msgid "Has very few pixels: the record show had 10,197"
-msgstr "Té molt pocs píxels: l'espectacle del rècord en tenia 10.197"
-
-#: hall-1/drone-show
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.2"
-msgid "Rain and strong wind cancel the show"
-msgstr "La pluja i el vent fort obliguen a suspendre l'espectacle"
-
-#: hall-1/drone-show
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.3"
-msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
-msgstr "Cada bateria només dona per a uns minuts de vol, i la flota necessita manteniment"
-
-#: hall-1/drone-show
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "El model és una petita escena: un cel pintat al capvespre, una graella d'enlairament en un camp i 300 aeronaus. Escriuen l'hora dins d'un anell i després es reagrupen en una esfera que gira. Acosta-t'hi per veure que cada llum penja sota una petita aeronau de quatre rotors. Després apaga la llum del dia, perquè els espectacles de drons necessiten la foscor."
-
-#: hall-1/drone-show
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.drone-show.fact"
-msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
-msgstr "El vol de rècord que es va veure a la inauguració dels Jocs Olímpics d'Hivern del 2018 era un enregistrament fet amb antelació. S'havia previst un vol en directe per al públic de l'estadi, i es va cancel·lar a l'últim moment."
-
-#: hall-1/drone-show
-#. People section: what Horst Hörtner did. The names stand above this line.
-msgctxt "piece.drone-show.people.1"
-msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
-msgstr "Director de l'Ars Electronica Futurelab, a Linz. El seu equip i Intel van fer volar 100 drons il·luminats prop d'Hamburg el novembre del 2015."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.night.label"
-msgid "Watch after dark"
-msgstr "Mira-ho de nit"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.night.hint"
-msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
-msgstr "De nit els aparells desapareixen, i només en queden els llums per dibuixar la figura."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "Posa't al camp"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "Cada punt de llum és una aeronau amb la seva pròpia ruta planificada. Escriuen l'hora i després es reagrupen en una esfera."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.close.label"
-msgid "Fly up to one"
-msgstr "Vola fins a un"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.close.hint"
-msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
-msgstr "Cada llum penja d'un petit quadricòpter, que el posicionament per satèl·lit manté a centímetres del seu lloc."
 
 #: hall-1/ferrofluid-display
 #. Name of a piece.
@@ -7382,8 +7406,8 @@ msgstr "Els punts blaus excitats amb corrent encara es gasten massa aviat"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "Al davant hi ha un sol píxel, obert i ampliat molts milers de vegades. La llum blava puja des dels llums de la placa. Al pou de l'esquerra, els punts grans la tornen vermella. Al del mig, els punts petits la tornen verda. El pou de la dreta no té punts i deixa passar el blau. La barra de dalt mostra els tres colors barrejats, tal com els veu l'ull."
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "La lent mostra un sol píxel, obert i ampliat unes 3000 vegades. La llum blava puja des dels llums de la placa. Al pou de l'esquerra, els punts grans la tornen vermella. Al del mig, els punts petits la tornen verda. El pou de la dreta no té punts i deixa passar el blau. La barra de dalt mostra els tres colors barrejats, tal com els veu l'ull."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.
@@ -7811,354 +7835,6 @@ msgctxt "piece.flexible-display.view.back.hint"
 msgid "Behind the picture there is only the film: no lamp, no glass and no frame."
 msgstr "Darrere la imatge només hi ha la pel·lícula: cap làmpada, cap vidre i cap marc."
 
-#: hall-4/camera-obscura
-#. Name of a piece.
-msgctxt "piece.camera-obscura.name"
-msgid "Camera obscura"
-msgstr "Cambra obscura"
-
-#: hall-4/camera-obscura
-#. Other names the piece goes by.
-msgctxt "piece.camera-obscura.aka"
-msgid "Dark chamber, pinhole image"
-msgstr "Cambra fosca, imatge estenopeica"
-
-#: hall-4/camera-obscura
-#. The date of the piece, as its label gives it.
-msgctxt "piece.camera-obscura.yearText"
-msgid "about 300 BCE"
-msgstr "cap al 300 aC"
-
-#: hall-4/camera-obscura
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.camera-obscura.origin"
-msgid "One of the earliest known accounts is in the Mohist Canons, compiled in China, by one dating between the late fourth and the middle of the third century BCE. No inventor is known"
-msgstr "Una de les descripcions més antigues que es coneixen és als Cànons mohistes, compilats a la Xina, segons una de les datacions entre finals del segle IV i mitjan segle III aC. No se'n coneix cap inventor"
-
-#: hall-4/camera-obscura
-#. Where this kind of display stands today.
-msgctxt "piece.camera-obscura.statusNote"
-msgid "Built today as a school science project and used by artists. The photographic camera descends from it."
-msgstr "Avui es construeix com a experiment de ciències a l'escola i la fan servir artistes. La càmera fotogràfica en descendeix."
-
-#: hall-4/camera-obscura
-#. First sentence of the label.
-msgctxt "piece.camera-obscura.lead"
-msgid "A small hole in the wall of a dark room lets in light from outside, and the view appears on the opposite wall, upside down."
-msgstr "Un forat petit a la paret d'una habitació fosca deixa entrar la llum de fora, i la vista apareix a la paret del davant, cap per avall."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.camera-obscura.how.1"
-msgid "Light travels in straight lines. Every point of the scene outside sends light in all directions, but only a narrow bundle from each point passes the hole, and it lands on its own spot on the far wall. The spots together are the picture. All the lines cross in the hole. So what is high outside lands low, and what lies to one side of the hole lands on the other."
-msgstr "La llum viatja en línia recta. Cada punt de l'escena de fora envia llum en totes direccions, però de cada punt només passa pel forat un feix estret, que cau en un lloc propi de la paret del fons. Tots aquests llocs junts són la imatge. Totes les línies es creuen al forat. Per això el que és amunt a fora cau avall, i el que és a un costat del forat cau a l'altre."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.camera-obscura.how.2"
-msgid "The size of the hole is a compromise. A small hole gives a sharp picture, because each point outside lights only a small spot, but it lets in little light. A larger hole gives a brighter picture and a more blurred one. A hole that is too small blurs the picture again, because light spreads when it passes a very narrow opening."
-msgstr "La mida del forat és un compromís. Un forat petit dona una imatge nítida, perquè cada punt de fora il·lumina només una taca petita, però deixa entrar poca llum. Un forat més gran dona una imatge més clara i més borrosa. Un forat massa petit torna a desdibuixar la imatge, perquè la llum s'escampa quan passa per una obertura molt estreta."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.camera-obscura.how.3"
-msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "Una lent a l'obertura canvia les condicions. L'obertura pot ser ampla, i la lent torna a reunir en un sol punt la llum de cada punt. En un llibre datat el 1568 o el 1569, el venecià Daniele Barbaro va descriure el vidre convex d'unes ulleres de vell posat al forat, i una tapa sobre una part de la lent per fer la imatge més clara."
-
-#: hall-4/camera-obscura
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.camera-obscura.how.4"
-msgid "The Mohist Canons say that the shadow is turned over because the light crosses at a point, travelling like arrows shot from a bow. Early in the eleventh century Ibn al-Haytham, writing in Cairo, described candles set in front of an opening into a dark place: each spot of light they cast appears directly opposite one candle. He also studied the crescent that the sun casts through a small hole during an eclipse. The Latin name means dark chamber. The 1911 Encyclopaedia Britannica says Johannes Kepler was the first to use it."
-msgstr "Els Cànons mohistes diuen que l'ombra es capgira perquè la llum es creua en un punt i viatja com les fletxes disparades amb un arc. A començament del segle XI, Ibn al-Haytham, que escrivia al Caire, va descriure unes espelmes posades davant d'una obertura que dona a un lloc fosc: cada taca de llum que fan apareix just davant d'una espelma. També va estudiar la mitja lluna que el sol projecta per un forat petit durant un eclipsi. El nom llatí vol dir cambra fosca. L'Encyclopaedia Britannica del 1911 diu que Johannes Kepler va ser el primer a fer-lo servir."
-
-#: hall-4/camera-obscura
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.1"
-msgid "Needs no power and has no part that moves or wears out"
-msgstr "No necessita energia i no té cap peça que es mogui o es gasti"
-
-#: hall-4/camera-obscura
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.2"
-msgid "Shows the scene in its own colours and with all its movement"
-msgstr "Mostra l'escena amb els seus colors i amb tot el seu moviment"
-
-#: hall-4/camera-obscura
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.camera-obscura.good.3"
-msgid "Shows near and far things equally sharp when the opening is a bare hole"
-msgstr "Mostra igual de nítid el que és a prop i el que és lluny quan l'obertura és un simple forat"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 1 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.1"
-msgid "Gives a dim picture, because a hole small enough for a sharp picture lets in very little light"
-msgstr "Dona una imatge fosca, perquè un forat prou petit per a una imatge nítida deixa entrar molt poca llum"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 2 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.2"
-msgid "Works only in a darkened room and only while there is light outside"
-msgstr "Només funciona en una habitació enfosquida i mentre a fora hi ha llum"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 3 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.3"
-msgid "Turns the picture upside down"
-msgstr "Capgira la imatge"
-
-#: hall-4/camera-obscura
-#. Where it fails, point 4 of 4. No full stop at the end.
-msgctxt "piece.camera-obscura.bad.4"
-msgid "Keeps nothing: the picture is there only while the light is"
-msgstr "No conserva res: la imatge només hi és mentre hi ha llum"
-
-#: hall-4/camera-obscura
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
-msgstr "El model és una cambra petita de taulons, ennegrida per dins. El forat és a la paret que mira cap a les finestres, i la paret del davant és un full de paper fi. S'hi veu la vista d'aquestes finestres, cap per avall: el cel a baix, la muntanya i la vila a dalt. Des de fora, el model no té el sostre ni la paret lateral més propera, perquè puguis mirar a dins. Prem el botó «Entra-hi» per veure la cambra tancada i fosca. A fora, un disc de llautó gira d'un forat petit a una lent i torna enrere: amb la lent la imatge és més clara i més nítida. Després apaga la llum del dia. La cambra no fa llum, i la imatge se'n va amb el dia. Només queden els llums de la vila, com a petits punts de llum. La lent gira fins al seu lloc i s'hi queda, perquè el forat petit deixaria passar massa poca llum seva."
-
-#: hall-4/camera-obscura
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.camera-obscura.fact"
-msgid "A gap between the leaves of a tree works as the hole of a camera obscura. During a partial eclipse of the sun, the patches of light on the ground under the tree turn into crescents, each one a picture of the sun."
-msgstr "Una escletxa entre les fulles d'un arbre fa de forat d'una cambra obscura. Durant un eclipsi parcial de sol, les taques de llum a terra sota l'arbre es tornen mitges llunes, i cadascuna és una imatge del sol."
-
-#: hall-4/camera-obscura
-#. People section: what Mozi did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.1"
-msgid "Taught in China about 430 BCE, and the Mohist school is named after him. Its later members wrote the Canons, which hold an early account of a picture turned over by a small hole."
-msgstr "Va ensenyar a la Xina cap al 430 aC, i l'escola mohista porta el seu nom. Els seus membres posteriors van escriure els Cànons, que contenen una descripció primerenca d'una imatge capgirada per un forat petit."
-
-#: hall-4/camera-obscura
-#. People section: what Ibn al-Haytham did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.2"
-msgid "Born in Basra about 965, died in Cairo about 1040. In a dark chamber he studied how light passes through an opening, and how the sun in eclipse looks through a small hole."
-msgstr "Nascut a Bàssora cap al 965, mort al Caire cap al 1040. En una cambra fosca va estudiar com passa la llum per una obertura i com es veu el sol en eclipsi a través d'un forat petit."
-
-#: hall-4/camera-obscura
-#. People section: what Gemma Frisius did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.3"
-msgid "Physician and instrument maker. He watched the solar eclipse of 24 January 1544 at Leuven in a darkened room, and described the method in his book of 1545, with a drawing."
-msgstr "Metge i constructor d'instruments. Va observar l'eclipsi de sol del 24 de gener del 1544 a Lovaina en una habitació enfosquida, i va descriure el mètode en el seu llibre del 1545, amb un dibuix."
-
-#: hall-4/camera-obscura
-#. People section: what Daniele Barbaro did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.4"
-msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "Noble venecià. El seu llibre sobre la perspectiva, datat el 1568 o el 1569, descriu una lent d'ulleres posada al forat, i una tapa sobre una part de la lent per fer la imatge més clara."
-
-#: hall-4/camera-obscura
-#. People section: what Johannes Kepler did. The names stand above this line.
-msgctxt "piece.camera-obscura.people.5"
-msgid "The 1911 Encyclopaedia Britannica calls him the first to use the name camera obscura. A letter of 1620 tells of his portable dark tent with a lens, for sketching landscapes."
-msgstr "L'Encyclopaedia Britannica del 1911 diu que va ser el primer a fer servir el nom camera obscura. Una carta del 1620 parla de la seva tenda fosca portàtil amb una lent, per dibuixar paisatges."
-
-#: hall-4/camera-obscura
-#. Note under the People section.
-msgctxt "piece.camera-obscura.note"
-msgid "No inventor is known. The Mohist text speaks of the turned shadow and the crossing light, and does not describe a chamber."
-msgstr "No se'n coneix cap inventor. El text mohista parla de l'ombra capgirada i de la llum que es creua, i no descriu cap cambra."
-
-#: hall-4/camera-obscura
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.camera-obscura.view.inside.label"
-msgid "Step inside"
-msgstr "Entra-hi"
-
-#: hall-4/camera-obscura
-#. Line shown while the visitor is at that place.
-msgctxt "piece.camera-obscura.view.inside.hint"
-msgid "The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above."
-msgstr "La cambra és tancada i fosca. La vista de les finestres és al paper cap per avall: el cel a baix, la vila a dalt."
-
-#: hall-4/camera-obscura
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.camera-obscura.view.hole.label"
-msgid "Go close to the hole"
-msgstr "Acosta't al forat"
-
-#: hall-4/camera-obscura
-#. Line shown while the visitor is at that place.
-msgctxt "piece.camera-obscura.view.hole.hint"
-msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
-msgstr "Un disc de llautó gira entre un forat petit i una lent. La lent té l'obertura més ampla, i per això deixa entrar més llum."
-
-#: hall-4/shadow-play
-#. Name of a piece.
-msgctxt "piece.shadow-play.name"
-msgid "Shadow play"
-msgstr "Teatre d'ombres"
-
-#: hall-4/shadow-play
-#. Other names the piece goes by.
-msgctxt "piece.shadow-play.aka"
-msgid "Shadow theatre, shadow puppets"
-msgstr "Ombres xineses, titelles d'ombra"
-
-#: hall-4/shadow-play
-#. The date of the piece, as its label gives it.
-msgctxt "piece.shadow-play.yearText"
-msgid "about 1000 CE or earlier"
-msgstr "cap a l'any 1000 o abans"
-
-#: hall-4/shadow-play
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.shadow-play.origin"
-msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
-msgstr "Documentat a Java i a la Xina fa uns mil anys. On va començar, i si és gaire més antic, no és clar. No se'n coneix cap inventor"
-
-#: hall-4/shadow-play
-#. Where this kind of display stands today.
-msgctxt "piece.shadow-play.statusNote"
-msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
-msgstr "Avui es representa a Indonèsia, la Xina, Turquia i altres països. La UNESCO té inscrits el wayang, el teatre d'ombres xinès i el Karagöz com a patrimoni cultural immaterial."
-
-#: hall-4/shadow-play
-#. First sentence of the label.
-msgctxt "piece.shadow-play.lead"
-msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
-msgstr "Una làmpada il·lumina per darrere una pantalla de tela, i unes figures planes que s'aguanten entre totes dues fan les ombres que mira el públic."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.shadow-play.how.1"
-msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
-msgstr "La pantalla és una tela fina tibada en un bastidor, i darrere hi crema una sola làmpada. El titellaire aguanta unes figures planes amb varetes entre la làmpada i la tela. On una figura tapa la llum, la tela queda fosca, i el públic de l'altra banda en veu el contorn. Els forats tallats a la figura deixen passar la llum i dibuixen un ull, una ploma o el dibuix d'un vestit amb línies clares."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.shadow-play.how.2"
-msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
-msgstr "La distància fa la resta. Una figura arrambada a la tela fa una ombra de la seva mida i de vora nítida. Com més lluny és de la tela, més gran és l'ombra. La vora també s'estova, perquè una flama no és un punt: al costat de l'ombra plena hi ha una franja on encara arriba una part de la flama. A més, la flama es mou, i per això les ombres no estan mai del tot quietes."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.shadow-play.how.3"
-msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
-msgstr "A Java i a Bali aquest teatre es diu wayang kulit. Les figures són de pell de búfal, calades i pintades, i un sol titellaire, el dalang, les mou totes a la llum d'una làmpada d'oli de coco, que avui sol ser elèctrica. Les figures xineses es tallen en cuir o en paper de colors i tenen de dotze a vint-i-quatre articulacions. Al teatre turc, que porta el nom del seu heroi, Karagöz, la pell es treballa fins que deixa passar la llum i després es pinta, i per això les ombres tenen color."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.shadow-play.how.4"
-msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
-msgstr "On va començar i quina edat té no és clar. Una enciclopèdia assenyala la Xina i les illes de Java i Bali com a llocs probables. Una altra assenyala l'Índia, o l'Àsia Central i la Xina, fa més de dos mil anys. El que consta és posterior. Un poema javanès del segle XI descriu una figura d'ombra de cuir, i la primera menció clara a la Xina és de la dinastia Song del Nord, del 960 al 1127. Els textos més antics que es conserven del teatre d'ombres àrab són tres obres d'Ibn Daniyal, que es va establir al Caire i va morir cap al 1311. Es diu que el Karagöz es va representar per primera vegada a Egipte davant del soldà otomà Selim I, que va regnar del 1512 al 1520."
-
-#: hall-4/shadow-play
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.1"
-msgid "Needs only a lamp, a cloth and figures that one person can carry"
-msgstr "Només necessita una làmpada, una tela i unes figures que una sola persona pot portar"
-
-#: hall-4/shadow-play
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.2"
-msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
-msgstr "Canvia la mida d'una figura en un instant, movent-la entre la tela i la làmpada"
-
-#: hall-4/shadow-play
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.3"
-msgid "Lets one performer work a whole cast of figures"
-msgstr "Permet que un sol intèrpret mogui tot un repartiment de figures"
-
-#: hall-4/shadow-play
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.1"
-msgid "Shows outlines only: whatever is not cut through the figure is not seen"
-msgstr "Només mostra contorns: el que no està tallat a la figura no es veu"
-
-#: hall-4/shadow-play
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.2"
-msgid "Needs darkness on the side of the audience"
-msgstr "Necessita foscor al costat del públic"
-
-#: hall-4/shadow-play
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.3"
-msgid "Depends on a living performer, and has to compete with television and video for its audience"
-msgstr "Depèn d'un intèrpret viu, i ha de competir amb la televisió i el vídeo pel seu públic"
-
-#: hall-4/shadow-play
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. From the front you see only their shadows. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. By day the shadows are pale, so switch the daylight off. Then press the Go behind the screen button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "El model mostra una pantalla de tela en un bastidor de fusta, amb una làmpada d'oli penjada al darrere. Tres figures planes s'aguanten amb varetes entre la làmpada i la tela: un arbre, un cérvol i un ocell. Des de davant només en veus les ombres. L'arbre i el cérvol estan arrambats a la tela, i per això fan ombres nítides. L'ocell passa arran de la tela i després torna pel costat de la làmpada: la seva ombra es fa gran i tova, i el cérvol aixeca el cap. Fixa't com les vores tremolen amb la flama. De dia les ombres són pàl·lides, de manera que apaga la llum del dia. Després prem el botó «Ves darrere la pantalla» per veure les figures mateixes, calades i pintades. Cada minut l'iris es tanca, apareix un cartell en record de Lotte Reiniger, i s'hi representa un segon acte en cartró negre sota una llum blava, com les còpies virades de la seva època mostraven la nit."
-
-#: hall-4/shadow-play
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.shadow-play.fact"
-msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
-msgstr "A Java la làmpada té nom propi, blencong, i també qui la cuida: un ajudant d'escena vigila la flama perquè les ombres de la pantalla es vegin clares. En moltes representacions d'avui la llum elèctrica n'ha ocupat el lloc."
-
-#: hall-4/shadow-play
-#. People section: what Ibn Daniyal did. The names stand above this line.
-msgctxt "piece.shadow-play.people.1"
-msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
-msgstr "Metge d'ulls, nascut a Mossul el 1248. Es va establir al Caire i hi va escriure tres obres per al teatre d'ombres. Un estudi publicat a Muqarnas les considera les úniques obres teatrals d'aquella època que es conserven per escrit."
-
-#: hall-4/shadow-play
-#. People section: what François Dominique Séraphin did. The names stand above this line.
-msgctxt "piece.shadow-play.people.2"
-msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
-msgstr "Va obrir un teatre d'ombres a Versalles i el va traslladar a París el 1784, tot i que Britannica el situa a París des del 1776. Les seves obres franceses s'anunciaven com a ombres chinoises, ombres xineses, un nom comercial."
-
-#: hall-4/shadow-play
-#. People section: what Henri Rivière did. The names stand above this line.
-msgctxt "piece.shadow-play.people.3"
-msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
-msgstr "Va treballar amb fins a vint ajudants en els espectacles d'ombres del cabaret Le Chat Noir de París, que en va presentar 45 entre el 1885 i el 1896. Des del 1887 les figures eren de zinc."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.4"
-msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
-msgstr "A Alemanya va dirigir Les aventures del príncep Ahmed (1926), el llargmetratge d'animació més antic que es conserva, amb figures de cartró negre i plom i membres units amb frontisses de filferro."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
-msgid "The second act on this cloth is cut in her manner."
-msgstr "El segon acte d'aquesta tela està retallat a la seva manera."
-
-#: hall-4/shadow-play
-#. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.6"
-msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
-msgstr "Artista nord-americana, coneguda per les siluetes retallades en paper negre. Des del 2004 fa pel·lícules en què uns titelles articulats de paper, moguts a mà amb varetes, representen històries de l'esclavitud als Estats Units."
-
-#: hall-4/shadow-play
-#. Note under the People section.
-msgctxt "piece.shadow-play.note"
-msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
-msgstr "No consta cap inventor del wayang, del teatre d'ombres xinès ni del Karagöz. A Java l'ofici s'ha transmès dins de famílies de titellaires, músics i constructors de figures."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.audience.label"
-msgid "Sit with the audience"
-msgstr "Seu amb el públic"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.audience.hint"
-msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
-msgstr "A aquesta banda només hi arriben ombres. Arrambada a la tela, una figura és petita i nítida. Prop de la làmpada creix i es desdibuixa."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.behind.label"
-msgid "Sit by the puppeteer"
-msgstr "Seu al costat del titellaire"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.behind.hint"
-msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
-msgstr "Una part del públic seia en aquest costat, mirant el titellaire, el llum i les figures pintades."
-
 #: hall-4/magic-lantern
 #. Name of a piece.
 msgctxt "piece.magic-lantern.name"
@@ -8296,6 +7972,168 @@ msgstr "Acosta't a la diapositiva"
 msgctxt "piece.magic-lantern.view.slide.hint"
 msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
 msgstr "La diapositiva és pintada petita i cap per avall. La lent la posa del dret i la fa gran al llençol."
+
+#: hall-4/eidophor
+#. Name of a piece.
+msgctxt "piece.eidophor.name"
+msgid "Eidophor"
+msgstr "Eidophor"
+
+#: hall-4/eidophor
+#. Other names the piece goes by.
+msgctxt "piece.eidophor.aka"
+msgid "Oil film projector"
+msgstr "Projector de pel·lícula d'oli"
+
+#: hall-4/eidophor
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.eidophor.origin"
+msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
+msgstr "Fritz Fischer, ETH Zuric, Suïssa. Primer prototip en funcionament el 1944"
+
+#: hall-4/eidophor
+#. Where this kind of display stands today.
+msgctxt "piece.eidophor.statusNote"
+msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
+msgstr "Es va fer servir en pantalles de pavellons i en sales de control fins que els projectors de cristall líquid i de micromiralls el van substituir a la dècada del 1990."
+
+#: hall-4/eidophor
+#. First sentence of the label.
+msgctxt "piece.eidophor.lead"
+msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
+msgstr "L'Eidophor, un projector de televisió prou lluminós per a una pantalla de cinema, feia servir un feix d'electrons per escriure ondulacions en una pel·lícula d'oli."
+
+#: hall-4/eidophor
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.eidophor.how.1"
+msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
+msgstr "Una làmpada potent il·lumina una reixa de barres emmirallades. Les barres reflecteixen la llum cap avall, sobre un mirall que gira lentament i que porta una capa fina d'oli. Si l'oli és llis, la llum torna directament a les barres i no surt mai de la màquina."
+
+#: hall-4/eidophor
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.eidophor.how.2"
+msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
+msgstr "Un feix d'electrons escombra l'oli i hi deixa un patró de càrrega elèctrica, que ondula la superfície. L'oli ondulat desvia una mica la llum. De tornada, aquesta llum passa entre les barres, travessa la lent i arriba a la pantalla. Com més fonda és l'ondulació, més brillant és el punt."
+
+#: hall-4/eidophor
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.1"
+msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
+msgstr "Treu la brillantor d'una làmpada, i no d'un tub luminescent, i en té prou per a un cinema o un estadi"
+
+#: hall-4/eidophor
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.2"
+msgid "Was decades ahead of any alternative for large-screen video"
+msgstr "Va anar dècades per davant de qualsevol alternativa per al vídeo en pantalla gran"
+
+#: hall-4/eidophor
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.1"
+msgid "Was the size of a wardrobe and needed a vacuum pump"
+msgstr "Era gros com un armari i necessitava una bomba de buit"
+
+#: hall-4/eidophor
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.2"
+msgid "Needed engineers to set it up, and industrial three-phase power"
+msgstr "Necessitava enginyers per posar-lo a punt, i corrent trifàsic industrial"
+
+#: hall-4/eidophor
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.3"
+msgid "Showed any dust or contamination in the oil on the screen"
+msgstr "Qualsevol pols o brutícia de l'oli es veia a la pantalla"
+
+#: hall-4/eidophor
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.eidophor.look"
+msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
+msgstr "El model mostra la màquina sense les tapes. Segueix la llum des de la caixa de la làmpada, a l'esquerra, fins a les barres. Baixa fins al plat d'oli, que gira sota una campana de vidre, i torna a pujar per la lent. Després el mirall de dalt l'envia a la pantalla petita."
+
+#: hall-4/eidophor
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.eidophor.fact"
+msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
+msgstr "Tres Eidophor treballaven darrere les grans pantalles de la sala de control de les missions Apol·lo a Houston. La NASA els descriu com el mitjà principal per posar vídeo a la pantalla gran que tenien al davant els controladors de vol."
+
+#: hall-4/eidophor
+#. People section: what Fritz Fischer did. The names stand above this line.
+msgctxt "piece.eidophor.people.1"
+msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
+msgstr "Va sol·licitar una patent del projector a l'ETH de Zuric el novembre del 1939. Un relat del 1953 situa el primer prototip en funcionament el 1944."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.screen.label"
+msgid "Watch the screen"
+msgstr "Mira la pantalla"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.screen.hint"
+msgid "The audience saw only this: a television picture bright enough for a large hall."
+msgstr "El públic només veia això: una imatge de televisió prou brillant per a una sala gran."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.oil.label"
+msgid "Go close to the oil"
+msgstr "Acosta't a l'oli"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.oil.hint"
+msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
+msgstr "Una pel·lícula d'oli sobre un mirall que gira. El feix d'electrons hi fa sots, i només la llum que un sot desvia passa entre les barres."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.prototype.caption"
+msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
+msgstr "El segon prototip del projector de televisió de gran pantalla Eidophor, cap al 1948. La fitxa de la biblioteca de l'ETH enumera el tub d'imatge, el casset Eidophor, l'òptica schlieren, una bomba d'alt buit i una màquina de refrigeració."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.prototype.alt"
+msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
+msgstr "Fotografia en blanc i negre d'una màquina que omple una sala: armaris d'electrònica a l'esquerra, tubs, bombes i indicadors a la dreta, i una columna alta al mig."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.mission-control.caption"
+msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
+msgstr "El control de missió a Houston el 22 de juliol del 1969, durant el retorn de l'Apol·lo 11. La pàgina de l'arxiu identifica la gran imatge del davant de la sala com una pantalla Eidophor."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.mission-control.alt"
+msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
+msgstr "Una sala de control en penombra. Els controladors de vol, vistos d'esquena, seuen davant de consoles amb pantalles petites, de cara a una paret on una gran imatge projectada mostra figures a la Lluna."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.machine.caption"
+msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
+msgstr "Un projector Eidophor amb la font d'alimentació i l'objectiu de projecció, vist de costat. Un panell és obert i deixa veure l'interior."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.machine.alt"
+msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
+msgstr "Un armari alt de color gris blavós amb el rètol Eidophor, un tauler de control amb interruptors i mesuradors, un compartiment obert i un gran objectiu negre arran de terra."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.patent-1.caption"
+msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
+msgstr "L'Eidophor, de la patent nord-americana de Fritz Fischer del 1945. Un feix d'electrons escriu sobre una pel·lícula de líquid que un plat giratori s'emporta, i la llum d'un llum travessa aquesta pel·lícula camí de la pantalla."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.patent-1.alt"
+msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
+msgstr "Dibuixos de línies: un recipient de vidre amb dos canons d'electrons inclinats sobre un plat rodó, un trajecte de llum que hi puja fins a un mirall i una pantalla, i un plat giratori."
 
 #: hall-4/liquid-crystal
 #. Name of a piece.
@@ -8458,6 +8296,180 @@ msgstr "La cel·la amb torsió, de la patent de James Fergason del 1973. La sego
 msgctxt "piece.liquid-crystal.media.patent-1.alt"
 msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
 msgstr "Dibuixos de línies: una cel·la en secció connectada a una bateria, dues plaques ratllades en direccions encreuades, i una cel·la quadrada entre dos discos davant d'una font de llum."
+
+#: hall-4/camera-obscura
+#. Name of a piece.
+msgctxt "piece.camera-obscura.name"
+msgid "Camera obscura"
+msgstr "Cambra obscura"
+
+#: hall-4/camera-obscura
+#. Other names the piece goes by.
+msgctxt "piece.camera-obscura.aka"
+msgid "Dark chamber, pinhole image"
+msgstr "Cambra fosca, imatge estenopeica"
+
+#: hall-4/camera-obscura
+#. The date of the piece, as its label gives it.
+msgctxt "piece.camera-obscura.yearText"
+msgid "about 300 BCE"
+msgstr "cap al 300 aC"
+
+#: hall-4/camera-obscura
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.camera-obscura.origin"
+msgid "One of the earliest known accounts is in the Mohist Canons, compiled in China, by one dating between the late fourth and the middle of the third century BCE. No inventor is known"
+msgstr "Una de les descripcions més antigues que es coneixen és als Cànons mohistes, compilats a la Xina, segons una de les datacions entre finals del segle IV i mitjan segle III aC. No se'n coneix cap inventor"
+
+#: hall-4/camera-obscura
+#. Where this kind of display stands today.
+msgctxt "piece.camera-obscura.statusNote"
+msgid "Built today as a school science project and used by artists. The photographic camera descends from it."
+msgstr "Avui es construeix com a experiment de ciències a l'escola i la fan servir artistes. La càmera fotogràfica en descendeix."
+
+#: hall-4/camera-obscura
+#. First sentence of the label.
+msgctxt "piece.camera-obscura.lead"
+msgid "A small hole in the wall of a dark room lets in light from outside, and the view appears on the opposite wall, upside down."
+msgstr "Un forat petit a la paret d'una habitació fosca deixa entrar la llum de fora, i la vista apareix a la paret del davant, cap per avall."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.camera-obscura.how.1"
+msgid "Light travels in straight lines. Every point of the scene outside sends light in all directions, but only a narrow bundle from each point passes the hole, and it lands on its own spot on the far wall. The spots together are the picture. All the lines cross in the hole. So what is high outside lands low, and what lies to one side of the hole lands on the other."
+msgstr "La llum viatja en línia recta. Cada punt de l'escena de fora envia llum en totes direccions, però de cada punt només passa pel forat un feix estret, que cau en un lloc propi de la paret del fons. Tots aquests llocs junts són la imatge. Totes les línies es creuen al forat. Per això el que és amunt a fora cau avall, i el que és a un costat del forat cau a l'altre."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.camera-obscura.how.2"
+msgid "The size of the hole is a compromise. A small hole gives a sharp picture, because each point outside lights only a small spot, but it lets in little light. A larger hole gives a brighter picture and a more blurred one. A hole that is too small blurs the picture again, because light spreads when it passes a very narrow opening."
+msgstr "La mida del forat és un compromís. Un forat petit dona una imatge nítida, perquè cada punt de fora il·lumina només una taca petita, però deixa entrar poca llum. Un forat més gran dona una imatge més clara i més borrosa. Un forat massa petit torna a desdibuixar la imatge, perquè la llum s'escampa quan passa per una obertura molt estreta."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.camera-obscura.how.3"
+msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
+msgstr "Una lent a l'obertura canvia les condicions. L'obertura pot ser ampla, i la lent torna a reunir en un sol punt la llum de cada punt. En un llibre datat el 1568 o el 1569, el venecià Daniele Barbaro va descriure el vidre convex d'unes ulleres de vell posat al forat, i una tapa sobre una part de la lent per fer la imatge més clara."
+
+#: hall-4/camera-obscura
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.camera-obscura.how.4"
+msgid "The Mohist Canons say that the shadow is turned over because the light crosses at a point, travelling like arrows shot from a bow. Early in the eleventh century Ibn al-Haytham, writing in Cairo, described candles set in front of an opening into a dark place: each spot of light they cast appears directly opposite one candle. He also studied the crescent that the sun casts through a small hole during an eclipse. The Latin name means dark chamber. The 1911 Encyclopaedia Britannica says Johannes Kepler was the first to use it."
+msgstr "Els Cànons mohistes diuen que l'ombra es capgira perquè la llum es creua en un punt i viatja com les fletxes disparades amb un arc. A començament del segle XI, Ibn al-Haytham, que escrivia al Caire, va descriure unes espelmes posades davant d'una obertura que dona a un lloc fosc: cada taca de llum que fan apareix just davant d'una espelma. També va estudiar la mitja lluna que el sol projecta per un forat petit durant un eclipsi. El nom llatí vol dir cambra fosca. L'Encyclopaedia Britannica del 1911 diu que Johannes Kepler va ser el primer a fer-lo servir."
+
+#: hall-4/camera-obscura
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.1"
+msgid "Needs no power and has no part that moves or wears out"
+msgstr "No necessita energia i no té cap peça que es mogui o es gasti"
+
+#: hall-4/camera-obscura
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.2"
+msgid "Shows the scene in its own colours and with all its movement"
+msgstr "Mostra l'escena amb els seus colors i amb tot el seu moviment"
+
+#: hall-4/camera-obscura
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.camera-obscura.good.3"
+msgid "Shows near and far things equally sharp when the opening is a bare hole"
+msgstr "Mostra igual de nítid el que és a prop i el que és lluny quan l'obertura és un simple forat"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.1"
+msgid "Gives a dim picture, because a hole small enough for a sharp picture lets in very little light"
+msgstr "Dona una imatge fosca, perquè un forat prou petit per a una imatge nítida deixa entrar molt poca llum"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.2"
+msgid "Works only in a darkened room and only while there is light outside"
+msgstr "Només funciona en una habitació enfosquida i mentre a fora hi ha llum"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.3"
+msgid "Turns the picture upside down"
+msgstr "Capgira la imatge"
+
+#: hall-4/camera-obscura
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.camera-obscura.bad.4"
+msgid "Keeps nothing: the picture is there only while the light is"
+msgstr "No conserva res: la imatge només hi és mentre hi ha llum"
+
+#: hall-4/camera-obscura
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.camera-obscura.look"
+msgid "This is a dark room with a small hole in one wall. On the wall opposite lies the view outside, upside down: the sky at the bottom, the ground at the top. In the hall, that view is the hall itself. On the page of the piece it is the mountain and the town, and there the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only what gives its own light stays, such as the lamps of the town. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "Això és una cambra fosca amb un forat petit en una paret. A la paret del davant hi ha la vista de fora, cap per avall: el cel a baix, el terra a dalt. A la sala, aquesta vista és la sala mateixa. A la pàgina de la peça són la muntanya i la vila, i allà el model no té el sostre ni la paret lateral més propera, perquè puguis mirar a dins. Prem el botó «Entra-hi» per veure la cambra tancada i fosca. Un disc de llautó gira d'un forat petit a una lent i torna enrere: amb la lent la imatge és més clara i més nítida. Després apaga la llum del dia. La cambra no fa llum, i la imatge se'n va amb el dia. Només queda el que fa llum pròpia, com els llums de la vila. La lent gira fins al seu lloc i s'hi queda, perquè el forat petit deixaria passar massa poca llum seva."
+
+#: hall-4/camera-obscura
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.camera-obscura.fact"
+msgid "A gap between the leaves of a tree works as the hole of a camera obscura. During a partial eclipse of the sun, the patches of light on the ground under the tree turn into crescents, each one a picture of the sun."
+msgstr "Una escletxa entre les fulles d'un arbre fa de forat d'una cambra obscura. Durant un eclipsi parcial de sol, les taques de llum a terra sota l'arbre es tornen mitges llunes, i cadascuna és una imatge del sol."
+
+#: hall-4/camera-obscura
+#. People section: what Mozi did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.1"
+msgid "Taught in China about 430 BCE, and the Mohist school is named after him. Its later members wrote the Canons, which hold an early account of a picture turned over by a small hole."
+msgstr "Va ensenyar a la Xina cap al 430 aC, i l'escola mohista porta el seu nom. Els seus membres posteriors van escriure els Cànons, que contenen una descripció primerenca d'una imatge capgirada per un forat petit."
+
+#: hall-4/camera-obscura
+#. People section: what Ibn al-Haytham did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.2"
+msgid "Born in Basra about 965, died in Cairo about 1040. In a dark chamber he studied how light passes through an opening, and how the sun in eclipse looks through a small hole."
+msgstr "Nascut a Bàssora cap al 965, mort al Caire cap al 1040. En una cambra fosca va estudiar com passa la llum per una obertura i com es veu el sol en eclipsi a través d'un forat petit."
+
+#: hall-4/camera-obscura
+#. People section: what Gemma Frisius did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.3"
+msgid "Physician and instrument maker. He watched the solar eclipse of 24 January 1544 at Leuven in a darkened room, and described the method in his book of 1545, with a drawing."
+msgstr "Metge i constructor d'instruments. Va observar l'eclipsi de sol del 24 de gener del 1544 a Lovaina en una habitació enfosquida, i va descriure el mètode en el seu llibre del 1545, amb un dibuix."
+
+#: hall-4/camera-obscura
+#. People section: what Daniele Barbaro did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.4"
+msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
+msgstr "Noble venecià. El seu llibre sobre la perspectiva, datat el 1568 o el 1569, descriu una lent d'ulleres posada al forat, i una tapa sobre una part de la lent per fer la imatge més clara."
+
+#: hall-4/camera-obscura
+#. People section: what Johannes Kepler did. The names stand above this line.
+msgctxt "piece.camera-obscura.people.5"
+msgid "The 1911 Encyclopaedia Britannica calls him the first to use the name camera obscura. A letter of 1620 tells of his portable dark tent with a lens, for sketching landscapes."
+msgstr "L'Encyclopaedia Britannica del 1911 diu que va ser el primer a fer servir el nom camera obscura. Una carta del 1620 parla de la seva tenda fosca portàtil amb una lent, per dibuixar paisatges."
+
+#: hall-4/camera-obscura
+#. Note under the People section.
+msgctxt "piece.camera-obscura.note"
+msgid "No inventor is known. The Mohist text speaks of the turned shadow and the crossing light, and does not describe a chamber."
+msgstr "No se'n coneix cap inventor. El text mohista parla de l'ombra capgirada i de la llum que es creua, i no descriu cap cambra."
+
+#: hall-4/camera-obscura
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.camera-obscura.view.inside.label"
+msgid "Step inside"
+msgstr "Entra-hi"
+
+#: hall-4/camera-obscura
+#. Line shown while the visitor is at that place.
+msgctxt "piece.camera-obscura.view.inside.hint"
+msgid "The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above."
+msgstr "La cambra és tancada i fosca. La vista de fora és a la paret cap per avall: el cel a baix, el terra a dalt."
+
+#: hall-4/camera-obscura
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.camera-obscura.view.hole.label"
+msgid "Go close to the hole"
+msgstr "Acosta't al forat"
+
+#: hall-4/camera-obscura
+#. Line shown while the visitor is at that place.
+msgctxt "piece.camera-obscura.view.hole.hint"
+msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
+msgstr "Un disc de llautó gira entre un forat petit i una lent. La lent té l'obertura més ampla, i per això deixa entrar més llum."
 
 #: hall-4/hidden-lcd
 #. Name of a piece.
@@ -8831,6 +8843,180 @@ msgctxt "piece.micromirror.media.patent-1.alt"
 msgid "Three line drawings of one square plate with four small holes, joined to its frame at a corner: in perspective over a hollow, in cross-section, and from above."
 msgstr "Tres dibuixos de línies d'una placa quadrada amb quatre foradets, unida al marc per un cantó: en perspectiva sobre un buit, en secció i des de dalt."
 
+#: hall-4/shadow-play
+#. Name of a piece.
+msgctxt "piece.shadow-play.name"
+msgid "Shadow play"
+msgstr "Teatre d'ombres"
+
+#: hall-4/shadow-play
+#. Other names the piece goes by.
+msgctxt "piece.shadow-play.aka"
+msgid "Shadow theatre, shadow puppets"
+msgstr "Ombres xineses, titelles d'ombra"
+
+#: hall-4/shadow-play
+#. The date of the piece, as its label gives it.
+msgctxt "piece.shadow-play.yearText"
+msgid "about 1000 CE or earlier"
+msgstr "cap a l'any 1000 o abans"
+
+#: hall-4/shadow-play
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.shadow-play.origin"
+msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
+msgstr "Documentat a Java i a la Xina fa uns mil anys. On va començar, i si és gaire més antic, no és clar. No se'n coneix cap inventor"
+
+#: hall-4/shadow-play
+#. Where this kind of display stands today.
+msgctxt "piece.shadow-play.statusNote"
+msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
+msgstr "Avui es representa a Indonèsia, la Xina, Turquia i altres països. La UNESCO té inscrits el wayang, el teatre d'ombres xinès i el Karagöz com a patrimoni cultural immaterial."
+
+#: hall-4/shadow-play
+#. First sentence of the label.
+msgctxt "piece.shadow-play.lead"
+msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
+msgstr "Una làmpada il·lumina per darrere una pantalla de tela, i unes figures planes que s'aguanten entre totes dues fan les ombres que mira el públic."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.shadow-play.how.1"
+msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
+msgstr "La pantalla és una tela fina tibada en un bastidor, i darrere hi crema una sola làmpada. El titellaire aguanta unes figures planes amb varetes entre la làmpada i la tela. On una figura tapa la llum, la tela queda fosca, i el públic de l'altra banda en veu el contorn. Els forats tallats a la figura deixen passar la llum i dibuixen un ull, una ploma o el dibuix d'un vestit amb línies clares."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.shadow-play.how.2"
+msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
+msgstr "La distància fa la resta. Una figura arrambada a la tela fa una ombra de la seva mida i de vora nítida. Com més lluny és de la tela, més gran és l'ombra. La vora també s'estova, perquè una flama no és un punt: al costat de l'ombra plena hi ha una franja on encara arriba una part de la flama. A més, la flama es mou, i per això les ombres no estan mai del tot quietes."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.shadow-play.how.3"
+msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
+msgstr "A Java i a Bali aquest teatre es diu wayang kulit. Les figures són de pell de búfal, calades i pintades, i un sol titellaire, el dalang, les mou totes a la llum d'una làmpada d'oli de coco, que avui sol ser elèctrica. Les figures xineses es tallen en cuir o en paper de colors i tenen de dotze a vint-i-quatre articulacions. Al teatre turc, que porta el nom del seu heroi, Karagöz, la pell es treballa fins que deixa passar la llum i després es pinta, i per això les ombres tenen color."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.shadow-play.how.4"
+msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
+msgstr "On va començar i quina edat té no és clar. Una enciclopèdia assenyala la Xina i les illes de Java i Bali com a llocs probables. Una altra assenyala l'Índia, o l'Àsia Central i la Xina, fa més de dos mil anys. El que consta és posterior. Un poema javanès del segle XI descriu una figura d'ombra de cuir, i la primera menció clara a la Xina és de la dinastia Song del Nord, del 960 al 1127. Els textos més antics que es conserven del teatre d'ombres àrab són tres obres d'Ibn Daniyal, que es va establir al Caire i va morir cap al 1311. Es diu que el Karagöz es va representar per primera vegada a Egipte davant del soldà otomà Selim I, que va regnar del 1512 al 1520."
+
+#: hall-4/shadow-play
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.1"
+msgid "Needs only a lamp, a cloth and figures that one person can carry"
+msgstr "Només necessita una làmpada, una tela i unes figures que una sola persona pot portar"
+
+#: hall-4/shadow-play
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.2"
+msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
+msgstr "Canvia la mida d'una figura en un instant, movent-la entre la tela i la làmpada"
+
+#: hall-4/shadow-play
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.3"
+msgid "Lets one performer work a whole cast of figures"
+msgstr "Permet que un sol intèrpret mogui tot un repartiment de figures"
+
+#: hall-4/shadow-play
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.1"
+msgid "Shows outlines only: whatever is not cut through the figure is not seen"
+msgstr "Només mostra contorns: el que no està tallat a la figura no es veu"
+
+#: hall-4/shadow-play
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.2"
+msgid "Needs darkness on the side of the audience"
+msgstr "Necessita foscor al costat del públic"
+
+#: hall-4/shadow-play
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.3"
+msgid "Depends on a living performer, and has to compete with television and video for its audience"
+msgstr "Depèn d'un intèrpret viu, i ha de competir amb la televisió i el vídeo pel seu públic"
+
+#: hall-4/shadow-play
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.shadow-play.look"
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "El model mostra una pantalla de tela en un bastidor de fusta, amb una làmpada d'oli penjada al darrere. Tres figures planes s'aguanten amb varetes entre la làmpada i la tela: un arbre, un cérvol i un ocell. La resta de personatges espera en fileres a banda i banda, i el titellaire seu sota la làmpada. Des de davant només veus les ombres de les figures. L'arbre i el cérvol estan arrambats a la tela, i per això fan ombres nítides. L'ocell passa arran de la tela i després torna pel costat de la làmpada: la seva ombra es fa gran i tova, i el cérvol aixeca el cap. Fixa't com les vores tremolen amb la flama. Si la llum del dia fa pàl·lides les ombres, apaga-la. Després prem el botó «Seu al costat del titellaire» per veure les figures mateixes, calades i pintades. Cada minut l'iris es tanca, apareix un cartell en record de Lotte Reiniger, i s'hi representa un segon acte en cartró negre sota una llum blava, com les còpies virades de la seva època mostraven la nit."
+
+#: hall-4/shadow-play
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.shadow-play.fact"
+msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
+msgstr "A Java la làmpada té nom propi, blencong, i també qui la cuida: un ajudant d'escena vigila la flama perquè les ombres de la pantalla es vegin clares. En moltes representacions d'avui la llum elèctrica n'ha ocupat el lloc."
+
+#: hall-4/shadow-play
+#. People section: what Ibn Daniyal did. The names stand above this line.
+msgctxt "piece.shadow-play.people.1"
+msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
+msgstr "Metge d'ulls, nascut a Mossul el 1248. Es va establir al Caire i hi va escriure tres obres per al teatre d'ombres. Un estudi publicat a Muqarnas les considera les úniques obres teatrals d'aquella època que es conserven per escrit."
+
+#: hall-4/shadow-play
+#. People section: what François Dominique Séraphin did. The names stand above this line.
+msgctxt "piece.shadow-play.people.2"
+msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
+msgstr "Va obrir un teatre d'ombres a Versalles i el va traslladar a París el 1784, tot i que Britannica el situa a París des del 1776. Les seves obres franceses s'anunciaven com a ombres chinoises, ombres xineses, un nom comercial."
+
+#: hall-4/shadow-play
+#. People section: what Henri Rivière did. The names stand above this line.
+msgctxt "piece.shadow-play.people.3"
+msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
+msgstr "Va treballar amb fins a vint ajudants en els espectacles d'ombres del cabaret Le Chat Noir de París, que en va presentar 45 entre el 1885 i el 1896. Des del 1887 les figures eren de zinc."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.4"
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "A Alemanya va dirigir Les aventures del príncep Ahmed (1926), el llargmetratge d'animació més antic que es conserva, amb figures de cartró negre i plom i membres units amb frontisses de filferro."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "El segon acte d'aquesta tela està retallat a la seva manera."
+
+#: hall-4/shadow-play
+#. People section: what Kara Walker did. The names stand above this line.
+msgctxt "piece.shadow-play.people.6"
+msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
+msgstr "Artista nord-americana, coneguda per les siluetes retallades en paper negre. Des del 2004 fa pel·lícules en què uns titelles articulats de paper, moguts a mà amb varetes, representen històries de l'esclavitud als Estats Units."
+
+#: hall-4/shadow-play
+#. Note under the People section.
+msgctxt "piece.shadow-play.note"
+msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
+msgstr "No consta cap inventor del wayang, del teatre d'ombres xinès ni del Karagöz. A Java l'ofici s'ha transmès dins de famílies de titellaires, músics i constructors de figures."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.audience.label"
+msgid "Sit with the audience"
+msgstr "Seu amb el públic"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.audience.hint"
+msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
+msgstr "A aquesta banda només hi arriben ombres. Arrambada a la tela, una figura és petita i nítida. Prop de la làmpada creix i es desdibuixa."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.behind.label"
+msgid "Sit by the puppeteer"
+msgstr "Seu al costat del titellaire"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.behind.hint"
+msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
+msgstr "Una part del públic seia en aquest costat, mirant el titellaire, el llum i les figures pintades."
+
 #: hall-4/lcos
 #. Name of a piece.
 msgctxt "piece.lcos.name"
@@ -8956,168 +9142,6 @@ msgstr "La vàlvula de llum de cristall líquid de Hughes en secció, d'una pate
 msgctxt "piece.lcos.media.patent-1.alt"
 msgid "Cross-section of a thick sandwich of hatched layers round a central fluid layer. Arrows point in from the right, and double-headed arrows stand on the left."
 msgstr "Secció d'un sandvitx gruixut de capes ratllades al voltant d'una capa central de fluid. Unes fletxes entren per la dreta, i a l'esquerra hi ha fletxes de doble punta."
-
-#: hall-4/eidophor
-#. Name of a piece.
-msgctxt "piece.eidophor.name"
-msgid "Eidophor"
-msgstr "Eidophor"
-
-#: hall-4/eidophor
-#. Other names the piece goes by.
-msgctxt "piece.eidophor.aka"
-msgid "Oil film projector"
-msgstr "Projector de pel·lícula d'oli"
-
-#: hall-4/eidophor
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.eidophor.origin"
-msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
-msgstr "Fritz Fischer, ETH Zuric, Suïssa. Primer prototip en funcionament el 1944"
-
-#: hall-4/eidophor
-#. Where this kind of display stands today.
-msgctxt "piece.eidophor.statusNote"
-msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
-msgstr "Es va fer servir en pantalles de pavellons i en sales de control fins que els projectors de cristall líquid i de micromiralls el van substituir a la dècada del 1990."
-
-#: hall-4/eidophor
-#. First sentence of the label.
-msgctxt "piece.eidophor.lead"
-msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
-msgstr "L'Eidophor, un projector de televisió prou lluminós per a una pantalla de cinema, feia servir un feix d'electrons per escriure ondulacions en una pel·lícula d'oli."
-
-#: hall-4/eidophor
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.eidophor.how.1"
-msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
-msgstr "Una làmpada potent il·lumina una reixa de barres emmirallades. Les barres reflecteixen la llum cap avall, sobre un mirall que gira lentament i que porta una capa fina d'oli. Si l'oli és llis, la llum torna directament a les barres i no surt mai de la màquina."
-
-#: hall-4/eidophor
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.eidophor.how.2"
-msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
-msgstr "Un feix d'electrons escombra l'oli i hi deixa un patró de càrrega elèctrica, que ondula la superfície. L'oli ondulat desvia una mica la llum. De tornada, aquesta llum passa entre les barres, travessa la lent i arriba a la pantalla. Com més fonda és l'ondulació, més brillant és el punt."
-
-#: hall-4/eidophor
-#. What it is good at, point 1 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.1"
-msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
-msgstr "Treu la brillantor d'una làmpada, i no d'un tub luminescent, i en té prou per a un cinema o un estadi"
-
-#: hall-4/eidophor
-#. What it is good at, point 2 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.2"
-msgid "Was decades ahead of any alternative for large-screen video"
-msgstr "Va anar dècades per davant de qualsevol alternativa per al vídeo en pantalla gran"
-
-#: hall-4/eidophor
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.1"
-msgid "Was the size of a wardrobe and needed a vacuum pump"
-msgstr "Era gros com un armari i necessitava una bomba de buit"
-
-#: hall-4/eidophor
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.2"
-msgid "Needed engineers to set it up, and industrial three-phase power"
-msgstr "Necessitava enginyers per posar-lo a punt, i corrent trifàsic industrial"
-
-#: hall-4/eidophor
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.3"
-msgid "Showed any dust or contamination in the oil on the screen"
-msgstr "Qualsevol pols o brutícia de l'oli es veia a la pantalla"
-
-#: hall-4/eidophor
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.eidophor.look"
-msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
-msgstr "El model mostra la màquina sense les tapes. Segueix la llum des de la caixa de la làmpada, a l'esquerra, fins a les barres. Baixa fins al plat d'oli, que gira sota una campana de vidre, i torna a pujar per la lent. Després el mirall de dalt l'envia a la pantalla petita."
-
-#: hall-4/eidophor
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.eidophor.fact"
-msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
-msgstr "Tres Eidophor treballaven darrere les grans pantalles de la sala de control de les missions Apol·lo a Houston. La NASA els descriu com el mitjà principal per posar vídeo a la pantalla gran que tenien al davant els controladors de vol."
-
-#: hall-4/eidophor
-#. People section: what Fritz Fischer did. The names stand above this line.
-msgctxt "piece.eidophor.people.1"
-msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
-msgstr "Va sol·licitar una patent del projector a l'ETH de Zuric el novembre del 1939. Un relat del 1953 situa el primer prototip en funcionament el 1944."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "Mira la pantalla"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "El públic només veia això: una imatge de televisió prou brillant per a una sala gran."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.oil.label"
-msgid "Go close to the oil"
-msgstr "Acosta't a l'oli"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.oil.hint"
-msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
-msgstr "Una pel·lícula d'oli sobre un mirall que gira. El feix d'electrons hi fa sots, i només la llum que un sot desvia passa entre les barres."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.prototype.caption"
-msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
-msgstr "El segon prototip del projector de televisió de gran pantalla Eidophor, cap al 1948. La fitxa de la biblioteca de l'ETH enumera el tub d'imatge, el casset Eidophor, l'òptica schlieren, una bomba d'alt buit i una màquina de refrigeració."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.prototype.alt"
-msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
-msgstr "Fotografia en blanc i negre d'una màquina que omple una sala: armaris d'electrònica a l'esquerra, tubs, bombes i indicadors a la dreta, i una columna alta al mig."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.mission-control.caption"
-msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
-msgstr "El control de missió a Houston el 22 de juliol del 1969, durant el retorn de l'Apol·lo 11. La pàgina de l'arxiu identifica la gran imatge del davant de la sala com una pantalla Eidophor."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.mission-control.alt"
-msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
-msgstr "Una sala de control en penombra. Els controladors de vol, vistos d'esquena, seuen davant de consoles amb pantalles petites, de cara a una paret on una gran imatge projectada mostra figures a la Lluna."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.machine.caption"
-msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
-msgstr "Un projector Eidophor amb la font d'alimentació i l'objectiu de projecció, vist de costat. Un panell és obert i deixa veure l'interior."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.machine.alt"
-msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
-msgstr "Un armari alt de color gris blavós amb el rètol Eidophor, un tauler de control amb interruptors i mesuradors, un compartiment obert i un gran objectiu negre arran de terra."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.patent-1.caption"
-msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
-msgstr "L'Eidophor, de la patent nord-americana de Fritz Fischer del 1945. Un feix d'electrons escriu sobre una pel·lícula de líquid que un plat giratori s'emporta, i la llum d'un llum travessa aquesta pel·lícula camí de la pantalla."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.patent-1.alt"
-msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
-msgstr "Dibuixos de línies: un recipient de vidre amb dos canons d'electrons inclinats sobre un plat rodó, un trajecte de llum que hi puja fins a un mirall i una pantalla, i un plat giratori."
 
 #: hall-4/scanned-laser
 #. Name of a piece.
@@ -9326,8 +9350,8 @@ msgstr "No ha arribat a ser un producte com a pantalla"
 #: hall-4/scanning-fiber
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.scanning-fiber.look"
-msgid "The model is enlarged and slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
-msgstr "El model està ampliat i alentit molts milers de vegades, perquè es pugui seguir l'espiral. El punt pinta l'hora a la pantalla del davant, anell per anell."
+msgid "The lens shows the device at 80 times its real size. It is also slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
+msgstr "La lent mostra l'aparell 80 vegades més gran que la mida real. També està alentit molts milers de vegades, perquè es pugui seguir l'espiral. El punt pinta l'hora a la pantalla del davant, anell per anell."
 
 #: hall-4/scanning-fiber
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
@@ -10487,138 +10511,6 @@ msgctxt "piece.photochromic-paint.view.study.hint"
 msgid "The beam darkens one column of paint at a time, then moves on."
 msgstr "El feix enfosqueix la pintura columna a columna."
 
-#: hall-6/peppers-ghost
-#. Name of a piece.
-msgctxt "piece.peppers-ghost.name"
-msgid "Pepper's ghost"
-msgstr "Fantasma de Pepper"
-
-#: hall-6/peppers-ghost
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.peppers-ghost.origin"
-msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
-msgstr "Henry Dircks i John Henry Pepper, Royal Polytechnic Institution, Londres"
-
-#: hall-6/peppers-ghost
-#. Where this kind of display stands today.
-msgctxt "piece.peppers-ghost.statusNote"
-msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
-msgstr "Es fa servir en parcs temàtics, museus i teleapuntadors, i en concerts que s'anuncien com a hologrames."
-
-#: hall-6/peppers-ghost
-#. First sentence of the label.
-msgctxt "piece.peppers-ghost.lead"
-msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
-msgstr "Una làmina de vidre inclinada reflecteix una cosa molt il·luminada que el públic no pot veure directament."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.peppers-ghost.how.1"
-msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
-msgstr "El vidre deixa passar la major part de la llum i en reflecteix una mica. Una làmina de vidre gran i neta travessa, inclinada, un escenari amb poca llum. Un llum il·lumina una figura amagada a sota o en un costat. El públic mira l'escenari a través del vidre. També hi veu el reflex tènue de la figura amagada, que sembla que sigui entre els mobles."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.peppers-ghost.how.2"
-msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
-msgstr "L'efecte ja es va descriure al segle XVI. Dircks en va desenvolupar una versió per al teatre a partir del 1858. Pepper la va adaptar i, segons ell mateix, la va mostrar per primera vegada a uns amics convidats just abans del Nadal del 1862. Tots dos la van patentar l'any següent. Els espectacles d'avui substitueixen l'actor amagat per una pantalla de vídeo, i el vidre, per una pel·lícula tibada."
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.1"
-msgid "Shows a bright, full-colour figure that seems to stand in real space"
-msgstr "Mostra una figura lluminosa i a tot color que sembla que sigui a l'espai real"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.2"
-msgid "Needs no special glasses, and a whole audience can see it"
-msgstr "No necessita ulleres especials, i el pot veure tot un públic"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.3"
-msgid "Mixes with real actors and scenery"
-msgstr "Es barreja amb actors i decorats reals"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.1"
-msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
-msgstr "Dona un reflex pla a una sola profunditat fixa, no una imatge tridimensional"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.2"
-msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
-msgstr "Necessita un escenari fosc, una zona amagada i ben il·luminada, i un control acurat del que el públic pot veure"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.3"
-msgid "Is not a hologram, although concerts that use it are advertised as holograms"
-msgstr "No és un holograma, encara que els concerts que el fan servir s'anunciïn com a hologrames"
-
-#: hall-6/peppers-ghost
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "Prem el botó «Asseu-te» per ocupar un seient entre el públic. Una figura pàl·lida camina per l'escenari, i la cadira es veu a través seu. Mou el cap: la figura no es mou de lloc, com fa una imatge de mirall autèntica, i s'acaba a la vora del vidre. Després prem el botó «Mira dins del fossat». La figura real és allà estirada, sota el vidre inclinat, banyada per la llum de calç, un llum d'escenari molt potent."
-
-#: hall-6/peppers-ghost
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.peppers-ghost.fact"
-msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
-msgstr "Pepper va escriure que fins i tot Michael Faraday, a qui va portar entre bastidors, va dir que no entenia com es feia el fantasma. Pepper li va posar la mà sobre una de les enormes plaques de vidre, i només llavors Faraday va dir que ho entenia."
-
-#: hall-6/peppers-ghost
-#. People section: what Henry Dircks did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.1"
-msgid "Engineer who devised the illusion."
-msgstr "Enginyer que va idear la il·lusió."
-
-#: hall-6/peppers-ghost
-#. People section: what John Henry Pepper did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.2"
-msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
-msgstr "La va posar en escena a la Royal Polytechnic Institution de Londres, i la il·lusió en va prendre el nom. Segons ell mateix, la primera representació va ser just abans del Nadal del 1862."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.seat.label"
-msgid "Sit down"
-msgstr "Asseu-te"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.seat.hint"
-msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
-msgstr "Mou el cap: la figura manté el seu lloc entre els mobles, com fa una imatge en un mirall."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.pit.label"
-msgid "Look into the pit"
-msgstr "Mira dins del fossat"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.pit.hint"
-msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
-msgstr "Sota la part del davant de l'escenari hi ha la figura il·luminada. El vidre inclinat la reflecteix, i sembla que és dalt de l'escenari."
-
-#: hall-6/peppers-ghost
-#. Caption of a picture or film from an archive.
-msgctxt "piece.peppers-ghost.media.stage-1865.caption"
-msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
-msgstr "La disposició de l'escenari per al fantasma de Pepper, de Le Monde Illustré del 21 de gener del 1865. Una figura de blanc sota l'escenari, il·luminada per un llum, es reflecteix en una làmina de vidre inclinada i apareix al costat de l'actor."
-
-#: hall-6/peppers-ghost
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.peppers-ghost.media.stage-1865.alt"
-msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
-msgstr "Gravat en secció: el públic, un vidre inclinat, un actor davant d'una figura pàl·lida a l'escenari i, sota l'escenari, un home que apunta una llanterna cap a una figura coberta amb teles."
-
 #: hall-6/lancework
 #. Name of a piece.
 msgctxt "piece.lancework.name"
@@ -11020,6 +10912,138 @@ msgstr "El principi de la pantalla de boira, de la patent de Karri Palovuori i I
 msgctxt "piece.fog-screen.media.patent-1.alt"
 msgid "Perspective line drawing: a flat dotted sheet stretched between two box shapes inside an outlined slab, with a small lamp shape above sending rays toward it."
 msgstr "Dibuix de línies en perspectiva: una làmina plana puntejada estesa entre dues caixes, dins d'un bloc dibuixat en contorn, amb un petit llum a dalt que hi envia raigs."
+
+#: hall-6/peppers-ghost
+#. Name of a piece.
+msgctxt "piece.peppers-ghost.name"
+msgid "Pepper's ghost"
+msgstr "Fantasma de Pepper"
+
+#: hall-6/peppers-ghost
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.peppers-ghost.origin"
+msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
+msgstr "Henry Dircks i John Henry Pepper, Royal Polytechnic Institution, Londres"
+
+#: hall-6/peppers-ghost
+#. Where this kind of display stands today.
+msgctxt "piece.peppers-ghost.statusNote"
+msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
+msgstr "Es fa servir en parcs temàtics, museus i teleapuntadors, i en concerts que s'anuncien com a hologrames."
+
+#: hall-6/peppers-ghost
+#. First sentence of the label.
+msgctxt "piece.peppers-ghost.lead"
+msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
+msgstr "Una làmina de vidre inclinada reflecteix una cosa molt il·luminada que el públic no pot veure directament."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.peppers-ghost.how.1"
+msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
+msgstr "El vidre deixa passar la major part de la llum i en reflecteix una mica. Una làmina de vidre gran i neta travessa, inclinada, un escenari amb poca llum. Un llum il·lumina una figura amagada a sota o en un costat. El públic mira l'escenari a través del vidre. També hi veu el reflex tènue de la figura amagada, que sembla que sigui entre els mobles."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.peppers-ghost.how.2"
+msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
+msgstr "L'efecte ja es va descriure al segle XVI. Dircks en va desenvolupar una versió per al teatre a partir del 1858. Pepper la va adaptar i, segons ell mateix, la va mostrar per primera vegada a uns amics convidats just abans del Nadal del 1862. Tots dos la van patentar l'any següent. Els espectacles d'avui substitueixen l'actor amagat per una pantalla de vídeo, i el vidre, per una pel·lícula tibada."
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.1"
+msgid "Shows a bright, full-colour figure that seems to stand in real space"
+msgstr "Mostra una figura lluminosa i a tot color que sembla que sigui a l'espai real"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.2"
+msgid "Needs no special glasses, and a whole audience can see it"
+msgstr "No necessita ulleres especials, i el pot veure tot un públic"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.3"
+msgid "Mixes with real actors and scenery"
+msgstr "Es barreja amb actors i decorats reals"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.1"
+msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
+msgstr "Dona un reflex pla a una sola profunditat fixa, no una imatge tridimensional"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.2"
+msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
+msgstr "Necessita un escenari fosc, una zona amagada i ben il·luminada, i un control acurat del que el públic pot veure"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.3"
+msgid "Is not a hologram, although concerts that use it are advertised as holograms"
+msgstr "No és un holograma, encara que els concerts que el fan servir s'anunciïn com a hologrames"
+
+#: hall-6/peppers-ghost
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.peppers-ghost.look"
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "Prem el botó «Asseu-te» per ocupar un seient entre el públic. Una figura pàl·lida camina per l'escenari, i la cadira es veu a través seu. Mou el cap: la figura no es mou de lloc, com fa una imatge de mirall autèntica, i s'acaba a la vora del vidre. Després prem el botó «Mira dins del fossat». La figura real és allà estirada, sota el vidre inclinat, banyada per la llum de calç, un llum d'escenari molt potent."
+
+#: hall-6/peppers-ghost
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.peppers-ghost.fact"
+msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
+msgstr "Pepper va escriure que fins i tot Michael Faraday, a qui va portar entre bastidors, va dir que no entenia com es feia el fantasma. Pepper li va posar la mà sobre una de les enormes plaques de vidre, i només llavors Faraday va dir que ho entenia."
+
+#: hall-6/peppers-ghost
+#. People section: what Henry Dircks did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.1"
+msgid "Engineer who devised the illusion."
+msgstr "Enginyer que va idear la il·lusió."
+
+#: hall-6/peppers-ghost
+#. People section: what John Henry Pepper did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.2"
+msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
+msgstr "La va posar en escena a la Royal Polytechnic Institution de Londres, i la il·lusió en va prendre el nom. Segons ell mateix, la primera representació va ser just abans del Nadal del 1862."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.seat.label"
+msgid "Sit down"
+msgstr "Asseu-te"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.seat.hint"
+msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
+msgstr "Mou el cap: la figura manté el seu lloc entre els mobles, com fa una imatge en un mirall."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.pit.label"
+msgid "Look into the pit"
+msgstr "Mira dins del fossat"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.pit.hint"
+msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
+msgstr "Sota la part del davant de l'escenari hi ha la figura il·luminada. El vidre inclinat la reflecteix, i sembla que és dalt de l'escenari."
+
+#: hall-6/peppers-ghost
+#. Caption of a picture or film from an archive.
+msgctxt "piece.peppers-ghost.media.stage-1865.caption"
+msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
+msgstr "La disposició de l'escenari per al fantasma de Pepper, de Le Monde Illustré del 21 de gener del 1865. Una figura de blanc sota l'escenari, il·luminada per un llum, es reflecteix en una làmina de vidre inclinada i apareix al costat de l'actor."
+
+#: hall-6/peppers-ghost
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.peppers-ghost.media.stage-1865.alt"
+msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
+msgstr "Gravat en secció: el públic, un vidre inclinat, un actor davant d'una figura pàl·lida a l'escenari i, sota l'escenari, un home que apunta una llanterna cap a una figura coberta amb teles."
 
 #: hall-6/persistence-of-vision
 #. Name of a piece.
@@ -11552,8 +11576,8 @@ msgstr "Necessita làsers i òptica de precisió per a una imatge molt petita"
 #: hall-6/optical-trap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.optical-trap.look"
-msgid "Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
-msgstr "Busca el feix violeta que surt de la lent: reté la volva i es mou amb ella. La figura de colors és el camí que la volva acaba de recórrer. Apaga la llum del dia, perquè la figura es veu millor a les fosques."
+msgid "Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
+msgstr "Busca el feix violeta que surt de la lent petita de l'aparell: reté la volva i es mou amb ella. La figura de colors és el camí que la volva acaba de recórrer. Apaga la llum del dia, perquè la figura es veu millor a les fosques."
 
 #: hall-6/optical-trap
 #. A short story about the piece, under the heading Worth knowing.
@@ -13091,192 +13115,6 @@ msgctxt "piece.head-mounted.media.patent-1.alt"
 msgid "Line drawings: a side view of a head with a lens against the eye and a cone-shaped tube behind it, and a box-shaped mask with two round eyepieces."
 msgstr "Dibuixos de línies: un cap vist de costat amb una lent enganxada a l'ull i un tub en forma de con al darrere, i una màscara en forma de caixa amb dos oculars rodons."
 
-#: hall-7/cave
-#. Name of a piece.
-msgctxt "piece.cave.name"
-msgid "CAVE"
-msgstr "CAVE"
-
-#: hall-7/cave
-#. Other names the piece goes by.
-msgctxt "piece.cave.aka"
-msgid "CAVE Automatic Virtual Environment, projection room"
-msgstr "CAVE Automatic Virtual Environment, sala de projecció"
-
-#: hall-7/cave
-#. The date of the piece, as its label gives it.
-msgctxt "piece.cave.yearText"
-msgid "conceived 1991, shown 1992"
-msgstr "concebut el 1991, mostrat el 1992"
-
-#: hall-7/cave
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.cave.origin"
-msgid "Carolina Cruz-Neira, Daniel Sandin and Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, USA"
-msgstr "Carolina Cruz-Neira, Daniel Sandin i Thomas DeFanti, Electronic Visualization Laboratory, Universitat d'Illinois a Chicago, EUA"
-
-#: hall-7/cave
-#. Where this kind of display stands today.
-msgctxt "piece.cave.statusNote"
-msgid "Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors."
-msgstr "Mechdyne, que va obtenir la llicència del disseny el 1994, n'enumera avui usos que van de la formació i el disseny als museus i l'entreteniment. Les sales més recents fan servir panells plans o rajoles de leds en lloc de projectors."
-
-#: hall-7/cave
-#. First sentence of the label.
-msgctxt "piece.cave.lead"
-msgid "A small room whose walls and floor are screens: the picture is drawn for the place where one visitor's head is, and glasses give each eye its own view."
-msgstr "Una sala petita amb les parets i el terra fets de pantalles: la imatge es dibuixa per al lloc on és el cap d'una de les persones que la visiten, i unes ulleres donen a cada ull la seva pròpia vista."
-
-#: hall-7/cave
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.cave.how.1"
-msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
-msgstr "Tres parets i el terra són pantalles. A la sala que es va mostrar a SIGGRAPH, a Chicago, el juliol del 1992, cadascuna era un quadrat d'uns 3 metres de costat. Uns projectors situats darrere les parets il·luminen la part posterior de cada pantalla, i així les persones de dins no hi projecten ombra. Uns miralls dobleguen els feixos per estalviar espai."
-
-#: hall-7/cave
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.cave.how.2"
-msgid "The floor is lit from above, from the front, so a visitor's shadow falls mostly behind them. Each screen shows the picture for the left eye and then for the right, 120 pictures a second. Glasses with liquid crystal shutters close one eye and then the other in step, kept in time by an infrared signal."
-msgstr "El terra s'il·lumina des de dalt, per davant, de manera que l'ombra de cada visitant cau sobretot al darrere. Cada pantalla mostra la imatge per a l'ull esquerre i després la de l'ull dret, 120 imatges per segon. Unes ulleres amb obturadors de cristall líquid tanquen un ull i després l'altre al mateix ritme, sincronitzades per un senyal infraroig."
-
-#: hall-7/cave
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.cave.how.3"
-msgid "A sensor on the glasses reports where the head is, and the computers redraw all four pictures for that point. As the visitor moves, the scene seems to stay in place. A wand held in the hand is tracked in the same way. Notes of the laboratory from 1997 give it three buttons and a small joystick. Up to ten people fit inside, but the picture is right only for the one who is tracked."
-msgstr "Un sensor a les ulleres indica on és el cap, i els ordinadors tornen a dibuixar les quatre imatges per a aquest punt. Mentre qui és a dins es mou, l'escena sembla quedar-se al seu lloc. Una vareta que es porta a la mà se segueix de la mateixa manera. Unes notes del laboratori del 1997 li donen tres botons i una petita palanca de control. Hi caben fins a deu persones, però la imatge només és correcta per a la persona a qui se segueix."
-
-#: hall-7/cave
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.cave.how.4"
-msgid "The paper of 1992 spells the name out as Audio Visual Experience Automatic Virtual Environment, reminiscent of Plato's allegory of the cave. The paper of 1993 makes it CAVE Automatic Virtual Environment and points to the cave in Plato's Republic, where reality is inferred from shadows on a wall. The laboratory's retrospective of 2024 calls it the first widely replicated walk-in virtual reality system based on projection."
-msgstr "L'article del 1992 desplega el nom com a Audio Visual Experience Automatic Virtual Environment, que recorda l'al·legoria de la caverna de Plató. L'article del 1993 el converteix en CAVE Automatic Virtual Environment i remet a la caverna de La República de Plató, on la realitat es dedueix de les ombres d'una paret. La retrospectiva del laboratori del 2024 en diu el primer sistema de realitat virtual per projecció, on s'entra caminant, que es va reproduir àmpliament."
-
-#: hall-7/cave
-#. What it is good at, point 1 of 4. No full stop at the end.
-msgctxt "piece.cave.good.1"
-msgid "Lets several people stand inside together, each in light glasses"
-msgstr "Permet que diverses persones hi siguin dins alhora, cadascuna amb unes ulleres lleugeres"
-
-#: hall-7/cave
-#. What it is good at, point 2 of 4. No full stop at the end.
-msgctxt "piece.cave.good.2"
-msgid "Keeps the visitor's own body and hands in view"
-msgstr "Manté a la vista el cos i les mans de qui la visita"
-
-#: hall-7/cave
-#. What it is good at, point 3 of 4. No full stop at the end.
-msgctxt "piece.cave.good.3"
-msgid "Keeps the screens still when the head turns, so a slow tracker matters less than in a headset"
-msgstr "Manté les pantalles quietes quan el cap gira, i per això un sistema de seguiment lent hi importa menys que en un casc de realitat virtual"
-
-#: hall-7/cave
-#. What it is good at, point 4 of 4. No full stop at the end.
-msgctxt "piece.cave.good.4"
-msgid "Puts the edges of the screens mostly out of sight"
-msgstr "Deixa les vores de les pantalles gairebé sempre fora de la vista"
-
-#: hall-7/cave
-#. Where it fails, point 1 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.1"
-msgid "Draws the correct view for one tracked person only, so the others see a shifted scene"
-msgstr "Dibuixa la vista correcta només per a una persona seguida, i les altres veuen una escena desplaçada"
-
-#: hall-7/cave
-#. Where it fails, point 2 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.2"
-msgid "Needs a dark room much larger than the screens, and in 1993 four high-end workstations"
-msgstr "Necessita una sala fosca molt més gran que les pantalles i, el 1993, quatre estacions de treball de gamma alta"
-
-#: hall-7/cave
-#. Where it fails, point 3 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.3"
-msgid "Lets a hand hide a virtual object that should appear in front of it"
-msgstr "Permet que una mà amagui un objecte virtual que hauria d'aparèixer davant seu"
-
-#: hall-7/cave
-#. Where it fails, point 4 of 4. No full stop at the end.
-msgctxt "piece.cave.bad.4"
-msgid "Has an open side and no ceiling in its first form, so the scene stops there"
-msgstr "En la seva primera forma té un costat obert i no té sostre, i l'escena s'acaba allà"
-
-#: hall-7/cave
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "La sala és oberta pel teu costat, com ho era la primera. A dins s'hi passeja un maniquí amb ulleres d'obturació, i la imatge es dibuixa per als seus ulls. Des d'aquí, les línies de l'escena es trenquen a les cantonades. Prem «Posa't on és el maniquí»: llavors la imatge es dibuixa per al teu ull, les cantonades desapareixen i l'escena es dreça dins la sala. Prem «Passa darrere la paret» per veure el projector i el mirall que en doblega el feix cap a la part posterior de la pantalla. El model només mostra el projector d'una paret."
-
-#: hall-7/cave
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.cave.fact"
-msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
-msgstr "El fòsfor verd dels tubs de projecció de l'època brillava massa estona per a les ulleres d'obturació, i per això cada ull veia totes dues imatges. Fins que van arribar uns tubs especials, els experiments del 1991 es van fer en blau, vermell i tons de magenta."
-
-#: hall-7/cave
-#. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
-msgctxt "piece.cave.people.1"
-msgid "Wrote both papers that set out the CAVE, in 1992 and 1993, with Cruz-Neira as first author. Their laboratory showed it at SIGGRAPH in Chicago in July 1992."
-msgstr "Van escriure els dos articles que descriuen el CAVE, el 1992 i el 1993, amb Cruz-Neira com a primera autora. El seu laboratori el va mostrar a SIGGRAPH, a Chicago, el juliol del 1992."
-
-#: hall-7/cave
-#. People section: what Carolina Cruz-Neira did. The names stand above this line.
-msgctxt "piece.cave.people.2"
-msgid "Made its design and implementation her doctoral research, by a SIGGRAPH biography of 1997. A SIGGRAPH biography of 2022 says she invented it, and UCF says she created it."
-msgstr "Segons una biografia de SIGGRAPH del 1997, va fer del seu disseny i la seva implementació la seva recerca doctoral. Una biografia de SIGGRAPH del 2022 diu que el va inventar, i la UCF diu que el va crear."
-
-#: hall-7/cave
-#. People section: what Daniel Sandin, Thomas DeFanti did. The names stand above this line.
-msgctxt "piece.cave.people.3"
-msgid "Conceived the CAVE in 1991, by the account of the Electronic Visualization Laboratory, which the two set up in 1973."
-msgstr "Van concebre el CAVE el 1991, segons el relat de l'Electronic Visualization Laboratory, que tots dos havien fundat el 1973."
-
-#: hall-7/cave
-#. People section: what Greg Dawe did. The names stand above this line.
-msgctxt "piece.cave.people.4"
-msgid "Staff member of the laboratory. The laboratory's retrospective of 2024 says Dawe designed and built its CAVE, and a portable one for SIGGRAPH 92."
-msgstr "Membre del personal del laboratori. La retrospectiva del laboratori del 2024 diu que Dawe va dissenyar i construir el CAVE del laboratori, i un de portàtil per a SIGGRAPH 92."
-
-#: hall-7/cave
-#. Note under the People section.
-msgctxt "piece.cave.note"
-msgid "The sources share the credit differently. The laboratory credits Sandin and DeFanti with conceiving the CAVE, with graduate students. SIGGRAPH and university biographies credit Cruz-Neira with inventing or creating it. The laboratory's retrospective says its staff member Greg Dawe designed and built the room. The paper of 1992 has two more authors, Robert Kenyon and John Hart."
-msgstr "Les fonts reparteixen el mèrit de maneres diferents. El laboratori atribueix a Sandin i DeFanti haver concebut el CAVE, amb estudiants de postgrau. Les biografies de SIGGRAPH i de les universitats atribueixen a Cruz-Neira haver-lo inventat o creat. La retrospectiva del laboratori diu que Greg Dawe, membre del seu personal, va dissenyar i construir la sala. L'article del 1992 té dos autors més, Robert Kenyon i John Hart."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
-msgstr "Posa't on és el maniquí"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.inside.hint"
-msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
-msgstr "Ara la imatge es dibuixa per al teu ull. Les parets i el terra s'uneixen en una sola escena, i les cantonades desapareixen."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.beside.label"
-msgid "Stand beside the figure"
-msgstr "Posa't vora la figura"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.beside.hint"
-msgid "Only the figure's glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners."
-msgstr "Només es segueixen les ulleres de la figura, i la imatge es dibuixa per al seu ull. Des d'aquí l'escena es doblega als racons."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.behind.label"
-msgid "Go behind the wall"
-msgstr "Passa darrere la paret"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.behind.hint"
-msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
-msgstr "El projector llança la imatge cap a un mirall, que la doblega cap a la part posterior de la pantalla. Ningú de dins no hi projecta ombra."
-
 #: hall-7/retinal-display
 #. Name of a piece.
 msgctxt "piece.retinal-display.name"
@@ -13414,6 +13252,192 @@ msgstr "Un dels escàners de la mateixa patent. Un mirall corb sobre un bloc de 
 msgctxt "piece.retinal-display.media.patent-2.alt"
 msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
 msgstr "Dibuix en perspectiva: un feix de llum toca el graó corb d'un bloc retolat piezoelectric material, puja fins a un mirall quadrat inclinat i s'obre cap a un marc de traços retolat raster."
+
+#: hall-7/cave
+#. Name of a piece.
+msgctxt "piece.cave.name"
+msgid "CAVE"
+msgstr "CAVE"
+
+#: hall-7/cave
+#. Other names the piece goes by.
+msgctxt "piece.cave.aka"
+msgid "CAVE Automatic Virtual Environment, projection room"
+msgstr "CAVE Automatic Virtual Environment, sala de projecció"
+
+#: hall-7/cave
+#. The date of the piece, as its label gives it.
+msgctxt "piece.cave.yearText"
+msgid "conceived 1991, shown 1992"
+msgstr "concebut el 1991, mostrat el 1992"
+
+#: hall-7/cave
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.cave.origin"
+msgid "Carolina Cruz-Neira, Daniel Sandin and Thomas DeFanti, Electronic Visualization Laboratory, University of Illinois at Chicago, USA"
+msgstr "Carolina Cruz-Neira, Daniel Sandin i Thomas DeFanti, Electronic Visualization Laboratory, Universitat d'Illinois a Chicago, EUA"
+
+#: hall-7/cave
+#. Where this kind of display stands today.
+msgctxt "piece.cave.statusNote"
+msgid "Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors."
+msgstr "Mechdyne, que va obtenir la llicència del disseny el 1994, n'enumera avui usos que van de la formació i el disseny als museus i l'entreteniment. Les sales més recents fan servir panells plans o rajoles de leds en lloc de projectors."
+
+#: hall-7/cave
+#. First sentence of the label.
+msgctxt "piece.cave.lead"
+msgid "A small room whose walls and floor are screens: the picture is drawn for the place where one visitor's head is, and glasses give each eye its own view."
+msgstr "Una sala petita amb les parets i el terra fets de pantalles: la imatge es dibuixa per al lloc on és el cap d'una de les persones que la visiten, i unes ulleres donen a cada ull la seva pròpia vista."
+
+#: hall-7/cave
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.cave.how.1"
+msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
+msgstr "Tres parets i el terra són pantalles. A la sala que es va mostrar a SIGGRAPH, a Chicago, el juliol del 1992, cadascuna era un quadrat d'uns 3 metres de costat. Uns projectors situats darrere les parets il·luminen la part posterior de cada pantalla, i així les persones de dins no hi projecten ombra. Uns miralls dobleguen els feixos per estalviar espai."
+
+#: hall-7/cave
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.cave.how.2"
+msgid "The floor is lit from above, from the front, so a visitor's shadow falls mostly behind them. Each screen shows the picture for the left eye and then for the right, 120 pictures a second. Glasses with liquid crystal shutters close one eye and then the other in step, kept in time by an infrared signal."
+msgstr "El terra s'il·lumina des de dalt, per davant, de manera que l'ombra de cada visitant cau sobretot al darrere. Cada pantalla mostra la imatge per a l'ull esquerre i després la de l'ull dret, 120 imatges per segon. Unes ulleres amb obturadors de cristall líquid tanquen un ull i després l'altre al mateix ritme, sincronitzades per un senyal infraroig."
+
+#: hall-7/cave
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.cave.how.3"
+msgid "A sensor on the glasses reports where the head is, and the computers redraw all four pictures for that point. As the visitor moves, the scene seems to stay in place. A wand held in the hand is tracked in the same way. Notes of the laboratory from 1997 give it three buttons and a small joystick. Up to ten people fit inside, but the picture is right only for the one who is tracked."
+msgstr "Un sensor a les ulleres indica on és el cap, i els ordinadors tornen a dibuixar les quatre imatges per a aquest punt. Mentre qui és a dins es mou, l'escena sembla quedar-se al seu lloc. Una vareta que es porta a la mà se segueix de la mateixa manera. Unes notes del laboratori del 1997 li donen tres botons i una petita palanca de control. Hi caben fins a deu persones, però la imatge només és correcta per a la persona a qui se segueix."
+
+#: hall-7/cave
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.cave.how.4"
+msgid "The paper of 1992 spells the name out as Audio Visual Experience Automatic Virtual Environment, reminiscent of Plato's allegory of the cave. The paper of 1993 makes it CAVE Automatic Virtual Environment and points to the cave in Plato's Republic, where reality is inferred from shadows on a wall. The laboratory's retrospective of 2024 calls it the first widely replicated walk-in virtual reality system based on projection."
+msgstr "L'article del 1992 desplega el nom com a Audio Visual Experience Automatic Virtual Environment, que recorda l'al·legoria de la caverna de Plató. L'article del 1993 el converteix en CAVE Automatic Virtual Environment i remet a la caverna de La República de Plató, on la realitat es dedueix de les ombres d'una paret. La retrospectiva del laboratori del 2024 en diu el primer sistema de realitat virtual per projecció, on s'entra caminant, que es va reproduir àmpliament."
+
+#: hall-7/cave
+#. What it is good at, point 1 of 4. No full stop at the end.
+msgctxt "piece.cave.good.1"
+msgid "Lets several people stand inside together, each in light glasses"
+msgstr "Permet que diverses persones hi siguin dins alhora, cadascuna amb unes ulleres lleugeres"
+
+#: hall-7/cave
+#. What it is good at, point 2 of 4. No full stop at the end.
+msgctxt "piece.cave.good.2"
+msgid "Keeps the visitor's own body and hands in view"
+msgstr "Manté a la vista el cos i les mans de qui la visita"
+
+#: hall-7/cave
+#. What it is good at, point 3 of 4. No full stop at the end.
+msgctxt "piece.cave.good.3"
+msgid "Keeps the screens still when the head turns, so a slow tracker matters less than in a headset"
+msgstr "Manté les pantalles quietes quan el cap gira, i per això un sistema de seguiment lent hi importa menys que en un casc de realitat virtual"
+
+#: hall-7/cave
+#. What it is good at, point 4 of 4. No full stop at the end.
+msgctxt "piece.cave.good.4"
+msgid "Puts the edges of the screens mostly out of sight"
+msgstr "Deixa les vores de les pantalles gairebé sempre fora de la vista"
+
+#: hall-7/cave
+#. Where it fails, point 1 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.1"
+msgid "Draws the correct view for one tracked person only, so the others see a shifted scene"
+msgstr "Dibuixa la vista correcta només per a una persona seguida, i les altres veuen una escena desplaçada"
+
+#: hall-7/cave
+#. Where it fails, point 2 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.2"
+msgid "Needs a dark room much larger than the screens, and in 1993 four high-end workstations"
+msgstr "Necessita una sala fosca molt més gran que les pantalles i, el 1993, quatre estacions de treball de gamma alta"
+
+#: hall-7/cave
+#. Where it fails, point 3 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.3"
+msgid "Lets a hand hide a virtual object that should appear in front of it"
+msgstr "Permet que una mà amagui un objecte virtual que hauria d'aparèixer davant seu"
+
+#: hall-7/cave
+#. Where it fails, point 4 of 4. No full stop at the end.
+msgctxt "piece.cave.bad.4"
+msgid "Has an open side and no ceiling in its first form, so the scene stops there"
+msgstr "En la seva primera forma té un costat obert i no té sostre, i l'escena s'acaba allà"
+
+#: hall-7/cave
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.cave.look"
+msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "La sala és oberta pel teu costat, com ho era la primera. A dins s'hi passeja un maniquí amb ulleres d'obturació, i la imatge es dibuixa per als seus ulls. Des d'aquí, les línies de l'escena es trenquen a les cantonades. Prem «Posa't on és el maniquí»: llavors la imatge es dibuixa per al teu ull, les cantonades desapareixen i l'escena es dreça dins la sala. Prem «Passa darrere la paret» per veure el projector i el mirall que en doblega el feix cap a la part posterior de la pantalla. Cada paret té el seu projector i el seu mirall, i una quarta parella il·lumina el terra."
+
+#: hall-7/cave
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.cave.fact"
+msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
+msgstr "El fòsfor verd dels tubs de projecció de l'època brillava massa estona per a les ulleres d'obturació, i per això cada ull veia totes dues imatges. Fins que van arribar uns tubs especials, els experiments del 1991 es van fer en blau, vermell i tons de magenta."
+
+#: hall-7/cave
+#. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
+msgctxt "piece.cave.people.1"
+msgid "Wrote both papers that set out the CAVE, in 1992 and 1993, with Cruz-Neira as first author. Their laboratory showed it at SIGGRAPH in Chicago in July 1992."
+msgstr "Van escriure els dos articles que descriuen el CAVE, el 1992 i el 1993, amb Cruz-Neira com a primera autora. El seu laboratori el va mostrar a SIGGRAPH, a Chicago, el juliol del 1992."
+
+#: hall-7/cave
+#. People section: what Carolina Cruz-Neira did. The names stand above this line.
+msgctxt "piece.cave.people.2"
+msgid "Made its design and implementation her doctoral research, by a SIGGRAPH biography of 1997. A SIGGRAPH biography of 2022 says she invented it, and UCF says she created it."
+msgstr "Segons una biografia de SIGGRAPH del 1997, va fer del seu disseny i la seva implementació la seva recerca doctoral. Una biografia de SIGGRAPH del 2022 diu que el va inventar, i la UCF diu que el va crear."
+
+#: hall-7/cave
+#. People section: what Daniel Sandin, Thomas DeFanti did. The names stand above this line.
+msgctxt "piece.cave.people.3"
+msgid "Conceived the CAVE in 1991, by the account of the Electronic Visualization Laboratory, which the two set up in 1973."
+msgstr "Van concebre el CAVE el 1991, segons el relat de l'Electronic Visualization Laboratory, que tots dos havien fundat el 1973."
+
+#: hall-7/cave
+#. People section: what Greg Dawe did. The names stand above this line.
+msgctxt "piece.cave.people.4"
+msgid "Staff member of the laboratory. The laboratory's retrospective of 2024 says Dawe designed and built its CAVE, and a portable one for SIGGRAPH 92."
+msgstr "Membre del personal del laboratori. La retrospectiva del laboratori del 2024 diu que Dawe va dissenyar i construir el CAVE del laboratori, i un de portàtil per a SIGGRAPH 92."
+
+#: hall-7/cave
+#. Note under the People section.
+msgctxt "piece.cave.note"
+msgid "The sources share the credit differently. The laboratory credits Sandin and DeFanti with conceiving the CAVE, with graduate students. SIGGRAPH and university biographies credit Cruz-Neira with inventing or creating it. The laboratory's retrospective says its staff member Greg Dawe designed and built the room. The paper of 1992 has two more authors, Robert Kenyon and John Hart."
+msgstr "Les fonts reparteixen el mèrit de maneres diferents. El laboratori atribueix a Sandin i DeFanti haver concebut el CAVE, amb estudiants de postgrau. Les biografies de SIGGRAPH i de les universitats atribueixen a Cruz-Neira haver-lo inventat o creat. La retrospectiva del laboratori diu que Greg Dawe, membre del seu personal, va dissenyar i construir la sala. L'article del 1992 té dos autors més, Robert Kenyon i John Hart."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.room.label"
+msgid "Step into the room"
+msgstr "Entra a la sala"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.room.hint"
+msgid "This is how large it is: three metres each way, with a projection hall round it that is larger still."
+msgstr "Aquesta és la mida real: tres metres per banda, dins d'una sala de projecció encara més gran."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.inside.label"
+msgid "Take the figure's place"
+msgstr "Posa't on és el maniquí"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.inside.hint"
+msgid "Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish."
+msgstr "Ara la imatge es dibuixa per al teu ull. Les parets i el terra s'uneixen en una sola escena, i les cantonades desapareixen."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.behind.label"
+msgid "Go behind the wall"
+msgstr "Passa darrere la paret"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.behind.hint"
+msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
+msgstr "El projector llança la imatge cap a un mirall, que la doblega cap a la part posterior de la pantalla. Ningú de dins no hi projecta ombra."
 
 #: hall-7/head-up
 #. Name of a piece.
