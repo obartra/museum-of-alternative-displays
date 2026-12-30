@@ -446,8 +446,8 @@ export function flipDisc(): Built {
   // a disc of 13.5 mm, as AlfaZeta makes them
   return realSize({
     root, inDark: 'vanishes', view: [20, 8], zoom: 1.06,
-    views: { night: { room: true, at: [-2.3, 0, 2.1], to: [-0.4, 0.15, 0], fov: 52 },
-      kerb: { room: true, at: [-2.3, 0, 2.1], to: [-0.4, 0.15, 0], fov: 52 },
+    views: { night: { at: [-3.2, 1.1, 4.4], to: [-0.1, 0, 0], fov: 40 },
+      kerb: { at: [-3.2, 1.1, 4.4], to: [-0.1, 0, 0], fov: 40 },
       discs: { at: [-1.5, -0.62, 0.62], to: [-1, -0.28, 0] },
     },
     update: ({ t }) => {
@@ -778,7 +778,7 @@ export function kineticMirror(): Built {
     update: (env) => { const { t, camera } = env; pc.at(env.t);
       // from across the room it shows a visitor passing. Stand close in front and the visitor is you
       root.worldToLocal(eye.copy(camera.position));
-      const near = eye.z > 0 ? THREE.MathUtils.smoothstep(9.6 - Math.hypot(eye.x, eye.z), 0, 0.9) : 0;
+      const near = eye.z > 0 ? THREE.MathUtils.smoothstep(11 - Math.hypot(eye.x, eye.z), 0, 0.9) : 0;
       const cx = THREE.MathUtils.lerp(0.42 * Math.sin(t * 0.55), THREE.MathUtils.clamp(eye.x, -0.7, 0.7), near);
       for (let i = 0; i < N; i++) {
         const [x, y] = cells[i];
@@ -799,7 +799,7 @@ export function kineticMirror(): Built {
       tiles.mesh.instanceMatrix.needsUpdate = tiles.mesh.instanceColor!.needsUpdate = true;
       first = false;
     },
-  }, 1.7 / 2.9, 2, [0.86, 0.35, -0.5], [-0.8, 0.6]);
+  }, 1.7 / 3.37, 2, [0.86, 0.35, -0.5], [-0.8, 0.6]);
 }
 
 /** Shape display: a table of motorised pins that rise into whatever form is asked for. */
@@ -1287,7 +1287,7 @@ export function waterCurtain(): Built {
       drops.mesh.count = k; rings.mesh.count = n;
       drops.done(); rings.done();
     },
-  }, 1.65, 3, [0.78, 0.5, -0.5], [-0.78, 0.55]);
+  }, 1.65, 3, [0.84, 0.05, -0.5], [-0.76, 0.3]);
 }
 
 /** Enlarged droplet shift register after US3972595A. The edge reservoir and

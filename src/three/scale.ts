@@ -46,8 +46,8 @@ const type = (): Type => shared('type', () => {
   const patch = (col: number) => { const i = PAINTS.indexOf(col as Paint); if (i < 0) throw new Error(`no such paint: ${col.toString(16)}`); return (CELL * SIGNS.length + P * (i + 0.5)) / W; };
   PAINTS.forEach((col, i) => { g.fillStyle = `#${col.toString(16).padStart(6, '0')}`; g.fillRect(CELL * SIGNS.length + P * i, 0, P, TALL); });
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  // patches side by side would run into each other in the smaller copies of the picture
-  tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
+  // the figures are also looked at from afar, in smaller copies of the picture. A paint never is: all corners of a part look at one point of its patch
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
   return { tex, at, blank: patch(PAINTS[0]), patch };
 });
 /** What all of it is made of: painted metal that takes its colour, or a figure, from the strip. */

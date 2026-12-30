@@ -161,13 +161,17 @@ export function under(b: Built, o: Under): Built {
   if (Math.max(small.x, small.z) < 0.06) { own.position.set(0.14, 0, 0.05); turning.add(new THREE.Mesh(parts.here, metal)); }
 
   // the model as the glass shows it: lit by the lamps of the hall, and seen by nothing but the lens
-  const image = G.group(b.root), back = behind();
+  const low = footprint(b.root).min.y, image = G.group(b.root), back = behind();
   b.root.scale.setScalar(k); b.root.position.set(-o.centre[0] * k, -o.centre[1] * k, -o.centre[2] * k);
   back.position.y = -o.centre[1] * k - 0.002;
   image.position.y = g.y; image.userData.noFit = true; image.add(back); root.add(image);
   image.traverse((q) => { q.userData.noShadow = true; });
   root.updateMatrixWorld(true);
+  // by itself it stands on the block. Its places to look from are those of the model as it stands there
+  const stands = (o.centre[1] - low) * k;
+  image.position.y = stands; root.updateMatrixWorld(true);
   const views = placed(b.views, b.root);
+  image.position.y = g.y; root.updateMatrixWorld(true);
   /** Show the model in the lens alone, or by itself without it. */
   const lensed = (on: boolean) => { image.visible = !on; back.visible = on; image.traverse((q) => { if (!(q as THREE.Light).isLight) q.layers.set(on ? LAYER : 0); }); };
   lensed(true);
@@ -219,7 +223,7 @@ export function under(b: Built, o: Under): Built {
     b.update?.(env); lightPlates([tag, own], env.lights); u.uL.value = env.lights;
     const aside = !!env.view && !o.near?.includes(env.view);
     if (aside !== wasAside) { wasAside = aside; lensed(!aside); turning.visible = o.real.visible = !aside; }
-    if (aside) { image.position.set(0, g.y, 0); image.quaternion.identity(); return; }
+    if (aside) { image.position.set(0, stands, 0); image.quaternion.identity(); return; }
     // someone further off than the next block sees the glass from round its side, as it stands. For who is near it turns
     env.camera.getWorldPosition(eyeAt); root.worldToLocal(eye.copy(eyeAt)); eye.y -= g.y;
     const flat = Math.hypot(eye.x, eye.z), alone = (root.parent as THREE.Scene | null)?.isScene, near = alone || flat < 7;
@@ -266,10 +270,12 @@ export function underItself(b: Built, o: Omit<Under, 'real'> & { /** Its glass i
   const walk = (q: THREE.Object3D, into?: THREE.Object3D): void => {
     // one lamp is enough, and a halo is only there for what is large enough to be looked into
     if ((q as THREE.Light).isLight || (q as THREE.Sprite).isSprite || q.userData.noFit && !moving.includes(q) || !q.visible) return;
+    // points of light are shared as they are: they know how large they are drawn
+    if ((q as THREE.Points).isPoints) { const p = q as THREE.Points, d = new THREE.Points(p.geometry, p.material); d.frustumCulled = p.frustumCulled; d.userData.noFit = d.userData.noShadow = true; if (!into) { d.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)); real.add(d); } else into.add(d); return; }
     if (moving.includes(q)) { const c = new THREE.Group(); goes.push([q, c]); real.add(c); into = c; }
     const m = q as THREE.Mesh, mat = [m.material].flat()[0] as THREE.MeshStandardMaterial | undefined, crowd = q as THREE.InstancedMesh;
     if (m.isMesh && mat) {
-      const clear = mat.transparent, picture = !!(mat.map || mat.emissiveMap), known = mat.isMeshStandardMaterial || (mat as unknown as THREE.MeshBasicMaterial).isMeshBasicMaterial;
+      const clear = mat.transparent, picture = [m.material].flat().some((w) => (w as THREE.MeshStandardMaterial).map || (w as THREE.MeshStandardMaterial).emissiveMap), known = mat.isMeshStandardMaterial || (mat as unknown as THREE.MeshBasicMaterial).isMeshBasicMaterial;
       if (crowd.isInstancedMesh) {
         // light that is added to what is behind it counts as light, not as glass
         if (!clear || mat.blending === THREE.AdditiveBlending) {
