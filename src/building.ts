@@ -173,6 +173,13 @@ function enter(first: At): void {
   let turning: 'round' | 1 | -1 | undefined;
   /** The visitor has asked for something that has to wait for the hall. Until then nothing says that it is still on its way. */
   let eager = false;
+  /** What was asked for up close while the hall was on its way. It is done one after the other once the visitor stands there, as if it were asked for then. */
+  const wishes: (() => void)[] = [];
+  let granting = 0;
+  const grant = () => {
+    window.clearTimeout(granting);
+    if (wishes.length) granting = window.setTimeout(() => { if (!alive || state !== 'live') return; if (up && !further && !turning) wishes.shift()?.(); grant(); }, still() ? 60 : 900);
+  };
   /** The object a step has just sent the visitor to. Until they are there, the ones they pass are not arrivals. */
   let aiming = '', aimed = 0;
 
@@ -324,6 +331,7 @@ function enter(first: At): void {
   };
   move = (to) => {
     if (to.up !== 1 || to.id !== now.id) { further = false; turning = undefined; }
+    if (to.up === 0 || to.id !== now.id) wishes.length = 0;
     const was = now, other = to.id !== was.id;
     now = to;
     if (other || to.up !== was.up || nameBy(to) !== nameBy(was)) { if (other || nameBy(to) !== nameBy(was)) toTop(); else if (box.getBoundingClientRect().top < -40 || say.getBoundingClientRect().top < 0) toTop(true); }
@@ -354,11 +362,11 @@ function enter(first: At): void {
   };
   const goDoor = () => stepTo('');
   /** Once the hall is there, it does what was asked of it meanwhile. */
-  const later = () => { eager = true; sign(); };
+  const later = (what: () => void) => { eager = true; if (wishes.length < 3) wishes.push(what); sign(); };
   const closer = (on = false) => {
     if (now.up === 0) { further = state === 'live' || state === 'opening'; eager = state === 'opening'; return nearer(); }
-    if (state === 'opening') { if (now.up === 1) further = true; return later(); }
-    if (state !== 'live') { if (now.up < 2) return nearer(); return speakLine(t('say.nearest')); return flash(); }
+    if (state === 'opening') return later(() => closer());
+    if (state !== 'live') { if (now.up < 2) return nearer(); speakLine(t('say.nearest')); return flash(); }
     if (!up || !hall) return;
     const view = nextNearer(now.id, hall.look);
     if (view) return nearer(view, on);
@@ -392,7 +400,7 @@ function enter(first: At): void {
   const touch = () => {
     if (state === 'asks') return void open();
     if (state === 'flat') return offline ? void open() : now.up ? back() : nearer();
-    if (state === 'opening') { if (!now.up) { eager = true; return nearer(); } turning = 'round'; return later(); }
+    if (state === 'opening') { if (!now.up) { eager = true; return nearer(); } return later(touch); }
     if (!hall) return;
     if (now.up === 0) { if (astray) { goPiece(false); astray = false; return sign(); } return nearer(); }
     if (!up) return;
@@ -417,7 +425,7 @@ function enter(first: At): void {
     const el = (e.target as Element).closest<HTMLElement>('[data-view]');
     if (!el) return;
     toTop(true);
-    if (state === 'opening') { if (now.up > 1) return nearer(el.dataset.view); further = el.dataset.view!; if (now.up) return later(); eager = true; return nearer(); }
+    if (state === 'opening') { eager = true; if (now.up) return nearer(el.dataset.view); further = el.dataset.view!; return nearer(); }
     // without the hall the place is named under the picture of the object
     if (state !== 'live') { if (!now.up) nearer(); const v = viewsOf(now.id).find((x) => x.id === el.dataset.view); return speakLine(v ? said.view(now.id, v).hint ?? '' : ''); }
     if (!now.up) { further = el.dataset.view!; return nearer(); }
@@ -480,7 +488,7 @@ function enter(first: At): void {
   // ---------- keys ----------
   /** An arrow does with the object what a quick swipe does: from in front of it the visitor steps up first, and each press shows its other side. */
   const arrow = (way: 1 | -1) => {
-    if (state === 'opening') { turning = way; eager = true; return now.up ? later() : nearer(); }
+    if (state === 'opening') { if (now.up) return later(() => arrow(way)); turning = way; eager = true; return nearer(); }
     // without the hall there is nothing to turn: the line under the picture says so
     if (state !== 'live' || !hall) return cannot();
     if (box.getBoundingClientRect().bottom < 60) toTop(true);
@@ -546,7 +554,7 @@ function enter(first: At): void {
       const g = await openHall(box, {
         start: now.id, day: isDay(), picture: pic.querySelector('img'), onWhere, onTouched: () => { if (!now.up) touch(); },
         // the pictures stay, and say why nothing moves
-        onAway: () => { if (alive && state === 'opening') { state = 'flat'; eager = offline = false; sign(); sayPlace(); } },
+        onAway: () => { if (alive && state === 'opening') { state = 'flat'; eager = offline = false; wishes.length = 0; sign(); sayPlace(); } },
       }, () => alive);
       if (!g || !alive) return;
       hall = g;
@@ -558,7 +566,9 @@ function enter(first: At): void {
       g.step(0, true);
       state = 'live'; up = eager = false;
       requestAnimationFrame(() => {
-        g.canvas.classList.add('is-live'); sign(); sayPlace(); arrived();
+        // the card may have gone again before the page was shown
+        if (!alive || hall !== g) return;
+        g.canvas.classList.add('is-live'); sign(); sayPlace(); arrived(); grant();
         window.setTimeout(() => { if (alive && hall === g) pic.hidden = true; }, 300);
         if (now.up) window.setTimeout(() => { if (alive && now.up && !up) void follow(undefined); }, 500);
       });
@@ -569,7 +579,7 @@ function enter(first: At): void {
       console.warn('the hall did not open', err);
       offline = !/webgl|context/i.test(String(err));
       if (offline && !tried++) { await new Promise((done) => setTimeout(done, 1200)); if (alive) return open(); return; }
-      state = 'flat'; eager = false; pic.hidden = false; sign(); sayPlace();
+      state = 'flat'; eager = false; wishes.length = 0; pic.hidden = false; sign(); sayPlace();
       arrived();
     }
   };

@@ -48,6 +48,7 @@ let last: Promise<unknown> = Promise.resolve();
 function bringUp(into: HTMLElement, v: Visitor, wanted: () => boolean): Promise<Gallery | undefined> {
   const mine = last.then(async () => {
     if (!wanted()) return;
+    const lang = document.documentElement.lang;
     const there = pending();
     try {
       if (!shared.engine?.gallery) {
@@ -60,7 +61,7 @@ function bringUp(into: HTMLElement, v: Visitor, wanted: () => boolean): Promise<
       const { prepareHall } = await import('./three/walk/ahead');
       if (!wanted()) return;
       const hall = await prepareHall(hallFor(v), into, wanted);
-      if (hall) worded.set(hall, document.documentElement.lang);
+      if (hall) worded.set(hall, lang);
       return hall;
     } finally { there(); }
   });
@@ -68,26 +69,33 @@ function bringUp(into: HTMLElement, v: Visitor, wanted: () => boolean): Promise<
   return mine;
 }
 
+/** Wait until nothing in the hall will come up late. While the page is at the back nothing is drawn, and so nothing gets there: it goes on when the page is seen again. */
+async function whole(hall: Gallery, wanted: () => boolean): Promise<void> {
+  const seen = () => { if (!wanted()) return; if (document.hidden) hall.stop(); else hall.start(); };
+  document.addEventListener('visibilitychange', seen);
+  seen();
+  try { await hall.whole(); } finally { document.removeEventListener('visibilitychange', seen); }
+}
+
 /** Counts the visitors who have asked to come in. Whoever gets the hall ready ahead lets go of it as soon as somebody does. */
-let entries = 0, ahead = false;
+let entries = 0, ahead = false, next: (() => void) | undefined;
 /**
  * Get the hall ready while the visitor is still somewhere else, such as at the door, so that they walk straight into it. It comes up in
  * a box that nobody sees or touches, and stands still there once it is whole. Whoever comes in earlier takes it over as far as it is.
  */
 export async function hallAhead(v: Visitor): Promise<void> {
-  if (ahead || hallStands()) return;
+  if (hallStands()) return;
+  const mine = entries, lang = document.documentElement.lang, free = () => mine === entries && lang === document.documentElement.lang;
+  // one that is under way for a visitor who has come in and gone again, or in another language, comes to its end first
+  if (ahead) { next = () => { if (free()) void hallAhead(v); }; return; }
   ahead = true;
-  const mine = entries, free = () => mine === entries;
-  let hall: Gallery | undefined;
-  const seen = () => { if (free()) { if (document.hidden) hall?.stop(); else hall?.start(); } };
-  document.addEventListener('visibilitychange', seen);
   try {
     let box = document.querySelector<HTMLElement>('.hall-ahead');
     if (!box) { box = document.createElement('div'); box.className = 'hall-ahead'; box.inert = true; box.setAttribute('aria-hidden', 'true'); document.body.append(box); }
-    hall = await bringUp(box, v, free);
-    await hall?.whole();
+    const hall = await bringUp(box, v, free);
+    if (hall && free()) await whole(hall, free);
     if (free()) hall?.stop();
-  } catch (err) { console.warn('the hall could not be got ready early', err); } finally { ahead = false; document.removeEventListener('visibilitychange', seen); }
+  } catch (err) { console.warn('the hall could not be got ready early', err); } finally { ahead = false; const then = next; next = undefined; then?.(); }
 }
 
 /** The graphics card can be taken away from a page and given back, on a phone above all. Nothing can be brought up until it is there again. */
@@ -109,11 +117,12 @@ export async function openHall(into: HTMLElement, v: Visitor, wanted: () => bool
     const hall = await bringUp(into, v, wanted);
     if (!hall) { if (wanted()) throw new Error('the hall did not come up'); return; }
     document.querySelector('.hall-ahead')?.remove();
-    await hall.whole();
+    await whole(hall, wanted);
     if (!wanted()) { if (into.contains(hall.canvas)) hall.rest(); return; }
     // the card has gone meanwhile, and what was made on it is lost: once more, when it is back
     if (hall.lost) continue;
     hall.enter();
+    if (!document.hidden) hall.start();
     return hall;
   }
 }
