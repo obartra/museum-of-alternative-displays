@@ -27,7 +27,7 @@ export interface DecalOptions {
  * and the wall shows through where there is none. The ink is lit as the wall is, so it darkens with it at night.
  * Nothing hangs for a person without a portrait, nor a portrait that may only be shown at the size of a label.
  */
-export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[]; hanging: (near?: number) => boolean; /** Send for the drawings round this place along the hall. Without one, for all the others too. */ send: (at?: number) => void } {
+export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[]; hanging: (near?: number) => boolean; hang: () => Promise<void>; put: (renderer: THREE.WebGLRenderer, x: number) => void; /** Send for the drawings round this place along the hall. Without one, for all the others too. */ send: (at?: number) => void } {
   // a portrait is four wide to five tall, and its two lines of text take a third of its width more. Up to four hang
   // in the two metres of wall that a piece has, so three are a little smaller than one or two, and four smaller
   // again. Four with a stretch of wall to themselves spread over all of it that their own model leaves in view.
@@ -66,7 +66,7 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     }
     g.who.forEach((name, i) => list.push({ name, piece: g.piece, w, x: top - w / 2 - i * (w + GAP) }));
   }
-  if (!list.length) return { hung: [], hanging: () => false, send: () => undefined };
+  if (!list.length) return { hung: [], hanging: () => false, hang: async () => undefined, put: () => undefined, send: () => undefined };
   // one sheet for all of them: each cell is a portrait with two lines of text under it. Two channels are enough: a surface
   // reads how much of it is there from the second
   const CW = o.lite ? 128 : 256, PH = CW * 1.25, CH = Math.round(CW * TALL), ROWS = Math.ceil(list.length / COLS), W = COLS * CW, H = ROWS * CH;
@@ -141,16 +141,17 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x14171a, alphaMap: tex, transparent: true, roughness: 0.9, metalness: 0, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
   mesh.frustumCulled = false; mesh.renderOrder = 2;
-  mesh.onBeforeRender = (renderer, _scene, camera) => {
-    // a drawing out of sight, to make things ready, is not a visitor
-    if (!camera.layers.isEnabled(0)) return;
-    if (!open) from = camera.matrixWorld.elements[12];
+  /** Whether the graphics card has the sheet. Until then what comes is only put on it, which costs the card nothing. */
+  let handed = false; tex.onUpdate = () => { handed = true; tex.onUpdate = null; };
+  /** Before a picture for someone at `x` is drawn: hang what has come. Not while it is drawn, since the graphics card then has to answer first. */
+  const put = (renderer: THREE.WebGLRenderer, x: number) => {
+    if (!open) from = x;
     if (missing.length && again.now) { wanted.push(...missing); missing = []; }
     send();
     if (!waiting.length) return;
     again.came();
     // what hangs nearest the visitor first, for a few milliseconds and no longer. Longer while the still picture is in front of the hall
-    from = camera.matrixWorld.elements[12];
+    from = x;
     waiting.sort((a, b) => Math.abs(a.along - from) - Math.abs(b.along - from));
     const until = performance.now() + (open ? 4 : 12);
     do {
@@ -158,11 +159,20 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
       // the smaller copies of the sheet are worked out once, after the last of them
       const made = part.make();
       tex.mipmapsAutoUpdate = !waiting.length || performance.now() >= until;
-      renderer.copyTextureToTexture(made, tex, null, part.at);
+      if (handed) renderer.copyTextureToTexture(made, tex, null, part.at);
     } while (!tex.mipmapsAutoUpdate);
   };
   const hanging = (near = Infinity) => { const some = waiting.some((w) => Math.abs(w.along - from) < near); if (!some) open = true; return some; };
-  return { mesh, hung, hanging, send: (at) => { if (at === undefined) rest = true; else place = at; send(); } };
+  /** The wall round the visitor, as good as done before the hall is drawn at all. It is worked on a few milliseconds at a time, while other things are waited for. */
+  const hang = async () => {
+    const near = (x: { along: number }) => Math.abs(x.along - place) < 16;
+    for (const until = performance.now() + 2500; !handed && performance.now() < until && (under || waiting.some(near)); ) {
+      const t = performance.now();
+      while (!handed && performance.now() - t < 5) { const n = waiting.findIndex(near); if (n < 0) break; waiting.splice(n, 1)[0].make(); }
+      await new Promise((r) => setTimeout(r, 8));
+    }
+  };
+  return { mesh, hung, hanging, hang, put, send: (at) => { if (at === undefined) rest = true; else place = at; send(); } };
 }
 
 /** The portrait that a ray from `o` along `d` lands on, if it reaches the blind wall inside one. */

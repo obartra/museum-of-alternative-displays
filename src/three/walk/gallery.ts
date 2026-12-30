@@ -2,7 +2,7 @@ import { Daylight, theSky } from '../../daylight';
 import { THREE } from '../kit';
 import { engine, type Engine } from '../engine';
 import { Around } from '../around';
-import { compiled, sent, type Sent } from '../card';
+import { atWork, compiled, owe, sent, type Sent } from '../card';
 import { rehearse } from '../rehearse';
 import { compileShadows } from '../shadows';
 import { Look } from '../look';
@@ -231,22 +231,39 @@ export class Gallery {
     const p = this.here.piece ? plan.placeOf(this.here.piece) : undefined;
     if (p && was !== this.back) { this.put(plan.standing(p, this.back), this.tilt()); this.pose(); }
   }
-  /** Have the shaders of the hall built off the main thread where the browser can, and draw each surface once out of sight, so that the first picture does not hold up the page. */
+  /**
+   * Have the shaders built that the first picture needs, beside the page where the browser can, and draw each surface once out of sight, so that the first
+   * picture does not hold up the page. What lies behind the visitor is left for `later`: every kind of surface costs a phone some seventy milliseconds.
+   */
   async warm(): Promise<void> {
-    try { await Promise.all([compiled(this.renderer, this.scene, this.camera, this.scene), compileShadows(this.renderer, this.scene, this.camera, this.scene), compiled(this.renderer, this.leaving.scene, this.leaving.camera, this.leaving.scene), this.around.ready()]); if (this.gone) return; this.surround(); await rehearse(this.renderer, this.scene, this.scene, undefined, () => this.gone); if (!this.gone) { this.leaving.keep(this.renderer); this.leaving.over(this.renderer, 1, 0); } } catch { /* the first picture builds them instead */ }
+    const r = this.renderer, all: THREE.Mesh[] = [];
+    this.scene.updateMatrixWorld(); this.camera.updateMatrixWorld();
+    this.scene.traverse((o) => { if ((o as THREE.Mesh).material) all.push(o as THREE.Mesh); });
+    const view = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse));
+    const now = all.filter((m) => !m.frustumCulled || !m.geometry || view.intersectsObject(m)), late = all.filter((m) => !now.includes(m));
+    const some = (l: THREE.Mesh[]) => ({ traverse: (f: (o: THREE.Object3D) => void) => l.forEach(f), traverseVisible: () => undefined }) as unknown as THREE.Object3D;
+    this.later = async () => { await compiled(r, some(late), this.camera, this.scene); if (!this.gone) await rehearse(r, this.scene, some(late), undefined, () => this.gone); };
+    try {
+      await Promise.all([
+        this.hall.hang(), compiled(r, some(now), this.camera, this.scene), compileShadows(r, this.scene, this.camera, this.scene), compiled(r, this.leaving.scene, this.leaving.camera, this.leaving.scene),
+        this.around.ready().then(() => { if (!this.gone) { this.surround(); owe(6); } }), rehearse(r, this.scene, some(now), undefined, () => this.gone),
+      ]);
+      if (!this.gone) { this.leaving.keep(r); this.leaving.over(r, 1, 0); }
+    } catch { /* the first picture builds them instead */ }
   }
+  private later?: () => Promise<void>;
   /**
    * Resolves when there is nothing more to come up late: the land outside, a picture on every block, and the model of the piece
-   * the visit begins in front of. From the door every piece is some way off, and turns from its picture into its model as those further on do. Until then the page shows its still picture of the hall, and then calls `enter`. On a slow line that is not for ever.
+   * the visit begins in front of, or another they have gone on to meanwhile (`at`). From the door every piece is some way off, and turns from its picture into its model as those further on do. Until then the page shows its still picture of the hall, and then calls `enter`. On a slow line that is not for ever.
    */
-  async whole(): Promise<void> {
+  async whole(at = this.o.start): Promise<void> {
     // it has been waited for already
-    const first = this.o.start && plan.placeOf(this.o.start) ? this.o.start : undefined;
+    const first = at && plan.placeOf(at) ? at : undefined;
     if (this.stood && !this.lost && (!first || this.stands.holds(first))) return;
     let until = performance.now() + 8000;
     await Promise.race([this.hall.ready.catch(() => undefined), new Promise((r) => setTimeout(r, 6000))]);
     this.hall.settle();
-    const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && !this.hall.hanging(16) && (!first || this.stands.holds(first)); };
+    const there = () => { const c = this.stands.count; return c.pictured === plan.places.length && this.stands.lit && !this.hall.hanging(16) && (!first || this.stands.holds(first)); };
     while (this.here_ && (this.lost || !there()) && performance.now() < until) {
       const t = performance.now();
       await new Promise((r) => setTimeout(r, 50));
@@ -255,7 +272,11 @@ export class Gallery {
     }
     if (!this.here_ || this.lost) return;
     this.stood = there();
+    // and now what is behind the visitor
+    const { later } = this; this.later = undefined; void later?.().catch(() => undefined);
   }
+  /** The object in front of the visitor and the one that Next leads to are made, or cannot be had. */
+  async onward(): Promise<void> { await Promise.all(this.first.map((id) => this.stands.ready(id).catch(() => undefined))); }
   /** The visitor walks in: the hall takes the place of the still picture. */
   enter(): void {
     this.waiting = false; this.stood = true; this.seen = document.documentElement.lang;
@@ -825,7 +846,7 @@ export class Gallery {
     w.position.copy(this.eye); w.quaternion.setFromRotationMatrix(cam.matrixWorld); w.updateMatrixWorld();
     if (this.close) this.stands.glow(this.close.place.id, (1 - this.daylight.sky.L) * 0.99 * ease(this.close.t));
     const focus = this.glide ? { x: this.glide.pts[this.glide.pts.length - 1][0], z: this.glide.pts[this.glide.pts.length - 1][1] } : { x: this.eye.x, z: this.eye.z };
-    const busy = this.stands.update(dt, { eye: this.eye, focus, first: this.first, hold: this.hidden && !this.stood && !this.here.piece, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
+    const busy = this.stands.update(dt, { eye: this.eye, focus, first: this.first, hold: this.hidden && !this.stood && (!this.here.piece || this.stands.holds(this.here.piece)), L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
     if (Math.abs(focus.x - this.toward) > 2) this.hall.sendForNear(this.toward = focus.x);
     // what the hall cannot open without comes down the line before a hundred portraits that are too far off to be seen
     if (!this.sent && (this.stands.furnished || (this.waited += dt) > 8)) { this.sent = true; this.hall.sendForRest(); }
@@ -834,7 +855,7 @@ export class Gallery {
     // at rest, with nothing running and the light settled, there is nothing new to draw: spare the battery,
     // and look again a few times a second in case a picture has arrived since. Behind the still picture nobody would see it
     if (!force && !alive && --this.owed < 0 && (this.hidden || ++this.beat % 20)) return;
-    if (this.hidden && this.before && !this.before.done()) { this.owed = Math.max(this.owed, 1); return; }
+    if (this.hidden && (atWork() || this.before && !this.before.done())) { this.owed = Math.max(this.owed, 1); return; }
     this.stands.fresh = false;
     this.draw(alive);
   }
@@ -844,7 +865,7 @@ export class Gallery {
 
   private surround(): void { if (this.around.draw()) this.scene.environment = this.around.texture; }
   private draw(alive: boolean): void {
-    this.surround();
+    this.surround(); this.hall.put(this.renderer, this.eye.x);
     const cam = this.seer, t0 = performance.now(), L = this.daylight.sky.L, xr = !!this.vr?.active;
     if (this.hall.light(this.daylight.sky, this.scene, this.still ? 0 : Math.min(0.1, this.since))) this.moved++;
     this.since = 0;

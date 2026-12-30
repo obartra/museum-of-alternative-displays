@@ -27,6 +27,10 @@ export interface Hall {
   hung: Hung[];
   /** Whether some that have arrived still have to be put up, of all of them or of those within so many metres of the visitor: a few go up with each picture that is drawn. */
   hanging: (near?: number) => boolean;
+  /** Hang those near the visitor that have come, before the first picture. */
+  hang: () => Promise<void>;
+  /** And before each picture for a visitor at `x` along the hall. */
+  put: (renderer: THREE.WebGLRenderer, x: number) => void;
   /** Send for the portraits further off as well. */
   sendForRest: () => void;
   /** Send for those round this place along the hall: where the visitor is, or is going. */
@@ -324,7 +328,7 @@ export function buildHall(o: HallOptions): Hall {
   const glare = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), flat(0xffe6c0, 26));
   glare.position.copy(sunward).multiplyScalar((-HALF + 0.04) / sunward.z); around.add(glare);
 
-  return { hung: decals.hung, hanging: decals.hanging, sendForRest: () => decals.send(), sendForNear: (x) => decals.send(x),
+  return { hung: decals.hung, hanging: decals.hanging, hang: decals.hang, put: decals.put, sendForRest: () => decals.send(), sendForNear: (x) => decals.send(x),
     group: g, shell, surroundings: around, sunward, sun, ready: out.ready, settle: out.settle,
     prepare: mirrored?.prepare,
     reflect: (on) => mirrored?.show(on),

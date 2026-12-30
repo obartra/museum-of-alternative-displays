@@ -15,6 +15,8 @@ import type { Gallery, GalleryOptions } from './three/walk/gallery';
 export interface Visitor {
   /** The object to begin in front of. */
   start: string;
+  /** The object they are in front of by now: they may go on while the hall is still on its way. */
+  at?: () => string;
   day: boolean;
   /** The picture that is there to be looked at meanwhile. It comes down the line before anything of the hall. */
   picture?: HTMLImageElement | null;
@@ -74,12 +76,12 @@ const lens = async (): Promise<unknown> => Promise.race([(await import('./three/
 /** The first second of the hall, before anyone sees it: a lens turns to whoever stands in front of it. The pictures are taken after the same four steps (scripts/stands.mjs). */
 const firstSecond = (hall: Gallery): void => { for (let i = 0; i < 4; i++) hall.step(0.25); };
 /** Wait until nothing in the hall will come up late. While the page is at the back nothing is drawn, and so nothing gets there: it goes on when the page is seen again. */
-async function whole(hall: Gallery, wanted: () => boolean): Promise<void> {
+async function whole(hall: Gallery, wanted: () => boolean, id?: string): Promise<void> {
   const seen = () => { if (!wanted()) return; if (document.hidden) hall.stop(); else hall.start(); };
   document.addEventListener('visibilitychange', seen);
   seen();
   // and the brass of a lens, which comes in a file of its own
-  try { await hall.whole(); await lens(); } finally { document.removeEventListener('visibilitychange', seen); }
+  try { await hall.whole(id); await lens(); } finally { document.removeEventListener('visibilitychange', seen); }
 }
 
 /** Counts the visitors who have asked to come in. Whoever gets the hall ready ahead lets go of it as soon as somebody does. */
@@ -99,6 +101,8 @@ export async function hallAhead(v: Visitor): Promise<void> {
     if (!box) { box = document.createElement('div'); box.className = 'hall-ahead'; box.inert = true; box.setAttribute('aria-hidden', 'true'); document.body.append(box); }
     const hall = await bringUp(box, v, free);
     if (hall && free()) await whole(hall, free);
+    // and the object that Next leads to, so that the first press finds it there
+    if (free()) await hall?.onward();
     if (free()) hall?.stop();
   } catch (err) { console.warn('the hall could not be got ready early', err); } finally { ahead = false; const then = next; next = undefined; then?.(); }
 }
@@ -122,7 +126,12 @@ export async function openHall(into: HTMLElement, v: Visitor, wanted: () => bool
     const hall = await bringUp(into, v, wanted);
     if (!hall) { if (wanted()) throw new Error('the hall did not come up'); return; }
     document.querySelector('.hall-ahead')?.remove();
-    await whole(hall, wanted);
+    // they may have gone on meanwhile, and are followed once: whoever keeps pressing Next finds the hall open, with a picture on the block until the model is there
+    for (let id: string | undefined, go = 0; go < 2 && wanted() && !hall.lost && id !== (v.at?.() ?? v.start); go++) {
+      id = v.at?.() ?? v.start;
+      if (id && hall.where.piece !== id) hall.goPiece(id, true);
+      await whole(hall, wanted, id);
+    }
     if (!wanted()) { if (into.contains(hall.canvas)) hall.rest(); return; }
     // the card has gone meanwhile, and what was made on it is lost: once more, when it is back
     if (hall.lost) continue;

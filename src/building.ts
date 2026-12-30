@@ -301,7 +301,8 @@ function enter(first: At): void {
       if (was) goPiece(now.up > 0);
     }
     if (now.up === 0) {
-      if (up) { up = false; g.stepBack(); goPiece(false); }
+      // also where they were still on their way up to it, and waited for its model
+      if (up) { up = false; g.stepBack(); goPiece(false); } else g.stepBack();
       return sayPlace();
     }
     if (!up) {
@@ -552,7 +553,7 @@ function enter(first: At): void {
     state = 'opening'; speakLine(''); sign();
     try {
       const g = await openHall(box, {
-        start: now.id, day: isDay(), picture: pic.querySelector('img'), onWhere, onTouched: () => { if (!now.up) touch(); },
+        start: now.id, at: () => now.id, day: isDay(), picture: pic.querySelector('img'), onWhere, onTouched: () => { if (!now.up) touch(); },
         // the pictures stay, and say why nothing moves
         onAway: () => { if (alive && state === 'opening') { state = 'flat'; eager = offline = false; wishes.length = 0; sign(); sayPlace(); } },
       }, () => alive);
