@@ -261,6 +261,8 @@ export class Stage {
   }
   stop(): void { this.running = false; cancelAnimationFrame(this.raf); }
 
+  /** What is on the plinth and the eye that sees it, for the photographer. */
+  get seen(): [THREE.Object3D, THREE.PerspectiveCamera] | undefined { return this.piece && [this.piece.root, this.look.camera]; }
   /** A still picture of what is on the plinth. */
   snapshot(at = POSE, type = 'image/webp'): string {
     this.step(Math.max(0, at - 0.2)); this.step(at);

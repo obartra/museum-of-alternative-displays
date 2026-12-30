@@ -13,7 +13,7 @@ import { pretend } from '../../sims/draw';
 import { COLS, DRUM, ROWS } from '../../clock/board';
 import { SMALL, strips } from './clocks';
 import { figures } from './figures';
-import { momentOf } from './moments';
+import { beginsAt, momentOf } from './moments';
 import { thumb } from '../thumbs';
 import { CARD, SHEET, VIEWS } from './stands';
 
@@ -84,6 +84,43 @@ function stage(said: string, only?: number, bare = false): () => void {
   return () => { pretend(); P.fillText = write; String.prototype.indexOf = find; };
 }
 
+/** What was in the last photograph: each piece, with the way from the room into the picture for each of its sides, and how large that is. */
+let last: { id: string; root: THREE.Object3D; eyes: THREE.Matrix4[]; w: number; h: number }[] = [];
+const eyeOf = (c: THREE.Camera): THREE.Matrix4 => new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse);
+type Box = [number, number, number, number];
+/**
+ * Where things are in the last photograph, from the model and the camera: for each side the box round each piece, and with `lamps` where each light of a swarm is
+ * whose lights spell the time, sorted by their colour. A piece that has a screen for the time needs no such help: what a figure changes there says where it is.
+ */
+export function where(lamps = false): Record<string, { piece: Box | null; lamps: Record<string, [number, number][]> }[]> {
+  const v = new THREE.Vector3(), out: ReturnType<typeof where> = {};
+  for (const { id, root, eyes, w, h } of last) out[id] = eyes.map((eye) => {
+    const b: Box = [Infinity, Infinity, -Infinity, -Infinity], all: Record<string, [number, number][]> = {};
+    const put = (): [number, number] => { v.applyMatrix4(eye); return [Math.round((v.x + 1) * 5 * w) / 10, Math.round((1 - v.y) * 5 * h) / 10]; };
+    const look = (o: THREE.Object3D): void => {
+      if (!o.visible) return;
+      const m = o as THREE.InstancedMesh, g = m.geometry as THREE.InstancedBufferGeometry | undefined;
+      if (m.isMesh && g && !o.userData.noFit) {
+        if (m.isInstancedMesh) m.computeBoundingBox(); else if (!g.boundingBox) g.computeBoundingBox();
+        const box = m.isInstancedMesh ? m.boundingBox! : g.boundingBox!;
+        if (!box.isEmpty()) for (let i = 0; i < 8; i++) { const [x, y] = (v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).applyMatrix4(m.matrixWorld), put()); b[0] = Math.min(b[0], x); b[1] = Math.min(b[1], y); b[2] = Math.max(b[2], x); b[3] = Math.max(b[3], y); }
+      }
+      if (lamps && m.isMesh && g) {
+        const hue = m.isInstancedMesh ? m.instanceColor : g.attributes.aHue, at = g.attributes.aTip, n = m.isInstancedMesh ? m.count : g.instanceCount;
+        if (hue && (m.isInstancedMesh || at)) for (let i = 0; i < n; i++) {
+          if (m.isInstancedMesh) v.fromArray(m.instanceMatrix.array, i * 16 + 12); else v.fromBufferAttribute(at, i);
+          v.applyMatrix4(m.matrixWorld);
+          (all[`${o.id - root.id} ${[hue.getX(i), hue.getY(i), hue.getZ(i)].map((c) => c.toFixed(3)).join(' ')}`] ??= []).push(put());
+        }
+      }
+      if (!o.userData.noFit || lamps) for (const c of o.children) look(c);
+    };
+    look(root);
+    return { piece: b[0] < b[2] ? b : null, lamps: Object.fromEntries(Object.entries(all).filter(([, l]) => l.length > 15)) };
+  });
+  return out;
+}
+
 /**
  * One piece, by day or by night: its three sides one under another, each with its cover beside it, as a WebP in a data address.
  * With it, the colour the piece throws round it in the dark, if it glows.
@@ -101,7 +138,7 @@ export async function pose(id: string, day: boolean, say: string, only?: number,
   try {
     if (id === 'door' || shape) return [(await inHall(piece, shape as 'tall' | 'wide' | undefined, day, parts)).toDataURL('image/png'), null, noted];
     const img = new Image(), hall = plan.placeOf(id)!.hall;
-    img.src = await thumb(id, css(`--h${hall}`), day, 760, { no: hall, raw: true }); await img.decode();
+    img.src = await thumb(id, css(`--h${hall}`), day, 760, { no: hall, raw: true, seen: (root, eye) => { last = [{ id, root, eyes: [eyeOf(eye)], w: 760, h: 760 }]; } }); await img.decode();
     const [out, ox] = pad(img.naturalWidth, img.naturalHeight); ox.drawImage(img, 0, 0);
     return [out.toDataURL('image/png'), null, noted];
   } finally { free(); }
@@ -122,12 +159,12 @@ async function inHall(piece: string, shape: 'tall' | 'wide' | undefined, day: bo
   // the neighbours are photographs here: a view in front of a piece is taken whole by scripts/stands.mjs, and of this one only the piece is kept
   if (shape && it.of !== piece) { r.setSize(80, 60, false); g.goPiece(piece, true); await g.stands.ready(piece); await settled(g, piece); r.setSize(w, h, false); it.whole = undefined; it.of = piece; }
   // a model that has shown another time would be on its way from that to this one: these are made anew
-  const old: THREE.Object3D[] = [];
+  const old: THREE.Object3D[] = [], made: [string, THREE.Object3D][] = [];
   for (const p of plan.places.filter((x) => (shape ? x.id === piece : figures[x.id] && x.x < 12) && g.stands.holds(x.id))) {
-    const m = g.stands.give(p.id), b = (await makerOf(p.id))(), at = momentOf(p.id);
+    const m = g.stands.give(p.id), b = (await makerOf(p.id))(), at = beginsAt(p.id);
     await lensReady();
     if (m) old.push(m.built.root);
-    seat(b); b.update?.({ t: at, lights: day ? 1 : 0, camera: g.camera }); on.pool.put(p.id, b, at); g.stands.greet(p.id);
+    made.push([p.id, b.root]); seat(b); b.update?.({ t: at, lights: day ? 1 : 0, camera: g.camera }); on.pool.put(p.id, b, at); g.stands.greet(p.id);
   }
   // the view in front of a piece is that of its first second in the hall: a lens turns to whoever stands there. See scripts/stands.mjs
   if (shape) { r.setSize(80, 60, false); g.setPaused(false); for (let i = 0; i < 4; i++) g.step(0.25); g.setPaused(true); r.setSize(w, h, false); }
@@ -138,6 +175,7 @@ async function inHall(piece: string, shape: 'tall' | 'wide' | undefined, day: bo
     g.step(0, true); ox.drawImage(canvas, x0, y0);
   }
   r.setSize(w, h, false); camera.clearViewOffset();
+  last = made.map(([id, root]) => ({ id, root, eyes: [eyeOf(camera)], w, h }));
   // only now, or their shaders would go with them and have to be built again
   for (const o of old) shed(o);
   return out;
@@ -169,12 +207,13 @@ async function take(id: string, day: boolean, exact: boolean): Promise<[string, 
   const ground = g.scene.background as THREE.Color;
   const [out, ox] = pad(2 * W, H * VIEWS.length), [, dx] = pad(W, H), [, px] = pad(W, H);
   g.hall.light(restSky(day), g.scene);
+  const eyes: THREE.Matrix4[] = [];
   try {
     VIEWS.forEach((turn, view) => {
       cam.position.set(Math.sin(turn) * CARD.back, eyeY, Math.cos(turn) * CARD.back).applyMatrix4(anchor.matrixWorld);
       cam.lookAt(p.x, eyeY, p.z);
       cam.updateMatrixWorld(true);
-      b.update?.({ t: momentOf(id), lights: L, camera: cam });
+      b.update?.({ t: momentOf(id), lights: L, camera: cam }); eyes.push(eyeOf(cam));
       // the shadows as they fall in the hall, with everything in its place. The picture this draws is not kept, so it is drawn small
       show(true);
       r.setPixelRatio(1); r.setSize(32, 24, false);
@@ -197,6 +236,7 @@ async function take(id: string, day: boolean, exact: boolean): Promise<[string, 
       ox.putImageData(a, 0, view * H);
       ox.putImageData(cover, W, view * H);
     });
+    last = [{ id, root: b.root, eyes, w: W, h: H }];
   } finally {
     rest.forEach((o, i) => { o.visible = was[i]; });
     anchor.remove(b.root);
@@ -275,7 +315,11 @@ async function opened(day: boolean, w: number, h: number, reference = false, oth
   const shut = () => { g.dispose(); on.renderer.dispose(); box.remove(); };
   try {
     await g.hall.ready;
+    // for one that stays open, all of this can go by in small pictures: only the last one counts
+    const quick = Object.keys(other).length > 0;
+    if (quick) g.renderer.setSize(80, 60, false);
     await settled(g, undefined, reference);
+    if (quick) g.renderer.setSize(w, h, false);
     g.step(0.05, true);
     // a browser that draws in software sometimes drops the picture altogether: say so, and let the script try again
     if (g.renderer.getContext().isContextLost()) throw new Error('the graphics context was lost');
@@ -287,6 +331,6 @@ async function opened(day: boolean, w: number, h: number, reference = false, oth
 export function workshop(app: HTMLElement): void {
   words.parts = null;
   app.innerHTML = '<p style="padding:24px;font:16px/1.5 system-ui">The workshop of the walk. <code>scripts/cutouts.mjs</code> drives this page and saves the pictures it makes.</p>';
-  Object.assign(window, { cutouts: { ids: plan.places.map((p) => p.id), clocks: plan.places.map((p) => p.id).filter((id) => figures[id]), shoot, pose, sheet, still } });
+  Object.assign(window, { cutouts: { ids: plan.places.map((p) => p.id), clocks: plan.places.map((p) => p.id).filter((id) => figures[id]), shoot, pose, where, sheet, still } });
   document.body.dataset.ready = '1';
 }
