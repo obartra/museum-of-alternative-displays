@@ -210,6 +210,8 @@ function enter(first: At): void {
     chip.innerHTML = `${icon(pict)}<span>${esc(word)}</span>`;
     box.dataset.up = String(Math.min(3, now.up));
     box.dataset.state = state;
+    // a place to stand is there to look from. Its picture still turns the object, but nothing on it says so
+    chip.hidden = state === 'live' && now.up > 1 && viewsOf(now.id).find((v) => v.id === now.view)?.kind === 'person';
     chip.classList.toggle('chip--wait', state === 'opening'); chip.setAttribute('aria-disabled', String(state === 'opening'));
     wait.textContent = state === 'opening' ? t('key.ready') : '';
     draw();
@@ -296,7 +298,8 @@ function enter(first: At): void {
   /** One step nearer: a new entry in the history, which the back button gives back. */
   const nearer = (view = now.view) => stepTo(here(), { step: { up: view ? Math.max(2, now.up + 1) : now.up + 1, view, soft: (now.up ? stepNow().soft ?? 0 : 0) + 1 }, replace: alone });
   const back = () => {
-    if (now.up === 0) { hush(); return now.by ? stepTo(`walk-${now.id}`) : goDoor(); }
+    // whoever leaves a tour or the short visit is back where these are chosen
+    if (now.up === 0) { hush(); return now.by ? stepTo('about') : goDoor(); }
     if (stepNow().soft && !alone) return history.back();
     // the visitor came straight here from outside: the step back is written in the place of where they are
     if (now.up > 1) stepTo(here(), { step: { up: 1 }, replace: true }); else if (!alone) stepTo(stand(), { step: { up: 0 }, replace: true });

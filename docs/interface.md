@@ -14,7 +14,7 @@ The museum has one place, the hall, and one row of keys. This page says how the 
 | Looking closer | `piece/<object>/?view=<place>` | The same |
 | Lists | `index/`, `#halls`, `#language`, `people/` | Go back. Choose a hall also has Find an object |
 | Pages to read | `#more-<object>`, `person/<name>/`, `tour/<tour>/`, `about/`, `#settings`, `#credits` | Go back |
-| A guided tour, the short visit | `#tour-women-<stop>`, `#visit-<object>` | As in the hall, with "Leave the tour" and "First stop" or "Next stop" |
+| A guided tour, the short visit | `#tour-women-<stop>`, `#visit-<object>` | As in the hall, with "Leave the tour", which leads back to About this museum, and "First stop" or "Next stop" |
 
 The words of an object stand below its picture. "Who made it, and sources" is below the words. It holds the people, the facts in short, sounds, archive pictures, sources, sharing, printing, embedding and "In your room". The key for a headset stands below it where there is one. About this museum leads to the guided tours, the short visit, the exhibit of the week, the people, the teachers' page and the settings. The settings hold day and night, low power, installing, offline use and the list of keyboard keys.
 

@@ -124,6 +124,8 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .words section > ul:not([class]) { list-style: disc; padding-inline-start: 1.2em; }
 /* the name of a place to look from, in a sentence that names it */
 .places { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 8px; } .places > span { flex-basis: 100%; }
+/* on a tour the guide says where to stand */
+.by ~ section .places { display: none; }
 .named { display: inline-flex; align-items: center; max-width: 100%; vertical-align: middle; } .named .inline { min-width: 0; }
 .inline { appearance: none; border: 0; cursor: pointer; display: inline-block; min-height: 48px; padding: 6px 14px; margin: 3px 2px; border-radius: 7px; background: var(--plate); box-shadow: inset 0 0 0 2px var(--ink); font-weight: 700; line-height: 1.2; }
 .by { border-inline-start: 7px solid var(--trail, var(--ink)); padding-inline-start: 14px; }
@@ -234,9 +236,15 @@ kbd { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 5p
   .dock[data-rows="1"] .key { min-height: 4rem; }
   .plate__title { font-size: 1.7rem; } .plate--long .plate__title { font-size: 1.3rem; } .plate__no { font-size: 2.8rem; }
   .hello h1 { font-size: 1.9rem; } .hello p { font-size: 1.0625rem; }
-  .rows--language { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rows--language .row { min-height: 4.6rem; }
+  .rows--language { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rows--language .row { min-height: 6.2rem; }
   .row { min-height: 5.6rem; } .row--hall img { height: 5.2rem; }
 }
+/* large text on a phone on its side: the keys keep to two low rows, and the words get the rest */
+.is-low .dock { gap: 5px; padding-block: 5px 6px; }
+.is-low .dock .key { min-height: 48px; padding: 3px 5px; font-size: min(1.0625rem, 5.2vh); line-height: 1.05; } .is-low .dock .key .ic { display: none; }
+.is-low .chip { min-height: 48px; font-size: min(1.125rem, 6vh); padding: 6px 16px; }
+.is-low .plate { padding: 6px 12px; margin: 8px 8px 4px; font-size: min(1rem, 5.6vh); } .is-low .plate__title { font-size: min(1.7rem, 9vh); } .is-low .plate--long .plate__title { font-size: min(1.3rem, 7vh); } .is-low .plate__no { font-size: min(2.8rem, 14vh); }
+.is-low .hello h1 { font-size: min(1.9rem, 11vh); } .is-low .hello p { font-size: min(1.0625rem, 6vh); }
 @media (min-width: 900px) and (min-height: 521px) { .dock .key { min-height: 4.2rem; } .chip { font-size: 1.25rem; } .chip--go { font-size: 1.5rem; } }
 
 /* ---------- an object in someone else's page ---------- */
