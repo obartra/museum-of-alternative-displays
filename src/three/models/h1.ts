@@ -1,5 +1,4 @@
-import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
-import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { G, M, Swarm, creased, pace, screen, THREE, type Built, type V3 } from '../kit';
 import { dots, now } from '../../sims/draw';
 import { underItself } from '../lens';
 import { jewel, screws, toggle, vents } from '../parts';
@@ -724,7 +723,7 @@ export function kineticMirror(): Built {
     for (let k = 0; k < 8; k++) {
       const a = inner[k], b = inner[(k + 1) % 8], a1 = outer[k], b1 = outer[(k + 1) % 8];
       const at = (p: P, q: P, [u, z]: P): V3 => [p[0] + (q[0] - p[0]) * (u / WIDE), p[1] + (q[1] - p[1]) * (u / WIDE), z];
-      root.add(new THREE.Mesh(toCreasedNormals(faceted(section.map((s, j) => { const s1 = section[(j + 1) % section.length]; return [at(a, a1, s), at(b, b1, s), at(b, b1, s1), at(a, a1, s1)]; })), 0.7), mat(k)));
+      root.add(new THREE.Mesh(creased(faceted(section.map((s, j) => { const s1 = section[(j + 1) % section.length]; return [at(a, a1, s), at(b, b1, s), at(b, b1, s1), at(a, a1, s1)]; })), 0.7), mat(k)));
     }
   };
   moulding([[0.004, BACK], [WIDE - 0.004, BACK], [WIDE - 0.004, 0.06], [0.15, 0.06], [0.13, 0.05], [0.09, 0.05], [0.05, 0.066], [0.03, 0.074], [0.004, 0.074]], (k) => woods[k % 4]);

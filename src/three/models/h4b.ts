@@ -1,4 +1,5 @@
 import { G, M, NOISE, Swarm, halo, screen, THREE, type Built } from '../kit';
+import { crafted } from '../craft';
 import { realSize } from '../scale';
 import { lens } from '../parts';
 import { now } from '../../sims/draw';
@@ -74,12 +75,15 @@ function paintSlide(c: CanvasRenderingContext2D, W: number, h: number, m: number
  */
 export function magicLantern(): Built {
   const root = G.group();
-  const LZ = 0.62, LY = 0.5, tin = M.dark(1), brass = M.brass(), black = M.black(), wood = M.wood(0x6b4a2e);
+  const LZ = 0.62, LY = 0.5, tin = M.enamel(0x1d1916), brass = M.brass(), black = M.black(), wood = M.wood(0x6b4a2e);
   // a small table for the lantern, at the front, so that the visitor stands behind it as an audience did
   const fixed = G.group(G.rbox(0.7, 0.04, 0.5, 0.01, wood, [0, 0.3, LZ]));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) fixed.add(G.box(0.035, 0.28, 0.035, M.wood(0x6b4a2e, 1), [sx * 0.3, 0.14, LZ + sz * 0.2]));
   // the lantern: a tin box on short legs, a chimney with a cap, a door at the side with a red window
-  fixed.add(G.rbox(0.3, 0.3, 0.3, 0.02, tin, [0, LY, LZ]));
+  // japanned sheet: black varnish with a shine, folded at the corners, a rolled edge above and below, and a door at the back
+  fixed.add(G.box(0.29, 0.29, 0.29, tin, [0, LY, LZ], 0.006));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) fixed.add(G.rod([sx * 0.145, LY - 0.14, LZ + sz * 0.145], [sx * 0.145, LY + 0.14, LZ + sz * 0.145], 0.0065, tin, 8));
+  for (const sy of [-1, 1]) for (const s of [-1, 1]) fixed.add(G.rod([-0.15, LY + sy * 0.143, LZ + s * 0.149], [0.15, LY + sy * 0.143, LZ + s * 0.149], 0.009, tin, 8), G.rod([s * 0.149, LY + sy * 0.143, LZ - 0.15], [s * 0.149, LY + sy * 0.143, LZ + 0.15], 0.009, tin, 8));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) fixed.add(G.cyl(0.012, 0.05, tin, [sx * 0.12, 0.345, LZ + sz * 0.12], 10));
   fixed.add(G.lathe([[0.05, 0], [0.05, 0.2], [0.044, 0.2], [0.044, 0]], tin, 24).translateY(LY + 0.15).translateZ(LZ + 0.03), G.cyl(0.085, 0.03, tin, [0, LY + 0.39, LZ + 0.03], 24, 0.03));
   const stays = new Swarm(new THREE.BoxGeometry(0.007, 0.041, 0.009), tin, 4);
@@ -105,7 +109,7 @@ export function magicLantern(): Built {
   rack.done(); fixed.add(rack.mesh, new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.012, 16)
     .rotateZ(Math.PI / 2).translate(0.075, LY, tubeZ + 0.04), brass));
   // the slide holder: a long wooden frame with two round pictures, pushed across through the stage
-  const slideW = 512, slides = [screen(slideW, slideW), screen(slideW, slideW)];
+  const slideW = 512, slides = [screen(slideW, slideW, 0.97), screen(slideW, slideW, 0.97)];
   const holder = G.group(G.box(0.62, 0.17, 0.016, wood, [0, 0, 0], 0.004));
   slides.forEach((s, i) => {
     const pane = G.plane(0.13, 0.13, new THREE.MeshBasicMaterial({ map: s.tex, transparent: true, opacity: 0.95 }), [i ? 0.16 : -0.16, 0, 0.009]);
@@ -167,7 +171,7 @@ export function magicLantern(): Built {
   root.add(light, halo(0xffc888, 0.2, [0, LY, tubeZ - 0.15], 0.6));
   let minute = -1, at = 0, swapAt = -10;
   // it was built to its own size: a lamp house 0.30 m wide
-  return realSize({
+  return realSize(crafted({
     root, inDark: 'glows', glow: 0xffd9a0, view: [16, 8],
     views: {
       audience: { at: [0.25, 1.15, 2.6], to: [0, 1.0, -0.6], fov: 38, play: 0.12 },
@@ -193,5 +197,5 @@ export function magicLantern(): Built {
       beamMat.uniforms.tSlide.value = slides[at].tex; beamMat.uniforms.uTime.value = env.t; beamMat.uniforms.uGain.value = gap * dark; light.visible = dark > 0.02;
       (ember as THREE.MeshStandardMaterial).emissiveIntensity = 1.2 + 0.3 * Math.sin(env.t * 9) * Math.sin(env.t * 3.1);
     },
-  }, 1);
+  }), 1);
 }

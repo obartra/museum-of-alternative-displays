@@ -3,7 +3,7 @@ import { plainLights, roomLit, type Bake, type Block } from '../roomlight';
 import { walkIn } from '../scale';
 import { chamber } from '../walk/chamber';
 import { ROOMS } from '../walk/plan';
-import { fuse } from './h6';
+import { fuse } from '../craft';
 
 /** The theatre is drawn to a measure of its own: this many metres to each of its units, and its front stands this far in from the middle of its room. */
 const K = 1.72, OZ = -2.5;

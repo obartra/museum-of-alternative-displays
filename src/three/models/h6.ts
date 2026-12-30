@@ -1,59 +1,9 @@
 import { G, M, NOISE, Swarm, beam, glows, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
 import { underItself } from '../lens';
+import { crafted, fuse } from '../craft';
 import { realSize, toScale } from '../scale';
 import { breadboard, feet, jewel, post, screws, vents } from '../parts';
 import { bigTime, dotMatrix, now } from '../../sims/draw';
-
-/**
- * Bakes the still, solid parts of a model into one mesh for each kind of material, so that a hundred small parts
- * cost a handful of draw calls. Glass, light, instanced parts and what is seen through a window stay as they are.
- * So does anything that moves: name it in `keep`, or mark it with `userData.moves`.
- */
-export function fuse(root: THREE.Object3D, keep: THREE.Object3D[] = []): void {
-  root.updateMatrixWorld(true);
-  const inv = root.matrixWorld.clone().invert(), turn = new THREE.Matrix3(), grain = new THREE.Vector3();
-  const lots = new Map<string, { mat: THREE.Material; geos: THREE.BufferGeometry[]; from: THREE.Mesh[]; quiet: boolean }>();
-  const walk = (o: THREE.Object3D): void => {
-    if (keep.includes(o) || o.userData.moves || o.userData.noFit) return;
-    const m = o as THREE.Mesh, mat = m.material as THREE.MeshStandardMaterial;
-    if (m.isMesh && !(o as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(mat) && mat.isMeshStandardMaterial && !mat.transparent && !o.children.length && !o.renderOrder) {
-      const at = inv.clone().multiply(m.matrixWorld), kind = mat.defines?.FINISH as number | undefined, own = (mat.defines?.GRAIN ?? 0) as number;
-      let axis = own;
-      if (kind === 2) {
-        // wood keeps its grain along the part, so find which way the part now lies. One that lies askew is left alone
-        grain.set(own === 0 ? 1 : 0, own === 1 ? 1 : 0, own === 2 ? 1 : 0).applyMatrix3(turn.setFromMatrix4(at)).normalize();
-        axis = [Math.abs(grain.x), Math.abs(grain.y), Math.abs(grain.z)].findIndex((c) => c > 0.96);
-        if (axis < 0) return;
-      }
-      // two materials that were made alike are one kind. A lamp or a picture is only ever itself
-      const plain = kind !== undefined || (!mat.map && !mat.emissiveMap && mat.emissive.getHex() === 0);
-      const quiet = !!o.userData.noShadow, key = (plain ? [mat.color.getHex(), mat.roughness, mat.metalness, kind, axis, mat.side].join() : mat.uuid) + (quiet ? 'q' : '');
-      const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
-      for (const name of Object.keys(g.attributes)) if (name !== 'position' && name !== 'normal' && name !== 'uv') g.deleteAttribute(name);
-      if (!g.attributes.normal) g.computeVertexNormals();
-      if (!g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(g.attributes.position.count * 2, 2));
-      g.applyMatrix4(at);
-      // a mirrored part comes out inside out: turn every triangle over
-      if (at.determinant() < 0) for (const a of Object.values(g.attributes)) {
-        const v = a.array, n = a.itemSize;
-        for (let i = 0; i < v.length; i += 3 * n) for (let k = 0; k < n; k++) { const t = v[i + n + k]; v[i + n + k] = v[i + 2 * n + k]; v[i + 2 * n + k] = t; }
-      }
-      let lot = lots.get(key);
-      if (!lot) lots.set(key, lot = { mat: kind === 2 && axis !== own ? M.wood(mat.color.getHex(), axis) : mat, geos: [], from: [], quiet });
-      lot.geos.push(g); lot.from.push(m);
-    }
-    for (const kid of [...o.children]) walk(kid);
-  };
-  walk(root);
-  for (const lot of lots.values()) {
-    if (lot.geos.length < 2) { for (const g of lot.geos) g.dispose(); continue; }
-    const all = new THREE.Mesh(G.merge(lot.geos), lot.mat);
-    for (const g of lot.geos) g.dispose();
-    all.userData.noShadow = lot.quiet;
-    root.add(all);
-    for (const m of lot.from) { m.removeFromParent(); m.geometry.dispose(); }
-  }
-}
 
 /** A plain cylinder for a small part: a tenth of the triangles of a turned one with eased edges. */
 const stub = (r: number, h: number, mat: THREE.Material, p?: V3, seg = 12, rTop = r): THREE.Mesh => {
@@ -128,7 +78,7 @@ export function fogScreen(): Built {
       diffuseColor.a *= mix(0.25 + 0.95 * fn, 0.75, fall * fall) * smoothstep(0.0, 0.14, ${(W / 2).toFixed(3)} - abs(vObj.x)) * (0.5 + 0.5 * fall);`);
   };
   fogMat.customProgramCacheKey = () => 'fog';
-  const img = screen(512, 448);
+  const img = screen(512, 448, 0.96);
   const imgMat = M.add(img, 0xffffff, 0.9);
   root.add(G.plane(W, H, fogMat, [0, cy, 0]), G.plane(W, H, imgMat, [0, cy, 0.004]));
   // the projector stands behind and shines through
@@ -152,7 +102,7 @@ export function fogScreen(): Built {
   root.add(proj, new THREE.Mesh(cone, throwMat), post([-0.12, py - 0.12, pz], 0, 0.03), G.cyl(0.24, 0.03, dark, [-0.12, 0.015, pz], 32));
   fuse(root);
   // the curtain of fog is 2.20 m wide
-  return toScale({
+  return toScale(crafted({
     root, views: { projector: { at: [0.3, 1.3, -2.2], to: [0, 1.05, 0], fov: 40, play: 0.12 }, slot: { at: [0.5, 1.45, 1.6], to: [0, 2, 0], fov: 50, play: 0.1 }, fog: { at: [0.1, 1.3, 1.9], to: [0, 1.05, 0], fov: 46, play: 0.12 } }, inDark: 'better', glow: 0xcfe8ff, view: [22, 10], surface: img.canvas,
     update: ({ t, lights, camera }) => {
       uT.value = t;
@@ -168,7 +118,7 @@ export function fogScreen(): Built {
       imgMat.opacity = (1 - 0.78 * lights) * (0.4 + 0.6 * facing);
       throwMat.opacity = 0.06 - 0.045 * lights;
     },
-  }, 2.2 / W, 2, [0.95, 0.45, -0.5], [-0.88, 0.86]);
+  }), 2.2 / W, 2, [0.95, 0.45, -0.5], [-0.88, 0.86]);
 }
 
 /** Persistence of vision: one bar of LEDs, spun fast enough that the eye fills in the disc. */
@@ -203,7 +153,7 @@ export function pov(): Built {
   // the rear and the cut edges, including the tips of the blade.
   const laminate = M.plastic(0x20262b, 0.52);
   laminate.transparent = true;
-  const s = screen(512, 512);
+  const s = screen(512, 512, 0.97);
   const ledMat = M.glow(0xffffff, 2);
   ledMat.color.setHex(0x686e72);
   ledMat.emissiveMap = s.tex;
@@ -243,7 +193,7 @@ export function pov(): Built {
   let angle = 0, last = 0;
   let held = -1;
   // a fan of 42 cm
-  return realSize({
+  return realSize(crafted({
     root, views: { spin: { at: [0, 1.35, 3.4], to: [0, 1.25, 0], fov: 34, play: 0.15 }, bar: { at: [0.85, 1.6, 1.6], to: [0.25, 1.35, 0.05], fov: 32 } }, inDark: 'glows', glow: 0x7fd0ff, view: [16, 6], surface: s.canvas,
     update: ({ t, view }) => {
       const dt = THREE.MathUtils.clamp(t - last, 0, 0.1); last = t;
@@ -277,7 +227,7 @@ export function pov(): Built {
       }
       s.tex.needsUpdate = true;
     },
-  }, 0.42 / 1.96);
+  }), 0.42 / 1.96);
 }
 
 const helix: V3[] = [];
@@ -329,14 +279,14 @@ export function sweptVolume(): Built {
     glassy.add(G.box(0.014, 0.039, 0.023, dark, [sign * 0.033, 0, -0.018], 0));
     spin.add(stub(0.014, 0.01, black, [sign * 0.045, 0.5, 0.716], 6).rotateZ(T));
   }
-  fuse(spin);
+  fuse(spin, [], false);
   spin.add(scr);
   for (const to of [[-0.32, 0.86, 0], [0.32, 0.86, 0], [0, 0.52, 0], [0, 1.2, 0], [0, 0.375, 0.7]] as V3[]) { const ray = beam(0xcfe6ff, 0.14); ray.aim([0, 0.5, 0.7], to); spin.add(ray.line); }
   root.add(spin);
-  fuse(root, [spin]);
+  fuse(root, [spin], false);
   const col = new THREE.Color();
   // the dome of the Perspecta is 25 cm across
-  return underItself({
+  return underItself(crafted({
     root, views: { round: { at: [0, 1.2, 3], to: [0, 0.8, 0], fov: 34, play: 0.3, walk: { period: 30, round: true } }, dome: { at: [0.95, 1.25, 1.55], to: [0, 0.9, 0], fov: 30 }, speed: { at: [0, 1.2, 3], to: [0, 0.8, 0], fov: 34 } }, inDark: 'glows', glow: 0x8fd0ff, view: [24, 14],
     update: ({ t, view }) => {
       // at its real rate the screen turns many times a second: it blurs into a faint disc, and every point it
@@ -352,7 +302,7 @@ export function sweptVolume(): Built {
       });
       vox.flush();
     },
-  }, { unit: 0.25 / 1.8, times: 4, centre: [0, 0.74, 0], reach: [1.01, 1.01], clear: true });
+  }), { unit: 0.25 / 1.8, times: 4, centre: [0, 0.74, 0], reach: [1.01, 1.01], clear: true });
 }
 
 /**
@@ -446,7 +396,7 @@ export function staticVolume(): Built {
   fuse(root);
 
   const col = new THREE.Color();
-  return {
+  return crafted({
     root, views: { sheets: { at: [1.8, 1.25, 0.55], to: [0, 1.0, 0], fov: 32 }, glass: { at: [GX + 0.5, 1.14, GZ + 1.5], to: [GX - 0.03, yc - 0.02, GZ], fov: 30 }, speed: { at: [0.7, 1.35, 2.5], to: [0, 1.0, 0], fov: 32 } }, inDark: 'glows', glow: 0xffb070, view: [32, 12],
     update: ({ t, view }) => {
       // slowed far down: the real stack cycles every sheet about fifty times a second, and at that rate the eye
@@ -464,7 +414,7 @@ export function staticVolume(): Built {
       up.aim(from1, [from1[0] + (at[0] - from1[0]) * k1, y0 + C, from1[2] + (at[2] - from1[2]) * k1]);
       across.aim(from2, [GX + C / 2, from2[1] + (at[1] - from2[1]) * k2, from2[2] + (at[2] - from2[2]) * k2]);
     },
-  };
+  }, { cells: 31 });
 }
 
 /** A beam that is turned while it shines: a thin rod of light from one point to another. */
@@ -550,9 +500,9 @@ export function opticalTrap(): Built {
   root.add(vertical.line);
   b0.aim([-0.26, Y, 0], [0.25, Y, 0]);
   root.add(trail.points, speck, b0.line, b1.line);
-  fuse(root);
+  fuse(root, [], false);
   // the figures drawn so far are a centimetre across, far smaller than what draws them
-  return underItself({
+  return underItself(crafted({
     root, views: { speck: { at: [1.1, 1.6, 1.5], to: [0.25, 1.5, 0], fov: 32 } }, inDark: 'better', glow: 0xb090ff, view: [26, 12],
     update: ({ t }) => {
       const ph = (t * 0.35) % 1;
@@ -561,7 +511,7 @@ export function opticalTrap(): Built {
       speck.position.set(p[0], p[1], p[2]);
       b1.aim([0.25, 0.78, 0], p);
     },
-  }, { part: { name: 'picture', times: 33 }, unit: 0.15, times: 3.1, centre: [0, 0.8, 0], reach: [1.15, 0.7], clear: true, less: { of: trail.points, at: [0.25, 1.36, 0], by: 0.094 } });
+  }), { part: { name: 'picture', times: 33 }, unit: 0.15, times: 3.1, centre: [0, 0.8, 0], reach: [1.15, 0.7], clear: true, less: { of: trail.points, at: [0.25, 1.36, 0], by: 0.094 } });
 }
 
 /** Acoustic levitation display: ultrasound from two arrays holds a bead in the air and throws it around a figure. */
@@ -631,9 +581,9 @@ export function acousticLev(): Built {
   bead.userData.noFit = true; // it is put on its path only once the piece runs
   const spark = halo(0xffffff, 0.16);
   root.add(trail.points, bead, spark);
-  fuse(root, [bead]);
+  fuse(root, [bead], false);
   // the sources of sound are 10 mm across
-  return underItself({
+  return underItself(crafted({
     root, views: { bead: { at: [0.9, 1.2, 1.6], to: [0, 0.99, 0], fov: 30 } }, inDark: 'better', glow: 0xff9ad0, view: [28, 10],
     update: ({ t }) => {
       const ph = (t * 0.45) % 1;
@@ -641,7 +591,7 @@ export function acousticLev(): Built {
       const p = path(ph); bead.position.set(p[0], p[1], p[2]); spark.position.copy(bead.position);
       (spark.material as THREE.SpriteMaterial).color.setHSL(ph, 1, 0.65);
     },
-  }, { unit: 0.01 / 0.092, times: 7, centre: [0, 0.91, 0], reach: [0.72, 0.72] }, [bead]);
+  }), { unit: 0.01 / 0.092, times: 7, centre: [0, 0.91, 0], reach: [0.72, 0.72] }, [bead]);
 }
 
 /** Laser plasma: a pulsed laser focused so tightly that the air itself flashes at the focal point. */
@@ -701,10 +651,10 @@ export function laserPlasma(): Built {
   const c1 = beam(0xa8c8ff, 0.4), c2 = beam(0xa8c8ff, 0.4);
   const flash = halo(0xcfe0ff, 0.26);
   root.add(vox.points, c1.line, c2.line, flash);
-  fuse(root);
+  fuse(root, [], false);
   const spin = new THREE.Matrix4(), p = new THREE.Vector3();
   // the figure is a few millimetres across, far smaller than what draws it
-  return underItself({
+  return underItself(crafted({
     root, views: { points: { at: [1.6, 1.75, 1.5], to: [0.48, 1.32, 0], fov: 28 } }, inDark: 'better', glow: 0xa8c8ff, view: [24, 10],
     update: ({ t }) => {
       vox.points.rotation.y = t * 0.4; vox.points.position.set(0.48 - 0.48 * Math.cos(t * 0.4), 0, 0.48 * Math.sin(t * 0.4));
@@ -717,7 +667,7 @@ export function laserPlasma(): Built {
       flash.position.set(p.x + 0.48, p.y, p.z);
       c1.aim([0.32, 0.66, 0], [p.x + 0.48, p.y, p.z]); c2.aim([0.64, 0.66, 0], [p.x + 0.48, p.y, p.z]);
     },
-  }, { part: { name: 'picture', times: 110 }, unit: 0.15, times: 3.1, centre: [0, 0.76, 0], reach: [1.17, 0.6], clear: true, less: { of: vox.points, at: [0.48, 1.32, 0], by: 0.028 } }, [vox.points]);
+  }), { part: { name: 'picture', times: 110 }, unit: 0.15, times: 3.1, centre: [0, 0.76, 0], reach: [1.17, 0.6], clear: true, less: { of: vox.points, at: [0.48, 1.32, 0], by: 0.028 } }, [vox.points]);
 }
 
 /**
@@ -888,7 +838,7 @@ export function illusionTransmitter(): Built {
   fuse(root);
   // the bulb burns, fades and comes back. What the far side shows is the same, a moment late
   const burn = (t: number) => { const u = ((t % 9) + 9) % 9; return u < 6 ? 1 : u < 6.6 ? 1 - (u - 6) / 0.6 : u < 8.4 ? 0 : (u - 8.4) / 0.6; };
-  return {
+  return crafted({
     views: { front: { at: [0, 1, 3.4], to: [0, 0.8, 0.5], fov: 34, play: 0.2 }, mirror: { at: [-0.25, 0.95, 2], to: [-0.55, 0.7, 0.6], fov: 34, play: 0.1 } },
     root, inDark: 'better', glow: 0xffd9a0, view: [22, 13],
     update: ({ t, lights }) => {
@@ -897,7 +847,7 @@ export function illusionTransmitter(): Built {
       eye.emissiveIntensity = 0.2 + 2.2 * there;
       for (const r of rays) (r.line.material as THREE.LineBasicMaterial).opacity = 0.3 * (r.side === LEFT ? here : there);
     },
-  };
+  }, { cells: 35 });
 }
 
 /** The figures as strips of cane bent to shape, in a box one wide and one high. A corner starts a new strip. */
@@ -1151,7 +1101,7 @@ export function lancework(): Built {
   };
   draw(now().hhmm);
   // a frame of ten feet by five
-  return toScale({
+  return toScale(crafted({
     root, inDark: 'glows', glow: 0xffa040, view: [14, 5],
     views: {
       crowd: { at: [0.35, 1.15, 4.6], to: [0, 1.0, 0], fov: 32, play: 0.15 },
@@ -1176,7 +1126,7 @@ export function lancework(): Built {
       uShare.value = burning / Math.max(1, pinned.length);
       uSmoke.value = Math.min(1, Math.max(0, (ph - WAIT - 0.6) / 2.2)) * Math.min(1, Math.max(0, (WAIT + SWEEP + BURN + 7 - ph) / 6));
     },
-  }, 0.3048 / FOOT, 2, [0.96, 0.5, -0.5], [-0.85, 0.62]);
+  }, { cells: 34 }), 0.3048 / FOOT, 2, [0.96, 0.5, -0.5], [-0.85, 0.62]);
 }
 
 /** A transmissive corner reflector plate. The real image is the reflection of the source across the plate plane.
@@ -1272,7 +1222,7 @@ export function aerialImagingPlate(): Built {
 
   // Matte floor and back of the source chamber shield the image from the bright gallery,
   // while open framed sides & braided power cable show that all electronics live beneath the passive glass plate.
-  const img = screen(768, 256), sourceY = -0.19, Z = 0.20, imageW = 0.90, imageH = 0.26;
+  const img = screen(768, 256, 0.96), sourceY = -0.19, Z = 0.20, imageW = 0.90, imageH = 0.26;
   optStatic.add(
     G.box(W, 0.025, D, black, [0, -0.38, 0]),
     G.box(W, 0.38, 0.025, black, [0, -0.19, -D / 2]),
@@ -1405,7 +1355,7 @@ export function aerialImagingPlate(): Built {
   optics.add(image);
   let last = '';
   const eye = new THREE.Vector3();
-  return {
+  return crafted({
     root, inDark: 'better', glow: 0xb5ddff, view: [12, 16],
     views: {
       study: {
@@ -1441,5 +1391,5 @@ export function aerialImagingPlate(): Built {
         img.tex.needsUpdate = true;
       }
     },
-  };
+  });
 }

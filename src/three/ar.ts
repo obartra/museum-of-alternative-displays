@@ -64,6 +64,8 @@ export async function showInRoom(id: string, words: RoomWords): Promise<void> {
   const s = b.metres ? 1 : Math.min(WIDE / Math.max(size.x, size.z, 1e-3), TALL / Math.max(size.y, 1e-3));
   root.scale.setScalar(s);
   root.position.set(-mid.x * s, -box.min.y * s, -mid.z * s);
+  // the shade it has for the top of its block would lie on this one
+  root.getObjectByName('Contact shade')?.removeFromParent();
   // a soft shadow under it, so that it stands on the table and does not float over it
   const sc = document.createElement('canvas');
   sc.width = sc.height = 128;

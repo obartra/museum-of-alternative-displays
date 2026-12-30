@@ -1,9 +1,10 @@
-import { G, M, Swarm, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
+import { G, M, Swarm, creased, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
 import { realSize } from '../scale';
 import { under, under as seenUnder, underItself } from '../lens';
 import { breadboard, lens, screws, toggle, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { crafted, fuse, knit, plain, type Part } from '../craft';
 import { bigTime, clockStrokes, dots, hsl, now, segClock } from '../../sims/draw';
 
 // ---------- the bench hardware this hall shares ----------
@@ -24,7 +25,7 @@ function can(r: number, h: number, mat: THREE.Material, p: V3, seg = 10, axis: A
 
 /** A part off the lathe, by its profile from the bottom up, with its corners left crisp. */
 function turned(pts: [number, number][], mat: THREE.Material, seg = 18, axis: Axis = 'y'): THREE.Mesh {
-  return new THREE.Mesh(lay(toCreasedNormals(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg), 0.7), axis), mat);
+  return new THREE.Mesh(lay(creased(new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg), 0.7), axis), mat);
 }
 
 /** A lead or a hose through the points: a thin tube, frugal with triangles. */
@@ -40,11 +41,17 @@ function lead(pts: V3[], r: number, mat: THREE.Material, seg = 16, radial = 5): 
  * meshes survive: lines, points and sprites are added to the model directly.
  */
 function weld(...parts: THREE.Object3D[]): THREE.Group {
-  const from = G.group(...parts), by = new Map<THREE.Material, THREE.BufferGeometry[]>(), m4 = new THREE.Matrix4();
+  const from = G.group(...parts), by = new Map<THREE.Material, THREE.BufferGeometry[]>(), m4 = new THREE.Matrix4(), stuff: Part[] = [];
   from.updateMatrixWorld(true);
   from.traverse((o) => {
     const m = o as THREE.Mesh, many = o as THREE.InstancedMesh;
     if (!m.isMesh || Array.isArray(m.material)) return;
+    // paint, metal, wood, paper and rubber are all one thing to draw: see craft.ts
+    if (plain(m.material)) {
+      if (many.isInstancedMesh) for (let i = 0; i < many.count; i++) { const at = new THREE.Matrix4(); many.getMatrixAt(i, at); stuff.push({ geo: m.geometry, mat: m.material as THREE.MeshStandardMaterial, at: at.premultiply(m.matrixWorld) }); }
+      else stuff.push({ geo: m.geometry, mat: m.material as THREE.MeshStandardMaterial, at: m.matrixWorld });
+      return;
+    }
     const list = by.get(m.material) ?? [];
     by.set(m.material, list);
     for (let i = 0, n = many.isInstancedMesh ? many.count : 1; i < n; i++) {
@@ -54,6 +61,7 @@ function weld(...parts: THREE.Object3D[]): THREE.Group {
     }
   });
   const out = G.group();
+  if (stuff.length) out.add(knit(stuff));
   for (const [mat, geos] of by) {
     // parts of one material may carry different extras (a colour for each corner, say): keep what all of them have
     const keep = Object.keys(geos[0].attributes).filter((k) => geos.every((g) => g.attributes[k]));
@@ -151,7 +159,7 @@ function frame(w: number, h: number, ow: number, oh: number, t: number, mat: THR
   s.holes.push(new THREE.Path([[-ow / 2, -oh / 2], [-ow / 2, oh / 2], [ow / 2, oh / 2], [ow / 2, -oh / 2]].map(([a, c]) => new THREE.Vector2(a, c))));
   const geo = new THREE.ExtrudeGeometry(s, { depth: t - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 1, curveSegments: 3 });
   geo.translate(0, 0, -(t - 2 * b) / 2);
-  const m = new THREE.Mesh(toCreasedNormals(geo, 0.7), mat);
+  const m = new THREE.Mesh(creased(geo, 0.7), mat);
   m.position.set(p[0], p[1], p[2]);
   return m;
 }
@@ -178,7 +186,7 @@ export function lcd(): Built {
   const steel = M.steel(), dark = M.dark(), brass = M.brass(), rubber = M.rubber(), flex = M.plastic(0xc87b2a, 0.5), glass = M.glass(0xb9c9c6, 0.08), edge = groundEdge();
   const fixed: THREE.Object3D[] = [];
   const film = (draw: (c: CanvasRenderingContext2D) => void, opacity: number, k = 1) => {
-    const s = screen(256 * k, 160 * k); s.ctx.scale(k, k); draw(s.ctx); s.tex.needsUpdate = true;
+    const s = screen(256 * k, 160 * k, 0.94); s.ctx.scale(k, k); draw(s.ctx); s.tex.needsUpdate = true;
     return new THREE.MeshStandardMaterial({ map: s.tex, transparent: true, opacity, roughness: 0.4, side: THREE.DoubleSide, depthWrite: false });
   };
   const lines = (vertical: boolean, col: string) => (c: CanvasRenderingContext2D) => {
@@ -192,7 +200,7 @@ export function lcd(): Built {
     ['#ff3b30', '#34d058', '#2f6bff'].forEach((col, k) => { c.fillStyle = col; for (let x = k * 4; x < 256; x += 12) c.fillRect(x, 0, 3.4, 160); });
     c.fillStyle = '#0a0a0a'; for (let yy = 0; yy < 160; yy += 12) c.fillRect(0, yy - 0.75, 256, 1.5);
   };
-  const cell = screen(384, 240), final = screen(384, 240);
+  const cell = screen(384, 240, 0.94), final = screen(384, 240, 0.94);
   const cellMat = new THREE.MeshStandardMaterial({ map: cell.tex, transparent: true, opacity: 0.7, roughness: 0.2, side: THREE.DoubleSide, depthWrite: false });
   const finalMat = M.lit(final, 1.3, 0.6); finalMat.transparent = true; finalMat.opacity = 0.95; finalMat.side = THREE.DoubleSide;
   // every layer rides in its own carrier on two rails, in the order the light meets them
@@ -256,7 +264,7 @@ export function lcd(): Built {
   // the grey map is laid on the front of the cell, where the glare of the glass does not hide it
   root.add(weld(...fixed), cellGlass, filterGlass, G.plane(W, H, lampMat, [0, y, Z[0] + 0.004]), G.plane(W, H, film(lines(true, '#4d545d'), 0.5), [0, y, Z[1]]), G.plane(W, H, cellMat, [0, y, Z[2] + 0.0225]), G.plane(W, H, film(stripes, 0.55, 2), [0, y, Z[3]]), G.plane(W, H, finalMat, [0, y, Z[4]]));
   let stamp = -1;
-  return {
+  return crafted({
     root, views: { front: { at: [0, 1.1, 4.8], to: [0, 0.86, 0], fov: 34, play: 0.2 }, layers: { at: [1.5, 1.2, 0.3], to: [0.25, 0.86, -0.1], fov: 32 } }, inDark: 'glows', glow: 0xdde8ff, view: [38, 12], surface: final.canvas,
     update: ({ t }) => {
       const n = now();
@@ -271,7 +279,7 @@ export function lcd(): Built {
       bigTime(c, 384, 240, n.hhmmss, '#ffe9a8', 800, 0.5, 360);
       final.tex.needsUpdate = true;
     },
-  };
+  });
 }
 
 /** Digital micromirror device: the chip, and a corner of its mirror field enlarged. Each mirror tips one way for light, the other for dark. */
@@ -297,8 +305,8 @@ export function dmd(): Built {
   // on. Under the other two corners lie the two electrodes that pull it one way or the other
   const COLS = 13, ROWS = 7, P = 0.13, N = COLS * ROWS, LIFT = 0.032, FLOOR = -0.03;
   const rotor = mergeGeometries([
-    dyed(new RoundedBoxGeometry(0.118, 0.008, 0.118, 1, 0.003).toNonIndexed().translate(0, LIFT, 0), 0xffffff),
-    dyed(new THREE.CircleGeometry(0.009, 8).rotateX(-Math.PI / 2).translate(0, LIFT + 0.0045, 0).toNonIndexed(), 0x1c1e21),
+    dyed(new THREE.BoxGeometry(0.119, 0.008, 0.119).translate(0, LIFT, 0).toNonIndexed(), 0xffffff),
+    dyed(new THREE.CircleGeometry(0.0085, 18).rotateX(-Math.PI / 2).translate(0, LIFT + 0.0045, 0).toNonIndexed(), 0x1c1e21),
     dyed(new THREE.BoxGeometry(0.018, LIFT, 0.018).translate(0, LIFT / 2, 0).toNonIndexed(), 0x7c8288),
     dyed(new THREE.BoxGeometry(0.062, 0.004, 0.062).rotateY(Math.PI / 4).toNonIndexed(), 0x7c8288),
   ], false);
@@ -341,7 +349,7 @@ export function dmd(): Built {
   let first = true;
   const pc = pace();
   // the mirrors of that chip stand 13.68 thousandths of a millimetre apart, and ours 0.13
-  return seenUnder({
+  return seenUnder(crafted({
     root, views: { chip: { at: [0.65 * REAL, 0.75 * REAL, 1.3 * REAL], to: [0, 0.15 * REAL, 0], fov: 32, play: 0.1 }, mirrors: { at: [0.6, 1.6, 1.1], to: [0, 1.1, 0.05], fov: 30 } }, inDark: 'vanishes', view: [16, 12],
     update: (env) => { const { camera } = env; pc.at(env.t);
       const digits = now().hhmmss.slice(6);
@@ -355,14 +363,15 @@ export function dmd(): Built {
         tilt[i] += ((on ? 0.21 : -0.21) - tilt[i]) * (first ? 1 : pc.k(0.3));
         const [x, z] = at(i);
         mirrors.spin(i, x, 0, z, DIAG, tilt[i]);
-        const v = 0.3 + 0.7 * (on ? side : 1 - side);
+        // aluminium: it sends the light of the windows to the eye or it sends it elsewhere, with next to nothing in between
+        const v = 0.22 + 0.78 * (on ? side : 1 - side);
         mirrors.tint(i, v, v, v * 1.08);
       }
       first = false;
       mirrors.mesh.instanceMatrix.needsUpdate = true;
       if (mirrors.mesh.instanceColor) mirrors.mesh.instanceColor.needsUpdate = true;
     },
-  }, { unit: 13.68e-6 / P, times: 6000, real: chip, centre: [0, 1.08, 0.05], reach: [0.9, 0.35], near: ['chip'] });
+  }), { unit: 13.68e-6 / P, times: 6000, real: chip, centre: [0, 1.08, 0.05], reach: [0.9, 0.35], near: ['chip'] });
 }
 
 /** Liquid crystal on silicon: a mirror-backed liquid crystal chip under a splitter cube, a lamp beside it, and above it a mirror that turns the picture into the lens. */
@@ -438,7 +447,7 @@ export function lcos(): Built {
   root.add(base, weld(...fixed), face, cover, cube, coat, glass, shown);
   root.add(rays([[[-0.82, AX, 0], [CX, AX, 0], 0xffffff], [[CX, AX, 0], [CX, B + 0.1, 0], 0xffffff], [[CX + 0.02, B + 0.1, 0], [CX + 0.02, MY, 0], 0xffd27a], [[CX + 0.02, MY, 0], [0.82, MY, 0], 0xffd27a], [[0.82, MY, 0], [1.02, MY + 0.2, -0.2], 0xffd27a], [[0.82, MY, 0], [1.2, MY - 0.16, -0.4], 0xffd27a]], 0.006, 0.7));
   // the lit part of a chip is 15.36 mm wide
-  return underItself({
+  return underItself(crafted({
     root, views: { chip: { at: [0.35, 0.42, 0.6], to: [-0.08, 0.22, 0], fov: 36, play: 0.1 }, cube: { at: [0.62, 1.12, 1.15], to: [-0.08, 0.56, 0], fov: 36 } }, inDark: 'glows', glow: 0xffe2b0, view: [28, 16], zoom: 1.08, surface: s.canvas,
     update: ({ lights }) => {
       const hhmm = now().hhmm;
@@ -446,7 +455,7 @@ export function lcos(): Built {
       shot.ctx.fillStyle = '#000'; shot.ctx.fillRect(0, 0, 320, 240); bigTime(shot.ctx, 320, 240, hhmm, '#ffd27a', 800, 0.6, 300); shot.tex.needsUpdate = true;
       thrown.opacity = 1 - 0.6 * lights;
     },
-  }, { unit: 0.01536 / 0.54, times: 16, centre: [0.02, 0.68, 0], reach: [1.32, 0.69], clear: true });
+  }), { unit: 0.01536 / 0.54, times: 16, centre: [0.02, 0.68, 0], reach: [1.32, 0.69], clear: true });
 }
 
 /** Eidophor: an electron beam dimples a film of oil on a mirror, and a grille of bars turns the dimples into light. The machine with its panels off. */
@@ -553,7 +562,7 @@ export function eidophor(): Built {
   fold.position.set(0.04, 2.16, 0); fold.rotation.z = Math.PI / 4;
   fixed.push(fold);
   for (const s of [-1, 1]) fixed.push(G.box(0.03, 0.25, 0.012, dark, [0.04, 2.275, s * 0.188], 0), can(0.02, 0.02, brass, [0.04, 2.16, s * 0.2], 10, 'z'));
-  const s = screen(320, 240);
+  const s = screen(320, 240, 0.94);
   const picture = M.add(s);
   const scr = G.group(G.box(0.86, 0.66, 0.02, M.paper(0xe9e6dc), undefined, 0.004), frame(0.86, 0.66, 0.8, 0.6, 0.006, rubber, [0, 0, 0.0115], 0.004, 0));
   scr.position.set(1.12, 2.16, 0.12); scr.rotation.y = -Math.PI / 2 + 0.85;
@@ -569,7 +578,7 @@ export function eidophor(): Built {
   const eb = ray(0x7fb0ff, MUZZLE, E, 0.004, 0.5);
   root.add(weld(...fixed), table, face, ripples, eb.obj, halo(0xeaf2ff, 0.4, [-0.88, 1.2, 0], 0.5));
   root.add(rays([[[-0.78, 1.2, 0], [0, 1.2, 0], 0xffffff], [[0, 1.2, 0], [0, level(0, 0) + 0.003, 0], 0xffffff], [[0.04, level(0.04, 0) + 0.003, 0], [0.04, 2.16, 0], 0xcfe0ff], [[0.04, 2.16, 0], [1.08, 2.16, 0.12], 0xcfe0ff]], 0.006, 0.6));
-  return {
+  return crafted({
     root, views: { screen: { at: [0.25, 2.2, 1.25], to: [1.12, 2.16, 0.12], fov: 38, play: 0.1 }, oil: { at: [0.5, 0.85, 1.2], to: [0, 0.3, 0], fov: 30 } }, inDark: 'glows', glow: 0xdde8ff, view: [30, 8], surface: s.canvas,
     update: ({ t, lights }) => {
       table.rotation.y = t * 0.25;
@@ -582,7 +591,7 @@ export function eidophor(): Built {
       E[0] = 0.12 * Math.sin(t * 9); E[2] = 0.1 * Math.sin(t * 2.3); E[1] = level(E[0], E[2]) + 0.003;
       eb.aim(MUZZLE, E);
     },
-  };
+  });
 }
 
 /** Scanned laser: two small mirrors on fast motors steer one beam. The eye sees the path, not the dot. */
@@ -701,7 +710,7 @@ export function laserScan(): Built {
   fixed.push(lead([[0.74, PT + 0.016, 0.83], [0.745, PT, 0.93], [0.76, B + 0.02, 1.03], [0.775, B - 0.03, 1.07], [0.78, -0.04, 1.03], [0.76, -0.045, 0.93]], 0.014, rubber, 16));
 
   // the wall the figure lands on: a stage flat painted black, its timber frame braced from behind and weighted
-  const s = screen(512, 384);
+  const s = screen(512, 384, 0.95);
   s.ctx.fillStyle = '#000'; s.ctx.fillRect(0, 0, 512, 384);
   const railWood = M.wood(0xb39a72, 0), postWood = M.wood(0xb39a72, 1), footWood = M.wood(0xb39a72, 2);
   fixed.push(G.box(2.3, 1.6, 0.02, M.plastic(0x2b2d30, 0.95), [0, 1.0, WALL - 0.01], 0.004));
@@ -725,7 +734,7 @@ export function laserScan(): Built {
   hits.col.fill(0.8, 9); hits.flush();
   const spot = halo(0xffffff, 0.12, [0, 1, WALL + 0.015]);
   root.add(base, weld(...fixed), rotor1, rotor2, figure, rays(still), up.obj, out.obj, hits.points, spot);
-  return {
+  return crafted({
     root, views: { galvos: { at: [0.01, 1.03, 1.11], to: [0.66, 0.54, 0.05], fov: 32 } }, inDark: 'better', glow: 0x40ff70, view: [24, 12], surface: s.canvas,
     update: ({ t }) => {
       const strokes = clockStrokes(now());
@@ -751,7 +760,7 @@ export function laserScan(): Built {
       rotor1.rotation.z = Math.PI / 4 - Math.atan2(P[0] - GX, Y2 - y) / 2;
       rotor2.rotation.x = Math.PI / 4 + Math.atan2(py - Y2, Math.hypot(GZ - T[2], px - P[0])) / 2;
     },
-  };
+  });
 }
 
 /** Projection mapping: an ordinary projector, and a picture cut to fit the plaster shapes it lands on. */
@@ -886,7 +895,7 @@ export function projectionMapping(): Built {
     const id = new Float32Array(lit[i].geometry.attributes.position.count).fill(rank + 1);
     lit[i].geometry.setAttribute('aSolid', new THREE.BufferAttribute(id, 1));
   });
-  owner.tex.colorSpace = THREE.NoColorSpace; owner.tex.generateMipmaps = false; owner.tex.minFilter = THREE.LinearFilter; owner.tex.needsUpdate = true;
+  owner.tex.colorSpace = THREE.NoColorSpace; owner.tex.format = THREE.RedFormat; owner.tex.generateMipmaps = false; owner.tex.minFilter = THREE.LinearFilter; owner.tex.needsUpdate = true;
   // kept on the material so that it is let go of with it
   Object.assign(light, { ownerMap: owner.tex });
   light.onBeforeCompile = (sh) => {
@@ -896,15 +905,10 @@ export function projectionMapping(): Built {
       .replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb *= step(texture2D(tOwner, vMapUv).r * 6.375, vSolid + 0.5);');
   };
   light.customProgramCacheKey = () => 'cut-to-fit';
-  const throwGeo = new THREE.BufferGeometry();
-  const ends = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, yy]) => new THREE.Vector3(x, yy, 0.93).unproject(cam));
-  throwGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 1, 2, 3].flatMap((i) => [eye.x, eye.y, eye.z, ends[i].x, ends[i].y, ends[i].z, ends[(i + 1) % 4].x, ends[(i + 1) % 4].y, ends[(i + 1) % 4].z]), 3));
-  const throwMat = M.add(null, 0xffffff, 0.04);
-  // the light on its way takes up no room on the stand
-  const thrown = new THREE.Mesh(throwGeo, throwMat); thrown.userData.noFit = true;
+  // the light on its way cannot be seen in clean air: only what it falls on shows it
   const [gx, gy, gz] = from(0, 0, -0.015);
-  root.add(weld(...fixed, ...solids), weld(...lit), thrown, halo(0xfff6e6, 0.4, [gx, gy, gz], 0.5));
-  return {
+  root.add(weld(...fixed, ...solids), weld(...lit), halo(0xfff6e6, 0.4, [gx, gy, gz], 0.5));
+  return crafted({
     root, views: { shapes: { at: [-0.45, 1, 1.45], to: [-0.3, 0.6, -0.4], fov: 34, play: 0.1 }, lens: { at: [0.1, 1.42, 2.2], to: [0.1, 0.75, -0.45], fov: 40, play: 0.12 } }, inDark: 'better', glow: 0x6a5f55, view: [-24, 14], surface: frame.canvas,
     update: ({ t, lights }) => {
       const c = frame.ctx;
@@ -925,9 +929,8 @@ export function projectionMapping(): Built {
       frame.tex.needsUpdate = true;
       // a projected image is only as strong as the room is dark
       light.opacity = 1 - 0.7 * lights;
-      throwMat.opacity = 0.05 - 0.04 * lights;
     },
-  };
+  });
 }
 
 /**
@@ -938,7 +941,7 @@ export function projectionMapping(): Built {
 export function hiddenLcd(): Built {
   const root = G.group();
   const W = 1.5, H = 0.94, y = 1.02, T = Math.PI / 2;
-  const s = screen(512, 320), seen = screen(512, 320);
+  const s = screen(512, 320), seen = screen(512, 320, 0.95);
   const dark = M.dark(), black = M.black(), steel = M.steel(), shell = M.plastic(0x1d1f22, 0.5);
   // the monitor: a thin panel in its bezel, a deeper chin with a power lamp, its screen an even white
   root.add(G.bezel(W + 0.07, H + 0.07, W, H, 0.006, 0.04, dark, [0, y, -0.012], 0.014, 0.006), G.plane(W, H, M.lit(s, 1.05, 0.2), [0, y, -0.008]));
@@ -949,7 +952,7 @@ export function hiddenLcd(): Built {
   const back = screws([[-0.6, y + 0.3, 0.0865], [0.6, y + 0.3, 0.0865], [-0.6, y - 0.3, 0.0865], [0.6, y - 0.3, 0.0865]], 0.012); back.rotation.y = Math.PI; root.add(back);
   root.add(G.rbox(0.2, 0.2, 0.02, 0.008, steel, [0, y - 0.05, -0.09]), G.box(0.08, y - 0.04 - 0.08, 0.05, M.steel(1), [0, 0.04 + (y - 0.12) / 2, -0.13]));
   root.add(G.rbox(0.56, 0.03, 0.34, 0.014, dark, [0, 0.015, -0.1]), G.cyl(0.05, 0.01, steel, [0, 0.035, -0.13], 24));
-  root.add(G.wire([[0.12, y - 0.3, -0.09], [0.08, y - 0.4, -0.16], [0.045, 0.6, -0.16], [0.045, 0.1, -0.16], [0.08, 0.03, -0.26], [0.2, 0.02, -0.34]], 0.009, M.rubber(), false, 5));
+  root.add(G.wire([[0.12, y - 0.33, -0.05], [0.12, y - 0.4, -0.075], [0.1, y - 0.46, -0.13], [0.045, 0.6, -0.16], [0.045, 0.1, -0.16], [0.08, 0.03, -0.26], [0.2, 0.02, -0.34]], 0.009, M.rubber(), false, 5));
   // the film that was peeled off the front of the panel, lying curled on the plinth beside the foot
   const peel = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 32, 1, true, 0, Math.PI * 1.6), new THREE.MeshStandardMaterial({ color: 0x3c4248, roughness: 0.25, metalness: 0.1, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
   peel.rotation.set(0, 0.35, T); peel.position.set(-0.62, 0.06, 0.18);
@@ -973,7 +976,7 @@ export function hiddenLcd(): Built {
   // neutral field rather than showing the unfiltered white panel through the disc.
   const half = new THREE.Mesh(disc.geometry, new THREE.MeshBasicMaterial({ color: 0xbcbcbc }));
   half.position.set(fx, fy, fz - 0.001);
-  root.add(half, disc, film, G.extruded(dial, 0.02, black, [fx, fy, fz - 0.004], 0.001));
+  root.add(half, disc, film, G.extruded(dial, 0.02, black, [fx, fy, fz - 0.004], 0.001, 30));
   const ticks = new Swarm(new THREE.BoxGeometry(0.005, 1, 0.003), M.paper(0xe8e4da), 23);
   for (let i = 0, k = 0; i < 24; i++) {
     if (i === 12) continue;
@@ -982,7 +985,7 @@ export function hiddenLcd(): Built {
   }
   ticks.done(); ticks.mesh.userData.noShadow = true; root.add(ticks.mesh);
   // the turning ring: knurled at its rim, with a lit mark that shows the angle of the filter against the dial
-  const turner = G.group(G.extruded(annulus(R - 0.004, R + 0.028), 0.024, M.plastic(0x16181a, 0.35), [0, 0, 0], 0.004));
+  const turner = G.group(G.extruded(annulus(R - 0.004, R + 0.028), 0.024, M.plastic(0x16181a, 0.35), [0, 0, 0], 0.004, 30));
   // The tyre rolls on a continuous shoulder behind the knurling.
   const shoulder = G.lathe([[0.327, -0.01], [rimRadius, -0.01], [rimRadius, -0.003], [0.327, -0.003]], steel, 64);
   shoulder.rotation.x = T;
@@ -1021,7 +1024,7 @@ export function hiddenLcd(): Built {
     bigTime(c, 512, 320, now().hhmm, flip ? '#fff0dc' : '#16222c', 800, 0.2);
   };
   let shown = '';
-  return {
+  return crafted({
     root, views: {
       front: { at: [0, 1.05, 3.0], to: [0, 1.0, 0], fov: 34, play: 0.2 },
       close: { at: [0.1, 1.04, 1.1], to: [0, 1.02, 0], fov: 40, play: 0.1 },
@@ -1040,7 +1043,7 @@ export function hiddenLcd(): Built {
       u.repeat.set((2 * R) / W, (2 * R) / H); u.offset.set(0.5 - R / W, 0.5 - R / H);
       (disc.material as THREE.MeshBasicMaterial).opacity = Math.abs(2 * c2 - 1);
     },
-  };
+  });
 }
 
 /**
@@ -1052,7 +1055,7 @@ export function switchableGlass(): Built {
   const root = G.group();
   const W = 1.3, H = 1.5, y = 1.05, T = Math.PI / 2;
   const dark = M.dark(), metal = M.steel(1), shell = M.plastic(0x2a2d31, 0.5), copper = M.copper();
-  const face = screen(256, 256);
+  const face = screen(256, 256, 0.92);
   // the frame: an aluminium surround with a screw in each corner, on two uprights with long feet
   root.add(G.bezel(W + 0.1, H + 0.1, W - 0.02, H - 0.02, 0.006, 0.05, metal, [0, y, 0], 0.01, 0.004));
   root.add(screws([[-W / 2 - 0.025, y + H / 2 + 0.025, 0.026], [W / 2 + 0.025, y + H / 2 + 0.025, 0.026], [-W / 2 - 0.025, y - H / 2 - 0.025, 0.026], [W / 2 + 0.025, y - H / 2 - 0.025, 0.026]], 0.008));
@@ -1068,10 +1071,11 @@ export function switchableGlass(): Built {
   // two leads leave the bottom corner through a gland and run to the driver on the plinth
   const DX = W / 2 + 0.3, DY = 0.09;
   root.add(G.cyl(0.016, 0.03, M.black(), [W / 2 - 0.05, y - H / 2 - 0.055, 0], 12));
-  root.add(G.wire([[W / 2 - 0.05, y - H / 2 - 0.07, 0], [W / 2 - 0.02, y - H / 2 - 0.2, 0.02], [W / 2 + 0.1, 0.3, 0.06], [DX - 0.17, DY + 0.02, 0.06], [DX - 0.13, DY + 0.02, 0.06]], 0.008, M.rubber(), false, 5));
+  root.add(G.wire([[W / 2 - 0.05, y - H / 2 - 0.07, 0], [W / 2 - 0.047, 0.12, 0.012], [W / 2 - 0.02, 0.026, 0.06], [W / 2 + 0.04, 0.009, 0.13], [W / 2 + 0.095, 0.011, 0.135], [DX - 0.182, 0.05, 0.1], [DX - 0.163, DY + 0.014, 0.066], [DX - 0.13, DY + 0.02, 0.06]], 0.008, M.rubber(), false, 5));
+  // They hang from the gland, lie on the mat in a slack bend and come up to the driver.
   // Paired conductors leave the gland together and terminate separately on the driver.
-  root.add(G.wire([[W / 2 - 0.056, y - H / 2 - 0.062, -0.007], [W / 2 - 0.025, 0.09, -0.01],
-    [W / 2 + 0.1, 0.27, 0.03], [DX - 0.17, DY + 0.02, 0.03], [DX - 0.13, DY + 0.02, 0.03]], 0.006, M.plastic(0xa23a27), false, 5));
+  root.add(G.wire([[W / 2 - 0.056, y - H / 2 - 0.062, -0.007], [W / 2 - 0.057, 0.11, -0.004],
+    [W / 2 - 0.026, 0.022, 0.044], [W / 2 + 0.04, 0.007, 0.112], [W / 2 + 0.09, 0.009, 0.112], [DX - 0.186, 0.05, 0.07], [DX - 0.163, DY + 0.014, 0.036], [DX - 0.13, DY + 0.02, 0.03]], 0.006, M.plastic(0xa23a27), false, 5));
   const fittings: THREE.Object3D[] = [];
   for (const z of [0.03, 0.06]) fittings.push(can(0.013, 0.013, metal, [DX - 0.125, DY + 0.02, z], 6, 'x'),
     can(0.01, 0.019, dark, [DX - 0.138, DY + 0.02, z], 10, 'x'));
@@ -1094,7 +1098,7 @@ export function switchableGlass(): Built {
   const pilot = { material: lamp };
   let shown = '';
   // panes are made to order. This one is 1.30 m wide
-  return realSize({
+  return realSize(crafted({
     root, views: {
             close: { at: [1.2, 0.74, 1.05], to: [0.78, 0.34, 0.05], fov: 42, play: 0.1 },
     },
@@ -1113,7 +1117,7 @@ export function switchableGlass(): Built {
         face.tex.needsUpdate = true;
       }
     },
-  }, 1);
+  }, { cells: 38 }), 1);
 }
 
 /**
@@ -1158,9 +1162,16 @@ export function scanningFiber(): Built {
   }
   fixed.push(G.rbox(0.3, 0.12, 0.2, 0.012, M.enamel(0x3a4148), [-0.92, B + 0.06, 0.45]), vents(0.18, 0.06, 4, [-0.92, B + 0.06, 0.551]));
   // the free end of the fibre: short pieces that bend as a beam held at one end bends
-  const SEGS = 28, fib = new Swarm(new THREE.CylinderGeometry(0.0055, 0.0055, (FL / SEGS) * 1.4, 8).rotateZ(Math.PI / 2), M.glass(0xe8f4f4, 0.5, 0.7), SEGS);
-  fib.mesh.userData.noShadow = true;
-  root.add(fib.mesh);
+  const fibre = new THREE.CylinderGeometry(0.0055, 0.0055, FL, 10, 14, true).rotateZ(-Math.PI / 2).translate(FL / 2, 0, 0), still = (fibre.attributes.position.array as Float32Array).slice();
+  const fib = new THREE.Mesh(fibre, M.glass(0xe8f4f4, 0.5, 0.7));
+  fib.userData.noShadow = true; fib.frustumCulled = false; fib.position.set(AX + TL, Y, 0.1);
+  root.add(fib);
+  /** Bend it, one smooth rod, so far that its tip stands `u` and `v` out of the middle. */
+  const bend = (u: number, v: number) => {
+    const at = fibre.attributes.position;
+    for (let i = 0; i < at.count; i++) { const s = still[i * 3] / FL, k = s * s * (3 - s) * 0.5 * RMAX; at.setXYZ(i, still[i * 3], still[i * 3 + 1] + v * k, still[i * 3 + 2] + u * k); }
+    at.needsUpdate = true;
+  };
   const tipGlow = halo(0xffffff, 0.08, [0, 0, 0], 0.9);
   root.add(tipGlow);
   // a lens in a ring on a post, and the screen it throws the picture on
@@ -1207,7 +1218,7 @@ export function scanningFiber(): Built {
   let steady = false;
   let last = -1;
   // the fibre is 80 micrometres thick
-  return underItself({
+  return underItself(crafted({
     root, inDark: 'glows', glow: 0xd8f0ff, view: [20, 10], surface: paint.canvas,
     views: {
       tip: { at: [AX + TL + 0.45, Y + 0.3, 0.85], to: [AX + TL + FL * 0.5, Y, 0.1], fov: 32, play: 0.12 },
@@ -1227,8 +1238,7 @@ export function scanningFiber(): Built {
       if (env.view === 'speed') {
         if (!steady) { pc.fillStyle = '#000'; pc.fillRect(0, 0, 256, 256); paintSpan(0, OUT, 0.95); paint.tex.needsUpdate = true; steady = true; }
         const [u, v] = swing(Math.random() * OUT);
-        for (let i = 0; i < SEGS; i++) { const s = (i + 0.5) / SEGS, k = s * s; fib.put(i, AX + TL + s * FL, Y + v * RMAX * k, 0.1 + u * RMAX * k); }
-        fib.done();
+        bend(u, v);
         tipGlow.position.set(AX + TL + FL, Y + v * RMAX, 0.1 + u * RMAX); tipGlow.material.opacity = 0.6;
         (ray.line.material as THREE.LineBasicMaterial).opacity = 0;
         last = env.t;
@@ -1242,11 +1252,7 @@ export function scanningFiber(): Built {
       last = env.t;
       const [u, v] = swing(ph);
       // the fibre bends most near its free end, as a rod held at one end does
-      for (let i = 0; i < SEGS; i++) {
-        const s = (i + 0.5) / SEGS, k = s * s;
-        fib.put(i, AX + TL + s * FL, Y + v * RMAX * k, 0.1 + u * RMAX * k);
-      }
-      fib.done();
+      bend(u, v);
       const tip: V3 = [AX + TL + FL, Y + v * RMAX, 0.1 + u * RMAX];
       tipGlow.position.set(...tip);
       // the lens turns the swing of the tip upside down and makes it larger on the screen
@@ -1261,7 +1267,7 @@ export function scanningFiber(): Built {
       if (ph0 < ph) paintSpan(ph0, ph, 0.95);
       paint.tex.needsUpdate = true;
     },
-  }, { unit: 0.00008 / 0.011, times: 80, centre: [0, 0.52, 0.1], reach: [1.1, 0.6], clear: true });
+  }), { unit: 0.00008 / 0.011, times: 80, centre: [0, 0.52, 0.1], reach: [1.1, 0.6], clear: true });
 }
 
 /** Seven enlarged pixels of a linear reflective grating, plus the image built by scanning it.
@@ -1333,7 +1339,7 @@ export function gratingLightValve(): Built {
   const ribbonGeo = G.merge(geos);
   for (const g of geos) g.dispose();
   const ribbons = new THREE.Mesh(ribbonGeo, chrome);
-  ribbons.name = "Reflective ribbons";
+  ribbons.name = "Reflective ribbons"; ribbons.userData.own = true;
   ribbons.userData.noShadow = true;
   root.add(ribbons);
   const pos = ribbonGeo.attributes.position;
@@ -1559,12 +1565,14 @@ export function gratingLightValve(): Built {
     [[X + 0.078, Y, imageZ], galvoPos, 0.008, 0.009],
   ]), diffTubeMat);
   for (const t of [inTube, zeroTube, diffTube]) { t.userData.noShadow = true; root.add(t); }
+  // what has no name and never moves is drawn as one. The named parts are measured by scripts/model-review.mjs
+  const named: THREE.Object3D[] = []; root.traverse((o) => { if (o.name) named.push(o); }); fuse(root, named);
 
   const out = { zero: zero.line.material as THREE.LineBasicMaterial, plus: plus.line.material as THREE.LineBasicMaterial, minus: minus.line.material as THREE.LineBasicMaterial };
   // A sweep latches its input. Columns ahead of the beam retain the previous pass.
   let previous = dots(now().hhmmss), current = previous, sweep = -1, lastColumn = -1;
   // the ribbons lie on a chip in its housing
-  return under({
+  return under(crafted({
     root, inDark: 'better', glow: 0x80ffab, view: [18, 16],
     views: {
       ribbons: { at: [X + 0.94, Y + 0.50, 1.06], to: [X, Y, Z + 0.26], fov: 42 },
@@ -1635,7 +1643,7 @@ export function gratingLightValve(): Built {
       diffTubeMat.uniforms.uOpacity.value = 0.24 + 0.18 * (1 - lights);
       scanFanMat.opacity = 0.16 + 0.22 * (1 - lights);
     },
-  }, { part: { name: 'ribbons', times: 2300 }, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0], reach: [1.36, 0.79] });
+  }), { part: { name: 'ribbons', times: 2300 }, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0], reach: [1.36, 0.79] });
 }
 
 /** The chip with the ribbons as it leaves the factory: a flat housing with gold contacts, and in its window a strip that shines. */

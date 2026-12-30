@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export type V3 = [number, number, number];
 /** A point on a turning profile: radius and height. A third value of 1 marks a hard corner. */
@@ -177,24 +177,29 @@ function finish<T extends THREE.MeshStandardMaterial>(m: T, kind: Finish, axis =
 const std = (color: number, roughness: number, metalness: number, kind: Finish, axis = 0) =>
   finish(new THREE.MeshStandardMaterial({ color, roughness, metalness }), kind, axis);
 
+/** Glass, with what its shader is told. `uKeeps` is 1 where the light it mirrors is taken from the light it lets through, as it is in life: see crafted() in craft.ts. */
+export interface Pane extends THREE.MeshPhysicalMaterial { pane: { uRim: { value: number }; uGlow: { value: THREE.Color }; uKeeps: { value: number } } }
+
 /**
  * Clear glass, the way it shows against a bright wall: almost nothing face on,
  * a dark line where the wall of the vessel turns away, and the lamps mirrored on top.
  */
 function glassy(m: THREE.MeshPhysicalMaterial, rim: number, glow: number): THREE.MeshPhysicalMaterial {
-  const u = { uRim: { value: rim }, uGlow: { value: new THREE.Color(glow) } };
+  const u = { uRim: { value: rim }, uGlow: { value: new THREE.Color(glow) }, uKeeps: { value: 0 } };
+  (m as Pane).pane = u;
   m.premultipliedAlpha = true;
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, u);
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float uRim;\nuniform vec3 uGlow;')
+      .replace('#include <common>', '#include <common>\nuniform float uRim, uKeeps;\nuniform vec3 uGlow;')
       .replace('#include <opaque_fragment>', /* glsl */ `
         float gNdv = abs(dot(normalize(normal), normalize(vViewPosition)));
         float gRim = pow(1.0 - gNdv, 2.4);
         float gEdge = gRim * uRim;
-        float gA = clamp(diffuseColor.a + gEdge, 0.0, 1.0);
+        // what the glass throws back does not go through it as well
+        float gA = clamp(diffuseColor.a + gEdge + uKeeps * (0.06 + 0.4 * pow(1.0 - gNdv, 5.0)), 0.0, 1.0);
         // the wall of the vessel seen edge on is dark, never milky
-        gl_FragColor = vec4(totalDiffuse * (diffuseColor.a + 0.26 * gEdge) + totalSpecular * (1.0 - 0.7 * gRim) + uGlow * (0.06 + gRim), gA);`)
+        gl_FragColor = vec4(totalDiffuse * (diffuseColor.a * (1.0 - 0.5 * uKeeps) + 0.26 * gEdge) + totalSpecular * (1.0 - 0.7 * gRim) + uGlow * (0.06 + gRim), gA);`)
       .replace('#include <premultiplied_alpha_fragment>', '');
   };
   m.customProgramCacheKey = () => 'glassy';
@@ -252,11 +257,47 @@ function rrect<T extends THREE.Path>(path: T, w: number, h: number, r: number): 
   return path;
 }
 
+/**
+ * Give a shape its normals: smooth where two faces meet at less than `angle`, and a crisp edge where they turn further.
+ * It is for the shapes of the kit what toCreasedNormals of three.js is, but it does not make a text of every corner to find
+ * those at one place, which took more of the time to make a model than anything else. Corners count as one place within
+ * 1/8192 of a unit.
+ */
+export function creased(geo: THREE.BufferGeometry, angle: number): THREE.BufferGeometry {
+  if (geo.index) geo = geo.toNonIndexed();
+  const P = geo.attributes.position.array, n = geo.attributes.position.count, face = new Float32Array(n), N = new Float32Array(n * 3), least = Math.cos(angle);
+  for (let i = 0; i < n * 3; i += 9) {
+    const ax = P[i + 3] - P[i], ay = P[i + 4] - P[i + 1], az = P[i + 5] - P[i + 2], bx = P[i + 6] - P[i], by = P[i + 7] - P[i + 1], bz = P[i + 8] - P[i + 2];
+    const x = ay * bz - az * by, y = az * bx - ax * bz, z = ax * by - ay * bx, l = Math.sqrt(x * x + y * y + z * z) || 1, k = i / 9;
+    face[k * 3] = x / l; face[k * 3 + 1] = y / l; face[k * 3 + 2] = z / l;
+  }
+  // corners at one place are found by a table of chains
+  let size = 16; while (size < n) size *= 2;
+  const head = new Int32Array(size).fill(-1), next = new Int32Array(n), key = new Int32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const x = Math.round(P[i * 3] * 8192), y = Math.round(P[i * 3 + 1] * 8192), z = Math.round(P[i * 3 + 2] * 8192), h = (Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)) >>> 0 & (size - 1);
+    key[i * 3] = x; key[i * 3 + 1] = y; key[i * 3 + 2] = z; next[i] = head[h]; head[h] = i;
+  }
+  for (let i = 0; i < n; i++) {
+    const f = ((i / 3) | 0) * 3, fx = face[f], fy = face[f + 1], fz = face[f + 2], x = key[i * 3], y = key[i * 3 + 1], z = key[i * 3 + 2];
+    let sx = 0, sy = 0, sz = 0;
+    for (let j = head[(Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791)) >>> 0 & (size - 1)]; j >= 0; j = next[j]) {
+      if (key[j * 3] !== x || key[j * 3 + 1] !== y || key[j * 3 + 2] !== z) continue;
+      const g = ((j / 3) | 0) * 3;
+      if (fx * face[g] + fy * face[g + 1] + fz * face[g + 2] > least) { sx += face[g]; sy += face[g + 1]; sz += face[g + 2]; }
+    }
+    const l = Math.sqrt(sx * sx + sy * sy + sz * sz) || 1;
+    N[i * 3] = sx / l; N[i * 3 + 1] = sy / l; N[i * 3 + 2] = sz / l;
+  }
+  geo.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+  return geo;
+}
+
 function extrude(shape: THREE.Shape, t: number, b: number, curve = 10): THREE.BufferGeometry {
   b = Math.min(b, t * 0.45);
   const geo = new THREE.ExtrudeGeometry(shape, { depth: t - 2 * b, bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelOffset: -b, bevelSegments: 2, curveSegments: curve });
   geo.translate(0, 0, -(t - 2 * b) / 2);
-  return toCreasedNormals(geo, 0.7);
+  return creased(geo, 0.7);
 }
 
 /** Smooth a turning profile through its points, keeping the corners marked hard. */
@@ -354,7 +395,7 @@ export const G = {
     return mesh(extrude(shape, t, b, 24), mat, p);
   },
   /** Any flat outline given some thickness along z. */
-  extruded: (shape: THREE.Shape, t: number, mat: THREE.Material, p?: V3, b = 0.008) => mesh(extrude(shape, t, b, 16), mat, p),
+  extruded: (shape: THREE.Shape, t: number, mat: THREE.Material, p?: V3, b = 0.008, curve = 16) => mesh(extrude(shape, t, b, curve), mat, p),
   /** A side view pushed across a width: wedges, hoods, brackets. Points are [z, y], width runs along x. */
   profile: (pts: [number, number][], width: number, mat: THREE.Material, p?: V3, b = 0.012) => {
     const geo = extrude(new THREE.Shape(pts.map(([z, y]) => new THREE.Vector2(z, y))), width, b, 16);
@@ -397,11 +438,12 @@ export function keyboard(rows: number[], pitch: number, cap: THREE.Material, spa
   return g;
 }
 
-/** A canvas that a model draws on and wears as a texture. */
-export function screen(w: number, h: number): Screen {
+/** A canvas that a model draws on and wears as a texture. With `fine` below 1 it holds a little fewer dots than it is drawn in, which takes memory off a phone. */
+export function screen(w: number, h: number, fine = 1): Screen {
   const canvas = document.createElement('canvas');
-  canvas.width = w; canvas.height = h;
+  canvas.width = Math.round(w * fine); canvas.height = Math.round(h * fine);
   const ctx = canvas.getContext('2d')!;
+  if (fine !== 1) ctx.scale(canvas.width / w, canvas.height / h);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
@@ -486,7 +528,8 @@ export function glows(n: number, size: number): Glows {
   });
   const points = new THREE.Points(geo, mat);
   points.frustumCulled = false;
-  points.onBeforeRender = (renderer) => { mat.uniforms.uHalf.value = renderer.getDrawingBufferSize(_v2).y / 2; };
+  // as many dots high as the picture that is being drawn, which may be the one in a lens or in the mirror of the floor
+  points.onBeforeRender = (renderer) => { mat.uniforms.uHalf.value = (renderer.getRenderTarget()?.height ?? renderer.getDrawingBufferSize(_v2).y) / 2; };
   return { points, pos, col, flush: (moved = false) => { geo.attributes.color.needsUpdate = true; if (moved) geo.attributes.position.needsUpdate = true; } };
 }
 
@@ -503,10 +546,10 @@ let haloTex: THREE.CanvasTexture | null = null;
 /** A soft bloom round a single lamp, always turned to face whoever is looking. */
 export function halo(color: number, size: number, p?: V3, strength = 1): THREE.Sprite {
   if (!haloTex) {
-    const c = document.createElement('canvas'); c.width = c.height = 96;
-    const g = c.getContext('2d')!, grad = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+    const c = document.createElement('canvas'); c.width = c.height = 56;
+    const g = c.getContext('2d')!, grad = g.createRadialGradient(28, 28, 0, 28, 28, 28);
     grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.18, 'rgba(255,255,255,.55)'); grad.addColorStop(0.5, 'rgba(255,255,255,.13)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = grad; g.fillRect(0, 0, 96, 96);
+    g.fillStyle = grad; g.fillRect(0, 0, 56, 56);
     haloTex = new THREE.CanvasTexture(c);
   }
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, color, opacity: strength, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
@@ -643,6 +686,18 @@ export function portal(windows: THREE.Mesh[], contents: THREE.Object3D, opts: Po
  * Smoke and glow have no edge to stand on, and would lift a model off its stand and shrink it. What is only seen through a
  * window (`noFit`) takes up no room, and neither do copies that have not been put in their places yet, which all lie at the origin.
  */
+/**
+ * The box round a shape where it stands. The box of a shape that is turned askew is too large if only its own box is turned:
+ * for one with many parts in it (craft.ts) every corner is asked.
+ */
+export function boxOf(geo: THREE.BufferGeometry, at: THREE.Matrix4, out = new THREE.Box3()): THREE.Box3 {
+  if (!geo.boundingBox) geo.computeBoundingBox();
+  const e = at.elements, askew = [0, 4, 8].some((c) => [0, 1, 2].filter((r) => Math.abs(e[c + r]) > 1e-6).length > 1);
+  if (!askew || !geo.attributes.aStuff) return out.copy(geo.boundingBox!).applyMatrix4(at);
+  out.makeEmpty(); const p = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) out.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(at));
+  return out;
+}
 export function footprint(root: THREE.Object3D): THREE.Box3 {
   const box = new THREE.Box3(), part = new THREE.Box3(), still = new THREE.Matrix4();
   const waiting = (m: THREE.InstancedMesh) => {
@@ -654,7 +709,7 @@ export function footprint(root: THREE.Object3D): THREE.Box3 {
     const m = o as THREE.InstancedMesh;
     if (m.geometry && !waiting(m)) {
       if (m.isInstancedMesh) { if (!m.boundingBox) m.computeBoundingBox(); part.copy(m.boundingBox!); }
-      else { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); part.copy(m.geometry.boundingBox!); }
+      else { box.union(boxOf(m.geometry, m.matrixWorld, part)); o.children.forEach(add); return; }
       box.union(part.applyMatrix4(m.matrixWorld));
     }
     o.children.forEach(add);

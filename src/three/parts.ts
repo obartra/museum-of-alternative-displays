@@ -11,7 +11,7 @@ export function screws(at: V3[], r: number, face: Face = 'z', mat: THREE.Materia
   if (face === 'z') geo.rotateX(Math.PI / 2); else if (face === 'x') geo.rotateZ(-Math.PI / 2);
   const s = new Swarm(geo, mat, at.length);
   at.forEach((p, i) => s.put(i, p[0], p[1], p[2]));
-  s.done();
+  s.done(); s.mesh.userData.still = true; // it may be drawn with what it is screwed to: see fuse() in craft.ts
   return s.mesh;
 }
 
