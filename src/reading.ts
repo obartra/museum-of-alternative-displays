@@ -158,7 +158,7 @@ ${held ? rowKey(link('credits'), t('about.credits')) : ''}
 }
 /** Every archive picture with its full credit. */
 export function creditsPage(): void {
-  screen({ kind: 'text', title: titled(t('about.credits')), top: `<div class="scr__top"><h1 class="head">${tx('about.credits')}</h1></div>`, keys: [backKey()], rest: `<div class="words"><p>${tx('about.credits.1', { n: archiveCount() })}</p>${creditsList()}</div>` });
+  screen({ kind: 'text', title: titled(t('about.credits')), top: `<div class="scr__top"><h1 class="head">${tx('about.credits')}</h1></div>`, keys: [backKey()], rest: `<div class="words"><p>${tx('about.credits.1', { n: archiveCount() })}</p><p>${rich('about.credits.night', { a: 'https://commons.wikimedia.org/wiki/File:Manresa_-_52669940341.jpg', b: 'https://creativecommons.org/licenses/by/2.0/', c: 'https://github.com/microsoft/Microsoft-Rocketbox' })}</p>${creditsList()}</div>` });
 }
 
 // ---------- settings ----------
