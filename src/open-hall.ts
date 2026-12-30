@@ -1,5 +1,6 @@
 import { halls } from './data/halls';
 import { pieces } from './data/pieces';
+import { putOn } from './glasses';
 import { pending } from './hush';
 import { said } from './i18n';
 import { still } from './power';
@@ -132,6 +133,7 @@ export async function openHall(into: HTMLElement, v: Visitor, wanted: () => bool
       if (id && hall.where.piece !== id) hall.goPiece(id, true);
       await whole(hall, wanted, id);
     }
+    await putOn(hall).catch(() => undefined);
     if (!wanted()) { if (into.contains(hall.canvas)) hall.rest(); return; }
     // the card has gone meanwhile, and what was made on it is lost: once more, when it is back
     if (hall.lost) continue;

@@ -13,6 +13,7 @@ import * as plan from './plan';
 import { Stands } from './stands';
 import { landing } from './aim';
 import { Leaving } from './leaving';
+import type { Glasses } from './glasses';
 import { enterVR, type VR } from './vr';
 import { ROUTE_MS, WARMUP_MS, completeRoute, routeClock, routePose, summarise } from './benchmark';
 
@@ -356,7 +357,7 @@ export class Gallery {
     // the walls and the roof stop the camera: it comes in along its own line of sight, with a lens that much wider
     const own = c.place.room, bay = own ? { from: own.x0 - plan.WALL / 2, to: own.x1 + plan.WALL / 2 } : plan.bayOf(c.place.hall), pull = (a: number, b: number, lo: number, hi: number) => (b > hi ? (hi - a) / (b - a) : b < lo ? (lo - a) / (b - a) : 1);
     const k = Math.max(0.05, Math.min(pull(to.x, at.x, bay.from + plan.WALL / 2 + SHY, bay.to - plan.WALL / 2 - SHY), pull(to.z, at.z, own ? own.z0 + SHY : -plan.HALF + SHY, (own ? own.z1 : plan.HALF) - SHY), pull(to.y, at.y, -Infinity, plan.FLOOR + (own ? own.high : 6) - SHY)));
-    at.sub(to).multiplyScalar(k).add(to);
+    at.sub(to).multiplyScalar(k); this.deep = at.length(); at.add(to);
     let lens = Math.min(half(look.camera) / k, Math.max(half(look.camera), 0.75)), near = look.camera.near;
     if (c.t < 1) {
       // on the way there: from the visitor's own eye, which may itself be walking off meanwhile
@@ -449,7 +450,7 @@ export class Gallery {
   private leanTo(p: plan.Place, to: { x: number; z: number; yaw: number }, pitch: number): void {
     const from = this.on, midway = !!this.glide?.lean;
     this.pose(); this.camera.updateMatrixWorld();
-    this.eyeful(this.seer); this.leaving.keep(this.renderer);
+    this.view(this.seer); this.leaving.keep(this.renderer);
     this.letClose(); this.zoomTo(1, true);
     this.put(to, pitch); this.owed = 4; this.aimed = p.no;
     this.glide = {
@@ -885,7 +886,7 @@ export class Gallery {
     this.late = !!room && maps.needsUpdate && !this.doorway(cam, room);
     if (room && maps.needsUpdate && !this.late) { this.renderer.setRenderTarget(this.speck); this.renderer.render(this.scene, this.blind); this.renderer.setRenderTarget(null); }
     if (this.late) maps.needsUpdate = false;
-    this.eyeful(cam);
+    this.view(cam);
     this.cost = performance.now() - t0; this.drew = true;
     this.before = this.hidden ? sent(this.renderer) : undefined;
   }
@@ -931,9 +932,30 @@ export class Gallery {
     if (!xr && !this.shut) this.hall.prepare?.(this.renderer, this.scene, cam, !this.daylight.turning);
     this.renderer.render(this.scene, cam);
     back?.();
-    const l = this.glide?.lean;
+  }
+  /** The picture on the screen: drawn once, or for each eye with the glasses on, and over it what there still is of the view that was left. */
+  private view(cam: THREE.PerspectiveCamera): void {
+    const l = this.glide?.lean, p = this.close?.place ?? (this.here.piece ? plan.placeOf(this.here.piece) : undefined);
+    if (this.vr?.active || !this.worn) this.eyeful(cam);
+    else {
+      const from = (c: THREE.Camera) => (p ? Math.max(0.5, Math.hypot(c.matrixWorld.elements[12] - p.x, c.matrixWorld.elements[14] - plan.middleOf(p))) : this.back), hall = from(this.camera);
+      // a room is looked at as a whole from close up too, until one goes to a place in it
+      const far = this.close ? hall + ((p?.room && !this.look.inView ? from(this.near) : this.deep) - hall) * ease(this.close.t) : hall;
+      if (!this.worn.look(this.scene, cam, far, !l && (!this.close || !!p?.room), p, (eye) => this.eyeful(eye))) this.owed = 4;
+    }
     if (l && !this.vr?.active) this.leaving.over(this.renderer, l.k, l.by);
   }
+  /** The red and cyan glasses, while the visitor wears them, and how far the eye that looks closely is from what it looks at. */
+  private worn?: Glasses; private deep = 1;
+  get wears(): boolean { return !!this.worn; }
+  /** Put the glasses on, or take them off: then all is as it was before. */
+  wear(Pair?: typeof Glasses): void {
+    if (!Pair === !this.worn) return;
+    if (Pair) this.bare = this.thrift; else this.thrift = this.bare;
+    this.worn?.dispose(); this.worn = Pair && new Pair(this.renderer, !!this.o.lite);
+    this.slow = this.quick = 0; this.resize(); this.owed = 4;
+  }
+  private bare = 1;
 
   /**
    * Pictures that come too slowly are drawn smaller. `gap` is the time since the frame before, in milliseconds.
@@ -947,7 +969,7 @@ export class Gallery {
 
   resize(): void {
     if (this.vr?.active || !this.here_) return;
-    const { W, H } = this.engine.size(this.canvas.parentElement ?? this.canvas, !!this.o.lite && !this.close, this.thrift), aspect = W / H;
+    const { W, H } = this.engine.size(this.canvas.parentElement ?? this.canvas, !!this.o.lite && !this.close, this.thrift * (this.worn?.share ?? 1)), aspect = W / H;
     // a tall window is a narrow view: widen the lens, and stand further back from a piece
     // and a very wide window is not a wider lens, which would stretch what is at its edges: it shows less above and below
     const fov = Math.min(THREE.MathUtils.clamp(2 * THREE.MathUtils.radToDeg(Math.atan(0.5 / aspect)), 50, 74), 2 * THREE.MathUtils.radToDeg(Math.atan(1.11 / aspect)));
@@ -1024,7 +1046,7 @@ export class Gallery {
 
   dispose(): void {
     this.gone = true;
-    this.rest();
+    this.rest(); this.worn?.dispose();
     if (this.engine.gallery === this) this.engine.gallery = undefined;
     this.look.dispose();
     this.stands.dispose();

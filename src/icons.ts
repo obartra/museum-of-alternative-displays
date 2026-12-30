@@ -12,6 +12,8 @@ const P = {
   halls: '<path d="M4 21V9l8-6 8 6v12M9 21v-7h6v7"/>',
   language: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
   about: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/>',
+  glasses: '<path d="M2 7h20M2 7v7.5a2 2 0 0 0 2 2h3.6a2 2 0 0 0 1.9-1.4L10.6 12h2.8l1.1 3.1a2 2 0 0 0 1.9 1.4H20a2 2 0 0 0 2-2V7"/>',
+  worn: '<path fill="#ff4a3d" stroke="none" d="M2 7h9.2v5h-.6l-1.1 3.1a2 2 0 0 1-1.9 1.4H4a2 2 0 0 1-2-2z"/><path fill="#19d3e6" stroke="none" d="M22 7h-9.2v5h.6l1.1 3.1a2 2 0 0 0 1.9 1.4H20a2 2 0 0 0 2-2z"/><path d="M2 7h20M2 7v7.5a2 2 0 0 0 2 2h3.6a2 2 0 0 0 1.9-1.4L10.6 12h2.8l1.1 3.1a2 2 0 0 0 1.9 1.4H20a2 2 0 0 0 2-2V7"/>',
   play: '<path d="M7 4.5v15L19.5 12z"/>',
   pause: '<path d="M8 5v14M16 5v14"/>',
 } as const;
