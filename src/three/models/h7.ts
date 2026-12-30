@@ -396,7 +396,7 @@ export function integral(): Built {
   if (lenslets.mesh.boundingBox) lensletsLo.boundingBox = lenslets.mesh.boundingBox.clone();
   if (lenslets.mesh.boundingSphere) lensletsLo.boundingSphere = lenslets.mesh.boundingSphere.clone();
   lensletsLo.frustumCulled = true; lensletsLo.userData.noShadow = true;
-  const lensLod = new THREE.LOD(); lensLod.addLevel(lenslets.mesh, 0); lensLod.addLevel(lensletsLo, 2.0);
+  const lensLod = new THREE.LOD(); lensLod.addLevel(lenslets.mesh, 0); lensLod.addLevel(lensletsLo, 0.6);
   const dark = M.dark(), black = M.black(), steel = M.steel(), shell = M.plastic(0x1d1f22, 0.5), T = Math.PI / 2;
   // Fill the rebate behind the display. Each lens fits between the black
   // dividers, whose front edges rise just above the picture plane.
