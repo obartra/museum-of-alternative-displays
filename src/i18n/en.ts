@@ -93,6 +93,7 @@ export const en = {
   'piece.good': 'Good at',
   'piece.bad': 'Fails at',
   'piece.look': 'What to look for',
+  'piece.places': 'Look at it from another place:',
   'piece.fact': 'Worth knowing',
   'piece.sound': 'Hear it',
   'credit.pd': 'Public domain',

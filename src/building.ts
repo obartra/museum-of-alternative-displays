@@ -14,7 +14,7 @@ import { said, standIn, t, tx } from './i18n';
 import { plateHtml, wordsHtml } from './label';
 import { doorSigns } from './door-signs';
 import { doorPic, doorSet, isDay, onLights, ownLight, poster, posterSet, setDay } from './lights';
-import { carry, carryClose, clearLeft, hallStands, openHall } from './open-hall';
+import { carry, carryClose, clearLeft, hallStands, openHall, stepUpTo } from './open-hall';
 import { drawStand, evenPlates } from './still';
 import { placeOf } from './three/walk/plan';
 import { giveBack, link, stepNow, stepTo } from './place';
@@ -163,7 +163,7 @@ function enter(first: At): void {
     if (lettered === mark) return;
     lettered = mark;
     main.dataset.hall = String(p.hall);
-    top.innerHTML = plateHtml(now.id); evenPlates(plateHtml);
+    top.innerHTML = plateHtml(now.id); evenPlates(plateHtml, now.id);
     words.innerHTML = (alone ? '' : byHtml(now)) + wordsHtml(now.id);
     document.querySelector('meta[name="description"]')?.setAttribute('content', brief(said.piece(p).lead));
     if (hall && xr) words.querySelector<HTMLElement>('[data-act="vr"]')!.hidden = false;
@@ -181,7 +181,7 @@ function enter(first: At): void {
     if (sharp.dataset.poster !== now.id) { sharp.dataset.poster = now.id; sharp.srcset = posterSet(now.id); sharp.sizes = '(min-width: 900px) 65vw, 100vw'; sharp.src = poster(now.id, 760); }
     sharp.alt = pic.querySelector('img')!.alt;
   };
-  const fitted = new ResizeObserver(() => { evenPlates(plateHtml); draw(); });
+  const fitted = new ResizeObserver(() => { evenPlates(plateHtml, now.id); draw(); });
   /** One line under the picture: what is to be seen from here. */
   let line = '';
   const speakLine = (text: string, english = false) => { line = text; if (english) say.lang = 'en'; else say.removeAttribute('lang'); say.textContent = text; };
@@ -255,7 +255,7 @@ function enter(first: At): void {
     }
     if (!up) {
       if (astray) goPiece(true);
-      await g.stepUp(now.id);
+      await stepUpTo(g, now.id, () => mine === turn && alive);
       if (mine !== turn || !alive || g.closeTo !== now.id) return;
       up = true; front = sideOf(g.look); approach();
       if (held) { g.look.grab(held); held = undefined; }
@@ -414,7 +414,8 @@ function enter(first: At): void {
     const s = swipe;
     swipe = undefined;
     if (s && s.id === e.pointerId && e.type === 'pointerup' && now.up > 0 && !still() && Math.abs(s.x - s.from) >= 60 && e.timeStamp - s.at < Math.max(120, 2.5 * (s.at - s.began) / s.moves)) {
-      if (now.up > 1) { if (up) touch(); return; }
+      // from a place to stand a drag looks about, as its words may say. Only a close look at a part gives way to the whole object
+      if (now.up > 1) { if (up && viewsOf(now.id).find((v) => v.id === now.view)?.kind !== 'person') touch(); return; }
       const way = s.x > s.from ? -1 : 1;
       if (up) goOn(way, s.side); else flung = way;
       return;

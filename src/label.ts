@@ -33,7 +33,11 @@ function withPlaces(id: string, text: string): string {
   let html = esc(text);
   for (const v of viewsOf(id)) {
     const word = esc(said.view(id, v).label);
-    if (word && html.includes(word)) html = html.replace(word, () => `<button type="button" class="inline" data-view="${v.id}">${word}</button>`);
+    const at = word ? html.indexOf(word) : -1;
+    if (at < 0) continue;
+    // the quotation marks round a name stay with it, on the same line
+    const open = /[«„“"「『‘][\s\u00a0\u202f]?$/.exec(html.slice(0, at))?.[0] ?? '', after = html.slice(at + word.length), shut = /^[\s\u00a0\u202f]?[»“”"」』’][.,。、]?/.exec(after)?.[0] ?? '';
+    html = `${html.slice(0, at - open.length)}<span class="named">${open}<button type="button" class="inline" data-view="${v.id}">${word}</button>${shut}</span>${after.slice(shut.length)}`;
   }
   return html;
 }
@@ -41,7 +45,7 @@ function withPlaces(id: string, text: string): string {
 /** The places to stand that the label does not name, as buttons after it. */
 function otherPlaces(id: string, text: string): string {
   const rest = viewsOf(id).filter((v) => v.kind === 'person' && !text.includes(said.view(id, v).label));
-  return rest.length ? `<p class="places">${rest.map((v) => `<button type="button" class="inline" data-view="${v.id}">${esc(said.view(id, v).label)}</button>`).join(' ')}</p>` : '';
+  return rest.length ? `<p class="places"><span>${tx('piece.places')}</span>${rest.map((v) => `<button type="button" class="inline" data-view="${v.id}">${esc(said.view(id, v).label)}</button>`).join(' ')}</p>` : '';
 }
 
 const notesOf = (id: string): Note[] => (trial && classroom ? classroom.notesFor(school(), id) : []);

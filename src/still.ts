@@ -78,20 +78,26 @@ export function drawStand(frame: HTMLElement, id: string, alt: string): void {
   if (frame.dataset.lettered !== mark) { frame.dataset.lettered = mark; frame.querySelectorAll('svg').forEach((e) => e.remove()); frame.insertAdjacentHTML('beforeend', hallSign(id, shape) + plate(id, shape)); }
   fitStand(frame);
 }
-/** The plate at the top of the screen is as high for every object as for the one with the longest name, so that the picture under it never changes its height. */
+/**
+ * The plate at the top of the screen has one height for every object, so that the picture under it never changes its own. A name too
+ * long for one line is set smaller, and the height is that of the fullest plate there is then. `long` says which names those are.
+ */
 let evened = '';
-export function evenPlates(html: (id: string) => string): void {
-  const root = document.documentElement, key = `${root.lang} ${innerWidth}x${innerHeight} ${getComputedStyle(root).fontSize}`;
-  if (evened === key) return;
-  const main = document.querySelector('.scr--hall .scr__top');
-  if (!main) return;
-  evened = key;
-  root.style.removeProperty('--plate');
-  const pad = document.createElement('div');
-  pad.className = 'scr__top plates'; pad.setAttribute('aria-hidden', 'true');
-  pad.innerHTML = pieces.map((p) => html(p.id)).join('');
-  main.after(pad);
-  const high = Math.max(...[...pad.children].map((e) => Math.ceil(e.getBoundingClientRect().height)));
-  pad.remove();
-  root.style.setProperty('--plate', `${high}px`);
+const long = new Set<string>();
+export function evenPlates(html: (id: string) => string, now: string): void {
+  const root = document.documentElement, key = `${root.lang} ${innerWidth}x${innerHeight} ${getComputedStyle(root).fontSize}`, top = document.querySelector('.scr--hall .scr__top');
+  if (!top) return;
+  if (evened !== key) {
+    evened = key; long.clear();
+    root.style.removeProperty('--plate-high');
+    const pad = document.createElement('div');
+    pad.className = 'scr__top plates'; pad.setAttribute('aria-hidden', 'true');
+    pad.innerHTML = pieces.map((p) => html(p.id)).join('');
+    top.after(pad);
+    const all = [...pad.children].map((e) => e as HTMLElement), titles = all.map((e) => e.querySelector<HTMLElement>('.plate__title')!), line = Math.min(...titles.map((e) => e.offsetHeight));
+    titles.map((e) => e.offsetHeight > line * 1.5).forEach((over, i) => { if (over) { long.add(pieces[i].id); all[i].classList.add('plate--long'); } });
+    root.style.setProperty('--plate-high', `${Math.max(...all.map((e) => Math.ceil(e.getBoundingClientRect().height)))}px`);
+    pad.remove();
+  }
+  top.querySelector('.plate')?.classList.toggle('plate--long', long.has(now));
 }

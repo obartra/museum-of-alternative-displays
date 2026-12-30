@@ -2924,6 +2924,12 @@ msgstr "看点"
 
 #: interface
 #. Headings among the words of an object.
+msgctxt "ui.piece.places"
+msgid "Look at it from another place:"
+msgstr "换个地方看："
+
+#: interface
+#. Headings among the words of an object.
 msgctxt "ui.piece.fact"
 msgid "Worth knowing"
 msgstr "值得一提"

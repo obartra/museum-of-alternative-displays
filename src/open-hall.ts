@@ -56,7 +56,22 @@ export async function openHall(into: HTMLElement, v: Visitor, wanted: () => bool
 export const carry = (hall: Gallery, to: string, o: { cut?: boolean; stand?: { wide?: number; aim?: number } } = {}): void => hall.goPiece(to, o.cut, o.stand);
 
 /** What the hall keeps to itself and the page needs to go from close up to close up. Asked for in docs/interface.md. */
-type Inside = { letClose(): void; close?: { t: number } };
+type Inside = { letClose(): void; close?: { t: number }; stands: { tick: number; stands: { place: { id: string }; state: string }[] } };
+/**
+ * Step up to an object. On a phone only a few models run at once, and those nearest the visitor keep their place: someone who
+ * looks at an object stands back from it, and so nearer to the ones behind them, and it could be left without a model for good.
+ * So the others are asked to make room first. The branch perf/hall puts that right in `choose` of stands.ts. Then this is only `stepUp`.
+ */
+export async function stepUpTo(hall: Gallery, id: string, wanted: () => boolean = () => true): Promise<void> {
+  const { stands } = hall as unknown as Inside;
+  for (let tries = 0; ; tries++) {
+    if (!stands.stands.some((s) => s.place.id === id && s.state === 'live')) {
+      for (const s of stands.stands) if (s.place.id !== id && s.state === 'live') s.state = 'leaving';
+      stands.tick = 0;
+    }
+    try { return await hall.stepUp(id); } catch (err) { if (tries > 4) throw err; if (!wanted()) return; }
+  }
+}
 /** How long the view that is left can still be seen, in milliseconds, and how far it slides meanwhile, in widths of the picture: as `LEAN` in gallery.ts has it. */
 const FADE = 450, SLIDE = 0.12;
 const leftIn = (hall: Gallery) => hall.canvas.parentElement?.querySelector<HTMLCanvasElement>('.view__left') ?? undefined;
@@ -88,7 +103,7 @@ export async function carryClose(hall: Gallery, to: string, o: { back: boolean; 
   }
   // behind it the visitor stands in front of the next one at once, so that its model is the first to be made
   inside.letClose(); hall.goPiece(to, true, o.stand);
-  await hall.stepUp(to);
+  await stepUpTo(hall, to, o.wanted);
   if (!o.wanted()) return false;
   if (inside.close) inside.close.t = 1;
   o.there();

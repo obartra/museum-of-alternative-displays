@@ -78,10 +78,11 @@ The interface was built without touching `src/three`. These are the things it ne
 1. **Opening the hall.** `src/open-hall.ts` is the one place that opens it. `prepareHall` and `enter` of the branch `perf/hall` go there: the hall can then be got ready behind the picture of the door, since `door()` in `src/building.ts` knows the object that "Come in" leads to, the first one. The picture of the door is now `public/door-*.webp`, taken from the same place with the same lens as `walk-*.webp`.
 2. **The places of an object.** `src/turning.ts` reads three things that `Look` keeps to itself: the object's views, the scale of its root, and what becomes of it at night. A method on `Look` that gives the width of the picture now, the width of each view, and `inDark` would do.
 3. **A turn by a set angle that eases by itself.** The page now nudges the camera a little on each frame.
-4. **From close up to close up.** `goPiece` fades only between places in the hall. The page does the fade between two close views itself, with a copy of the canvas, and reaches into `letClose` and `close.t` for it. A `leanUp(id)` in `gallery.ts` that does this with `Leaving` would take that away, and would keep the depth of the 3D glasses through the fade.
-5. **How near stepping up brings the visitor.** On a phone the usual place to see a tall object is further off than the aisle, so "Step up to it" made it smaller. `comeUp` in `src/turning.ts` corrects that from outside. The right place for it is `CLOSE` in `gallery.ts`.
-6. **Whether an object has a back worth seeing.** Some are only a block and a wall from behind.
-7. **What can go once this is merged.** `Stage.beyond`, `Stage.matchStill`, `Stage.setStereo` and the rest of `stage.ts` that only the page of a single piece used. The posters and the review of the models still need `Stage`.
+4. **A model for what is looked at.** On a phone `choose` in `stands.ts` can leave the object that the visitor steps up to without a model, because the ones behind them are nearer. `perf/hall` has the answer already. Until it is merged, `stepUpTo` in `src/open-hall.ts` asks the others to make room.
+5. **From close up to close up.** `goPiece` fades only between places in the hall. The page does the fade between two close views itself, with a copy of the canvas, and reaches into `letClose` and `close.t` for it. A `leanUp(id)` in `gallery.ts` that does this with `Leaving` would take that away, and would keep the depth of the 3D glasses through the fade.
+6. **How near stepping up brings the visitor.** On a phone the usual place to see a tall object is further off than the aisle, so "Step up to it" made it smaller. `comeUp` in `src/turning.ts` corrects that from outside. The right place for it is `CLOSE` in `gallery.ts`.
+7. **Whether an object has a back worth seeing.** Some are only a block and a wall from behind.
+8. **What can go once this is merged.** `Stage.beyond`, `Stage.matchStill`, `Stage.setStereo` and the rest of `stage.ts` that only the page of a single piece used. The posters and the review of the models still need `Stage`.
 
 ## The 3D glasses
 
