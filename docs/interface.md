@@ -22,7 +22,7 @@ The words of an object stand below its picture. "Who made it, and sources" is be
 
 Where a visitor is follows from the address and from the entry of the browser's history, and from nothing else (`src/place.ts`). A key writes the next place there, and `src/building.ts` brings the hall to it. So three things always agree: the Step back key, the back button of a phone, and a link from outside.
 
-- Each step nearer is one entry. The back button gives them back one by one: closer, up, the object before, the door.
+- One press, one entry. The back button undoes what the last press did: from a close-up that Look closer opened from the hall it leads to the hall, and after Next object to what was seen before it.
 - Next object first gives back the steps towards the object it leaves. No press of the back button is then wasted on a close-up of an object already left.
 - Next object always shows the new object from the top of the page.
 - Whoever is up close and goes to the next object, or to the one before, is up close to that one. It is one movement: the close view of the next fades in over the one that is left. Whoever presses several times quickly goes that many objects on, and is still up close (`goBeyond` in `src/building.ts`, `carryClose` in `src/open-hall.ts`).

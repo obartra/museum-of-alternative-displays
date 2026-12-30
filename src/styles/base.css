@@ -85,6 +85,9 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .hello p { font-size: 1.1875rem; line-height: 1.32; }
 
 /* ---------- the picture ---------- */
+/* where the hall is got ready while the visitor is still at the door: about as large as it will be, and never seen */
+.hall-ahead { position: fixed; inset: 0 auto auto 0; z-index: -1; width: 100vw; height: 60dvh; overflow: hidden; visibility: hidden; pointer-events: none; contain: strict; }
+@media (min-width: 900px) { .hall-ahead { width: calc(100vw - clamp(20rem, 34vw, 34rem)); height: 100dvh; } }
 .view { position: relative; overflow: hidden; background: var(--block); height: clamp(14.5rem, calc(100dvh - var(--dock, 7rem) - var(--top, 6rem) - 5.9rem), 48rem); touch-action: pan-y; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .view--door { height: calc(100dvh - var(--dock, 7rem) - var(--top, 9rem)); min-height: 200px; }
 .view__still { overflow: hidden; position: absolute; top: 50%; left: 50%; translate: -50% -50%; }

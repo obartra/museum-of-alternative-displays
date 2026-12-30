@@ -4,7 +4,7 @@ import { said } from './i18n';
 import { still } from './power';
 import { inkOf, makersOf } from './still';
 import { shared } from './three/shared';
-import type { Gallery } from './three/walk/gallery';
+import type { Gallery, GalleryOptions } from './three/walk/gallery';
 
 /**
  * The one place where the page opens the 3D hall. Everything else of the page asks for it here, so that another way
@@ -21,31 +21,69 @@ export interface Visitor {
 }
 
 const css = (name: string): string => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-/** Whether the hall is standing already, as the visitor left it: then there is nothing to wait for. */
+/** Whether the hall is standing already, got ready in time or as the visitor left it: then there is nothing to wait for. */
 export const hallStands = (): boolean => !!shared.engine?.gallery;
+
+const code = () => import('./three/walk/gallery');
+const hallFor = (v: Visitor): GalleryOptions => ({
+  lights: v.day, start: v.start, calm: still(), fixed: false,
+  // a phone or a tablet has a lighter hall. A computer has the whole of it, however small its window
+  lite: matchMedia('(pointer: coarse)').matches,
+  display: css('--display'), text: css('--text') || undefined,
+  signs: halls.map((h) => ({ no: h.id, name: said.hall(h).name, ground: css(`--h${h.id}`), ink: inkOf(h.id) })),
+  names: Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name])), makers: Object.fromEntries(pieces.map((p) => [p.id, makersOf(p.id)])),
+  onWhere: (w) => v.onWhere(w.piece), onOpen: v.onTouched, onLook: v.onTouched,
+  onRelease: () => undefined, onTouch: () => undefined,
+});
+/** The shaders of a hall are built once, whoever asked for it first. */
+const warming = new WeakMap<Gallery, Promise<void>>();
+const warm = (hall: Gallery): Promise<void> => { const w = warming.get(hall) ?? hall.warm(); warming.set(hall, w); return w; };
+
+/** Counts the visitors who have asked to come in. Whoever gets the hall ready lets go of it as soon as somebody does. */
+let entries = 0, preparing = false;
+/**
+ * Get the hall ready while the visitor is still somewhere else, such as at the door, so that they walk straight into it. It comes up
+ * in a box that nobody sees or touches, and stands still there once it is whole. Whoever comes in earlier takes it over as far as it is.
+ * The branch perf/hall has a `prepareHall` that does this in smaller pieces: once it is merged, it takes the place of the lines in `try`.
+ */
+export async function prepareHall(start: string, day: () => boolean): Promise<void> {
+  if (preparing || hallStands()) return;
+  preparing = true;
+  const mine = entries, free = () => mine === entries && !document.hidden;
+  const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
+  try {
+    const [{ openGallery }] = await Promise.all([code(), document.fonts.load('16px "PT Mono"').catch(() => undefined)]);
+    await pause(100);
+    if (!free() || hallStands()) return;
+    const box = document.createElement('div');
+    box.className = 'hall-ahead'; box.inert = true; box.setAttribute('aria-hidden', 'true');
+    document.body.append(box);
+    const hall = openGallery(hallFor({ start, day: day(), onWhere: () => undefined, onTouched: () => undefined }));
+    hall.attach(box);
+    await warm(hall);
+    if (!free()) return;
+    hall.start();
+    await hall.whole();
+    if (mine === entries) hall.stop();
+  } catch (err) { console.warn('the hall could not be got ready early', err); } finally { preparing = false; }
+}
 
 /**
  * Bring the hall up in `into`, and answer once nothing in it will come up late. Where it is no longer `wanted` by
  * then, nothing is left there. Fails where 3D cannot start.
  */
 export async function openHall(into: HTMLElement, v: Visitor, wanted: () => boolean): Promise<Gallery | undefined> {
-  const [{ openGallery }] = await Promise.all([import('./three/walk/gallery'), document.fonts.load('16px "PT Mono"').catch(() => undefined)]);
+  entries++;
+  const [{ openGallery }] = await Promise.all([code(), document.fonts.load('16px "PT Mono"').catch(() => undefined)]);
   if (!wanted()) return;
-  const was = shared.engine?.gallery;
-  const hall = openGallery({
-    lights: v.day, start: v.start, calm: still(), fixed: false,
-    // a phone or a tablet has a lighter hall. A computer has the whole of it, however small its window
-    lite: matchMedia('(pointer: coarse)').matches,
-    display: css('--display'), text: css('--text') || undefined,
-    signs: halls.map((h) => ({ no: h.id, name: said.hall(h).name, ground: css(`--h${h.id}`), ink: inkOf(h.id) })),
-    names: Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name])), makers: Object.fromEntries(pieces.map((p) => [p.id, makersOf(p.id)])),
-    onWhere: (w) => v.onWhere(w.piece), onOpen: v.onTouched, onLook: v.onTouched,
-    onRelease: () => undefined, onTouch: () => undefined,
-  });
+  const hall = openGallery(hallFor(v));
   hall.attach(into);
-  if (hall !== was) { await hall.warm(); if (!wanted()) return; }
+  document.querySelector('.hall-ahead')?.remove();
+  await warm(hall);
+  if (!wanted()) return;
   if (!document.hidden) hall.start();
-  if (hall !== was) await hall.whole();
+  // the model of the object the visitor begins in front of, and the pictures of the others
+  await hall.whole();
   return wanted() ? hall : undefined;
 }
 

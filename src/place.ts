@@ -93,7 +93,7 @@ const before: (() => boolean)[] = [];
 /** The place that was last drawn, with its language. A change of address that leaves it as it is draws nothing. */
 let last = '';
 /** What an entry of the history says that its address does not. */
-export interface Step { seat?: number; up?: number; view?: string; soft?: number; from?: boolean }
+export interface Step { seat?: number; up?: number; view?: string; soft?: number; over?: boolean; from?: boolean }
 export const stepNow = (): Step => (history.state as Step | null) ?? {};
 const key = (): string => { const p = placeOf(); return p ? `${p.lang} ${p.name} ${p.name.startsWith('piece-') ? location.search : ''} ${stepNow().up ?? ''} ${stepNow().view ?? ''}` : location.href; };
 
