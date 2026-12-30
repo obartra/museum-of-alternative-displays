@@ -1,4 +1,6 @@
 import { G, M, Swarm, glows, lamps, screen, THREE, type Built, type V3 } from '../kit';
+import { underItself } from '../lens';
+import { realSize } from '../scale';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { bigTime, dotMatrix, dots, hsl, now } from '../../sims/draw';
 
@@ -210,7 +212,8 @@ export function led(): Built {
   const col = new THREE.Color(), eye = new THREE.Vector3(), mixed = new Float32Array(N * 3);
   const placement = new THREE.Matrix4();
   let stamp = -1, merge = -1;
-  return {
+  // lamps 10 mm apart: one module of an outdoor wall, 320 mm wide
+  return underItself({
     root, inDark: 'glows', glow: 0xff9a4a, view: [20, 8], zoom: 1.05,
     views: {
       below: { room: true, at: [-2.3, 0.1, 2.2], to: [-0.3, 0.05, 0], fov: 50 },
@@ -258,7 +261,7 @@ export function led(): Built {
       if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
       bloom.flush();
     },
-  };
+  }, { unit: 0.01 / P, times: 3, centre: [0, -0.12, 0], reach: [1.21, 0.3] });
 }
 
 /** The rating label on the back of the set. */
@@ -586,7 +589,8 @@ export function tfel(): Built {
   made.add(block(0.34, 0.12, 0.2, cast, [0.4, 0.11, -0.3], 0.012), heads([[0.26, 0.171, -0.36], [0.54, 0.171, -0.36], [0.26, 0.171, -0.24], [0.54, 0.171, -0.24]], 0.012, zinc, [0, 1, 0]));
   made.add(lead([at(0.55, -0.38, -0.27), at(0.55, -0.42, -0.36), [0.56, 0.36, -0.44], [0.5, 0.22, -0.4], [0.47, 0.17, -0.33]], 0.026, rubber, 20, 8));
   root.add(fused(made));
-  return {
+  // the lit part of the smallest of these is 80 mm wide
+  return underItself({
     root, inDark: 'glows', glow: 0xffb21a, view: [22, 10], surface: s.canvas,
     views: { side: { at: [2.6, 0.7, 1.6], to: [0, 0.95, 0], fov: 34, play: 0.12 }, dots: { at: [-1.15, 1.5, 0.8], to: [-0.6, 1.05, 0.06], play: 0.35 } },
     update: () => {
@@ -606,7 +610,7 @@ export function tfel(): Built {
       for (let i = 0; i <= 12; i++) c.fillRect(30 + (580 * i) / 12, 320, 2, i % 3 === 0 ? 16 : 8);
       s.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.08 / 1.7, times: 10, centre: [0, 0.85, 0], reach: [1.2, 0.45] });
 }
 
 /** Transparent display: a shop case whose front pane is the screen. It adds light to the view of the thing behind it and cannot draw black. */
@@ -677,7 +681,8 @@ export function transparent(): Built {
   const lamp = new THREE.PointLight(0xfff0dc, 1.6, 4, 1.6); lamp.position.set(0, y0 + H - 0.15, 0.25);
   root.add(lamp);
   let stamp = -1;
-  return {
+  // a transparent panel of 55 inches is 1.23 m wide
+  return realSize({
     root, inDark: 'glows', glow: 0x9fe8ff, view: [16, 8], surface: s.canvas,
     // a standing visitor square to the pane: from this height the ring on the glass sits round the clock behind it
     views: { pane: { at: [0.8, 1.2, 1.8], to: [0.1, 1, 0.3], fov: 34, play: 0.1 }, window: { room: true, at: [0, 0.62, 3], to: [0, 0.94, -0.05], fov: 42, play: 0.14 } },
@@ -724,7 +729,7 @@ export function transparent(): Built {
       c.shadowBlur = 0;
       s.tex.needsUpdate = true;
     },
-  };
+  }, 1.2255 / W);
 }
 
 /** Flexible display: the same thin films laid on plastic instead of glass, so the sheet can roll. */

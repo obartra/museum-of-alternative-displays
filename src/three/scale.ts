@@ -46,8 +46,8 @@ const type = (): Type => shared('type', () => {
   const patch = (col: number) => { const i = PAINTS.indexOf(col as Paint); if (i < 0) throw new Error(`no such paint: ${col.toString(16)}`); return (CELL * SIGNS.length + P * (i + 0.5)) / W; };
   PAINTS.forEach((col, i) => { g.fillStyle = `#${col.toString(16).padStart(6, '0')}`; g.fillRect(CELL * SIGNS.length + P * i, 0, P, TALL); });
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  // patches side by side would run into each other in the smaller copies of the picture
-  tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter;
+  // the figures are also looked at from afar, in smaller copies of the picture. A paint never is: all corners of a part look at one point of its patch
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
   return { tex, at, blank: patch(PAINTS[0]), patch };
 });
 /** What all of it is made of: painted metal that takes its colour, or a figure, from the strip. */
@@ -145,7 +145,9 @@ export function realSize(b: Built, unit: number): Built {
   // beside it, or in front where it fills the block from side to side
   if (box.max.x < 0.85) tag.position.set(box.max.x + 0.13, 0, box.max.z + 0.06); else tag.position.set(0.9, 0, Math.min(0.95, box.max.z + 0.4));
   root.add(tag);
-  return { ...b, root, metres: true, update: lit(b, tag), views: placed(b.views, b.root) };
+  // what is small on its block is met from nearer by, but with enough of the block in sight to tell its size
+  const most = Math.max(box.max.x - box.min.x, (box.max.y - box.min.y) * 1.3), near = THREE.MathUtils.clamp(1.15 / most, 1, 2.1);
+  return { ...b, root, metres: true, update: lit(b, tag), views: placed(b.views, b.root), ...(near > 1 && { zoom: (b.zoom ?? 1) * near, aimLift: -0.28 * (near - 1) }) };
 }
 
 /** A model one to `times`, with a standing person at the same scale at `who`, and the scale on a plate at `tag`. */

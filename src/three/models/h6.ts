@@ -1,4 +1,6 @@
 import { G, M, NOISE, Swarm, beam, glows, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
+import { underItself } from '../lens';
+import { realSize, toScale } from '../scale';
 import { breadboard, feet, jewel, post, screws, vents } from '../parts';
 import { bigTime, dotMatrix, now } from '../../sims/draw';
 
@@ -149,7 +151,8 @@ export function fogScreen(): Built {
   const throwMat = M.add(null, 0xffffff, 0.04);
   root.add(proj, new THREE.Mesh(cone, throwMat), post([-0.12, py - 0.12, pz], 0, 0.03), G.cyl(0.24, 0.03, dark, [-0.12, 0.015, pz], 32));
   fuse(root);
-  return {
+  // the curtain of fog is 2.20 m wide
+  return toScale({
     root, views: { projector: { at: [0.3, 1.3, -2.2], to: [0, 1.05, 0], fov: 40, play: 0.12 }, slot: { at: [0.5, 1.45, 1.6], to: [0, 2, 0], fov: 50, play: 0.1 }, fog: { at: [0.1, 1.3, 1.9], to: [0, 1.05, 0], fov: 46, play: 0.12 } }, inDark: 'better', glow: 0xcfe8ff, view: [22, 10], surface: img.canvas,
     update: ({ t, lights, camera }) => {
       uT.value = t;
@@ -165,7 +168,7 @@ export function fogScreen(): Built {
       imgMat.opacity = (1 - 0.78 * lights) * (0.4 + 0.6 * facing);
       throwMat.opacity = 0.06 - 0.045 * lights;
     },
-  };
+  }, 2.2 / W, 2, [0.95, 0.45, -0.5], [-0.88, 0.86]);
 }
 
 /** Persistence of vision: one bar of LEDs, spun fast enough that the eye fills in the disc. */
@@ -239,7 +242,8 @@ export function pov(): Built {
   const c = s.ctx;
   let angle = 0, last = 0;
   let held = -1;
-  return {
+  // a fan of 42 cm
+  return realSize({
     root, views: { spin: { at: [0, 1.35, 3.4], to: [0, 1.25, 0], fov: 34, play: 0.15 }, bar: { at: [0.85, 1.6, 1.6], to: [0.25, 1.35, 0.05], fov: 32 } }, inDark: 'glows', glow: 0x7fd0ff, view: [16, 6], surface: s.canvas,
     update: ({ t, view }) => {
       const dt = THREE.MathUtils.clamp(t - last, 0, 0.1); last = t;
@@ -273,7 +277,7 @@ export function pov(): Built {
       }
       s.tex.needsUpdate = true;
     },
-  };
+  }, 0.42 / 1.96);
 }
 
 const helix: V3[] = [];
@@ -331,7 +335,8 @@ export function sweptVolume(): Built {
   root.add(spin);
   fuse(root, [spin]);
   const col = new THREE.Color();
-  return {
+  // the dome of the Perspecta is 25 cm across
+  return underItself({
     root, views: { round: { at: [0, 1.2, 3], to: [0, 0.8, 0], fov: 34, play: 0.3, walk: { period: 30, round: true } }, dome: { at: [0.95, 1.25, 1.55], to: [0, 0.9, 0], fov: 30 }, speed: { at: [0, 1.2, 3], to: [0, 0.8, 0], fov: 34 } }, inDark: 'glows', glow: 0x8fd0ff, view: [24, 14],
     update: ({ t, view }) => {
       // at its real rate the screen turns many times a second: it blurs into a faint disc, and every point it
@@ -347,7 +352,7 @@ export function sweptVolume(): Built {
       });
       vox.flush();
     },
-  };
+  }, { unit: 0.25 / 1.8, times: 4, centre: [0, 0.74, 0], reach: [1.01, 1.01], clear: true });
 }
 
 /**
@@ -626,7 +631,8 @@ export function acousticLev(): Built {
   const spark = halo(0xffffff, 0.16);
   root.add(trail.points, bead, spark);
   fuse(root, [bead]);
-  return {
+  // the sources of sound are 10 mm across
+  return underItself({
     root, views: { bead: { at: [0.9, 1.2, 1.6], to: [0, 0.99, 0], fov: 30 } }, inDark: 'better', glow: 0xff9ad0, view: [28, 10],
     update: ({ t }) => {
       const ph = (t * 0.45) % 1;
@@ -634,7 +640,7 @@ export function acousticLev(): Built {
       const p = path(ph); bead.position.set(p[0], p[1], p[2]); spark.position.copy(bead.position);
       (spark.material as THREE.SpriteMaterial).color.setHSL(ph, 1, 0.65);
     },
-  };
+  }, { unit: 0.01 / 0.092, times: 7, centre: [0, 0.91, 0], reach: [0.72, 0.72] }, [bead]);
 }
 
 /** Laser plasma: a pulsed laser focused so tightly that the air itself flashes at the focal point. */
@@ -1142,7 +1148,8 @@ export function lancework(): Built {
     a.needsUpdate = s.needsUpdate = true;
   };
   draw(now().hhmm);
-  return {
+  // a frame of ten feet by five
+  return toScale({
     root, inDark: 'glows', glow: 0xffa040, view: [14, 5],
     views: {
       crowd: { at: [0.35, 1.15, 4.6], to: [0, 1.0, 0], fov: 32, play: 0.15 },
@@ -1167,7 +1174,7 @@ export function lancework(): Built {
       uShare.value = burning / Math.max(1, pinned.length);
       uSmoke.value = Math.min(1, Math.max(0, (ph - WAIT - 0.6) / 2.2)) * Math.min(1, Math.max(0, (WAIT + SWEEP + BURN + 7 - ph) / 6));
     },
-  };
+  }, 0.3048 / FOOT, 2, [0.96, 0.5, -0.5], [-0.85, 0.62]);
 }
 
 /** A transmissive corner reflector plate. The real image is the reflection of the source across the plate plane.
