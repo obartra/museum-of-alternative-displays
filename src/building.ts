@@ -194,7 +194,7 @@ function enter(first: At): void {
   screen({
     kind: 'hall', title: '', keys, hall: pieceById(now.id)!.hall,
     top: `<div class="scr__top"></div>
-<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button><div class="corner"><button type="button" class="round" data-act="glasses" aria-pressed="false" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}" hidden>${icon('glasses')}<span aria-hidden="true">3D</span></button><button type="button" class="round" data-act="full" aria-pressed="false" aria-label="${esc(t('key.full'))}" title="${esc(t('key.full'))}">${icon('full')}</button></div></div>
+<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button>${alone ? '' : `<button type="button" class="round step" data-act="prev" aria-label="${esc(t('archive.previous'))}" title="${esc(t('archive.previous'))}">${icon('left')}</button><button type="button" class="round step step--next" data-act="next">${icon('right')}</button>`}<div class="corner"><button type="button" class="round" data-act="glasses" aria-pressed="false" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}" hidden>${icon('glasses')}<span aria-hidden="true">3D</span></button><button type="button" class="round" data-act="full" aria-pressed="false" aria-label="${esc(t('key.full'))}" title="${esc(t('key.full'))}">${icon('full')}</button></div></div>
 <p class="view__say" aria-live="polite"></p>`,
     rest: '<div class="words"></div>',
   });
@@ -264,7 +264,12 @@ function enter(first: At): void {
     setKey('back', t(near ? 'key.back' : tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out'), near ? 'back' : 'out', [t('key.back'), t(tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out')]);
     setKey('light', t(isDay() ? 'key.dark' : 'key.light'), undefined, [t('key.dark'), t('key.light')]);
     const part = tour ? (now.by as { part: TourPart }).part.id : '';
-    setKey('next', t(part === 'start' ? 'tour.first' : part && part !== 'end' ? 'tour.next' : 'key.next'), 'next', tour ? [t('tour.first'), t('tour.next'), t('key.next')] : []);
+    const on = t(part === 'start' ? 'tour.first' : part && part !== 'end' ? 'tour.next' : 'key.next');
+    // a tour says in words where it goes on. Everywhere else, and on the whole screen, there are two arrows beside the picture
+    const guided = !!(tour || visiting), key = app.querySelector<HTMLElement>('.dock [data-act="next"]');
+    if (key) { if (key.hidden === guided) { key.hidden = !guided; lay(); } setKey('next', on, 'next', tour ? [t('tour.first'), t('tour.next'), t('key.next')] : []); }
+    for (const step of box.querySelectorAll<HTMLElement>('.step')) step.hidden = guided && !full;
+    const way = box.querySelector<HTMLElement>('.step--next'); if (way) { way.setAttribute('aria-label', on); way.title = on; }
     const [word, pict] = state === 'opening' && eager ? [t('key.ready'), 'turn' as const] : state === 'flat' ? (offline ? [t('stage.start'), 'play' as const] : near ? [t('key.back'), 'back' as const] : [t('key.up'), 'up' as const]) : state === 'asks' ? [t('stage.start'), 'play' as const] : !near ? (astray ? [t('key.return'), 'back' as const] : [t('key.up'), 'up' as const]) : [t('key.turn'), 'turn' as const];
     chip.innerHTML = `${icon(pict)}<span>${esc(word)}</span>`;
     box.dataset.up = String(Math.min(3, now.up));
@@ -447,6 +452,7 @@ function enter(first: At): void {
     if (!on && wearing()) glasses();
     root.classList.toggle('is-full', on);
     if (!on && document.activeElement === specs) large.focus({ preventScroll: true });
+    if (now.by) sign();
     specs.hidden = !on; large.setAttribute('aria-pressed', String(on)); large.querySelector('svg')!.outerHTML = icon(on ? 'small' : 'full');
     if (on) void root.requestFullscreen?.().catch(() => undefined);
     else { if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined); lay(); }
@@ -455,7 +461,7 @@ function enter(first: At): void {
   const filled = () => { if (!document.fullscreenElement) fill(false); };
   document.addEventListener('fullscreenchange', filled);
   acts({
-    back, closer: () => closer(), next, touch, full: () => fill(!full),
+    back, closer: () => closer(), next, prev: () => goBeyond(-1), touch, full: () => fill(!full),
     light: () => setDay(!isDay()), glasses: () => glasses(),
     listen: () => { if (telling()) { keepVoice(false); hush(); } else { keepVoice(true); tell(); } },
     vr: () => { if (!hall) return; if (now.up) stepTo(stand(), { step: { up: 0 }, replace: true }); void hall.enterVR(() => undefined).catch(() => speakLine(t('walk.vr.fail'))); },
@@ -548,10 +554,11 @@ function enter(first: At): void {
     if (k === 'Escape') { if (full) own(() => fill(false)); else if (now.up) own(back); return; }
     if (k === 'l') return own(() => setDay(!isDay()));
     if (/^[fg]$/.test(k) && (state === 'live' || state === 'opening')) return own(() => { if (k === 'f') return fill(!full); fill(true); glasses(); });
-    if (!alone && k === 'n') return own(next);
-    if (!alone && k === 'p') return own(() => goBeyond(-1));
+    if (!alone && /^(?:n|ArrowRight)$/.test(k)) return own(next);
+    if (!alone && /^(?:p|ArrowLeft)$/.test(k)) return own(() => goBeyond(-1));
     if (!alone && /^[1-7]$/.test(k) && Number(k) <= halls.length) return own(() => stepTo(`hall-${k}`));
-    if (k === 'ArrowRight' || k === 'ArrowLeft') return own(() => arrow(k === 'ArrowRight' ? 1 : -1));
+    // in the hall A and D walk, and up close they turn the object. In someone else's page the arrows do that as well
+    if ((now.up && /^[ad]$/.test(k)) || k === 'ArrowRight' || k === 'ArrowLeft') return own(() => arrow(k === 'ArrowRight' || k === 'd' ? 1 : -1));
     if (state !== 'live' && /^[+=-]$/.test(k)) return own(() => { if (k === '-') { if (now.up) back(); else if (state !== 'opening') cannot(); } else closer(); });
     if (now.up && up && hall && /^[+=-]$/.test(k)) { e.preventDefault(); return hall.look.nudge(0, 0, k === '-' ? 1.14 : 0.88); }
     if (!now.up && hall && /^[wasd+=-]$/.test(k)) hall.key(e, true);

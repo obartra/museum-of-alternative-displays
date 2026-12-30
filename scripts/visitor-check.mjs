@@ -49,7 +49,7 @@ try {
   assert.equal(await pair(), 'true'); assert((await edged()) > wide + 4, 'the picture is drawn for two eyes');
   await page.keyboard.press('n'); await rest(page, 3000); assert.equal(await pair(), 'true'); assert((await edged()) > wide + 4, 'and so is the next object');
   await page.goBack(); await rest(page, 2500); await round('full').click(); await rest(page, 1500);
-  await is(page, 'and come off with the large picture', (s) => s.say === '' && s.keys.length === 4); assert(!(await round('glasses').isVisible())); assert(Math.abs((await edged()) - usual) < 3, 'the picture is as it was');
+  await is(page, 'and come off with the large picture', (s) => s.say === '' && s.keys.length === 3); assert(!(await round('glasses').isVisible())); assert(Math.abs((await edged()) - usual) < 3, 'the picture is as it was');
   await page.locator('.chip').click(); await rest(page);
   await is(page, 'the key on the picture steps up to it', (s) => s.at === '/piece/split-flap/' && s.up === '1' && s.keys[0] === 'Step back');
   await key(page, 'back'); await rest(page); await key(page, 'closer'); await rest(page, 3000);
@@ -65,9 +65,9 @@ try {
   await is(page, 'and so does the back button', (s) => s.up === '1');
   await key(page, 'closer'); await rest(page);
   await page.evaluate(() => scrollTo(0, 1500));
-  await key(page, 'next'); await rest(page, 2500);
-  await is(page, 'Next object from up close shows the next one up close, from the top', (s) => s.at === '/piece/flip-disc/' && s.y === 0 && s.h1.includes('FLIP-DISC') && s.up === '1');
-  await page.evaluate(() => { const k = document.querySelector('.dock [data-act="next"]'); k.click(); k.click(); k.click(); }); await rest(page, 5000);
+  await page.locator('.step--next').click(); await rest(page, 2500);
+  await is(page, 'the arrow from up close shows the next one up close, from the top', (s) => s.at === '/piece/flip-disc/' && s.y === 0 && s.h1.includes('FLIP-DISC') && s.up === '1');
+  await page.evaluate(() => { const k = document.querySelector('.step--next'); k.click(); k.click(); k.click(); }); await rest(page, 5000);
   await is(page, 'three quick presses go three objects on, and the visitor is still up close', (s) => s.at === '/piece/kinetic-mirror/' && s.up === '1');
   await page.goBack(); await rest(page, 2500);
   await is(page, 'one press of the back button undoes one press', (s) => s.at === '/piece/mechanical-television/' && s.up === '1');
@@ -129,10 +129,12 @@ try {
   await is(k, 'Enter on the key on the picture turns the object, with no movement for whoever asked for none', (s) => s.say === 'You are looking at the back.');
   await k.keyboard.press('Escape'); await rest(k);
   await is(k, 'Escape steps back', (s) => s.up === '0');
-  await k.keyboard.press('ArrowRight'); await rest(k, 4000);
-  await is(k, 'one press of an arrow steps up and shows the back', (s) => s.up === '1' && s.say === 'You are looking at the back.');
-  await k.keyboard.press('Escape'); await rest(k); await k.keyboard.press('n'); await rest(k);
-  await is(k, 'N goes to the next object', (s) => s.at === '/#walk-flip-disc');
+  await k.keyboard.press('ArrowRight'); await rest(k);
+  await is(k, 'an arrow goes to the next object', (s) => s.at === '/#walk-flip-disc');
+  await k.keyboard.press('ArrowLeft'); await rest(k);
+  await is(k, 'and the other one back to the one before', (s) => s.at === '/#walk-split-flap');
+  await k.keyboard.press('Enter'); await rest(k); await k.keyboard.press('d'); await rest(k, 4000);
+  await is(k, 'up close D shows the back', (s) => s.up === '1' && s.say === 'You are looking at the back.');
 
   console.log('Languages, paper, no scripts, no connection');
   const l = await open(old, '?gl=off');

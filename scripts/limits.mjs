@@ -44,7 +44,7 @@ const look = (across) => {
   if (dock && (dock.bottom > innerHeight + 1 || dock.top < 0)) out.over.push('the row leaves the window');
   if (dock && view && dock.height > innerHeight * 0.42) out.over.push(`the row takes ${Math.round(dock.height / innerHeight * 100)}%`);
   if (view && scrollY < 2 && view.height < innerHeight * 0.3) out.over.push(`the picture is ${Math.round(view.height)} px`);
-  return { ...out, n: cs.length, small: cs.filter((e) => { const [w, h] = size(e); return !inText(e) && (w < 47.5 || h < 47.5); }).map(name), wordless: cs.filter((e) => !(e.innerText || '').trim() && !e.matches('.corner [aria-label]') && !['INPUT', 'TEXTAREA', 'AUDIO'].includes(e.tagName)).map((e) => e.className), tiny, low, cut: cut.map(name), wide: document.documentElement.scrollWidth > across + 1, tall: document.documentElement.scrollHeight, rows: document.querySelector('.dock')?.dataset.rows };
+  return { ...out, n: cs.length, small: cs.filter((e) => { const [w, h] = size(e); return !inText(e) && (w < 47.5 || h < 47.5); }).map(name), wordless: cs.filter((e) => !(e.innerText || '').trim() && !e.matches('.round[aria-label]') && !['INPUT', 'TEXTAREA', 'AUDIO'].includes(e.tagName)).map((e) => e.className), tiny, low, cut: cut.map(name), wide: document.documentElement.scrollWidth > across + 1, tall: document.documentElement.scrollHeight, rows: document.querySelector('.dock')?.dataset.rows };
 };
 const browser = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox'] }), bad = new Map(), rows = {};
 const fault = (kind, where, what) => { const k = `${kind}`; if (!bad.has(k)) bad.set(k, []); bad.get(k).push(`${where}: ${what}`); };
