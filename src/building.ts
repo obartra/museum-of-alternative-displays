@@ -168,6 +168,8 @@ function enter(first: At): void {
   let astray = false;
   /** Which side of the object is its front, once the visitor has stepped up to it. */
   let front = 28, up = false, borrowed = false;
+  /** The place that the dark is for at the moment, or what the address asked for. */
+  let lent: string | undefined;
   /** From in front of an object, Look closer steps up to it and then goes on to its first close-up. It was one press, and one press of the back button undoes it. */
   let further: string | boolean = false;
   /** What the visitor asked for from up close, to be done once the whole object is in front of them again. */
@@ -341,10 +343,17 @@ function enter(first: At): void {
   /** Nearer than from the aisle, whatever the size of the object. */
   const approach = () => { const p = placeOf(now.id); if (hall && p) comeUp(hall.look, Math.abs(hall.z - p.z), hall.camera.fov); };
 
-  /** The light a class link or a shared picture asks for lasts as long as its object is on the screen. */
+  /**
+   * Some places are for the dark, such as the window that a show over the town is seen from: going to one turns the daylight off, and going
+   * on from it brings back the light that was. The light a class link or a shared picture asks for lasts as long as its object is on the screen.
+   * Neither is remembered as the visitor's own choice, and whoever uses the switch meanwhile keeps what they chose.
+   */
   const light = () => {
-    const asked = new URLSearchParams(location.search).get('lights');
-    if (asked === 'on' || asked === 'off') { borrowed = true; if (isDay() !== (asked === 'on')) setDay(asked === 'on', false); } else if (borrowed) { borrowed = false; ownLight(); }
+    const asked = new URLSearchParams(location.search).get('lights'), dark = now.up > 1 && viewsOf(now.id).find((v) => v.id === now.view)?.dark;
+    const want = dark ? 'off' : asked === 'on' || asked === 'off' ? asked : undefined, by = dark ? `${now.id} ${now.view}` : want;
+    if (dark && by === lent) return;
+    lent = by;
+    if (want) { borrowed = true; if (isDay() !== (want === 'on')) setDay(want === 'on', false); } else if (borrowed) { borrowed = false; ownLight(); }
   };
   move = (to) => {
     if (to.up !== 1 || to.id !== now.id) { further = false; turning = undefined; }

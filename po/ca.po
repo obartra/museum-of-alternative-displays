@@ -10639,6 +10639,18 @@ msgstr "Des de la gespa les flames s'uneixen en xifres. De prop són llances sep
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.night.label"
+msgid "Watch after dark"
+msgstr "Mira-ho de nit"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.night.hint"
+msgid "The same picture over the town, 200 feet long, with shells above it. The largest at the Crystal Palace were this size."
+msgstr "La mateixa imatge sobre el límit de la ciutat, de 61 metres de llarg i amb carcasses que hi esclaten al damunt. Les més grans del Crystal Palace feien aquesta mida."
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "Acosta't a les llances"

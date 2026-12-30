@@ -5,6 +5,9 @@ import { walkIn } from '../scale';
 import { LAND, landscape, type Land } from '../vista';
 import { chamber } from '../walk/chamber';
 import { ROOMS } from '../walk/plan';
+import { outdoors } from '../outdoors';
+import { overTown } from './drones';
+import { setPiece } from './fire';
 import { fused } from './h3';
 
 /** 0 below 0, 1 above 1, and an eased step between. */
@@ -37,8 +40,8 @@ const HOLE = /* glsl */ `
   vec3 seen(vec2 at, float lod) {
     vec3 c = textureLod(tPic, at, lod).rgb;
     // what was drawn of the hall is kept as the eye sees it, with the sky pressed down to little more than a wall. It is bent back to
-    // light: what lies outside the windows is many times as bright as what stands in the hall, and that is what a dark chamber shows
-    if (uReal > 0.5) { float y = dot(c, vec3(0.3, 0.55, 0.15)), cool = smoothstep(-0.02, 0.05, c.b - c.r); c = max(mix(vec3(y), c, 1.35), 0.0); return pow(c, vec3(2.2)) * mix(0.5, 0.42 + 2.3 * smoothstep(0.35, 0.95, y) * (0.35 + 0.65 * cool), uL); }
+    // light: what lies outside the windows is many times as bright as what stands in the hall, and that is what a dark chamber shows. By night that is the lamps of the town and whatever burns
+    if (uReal > 0.5) { float y = dot(c, vec3(0.3, 0.55, 0.15)), cool = smoothstep(-0.02, 0.05, c.b - c.r); float warm = smoothstep(0.1, 0.36, c.r - c.b) * (1.0 - 0.8 * smoothstep(0.4, 0.75, y)); c = max(mix(vec3(y), c, 1.35), 0.0); return pow(c, vec3(2.2)) * mix(0.5 + 1.5 * warm, 0.42 + 2.3 * smoothstep(0.35, 0.95, y) * (0.35 + 0.65 * cool), uL); }
     // by night the land outside is a few blues and the lamps people leave on, with the blues too faint to pass a hole
     return mix((c * vec3(0.004, 0.006, 0.016) + textureLod(tLamps, at, max(0.0, lod - 1.0)).rgb * 1.2) * uNight, c * uGain, uL);
   }
@@ -197,8 +200,15 @@ export function cameraObscura(): Built {
   const hall = chamber(R, { walls: 'boards', wall: 0x5b5148, floor: 0x6b5641, ceiling: 0x47403a, laid: 'boards', more: 'if (vAt.z > -2.6) c += through(vAt, normalize(vN), max(uBlur, 2.5)) * vTint * uOpen;' }, lights, light);
   root.add(hall);
 
-  const eye = new THREE.Vector3(), out = new THREE.PerspectiveCamera(2 * Math.atan(WIDE) * (180 / Math.PI), 1, 0.05, 400), at = new THREE.Vector3(), to = new THREE.Vector3();
+  const eye = new THREE.Vector3(), out = new THREE.PerspectiveCamera(2 * Math.atan(WIDE) * (180 / Math.PI), 1, 0.1, 1200), at = new THREE.Vector3(), to = new THREE.Vector3();
   let housed = false, wide = 1, beat = 0, drawn = -1, day = 1, inside = false, used = 0, last = 0;
+  // after dark two shows are up over the town, each in a window that the hole looks out of: the picture in fire straight opposite, and the drones in the next one
+  const fire = setPiece(), drones = overTown(), shows = [fire.group, drones.points].map((what, i) => outdoors(root, what, () => {
+    const from = root.localToWorld(new THREE.Vector3(HX, HY, FRONT)), dir = root.localToWorld(new THREE.Vector3([-2.2, -6.6][i], HY, FRONT + 13)).sub(from);
+    return { from, dir: Math.atan2(dir.x, -dir.z), far: [340, 760][i], sunk: [32, -2][i], high: 0 };
+  }));
+  const up = (on: boolean) => { fire.group.visible = drones.points.visible = on; };
+  up(false);
   root.rotation.y = Math.PI;
   return walkIn({
     root, inDark: 'town', view: [34, 21],
@@ -215,14 +225,17 @@ export function cameraObscura(): Built {
       if (drawn >= 0 && ((!inside && !turning) || ++beat % (!inside ? 20 : turning ? 3 : few ? 40 : 12))) return;
       drawn = day; root.updateWorldMatrix(true, false);
       out.position.copy(root.localToWorld(at.set(HX, HY, FRONT + 0.45))); out.lookAt(root.localToWorld(to.set(HX, HY, FRONT + 5))); out.updateMatrixWorld();
-      const was = { t: renderer.getRenderTarget(), xr: renderer.xr.enabled, a: renderer.shadowMap.autoUpdate, v: root.visible };
-      root.visible = false; renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
+      // the chamber itself is not in its picture, but the shows outside are
+      const was = { t: renderer.getRenderTarget(), xr: renderer.xr.enabled, a: renderer.shadowMap.autoUpdate, v: root.children.map((c) => c.visible) }, over = root.children.map((c) => c === fire.group.parent || c === drones.points.parent);
+      root.children.forEach((c, i) => { c.visible = over[i]; }); renderer.xr.enabled = false; renderer.shadowMap.autoUpdate = false;
       renderer.setRenderTarget(view); renderer.clear(); renderer.render(scene, out);
-      renderer.setRenderTarget(was.t); renderer.xr.enabled = was.xr; renderer.shadowMap.autoUpdate = was.a; root.visible = was.v;
+      renderer.setRenderTarget(was.t); renderer.xr.enabled = was.xr; renderer.shadowMap.autoUpdate = was.a; root.children.forEach((c, i) => { c.visible = was.v[i]; });
     },
     update: ({ t, lights: L, day: D, camera, view: from }) => {
       if (!painted && land) paint();
       day = housed ? D ?? 1 : L;
+      up(housed && day < 0.98);
+      if (fire.group.visible) { for (const s of shows) s.show(camera, 90); const dark = (1 - day) * ease((t - 4) / 2); fire.update(t, dark); drones.update(t, dark); }
       // the disc rests with the small hole over the opening, turns the lens into its place, rests there, and turns back
       // At night the lens turns into place and stays: through the small hole the lamps of the town are too faint to see
       const w = t % 18, turn = ease((w - 9) / 1.4) - ease((w - 16.6) / 1.4), night = ease(1 - day), k = Math.max(turn, night);

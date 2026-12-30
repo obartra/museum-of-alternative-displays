@@ -10641,6 +10641,18 @@ msgstr "De la gazono la flamoj kuniĝas en ciferojn. De proksime ili estas apart
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.night.label"
+msgid "Watch after dark"
+msgstr "Rigardi post mallumiĝo"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.night.hint"
+msgid "The same picture over the town, 200 feet long, with shells above it. The largest at the Crystal Palace were this size."
+msgstr "La sama bildo ĉe la rando de la urbo, 61 metrojn longa, kun artfajraj bomboj super ĝi. La plej grandaj ĉe la Kristala Palaco estis tiel grandaj."
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "Proksimiĝi al la lancoj"
