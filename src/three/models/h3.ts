@@ -268,7 +268,7 @@ export function led(): Built {
       if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
       bloom.flush();
     },
-  }), { unit: 0.01 / P, times: 3, centre: [0, -0.12, 0], reach: [1.21, 0.3] });
+  }), { unit: 0.01 / P, times: 3, centre: [0, -0.12, 0] });
 }
 
 /** The rating label on the back of the set. */
@@ -630,7 +630,7 @@ export function tfel(): Built {
       for (let i = 0; i <= 12; i++) c.fillRect(30 + (580 * i) / 12, 320, 2, i % 3 === 0 ? 16 : 8);
       s.tex.needsUpdate = true;
     },
-  }), { unit: 0.08 / 1.768, times: 10, centre: [0, 0.85, 0], reach: [1.2, 0.45] });
+  }), { unit: 0.08 / 1.768, times: 10, centre: [0, 0.85, 0] });
 }
 
 /** Transparent display: a shop case whose front pane is the screen. It adds light to the view of the thing behind it and cannot draw black. */
@@ -1016,5 +1016,5 @@ export function quantumDots(): Built {
         s.tex.needsUpdate = true; drawn = text; due = t + 0.2;
       }
     },
-  }), { part: { name: 'pixel', times: 3000 }, unit: 0.45, times: 1, real: littlePanel(0.24, 0.145, 'rainbow'), centre: [0, 1.02, -0.1], reach: [1.3, 0.85] });
+  }), { part: { name: 'pixel', times: 3000 }, unit: 0.45, times: 1, real: littlePanel(0.24, 0.145, 'rainbow'), centre: [0, 1.02, -0.1] });
 }

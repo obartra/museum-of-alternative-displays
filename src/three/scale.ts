@@ -11,7 +11,7 @@ import { G, THREE, footprint, type Built, type Env, type Spot, type V3 } from '.
  *   out of doors     what is too large for any hall is shown outside the windows (see the drone show in models/drones.ts)
  *
  * Everything here is in metres. The top of the block is y = 0, its middle x = z = 0, and the visitor comes from +z.
- * The lens, the person and the figures are each one shape, made the first time a piece asks for it and
+ * The shapes of the lens, the person and the figures are each made once, the first time a piece asks for them, and
  * drawn by all of them. The lens is in lens.ts. docs/sizes.md holds the sizes and where each was read.
  */
 

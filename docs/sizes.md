@@ -5,8 +5,8 @@
 Every piece belongs to one of five groups, and each group is shown in one way (`src/three/scale.ts`):
 
 - **A, real size.** The thing itself on the block, and "1:1".
-- **B, small.** The thing at its real size, and a lens that shows it enlarged: "×5".
-- **C, microscopic.** The same lens, with a ring round the thing on the stand: "×6000". No real lens does that: it says "enlarged", and how much.
+- **B, small.** The thing at its real size on a black desk, and before it a lens that shows it enlarged where it lies: "×5".
+- **C, microscopic.** The same lens: "×6000". No real lens does that: it says "enlarged", and how much.
 - **D, larger than the block.** A model to scale with a standing person of 1.70 m at the same scale: "1:5". What one can go into has a room of its own behind the blind wall of its hall, at its real size, with a doorway to walk through (`ROOMS` in `src/three/walk/plan.ts`). Four have one: the camera obscura, the shadow play, Pepper's ghost and the CAVE.
 - **E, huge.** The thing outside the windows at its real size, its parts on the block at theirs, and a small model. One view stands at the window, by night.
 

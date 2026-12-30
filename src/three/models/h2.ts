@@ -893,7 +893,7 @@ export function nixie(): Built {
         tb.hot[d[i]].visible = true; tb.lit = d[i];
       });
     },
-  }, { unit: 0.0295 / 0.58, times: 5, real: nixieClock(0.0295 / 0.58), centre: [0, 0.98, 0], reach: [2.25, 0.5] });
+  }, { unit: 0.0295 / 0.58, times: 5, real: nixieClock(0.0295 / 0.58), centre: [0, 0.98, 0] });
 }
 
 /** Vacuum fluorescent display: hot filaments in front, mesh grids, phosphor segments behind, all in a flat glass box. */
@@ -1068,7 +1068,7 @@ export function vfd(): Built {
       s.ctx.shadowBlur = 0;
       s.tex.needsUpdate = true;
     },
-  }, { unit: 0.103 / 3.22, times: 10, centre: [0, 0.71, -0.3], reach: [1.62, 0.6], clear: true });
+  }, { unit: 0.103 / 3.22, times: 10, centre: [0, 0.71, -0.3], clear: true });
 }
 
 /** A coil of wire lying along x: `turns` turns of radius `r` over the length `len`. */
@@ -1189,7 +1189,7 @@ export function numitron(): Built {
         m.computeBoundingBox(); m.computeBoundingSphere();
       }
     },
-  }, { unit: 0.0205 / 0.58, times: 10, centre: [0, 0.72, 0], reach: [1.55, 0.6], clear: true });
+  }, { unit: 0.0205 / 0.58, times: 10, centre: [0, 0.72, 0], clear: true });
 }
 
 /** Plasma panel: the flat orange terminal screen of the early 1970s. Every dot is a tiny neon discharge. */
@@ -1399,7 +1399,7 @@ export function fed(): Built {
       }
       ph.tex.needsUpdate = true; bg.attributes.color.needsUpdate = true;
     },
-  }, { part: { name: 'pixel', times: 250 }, unit: 0.52, times: 1, real: littlePanel(0.11, 0.082, 'grey'), centre: [0, 0.52, 0], reach: [1.1, 0.64] });
+  }, { part: { name: 'pixel', times: 250 }, unit: 0.52, times: 1, real: littlePanel(0.11, 0.082, 'grey'), centre: [0, 0.52, 0] });
 }
 
 /** Eggcrate: a matrix of ordinary lamps, each in its own cell of a baffle so its light does not spill. */

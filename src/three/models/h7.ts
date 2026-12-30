@@ -246,7 +246,7 @@ export function stereoscope(): Built {
   v.updateMatrixWorld(true);
   const at = v.localToWorld(new THREE.Vector3(0.212, 0, LZ + 0.17)), to = v.localToWorld(new THREE.Vector3(0.3, 0, CZ));
   // the holder of the card is 182 mm wide
-  return underItself(crafted({ root, inDark: 'vanishes', view: [-8, 14], views: { card: { at: [-0.3, 1.6, 1.4], to: [-0.6, 1.25, 0], fov: 34, play: 0.1 }, eyepiece: { at: [at.x, at.y, at.z], to: [to.x, to.y, to.z], fov: 33, play: 0.045 } } }), { unit: 0.182 / 1.26, times: 4, centre: [0.04, 0.8, 0], reach: [0.95, 1], clear: true });
+  return underItself(crafted({ root, inDark: 'vanishes', view: [-8, 14], views: { card: { at: [-0.3, 1.6, 1.4], to: [-0.6, 1.25, 0], fov: 34, play: 0.1 }, eyepiece: { at: [at.x, at.y, at.z], to: [to.x, to.y, to.z], fov: 33, play: 0.045 } } }), { unit: 0.182 / 1.26, times: 4, centre: [0.04, 0.72, 0.08], clear: true });
 }
 
 /** Parallax barrier: a mask of slits in front of the pixels. Each eye sees through the slits to a different set of columns. */
@@ -304,7 +304,7 @@ export function parallaxBarrier(): Built {
   root.add(pilot(0x40d070, 0.008, [W / 2 + 0.035, y - H / 2 - 0.02, -0.004]).rotateX(T));
   fuse(root, [], false);
   // the best-known screen of this kind is 76.8 mm wide
-  return underItself(crafted({ root, views: { slits: { at: [0.4, 1.05, 1.4], to: [0, 0.9, 0], fov: 30, play: 0.1 }, spot: { at: [-(W / 128) * (distance / gap - 1), 0.95, distance], to: [0, 0.9, 0], fov: 34, play: 0.2 } }, inDark: 'glows', glow: 0xff8fb0, view: [9, 4] }), { unit: 0.0768 / W, times: 14, centre: [0, 0.76, 0], reach: [1.05, 0.31] });
+  return underItself(crafted({ root, views: { slits: { at: [0.4, 1.05, 1.4], to: [0, 0.9, 0], fov: 30, play: 0.1 }, spot: { at: [-(W / 128) * (distance / gap - 1), 0.95, distance], to: [0, 0.9, 0], fov: 34, play: 0.2 } }, inDark: 'glows', glow: 0xff8fb0, view: [9, 4] }), { unit: 0.0768 / W, times: 14, centre: [0, 0.76, 0] });
 }
 
 /** Lenticular sheet: ribs of plastic lens over a striped print. Which stripe each rib shows depends on where you stand. */
@@ -374,7 +374,7 @@ export function lenticular(): Built {
       c.fillStyle = '#14171a'; c.font = '20px "PT Mono", monospace'; c.textAlign = 'center'; c.fillText(`view ${frame + 5} of 9`, 256, 322);
       s.tex.needsUpdate = true;
     },
-  }), { unit: 0.148 / (W + 0.1), times: 8, centre: [0, 0.8, -0.32], reach: [0.95, 0.4] });
+  }), { unit: 0.148 / (W + 0.1), times: 8, centre: [0, 0.8, -0.32] });
 }
 
 /** Integral imaging: a sheet of tiny round lenses, each showing a slightly different view. Depth works up and down as well as sideways. */
@@ -1350,7 +1350,7 @@ export function hmd(): Built {
       c.fillStyle = '#fff'; c.font = '700 34px "Sofia Sans Extra Condensed Variable", sans-serif'; c.textAlign = 'center'; c.fillText(n.hhmmss, 128, 140);
       s.tex.needsUpdate = true;
     },
-  }), { unit: 0.184 / 0.904, times: 3, centre: [0.18, 0.8, 0.15], reach: [0.85, 0.75] });
+  }), { unit: 0.184 / 0.904, times: 3, centre: [0.18, 0.8, 0.15] });
 }
 
 /** Retinal display: no screen at all. A scanned beam goes in through the pupil and paints the picture on the retina. */
@@ -1478,7 +1478,7 @@ export function retinal(): Built {
       const z = rimZ + sag * (1 - (x * x + dy * dy) / (radius * radius));
       b1.aim(origin, pupil); b2.aim(pupil, [x, y + dy, z]);
     },
-  }), { unit: 0.024 / (2 * R), times: 32, centre: [-0.28, 0.92, 0.2], reach: [0.85, 1.3], clear: true });
+  }), { unit: 0.024 / (2 * R), times: 32, centre: [-0.28, 0.92, 0.2], clear: true });
 }
 
 /** Head-up display: symbols reflected in a sloping sheet of glass, focused far away so they sit on the world outside. */

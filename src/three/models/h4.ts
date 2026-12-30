@@ -371,7 +371,7 @@ export function dmd(): Built {
       mirrors.mesh.instanceMatrix.needsUpdate = true;
       if (mirrors.mesh.instanceColor) mirrors.mesh.instanceColor.needsUpdate = true;
     },
-  }), { unit: 13.68e-6 / P, times: 6000, real: chip, centre: [0, 1.08, 0.05], reach: [0.9, 0.35], near: ['chip'] });
+  }), { unit: 13.68e-6 / P, times: 6000, real: chip, centre: [0, 1.08, 0.05], near: ['chip'] });
 }
 
 /** Liquid crystal on silicon: a mirror-backed liquid crystal chip under a splitter cube, a lamp beside it, and above it a mirror that turns the picture into the lens. */
@@ -455,7 +455,7 @@ export function lcos(): Built {
       shot.ctx.fillStyle = '#000'; shot.ctx.fillRect(0, 0, 320, 240); bigTime(shot.ctx, 320, 240, hhmm, '#ffd27a', 800, 0.6, 300); shot.tex.needsUpdate = true;
       thrown.opacity = 1 - 0.6 * lights;
     },
-  }), { unit: 0.01536 / 0.54, times: 16, centre: [0.02, 0.68, 0], reach: [1.32, 0.69], clear: true });
+  }), { unit: 0.01536 / 0.54, times: 16, centre: [0.02, 0.68, 0], clear: true });
 }
 
 /** Eidophor: an electron beam dimples a film of oil on a mirror, and a grille of bars turns the dimples into light. The machine with its panels off. */
@@ -1267,7 +1267,7 @@ export function scanningFiber(): Built {
       if (ph0 < ph) paintSpan(ph0, ph, 0.95);
       paint.tex.needsUpdate = true;
     },
-  }), { unit: 0.00008 / 0.011, times: 80, centre: [0, 0.52, 0.1], reach: [1.1, 0.6], clear: true });
+  }), { unit: 0.00008 / 0.011, times: 80, centre: [0, 0.52, 0.1], clear: true });
 }
 
 /** Seven enlarged pixels of a linear reflective grating, plus the image built by scanning it.
@@ -1643,7 +1643,7 @@ export function gratingLightValve(): Built {
       diffTubeMat.uniforms.uOpacity.value = 0.24 + 0.18 * (1 - lights);
       scanFanMat.opacity = 0.16 + 0.22 * (1 - lights);
     },
-  }), { part: { name: 'ribbons', times: 2300 }, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0], reach: [1.36, 0.79] });
+  }), { part: { name: 'ribbons', times: 2300 }, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0] });
 }
 
 /** The chip with the ribbons as it leaves the factory: a flat housing with gold contacts, and in its window a strip that shines. */

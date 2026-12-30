@@ -1123,7 +1123,7 @@ export function braille(): Built {
       work(); heads.mesh.instanceMatrix.needsUpdate = true; stems.mesh.instanceMatrix.needsUpdate = true; reeds.mesh.instanceMatrix.needsUpdate = true;
       settled = true;
     },
-  }, { unit: 0.0025 / DP, times: 14, centre: [0, 0.05, 0], reach: [1.75, 0.65] });
+  }, { unit: 0.0025 / DP, times: 14, centre: [0, 0.05, 0] });
 }
 
 /** Five by seven dots for the digits and the colon, row by row from the top: the time is spelled in falling water. */
@@ -1489,5 +1489,5 @@ export function ferrofluidDisplay(): Built {
       drops.mesh.count = j; drops.done();
       dropShadows.mesh.count = shown; dropShadows.done();
     },
-  }, { unit: 0.0025 / (2 * radius), times: 15, centre: [0, Y - 0.1, 0], reach: [1, 0.4] }, [magnet]);
+  }, { unit: 0.0025 / (2 * radius), times: 15, centre: [0, Y - 0.1, 0] }, [magnet]);
 }
