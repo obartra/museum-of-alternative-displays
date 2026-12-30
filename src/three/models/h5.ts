@@ -1,4 +1,5 @@
 import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
+import { under, underItself } from '../lens';
 import { block, can, flatLead, fused, groundEdge, heads, lead, patch, put, roundedRect, sheetOfGlass } from './h3';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SEG, SEG_LINES, bigTime, dots, now } from '../../sims/draw';
@@ -56,7 +57,8 @@ export function gyricon(): Built {
   root.add(fused(made));
   let first = true, sec = -1, d = dots('00');
   const pc = pace();
-  return {
+  // the beads are a tenth of a millimetre across
+  return under({
     root, views: { beads: { at: [0.6, 1.05, 1.0], to: [0.1, 0.8, 0], fov: 28 } }, inDark: 'vanishes', view: [20, 6],
     update: (env) => { pc.at(env.t);
       const n = now();
@@ -72,7 +74,7 @@ export function gyricon(): Built {
       first = false;
       if (turned) beads.mesh.instanceMatrix.needsUpdate = true;
     },
-  };
+  }, { unit: 0.0001 / 0.144, times: 700, real: sheetOfBeads(), centre: [0, 0.72, 0], reach: [1.26, 0.3] });
 }
 
 /** The label moulded and printed on the back of the reader. */
@@ -233,7 +235,8 @@ export function chlcd(): Built {
     });
     for (const p of path) { for (let i = 1; i < p.length; i++) total += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); total += 30; }
   };
-  return {
+  // a writing slate of 8.5 inches is 227 mm wide
+  return underItself({
     root, views: { stroke: { at: [0.3, 1.05, 0.65], to: [0, 0.75, 0.05], fov: 34, play: 0.1 }, slate: { at: [0, 2.2, 1.12], to: [0, 0.7, 0.02], fov: 38, play: 0.1 } }, inDark: 'vanishes', view: [18, 18], surface: s.canvas,
     update: ({ t }) => {
       const T = 13, u = t % T, k = Math.floor(t / T);
@@ -260,7 +263,7 @@ export function chlcd(): Built {
       s.tex.needsUpdate = true;
       if (writing) { pen.position.set((tx / 512 - 0.5) * 1.57, 0.03 + (0.5 - ty / 340) * 1.03, 0.028); pen.rotation.set(0.5, 0, -0.45); } else park();
     },
-  };
+  }, { unit: 0.227 / 1.8, times: 5, centre: [0, 0.5, 0], reach: [0.98, 0.57] }, [pen]);
 }
 
 /** The floor of the cells: white, with the faint outline of the clear electrode that lies under each one. */
@@ -412,7 +415,8 @@ export function electrowetting(): Built {
   root.add(fused(made));
   let first = true;
   const pc = pace();
-  return {
+  // the cells of the test sample are 0.2 mm wide
+  return under({
     root, views: { oil: { at: [1.8, 0.95, 0.6], to: [0, 0.75, 0.1], fov: 32, play: 0.1 }, cells: { at: [0.5, 1.6, 1.2], to: [0, 0.85, 0.15], fov: 30 } }, inDark: 'vanishes', view: [22, 16],
     update: (env) => { const { t } = env; pc.at(env.t);
       for (let i = 0; i < N; i++) {
@@ -424,7 +428,7 @@ export function electrowetting(): Built {
       first = false;
       gathered.needsUpdate = true;
     },
-  };
+  }, { unit: 0.0002 / C, times: 1300, real: testSlide(), centre: [0, 0.66, 0], reach: [1.15, 0.83] });
 }
 
 /** Interferometric modulator, magnified: a mirror on springs behind glass. The gap picks the colour, collapsing it gives black. */
@@ -897,4 +901,16 @@ export function photochromicPaint(): Built {
       s.tex.needsUpdate = true;
     },
   };
+}
+
+/** A piece of the sheet with the beads in it, at its real size: a grey card on a little easel. */
+function sheetOfBeads(): THREE.Object3D {
+  const card = G.box(0.09, 0.06, 0.0006, M.plastic(0xc9c8c0, 0.7), [0, 0.034, 0], 0), dark = G.merge([[-0.024, 0.012], [-0.012, 0.012], [0.012, 0.012], [0.026, 0.012]].map(([x, w]) => new THREE.BoxGeometry(w * 0.6, 0.026, 0.0002).translate(x, 0.034, 0.0004)));
+  const lean = G.group(card, new THREE.Mesh(dark, M.plastic(0x1b1c1e, 0.7))); lean.rotation.x = -0.22;
+  return G.group(lean, G.box(0.1, 0.006, 0.03, M.wood(0x4b2f1b), [0, 0.003, 0.004], 0));
+}
+/** The test sample at its real size: a slide of glass, on it the small dark field of the cells, and two clips. */
+function testSlide(): THREE.Object3D {
+  return G.group(G.box(0.076, 0.001, 0.026, M.glass(0xbfd0cc, 0.35), [0, 0.0045, 0], 0), G.box(0.012, 0.0008, 0.012, M.plastic(0x173a5c, 0.3), [0, 0.0055, 0], 0),
+    G.box(0.09, 0.004, 0.034, M.black(), [0, 0.002, 0], 0), ...[-1, 1].map((s) => G.box(0.006, 0.002, 0.02, M.brass(), [s * 0.03, 0.006, 0], 0)));
 }

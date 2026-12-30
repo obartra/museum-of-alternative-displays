@@ -1,5 +1,6 @@
 import { G, M, Swarm, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
-import { under as seenUnder } from '../lens';
+import { realSize } from '../scale';
+import { under as seenUnder, underItself } from '../lens';
 import { breadboard, lens, screws, toggle, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -436,7 +437,8 @@ export function lcos(): Built {
   fixed.push(card, stand([1.12, MY - 0.32, -0.3], B, steel, dark, brass, 2.2));
   root.add(base, weld(...fixed), face, cover, cube, coat, glass, shown);
   root.add(rays([[[-0.82, AX, 0], [CX, AX, 0], 0xffffff], [[CX, AX, 0], [CX, B + 0.1, 0], 0xffffff], [[CX + 0.02, B + 0.1, 0], [CX + 0.02, MY, 0], 0xffd27a], [[CX + 0.02, MY, 0], [0.82, MY, 0], 0xffd27a], [[0.82, MY, 0], [1.02, MY + 0.2, -0.2], 0xffd27a], [[0.82, MY, 0], [1.2, MY - 0.16, -0.4], 0xffd27a]], 0.006, 0.7));
-  return {
+  // the lit part of a chip is 15.36 mm wide
+  return underItself({
     root, views: { chip: { at: [0.35, 0.42, 0.6], to: [-0.08, 0.22, 0], fov: 36, play: 0.1 }, cube: { at: [0.62, 1.12, 1.15], to: [-0.08, 0.56, 0], fov: 36 } }, inDark: 'glows', glow: 0xffe2b0, view: [28, 16], zoom: 1.08, surface: s.canvas,
     update: ({ lights }) => {
       const hhmm = now().hhmm;
@@ -444,7 +446,7 @@ export function lcos(): Built {
       shot.ctx.fillStyle = '#000'; shot.ctx.fillRect(0, 0, 320, 240); bigTime(shot.ctx, 320, 240, hhmm, '#ffd27a', 800, 0.6, 300); shot.tex.needsUpdate = true;
       thrown.opacity = 1 - 0.6 * lights;
     },
-  };
+  }, { unit: 0.01536 / 0.54, times: 16, centre: [0.02, 0.68, 0], reach: [1.32, 0.69], clear: true });
 }
 
 /** Eidophor: an electron beam dimples a film of oil on a mirror, and a grille of bars turns the dimples into light. The machine with its panels off. */
@@ -1091,7 +1093,8 @@ export function switchableGlass(): Built {
   root.add(film);
   const pilot = { material: lamp };
   let shown = '';
-  return {
+  // panes are made to order. This one is 1.30 m wide
+  return realSize({
     root, views: {
             close: { at: [1.2, 0.74, 1.05], to: [0.78, 0.34, 0.05], fov: 42, play: 0.1 },
     },
@@ -1110,7 +1113,7 @@ export function switchableGlass(): Built {
         face.tex.needsUpdate = true;
       }
     },
-  };
+  }, 1);
 }
 
 /**
@@ -1203,7 +1206,8 @@ export function scanningFiber(): Built {
   };
   let steady = false;
   let last = -1;
-  return {
+  // the fibre is 80 micrometres thick
+  return underItself({
     root, inDark: 'glows', glow: 0xd8f0ff, view: [20, 10], surface: paint.canvas,
     views: {
       tip: { at: [AX + TL + 0.45, Y + 0.3, 0.85], to: [AX + TL + FL * 0.5, Y, 0.1], fov: 32, play: 0.12 },
@@ -1257,7 +1261,7 @@ export function scanningFiber(): Built {
       if (ph0 < ph) paintSpan(ph0, ph, 0.95);
       paint.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.00008 / 0.011, times: 80, centre: [0, 0.52, 0.1], reach: [1.1, 0.6], clear: true });
 }
 
 /** Seven enlarged pixels of a linear reflective grating, plus the image built by scanning it.

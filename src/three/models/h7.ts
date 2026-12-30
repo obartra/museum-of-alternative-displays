@@ -1,4 +1,5 @@
 import { G, M, Swarm, beam, halo, opening, portal, screen, spline, THREE, type Built, type Env, type P2, type V3 } from '../kit';
+import { underItself } from '../lens';
 import { jewel, post, screws, toggle, vents } from '../parts';
 import { bigTime, now } from '../../sims/draw';
 
@@ -290,7 +291,8 @@ export function stereoscope(): Built {
   fuse(root);
   v.updateMatrixWorld(true);
   const at = v.localToWorld(new THREE.Vector3(0.212, 0, LZ + 0.17)), to = v.localToWorld(new THREE.Vector3(0.3, 0, CZ));
-  return { root, inDark: 'vanishes', view: [-8, 14], views: { card: { at: [-0.3, 1.6, 1.4], to: [-0.6, 1.25, 0], fov: 34, play: 0.1 }, eyepiece: { at: [at.x, at.y, at.z], to: [to.x, to.y, to.z], fov: 33, play: 0.045 } } };
+  // the holder of the card is 182 mm wide
+  return underItself({ root, inDark: 'vanishes', view: [-8, 14], views: { card: { at: [-0.3, 1.6, 1.4], to: [-0.6, 1.25, 0], fov: 34, play: 0.1 }, eyepiece: { at: [at.x, at.y, at.z], to: [to.x, to.y, to.z], fov: 33, play: 0.045 } } }, { unit: 0.182 / 1.26, times: 4, centre: [0.04, 0.8, 0], reach: [0.95, 1] });
 }
 
 /** Parallax barrier: a mask of slits in front of the pixels. Each eye sees through the slits to a different set of columns. */
@@ -342,7 +344,8 @@ export function parallaxBarrier(): Built {
   // a lamp in the frame shows that it is on
   root.add(pilot(0x40d070, 0.008, [W / 2 + 0.035, y - H / 2 - 0.02, -0.004]).rotateX(T));
   fuse(root);
-  return { root, views: { slits: { at: [0.4, 1.05, 1.4], to: [0, 0.9, 0], fov: 30, play: 0.1 }, spot: { at: [-(W / 128) * (distance / gap - 1), 0.95, distance], to: [0, 0.9, 0], fov: 34, play: 0.2 } }, inDark: 'glows', glow: 0xff8fb0, view: [9, 4] };
+  // the best-known screen of this kind is 76.8 mm wide
+  return underItself({ root, views: { slits: { at: [0.4, 1.05, 1.4], to: [0, 0.9, 0], fov: 30, play: 0.1 }, spot: { at: [-(W / 128) * (distance / gap - 1), 0.95, distance], to: [0, 0.9, 0], fov: 34, play: 0.2 } }, inDark: 'glows', glow: 0xff8fb0, view: [9, 4] }, { unit: 0.0768 / W, times: 14, centre: [0, 0.76, 0], reach: [1.05, 0.31] });
 }
 
 /** Lenticular sheet: ribs of plastic lens over a striped print. Which stripe each rib shows depends on where you stand. */
@@ -1371,7 +1374,8 @@ export function hmd(): Built {
   root.add(kit, G.rod([0.86, 0.02, 0.5], [0.86, 0.165, 0.5], 0.02, steel, 12), G.cyl(0.1, 0.022, dark, [0.86, 0.011, 0.5], 24));
   fuse(root);
   let stamp = -1;
-  return {
+  // the headset is 184 mm wide
+  return underItself({
     root, inDark: 'glows', glow: 0x9fc0ff, view: [28, 8],
     views: { kit: { at: [1.35, 0.75, 1.3], to: [0.86, 0.36, 0.5], fov: 32, play: 0.1 }, worn: { at: [0.09, EY, FZ - 0.09], to: [0.09, EY, FZ + 0.5], fov: 62, play: 0.1 } },
     update: ({ t }) => {
@@ -1387,7 +1391,7 @@ export function hmd(): Built {
       c.fillStyle = '#fff'; c.font = '700 34px "Sofia Sans Extra Condensed Variable", sans-serif'; c.textAlign = 'center'; c.fillText(n.hhmmss, 128, 140);
       s.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.184 / 0.904, times: 3, centre: [0.18, 0.8, 0.15], reach: [0.85, 0.75] });
 }
 
 /** Retinal display: no screen at all. A scanned beam goes in through the pupil and paints the picture on the retina. */

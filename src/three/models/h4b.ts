@@ -1,4 +1,5 @@
 import { G, M, NOISE, Swarm, halo, screen, THREE, type Built } from '../kit';
+import { realSize } from '../scale';
 import { lens } from '../parts';
 import { now } from '../../sims/draw';
 import { fused } from './h3';
@@ -165,7 +166,8 @@ export function magicLantern(): Built {
   const light = new THREE.Mesh(throwGeo, beamMat); light.userData.noFit = light.userData.noShadow = true; light.renderOrder = 4;
   root.add(light, halo(0xffc888, 0.2, [0, LY, tubeZ - 0.15], 0.6));
   let minute = -1, at = 0, swapAt = -10;
-  return {
+  // it was built to its own size: a lamp house 0.30 m wide
+  return realSize({
     root, inDark: 'glows', glow: 0xffd9a0, view: [16, 8],
     views: {
       audience: { at: [0.25, 1.15, 2.6], to: [0, 1.0, -0.6], fov: 38, play: 0.12 },
@@ -191,5 +193,5 @@ export function magicLantern(): Built {
       beamMat.uniforms.tSlide.value = slides[at].tex; beamMat.uniforms.uTime.value = env.t; beamMat.uniforms.uGain.value = gap * dark; light.visible = dark > 0.02;
       (ember as THREE.MeshStandardMaterial).emissiveIntensity = 1.2 + 0.3 * Math.sin(env.t * 9) * Math.sin(env.t * 3.1);
     },
-  };
+  }, 1);
 }

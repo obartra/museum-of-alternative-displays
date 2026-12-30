@@ -1,5 +1,4 @@
 import { G, THREE, footprint, pace, type Built, type Env, type V3 } from './kit';
-import { fuse } from './models/h6';
 import { lightPlates, placed, plate } from './scale';
 
 /**
@@ -156,6 +155,9 @@ export function under(b: Built, o: Under): Built {
   turning.add(stand, tilting, own); root.add(turning);
   // what is so small that it could be a crumb on the stand gets a ring of brass round it
   const small = footprint(o.real).getSize(new THREE.Vector3());
+  // and what is so large that the rim would hide it stands in front of the lens, to its left, where one sees all of it
+  const beside = small.y > 0.07 || small.x > 0.13 ? G.group(o.real) : undefined;
+  if (beside) { const x = -0.52, z = 0.62; beside.position.set(x, 0, z); turning.add(beside); own.position.set(x + Math.hypot(small.x, small.z) / 2 + 0.09, 0, z + 0.08); }
   if (Math.max(small.x, small.z) < 0.06) { own.position.set(0.14, 0, 0.05); turning.add(new THREE.Mesh(parts.here, metal)); }
 
   // the model as the glass shows it: lit by the lamps of the hall, and seen by nothing but the lens
@@ -225,6 +227,8 @@ export function under(b: Built, o: Under): Built {
     let d = wantYaw - yaw; d -= Math.round(d / (2 * Math.PI)) * 2 * Math.PI;
     yaw += d * s; tilt += (wantTilt - tilt) * s; first = false;
     turning.rotation.y = yaw; tilting.rotation.x = -tilt;
+    // it does not turn with the lens: what one sees of it is what the lens shows
+    if (beside) beside.rotation.y = -yaw;
     // the glass stands higher than the thing, and shows it as the eye sees the thing itself: from as far above
     image.quaternion.setFromAxisAngle(axis.set(Math.cos(yaw), 0, -Math.sin(yaw)), Math.atan2(eye.y + g.y, flat) - Math.atan2(eye.y, flat));
     // the image lies behind the glass whichever way round it is, on the line from the eye through its middle
@@ -232,45 +236,84 @@ export function under(b: Built, o: Under): Built {
     image.position.set(Math.sin(yaw) * g.z, 0, Math.cos(yaw) * g.z); eye.sub(image.position).normalize();
     image.position.addScaledVector(eye, -deep); image.position.y += g.y;
     (back.material as THREE.MeshBasicMaterial).color.setRGB(0.028 + 0.972 * env.lights, 0.034 + 0.966 * env.lights, 0.05 + 0.95 * env.lights);
-    // from the other end of the hall nobody sees it move: then it is drawn now and then, and when the visitor has gone some way
-    if (near || --wait < 0 || drawnFrom.distanceToSquared(eyeAt) > 0.25) { due = true; wait = 12; drawnFrom.copy(eyeAt); image.updateMatrixWorld(true); }
+    // there may be several of them in a hall. The one in front of the visitor is drawn anew every time, the next ones every third, and those at the
+    // other end, which nobody sees move, now and then and when the visitor has gone some way
+    if (alone || flat < 3.8 || --wait < 0 || drawnFrom.distanceToSquared(eyeAt) > 0.25) { due = true; wait = near ? 2 : 12; drawnFrom.copy(eyeAt); image.updateMatrixWorld(true); }
   };
   for (const id of o.near ?? []) if (views && b.views) views[id] = b.views[id];
   return { ...b, root, metres: true, update, views, zoom: 1.02, aimLift: 0.33, narrow: 1.28 };
 }
 
 /**
- * A small thing whose model in the glass serves for the thing itself as well: the same parts, drawn a second time at their
- * real size, with their shapes, colours and pictures shared. What stands still is drawn in one go. What moves in the glass
- * moves in the thing. `moving` are the parts that do.
+ * A small thing whose model in the glass serves for the thing itself as well, a second time at its real size. There nobody
+ * sees more of it than its shape and its colours. So all that stands still is one shape, with the colours in its corners: one
+ * for what is lit, one for what shines and one for glass. Pictures and crowds of like things are shared with the model.
+ * What is in `moving` moves as it does in the glass.
  */
 export function underItself(b: Built, o: Omit<Under, 'real'> & { /** Its glass is a part of what it is, and is drawn in the thing as well. */ clear?: boolean }, moving: THREE.Object3D[] = []): Built {
-  const from: THREE.Object3D[] = [], to: THREE.Object3D[] = [];
-  const twin = (q: THREE.Object3D): THREE.Object3D | undefined => {
+  type Kind = 'lit' | 'shines' | 'glass';
+  const lots: Record<Kind, THREE.BufferGeometry[]> = { lit: [], shines: [], glass: [] }, real = new THREE.Group(), goes: [THREE.Object3D, THREE.Object3D][] = [], many: [THREE.InstancedMesh, THREE.InstancedMesh][] = [];
+  b.root.updateMatrixWorld(true);
+  const inv = b.root.matrixWorld.clone().invert(), at = new THREE.Matrix4(), tint = new THREE.Color();
+  /** A shape without anything but places, normals and colours. */
+  const bare = (g0: THREE.BufferGeometry, c: THREE.Color, own: boolean): THREE.BufferGeometry => {
+    const g = g0.index ? g0.toNonIndexed() : g0.clone(), n = g.attributes.position.count, was = own ? g.attributes.color : undefined, col = new Float32Array(n * 3);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    for (let i = 0; i < n; i++) { col[i * 3] = c.r * (was ? was.getX(i) : 1); col[i * 3 + 1] = c.g * (was ? was.getY(i) : 1); col[i * 3 + 2] = c.b * (was ? was.getZ(i) : 1); }
+    for (const name of Object.keys(g.attributes)) if (name !== 'position' && name !== 'normal') g.deleteAttribute(name);
+    return g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  };
+  const walk = (q: THREE.Object3D, into?: THREE.Object3D): void => {
     // one lamp is enough, and a halo is only there for what is large enough to be looked into
-    if ((q as THREE.Light).isLight || (q as THREE.Sprite).isSprite) return undefined;
-    const c = q.clone(false), i = q as THREE.InstancedMesh, d = c as THREE.InstancedMesh;
-    if (!o.clear && (q as THREE.Mesh).isMesh && [i.material].flat().every((m) => m.transparent)) return undefined;
-    if (i.isInstancedMesh) {
-      d.instanceMatrix = i.instanceMatrix; d.instanceColor = i.instanceColor; d.count = i.count;
-      // a hundred things of the size of a pin's head need no more shape than a box
-      const g = i.geometry;
-      if (!g.attributes.color && (g.index?.count ?? g.attributes.position.count) > 120) {
-        g.computeBoundingBox(); const a = g.boundingBox!.getSize(new THREE.Vector3()), c0 = g.boundingBox!.getCenter(new THREE.Vector3());
-        d.geometry = new THREE.BoxGeometry(a.x, a.y, a.z).translate(c0.x, c0.y, c0.z); d.geometry.deleteAttribute('uv'); d.geometry.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(48).fill(0.5), 2));
+    if ((q as THREE.Light).isLight || (q as THREE.Sprite).isSprite || q.userData.noFit && !moving.includes(q) || !q.visible) return;
+    if (moving.includes(q)) { const c = new THREE.Group(); goes.push([q, c]); real.add(c); into = c; }
+    const m = q as THREE.Mesh, mat = [m.material].flat()[0] as THREE.MeshStandardMaterial | undefined, crowd = q as THREE.InstancedMesh;
+    if (m.isMesh && mat) {
+      const clear = mat.transparent, picture = !!(mat.map || mat.emissiveMap), known = mat.isMeshStandardMaterial || (mat as unknown as THREE.MeshBasicMaterial).isMeshBasicMaterial;
+      if (crowd.isInstancedMesh) {
+        // light that is added to what is behind it counts as light, not as glass
+        if (!clear || mat.blending === THREE.AdditiveBlending) {
+          // a hundred things of the size of a pin's head need no more shape than a box
+          const g = crowd.geometry; g.computeBoundingBox(); const size = g.boundingBox!.getSize(new THREE.Vector3()), mid = g.boundingBox!.getCenter(new THREE.Vector3());
+          let shape = g;
+          if ((g.index?.count ?? g.attributes.position.count) > 60) {
+            shape = new THREE.BoxGeometry(size.x, size.y, size.z).translate(mid.x, mid.y, mid.z);
+            for (const [name, a] of Object.entries(g.attributes)) if (!shape.attributes[name]) { const v = new Float32Array(24 * a.itemSize); for (let i = 0; i < v.length; i++) v[i] = a.array[i % a.itemSize] as number; shape.setAttribute(name, new THREE.BufferAttribute(v, a.itemSize)); }
+          }
+          const d = new THREE.InstancedMesh(shape, crowd.material, 1); d.instanceMatrix = crowd.instanceMatrix; d.instanceColor = crowd.instanceColor; d.frustumCulled = false; d.userData.noShadow = true;
+          if (!into) { d.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)); real.add(d); } else into.add(d);
+          many.push([crowd, d]);
+        }
+      } else if (picture && !clear) {
+        const d = new THREE.Mesh(m.geometry, m.material); d.userData.noShadow = true;
+        if (!into) { d.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)); real.add(d); } else into.add(d);
+      } else if (known && (!clear || (o.clear && !picture)) && mat.visible !== false) {
+        const kind: Kind = clear ? 'glass' : mat.isMeshStandardMaterial && !mat.emissive.getHex() ? 'lit' : 'shines';
+        tint.copy(mat.isMeshStandardMaterial && mat.emissive.getHex() ? mat.emissive : mat.color);
+        const g = bare(m.geometry, tint, !!mat.vertexColors);
+        if (!into) lots[kind].push(g.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)));
+        else into.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5 })));
       }
     }
-    if (moving.includes(q)) { c.userData = { ...q.userData, moves: true }; from.push(q); to.push(c); }
-    for (const k of q.children) { const t = twin(k); if (t) c.add(t); }
-    return c;
+    for (const k of (q as THREE.LOD).isLOD ? [(q as THREE.LOD).levels[0].object] : q.children) walk(k, into);
   };
-  const real = twin(b.root)!;
-  fuse(real);
-  // it lies on the stand, and only its larger parts throw a shadow that anybody could see
-  const box = footprint(real), size = box.getSize(new THREE.Vector3()).length(), r = new THREE.Vector3();
-  real.traverse((q) => { const m = q as THREE.Mesh; if (!m.isMesh) return; m.geometry.computeBoundingBox(); if (m.geometry.boundingBox!.getSize(r).length() < size * 0.45) m.userData.noShadow = true; });
+  walk(b.root);
+  const stuff: Record<Kind, () => THREE.Material> = {
+    lit: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, metalness: 0.15 }), shines: () => new THREE.MeshBasicMaterial({ vertexColors: true }),
+    glass: () => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.1, transparent: true, opacity: 0.22, depthWrite: false }),
+  };
+  for (const kind of ['lit', 'shines', 'glass'] as const) if (lots[kind].length) {
+    const one = new THREE.Mesh(G.merge(lots[kind]), stuff[kind]()); lots[kind].forEach((g) => g.dispose());
+    if (kind !== 'lit') one.userData.noShadow = true;
+    real.add(one);
+  }
+  const box = footprint(real);
   real.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
   const small = G.group(G.group(real)); small.children[0].scale.setScalar(o.unit);
   const update = b.update;
-  return under({ ...b, update: (env) => { update?.(env); from.forEach((q, i) => { to[i].position.copy(q.position); to[i].quaternion.copy(q.quaternion); to[i].scale.copy(q.scale); }); } }, { ...o, real: small });
+  return under({ ...b, update: (env) => {
+    update?.(env);
+    for (const [q, d] of goes) { d.position.copy(q.position); d.quaternion.copy(q.quaternion); d.scale.copy(q.scale); }
+    for (const [q, d] of many) { d.count = q.count; d.visible = q.visible || !!(q.parent as THREE.LOD | null)?.isLOD; d.instanceColor = q.instanceColor; }
+  } }, { ...o, real: small });
 }

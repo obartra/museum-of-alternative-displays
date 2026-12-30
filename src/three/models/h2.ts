@@ -1,6 +1,6 @@
 import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
-import { under } from '../lens';
-import { coloured, painted, type Paint } from '../scale';
+import { under, underItself } from '../lens';
+import { coloured, painted, realSize, toScale, type Paint } from '../scale';
 import { fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -628,7 +628,8 @@ export function storageTube(): Built {
   // The crosshair is not stored. Once the plot is finished it is drawn over a copy of it, wherever the wheels have it.
   const kept = document.createElement('canvas'); kept.width = 512; kept.height = 384;
   let cycle = -1, done = 0, saved = false;
-  return {
+  // the terminal of 1972 is 1.05 m high
+  return realSize({
     root, inDark: 'glows', glow: 0x4dff86, view: [26, 9], surface: s.canvas,
     views: { wheels: { at: [0.72, 2.12, 1.18], to: [0.38, 1.74, 0.62], fov: 32, play: 0.1 }, seat: { at: [0, 2.5, 2.7], to: [0, 2.02, 0.3], fov: 36 } },
     update: ({ t }) => {
@@ -670,7 +671,7 @@ export function storageTube(): Built {
       }
       s.tex.needsUpdate = true;
     },
-  };
+  }, 0.0254 / INCH);
 }
 
 const NIXIE: Record<number, [number, number][]> = {
@@ -1166,7 +1167,8 @@ export function numitron(): Built {
   root.add(G.rbox(3.1, 0.36, 0.95, 0.04, M.steel(), [0, 0.18, 0]), vents(1.2, 0.16, 5, [0, 0.19, 0.476]));
   root.add(weld(M.steel(), ...metal), weld(M.plastic(0xffffff, 0.85), ...dull), weld(M.ceramic(), ...paint));
   let shown = '';
-  return {
+  // the glass of a DR2010 is 20.5 mm across
+  return underItself({
     root, inDark: 'glows', glow: 0xffc98a, view: [20, 9], zoom: 1.1,
     // far enough back that a square frame holds the whole figure
     views: { filaments: { at: [1.82, 1.17, 1.08], to: [1.14, 0.97, 0.02] } },
@@ -1186,7 +1188,7 @@ export function numitron(): Built {
         m.computeBoundingBox(); m.computeBoundingSphere();
       }
     },
-  };
+  }, { unit: 0.0205 / 0.58, times: 10, centre: [0, 0.72, 0], reach: [1.55, 0.6], clear: true });
 }
 
 /** Plasma panel: the flat orange terminal screen of the early 1970s. Every dot is a tiny neon discharge. */
@@ -2043,7 +2045,8 @@ export function newsZipper(): Built {
   };
   let lastColumn = -1;
   const SPEED = 9;
-  return {
+  // the band on the Times Tower was five feet high
+  return toScale({
     root, inDark: 'glows', glow: 0xffc26a, view: [-24, 6],
     views: {
       square: { at: [2.6, 1.0, 3.2], to: [0.2, 1.15, -0.2], fov: 34, play: 0.15 },
@@ -2083,5 +2086,5 @@ export function newsZipper(): Built {
       metal.mesh.count = k;
       metal.done();
     },
-  };
+  }, 1.52 / (ROWS * P), 5, [0.86, 0.35, -0.5], [-0.8, 0.62]);
 }
