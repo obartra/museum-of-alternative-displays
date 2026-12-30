@@ -24,6 +24,8 @@ const css = (name: string): string => getComputedStyle(document.documentElement)
 /** Whether the hall is standing already, as the visitor left it: then there is nothing to wait for. */
 export const hallStands = (): boolean => !!shared.engine?.gallery;
 
+/** The first second of the hall, before anyone sees it: a lens turns to whoever stands in front of it. The pictures are taken after the same four steps (scripts/stands.mjs). */
+const firstSecond = (hall: Gallery): void => { for (let i = 0; i < 4; i++) hall.step(0.25); };
 /** The ring and the posts of the magnifying lenses, if there is one to be seen: they come in a file of their own. A line that hangs is not waited for. */
 const lens = async (): Promise<unknown> => Promise.race([(await import('./three/lens')).lensReady(), new Promise((done) => setTimeout(done, 5000))]);
 
@@ -46,10 +48,14 @@ export async function openHall(into: HTMLElement, v: Visitor, wanted: () => bool
     onRelease: () => undefined, onTouch: () => undefined,
   });
   hall.attach(into);
+  // nothing moves before it can be seen, so that the hall comes up just as it is in the picture before it
+  hall.setPaused(true);
   if (hall !== was) { await hall.warm(); if (!wanted()) return; }
   if (!document.hidden) hall.start();
   if (hall !== was) { await hall.whole(); await lens(); }
-  return wanted() ? hall : undefined;
+  if (!wanted()) return;
+  hall.setPaused(false); firstSecond(hall); hall.setPaused(still());
+  return hall;
 }
 
 /**
