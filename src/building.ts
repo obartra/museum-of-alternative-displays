@@ -206,7 +206,7 @@ function enter(first: At): void {
     setKey('back', t(near ? 'key.back' : tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out'), near ? 'back' : 'out');
     const part = tour ? (now.by as { part: TourPart }).part.id : '';
     setKey('next', t(part === 'start' ? 'tour.first' : part && part !== 'end' ? 'tour.next' : 'key.next'), 'next');
-    const [word, pict] = state === 'opening' ? [t('key.ready'), 'turn' as const] : state === 'flat' ? (near ? [t('key.back'), 'back' as const] : [t('key.up'), 'up' as const]) : state === 'asks' ? [t('stage.start'), 'play' as const] : !near ? (astray ? [t('key.return'), 'back' as const] : [t('key.up'), 'up' as const]) : [t('key.turn'), 'turn' as const];
+    const [word, pict] = state === 'opening' ? [t('key.ready'), 'turn' as const] : state === 'flat' ? (offline ? [t('stage.start'), 'play' as const] : near ? [t('key.back'), 'back' as const] : [t('key.up'), 'up' as const]) : state === 'asks' ? [t('stage.start'), 'play' as const] : !near ? (astray ? [t('key.return'), 'back' as const] : [t('key.up'), 'up' as const]) : [t('key.turn'), 'turn' as const];
     chip.innerHTML = `${icon(pict)}<span>${esc(word)}</span>`;
     box.dataset.up = String(Math.min(3, now.up));
     box.dataset.state = state;
@@ -349,7 +349,7 @@ function enter(first: At): void {
   /** The object was touched: step up to it, or turn it round. From up close it is seen whole again first, since it cannot be turned from there. */
   const touch = () => {
     if (state === 'asks') return void open();
-    if (state === 'flat') return now.up ? back() : nearer();
+    if (state === 'flat') return offline ? void open() : now.up ? back() : nearer();
     if (state !== 'live' || !hall) return;
     if (now.up === 0) { if (astray) { goPiece(false); astray = false; return sign(); } return nearer(); }
     if (!up) return;
@@ -478,6 +478,8 @@ function enter(first: At): void {
       if (astray !== !at) { astray = !at; sign(); }
     }, 350);
   };
+  /** What a bad line cost is tried once more by itself. After that the key on the picture asks for it again. */
+  let tried = 0;
   const open = async () => {
     state = 'opening'; speakLine(''); sign();
     try {
@@ -499,8 +501,9 @@ function enter(first: At): void {
       void headset?.isSessionSupported('immersive-vr').then((yes) => { xr = yes && !alone; const key = words.querySelector<HTMLElement>('[data-act="vr"]'); if (key) key.hidden = !xr; }, () => undefined);
     } catch (err) {
       if (!alive) return;
-      if (import.meta.env.DEV) console.error(err);
+      console.warn('the hall did not open', err);
       offline = !/webgl|context/i.test(String(err));
+      if (offline && !tried++) { await new Promise((done) => setTimeout(done, 1200)); if (alive) return open(); return; }
       state = 'flat'; pic.hidden = false; sign(); sayPlace();
       arrived();
     }
