@@ -171,7 +171,7 @@ export function under(b: Built, o: Under): Built {
 
   // the model as the glass shows it: lit by the lamps of the hall, and seen by nothing but the lens
   const low = footprint(b.root).min.y, image = G.group(b.root), back = behind();
-  b.root.scale.setScalar(k); b.root.position.set(-o.centre[0] * k, -o.centre[1] * k, -o.centre[2] * k);
+  b.root.name = 'In the glass'; b.root.scale.setScalar(k); b.root.position.set(-o.centre[0] * k, -o.centre[1] * k, -o.centre[2] * k);
   back.position.y = -o.centre[1] * k - 0.002;
   image.position.y = g.y; image.userData.noFit = true; image.add(back); root.add(image);
   image.traverse((q) => { q.userData.noShadow = true; });
