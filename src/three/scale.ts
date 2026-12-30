@@ -184,6 +184,7 @@ export function placed(views: Built['views'], into: THREE.Object3D, block?: THRE
 function stood(b: Built, k: number, at: [number, number]): THREE.Group {
   const box = footprint(b.root), c = box.getCenter(new THREE.Vector3());
   b.root.scale.setScalar(k); b.root.position.set(at[0] - c.x * k, -box.min.y * k, at[1] - c.z * k);
+  b.root.name ||= 'As it was built';
   return G.group(b.root);
 }
 

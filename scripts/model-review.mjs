@@ -114,10 +114,14 @@ async function checkModels({ ids, details }) {
       if (!ok) throw new Error(id + ' has invalid ' + detail);
     };
     // a piece under a lens is measured as it was built, whatever the lens makes of its size and place
-    const model = piece.root.getObjectByName('In the glass') ?? piece.root;
+    const glass = piece.root.getObjectByName('In the glass');
+    // and so is one that stands at its real size
+    const sized = piece.root.getObjectByName('As it was built');
+    if (sized && !glass) { sized.position.set(0, 0, 0); sized.scale.setScalar(1); }
+    const model = glass ?? sized ?? piece.root;
     const asBuilt = () => {
       piece.root.updateMatrixWorld(true);
-      if (model === piece.root) return;
+      if (!glass) return;
       model.matrixWorld.identity();
       for (const part of model.children) part.updateMatrixWorld(true);
     };
