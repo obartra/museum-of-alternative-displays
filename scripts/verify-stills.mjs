@@ -1,7 +1,7 @@
 // Compare the workshop's normal idle-aware warmup with the old forced-draw
 // warmup, for both lighting states and both published image sizes. This is
 // deliberately an explicit diagnostic rather than an expensive per-PR job.
-// Start npm run dev first, then run: SITE=http://127.0.0.1:5173/ node scripts/verify-stands.mjs
+// Start npm run dev first, then run: SITE=http://127.0.0.1:5173/ node scripts/verify-stills.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
