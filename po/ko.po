@@ -2664,6 +2664,12 @@ msgid "Getting it ready"
 msgstr "준비 중"
 
 #: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.full"
+msgid "Full screen"
+msgstr "전체 화면"
+
+#: interface
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."

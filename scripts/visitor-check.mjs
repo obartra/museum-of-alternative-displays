@@ -17,7 +17,7 @@ const open = async (context, path) => {
 };
 const state = (page) => page.evaluate(() => ({
   at: location.pathname + location.search.replace(/[?&]gl=\w+/, '').replace(/^&/, '?') + location.hash, h1: document.querySelector('h1')?.innerText.replace(/\s+/g, ' ') ?? '',
-  keys: [...document.querySelectorAll('.dock .key:not([hidden])')].map((k) => k.innerText.trim()), chip: document.querySelector('.chip:not([hidden])')?.innerText.trim() ?? '',
+  keys: [...document.querySelectorAll('.dock .key')].filter((k) => k.checkVisibility()).map((k) => k.innerText.trim()), chip: document.querySelector('.chip:not([hidden])')?.innerText.trim() ?? '',
   say: document.querySelector('.view__say')?.textContent ?? '', up: document.querySelector('.view')?.dataset.up, night: document.documentElement.dataset.lights === 'off', y: scrollY,
 }));
 const rest = async (page, ms = 1200) => {
@@ -35,17 +35,21 @@ try {
   await is(page, 'the door has its four keys', (s) => s.keys.length === 4 && s.chip === 'Come in');
   await page.locator('.chip').click(); await rest(page);
   await is(page, 'Come in leads to the first object', (s) => s.at === '/#walk-split-flap' && s.keys[0] === 'Way out' && s.chip === 'Step up to it');
-  // the glasses: off at first, then two pictures in one, a red and a cyan, for every object until they come off
-  const pair = () => page.locator('.specs').getAttribute('aria-pressed');
+  // the whole screen, and there the 3D glasses: two pictures in one, a red and a cyan, until they come off
+  const round = (act) => page.locator(`.corner [data-act="${act}"]`), pair = () => round('glasses').getAttribute('aria-pressed');
   /** How much of the picture has a red or a cyan edge, in thousandths. */
   const edged = async () => { const shot = (await page.locator('.view').screenshot()).toString('base64'); return page.evaluate(async (b) => { const im = new Image(); im.src = `data:image/png;base64,${b}`; await im.decode(); const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const g = c.getContext('2d'); g.drawImage(im, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (Math.abs(d[i] - d[i + 1]) > 60 && Math.abs(d[i + 1] - d[i + 2]) < 50) n++; return (1000 * n) / (c.width * c.height); }, shot); };
-  assert.equal(await pair(), 'false', 'the glasses are off at first'); const usual = await edged();
-  await page.locator('.specs').click(); await rest(page, 2500);
-  await is(page, 'the 3D glasses go on, and the line says which ones', (s) => s.say === 'Put on red and cyan glasses, with red over the left eye.' && s.keys.length === 4);
-  assert.equal(await pair(), 'true'); assert((await edged()) > usual + 4, 'the picture is drawn for two eyes');
-  await key(page, 'next'); await rest(page, 3000); assert.equal(await pair(), 'true'); assert((await edged()) > usual + 4, 'and so is the next object');
-  await page.goBack(); await rest(page, 2500); await page.locator('.specs').click(); await rest(page, 1500);
-  await is(page, 'and come off again', (s) => s.say === ''); assert.equal(await pair(), 'false'); assert(Math.abs((await edged()) - usual) < 3, 'the picture is as it was');
+  assert(!(await round('glasses').isVisible()), 'the glasses are only for the large picture'); const usual = await edged();
+  await round('full').click(); await rest(page, 1500);
+  await is(page, 'the picture takes the whole window, without the keys', (s) => s.keys.length === 0);
+  assert.equal(await page.evaluate(() => { const r = document.querySelector('.view').getBoundingClientRect(); return r.width === innerWidth && r.height === innerHeight; }), true);
+  assert.equal(await pair(), 'false', 'the glasses are off at first'); const wide = await edged();
+  await round('glasses').click(); await rest(page, 2500);
+  await is(page, 'the 3D glasses go on, and the line says which ones', (s) => s.say === 'Put on red and cyan glasses, with red over the left eye.');
+  assert.equal(await pair(), 'true'); assert((await edged()) > wide + 4, 'the picture is drawn for two eyes');
+  await page.keyboard.press('n'); await rest(page, 3000); assert.equal(await pair(), 'true'); assert((await edged()) > wide + 4, 'and so is the next object');
+  await page.goBack(); await rest(page, 2500); await round('full').click(); await rest(page, 1500);
+  await is(page, 'and come off with the large picture', (s) => s.say === '' && s.keys.length === 4); assert(!(await round('glasses').isVisible())); assert(Math.abs((await edged()) - usual) < 3, 'the picture is as it was');
   await page.locator('.chip').click(); await rest(page);
   await is(page, 'the key on the picture steps up to it', (s) => s.at === '/piece/split-flap/' && s.up === '1' && s.keys[0] === 'Step back');
   await key(page, 'back'); await rest(page); await key(page, 'closer'); await rest(page, 3000);

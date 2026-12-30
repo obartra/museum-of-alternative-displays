@@ -79,7 +79,8 @@ export function setKey(act: string, word: string, sign?: Icon, or?: string[]): v
  */
 export function lay(): void {
   const dock = app.querySelector<HTMLElement>('.dock');
-  if (!dock) return;
+  // with the picture on the whole screen there is no row to be measured
+  if (!dock || root.classList.contains('is-full')) return;
   const text = parseFloat(getComputedStyle(root).fontSize);
   // text as large as this leaves a phone fifteen letters wide. Counted from the letters, so that it holds for a browser set to large text as well
   root.classList.toggle('is-low', innerWidth > innerHeight && innerHeight / text < 18);

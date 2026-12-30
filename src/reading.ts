@@ -168,7 +168,7 @@ export function settingsPage(): void {
     kind: 'text', title: titled(t('about.settings')), top: `<div class="scr__top"><h1 class="head">${tx('about.settings')}</h1></div>`, keys: [backKey()],
     rest: `<div class="words"><section><button type="button" class="key key--row" data-act="light"><span></span></button></section><section><h2>${tx('foot.calm')}</h2><p>${tx('settings.power')}</p><button type="button" class="key key--row" data-act="power" aria-pressed="${lowPower()}"><span></span></button></section>
 ${appHtml()}${keepHtml()}
-<section class="keylist"><h2>${tx('keys.title')}</h2><dl>${key(['Tab'], tx('keys.tab'))}${key(['Enter'], tx('keys.press'))}${key(['\u2190', '\u2192'], tx('keys.sides'))}${key(['Esc'], t('key.back'))}${key(['N', 'P'], tx('keys.step'))}${key(['1', '7'], tx('key.halls'))}${key(['L'], `${tx('key.dark')}, ${tx('key.light')}`)}${key(['G'], tx('stage.stereo'))}${key(['+', '-'], tx('keys.zoom'))}${key(['W', 'A', 'S', 'D'], tx('keys.walk'))}</dl></section></div>`,
+<section class="keylist"><h2>${tx('keys.title')}</h2><dl>${key(['Tab'], tx('keys.tab'))}${key(['Enter'], tx('keys.press'))}${key(['\u2190', '\u2192'], tx('keys.sides'))}${key(['Esc'], t('key.back'))}${key(['N', 'P'], tx('keys.step'))}${key(['1', '7'], tx('key.halls'))}${key(['L'], `${tx('key.dark')}, ${tx('key.light')}`)}${key(['F'], tx('key.full'))}${key(['G'], tx('stage.stereo'))}${key(['+', '-'], tx('keys.zoom'))}${key(['W', 'A', 'S', 'D'], tx('keys.walk'))}</dl></section></div>`,
   });
   const power = app.querySelector<HTMLElement>('[data-act="power"]')!;
   const draw = () => { const on = lowPower(); power.setAttribute('aria-pressed', String(on)); power.querySelector('span')!.textContent = t(on ? 'settings.power.off' : 'settings.power.on'); };
