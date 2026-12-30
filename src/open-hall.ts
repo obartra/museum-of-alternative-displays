@@ -1,9 +1,11 @@
 import { halls } from './data/halls';
 import { pieces } from './data/pieces';
+import { pending } from './hush';
 import { said } from './i18n';
 import { still } from './power';
 import { inkOf, makersOf } from './still';
 import { shared } from './three/shared';
+import { sendEarly } from './three/walk/early';
 import type { Gallery } from './three/walk/gallery';
 
 /**
@@ -11,9 +13,11 @@ import type { Gallery } from './three/walk/gallery';
  * of opening it, such as getting it ready behind the picture of the door, changes this file and no other.
  */
 export interface Visitor {
-  /** The object to begin in front of. */
-  start: string;
+  /** The object the visitor is in front of at this moment. They may go on to the next while the hall is still on its way. */
+  at: () => string;
   day: boolean;
+  /** The hall is in the page, behind the still picture, and is being got ready. Whoever leaves now puts it to rest. */
+  onComing: (hall: Gallery) => void;
   /** The visitor stands in front of another object, or of none. */
   onWhere: (piece: string | undefined) => void;
   /** The object the visitor stands in front of was touched. */
@@ -21,32 +25,51 @@ export interface Visitor {
 }
 
 const css = (name: string): string => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-/** Whether the hall is standing already, as the visitor left it: then there is nothing to wait for. */
-export const hallStands = (): boolean => !!shared.engine?.gallery;
+/** Whether the visitor has been in the hall already, and it stands as they left it: then there is next to nothing to wait for. */
+export const hallStands = (): boolean => !!shared.engine?.gallery?.seen;
+const after = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
+/** The graphics card gives itself back: call `then`, once. */
+export const cardBack = (then: () => void): void => { shared.engine?.canvas.addEventListener('webglcontextrestored', then, { once: true }); };
 
 /**
- * Bring the hall up in `into`, and answer once nothing in it will come up late. Where it is no longer `wanted` by
- * then, nothing is left there. Fails where 3D cannot start.
+ * Bring the hall up in `into`, behind the still picture there, and answer once nothing in it will come up late. Where it is no
+ * longer `wanted` by then, nothing is left there. Fails where 3D cannot start. See "How the hall gets ready" in docs/handbook.md.
  */
 export async function openHall(into: HTMLElement, v: Visitor, wanted: () => boolean): Promise<Gallery | undefined> {
-  const [{ openGallery }] = await Promise.all([import('./three/walk/gallery'), document.fonts.load('16px "PT Mono"').catch(() => undefined)]);
-  if (!wanted()) return;
-  const was = shared.engine?.gallery;
-  const hall = openGallery({
-    lights: v.day, start: v.start, calm: still(), fixed: false,
-    // a phone or a tablet has a lighter hall. A computer has the whole of it, however small its window
-    lite: matchMedia('(pointer: coarse)').matches,
-    display: css('--display'), text: css('--text') || undefined,
-    signs: halls.map((h) => ({ no: h.id, name: said.hall(h).name, ground: css(`--h${h.id}`), ink: inkOf(h.id) })),
-    names: Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name])), makers: Object.fromEntries(pieces.map((p) => [p.id, makersOf(p.id)])),
-    onWhere: (w) => v.onWhere(w.piece), onOpen: v.onTouched, onLook: v.onTouched,
-    onRelease: () => undefined, onTouch: () => undefined,
-  });
-  hall.attach(into);
-  if (hall !== was) { await hall.warm(); if (!wanted()) return; }
-  if (!document.hidden) hall.start();
-  if (hall !== was) await hall.whole();
-  return wanted() ? hall : undefined;
+  const there = pending();
+  let hall: Gallery | undefined, inside = false;
+  try {
+    // the picture first: on a slow line all the rest would hold up the one thing there is to look at
+    const pic = into.querySelector<HTMLImageElement>('.view__still img');
+    if (pic && !shared.engine?.gallery) await Promise.race([pic.decode().catch(() => undefined), after(2500)]);
+    if (!wanted()) return;
+    sendEarly(v.at(), v.day);
+    const [{ prepareHall }] = await Promise.all([import('./three/walk/ahead'), document.fonts.load('16px "PT Mono"').catch(() => undefined)]);
+    if (!wanted()) return;
+    hall = await prepareHall({
+      lights: v.day, start: v.at(), calm: still(), fixed: false,
+      display: css('--display'), text: css('--text') || undefined,
+      signs: halls.map((h) => ({ no: h.id, name: said.hall(h).name, ground: css(`--h${h.id}`), ink: inkOf(h.id) })),
+      names: Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name])), makers: Object.fromEntries(pieces.map((p) => [p.id, makersOf(p.id)])),
+      onWhere: (w) => { if (inside) v.onWhere(w.piece); }, onOpen: v.onTouched, onLook: v.onTouched,
+      onRelease: () => undefined, onTouch: () => undefined,
+    }, into, wanted);
+    if (!hall) { if (wanted()) throw new Error('the hall did not come up'); return; }
+    v.onComing(hall);
+    for (let id: string | undefined; wanted() && id !== v.at(); ) {
+      id = v.at();
+      if (id && hall.where.piece !== id) hall.goPiece(id, true);
+      await hall.whole(id);
+    }
+    if (!wanted()) return;
+    if (hall.lost) throw new Error('the webgl context is away');
+    inside = true;
+    hall.enter();
+    return hall;
+  } catch (err) {
+    if (hall && into.contains(hall.canvas)) hall.rest();
+    throw err;
+  } finally { there(); }
 }
 
 /**
@@ -56,20 +79,15 @@ export async function openHall(into: HTMLElement, v: Visitor, wanted: () => bool
 export const carry = (hall: Gallery, to: string, o: { cut?: boolean; stand?: { wide?: number; aim?: number } } = {}): void => hall.goPiece(to, o.cut, o.stand);
 
 /** What the hall keeps to itself and the page needs to go from close up to close up. Asked for in docs/interface.md. */
-type Inside = { letClose(): void; close?: { t: number }; stands: { tick: number; stands: { place: { id: string }; state: string }[] } };
+type Inside = { letClose(): void; close?: { t: number } };
 /**
- * Step up to an object. On a phone only a few models run at once, and those nearest the visitor keep their place: someone who
- * looks at an object stands back from it, and so nearer to the ones behind them, and it could be left without a model for good.
- * So the others are asked to make room first. The branch perf/hall puts that right in `choose` of stands.ts. Then this is only `stepUp`.
+ * Step up to an object, as soon as its model is there. Its file may be held up by the line: then it is asked for again until it comes, for as
+ * long as the visitor is still there and wants to.
  */
 export async function stepUpTo(hall: Gallery, id: string, wanted: () => boolean = () => true): Promise<void> {
-  const { stands } = hall as unknown as Inside;
-  for (let tries = 0; ; tries++) {
-    if (!stands.stands.some((s) => s.place.id === id && s.state === 'live')) {
-      for (const s of stands.stands) if (s.place.id !== id && s.state === 'live') s.state = 'leaving';
-      stands.tick = 0;
-    }
-    try { return await hall.stepUp(id); } catch (err) { if (tries > 4) throw err; if (!wanted()) return; }
+  while (wanted()) {
+    try { return await hall.stepUp(id); } catch { /* it has not come */ }
+    await Promise.race([after(5000), new Promise((done) => window.addEventListener('online', done, { once: true }))]);
   }
 }
 /** How long the view that is left can still be seen, in milliseconds, and how far it slides meanwhile, in widths of the picture: as `LEAN` in gallery.ts has it. */
@@ -103,8 +121,12 @@ export async function carryClose(hall: Gallery, to: string, o: { back: boolean; 
   }
   // behind it the visitor stands in front of the next one at once, so that its model is the first to be made
   inside.letClose(); hall.goPiece(to, true, o.stand);
-  await stepUpTo(hall, to, o.wanted);
+  const seen = left;
+  // on a bad line the view that was left does not stay for ever: the visitor sees the next one from in front of it, and steps up when it is there
+  const late = setTimeout(() => { if (o.wanted() && !seen.dataset.going) letGo(seen, 0); }, 4000);
+  await stepUpTo(hall, to, o.wanted).finally(() => clearTimeout(late));
   if (!o.wanted()) return false;
+  if (seen.dataset.going) { o.there(); return true; }
   if (inside.close) inside.close.t = 1;
   o.there();
   hall.step(0, true);

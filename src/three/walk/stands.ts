@@ -1,9 +1,14 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { THREE, ownLamps, type Built } from '../kit';
-import { builders } from '../models';
+import { fetchRest, makerNow, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
+import { compiled } from '../card';
+import { shared, surface } from '../picture';
+import { rehearse } from '../rehearse';
+import { compileShadows } from '../shadows';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, places, type Place } from './plan';
+import { cutout, near as nearby, sheetOf } from './early';
 import { glows } from './glows';
 import type { Sign } from './hall';
 
@@ -30,8 +35,7 @@ export const SHEET = { cols: 5, rows: Math.ceil(places.length / 5) };
  * Where the pictures are kept: one file a piece for day and for night, and the sheet of small ones.
  * In a piece's own file the three sides are one under another. Every picture is twice as wide as it is: colour, then cover.
  */
-export const cutout = (id: string, day: boolean) => `./cutouts/${id}-${day ? 'day' : 'night'}.webp`;
-export const sheetOf = (day: boolean) => `./cutouts/far-${day ? 'day' : 'night'}.webp`;
+export { cutout, sheetOf };
 
 /** Flat rectangles gathered into one mesh, each with its own corner of one picture. */
 class Quads {
@@ -87,12 +91,16 @@ interface Stand {
   /** Whether the picture now shown for day, and for night, is the piece's own file or a corner of the sheet. */
   own: { day: boolean; night: boolean };
   built?: Built;
+  /** Its swarms that have had no colours of their own so far. */
+  plain?: THREE.InstancedMesh[];
   /** The model is being made, is on its block, or is on its way out. */
   state: 'still' | 'making' | 'live' | 'leaving';
   /** 1 shows the picture, 0 the model. */
   fade: number;
   born: number;
   dist: number;
+  /** Its model could not be had: not before this moment is it tried again. Until then its picture stands there. */
+  again: number;
   /** Out of the way of someone looking closely at the piece next to it. */
   aside: boolean;
 }
@@ -102,6 +110,10 @@ export interface Viewer {
   eye: THREE.Vector3;
   /** Where the visitor is, or is on the way to: models are made ready there. */
   focus: { x: number; z: number };
+  /** The pieces that have to be models before any other, first things first: the one the visitor stands or will stand in front of, and the one a step on leads to. */
+  first: string[];
+  /** No models for now: the hall itself comes first. */
+  hold: boolean;
   /** Daylight now, 0 to 1, and where the switch stands. */
   L: number;
   day: boolean;
@@ -124,7 +136,15 @@ export interface StandsOptions {
   /** The face for running text. */
   text?: string;
   sunward: THREE.Vector3;
+  /** Day or night to begin with: only the pictures of that light are fetched, until the switch is thrown. */
+  day: boolean;
 }
+
+/** The face of a block, as in the single room: cast concrete. */
+export const concrete = () => once('fair', () => fairFaced(21, BLOCK, TOP - 0.03 - FLOOR));
+
+/** Let go of a picture, on the graphics card and beside it. */
+const drop = (t?: THREE.Texture) => { t?.dispose(); (t?.image as Partial<ImageBitmap> | undefined)?.close?.(); };
 
 export class Stands {
   readonly group = new THREE.Group();
@@ -135,14 +155,14 @@ export class Stands {
   private uL = { value: 1 };
   private far: { day?: THREE.Texture; night?: THREE.Texture } = {};
   private blank: THREE.Texture;
-  private loader = new THREE.TextureLoader();
   /** At night, the pools of their own colour that glowing pieces throw on the floor in front of them. */
   private pools?: THREE.InstancedMesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   private since = 1;
   private busy = false;
   private gone = false;
-  private lastDay = true;
-  private settled = 0;
+  private lastDay: boolean;
+  /** Seconds since the light last changed. The hall opens in a light that has long settled. */
+  private settled = 2;
   /** Set when shadows have to be worked out again. */
   stale = true;
   /** Set when something has arrived that changes the picture. */
@@ -152,13 +172,14 @@ export class Stands {
   private spare = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 1, 1); return l; });
 
   constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, private camera: THREE.Camera, private pool: Pool, private o: StandsOptions) {
+    this.lastDay = o.day;
     this.spare.forEach((l) => this.scene.add(l));
     const n = places.length, tall = TOP - 0.03 - FLOOR;
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3();
     const UPRIGHT = new THREE.Vector3(0, 1, 0), flat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 
     // the blocks, as in the single room: cast concrete, and a steel plate floating a finger's width above
-    const cast = once('fair', () => fairFaced(21, BLOCK, tall));
+    const cast = concrete();
     const many = (geo: THREE.BufferGeometry, mat: THREE.Material, y: number, shadows = true) => {
       const im = new THREE.InstancedMesh(geo, mat, n);
       places.forEach((p, i) => im.setMatrixAt(i, m4.compose(at.set(p.x, y, p.z), q.setFromAxisAngle(UPRIGHT, p.side < 0 ? 0 : Math.PI), one)));
@@ -218,10 +239,10 @@ export class Stands {
         vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, premultipliedAlpha: true,
       }));
       card.position.set(p.x, CARD.y0 + CARD.h / 2, p.z); card.visible = false;
-      const shade = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, alphaTest: 0.5, side: THREE.DoubleSide }));
+      const shade = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ alphaMap: this.blank, colorWrite: false, depthWrite: false, alphaTest: 0.5, side: THREE.DoubleSide }));
       shade.position.copy(card.position); shade.rotation.y = sunYaw; shade.castShadow = true; shade.visible = false;
       this.group.add(card, shade);
-      const stand: Stand = { place: p, anchor, card, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, aside: false };
+      const stand: Stand = { place: p, anchor, card, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, again: 0, aside: false };
       this.byId.set(p.id, stand);
       return stand;
     });
@@ -244,7 +265,7 @@ export class Stands {
       this.pools = pools;
       this.group.add(pools);
     }
-    this.sheet(true);
+    this.sheet(o.day);
   }
 
   /** One name plate, drawn into its corner of the sheet of plates. */
@@ -282,17 +303,29 @@ export class Stands {
   }
 
   private picture(url: string, done: (t: THREE.Texture | undefined) => void): void {
-    this.loader.load(url, (t) => {
-      if (this.gone) { t.dispose(); return; }
-      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    void surface(url).then((t) => {
+      if (this.gone) { drop(t); return; }
+      t.anisotropy = 4;
+      // at once, and as itself: its shadow shares it, and may come and go before the picture is ever in view
+      this.renderer.initTexture(t);
+      this.stashed.add(url);
       done(t);
-    }, undefined, () => done(undefined));
+    }, () => done(undefined));
   }
 
+  private asking = new Set<string>();
   /** Fetch the sheet of small pictures for day or for night. */
   private sheet(day: boolean): void {
     const key = day ? 'day' : 'night';
-    this.picture(sheetOf(day), (t) => { if (!t) return; this.far[key] = t; for (const s of this.stands) this.dress(s); });
+    if (this.asking.has(key)) return;
+    this.asking.add(key);
+    this.picture(sheetOf(day), (t) => {
+      this.asking.delete(key);
+      // without the sheet there is no reason to wait for it: the pieces near the visitor get their own pictures at once
+      if (!t) { this.put = 32; this.tick = 0; setTimeout(() => { if (!this.gone && !this.far[key] && this.lastDay === day) this.sheet(day); }, 8000); return; }
+      this.far[key] = t; for (const s of this.stands) this.dress(s);
+      this.tick = 0;
+    });
   }
 
   /**
@@ -329,13 +362,24 @@ export class Stands {
     // the shadow comes from whichever picture the light is nearer to, and from the piece seen straight on
     const [t, own] = this.lastDay ? day : night, c = this.corner(new THREE.Vector4(), s, own, 0);
     if (s.shade.material.alphaMap?.source !== t.source) {
-      s.shade.material.alphaMap?.dispose();
-      const matte = t.clone();
-      matte.offset.set(c.x + c.z, c.y); matte.repeat.set(c.z, c.w); matte.needsUpdate = true;
-      s.shade.material.alphaMap = matte; s.shade.material.needsUpdate = true;
+      if (s.shade.material.alphaMap !== this.blank) s.shade.material.alphaMap?.dispose();
+      const matte = shared(t);
+      matte.offset.set(c.x + c.z, c.y); matte.repeat.set(c.z, c.w);
+      s.shade.material.alphaMap = matte;
       this.stale = true;
     }
     this.fresh = true;
+  }
+
+  /** The graphics card has lost everything, and the pictures were nowhere else: fetch them again. The models are handed over by themselves. */
+  restored(): void {
+    drop(this.far.day); drop(this.far.night); this.far = {}; this.put = 0;
+    for (const s of this.stands) {
+      drop(s.near.day); drop(s.near.night); s.near = { asked: {} }; s.own = { day: false, night: false };
+      const u = s.card.material.uniforms; u.tDay.value = u.tNight.value = this.blank;
+      if (s.shade.material.alphaMap !== this.blank) { s.shade.material.alphaMap?.dispose(); s.shade.material.alphaMap = this.blank; }
+    }
+    this.sheet(this.lastDay);
   }
 
   /** Whether a piece has a picture to show while its model is away. */
@@ -350,33 +394,54 @@ export class Stands {
       if (this.gone) return;
       const made = this.pool.take(s.place.id);
       if (made) return this.stand(s, made, !this.pictured(s));
-      const b = builders[s.place.id]();
+      const make = await makerOf(s.place.id);
+      if (this.gone || s.state !== 'making') return;
+      const b = make();
       seat(b);
       b.update?.({ t: 2.6, lights: this.uL.value, camera: this.camera });
       const bringing = ownLamps(b.root);
-      try { await this.withLamp(bringing, () => this.renderer.compileAsync(b.root, this.camera, this.scene)); } catch { /* the first frame builds the shaders instead */ }
+      try {
+        await this.withLamp(bringing, () => Promise.all([compiled(this.renderer, b.root, this.camera, this.scene), compileShadows(this.renderer, b.root, this.camera, this.scene)]));
+        // it is on its block for the length of each such drawing only: the visitor goes on seeing its picture
+        await rehearse(this.renderer, this.scene, b.root, (draw) => { s.anchor.add(b.root); try { this.withLamp(bringing, draw); } finally { s.anchor.remove(b.root); } }, () => this.gone);
+      } catch { /* the first frame builds the shaders instead */ }
       if (this.gone || s.state !== 'making') { shed(b.root); return; }
-      this.stand(s, { built: b, t: 2.6 }, !this.pictured(s));
+      this.stand(s, { built: b, t: 2.6 }, !this.pictured(s) || this.unseen);
+      fetchRest();
     } catch (err) {
       console.error('the model did not start for', s.place.id, err);
-      s.state = 'still';
+      s.state = 'still'; s.again = performance.now() + 15000;
     } finally { this.busy = false; }
   }
 
+  /** Whether the hall still waits behind a picture of it: nobody would see one thing give way to another. */
+  unseen = false;
   /** Put a model on its block, at the moment of its own time that it had come to. `now`: at once, where there is no picture for it to come up from. */
   private stand(s: Stand, m: Made, now: boolean): void {
     s.built = m.built; s.state = 'live'; s.born = this.since - m.t;
     s.anchor.add(m.built.root);
+    s.plain = []; m.built.root.traverse((o) => { const x = o as THREE.InstancedMesh; if (x.isInstancedMesh && !x.instanceColor) s.plain!.push(x); });
     const bringing = ownLamps(m.built.root);
     if (bringing) this.lamp(bringing);
     if (now) s.fade = 0;
     this.stale = true; this.fresh = true;
   }
+  /**
+   * A swarm that is given colours for the first time while it runs, as the ripples under the water curtain with the first drop that lands,
+   * is another kind of surface from then on. It stays away for the moment it takes to build that, so that the hall does not stand still.
+   */
+  private coloured(s: Stand): void {
+    const some = s.plain!.filter((x) => x.instanceColor);
+    s.plain = s.plain!.filter((x) => !x.instanceColor);
+    for (const x of some) x.layers.disable(0);
+    void Promise.all(some.map((x) => compiled(this.renderer, x, this.camera, this.scene))).catch(() => undefined).then(() => { for (const x of some) x.layers.enable(0); this.fresh = true; });
+  }
   /** Take a model off its block, for whoever has a use for it now. */
   private lift(s: Stand): Made {
     const built = s.built!, bringing = ownLamps(built.root);
     if (bringing) this.unlamp(bringing);
-    s.anchor.remove(built.root); s.built = undefined; s.state = 'still'; s.fade = 1; this.stale = true;
+    // nothing of it is kept here, or the whole model would stay in memory with it when it is thrown away
+    s.anchor.remove(built.root); s.built = s.plain = undefined; s.state = 'still'; s.fade = 1; this.stale = true;
     built.root.visible = true;
     return { built, t: this.since - s.born };
   }
@@ -399,6 +464,8 @@ export class Stands {
   /** The model of the piece the visitor stands in front of, as soon as it is on its block. */
   async ready(id: string): Promise<Built> {
     const s = this.byId.get(id)!;
+    // its file may never come: whoever asks is told so after a while
+    if (!s.built && !this.pool.has(id)) await Promise.race([makerOf(id), new Promise((_, no) => setTimeout(() => no(new Error(`the file with ${id} does not come`)), 15000))]);
     for (let tries = 0; !this.gone && tries < 3; ) {
       if (s.built && s.state === 'live') return s.built;
       if (s.state === 'still' && !this.busy) { tries++; await this.make(s); } else await new Promise((r) => setTimeout(r, 40));
@@ -433,36 +500,65 @@ export class Stands {
   }
 
   /** Which pieces should be models now: the nearest few. One that already runs is kept a little longer than its distance earns. */
-  private choose(focus: { x: number; z: number }): void {
+  private choose(focus: { x: number; z: number }, first: string[], hold: boolean): void {
     const REACH = 17;
     for (const s of this.stands) s.dist = Math.hypot(s.place.x - focus.x, s.place.z - focus.z);
-    const order = [...this.stands].sort((a, b) => (a.dist - (a.state === 'live' ? 2.5 : 0)) - (b.dist - (b.state === 'live' ? 2.5 : 0)));
-    const wanted = new Set(order.slice(0, this.o.cap).filter((s) => s.dist < REACH + (s.state === 'live' ? 2.5 : 0)));
+    // Someone who looks at a piece stands back from it, and so nearer to the blocks behind them. Where only a few models run,
+    // those would take its place: what is looked at does not go by distance
+    const rank = (s: Stand) => { const i = first.indexOf(s.place.id); return i < 0 ? s.dist - (s.state === 'live' ? 2.5 : 0) : i - 1000; };
+    const order = [...this.stands].sort((a, b) => rank(a) - rank(b));
+    const wanted = new Set(order.slice(0, this.o.cap).filter((s) => rank(s) < REACH));
     for (const s of this.stands) {
       if (s.state === 'live' && !wanted.has(s)) s.state = 'leaving';
       else if (s.state === 'leaving' && wanted.has(s)) s.state = 'live';
       else if (s.state === 'making' && !wanted.has(s)) s.state = 'still';
     }
     const running = this.stands.filter((s) => s.state !== 'still').length;
-    if (!this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still'); if (next) void this.make(next); }
+    if (!hold && !this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still' && performance.now() >= s.again && (this.pool.has(s.place.id) || !!makerNow(s.place.id, (came) => { if (!came) s.again = performance.now() + 15000; }))); if (next) void this.make(next); }
 
-    // the full pictures of the pieces round about, and no others
-    const NEAR = this.o.lite ? 20 : 30;
+    // the full pictures of the pieces round about, and no others. After the sheet of small ones: without that the hall does not open
+    if (!this.furnished && ++this.put < 32) return;
+    const NEAR = nearby(this.o.lite);
     for (const s of this.stands) {
       for (const key of ['day', 'night'] as const) {
         const want = s.dist < NEAR && (key === (this.lastDay ? 'day' : 'night') || this.settled < 2);
         if (want && !s.near.asked[key]) {
           s.near.asked[key] = true;
-          this.picture(cutout(s.place.id, key === 'day'), (t) => { if (!t) return; if (!s.near.asked[key]) { t.dispose(); return; } s.near[key] = t; this.dress(s); });
-        } else if (!want && s.near.asked[key] && (s.dist > NEAR + 12 || this.settled >= 2) && s.near[key]) {
-          s.near[key]!.dispose(); s.near[key] = undefined; s.near.asked[key] = false;
-          this.dress(s);
+          this.picture(cutout(s.place.id, key === 'day'), (t) => {
+            // a picture that did not come is asked for again after a while: the line may be back
+            if (!t) { setTimeout(() => { if (!s.near[key]) s.near.asked[key] = false; }, 8000); return; }
+            if (!s.near.asked[key]) { drop(t); return; }
+            s.near[key] = t; this.dress(s);
+          });
+        } else if (!want && s.near.asked[key] && (s.dist > NEAR + 12 || this.settled >= 2) && s.near[key] && this.furnished) {
+          const old = s.near[key]!; s.near[key] = undefined; s.near.asked[key] = false;
+          this.dress(s); drop(old);
         }
       }
     }
+    if (this.settled >= 2 && this.count.live && this.stands.every((s) => s.dist >= NEAR || !!s.near[this.lastDay ? 'day' : 'night'])) for (let i = 0; i < 4; i++) this.stash(NEAR);
+  }
+
+  private stashed = new Set<string>();
+  /**
+   * Keep the pictures of the other light at hand, a few at a time, as soon as those of this one are there: on the device, and not on
+   * the graphics card. The switch then turns the hall also where the line has gone meanwhile.
+   */
+  private stash(near: number): void {
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return;
+    const other = !this.lastDay, url = [sheetOf(other), ...this.stands.filter((s) => s.dist < near).map((s) => cutout(s.place.id, other))].find((u) => !this.stashed.has(u));
+    if (!url) return;
+    this.stashed.add(url);
+    void fetch(url).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(url)))).catch(() => { setTimeout(() => this.stashed.delete(url), 8000); });
   }
 
   private tick = 0;
+  private led?: string;
+  private put = 0;
+  /** There is a picture for every block. */
+  get furnished(): boolean { return !!(this.far.day ?? this.far.night); }
+  /** And it is one taken in the light there is now. */
+  get lit(): boolean { const key = this.lastDay ? 'day' : 'night'; return !!this.far[key] || this.stands.every((s) => !!s.near[key]); }
   private toEye = new THREE.Vector3();
   private spot = new THREE.Vector3();
 
@@ -474,7 +570,8 @@ export class Stands {
     const moving = v.day !== v.L > 0.5 || (v.L > 0.004 && v.L < 0.996);
     this.settled = moving ? 0 : this.settled + dt;
     if (v.day !== this.lastDay) { this.lastDay = v.day; if (!this.far[v.day ? 'day' : 'night']) this.sheet(v.day); this.tick = 0; }
-    if ((this.tick -= dt) <= 0) { this.tick = 0.25; this.choose(v.focus); }
+    if (v.first[0] !== this.led) { this.led = v.first[0]; this.tick = 0; }
+    if ((this.tick -= dt) <= 0) { this.tick = 0.25; this.choose(v.focus, v.first, v.hold); }
 
     let busy = this.busy;
     for (const s of this.stands) {
@@ -494,6 +591,7 @@ export class Stands {
         // a piece behind the visitor's back keeps its place in time but is not redrawn
         this.toEye.set(s.place.x - v.eye.x, 0, s.place.z - v.eye.z);
         s.built.update?.({ t: v.clock - s.born, lights: v.L, camera: v.camera, view: v.close?.id === s.place.id ? v.close.view : undefined });
+        if (s.plain?.some((x) => x.instanceColor)) this.coloured(s);
       }
       if (!show) continue;
       const k = s.fade * s.fade * (3 - 2 * s.fade);
@@ -566,10 +664,10 @@ export class Stands {
     this.gone = true;
     for (const s of this.stands) {
       if (s.built) shed(s.built.root);
-      s.near.day?.dispose(); s.near.night?.dispose();
+      drop(s.near.day); drop(s.near.night);
       s.shade.material.alphaMap?.dispose(); s.shade.material.dispose(); s.card.material.dispose();
     }
-    this.far.day?.dispose(); this.far.night?.dispose(); this.blank.dispose();
+    drop(this.far.day); drop(this.far.night); this.blank.dispose();
     this.group.traverse((o) => {
       const m = o as THREE.Mesh;
       m.geometry?.dispose?.();

@@ -19,7 +19,7 @@ export function benchmarkPage(): void {
     const meter = document.createElement('progress');
     meter.max = 95; meter.value = 0; meter.setAttribute('aria-label', t('stage.start'));
     view.after(meter);
-    const hall = await openHall(view, { start: '', day: true, onWhere: () => undefined, onTouched: () => undefined }, () => alive);
+    const hall = await openHall(view, { at: () => '', day: true, onComing: () => undefined, onWhere: () => undefined, onTouched: () => undefined }, () => alive);
     if (!hall) return;
     hall.canvas.classList.add('is-live');
     end = () => hall.endBenchmark('interrupted');

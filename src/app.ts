@@ -1,4 +1,5 @@
 import { tx } from './i18n';
+import { lull } from './hush';
 import { beforePlace } from './place';
 import { justAsked, voice } from './tour';
 
@@ -107,7 +108,11 @@ function keepCurrent(sw: ServiceWorkerContainer): void {
       // The first worker this page has had. What the page fetched before it is asked for once more, so that the
       // worker keeps it too. The browser still has it all at hand, so nothing crosses the network.
       had = true;
-      for (const r of performance.getEntriesByType('resource')) if (r.name.startsWith(home) && !/\.(?:mp3|mp4|webm)$/.test(r.name)) void fetch(r.name).catch(() => undefined);
+      // One after another: the visitor may be waiting for something else by now. What the hall cannot do without comes first.
+      const seen = [...new Set(performance.getEntriesByType('resource').map((r) => r.name))].filter((url) => url.startsWith(home) && !/\.(?:mp3|mp4|webm)$/.test(url));
+      const last = (url: string) => (/\/people\/|\/posters\//.test(url) ? 1 : 0);
+      seen.sort((a, b) => last(a) - last(b));
+      void (async () => { for (const url of seen) await fetch(url, { priority: 'low' }).catch(() => undefined); })();
     }
     // a page of the same build has nothing to gain from a reload
     void tell(now).then((build) => { if (build === BUILD) return; stale = true; if (!touched) renew(); });
@@ -130,6 +135,9 @@ function keepCurrent(sw: ServiceWorkerContainer): void {
 
   // The worker is started once the page has loaded and has come to rest: when first installed it fetches the whole building.
   const start = (): void => { void sw.register('./sw.js', { updateViaCache: 'none' }).then((r) => { reg = r; }, () => undefined); };
-  const rested = (): void => { if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 4000 }); else setTimeout(start, 1500); };
+  // Not while a model or the hall is on its way: on a phone's line the two would hold each other up, and the visitor waits for
+  // one of them only. A page says so within a moment of being there, and from then on the worker starts as soon as it is done.
+  const idle = (then: () => void): void => { if ('requestIdleCallback' in window) window.requestIdleCallback(then, { timeout: 1200 }); else setTimeout(then, 600); };
+  const rested = (): void => idle(() => idle(() => { void lull(20_000).then(start); }));
   if (document.readyState === 'complete') rested(); else window.addEventListener('load', rested, { once: true });
 }

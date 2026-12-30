@@ -14,23 +14,30 @@ import { THREE } from './kit';
 export interface Opening { at: THREE.Vector3; half: THREE.Vector3; tall: number; faces: THREE.Vector3 }
 export interface Skylight { texture: THREE.Data3DTexture; min: THREE.Vector3; size: THREE.Vector3 }
 
-/** `sees` says whether a window can be seen from a point at all, where walls stand between them. */
+/** `sees` says whether a window can be seen from a point at all, where walls stand between them. It is asked once for each place along the room, with the point on the floor there. */
 export function skylight(box: THREE.Box3, cells: [number, number, number], openings: Opening[], sees: (p: THREE.Vector3, o: Opening) => boolean = () => true): Skylight {
   const [nx, ny, nz] = cells, data = new Uint16Array(nx * ny * nz * 4), min = box.min.clone(), size = box.getSize(new THREE.Vector3());
-  const p = new THREE.Vector3(), d = new THREE.Vector3(), sum = new THREE.Vector3(), A = 5, B = 4;
-  for (let k = 0, i = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let n = 0; n < nx; n++, i += 4) {
-    p.set(min.x + ((n + 0.5) / nx) * size.x, min.y + ((j + 0.5) / ny) * size.y, min.z + ((k + 0.5) / nz) * size.z);
-    let all = 0; sum.set(0, 0, 0);
-    for (const o of openings) {
-      if (!sees(p, o)) continue;
-      const area = (4 * o.half.length() * o.tall) / (A * B);
-      for (let a = 0; a < A; a++) for (let b = 0; b < B; b++) {
-        d.copy(o.at).addScaledVector(o.half, ((a + 0.5) / A) * 2 - 1); d.y += (((b + 0.5) / B) * 2 - 1) * o.tall; d.sub(p);
-        const l2 = d.lengthSq() + 0.12, l = Math.sqrt(l2), w = (area * Math.max(0, -d.dot(o.faces) / l)) / l2;   // the piece of window, as large as it looks from here
-        all += w; sum.addScaledVector(d, w / l);
+  const p = new THREE.Vector3(), d = new THREE.Vector3(), A = 5, B = 4, half = THREE.DataUtils.toHalfFloat;
+  // the pieces each window is cut into, written out as plain numbers: they are gone through a million times
+  const cut = openings.map((o) => {
+    const at: number[] = [];
+    for (let a = 0; a < A; a++) for (let b = 0; b < B; b++) { d.copy(o.at).addScaledVector(o.half, ((a + 0.5) / A) * 2 - 1); d.y += (((b + 0.5) / B) * 2 - 1) * o.tall; at.push(d.x, d.y, d.z); }
+    return { at: Float64Array.from(at), area: (4 * o.half.length() * o.tall) / (A * B), fx: o.faces.x, fy: o.faces.y, fz: o.faces.z };
+  });
+  for (let n = 0; n < nx; n++) {
+    p.set(min.x + ((n + 0.5) / nx) * size.x, min.y, min.z);
+    const seen = cut.filter((_, i) => sees(p, openings[i]));
+    for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) {
+      const y = min.y + ((j + 0.5) / ny) * size.y, z = min.z + ((k + 0.5) / nz) * size.z;
+      let all = 0, sx = 0, sy = 0, sz = 0;
+      for (const { at, area, fx, fy, fz } of seen) for (let i = 0; i < at.length; i += 3) {
+        const dx = at[i] - p.x, dy = at[i + 1] - y, dz = at[i + 2] - z;
+        const l2 = dx * dx + dy * dy + dz * dz + 0.12, l = Math.sqrt(l2), w = (area * Math.max(0, -(dx * fx + dy * fy + dz * fz) / l)) / l2, by = w / l;   // the piece of window, as large as it looks from here
+        all += w; sx += dx * by; sy += dy * by; sz += dz * by;
       }
+      const i = (n + nx * (j + ny * k)) * 4;
+      data[i] = half(sx); data[i + 1] = half(sy); data[i + 2] = half(sz); data[i + 3] = half(all);
     }
-    data[i] = THREE.DataUtils.toHalfFloat(sum.x); data[i + 1] = THREE.DataUtils.toHalfFloat(sum.y); data[i + 2] = THREE.DataUtils.toHalfFloat(sum.z); data[i + 3] = THREE.DataUtils.toHalfFloat(all);
   }
   const texture = new THREE.Data3DTexture(data, nx, ny, nz);
   texture.format = THREE.RGBAFormat; texture.type = THREE.HalfFloatType; texture.minFilter = texture.magFilter = THREE.LinearFilter; texture.needsUpdate = true;

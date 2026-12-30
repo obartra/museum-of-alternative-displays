@@ -14,7 +14,7 @@ import { said, standIn, t, tx } from './i18n';
 import { plateHtml, wordsHtml } from './label';
 import { doorSigns } from './door-signs';
 import { doorPic, doorSet, isDay, onLights, ownLight, poster, posterSet, setDay } from './lights';
-import { carry, carryClose, clearLeft, hallStands, openHall, stepUpTo } from './open-hall';
+import { cardBack, carry, carryClose, clearLeft, hallStands, openHall, stepUpTo } from './open-hall';
 import { drawStand, evenPlates } from './still';
 import { placeOf } from './three/walk/plan';
 import { giveBack, link, stepNow, stepTo } from './place';
@@ -120,6 +120,8 @@ export const inHallNow = (): boolean => !!move;
 // ---------- the hall ----------
 function enter(first: At): void {
   let now = first, hall: Gallery | undefined, alive = true, turn = 0;
+  /** The hall while it is being got ready behind the still picture. Then it becomes `hall`. */
+  let coming: Gallery | undefined;
   /** Whether the hall is opening, waits to be asked for, is there, or cannot be. */
   let offline = false;
   let state: 'opening' | 'asks' | 'live' | 'flat' = wants3d() || (hallStands() && asked3d() !== 'off') ? 'opening' : 'asks';
@@ -486,7 +488,7 @@ function enter(first: At): void {
   const open = async () => {
     state = 'opening'; speakLine(''); sign();
     try {
-      const g = await openHall(box, { start: now.id, day: isDay(), onWhere, onTouched: () => { if (!now.up) touch(); } }, () => alive);
+      const g = await openHall(box, { at: () => now.id, day: isDay(), onComing: (h) => { coming = h; }, onWhere, onTouched: () => { if (!now.up) touch(); } }, () => alive);
       if (!g || !alive) return;
       hall = g;
       g.canvas.tabIndex = -1; g.canvas.setAttribute('role', 'img'); g.canvas.setAttribute('aria-label', nameOf(now.id));
@@ -508,10 +510,12 @@ function enter(first: At): void {
       offline = !/webgl|context/i.test(String(err));
       if (offline && !tried++) { await new Promise((done) => setTimeout(done, 1200)); if (alive) return open(); return; }
       state = 'flat'; pic.hidden = false; sign(); sayPlace();
+      // a graphics card that was only taken away for a while: the hall comes up when it is back
+      if (!offline) cardBack(() => { if (alive && state === 'flat') void open(); });
       arrived();
     }
   };
-  const seen = () => { if (document.hidden) hall?.stop(); else hall?.start(); };
+  const seen = () => { const h = hall ?? coming; if (document.hidden) h?.stop(); else if (h && box.contains(h.canvas)) h.start(); };
   document.addEventListener('visibilitychange', seen);
   const unlit = onLights((on) => { setKey('light', t(on ? 'key.dark' : 'key.light'), on ? 'dark' : 'light'); sayPlace(); });
 
@@ -572,7 +576,8 @@ function enter(first: At): void {
     for (const name of ['play', 'pause', 'timeupdate', 'ended', 'error'] as const) a.removeEventListener(name, listening);
     hush();
     if (borrowed) ownLight();
-    if (hall && box.contains(hall.canvas)) hall.rest();
+    const h = hall ?? coming;
+    if (h && box.contains(h.canvas)) h.rest();
     document.documentElement.removeAttribute('data-busy');
   });
 

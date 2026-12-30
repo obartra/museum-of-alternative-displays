@@ -75,10 +75,10 @@ After a build, with `npm run preview` running:
 
 The interface was built without touching `src/three`. These are the things it needs from there. None of them stops it from working today.
 
-1. **Opening the hall.** `src/open-hall.ts` is the one place that opens it. `prepareHall` and `enter` of the branch `perf/hall` go there: the hall can then be got ready behind the picture of the door, since `door()` in `src/building.ts` knows the object that "Come in" leads to, the first one. The picture of the door is now `public/door-*.webp`, taken from the same place with the same lens as `walk-*.webp`.
+1. **Opening the hall.** `src/open-hall.ts` is the one place that opens it, with `prepareHall` and `enter` ([how the hall gets ready](handbook.md#how-the-hall-gets-ready)). It begins when the visitor comes in. The hall can also be got ready behind the picture of the door, since `door()` in `src/building.ts` knows the object that "Come in" leads to, the first one. The picture of the door is now `public/door-*.webp`, taken from the same place with the same lens as `walk-*.webp`.
 2. **The places of an object.** `src/turning.ts` reads three things that `Look` keeps to itself: the object's views, the scale of its root, and what becomes of it at night. A method on `Look` that gives the width of the picture now, the width of each view, and `inDark` would do.
 3. **A turn by a set angle that eases by itself.** The page now nudges the camera a little on each frame.
-4. **A model for what is looked at.** On a phone `choose` in `stands.ts` can leave the object that the visitor steps up to without a model, because the ones behind them are nearer. `perf/hall` has the answer already. Until it is merged, `stepUpTo` in `src/open-hall.ts` asks the others to make room.
+4. **A model for what is looked at.** Done: `choose` in `stands.ts` puts what the visitor looks at before what is near. `stepUpTo` in `src/open-hall.ts` only asks again when a bad line held up the file of a model.
 5. **From close up to close up.** `goPiece` fades only between places in the hall. The page does the fade between two close views itself, with a copy of the canvas, and reaches into `letClose` and `close.t` for it. A `leanUp(id)` in `gallery.ts` that does this with `Leaving` would take that away, and would keep the depth of the 3D glasses through the fade.
 6. **How near stepping up brings the visitor.** On a phone the usual place to see a tall object is further off than the aisle, so "Step up to it" made it smaller. `comeUp` in `src/turning.ts` corrects that from outside. The right place for it is `CLOSE` in `gallery.ts`.
 7. **Whether an object has a back worth seeing.** Some are only a block and a wall from behind.
@@ -86,11 +86,11 @@ The interface was built without touching `src/three`. These are the things it ne
 
 ## The 3D glasses
 
-They wait for the work on the speed of the hall, which is changing the same lines. This is what is settled and where it goes.
+They are not built yet. This is what is settled and where it goes.
 
 - **The key** stands between "Make it dark" and "Next object", in the hall, at an object and up close: `act: 'glasses'`, a pair of glasses as its sign and the words `stage.stereo`. It shows its state with `aria-pressed`, which the stylesheet already draws as a filled key. When it goes on, the line under the picture shows `stage.stereo.on`. The row of keys has been measured with a fifth key as wide as this one, in every language.
 - **The state** is kept in `localStorage` under `glasses`, so it holds from object to object, in every hall and on later visits.
-- **Where it is drawn.** `Gallery` gets one method, `glasses(on)`. On `perf/hall` the scene is drawn for one eye in one place, `eyeful(cam)`, which `draw()` calls. With the glasses on, `draw()` hands `eyeful` to `Anaglyph.render` once for each eye, so the floor's mirror is prepared for each of them. The `Anaglyph` is made the first time the key goes on, and is disposed of when it goes off: until then nothing extra is created or drawn.
+- **Where it is drawn.** `Gallery` gets one method, `glasses(on)`. The scene is drawn for one eye in one place, `eyeful(cam)`, which `draw()` calls. With the glasses on, `draw()` hands `eyeful` to `Anaglyph.render` once for each eye, so the floor's mirror is prepared for each of them. The `Anaglyph` is made the first time the key goes on, and is disposed of when it goes off: until then nothing extra is created or drawn.
 - **Focus.** What lies at the focus lands on the screen itself. In the hall that is the block in front of the visitor. Up close it is the target of the look. The focus is one number that moves towards its aim a little on each frame, and while the visitor steps up or back it is mixed with the same easing as the camera (`close.t`). So the depth never jumps.
 - **The eyes** are `min(0.065, focus / 30)` metres apart. The hall is measured in metres, so 65 mm is the distance of real eyes. `Anaglyph` now allows up to 0.3, and that limit has to come down.
 - **Off for a while** in a headset and in "In your room", and back on afterwards: `enterVR` and its `onEnd` in the gallery, and `showInRoom` in `src/reading.ts`.
