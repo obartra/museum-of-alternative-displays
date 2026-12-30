@@ -212,7 +212,9 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     pad.hidden = !live || (folded && !padOpen);
   };
   /** The key that offers a closer look is on the picture while the visitor stands in front of a piece. */
-  const layLook = () => { look.hidden = !gallery || !gallery.where.piece || !!near.piece; };
+  /** The visitor has walked in, and nothing stands before the hall any more. */
+  let entered = false;
+  const layLook = () => { look.hidden = !entered || !gallery?.where.piece || !!near.piece; };
   const near = openNear(document.getElementById('walk-near')!, {
     stepUp: async (id) => { await gallery!.stepUp(id); return gallery!.look; },
     stepBack: () => gallery?.stepBack(),
@@ -242,7 +244,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   const untapNear = onTap(view, () => { if (bare.on && near.piece) bare.set(false); });
   /** Bring the piece the visitor stands in front of up close. Not on the way somewhere: the hall has to have come to rest. */
   const lookAt = (id?: string) => {
-    if (!id || !gallery || gallery.gliding || near.piece === id) return;
+    if (!id || !entered || !gallery || gallery.gliding || near.piece === id) return;
     near.open(id);
     host.querySelector<HTMLElement>('.near__back')?.focus({ preventScroll: true });
   };
@@ -342,7 +344,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     begun = true;
     startBtn.hidden = true;
     // the hall as the visitor left it a moment ago stands there at once. In another language it is made anew, behind the still picture
-    host.classList.toggle('is-hot', shared.engine?.gallery?.seen === document.documentElement.lang && !shared.engine?.gallery.lost);
+    host.classList.toggle('is-hot', shared.engine?.gallery?.seen === document.documentElement.lang && shared.engine.gallery.stood && !shared.engine.gallery.lost);
     // a visitor who has started the walk once in this tab gets it back by itself, after Back from a page opened in it
     if (!benchmark) { try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ } }
     window.clearTimeout(quieting); hint.style.opacity = '';
@@ -409,7 +411,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       track();
       // the still picture stays until the live hall can show all that it shows, the town and the mountain too
       if (!hot && !benchmark) { await gallery.whole(); if (gallery.lost) await cardFor(gallery); if (closed) return; }
-      gallery.enter();
+      gallery.enter(); entered = true; layLook();
       requestAnimationFrame(() => { canvas!.classList.add('is-live'); window.setTimeout(() => { if (!closed) stillImg.hidden = true; }, 500); });
       for (const b of host.querySelectorAll<HTMLButtonElement>('[data-walk]')) b.disabled = false;
       zoomEl.hidden = false; for (const b of steps) b.hidden = false;

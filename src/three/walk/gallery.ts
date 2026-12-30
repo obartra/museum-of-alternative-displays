@@ -356,6 +356,8 @@ export class Gallery {
     this.rig.rotation.set(0, this.yaw, 0);
     this.camera.position.set(0, plan.EYE, 0);
     this.camera.rotation.set(this.pitch, 0, 0);
+    // whoever asks where the visitor is may do so before the next picture is drawn
+    this.rig.updateMatrixWorld(true);
   }
 
   /** Work out which hall the visitor is in and which piece, if any, they are standing in front of. */
@@ -765,6 +767,7 @@ export class Gallery {
     if (this.close) this.stands.glow(this.close.place.id, (1 - this.daylight.sky.L) * 0.99 * ease(this.close.t));
     const focus = this.glide ? { x: this.glide.pts[this.glide.pts.length - 1][0], z: this.glide.pts[this.glide.pts.length - 1][1] } : { x: this.eye.x, z: this.eye.z };
     const busy = this.stands.update(dt, { eye: this.eye, focus, first: this.first, hold: this.hidden && !this.stood && !this.here.piece, L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
+    if (Math.abs(focus.x - this.toward) > 2) this.hall.sendForNear(this.toward = focus.x);
     // what the hall cannot open without comes down the line before a hundred portraits that are too far off to be seen
     if (!this.sent && (this.stands.furnished || (this.waited += dt) > 8)) { this.sent = true; this.hall.sendForRest(); }
     const alive = !this.still && this.stands.lively;
@@ -842,12 +845,14 @@ export class Gallery {
   /** Nobody sees the hall yet: a still picture is before it. Until the visitor walks in the models keep still, and it is drawn only when something in it has changed. */
   set waiting(on: boolean) { this.hidden = this.stands.unseen = on; this.canvas.inert = on; this.owed = 4; }
   private hidden = false;
+  /** Where along the hall the portraits have been sent for last. */
+  private toward = -1e9;
   /** The picture before, on its way through the graphics card. Nothing waits for a picture that is not shown, and so nothing else keeps the page from sending off the next one: a slow card would still be busy with all of them when the visitor walks in. */
   private before?: Sent;
   private get still(): boolean { return this.paused || this.hidden; }
   /** What the hall opens with is asked for and made while its surfaces are being got ready, and not after: the portraits round the visitor, and the piece they look at if they begin in front of one. */
   begin(): void {
-    this.hall.sendForNear(this.eye.setFromMatrixPosition(this.camera.matrixWorld).x);
+    this.hall.sendForNear(this.toward = this.x);
     if (this.here.piece) void this.stands.ready(this.here.piece).catch(() => undefined);
   }
   /** The graphics card has been taken away and is not back yet. */
