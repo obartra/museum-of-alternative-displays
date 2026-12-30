@@ -47,7 +47,7 @@ They hold on every screen, on a phone of 390 by 844 and of 320 by 640, on its si
 - text is at least 16 px, with a contrast of at least 4.5 to 1
 - nothing is cut off, and nothing covers something else
 
-`npm run limits` measures all of it on a built copy. Where the words of a language do not fit one row of keys, the keys stand in two rows (`lay` in `src/frame.ts`).
+`npm run limits` measures all of it on a built copy. Where the words of a language do not fit one row of keys, the keys stand in two rows, without their signs if need be (`lay` in `src/frame.ts`). Only with text at 200% do some languages need a third.
 
 ## The picture while the hall loads
 
@@ -86,12 +86,15 @@ The interface was built without touching `src/three`. These are the things it ne
 
 ## The 3D glasses
 
-They wait for the work on the speed of the hall, which is changing the same lines. This is what is settled and where it goes.
+A key draws the hall for paper glasses with a red and a cyan lens, in the hall, at an object and up close, for every object.
 
-- **The key** stands between "Make it dark" and "Next object", in the hall, at an object and up close: `act: 'glasses'`, a pair of glasses as its sign and the words `stage.stereo`. It shows its state with `aria-pressed`, which the stylesheet already draws as a filled key. When it goes on, the line under the picture shows `stage.stereo.on`. The row of keys has been measured with a fifth key as wide as this one, in every language.
-- **The state** is kept in `localStorage` under `glasses`, so it holds from object to object, in every hall and on later visits.
-- **Where it is drawn.** `Gallery` gets one method, `glasses(on)`. On `perf/hall` the scene is drawn for one eye in one place, `eyeful(cam)`, which `draw()` calls. With the glasses on, `draw()` hands `eyeful` to `Anaglyph.render` once for each eye, so the floor's mirror is prepared for each of them. The `Anaglyph` is made the first time the key goes on, and is disposed of when it goes off: until then nothing extra is created or drawn.
-- **Focus.** What lies at the focus lands on the screen itself. In the hall that is the block in front of the visitor. Up close it is the target of the look. The focus is one number that moves towards its aim a little on each frame, and while the visitor steps up or back it is mixed with the same easing as the camera (`close.t`). So the depth never jumps.
-- **The eyes** are `min(0.065, focus / 30)` metres apart. The hall is measured in metres, so 65 mm is the distance of real eyes. `Anaglyph` now allows up to 0.3, and that limit has to come down.
-- **Off for a while** in a headset and in "In your room", and back on afterwards: `enterVR` and its `onEnd` in the gallery, and `showInRoom` in `src/reading.ts`.
-- **Every object is looked at with them on**, by day and by night, and those that look wrong are listed. The key is not hidden on them.
+- **The key** stands between "Make it dark" and "Next object": `act: 'glasses'`, or G on a keyboard. Off, its sign is the outline of a pair of glasses. On, the key is filled (`aria-pressed`), its two lenses are red and cyan, and a red and a cyan strip run along its foot, which tell it from Next object where there is no room for signs. The line under the picture says which glasses to put on and which way round, until the next step, and again when the hall opens for somebody who left them on. It is only there while the hall is there or on its way: a still picture has no depth.
+- **The state** is kept in `localStorage` under `glasses` (`src/glasses.ts`), so it holds from object to object, in every hall and on later visits.
+- **Where it is drawn.** `src/three/walk/glasses.ts` is fetched when the key goes on, and `Gallery.wear` hands it the renderer. `Gallery.view` then has `eyeful(cam)` draw each eye into the same target, one after the other, and the two are mixed onto the canvas. The target is of the same kind as the canvas, as the floor's mirror is, so that nothing has to be compiled again. When the key goes off, all of it is disposed of. Without the glasses there is no extra picture, no extra memory and no extra code.
+- **What every eye has for itself**: the mirror in the floor and the picture inside a magnifying lens (`userData.apart` in `lens.ts`). The pictures that other models draw, such as the walls of the CAVE, are drawn once, for the point between the eyes. The view that fades out is a finished picture and goes over the mixed one.
+- **Focus.** What lies at the focus lands on the screen itself. In the hall that is the middle of the block in front of the visitor, and in a room of its own the middle of what there is to be seen. Up close it is the target of the look. While the visitor steps up or back the two are mixed with the same easing as the camera, and from one object to the next on foot the focus follows softly.
+- **The eyes** are 65 mm apart at most, like real ones, since the hall is measured in metres. Close up they come nearer to each other, so that the two pictures of the far wall are never further apart than 2% of the width of the picture on a desk and 3% on a phone, and those of the block's nearest edge neither. On a phone held at 30 cm that is less than half a degree.
+- **Fewer points.** On a phone each eye gets 0.75 times the points across, and on a screen with very fine points no more than 1.5 to each point of the page. If that is still too slow, the hall draws even fewer, as it does without the glasses, and gives them back when the key goes off.
+- **Off for a while** in a headset, which has two eyes of its own, and back on afterwards. "In your room" draws its own picture without them.
+- **What they cannot do.** The object "Glasses that pick an eye" (`stereo-glasses`) shows a red and cyan drawing of its own, and the mixing takes its colours away: it turns black. In the first close-ups of the magic lantern and the shape display a part of the model stands further out of the screen than anything elsewhere, since only the block is held back and not the model.
+- **The row of keys** has five keys. `lay` in `src/frame.ts` tries every word that each key can come to say on the screen, so the row and the picture keep their height from press to press.

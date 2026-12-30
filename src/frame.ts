@@ -19,8 +19,8 @@ export function leaveScreen(): void {
   for (const fn of all) fn();
 }
 
-export interface Key { act: string; icon: Icon; word: string; go?: boolean }
-const keyHtml = (k: Key): string => `<button type="button" class="key${k.go ? ' key--go' : ''}" data-act="${k.act}">${icon(k.icon)}<span>${esc(k.word)}</span></button>`;
+export interface Key { act: string; icon: Icon; word: string; go?: boolean; /** A key that goes on and off, and whether it is on. */ on?: boolean }
+const keyHtml = (k: Key): string => `<button type="button" class="key${k.go ? ' key--go' : ''}" data-act="${k.act}"${k.on === undefined ? '' : ` aria-pressed="${k.on}"`}>${icon(k.icon)}<span>${esc(k.word)}</span></button>`;
 /** A key as wide as the column, for a page among the words. */
 export const rowKey = (href: string, word: string, attrs = ''): string => `<a class="key key--row" href="${esc(href)}"${attrs}><span>${esc(word)}</span>${icon('next')}</a>`;
 
@@ -43,7 +43,7 @@ export function screen(s: Screen): void {
   app.innerHTML = `<main id="main" class="scr scr--${s.kind}" tabindex="-1"${s.hall ? ` data-hall="${s.hall}"` : ''}>${s.top}
 ${s.short ? s.rest ?? '' : ''}<nav class="dock" aria-label="${esc(t('key.row'))}">${s.keys.map(keyHtml).join('')}</nav>
 ${s.short ? '' : s.rest ?? ''}</main>`;
-  sizes.disconnect();
+  sizes.disconnect(); laid = '';
   for (const el of app.querySelectorAll('.dock, .scr__top')) sizes.observe(el);
   lay();
 }
@@ -59,10 +59,14 @@ export function acts(map: Record<string, () => void>): void {
   app.addEventListener('click', fn);
   onLeave(() => app.removeEventListener('click', fn));
 }
-/** Give a key another word and sign. The key itself stays, and so does the keyboard on it. */
-export function setKey(act: string, word: string, sign?: Icon): void {
+/** What else a key can say on this screen, besides what it says now. */
+const others = new WeakMap<Element, string[]>();
+/** Give a key another word and sign. The key itself stays, and so does the keyboard on it. `or` is all that it can come to say here. */
+export function setKey(act: string, word: string, sign?: Icon, or?: string[]): void {
   const key = app.querySelector<HTMLElement>(`.dock [data-act="${act}"]`), span = key?.querySelector('span');
-  if (!key || !span || (span.textContent === word && !sign)) return;
+  if (!key || !span) return;
+  if (or) others.set(key, or);
+  if (span.textContent === word && !sign) return;
   span.textContent = word;
   if (sign) key.querySelector('svg')!.outerHTML = icon(sign);
   lay();
@@ -70,20 +74,36 @@ export function setKey(act: string, word: string, sign?: Icon): void {
 
 /**
  * The row of keys is one row where every word fits its key whole. Where one does not, in a language of long words,
- * on a narrow phone or with large text, the keys stand in two rows, and with very large text two abreast.
+ * on a narrow phone or with large text, the keys stand in two rows, there without their signs if need be, and with very large text two abreast. What counts are all the
+ * words that the keys can come to say here, so that the row, and the picture over it, stay as high as they are from press to press.
  */
 export function lay(): void {
   const dock = app.querySelector<HTMLElement>('.dock');
   if (!dock) return;
+  const text = parseFloat(getComputedStyle(root).fontSize);
   // text as large as this leaves a phone fifteen letters wide. Counted from the letters, so that it holds for a browser set to large text as well
-  root.classList.toggle('is-low', innerWidth > innerHeight && innerHeight / parseFloat(getComputedStyle(root).fontSize) < 18);
-  root.classList.toggle('is-big', innerWidth / parseFloat(getComputedStyle(root).fontSize) < 15);
-  const cut = () => [...dock.querySelectorAll<HTMLElement>('.key:not([hidden])')].some((k) => { const w = k.querySelector('span')!, r = k.getBoundingClientRect(), s = w.getBoundingClientRect(); return w.scrollWidth > w.clientWidth + 1 || k.scrollWidth > k.clientWidth + 1 || s.right > r.right - 3 || s.left < r.left + 3; });
-  dock.dataset.rows = '1';
-  dock.dataset.keys = String([...dock.children].filter((k) => !(k as HTMLElement).hidden).length);
-  if (cut()) { dock.dataset.rows = '2'; if (cut()) dock.dataset.rows = '3'; }
+  root.classList.toggle('is-low', innerWidth > innerHeight && innerHeight / text < 18);
+  root.classList.toggle('is-big', innerWidth / text < 15);
+  const keys = [...dock.querySelectorAll<HTMLElement>('.key:not([hidden])')].map((k) => { const span = k.querySelector('span')!, now = span.textContent!; return { k, span, now, all: [...new Set([now, ...(others.get(k) ?? [])])] }; });
+  // a row that has been measured with the same words in the same window is as it was
+  const like = JSON.stringify([innerWidth, innerHeight, text, document.fonts.status, keys.map(({ all }) => [...all].sort())]);
+  if (dock.dataset.keys && laid === like) return measure();
+  const cut = ({ k, span: w }: (typeof keys)[number]) => { const r = k.getBoundingClientRect(), s = w.getBoundingClientRect(); return w.scrollWidth > w.clientWidth + 1 || k.scrollWidth > k.clientWidth + 1 || s.right > r.right - 3 || s.left < r.left + 3; };
+  const each = (fn: (n: number) => boolean) => { for (let n = 0; n < Math.max(...keys.map(({ all }) => all.length)); n++) { for (const { span, all } of keys) span.textContent = all[n % all.length]; if (fn(n)) return true; } return false; };
+  dock.dataset.keys = String(keys.length); dock.style.minHeight = '';
+  // before a third row the signs make way for the words
+  for (const [rows, tight] of [['1', false], ['2', false], ['2', true], ['3', true]] as const) { dock.dataset.rows = rows; dock.toggleAttribute('data-tight', tight); if (!each(() => keys.some(cut))) break; }
+  // as high as it is with the tallest word on each key
+  const tall = keys.map(() => ({ high: 0, word: '' }));
+  each(() => { keys.forEach(({ span }, i) => { if (span.offsetHeight > tall[i].high) tall[i] = { high: span.offsetHeight, word: span.textContent! }; }); return false; });
+  keys.forEach(({ span }, i) => { span.textContent = tall[i].word; });
+  const high = dock.offsetHeight;
+  for (const { span, now } of keys) span.textContent = now;
+  dock.style.minHeight = `${high}px`;
+  laid = like;
   measure();
 }
+let laid = '';
 /** The picture takes what the top and the row of keys leave of the window: how high the two are is measured whenever either changes. */
 const measure = (): void => {
   for (const [name, of] of [['--dock', '.dock'], ['--top', '.scr__top']] as const) { const el = app.querySelector<HTMLElement>(of); if (el) root.style.setProperty(name, `${el.offsetHeight}px`); }
@@ -91,7 +111,7 @@ const measure = (): void => {
 const sizes = new ResizeObserver(measure);
 let laying = 0;
 window.addEventListener('resize', () => { cancelAnimationFrame(laying); laying = requestAnimationFrame(lay); });
-void document.fonts.ready.then(lay);
+void document.fonts.ready.then(() => { laid = ''; lay(); });
 
 /** Bring the top of the screen into view. */
 export const toTop = (smooth = false): void => { if (window.scrollY > 4) window.scrollTo({ top: 0, behavior: smooth && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' }); };

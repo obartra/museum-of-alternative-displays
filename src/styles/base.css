@@ -47,6 +47,8 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 @media (min-width: 380px) { .key { font-size: 1.0625rem; } }
 .key:active { translate: 0 3px; box-shadow: inset 0 0 0 2px var(--ink) !important; }
 .key--go, .key[aria-pressed="true"] { background: var(--ink); color: var(--wash); }
+/* the glasses are on: a red and a cyan strip along the foot of the key, which are there too where there is no room for its sign */
+.key[data-act="glasses"][aria-pressed="true"] { background: linear-gradient(90deg, #ff4a3d 50%, #19d3e6 50%) bottom / 100% 7px no-repeat var(--ink); }
 /* a filled key is one that is on, or the way on. So a mouse over a key thickens its edge, and does not fill it */
 @media (hover: hover) { .key:hover { box-shadow: inset 0 0 0 4px var(--ink), 0 3px 0 var(--ink); } .key--go:hover, .key[aria-pressed="true"]:hover { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 5px var(--plate), 0 3px 0 var(--ink); } .row:hover { box-shadow: inset 0 0 0 4px var(--ink); } .chip:not(.chip--go):hover { box-shadow: 0 0 0 4px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); } }
 .key span { max-width: 100%; hyphens: none; }
@@ -61,7 +63,7 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .dock[data-rows="3"] .key { min-height: 3rem; padding: 4px; font-size: min(1.0625rem, 7.2vw); line-height: 1.05; hyphens: auto; }
 .dock[data-rows="3"] .key span { overflow-wrap: break-word; hyphens: auto; }
 .dock[data-rows="3"][data-keys="5"] .key:last-child { grid-column: 1 / -1; }
-.dock[data-rows="3"] .ic { display: none; }
+.dock[data-tight] .ic { display: none; } .dock[data-rows="2"][data-tight] .key { justify-content: center; text-align: center; padding-inline: 4px; }
 .dock[data-keys="1"] { grid-template-columns: minmax(0, 24rem); justify-content: center; }
 .dock[data-keys="1"] .key { grid-column: auto !important; flex-direction: row; min-height: 3.6rem; gap: 12px; }
 

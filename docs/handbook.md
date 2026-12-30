@@ -104,6 +104,7 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/reading.ts` | The pages to read: who made a piece, a person, the words of a tour, About, the settings. |
 | `src/label.ts` | The words of a piece and the page behind them. |
 | `src/lights.ts` | Day and night as the visitor chose it, and the still pictures that follow the sky. |
+| `src/glasses.ts` | Whether the visitor wears the red and cyan 3D glasses, and putting them on in the hall. `src/three/walk/glasses.ts` draws for them. See [The 3D glasses](interface.md#the-3d-glasses). |
 | `src/power.ts` | Low power, less motion, and whether 3D may start by itself. |
 | `src/door-signs.ts` | The names on the signs of the door picture, in the visitor's language. `scripts/door.mjs` takes the picture. |
 | `src/three/walk/` | The long hall and the visitor in it. `plan.ts` is the floor plan and the way round the blocks, `hall.ts` the building, `stands.ts` the blocks and what stands on them, `gallery.ts` the walking and the stepping up to a piece, `leaving.ts` the view that fades on the way to the next one, `vr.ts` the headset. |
