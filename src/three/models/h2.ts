@@ -1,6 +1,6 @@
 import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
 import { littlePanel, under, underItself } from '../lens';
-import { plinthOf } from '../plinths';
+import { plinthOf, LARGE, MIDDLE, TABLE } from '../plinths';
 import { inHand, realSize, toScale } from '../scale';
 import { fusedApart as fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
@@ -284,7 +284,8 @@ export function crt(): Built {
   wc.fillStyle = fade; wc.fillRect(0, 0, 1, 70);
   // what this pass of the beam is drawing, and what the last pass left below it
   let pass = -1, text = '', left = '';
-  return {
+  // its size: a tube of twelve inches
+  return realSize({
     root, inDark: 'glows', glow: 0xbfd8ff, view: [30, 12], surface: face.canvas,
     views: {
       // far enough back that the whole face fits a narrow frame
@@ -343,7 +344,7 @@ export function crt(): Built {
       c.restore();
       face.tex.needsUpdate = true;
     },
-  };
+  }, 0.316 / 2, TABLE);
 }
 
 /** A turned control knob with a skirt and a pointer line, shaft along +z, turned to `angle`. Light enough to weld by the dozen. */
@@ -461,7 +462,8 @@ export function vector(): Built {
   metal.push(pen, G.cyl(0.05, 0.014, chrome, [-0.86, 0.4, 0.522], 6).rotateX(Q));
   soft.push(G.cyl(0.026, 0.07, rubber, [-0.86, 0.4, 0.55], 10).rotateX(Q), cord([[tail.x, tail.y, tail.z], [tail.x - 0.12, tail.y + 0.012, tail.z - 0.03], [-0.36, 0.285, 0.8], [-0.74, 0.33, 0.7], [-0.86, 0.39, 0.6], [-0.86, 0.4, 0.57]], 0.012, rubber, 30, 6));
   root.add(weld(M.enamel(0xffffff), ...paint), weld(M.plastic(0xffffff, 0.5), ...soft), weld(M.steel(1), ...metal));
-  return {
+  // its size is a likely one: the width of a cabinet
+  return realSize({
     root, inDark: 'glows', glow: 0x58ff8a, view: [24, 10], zoom: 0.9, surface: scope.canvas,
     views: { pen: { at: [0.75, 0.68, 1.55], to: [0.3, 0.26, 0.95], fov: 34, play: 0.1 },
       seat: { at: [-0.25, 1.3, 3], to: [cx, cy, 0.52], fov: 46 },
@@ -490,7 +492,7 @@ export function vector(): Built {
       c.restore();
       scope.tex.needsUpdate = true;
     },
-  };
+  }, 0.318 / 2.2, TABLE, true);
 }
 
 /** A knurled wheel: a disc with a toothed edge, its axis along z. */
@@ -1233,7 +1235,8 @@ export function plasma(): Built {
   const CELLS = 96, CP = 512 / CELLS, bed = document.createElement('canvas'); bed.width = bed.height = 1024;
   const bc = bed.getContext('2d')!; bc.scale(2, 2); bc.fillStyle = '#070301'; bc.fillRect(0, 0, 512, 512); bc.fillStyle = '#150903';
   for (let y = 0; y < CELLS; y++) for (let x = 0; x < CELLS; x++) { bc.beginPath(); bc.arc((x + 0.5) * CP, (y + 0.5) * CP, CP * 0.34, 0, 7); bc.fill(); }
-  return {
+  // its size is a likely one: from key to key
+  return realSize({
     root, inDark: 'glows', glow: 0xff7a22, view: [24, 10], surface: s.canvas,
     views: {
       seat: { at: [0, 1.75, 3.6], to: [0, 1.15, 0.26], fov: 44 },
@@ -1258,7 +1261,7 @@ export function plasma(): Built {
       c.shadowBlur = 0;
       s.tex.needsUpdate = true;
     },
-  };
+  }, 0.019 / 0.122, TABLE, true);
 }
 
 /** Field emission display, a corner of one enlarged a few thousand times: a cold cathode tip under every dot of phosphor. */
@@ -1500,7 +1503,8 @@ export function eggcrate(): Built {
   // a nought on such a board was left open in the middle
   const open = (ch: string, x: number, y: number) => ch === '0' && x > 0 && x < 4 && y > 0 && y < 6;
   const pc = pace();
-  return {
+  // its size is a likely one: from lamp to lamp
+  return realSize({
     root, inDark: 'glows', glow: 0xffc070, view: [18, 6], zoom: 1.08,
     views: {
       below: { room: true, at: [2.5, 0.25, 2.2], to: [0.5, 0, 0], fov: 50 },
@@ -1527,7 +1531,7 @@ export function eggcrate(): Built {
       if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
       bloom.flush();
     },
-  };
+  }, 0.0603 / 0.15, LARGE, true);
 }
 
 /**
@@ -1704,7 +1708,8 @@ export function colourWheel(): Built {
     s.tex.needsUpdate = true;
   };
   let angle = 0, before = 0, shown = -1, label = '';
-  return {
+  // its size is a likely one: a tube of seven inches behind the wheel
+  return realSize({
     views: {
       set: { at: [0.05, 0.85, 2.75], to: [0.16, 0.68, 0], fov: 34, play: 0.2 },
       // the whole wheel, so that its three filters can be counted
@@ -1724,7 +1729,7 @@ export function colourWheel(): Built {
       // at speed the arms are lost in a faint veil
       still.visible = !fast; rushing.visible = veil.visible = fast;
     },
-  };
+  }, 0.178 / 0.352, MIDDLE, true);
 }
 
 /**
@@ -1859,7 +1864,8 @@ export function neonSign(): Built {
   const level = new Float32Array(segs.length + 2);
   const neonC = new THREE.Color(NEON), blueC = new THREE.Color(BLUE);
   let shown = '', since = 0, order: number[] = [];
-  return {
+  // its size is a likely one: the width of the board
+  return realSize({
     root, inDark: 'glows', glow: NEON, view: [10, 4],
     views: {
       street: { at: [0.5, 1.15, 5.2], to: [0, 1.0, 0], fov: 32, play: 0.15 },
@@ -1881,7 +1887,7 @@ export function neonSign(): Built {
       for (let i = 0; i < BN; i++) halo.col.set([blueC.r * 0.2, blueC.g * 0.2, blueC.b * 0.2], (segs.length * PER + 2 + i) * 3);
       halo.flush();
     },
-  };
+  }, 0.813 / 2.36, MIDDLE, true);
 }
 
 /**

@@ -1,7 +1,8 @@
+import { MIDDLE } from '../plinths';
 import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
 import { crafted } from '../craft';
 import { littlePanel, under, underItself } from '../lens';
-import { inHand } from '../scale';
+import { inHand, realSize } from '../scale';
 import { block, can, flatLead, fused, groundEdge, heads, lead, patch, put, roundedRect, sheetOfGlass } from './h3';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SEG, SEG_LINES, bigTime, dots, now } from '../../sims/draw';
@@ -855,7 +856,8 @@ export function photochromicPaint(): Built {
 
   let priorView: string | undefined, start = 0, lastTime = -1;
   let frame = -1, d = dots(now().hhmm), cycle = -1, held = false, blank = false;
-  return crafted({
+  // its size is a likely one: the width of the board
+  return realSize(crafted({
     root, inDark: 'vanishes', view: [12, 12], surface: s.canvas,
     views: {
       paint: { at: [0.94, 1.25, 2.72], to: [0.02, 0.76, 0.08], fov: 45 },
@@ -916,7 +918,7 @@ export function photochromicPaint(): Built {
       c.globalAlpha = 1;
       s.tex.needsUpdate = true;
     },
-  });
+  }), 0.85 / 2.12, MIDDLE, true);
 }
 
 /** A piece of the sheet with the beads in it, at its real size: a grey card on a little easel. */

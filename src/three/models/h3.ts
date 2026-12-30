@@ -1,3 +1,4 @@
+import { LARGE, MIDDLE, plinthOf } from '../plinths';
 import { G, M, Swarm, glows, lamps, screen, THREE, type Built, type V3 } from '../kit';
 import { littlePanel, under, underItself } from '../lens';
 import { inHand, realSize } from '../scale';
@@ -332,7 +333,8 @@ export function oled(): Built {
   made.add(lead([[0.4, 0.95 - 0.47 * cs - 0.104 * sn, 0.47 * sn - 0.104 * cs], [0.37, 0.4, -0.13], [0.11, 0.3, -0.135], [0.1, 0.07, -0.19], [0.14, 0.012, -0.27], [0.2, 0.012, -0.29]], 0.011, black, 23));
   made.add(G.box(0.2, 0.03, 0.012, zinc, [0.02, 0.27, -0.14], 0));
   root.add(fused(made));
-  return crafted({
+  // its size: the width of a screen of 27 inches
+  return realSize(crafted({
     root, inDark: 'glows', glow: 0xb8a0ff, view: [28, 8], surface: s.canvas,
     views: { edge: { at: [2, 1.25, 1.1], to: [0.7, 0.95, 0], fov: 40, play: 0.1 }, seat: { at: [0, 1, 3.6], to: [0, 0.95, 0] } },
     update: ({ t }) => {
@@ -349,7 +351,7 @@ export function oled(): Built {
       for (let i = 0; i < 5; i++) { const a = t * 0.7 + i * 1.26; c.fillStyle = hsl(i * 72 + t * 30, 100, 60); c.beginPath(); c.arc(320 + Math.cos(a) * 285, 180 + Math.sin(a) * 150, 5, 0, 7); c.fill(); }
       s.tex.needsUpdate = true;
     },
-  });
+  }), 0.6044 / 2.26, MIDDLE);
 }
 
 /** The board behind a tile of the wall, which the tile plugs into: tracks, and rows of contacts down both sides. */
@@ -533,7 +535,8 @@ export function microled(): Built {
   spare.add(G.rod([0, 0, 0.07], [0, 0, 0.1], 0.012, nickel, 10), block(0.11, 0.03, 0.012, orange, [0.036, 0, 0.104], 0.004), G.rod([0, -0.022, 0.1], [0, 0.022, 0.1], 0.006, nickel, 8));
   made.add(spare);
   root.add(fused(made));
-  return crafted({
+  // its size is a likely one: one tile
+  return realSize(crafted({
     root, inDark: 'glows', glow: 0xffb0d0, view: [26, 8], surface: s.canvas,
     views: { wall: { at: [0, 1.2, 5], to: [0, 1, 0], fov: 34, play: 0.2 }, socket: { at: [1.35, top + 0.25, 1.05], to: [0.74, top, -0.06], play: 0.4 } },
     update: ({ t }) => {
@@ -545,7 +548,7 @@ export function microled(): Built {
       bigTime(c, 512, 512, now().hhmm, '#ffffff', 800, 0.5, 490);
       s.tex.needsUpdate = true;
     },
-  });
+  }), 0.5 / 0.74, LARGE, true);
 }
 
 /** What is printed on the bare board behind the panel: its tracks, and the white frames round the parts. */
@@ -696,8 +699,10 @@ export function transparent(): Built {
   }
   clock.add(G.rod([0, 0.29, 0], [0, 0.4, 0], 0.012, steel, 6), G.sph(0.034, steel, [0, 0.42, 0], 10));
   clock.add(lead([[-0.262, 0.435, 0], [-0.21, 0.52, 0], [-0.1, 0.572, 0], [0.1, 0.572, 0], [0.21, 0.52, 0], [0.262, 0.435, 0]], 0.011, chrome, 20, 8));
-  clock.position.set(0, cy, -0.05);
-  made.add(clock, G.cyl(0.42, 0.2, M.cloth(0x1c2030), [0, y0 + 0.1, -0.05], 40));
+  // as large as such a clock is, 14 cm across, on a stand under cloth that brings it to the middle of the pane
+  const K = 0.32, foot = cy - 0.39 * K;
+  clock.scale.setScalar(K); clock.position.set(0, cy, -0.05);
+  made.add(clock, G.cyl(0.24, foot - y0, M.cloth(0x1c2030), [0, (y0 + foot) / 2, -0.05], 40));
   root.add(fused(made));
   // the case lights its own contents, so the clock can still be seen when the hall goes dark
   const lamp = new THREE.PointLight(0xfff0dc, 0.5, 4, 1.6); lamp.position.set(0, y0 + H - 0.15, 0.25);
@@ -727,25 +732,25 @@ export function transparent(): Built {
       const c = s.ctx;
       c.clearRect(0, 0, 512, 448);
       // A tinted annulus keeps the scale legible even against a bright window.
-      c.strokeStyle = 'rgba(5,36,54,.58)'; c.lineWidth = 24;
-      c.beginPath(); c.arc(256, 296, 126, 0, 7); c.stroke();
+      c.strokeStyle = 'rgba(5,36,54,.58)'; c.lineWidth = 20;
+      c.beginPath(); c.arc(256, 296, 68, 0, 7); c.stroke();
       c.fillStyle = 'rgba(5,36,54,.58)'; c.fillRect(32, 10, 448, 92);
       c.strokeStyle = '#8fe9ff'; c.fillStyle = '#e8fbff'; c.lineWidth = 3; c.shadowColor = '#4fd8ff'; c.shadowBlur = 12;
       // a ring that sits round the clock behind the glass, a leader line, and the same time in figures
-      c.beginPath(); c.arc(256, 296, 118, t * 0.6, t * 0.6 + 4.9); c.stroke();
+      c.beginPath(); c.arc(256, 296, 62, t * 0.6, t * 0.6 + 4.9); c.stroke();
       // Fixed minute marks on the transparent pane and a moving seconds index.
       c.shadowBlur = 0;
       c.beginPath();
       for (let i = 0; i < 60; i++) {
-        const a = i * Math.PI / 30, r = i % 5 ? 126 : 134;
-        c.moveTo(256 + 122 * Math.sin(a), 296 - 122 * Math.cos(a));
+        const a = i * Math.PI / 30, r = i % 5 ? 69 : 75;
+        c.moveTo(256 + 65 * Math.sin(a), 296 - 65 * Math.cos(a));
         c.lineTo(256 + r * Math.sin(a), 296 - r * Math.cos(a));
       }
       c.lineWidth = 1.5; c.stroke();
       const angle = n.s * Math.PI / 30;
-      c.beginPath(); c.arc(256 + 128 * Math.sin(angle), 296 - 128 * Math.cos(angle), 6, 0, 7); c.fill();
+      c.beginPath(); c.arc(256 + 70 * Math.sin(angle), 296 - 70 * Math.cos(angle), 5, 0, 7); c.fill();
       c.lineWidth = 3;
-      c.beginPath(); c.moveTo(340, 214); c.lineTo(404, 132); c.lineTo(470, 132); c.stroke();
+      c.beginPath(); c.moveTo(304, 249); c.lineTo(404, 132); c.lineTo(470, 132); c.stroke();
       c.save(); c.translate(0, -166); bigTime(c, 512, 448, n.hhmmss, '#e8fbff', 600, 0.2, 420); c.restore();
       c.font = '18px "PT Mono", monospace'; c.textAlign = 'right'; c.fillText('same time, two ways', 470, 122);
       c.shadowBlur = 0;
@@ -856,7 +861,8 @@ export function flexible(): Built {
   }
   for (const x of [-1.05, 1.05]) for (const z of [-0.33, 0.21]) made.add(can(0.05, 0.03, rubber, [x, -0.015, z], 14, 0.044));
   root.add(front, back, fused(made));
-  return crafted({
+  // its size: the width of the whole
+  return realSize(crafted({
     root, inDark: 'glows', glow: 0x7fe0c0, view: [34, 10], surface: s.canvas,
     views: { back: { at: [1.2, 1.3, -3.2], to: [0, 0.9, 0], fov: 38, play: 0.12 }, edge: { at: [1.95, 0.75, 0.95], to: [0.9, 0.6, 0] } },
     update: ({ t }) => {
@@ -868,7 +874,7 @@ export function flexible(): Built {
       bigTime(c, 512, 448, now().hhmm, '#ffffff', 800, 0.42, 476);
       s.tex.needsUpdate = true;
     },
-  });
+  }), 1.592 / 2.302, plinthOf('flexible-display'));
 }
 
 /** The four upright sides of a box, mapped from bottom to top: a shaft of light wears a picture that fades as it rises. */

@@ -1,6 +1,7 @@
+import { BENCH, MIDDLE } from '../plinths';
 import { G, M, Swarm, beam, halo, opening, portal, screen, spline, THREE, type Built, type Env, type P2, type V3 } from '../kit';
 import { underItself } from '../lens';
-import { inHand } from '../scale';
+import { inHand, realSize } from '../scale';
 import { crafted, faintly, fuse } from '../craft';
 import { jewel, post, screws, toggle, vents } from '../parts';
 import { bigTime, now } from '../../sims/draw';
@@ -419,7 +420,8 @@ export function integral(): Built {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(hush(stub(0.04, 0.012, M.rubber(), [sx * 0.5, -0.006, sz * 0.22], 10)));
   fuse(root);
   let key = '';
-  return crafted({
+  // its size is a likely one: the width of a picture of 24 inches
+  return realSize(crafted({
     root, views: { lenses: { at: [0.3, 1, 0.55], to: [0, 0.9, 0], fov: 30, play: 0.1 }, round: { at: [0, 0.98, 2.8], to: [0, 0.9, 0], fov: 34, play: 0.35, sway: { rate: 1.6, reach: 0.12, up: 0.8 } } }, inDark: 'glows', glow: 0xffd9a0, view: [-16, 10], surface: s.canvas,
     update: (env) => {
       const eye = root.worldToLocal(env.camera.position.clone());
@@ -435,7 +437,7 @@ export function integral(): Built {
       depthScene(s.ctx, 512, 384, Math.tan(qa * 0.09), Math.tan(qe * 0.09), qd / 32);
       s.tex.needsUpdate = true;
     },
-  });
+  }), 0.517 / 1.7, MIDDLE, true);
 }
 
 /** Something lit by one colour of laser light: a single hue, bright where it faces the beam, and grainy with speckle. */
@@ -570,10 +572,11 @@ export function hologram(): Built {
   root.add(supply, lead);
   for (const [tx, ty] of [[-0.6, 0.5], [0.6, 0.5], [-0.6, -0.5], [0.6, -0.5]]) { const b = beam(RED, 0.2); b.aim(src, [tx, y + ty, -0.012]); root.add(b.line); }
   fuse(root);
-  return crafted({
+  // its size: the width of the plate
+  return inHand(crafted({
     root, views: { bench: { at: [-2, 1.7, 1.2], to: [-0.4, 0.7, -0.5], fov: 40, play: 0.1 }, plate: { at: [0.2, 1.12, 2.3], to: [0, 1.0, -0.3], fov: 34, play: 0.3, sway: { rate: 1.4, reach: 0.12, up: 0.7 } } }, inDark: 'better', glow: 0x7a140c, view: [-18, 8],
     update: ({ lights }) => { mat.uniforms.uGain.value = 1 - 0.5 * lights; },
-  }, { cells: 32 });
+  }, { cells: 32 }), 0.127 / 1.3);
 }
 
 /**
@@ -976,7 +979,8 @@ export function reflectionHologram(): Built {
   let layers: ReturnType<typeof reflectionLayers> | undefined;
   const ease = (x: number) => THREE.MathUtils.smoothstep(x, 0, 1);
   let last = HOME, before = Number.NaN, behindFor = 0;
-  return crafted({
+  // its size is a likely one: the width of the plate
+  return realSize(crafted({
     root, views: {
       round: { at: [0.58, 1.18, 2.4], to: [0.025, 1.025, -0.2], keepWidth: true, fov: 30, play: 0.3, sway: { rate: 1.4, reach: 0.135, up: 0.4 } },
       behind: { at: [1.67, 0.67, -1.85], to: [0.13, 1.11, 0], keepWidth: true, fov: 36, play: 0.18, sway: { rate: 0.85, reach: 0.065 } },
@@ -1012,7 +1016,7 @@ export function reflectionHologram(): Built {
       metal(0.1 * night);
       grey.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night); uLit.value.setRGB(0.05 + 0.05 * night, 0.048 + 0.044 * night, 0.045 + 0.036 * night); paper.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night);
     },
-  });
+  }), 0.406 / 1.3, MIDDLE, true);
 }
 
 /** Only the layers view needs this illustration. Keep it attached for normal stage and walk cleanup. */
@@ -1549,7 +1553,8 @@ export function hud(): Built {
   root.add(image);
   for (const [tx, tz] of [[-0.3, 0.2], [0.3, 0.2], [0, -0.05]]) { const b = beam(0x40ff70, 0.16); b.aim([0, 0.89, -0.05], [tx, GY + tz * 0.7, GZ + tz * 0.7]); root.add(b.line); }
   fuse(root);
-  return crafted({
+  // its size is a likely one: the width of the glass
+  return realSize(crafted({
     root, inDark: 'glows', glow: 0x40ff70, view: [7, 4], surface: s.canvas,
     views: { lens: { at: [0.45, 1.45, 0.6], to: [0, 0.88, -0.05], fov: 34, play: 0.1 }, seat: { at: [eyeAt.x, eyeAt.y, eyeAt.z], to: [0, GY, GZ], fov: 30, play: 0.12 } },
     update: ({ t, lights }) => {
@@ -1580,7 +1585,7 @@ export function hud(): Built {
       s.tex.needsUpdate = true;
       symMat.opacity = 1 - 0.35 * lights;
     },
-  });
+  }), 0.285, MIDDLE, true);
 }
 
 /**
@@ -1704,7 +1709,8 @@ export function stereoGlasses(): Built {
     c.stroke();
   };
   let shown = '';
-  return crafted({
+  // its size: a pair of glasses
+  return realSize(crafted({
     root, views: {
       front: { at: [0, 1.05, 3.2], to: [0, 0.95, 0], fov: 34, play: 0.2 },
       table: { at: [0, 1.05, 2.3], to: [0, 0.42, 0.9], fov: 52, play: 0.15 },
@@ -1740,5 +1746,5 @@ export function stereoGlasses(): Built {
       c.fillText(['red + cyan', 'left / right', '45° / 135°'][act], 256, 300);
       s.tex.needsUpdate = true;
     },
-  });
+  }), 0.1677 / (0.146 * 1.75), BENCH);
 }

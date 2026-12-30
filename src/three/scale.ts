@@ -190,14 +190,17 @@ function stood(b: Built, k: number, at: [number, number]): THREE.Group {
 /** The same piece with its plates lit at night. */
 const lit = (b: Built, ...plates: THREE.Mesh[]): Built['update'] => (env) => { b.update?.(env); lightPlates(plates, env.lights); };
 
-/** The thing at its real size. `unit` is how many metres one unit of the model really is. */
-export function realSize(b: Built, unit: number, on: Plinth = LARGE): Built {
-  const root = stood(b, unit, [0, 0]), box = footprint(root), edge = on.w / 2 - 0.05, high = on === LARGE ? 0.07 : 0.055, tag = plate('1:1', high, true);
+/**
+ * The thing at its real size. `unit` is how many metres one unit of the model really is. Without a source for that it is only as
+ * large as things of its kind are, and has no plate (`likely`).
+ */
+export function realSize(b: Built, unit: number, on: Plinth = LARGE, likely = false): Built {
+  const root = stood(b, unit, [0, 0]), box = footprint(root), edge = on.w / 2 - 0.05, high = on === LARGE ? 0.07 : on.w < 1 ? 0.04 : 0.055, tag = plate('1:1', high, true);
   // beside it, or in front where it fills the block from side to side
-  if (box.max.x < edge - 0.2) tag.position.set(Math.min(edge - 0.1, box.max.x + 0.13), 0, Math.min(edge - 0.06, box.max.z + 0.06)); else tag.position.set(edge - 0.1, 0, Math.min(edge - 0.06, box.max.z + 0.4));
+  if (on.w < 1) tag.position.set(edge - 0.05, 0, edge - 0.02); else if (box.max.x < edge - 0.2) tag.position.set(Math.min(edge - 0.1, box.max.x + 0.13), 0, Math.min(edge - 0.06, box.max.z + 0.06)); else tag.position.set(edge - 0.1, 0, Math.min(edge - 0.06, box.max.z + 0.4));
   // on the right of a low plinth stands its name
   if (on.h < 0.6) tag.position.x *= -1;
-  root.add(tag);
+  if (!likely) root.add(tag);
   // what is small on its block is met from nearer by, but with enough of the block in sight to tell its size
   const wide = box.max.x - box.min.x, tall = box.max.y - box.min.y;
   return { ...b, root, metres: true, update: lit(b, tag), views: placed(b.views, b.root), ...(on !== LARGE && framed(wide, tall, 0)) };

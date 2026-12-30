@@ -2,7 +2,7 @@ import { G, M, NOISE, Swarm, beam, glows, halo, screen, spline, voxels, THREE, t
 import { underItself } from '../lens';
 import { crafted, fuse } from '../craft';
 import { outdoors } from '../outdoors';
-import { plinthOf } from '../plinths';
+import { MIDDLE, plinthOf } from '../plinths';
 import { inHand, realSize, toScale } from '../scale';
 import { breadboard, feet, jewel, post, screws, vents } from '../parts';
 import { bigTime, dotMatrix, now } from '../../sims/draw';
@@ -399,7 +399,8 @@ export function staticVolume(): Built {
   fuse(root);
 
   const col = new THREE.Color();
-  return crafted({
+  // its size is a likely one: across the corners of a sheet
+  return realSize(crafted({
     root, views: { sheets: { at: [1.8, 1.25, 0.55], to: [0, 1.0, 0], fov: 32 }, glass: { at: [GX + 0.5, 1.14, GZ + 1.5], to: [GX - 0.03, yc - 0.02, GZ], fov: 30 }, speed: { at: [0.7, 1.35, 2.5], to: [0, 1.0, 0], fov: 32 } }, inDark: 'glows', glow: 0xffb070, view: [32, 12],
     update: ({ t, view }) => {
       // slowed far down: the real stack cycles every sheet about fifty times a second, and at that rate the eye
@@ -417,7 +418,7 @@ export function staticVolume(): Built {
       up.aim(from1, [from1[0] + (at[0] - from1[0]) * k1, y0 + C, from1[2] + (at[2] - from1[2]) * k1]);
       across.aim(from2, [GX + C / 2, from2[1] + (at[1] - from2[1]) * k2, from2[2] + (at[2] - from2[2]) * k2]);
     },
-  }, { cells: 31 });
+  }, { cells: 31 }), 0.508 / Math.hypot(1.3, 1.3), MIDDLE, true);
 }
 
 /** A beam that is turned while it shines: a thin rod of light from one point to another. */
@@ -841,7 +842,8 @@ export function illusionTransmitter(): Built {
   fuse(root);
   // the bulb burns, fades and comes back. What the far side shows is the same, a moment late
   const burn = (t: number) => { const u = ((t % 9) + 9) % 9; return u < 6 ? 1 : u < 6.6 ? 1 - (u - 6) / 0.6 : u < 8.4 ? 0 : (u - 8.4) / 0.6; };
-  return crafted({
+  // its size is a likely one: a light bulb
+  return realSize(crafted({
     views: { front: { at: [0, 1, 3.4], to: [0, 0.8, 0.5], fov: 34, play: 0.2 }, mirror: { at: [-0.25, 0.95, 2], to: [-0.55, 0.7, 0.6], fov: 34, play: 0.1 } },
     root, inDark: 'better', glow: 0xffd9a0, view: [22, 13],
     update: ({ t, lights }) => {
@@ -850,7 +852,7 @@ export function illusionTransmitter(): Built {
       eye.emissiveIntensity = 0.2 + 2.2 * there;
       for (const r of rays) (r.line.material as THREE.LineBasicMaterial).opacity = 0.3 * (r.side === LEFT ? here : there);
     },
-  }, { cells: 35 });
+  }, { cells: 35 }), 0.105 / 0.36, MIDDLE, true);
 }
 
 /**
@@ -1323,7 +1325,8 @@ export function aerialImagingPlate(): Built {
   optics.add(image);
   let last = '';
   const eye = new THREE.Vector3();
-  return crafted({
+  // its size is a likely one: the width of the plate
+  return realSize(crafted({
     root, inDark: 'better', glow: 0xb5ddff, view: [12, 16],
     views: {
       study: {
@@ -1359,5 +1362,5 @@ export function aerialImagingPlate(): Built {
         img.tex.needsUpdate = true;
       }
     },
-  });
+  }), 0.63 / 1.84, MIDDLE, true);
 }
