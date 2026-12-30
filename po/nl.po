@@ -5269,6 +5269,132 @@ msgctxt "piece.shape-display.view.pins.hint"
 msgid "Every pin is driven to its own height by a motor underneath. Height is all there is: no overhangs."
 msgstr "Elke pin wordt door een motor eronder naar zijn eigen hoogte gedreven. Hoogte is alles wat er is: geen overhangen."
 
+#: hall-1/drone-show
+#. Name of a piece.
+msgctxt "piece.drone-show.name"
+msgid "Drone light show"
+msgstr "Lichtshow met drones"
+
+#: hall-1/drone-show
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.drone-show.origin"
+msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
+msgstr "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 lieten Intel en Ars Electronica Futurelab 100 drones vliegen bij Hamburg, Duitsland"
+
+#: hall-1/drone-show
+#. Where this kind of display stands today.
+msgctxt "piece.drone-show.statusNote"
+msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
+msgstr "Een commerciële dienst. In 2024 stond het record op 10.197 drones, in Shenzhen."
+
+#: hall-1/drone-show
+#. First sentence of the label.
+msgctxt "piece.drone-show.lead"
+msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
+msgstr "Elke pixel is een klein toestel dat een lamp draagt en een vooraf geplande route vliegt."
+
+#: hall-1/drone-show
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.drone-show.how.1"
+msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
+msgstr "Elke drone volgt zijn eigen geplande route en schakelt zijn licht op vaste momenten. Satellietplaatsbepaling, vanaf de grond gecorrigeerd, houdt elke drone tot op centimeters op zijn geplande plek. Zo kunnen enkele honderden lichtpunten een figuur aan de hemel vasthouden en zich daarna herschikken tot de volgende figuur."
+
+#: hall-1/drone-show
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.drone-show.how.2"
+msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
+msgstr "Shows groeiden van 100 drones in 2015 tot 1.218 op de Olympische Winterspelen van 2018, en tot meer dan 10.000 tegen 2024."
+
+#: hall-1/drone-show
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.1"
+msgid "Makes a picture hundreds of metres across with no screen and no structure"
+msgstr "Maakt een beeld van honderden meters breed zonder scherm en zonder constructie"
+
+#: hall-1/drone-show
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.2"
+msgid "Is three-dimensional and visible from a whole city"
+msgstr "Is driedimensionaal en zichtbaar vanuit een hele stad"
+
+#: hall-1/drone-show
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.3"
+msgid "Is quieter and cleaner than fireworks, which it has started to replace"
+msgstr "Is stiller en schoner dan vuurwerk, dat het begint te vervangen"
+
+#: hall-1/drone-show
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.1"
+msgid "Has very few pixels: the record show had 10,197"
+msgstr "Heeft heel weinig pixels: de recordshow had er 10.197"
+
+#: hall-1/drone-show
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.2"
+msgid "Rain and strong wind cancel the show"
+msgstr "Regen en harde wind laten de show niet doorgaan"
+
+#: hall-1/drone-show
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.3"
+msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
+msgstr "Vliegt maar enkele minuten op elke accu, en de vloot heeft onderhoud nodig"
+
+#: hall-1/drone-show
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.drone-show.look"
+msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
+msgstr "Het model is een klein tafereel: een geschilderde hemel bij schemering, een opstijgraster op een veld en 300 toestellen. Ze schrijven de tijd binnen een ring en hergroeperen zich daarna tot een draaiende wereldbol. Zoom in om te zien dat elk lichtje onder een klein toestel met vier rotors hangt. Zet daarna het daglicht uit, want droneshows hebben het donker nodig."
+
+#: hall-1/drone-show
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.drone-show.fact"
+msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
+msgstr "De recordvlucht die bij de opening van de Olympische Winterspelen van 2018 werd getoond, was een vooraf gemaakte opname. Een live vlucht voor het publiek in het stadion was gepland en werd op het laatste moment geschrapt."
+
+#: hall-1/drone-show
+#. People section: what Horst Hörtner did. The names stand above this line.
+msgctxt "piece.drone-show.people.1"
+msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
+msgstr "Directeur van het Ars Electronica Futurelab in Linz. Zijn team en Intel lieten in november 2015 bij Hamburg 100 verlichte drones vliegen."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.night.label"
+msgid "Watch after dark"
+msgstr "Kijk na het donker"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.night.hint"
+msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
+msgstr "In het donker verdwijnen de toestellen, en alleen hun lampjes blijven over om de figuur te tekenen."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.field.label"
+msgid "Stand on the field"
+msgstr "Ga op het veld staan"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.field.hint"
+msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
+msgstr "Elk lichtpunt is een toestel op zijn eigen geplande route. Ze schrijven de tijd en hergroeperen zich dan tot een wereldbol."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.close.label"
+msgid "Fly up to one"
+msgstr "Vlieg naar een drone toe"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.close.hint"
+msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
+msgstr "Elk lichtje hangt onder een kleine quadcopter, die door satellietplaatsbepaling tot op centimeters op zijn plek blijft."
+
 #: hall-1/braille-display
 #. Name of a piece.
 msgctxt "piece.braille-display.name"
@@ -5424,132 +5550,6 @@ msgstr "Het binnenwerk van een braillecel, uit het octrooi van Oleg en Andree Tr
 msgctxt "piece.braille-display.media.patent-1.alt"
 msgid "Cross-section of a box: three upright rods pass through a stack of thin horizontal strips, with coiled wires entering at the left."
 msgstr "Doorsnede van een kastje: drie rechtopstaande staafjes gaan door een stapel dunne horizontale strips, met opgerolde draden die links binnenkomen."
-
-#: hall-1/drone-show
-#. Name of a piece.
-msgctxt "piece.drone-show.name"
-msgid "Drone light show"
-msgstr "Lichtshow met drones"
-
-#: hall-1/drone-show
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.drone-show.origin"
-msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
-msgstr "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 lieten Intel en Ars Electronica Futurelab 100 drones vliegen bij Hamburg, Duitsland"
-
-#: hall-1/drone-show
-#. Where this kind of display stands today.
-msgctxt "piece.drone-show.statusNote"
-msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
-msgstr "Een commerciële dienst. In 2024 stond het record op 10.197 drones, in Shenzhen."
-
-#: hall-1/drone-show
-#. First sentence of the label.
-msgctxt "piece.drone-show.lead"
-msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
-msgstr "Elke pixel is een klein toestel dat een lamp draagt en een vooraf geplande route vliegt."
-
-#: hall-1/drone-show
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.drone-show.how.1"
-msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
-msgstr "Elke drone volgt zijn eigen geplande route en schakelt zijn licht op vaste momenten. Satellietplaatsbepaling, vanaf de grond gecorrigeerd, houdt elke drone tot op centimeters op zijn geplande plek. Zo kunnen enkele honderden lichtpunten een figuur aan de hemel vasthouden en zich daarna herschikken tot de volgende figuur."
-
-#: hall-1/drone-show
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.drone-show.how.2"
-msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
-msgstr "Shows groeiden van 100 drones in 2015 tot 1.218 op de Olympische Winterspelen van 2018, en tot meer dan 10.000 tegen 2024."
-
-#: hall-1/drone-show
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.1"
-msgid "Makes a picture hundreds of metres across with no screen and no structure"
-msgstr "Maakt een beeld van honderden meters breed zonder scherm en zonder constructie"
-
-#: hall-1/drone-show
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.2"
-msgid "Is three-dimensional and visible from a whole city"
-msgstr "Is driedimensionaal en zichtbaar vanuit een hele stad"
-
-#: hall-1/drone-show
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.3"
-msgid "Is quieter and cleaner than fireworks, which it has started to replace"
-msgstr "Is stiller en schoner dan vuurwerk, dat het begint te vervangen"
-
-#: hall-1/drone-show
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.1"
-msgid "Has very few pixels: the record show had 10,197"
-msgstr "Heeft heel weinig pixels: de recordshow had er 10.197"
-
-#: hall-1/drone-show
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.2"
-msgid "Rain and strong wind cancel the show"
-msgstr "Regen en harde wind laten de show niet doorgaan"
-
-#: hall-1/drone-show
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.3"
-msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
-msgstr "Vliegt maar enkele minuten op elke accu, en de vloot heeft onderhoud nodig"
-
-#: hall-1/drone-show
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "Het model is een klein tafereel: een geschilderde hemel bij schemering, een opstijgraster op een veld en 300 toestellen. Ze schrijven de tijd binnen een ring en hergroeperen zich daarna tot een draaiende wereldbol. Zoom in om te zien dat elk lichtje onder een klein toestel met vier rotors hangt. Zet daarna het daglicht uit, want droneshows hebben het donker nodig."
-
-#: hall-1/drone-show
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.drone-show.fact"
-msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
-msgstr "De recordvlucht die bij de opening van de Olympische Winterspelen van 2018 werd getoond, was een vooraf gemaakte opname. Een live vlucht voor het publiek in het stadion was gepland en werd op het laatste moment geschrapt."
-
-#: hall-1/drone-show
-#. People section: what Horst Hörtner did. The names stand above this line.
-msgctxt "piece.drone-show.people.1"
-msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
-msgstr "Directeur van het Ars Electronica Futurelab in Linz. Zijn team en Intel lieten in november 2015 bij Hamburg 100 verlichte drones vliegen."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.night.label"
-msgid "Watch after dark"
-msgstr "Kijk na het donker"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.night.hint"
-msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
-msgstr "In het donker verdwijnen de toestellen, en alleen hun lampjes blijven over om de figuur te tekenen."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "Ga op het veld staan"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "Elk lichtpunt is een toestel op zijn eigen geplande route. Ze schrijven de tijd en hergroeperen zich dan tot een wereldbol."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.close.label"
-msgid "Fly up to one"
-msgstr "Vlieg naar een drone toe"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.close.hint"
-msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
-msgstr "Elk lichtje hangt onder een kleine quadcopter, die door satellietplaatsbepaling tot op centimeters op zijn plek blijft."
 
 #: hall-1/ferrofluid-display
 #. Name of a piece.
@@ -13525,6 +13525,144 @@ msgctxt "piece.head-mounted.media.patent-1.alt"
 msgid "Line drawings: a side view of a head with a lens against the eye and a cone-shaped tube behind it, and a box-shaped mask with two round eyepieces."
 msgstr "Lijntekeningen: een zijaanzicht van een hoofd met een lens tegen het oog en een kegelvormige buis erachter, en een doosvormig masker met twee ronde oculairs."
 
+#: hall-7/retinal-display
+#. Name of a piece.
+msgctxt "piece.retinal-display.name"
+msgid "Virtual retinal display"
+msgstr "Virtueel netvliesdisplay"
+
+#: hall-7/retinal-display
+#. Other names the piece goes by.
+msgctxt "piece.retinal-display.aka"
+msgid "Retinal scan display"
+msgstr "Netvliesscandisplay"
+
+#: hall-7/retinal-display
+#. The date of the piece, as its label gives it.
+msgctxt "piece.retinal-display.yearText"
+msgid "filed 1985, published 1986"
+msgstr "aangevraagd in 1985, gepubliceerd in 1986"
+
+#: hall-7/retinal-display
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.retinal-display.origin"
+msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
+msgstr "Kazuo Yoshinaka, NEC, Japan, in een octrooiaanvraag. Een vergelijkbaar systeem volgde vanaf 1991 aan de University of Washington"
+
+#: hall-7/retinal-display
+#. Where this kind of display stands today.
+msgctxt "piece.retinal-display.statusNote"
+msgid "A few products, including eyewear aimed at people with low vision."
+msgstr "Een paar producten, waaronder brillen bedoeld voor slechtziende mensen."
+
+#: hall-7/retinal-display
+#. First sentence of the label.
+msgctxt "piece.retinal-display.lead"
+msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
+msgstr "Er is geen scherm: een lichtbundel die door de pupil scant, tekent het beeld rechtstreeks op het netvlies, achter in het oog."
+
+#: hall-7/retinal-display
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.retinal-display.how.1"
+msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
+msgstr "Een bundel met weinig vermogen zwaait regel voor regel heen en weer, zoals de bundel in een beeldbuis, maar hij wijst het oog in. De ooglens is het laatste deel van de optiek. Het netvlies, de lichtgevoelige laag achter in het oog, is het scherm."
+
+#: hall-7/retinal-display
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.retinal-display.how.2"
+msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
+msgstr "Al het licht gaat het oog in, dus het display heeft heel weinig licht nodig, en het beeld kan toch helder genoeg zijn voor daglicht. Er is geen paneel om te verkleinen, dus de hardware kan piepklein zijn."
+
+#: hall-7/retinal-display
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.1"
+msgid "Is bright enough to show over a sunny scene"
+msgstr "Is helder genoeg om over een zonnige omgeving heen te tonen"
+
+#: hall-7/retinal-display
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.2"
+msgid "Needs only very small optics"
+msgstr "Heeft maar heel kleine optiek nodig"
+
+#: hall-7/retinal-display
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.3"
+msgid "Is sold as an aid for people with low vision"
+msgstr "Wordt verkocht als hulpmiddel voor slechtziende mensen"
+
+#: hall-7/retinal-display
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.1"
+msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
+msgstr "Kan het beeld verliezen als het oog beweegt, omdat de bundel door de pupil moet"
+
+#: hall-7/retinal-display
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.2"
+msgid "Has to stay far below the power that could harm the eye"
+msgstr "Moet ver onder het vermogen blijven dat het oog kan beschadigen"
+
+#: hall-7/retinal-display
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.3"
+msgid "Is hard to get right, and few products exist"
+msgstr "Is moeilijk goed te krijgen, en er bestaan weinig producten"
+
+#: hall-7/retinal-display
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.retinal-display.look"
+msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
+msgstr "Het model is een lesmodel van een oog, met een kwart weggesneden. Kijk in de opening. Eén bundel komt binnen door de pupil, en het beeld ontstaat regel voor regel op de achterwand van het oog. Het beeld staat op zijn kop, zoals elk beeld in een oog."
+
+#: hall-7/retinal-display
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.retinal-display.fact"
+msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
+msgstr "Al het licht dat een oog binnenkomt van een gewoon computerscherm op een bureau, is samen minder dan een miljoenste watt. Dat is weinig naast wat één lichtgevende diode kan leveren."
+
+#: hall-7/retinal-display
+#. People section: what Kazuo Yoshinaka did. The names stand above this line.
+msgctxt "piece.retinal-display.people.1"
+msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
+msgstr "In een Japanse octrooiaanvraag voor een display dat licht op het netvlies scant, in 1985 ingediend door NEC en in 1986 gepubliceerd, wordt de uitvinding op naam van Kazuo Yoshinaka gesteld."
+
+#: hall-7/retinal-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.retinal-display.view.retina.label"
+msgid "Look in at the retina"
+msgstr "Kijk naar het netvlies"
+
+#: hall-7/retinal-display
+#. Line shown while the visitor is at that place.
+msgctxt "piece.retinal-display.view.retina.hint"
+msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
+msgstr "Er is geen scherm. De bundel gaat door de pupil naar binnen en schildert het beeld op de achterwand van het oog, op zijn kop."
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-1.caption"
+msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
+msgstr "Een virtueel netvliesdisplay als blokschema, uit het octrooi van de University of Washington van 1995. Licht wordt gemoduleerd, dwars en omlaag gescand en het oog in gestuurd. De ooglens zelf focust het op het netvlies."
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-1.alt"
+msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
+msgstr "Blokschema’s: vakjes gemarkeerd met photon generator, modulator, scanner en projection optics leiden naar een tekening van een oog, met erboven een eye tracker. Een tweede schema voegt videoschakelingen toe."
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-2.caption"
+msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
+msgstr "Een van de scanners uit hetzelfde octrooi. Een gebogen spiegel op een blok piëzo-elektrisch materiaal laat de bundel de ene kant op zwaaien, en een tweede, draaiende spiegel de andere kant op. Samen tekenen ze een raster."
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-2.alt"
+msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
+msgstr "Perspectieftekening: een lichtbundel raakt de gebogen trede van een blok met het opschrift piezoelectric material, stijgt op naar een schuine vierkante spiegel en waaiert uit naar een gestippeld kader gemarkeerd met raster."
+
 #: hall-7/cave
 #. Name of a piece.
 msgctxt "piece.cave.name"
@@ -13677,6 +13815,18 @@ msgstr "De bronnen verdelen de eer verschillend. Het laboratorium schrijft het b
 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.room.label"
+msgid "Step into the room"
+msgstr "Stap de ruimte in"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.room.hint"
+msgid "This is how large it is: three metres each way, with a projection hall round it that is larger still."
+msgstr "Zo groot is hij echt: drie meter in elke richting, in een projectiezaal die nog groter is."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
 msgid "Take the figure's place"
 msgstr "Ga op de plek van de pop"
@@ -13689,18 +13839,6 @@ msgstr "Nu wordt het beeld voor jouw oog getekend. De wanden en de vloer sluiten
 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.beside.label"
-msgid "Stand beside the figure"
-msgstr "Ga naast de figuur staan"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.beside.hint"
-msgid "Only the figure's glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners."
-msgstr "Alleen de bril van de figuur wordt gevolgd, dus het beeld wordt voor zijn oog getekend. Van hieruit knikt de scène in de hoeken."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.behind.label"
 msgid "Go behind the wall"
 msgstr "Ga achter de wand"
@@ -13710,144 +13848,6 @@ msgstr "Ga achter de wand"
 msgctxt "piece.cave.view.behind.hint"
 msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
 msgstr "De projector werpt zijn beeld op een spiegel, die het naar de achterkant van het scherm leidt. Niemand binnen werpt een schaduw."
-
-#: hall-7/retinal-display
-#. Name of a piece.
-msgctxt "piece.retinal-display.name"
-msgid "Virtual retinal display"
-msgstr "Virtueel netvliesdisplay"
-
-#: hall-7/retinal-display
-#. Other names the piece goes by.
-msgctxt "piece.retinal-display.aka"
-msgid "Retinal scan display"
-msgstr "Netvliesscandisplay"
-
-#: hall-7/retinal-display
-#. The date of the piece, as its label gives it.
-msgctxt "piece.retinal-display.yearText"
-msgid "filed 1985, published 1986"
-msgstr "aangevraagd in 1985, gepubliceerd in 1986"
-
-#: hall-7/retinal-display
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.retinal-display.origin"
-msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
-msgstr "Kazuo Yoshinaka, NEC, Japan, in een octrooiaanvraag. Een vergelijkbaar systeem volgde vanaf 1991 aan de University of Washington"
-
-#: hall-7/retinal-display
-#. Where this kind of display stands today.
-msgctxt "piece.retinal-display.statusNote"
-msgid "A few products, including eyewear aimed at people with low vision."
-msgstr "Een paar producten, waaronder brillen bedoeld voor slechtziende mensen."
-
-#: hall-7/retinal-display
-#. First sentence of the label.
-msgctxt "piece.retinal-display.lead"
-msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
-msgstr "Er is geen scherm: een lichtbundel die door de pupil scant, tekent het beeld rechtstreeks op het netvlies, achter in het oog."
-
-#: hall-7/retinal-display
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.retinal-display.how.1"
-msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
-msgstr "Een bundel met weinig vermogen zwaait regel voor regel heen en weer, zoals de bundel in een beeldbuis, maar hij wijst het oog in. De ooglens is het laatste deel van de optiek. Het netvlies, de lichtgevoelige laag achter in het oog, is het scherm."
-
-#: hall-7/retinal-display
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.retinal-display.how.2"
-msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
-msgstr "Al het licht gaat het oog in, dus het display heeft heel weinig licht nodig, en het beeld kan toch helder genoeg zijn voor daglicht. Er is geen paneel om te verkleinen, dus de hardware kan piepklein zijn."
-
-#: hall-7/retinal-display
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.1"
-msgid "Is bright enough to show over a sunny scene"
-msgstr "Is helder genoeg om over een zonnige omgeving heen te tonen"
-
-#: hall-7/retinal-display
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.2"
-msgid "Needs only very small optics"
-msgstr "Heeft maar heel kleine optiek nodig"
-
-#: hall-7/retinal-display
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.3"
-msgid "Is sold as an aid for people with low vision"
-msgstr "Wordt verkocht als hulpmiddel voor slechtziende mensen"
-
-#: hall-7/retinal-display
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.1"
-msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
-msgstr "Kan het beeld verliezen als het oog beweegt, omdat de bundel door de pupil moet"
-
-#: hall-7/retinal-display
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.2"
-msgid "Has to stay far below the power that could harm the eye"
-msgstr "Moet ver onder het vermogen blijven dat het oog kan beschadigen"
-
-#: hall-7/retinal-display
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.3"
-msgid "Is hard to get right, and few products exist"
-msgstr "Is moeilijk goed te krijgen, en er bestaan weinig producten"
-
-#: hall-7/retinal-display
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.retinal-display.look"
-msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
-msgstr "Het model is een lesmodel van een oog, met een kwart weggesneden. Kijk in de opening. Eén bundel komt binnen door de pupil, en het beeld ontstaat regel voor regel op de achterwand van het oog. Het beeld staat op zijn kop, zoals elk beeld in een oog."
-
-#: hall-7/retinal-display
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.retinal-display.fact"
-msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
-msgstr "Al het licht dat een oog binnenkomt van een gewoon computerscherm op een bureau, is samen minder dan een miljoenste watt. Dat is weinig naast wat één lichtgevende diode kan leveren."
-
-#: hall-7/retinal-display
-#. People section: what Kazuo Yoshinaka did. The names stand above this line.
-msgctxt "piece.retinal-display.people.1"
-msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
-msgstr "In een Japanse octrooiaanvraag voor een display dat licht op het netvlies scant, in 1985 ingediend door NEC en in 1986 gepubliceerd, wordt de uitvinding op naam van Kazuo Yoshinaka gesteld."
-
-#: hall-7/retinal-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.retinal-display.view.retina.label"
-msgid "Look in at the retina"
-msgstr "Kijk naar het netvlies"
-
-#: hall-7/retinal-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.retinal-display.view.retina.hint"
-msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
-msgstr "Er is geen scherm. De bundel gaat door de pupil naar binnen en schildert het beeld op de achterwand van het oog, op zijn kop."
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-1.caption"
-msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
-msgstr "Een virtueel netvliesdisplay als blokschema, uit het octrooi van de University of Washington van 1995. Licht wordt gemoduleerd, dwars en omlaag gescand en het oog in gestuurd. De ooglens zelf focust het op het netvlies."
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-1.alt"
-msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
-msgstr "Blokschema’s: vakjes gemarkeerd met photon generator, modulator, scanner en projection optics leiden naar een tekening van een oog, met erboven een eye tracker. Een tweede schema voegt videoschakelingen toe."
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-2.caption"
-msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
-msgstr "Een van de scanners uit hetzelfde octrooi. Een gebogen spiegel op een blok piëzo-elektrisch materiaal laat de bundel de ene kant op zwaaien, en een tweede, draaiende spiegel de andere kant op. Samen tekenen ze een raster."
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-2.alt"
-msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
-msgstr "Perspectieftekening: een lichtbundel raakt de gebogen trede van een blok met het opschrift piezoelectric material, stijgt op naar een schuine vierkante spiegel en waaiert uit naar een gestippeld kader gemarkeerd met raster."
 
 #: hall-7/head-up
 #. Name of a piece.

@@ -58,17 +58,17 @@ msgctxt "piece.shape-display.weekly"
 msgid "A wave of rising pins rolls a real ball across the table."
 msgstr "핀이 물결처럼 솟아오르며 진짜 공을 탁자 반대편으로 굴려 보냅니다."
 
-#: hall-1/braille-display
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.braille-display.weekly"
-msgid "One line of moving dots can carry a whole book."
-msgstr "움직이는 점 한 줄로 책 한 권을 다 읽을 수 있습니다."
-
 #: hall-1/drone-show
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.drone-show.weekly"
 msgid "The drones had already landed when TV viewers saw them open the 2018 Winter Olympics."
 msgstr "시청자들이 TV로 2018년 동계 올림픽 개막을 장식한 드론을 봤을 때 드론은 이미 착륙한 뒤였습니다."
+
+#: hall-1/braille-display
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.braille-display.weekly"
+msgid "One line of moving dots can carry a whole book."
+msgstr "움직이는 점 한 줄로 책 한 권을 다 읽을 수 있습니다."
 
 #: hall-1/ferrofluid-display
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -424,17 +424,17 @@ msgctxt "piece.head-mounted.weekly"
 msgid "The headset distorts the picture so the lens can straighten it out."
 msgstr "헤드셋은 렌즈를 거쳐 바로 보이도록 미리 영상을 일그러뜨립니다."
 
-#: hall-7/cave
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.cave.weekly"
-msgid "Take the figure's place and the corners of the room disappear."
-msgstr "인형 자리에 서면 방의 모서리가 사라집니다."
-
 #: hall-7/retinal-display
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.retinal-display.weekly"
 msgid "The last lens in this display is the one inside your eye."
 msgstr "이 화면의 마지막 렌즈는 여러분의 눈 속에 있습니다."
+
+#: hall-7/cave
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.cave.weekly"
+msgid "Take the figure's place and the corners of the room disappear."
+msgstr "인형 자리에 서면 방의 모서리가 사라집니다."
 
 #: hall-7/head-up
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.

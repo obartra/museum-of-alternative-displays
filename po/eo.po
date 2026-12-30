@@ -5275,6 +5275,132 @@ msgctxt "piece.shape-display.view.pins.hint"
 msgid "Every pin is driven to its own height by a motor underneath. Height is all there is: no overhangs."
 msgstr "Ĉiun stifton motoro sube puŝas al ĝia propra alto. Alto estas ĉio: neniaj superpendaĵoj."
 
+#: hall-1/drone-show
+#. Name of a piece.
+msgctxt "piece.drone-show.name"
+msgid "Drone light show"
+msgstr "Drona lumspektaklo"
+
+#: hall-1/drone-show
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.drone-show.origin"
+msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
+msgstr "Marshmallow Laser Feast, Meet Your Creator, Cannes. En 2015 Intel kaj Ars Electronica Futurelab flugigis 100 dronojn apud Hamburgo, Germanio"
+
+#: hall-1/drone-show
+#. Where this kind of display stands today.
+msgctxt "piece.drone-show.statusNote"
+msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
+msgstr "Komerca servo. En 2024 la rekordo estis 10 197 dronoj, en Ŝenĵeno."
+
+#: hall-1/drone-show
+#. First sentence of the label.
+msgctxt "piece.drone-show.lead"
+msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
+msgstr "Ĉiu bildero estas malgranda flugaparato, kiu portas lampon kaj flugas laŭ vojo planita anticipe."
+
+#: hall-1/drone-show
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.drone-show.how.1"
+msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
+msgstr "Ĉiu drono sekvas sian propran planitan itineron kaj ŝaltas sian lumon en difinitaj momentoj. Satelita pozicidifino, korektata de la tero, tenas ĉiun dronon je kelkaj centimetroj de ĝia planita loko. Kelkcent lumpunktoj povas tial teni figuron en la ĉielo kaj poste rearanĝiĝi en la sekvan figuron."
+
+#: hall-1/drone-show
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.drone-show.how.2"
+msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
+msgstr "La spektakloj kreskis de 100 dronoj en 2015 al 1 218 ĉe la Vintraj Olimpikoj de 2018, kaj al pli ol 10 000 ĝis 2024."
+
+#: hall-1/drone-show
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.1"
+msgid "Makes a picture hundreds of metres across with no screen and no structure"
+msgstr "Faras bildon larĝan je centoj da metroj, sen ekrano kaj sen ia konstruo"
+
+#: hall-1/drone-show
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.2"
+msgid "Is three-dimensional and visible from a whole city"
+msgstr "Estas tridimensia kaj videbla el tuta urbo"
+
+#: hall-1/drone-show
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.good.3"
+msgid "Is quieter and cleaner than fireworks, which it has started to replace"
+msgstr "Estas pli kvieta kaj pli pura ol artfajraĵoj, kiujn ĝi komencis anstataŭi"
+
+#: hall-1/drone-show
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.1"
+msgid "Has very few pixels: the record show had 10,197"
+msgstr "Havas tre malmultajn bilderojn: la rekorda spektaklo havis 10 197"
+
+#: hall-1/drone-show
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.2"
+msgid "Rain and strong wind cancel the show"
+msgstr "Pluvo kaj forta vento nuligas la spektaklon"
+
+#: hall-1/drone-show
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.drone-show.bad.3"
+msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
+msgstr "Flugas nur kelkajn minutojn per ĉiu baterio, kaj la aro bezonas prizorgon"
+
+#: hall-1/drone-show
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.drone-show.look"
+msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
+msgstr "La modelo estas malgranda sceno: pentrita ĉielo en krepusko, startkrado sur kampo kaj 300 flugaparatoj. Ili skribas la horon ene de ringo, poste regrupiĝas en turniĝantan globon. Zomu por vidi, ke ĉiu lumo pendas sub malgranda flugaparato kun kvar rotoroj. Poste malŝaltu la taglumon, ĉar dronaj spektakloj bezonas mallumon."
+
+#: hall-1/drone-show
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.drone-show.fact"
+msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
+msgstr "La rekorda flugo montrita ĉe la malfermo de la Vintraj Olimpikoj de 2018 estis registraĵo farita anticipe. Viva flugo por la publiko en la stadiono estis planita kaj poste nuligita en la lasta minuto."
+
+#: hall-1/drone-show
+#. People section: what Horst Hörtner did. The names stand above this line.
+msgctxt "piece.drone-show.people.1"
+msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
+msgstr "Direktoro de Ars Electronica Futurelab en Linz. Lia teamo kaj Intel flugigis 100 lumajn dronojn apud Hamburgo en novembro 2015."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.night.label"
+msgid "Watch after dark"
+msgstr "Rigardi post mallumiĝo"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.night.hint"
+msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
+msgstr "En mallumo la flugiloj malaperas, kaj restas nur iliaj lampoj por desegni la figuron."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.field.label"
+msgid "Stand on the field"
+msgstr "Stari sur la kampo"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.field.hint"
+msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
+msgstr "Ĉiu lumpunkto estas flugaparato sur propra planita itinero. Ili skribas la horon, poste regrupiĝas en globon."
+
+#: hall-1/drone-show
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.drone-show.view.close.label"
+msgid "Fly up to one"
+msgstr "Flugi ĝis unu el ili"
+
+#: hall-1/drone-show
+#. Line shown while the visitor is at that place.
+msgctxt "piece.drone-show.view.close.hint"
+msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
+msgstr "Ĉiu lumo pendas sub malgranda kvarrotora drono, tenata je kelkaj centimetroj de sia loko per satelita pozicidifino."
+
 #: hall-1/braille-display
 #. Name of a piece.
 msgctxt "piece.braille-display.name"
@@ -5430,132 +5556,6 @@ msgstr "La mekanismo de brajla ĉelo, el la patento de Oleg kaj Andree Tretiakof
 msgctxt "piece.braille-display.media.patent-1.alt"
 msgid "Cross-section of a box: three upright rods pass through a stack of thin horizontal strips, with coiled wires entering at the left."
 msgstr "Sekco de skatolo: tri vertikalaj stangoj trairas stakon de maldikaj horizontalaj strioj, kun volvitaj dratoj enirantaj de maldekstre."
-
-#: hall-1/drone-show
-#. Name of a piece.
-msgctxt "piece.drone-show.name"
-msgid "Drone light show"
-msgstr "Drona lumspektaklo"
-
-#: hall-1/drone-show
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.drone-show.origin"
-msgid "Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany"
-msgstr "Marshmallow Laser Feast, Meet Your Creator, Cannes. En 2015 Intel kaj Ars Electronica Futurelab flugigis 100 dronojn apud Hamburgo, Germanio"
-
-#: hall-1/drone-show
-#. Where this kind of display stands today.
-msgctxt "piece.drone-show.statusNote"
-msgid "A commercial service. In 2024 the record was 10,197 drones, in Shenzhen."
-msgstr "Komerca servo. En 2024 la rekordo estis 10 197 dronoj, en Ŝenĵeno."
-
-#: hall-1/drone-show
-#. First sentence of the label.
-msgctxt "piece.drone-show.lead"
-msgid "Every pixel is a small aircraft that carries a lamp and flies a path planned in advance."
-msgstr "Ĉiu bildero estas malgranda flugaparato, kiu portas lampon kaj flugas laŭ vojo planita anticipe."
-
-#: hall-1/drone-show
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.drone-show.how.1"
-msgid "Each drone follows its own planned route and switches its light at set moments. Satellite positioning, corrected from the ground, keeps every drone within centimetres of its planned place. Several hundred points of light can therefore hold a figure in the sky and then rearrange into the next figure."
-msgstr "Ĉiu drono sekvas sian propran planitan itineron kaj ŝaltas sian lumon en difinitaj momentoj. Satelita pozicidifino, korektata de la tero, tenas ĉiun dronon je kelkaj centimetroj de ĝia planita loko. Kelkcent lumpunktoj povas tial teni figuron en la ĉielo kaj poste rearanĝiĝi en la sekvan figuron."
-
-#: hall-1/drone-show
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.drone-show.how.2"
-msgid "Shows grew from 100 drones in 2015 to 1,218 at the 2018 Winter Olympics, and to more than 10,000 by 2024."
-msgstr "La spektakloj kreskis de 100 dronoj en 2015 al 1 218 ĉe la Vintraj Olimpikoj de 2018, kaj al pli ol 10 000 ĝis 2024."
-
-#: hall-1/drone-show
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.1"
-msgid "Makes a picture hundreds of metres across with no screen and no structure"
-msgstr "Faras bildon larĝan je centoj da metroj, sen ekrano kaj sen ia konstruo"
-
-#: hall-1/drone-show
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.2"
-msgid "Is three-dimensional and visible from a whole city"
-msgstr "Estas tridimensia kaj videbla el tuta urbo"
-
-#: hall-1/drone-show
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.good.3"
-msgid "Is quieter and cleaner than fireworks, which it has started to replace"
-msgstr "Estas pli kvieta kaj pli pura ol artfajraĵoj, kiujn ĝi komencis anstataŭi"
-
-#: hall-1/drone-show
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.1"
-msgid "Has very few pixels: the record show had 10,197"
-msgstr "Havas tre malmultajn bilderojn: la rekorda spektaklo havis 10 197"
-
-#: hall-1/drone-show
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.2"
-msgid "Rain and strong wind cancel the show"
-msgstr "Pluvo kaj forta vento nuligas la spektaklon"
-
-#: hall-1/drone-show
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.drone-show.bad.3"
-msgid "Flies for only minutes on each battery, and the fleet needs maintenance"
-msgstr "Flugas nur kelkajn minutojn per ĉiu baterio, kaj la aro bezonas prizorgon"
-
-#: hall-1/drone-show
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "La modelo estas malgranda sceno: pentrita ĉielo en krepusko, startkrado sur kampo kaj 300 flugaparatoj. Ili skribas la horon ene de ringo, poste regrupiĝas en turniĝantan globon. Zomu por vidi, ke ĉiu lumo pendas sub malgranda flugaparato kun kvar rotoroj. Poste malŝaltu la taglumon, ĉar dronaj spektakloj bezonas mallumon."
-
-#: hall-1/drone-show
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.drone-show.fact"
-msgid "The record flight shown at the opening of the 2018 Winter Olympics was a recording made in advance. A live flight for the crowd in the stadium was planned and then cancelled at the last minute."
-msgstr "La rekorda flugo montrita ĉe la malfermo de la Vintraj Olimpikoj de 2018 estis registraĵo farita anticipe. Viva flugo por la publiko en la stadiono estis planita kaj poste nuligita en la lasta minuto."
-
-#: hall-1/drone-show
-#. People section: what Horst Hörtner did. The names stand above this line.
-msgctxt "piece.drone-show.people.1"
-msgid "Director of the Ars Electronica Futurelab in Linz. His team and Intel flew 100 lit drones near Hamburg in November 2015."
-msgstr "Direktoro de Ars Electronica Futurelab en Linz. Lia teamo kaj Intel flugigis 100 lumajn dronojn apud Hamburgo en novembro 2015."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.night.label"
-msgid "Watch after dark"
-msgstr "Rigardi post mallumiĝo"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.night.hint"
-msgid "After dark the aircraft vanish, and only their lamps are left to draw the figure."
-msgstr "En mallumo la flugiloj malaperas, kaj restas nur iliaj lampoj por desegni la figuron."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "Stari sur la kampo"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "Ĉiu lumpunkto estas flugaparato sur propra planita itinero. Ili skribas la horon, poste regrupiĝas en globon."
-
-#: hall-1/drone-show
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.close.label"
-msgid "Fly up to one"
-msgstr "Flugi ĝis unu el ili"
-
-#: hall-1/drone-show
-#. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.close.hint"
-msgid "Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning."
-msgstr "Ĉiu lumo pendas sub malgranda kvarrotora drono, tenata je kelkaj centimetroj de sia loko per satelita pozicidifino."
 
 #: hall-1/ferrofluid-display
 #. Name of a piece.
@@ -13531,6 +13531,144 @@ msgctxt "piece.head-mounted.media.patent-1.alt"
 msgid "Line drawings: a side view of a head with a lens against the eye and a cone-shaped tube behind it, and a box-shaped mask with two round eyepieces."
 msgstr "Liniaj desegnaĵoj: flanka vido de kapo kun lenso ĉe la okulo kaj konusforma tubo malantaŭ ĝi, kaj skatolforma masko kun du rondaj okularioj."
 
+#: hall-7/retinal-display
+#. Name of a piece.
+msgctxt "piece.retinal-display.name"
+msgid "Virtual retinal display"
+msgstr "Virtuala retina vidigilo"
+
+#: hall-7/retinal-display
+#. Other names the piece goes by.
+msgctxt "piece.retinal-display.aka"
+msgid "Retinal scan display"
+msgstr "Vidigilo per retina skanado"
+
+#: hall-7/retinal-display
+#. The date of the piece, as its label gives it.
+msgctxt "piece.retinal-display.yearText"
+msgid "filed 1985, published 1986"
+msgstr "petita 1985, publikigita 1986"
+
+#: hall-7/retinal-display
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.retinal-display.origin"
+msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
+msgstr "Kazuo Yoshinaka, NEC, Japanio, en patentpeto. Simila sistemo sekvis ĉe la Universitato de Vaŝingtonio ekde 1991"
+
+#: hall-7/retinal-display
+#. Where this kind of display stands today.
+msgctxt "piece.retinal-display.statusNote"
+msgid "A few products, including eyewear aimed at people with low vision."
+msgstr "Kelkaj produktoj, inkluzive de okulvitroj por homoj kun malforta vidkapablo."
+
+#: hall-7/retinal-display
+#. First sentence of the label.
+msgctxt "piece.retinal-display.lead"
+msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
+msgstr "Ne estas ekrano: lumfasko skanata tra la pupilo desegnas la bildon rekte sur la retino, ĉe la fundo de la okulo."
+
+#: hall-7/retinal-display
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.retinal-display.how.1"
+msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
+msgstr "Malforta fasko balaas linion post linio, kiel la fasko en bildotubo, sed ĝi direktiĝas en la okulon. La lenso de la okulo estas la lasta parto de la optiko. La retino, la lumsentema tavolo ĉe la fundo de la okulo, estas la ekrano."
+
+#: hall-7/retinal-display
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.retinal-display.how.2"
+msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
+msgstr "La tuta lumo iras en la okulon, do la vidigilo bezonas tre malmulte da lumo, kaj la bildo tamen povas esti sufiĉe hela por taglumo. Ne estas panelo por malgrandigi, do la aparataro povas esti eta."
+
+#: hall-7/retinal-display
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.1"
+msgid "Is bright enough to show over a sunny scene"
+msgstr "Estas sufiĉe hela por esti videbla super suna sceno"
+
+#: hall-7/retinal-display
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.2"
+msgid "Needs only very small optics"
+msgstr "Bezonas nur tre malgrandan optikon"
+
+#: hall-7/retinal-display
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.good.3"
+msgid "Is sold as an aid for people with low vision"
+msgstr "Estas vendata kiel helpilo por homoj kun malforta vidkapablo"
+
+#: hall-7/retinal-display
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.1"
+msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
+msgstr "Povas perdi la bildon, kiam la okulo moviĝas, ĉar la fasko devas eniri la pupilon"
+
+#: hall-7/retinal-display
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.2"
+msgid "Has to stay far below the power that could harm the eye"
+msgstr "Devas resti multe sub la povumo, kiu povus damaĝi la okulon"
+
+#: hall-7/retinal-display
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.retinal-display.bad.3"
+msgid "Is hard to get right, and few products exist"
+msgstr "Estas malfacile farebla ĝuste, kaj malmultaj produktoj ekzistas"
+
+#: hall-7/retinal-display
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.retinal-display.look"
+msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
+msgstr "La modelo estas instrua modelo de okulo, kun kvarono fortranĉita. Rigardu en la tranĉon. Unu fasko eniras tra la pupilo, kaj la bildo formiĝas linion post linio sur la malantaŭa muro de la okulo. La bildo estas renversita, kiel ĉiu bildo ene de okulo."
+
+#: hall-7/retinal-display
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.retinal-display.fact"
+msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
+msgstr "La tuta lumo, kiu eniras okulon el ordinara labortabla ekrano, sumiĝas al malpli ol milionono de vato. Tio estas malmulte kompare kun tio, kion unu lum-eliganta diodo povas liveri."
+
+#: hall-7/retinal-display
+#. People section: what Kazuo Yoshinaka did. The names stand above this line.
+msgctxt "piece.retinal-display.people.1"
+msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
+msgstr "Nomita kiel inventinto en japana patentpeto pri vidigilo, kiu skanas lumon sur la retinon, prezentita de NEC en 1985 kaj publikigita en 1986."
+
+#: hall-7/retinal-display
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.retinal-display.view.retina.label"
+msgid "Look in at the retina"
+msgstr "Rigardi enen al la retino"
+
+#: hall-7/retinal-display
+#. Line shown while the visitor is at that place.
+msgctxt "piece.retinal-display.view.retina.hint"
+msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
+msgstr "Ne estas ekrano. La fasko eniras tra la pupilo kaj pentras la bildon sur la malantaŭan muron de la okulo, renversite."
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-1.caption"
+msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
+msgstr "La virtuala retina vidigilo kiel blokdiagramo, el la patento de la Universitato de Vaŝingtonio de 1995. Lumo estas modulata, skanata laŭlarĝe kaj malsupren, kaj sendata en la okulon. La lenso de la okulo mem fokusas ĝin sur la retinon."
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-1.alt"
+msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
+msgstr "Blokdiagramoj: skatoloj markitaj photon generator, modulator, scanner kaj projection optics kondukas al desegnaĵo de okulo, kun okulspurilo supre. Dua diagramo aldonas videajn cirkvitojn."
+
+#: hall-7/retinal-display
+#. Caption of a picture or film from an archive.
+msgctxt "piece.retinal-display.media.patent-2.caption"
+msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
+msgstr "Unu el la skaniloj en la sama patento. Kurba spegulo sur bloko de piezoelektra materialo balaas la faskon en unu direkto, kaj dua, turniĝanta spegulo balaas ĝin en la alia. Kune ili desegnas rastrumon."
+
+#: hall-7/retinal-display
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.retinal-display.media.patent-2.alt"
+msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
+msgstr "Perspektiva desegnaĵo: lumfasko trafas la kurban ŝtupon de bloko markita piezoelectric material, leviĝas al klinita kvadrata spegulo, kaj disvastiĝas al streketita kadro markita raster."
+
 #: hall-7/cave
 #. Name of a piece.
 msgctxt "piece.cave.name"
@@ -13683,6 +13821,18 @@ msgstr "La fontoj dividas la meriton malsame. La laboratorio atribuas al Sandin 
 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.cave.view.room.label"
+msgid "Step into the room"
+msgstr "Eniru la ĉambron"
+
+#: hall-7/cave
+#. Line shown while the visitor is at that place.
+msgctxt "piece.cave.view.room.hint"
+msgid "This is how large it is: three metres each way, with a projection hall round it that is larger still."
+msgstr "Tiel granda ĝi estas: tri metroj en ĉiu direkto, ene de projekcia halo ankoraŭ pli granda."
+
+#: hall-7/cave
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
 msgid "Take the figure's place"
 msgstr "Preni ĝian lokon"
@@ -13695,18 +13845,6 @@ msgstr "Nun la bildo estas desegnata por via okulo. La muroj kaj la planko kuni�
 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cave.view.beside.label"
-msgid "Stand beside the figure"
-msgstr "Staru apud la figuro"
-
-#: hall-7/cave
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cave.view.beside.hint"
-msgid "Only the figure's glasses are tracked, so the picture is drawn for its eye. From here the scene bends at the corners."
-msgstr "Nur la okulvitroj de la figuro estas sekvataj, do la bildo estas desegnita por ĝia okulo. De ĉi tie la sceno kurbiĝas en la anguloj."
-
-#: hall-7/cave
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.behind.label"
 msgid "Go behind the wall"
 msgstr "Iri malantaŭ la muron"
@@ -13716,144 +13854,6 @@ msgstr "Iri malantaŭ la muron"
 msgctxt "piece.cave.view.behind.hint"
 msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
 msgstr "La projekciilo ĵetas sian bildon al spegulo, kiu alidirektas ĝin al la dorso de la ekrano. Neniu interne ĵetas ombron."
-
-#: hall-7/retinal-display
-#. Name of a piece.
-msgctxt "piece.retinal-display.name"
-msgid "Virtual retinal display"
-msgstr "Virtuala retina vidigilo"
-
-#: hall-7/retinal-display
-#. Other names the piece goes by.
-msgctxt "piece.retinal-display.aka"
-msgid "Retinal scan display"
-msgstr "Vidigilo per retina skanado"
-
-#: hall-7/retinal-display
-#. The date of the piece, as its label gives it.
-msgctxt "piece.retinal-display.yearText"
-msgid "filed 1985, published 1986"
-msgstr "petita 1985, publikigita 1986"
-
-#: hall-7/retinal-display
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.retinal-display.origin"
-msgid "Kazuo Yoshinaka, NEC, Japan, in a patent application. A similar system followed at the University of Washington from 1991"
-msgstr "Kazuo Yoshinaka, NEC, Japanio, en patentpeto. Simila sistemo sekvis ĉe la Universitato de Vaŝingtonio ekde 1991"
-
-#: hall-7/retinal-display
-#. Where this kind of display stands today.
-msgctxt "piece.retinal-display.statusNote"
-msgid "A few products, including eyewear aimed at people with low vision."
-msgstr "Kelkaj produktoj, inkluzive de okulvitroj por homoj kun malforta vidkapablo."
-
-#: hall-7/retinal-display
-#. First sentence of the label.
-msgctxt "piece.retinal-display.lead"
-msgid "There is no screen: a beam of light scanned through the pupil draws the picture directly on the retina, at the back of the eye."
-msgstr "Ne estas ekrano: lumfasko skanata tra la pupilo desegnas la bildon rekte sur la retino, ĉe la fundo de la okulo."
-
-#: hall-7/retinal-display
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.retinal-display.how.1"
-msgid "A low-power beam sweeps line by line, like the beam in a picture tube, but it points into the eye. The lens of the eye is the last part of the optics. The retina, the light-sensitive layer at the back of the eye, is the screen."
-msgstr "Malforta fasko balaas linion post linio, kiel la fasko en bildotubo, sed ĝi direktiĝas en la okulon. La lenso de la okulo estas la lasta parto de la optiko. La retino, la lumsentema tavolo ĉe la fundo de la okulo, estas la ekrano."
-
-#: hall-7/retinal-display
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.retinal-display.how.2"
-msgid "All of the light goes into the eye, so the display needs very little light, and the picture can still be bright enough for daylight. There is no panel to shrink, so the hardware can be tiny."
-msgstr "La tuta lumo iras en la okulon, do la vidigilo bezonas tre malmulte da lumo, kaj la bildo tamen povas esti sufiĉe hela por taglumo. Ne estas panelo por malgrandigi, do la aparataro povas esti eta."
-
-#: hall-7/retinal-display
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.1"
-msgid "Is bright enough to show over a sunny scene"
-msgstr "Estas sufiĉe hela por esti videbla super suna sceno"
-
-#: hall-7/retinal-display
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.2"
-msgid "Needs only very small optics"
-msgstr "Bezonas nur tre malgrandan optikon"
-
-#: hall-7/retinal-display
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.good.3"
-msgid "Is sold as an aid for people with low vision"
-msgstr "Estas vendata kiel helpilo por homoj kun malforta vidkapablo"
-
-#: hall-7/retinal-display
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.1"
-msgid "Can lose the picture when the eye moves, because the beam must enter the pupil"
-msgstr "Povas perdi la bildon, kiam la okulo moviĝas, ĉar la fasko devas eniri la pupilon"
-
-#: hall-7/retinal-display
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.2"
-msgid "Has to stay far below the power that could harm the eye"
-msgstr "Devas resti multe sub la povumo, kiu povus damaĝi la okulon"
-
-#: hall-7/retinal-display
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.retinal-display.bad.3"
-msgid "Is hard to get right, and few products exist"
-msgstr "Estas malfacile farebla ĝuste, kaj malmultaj produktoj ekzistas"
-
-#: hall-7/retinal-display
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.retinal-display.look"
-msgid "The model is a classroom model of an eye, with a quarter cut away. Look into the cut. One beam enters through the pupil, and the picture forms line by line on the back wall of the eye. The picture is upside down, as every image inside an eye is."
-msgstr "La modelo estas instrua modelo de okulo, kun kvarono fortranĉita. Rigardu en la tranĉon. Unu fasko eniras tra la pupilo, kaj la bildo formiĝas linion post linio sur la malantaŭa muro de la okulo. La bildo estas renversita, kiel ĉiu bildo ene de okulo."
-
-#: hall-7/retinal-display
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.retinal-display.fact"
-msgid "All the light that enters an eye from an ordinary desktop screen amounts to less than a millionth of a watt. That is small beside what one light-emitting diode can supply."
-msgstr "La tuta lumo, kiu eniras okulon el ordinara labortabla ekrano, sumiĝas al malpli ol milionono de vato. Tio estas malmulte kompare kun tio, kion unu lum-eliganta diodo povas liveri."
-
-#: hall-7/retinal-display
-#. People section: what Kazuo Yoshinaka did. The names stand above this line.
-msgctxt "piece.retinal-display.people.1"
-msgid "Named as inventor on a Japanese patent application for a display that scans light onto the retina, filed by NEC in 1985 and published in 1986."
-msgstr "Nomita kiel inventinto en japana patentpeto pri vidigilo, kiu skanas lumon sur la retinon, prezentita de NEC en 1985 kaj publikigita en 1986."
-
-#: hall-7/retinal-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.retinal-display.view.retina.label"
-msgid "Look in at the retina"
-msgstr "Rigardi enen al la retino"
-
-#: hall-7/retinal-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.retinal-display.view.retina.hint"
-msgid "There is no screen. The beam goes in through the pupil and paints the picture on the back wall of the eye, upside down."
-msgstr "Ne estas ekrano. La fasko eniras tra la pupilo kaj pentras la bildon sur la malantaŭan muron de la okulo, renversite."
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-1.caption"
-msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
-msgstr "La virtuala retina vidigilo kiel blokdiagramo, el la patento de la Universitato de Vaŝingtonio de 1995. Lumo estas modulata, skanata laŭlarĝe kaj malsupren, kaj sendata en la okulon. La lenso de la okulo mem fokusas ĝin sur la retinon."
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-1.alt"
-msgid "Block diagrams: boxes marked photon generator, modulator, scanner and projection optics lead to a drawing of an eye, with an eye tracker above. A second diagram adds video circuits."
-msgstr "Blokdiagramoj: skatoloj markitaj photon generator, modulator, scanner kaj projection optics kondukas al desegnaĵo de okulo, kun okulspurilo supre. Dua diagramo aldonas videajn cirkvitojn."
-
-#: hall-7/retinal-display
-#. Caption of a picture or film from an archive.
-msgctxt "piece.retinal-display.media.patent-2.caption"
-msgid "One of the scanners in the same patent. A curved mirror on a block of piezoelectric material sweeps the beam one way, and a second, turning mirror sweeps it the other. Together they draw a raster."
-msgstr "Unu el la skaniloj en la sama patento. Kurba spegulo sur bloko de piezoelektra materialo balaas la faskon en unu direkto, kaj dua, turniĝanta spegulo balaas ĝin en la alia. Kune ili desegnas rastrumon."
-
-#: hall-7/retinal-display
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.retinal-display.media.patent-2.alt"
-msgid "Perspective drawing: a light beam strikes the curved step of a block labelled piezoelectric material, rises to a tilted square mirror, and fans out to a dashed frame marked raster."
-msgstr "Perspektiva desegnaĵo: lumfasko trafas la kurban ŝtupon de bloko markita piezoelectric material, leviĝas al klinita kvadrata spegulo, kaj disvastiĝas al streketita kadro markita raster."
 
 #: hall-7/head-up
 #. Name of a piece.

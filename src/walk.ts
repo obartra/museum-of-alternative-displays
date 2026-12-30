@@ -106,11 +106,11 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       const stops = tr.stops.map((id) => plan.placeOf(id)).filter((p) => !!p);
       if (!stops.length) return '';
       // as on the floor: each trail has its own place in front of a block, so that two that stop there lie side by side
-      const spur = (p: plan.Place) => p.x + tr.spur, end = (p: plan.Place) => p.z - p.side * (plan.BLOCK / 2 + 0.34);
+      const spur = (p: plan.Place) => p.x + tr.spur, end = (p: plan.Place) => (p.room ? plan.ROW : p.z) - p.side * (plan.BLOCK / 2 + 0.34);
       const d = `M${plan.DOOR.x} ${tr.lane}H${Math.max(...stops.map(spur))}` + stops.map((p) => `M${spur(p)} ${tr.lane}V${end(p)}`).join('');
       return `<path class="walk__trail walk__trail--under" data-trail="${tr.id}" d="${d}"/><path class="walk__trail" data-trail="${tr.id}" d="${d}" stroke="${tr.colour}"/><path class="walk__trail walk__stops" data-trail="${tr.id}" d="${stops.map((p) => `M${spur(p)} ${end(p)}h0`).join('')}" stroke="${tr.colour}"/>`;
     }).join('')}
-    ${plan.places.map((p) => `<rect class="walk__block" data-piece="${p.id}" x="${p.x - plan.BLOCK / 2}" y="${p.z - plan.BLOCK / 2}" width="${plan.BLOCK}" height="${plan.BLOCK}" fill="${INK[p.hall] ?? '#ffffff'}"><title>${names[p.id]}</title></rect>`).join('')}
+    ${plan.places.map((p) => `<rect class="walk__block" data-piece="${p.id}" x="${p.x - plan.BLOCK / 2}" y="${(p.room ? plan.ROW : p.z) - plan.BLOCK / 2}" width="${plan.BLOCK}" height="${plan.BLOCK}" fill="${INK[p.hall] ?? '#ffffff'}"><title>${names[p.id]}</title></rect>`).join('')}
   </svg>
   <span class="walk__me" id="walk-me" aria-hidden="true"><svg viewBox="-10 -10 20 20" focusable="false"><path d="M9 0L-7 7.5L-3.5 0L-7 -7.5Z"/></svg></span>
 </div>

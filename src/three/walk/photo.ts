@@ -5,6 +5,7 @@ import { Engine } from '../engine';
 import { THREE } from '../kit';
 import { builders } from '../models';
 import { Gallery, type GalleryOptions } from './gallery';
+import { lensReady } from '../lens';
 import * as plan from './plan';
 import { seat, shed } from '../pool';
 import { CARD, SHEET, VIEWS, cutout } from './stands';
@@ -63,6 +64,7 @@ export async function shoot(id: string, day: boolean): Promise<[string, number |
   const L = day ? 1 : 0, r = g.renderer, anchor = g.stands.models.children[p.no];
   const b = make();
   seat(b);
+  await lensReady();
   anchor.add(b.root);
   anchor.updateMatrixWorld(true);
 

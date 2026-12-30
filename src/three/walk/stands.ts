@@ -3,7 +3,7 @@ import { THREE, ownLamps, type Built } from '../kit';
 import { builders } from '../models';
 import { seat, shed, type Made, type Pool } from '../pool';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
-import { BLOCK, FLOOR, places, type Place } from './plan';
+import { BLOCK, FLOOR, HALF, places, type Place } from './plan';
 import { glows } from './glows';
 import type { Sign } from './hall';
 
@@ -54,6 +54,12 @@ class Quads {
 }
 
 const VERT = /* glsl */ 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+/** The largest parts of a model that have no lamp in them. */
+function unlit(o: THREE.Object3D): THREE.Object3D[] {
+  let lamp = false; o.traverse((c) => { lamp ||= !!(c as THREE.Light).isLight; });
+  return lamp ? o.children.flatMap(unlit) : [o];
+}
+
 /**
  * A cut-out is two pictures side by side: the piece as it shows against black, and beside it how much of
  * what is behind it the piece hides. Kept apart like this, a glow can add its light to the hall and hide nothing.
@@ -157,11 +163,12 @@ export class Stands {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3();
     const UPRIGHT = new THREE.Vector3(0, 1, 0), flat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 
-    // the blocks, as in the single room: cast concrete, and a steel plate floating a finger's width above
+    // the blocks, as in the single room: cast concrete, and a steel plate floating a finger's width above. A piece with a room of its own has none
+    const blocks = places.filter((p) => !p.room);
     const cast = once('fair', () => fairFaced(21, BLOCK, tall));
     const many = (geo: THREE.BufferGeometry, mat: THREE.Material, y: number, shadows = true) => {
-      const im = new THREE.InstancedMesh(geo, mat, n);
-      places.forEach((p, i) => im.setMatrixAt(i, m4.compose(at.set(p.x, y, p.z), q.setFromAxisAngle(UPRIGHT, p.side < 0 ? 0 : Math.PI), one)));
+      const im = new THREE.InstancedMesh(geo, mat, blocks.length);
+      blocks.forEach((p, i) => im.setMatrixAt(i, m4.compose(at.set(p.x, y, p.z), q.setFromAxisAngle(UPRIGHT, p.side < 0 ? 0 : Math.PI), one)));
       im.instanceMatrix.needsUpdate = true; im.castShadow = im.receiveShadow = shadows; im.frustumCulled = false;
       this.group.add(im);
       return im;
@@ -170,8 +177,8 @@ export class Stands {
     many(new THREE.BoxGeometry(2.0, 0.014, 2.0), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 1 }), TOP - 0.023, false);
     many(new RoundedBoxGeometry(2.1, 0.016, 2.1, 1, 0.004), new THREE.MeshStandardMaterial({ color: 0x2a2e32, roughness: 0.4, metalness: 0.55 }), TOP - 0.008);
     // the darkening of the floor where a block meets it
-    const patch = contact(3.2, 3.2, 0, 0, 0.42), under = new THREE.InstancedMesh(patch.geometry, patch.material, n);
-    places.forEach((p, i) => under.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.0015, p.z), flat, one)));
+    const patch = contact(3.2, 3.2, 0, 0, 0.42), under = new THREE.InstancedMesh(patch.geometry, patch.material, blocks.length);
+    blocks.forEach((p, i) => under.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.0015, p.z), flat, one)));
     under.instanceMatrix.needsUpdate = true; under.frustumCulled = false;
     this.group.add(under);
 
@@ -190,8 +197,10 @@ export class Stands {
     const face = new THREE.Vector3();
     places.forEach((p, i) => {
       const s = o.signs[p.hall - 1], turn = p.side < 0 ? 0 : Math.PI, u = (p.hall - 1) / o.signs.length;
+      // that of a room hangs on the wall beside the way in, to the left of whoever comes, at the height of the eyes. To the right are the portraits
+      if (p.room) labels.add(face.set(p.x + p.room.gate / 2 + 0.72, FLOOR + 1.55, HALF - 0.012), Math.PI, 0.94, PLATE, (i % COLS) / COLS, 1 - (Math.floor(i / COLS) + 1) / ROWS, ((i % COLS) + 1) / COLS, 1 - Math.floor(i / COLS) / ROWS);
       // on the face towards the aisle and on the one behind, as the single room has them
-      for (const [fx, fz, ry] of [[-0.55, 1.1004, 0], [0.55, -1.1004, Math.PI]] as const) {
+      else for (const [fx, fz, ry] of [[-0.55, 1.1004, 0], [0.55, -1.1004, Math.PI]] as const) {
         numerals.add(face.set(fx, TOP - 0.03 - 0.51 * tall, fz).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.36, 0.45, u, 0, u + 1 / o.signs.length, 1);
         labels.add(face.set(-fx * 0.92, TOP - 0.07 - PLATE / 2, fz * 1.004).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.94, PLATE, (i % COLS) / COLS, 1 - (Math.floor(i / COLS) + 1) / ROWS, ((i % COLS) + 1) / COLS, 1 - Math.floor(i / COLS) / ROWS);
       }
@@ -236,8 +245,8 @@ export class Stands {
       const pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(5.4, 4.2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), lit.length);
       const tint = new THREE.Color();
       lit.forEach((p, i) => {
-        // in front of the block, on its aisle side
-        pools.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.006, p.z - p.side * (BLOCK / 2 + 0.75)), flat, one));
+        // in front of the block, on its aisle side, or before the doorway of its room
+        pools.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.006, p.room ? HALF - 1.5 : p.z - p.side * (BLOCK / 2 + 0.75)), flat, one));
         pools.setColorAt(i, tint.setHex(glows[p.id]));
       });
       pools.instanceMatrix.needsUpdate = true; pools.instanceColor!.needsUpdate = true; pools.frustumCulled = false; pools.visible = false; pools.renderOrder = 1;
@@ -366,6 +375,7 @@ export class Stands {
   /** Put a model on its block, at the moment of its own time that it had come to. `now`: at once, where there is no picture for it to come up from. */
   private stand(s: Stand, m: Made, now: boolean): void {
     s.built = m.built; s.state = 'live'; s.born = this.since - m.t;
+    m.built.house?.(!!s.place.room);
     s.anchor.add(m.built.root);
     const bringing = ownLamps(m.built.root);
     if (bringing) this.lamp(bringing);
@@ -377,7 +387,7 @@ export class Stands {
     const built = s.built!, bringing = ownLamps(built.root);
     if (bringing) this.unlamp(bringing);
     s.anchor.remove(built.root); s.built = undefined; s.state = 'still'; s.fade = 1; this.stale = true;
-    built.root.visible = true;
+    built.root.visible = true; built.house?.(false);
     return { built, t: this.since - s.born };
   }
 
@@ -392,6 +402,22 @@ export class Stands {
   }
   /** How far the model of this piece is into its own time. */
   clockOf(id: string): number | undefined { const s = this.byId.get(id); return s?.built && this.since - s.born; }
+  /** Let the models that draw pictures of their own do so, before the one they are seen in. */
+  before(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera): void { for (const s of this.stands) if (s.built?.before && s.built.root.visible) s.built.before(renderer, scene, camera); }
+  /**
+   * Leave the models that `hidden` names out of the next picture. The answer brings them back. A model's lamps stay,
+   * since every surface of the hall is made ready for the number of lamps there is.
+   */
+  screen(hidden: (p: Place) => boolean): () => void {
+    const gone: THREE.Object3D[] = [];
+    for (const s of this.stands) {
+      const root = s.built?.root; if (!root?.visible || !hidden(s.place)) continue;
+      const parts = (root.userData.dark ??= unlit(root)) as THREE.Object3D[];
+      for (const o of parts) if (o.visible) { o.visible = false; gone.push(o); }
+    }
+    return () => { for (const o of gone) o.visible = true; };
+  }
+
   /** Hand the model of this piece over to the room of a single piece. */
   give(id: string): Made | undefined { const s = this.byId.get(id); return s?.built ? this.lift(s) : undefined; }
   /** Someone comes back to a piece whose model is made: it is on its block when they arrive. */
@@ -435,7 +461,8 @@ export class Stands {
   /** Which pieces should be models now: the nearest few. One that already runs is kept a little longer than its distance earns. */
   private choose(focus: { x: number; z: number }): void {
     const REACH = 17;
-    for (const s of this.stands) s.dist = Math.hypot(s.place.x - focus.x, s.place.z - focus.z);
+    // a room is as near as its doorway, and nothing is nearer than the room one is in
+    for (const s of this.stands) s.dist = Math.hypot(s.place.x - focus.x, s.place.room ? Math.max(0, HALF - focus.z) * 0.6 : s.place.z - focus.z);
     const order = [...this.stands].sort((a, b) => (a.dist - (a.state === 'live' ? 2.5 : 0)) - (b.dist - (b.state === 'live' ? 2.5 : 0)));
     const wanted = new Set(order.slice(0, this.o.cap).filter((s) => s.dist < REACH + (s.state === 'live' ? 2.5 : 0)));
     for (const s of this.stands) {
@@ -487,7 +514,8 @@ export class Stands {
       if (s.state === 'leaving' && s.fade === 1) this.drop(s);
       const aside = !!v.close && s.place.id !== v.close.id && this.between(s.place, v);
       if (aside !== s.aside) { s.aside = aside; this.stale = true; busy = true; }
-      const show = has && s.fade > 0 && !aside;
+      // no picture can stand in for a room: until its piece is there, it is dark
+      const show = has && s.fade > 0 && !aside && !s.place.room;
       s.card.visible = show; s.shade.visible = show && !s.built;
       if (s.built) {
         s.built.root.visible = s.fade < 1 && !aside;
@@ -539,7 +567,9 @@ export class Stands {
   strikes(id: string, ray: THREE.Raycaster): boolean {
     const s = this.byId.get(id);
     if (!s?.built || s.state !== 'live') return true;
-    const p = s.place, block = new THREE.Box3(new THREE.Vector3(p.x - BLOCK / 2, FLOOR, p.z - BLOCK / 2), new THREE.Vector3(p.x + BLOCK / 2, TOP, p.z + BLOCK / 2));
+    const p = s.place;
+    if (p.room) return true;
+    const block = new THREE.Box3(new THREE.Vector3(p.x - BLOCK / 2, FLOOR, p.z - BLOCK / 2), new THREE.Vector3(p.x + BLOCK / 2, TOP, p.z + BLOCK / 2));
     if (ray.ray.intersectsBox(block)) return true;
     // a line or a cloud of points is not struck by coming within a metre of it, which is what the rule would otherwise be
     const was = { line: ray.params.Line.threshold, points: ray.params.Points.threshold };

@@ -94,21 +94,6 @@ export const h1: Piece[] = [
     sources: [src('lab', 'inFORM, Tangible Media Group', 'http://tangible.media.mit.edu/project/inform/'), src('paper', 'inFORM: Dynamic Physical Affordances and Constraints through Shape and Object Actuation', 'https://trackr-media.tangiblemedia.org/publishedmedia/Papers/527-inFORM%20Dynamic%20Physical%20Affordances/Published/PDF')],
   },
   {
-    id: 'braille-display', hall: 1, name: 'Refreshable braille display',
-    year: 1974, yearText: 'French application 1974, United States patent 1977', origin: 'Oleg and Andrée Tretiakoff, France: braille dots raised by piezoelectric reeds. The firm of Klaus Peter Schönherr built a braille terminal in use in Germany from 1976',
-    status: 'production', statusNote: 'In daily use. Still expensive, because every dot is a separate moving part that must survive years of touch.',
-    principle: 'moves', needs: ['daylight'],
-    lead: 'This display is read by touch: rows of pins rise and fall to spell a line of braille.',
-    how: [
-      'Under each dot is a thin piezoelectric reed that bends under a voltage. Its free end lifts a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line.',
-      'It is the only piece in the collection that needs no light at all.',
-    ],
-    good: ['Works in complete darkness and in full sun', 'Is silent, private and precise', 'Rewrites its one line again and again, so that line can carry a whole book'],
-    bad: ['Costs a lot for every cell', 'Usually shows one line at a time, so it has no page layout and no graphics', 'Is mechanical, and the fingers that read it wear it out'],
-    look: 'The model spells the time as braille writes it: first the sign that announces numbers, then the digits, with that sign repeated after each colon. Watch the cells on the right, which change every second.',
-    sources: [wiki('Refreshable_Braille_display', 'Refreshable braille display'), wiki('History_of_display_technology', 'History of display technology'), src('patent', 'Tretiakoff and Tretiakoff, US patent 4,044,350', 'https://patents.google.com/patent/US4044350'), src('archive', 'A Brief History of the Refreshable Braille Display, American Printing House for the Blind', 'https://aph.org/blog/blindness-history-basics-a-brief-history-of-the-refreshable-braille-display/')],
-  },
-  {
     id: 'drone-show', hall: 1, name: 'Drone light show',
     year: 2012, origin: 'Marshmallow Laser Feast, Meet Your Creator, Cannes. In 2015 Intel and Ars Electronica Futurelab flew 100 drones near Hamburg, Germany',
     status: 'production', statusNote: 'A commercial service. In 2024 the record was 10,197 drones, in Shenzhen.',
@@ -122,6 +107,21 @@ export const h1: Piece[] = [
     bad: ['Has very few pixels: the record show had 10,197', 'Rain and strong wind cancel the show', 'Flies for only minutes on each battery, and the fleet needs maintenance'],
     look: 'The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark.',
     sources: [wiki('Drone_art', 'Drone art'), src('press', 'KMel Robotics Uses Vicon System for Live Robotic Light Show, Computer Graphics World (2012)', 'https://cgw.com/Press-Center/Web-Exclusives/2012/KMel-Robotics-Uses-Vicon-System-for-Live-Robotic.aspx'), src('maker', 'Meet your creator (2012), Memo Akten', 'https://www.memo.tv/?p=73172'), src('lab', 'Drone 100: A World Record with 100 Points, Ars Electronica', 'https://ars.electronica.art/aeblog/?p=20615')],
+  },
+  {
+    id: 'braille-display', hall: 1, name: 'Refreshable braille display',
+    year: 1974, yearText: 'French application 1974, United States patent 1977', origin: 'Oleg and Andrée Tretiakoff, France: braille dots raised by piezoelectric reeds. The firm of Klaus Peter Schönherr built a braille terminal in use in Germany from 1976',
+    status: 'production', statusNote: 'In daily use. Still expensive, because every dot is a separate moving part that must survive years of touch.',
+    principle: 'moves', needs: ['daylight'],
+    lead: 'This display is read by touch: rows of pins rise and fall to spell a line of braille.',
+    how: [
+      'Under each dot is a thin piezoelectric reed that bends under a voltage. Its free end lifts a round-tipped pin through a hole. A cell has eight pins, and a typical display has 40 or 80 cells in a single line.',
+      'It is the only piece in the collection that needs no light at all.',
+    ],
+    good: ['Works in complete darkness and in full sun', 'Is silent, private and precise', 'Rewrites its one line again and again, so that line can carry a whole book'],
+    bad: ['Costs a lot for every cell', 'Usually shows one line at a time, so it has no page layout and no graphics', 'Is mechanical, and the fingers that read it wear it out'],
+    look: 'The model spells the time as braille writes it: first the sign that announces numbers, then the digits, with that sign repeated after each colon. Watch the cells on the right, which change every second.',
+    sources: [wiki('Refreshable_Braille_display', 'Refreshable braille display'), wiki('History_of_display_technology', 'History of display technology'), src('patent', 'Tretiakoff and Tretiakoff, US patent 4,044,350', 'https://patents.google.com/patent/US4044350'), src('archive', 'A Brief History of the Refreshable Braille Display, American Printing House for the Blind', 'https://aph.org/blog/blindness-history-basics-a-brief-history-of-the-refreshable-braille-display/')],
   },
   {
     id: 'ferrofluid-display', hall: 1, name: "Ferrofluid display", year: 1976, origin: "IBM, USA",

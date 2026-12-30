@@ -313,8 +313,8 @@ export class Gallery {
     const at = out(this.spotAt.copy(look.camera.position)), to = out(this.spotTo.copy(look.target));
     this.quat.copy(look.camera.quaternion); if (turn) this.quat.premultiply(this.own.set(0, 1, 0, 0));
     // the walls and the roof stop the camera: it comes in along its own line of sight, with a lens that much wider
-    const bay = plan.bayOf(c.place.hall), pull = (a: number, b: number, lo: number, hi: number) => (b > hi ? (hi - a) / (b - a) : b < lo ? (lo - a) / (b - a) : 1);
-    const k = Math.max(0.05, Math.min(pull(to.x, at.x, bay.from + plan.WALL / 2 + SHY, bay.to - plan.WALL / 2 - SHY), pull(to.z, at.z, -plan.HALF + SHY, plan.HALF - SHY), pull(to.y, at.y, -Infinity, plan.FLOOR + 6 - SHY)));
+    const own = c.place.room, bay = own ? { from: own.x0 - plan.WALL / 2, to: own.x1 + plan.WALL / 2 } : plan.bayOf(c.place.hall), pull = (a: number, b: number, lo: number, hi: number) => (b > hi ? (hi - a) / (b - a) : b < lo ? (lo - a) / (b - a) : 1);
+    const k = Math.max(0.05, Math.min(pull(to.x, at.x, bay.from + plan.WALL / 2 + SHY, bay.to - plan.WALL / 2 - SHY), pull(to.z, at.z, own ? own.z0 + SHY : -plan.HALF + SHY, (own ? own.z1 : plan.HALF) - SHY), pull(to.y, at.y, -Infinity, plan.FLOOR + (own ? own.high : 6) - SHY)));
     at.sub(to).multiplyScalar(k).add(to);
     let lens = Math.min(half(look.camera) / k, Math.max(half(look.camera), 0.75)), near = look.camera.near;
     if (c.t < 1) {
@@ -354,8 +354,16 @@ export class Gallery {
   /** Work out which hall the visitor is in and which piece, if any, they are standing in front of. */
   private locate(): void {
     const hall = plan.bayAt(this.x).hall, fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw);
-    let piece: plan.Place | undefined, best = 0;
-    for (const p of plan.places) {
+    // in a room of its own a piece is all round the visitor, wherever they look
+    const room = plan.roomAt(this.x, this.z);
+    let piece = room && plan.placeOf(room.id), best = 0;
+    if (!piece) for (const p of plan.places) {
+      if (p.room) {
+        // seen from the hall it is what lies behind its doorway
+        const dx = p.room.x - this.x, dz = plan.HALF - this.z, d = Math.hypot(dx, dz), facing = (dx * fx + dz * fz) / d;
+        if (d < 5.6 && Math.abs(dx) < 1.7 && facing > 0.7 && facing - d * 0.02 > best) { best = facing - d * 0.02; piece = p; }
+        continue;
+      }
       if (p.hall !== hall && Math.abs(p.x - this.x) > 3) continue;
       const dx = p.x - this.x, dz = p.z - this.z, d = Math.hypot(dx, dz);
       // in front of it means on its aisle side, near enough, and looking its way. Once there, a little more is forgiven
@@ -575,7 +583,7 @@ export class Gallery {
     this.stir();
     if (portrait) this.goPiece(portrait.piece);
     // the piece one already stands in front of: a closer look. Any other: go and stand in front of it
-    else if (hit.piece) { if (hit.piece.id === this.here.piece && !this.glide && this.o.onLook) this.o.onLook(hit.piece.id); else this.goPiece(hit.piece.id); }
+    else if (hit.piece) { if (hit.piece.id === this.here.piece && !this.glide && this.o.onLook && (!hit.piece.room || plan.roomAt(this.x, this.z))) this.o.onLook(hit.piece.id); else this.goPiece(hit.piece.id); }
     else if (hit.floor) {
       const [x, z] = hit.floor, far = Math.hypot(x - this.x, z - this.z);
       // arrive looking the way one came, unless it was only a step
@@ -797,18 +805,61 @@ export class Gallery {
     this.hall.follow(this.eye);
     (this.scene.background as THREE.Color).set(OUTSIDE).multiplyScalar(0.02 + 0.98 * L);
     // shadows: when something has come or gone, and now and then for whatever is moving on a block
-    const every = (this.o.lite && !this.close) || xr ? 9 : 2;
+    // and seen from a room, which shows a strip of the hall at most, no oftener than on a phone
+    this.eye.setFromMatrixPosition(cam.matrixWorld);
+    const room = xr ? undefined : plan.roomAt(this.eye.x, this.eye.z), every = (this.o.lite && !this.close) || xr || room ? 9 : 2, maps = this.renderer.shadowMap;
     // or when the sun has moved on: on a phone the shadows follow it in steps, and end where it ends
-    if (this.moved && (!this.daylight.turning || this.moved >= (this.o.lite || xr ? 4 : 1))) { this.renderer.shadowMap.needsUpdate = true; this.moved = 0; }
-    if (this.stands.stale || (alive && ++this.frames % every === 0)) { this.renderer.shadowMap.needsUpdate = true; this.stands.stale = false; }
+    if ((this.moved && (!this.daylight.turning || this.moved >= (this.o.lite || xr ? 4 : 1))) || this.stands.stale || (alive && ++this.frames % every === 0)) { this.late = true; this.moved = 0; this.stands.stale = false; }
+    maps.needsUpdate = this.late;
+    // the pictures that models draw of the hall are drawn from elsewhere, and what the floor mirrors is only right for the visitor
+    this.hall.reflect(false); this.stands.before(this.renderer, this.scene, cam); this.hall.reflect(!xr);
+    // from a room most of the hall is not drawn, and its shadows would be wrong without what throws them: they are drawn first, on their own.
+    // Where the hall is out of sight altogether they wait until one looks at it again
+    this.late = !!room && maps.needsUpdate && !this.doorway(cam, room);
+    if (room && maps.needsUpdate && !this.late) { this.renderer.setRenderTarget(this.speck); this.renderer.render(this.scene, this.blind); this.renderer.setRenderTarget(null); }
+    if (this.late) maps.needsUpdate = false;
     this.eyeful(cam);
     this.cost = performance.now() - t0; this.drew = true;
   }
 
+  /** Whether the shadows in the hall still have to be brought up to date. */
+  private late = false;
+  /** An eye that looks away from everything, and one dot for it to be drawn on: with it only the shadows are drawn. */
+  private blind = new THREE.PerspectiveCamera(1, 1, 0.1, 1).rotateX(Math.PI / 2).translateZ(-900); private speck = new THREE.WebGLRenderTarget(1, 1);
+  /** Whether the visitor is in a room and does not see its doorway. */
+  private shut = false;
+  private sight = new THREE.Frustum(); private toSight = new THREE.Matrix4(); private gap = new THREE.Box3();
+  /**
+   * A wall stands between the hall and its rooms, which the graphics card knows nothing of. From a room only what is behind
+   * its doorway is drawn of the hall, and from the hall a room only where its doorway is in sight. The answer puts all back.
+   */
+  private screen(cam: THREE.PerspectiveCamera): (() => void) | undefined {
+    this.shut = false;
+    if (!plan.rooms.length) return undefined;
+    const e = this.eye.setFromMatrixPosition(cam.matrixWorld), here = plan.roomAt(e.x, e.z);
+    this.sighted(cam);
+    if (!here) return this.stands.screen((p) => !!p.room && !this.open(p.room));
+    const door = this.doorway(cam, here);
+    this.shut = !door;
+    const models = this.stands.screen((p) => p.room !== here && (!door || !!p.room || !plan.through(here, e.x, e.z, p.x, p.z, 1.9)));
+    if (door) return models;
+    this.hall.shell.visible = this.stands.group.visible = false;
+    return () => { models(); this.hall.shell.visible = this.stands.group.visible = true; };
+  }
+
+  private sighted(cam: THREE.PerspectiveCamera): void { this.sight.setFromProjectionMatrix(this.toSight.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); }
+  /** Whether the doorway of a room is in the picture that was last asked about. */
+  private open(c: plan.Chamber): boolean { this.gap.min.set(c.x - c.gate / 2, plan.FLOOR, plan.HALF - 0.1); this.gap.max.set(c.x + c.gate / 2, plan.FLOOR + c.gateHigh, c.z0 + 0.1); return this.sight.intersectsBox(this.gap); }
+  /** The same for one who stands in that room, or in its doorway. */
+  private doorway(cam: THREE.PerspectiveCamera, here: plan.Chamber): boolean { this.sighted(cam); return cam.matrixWorld.elements[14] < here.z0 + 0.3 || this.open(here); }
+
   /** Draw the hall for one eye: what the floor mirrors for it, the picture, and over that what there still is of the view that was left. */
   private eyeful(cam: THREE.PerspectiveCamera): void {
-    if (!this.vr?.active) this.hall.prepare?.(this.renderer, this.scene, cam, !this.daylight.turning);
+    const xr = !!this.vr?.active, back = xr ? undefined : this.screen(cam);
+    // in a room whose doorway is out of sight, nothing of the hall is drawn, and nothing in its floor
+    if (!xr && !this.shut) this.hall.prepare?.(this.renderer, this.scene, cam, !this.daylight.turning);
     this.renderer.render(this.scene, cam);
+    back?.();
     const l = this.glide?.lean;
     if (l && !this.vr?.active) this.leaving.over(this.renderer, l.k, l.by);
   }

@@ -1,4 +1,6 @@
 import type { Built } from '../kit';
+import * as board from './board';
+import * as drones from './drones';
 import * as h1 from './h1';
 import * as h2 from './h2';
 import * as h3 from './h3';
@@ -7,18 +9,21 @@ import * as h4b from './h4b';
 import * as h5 from './h5';
 import * as h6 from './h6';
 import * as h7 from './h7';
-import * as h7b from './h7b';
+import * as room from './cave';
+import * as ghost from './ghost';
+import * as obscura from './obscura';
+import * as shadows from './shadows';
 
 /** One builder per piece id. CI fails if a piece in the data has no entry here. */
 export const builders: Record<string, () => Built> = {
-  'split-flap': h1.splitFlap,
+  'split-flap': board.splitFlap,
   'flip-disc': h1.flipDisc,
   'water-curtain': h1.waterCurtain,
   'mechanical-television': h1.nipkow,
   'kinetic-mirror': h1.kineticMirror,
   'shape-display': h1.shapeDisplay,
   'braille-display': h1.braille,
-  'drone-show': h1.droneShow,
+  'drone-show': drones.droneShow,
   'ferrofluid-display': h1.ferrofluidDisplay,
   'cathode-ray-tube': h2.crt,
   'colour-wheel-television': h2.colourWheel,
@@ -39,8 +44,8 @@ export const builders: Record<string, () => Built> = {
   'thin-film-el': h3.tfel,
   'transparent-display': h3.transparent,
   'flexible-display': h3.flexible,
-  'camera-obscura': h4b.cameraObscura,
-  'shadow-play': h4b.shadowPlay,
+  'camera-obscura': obscura.cameraObscura,
+  'shadow-play': shadows.shadowPlay,
   'magic-lantern': h4b.magicLantern,
   'liquid-crystal': h4.lcd,
   'hidden-lcd': h4.hiddenLcd,
@@ -59,7 +64,7 @@ export const builders: Record<string, () => Built> = {
   'interferometric-modulator': h5.imod,
   'electrochromic': h5.electrochromic,
   'photochromic-paint': h5.photochromicPaint,
-  'peppers-ghost': h6.peppersGhost,
+  'peppers-ghost': ghost.peppersGhost,
   'lancework': h6.lancework,
   'fog-screen': h6.fogScreen,
   'illusion-transmitter': h6.illusionTransmitter,
@@ -78,7 +83,7 @@ export const builders: Record<string, () => Built> = {
   'holography': h7.hologram,
   'reflection-hologram': h7.reflectionHologram,
   'head-mounted': h7.hmd,
-  'cave': h7b.cave,
+  'cave': room.cave,
   'retinal-display': h7.retinal,
   'head-up': h7.hud,
 };
