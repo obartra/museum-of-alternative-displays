@@ -1,5 +1,6 @@
 import { halls } from '../../data/halls';
 import { inHall } from '../../data/pieces';
+import { LARGE, plinthOf, type Plinth } from '../plinths';
 
 /**
  * The plan of the museum, in metres, with nothing drawn in it: where the walls stand, where each piece
@@ -16,7 +17,8 @@ export const EYE = 1.6;
 export const PITCH = 4.4;
 /** Half the width of the hall, and how far each row of blocks stands from its centre line. */
 export const HALF = 6.3, ROW = 3.3;
-export const BLOCK = 2.2;
+/** The largest block. The others are in plinths.ts. */
+export const BLOCK = LARGE.w;
 /** The wall between two halls: how thick, and how wide and high the doorway in it. A doorway, so that each hall is a room of its own. */
 export const WALL = 0.4, GATE = 3, GATE_H = 3.3;
 /** A window: three panes between two piers. A pier stands behind every block and takes every cross wall. */
@@ -33,6 +35,8 @@ export interface Place {
   z: number;
   /** -1 stands by the windows and faces north. +1 stands by the blind wall and faces south. Both face the aisle. */
   side: -1 | 1;
+  /** What it stands on, and how much higher or lower its top is than that of the largest block, which every model is built for. */
+  plinth: Plinth; rise: number;
   /** The room this piece has to itself. It has no block in the hall, only the way in. */
   room?: Chamber;
 }
@@ -99,8 +103,8 @@ export const rooms: Chamber[] = [];
         const z = HALF + WALL + r.front;
         const turned = ([a, b, c, d]: RoomPlan['core']): RoomPlan['core'] => [at - b, at - a, z - d, z - c];
         rooms.push({ id: p.id, x: at, gate: r.gate, gateHigh: r.gateHigh, x0: at - r.right, x1: at - r.left, z0: HALF + WALL, z1: z - r.back, high: r.high, core: turned(r.core), solid: r.solid.map(turned) });
-        places.push({ id: p.id, hall: h.id, no: no++, x: at, z, side, room: rooms[rooms.length - 1] });
-      } else places.push({ id: p.id, hall: h.id, no: no++, x: at, z: side * ROW, side });
+        places.push({ id: p.id, hall: h.id, no: no++, x: at, z, side, plinth: LARGE, rise: 0, room: rooms[rooms.length - 1] });
+      } else { const plinth = plinthOf(p.id); places.push({ id: p.id, hall: h.id, no: no++, x: at, z: side * ROW, side, plinth, rise: plinth.h - LARGE.h }); }
     });
     bays.push({ hall: h.id, from, to });
     x = to;
@@ -134,6 +138,16 @@ export const arrival = (hall: number): { x: number; z: number; yaw: number; pitc
 };
 /** How far across the hall the middle of a piece is: of its block, or of what there is to be seen in its room. */
 export const middleOf = (p: Place): number => (p.room ? (p.room.core[2] + p.room.core[3]) / 2 : p.z);
+/** How far back one stands from a piece, where `back` is how far that is from the largest block: as near as the size of it asks for, with room for a body before it. */
+export const backFrom = (p: Place, back: number): number => Math.max(p.plinth.w / 2 + (p.plinth.w < 0.6 ? 0.52 : 0.62), (back * p.plinth.seen) / LARGE.w);
+/** How far one stands from a piece on the largest block, in a window of this shape: far enough for the piece to fit across it, and for the name plate under it to be in the picture. `half` is half of the height that the lens takes in, at one metre. */
+export const backIn = (half: number, aspect: number): number => Math.min(4.9, Math.max(3.3, 0.4 + 1.25 / (half * aspect), 1.1 + 0.85 / Math.tan(Math.max(0.1, Math.atan(half) - 0.05))));
+/** How much closer whoever stands before a small thing looks at it, and at nothing round it: as many times nearer as makes the thing and its name fill the picture. */
+export function heed(p: Place, half: number, aspect: number): number {
+  if (!p.plinth.fills) return 1;
+  const far = Math.hypot(backFrom(p, backIn(half, aspect)), p.plinth.h + p.plinth.aim - EYE);
+  return Math.min(1.7, Math.max(1, Math.min((2 * half * far) / p.plinth.fills, (2 * half * aspect * (far - p.plinth.w * 0.3)) / p.plinth.w)));
+}
 /** The place to stand to look at a piece, `back` metres from the middle of its block, on the aisle side. A piece with a room is looked at from inside it. */
 export const standing = (p: Place, back: number): { x: number; z: number; yaw: number } => {
   let d = back;
@@ -176,8 +190,7 @@ export function blocked(x: number, z: number, r = BODY): boolean {
   if (x < r || x > LENGTH - r) return true;
   if (Math.abs(z) > HALF - r) return shutIn(x, z, r);
   for (const w of walls) if (Math.abs(x - w) < WALL / 2 + r && Math.abs(z) > GATE / 2 - r) return true;
-  const reach = BLOCK / 2 + r;
-  for (const p of places) if (!p.room && Math.abs(x - p.x) < reach && Math.abs(z - p.z) < reach) return true;
+  for (const p of places) { const reach = p.plinth.w / 2 + r; if (!p.room && Math.abs(x - p.x) < reach && Math.abs(z - p.z) < reach) return true; }
   return false;
 }
 

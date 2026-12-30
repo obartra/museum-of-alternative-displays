@@ -1,7 +1,8 @@
 import { G, M, NOISE, Swarm, beam, glows, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
 import { underItself } from '../lens';
 import { crafted, fuse } from '../craft';
-import { realSize, toScale } from '../scale';
+import { plinthOf } from '../plinths';
+import { inHand, realSize, toScale } from '../scale';
 import { breadboard, feet, jewel, post, screws, vents } from '../parts';
 import { bigTime, dotMatrix, now } from '../../sims/draw';
 
@@ -227,7 +228,7 @@ export function pov(): Built {
       }
       s.tex.needsUpdate = true;
     },
-  }), 0.42 / 1.96);
+  }), 0.42 / 1.96, plinthOf('persistence-of-vision'));
 }
 
 const helix: V3[] = [];
@@ -286,7 +287,7 @@ export function sweptVolume(): Built {
   fuse(root, [spin], false);
   const col = new THREE.Color();
   // the dome of the Perspecta is 25 cm across
-  return underItself(crafted({
+  return inHand(crafted({
     root, views: { round: { at: [0, 1.2, 3], to: [0, 0.8, 0], fov: 34, play: 0.3, walk: { period: 30, round: true } }, dome: { at: [0.95, 1.25, 1.55], to: [0, 0.9, 0], fov: 30 }, speed: { at: [0, 1.2, 3], to: [0, 0.8, 0], fov: 34 } }, inDark: 'glows', glow: 0x8fd0ff, view: [24, 14],
     update: ({ t, view }) => {
       // at its real rate the screen turns many times a second: it blurs into a faint disc, and every point it
@@ -302,7 +303,7 @@ export function sweptVolume(): Built {
       });
       vox.flush();
     },
-  }), { unit: 0.25 / 1.8, times: 4, card: true, centre: [0, 0.74, 0], clear: true });
+  }), 0.25 / 1.8);
 }
 
 /**

@@ -22,7 +22,7 @@ import { placeOf } from './three/walk/plan';
 import { giveBack, link, stepNow, stepTo } from './place';
 import { asked3d, still, wants3d } from './power';
 import { captionAt, clipOf, hush, justAsked, keepStop, keepVoice, preview, ready, resumed, speak, tourAt, tourName, voice, wantsVoice } from './tour';
-import { comeUp, fromBehind, goPlace, inDark, nextNearer, pastPlace, sideOf, stopTurning, turnOn, turnRound, zoomIn } from './turning';
+import { comeUp, fromBehind, goPlace, inDark, nextNearer, pastPlace, sideOf, stopTurning, throughGlass, turnOn, turnRound, zoomIn } from './turning';
 import type { Gallery } from './three/walk/gallery';
 
 /**
@@ -329,7 +329,7 @@ function enter(first: At): void {
       if (held) { g.look.grab(held); held = undefined; }
       if (flung) { const way = flung; flung = 0; window.setTimeout(() => { if (alive && mine === turn && up && now.up === 1) goOn(way, 0); }, 900); }
       // once the visitor has arrived in front of it
-      if (further && now.up === 1) window.setTimeout(() => { if (alive && mine === turn && further && up && now.up === 1) { const view = further; further = false; if (view === true) closer(true); else nearer(view as string, true); } }, still() ? 0 : 900);
+      if (further && now.up === 1) window.setTimeout(() => { if (alive && mine === turn && further && up && now.up === 1) { const view = further; further = false; if (view === true) { if (!throughGlass(g.look)) closer(true); } else nearer(view as string, true); } }, still() ? 0 : 900);
     }
     if (now.up === 1) { if (was && was.up > 1 && !away) { g.look.goHome(); approach(); } } else if (now.view && (!was || away || was.view !== now.view || was.up > now.up || g.look.inView !== now.view)) goPlace(now.id, now.view, g.look);
     if (now.up === 1 && turning) { const how = turning; turning = undefined; window.setTimeout(() => { if (alive && mine === turn && up && now.up === 1) { if (how === 'round') touch(); else arrow(how); } }, still() ? 0 : 900); }

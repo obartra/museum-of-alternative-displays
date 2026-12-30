@@ -27,6 +27,8 @@ for (const day of [true, false]) {
       signs: halls.map((h) => ({ no: h.id, name: ' ', ground: css(`--h${h.id}`), ink: h.id === 4 || h.id === 5 ? '#14171a' : '#ffffff' })), onWhere: none, onOpen: none, onRelease: none, onTouch: none });
     g.attach(box);
     await g.hall.ready;
+    // while things get ready nobody looks, and a small picture is drawn much sooner
+    on.renderer.setPixelRatio(0.15);
     let same = 0, last = '';
     for (let i = 0; i < 6000 && same < 50; i++) {
       g.step(0.05);
@@ -35,7 +37,7 @@ for (const day of [true, false]) {
       last = now;
       await new Promise((done) => setTimeout(done, 25));
     }
-    g.step(0.05, true);
+    on.renderer.setPixelRatio(1); g.resize(); g.step(0.05, true); g.step(0.05, true);
     const big = on.canvas.toDataURL('image/webp', 0.86), half = document.createElement('canvas');
     half.width = 800; half.height = 450; half.getContext('2d').drawImage(on.canvas, 0, 0, 800, 450);
     // the signs over the doorways: flat plates of 1152 by 320. Each doorway has two, and the nearer one faces the door

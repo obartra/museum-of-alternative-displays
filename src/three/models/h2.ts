@@ -1,6 +1,7 @@
 import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
 import { littlePanel, under, underItself } from '../lens';
-import { coloured, painted, realSize, toScale, type Paint } from '../scale';
+import { plinthOf } from '../plinths';
+import { inHand, realSize, toScale } from '../scale';
 import { fusedApart as fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -671,7 +672,7 @@ export function storageTube(): Built {
       }
       s.tex.needsUpdate = true;
     },
-  }, 0.0254 / INCH);
+  }, 0.0254 / INCH, plinthOf('storage-tube'));
 }
 
 const NIXIE: Record<number, [number, number][]> = {
@@ -751,32 +752,6 @@ function envelopeGeo(r: number, h: number, seg = 52): THREE.BufferGeometry {
   const inside = spline([[q, h * 0.8], [q * 0.93, h * 0.89], [q * 0.68, h * 0.957], [q * 0.3, h * 0.98], [0, h * 0.984]], 3);
   const profile = [[0, 0], [r * 0.93, 0], [r, 0.03], [r, 0.06], ...shoulder, ...inside.reverse(), [q, 0.085], [q * 0.9, 0.05], [0, 0.05]];
   return new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), seg);
-}
-
-/** The same clock at its real size, as it is seen from a few steps away: wood, brass, six dark tubes and the lit figures. `k` is metres to a unit. */
-function nixieClock(k: number): THREE.Object3D {
-  const xs = [-1.78, -1.12, -0.33, 0.33, 1.12, 1.78], tube = (r: number, h: number, y: number, seg = 14) => xs.map((x) => new THREE.CylinderGeometry(r, r, h, seg).translate(x, y, 0));
-  const body = new THREE.Mesh(coloured([new THREE.BoxGeometry(4.5, 0.3, 1).translate(0, 0.15, 0), 0x4b2f1b], [new THREE.BoxGeometry(4.3, 0.014, 0.82).translate(0, 0.302, 0), 0xb08d4a],
-    ...tube(0.32, 0.1, 0.35).map((g): [THREE.BufferGeometry, Paint] => [g, 0x15130f]), ...xs.map((x): [THREE.BufferGeometry, Paint] => [new THREE.LatheGeometry([[0.29, 0.4], [0.29, 1.4], [0.25, 1.53], [0.14, 1.63], [0, 1.66]].map(([r, y]) => new THREE.Vector2(r, y)), 14).translate(x, 0, 0), 0x6a6f75])), painted(0.1, 0.1));
-  // the six figures and the two colons on one strip, drawn again each second
-  const s = screen(1024, 208), c = s.ctx, lit = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 0.874).translate(0, 0.98, 0.3), M.add(s, 0xffffff, 1));
-  lit.userData.noShadow = true;
-  let shown = '';
-  lit.onBeforeRender = () => {
-    const d = now().digits, key = d.join('');
-    if (key === shown) return;
-    shown = key; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, 1024, 208);
-    const px = (x: number) => (x / 4.3 + 0.5) * 1024, u = 1024 / 4.3;
-    for (const [w, ink] of [[13, 'rgba(255,72,8,.5)'], [6, '#ffa24a']] as const) {
-      c.strokeStyle = c.fillStyle = ink; c.lineWidth = w; c.lineCap = c.lineJoin = 'round';
-      d.forEach((n, i) => { for (const line of strokesOf(n)) { c.beginPath(); line.forEach(([x, y], q) => { const X = px(xs[i] + (x - 0.5) * 0.42), Y = 104 + (0.4 - y * 0.5) * u; if (q) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); } });
-      for (const x of [-0.725, 0.725]) for (const y of [-0.24, 0.06]) { c.beginPath(); c.arc(px(x), 104 - y * u, w / 2, 0, 7); c.fill(); }
-    }
-    s.tex.needsUpdate = true;
-  };
-  const g = G.group(body, lit);
-  g.scale.setScalar(k);
-  return g;
 }
 
 /** Nixie tubes: ten shaped cathodes stacked in neon behind a mesh anode. The one that is energised glows. */
@@ -880,7 +855,7 @@ export function nixie(): Built {
   sockets.push(put(hoop(0.036, 0.014, ink(0x151515)).rotateX(Math.PI / 2), 1.7, 0.12, -0.5), ...sunk([[1.7, 0.12, -0.47], [1.7, 0.115, -0.58], [1.7, 0.07, -0.65], [1.7, -0.04, -0.67]], 0.03, ink(0x151515), 18, 6));
   root.add(G.rbox(4.5, 0.3, 1.0, 0.05, M.wood(0x4b2f1b), [0, 0.15, 0]), weld(M.brass(), ...metal), weld(M.plastic(0xffffff, 0.4), ...sockets));
   // An IN-18 is 29.5 mm across, and our glass is 0.58 of our units
-  return under({
+  return inHand({
     root, inDark: 'glows', glow: 0xff6a1a, view: [20, 9], zoom: 1.12,
     // the tube that counts seconds, from far enough round that the stack shows as a stack, and far enough back that a
     // square frame holds the whole numeral between its two micas
@@ -893,7 +868,7 @@ export function nixie(): Built {
         tb.hot[d[i]].visible = true; tb.lit = d[i];
       });
     },
-  }, { unit: 0.0295 / 0.58, times: 5, real: nixieClock(0.0295 / 0.58), centre: [0, 0.98, 0] });
+  }, 0.0295 / 0.58);
 }
 
 /** Vacuum fluorescent display: hot filaments in front, mesh grids, phosphor segments behind, all in a flat glass box. */

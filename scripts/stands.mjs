@@ -3,7 +3,7 @@
 // the same lens, the same light. `tall` is the lighter hall of a phone, `wide` the whole one of a computer. Each takes in as
 // much as any window of its kind can show, and src/still.ts cuts out of it what this window shows.
 // The plates on the blocks are left without their names, because the page letters them in the visitor's language. This also writes
-// where the plate of the piece hangs in each picture, in src/data/stand-plate.json: the same place for every piece. And it writes
+// where the plate of the piece hangs in each picture, in src/data/stand-plate.json: the usual place, and that of each piece on a plinth of another size. And it writes
 // where the sign of the hall hangs on the wall behind, and that over the doorway of a room, and how much of them the piece leaves in
 // view, in src/data/stand-signs.json. A piece with a room of its own is taken from inside it, where no plate hangs.
 // Run it again after a change to a model, the hall or its light:
@@ -46,6 +46,7 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
     const none = () => undefined, blank = Object.fromEntries(plan.places.map((p) => [p.id, ' ']));
     const g = window.g = new Gallery(on, { lights: day, lite, calm: true, fixed: true, start: plan.places[0].id, display: css('--display'), text: css('--text'), names: blank, makers: blank,
       signs: halls.map((s) => ({ no: s.id, name: ' ', ground: css(`--h${s.id}`), ink: s.id === 4 || s.id === 5 ? '#14171a' : '#ffffff' })), onWhere: none, onOpen: none, onRelease: none, onTouch: none });
+    g.heedless = lite;
     g.attach(box);
     await g.hall.ready;
     /** The signs on the wall behind the piece: where each hangs in the picture, in percent, the outline of what can be seen of it past the piece, and whose doorway it is over, if it is not that of the hall. */
@@ -86,7 +87,10 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
       }
       return out.length ? out : null;
     };
+    // while things get ready nobody looks, and a small picture is drawn much sooner. The size it is taken in comes back at the end
+    const small = (yes) => { on.renderer.setPixelRatio(yes ? 0.15 : 1); };
     window.shoot = async ([id, sign]) => {
+      small(true);
       g.goPiece(id, true);
       await g.stands.ready(id);
       await lensReady();
@@ -105,13 +109,14 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
         await new Promise((done) => setTimeout(done, 15));
       }
       g.setPaused(false); for (let i = 0; i < 4; i++) g.step(0.25); g.setPaused(true);
+      small(false); g.resize();
       // some models are given a picture of their own a moment later: take the view once it has stopped changing
       let url = '';
-      for (let i = 0, still = 0; i < 40 && still < 4; i++) {
+      for (let i = 0, still = 0; i < 40 && still < 3; i++) {
         g.step(0.05, true);
         const now = on.canvas.toDataURL('image/webp', 0.8);
         still = now === url ? still + 1 : 0; url = now;
-        await new Promise((done) => setTimeout(done, 250));
+        await new Promise((done) => setTimeout(done, 120));
       }
       // out of memory, the browser takes the graphics away without a word, and what is taken then is black
       if (on.renderer.getContext().isContextLost() || url.length < 6000) throw new Error('the graphics were taken away');
@@ -145,7 +150,7 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
     const [url, at, hung] = shot;
     if (day) found[id] = hung;
     writeFileSync(`${root}public/stands/${id}-${day ? 'day' : 'night'}-${shape}.webp`, Buffer.from(url.split(',')[1], 'base64'));
-    if (at) { if (plates[shape] && plates[shape].some((v, i) => Math.abs(v - at[i]) > 0.1)) console.log('another place for the plate of', id, at, plates[shape]); plates[shape] ??= at; }
+    if (at) { const all = (plates[shape] ??= { usual: at }); if (all.usual.some((v, i) => Math.abs(v - at[i]) > 0.1)) all[id] = at; else delete all[id]; }
     console.log(shape, day ? 'day' : 'night', ++n, id);
   }
   await browser.close();

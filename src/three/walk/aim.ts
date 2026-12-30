@@ -42,7 +42,7 @@ export function landing(o: THREE.Vector3, d: THREE.Vector3): { piece?: plan.Plac
       if (h < t) { t = h; best = p; }
       continue;
     }
-    const h = hitBox(o, d, p.x - plan.BLOCK / 2, p.x + plan.BLOCK / 2, plan.FLOOR, TOP + 1.6, p.z - plan.BLOCK / 2, p.z + plan.BLOCK / 2);
+    const half = p.plinth.w / 2, h = hitBox(o, d, p.x - half, p.x + half, plan.FLOOR, TOP + p.rise + 1.6 * p.plinth.card, p.z - half, p.z + half);
     if (h < t) { t = h; best = p; }
   }
   if (best) return { piece: best };

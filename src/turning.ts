@@ -54,9 +54,11 @@ export function turnBy(look: Look, deg: number): Promise<void> {
 
 type Spot = { at: number[]; to: number[]; fov?: number };
 /** The object a look is turned on. The look keeps it to itself: asked for in docs/interface.md. */
-const objectOf = (look?: Look) => (look as unknown as { piece?: { inDark?: string; views?: Record<string, Spot>; root: { scale: { x: number } } } } | undefined)?.piece;
+const objectOf = (look?: Look) => (look as unknown as { piece?: { inDark?: string; views?: Record<string, Spot>; approach?: unknown; root: { scale: { x: number } } } } | undefined)?.piece;
 /** What becomes of the object at night, as its model says it. */
 export const inDark = (look?: Look): string | undefined => objectOf(look)?.inDark;
+/** Stepping up to this object has led through the glass of its lens: that was a step nearer already, to the enlarged object by itself. */
+export const throughGlass = (look: Look): boolean => !!objectOf(look)?.approach;
 /** How much of the object is in the picture, across: the less, the nearer. */
 const spread = (dist: number, fov: number): number => 2 * dist * Math.tan((fov / 2) / DEG);
 const seen = (look: Look): number => spread(look.camera.position.distanceTo(look.target), look.camera.fov) / look.camera.zoom;

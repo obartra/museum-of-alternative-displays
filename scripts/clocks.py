@@ -28,7 +28,7 @@ AT = [0, 1, 3, 4]          # where the hours and minutes stand in 12:38:56
 # clocks whose figures differ from place to place, by their colour or by what is behind them: each place gets figures of its own
 OWN = {'lcos', 'drone-show', 'oled', 'led-display', 'projection-mapping'}
 # clocks that are seen in a lens, and once more beside it at their real size. Each figure is bent by the glass in its own way, and changes more than one part of the picture
-LENS = {'ferrofluid-display', 'nixie-tube', 'vacuum-fluorescent', 'numitron', 'led-display', 'thin-film-el', 'grating-light-valve', 'electrochromic'}
+LENS = {'ferrofluid-display', 'vacuum-fluorescent', 'numitron', 'thin-film-el', 'grating-light-valve', 'electrochromic'}
 OWN |= LENS
 # without a figure these show something else in its place: they are photographed with noughts instead
 ZERO = {'split-flap', 'drone-show'}

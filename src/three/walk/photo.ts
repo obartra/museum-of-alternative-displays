@@ -15,7 +15,7 @@ import { SMALL, strips } from './clocks';
 import { figures } from './figures';
 import { momentOf } from './moments';
 import { thumb } from '../thumbs';
-import { CARD, SHEET, VIEWS } from './stands';
+import { cardOf, SHEET, VIEWS } from './stands';
 
 /**
  * The workshop behind the walk, not a part of the museum: `scripts/cutouts.mjs` opens it and saves what it makes.
@@ -161,9 +161,9 @@ async function take(id: string, day: boolean, exact: boolean): Promise<[string, 
   const was = rest.map((o) => o.visible);
 
   // the eye of someone standing in the hall, and a picture plane that stays upright: the card over the block, as seen from there
-  const eyeY = plan.FLOOR + plan.EYE, near = 1, k = near / CARD.back;
+  const eyeY = plan.FLOOR + plan.EYE, near = 1, card = cardOf(p), k = near / card.back;
   const cam = new THREE.PerspectiveCamera();
-  cam.projectionMatrix.makePerspective((-CARD.w / 2) * k, (CARD.w / 2) * k, (CARD.y0 + CARD.h - eyeY) * k, (CARD.y0 - eyeY) * k, near, 80);
+  cam.projectionMatrix.makePerspective((-card.w / 2) * k, (card.w / 2) * k, (card.y0 + card.h - eyeY) * k, (card.y0 - eyeY) * k, near, 80);
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
 
   const ground = g.scene.background as THREE.Color;
@@ -171,7 +171,7 @@ async function take(id: string, day: boolean, exact: boolean): Promise<[string, 
   g.hall.light(restSky(day), g.scene);
   try {
     VIEWS.forEach((turn, view) => {
-      cam.position.set(Math.sin(turn) * CARD.back, eyeY, Math.cos(turn) * CARD.back).applyMatrix4(anchor.matrixWorld);
+      cam.position.set(p.x + Math.sin(turn) * card.back * -p.side, eyeY, p.z + Math.cos(turn) * card.back * -p.side);
       cam.lookAt(p.x, eyeY, p.z);
       cam.updateMatrixWorld(true);
       b.update?.({ t: momentOf(id), lights: L, camera: cam });

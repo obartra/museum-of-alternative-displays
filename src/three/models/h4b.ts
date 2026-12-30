@@ -1,5 +1,6 @@
 import { G, M, NOISE, Swarm, halo, screen, THREE, type Built } from '../kit';
 import { crafted } from '../craft';
+import { plinthOf } from '../plinths';
 import { realSize } from '../scale';
 import { lens } from '../parts';
 import { now } from '../../sims/draw';
@@ -197,5 +198,5 @@ export function magicLantern(): Built {
       beamMat.uniforms.tSlide.value = slides[at].tex; beamMat.uniforms.uTime.value = env.t; beamMat.uniforms.uGain.value = gap * dark; light.visible = dark > 0.02;
       (ember as THREE.MeshStandardMaterial).emissiveIntensity = 1.2 + 0.3 * Math.sin(env.t * 9) * Math.sin(env.t * 3.1);
     },
-  }), 1);
+  }), 1, plinthOf('switchable-glass'));
 }

@@ -4,6 +4,7 @@ import { render, type Engine } from './engine';
 import { THREE, ownLamps, type Built } from './kit';
 import { Look } from './look';
 import { seat, shed } from './pool';
+import { plinthOf } from './plinths';
 import { OUTSIDE, buildRoom, type Room } from './room';
 
 /** The moment of a piece's own time that its still picture shows. */
@@ -78,6 +79,7 @@ export class Stage {
     this.room.hall('#586067');
     this.surround();
     this.look = new Look(this.room, shared && this.canvas);
+    this.look.asItStands = true;
     this.look.onMove = () => { this.owed = 3; };
 
     if (shared) this.ro = new ResizeObserver(() => this.resize());
@@ -164,6 +166,7 @@ export class Stage {
     this.sharpen();
     this.scene.add(b.root);
     this.piece = b; this.pieceId = id;
+    { const p = plinthOf(id); this.room.stand(p.w, p.h); }
     this.room.hall(hallColour, hallNo);
     this.glow.color.set(b.glow ?? 0x000000);
     // a piece begins a few seconds into its cycle, at the moment its still picture was taken: at zero many have nothing lit yet

@@ -1,7 +1,7 @@
-import { G, M, THREE, footprint, pace, screen, type Built, type Env, type V3 } from './kit';
+import { G, M, THREE, footprint, screen, type Built, type Env, type V3 } from './kit';
 import type { PartName } from '../words';
 import { craft, dress, fuse, type Craft } from './craft';
-import { lightPlates, partPlate, placed, plate } from './scale';
+import { framed, lightPlates, partPlate, placed, plate } from './scale';
 
 /**
  * The magnifying lens: a small thing at its real size, and a glass in which it is seen enlarged. There is one stand for
@@ -9,9 +9,14 @@ import { lightPlates, partPlate, placed, plate } from './scale';
  *
  * The thing lies in the middle of the black top of the block, with the plate that says 1:1 at its side. Over it and a
  * little in front of it leans a deep brass ring with the glass, held by two rods. It is tipped well back, as a reading lens
- * is for who looks down through it. The visitor's eye is only 0.43 m above the top and 3.3 to 4.9 m away, so the ring hangs
- * as high on its rods as it takes to see the thing under its lower rim, and a little higher for an eye that looks from
- * higher up. The rods go round the thing with the visitor. So both are seen at once: how small it is, and how it is made.
+ * is for who looks down through it. The plinth is lower than the others, so that the visitor's eye is
+ * 0.74 m above its top, some three metres away, and looks a little down on both. The ring hangs
+ * as high on its rods as it takes to see the thing under its lower rim. So both are seen at once: how small it is, and how
+ * it is made. The lens stands still and is made to be met from the front, where the visitor comes to stand.
+ *
+ * Whoever steps up goes through the glass (`approach`): it comes towards them and past them, the rods go down, and the
+ * enlarged thing stands on the block by itself, to be turned and seen from all sides. Stepping back is the same the other
+ * way round.
  *
  * What is in the glass is a picture of its own. The model is enlarged and stands on the same black, over the thing and in
  * line with the middle of the glass, where only the lens can see it (a layer of its own). It is drawn from where the
@@ -21,7 +26,7 @@ import { lightPlates, partPlate, placed, plate } from './scale';
  * one sees what is far behind it, as a lens shows that: without any edges, light where the hall is light. The mirror in the
  * floor shows the same picture again.
  */
-const GLASS = { r: 0.64, /** How far in front of the thing its middle is. */ z: 0.5, /** How far it is tipped back from upright. */ tip: (37 * Math.PI) / 180 };
+const GLASS = { r: 0.64, /** How far in front of the thing its middle is. */ z: 0.4, /** How far it is tipped back from upright. */ tip: (37 * Math.PI) / 180 };
 /** Half the depth of the ring. */
 const DEEP = 0.05;
 /** Where the rods stand, to the side, and how high they are. */
@@ -151,7 +156,7 @@ export function under(b: Built, o: Under): Built {
   glass.userData.noShadow = true;
   const named = o.part && partPlate(o.part.name, o.part.times, SAID, true), tag = o.part ? named?.mesh : plate(`×${o.times}`, SAID, true), own = o.part ? undefined : plate('1:1', 0.08, true);
   /** To the right, in front of the rod. A long word is made smaller to keep it on the top of the block. */
-  const lay = () => { if (!tag) return; const w = named ? named.wide() : footprint(tag).getSize(new THREE.Vector3()).x, s = Math.min(1, 0.46 / w); tag.scale.set(named ? w * s : s, s, s); tag.position.set(0.58 - (w * s) / 2, 0, 0.8); };
+  const lay = () => { if (!tag) return; const w = named ? named.wide() : footprint(tag).getSize(new THREE.Vector3()).x, s = Math.min(1, 0.46 / w); tag.scale.set(named ? w * s : s, s, s); tag.position.set(0.6 - (w * s) / 2, 0, 0.68); };
   if (tag) { lay(); tag.userData.noShadow = true; turning.add(tag); }
   // the ring hangs on the rods, over the thing and in front of it
   glass.rotation.x = -g.tip; hangs.add(frame, glass); hangs.position.z = g.z;
@@ -219,42 +224,43 @@ export function under(b: Built, o: Under): Built {
     image.visible = false; cam.userData.busy = false;
   };
 
-  const eye = new THREE.Vector3(), mids = new THREE.Vector3(), line = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0), SIDE = new THREE.Vector3(1, 0, 0), q0 = new THREE.Quaternion(), q1 = new THREE.Quaternion(), ease = pace();
-  // the lowest part of the ring, under its middle and in front of it
-  const drop = g.r * Math.cos(g.tip) + DEEP * Math.sin(g.tip) + 0.016, ahead = g.z + g.r * Math.sin(g.tip);
-  let yaw = 0, high = 0, first = true, wasAside = false, wait = 0;
-  const drawnFrom = new THREE.Vector3(Infinity);
+  const eye = new THREE.Vector3(), way = new THREE.Vector3(), was = new THREE.Vector3(Infinity), NONE = new THREE.Quaternion();
+  // As high as it takes to see the thing under the lowest part of the ring, for an eye where a visitor in the hall has it. What is
+  // enlarged stands behind the middle of the glass for that eye, as far away as the thing itself. It leans a little towards it, as if
+  // seen from higher up, so that one sees what it stands on
+  const drop = g.r * Math.cos(g.tip) + DEEP * Math.sin(g.tip) + 0.016, ahead = g.z + g.r * Math.sin(g.tip), STANDS = new THREE.Vector3(0, 0.74, 3.2);
+  const hung = new THREE.Vector3(0, THREE.MathUtils.clamp(tall + 0.035 + ahead * 0.2 + drop, 0.58, POST.high - 0.07), g.z);
+  const seenAt = hung.clone().sub(STANDS).normalize().multiplyScalar(g.z).add(hung), leans = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.27), alone_ = new THREE.Vector3(0, stands, 0);
+  hangs.position.copy(hung); image.position.copy(seenAt); image.quaternion.copy(leans);
+  /** How far through the glass the visitor is, and whether they are on the way in. */
+  let through = 0, going = false, then = 0, told = 0, wait = 0;
   const update = (env: Env) => {
-    ease.at(env.t);
     b.update?.(env); if (named) { named.update(); lay(); } for (const p of [tag, own]) if (p) lightPlates([p], env.lights); u.uL.value = env.lights;
-    const aside = !!env.view && !o.near?.includes(env.view);
-    // some places are close to the thing itself: there the ring is out of the way
-    const close = !!env.view && !aside;
-    if (aside !== wasAside) { wasAside = aside; lensed(!aside); o.real.visible = !aside; }
-    turning.visible = !aside && !close;
-    if (aside) { image.position.set(0, stands, 0); image.quaternion.identity(); back.rotation.y = 0; return; }
-    if (close) return;
-    // someone further off than the next block sees the glass from round its side, as it stands. For who is near it comes round
+    // some places are close to the thing itself: there the lens is out of the way
+    const aside = !!env.view && !o.near?.includes(env.view), close = !!env.view && !aside;
+    // by the time of the piece, or by the clock on the wall while that stands still
+    const now = performance.now(), dt = Math.max(0, Math.min(0.1, env.t - then), Math.min(0.1, (now - told) / 1000)); then = env.t; told = now;
+    through = aside ? 1 : close ? 0 : THREE.MathUtils.clamp(through + (going ? dt : -dt) / 0.8, 0, 1);
+    const e = THREE.MathUtils.smoothstep(through, 0, 1), past = e > 0.94;
+    if (past !== image.visible) lensed(!past);
     env.camera.getWorldPosition(eyeAt); root.worldToLocal(eye.copy(eyeAt));
-    const flat = Math.hypot(eye.x, eye.z), alone = !!(root.parent as THREE.Scene | null)?.isScene, near = alone || flat < 7.8;
-    const wantYaw = near ? Math.atan2(eye.x, eye.z) : 0, s = first ? 1 : ease.k(0.16), up = Math.atan2(eye.y, flat);
-    // so high that the thing is seen under the ring, by whoever does not look from high above: there one looks at it through the glass
-    const wantHigh = THREE.MathUtils.clamp(tall + 0.035 + ahead * Math.tan(THREE.MathUtils.clamp(up, 0.03, 0.36)) + drop, 0.58, POST.high - 0.07);
-    let d = wantYaw - yaw; d -= Math.round(d / (2 * Math.PI)) * 2 * Math.PI;
-    yaw += d * s; high += (wantHigh - high) * s; first = false;
-    turning.rotation.y = yaw; hangs.position.y = high; u.uRoom.value = alone ? 1 : 0;
-    // the enlarged one is as far from the eye as the thing itself, behind the middle of the glass. It leans a little towards who
-    // looks along the top, as if seen from higher up, so that one sees what it stands on
-    mids.set(0, high, g.z).applyAxisAngle(UP, yaw); line.copy(mids).sub(eye).normalize();
-    image.position.copy(mids).addScaledVector(line, Math.min(0.9, g.z / Math.max(0.2, Math.hypot(line.x, line.z))));
-    image.quaternion.setFromAxisAngle(UP, yaw).multiply(q0.setFromAxisAngle(SIDE, 0.27 * (1 - THREE.MathUtils.smoothstep(up, 0.1, 0.7)))).multiply(q1.setFromAxisAngle(UP, -yaw));
-    back.rotation.y = yaw;
-    // there may be several of them in a hall. The one in front of the visitor is drawn anew every time, the next ones every third, and those at the
-    // other end, which nobody sees move, now and then and when the visitor has gone some way
-    if (alone || flat < 3.8 || --wait < 0 || drawnFrom.distanceToSquared(eyeAt) > 0.25) { due = true; wait = near ? 2 : 12; drawnFrom.copy(eyeAt); image.updateMatrixWorld(true); }
+    hangs.position.lerpVectors(hung, eye, e); stand.position.y = -POST.high * 1.1 * Math.min(1, e * 1.7);
+    hangs.visible = stand.visible = !past && !close; o.real.visible = e < 0.3; if (own) own.visible = e < 0.3 && !close; if (tag) tag.visible = !close;
+    image.position.lerpVectors(seenAt, alone_, e); image.quaternion.slerpQuaternions(leans, NONE, e);
+    if (past || close) return;
+    const single = !!(root.parent as THREE.Scene | null)?.isScene, flat = Math.hypot(eye.x, eye.z); u.uRoom.value = single ? 1 : 0;
+    // The picture is drawn anew when the eye has moved, by less for one who is near, and for what moves in it every third time in front
+    // of the visitor and now and then at the next blocks. From behind, and from the far end of the hall, nobody sees it move
+    const moved = way.copy(eye).sub(was).length(), ahead_ = eye.z > 0.6;
+    if (single || e > 0 || (ahead_ && (moved > flat * 0.012 || (--wait < 0 && flat < 9)))) { due = true; wait = flat < 5.2 && Math.abs(eye.x) < 2 ? 2 : 14; was.copy(eye); image.updateMatrixWorld(true); }
   };
   for (const id of o.near ?? []) if (views && b.views) views[id] = b.views[id];
-  return { ...b, root, metres: true, update, views, zoom: 1.12, aimLift: 0.13, narrow: 1.28 };
+  // in front of it one sees the whole lens. Whoever has gone through the glass sees the enlarged one, and may come nearer and turn it
+  const size = footprint(b.root).getSize(new THREE.Vector3()), whole = { view: [0, 7] as [number, number], zoom: 1.12, aimLift: 0.13, narrow: 1.28, nearest: undefined as number | undefined };
+  const itself = { view: b.view, narrow: undefined, nearest: 0.3, ...framed(Math.max(size.x, size.z * 0.8), size.y, 0, 2.6) };
+  const out: Built = { ...b, root, metres: true, update, views, ...whole };
+  out.approach = (on) => { going = on; Object.assign(out, on ? itself : whole); };
+  return out;
 }
 
 /**

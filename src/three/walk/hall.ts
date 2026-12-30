@@ -7,7 +7,7 @@ import { toward, vista } from '../vista';
 import { trails } from '../../data/trails';
 import { buildDecals, type Hung } from './decals';
 import { passage, shell as dark } from './chamber';
-import { BLOCK, DOOR, FLOOR, GATE, GATE_H, HALF, LENGTH, ROOMS, WALL, WINDOW, bays, placeOf, plateAt, rooms, walls, windows } from './plan';
+import { DOOR, FLOOR, GATE, GATE_H, HALF, LENGTH, ROOMS, WALL, WINDOW, bays, placeOf, plateAt, rooms, walls, windows } from './plan';
 
 /**
  * The museum as a building: seven halls in a row, one for each hall of the collection, with a wall and a
@@ -264,7 +264,7 @@ export function buildHall(o: HallOptions): Hall {
     const parts: THREE.BufferGeometry[] = [strip(DOOR.x, trail.lane, Math.max(...stops.map((p) => p.x + trail.spur)), trail.lane)];
     for (const p of stops) {
       // each trail has its own place in front of a block, so that two that stop there lie side by side
-      const x = p.x + trail.spur, end = p.room ? p.room.z0 + 0.9 : p.z - p.side * (BLOCK / 2 + 0.34);
+      const x = p.x + trail.spur, end = p.room ? p.room.z0 + 0.9 : p.z - p.side * (p.plinth.w / 2 + 0.34);
       parts.push(strip(x, trail.lane, x, end));
       const dot = new THREE.CircleGeometry(0.21, 32); dot.rotateX(-Math.PI / 2); dot.translate(x, FLOOR + 0.015, end);
       parts.push(dot);

@@ -7,7 +7,7 @@ import { people } from './data/people';
 import { esc } from './html';
 import { comma, said } from './i18n';
 import { standPic, type Shape } from './lights';
-import { placeOf } from './three/walk/plan';
+import { heed, placeOf } from './three/walk/plan';
 
 /**
  * The picture that stands where the hall will be, until it is there. It was taken from where the visitor will stand,
@@ -19,6 +19,8 @@ const tan = (deg: number): number => Math.tan((deg * Math.PI) / 180);
 const TAKEN: Record<Shape, { half: number; aspect: number }> = { tall: { half: tan(37), aspect: 640 / 964 }, wide: { half: tan(25), aspect: 2 } };
 /** Half of the height that the hall shows in a window of this shape, at one metre: as `resize` in src/three/walk/gallery.ts has it. */
 const shown = (aspect: number): number => Math.min(Math.max(tan(25), Math.min(tan(37), 0.5 / aspect)), 1.11 / aspect);
+/** The same before this piece, which is looked at more closely where it is small, and how much of it the picture takes in. The tall one is taken without looking closer, since a narrow window shows more above and below. */
+const before = (id: string, half: number, aspect: number): number => { const p = placeOf(id); return half / (p ? heed(p, half, aspect) : 1); };
 /** A window taller than this shows more above and below than the wide picture has. */
 export const shapeFor = (box: HTMLElement): Shape => (box.clientWidth / Math.max(1, box.clientHeight) < 1.07 ? 'tall' : 'wide');
 
@@ -49,7 +51,7 @@ function plate(id: string, shape: Shape): string {
   let line = makersOf(id);
   pad.font = `700 30px ${face}`;
   while (line.length > 8 && pad.measureText(line).width > 460) line = `${line.slice(0, line.lastIndexOf(' ', line.length - 3)).replace(/[,.]$/, '')} …`;
-  const [x0, y0, x1, y1] = at[shape];
+  const [x0, y0, x1, y1] = (at[shape] as Record<string, number[]>)[id] ?? at[shape].usual;
   return `<svg class="stand__plate" viewBox="0 0 512 152" preserveAspectRatio="none" style="left:${x0}%;top:${y0}%;width:${x1 - x0}%;height:${y1 - y0}%" fill="${ink}" text-anchor="middle" aria-hidden="true">${lines.map((l, i) => `<text x="256" y="${mid + 3 + (i - (lines.length - 1) / 2) * size * 0.95}" dominant-baseline="central" font-size="${size}">${esc(l)}</text>`).join('')}<text class="stand__who" x="256" y="126" dominant-baseline="central" font-size="30">${esc(line)}</text></svg>`;
 }
 
@@ -60,8 +62,8 @@ const wallSigns = (id: string, shape: Shape): string => ((signs as unknown as Re
 
 /** Cut the picture to what the hall shows in this window. */
 export function fitStand(frame: HTMLElement): void {
-  const box = frame.parentElement!, W = box.clientWidth, H = Math.max(1, box.clientHeight), kind = TAKEN[frame.dataset.shape as Shape];
-  const high = Math.max((kind.half / shown(W / H)) * H, W / kind.aspect, H);
+  const id = frame.querySelector('img')!.dataset.stand!, box = frame.parentElement!, W = box.clientWidth, H = Math.max(1, box.clientHeight), kind = TAKEN[frame.dataset.shape as Shape];
+  const high = Math.max(((frame.dataset.shape === 'wide' ? before(id, kind.half, kind.aspect) : kind.half) / before(id, shown(W / H), W / H)) * H, W / kind.aspect, H);
   frame.style.height = `${high}px`; frame.style.width = `${high * kind.aspect}px`;
 }
 /** Put the picture of the place in front of this object into its frame. */
