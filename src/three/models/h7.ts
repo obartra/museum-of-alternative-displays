@@ -1350,7 +1350,7 @@ export function hmd(): Built {
       c.fillStyle = '#fff'; c.font = '700 34px "Sofia Sans Extra Condensed Variable", sans-serif'; c.textAlign = 'center'; c.fillText(n.hhmmss, 128, 140);
       s.tex.needsUpdate = true;
     },
-  }), { unit: 0.184 / 0.904, times: 3, centre: [0.18, 0.8, 0.15] });
+  }), { unit: 0.184 / 0.904, times: 3, centre: [0.18, 0.93, 0.15] });
 }
 
 /** Retinal display: no screen at all. A scanned beam goes in through the pupil and paints the picture on the retina. */

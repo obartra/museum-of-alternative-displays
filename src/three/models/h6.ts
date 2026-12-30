@@ -302,7 +302,7 @@ export function sweptVolume(): Built {
       });
       vox.flush();
     },
-  }), { unit: 0.25 / 1.8, times: 4, centre: [0, 0.74, 0], clear: true });
+  }), { unit: 0.25 / 1.8, times: 4, card: true, centre: [0, 0.74, 0], clear: true });
 }
 
 /**
@@ -511,7 +511,7 @@ export function opticalTrap(): Built {
       speck.position.set(p[0], p[1], p[2]);
       b1.aim([0.25, 0.78, 0], p);
     },
-  }), { part: { name: 'picture', times: 33 }, unit: 0.15, times: 3.1, centre: [0, 0.8, 0], clear: true, less: { of: trail.points, at: [0.25, 1.36, 0], by: 0.094 } });
+  }), { part: { name: 'picture', times: 33 }, unit: 0.15, times: 3.1, card: true, centre: [0, 0.8, 0], clear: true, less: { of: trail.points, at: [0.25, 1.36, 0], by: 0.094 } });
 }
 
 /** Acoustic levitation display: ultrasound from two arrays holds a bead in the air and throws it around a figure. */
@@ -591,7 +591,7 @@ export function acousticLev(): Built {
       const p = path(ph); bead.position.set(p[0], p[1], p[2]); spark.position.copy(bead.position);
       (spark.material as THREE.SpriteMaterial).color.setHSL(ph, 1, 0.65);
     },
-  }), { unit: 0.01 / 0.092, times: 7, centre: [0, 0.91, 0] }, [bead]);
+  }), { unit: 0.01 / 0.092, times: 7, card: true, centre: [0, 0.91, 0] }, [bead]);
 }
 
 /** Laser plasma: a pulsed laser focused so tightly that the air itself flashes at the focal point. */
@@ -667,7 +667,7 @@ export function laserPlasma(): Built {
       flash.position.set(p.x + 0.48, p.y, p.z);
       c1.aim([0.32, 0.66, 0], [p.x + 0.48, p.y, p.z]); c2.aim([0.64, 0.66, 0], [p.x + 0.48, p.y, p.z]);
     },
-  }), { part: { name: 'picture', times: 110 }, unit: 0.15, times: 3.1, centre: [0, 0.76, 0], clear: true, less: { of: vox.points, at: [0.48, 1.32, 0], by: 0.028 } }, [vox.points]);
+  }), { part: { name: 'picture', times: 110 }, unit: 0.15, times: 3.1, card: true, centre: [0, 0.76, 0], clear: true, less: { of: vox.points, at: [0.48, 1.32, 0], by: 0.028 } }, [vox.points]);
 }
 
 /**
