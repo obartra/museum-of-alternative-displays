@@ -262,8 +262,8 @@ export class Stage {
   stop(): void { this.running = false; cancelAnimationFrame(this.raf); }
 
   /** A still picture of what is on the plinth. */
-  snapshot(): string {
-    this.step(2.6); this.step(POSE);
-    return this.canvas.toDataURL('image/webp', 0.86);
+  snapshot(at = POSE, type = 'image/webp'): string {
+    this.step(Math.max(0, at - 0.2)); this.step(at);
+    return this.canvas.toDataURL(type, 0.86);
   }
 }

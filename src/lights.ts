@@ -1,3 +1,4 @@
+import { address, doorTimed, edition } from './clock/edition';
 import { turnPage } from './dusk';
 import { still } from './power';
 
@@ -28,13 +29,13 @@ export const ownLight = (): void => { if (lightsOn !== preferred) setDay(preferr
 
 // ---------- still pictures ----------
 /** Every piece on its stand, made ahead of time by scripts/posters.mjs. */
-export const poster = (id: string, w: 380 | 760, on = lightsOn): string => `./posters/${id}-${on ? 'day' : 'night'}-${w}.webp`;
+export const poster = (id: string, w: 380 | 760, on = lightsOn): string => address('posters', id, `${on ? 'day' : 'night'}-${w}`);
 export const posterSet = (id: string, on = lightsOn): string => `${poster(id, 380, on)} 380w, ${poster(id, 760, on)} 760w`;
 /** What a visitor sees who stands in front of a piece, made by scripts/stands.mjs: for a tall window from the lighter hall of a phone, for a wide one from the whole hall. */
 export type Shape = 'tall' | 'wide';
-export const standPic = (id: string, shape: Shape, on = lightsOn): string => `./stands/${id}-${on ? 'day' : 'night'}-${shape}.webp`;
+export const standPic = (id: string, shape: Shape, on = lightsOn): string => address('stands', id, `${on ? 'day' : 'night'}-${shape}`);
 /** The hall seen from its door, with no words on its signs, so that it is the same picture in every language. */
-export const doorPic = (w: 800 | 1600, on = lightsOn): string => `./door-${on ? 'day' : 'night'}-${w}.webp`;
+export const doorPic = (w: 800 | 1600, on = lightsOn): string => (doorTimed() ? `./timed/door-${on ? 'day' : 'night'}-${w}.webp?${edition}` : `./door-${on ? 'day' : 'night'}-${w}.webp`);
 export const doorSet = (on = lightsOn): string => `${doorPic(800, on)} 800w, ${doorPic(1600, on)} 1600w`;
 type Lit = (on: boolean) => [src: string, set: string];
 /**

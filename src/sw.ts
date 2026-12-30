@@ -193,7 +193,9 @@ async function picture(e: Asking): Promise<Response> {
     if (got.status === 200) e.waitUntil(keep(pictures, url, got.clone()));
     return got;
   });
-  if (!held) return fresh;
+  // the picture of a clock is asked for with a mark of the tables that go with it (src/clock/edition.ts), and one with another mark does not fit them.
+  // Without a connection it is still a picture of the object, with no time on it. Its figures are not, nor are the photographs of the hall, which hold theirs
+  if (!held) return /\/timed\/(?:posters|stands|door)(?!.*-time\.webp)/.test(url) ? fresh.catch(async (err) => { const before = await pictures.match(url, { ignoreVary: true, ignoreSearch: true }); if (before) return before; throw err; }) : fresh;
   e.waitUntil(fresh.catch(() => undefined));
   if (!now) return held;
   const got = await Promise.race([fresh.catch(() => undefined), wait(PATIENCE)]);
@@ -204,6 +206,7 @@ let kept = 0;
 async function keep(pictures: Cache, url: string, picture: Response): Promise<void> {
   try {
     await pictures.put(url, picture);
+    if (url.includes('?')) for (const old of await pictures.keys(url, { ignoreSearch: true })) if (old.url !== url) await pictures.delete(old);
     if (kept++ % 40 === 0) await thin(pictures, MOST);
   } catch {
     // the device has no room left: make some

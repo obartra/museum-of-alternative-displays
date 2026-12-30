@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { creditLine, terms, usPatent, usPublicDomain } from '../src/archive-credit';
 import { brief } from '../src/brief';
+import { address } from '../src/clock/edition';
 import { news } from '../src/data/news';
 import { halls } from '../src/data/halls';
 import { media, type Media, type MediaCredit } from '../src/data/media';
@@ -219,9 +220,9 @@ ${ways}`,
       name: `piece-${p.id}`, path: `piece/${p.id}/`, title: titled(w.ui('title.piece', { name: x.name })), short: x.name, says: x.lead, kind: 'ItemPage',
       crumbs: [home, [hallName(hall), `hall/${hall.id}/`], [x.name, `piece/${p.id}/`]],
       picture: { file: `og/${p.id}.jpg`, wide: 760, high: 760, alt },
-      pictures: [`posters/${p.id}-day-760.webp`, ...stills.map(({ file }) => file)],
+      pictures: [shown(p.id), ...stills.map(({ file }) => file)],
       more: {
-        primaryImageOfPage: modelImage(`posters/${p.id}-day-760.webp`, 760, 760),
+        primaryImageOfPage: modelImage(shown(p.id), 760, 760),
         about: { '@type': 'Thing', name: x.name, ...(x.aka ? { alternateName: x.aka } : {}), description: x.lead },
         ...(credit ? { mentions: [...new Set(credit.people.flatMap((e) => e.who))].map(person) } : {}),
         citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.url })),
@@ -235,7 +236,7 @@ ${ways}`,
 <h1>${esc(x.name)}</h1>
 <p>${esc(year(p))}. ${esc(x.origin)}.</p>
 ${x.aka ? `<p>${esc(w.ui('piece.aka', { names: x.aka }))}</p>` : ''}
-<p class="print-picture"><img src="posters/${p.id}-day-760.webp" width="760" height="760" alt="${esc(alt)}" style="max-width: 100%; height: auto"></p>
+<p class="print-picture"><img src="${shown(p.id)}" width="760" height="760" alt="${esc(alt)}" style="max-width: 100%; height: auto"></p>
 <p class="lead">${esc(x.lead)}</p>
 <h2>${esc(w.ui('piece.how'))}</h2>${x.how.map((line) => `<p>${esc(line)}</p>`).join('')}
 <h2>${esc(w.ui('piece.look'))}</h2><p>${esc(x.look)}</p>
@@ -377,6 +378,8 @@ function missing(page: string, site: string): string {
  * itself, with its words written in.
  */
 
+/** The poster of a piece as its page shows it: that of a clock is the one without a time. */
+const shown = (id: string): string => address('posters', id, 'day-760').replace(/^\.\/|\?.*/g, '');
 /** The size of a person's portrait as a link shows it, made by scripts/og.py; none for a portrait too small to stand alone. */
 const faceSizes = JSON.parse(readFileSync(new URL('../public/og/people/sizes.json', import.meta.url), 'utf8')) as Record<string, [number, number]>;
 const faceSize = (file?: string): [number, number] | undefined => (file ? faceSizes[file.replace(/\.webp$/, '')] : undefined);

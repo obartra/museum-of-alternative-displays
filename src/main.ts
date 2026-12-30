@@ -24,6 +24,12 @@ import { workshop } from './workshop';
 const root = document.documentElement;
 root.dataset.lights ||= 'on';
 
+// The still pictures show no hours and minutes of their own: src/clock/face.ts puts the visitor's time on those of the clocks, whichever page they are on.
+document.addEventListener('load', (e) => {
+  const img = e.target;
+  if (img instanceof HTMLImageElement && /\/(?:posters\/|stands\/|door-)|^blob:/.test(img.currentSrc)) void import('./clock/face').then(({ meet }) => meet(img), () => undefined);
+}, true);
+
 /** Where each entry of the browser's history was scrolled to, kept while the page stays open. */
 let seat = 0, newest = Date.now();
 const places = new Map<number, number>();

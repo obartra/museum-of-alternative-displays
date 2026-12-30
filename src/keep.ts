@@ -81,6 +81,11 @@ async function keep(what: 'pictures' | 'sound'): Promise<void> {
       }
     };
     await Promise.all(Array.from({ length: 6 }, one));
+    if (what === 'pictures') {
+      // the pictures of the clocks have a mark in their address, which changes with them (src/clock/edition.ts)
+      const current = new Set(all.pictures.map((p) => HOME + p));
+      for (const old of await store.keys()) if (old.url.startsWith(`${HOME}timed/`) && !current.has(old.url)) await store.delete(old);
+    }
     if (what === 'sound') {
       // a recording that has been made again has a new name: the old one is of no use to anybody
       const current = new Set(Object.values(all.sound).flatMap((tour) => Object.values(tour).flatMap((own) => own.files.map((p) => HOME + p))));

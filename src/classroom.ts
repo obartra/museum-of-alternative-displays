@@ -4,6 +4,7 @@ import type { Tour } from './data/tours';
 import { views, type ViewInfo } from './data/views';
 import { renderSVG } from 'uqr';
 import { AUTHOR, SITE } from './site';
+import { address } from './clock/edition';
 import { esc } from './html';
 import { classUi } from './i18n/class-ui';
 import type { UiKey } from './i18n/en';
@@ -120,7 +121,7 @@ export function pupilPage(w: Words, id: string, n: Note): string {
       <p class="small muted">${meta(w, n)}</p>
       <h1>${title}</h1>
       <p class="context">${esc(piece.lead)}</p>
-      ${n.kind === 'guess' ? '' : `<img class="pupil-picture" src="posters/${id}-day-380.webp" width="380" height="380" alt="">`}
+      ${n.kind === 'guess' ? '' : `<img class="pupil-picture" src="${address('posters', id, 'day-380')}" width="380" height="380" alt="">`}
       ${promptText(w, id, n)}
     </div>
     <footer>

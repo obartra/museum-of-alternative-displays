@@ -5,7 +5,12 @@
 
 export interface Now { h: number; m: number; s: number; ms: number; hhmm: string; hhmmss: string; digits: number[] }
 
+let staged: Now | undefined;
+/** For the photographer: from here on it is this time, which need not be one that a clock can show. With nothing given, it is the true time again. */
+export const pretend = (n?: Now): void => { staged = n; };
+
 export function now(): Now {
+  if (staged) return staged;
   const d = new Date();
   const h = d.getHours(), m = d.getMinutes(), s = d.getSeconds();
   const p = (n: number) => String(n).padStart(2, '0');
@@ -26,6 +31,8 @@ const FONT: Record<string, string[]> = {
   '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100'],
   ':': ['0', '0', '1', '0', '1', '0', '0'],
   ' ': ['00', '00', '00', '00', '00', '00', '00'],
+  // a figure's room with nothing in it, for the photographer
+  '_': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
 };
 
 /** A string as a grid of dots, 7 rows high, one blank column between characters. */

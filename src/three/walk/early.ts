@@ -1,12 +1,13 @@
 import { early } from '../line';
 import { landPictures } from '../land';
 import { makerOf } from '../roster';
+import { address } from '../../clock/edition';
 import { DOOR, placeOf, places, standing } from './plan';
 
 /** How far round the visitor each block has its own picture and not a small one from the sheet: less on a phone. */
 export const near = (lite: boolean): number => (lite ? 20 : 30);
-export const cutout = (id: string, day: boolean) => `./cutouts/${id}-${day ? 'day' : 'night'}.webp`;
-export const sheetOf = (day: boolean) => `./cutouts/far-${day ? 'day' : 'night'}.webp`;
+export const cutout = (id: string, day: boolean) => address('cutouts', id, day ? 'day' : 'night');
+export const sheetOf = (day: boolean) => address('cutouts', 'far', day ? 'day' : 'night');
 
 /**
  * Ask for all that the hall opens with at the same moment: its code, the first model, the pictures. One after the other, as each part

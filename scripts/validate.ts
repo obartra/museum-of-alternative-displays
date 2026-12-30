@@ -2,6 +2,7 @@
  * The collection's rules, enforced. A piece that breaks one fails the build.
  * usage: tsx scripts/validate.ts
  */
+import { changed } from './old-pictures';
 import { halls } from '../src/data/halls';
 import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL } from '../src/data/schema';
 import { en, type UiKey } from '../src/i18n/en';
@@ -23,6 +24,7 @@ import { visit } from '../src/data/visit';
 import { helped } from '../src/data/helped';
 import { media } from '../src/data/media';
 import { views } from '../src/data/views';
+import { stills } from '../src/clock/stills';
 import { builders } from '../src/three/models';
 
 import { classKey, slots } from './i18n/catalog';
@@ -73,6 +75,21 @@ for (const p of pieces) for (const when of ['day', 'night']) for (const w of [38
 for (const p of pieces) for (const when of ['day', 'night']) for (const shape of ['tall', 'wide']) {
   if (!existsSync(new URL(`../public/stands/${p.id}-${when}-${shape}.webp`, import.meta.url))) fail(p.id, `no ${shape} picture of the view in front of it for ${when}. Run npm run stands`);
 }
+
+// the pictures of the departures board say the same as the board itself
+{
+  const said = (file: string) => { const s = readFileSync(new URL(`../src/${file}`, import.meta.url), 'utf8'); return ['const CITIES = ', 'const LINES = ', 'const some = '].map((l) => s.split(l)[1]?.split('\n')[0]).join('\n') + s.split('function timetable')[1]?.split('\n}\n')[0]; };
+  if (said('clock/board.ts') !== said('three/models/board.ts')) errors.push('split-flap: src/clock/board.ts and src/three/models/board.ts do not have the same timetable');
+}
+// and a clock has its figures beside each of them, unless it only has hands
+for (const [name, clocks] of Object.entries(stills)) for (const when of ['day', 'night']) if (clocks.some((c) => c.rows)) {
+  const [id, shape] = name.split('.');
+  const files = shape ? [`stands/${id}-${when}-${shape}`] : name === 'door' ? [`door-${when}-800`, `door-${when}-1600`] : [`posters/${id}-${when}-380`, `posters/${id}-${when}-760`];
+  for (const file of files) if (!existsSync(new URL(`../public/timed/${file}-time.webp`, import.meta.url))) errors.push(`${name}: no figures beside public/timed/${file}.webp. Run WHAT=stills IDS=${name} python3 scripts/clocks.py`);
+}
+
+// and is no older than the ordinary picture it was made from. If it is, the site goes by the ordinary one, which shows 12:38
+if (changed().length) console.warn(`The time stands still at 12:38 on ${changed().length} pictures that have been taken again (${changed().slice(0, 3).join(', ')}${changed().length > 3 ? ' and others' : ''}). Run python3 scripts/clocks.py`);
 
 // every piece has the picture a chat shows beside a link to its own page
 for (const p of pieces) if (!existsSync(new URL(`../public/og/${p.id}.jpg`, import.meta.url))) fail(p.id, 'no picture for link previews in public/og. Run python3 scripts/og.py');
