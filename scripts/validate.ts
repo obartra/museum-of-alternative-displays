@@ -69,6 +69,11 @@ for (const p of pieces) for (const when of ['day', 'night']) for (const w of [38
   if (!existsSync(new URL(`../public/posters/${p.id}-${when}-${w}.webp`, import.meta.url))) fail(p.id, `no still picture for ${when} at ${w} px. Run npm run posters`);
 }
 
+// and the view in front of it in the hall, which is what the hall comes up in place of
+for (const p of pieces) for (const when of ['day', 'night']) for (const shape of ['tall', 'wide']) {
+  if (!existsSync(new URL(`../public/stands/${p.id}-${when}-${shape}.webp`, import.meta.url))) fail(p.id, `no ${shape} picture of the view in front of it for ${when}. Run npm run stills`);
+}
+
 // every piece has the picture a chat shows beside a link to its own page
 for (const p of pieces) if (!existsSync(new URL(`../public/og/${p.id}.jpg`, import.meta.url))) fail(p.id, 'no picture for link previews in public/og. Run python3 scripts/og.py');
 

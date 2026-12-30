@@ -8,7 +8,7 @@ The museum has one place, the hall, and one row of keys. This page says how the 
 
 | Screen | Address | Keys, from the left |
 | --- | --- | --- |
-| The door | `./` | Find an object, Choose a hall, Language, About this museum. "Come in" is on the picture |
+| The door | `./` | Find an object, Choose a hall, Language, About this museum. "Come in" is on the picture. When it is dark, "Make it light" is the fifth |
 | In front of an object | `#walk-<object>`, `hall/2/` | Way out, Look closer, Make it dark, Next object. "Step up to it" is on the picture |
 | Stepped up to it | `piece/<object>/` | Step back, Look closer, Make it dark, Next object. "Touch it to turn it" is on the picture |
 | Looking closer | `piece/<object>/?view=<place>` | The same |
@@ -25,6 +25,7 @@ Where a visitor is follows from the address and from the entry of the browser's 
 - Each step nearer is one entry. The back button gives them back one by one: closer, up, the object before, the door.
 - Next object first gives back the steps towards the object it leaves. No press of the back button is then wasted on a close-up of an object already left.
 - Next object always shows the new object from the top of the page.
+- Whoever is up close and goes to the next object, or to the one before, is up close to that one. It is one movement: the close view of the next fades in over the one that is left. Whoever presses several times quickly goes that many objects on, and is still up close (`goBeyond` in `src/building.ts`, `carryClose` in `src/open-hall.ts`).
 - From in front of an object, Look closer steps up to it and goes on to its first close-up: two entries.
 
 ## Turning and looking closer
@@ -48,6 +49,16 @@ They hold on every screen, on a phone of 390 by 844 and of 320 by 640, on its si
 
 `npm run limits` measures all of it on a built copy. Where the words of a language do not fit one row of keys, the keys stand in two rows (`lay` in `src/frame.ts`).
 
+## The picture while the hall loads
+
+It is what the visitor will see, standing in front of the object: the same eye, the same lens, the same light. `npm run stills` photographs it for each object, by day and by night, once from the lighter hall of a phone and once from the whole hall. Each photograph takes in more than any window shows, and `src/still.ts` cuts out of it what this window shows. The name on the block is lettered by the page, in the visitor's language. Take them again after a change to a model, the hall or its light.
+
+The address of an object opens in front of it too, and the visitor then steps up to it, half a second after the hall has come up. So the hall never takes the place of a picture that was seen from somewhere else.
+
+The picture has the same height for every object at a given size of window. The name plate is as high for each as for the one with the longest name (`evenPlates`), and a year that needs a sentence is told in full in the facts of the object.
+
+Where 3D cannot run the picture stays. Stepping up then shows the object by itself, Look closer enlarges that, and a key that needs the hall says so under the picture.
+
 ## The door picture
 
 The picture on the door is taken by `npm run door` with the names left off its signs. The page letters them in the language in use (`src/door-signs.ts`), so one picture serves every language.
@@ -67,9 +78,10 @@ The interface was built without touching `src/three`. These are the things it ne
 1. **Opening the hall.** `src/open-hall.ts` is the one place that opens it. `prepareHall` and `enter` of the branch `perf/hall` go there: the hall can then be got ready behind the picture of the door, since `door()` in `src/building.ts` knows the object that "Come in" leads to, the first one. The picture of the door is now `public/door-*.webp`, taken from the same place with the same lens as `walk-*.webp`.
 2. **The places of an object.** `src/turning.ts` reads three things that `Look` keeps to itself: the object's views, the scale of its root, and what becomes of it at night. A method on `Look` that gives the width of the picture now, the width of each view, and `inDark` would do.
 3. **A turn by a set angle that eases by itself.** The page now nudges the camera a little on each frame.
-4. **How near stepping up brings the visitor.** On a phone the usual place to see a tall object is further off than the aisle, so "Step up to it" made it smaller. `comeUp` in `src/turning.ts` corrects that from outside. The right place for it is `CLOSE` in `gallery.ts`.
-5. **Whether an object has a back worth seeing.** Some are only a block and a wall from behind.
-6. **What can go once this is merged.** `Stage.beyond`, `Stage.matchStill`, `Stage.setStereo` and the rest of `stage.ts` that only the page of a single piece used. The posters and the review of the models still need `Stage`.
+4. **From close up to close up.** `goPiece` fades only between places in the hall. The page does the fade between two close views itself, with a copy of the canvas, and reaches into `letClose` and `close.t` for it. A `leanUp(id)` in `gallery.ts` that does this with `Leaving` would take that away, and would keep the depth of the 3D glasses through the fade.
+5. **How near stepping up brings the visitor.** On a phone the usual place to see a tall object is further off than the aisle, so "Step up to it" made it smaller. `comeUp` in `src/turning.ts` corrects that from outside. The right place for it is `CLOSE` in `gallery.ts`.
+6. **Whether an object has a back worth seeing.** Some are only a block and a wall from behind.
+7. **What can go once this is merged.** `Stage.beyond`, `Stage.matchStill`, `Stage.setStereo` and the rest of `stage.ts` that only the page of a single piece used. The posters and the review of the models still need `Stage`.
 
 ## The 3D glasses
 

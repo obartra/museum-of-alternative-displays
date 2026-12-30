@@ -56,9 +56,9 @@
   link.rel = 'preload'; link.as = 'image'; link.fetchPriority = 'high';
   // the same sizes as the picture itself declares, or the browser would fetch a second file
   if (id) {
-    link.imageSrcset = './posters/' + id + when + '380.webp 380w, ./posters/' + id + when + '760.webp 760w';
-    link.imageSizes = '(min-width: 900px) 65vw, 100vw';
-    link.href = './posters/' + id + when + '760.webp';
+    // the view in front of the piece, in the shape that src/still.ts will ask for in this window
+    var wide = innerWidth >= 900 && innerHeight > 520 ? innerWidth * 0.65 > innerHeight * 0.88 : innerWidth > innerHeight;
+    link.href = './stands/' + id + when + (wide ? 'wide' : 'tall') + '.webp';
   } else if (!place) {
     link.imageSrcset = './door' + when + '800.webp 800w, ./door' + when + '1600.webp 1600w';
     link.imageSizes = '(min-width: 900px) 70vw, 180vh';

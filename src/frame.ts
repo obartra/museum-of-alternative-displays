@@ -77,9 +77,9 @@ export function lay(): void {
   if (!dock) return;
   // text as large as this leaves a phone fifteen letters wide. Counted from the letters, so that it holds for a browser set to large text as well
   root.classList.toggle('is-big', innerWidth / parseFloat(getComputedStyle(root).fontSize) < 15);
-  const cut = () => [...dock.querySelectorAll<HTMLElement>('.key')].some((k) => { const w = k.querySelector('span')!, r = k.getBoundingClientRect(), s = w.getBoundingClientRect(); return w.scrollWidth > w.clientWidth + 1 || k.scrollWidth > k.clientWidth + 1 || s.right > r.right - 3 || s.left < r.left + 3; });
+  const cut = () => [...dock.querySelectorAll<HTMLElement>('.key:not([hidden])')].some((k) => { const w = k.querySelector('span')!, r = k.getBoundingClientRect(), s = w.getBoundingClientRect(); return w.scrollWidth > w.clientWidth + 1 || k.scrollWidth > k.clientWidth + 1 || s.right > r.right - 3 || s.left < r.left + 3; });
   dock.dataset.rows = '1';
-  dock.dataset.keys = String(dock.children.length);
+  dock.dataset.keys = String([...dock.children].filter((k) => !(k as HTMLElement).hidden).length);
   if (cut()) { dock.dataset.rows = '2'; if (cut()) dock.dataset.rows = '3'; }
   measure();
 }

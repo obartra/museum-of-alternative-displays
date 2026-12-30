@@ -22,10 +22,10 @@ import { poster, posterSet } from './lights';
 
 /** The words of an object: what stands below its picture, and the page behind them that says who made it and what the words rest on. */
 
-/** The name plate of an object, with the number and the name of the hall it stands in. */
+/** The name plate of an object, with the number and the name of the hall it stands in. A year that needs a sentence is told in full in its facts. */
 export const plateHtml = (id: string): string => {
   const p = pieceById(id)!, x = said.piece(p);
-  return `<h1 class="plate"><b class="plate__no" aria-hidden="true">${p.hall}</b><span class="plate__title">${esc(x.name)}</span><span class="plate__sub">${tx('nav.hall', { n: p.hall, name: said.hall(hallById(p.hall)).name })} · <span class="plate__year">${esc(x.yearText ?? String(p.year))}</span></span></h1>`;
+  return `<h1 class="plate"><b class="plate__no" aria-hidden="true">${p.hall}</b><span class="plate__title">${esc(x.name)}</span><span class="plate__sub">${tx('nav.hall', { n: p.hall, name: said.hall(hallById(p.hall)).name })} · <span class="plate__year">${esc(p.yearText && p.yearText.length > 14 ? String(p.year) : x.yearText ?? String(p.year))}</span></span></h1>`;
 };
 
 /** The label of an object sometimes names one of its places to look from: "Press the Look in button". There the name is the button. */

@@ -30,6 +30,9 @@ export const ownLight = (): void => { if (lightsOn !== preferred) setDay(preferr
 /** Every piece on its stand, made ahead of time by scripts/posters.mjs. */
 export const poster = (id: string, w: 380 | 760, on = lightsOn): string => `./posters/${id}-${on ? 'day' : 'night'}-${w}.webp`;
 export const posterSet = (id: string, on = lightsOn): string => `${poster(id, 380, on)} 380w, ${poster(id, 760, on)} 760w`;
+/** What a visitor sees who stands in front of a piece, made by scripts/stills.mjs: for a tall window from the lighter hall of a phone, for a wide one from the whole hall. */
+export type Shape = 'tall' | 'wide';
+export const standPic = (id: string, shape: Shape, on = lightsOn): string => `./stands/${id}-${on ? 'day' : 'night'}-${shape}.webp`;
 /** The hall seen from its door, with no words on its signs, so that it is the same picture in every language. */
 export const doorPic = (w: 800 | 1600, on = lightsOn): string => `./door-${on ? 'day' : 'night'}-${w}.webp`;
 export const doorSet = (on = lightsOn): string => `${doorPic(800, on)} 800w, ${doorPic(1600, on)} 1600w`;
@@ -70,6 +73,7 @@ function relit(img: HTMLImageElement, on: boolean, of: Lit, slowly: boolean): vo
 }
 function relight(on: boolean, slowly: boolean): void {
   for (const img of document.querySelectorAll<HTMLImageElement>('img[data-poster]')) { const id = img.dataset.poster!; relit(img, on, (by) => [poster(id, 760, by), posterSet(id, by)], slowly); }
+  for (const img of document.querySelectorAll<HTMLImageElement>('img[data-stand]')) { const { stand, shape } = img.dataset; relit(img, on, (by) => [standPic(stand!, shape as Shape, by), ''], slowly); }
   for (const img of document.querySelectorAll<HTMLImageElement>('img[data-door]')) relit(img, on, (by) => [doorPic(1600, by), doorSet(by)], slowly);
 }
 /** The sky has come to rest: the pictures let go of the light they came from. */

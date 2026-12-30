@@ -23,6 +23,7 @@
     "posters": "node scripts/posters.mjs",
     "cutouts": "node scripts/cutouts.mjs",
     "door": "node scripts/door.mjs",
+    "stills": "node scripts/stills.mjs",
     "limits": "node --import tsx scripts/limits.mjs"
   },
   "dependencies": {

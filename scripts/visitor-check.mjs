@@ -51,7 +51,13 @@ try {
   await key(page, 'closer'); await rest(page);
   await page.evaluate(() => scrollTo(0, 1500));
   await key(page, 'next'); await rest(page, 2500);
-  await is(page, 'Next object shows the next one from the top', (s) => s.at === '/#walk-flip-disc' && s.y === 0 && s.h1.includes('FLIP-DISC') && s.up === '0');
+  await is(page, 'Next object from up close shows the next one up close, from the top', (s) => s.at === '/piece/flip-disc/' && s.y === 0 && s.h1.includes('FLIP-DISC') && s.up === '1');
+  await page.evaluate(() => { const k = document.querySelector('.dock [data-act="next"]'); k.click(); k.click(); k.click(); }); await rest(page, 5000);
+  await is(page, 'three quick presses go three objects on, and the visitor is still up close', (s) => s.at === '/piece/kinetic-mirror/' && s.up === '1');
+  await page.goBack(); await rest(page, 2000);
+  await is(page, 'the back button steps back from it', (s) => s.at === '/#walk-kinetic-mirror' && s.up === '0');
+  await page.goBack(); await rest(page, 2500);
+  await is(page, 'then returns to the object before', (s) => s.at === '/#walk-flip-disc' && s.up === '0');
   await page.goBack(); await rest(page, 2500);
   await is(page, 'the back button returns to the object before', (s) => s.at === '/#walk-split-flap' && s.h1.includes('SPLIT-FLAP'));
   await page.goBack(); await rest(page);
