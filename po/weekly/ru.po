@@ -184,29 +184,29 @@ msgctxt "piece.flexible-display.weekly"
 msgid "A flexible OLED is built on rigid glass. A laser lifts it off."
 msgstr "Гибкий OLED-экран делают на жёстком стекле. От стекла его отделяет лазер."
 
-#: hall-4/camera-obscura
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.camera-obscura.weekly"
-msgid "During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun."
-msgstr "Во время частичного затмения светлые серпики под деревом оказываются крошечными изображениями Солнца."
-
-#: hall-4/shadow-play
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.shadow-play.weekly"
-msgid "In Java the lamp has its own name, the blencong, and its own keeper."
-msgstr "На Яве у лампы есть своё имя, бленчонг, и свой хранитель."
-
 #: hall-4/magic-lantern
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.magic-lantern.weekly"
 msgid "In 1659 Huygens sketched a skeleton taking off its own skull."
 msgstr "В 1659 году Гюйгенс нарисовал скелет, снимающий собственный череп."
 
+#: hall-4/eidophor
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.eidophor.weekly"
+msgid "At Apollo Mission Control, three projectors drew pictures in oil."
+msgstr "В центре управления полётами «Аполлона» три проектора рисовали на слое масла."
+
 #: hall-4/liquid-crystal
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.liquid-crystal.weekly"
 msgid "Why does rubbing a thin film make molecules line up? Scientists debated it for decades."
 msgstr "Почему при трении тонкой плёнки молекулы выстраиваются в ряд? Учёные спорили об этом десятилетиями."
+
+#: hall-4/camera-obscura
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.camera-obscura.weekly"
+msgid "During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun."
+msgstr "Во время частичного затмения светлые серпики под деревом оказываются крошечными изображениями Солнца."
 
 #: hall-4/hidden-lcd
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -226,17 +226,17 @@ msgctxt "piece.micromirror.weekly"
 msgid "This chip’s first job was printing airline tickets with a row of 840 mirrors."
 msgstr "Первой задачей этого чипа была печать авиабилетов с помощью ряда из 840 зеркал."
 
+#: hall-4/shadow-play
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.shadow-play.weekly"
+msgid "In Java the lamp has its own name, the blencong, and its own keeper."
+msgstr "На Яве у лампы есть своё имя, бленчонг, и свой хранитель."
+
 #: hall-4/lcos
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.lcos.weekly"
 msgid "Light hits a tiny mirror and passes through the same pixel twice."
 msgstr "Свет отражается от крошечного зеркала и дважды проходит через один и тот же пиксель."
-
-#: hall-4/eidophor
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.eidophor.weekly"
-msgid "At Apollo Mission Control, three projectors drew pictures in oil."
-msgstr "В центре управления полётами «Аполлона» три проектора рисовали на слое масла."
 
 #: hall-4/scanned-laser
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -304,12 +304,6 @@ msgctxt "piece.photochromic-paint.weekly"
 msgid "The painted surface can keep an image after the projector stops writing."
 msgstr "Окрашенная поверхность может сохранять изображение после того, как проектор перестаёт рисовать."
 
-#: hall-6/peppers-ghost
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.peppers-ghost.weekly"
-msgid "Pepper said Faraday only understood the ghost when he touched the glass."
-msgstr "По словам Пеппера, Фарадей разгадал секрет призрака, лишь коснувшись стекла."
-
 #: hall-6/lancework
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.lancework.weekly"
@@ -327,6 +321,12 @@ msgstr "Валери Томас увидела лампочку, которая,
 msgctxt "piece.fog-screen.weekly"
 msgid "You can walk through the picture and it forms again behind you."
 msgstr "Сквозь картинку можно пройти. За спиной она соберётся снова."
+
+#: hall-6/peppers-ghost
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.peppers-ghost.weekly"
+msgid "Pepper said Faraday only understood the ghost when he touched the glass."
+msgstr "По словам Пеппера, Фарадей разгадал секрет призрака, лишь коснувшись стекла."
 
 #: hall-6/persistence-of-vision
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.

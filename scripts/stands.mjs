@@ -26,13 +26,14 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
   const open = async () => {
   await browser?.close().catch(() => undefined);
   browser = await chromium.launch({ executablePath: process.env.CHROME, args });
-  page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  // a phone is told by its touch screen: some models draw less for one
+  page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1, ...(shape === 'tall' ? { hasTouch: true, isMobile: true } : {}) });
   page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
   await page.clock.setFixedTime(new Date(2026, 0, 1, 12, 38, 56));
   await page.goto(`${base}?gl=off#settings`, { waitUntil: 'load' });
   await page.waitForSelector('body[data-ready]', { timeout: 120000 });
   ids = await page.evaluate(async ([day, lite, w, h]) => {
-    const [{ words }, { lensReady }, { Gallery }, { Engine }, plan, { halls }, THREE] = await Promise.all([import('/src/words.ts'), import('/src/three/lens.ts'), import('/src/three/walk/gallery.ts'), import('/src/three/engine.ts'), import('/src/three/walk/plan.ts'), import('/src/data/halls.ts'), import('/src/three/kit.ts').then((m) => m.THREE)]);
+    const [{ shed }, { words }, { lensReady }, { Gallery }, { Engine }, plan, { halls }, THREE] = await Promise.all([import('/src/three/pool.ts'), import('/src/words.ts'), import('/src/three/lens.ts'), import('/src/three/walk/gallery.ts'), import('/src/three/engine.ts'), import('/src/three/walk/plan.ts'), import('/src/data/halls.ts'), import('/src/three/kit.ts').then((m) => m.THREE)]);
     // the pictures serve every language: the plate on a lens has its number, and no word
     words.parts = null;
     const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -89,14 +90,21 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
       g.goPiece(id, true);
       await g.stands.ready(id);
       await lensReady();
+      // the others stand as they do for a visitor who has been here a moment: a lens turns to whoever is near. The piece itself is
+      // made anew, and is taken after its first second, as it is when the hall comes up in the place of the picture (`firstSecond` in src/open-hall.ts)
+      g.setPaused(false); for (let i = 0; i < 4; i++) g.step(0.25); g.setPaused(true);
+      const old = g.stands.give(id);
+      if (old) shed(old.built.root);
+      await g.stands.ready(id);
       let same = 0, last = '';
-      for (let i = 0; i < 1500 && same < 24; i++) {
+      for (let i = 0; i < 1500 && same < 12; i++) {
         g.step(0.05);
         const c = g.stands.count, now = `${c.live}/${c.making}/${c.pictured}`;
         same = now === last && !c.making && g.stands.holds(id) && c.pictured === plan.places.length ? same + 1 : 0;
         last = now;
         await new Promise((done) => setTimeout(done, 15));
       }
+      g.setPaused(false); for (let i = 0; i < 4; i++) g.step(0.25); g.setPaused(true);
       // some models are given a picture of their own a moment later: take the view once it has stopped changing
       let url = '';
       for (let i = 0, still = 0; i < 40 && still < 4; i++) {
@@ -106,7 +114,7 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
         await new Promise((done) => setTimeout(done, 250));
       }
       // out of memory, the browser takes the graphics away without a word, and what is taken then is black
-      if (on.renderer.getContext().isContextLost()) throw new Error('the graphics were taken away');
+      if (on.renderer.getContext().isContextLost() || url.length < 6000) throw new Error('the graphics were taken away');
       const hung = sign ? signOf(id) : undefined;
       // the plate on the block: 0.94 m wide, on the side of the aisle
       const p = plan.placeOf(id), t = p.side < 0 ? 1 : -1, H = 0.94 * (152 / 512), top = 0.0;
