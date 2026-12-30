@@ -83,6 +83,13 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .hello { padding: 14px 16px 11px; }
 .hello h1 { font: 800 clamp(2.1rem, 10vw, 3.4rem)/.94 var(--display); text-transform: uppercase; margin-bottom: 7px; }
 .hello p { font-size: 1.1875rem; line-height: 1.32; }
+/* the mark of the museum: beside the name on a phone, above it on a computer. hangMark in src/building.ts says where there is room for it */
+.hello__mark { display: none; }
+.hello:is([data-mark="beside"], [data-mark="across"]) { display: grid; grid-template-columns: var(--mark) minmax(0, 1fr); align-content: center; align-items: center; gap: 7px 14px; }
+.hello[data-mark]:not([data-mark="none"]) .hello__mark { display: block; width: var(--mark); height: var(--mark); } .hello:is([data-mark="beside"], [data-mark="across"]) h1 { margin-bottom: 0; }
+.hello[data-mark="beside"] p { grid-column: 1 / -1; } .hello[data-mark="across"] .hello__mark { grid-row: 1 / 3; } .hello[data-mark="across"] h1 { align-self: end; } .hello[data-mark="across"] p { align-self: start; }
+.hello[data-mark="above"] .hello__mark { margin-bottom: 4px; }
+.hello[data-mark] h1 { zoom: var(--less, 1); }
 
 /* ---------- the picture ---------- */
 /* where the hall is got ready while the visitor is still at the door: about as large as it will be, and never seen */

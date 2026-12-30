@@ -16,6 +16,7 @@ import { doorSigns } from './door-signs';
 import { doorPic, doorSet, isDay, onLights, ownLight, poster, posterSet, setDay } from './lights';
 import { beenInHall, carry, carryClose, clearLeft, hallAhead, hallStands, openHall, stepUpTo } from './open-hall';
 import { drawStand, evenPlates } from './still';
+import { markSvg } from './mark';
 import { placeOf } from './three/walk/plan';
 import { giveBack, link, stepNow, stepTo } from './place';
 import { asked3d, still, wants3d } from './power';
@@ -41,10 +42,39 @@ export function getReady(picture?: HTMLImageElement): void {
 }
 
 // ---------- the door ----------
+/**
+ * The mark of the museum stands beside its name on a phone and above it on a computer. It is there to be looked at, and takes nothing
+ * from the rest: the name beside it is a little smaller, so that the picture below keeps its height, and where there is no room for it,
+ * as with a long name or large text, it is not there.
+ */
+function hangMark(top: HTMLElement): void {
+  const fit = () => {
+    const h1 = top.querySelector('h1')!, whole = () => h1.scrollWidth <= h1.clientWidth + 1;
+    top.dataset.mark = 'none'; top.style.removeProperty('--less');
+    const plain = top.offsetHeight, foot = app.querySelector<HTMLElement>('.dock')!, view = app.querySelector('.view')!.getBoundingClientRect(), box = top.getBoundingClientRect();
+    // beside the picture there may be as much of it as the window holds above the keys. Over the picture it is to be no higher than before
+    const beside = view.right <= box.left + 1 || view.left >= box.right - 1, most = beside ? innerHeight - foot.offsetHeight : plain + 3;
+    const lines = () => Math.round(h1.offsetHeight / parseFloat(getComputedStyle(h1).lineHeight)), before = lines(), name = h1.offsetHeight;
+    // as high as the name it stands beside, or, beside a name of one line, as the name and the sentence together
+    const sizes = [1, .94, .88, .82].flatMap((less) => [['beside', less, Math.min(74, name)], ['across', less, 74]] as [string, number, number][]);
+    for (const [mark, less, size] of [...(beside ? [['above', 1, 132]] : []), ...sizes] as [string, number, number][]) {
+      if (size < 54) continue;
+      top.dataset.mark = mark; top.style.setProperty('--less', String(less)); top.style.setProperty('--mark', `${size}px`);
+      if (whole() && top.offsetHeight <= most && lines() <= before) return;
+    }
+    top.dataset.mark = 'none'; top.style.removeProperty('--less');
+  };
+  fit();
+  let soon = 0;
+  const again = () => { cancelAnimationFrame(soon); soon = requestAnimationFrame(fit); };
+  window.addEventListener('resize', again); void document.fonts.ready.then(() => { if (top.isConnected) again(); });
+  onLeave(() => { cancelAnimationFrame(soon); window.removeEventListener('resize', again); });
+}
+
 export function door(): void {
   screen({
     kind: 'door', title: t('site.title'),
-    top: `<div class="scr__top hello"><h1>${tx('site.name')}</h1><p>${tx('door.hello')}</p></div>
+    top: `<div class="scr__top hello">${markSvg('hello__mark')}<h1>${tx('site.name')}</h1><p>${tx('door.hello')}</p></div>
 <div class="view view--door" data-act="in"><div class="door__pic"><img data-door src="${doorPic(1600)}" srcset="${doorSet()}" sizes="(min-width: 900px) 70vw, 180vh" width="1600" height="900" alt="${tx('door.picture')}" fetchpriority="high" decoding="async">${doorSigns()}</div><button type="button" class="chip chip--go">${icon('next')}<span>${tx('door.in')}</span></button></div>`,
     keys: [
       { act: 'find', icon: 'find', word: t('key.find') }, { act: 'halls', icon: 'halls', word: t('key.halls') },
@@ -52,6 +82,7 @@ export function door(): void {
       { act: 'light', icon: 'light', word: t('key.light') },
     ],
   });
+  hangMark(app.querySelector<HTMLElement>('.hello')!);
   // by day there is nothing to put right, and four keys are enough
   const key = app.querySelector<HTMLElement>('.dock [data-act="light"]')!;
   const need = () => {

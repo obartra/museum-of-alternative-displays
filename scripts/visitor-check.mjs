@@ -54,12 +54,14 @@ try {
   await is(page, 'Next object from up close shows the next one up close, from the top', (s) => s.at === '/piece/flip-disc/' && s.y === 0 && s.h1.includes('FLIP-DISC') && s.up === '1');
   await page.evaluate(() => { const k = document.querySelector('.dock [data-act="next"]'); k.click(); k.click(); k.click(); }); await rest(page, 5000);
   await is(page, 'three quick presses go three objects on, and the visitor is still up close', (s) => s.at === '/piece/kinetic-mirror/' && s.up === '1');
-  await page.goBack(); await rest(page, 2000);
-  await is(page, 'the back button steps back from it', (s) => s.at === '/#walk-kinetic-mirror' && s.up === '0');
   await page.goBack(); await rest(page, 2500);
-  await is(page, 'then returns to the object before', (s) => s.at === '/#walk-flip-disc' && s.up === '0');
-  await page.goBack(); await rest(page, 2500);
-  await is(page, 'the back button returns to the object before', (s) => s.at === '/#walk-split-flap' && s.h1.includes('SPLIT-FLAP'));
+  await is(page, 'one press of the back button undoes one press', (s) => s.at === '/piece/mechanical-television/' && s.up === '1');
+  for (let i = 0; i < 3; i++) { await page.goBack(); await rest(page, 2500); }
+  await is(page, 'and leads back to what was seen before the first of them', (s) => s.at.startsWith('/piece/split-flap/') && s.up === '2');
+  await page.goBack(); await rest(page, 2500); await page.goBack(); await rest(page, 2500);
+  await is(page, 'and to the hall', (s) => s.at === '/#walk-split-flap' && s.up === '0' && s.h1.includes('SPLIT-FLAP'));
+  await key(page, 'closer'); await rest(page, 3000); await page.goBack(); await rest(page, 2500);
+  await is(page, 'one press took the visitor to the close-up, and one press takes them back', (s) => s.at === '/#walk-split-flap' && s.up === '0');
   await page.goBack(); await rest(page);
   await is(page, 'and then to the door', (s) => s.at === '/' && s.keys.length === 4);
   await page.locator('.chip').click(); await rest(page); await key(page, 'light'); await rest(page, 2000); await key(page, 'back'); await rest(page);
