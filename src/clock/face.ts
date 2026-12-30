@@ -104,7 +104,11 @@ async function set(img: HTMLImageElement, face: Face, time: string): Promise<voi
   // it may show something else by now, or be about to
   if (!file) throw new Error(url);
   if (faces.get(img) !== face || img.src !== face.now) return;
-  const was = face.blob; face.blob = URL.createObjectURL(file); face.said = img.dataset.time = time.slice(0, 5);
+  const was = face.blob, next = URL.createObjectURL(file);
+  // only when it can be painted at once does it take the place of the one before, or there would be nothing for a moment
+  await read(next);
+  if (faces.get(img) !== face || img.src !== face.now) return URL.revokeObjectURL(next);
+  img.decoding = 'sync'; face.blob = next; face.said = img.dataset.time = time.slice(0, 5);
   // the words of the page about its width stay true
   if (img.srcset) img.srcset = `${face.blob} ${face.wide}w`;
   img.src = face.now = face.blob;
