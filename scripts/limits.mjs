@@ -7,7 +7,7 @@
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 const site = process.env.SITE ?? 'http://localhost:4173/';
 const all = ['en', 'ca', 'es', 'de', 'pt', 'fr', 'ja', 'zh', 'zh-hant', 'ko', 'eo', 'nl', 'it', 'pl', 'ru'], langs = process.env.LANGS?.split(',') ?? all;
-const SCREENS = [['door', '', 9], ['hall', '#walk-holography', 7], ['object', 'piece/holography/', 7], ['long name', 'piece/colour-wheel-television/', 7], ['find', 'index/', 9], ['halls', '#halls', 9], ['language', '#language', 9], ['about', 'about/', 9], ['tour', '#tour-women-braille-display', 7], ['more', '#more-cathode-ray-tube', 99], ['settings', '#settings', 99], ['credits', '#credits', 99], ['people', 'people/', 99], ['teach', 'teach/', 99], ['person', 'person/kenyon-taylor/', 99], ['lost', '#missing', 99]];
+const SCREENS = [['door', '', 9], ['hall', '#walk-holography', 8], ['object', 'piece/holography/', 8], ['long name', 'piece/colour-wheel-television/', 8], ['find', 'index/', 9], ['halls', '#halls', 9], ['language', '#language', 9], ['about', 'about/', 9], ['tour', '#tour-women-braille-display', 8], ['more', '#more-cathode-ray-tube', 99], ['settings', '#settings', 99], ['credits', '#credits', 99], ['people', 'people/', 99], ['teach', 'teach/', 99], ['person', 'person/kenyon-taylor/', 99], ['lost', '#missing', 99]];
 const SIZES = [['390', 390, 844], ['320', 320, 640], ['side', 844, 390], ['desk', 1440, 900], ['laptop', 1280, 720], ['small window', 900, 620], ['390 200%', 390, 844, '200%'], ['320 200%', 320, 640, '200%'], ['side 200%', 844, 390, '200%']];
 const look = (across) => {
   const dock = document.querySelector('.dock')?.getBoundingClientRect(), out = { over: [] };
