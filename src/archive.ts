@@ -27,8 +27,8 @@ export function archiveSection(pieceId: string): string {
   <p class="mount__cap"${standIn.media(pieceId, m.id)}>${esc(m.caption)}</p>
   <p class="mount__credit">${creditLine(m.credit, creditWords, esc(creditWords(m.credit.author)), comma())}</p>
 </li>`;
-  return `<section class="archive stack" style="--gap: 12px" aria-labelledby="archive-h">
-  <h2 class="h-sec" id="archive-h">${tx('archive.title')}</h2>
+  return `<section class="archive" aria-labelledby="archive-h">
+  <h2 id="archive-h">${tx('archive.title')}</h2>
   <ul class="archive__row${list.length === 1 ? ' archive__row--one' : ''}">${list.map(mount).join('')}</ul>
 </section>`;
 }
@@ -64,7 +64,7 @@ export function wireArchive(root: HTMLElement, pieceId: string, pieceName: strin
     dialog.innerHTML = `
 <div class="viewer__media viewer__media--${m.kind}">${picture}</div>
 <div class="viewer__side">
-  <div class="viewer__head"><p class="viewer__kind">${esc(kindLine(m))}</p><button type="button" class="btn" data-v="close" autofocus>${tx('stage.close')}</button></div>
+  <div class="viewer__head"><p class="viewer__kind">${esc(kindLine(m))}</p><button type="button" class="key" data-v="close" autofocus><span>${tx('stage.close')}</span></button></div>
   <p class="viewer__cap"${en}>${esc(m.caption)}</p>
   <dl class="card">
     ${row(tx('archive.madeBy'), esc(m.credit.attribution ?? creditWords(m.credit.author)))}
@@ -72,7 +72,7 @@ export function wireArchive(root: HTMLElement, pieceId: string, pieceName: strin
     ${row(tx('archive.source'), `<a href="${esc(m.credit.source)}" rel="noopener">${esc(m.credit.title)}</a>${comma()}${esc(m.credit.archive ?? t('archive.commons'))}`)}
     ${row(tx('archive.changes'), `<span${en}>${esc(m.credit.changes)}</span>`)}
   </dl>
-  ${list.length > 1 ? `<div class="viewer__nav"><button type="button" class="btn" data-v="prev">${tx('archive.previous')}</button><span aria-live="polite">${tx('archive.of', { n: at + 1, total: list.length })}</span><button type="button" class="btn" data-v="next">${tx('archive.next')}</button></div>` : ''}
+  ${list.length > 1 ? `<div class="viewer__nav"><button type="button" class="key" data-v="prev"><span>${tx('archive.previous')}</span></button><span aria-live="polite">${tx('archive.of', { n: at + 1, total: list.length })}</span><button type="button" class="key" data-v="next"><span>${tx('archive.next')}</span></button></div>` : ''}
 </div>`;
   };
   const shut = () => {

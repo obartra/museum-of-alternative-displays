@@ -9,15 +9,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: interface
-#. Entrance page.
+#. About page.
 msgctxt "ui.entrance.week"
 msgid "Exhibit of the Week"
-msgstr ""
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.thisWeek"
-msgid "This week"
 msgstr ""
 
 #: hall-1/split-flap
@@ -188,28 +182,28 @@ msgctxt "piece.flexible-display.weekly"
 msgid "A flexible OLED is built on rigid glass. A laser lifts it off."
 msgstr ""
 
-#: hall-4/camera-obscura
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.camera-obscura.weekly"
-msgid "During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun."
-msgstr ""
-
-#: hall-4/shadow-play
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.shadow-play.weekly"
-msgid "In Java the lamp has its own name, the blencong, and its own keeper."
-msgstr ""
-
 #: hall-4/magic-lantern
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.magic-lantern.weekly"
 msgid "In 1659 Huygens sketched a skeleton taking off its own skull."
 msgstr ""
 
+#: hall-4/eidophor
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.eidophor.weekly"
+msgid "At Apollo Mission Control, three projectors drew pictures in oil."
+msgstr ""
+
 #: hall-4/liquid-crystal
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.liquid-crystal.weekly"
 msgid "Why does rubbing a thin film make molecules line up? Scientists debated it for decades."
+msgstr ""
+
+#: hall-4/camera-obscura
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.camera-obscura.weekly"
+msgid "During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun."
 msgstr ""
 
 #: hall-4/hidden-lcd
@@ -230,16 +224,16 @@ msgctxt "piece.micromirror.weekly"
 msgid "This chip’s first job was printing airline tickets with a row of 840 mirrors."
 msgstr ""
 
+#: hall-4/shadow-play
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.shadow-play.weekly"
+msgid "In Java the lamp has its own name, the blencong, and its own keeper."
+msgstr ""
+
 #: hall-4/lcos
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.lcos.weekly"
 msgid "Light hits a tiny mirror and passes through the same pixel twice."
-msgstr ""
-
-#: hall-4/eidophor
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.eidophor.weekly"
-msgid "At Apollo Mission Control, three projectors drew pictures in oil."
 msgstr ""
 
 #: hall-4/scanned-laser
@@ -308,12 +302,6 @@ msgctxt "piece.photochromic-paint.weekly"
 msgid "The painted surface can keep an image after the projector stops writing."
 msgstr ""
 
-#: hall-6/peppers-ghost
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.peppers-ghost.weekly"
-msgid "Pepper said Faraday only understood the ghost when he touched the glass."
-msgstr ""
-
 #: hall-6/lancework
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.lancework.weekly"
@@ -330,6 +318,12 @@ msgstr ""
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.fog-screen.weekly"
 msgid "You can walk through the picture and it forms again behind you."
+msgstr ""
+
+#: hall-6/peppers-ghost
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.peppers-ghost.weekly"
+msgid "Pepper said Faraday only understood the ghost when he touched the glass."
 msgstr ""
 
 #: hall-6/persistence-of-vision

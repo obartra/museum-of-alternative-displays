@@ -11,9 +11,9 @@ const STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z
 const stem = (file: string) => file.replace(/\.[a-z0-9]+$/, '');
 
 export const soundSection = (list: Sound[] | undefined): string => !list?.length ? '' : `
-<section class="sound stack" style="--gap: 10px"><h2 class="h-sec">${tx('piece.sound')}</h2><ul class="sound__list">${list.map((s) => `
-  <li><button type="button" class="btn sound__key" data-sound="${esc(s.file)}" aria-pressed="false"><span class="sound__sign">${PLAY}${STOP}</span><span>${tx(`sound.${stem(s.file)}` as Parameters<typeof tx>[0])}</span><small>${s.seconds} s</small></button>
-  <p class="small muted">${rich('piece.sound.credit', { a: s.url }, { title: s.title, by: s.by, licence: s.licence })}</p></li>`).join('')}
+<section class="sound"><h2>${tx('piece.sound')}</h2><ul class="sound__list">${list.map((s) => `
+  <li><button type="button" class="key key--row sound__key" data-sound="${esc(s.file)}" aria-pressed="false"><span class="sound__sign">${PLAY}${STOP}</span><span>${tx(`sound.${stem(s.file)}` as Parameters<typeof tx>[0])}</span><small>${s.seconds} s</small></button>
+  <p class="credit">${rich('piece.sound.credit', { a: s.url }, { title: s.title, by: s.by, licence: s.licence })}</p></li>`).join('')}
 </ul></section>`;
 
 /** Make the keys of a page play. Returns how to stop and let go of them. */

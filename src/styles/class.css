@@ -1,4 +1,11 @@
-.class-line, .piece .class-line { margin-top: 10px; }
+/* The teachers' page and a pupil's page are laid out by themselves: what they share with nothing else in the museum is here. */
+.school { display: block; padding: 0 var(--gutter) calc(var(--dock, 0px) + 24px); }
+.school .stack { display: grid; gap: var(--gap, 28px); }
+.school .muted, .lesson .muted { color: var(--ink-2); }
+.school :is(.small, .kind), .lesson .small, .class-line { font-size: 1rem; }
+.school .btn { appearance: none; border: 0; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 16px; border-radius: 7px; background: var(--plate); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink), 0 3px 0 var(--ink); font-weight: 700; text-align: center; }
+.school .btn--go { background: var(--ink); color: var(--wash); }
+.class-line { margin-top: 10px; }
 .class-line a { display: block; padding-block: 4px; text-underline-offset: 3px; }
 .lesson { max-width: var(--measure); border-block: 1px solid var(--line); padding-block: 20px; }
 .lesson p, .lesson a { margin-top: 6px; }
@@ -9,21 +16,21 @@
 .stereo-pair { display: block; margin: 12px auto; max-width: 100%; }
 .answers { border-left: 3px solid var(--line); padding-left: 14px; }
 .answers summary { font-weight: 700; cursor: pointer; padding-block: 10px; }
-.answers p { font-size: var(--t-s); }
+.answers p { font-size: 1rem; }
 
 .teach { margin: 24px auto; --gap: 16px; max-width: 64rem; }
 .teach h1 { font: 800 var(--sign-l)/.98 var(--display); text-transform: uppercase; text-wrap: balance; }
 .teach > p { max-width: var(--measure); }
 .teach > h2, .teach .starting { margin-top: 28px; }
-.teach .text-key { background: transparent; border: 0; cursor: pointer; min-height: 44px; text-decoration: underline; text-underline-offset: .2em; font: 600 var(--t-s) var(--text); }
+.teach .text-key { background: transparent; border: 0; cursor: pointer; min-height: 48px; text-decoration: underline; text-underline-offset: .2em; font: 600 1rem var(--text); }
 .teach .jump-start { display: none; }
 @media (max-width: 720px) {
   .teach .jump-start:not([hidden]) { display: block; justify-self: start; text-decoration: underline; }
 }
 .teach summary, .teach input[type=checkbox] { cursor: pointer; }
-.teach summary { font-weight: 700; padding: 10px 0; }
+.teach summary { font-weight: 700; padding: 13px 0; min-height: 48px; }
 .teach input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); vertical-align: middle; }
-.teach .btn, .pupil .btn { min-height: 44px; text-decoration: none; white-space: normal; }
+.teach .btn, .pupil .btn { min-height: 48px; text-decoration: none; white-space: normal; }
 .starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 12px; margin-top: 12px; }
 .starters a { display: grid; grid-template-columns: 30% auto; align-items: center; gap: 12px; background: var(--plate); }
 .starters img { width: 100%; height: auto; }
@@ -31,15 +38,15 @@
 .teach :is(.starters, .activities) a { text-decoration: none; }
 .teach :is(.starters, .activities) a:hover strong { text-decoration: underline; }
 .teach-filter { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; padding: 16px; background: var(--wash-2); border-top: 3px solid var(--ink); }
-.teach-filter label, .planner form label { font-size: var(--t-s); font-weight: 700; }
+.teach-filter label, .planner form label { font-size: 1rem; font-weight: 700; }
 .teach-filter .choice, .planner input[type=number], .class-actions input {
   display: block; width: 100%; background: var(--plate); color: var(--ink); font: 500 1rem var(--text);
-  border: 1px solid var(--rim); margin-top: 4px; height: 44px; padding-inline: 6px;
+  border: 1px solid var(--rim); margin-top: 4px; height: 48px; padding-inline: 6px;
 }
 /* Keep the native picker and its keyboard controls. The text underneath can wrap. */
 .teach-filter .choice {
   position: relative; display: flex; align-items: center; justify-content: space-between;
-  min-height: 44px; height: auto; padding: 6px 10px; gap: 8px; overflow-wrap: anywhere;
+  min-height: 48px; height: auto; padding: 6px 10px; gap: 8px; overflow-wrap: anywhere;
 }
 .teach-filter .choice::after {
   content: ''; flex: none; width: 6px; height: 6px; border: solid currentColor;
@@ -70,15 +77,15 @@
 .activities > li > a { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
 .activities strong { font-size: var(--t-l); }
 .activities p { margin-top: 6px; }
-.activities .kit-line { font-size: var(--t-s); }
+.activities .kit-line { font-size: 1rem; }
 .desk-guide { display: block; color-scheme: light; background: #f7f6ec; border: 1px solid #c5c6bb; border-radius: 6px; width: min(100%, 28rem); height: auto; }
 .activities .desk-guide { float: right; width: 32%; margin: 0 0 12px 18px; }
 .preview-piece { display: block; width: min(42%, 13rem); height: auto; float: right; margin: 0 0 12px 12px; border-radius: 4px; }
 .trial-prompt details, .activity-panel { clear: both; }
-.preview > summary { width: fit-content; font-size: var(--t-s); }
+.preview > summary { width: fit-content; min-width: 48px; font-size: 1rem; }
 .activity-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,24rem),1fr)); background: var(--plate); }
 .activity-panel > div { padding: 18px; max-width: var(--measure); }
-.activity-panel .preparation { font-size: var(--t-s); background: var(--wash-2); }
+.activity-panel .preparation { font-size: 1rem; background: var(--wash-2); }
 .activity-panel .supplies { margin-bottom: 14px; }
 .activity-panel details { border-top: 1px solid var(--line); margin-top: 14px; }
 .class-actions { padding: 16px 0; }
@@ -89,22 +96,13 @@
   .teach { margin: 12px auto; --gap: 12px; }
   .teach > .lead { font-size: var(--t-m); }
   .teach-filter { grid-template-columns: repeat(2,minmax(0,1fr)); padding: 12px; gap: 6px 10px; }
-  .result-bar { font-size: var(--t-s); gap: 6px; }
+  .result-bar { font-size: 1rem; gap: 6px; }
   .result-bar .btn { width: 100%; }
   .planner form label:has(input[type=number]) { flex: 1 1 40%; }
   .activity-panel > div { padding: 12px; }
   .activities .desk-guide { float: none; margin: 0 auto 10px; width: 100%; max-width: 24rem; }
   .class-actions { gap: 10px; }
 }
-/* Full window pupil views have no label gutter. Leave ordinary museum embeds alone. */
-html.pupil-model .piece > .stage:not(.is-full) {
-  position: fixed; inset: 0; margin: 0; display: flex; flex-direction: column;
-  height: 100dvh; border-radius: 0;
-}
-html.pupil-model .piece > .stage:not(.is-full) .stage__box {
-  min-height: 0; flex: 0 1 auto; aspect-ratio: 1; max-height: 100%;
-}
-html.pupil-model .stage:not(.is-full) :is(.stage__views, .stage__say) { flex-shrink: 0; }
 .pupil { margin: auto; max-width: 70rem; padding: 3vh var(--gutter); }
 .pupil header, .pupil footer { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
 .pupil header { border-bottom: 2px solid; padding-bottom: 12px; }
@@ -117,7 +115,7 @@ html.pupil-model .stage:not(.is-full) :is(.stage__views, .stage__say) { flex-shr
 .pupil footer { clear: both; padding-top: 16px; border-top: 1px solid var(--line); }
 .pupil footer p { width: 100%; }
 .pupil footer a { padding-block: 10px; font-size: var(--t-l); font-weight: 700; }
-.teacher-print, .on-paper, .pupil-code { display: none; }
+.teacher-print, .pupil-code { display: none; }
 .pupil-code { margin: 0; text-align: center; overflow-wrap: anywhere; font: 500 1rem/1.25 var(--text); }
 .pupil-code svg { display: block; width: 100%; height: auto; }
 .pupil-code figcaption { margin-top: .4em; }
@@ -132,12 +130,11 @@ html.pupil-model .stage:not(.is-full) :is(.stage__views, .stage__say) { flex-shr
   .class-line, [data-print-notes], main:not(.print-notes, .teacher-print) .lesson { display: none !important; }
   body:has(.print-notes, .teacher-print) { background: white; color: black; font: 12pt/1.4 var(--text); }
   body:has(.print-notes) > :not(#app), #app:has(.print-notes) > :not(main),
-  main.print-notes > :not(.piece),
-  .print-notes .piece > :not(.stack, .plate),
-  .print-notes .piece > .stack > :not(h1, .lead, .print-picture, .lesson, .print-prep),
-  .print-notes .piece .plate__sub, .print-notes .piece .plate::before, .print-notes .piece .plate::after,
+  main.print-notes > :not(.scr__top, .words),
+  .print-notes .words > :not(.lead, .print-picture, .lesson, .print-prep),
+  .print-notes .plate__sub,
   .prompt a { display: none !important; }
-  main:is(.print-notes, .teacher-print), main:is(.print-notes, .teacher-print) .piece, main:is(.print-notes, .teacher-print) .piece > .stack {
+  main:is(.print-notes, .teacher-print), main:is(.print-notes, .teacher-print) .words {
     display: block; margin: 0; max-width: none !important; padding: 0 !important;
   }
   main:is(.print-notes, .teacher-print) :is(h1, .plate__title, .lead, .lesson, .answers) {
@@ -145,14 +142,14 @@ html.pupil-model .stage:not(.is-full) :is(.stage__views, .stage__say) { flex-shr
   }
   main:is(.print-notes, .teacher-print) :is(h1, .plate__title) { font: 800 25pt/1.1 var(--display); }
   main:is(.print-notes, .teacher-print) .lead { font: 14pt/1.3 var(--text); margin-bottom: 6mm; }
-  .lesson .on-paper { display: inline; }
+  .lesson .on-paper { display: inline !important; }
   main:is(.print-notes, .teacher-print) :is(.print-picture, .print-picture img) { display: block; width: 85mm; height: auto; margin: 3mm auto; }
   .lesson:has(.prompt + .prompt) { font-size: 11pt; }
   main:has(.prompt + .prompt) :is(.print-picture, .print-picture img) { width: 56mm; }
   .lesson .answers { break-before: page; }
   .answers summary { font-size: 18pt; display: block; }
   .answers::details-content { display: block; content-visibility: visible; }
-  .lesson .imprint { display: block; margin-top: 6mm; padding-top: 2mm; border-top: 1px solid; font-size: 10pt; }
+  .lesson .imprint { display: block !important; margin-top: 6mm; padding-top: 2mm; border-top: 1px solid; font-size: 10pt; }
   .lesson .prompt { margin-top: 3mm; }
   .lesson h3 { font-size: 13pt; }
   .answers p { font-size: 13pt; margin-top: 5mm; }
@@ -175,5 +172,11 @@ html.pupil-model .stage:not(.is-full) :is(.stage__views, .stage__say) { flex-shr
   .pupil-body .context { font-size: 12pt; }
   .pupil h1 { font-size: 26pt; }
   .pupil img { float: none; display: block; width: 66mm; height: auto; margin: 3mm auto; }
-  .pupil > .on-paper { display: block; font-size: 10pt; }
+  .pupil > .on-paper { display: block !important; font-size: 10pt; }
 }
+
+/* large text on a small phone: a column is never wider than the window, and a word too long for its line is broken */
+.teach { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+.teach :is(h1, h2, h3, strong) { hyphens: auto; }
+@media (max-width: 22em) { .teach-filter { grid-template-columns: minmax(0, 1fr); } .starters a { grid-template-columns: minmax(0, 1fr); } }
+.activities li > a { display: grid; gap: 4px; align-content: center; min-height: 48px; padding: 8px 0; }

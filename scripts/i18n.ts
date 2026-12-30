@@ -48,7 +48,7 @@ function readLanguage(stem: string): Book {
 }
 
 function writeLanguage(stem: string, code: string | null, list: Slot[], book: Book): void {
-  const weekly = (s: Slot) => s.key.endsWith('.weekly') || s.key === 'ui.entrance.week' || s.key === 'ui.entrance.thisWeek';
+  const weekly = (s: Slot) => s.key.endsWith('.weekly') || s.key === 'ui.entrance.week';
   const file = `${stem}.${code ? 'po' : 'pot'}`;
   write(`${PO}/${file}`, code, list.filter((s) => !weekly(s)), book);
   mkdirSync(`${PO}/weekly`, { recursive: true });

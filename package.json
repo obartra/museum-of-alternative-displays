@@ -21,7 +21,10 @@
     "preview:trial": "vite preview --outDir dist-trial",
     "tour:eo": "npm run i18n && tsx scripts/tour-esperanto.ts",
     "posters": "node scripts/posters.mjs",
-    "cutouts": "node scripts/cutouts.mjs"
+    "cutouts": "node scripts/cutouts.mjs",
+    "door": "node scripts/door.mjs",
+    "stands": "node scripts/stands.mjs",
+    "limits": "node --import tsx scripts/limits.mjs"
   },
   "dependencies": {
     "@fontsource-variable/sofia-sans": "^5.3.0",

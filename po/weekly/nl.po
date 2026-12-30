@@ -11,16 +11,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: interface
-#. Entrance page.
+#. About page.
 msgctxt "ui.entrance.week"
 msgid "Exhibit of the Week"
 msgstr "Object van de week"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.thisWeek"
-msgid "This week"
-msgstr "Deze week"
 
 #: hall-1/split-flap
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -190,29 +184,29 @@ msgctxt "piece.flexible-display.weekly"
 msgid "A flexible OLED is built on rigid glass. A laser lifts it off."
 msgstr "Een buigzaam oledscherm ontstaat op hard glas. Een laser maakt het los."
 
-#: hall-4/camera-obscura
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.camera-obscura.weekly"
-msgid "During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun."
-msgstr "Bij een gedeeltelijke zonsverduistering zijn de sikkels onder een boom kleine afbeeldingen van de zon."
-
-#: hall-4/shadow-play
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.shadow-play.weekly"
-msgid "In Java the lamp has its own name, the blencong, and its own keeper."
-msgstr "Op Java heeft de lamp een eigen naam, blencong, en een eigen hoeder."
-
 #: hall-4/magic-lantern
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.magic-lantern.weekly"
 msgid "In 1659 Huygens sketched a skeleton taking off its own skull."
 msgstr "In 1659 tekende Huygens een skelet dat zijn eigen schedel afzet."
 
+#: hall-4/eidophor
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.eidophor.weekly"
+msgid "At Apollo Mission Control, three projectors drew pictures in oil."
+msgstr "In het vluchtleidingscentrum van Apollo tekenden drie projectoren beelden in olie."
+
 #: hall-4/liquid-crystal
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.liquid-crystal.weekly"
 msgid "Why does rubbing a thin film make molecules line up? Scientists debated it for decades."
 msgstr "Waarom richten moleculen zich na het wrijven over een dunne laag? Daarover is tientallen jaren gedebatteerd."
+
+#: hall-4/camera-obscura
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.camera-obscura.weekly"
+msgid "During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun."
+msgstr "Bij een gedeeltelijke zonsverduistering zijn de sikkels onder een boom kleine afbeeldingen van de zon."
 
 #: hall-4/hidden-lcd
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -232,17 +226,17 @@ msgctxt "piece.micromirror.weekly"
 msgid "This chip’s first job was printing airline tickets with a row of 840 mirrors."
 msgstr "De eerste taak van deze chip was vliegtickets drukken met een rij van 840 spiegeltjes."
 
+#: hall-4/shadow-play
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.shadow-play.weekly"
+msgid "In Java the lamp has its own name, the blencong, and its own keeper."
+msgstr "Op Java heeft de lamp een eigen naam, blencong, en een eigen hoeder."
+
 #: hall-4/lcos
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.lcos.weekly"
 msgid "Light hits a tiny mirror and passes through the same pixel twice."
 msgstr "Licht kaatst terug op een piepklein spiegeltje en gaat zo twee keer door dezelfde pixel."
-
-#: hall-4/eidophor
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.eidophor.weekly"
-msgid "At Apollo Mission Control, three projectors drew pictures in oil."
-msgstr "In het vluchtleidingscentrum van Apollo tekenden drie projectoren beelden in olie."
 
 #: hall-4/scanned-laser
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
@@ -310,12 +304,6 @@ msgctxt "piece.photochromic-paint.weekly"
 msgid "The painted surface can keep an image after the projector stops writing."
 msgstr "Het geverfde oppervlak kan een beeld behouden nadat de projector stopt met schrijven."
 
-#: hall-6/peppers-ghost
-#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
-msgctxt "piece.peppers-ghost.weekly"
-msgid "Pepper said Faraday only understood the ghost when he touched the glass."
-msgstr "Volgens Pepper begreep Faraday de truc met het spook pas toen hij het glas aanraakte."
-
 #: hall-6/lancework
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
 msgctxt "piece.lancework.weekly"
@@ -333,6 +321,12 @@ msgstr "Valerie Thomas zag een lampje dat nog leek te branden toen het uit de fi
 msgctxt "piece.fog-screen.weekly"
 msgid "You can walk through the picture and it forms again behind you."
 msgstr "Je kunt door het beeld lopen. Achter je vormt het zich opnieuw."
+
+#: hall-6/peppers-ghost
+#. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.
+msgctxt "piece.peppers-ghost.weekly"
+msgid "Pepper said Faraday only understood the ghost when he touched the glass."
+msgstr "Volgens Pepper begreep Faraday de truc met het spook pas toen hij het glas aanraakte."
 
 #: hall-6/persistence-of-vision
 #. A one-line fact for Exhibit of the Week, shown with the name of the piece. At most 120 characters.

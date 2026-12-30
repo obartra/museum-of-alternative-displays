@@ -2454,12 +2454,6 @@ msgstr "オルタナティブ・ディスプレイ博物館"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "本文へ移動"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "反転フラップ式表示機からホログラムまで、さまざまなディスプレイ技術を集めた博物館です。一つひとつを回して眺め、映像ができるしくみを確かめられます。"
@@ -2489,52 +2483,28 @@ msgid "{name}: how it works"
 msgstr "{name}のしくみ"
 
 #: interface
-#. Menu at the top.
-msgctxt "ui.nav.halls"
-msgid "Halls"
-msgstr "展示室"
-
-#: interface
-#. Menu at the top. Keep the words in curly brackets as they are.
+#. Names of pages and halls. Keep the words in curly brackets as they are.
 msgctxt "ui.nav.hall"
 msgid "Hall {n}, {name}"
 msgstr "第{n}展示室 {name}"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.depot"
 msgid "Index"
 msgstr "索引"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.about"
 msgid "About"
 msgstr "概要"
 
 #: interface
-#. Switch at the top that turns day into night in the halls.
-msgctxt "ui.switch.daylight"
-msgid "Daylight"
-msgstr "日光"
-
-#: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.label"
 msgid "Language"
 msgstr "言語"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.sourced"
-msgid "Sources and credits"
-msgstr "出典とクレジット"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.repo"
-msgid "Corrections"
-msgstr "訂正の連絡"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2543,28 +2513,16 @@ msgid "Keyboard shortcuts"
 msgstr "キーボードショートカット"
 
 #: interface
-#. Foot of the page.
+#. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
 msgstr "省電力"
 
 #: interface
-#. Foot of the page.
-msgctxt "ui.foot.calm.says"
-msgid "Low power: the hall is not drawn behind the page, and a model waits until it is asked for."
-msgstr "省電力：展示室をページの背景に描かず、模型は求められるまで読み込みません。"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.anywhere"
-msgid "On any page"
-msgstr "どのページでも"
-
-#: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
-msgid "The piece or hall before, and the next one"
-msgstr "前後の展示品、または前後の展示室へ"
+msgid "The next object, and the one before"
+msgstr "次の展示と前の展示"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2574,39 +2532,9 @@ msgstr "次の操作部品へ移動"
 
 #: interface
 #. List of keyboard shortcuts.
-msgctxt "ui.keys.esc"
-msgid "Close what is open"
-msgstr "開いているものを閉じる"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.model"
-msgid "With the 3D model in focus"
-msgstr "3Dモデルを選択しているとき"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.turn"
-msgid "Turn and tilt"
-msgstr "回す、傾ける"
-
-#: interface
-#. List of keyboard shortcuts.
 msgctxt "ui.keys.zoom"
 msgid "Zoom in and out"
 msgstr "拡大、縮小"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.views"
-msgid "The whole piece and each of its views, in the order of their buttons"
-msgstr "全体と各視点。ボタンの並び順"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.full"
-msgid "Expand or close"
-msgstr "拡大表示、閉じる"
 
 #: interface
 #. A number of pieces. Give every form your language has for a number. Keep the words in curly brackets as they are.
@@ -2616,127 +2544,259 @@ msgid_plural "{n} pieces"
 msgstr[0] "{n}点"
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.lead"
-msgid "Welcome to the Museum of Alternative Displays"
-msgstr "オルタナティブ・ディスプレイ博物館へようこそ"
+#. The first screen: the door of the museum.
+msgctxt "ui.door.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "画像を見せるさまざまな方法を集めた博物館です。反転フラップ式の案内板からホログラムまで。"
 
 #: interface
-#. Entrance page.
+#. The first screen: the door of the museum.
+msgctxt "ui.door.in"
+msgid "Come in"
+msgstr "中に入る"
+
+#: interface
+#. The first screen: the door of the museum.
+msgctxt "ui.door.picture"
+msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
+msgstr "博物館の最初の展示室。高い窓のそばにコンクリートの台が並び、その上に展示があります。奥には次の展示室への出入口が見えます。"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.row"
+msgid "What you can do here"
+msgstr "ここでできること"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.find"
+msgid "Find an object"
+msgstr "展示をさがす"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.halls"
+msgid "Choose a hall"
+msgstr "展示室をえらぶ"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.about"
+msgid "About this museum"
+msgstr "この博物館について"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.out"
+msgid "Way out"
+msgstr "出口"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.door"
+msgid "Go to the front door"
+msgstr "入口へ行く"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.goback"
+msgid "Go back"
+msgstr "戻る"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.up"
+msgid "Step up to it"
+msgstr "近づく"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.back"
+msgid "Step back"
+msgstr "一歩下がる"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.return"
+msgid "Go back to the object"
+msgstr "展示に戻る"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.dark"
+msgid "Make it dark"
+msgstr "暗くする"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.light"
+msgid "Make it light"
+msgstr "明るくする"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.next"
+msgid "Next object"
+msgstr "次の展示"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.turn"
+msgid "Touch it to turn it"
+msgstr "さわると回ります"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.more"
+msgid "Who made it, and sources"
+msgstr "作った人と出典"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.print"
+msgid "Print"
+msgstr "印刷する"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.ready"
+msgid "Getting it ready"
+msgstr "準備中"
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.still"
+msgid "This is a still picture. Press Start 3D to see it move."
+msgstr "これは静止画です。「3Dを開始」を押すと動きます。"
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.behind"
+msgid "You are looking at the back."
+msgstr "いま裏側を見ています。"
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.nearest"
+msgid "This is as close as you can get."
+msgstr "これ以上は近づけません。"
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.dark"
+msgid "You see it better in the dark."
+msgstr "暗くするとよく見えます。"
+
+#: interface
+#. Box to type in, on the lists of objects and of people.
+msgctxt "ui.find.type"
+msgid "Type a name"
+msgstr "名前を入力"
+
+#: interface
+#. Box to type in, on the lists of objects and of people.
+msgctxt "ui.find.none"
+msgid "Nothing has that name. Try a shorter word."
+msgstr "その名前の展示はありません。短い言葉でお試しください。"
+
+#: interface
+#. About page.
+msgctxt "ui.about.use"
+msgid "More to do with it"
+msgstr "ほかにできること"
+
+#: interface
+#. About page.
+msgctxt "ui.about.record"
+msgid "In short"
+msgstr "概略"
+
+#: interface
+#. About page.
+msgctxt "ui.about.people"
+msgid "The people who made them"
+msgstr "作った人びと"
+
+#: interface
+#. About page.
+msgctxt "ui.about.settings"
+msgid "Settings and offline use"
+msgstr "設定とオフラインでの利用"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.minutes"
+msgid "{n} minutes"
+msgstr "{n}分"
+
+#: interface
+#. Settings page.
+msgctxt "ui.settings.power"
+msgid "With low power the hall waits until you ask for it, and nothing glides."
+msgstr "低電力にすると、展示室は求められるまで待ち、動きもなめらかには流れません。"
+
+#: interface
+#. Settings page.
+msgctxt "ui.settings.power.on"
+msgid "Turn low power on"
+msgstr "低電力をオンにする"
+
+#: interface
+#. Settings page.
+msgctxt "ui.settings.power.off"
+msgid "Turn low power off"
+msgstr "低電力をオフにする"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.press"
+msgid "Press the key you are on"
+msgstr "選んでいるボタンを押す"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.sides"
+msgid "Turn the object"
+msgstr "展示を回す"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.walk"
+msgid "Walk through the hall"
+msgstr "展示室を歩く"
+
+#: interface
+#. About page.
 msgctxt "ui.entrance.intro"
 msgid "The collection fills seven halls, from the split-flap board to the hologram. Every piece in the museum is running. Turn each one around, look inside it, and switch the daylight off to see which of them still show a picture at night."
 msgstr "コレクションは七つの展示室にわたり、反転フラップ式表示機からホログラムまであります。館内の展示品はすべて動いています。一つひとつを回し、中をのぞき、日光を消して、夜になっても映像が見えるのはどれかを確かめてください。"
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.start"
-msgid "Start in hall 1"
-msgstr "第1展示室から見る"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.browse"
-msgid "Look through the index"
-msgstr "索引を見る"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.label"
-msgid "Directory of halls"
-msgstr "展示室の案内板"
-
-#: interface
-#. Board at the entrance that lists the halls.
+#. The word for a hall, before its number.
 msgctxt "ui.board.hall"
 msgid "Hall"
 msgstr "展示室"
 
 #: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.pieces"
-msgid "Pieces"
-msgstr "点数"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.clock"
-msgid "Time now"
-msgstr "現在時刻"
-
-#: interface
-#. Board at the entrance that lists the halls. Keep the words in curly brackets as they are.
-msgctxt "ui.board.row"
-msgid "Hall {n}, {name}, {count}"
-msgstr "第{n}展示室 {name}、{count}"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.alt"
-msgid "One piece on its block in a hall of the museum: a row of glowing number tubes. Tall windows show a mountain ridge above a town."
-msgstr "博物館の展示室で、台座に載った展示品。光る数字表示管が一列に並んでいます。高い窓の向こうには、町の上に山の稜線が見えます。"
-
-#: interface
-#. Page of a hall. Keep the words in curly brackets as they are.
+#. Title of a hall. Keep the words in curly brackets as they are.
 msgctxt "ui.hall.title"
 msgid "Hall {n}, {name}"
 msgstr "第{n}展示室 {name}"
 
 #: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.halls"
-msgid "Previous and next hall"
-msgstr "前後の展示室"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.backHall"
-msgid "Back to hall {n}, {name}"
-msgstr "第{n}展示室「{name}」へ戻る"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.entrance"
-msgid "Back to the entrance"
-msgstr "入口へ戻る"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.nextHall"
-msgid "On to hall {n}, {name}"
-msgstr "第{n}展示室「{name}」へ進む"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.depot"
-msgid "On to the index"
-msgstr "索引へ進む"
-
-#: interface
-#. Tile of a piece in a hall. Keep the words in curly brackets as they are.
-msgctxt "ui.tile.no"
-msgid "No. {no}"
-msgstr "No. {no}"
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
+#. The picture of an object in 3D. Keep the words in curly brackets as they are.
 msgctxt "ui.stage.poster"
 msgid "{name}, on its stand."
 msgstr "台座に載った{name}。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.start"
 msgid "Start 3D"
 msgstr "3Dを開始"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.views"
-msgid "Views"
-msgstr "視点"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.homage"
 msgid "In memory of"
 msgstr "追悼"
@@ -2766,223 +2826,145 @@ msgid "picture"
 msgstr "映像"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.home"
-msgid "Whole piece"
-msgstr "全体"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.front"
-msgid "Front"
-msgstr "正面"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo"
 msgid "3D glasses"
 msgstr "3Dメガネ"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo.on"
 msgid "Put on red and cyan glasses, with red over the left eye."
 msgstr "赤とシアンのメガネをかけてください。赤が左目です。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar"
 msgid "In your room"
 msgstr "自分の部屋で見る"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.preparing"
 msgid "Preparing the model for your room."
 msgstr "部屋に置くモデルを準備しています。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.fail"
 msgid "This device could not show the model in your room."
 msgstr "この端末では、モデルを部屋に表示できませんでした。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.hint"
 msgid "Move the phone until a ring shows on a table or the floor. Tap to put the piece there."
 msgstr "机や床の上に輪が出るまで、スマートフォンを動かしてください。タップすると、そこに展示品を置きます。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.placed"
 msgid "Walk round it. Tap another place to move it."
 msgstr "周りを歩いてみてください。別の場所をタップすると移動します。"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.expand"
-msgid "Expand"
-msgstr "拡大表示"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.close"
 msgid "Close"
 msgstr "閉じる"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear"
-msgid "Picture only"
-msgstr "画像だけにする"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear.back"
-msgid "Tap or click to bring the controls back."
-msgstr "タップかクリックで操作部が戻ります。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.turn"
-msgid "Drag to turn. Pinch or scroll to zoom."
-msgstr "ドラッグで回転。ピンチかスクロールで拡大。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.person"
-msgid "Drag to move your head."
-msgstr "ドラッグで頭を動かします。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.detail"
-msgid "Drag to look round it. Pinch or scroll to zoom."
-msgstr "ドラッグで見回します。ピンチかスクロールで拡大。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.loading"
-msgid "Loading the 3D model."
-msgstr "3Dモデルを読み込んでいます。"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.note.vanishes"
 msgid "It is night and this piece makes no light of its own."
 msgstr "いまは夜で、この展示品は自分では光りません。"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.town"
-msgid "It is night. The lamps of the town are on the paper, upside down."
-msgstr "今は夜です。町の灯りが、紙の上に上下さかさまに映っています。"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.better"
-msgid "This piece is clearer in the dark. Switch the daylight off."
-msgstr "この展示品は暗いほうがよく見えます。日光を消してください。"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.graphics"
 msgid "This browser could not start 3D graphics, so the picture stays still."
 msgstr "このブラウザーでは3Dグラフィックスを開始できなかったため、画像は静止したままです。"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.load"
 msgid "The 3D viewer did not load, so the picture stays still. Check the connection and reload."
 msgstr "3Dビューアーを読み込めなかったため、画像は静止したままです。接続を確かめて、再読み込みしてください。"
 
 #: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.canvas"
-msgid "3D model of {name}. Drag or use the arrow keys to turn it, plus and minus to zoom."
-msgstr "{name}の3Dモデル。ドラッグか矢印キーで回転、プラスとマイナスのキーで拡大と縮小。"
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.surface"
-msgid "The lit surface of the {name}, shown flat."
-msgstr "{name}の発光面を平らに表示したもの。"
-
-#: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.no"
 msgid "No."
 msgstr "No."
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.year"
 msgid "Year"
 msgstr "年"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.origin"
 msgid "Origin"
 msgstr "起源"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.status"
 msgid "Status"
 msgstr "現状"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.principle"
 msgid "Principle"
 msgstr "原理"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.properties"
 msgid "Properties"
 msgstr "特性"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.how"
 msgid "How it works"
 msgstr "しくみ"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.good"
 msgid "Good at"
 msgstr "得意なこと"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.bad"
 msgid "Fails at"
 msgstr "苦手なこと"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.look"
 msgid "What to look for"
 msgstr "見どころ"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
+msgctxt "ui.piece.places"
+msgid "Look at it from another place:"
+msgstr "別の場所から見る："
+
+#: interface
+#. Headings among the words of an object.
 msgctxt "ui.piece.fact"
 msgid "Worth knowing"
 msgstr "知っておきたいこと"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.fact.source"
-msgid "Source: {a}{label}{/a}"
-msgstr "出典：{a}{label}{/a}"
-
-#: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sound"
 msgid "Hear it"
 msgstr "音を聞く"
@@ -3000,7 +2982,7 @@ msgid "Unknown artist"
 msgstr "作者不詳"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.sound.credit"
 msgid "Recording: {a}{title}{/a} by {by}, {licence}"
 msgstr "録音：{a}{title}{/a}（{by}、{licence}）"
@@ -3036,19 +3018,19 @@ msgid "The lever of a View-Master, pressed again and again"
 msgstr "View-Masterのレバーを何度も押す音"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sources"
 msgid "Sources"
 msgstr "出典"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.people"
 msgid "People"
 msgstr "人物"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.people"
 msgid "People"
 msgstr "人物"
@@ -3085,30 +3067,6 @@ msgstr "ラベルに名前のある人すべてと、その人が携わった展
 
 #: interface
 #. People page.
-msgctxt "ui.people.show"
-msgid "Show"
-msgstr "表示"
-
-#: interface
-#. People page.
-msgctxt "ui.people.all"
-msgid "Everyone"
-msgstr "全員"
-
-#: interface
-#. People page.
-msgctxt "ui.people.women"
-msgid "Women"
-msgstr "女性"
-
-#: interface
-#. People page. Keep the words in curly brackets as they are.
-msgctxt "ui.people.count"
-msgid "{n} people"
-msgstr "{n}人"
-
-#: interface
-#. People page.
 msgctxt "ui.people.more"
 msgid "Everyone in the collection"
 msgstr "コレクションの人物一覧"
@@ -3138,28 +3096,10 @@ msgid "The portraits are pen drawings made with an AI image model, and the line 
 msgstr "肖像は画像生成AIで描いたペン画で、二つの種類があり、どちらであるかはそれぞれの横の一行に示しています。一つは一枚の絵をもとにした素描で、パブリックドメインまたはオープンライセンスの写真や過去の肖像に従って描き、同じ条件で提供します。もう一つは習作で、写真がすべて誰かの所有物である人物のためのものです。顔は横に名前を挙げた公開元の写真から取り、姿勢と服装は素描独自のもので、それらの写真そのものはここには掲載していません。いずれも解釈であって、記録写真ではありません。"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.aka"
 msgid "Also called: {names}"
 msgstr "別名：{names}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.pieces"
-msgid "Previous and next piece"
-msgstr "前後の展示品"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.back"
-msgid "Back: {name}"
-msgstr "前へ：{name}"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.next"
-msgid "Next: {name}"
-msgstr "次へ：{name}"
 
 #: interface
 #. Archive pictures and films.
@@ -3270,124 +3210,22 @@ msgid "by {author}"
 msgstr "作者：{author}"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.title"
 msgid "Index"
 msgstr "索引"
 
 #: interface
-#. Index page and its filters.
-msgctxt "ui.depot.lead"
-msgid "The whole collection in one list."
-msgstr "コレクション全体を一つの一覧で。"
-
-#: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.head"
 msgid "Index of display technologies"
 msgstr "ディスプレイ技術の索引"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.says"
-msgid "Every piece of the museum in one list, to sort by hall, year or name and to filter by how each one makes its picture."
-msgstr "博物館の展示品すべてを一つの一覧で。展示室、年、名前の順に並べ替え、映像のつくり方で絞り込めます。"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.light"
-msgid "How it makes the picture"
-msgstr "映像のつくり方"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.any"
-msgid "Any"
-msgstr "指定なし"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must"
-msgid "It has to"
-msgstr "条件"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.daylight"
-msgid "Be readable in daylight"
-msgstr "昼の光の下で読める"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.unpowered"
-msgid "Hold its image with the power off"
-msgstr "電源を切っても表示が残る"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.seethrough"
-msgid "Be see-through"
-msgstr "透けて見える"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.depth"
-msgid "Give depth without glasses"
-msgstr "メガネなしで奥行きが出る"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.midair"
-msgid "Put the image in mid-air"
-msgstr "空中に映像が浮かぶ"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.status"
-msgid "Is it still made?"
-msgstr "いまも作られているか"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.order"
-msgid "Order"
-msgstr "並び順"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.hall"
-msgid "By hall"
-msgstr "展示室順"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.year"
-msgid "Oldest first"
-msgstr "古い順"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.name"
-msgid "A to Z"
-msgstr "名前順"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.all"
-msgid "All pieces"
-msgstr "すべての展示品"
-
-#: interface
-#. Index page and its filters. Keep the words in curly brackets as they are.
-msgctxt "ui.depot.count.some"
-msgid "{n} of {total} pieces"
-msgstr "{total}点中{n}点"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.none"
-msgid "Nothing in the collection does all of that. Remove a requirement."
-msgstr "すべての条件を満たす展示品はありません。条件を一つ外してください。"
+msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
+msgstr "博物館のすべての展示を一覧にしました。名前、作った人、年、画像の作り方で探せます。"
 
 #: interface
 #. About page.
@@ -3540,220 +3378,22 @@ msgid "The town outside the windows is a real place: Manresa, with Montserrat be
 msgstr "窓の外の町は実在の場所、マンレザとその向こうのモンセラート山で、公開されている地図と測量データから作った3Dモデルを写したものです。山は、そこから見える大きさの2倍に描いてあります。"
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.title"
-msgid "Walk the museum"
-msgstr "館内を歩く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.lead"
-msgid "Seven halls. Walk through them in order, or go straight to a piece."
-msgstr "七つの展示室。順に歩いて回ることも、展示品へ直接行くこともできます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.loading"
-msgid "Opening the hall."
-msgstr "展示室を開いています。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail.graphics"
-msgid "This browser could not start 3D graphics, so the hall stays a picture. Every hall is also a page: the numbers at the top lead to them."
-msgstr "このブラウザでは3Dグラフィックスを開始できなかったため、展示室は静止画のままです。どの展示室もページとして見られます。上の番号から進んでください。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail"
-msgid "The hall did not load. Check the connection and reload. Every piece is also in the index."
-msgstr "展示室を読み込めませんでした。接続を確かめて、再読み込みしてください。展示品はすべて索引にもあります。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.start"
-msgid "Start the walk"
-msgstr "歩きはじめる"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.still"
-msgid "The first hall of the museum: pieces on concrete blocks beside tall windows, and the doorway to the next hall."
-msgstr "博物館の最初の展示室。高い窓のそばのコンクリートの台座に展示品が並び、次の展示室への出入口が見えます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.canvas"
-msgid "The halls of the museum, with every piece on its block. Arrow keys walk and turn. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you."
-msgstr "博物館の展示室。展示品はそれぞれ台座に載っています。矢印キーで歩き、向きを変えます。NとPで次と前の展示品へ。1から7のキーで各展示室へ。Enterで目の前の展示品を開きます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.keys"
-msgid "Drag to look around. Scroll to zoom. Click a piece to go to it."
-msgstr "ドラッグで見回します。スクロールで拡大。展示品をクリックすると、そこへ行きます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.touch"
-msgid "Drag to look around, pinch to zoom. Tap a piece to go to it, or tap the floor to walk there."
-msgstr "ドラッグで見回し、ピンチで拡大します。展示品をタップするとそこへ行き、床をタップするとそこまで歩きます。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.keys"
-msgid "Arrow keys, or W, A, S and D, walk and turn. Shift walks fast. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you. A click on a piece or on the floor takes you there. Plus and minus zoom. Shift and a drag slides you sideways."
-msgstr "矢印キーかW、A、S、Dで歩き、向きを変えます。Shiftで速く歩きます。NとPで次と前の展示品へ。1から7のキーで各展示室へ。Enterで目の前の展示品を開きます。展示品や床をクリックすると、そこへ移動します。プラスとマイナスで拡大、縮小。Shiftを押しながらドラッグすると横に移動します。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.in"
-msgid "Zoom in"
-msgstr "拡大"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.out"
-msgid "Zoom out"
-msgstr "縮小"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.open"
-msgid "{name}: open its page"
-msgstr "{name}：ページを開く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.prev"
-msgid "Previous piece"
-msgstr "前の展示品"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.next"
-msgid "Next piece"
-msgstr "次の展示品"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.goto"
-msgid "Go to a piece"
-msgstr "展示品へ行く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.plan"
-msgid "Plan of the museum"
-msgstr "館内図"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.pad"
-msgid "Walking"
-msgstr "歩行"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.walk"
-msgid "Walk"
-msgstr "歩く"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.near"
 msgid "Look closer"
 msgstr "近くで見る"
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.near.back"
-msgid "Back to the hall"
-msgstr "展示室に戻る"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who"
-msgid "People of this piece"
-msgstr "この展示品の人々"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.who.more"
-msgid "{n} more"
-msgstr "ほか{n}人"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.back"
-msgid "Back to the list"
-msgstr "一覧に戻る"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.page"
-msgid "Open the full page"
-msgstr "ページ全体を開く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.forward"
-msgid "Walk forward"
-msgstr "前へ歩く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.back"
-msgid "Step back"
-msgstr "一歩下がる"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.left"
-msgid "Turn left"
-msgstr "左を向く"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.right"
-msgid "Turn right"
-msgstr "右を向く"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr"
 msgid "Enter with a headset"
 msgstr "ヘッドセットで入る"
 
 #: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr.fail"
 msgid "The headset did not start."
 msgstr "ヘッドセットを開始できませんでした。"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.piece"
-msgid "See it in its hall"
-msgstr "展示室で見る"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hall"
-msgid "Walk this hall"
-msgstr "この展示室を歩く"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.label"
-msgid "Trail"
-msgstr "順路"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.none"
-msgid "Every piece"
-msgstr "すべての展示品"
 
 #: interface
 #. A trail is a route through the halls.
@@ -3766,12 +3406,6 @@ msgstr "女性"
 msgctxt "ui.trail.black"
 msgid "Black inventors and artists"
 msgstr "黒人の発明家と芸術家"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.walk"
-msgid "Walk this trail"
-msgstr "この順路を歩く"
 
 #: interface
 #. A trail is a route through the halls.
@@ -3793,27 +3427,9 @@ msgstr "ガイドツアー"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.take"
-msgid "Take the guided tour"
-msgstr "ガイドツアーに参加する"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.tour.spoken"
-msgid "With a spoken guide, about {n} minutes"
-msgstr "音声ガイド付き、約{n}分"
-
-#: interface
-#. Interface.
 msgctxt "ui.tour.follow"
 msgid "Take the tour in the halls"
 msgstr "展示室でツアーをたどる"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.start"
-msgid "Start the tour"
-msgstr "ツアーを始める"
 
 #: interface
 #. Interface.
@@ -3823,9 +3439,9 @@ msgstr "ツアーを終える"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.prev"
-msgid "Previous stop"
-msgstr "前のスポット"
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "最初のスポット"
 
 #: interface
 #. Interface.
@@ -3844,24 +3460,6 @@ msgstr "ガイドを聞く"
 msgctxt "ui.tour.pause"
 msgid "Pause the guide"
 msgstr "ガイドを一時停止"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.sound"
-msgid "Audio guide"
-msgstr "音声ガイド"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.captions"
-msgid "Captions"
-msgstr "字幕"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.line"
-msgid "The stops of the tour"
-msgstr "ツアーのスポット"
 
 #: interface
 #. Interface. Keep the words in curly brackets as they are.
@@ -3888,12 +3486,6 @@ msgid "What the guide says"
 msgstr "ガイドの言葉"
 
 #: interface
-#. Interface.
-msgctxt "ui.tour.whole"
-msgid "The whole tour on one page"
-msgstr "ツアー全体を一ページで"
-
-#: interface
 #. About page.
 msgctxt "ui.about.tour"
 msgid "The guided tour was written for this museum. It adds no facts to the labels, only the thread from one to the next. Where it can be heard, the voice is synthetic: it is made with ElevenLabs from the words shown beside it."
@@ -3912,7 +3504,7 @@ msgid "Nothing at this address"
 msgstr "このアドレスには何もありません"
 
 #: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.offline"
 msgid "That language needs a connection the first time it is chosen."
 msgstr "この言語は、初めて選ぶときに接続が必要です。"
@@ -3954,22 +3546,10 @@ msgid "On an iPhone or iPad, tap Share in Safari, then Add to Home Screen."
 msgstr "iPhoneやiPadでは、Safariで「共有」をタップし、続けて「ホーム画面に追加」をタップします。"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.share"
 msgid "Share"
 msgstr "共有"
-
-#: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.line"
-msgid "Trail: {name}"
-msgstr "順路: {name}"
-
-#: interface
-#. People page.
-msgctxt "ui.people.jump"
-msgid "Go to hall"
-msgstr "展示室へ"
 
 #: interface
 #. Interface.
@@ -4026,7 +3606,7 @@ msgid "Record"
 msgstr "記録"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.copied"
 msgid "Address copied"
 msgstr "アドレスをコピーしました"
@@ -4092,28 +3672,10 @@ msgid "Three pieces in three minutes"
 msgstr "3分で見る3つの展示品"
 
 #: interface
-#. Interface.
-msgctxt "ui.visit.lead"
-msgid "One display that moves real flaps, one that makes its own light and one that borrows the light of the room."
-msgstr "本物のフラップを動かすもの、自分で光るもの、周囲の光を借りるもの。"
-
-#: interface
 #. Interface. Keep the words in curly brackets as they are.
 msgctxt "ui.visit.step"
 msgid "Short visit, {n} of {of}"
 msgstr "短い見学 {n}/{of}"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.visit.next"
-msgid "Next: {name}"
-msgstr "次へ: {name}"
-
-#: interface
-#. Interface.
-msgctxt "ui.visit.finish"
-msgid "Finish the visit"
-msgstr "見学を終える"
 
 #: interface
 #. Interface.
@@ -8273,6 +7835,468 @@ msgctxt "piece.flexible-display.view.back.hint"
 msgid "Behind the picture there is only the film: no lamp, no glass and no frame."
 msgstr "映像の裏には膜しかありません。ランプも、ガラスも、枠もありません。"
 
+#: hall-4/magic-lantern
+#. Name of a piece.
+msgctxt "piece.magic-lantern.name"
+msgid "Magic lantern"
+msgstr "幻灯機"
+
+#: hall-4/magic-lantern
+#. Other names the piece goes by.
+msgctxt "piece.magic-lantern.aka"
+msgid "Laterna magica, lantern slide projector"
+msgstr "ラテルナ・マギカ、幻灯スライド映写機"
+
+#: hall-4/magic-lantern
+#. The date of the piece, as its label gives it.
+msgctxt "piece.magic-lantern.yearText"
+msgid "by 1659"
+msgstr "1659年までに"
+
+#: hall-4/magic-lantern
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.magic-lantern.origin"
+msgid "Christiaan Huygens, The Hague, by 1659. Shown and sold at courts across Europe by Thomas Rasmussen Walgensten in the 1660s"
+msgstr "クリスティアーン・ホイヘンス、ハーグ、1659年までに。1660年代にトマス・ラスムセン・ヴァルゲンステンがヨーロッパ各地の宮廷で見せ、売った"
+
+#: hall-4/magic-lantern
+#. Where this kind of display stands today.
+msgctxt "piece.magic-lantern.statusNote"
+msgid "Gave way to cinema after 1895, though lanterns stayed in schools and churches for decades. Collectors and performers still give shows."
+msgstr "1895年以降は映画に席を譲りましたが、幻灯機は数十年のあいだ学校や教会に残りました。収集家や上映者はいまも上映会を開いています。"
+
+#: hall-4/magic-lantern
+#. First sentence of the label.
+msgctxt "piece.magic-lantern.lead"
+msgid "A lamp, a picture painted on glass and a lens throw a large picture on the wall of a dark room."
+msgstr "ランプと、ガラスに描いた絵と、レンズが、暗い部屋の壁に大きな絵を映します。"
+
+#: hall-4/magic-lantern
+#. How it works, paragraph 1 of 3.
+msgctxt "piece.magic-lantern.how.1"
+msgid "A lamp burns in a box with a chimney, in front of a curved mirror. Its light passes through a small picture painted on glass, slid in upside down, and the lens in the tube in front throws it on a wall or a sheet, enlarged and the right way up."
+msgstr "煙突のついた箱の中で、曲面鏡の前でランプが燃えます。その光はガラスに描いた小さな絵を通ります。絵は逆さに差しこまれ、前の筒のレンズが壁や布に、大きく正しい向きに映します。"
+
+#: hall-4/magic-lantern
+#. How it works, paragraph 2 of 3.
+msgctxt "piece.magic-lantern.how.2"
+msgid "Slides with moving parts, worked by a lever or a crank, made figures move. Two lanterns aimed at one screen could fade one picture into the next, a show called dissolving views. Brighter lamps, from oil to limelight and the electric arc, let the picture grow to fill a hall."
+msgstr "レバーやクランクで動かす部品のついたスライドは、人物を動かしました。一つの幕に向けた二台の幻灯機は、ある絵を次の絵へ溶けるように移すことができ、ディゾルビング・ビューと呼ばれました。油から石灰光、電気のアーク灯へと明るい光源が現れ、絵は広間いっぱいまで大きくなりました。"
+
+#: hall-4/magic-lantern
+#. How it works, paragraph 3 of 3.
+msgctxt "piece.magic-lantern.how.3"
+msgid "The oldest known record is a page of ten sketches by Christiaan Huygens of a skeleton taking off its skull, found among his papers of 1659 and marked for showing by convex glasses with the lamp. In the 1660s the Dane Thomas Rasmussen Walgensten showed lanterns at courts across Europe under the name laterna magica. Samuel Pepys bought one in London in 1666, and Athanasius Kircher printed a picture of one in 1671."
+msgstr "知られている最古の記録は、クリスティアーン・ホイヘンスが骸骨が自分の頭蓋骨を外す様子を描いた十枚のスケッチの一枚です。1659年の書類の中から見つかり、凸レンズとランプで見せるためと書かれていました。1660年代には、デンマーク人のトマス・ラスムセン・ヴァルゲンステンがラテルナ・マギカの名でヨーロッパ各地の宮廷で幻灯機を見せました。サミュエル・ピープスは1666年にロンドンで一台買い、アタナシウス・キルヒャーは1671年にその図を印刷しました。"
+
+#: hall-4/magic-lantern
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.good.1"
+msgid "Shows one large picture to a whole room"
+msgstr "部屋じゅうの人に一枚の大きな絵を見せる"
+
+#: hall-4/magic-lantern
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.good.2"
+msgid "Needs only a lamp, a lens and painted glass"
+msgstr "ランプとレンズと絵を描いたガラスがあればよい"
+
+#: hall-4/magic-lantern
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.good.3"
+msgid "Shows anything an artist can paint small"
+msgstr "画家が小さく描けるものなら何でも映せる"
+
+#: hall-4/magic-lantern
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.bad.1"
+msgid "Needs a dark room"
+msgstr "暗い部屋がいる"
+
+#: hall-4/magic-lantern
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.bad.2"
+msgid "Shows a still picture, unless the slide itself has moving parts"
+msgstr "スライドそのものに動く部品がない限り、絵は止まっている"
+
+#: hall-4/magic-lantern
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.bad.3"
+msgid "Was dim and small until brighter lamps came"
+msgstr "明るい光源が現れるまでは暗く、小さかった"
+
+#: hall-4/magic-lantern
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.magic-lantern.look"
+msgid "Switch the daylight off. The picture on the wall is the slide in the holder, painted upside down and made large and upright by the lens. Each minute a new slide is pushed in."
+msgstr "日光を消してください。壁の絵は枠の中のスライドで、逆さに描かれたものがレンズで大きく正しい向きになっています。一分ごとに新しいスライドが押しこまれます。"
+
+#: hall-4/magic-lantern
+#. People section: what Christiaan Huygens did. The names stand above this line.
+msgctxt "piece.magic-lantern.people.1"
+msgid "Drew ten sketches of a skeleton for a lantern show among papers of 1659, and built lanterns on request in the next few years. He thought the device frivolous."
+msgstr "1659年の書類の中に、幻灯の上映のための骸骨のスケッチを十枚描き、その後の数年は注文に応じて幻灯機を作りました。この装置をくだらないものと考えていました。"
+
+#: hall-4/magic-lantern
+#. People section: what Thomas Rasmussen Walgensten did. The names stand above this line.
+msgctxt "piece.magic-lantern.people.2"
+msgid "Danish mathematician who showed lanterns at courts across Europe in the 1660s, and the first known to call the device laterna magica, the Magic Lantern Society says."
+msgstr "1660年代にヨーロッパ各地の宮廷で幻灯機を見せたデンマークの数学者で、マジック・ランタン協会によれば、この装置をラテルナ・マギカと呼んだ最初の人として知られています。"
+
+#: hall-4/magic-lantern
+#. People section: what Athanasius Kircher did. The names stand above this line.
+msgctxt "piece.magic-lantern.people.3"
+msgid "Printed a picture of a projecting lantern in the second edition of his Ars Magna Lucis et Umbrae in 1671, and took credit for it."
+msgstr "1671年に著書『光と影の大いなる術』の第二版で投影する幻灯機の図を印刷し、その功績を自分のものとしました。"
+
+#: hall-4/magic-lantern
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.magic-lantern.view.audience.label"
+msgid "Sit with the audience"
+msgstr "観客と座る"
+
+#: hall-4/magic-lantern
+#. Line shown while the visitor is at that place.
+msgctxt "piece.magic-lantern.view.audience.hint"
+msgid "Behind the lantern, as a room full of people sat. Switch the daylight off: the picture needs a dark room."
+msgstr "幻灯機の後ろ、満員の部屋の人々が座った位置です。日光を消してください。絵には暗い部屋が必要です。"
+
+#: hall-4/magic-lantern
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.magic-lantern.view.slide.label"
+msgid "Go close to the slide"
+msgstr "スライドに近づく"
+
+#: hall-4/magic-lantern
+#. Line shown while the visitor is at that place.
+msgctxt "piece.magic-lantern.view.slide.hint"
+msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
+msgstr "スライドは小さく逆さに描かれています。レンズがそれを正しい向きに直し、布の上に大きく映します。"
+
+#: hall-4/eidophor
+#. Name of a piece.
+msgctxt "piece.eidophor.name"
+msgid "Eidophor"
+msgstr "アイドホール"
+
+#: hall-4/eidophor
+#. Other names the piece goes by.
+msgctxt "piece.eidophor.aka"
+msgid "Oil film projector"
+msgstr "油膜式プロジェクター"
+
+#: hall-4/eidophor
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.eidophor.origin"
+msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
+msgstr "フリッツ・フィッシャー、スイス連邦工科大学チューリッヒ校。最初の試作機の稼働は1944年"
+
+#: hall-4/eidophor
+#. Where this kind of display stands today.
+msgctxt "piece.eidophor.statusNote"
+msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
+msgstr "アリーナの大型画面や管制室で使われ、1990年代に液晶やマイクロミラーのプロジェクターに置き換えられました。"
+
+#: hall-4/eidophor
+#. First sentence of the label.
+msgctxt "piece.eidophor.lead"
+msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
+msgstr "映画館のスクリーンに足りる明るさをもったテレビプロジェクター、アイドホールは、電子ビームで油の膜にさざ波を書き込みました。"
+
+#: hall-4/eidophor
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.eidophor.how.1"
+msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
+msgstr "強力なランプが、鏡面の棒を並べた格子を照らします。棒は光を下へ、薄く油を塗ってゆっくり回る鏡の上へ反射します。油がなめらかなら、光はまっすぐ棒へ戻り、機械の外へは出ません。"
+
+#: hall-4/eidophor
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.eidophor.how.2"
+msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
+msgstr "電子ビームが油を走査して電荷の模様を残し、それが表面を波立たせます。波立った油は、光をわずかに曲げます。その光は、戻る途中で棒のあいだを抜け、レンズを通ってスクリーンに届きます。さざ波が深いほど、その点は明るくなります。"
+
+#: hall-4/eidophor
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.1"
+msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
+msgstr "明るさは光る管ではなくランプから取るので、映画館やスタジアムにも足りる"
+
+#: hall-4/eidophor
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.2"
+msgid "Was decades ahead of any alternative for large-screen video"
+msgstr "大画面の映像では、ほかのどの方式より何十年も先を行っていた"
+
+#: hall-4/eidophor
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.1"
+msgid "Was the size of a wardrobe and needed a vacuum pump"
+msgstr "洋服だんすほどの大きさで、真空ポンプが必要だった"
+
+#: hall-4/eidophor
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.2"
+msgid "Needed engineers to set it up, and industrial three-phase power"
+msgstr "据え付けには技術者が、電源には工業用の三相電力が必要だった"
+
+#: hall-4/eidophor
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.3"
+msgid "Showed any dust or contamination in the oil on the screen"
+msgstr "油の中のほこりや汚れが、そのままスクリーンに映った"
+
+#: hall-4/eidophor
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.eidophor.look"
+msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
+msgstr "モデルは、外板を外した機械を見せています。左のランプの箱から棒まで、光をたどってください。光は、ガラスの覆いの下で回る油の皿まで下り、レンズを通ってまた上ってきます。そして上の鏡が、それを小さなスクリーンへ送ります。"
+
+#: hall-4/eidophor
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.eidophor.fact"
+msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
+msgstr "ヒューストンのアポロ管制室では、大型スクリーンの裏で三台のアイドホールが働いていました。NASAはこれを、飛行管制官の前の大画面に映像を出すための主な手段だったと説明しています。"
+
+#: hall-4/eidophor
+#. People section: what Fritz Fischer did. The names stand above this line.
+msgctxt "piece.eidophor.people.1"
+msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
+msgstr "1939年11月に、スイス連邦工科大学チューリッヒ校でこのプロジェクターの特許を出願しました。1953年のある記述によれば、最初の試作機は1944年に動いていました。"
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.screen.label"
+msgid "Watch the screen"
+msgstr "スクリーンを見る"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.screen.hint"
+msgid "The audience saw only this: a television picture bright enough for a large hall."
+msgstr "観客が見たのはこれだけです。大きな広間に足りるほど明るいテレビの映像です。"
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.oil.label"
+msgid "Go close to the oil"
+msgstr "油に近づく"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.oil.hint"
+msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
+msgstr "回る鏡の上の油の膜です。電子ビームがそこにくぼみをつけ、くぼみで曲がった光だけが棒のあいだを通ります。"
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.prototype.caption"
+msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
+msgstr "大画面テレビプロジェクター、アイドホールの二番目の試作機。1948年ごろ。スイス連邦工科大学図書館の記録には、受像管、アイドホールのカセット、シュリーレン光学系、高真空ポンプ、冷却機が挙げられています。"
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.prototype.alt"
+msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
+msgstr "部屋いっぱいの機械を写した白黒写真。左に電子機器の棚、右に配管とポンプと計器、中央に高い柱があります。"
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.mission-control.caption"
+msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
+msgstr "1969年7月22日、アポロ11号の帰還中のヒューストンの管制室。ファイルのページは、部屋の正面の大きな映像をアイドホールの表示だとしています。"
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.mission-control.alt"
+msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
+msgstr "薄暗い管制室。後ろ姿の飛行管制官たちが小さな画面のあるコンソールに座り、壁に向いています。壁には、月面の人影を映した大きな投影映像があります。"
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.machine.caption"
+msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
+msgstr "電源装置と投影レンズを備えたアイドホール・プロジェクターを、横から見たところ。外板の一枚が開いていて、中の機構が見えます。"
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.machine.alt"
+msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
+msgstr "Eidophor と記された、背の高い青みがかった灰色の箱。スイッチとメーターの並ぶ操作盤、開いた区画、床の高さに大きな黒いレンズの筒があります。"
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.patent-1.caption"
+msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
+msgstr "アイドホール。フリッツ・フィッシャーの1945年の米国特許から。電子ビームが、回る板に載って運ばれる液体の膜に書き込み、ランプの光がその膜を通ってスクリーンへ向かいます。"
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.patent-1.alt"
+msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
+msgstr "線画。丸い皿の上に斜めの電子銃が二本あるガラスの容器、そこを通って鏡とスクリーンへ上る光の道筋、そして回転台。"
+
+#: hall-4/liquid-crystal
+#. Name of a piece.
+msgctxt "piece.liquid-crystal.name"
+msgid "Liquid crystal display"
+msgstr "液晶ディスプレイ"
+
+#: hall-4/liquid-crystal
+#. Other names the piece goes by.
+msgctxt "piece.liquid-crystal.aka"
+msgid "LCD, twisted nematic"
+msgstr "LCD、ツイステッド・ネマティック"
+
+#: hall-4/liquid-crystal
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.liquid-crystal.origin"
+msgid "Martin Schadt and Wolfgang Helfrich, Hoffmann-La Roche, Switzerland. Patent filed 4 December 1970"
+msgstr "マルティン・シャット、ヴォルフガング・ヘルフリッヒ。ホフマン・ラ・ロシュ（スイス）。特許出願は1970年12月4日"
+
+#: hall-4/liquid-crystal
+#. Where this kind of display stands today.
+msgctxt "piece.liquid-crystal.statusNote"
+msgid "In most monitors, televisions and instruments. Liquid crystal televisions overtook cathode ray tube televisions in worldwide sales at the end of 2007."
+msgstr "ほとんどのモニター、テレビ、計器に使われています。液晶テレビは2007年の終わりに、世界の販売台数でブラウン管テレビを上回りました。"
+
+#: hall-4/liquid-crystal
+#. First sentence of the label.
+msgctxt "piece.liquid-crystal.lead"
+msgid "A thin layer of liquid crystal twists light, a voltage removes the twist, and two polarising filters turn that difference into bright and dark."
+msgstr "液晶の薄い層が光をねじり、電圧がそのねじれを消し、二枚の偏光フィルターがその違いを明暗に変えます。"
+
+#: hall-4/liquid-crystal
+#. How it works, paragraph 1 of 3.
+msgctxt "piece.liquid-crystal.how.1"
+msgid "The panel makes no light. The light comes from a lamp behind it, the backlight, or from the room. It first passes a polariser, a filter that lets through only light that vibrates in one direction. Next comes a thin layer of liquid crystal, a liquid whose molecules line up in order. Here they form a quarter-turn spiral that rotates the light."
+msgstr "パネルは光を出しません。光は、後ろにあるランプであるバックライトか、部屋から来ます。光はまず偏光板を通ります。偏光板は、一つの方向に振動する光だけを通すフィルターです。次に来るのが液晶の薄い層です。液晶は、分子が向きをそろえて並ぶ液体です。ここでは分子が四分の一回転のらせんをつくり、光の向きを回します。"
+
+#: hall-4/liquid-crystal
+#. How it works, paragraph 2 of 3.
+msgctxt "piece.liquid-crystal.how.2"
+msgid "A second polariser, set crosswise to the first, lets only rotated light through. A voltage straightens the spiral. The light is then no longer rotated, and the second polariser blocks it."
+msgstr "一枚目と直角に置いた二枚目の偏光板は、向きの回った光だけを通します。電圧をかけると、らせんがまっすぐになります。すると光は回らなくなり、二枚目の偏光板に遮られます。"
+
+#: hall-4/liquid-crystal
+#. How it works, paragraph 3 of 3.
+msgctxt "piece.liquid-crystal.how.3"
+msgid "Colour comes from a red, green or blue filter over each cell. Everything else in a modern panel serves that one effect. The transistor (a tiny switch) behind every cell and the backlight make it faster and more even."
+msgstr "色は、セルごとに載せた赤、緑、青のフィルターでつけます。現代のパネルにあるほかのものはすべて、この一つの効果のためにあります。各セルの後ろのトランジスター（小さなスイッチ）とバックライトが、表示をより速く、よりむらなくします。"
+
+#: hall-4/liquid-crystal
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.good.1"
+msgid "Is thin and cheap, and comes in every size"
+msgstr "薄くて安く、あらゆる大きさがある"
+
+#: hall-4/liquid-crystal
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.good.2"
+msgid "Uses very little power when it works with room light instead of a backlight"
+msgstr "バックライトではなく部屋の光で働くときは、電力をほとんど使わない"
+
+#: hall-4/liquid-crystal
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.good.3"
+msgid "Lasts a long time"
+msgstr "寿命が長い"
+
+#: hall-4/liquid-crystal
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.bad.1"
+msgid "Shows black by blocking the backlight, so black is never fully dark"
+msgstr "黒はバックライトを遮ってつくるので、完全には暗くならない"
+
+#: hall-4/liquid-crystal
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.bad.2"
+msgid "Changes in contrast and colour when viewed from an angle"
+msgstr "斜めから見ると、コントラストと色が変わる"
+
+#: hall-4/liquid-crystal
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.bad.3"
+msgid "Smears motion, because the liquid takes time to turn"
+msgstr "液体が向きを変えるのに時間がかかるので、動きがぼやける"
+
+#: hall-4/liquid-crystal
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.liquid-crystal.look"
+msgid "The model pulls the panel apart into its layers. From the back they are: the lamp, a polariser, the liquid crystal between glass, the colour filter and the second polariser. Look from the side to see the layers, then from the front, where they combine into a picture."
+msgstr "モデルは、パネルを層ごとに引き離して見せています。後ろから順に、ランプ、偏光板、ガラスにはさまれた液晶、カラーフィルター、二枚目の偏光板です。横から層を見て、それから正面から見てください。正面では、層が重なって一枚の映像になります。"
+
+#: hall-4/liquid-crystal
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.liquid-crystal.fact"
+msgid "The twist comes from rubbing. Traditionally, a thin plastic film on each glass plate is rubbed in one direction, at right angles to the other plate, and the molecules line up along the strokes. Why this works was debated for most of a century."
+msgstr "ねじれは、こすることで生まれます。昔からのやり方では、ガラス板に付けた薄いプラスチックの膜を一方向にこすり、もう一枚の板ではそれと直角にこすります。すると分子が、こすった跡に沿って並びます。なぜこれでうまくいくのかは、一世紀近く議論されました。"
+
+#: hall-4/liquid-crystal
+#. People section: what Martin Schadt, Wolfgang Helfrich did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.1"
+msgid "Filed the patent for the twisted cell at Hoffmann-La Roche in Switzerland on 4 December 1970."
+msgstr "1970年12月4日に、スイスのホフマン・ラ・ロシュで、ねじれたセルの特許を出願しました。"
+
+#: hall-4/liquid-crystal
+#. People section: what James Fergason did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.2"
+msgid "Filed a similar patent in the United States in 1971. The dispute over who came first was settled out of court."
+msgstr "1971年に米国で、よく似た特許を出願しました。どちらが先かという争いは、法廷の外で決着しました。"
+
+#: hall-4/liquid-crystal
+#. People section: what George Heilmeier did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.3"
+msgid "With a group at RCA Laboratories, he built liquid crystal displays in the 1960s that worked by scattering light. Its members included Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano and Lucian Barton."
+msgstr "RCA研究所のグループとともに、1960年代に、光を散乱させて働く液晶ディスプレイを作りました。グループには、Nunzio Luce、Louis Zanoni、Joel Goldmacher、Joseph Castellano、Lucian Bartonがいました。"
+
+#: hall-4/liquid-crystal
+#. People section: what Sivaramakrishna Chandrasekhar, B. K. Sadashiva, K. A. Suresh did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.4"
+msgid "In 1977 at the Raman Research Institute in Bangalore they found liquid crystals whose molecules are discs, not rods. Films of such liquid crystals later widened the angle a screen can be read from."
+msgstr "1977年にバンガロールのラマン研究所で、分子が棒ではなく円盤の形をした液晶を見つけました。こうした液晶の膜は、のちに画面を読み取れる角度を広げました。"
+
+#: hall-4/liquid-crystal
+#. People section: what Mohamed Atalla, Dawon Kahng did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.5"
+msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
+msgstr "コンピューター歴史博物館によれば、1959年にベル研究所でMOSトランジスターを作り、1960年に発表しました。各セルの薄膜トランジスターも同じように働きます。アタラはポートサイド生まれ、カーンはソウル生まれです。"
+
+#: hall-4/liquid-crystal
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.liquid-crystal.view.front.label"
+msgid "Look straight on"
+msgstr "まっすぐ前から見る"
+
+#: hall-4/liquid-crystal
+#. Line shown while the visitor is at that place.
+msgctxt "piece.liquid-crystal.view.front.hint"
+msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
+msgstr "正面から見ると、層が重なって一枚の画面になります。レールのところのように横から見ると、ばらばらになります。"
+
+#: hall-4/liquid-crystal
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.liquid-crystal.view.layers.label"
+msgid "Go between the layers"
+msgstr "層のあいだに入る"
+
+#: hall-4/liquid-crystal
+#. Line shown while the visitor is at that place.
+msgctxt "piece.liquid-crystal.view.layers.hint"
+msgid "The crystal layer alone shows only grey. It sets how far each cell twists the light. The colour comes from the filter."
+msgstr "液晶の層だけでは、灰色しか見えません。この層は、各セルが光をどれだけねじるかを決めます。色はフィルターがつけます。"
+
+#: hall-4/liquid-crystal
+#. Caption of a picture or film from an archive.
+msgctxt "piece.liquid-crystal.media.patent-1.caption"
+msgid "The twisted cell, from James Fergason's patent of 1973. The second figure shows the two glass plates rubbed at right angles to each other. The third shows the cell between two polarisers, with light passing through."
+msgstr "ねじれたセル。ジェームズ・ファーガソンの1973年の特許から。二つ目の図は、たがいに直角の向きにこすった二枚のガラス板です。三つ目の図は、二枚の偏光板にはさまれたセルを光が通るところです。"
+
+#: hall-4/liquid-crystal
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.liquid-crystal.media.patent-1.alt"
+msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
+msgstr "線画。電池に配線されたセルの断面図、交差する向きに線を引いた二枚の板、光源の前で二枚の円板にはさまれた四角いセル。"
+
 #: hall-4/camera-obscura
 #. Name of a piece.
 msgctxt "piece.camera-obscura.name"
@@ -8446,480 +8470,6 @@ msgstr "穴に近づく"
 msgctxt "piece.camera-obscura.view.hole.hint"
 msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
 msgstr "真鍮の円板が、小さな穴とレンズのあいだを回ります。レンズのほうが開口が広いので、光が多く入ります。"
-
-#: hall-4/shadow-play
-#. Name of a piece.
-msgctxt "piece.shadow-play.name"
-msgid "Shadow play"
-msgstr "影絵芝居"
-
-#: hall-4/shadow-play
-#. Other names the piece goes by.
-msgctxt "piece.shadow-play.aka"
-msgid "Shadow theatre, shadow puppets"
-msgstr "影絵劇、影絵人形"
-
-#: hall-4/shadow-play
-#. The date of the piece, as its label gives it.
-msgctxt "piece.shadow-play.yearText"
-msgid "about 1000 CE or earlier"
-msgstr "西暦1000年ごろ、またはそれ以前"
-
-#: hall-4/shadow-play
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.shadow-play.origin"
-msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
-msgstr "およそ千年前のジャワと中国に記録があります。どこで始まったのか、それよりどれだけ古いのかは、はっきりしていません。発明者は知られていません"
-
-#: hall-4/shadow-play
-#. Where this kind of display stands today.
-msgctxt "piece.shadow-play.statusNote"
-msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
-msgstr "いまもインドネシア、中国、トルコなどで上演されています。ユネスコは、ワヤン、中国の影絵芝居、カラギョズを無形文化遺産に登録しています。"
-
-#: hall-4/shadow-play
-#. First sentence of the label.
-msgctxt "piece.shadow-play.lead"
-msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
-msgstr "布の幕をうしろからランプが照らし、そのあいだにかざした平たい人形が、観客の見る影をつくります。"
-
-#: hall-4/shadow-play
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.shadow-play.how.1"
-msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
-msgstr "幕は枠に張った薄い布で、そのうしろにランプがひとつ灯っています。人形遣いは、棒のついた平たい人形をランプと布のあいだにかざします。人形が光をさえぎったところは布が暗いままになり、反対側の観客にはその輪郭が見えます。人形に切り抜いた穴は光を通し、目や羽根や衣の模様を明るい線で描きます。"
-
-#: hall-4/shadow-play
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.shadow-play.how.2"
-msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
-msgstr "あとは距離がつくります。布にぴったりつけた人形は、実物と同じ大きさで、縁のくっきりした影を落とします。布から離れるほど、影は大きくなります。縁もやわらかくなります。炎は点ではないので、まっ暗な影のとなりに、炎の一部の光だけが届く帯ができるからです。炎は動きもするので、影が完全に止まることはありません。"
-
-#: hall-4/shadow-play
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.shadow-play.how.3"
-msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
-msgstr "ジャワとバリでは、この芝居をワヤン・クリと呼びます。人形は水牛の皮でできていて、透かし彫りと彩色がほどこされています。ダランと呼ばれるひとりの人形遣いが、ココナツ油のランプの光で、すべての人形を操ります。いまではランプはたいてい電灯です。中国の人形は革や紙を切り抜いて色をつけたもので、動く関節が十二から二十四あります。主人公カラギョズの名で呼ばれるトルコの芝居では、皮を光が通るまで加工してから色をつけるので、影にも色がつきます。"
-
-#: hall-4/shadow-play
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.shadow-play.how.4"
-msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
-msgstr "どこで始まり、どれほど古いのかは、はっきりしていません。ある百科事典は、中国と、ジャワ島およびバリ島を有力な候補に挙げています。別の事典は、二千年以上前のインド、あるいは中央アジアと中国を挙げています。記録として残っているのは、もっと後のものです。11世紀のジャワの詩に革の影絵人形が描かれていて、中国ではっきりした記述が現れるのは北宋（960年から1127年）の時代です。アラブの影絵芝居で現存する最も古い台本は、イブン・ダーニヤールの三つの作品です。彼はカイロに移り住み、1311年ごろに亡くなりました。カラギョズは、1512年から1520年まで在位したオスマン帝国のスルタン、セリム1世の前で、エジプトで初めて演じられたと伝えられています。"
-
-#: hall-4/shadow-play
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.1"
-msgid "Needs only a lamp, a cloth and figures that one person can carry"
-msgstr "ランプと布と、ひとりで運べる人形があればよい"
-
-#: hall-4/shadow-play
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.2"
-msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
-msgstr "人形を布とランプのあいだで動かすだけで、影の大きさがすぐに変わる"
-
-#: hall-4/shadow-play
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.3"
-msgid "Lets one performer work a whole cast of figures"
-msgstr "ひとりの演者が、登場する人形をすべて操れる"
-
-#: hall-4/shadow-play
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.1"
-msgid "Shows outlines only: whatever is not cut through the figure is not seen"
-msgstr "輪郭しか見せられない。人形に切り抜いていないものは見えない"
-
-#: hall-4/shadow-play
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.2"
-msgid "Needs darkness on the side of the audience"
-msgstr "観客の側が暗くなければならない"
-
-#: hall-4/shadow-play
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.3"
-msgid "Depends on a living performer, and has to compete with television and video for its audience"
-msgstr "生身の演者がいなければ成り立たず、テレビやビデオと観客を取り合うことになる"
-
-#: hall-4/shadow-play
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "モデルは、木の枠に張った布の幕と、そのうしろに吊るした油のランプを見せています。ランプと布のあいだに、棒のついた平たい人形が三つあります。木と鹿と鳥です。ほかの人形は両側に列をつくって出番を待ち、人形遣いはランプの下に座っています。正面からは人形の影しか見えません。木と鹿は布にぴったりつけてあるので、影はくっきりしています。鳥は布のすぐそばを通り過ぎ、それからランプの側を通って戻ってきます。すると鳥の影は大きく、やわらかくなり、鹿が頭を上げます。影の縁が炎と一緒にふるえるのを見てください。日光で影が薄いときは、日光を消してください。それから「人形遣いの側に座る」ボタンを押すと、透かし彫りと彩色をほどこした人形そのものが見えます。1分ごとにアイリスが閉じ、Lotte Reinigerを偲ぶタイトルカードが現れ、青い光の下で黒いボール紙の第二幕が演じられます。彼女の時代の着色フィルムは、夜をそう見せていました。"
-
-#: hall-4/shadow-play
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.shadow-play.fact"
-msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
-msgstr "ジャワでは、このランプにブレンチョンという名前があり、世話をする係もいます。舞台の助手が炎の番をして、幕の影がはっきり見えるようにします。いまでは多くの上演で、電灯がその代わりを務めています。"
-
-#: hall-4/shadow-play
-#. People section: what Ibn Daniyal did. The names stand above this line.
-msgctxt "piece.shadow-play.people.1"
-msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
-msgstr "眼科医。1248年にモースルで生まれました。カイロに移り住み、そこで影絵芝居の作品を三つ書きました。『Muqarnas』に載ったある研究は、これらをその時代で文字として残る唯一の芝居と呼んでいます。"
-
-#: hall-4/shadow-play
-#. People section: what François Dominique Séraphin did. The names stand above this line.
-msgctxt "piece.shadow-play.people.2"
-msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
-msgstr "ヴェルサイユで影絵芝居の劇場を開き、1784年にそれをパリへ移しました。ただしブリタニカは、彼のパリでの活動の始まりを1776年としています。彼のフランス語の芝居は、商業上の名称である「オンブル・シノワーズ」、つまり中国の影の名で宣伝されました。"
-
-#: hall-4/shadow-play
-#. People section: what Henri Rivière did. The names stand above this line.
-msgctxt "piece.shadow-play.people.3"
-msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
-msgstr "パリのキャバレー「ル・シャ・ノワール」の影絵芝居に、多いときは二十人の助手とともに取り組みました。この店は1885年から1896年のあいだに45の演目を上演しました。1887年からは、人形は亜鉛板でできていました。"
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.4"
-msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
-msgstr "ドイツで『アクメッド王子の冒険』（1926年）を監督しました。現存する最古の長編アニメーションで、黒いボール紙と鉛の人形の手足を針金の蝶番でつないでいます。"
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
-msgid "The second act on this cloth is cut in her manner."
-msgstr "この幕の第二幕は、彼女の流儀で切り抜かれています。"
-
-#: hall-4/shadow-play
-#. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.6"
-msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
-msgstr "アメリカの美術家。黒い紙を切り抜いたシルエットで知られます。2004年から、棒につけた関節のある紙人形を手で動かし、アメリカの奴隷制の物語を演じさせる映像作品を作っています。"
-
-#: hall-4/shadow-play
-#. Note under the People section.
-msgctxt "piece.shadow-play.note"
-msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
-msgstr "ワヤンにも、中国の影絵芝居にも、カラギョズにも、発明者の記録はありません。ジャワでは、この技は人形遣い、楽師、人形作りの家のなかで受け継がれてきました。"
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.audience.label"
-msgid "Sit with the audience"
-msgstr "観客席に座る"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.audience.hint"
-msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
-msgstr "こちら側に届くのは影だけです。布につけた人形の影は小さく、くっきりしています。ランプに近づくと、大きくなり、ぼやけます。"
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.behind.label"
-msgid "Sit by the puppeteer"
-msgstr "人形遣いの側に座る"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.behind.hint"
-msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
-msgstr "観客の一部はこちら側に座り、人形遣いと灯火と色を塗った人形を見ていました。"
-
-#: hall-4/magic-lantern
-#. Name of a piece.
-msgctxt "piece.magic-lantern.name"
-msgid "Magic lantern"
-msgstr "幻灯機"
-
-#: hall-4/magic-lantern
-#. Other names the piece goes by.
-msgctxt "piece.magic-lantern.aka"
-msgid "Laterna magica, lantern slide projector"
-msgstr "ラテルナ・マギカ、幻灯スライド映写機"
-
-#: hall-4/magic-lantern
-#. The date of the piece, as its label gives it.
-msgctxt "piece.magic-lantern.yearText"
-msgid "by 1659"
-msgstr "1659年までに"
-
-#: hall-4/magic-lantern
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.magic-lantern.origin"
-msgid "Christiaan Huygens, The Hague, by 1659. Shown and sold at courts across Europe by Thomas Rasmussen Walgensten in the 1660s"
-msgstr "クリスティアーン・ホイヘンス、ハーグ、1659年までに。1660年代にトマス・ラスムセン・ヴァルゲンステンがヨーロッパ各地の宮廷で見せ、売った"
-
-#: hall-4/magic-lantern
-#. Where this kind of display stands today.
-msgctxt "piece.magic-lantern.statusNote"
-msgid "Gave way to cinema after 1895, though lanterns stayed in schools and churches for decades. Collectors and performers still give shows."
-msgstr "1895年以降は映画に席を譲りましたが、幻灯機は数十年のあいだ学校や教会に残りました。収集家や上映者はいまも上映会を開いています。"
-
-#: hall-4/magic-lantern
-#. First sentence of the label.
-msgctxt "piece.magic-lantern.lead"
-msgid "A lamp, a picture painted on glass and a lens throw a large picture on the wall of a dark room."
-msgstr "ランプと、ガラスに描いた絵と、レンズが、暗い部屋の壁に大きな絵を映します。"
-
-#: hall-4/magic-lantern
-#. How it works, paragraph 1 of 3.
-msgctxt "piece.magic-lantern.how.1"
-msgid "A lamp burns in a box with a chimney, in front of a curved mirror. Its light passes through a small picture painted on glass, slid in upside down, and the lens in the tube in front throws it on a wall or a sheet, enlarged and the right way up."
-msgstr "煙突のついた箱の中で、曲面鏡の前でランプが燃えます。その光はガラスに描いた小さな絵を通ります。絵は逆さに差しこまれ、前の筒のレンズが壁や布に、大きく正しい向きに映します。"
-
-#: hall-4/magic-lantern
-#. How it works, paragraph 2 of 3.
-msgctxt "piece.magic-lantern.how.2"
-msgid "Slides with moving parts, worked by a lever or a crank, made figures move. Two lanterns aimed at one screen could fade one picture into the next, a show called dissolving views. Brighter lamps, from oil to limelight and the electric arc, let the picture grow to fill a hall."
-msgstr "レバーやクランクで動かす部品のついたスライドは、人物を動かしました。一つの幕に向けた二台の幻灯機は、ある絵を次の絵へ溶けるように移すことができ、ディゾルビング・ビューと呼ばれました。油から石灰光、電気のアーク灯へと明るい光源が現れ、絵は広間いっぱいまで大きくなりました。"
-
-#: hall-4/magic-lantern
-#. How it works, paragraph 3 of 3.
-msgctxt "piece.magic-lantern.how.3"
-msgid "The oldest known record is a page of ten sketches by Christiaan Huygens of a skeleton taking off its skull, found among his papers of 1659 and marked for showing by convex glasses with the lamp. In the 1660s the Dane Thomas Rasmussen Walgensten showed lanterns at courts across Europe under the name laterna magica. Samuel Pepys bought one in London in 1666, and Athanasius Kircher printed a picture of one in 1671."
-msgstr "知られている最古の記録は、クリスティアーン・ホイヘンスが骸骨が自分の頭蓋骨を外す様子を描いた十枚のスケッチの一枚です。1659年の書類の中から見つかり、凸レンズとランプで見せるためと書かれていました。1660年代には、デンマーク人のトマス・ラスムセン・ヴァルゲンステンがラテルナ・マギカの名でヨーロッパ各地の宮廷で幻灯機を見せました。サミュエル・ピープスは1666年にロンドンで一台買い、アタナシウス・キルヒャーは1671年にその図を印刷しました。"
-
-#: hall-4/magic-lantern
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.good.1"
-msgid "Shows one large picture to a whole room"
-msgstr "部屋じゅうの人に一枚の大きな絵を見せる"
-
-#: hall-4/magic-lantern
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.good.2"
-msgid "Needs only a lamp, a lens and painted glass"
-msgstr "ランプとレンズと絵を描いたガラスがあればよい"
-
-#: hall-4/magic-lantern
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.good.3"
-msgid "Shows anything an artist can paint small"
-msgstr "画家が小さく描けるものなら何でも映せる"
-
-#: hall-4/magic-lantern
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.bad.1"
-msgid "Needs a dark room"
-msgstr "暗い部屋がいる"
-
-#: hall-4/magic-lantern
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.bad.2"
-msgid "Shows a still picture, unless the slide itself has moving parts"
-msgstr "スライドそのものに動く部品がない限り、絵は止まっている"
-
-#: hall-4/magic-lantern
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.bad.3"
-msgid "Was dim and small until brighter lamps came"
-msgstr "明るい光源が現れるまでは暗く、小さかった"
-
-#: hall-4/magic-lantern
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.magic-lantern.look"
-msgid "Switch the daylight off. The picture on the wall is the slide in the holder, painted upside down and made large and upright by the lens. Each minute a new slide is pushed in."
-msgstr "日光を消してください。壁の絵は枠の中のスライドで、逆さに描かれたものがレンズで大きく正しい向きになっています。一分ごとに新しいスライドが押しこまれます。"
-
-#: hall-4/magic-lantern
-#. People section: what Christiaan Huygens did. The names stand above this line.
-msgctxt "piece.magic-lantern.people.1"
-msgid "Drew ten sketches of a skeleton for a lantern show among papers of 1659, and built lanterns on request in the next few years. He thought the device frivolous."
-msgstr "1659年の書類の中に、幻灯の上映のための骸骨のスケッチを十枚描き、その後の数年は注文に応じて幻灯機を作りました。この装置をくだらないものと考えていました。"
-
-#: hall-4/magic-lantern
-#. People section: what Thomas Rasmussen Walgensten did. The names stand above this line.
-msgctxt "piece.magic-lantern.people.2"
-msgid "Danish mathematician who showed lanterns at courts across Europe in the 1660s, and the first known to call the device laterna magica, the Magic Lantern Society says."
-msgstr "1660年代にヨーロッパ各地の宮廷で幻灯機を見せたデンマークの数学者で、マジック・ランタン協会によれば、この装置をラテルナ・マギカと呼んだ最初の人として知られています。"
-
-#: hall-4/magic-lantern
-#. People section: what Athanasius Kircher did. The names stand above this line.
-msgctxt "piece.magic-lantern.people.3"
-msgid "Printed a picture of a projecting lantern in the second edition of his Ars Magna Lucis et Umbrae in 1671, and took credit for it."
-msgstr "1671年に著書『光と影の大いなる術』の第二版で投影する幻灯機の図を印刷し、その功績を自分のものとしました。"
-
-#: hall-4/magic-lantern
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.magic-lantern.view.audience.label"
-msgid "Sit with the audience"
-msgstr "観客と座る"
-
-#: hall-4/magic-lantern
-#. Line shown while the visitor is at that place.
-msgctxt "piece.magic-lantern.view.audience.hint"
-msgid "Behind the lantern, as a room full of people sat. Switch the daylight off: the picture needs a dark room."
-msgstr "幻灯機の後ろ、満員の部屋の人々が座った位置です。日光を消してください。絵には暗い部屋が必要です。"
-
-#: hall-4/magic-lantern
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.magic-lantern.view.slide.label"
-msgid "Go close to the slide"
-msgstr "スライドに近づく"
-
-#: hall-4/magic-lantern
-#. Line shown while the visitor is at that place.
-msgctxt "piece.magic-lantern.view.slide.hint"
-msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
-msgstr "スライドは小さく逆さに描かれています。レンズがそれを正しい向きに直し、布の上に大きく映します。"
-
-#: hall-4/liquid-crystal
-#. Name of a piece.
-msgctxt "piece.liquid-crystal.name"
-msgid "Liquid crystal display"
-msgstr "液晶ディスプレイ"
-
-#: hall-4/liquid-crystal
-#. Other names the piece goes by.
-msgctxt "piece.liquid-crystal.aka"
-msgid "LCD, twisted nematic"
-msgstr "LCD、ツイステッド・ネマティック"
-
-#: hall-4/liquid-crystal
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.liquid-crystal.origin"
-msgid "Martin Schadt and Wolfgang Helfrich, Hoffmann-La Roche, Switzerland. Patent filed 4 December 1970"
-msgstr "マルティン・シャット、ヴォルフガング・ヘルフリッヒ。ホフマン・ラ・ロシュ（スイス）。特許出願は1970年12月4日"
-
-#: hall-4/liquid-crystal
-#. Where this kind of display stands today.
-msgctxt "piece.liquid-crystal.statusNote"
-msgid "In most monitors, televisions and instruments. Liquid crystal televisions overtook cathode ray tube televisions in worldwide sales at the end of 2007."
-msgstr "ほとんどのモニター、テレビ、計器に使われています。液晶テレビは2007年の終わりに、世界の販売台数でブラウン管テレビを上回りました。"
-
-#: hall-4/liquid-crystal
-#. First sentence of the label.
-msgctxt "piece.liquid-crystal.lead"
-msgid "A thin layer of liquid crystal twists light, a voltage removes the twist, and two polarising filters turn that difference into bright and dark."
-msgstr "液晶の薄い層が光をねじり、電圧がそのねじれを消し、二枚の偏光フィルターがその違いを明暗に変えます。"
-
-#: hall-4/liquid-crystal
-#. How it works, paragraph 1 of 3.
-msgctxt "piece.liquid-crystal.how.1"
-msgid "The panel makes no light. The light comes from a lamp behind it, the backlight, or from the room. It first passes a polariser, a filter that lets through only light that vibrates in one direction. Next comes a thin layer of liquid crystal, a liquid whose molecules line up in order. Here they form a quarter-turn spiral that rotates the light."
-msgstr "パネルは光を出しません。光は、後ろにあるランプであるバックライトか、部屋から来ます。光はまず偏光板を通ります。偏光板は、一つの方向に振動する光だけを通すフィルターです。次に来るのが液晶の薄い層です。液晶は、分子が向きをそろえて並ぶ液体です。ここでは分子が四分の一回転のらせんをつくり、光の向きを回します。"
-
-#: hall-4/liquid-crystal
-#. How it works, paragraph 2 of 3.
-msgctxt "piece.liquid-crystal.how.2"
-msgid "A second polariser, set crosswise to the first, lets only rotated light through. A voltage straightens the spiral. The light is then no longer rotated, and the second polariser blocks it."
-msgstr "一枚目と直角に置いた二枚目の偏光板は、向きの回った光だけを通します。電圧をかけると、らせんがまっすぐになります。すると光は回らなくなり、二枚目の偏光板に遮られます。"
-
-#: hall-4/liquid-crystal
-#. How it works, paragraph 3 of 3.
-msgctxt "piece.liquid-crystal.how.3"
-msgid "Colour comes from a red, green or blue filter over each cell. Everything else in a modern panel serves that one effect. The transistor (a tiny switch) behind every cell and the backlight make it faster and more even."
-msgstr "色は、セルごとに載せた赤、緑、青のフィルターでつけます。現代のパネルにあるほかのものはすべて、この一つの効果のためにあります。各セルの後ろのトランジスター（小さなスイッチ）とバックライトが、表示をより速く、よりむらなくします。"
-
-#: hall-4/liquid-crystal
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.good.1"
-msgid "Is thin and cheap, and comes in every size"
-msgstr "薄くて安く、あらゆる大きさがある"
-
-#: hall-4/liquid-crystal
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.good.2"
-msgid "Uses very little power when it works with room light instead of a backlight"
-msgstr "バックライトではなく部屋の光で働くときは、電力をほとんど使わない"
-
-#: hall-4/liquid-crystal
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.good.3"
-msgid "Lasts a long time"
-msgstr "寿命が長い"
-
-#: hall-4/liquid-crystal
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.bad.1"
-msgid "Shows black by blocking the backlight, so black is never fully dark"
-msgstr "黒はバックライトを遮ってつくるので、完全には暗くならない"
-
-#: hall-4/liquid-crystal
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.bad.2"
-msgid "Changes in contrast and colour when viewed from an angle"
-msgstr "斜めから見ると、コントラストと色が変わる"
-
-#: hall-4/liquid-crystal
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.bad.3"
-msgid "Smears motion, because the liquid takes time to turn"
-msgstr "液体が向きを変えるのに時間がかかるので、動きがぼやける"
-
-#: hall-4/liquid-crystal
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.liquid-crystal.look"
-msgid "The model pulls the panel apart into its layers. From the back they are: the lamp, a polariser, the liquid crystal between glass, the colour filter and the second polariser. Look from the side to see the layers, then from the front, where they combine into a picture."
-msgstr "モデルは、パネルを層ごとに引き離して見せています。後ろから順に、ランプ、偏光板、ガラスにはさまれた液晶、カラーフィルター、二枚目の偏光板です。横から層を見て、それから正面から見てください。正面では、層が重なって一枚の映像になります。"
-
-#: hall-4/liquid-crystal
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.liquid-crystal.fact"
-msgid "The twist comes from rubbing. Traditionally, a thin plastic film on each glass plate is rubbed in one direction, at right angles to the other plate, and the molecules line up along the strokes. Why this works was debated for most of a century."
-msgstr "ねじれは、こすることで生まれます。昔からのやり方では、ガラス板に付けた薄いプラスチックの膜を一方向にこすり、もう一枚の板ではそれと直角にこすります。すると分子が、こすった跡に沿って並びます。なぜこれでうまくいくのかは、一世紀近く議論されました。"
-
-#: hall-4/liquid-crystal
-#. People section: what Martin Schadt, Wolfgang Helfrich did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.1"
-msgid "Filed the patent for the twisted cell at Hoffmann-La Roche in Switzerland on 4 December 1970."
-msgstr "1970年12月4日に、スイスのホフマン・ラ・ロシュで、ねじれたセルの特許を出願しました。"
-
-#: hall-4/liquid-crystal
-#. People section: what James Fergason did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.2"
-msgid "Filed a similar patent in the United States in 1971. The dispute over who came first was settled out of court."
-msgstr "1971年に米国で、よく似た特許を出願しました。どちらが先かという争いは、法廷の外で決着しました。"
-
-#: hall-4/liquid-crystal
-#. People section: what George Heilmeier did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.3"
-msgid "With a group at RCA Laboratories, he built liquid crystal displays in the 1960s that worked by scattering light. Its members included Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano and Lucian Barton."
-msgstr "RCA研究所のグループとともに、1960年代に、光を散乱させて働く液晶ディスプレイを作りました。グループには、Nunzio Luce、Louis Zanoni、Joel Goldmacher、Joseph Castellano、Lucian Bartonがいました。"
-
-#: hall-4/liquid-crystal
-#. People section: what Sivaramakrishna Chandrasekhar, B. K. Sadashiva, K. A. Suresh did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.4"
-msgid "In 1977 at the Raman Research Institute in Bangalore they found liquid crystals whose molecules are discs, not rods. Films of such liquid crystals later widened the angle a screen can be read from."
-msgstr "1977年にバンガロールのラマン研究所で、分子が棒ではなく円盤の形をした液晶を見つけました。こうした液晶の膜は、のちに画面を読み取れる角度を広げました。"
-
-#: hall-4/liquid-crystal
-#. People section: what Mohamed Atalla, Dawon Kahng did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.5"
-msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
-msgstr "コンピューター歴史博物館によれば、1959年にベル研究所でMOSトランジスターを作り、1960年に発表しました。各セルの薄膜トランジスターも同じように働きます。アタラはポートサイド生まれ、カーンはソウル生まれです。"
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.front.label"
-msgid "Look straight on"
-msgstr "まっすぐ前から見る"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.front.hint"
-msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
-msgstr "正面から見ると、層が重なって一枚の画面になります。レールのところのように横から見ると、ばらばらになります。"
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.layers.label"
-msgid "Go between the layers"
-msgstr "層のあいだに入る"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.layers.hint"
-msgid "The crystal layer alone shows only grey. It sets how far each cell twists the light. The colour comes from the filter."
-msgstr "液晶の層だけでは、灰色しか見えません。この層は、各セルが光をどれだけねじるかを決めます。色はフィルターがつけます。"
-
-#: hall-4/liquid-crystal
-#. Caption of a picture or film from an archive.
-msgctxt "piece.liquid-crystal.media.patent-1.caption"
-msgid "The twisted cell, from James Fergason's patent of 1973. The second figure shows the two glass plates rubbed at right angles to each other. The third shows the cell between two polarisers, with light passing through."
-msgstr "ねじれたセル。ジェームズ・ファーガソンの1973年の特許から。二つ目の図は、たがいに直角の向きにこすった二枚のガラス板です。三つ目の図は、二枚の偏光板にはさまれたセルを光が通るところです。"
-
-#: hall-4/liquid-crystal
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.liquid-crystal.media.patent-1.alt"
-msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
-msgstr "線画。電池に配線されたセルの断面図、交差する向きに線を引いた二枚の板、光源の前で二枚の円板にはさまれた四角いセル。"
 
 #: hall-4/hidden-lcd
 #. Name of a piece.
@@ -9293,6 +8843,180 @@ msgctxt "piece.micromirror.media.patent-1.alt"
 msgid "Three line drawings of one square plate with four small holes, joined to its frame at a corner: in perspective over a hollow, in cross-section, and from above."
 msgstr "小さな穴が四つある四角い板の線画が三つ。板は一つの角で枠につながっています。くぼみの上にある透視図、断面図、上から見た図です。"
 
+#: hall-4/shadow-play
+#. Name of a piece.
+msgctxt "piece.shadow-play.name"
+msgid "Shadow play"
+msgstr "影絵芝居"
+
+#: hall-4/shadow-play
+#. Other names the piece goes by.
+msgctxt "piece.shadow-play.aka"
+msgid "Shadow theatre, shadow puppets"
+msgstr "影絵劇、影絵人形"
+
+#: hall-4/shadow-play
+#. The date of the piece, as its label gives it.
+msgctxt "piece.shadow-play.yearText"
+msgid "about 1000 CE or earlier"
+msgstr "西暦1000年ごろ、またはそれ以前"
+
+#: hall-4/shadow-play
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.shadow-play.origin"
+msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
+msgstr "およそ千年前のジャワと中国に記録があります。どこで始まったのか、それよりどれだけ古いのかは、はっきりしていません。発明者は知られていません"
+
+#: hall-4/shadow-play
+#. Where this kind of display stands today.
+msgctxt "piece.shadow-play.statusNote"
+msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
+msgstr "いまもインドネシア、中国、トルコなどで上演されています。ユネスコは、ワヤン、中国の影絵芝居、カラギョズを無形文化遺産に登録しています。"
+
+#: hall-4/shadow-play
+#. First sentence of the label.
+msgctxt "piece.shadow-play.lead"
+msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
+msgstr "布の幕をうしろからランプが照らし、そのあいだにかざした平たい人形が、観客の見る影をつくります。"
+
+#: hall-4/shadow-play
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.shadow-play.how.1"
+msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
+msgstr "幕は枠に張った薄い布で、そのうしろにランプがひとつ灯っています。人形遣いは、棒のついた平たい人形をランプと布のあいだにかざします。人形が光をさえぎったところは布が暗いままになり、反対側の観客にはその輪郭が見えます。人形に切り抜いた穴は光を通し、目や羽根や衣の模様を明るい線で描きます。"
+
+#: hall-4/shadow-play
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.shadow-play.how.2"
+msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
+msgstr "あとは距離がつくります。布にぴったりつけた人形は、実物と同じ大きさで、縁のくっきりした影を落とします。布から離れるほど、影は大きくなります。縁もやわらかくなります。炎は点ではないので、まっ暗な影のとなりに、炎の一部の光だけが届く帯ができるからです。炎は動きもするので、影が完全に止まることはありません。"
+
+#: hall-4/shadow-play
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.shadow-play.how.3"
+msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
+msgstr "ジャワとバリでは、この芝居をワヤン・クリと呼びます。人形は水牛の皮でできていて、透かし彫りと彩色がほどこされています。ダランと呼ばれるひとりの人形遣いが、ココナツ油のランプの光で、すべての人形を操ります。いまではランプはたいてい電灯です。中国の人形は革や紙を切り抜いて色をつけたもので、動く関節が十二から二十四あります。主人公カラギョズの名で呼ばれるトルコの芝居では、皮を光が通るまで加工してから色をつけるので、影にも色がつきます。"
+
+#: hall-4/shadow-play
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.shadow-play.how.4"
+msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
+msgstr "どこで始まり、どれほど古いのかは、はっきりしていません。ある百科事典は、中国と、ジャワ島およびバリ島を有力な候補に挙げています。別の事典は、二千年以上前のインド、あるいは中央アジアと中国を挙げています。記録として残っているのは、もっと後のものです。11世紀のジャワの詩に革の影絵人形が描かれていて、中国ではっきりした記述が現れるのは北宋（960年から1127年）の時代です。アラブの影絵芝居で現存する最も古い台本は、イブン・ダーニヤールの三つの作品です。彼はカイロに移り住み、1311年ごろに亡くなりました。カラギョズは、1512年から1520年まで在位したオスマン帝国のスルタン、セリム1世の前で、エジプトで初めて演じられたと伝えられています。"
+
+#: hall-4/shadow-play
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.1"
+msgid "Needs only a lamp, a cloth and figures that one person can carry"
+msgstr "ランプと布と、ひとりで運べる人形があればよい"
+
+#: hall-4/shadow-play
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.2"
+msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
+msgstr "人形を布とランプのあいだで動かすだけで、影の大きさがすぐに変わる"
+
+#: hall-4/shadow-play
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.3"
+msgid "Lets one performer work a whole cast of figures"
+msgstr "ひとりの演者が、登場する人形をすべて操れる"
+
+#: hall-4/shadow-play
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.1"
+msgid "Shows outlines only: whatever is not cut through the figure is not seen"
+msgstr "輪郭しか見せられない。人形に切り抜いていないものは見えない"
+
+#: hall-4/shadow-play
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.2"
+msgid "Needs darkness on the side of the audience"
+msgstr "観客の側が暗くなければならない"
+
+#: hall-4/shadow-play
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.3"
+msgid "Depends on a living performer, and has to compete with television and video for its audience"
+msgstr "生身の演者がいなければ成り立たず、テレビやビデオと観客を取り合うことになる"
+
+#: hall-4/shadow-play
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.shadow-play.look"
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "モデルは、木の枠に張った布の幕と、そのうしろに吊るした油のランプを見せています。ランプと布のあいだに、棒のついた平たい人形が三つあります。木と鹿と鳥です。ほかの人形は両側に列をつくって出番を待ち、人形遣いはランプの下に座っています。正面からは人形の影しか見えません。木と鹿は布にぴったりつけてあるので、影はくっきりしています。鳥は布のすぐそばを通り過ぎ、それからランプの側を通って戻ってきます。すると鳥の影は大きく、やわらかくなり、鹿が頭を上げます。影の縁が炎と一緒にふるえるのを見てください。日光で影が薄いときは、日光を消してください。それから「人形遣いの側に座る」ボタンを押すと、透かし彫りと彩色をほどこした人形そのものが見えます。1分ごとにアイリスが閉じ、Lotte Reinigerを偲ぶタイトルカードが現れ、青い光の下で黒いボール紙の第二幕が演じられます。彼女の時代の着色フィルムは、夜をそう見せていました。"
+
+#: hall-4/shadow-play
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.shadow-play.fact"
+msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
+msgstr "ジャワでは、このランプにブレンチョンという名前があり、世話をする係もいます。舞台の助手が炎の番をして、幕の影がはっきり見えるようにします。いまでは多くの上演で、電灯がその代わりを務めています。"
+
+#: hall-4/shadow-play
+#. People section: what Ibn Daniyal did. The names stand above this line.
+msgctxt "piece.shadow-play.people.1"
+msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
+msgstr "眼科医。1248年にモースルで生まれました。カイロに移り住み、そこで影絵芝居の作品を三つ書きました。『Muqarnas』に載ったある研究は、これらをその時代で文字として残る唯一の芝居と呼んでいます。"
+
+#: hall-4/shadow-play
+#. People section: what François Dominique Séraphin did. The names stand above this line.
+msgctxt "piece.shadow-play.people.2"
+msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
+msgstr "ヴェルサイユで影絵芝居の劇場を開き、1784年にそれをパリへ移しました。ただしブリタニカは、彼のパリでの活動の始まりを1776年としています。彼のフランス語の芝居は、商業上の名称である「オンブル・シノワーズ」、つまり中国の影の名で宣伝されました。"
+
+#: hall-4/shadow-play
+#. People section: what Henri Rivière did. The names stand above this line.
+msgctxt "piece.shadow-play.people.3"
+msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
+msgstr "パリのキャバレー「ル・シャ・ノワール」の影絵芝居に、多いときは二十人の助手とともに取り組みました。この店は1885年から1896年のあいだに45の演目を上演しました。1887年からは、人形は亜鉛板でできていました。"
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.4"
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "ドイツで『アクメッド王子の冒険』（1926年）を監督しました。現存する最古の長編アニメーションで、黒いボール紙と鉛の人形の手足を針金の蝶番でつないでいます。"
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "この幕の第二幕は、彼女の流儀で切り抜かれています。"
+
+#: hall-4/shadow-play
+#. People section: what Kara Walker did. The names stand above this line.
+msgctxt "piece.shadow-play.people.6"
+msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
+msgstr "アメリカの美術家。黒い紙を切り抜いたシルエットで知られます。2004年から、棒につけた関節のある紙人形を手で動かし、アメリカの奴隷制の物語を演じさせる映像作品を作っています。"
+
+#: hall-4/shadow-play
+#. Note under the People section.
+msgctxt "piece.shadow-play.note"
+msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
+msgstr "ワヤンにも、中国の影絵芝居にも、カラギョズにも、発明者の記録はありません。ジャワでは、この技は人形遣い、楽師、人形作りの家のなかで受け継がれてきました。"
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.audience.label"
+msgid "Sit with the audience"
+msgstr "観客席に座る"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.audience.hint"
+msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
+msgstr "こちら側に届くのは影だけです。布につけた人形の影は小さく、くっきりしています。ランプに近づくと、大きくなり、ぼやけます。"
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.behind.label"
+msgid "Sit by the puppeteer"
+msgstr "人形遣いの側に座る"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.behind.hint"
+msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
+msgstr "観客の一部はこちら側に座り、人形遣いと灯火と色を塗った人形を見ていました。"
+
 #: hall-4/lcos
 #. Name of a piece.
 msgctxt "piece.lcos.name"
@@ -9418,168 +9142,6 @@ msgstr "ヒューズの液晶ライトバルブの断面。1974年の特許か�
 msgctxt "piece.lcos.media.patent-1.alt"
 msgid "Cross-section of a thick sandwich of hatched layers round a central fluid layer. Arrows point in from the right, and double-headed arrows stand on the left."
 msgstr "中央の液体の層を、斜線を引いた層が厚くはさんだ断面図。右から矢印が内側を指し、左には両向きの矢印があります。"
-
-#: hall-4/eidophor
-#. Name of a piece.
-msgctxt "piece.eidophor.name"
-msgid "Eidophor"
-msgstr "アイドホール"
-
-#: hall-4/eidophor
-#. Other names the piece goes by.
-msgctxt "piece.eidophor.aka"
-msgid "Oil film projector"
-msgstr "油膜式プロジェクター"
-
-#: hall-4/eidophor
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.eidophor.origin"
-msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
-msgstr "フリッツ・フィッシャー、スイス連邦工科大学チューリッヒ校。最初の試作機の稼働は1944年"
-
-#: hall-4/eidophor
-#. Where this kind of display stands today.
-msgctxt "piece.eidophor.statusNote"
-msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
-msgstr "アリーナの大型画面や管制室で使われ、1990年代に液晶やマイクロミラーのプロジェクターに置き換えられました。"
-
-#: hall-4/eidophor
-#. First sentence of the label.
-msgctxt "piece.eidophor.lead"
-msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
-msgstr "映画館のスクリーンに足りる明るさをもったテレビプロジェクター、アイドホールは、電子ビームで油の膜にさざ波を書き込みました。"
-
-#: hall-4/eidophor
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.eidophor.how.1"
-msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
-msgstr "強力なランプが、鏡面の棒を並べた格子を照らします。棒は光を下へ、薄く油を塗ってゆっくり回る鏡の上へ反射します。油がなめらかなら、光はまっすぐ棒へ戻り、機械の外へは出ません。"
-
-#: hall-4/eidophor
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.eidophor.how.2"
-msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
-msgstr "電子ビームが油を走査して電荷の模様を残し、それが表面を波立たせます。波立った油は、光をわずかに曲げます。その光は、戻る途中で棒のあいだを抜け、レンズを通ってスクリーンに届きます。さざ波が深いほど、その点は明るくなります。"
-
-#: hall-4/eidophor
-#. What it is good at, point 1 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.1"
-msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
-msgstr "明るさは光る管ではなくランプから取るので、映画館やスタジアムにも足りる"
-
-#: hall-4/eidophor
-#. What it is good at, point 2 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.2"
-msgid "Was decades ahead of any alternative for large-screen video"
-msgstr "大画面の映像では、ほかのどの方式より何十年も先を行っていた"
-
-#: hall-4/eidophor
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.1"
-msgid "Was the size of a wardrobe and needed a vacuum pump"
-msgstr "洋服だんすほどの大きさで、真空ポンプが必要だった"
-
-#: hall-4/eidophor
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.2"
-msgid "Needed engineers to set it up, and industrial three-phase power"
-msgstr "据え付けには技術者が、電源には工業用の三相電力が必要だった"
-
-#: hall-4/eidophor
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.3"
-msgid "Showed any dust or contamination in the oil on the screen"
-msgstr "油の中のほこりや汚れが、そのままスクリーンに映った"
-
-#: hall-4/eidophor
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.eidophor.look"
-msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
-msgstr "モデルは、外板を外した機械を見せています。左のランプの箱から棒まで、光をたどってください。光は、ガラスの覆いの下で回る油の皿まで下り、レンズを通ってまた上ってきます。そして上の鏡が、それを小さなスクリーンへ送ります。"
-
-#: hall-4/eidophor
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.eidophor.fact"
-msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
-msgstr "ヒューストンのアポロ管制室では、大型スクリーンの裏で三台のアイドホールが働いていました。NASAはこれを、飛行管制官の前の大画面に映像を出すための主な手段だったと説明しています。"
-
-#: hall-4/eidophor
-#. People section: what Fritz Fischer did. The names stand above this line.
-msgctxt "piece.eidophor.people.1"
-msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
-msgstr "1939年11月に、スイス連邦工科大学チューリッヒ校でこのプロジェクターの特許を出願しました。1953年のある記述によれば、最初の試作機は1944年に動いていました。"
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "スクリーンを見る"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "観客が見たのはこれだけです。大きな広間に足りるほど明るいテレビの映像です。"
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.oil.label"
-msgid "Go close to the oil"
-msgstr "油に近づく"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.oil.hint"
-msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
-msgstr "回る鏡の上の油の膜です。電子ビームがそこにくぼみをつけ、くぼみで曲がった光だけが棒のあいだを通ります。"
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.prototype.caption"
-msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
-msgstr "大画面テレビプロジェクター、アイドホールの二番目の試作機。1948年ごろ。スイス連邦工科大学図書館の記録には、受像管、アイドホールのカセット、シュリーレン光学系、高真空ポンプ、冷却機が挙げられています。"
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.prototype.alt"
-msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
-msgstr "部屋いっぱいの機械を写した白黒写真。左に電子機器の棚、右に配管とポンプと計器、中央に高い柱があります。"
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.mission-control.caption"
-msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
-msgstr "1969年7月22日、アポロ11号の帰還中のヒューストンの管制室。ファイルのページは、部屋の正面の大きな映像をアイドホールの表示だとしています。"
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.mission-control.alt"
-msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
-msgstr "薄暗い管制室。後ろ姿の飛行管制官たちが小さな画面のあるコンソールに座り、壁に向いています。壁には、月面の人影を映した大きな投影映像があります。"
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.machine.caption"
-msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
-msgstr "電源装置と投影レンズを備えたアイドホール・プロジェクターを、横から見たところ。外板の一枚が開いていて、中の機構が見えます。"
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.machine.alt"
-msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
-msgstr "Eidophor と記された、背の高い青みがかった灰色の箱。スイッチとメーターの並ぶ操作盤、開いた区画、床の高さに大きな黒いレンズの筒があります。"
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.patent-1.caption"
-msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
-msgstr "アイドホール。フリッツ・フィッシャーの1945年の米国特許から。電子ビームが、回る板に載って運ばれる液体の膜に書き込み、ランプの光がその膜を通ってスクリーンへ向かいます。"
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.patent-1.alt"
-msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
-msgstr "線画。丸い皿の上に斜めの電子銃が二本あるガラスの容器、そこを通って鏡とスクリーンへ上る光の道筋、そして回転台。"
 
 #: hall-4/scanned-laser
 #. Name of a piece.
@@ -10949,138 +10511,6 @@ msgctxt "piece.photochromic-paint.view.study.hint"
 msgid "The beam darkens one column of paint at a time, then moves on."
 msgstr "光線が塗料を1列ずつ濃くしていきます。"
 
-#: hall-6/peppers-ghost
-#. Name of a piece.
-msgctxt "piece.peppers-ghost.name"
-msgid "Pepper's ghost"
-msgstr "ペッパーズ・ゴースト"
-
-#: hall-6/peppers-ghost
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.peppers-ghost.origin"
-msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
-msgstr "ヘンリー・ダークス、ジョン・ヘンリー・ペッパー。王立ポリテクニック（ロンドン）"
-
-#: hall-6/peppers-ghost
-#. Where this kind of display stands today.
-msgctxt "piece.peppers-ghost.statusNote"
-msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
-msgstr "テーマパーク、博物館、プロンプターで使われ、ホログラムと宣伝されるコンサートでも使われています。"
-
-#: hall-6/peppers-ghost
-#. First sentence of the label.
-msgctxt "piece.peppers-ghost.lead"
-msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
-msgstr "斜めに立てたガラス板が、観客からは直接見えない明るいものを映します。"
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.peppers-ghost.how.1"
-msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
-msgstr "ガラスは光のほとんどを通し、少しだけ反射します。大きくてきれいなガラス板を、薄暗い舞台を横切るように斜めに立てます。下か横に隠れた人物を、ランプが照らします。観客はガラスごしに舞台を見ます。同時に、隠れた人物のかすかな反射も目に入り、その人物が家具のあいだに立っているように見えます。"
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.peppers-ghost.how.2"
-msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
-msgstr "この効果は16世紀に記述されています。ダークスは1858年から、劇場向けの方式を開発しました。ペッパーはそれを手直しし、本人によれば、1862年のクリスマスの直前に、招いた友人たちに初めて見せました。二人は翌年に特許を取りました。現在の舞台では、隠れた役者の代わりに映像の画面を、ガラスの代わりに張ったフィルムを使います。"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.1"
-msgid "Shows a bright, full-colour figure that seems to stand in real space"
-msgstr "現実の空間に立っているように見える、明るいフルカラーの人物を見せる"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.2"
-msgid "Needs no special glasses, and a whole audience can see it"
-msgstr "特別なメガネがいらず、観客全員が見られる"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.3"
-msgid "Mixes with real actors and scenery"
-msgstr "実際の役者や舞台装置と混ぜられる"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.1"
-msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
-msgstr "決まった奥行きにある平らな反射像で、立体の映像ではない"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.2"
-msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
-msgstr "暗い舞台と、隠した明るい場所と、観客に何が見えるかの細かな管理が必要"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.3"
-msgid "Is not a hologram, although concerts that use it are advertised as holograms"
-msgstr "これを使うコンサートはホログラムと宣伝されるが、ホログラムではない"
-
-#: hall-6/peppers-ghost
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "「席に着く」ボタンを押すと、客席に座れます。青白い人物が舞台を歩き、その体ごしに椅子が透けて見えます。頭を動かしてみてください。人物は本物の鏡像と同じように位置を変えず、ガラスの縁で途切れます。それから「奈落をのぞく」ボタンを押してください。本物の人物は、傾いたガラスの下で、ライムライトという明るい舞台照明を浴びて横たわっています。"
-
-#: hall-6/peppers-ghost
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.peppers-ghost.fact"
-msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
-msgstr "ペッパーは、舞台裏に案内されたマイケル・ファラデーでさえ、幽霊のしくみが分からないと言った、と書いています。ペッパーがファラデーの手を巨大なガラス板の一枚に触れさせると、ファラデーはようやく分かったと言いました。"
-
-#: hall-6/peppers-ghost
-#. People section: what Henry Dircks did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.1"
-msgid "Engineer who devised the illusion."
-msgstr "この錯覚を考案した技術者。"
-
-#: hall-6/peppers-ghost
-#. People section: what John Henry Pepper did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.2"
-msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
-msgstr "ロンドンの王立ポリテクニックで上演し、この仕掛けに彼の名がつきました。本人によれば、最初の上演は1862年のクリスマスの直前でした。"
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.seat.label"
-msgid "Sit down"
-msgstr "席に着く"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.seat.hint"
-msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
-msgstr "頭を動かしてください。像は、鏡に映った像と同じように、家具のあいだで同じ場所にとどまります。"
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.pit.label"
-msgid "Look into the pit"
-msgstr "奈落をのぞく"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.pit.hint"
-msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
-msgstr "舞台の前の縁の下に、照らされた人物が横たわっています。傾いたガラスがそれを映し、舞台に立っているように見えます。"
-
-#: hall-6/peppers-ghost
-#. Caption of a picture or film from an archive.
-msgctxt "piece.peppers-ghost.media.stage-1865.caption"
-msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
-msgstr "ペッパーズ・ゴーストの舞台の仕組み。『ル・モンド・イリュストレ』1865年1月21日号から。舞台の下でランプに照らされた白い人物が、斜めのガラス板に映り、役者の横に現れます。"
-
-#: hall-6/peppers-ghost
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.peppers-ghost.media.stage-1865.alt"
-msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
-msgstr "断面を描いた版画。観客、斜めのガラス板、舞台の上で青白い人物と向き合う役者。舞台の下では、男が布をまとった人物にランタンを向けています。"
-
 #: hall-6/lancework
 #. Name of a piece.
 msgctxt "piece.lancework.name"
@@ -11482,6 +10912,138 @@ msgstr "フォグスクリーンの原理。カッリ・パロヴオリとイス
 msgctxt "piece.fog-screen.media.patent-1.alt"
 msgid "Perspective line drawing: a flat dotted sheet stretched between two box shapes inside an outlined slab, with a small lamp shape above sending rays toward it."
 msgstr "線で描いた透視図。輪郭だけの板の中で、点描の平らな膜が二つの箱のあいだに張られ、上の小さなランプの形から光線が向かっています。"
+
+#: hall-6/peppers-ghost
+#. Name of a piece.
+msgctxt "piece.peppers-ghost.name"
+msgid "Pepper's ghost"
+msgstr "ペッパーズ・ゴースト"
+
+#: hall-6/peppers-ghost
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.peppers-ghost.origin"
+msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
+msgstr "ヘンリー・ダークス、ジョン・ヘンリー・ペッパー。王立ポリテクニック（ロンドン）"
+
+#: hall-6/peppers-ghost
+#. Where this kind of display stands today.
+msgctxt "piece.peppers-ghost.statusNote"
+msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
+msgstr "テーマパーク、博物館、プロンプターで使われ、ホログラムと宣伝されるコンサートでも使われています。"
+
+#: hall-6/peppers-ghost
+#. First sentence of the label.
+msgctxt "piece.peppers-ghost.lead"
+msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
+msgstr "斜めに立てたガラス板が、観客からは直接見えない明るいものを映します。"
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.peppers-ghost.how.1"
+msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
+msgstr "ガラスは光のほとんどを通し、少しだけ反射します。大きくてきれいなガラス板を、薄暗い舞台を横切るように斜めに立てます。下か横に隠れた人物を、ランプが照らします。観客はガラスごしに舞台を見ます。同時に、隠れた人物のかすかな反射も目に入り、その人物が家具のあいだに立っているように見えます。"
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.peppers-ghost.how.2"
+msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
+msgstr "この効果は16世紀に記述されています。ダークスは1858年から、劇場向けの方式を開発しました。ペッパーはそれを手直しし、本人によれば、1862年のクリスマスの直前に、招いた友人たちに初めて見せました。二人は翌年に特許を取りました。現在の舞台では、隠れた役者の代わりに映像の画面を、ガラスの代わりに張ったフィルムを使います。"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.1"
+msgid "Shows a bright, full-colour figure that seems to stand in real space"
+msgstr "現実の空間に立っているように見える、明るいフルカラーの人物を見せる"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.2"
+msgid "Needs no special glasses, and a whole audience can see it"
+msgstr "特別なメガネがいらず、観客全員が見られる"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.3"
+msgid "Mixes with real actors and scenery"
+msgstr "実際の役者や舞台装置と混ぜられる"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.1"
+msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
+msgstr "決まった奥行きにある平らな反射像で、立体の映像ではない"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.2"
+msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
+msgstr "暗い舞台と、隠した明るい場所と、観客に何が見えるかの細かな管理が必要"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.3"
+msgid "Is not a hologram, although concerts that use it are advertised as holograms"
+msgstr "これを使うコンサートはホログラムと宣伝されるが、ホログラムではない"
+
+#: hall-6/peppers-ghost
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.peppers-ghost.look"
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "「席に着く」ボタンを押すと、客席に座れます。青白い人物が舞台を歩き、その体ごしに椅子が透けて見えます。頭を動かしてみてください。人物は本物の鏡像と同じように位置を変えず、ガラスの縁で途切れます。それから「奈落をのぞく」ボタンを押してください。本物の人物は、傾いたガラスの下で、ライムライトという明るい舞台照明を浴びて横たわっています。"
+
+#: hall-6/peppers-ghost
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.peppers-ghost.fact"
+msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
+msgstr "ペッパーは、舞台裏に案内されたマイケル・ファラデーでさえ、幽霊のしくみが分からないと言った、と書いています。ペッパーがファラデーの手を巨大なガラス板の一枚に触れさせると、ファラデーはようやく分かったと言いました。"
+
+#: hall-6/peppers-ghost
+#. People section: what Henry Dircks did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.1"
+msgid "Engineer who devised the illusion."
+msgstr "この錯覚を考案した技術者。"
+
+#: hall-6/peppers-ghost
+#. People section: what John Henry Pepper did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.2"
+msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
+msgstr "ロンドンの王立ポリテクニックで上演し、この仕掛けに彼の名がつきました。本人によれば、最初の上演は1862年のクリスマスの直前でした。"
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.seat.label"
+msgid "Sit down"
+msgstr "席に着く"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.seat.hint"
+msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
+msgstr "頭を動かしてください。像は、鏡に映った像と同じように、家具のあいだで同じ場所にとどまります。"
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.pit.label"
+msgid "Look into the pit"
+msgstr "奈落をのぞく"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.pit.hint"
+msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
+msgstr "舞台の前の縁の下に、照らされた人物が横たわっています。傾いたガラスがそれを映し、舞台に立っているように見えます。"
+
+#: hall-6/peppers-ghost
+#. Caption of a picture or film from an archive.
+msgctxt "piece.peppers-ghost.media.stage-1865.caption"
+msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
+msgstr "ペッパーズ・ゴーストの舞台の仕組み。『ル・モンド・イリュストレ』1865年1月21日号から。舞台の下でランプに照らされた白い人物が、斜めのガラス板に映り、役者の横に現れます。"
+
+#: hall-6/peppers-ghost
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.peppers-ghost.media.stage-1865.alt"
+msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
+msgstr "断面を描いた版画。観客、斜めのガラス板、舞台の上で青白い人物と向き合う役者。舞台の下では、男が布をまとった人物にランタンを向けています。"
 
 #: hall-6/persistence-of-vision
 #. Name of a piece.

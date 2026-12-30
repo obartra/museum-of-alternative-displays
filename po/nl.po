@@ -2449,12 +2449,6 @@ msgstr "Museum van alternatieve displays"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "Naar de inhoud"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "Een museum van displaytechnieken, van split-flapborden tot hologrammen. Draai elk object rond en zie hoe het een beeld maakt."
@@ -2484,52 +2478,28 @@ msgid "{name}: how it works"
 msgstr "{name}: zo werkt het"
 
 #: interface
-#. Menu at the top.
-msgctxt "ui.nav.halls"
-msgid "Halls"
-msgstr "Zalen"
-
-#: interface
-#. Menu at the top. Keep the words in curly brackets as they are.
+#. Names of pages and halls. Keep the words in curly brackets as they are.
 msgctxt "ui.nav.hall"
 msgid "Hall {n}, {name}"
 msgstr "Zaal {n}, {name}"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.depot"
 msgid "Index"
 msgstr "Register"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.about"
 msgid "About"
 msgstr "Over het museum"
 
 #: interface
-#. Switch at the top that turns day into night in the halls.
-msgctxt "ui.switch.daylight"
-msgid "Daylight"
-msgstr "Daglicht"
-
-#: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.label"
 msgid "Language"
 msgstr "Taal"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.sourced"
-msgid "Sources and credits"
-msgstr "Bronnen en verantwoording"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.repo"
-msgid "Corrections"
-msgstr "Correcties"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2538,28 +2508,16 @@ msgid "Keyboard shortcuts"
 msgstr "Sneltoetsen"
 
 #: interface
-#. Foot of the page.
+#. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
 msgstr "Zuinige modus"
 
 #: interface
-#. Foot of the page.
-msgctxt "ui.foot.calm.says"
-msgid "Low power: the hall is not drawn behind the page, and a model waits until it is asked for."
-msgstr "Zuinige modus: de zaal wordt niet achter de pagina getekend, en een model wacht tot je erom vraagt."
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.anywhere"
-msgid "On any page"
-msgstr "Op elke pagina"
-
-#: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
-msgid "The piece or hall before, and the next one"
-msgstr "Het vorige of volgende object, of de vorige of volgende zaal"
+msgid "The next object, and the one before"
+msgstr "Het volgende object en het vorige"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2569,39 +2527,9 @@ msgstr "Ga naar het volgende bedieningselement"
 
 #: interface
 #. List of keyboard shortcuts.
-msgctxt "ui.keys.esc"
-msgid "Close what is open"
-msgstr "Sluit wat open is"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.model"
-msgid "With the 3D model in focus"
-msgstr "Als het 3D-model de focus heeft"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.turn"
-msgid "Turn and tilt"
-msgstr "Draai en kantel"
-
-#: interface
-#. List of keyboard shortcuts.
 msgctxt "ui.keys.zoom"
 msgid "Zoom in and out"
 msgstr "Zoom in en uit"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.views"
-msgid "The whole piece and each of its views, in the order of their buttons"
-msgstr "Het hele object en elk van zijn aanzichten, in de volgorde van hun knoppen"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.full"
-msgid "Expand or close"
-msgstr "Vergroot of sluit"
 
 #: interface
 #. A number of pieces. Give every form your language has for a number. Keep the words in curly brackets as they are.
@@ -2612,127 +2540,259 @@ msgstr[0] "{n} object"
 msgstr[1] "{n} objecten"
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.lead"
-msgid "Welcome to the Museum of Alternative Displays"
-msgstr "Welkom in het Museum van alternatieve displays"
+#. The first screen: the door of the museum.
+msgctxt "ui.door.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "Een museum van de vele manieren om een beeld te tonen, van klappenbord tot hologram."
 
 #: interface
-#. Entrance page.
+#. The first screen: the door of the museum.
+msgctxt "ui.door.in"
+msgid "Come in"
+msgstr "Kom binnen"
+
+#: interface
+#. The first screen: the door of the museum.
+msgctxt "ui.door.picture"
+msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
+msgstr "De eerste zaal van het museum: objecten op betonnen blokken naast hoge ramen, en de doorgangen naar de volgende zalen."
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.row"
+msgid "What you can do here"
+msgstr "Wat je hier kunt doen"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.find"
+msgid "Find an object"
+msgstr "Zoek een object"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.halls"
+msgid "Choose a hall"
+msgstr "Kies een zaal"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.about"
+msgid "About this museum"
+msgstr "Over het museum"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.out"
+msgid "Way out"
+msgstr "Uitgang"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.door"
+msgid "Go to the front door"
+msgstr "Naar de voordeur"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.goback"
+msgid "Go back"
+msgstr "Terug"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.up"
+msgid "Step up to it"
+msgstr "Stap erheen"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.back"
+msgid "Step back"
+msgstr "Stap terug"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.return"
+msgid "Go back to the object"
+msgstr "Terug naar het object"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.dark"
+msgid "Make it dark"
+msgstr "Maak het donker"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.light"
+msgid "Make it light"
+msgstr "Maak het licht"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.next"
+msgid "Next object"
+msgstr "Volgend object"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.turn"
+msgid "Touch it to turn it"
+msgstr "Raak aan om te draaien"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.more"
+msgid "Who made it, and sources"
+msgstr "Wie het maakte, en bronnen"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.print"
+msgid "Print"
+msgstr "Afdrukken"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.ready"
+msgid "Getting it ready"
+msgstr "Even geduld"
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.still"
+msgid "This is a still picture. Press Start 3D to see it move."
+msgstr "Dit is een stilstaand beeld. Druk op Start 3D om het te zien bewegen."
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.behind"
+msgid "You are looking at the back."
+msgstr "Je ziet de achterkant."
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.nearest"
+msgid "This is as close as you can get."
+msgstr "Dichterbij kan niet."
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.dark"
+msgid "You see it better in the dark."
+msgstr "In het donker zie je het beter."
+
+#: interface
+#. Box to type in, on the lists of objects and of people.
+msgctxt "ui.find.type"
+msgid "Type a name"
+msgstr "Typ een naam"
+
+#: interface
+#. Box to type in, on the lists of objects and of people.
+msgctxt "ui.find.none"
+msgid "Nothing has that name. Try a shorter word."
+msgstr "Niets heet zo. Probeer een korter woord."
+
+#: interface
+#. About page.
+msgctxt "ui.about.use"
+msgid "More to do with it"
+msgstr "Meer mogelijkheden"
+
+#: interface
+#. About page.
+msgctxt "ui.about.record"
+msgid "In short"
+msgstr "In het kort"
+
+#: interface
+#. About page.
+msgctxt "ui.about.people"
+msgid "The people who made them"
+msgstr "De mensen die ze maakten"
+
+#: interface
+#. About page.
+msgctxt "ui.about.settings"
+msgid "Settings and offline use"
+msgstr "Instellingen en gebruik zonder internet"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.minutes"
+msgid "{n} minutes"
+msgstr "{n} minuten"
+
+#: interface
+#. Settings page.
+msgctxt "ui.settings.power"
+msgid "With low power the hall waits until you ask for it, and nothing glides."
+msgstr "In de spaarstand wacht de zaal tot je erom vraagt, en glijdt er niets."
+
+#: interface
+#. Settings page.
+msgctxt "ui.settings.power.on"
+msgid "Turn low power on"
+msgstr "Spaarstand aanzetten"
+
+#: interface
+#. Settings page.
+msgctxt "ui.settings.power.off"
+msgid "Turn low power off"
+msgstr "Spaarstand uitzetten"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.press"
+msgid "Press the key you are on"
+msgstr "Druk op de knop waar je bent"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.sides"
+msgid "Turn the object"
+msgstr "Het object draaien"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.walk"
+msgid "Walk through the hall"
+msgstr "Door de zaal lopen"
+
+#: interface
+#. About page.
 msgctxt "ui.entrance.intro"
 msgid "The collection fills seven halls, from the split-flap board to the hologram. Every piece in the museum is running. Turn each one around, look inside it, and switch the daylight off to see which of them still show a picture at night."
 msgstr "De collectie vult zeven zalen, van het split-flapbord tot het hologram. Elk object in het museum staat aan. Draai elk object rond, kijk erin en zet het daglicht uit om te zien welke ’s nachts nog een beeld tonen."
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.start"
-msgid "Start in hall 1"
-msgstr "Begin in zaal 1"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.browse"
-msgid "Look through the index"
-msgstr "Blader door het register"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.label"
-msgid "Directory of halls"
-msgstr "Overzicht van de zalen"
-
-#: interface
-#. Board at the entrance that lists the halls.
+#. The word for a hall, before its number.
 msgctxt "ui.board.hall"
 msgid "Hall"
 msgstr "Zaal"
 
 #: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.pieces"
-msgid "Pieces"
-msgstr "Objecten"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.clock"
-msgid "Time now"
-msgstr "Huidige tijd"
-
-#: interface
-#. Board at the entrance that lists the halls. Keep the words in curly brackets as they are.
-msgctxt "ui.board.row"
-msgid "Hall {n}, {name}, {count}"
-msgstr "Zaal {n}, {name}, {count}"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.alt"
-msgid "One piece on its block in a hall of the museum: a row of glowing number tubes. Tall windows show a mountain ridge above a town."
-msgstr "Eén object op zijn sokkel in een zaal van het museum: een rij gloeiende cijferbuizen. Hoge ramen tonen een bergkam boven een stad."
-
-#: interface
-#. Page of a hall. Keep the words in curly brackets as they are.
+#. Title of a hall. Keep the words in curly brackets as they are.
 msgctxt "ui.hall.title"
 msgid "Hall {n}, {name}"
 msgstr "Zaal {n}, {name}"
 
 #: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.halls"
-msgid "Previous and next hall"
-msgstr "Vorige en volgende zaal"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.backHall"
-msgid "Back to hall {n}, {name}"
-msgstr "Terug naar zaal {n}, {name}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.entrance"
-msgid "Back to the entrance"
-msgstr "Terug naar de ingang"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.nextHall"
-msgid "On to hall {n}, {name}"
-msgstr "Verder naar zaal {n}, {name}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.depot"
-msgid "On to the index"
-msgstr "Verder naar het register"
-
-#: interface
-#. Tile of a piece in a hall. Keep the words in curly brackets as they are.
-msgctxt "ui.tile.no"
-msgid "No. {no}"
-msgstr "Nr. {no}"
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
+#. The picture of an object in 3D. Keep the words in curly brackets as they are.
 msgctxt "ui.stage.poster"
 msgid "{name}, on its stand."
 msgstr "{name}, op de sokkel."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.start"
 msgid "Start 3D"
 msgstr "Start 3D"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.views"
-msgid "Views"
-msgstr "Aanzichten"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.homage"
 msgid "In memory of"
 msgstr "Ter nagedachtenis aan"
@@ -2762,223 +2822,145 @@ msgid "picture"
 msgstr "beeld"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.home"
-msgid "Whole piece"
-msgstr "Hele object"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.front"
-msgid "Front"
-msgstr "Voorkant"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo"
 msgid "3D glasses"
 msgstr "3D-bril"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo.on"
 msgid "Put on red and cyan glasses, with red over the left eye."
 msgstr "Zet een bril met rood en cyaan op, met rood voor het linkeroog."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar"
 msgid "In your room"
 msgstr "In je kamer"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.preparing"
 msgid "Preparing the model for your room."
 msgstr "Het model wordt klaargemaakt voor je kamer."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.fail"
 msgid "This device could not show the model in your room."
 msgstr "Dit apparaat kon het model niet in je kamer tonen."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.hint"
 msgid "Move the phone until a ring shows on a table or the floor. Tap to put the piece there."
 msgstr "Beweeg de telefoon tot er een ring op een tafel of op de vloer verschijnt. Tik om het object daar neer te zetten."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.placed"
 msgid "Walk round it. Tap another place to move it."
 msgstr "Loop eromheen. Tik op een andere plek om het te verplaatsen."
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.expand"
-msgid "Expand"
-msgstr "Vergroot"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.close"
 msgid "Close"
 msgstr "Sluit"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear"
-msgid "Picture only"
-msgstr "Alleen het beeld"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear.back"
-msgid "Tap or click to bring the controls back."
-msgstr "Tik of klik om de knoppen terug te halen."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.turn"
-msgid "Drag to turn. Pinch or scroll to zoom."
-msgstr "Sleep om te draaien. Knijp of scroll om te zoomen."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.person"
-msgid "Drag to move your head."
-msgstr "Sleep om je hoofd te bewegen."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.detail"
-msgid "Drag to look round it. Pinch or scroll to zoom."
-msgstr "Sleep om eromheen te kijken. Knijp of scroll om te zoomen."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.loading"
-msgid "Loading the 3D model."
-msgstr "Het 3D-model wordt geladen."
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.note.vanishes"
 msgid "It is night and this piece makes no light of its own."
 msgstr "Het is nacht en dit object geeft zelf geen licht."
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.town"
-msgid "It is night. The lamps of the town are on the paper, upside down."
-msgstr "Het is nacht. De lampen van de stad staan op het papier, ondersteboven."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.better"
-msgid "This piece is clearer in the dark. Switch the daylight off."
-msgstr "Dit object is duidelijker in het donker. Zet het daglicht uit."
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.graphics"
 msgid "This browser could not start 3D graphics, so the picture stays still."
 msgstr "Deze browser kon geen 3D-graphics starten, dus het beeld blijft stilstaan."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.load"
 msgid "The 3D viewer did not load, so the picture stays still. Check the connection and reload."
 msgstr "De 3D-viewer is niet geladen, dus het beeld blijft stilstaan. Controleer de verbinding en laad opnieuw."
 
 #: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.canvas"
-msgid "3D model of {name}. Drag or use the arrow keys to turn it, plus and minus to zoom."
-msgstr "3D-model: {name}. Sleep of gebruik de pijltjestoetsen om het te draaien, plus en min om te zoomen."
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.surface"
-msgid "The lit surface of the {name}, shown flat."
-msgstr "{name}: het verlichte oppervlak, plat weergegeven."
-
-#: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.no"
 msgid "No."
 msgstr "Nr."
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.year"
 msgid "Year"
 msgstr "Jaar"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.origin"
 msgid "Origin"
 msgstr "Herkomst"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.status"
 msgid "Status"
 msgstr "Status"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.principle"
 msgid "Principle"
 msgstr "Principe"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.properties"
 msgid "Properties"
 msgstr "Eigenschappen"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.how"
 msgid "How it works"
 msgstr "Zo werkt het"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.good"
 msgid "Good at"
 msgstr "Goed in"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.bad"
 msgid "Fails at"
 msgstr "Schiet tekort in"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.look"
 msgid "What to look for"
 msgstr "Let hierop"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
+msgctxt "ui.piece.places"
+msgid "Look at it from another place:"
+msgstr "Bekijk het vanaf een andere plek:"
+
+#: interface
+#. Headings among the words of an object.
 msgctxt "ui.piece.fact"
 msgid "Worth knowing"
 msgstr "Goed om te weten"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.fact.source"
-msgid "Source: {a}{label}{/a}"
-msgstr "Bron: {a}{label}{/a}"
-
-#: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sound"
 msgid "Hear it"
 msgstr "Beluister het"
@@ -2996,7 +2978,7 @@ msgid "Unknown artist"
 msgstr "Onbekende kunstenaar"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.sound.credit"
 msgid "Recording: {a}{title}{/a} by {by}, {licence}"
 msgstr "Opname: {a}{title}{/a}, door {by}, {licence}"
@@ -3032,19 +3014,19 @@ msgid "The lever of a View-Master, pressed again and again"
 msgstr "De hendel van een View-Master, telkens weer ingedrukt"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sources"
 msgid "Sources"
 msgstr "Bronnen"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.people"
 msgid "People"
 msgstr "Personen"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.people"
 msgid "People"
 msgstr "Personen"
@@ -3081,30 +3063,6 @@ msgstr "Iedereen die op een tekstbordje wordt genoemd, met het object waaraan di
 
 #: interface
 #. People page.
-msgctxt "ui.people.show"
-msgid "Show"
-msgstr "Toon"
-
-#: interface
-#. People page.
-msgctxt "ui.people.all"
-msgid "Everyone"
-msgstr "Iedereen"
-
-#: interface
-#. People page.
-msgctxt "ui.people.women"
-msgid "Women"
-msgstr "Vrouwen"
-
-#: interface
-#. People page. Keep the words in curly brackets as they are.
-msgctxt "ui.people.count"
-msgid "{n} people"
-msgstr "{n} personen"
-
-#: interface
-#. People page.
 msgctxt "ui.people.more"
 msgid "Everyone in the collection"
 msgstr "Iedereen in de collectie"
@@ -3134,28 +3092,10 @@ msgid "The portraits are pen drawings made with an AI image model, and the line 
 msgstr "De portretten zijn pentekeningen die met een AI-beeldmodel zijn gemaakt, en de regel ernaast zegt tot welke van twee soorten elk behoort. Een tekening naar een afbeelding volgt een foto of een ouder portret dat in het publieke domein is of onder een open licentie valt, en wordt onder dezelfde voorwaarden aangeboden. Een studie is er voor een persoon van wie alle foto’s aan iemand toebehoren. Ze neemt het gezicht over van foto’s die zijn gepubliceerd door wie ernaast genoemd wordt, de houding en de kleding zijn van de tekening zelf, en geen van die foto’s wordt hier getoond. Het zijn allemaal interpretaties, geen archiefbeelden."
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.aka"
 msgid "Also called: {names}"
 msgstr "Ook wel: {names}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.pieces"
-msgid "Previous and next piece"
-msgstr "Vorig en volgend object"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.back"
-msgid "Back: {name}"
-msgstr "Terug: {name}"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.next"
-msgid "Next: {name}"
-msgstr "Volgende: {name}"
 
 #: interface
 #. Archive pictures and films.
@@ -3266,124 +3206,22 @@ msgid "by {author}"
 msgstr "door {author}"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.title"
 msgid "Index"
 msgstr "Register"
 
 #: interface
-#. Index page and its filters.
-msgctxt "ui.depot.lead"
-msgid "The whole collection in one list."
-msgstr "De hele collectie in één lijst."
-
-#: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.head"
 msgid "Index of display technologies"
 msgstr "Register van displaytechnieken"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.says"
-msgid "Every piece of the museum in one list, to sort by hall, year or name and to filter by how each one makes its picture."
-msgstr "Alle objecten van het museum in één lijst, te sorteren op zaal, jaar of naam en te filteren op hoe elk zijn beeld maakt."
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.light"
-msgid "How it makes the picture"
-msgstr "Hoe het beeld ontstaat"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.any"
-msgid "Any"
-msgstr "Maakt niet uit"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must"
-msgid "It has to"
-msgstr "Het moet"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.daylight"
-msgid "Be readable in daylight"
-msgstr "Leesbaar zijn bij daglicht"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.unpowered"
-msgid "Hold its image with the power off"
-msgstr "Het beeld vasthouden zonder stroom"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.seethrough"
-msgid "Be see-through"
-msgstr "Doorzichtig zijn"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.depth"
-msgid "Give depth without glasses"
-msgstr "Diepte geven zonder bril"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.midair"
-msgid "Put the image in mid-air"
-msgstr "Het beeld vrij in de lucht zetten"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.status"
-msgid "Is it still made?"
-msgstr "Wordt het nog gemaakt?"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.order"
-msgid "Order"
-msgstr "Volgorde"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.hall"
-msgid "By hall"
-msgstr "Per zaal"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.year"
-msgid "Oldest first"
-msgstr "Oudste eerst"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.name"
-msgid "A to Z"
-msgstr "A tot Z"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.all"
-msgid "All pieces"
-msgstr "Alle objecten"
-
-#: interface
-#. Index page and its filters. Keep the words in curly brackets as they are.
-msgctxt "ui.depot.count.some"
-msgid "{n} of {total} pieces"
-msgstr "{n} van {total} objecten"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.none"
-msgid "Nothing in the collection does all of that. Remove a requirement."
-msgstr "Niets in de collectie kan dat allemaal. Laat een eis vallen."
+msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
+msgstr "Alle objecten van het museum in één lijst. Vind er een op naam, maker, jaar of de manier waarop het zijn beeld maakt."
 
 #: interface
 #. About page.
@@ -3536,220 +3374,22 @@ msgid "The town outside the windows is a real place: Manresa, with Montserrat be
 msgstr "De stad buiten de ramen is een echte plek: Manresa, met de Montserrat erachter, genomen uit een 3D-model dat van openbare kaarten en metingen is gemaakt. De berg is twee keer zo groot getekend als hij er vandaar uitziet."
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.title"
-msgid "Walk the museum"
-msgstr "Loop door het museum"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.lead"
-msgid "Seven halls. Walk through them in order, or go straight to a piece."
-msgstr "Zeven zalen. Loop ze in volgorde door, of ga meteen naar een object."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.loading"
-msgid "Opening the hall."
-msgstr "De zaal wordt geopend."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail.graphics"
-msgid "This browser could not start 3D graphics, so the hall stays a picture. Every hall is also a page: the numbers at the top lead to them."
-msgstr "Deze browser kon geen 3D-graphics starten, dus de zaal blijft een afbeelding. Elke zaal is ook een pagina: de nummers bovenaan leiden ernaartoe."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail"
-msgid "The hall did not load. Check the connection and reload. Every piece is also in the index."
-msgstr "De zaal is niet geladen. Controleer de verbinding en laad opnieuw. Elk object staat ook in het register."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.start"
-msgid "Start the walk"
-msgstr "Begin de rondgang"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.still"
-msgid "The first hall of the museum: pieces on concrete blocks beside tall windows, and the doorway to the next hall."
-msgstr "De eerste zaal van het museum: objecten op betonnen sokkels bij hoge ramen, en de doorgang naar de volgende zaal."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.canvas"
-msgid "The halls of the museum, with every piece on its block. Arrow keys walk and turn. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you."
-msgstr "De zalen van het museum, met elk object op zijn sokkel. Met de pijltjestoetsen loop en draai je. N en P gaan naar het volgende en het vorige object. De toetsen 1 tot en met 7 gaan naar een zaal. Enter opent het object voor je."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.keys"
-msgid "Drag to look around. Scroll to zoom. Click a piece to go to it."
-msgstr "Sleep om rond te kijken. Scroll om te zoomen. Klik op een object om erheen te gaan."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.touch"
-msgid "Drag to look around, pinch to zoom. Tap a piece to go to it, or tap the floor to walk there."
-msgstr "Sleep om rond te kijken, knijp om te zoomen. Tik op een object om erheen te gaan, of tik op de vloer om daarheen te lopen."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.keys"
-msgid "Arrow keys, or W, A, S and D, walk and turn. Shift walks fast. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you. A click on a piece or on the floor takes you there. Plus and minus zoom. Shift and a drag slides you sideways."
-msgstr "Met de pijltjestoetsen of met W, A, S en D loop en draai je. Met Shift loop je snel. N en P gaan naar het volgende en het vorige object. De toetsen 1 tot en met 7 gaan naar een zaal. Enter opent het object voor je. Een klik op een object of op de vloer brengt je erheen. Met plus en min zoom je. Met Shift en slepen glijd je opzij."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.in"
-msgid "Zoom in"
-msgstr "Zoom in"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.out"
-msgid "Zoom out"
-msgstr "Zoom uit"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.open"
-msgid "{name}: open its page"
-msgstr "{name}: open de pagina"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.prev"
-msgid "Previous piece"
-msgstr "Vorig object"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.next"
-msgid "Next piece"
-msgstr "Volgend object"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.goto"
-msgid "Go to a piece"
-msgstr "Ga naar een object"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.plan"
-msgid "Plan of the museum"
-msgstr "Plattegrond van het museum"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.pad"
-msgid "Walking"
-msgstr "Lopen"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.walk"
-msgid "Walk"
-msgstr "Loop"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.near"
 msgid "Look closer"
 msgstr "Kijk van dichtbij"
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.near.back"
-msgid "Back to the hall"
-msgstr "Terug naar de zaal"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who"
-msgid "People of this piece"
-msgstr "Mensen bij dit object"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.who.more"
-msgid "{n} more"
-msgstr "Nog {n}"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.back"
-msgid "Back to the list"
-msgstr "Terug naar de lijst"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.page"
-msgid "Open the full page"
-msgstr "Open de volledige pagina"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.forward"
-msgid "Walk forward"
-msgstr "Loop vooruit"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.back"
-msgid "Step back"
-msgstr "Stap terug"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.left"
-msgid "Turn left"
-msgstr "Draai naar links"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.right"
-msgid "Turn right"
-msgstr "Draai naar rechts"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr"
 msgid "Enter with a headset"
 msgstr "Ga naar binnen met een headset"
 
 #: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr.fail"
 msgid "The headset did not start."
 msgstr "De headset is niet gestart."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.piece"
-msgid "See it in its hall"
-msgstr "Bekijk het in zijn zaal"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hall"
-msgid "Walk this hall"
-msgstr "Loop door deze zaal"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.label"
-msgid "Trail"
-msgstr "Route"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.none"
-msgid "Every piece"
-msgstr "Alle objecten"
 
 #: interface
 #. A trail is a route through the halls.
@@ -3762,12 +3402,6 @@ msgstr "Vrouwen"
 msgctxt "ui.trail.black"
 msgid "Black inventors and artists"
 msgstr "Zwarte uitvinders en kunstenaars"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.walk"
-msgid "Walk this trail"
-msgstr "Loop deze route"
 
 #: interface
 #. A trail is a route through the halls.
@@ -3789,27 +3423,9 @@ msgstr "Rondleiding"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.take"
-msgid "Take the guided tour"
-msgstr "Volg de rondleiding"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.tour.spoken"
-msgid "With a spoken guide, about {n} minutes"
-msgstr "Met een gesproken gids, ongeveer {n} minuten"
-
-#: interface
-#. Interface.
 msgctxt "ui.tour.follow"
 msgid "Take the tour in the halls"
 msgstr "Volg de rondleiding in de zalen"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.start"
-msgid "Start the tour"
-msgstr "Start de rondleiding"
 
 #: interface
 #. Interface.
@@ -3819,9 +3435,9 @@ msgstr "Verlaat de rondleiding"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.prev"
-msgid "Previous stop"
-msgstr "Vorige halte"
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "Eerste halte"
 
 #: interface
 #. Interface.
@@ -3840,24 +3456,6 @@ msgstr "Laat de gids horen"
 msgctxt "ui.tour.pause"
 msgid "Pause the guide"
 msgstr "Pauzeer de gids"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.sound"
-msgid "Audio guide"
-msgstr "Audiogids"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.captions"
-msgid "Captions"
-msgstr "Ondertitels"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.line"
-msgid "The stops of the tour"
-msgstr "De haltes van de rondleiding"
 
 #: interface
 #. Interface. Keep the words in curly brackets as they are.
@@ -3884,12 +3482,6 @@ msgid "What the guide says"
 msgstr "Wat de gids zegt"
 
 #: interface
-#. Interface.
-msgctxt "ui.tour.whole"
-msgid "The whole tour on one page"
-msgstr "De hele rondleiding op één pagina"
-
-#: interface
 #. About page.
 msgctxt "ui.about.tour"
 msgid "The guided tour was written for this museum. It adds no facts to the labels, only the thread from one to the next. Where it can be heard, the voice is synthetic: it is made with ElevenLabs from the words shown beside it."
@@ -3908,7 +3500,7 @@ msgid "Nothing at this address"
 msgstr "Niets op dit adres"
 
 #: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.offline"
 msgid "That language needs a connection the first time it is chosen."
 msgstr "Deze taal heeft de eerste keer dat je hem kiest een verbinding nodig."
@@ -3950,22 +3542,10 @@ msgid "On an iPhone or iPad, tap Share in Safari, then Add to Home Screen."
 msgstr "Tik op een iPhone of iPad in Safari op Deel en daarna op Zet op beginscherm."
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.share"
 msgid "Share"
 msgstr "Deel"
-
-#: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.line"
-msgid "Trail: {name}"
-msgstr "Route: {name}"
-
-#: interface
-#. People page.
-msgctxt "ui.people.jump"
-msgid "Go to hall"
-msgstr "Naar de zaal"
 
 #: interface
 #. Interface.
@@ -4022,7 +3602,7 @@ msgid "Record"
 msgstr "Gegevens"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.copied"
 msgid "Address copied"
 msgstr "Adres gekopieerd"
@@ -4088,28 +3668,10 @@ msgid "Three pieces in three minutes"
 msgstr "Drie objecten in drie minuten"
 
 #: interface
-#. Interface.
-msgctxt "ui.visit.lead"
-msgid "One display that moves real flaps, one that makes its own light and one that borrows the light of the room."
-msgstr "Een display dat echte kleppen beweegt, een dat zelf licht maakt en een dat het licht van de ruimte leent."
-
-#: interface
 #. Interface. Keep the words in curly brackets as they are.
 msgctxt "ui.visit.step"
 msgid "Short visit, {n} of {of}"
 msgstr "Kort bezoek, {n} van {of}"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.visit.next"
-msgid "Next: {name}"
-msgstr "Volgende: {name}"
-
-#: interface
-#. Interface.
-msgctxt "ui.visit.finish"
-msgid "Finish the visit"
-msgstr "Rond het bezoek af"
 
 #: interface
 #. Interface.
@@ -8269,6 +7831,468 @@ msgctxt "piece.flexible-display.view.back.hint"
 msgid "Behind the picture there is only the film: no lamp, no glass and no frame."
 msgstr "Achter het beeld is alleen de film: geen lamp, geen glas en geen lijst."
 
+#: hall-4/magic-lantern
+#. Name of a piece.
+msgctxt "piece.magic-lantern.name"
+msgid "Magic lantern"
+msgstr "Toverlantaarn"
+
+#: hall-4/magic-lantern
+#. Other names the piece goes by.
+msgctxt "piece.magic-lantern.aka"
+msgid "Laterna magica, lantern slide projector"
+msgstr "Laterna magica, projector voor lantaarnplaatjes"
+
+#: hall-4/magic-lantern
+#. The date of the piece, as its label gives it.
+msgctxt "piece.magic-lantern.yearText"
+msgid "by 1659"
+msgstr "uiterlijk 1659"
+
+#: hall-4/magic-lantern
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.magic-lantern.origin"
+msgid "Christiaan Huygens, The Hague, by 1659. Shown and sold at courts across Europe by Thomas Rasmussen Walgensten in the 1660s"
+msgstr "Christiaan Huygens, Den Haag, uiterlijk 1659. In de jaren 1660 getoond en verkocht aan hoven door heel Europa door Thomas Rasmussen Walgensten"
+
+#: hall-4/magic-lantern
+#. Where this kind of display stands today.
+msgctxt "piece.magic-lantern.statusNote"
+msgid "Gave way to cinema after 1895, though lanterns stayed in schools and churches for decades. Collectors and performers still give shows."
+msgstr "Moest na 1895 wijken voor de film, al bleven lantaarns nog tientallen jaren in scholen en kerken. Verzamelaars en vertoners geven nog voorstellingen."
+
+#: hall-4/magic-lantern
+#. First sentence of the label.
+msgctxt "piece.magic-lantern.lead"
+msgid "A lamp, a picture painted on glass and a lens throw a large picture on the wall of a dark room."
+msgstr "Een lamp, een op glas geschilderd plaatje en een lens werpen een groot beeld op de muur van een donkere kamer."
+
+#: hall-4/magic-lantern
+#. How it works, paragraph 1 of 3.
+msgctxt "piece.magic-lantern.how.1"
+msgid "A lamp burns in a box with a chimney, in front of a curved mirror. Its light passes through a small picture painted on glass, slid in upside down, and the lens in the tube in front throws it on a wall or a sheet, enlarged and the right way up."
+msgstr "Een lamp brandt in een kast met een schoorsteen, voor een holle spiegel. Het licht gaat door een klein, op glas geschilderd plaatje dat ondersteboven is ingeschoven, en de lens in de buis ervoor werpt het vergroot en rechtop op een muur of een laken."
+
+#: hall-4/magic-lantern
+#. How it works, paragraph 2 of 3.
+msgctxt "piece.magic-lantern.how.2"
+msgid "Slides with moving parts, worked by a lever or a crank, made figures move. Two lanterns aimed at one screen could fade one picture into the next, a show called dissolving views. Brighter lamps, from oil to limelight and the electric arc, let the picture grow to fill a hall."
+msgstr "Plaatjes met bewegende delen, bediend met een hendel of een slinger, lieten figuren bewegen. Twee lantaarns gericht op één scherm konden het ene beeld in het volgende laten overvloeien, een voorstelling die nevelbeelden heette. Fellere lampen, van olie tot kalklicht en de elektrische boog, lieten het beeld groeien tot het een zaal vulde."
+
+#: hall-4/magic-lantern
+#. How it works, paragraph 3 of 3.
+msgctxt "piece.magic-lantern.how.3"
+msgid "The oldest known record is a page of ten sketches by Christiaan Huygens of a skeleton taking off its skull, found among his papers of 1659 and marked for showing by convex glasses with the lamp. In the 1660s the Dane Thomas Rasmussen Walgensten showed lanterns at courts across Europe under the name laterna magica. Samuel Pepys bought one in London in 1666, and Athanasius Kircher printed a picture of one in 1671."
+msgstr "Het oudste bekende stuk is een blad met tien schetsen van Christiaan Huygens van een skelet dat zijn schedel afneemt, gevonden tussen zijn papieren uit 1659 en gemerkt om te vertonen met bolle glazen en de lamp. In de jaren 1660 toonde de Deen Thomas Rasmussen Walgensten lantaarns aan hoven door heel Europa onder de naam laterna magica. Samuel Pepys kocht er in 1666 een in Londen, en Athanasius Kircher drukte er in 1671 een afbeelding van."
+
+#: hall-4/magic-lantern
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.good.1"
+msgid "Shows one large picture to a whole room"
+msgstr "Toont één groot beeld aan een hele zaal"
+
+#: hall-4/magic-lantern
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.good.2"
+msgid "Needs only a lamp, a lens and painted glass"
+msgstr "Heeft alleen een lamp, een lens en beschilderd glas nodig"
+
+#: hall-4/magic-lantern
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.good.3"
+msgid "Shows anything an artist can paint small"
+msgstr "Toont alles wat een kunstenaar klein kan schilderen"
+
+#: hall-4/magic-lantern
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.bad.1"
+msgid "Needs a dark room"
+msgstr "Heeft een donkere kamer nodig"
+
+#: hall-4/magic-lantern
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.bad.2"
+msgid "Shows a still picture, unless the slide itself has moving parts"
+msgstr "Toont een stilstaand beeld, tenzij het plaatje zelf bewegende delen heeft"
+
+#: hall-4/magic-lantern
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.bad.3"
+msgid "Was dim and small until brighter lamps came"
+msgstr "Was zwak en klein tot er fellere lampen kwamen"
+
+#: hall-4/magic-lantern
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.magic-lantern.look"
+msgid "Switch the daylight off. The picture on the wall is the slide in the holder, painted upside down and made large and upright by the lens. Each minute a new slide is pushed in."
+msgstr "Zet het daglicht uit. Het beeld op de muur is het plaatje in de houder, ondersteboven geschilderd en door de lens groot en rechtop gemaakt. Elke minuut wordt er een nieuw plaatje ingeschoven."
+
+#: hall-4/magic-lantern
+#. People section: what Christiaan Huygens did. The names stand above this line.
+msgctxt "piece.magic-lantern.people.1"
+msgid "Drew ten sketches of a skeleton for a lantern show among papers of 1659, and built lanterns on request in the next few years. He thought the device frivolous."
+msgstr "Tekende tussen papieren uit 1659 tien schetsen van een skelet voor een lantaarnvoorstelling, en bouwde de jaren daarna lantaarns op bestelling. Hij vond het apparaat lichtzinnig."
+
+#: hall-4/magic-lantern
+#. People section: what Thomas Rasmussen Walgensten did. The names stand above this line.
+msgctxt "piece.magic-lantern.people.2"
+msgid "Danish mathematician who showed lanterns at courts across Europe in the 1660s, and the first known to call the device laterna magica, the Magic Lantern Society says."
+msgstr "Deense wiskundige die in de jaren 1660 lantaarns aan hoven door heel Europa toonde, en de eerste van wie bekend is dat hij het apparaat laterna magica noemde, zegt de Magic Lantern Society."
+
+#: hall-4/magic-lantern
+#. People section: what Athanasius Kircher did. The names stand above this line.
+msgctxt "piece.magic-lantern.people.3"
+msgid "Printed a picture of a projecting lantern in the second edition of his Ars Magna Lucis et Umbrae in 1671, and took credit for it."
+msgstr "Drukte in 1671 in de tweede druk van zijn Ars Magna Lucis et Umbrae een afbeelding van een projectielantaarn, en eiste de eer ervoor op."
+
+#: hall-4/magic-lantern
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.magic-lantern.view.audience.label"
+msgid "Sit with the audience"
+msgstr "Zit bij het publiek"
+
+#: hall-4/magic-lantern
+#. Line shown while the visitor is at that place.
+msgctxt "piece.magic-lantern.view.audience.hint"
+msgid "Behind the lantern, as a room full of people sat. Switch the daylight off: the picture needs a dark room."
+msgstr "Achter de lantaarn, zoals een volle zaal zat. Zet het daglicht uit: het beeld heeft een donkere kamer nodig."
+
+#: hall-4/magic-lantern
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.magic-lantern.view.slide.label"
+msgid "Go close to the slide"
+msgstr "Ga dicht bij het plaatje"
+
+#: hall-4/magic-lantern
+#. Line shown while the visitor is at that place.
+msgctxt "piece.magic-lantern.view.slide.hint"
+msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
+msgstr "Het plaatje is klein en ondersteboven geschilderd. De lens zet het rechtop en maakt het groot op het laken."
+
+#: hall-4/eidophor
+#. Name of a piece.
+msgctxt "piece.eidophor.name"
+msgid "Eidophor"
+msgstr "Eidophor"
+
+#: hall-4/eidophor
+#. Other names the piece goes by.
+msgctxt "piece.eidophor.aka"
+msgid "Oil film projector"
+msgstr "Oliefilmprojector"
+
+#: hall-4/eidophor
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.eidophor.origin"
+msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
+msgstr "Fritz Fischer, ETH Zürich, Zwitserland. Eerste prototype in werking in 1944"
+
+#: hall-4/eidophor
+#. Where this kind of display stands today.
+msgctxt "piece.eidophor.statusNote"
+msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
+msgstr "Gebruikt voor schermen in arena’s en in controlekamers tot vloeibaarkristal- en microspiegelprojectoren het in de jaren 1990 vervingen."
+
+#: hall-4/eidophor
+#. First sentence of the label.
+msgctxt "piece.eidophor.lead"
+msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
+msgstr "De Eidophor, een televisieprojector die fel genoeg was voor een bioscoopscherm, schreef met een elektronenstraal rimpels in een laagje olie."
+
+#: hall-4/eidophor
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.eidophor.how.1"
+msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
+msgstr "Een krachtige lamp schijnt op een rooster van spiegelende staven. De staven weerkaatsen het licht omlaag op een langzaam draaiende spiegel met een dun laagje olie. Als de olie glad is, gaat het licht recht terug naar de staven en verlaat het de machine nooit."
+
+#: hall-4/eidophor
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.eidophor.how.2"
+msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
+msgstr "Een elektronenstraal tast de olie af en laat een patroon van elektrische lading achter, dat het oppervlak doet rimpelen. Gerimpelde olie buigt het licht een beetje af. Op de terugweg gaat dat licht tussen de staven door, door de lens en op het scherm. Hoe dieper de rimpel, hoe helderder de plek."
+
+#: hall-4/eidophor
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.1"
+msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
+msgstr "Haalt zijn helderheid uit een lamp, niet uit een gloeiende buis, en dat is genoeg voor een bioscoop of een stadion"
+
+#: hall-4/eidophor
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.2"
+msgid "Was decades ahead of any alternative for large-screen video"
+msgstr "Was elk alternatief voor video op groot scherm tientallen jaren voor"
+
+#: hall-4/eidophor
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.1"
+msgid "Was the size of a wardrobe and needed a vacuum pump"
+msgstr "Was zo groot als een kledingkast en had een vacuümpomp nodig"
+
+#: hall-4/eidophor
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.2"
+msgid "Needed engineers to set it up, and industrial three-phase power"
+msgstr "Had technici nodig om hem op te stellen, en industriële driefasenstroom"
+
+#: hall-4/eidophor
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.3"
+msgid "Showed any dust or contamination in the oil on the screen"
+msgstr "Toonde elk stofje en elke verontreiniging in de olie op het scherm"
+
+#: hall-4/eidophor
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.eidophor.look"
+msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
+msgstr "Het model toont de machine zonder panelen. Volg het licht van het lamphuis links naar de staven. Het gaat omlaag naar de schaal met olie, die onder een glazen stolp draait, en weer omhoog door de lens. De bovenste spiegel stuurt het dan naar het kleine scherm."
+
+#: hall-4/eidophor
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.eidophor.fact"
+msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
+msgstr "Drie Eidophors werkten achter de grote schermen van de Apollo Mission Control-zaal in Houston. NASA beschrijft ze als het belangrijkste middel om video op het grote scherm voor de vluchtleiders te krijgen."
+
+#: hall-4/eidophor
+#. People section: what Fritz Fischer did. The names stand above this line.
+msgctxt "piece.eidophor.people.1"
+msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
+msgstr "Vroeg in november 1939 aan de ETH Zürich octrooi aan op de projector. Volgens een verslag uit 1953 werkte het eerste prototype in 1944."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.screen.label"
+msgid "Watch the screen"
+msgstr "Kijk naar het scherm"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.screen.hint"
+msgid "The audience saw only this: a television picture bright enough for a large hall."
+msgstr "Het publiek zag alleen dit: een televisiebeeld dat fel genoeg was voor een grote zaal."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.oil.label"
+msgid "Go close to the oil"
+msgstr "Ga dicht bij de olie"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.oil.hint"
+msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
+msgstr "Een laagje olie op een draaiende spiegel. De elektronenstraal maakt er deukjes in, en alleen licht dat door een deukje is afgebogen, komt langs de staven."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.prototype.caption"
+msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
+msgstr "Het tweede prototype van de Eidophor, de televisieprojector voor groot scherm, omstreeks 1948. De beschrijving van de ETH-bibliotheek noemt de beeldbuis, de Eidophor-cassette, de schlierenoptiek, een hoogvacuümpomp en een koelmachine."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.prototype.alt"
+msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
+msgstr "Zwart-witfoto van een machine die een kamer vult: rekken met elektronica links, buizen, pompen en meters rechts, een hoge zuil in het midden."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.mission-control.caption"
+msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
+msgstr "Mission Control in Houston op 22 juli 1969, tijdens de terugkeer van Apollo 11. De bestandspagina geeft aan dat het grote beeld vooraan in de zaal een display van een Eidophor is."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.mission-control.alt"
+msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
+msgstr "Een schemerige controlekamer. Vluchtleiders, van achteren gezien, zitten aan consoles met kleine schermen, met hun gezicht naar een wand waar een groot geprojecteerd beeld figuren op de maan toont."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.machine.caption"
+msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
+msgstr "Een Eidophor-projector met zijn voeding en zijn projectielens, van opzij gezien. Eén paneel staat open en toont het binnenwerk."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.machine.alt"
+msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
+msgstr "Een hoge blauwgrijze kast met het opschrift Eidophor, met een bedieningspaneel met schakelaars en meters, een open vak en een grote zwarte lensbuis op vloerhoogte."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.patent-1.caption"
+msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
+msgstr "De Eidophor, uit het Amerikaanse octrooi van Fritz Fischer van 1945. Een elektronenstraal schrijft op een laagje vloeistof dat op een draaiende plaat wordt rondgevoerd, en licht van een lamp gaat op weg naar het scherm door dat laagje."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.patent-1.alt"
+msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
+msgstr "Lijntekeningen: een glazen vat met twee schuine elektronenkanonnen boven een ronde schaal, een lichtweg die erdoorheen omhoog loopt naar een spiegel en een scherm, en een draaitafel."
+
+#: hall-4/liquid-crystal
+#. Name of a piece.
+msgctxt "piece.liquid-crystal.name"
+msgid "Liquid crystal display"
+msgstr "Vloeibaarkristaldisplay"
+
+#: hall-4/liquid-crystal
+#. Other names the piece goes by.
+msgctxt "piece.liquid-crystal.aka"
+msgid "LCD, twisted nematic"
+msgstr "LCD, twisted nematic"
+
+#: hall-4/liquid-crystal
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.liquid-crystal.origin"
+msgid "Martin Schadt and Wolfgang Helfrich, Hoffmann-La Roche, Switzerland. Patent filed 4 December 1970"
+msgstr "Martin Schadt en Wolfgang Helfrich, Hoffmann-La Roche, Zwitserland. Octrooi aangevraagd op 4 december 1970"
+
+#: hall-4/liquid-crystal
+#. Where this kind of display stands today.
+msgctxt "piece.liquid-crystal.statusNote"
+msgid "In most monitors, televisions and instruments. Liquid crystal televisions overtook cathode ray tube televisions in worldwide sales at the end of 2007."
+msgstr "In de meeste monitoren, televisies en instrumenten. Eind 2007 haalden vloeibaarkristaltelevisies de televisies met kathodestraalbuis in wereldwijde verkoop in."
+
+#: hall-4/liquid-crystal
+#. First sentence of the label.
+msgctxt "piece.liquid-crystal.lead"
+msgid "A thin layer of liquid crystal twists light, a voltage removes the twist, and two polarising filters turn that difference into bright and dark."
+msgstr "Een dun laagje vloeibaar kristal draait licht, een spanning heft die draaiing op, en twee polarisatiefilters maken van dat verschil licht en donker."
+
+#: hall-4/liquid-crystal
+#. How it works, paragraph 1 of 3.
+msgctxt "piece.liquid-crystal.how.1"
+msgid "The panel makes no light. The light comes from a lamp behind it, the backlight, or from the room. It first passes a polariser, a filter that lets through only light that vibrates in one direction. Next comes a thin layer of liquid crystal, a liquid whose molecules line up in order. Here they form a quarter-turn spiral that rotates the light."
+msgstr "Het paneel maakt geen licht. Het licht komt van een lamp erachter, de achtergrondverlichting, of uit de ruimte. Eerst gaat het door een polarisator, een filter dat alleen licht doorlaat dat in één richting trilt. Daarna komt een dun laagje vloeibaar kristal, een vloeistof waarvan de moleculen zich ordelijk rangschikken. Hier vormen ze een spiraal van een kwartslag die het licht draait."
+
+#: hall-4/liquid-crystal
+#. How it works, paragraph 2 of 3.
+msgctxt "piece.liquid-crystal.how.2"
+msgid "A second polariser, set crosswise to the first, lets only rotated light through. A voltage straightens the spiral. The light is then no longer rotated, and the second polariser blocks it."
+msgstr "Een tweede polarisator, dwars op de eerste, laat alleen gedraaid licht door. Een spanning trekt de spiraal recht. Het licht wordt dan niet meer gedraaid, en de tweede polarisator houdt het tegen."
+
+#: hall-4/liquid-crystal
+#. How it works, paragraph 3 of 3.
+msgctxt "piece.liquid-crystal.how.3"
+msgid "Colour comes from a red, green or blue filter over each cell. Everything else in a modern panel serves that one effect. The transistor (a tiny switch) behind every cell and the backlight make it faster and more even."
+msgstr "Kleur komt van een rood, groen of blauw filter boven elke cel. Al het andere in een modern paneel dient dat ene effect. De transistor (een piepkleine schakelaar) achter elke cel en de achtergrondverlichting maken het sneller en gelijkmatiger."
+
+#: hall-4/liquid-crystal
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.good.1"
+msgid "Is thin and cheap, and comes in every size"
+msgstr "Is dun en goedkoop, en bestaat in elke maat"
+
+#: hall-4/liquid-crystal
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.good.2"
+msgid "Uses very little power when it works with room light instead of a backlight"
+msgstr "Verbruikt heel weinig stroom als het met licht uit de ruimte werkt in plaats van met achtergrondverlichting"
+
+#: hall-4/liquid-crystal
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.good.3"
+msgid "Lasts a long time"
+msgstr "Gaat lang mee"
+
+#: hall-4/liquid-crystal
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.bad.1"
+msgid "Shows black by blocking the backlight, so black is never fully dark"
+msgstr "Toont zwart door de achtergrondverlichting tegen te houden, dus zwart is nooit helemaal donker"
+
+#: hall-4/liquid-crystal
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.bad.2"
+msgid "Changes in contrast and colour when viewed from an angle"
+msgstr "Verandert van contrast en kleur als je er schuin op kijkt"
+
+#: hall-4/liquid-crystal
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.bad.3"
+msgid "Smears motion, because the liquid takes time to turn"
+msgstr "Laat beweging uitsmeren, omdat de vloeistof tijd nodig heeft om te draaien"
+
+#: hall-4/liquid-crystal
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.liquid-crystal.look"
+msgid "The model pulls the panel apart into its layers. From the back they are: the lamp, a polariser, the liquid crystal between glass, the colour filter and the second polariser. Look from the side to see the layers, then from the front, where they combine into a picture."
+msgstr "Het model trekt het paneel uit elkaar in zijn lagen. Van achteren zijn dat: de lamp, een polarisator, het vloeibaar kristal tussen glas, het kleurfilter en de tweede polarisator. Kijk van opzij om de lagen te zien, en dan van voren, waar ze samen een beeld vormen."
+
+#: hall-4/liquid-crystal
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.liquid-crystal.fact"
+msgid "The twist comes from rubbing. Traditionally, a thin plastic film on each glass plate is rubbed in one direction, at right angles to the other plate, and the molecules line up along the strokes. Why this works was debated for most of a century."
+msgstr "De draaiing komt van wrijven. Van oudsher wordt een dun plastic laagje op elke glasplaat in één richting gewreven, haaks op de andere plaat, en de moleculen richten zich langs de streken. Waarom dat werkt, was het grootste deel van een eeuw onderwerp van discussie."
+
+#: hall-4/liquid-crystal
+#. People section: what Martin Schadt, Wolfgang Helfrich did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.1"
+msgid "Filed the patent for the twisted cell at Hoffmann-La Roche in Switzerland on 4 December 1970."
+msgstr "Vroegen op 4 december 1970 bij Hoffmann-La Roche in Zwitserland het octrooi aan voor de gedraaide cel."
+
+#: hall-4/liquid-crystal
+#. People section: what James Fergason did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.2"
+msgid "Filed a similar patent in the United States in 1971. The dispute over who came first was settled out of court."
+msgstr "Vroeg in 1971 in de Verenigde Staten een vergelijkbaar octrooi aan. Het geschil over wie het eerst was, werd buiten de rechter om geschikt."
+
+#: hall-4/liquid-crystal
+#. People section: what George Heilmeier did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.3"
+msgid "With a group at RCA Laboratories, he built liquid crystal displays in the 1960s that worked by scattering light. Its members included Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano and Lucian Barton."
+msgstr "Met een groep bij RCA Laboratories bouwde hij in de jaren 1960 vloeibaarkristaldisplays die werkten door licht te verstrooien. Tot de leden van die groep behoorden Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano en Lucian Barton."
+
+#: hall-4/liquid-crystal
+#. People section: what Sivaramakrishna Chandrasekhar, B. K. Sadashiva, K. A. Suresh did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.4"
+msgid "In 1977 at the Raman Research Institute in Bangalore they found liquid crystals whose molecules are discs, not rods. Films of such liquid crystals later widened the angle a screen can be read from."
+msgstr "In 1977 vonden ze aan het Raman Research Institute in Bangalore vloeibare kristallen waarvan de moleculen schijfjes zijn, geen staafjes. Laagjes van zulke vloeibare kristallen maakten later de hoek groter waaronder een scherm te lezen is."
+
+#: hall-4/liquid-crystal
+#. People section: what Mohamed Atalla, Dawon Kahng did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.5"
+msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
+msgstr "Maakten in 1959 de MOS-transistor bij Bell Laboratories, zegt het Computer History Museum, en kondigden hem in 1960 aan. De dunnefilmtransistor van elke cel werkt op dezelfde manier. Atalla werd geboren in Port Said, Kahng in Seoul."
+
+#: hall-4/liquid-crystal
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.liquid-crystal.view.front.label"
+msgid "Look straight on"
+msgstr "Kijk er recht op"
+
+#: hall-4/liquid-crystal
+#. Line shown while the visitor is at that place.
+msgctxt "piece.liquid-crystal.view.front.hint"
+msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
+msgstr "Van voren vallen de lagen samen tot één scherm. Van opzij gezien, zoals bij de rail, vallen ze uiteen."
+
+#: hall-4/liquid-crystal
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.liquid-crystal.view.layers.label"
+msgid "Go between the layers"
+msgstr "Ga tussen de lagen"
+
+#: hall-4/liquid-crystal
+#. Line shown while the visitor is at that place.
+msgctxt "piece.liquid-crystal.view.layers.hint"
+msgid "The crystal layer alone shows only grey. It sets how far each cell twists the light. The colour comes from the filter."
+msgstr "Op zichzelf toont de kristallaag alleen grijs. Ze bepaalt hoever elke cel het licht draait. De kleur komt van het filter."
+
+#: hall-4/liquid-crystal
+#. Caption of a picture or film from an archive.
+msgctxt "piece.liquid-crystal.media.patent-1.caption"
+msgid "The twisted cell, from James Fergason's patent of 1973. The second figure shows the two glass plates rubbed at right angles to each other. The third shows the cell between two polarisers, with light passing through."
+msgstr "De gedraaide cel, uit het octrooi van James Fergason van 1973. De tweede figuur toont de twee glasplaten, haaks op elkaar gewreven. De derde toont de cel tussen twee polarisatoren, met licht dat erdoorheen gaat."
+
+#: hall-4/liquid-crystal
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.liquid-crystal.media.patent-1.alt"
+msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
+msgstr "Lijntekeningen: een cel in doorsnede aangesloten op een batterij, twee platen met lijnen in gekruiste richtingen, en een vierkante cel tussen twee schijven voor een lichtbron."
+
 #: hall-4/camera-obscura
 #. Name of a piece.
 msgctxt "piece.camera-obscura.name"
@@ -8442,480 +8466,6 @@ msgstr "Ga dicht bij het gat"
 msgctxt "piece.camera-obscura.view.hole.hint"
 msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
 msgstr "Een messing schijf draait tussen een klein gat en een lens. De lens heeft de wijdere opening, dus hij laat meer licht door."
-
-#: hall-4/shadow-play
-#. Name of a piece.
-msgctxt "piece.shadow-play.name"
-msgid "Shadow play"
-msgstr "Schimmenspel"
-
-#: hall-4/shadow-play
-#. Other names the piece goes by.
-msgctxt "piece.shadow-play.aka"
-msgid "Shadow theatre, shadow puppets"
-msgstr "Schaduwtheater, schaduwpoppen"
-
-#: hall-4/shadow-play
-#. The date of the piece, as its label gives it.
-msgctxt "piece.shadow-play.yearText"
-msgid "about 1000 CE or earlier"
-msgstr "omstreeks 1000 n.Chr. of eerder"
-
-#: hall-4/shadow-play
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.shadow-play.origin"
-msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
-msgstr "Ongeveer duizend jaar geleden vastgelegd op Java en in China. Waar het begon, en hoeveel ouder het is, staat niet vast. Er is geen uitvinder bekend"
-
-#: hall-4/shadow-play
-#. Where this kind of display stands today.
-msgctxt "piece.shadow-play.statusNote"
-msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
-msgstr "Wordt nu opgevoerd in Indonesië, China, Turkije en andere landen. UNESCO heeft wayang, het Chinese schimmenspel en Karagöz op de lijst van immaterieel cultureel erfgoed staan."
-
-#: hall-4/shadow-play
-#. First sentence of the label.
-msgctxt "piece.shadow-play.lead"
-msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
-msgstr "Een lamp schijnt van achteren op een doek, en platte figuren die ertussen worden gehouden, werpen de schaduwen waar het publiek naar kijkt."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.shadow-play.how.1"
-msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
-msgstr "Het scherm is dun doek, gespannen in een frame, en erachter brandt één lamp. De poppenspeler houdt platte figuren aan stokjes tussen de lamp en het doek. Waar een figuur het licht tegenhoudt, blijft het doek donker, en het publiek aan de andere kant ziet de omtrek. Gaten in een figuur laten het licht door en tekenen een oog, een veer of het patroon van een kledingstuk als heldere lijnen."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.shadow-play.how.2"
-msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
-msgstr "De afstand doet de rest. Een figuur tegen het doek werpt een schaduw van zijn eigen grootte, met een scherpe rand. Hoe verder van het doek, hoe groter de schaduw. De rand wordt ook zacht, omdat een vlam geen punt is: naast de volle schaduw ligt een band die een deel van de vlam nog bereikt. Een vlam beweegt bovendien, dus de schaduwen staan nooit helemaal stil."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.shadow-play.how.3"
-msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
-msgstr "Op Java en Bali heet het theater wayang kulit. De figuren zijn van buffelhuid, geperforeerd en beschilderd, en één poppenspeler, de dalang, bespeelt ze allemaal bij een kokosolielamp, tegenwoordig meestal een elektrische. Chinese figuren worden uit gekleurd leer of papier gesneden, met twaalf tot vierentwintig beweegbare gewrichten. In het Turkse theater, genoemd naar zijn held Karagöz, wordt de huid bewerkt tot er licht doorheen valt en daarna gekleurd, zodat de schaduwen kleur hebben."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.shadow-play.how.4"
-msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
-msgstr "Waar het begon en hoe oud het is, staat niet vast. Eén encyclopedie noemt China en de eilanden Java en Bali als waarschijnlijke plaatsen. Een andere noemt India, of Centraal-Azië en China, meer dan tweeduizend jaar geleden. Wat is vastgelegd, is later. Een Javaans gedicht uit de elfde eeuw beschrijft een leren schaduwfiguur, en de eerste duidelijke vermelding in China stamt uit de Noordelijke Song-dynastie, 960 tot 1127. De oudste bewaarde teksten van het Arabische schaduwtheater zijn drie stukken van Ibn Daniyal, die zich in Caïro vestigde en omstreeks 1311 stierf. Karagöz zou voor het eerst zijn gespeeld in Egypte, voor de Ottomaanse sultan Selim I, die regeerde van 1512 tot 1520."
-
-#: hall-4/shadow-play
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.1"
-msgid "Needs only a lamp, a cloth and figures that one person can carry"
-msgstr "Heeft alleen een lamp, een doek en figuren nodig die één persoon kan dragen"
-
-#: hall-4/shadow-play
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.2"
-msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
-msgstr "Verandert de grootte van een figuur in een oogwenk, door de figuur tussen doek en lamp te verplaatsen"
-
-#: hall-4/shadow-play
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.3"
-msgid "Lets one performer work a whole cast of figures"
-msgstr "Laat één speler alle figuren van een stuk bespelen"
-
-#: hall-4/shadow-play
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.1"
-msgid "Shows outlines only: whatever is not cut through the figure is not seen"
-msgstr "Toont alleen omtrekken: wat niet uit de figuur is gesneden, is niet te zien"
-
-#: hall-4/shadow-play
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.2"
-msgid "Needs darkness on the side of the audience"
-msgstr "Heeft duisternis nodig aan de kant van het publiek"
-
-#: hall-4/shadow-play
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.3"
-msgid "Depends on a living performer, and has to compete with television and video for its audience"
-msgstr "Hangt af van een levende speler, en moet met televisie en video om zijn publiek concurreren"
-
-#: hall-4/shadow-play
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "Het model toont een doek in een houten frame, met een olielamp die erachter hangt. Drie platte figuren staan op stokjes tussen de lamp en het doek: een boom, een hert en een vogel. De andere figuren wachten in rijen aan beide kanten, en de poppenspeler zit onder de lamp. Van voren zie je alleen de schaduwen van de figuren. De boom en het hert worden tegen het doek gehouden, dus hun schaduwen zijn scherp. De vogel komt dicht langs het doek en gaat dan terug naar de lamp: zijn schaduw wordt groot en zacht, en het hert heft zijn kop. Kijk hoe de randen trillen met de vlam. Maakt het daglicht de schaduwen bleek, zet het dan uit. Druk dan op de knop Zit bij de poppenspeler om de figuren zelf te zien, geperforeerd en beschilderd. Elke minuut sluit het irisdiafragma, verschijnt een titelkaart ter nagedachtenis aan Lotte Reiniger, en een tweede bedrijf speelt in zwart karton onder blauw licht, zoals de getinte kopieën van haar tijd de nacht lieten zien."
-
-#: hall-4/shadow-play
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.shadow-play.fact"
-msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
-msgstr "Op Java heeft de lamp een eigen naam, de blencong, en een eigen hoeder: een toneelassistent verzorgt de vlam zodat de schaduwen op het scherm helder blijven. Bij veel voorstellingen heeft elektrisch licht nu zijn plaats ingenomen."
-
-#: hall-4/shadow-play
-#. People section: what Ibn Daniyal did. The names stand above this line.
-msgctxt "piece.shadow-play.people.1"
-msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
-msgstr "Oogarts, geboren in Mosul in 1248. Hij vestigde zich in Caïro en schreef daar drie schimmenspelen. Een studie in Muqarnas noemt ze de enige toneelstukken uit die tijd die op schrift bewaard zijn gebleven."
-
-#: hall-4/shadow-play
-#. People section: what François Dominique Séraphin did. The names stand above this line.
-msgctxt "piece.shadow-play.people.2"
-msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
-msgstr "Opende een schimmentheater in Versailles en verhuisde het in 1784 naar Parijs, al laat Britannica hem in 1776 in Parijs beginnen. Zijn Franse stukken werden aangekondigd als ombres chinoises, Chinese schaduwen, een handelsnaam."
-
-#: hall-4/shadow-play
-#. People section: what Henri Rivière did. The names stand above this line.
-msgctxt "piece.shadow-play.people.3"
-msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
-msgstr "Werkte met maximaal twintig assistenten aan de schimmenspelen van cabaret Le Chat Noir in Parijs, dat er tussen 1885 en 1896 45 opvoerde. Vanaf 1887 waren de figuren van zink."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.4"
-msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
-msgstr "Regisseerde in Duitsland De avonturen van prins Achmed (1926), de oudste bewaarde lange animatiefilm, met figuren van zwart karton en lood waarvan de ledematen met draadscharniertjes vastzaten."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
-msgid "The second act on this cloth is cut in her manner."
-msgstr "Het tweede bedrijf op dit doek is op haar manier geknipt."
-
-#: hall-4/shadow-play
-#. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.6"
-msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
-msgstr "Amerikaanse kunstenaar, bekend om silhouetten die uit zwart papier zijn geknipt. Sinds 2004 maakt zij films waarin gelede papieren poppen, met de hand aan stokjes bewogen, verhalen over de slavernij in Amerika naspelen."
-
-#: hall-4/shadow-play
-#. Note under the People section.
-msgctxt "piece.shadow-play.note"
-msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
-msgstr "Voor wayang, het Chinese schimmentheater en Karagöz is geen uitvinder vastgelegd. Op Java is het ambacht doorgegeven binnen families van poppenspelers, muzikanten en poppenmakers."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.audience.label"
-msgid "Sit with the audience"
-msgstr "Ga bij het publiek zitten"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.audience.hint"
-msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
-msgstr "Alleen schaduwen bereiken deze kant. Tegen het doek is een figuur klein en scherp. Bij de lamp wordt hij groot en wazig."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.behind.label"
-msgid "Sit by the puppeteer"
-msgstr "Zit bij de poppenspeler"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.behind.hint"
-msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
-msgstr "Een deel van het publiek zat aan deze kant, en keek naar de poppenspeler, de lamp en de beschilderde figuren."
-
-#: hall-4/magic-lantern
-#. Name of a piece.
-msgctxt "piece.magic-lantern.name"
-msgid "Magic lantern"
-msgstr "Toverlantaarn"
-
-#: hall-4/magic-lantern
-#. Other names the piece goes by.
-msgctxt "piece.magic-lantern.aka"
-msgid "Laterna magica, lantern slide projector"
-msgstr "Laterna magica, projector voor lantaarnplaatjes"
-
-#: hall-4/magic-lantern
-#. The date of the piece, as its label gives it.
-msgctxt "piece.magic-lantern.yearText"
-msgid "by 1659"
-msgstr "uiterlijk 1659"
-
-#: hall-4/magic-lantern
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.magic-lantern.origin"
-msgid "Christiaan Huygens, The Hague, by 1659. Shown and sold at courts across Europe by Thomas Rasmussen Walgensten in the 1660s"
-msgstr "Christiaan Huygens, Den Haag, uiterlijk 1659. In de jaren 1660 getoond en verkocht aan hoven door heel Europa door Thomas Rasmussen Walgensten"
-
-#: hall-4/magic-lantern
-#. Where this kind of display stands today.
-msgctxt "piece.magic-lantern.statusNote"
-msgid "Gave way to cinema after 1895, though lanterns stayed in schools and churches for decades. Collectors and performers still give shows."
-msgstr "Moest na 1895 wijken voor de film, al bleven lantaarns nog tientallen jaren in scholen en kerken. Verzamelaars en vertoners geven nog voorstellingen."
-
-#: hall-4/magic-lantern
-#. First sentence of the label.
-msgctxt "piece.magic-lantern.lead"
-msgid "A lamp, a picture painted on glass and a lens throw a large picture on the wall of a dark room."
-msgstr "Een lamp, een op glas geschilderd plaatje en een lens werpen een groot beeld op de muur van een donkere kamer."
-
-#: hall-4/magic-lantern
-#. How it works, paragraph 1 of 3.
-msgctxt "piece.magic-lantern.how.1"
-msgid "A lamp burns in a box with a chimney, in front of a curved mirror. Its light passes through a small picture painted on glass, slid in upside down, and the lens in the tube in front throws it on a wall or a sheet, enlarged and the right way up."
-msgstr "Een lamp brandt in een kast met een schoorsteen, voor een holle spiegel. Het licht gaat door een klein, op glas geschilderd plaatje dat ondersteboven is ingeschoven, en de lens in de buis ervoor werpt het vergroot en rechtop op een muur of een laken."
-
-#: hall-4/magic-lantern
-#. How it works, paragraph 2 of 3.
-msgctxt "piece.magic-lantern.how.2"
-msgid "Slides with moving parts, worked by a lever or a crank, made figures move. Two lanterns aimed at one screen could fade one picture into the next, a show called dissolving views. Brighter lamps, from oil to limelight and the electric arc, let the picture grow to fill a hall."
-msgstr "Plaatjes met bewegende delen, bediend met een hendel of een slinger, lieten figuren bewegen. Twee lantaarns gericht op één scherm konden het ene beeld in het volgende laten overvloeien, een voorstelling die nevelbeelden heette. Fellere lampen, van olie tot kalklicht en de elektrische boog, lieten het beeld groeien tot het een zaal vulde."
-
-#: hall-4/magic-lantern
-#. How it works, paragraph 3 of 3.
-msgctxt "piece.magic-lantern.how.3"
-msgid "The oldest known record is a page of ten sketches by Christiaan Huygens of a skeleton taking off its skull, found among his papers of 1659 and marked for showing by convex glasses with the lamp. In the 1660s the Dane Thomas Rasmussen Walgensten showed lanterns at courts across Europe under the name laterna magica. Samuel Pepys bought one in London in 1666, and Athanasius Kircher printed a picture of one in 1671."
-msgstr "Het oudste bekende stuk is een blad met tien schetsen van Christiaan Huygens van een skelet dat zijn schedel afneemt, gevonden tussen zijn papieren uit 1659 en gemerkt om te vertonen met bolle glazen en de lamp. In de jaren 1660 toonde de Deen Thomas Rasmussen Walgensten lantaarns aan hoven door heel Europa onder de naam laterna magica. Samuel Pepys kocht er in 1666 een in Londen, en Athanasius Kircher drukte er in 1671 een afbeelding van."
-
-#: hall-4/magic-lantern
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.good.1"
-msgid "Shows one large picture to a whole room"
-msgstr "Toont één groot beeld aan een hele zaal"
-
-#: hall-4/magic-lantern
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.good.2"
-msgid "Needs only a lamp, a lens and painted glass"
-msgstr "Heeft alleen een lamp, een lens en beschilderd glas nodig"
-
-#: hall-4/magic-lantern
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.good.3"
-msgid "Shows anything an artist can paint small"
-msgstr "Toont alles wat een kunstenaar klein kan schilderen"
-
-#: hall-4/magic-lantern
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.bad.1"
-msgid "Needs a dark room"
-msgstr "Heeft een donkere kamer nodig"
-
-#: hall-4/magic-lantern
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.bad.2"
-msgid "Shows a still picture, unless the slide itself has moving parts"
-msgstr "Toont een stilstaand beeld, tenzij het plaatje zelf bewegende delen heeft"
-
-#: hall-4/magic-lantern
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.bad.3"
-msgid "Was dim and small until brighter lamps came"
-msgstr "Was zwak en klein tot er fellere lampen kwamen"
-
-#: hall-4/magic-lantern
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.magic-lantern.look"
-msgid "Switch the daylight off. The picture on the wall is the slide in the holder, painted upside down and made large and upright by the lens. Each minute a new slide is pushed in."
-msgstr "Zet het daglicht uit. Het beeld op de muur is het plaatje in de houder, ondersteboven geschilderd en door de lens groot en rechtop gemaakt. Elke minuut wordt er een nieuw plaatje ingeschoven."
-
-#: hall-4/magic-lantern
-#. People section: what Christiaan Huygens did. The names stand above this line.
-msgctxt "piece.magic-lantern.people.1"
-msgid "Drew ten sketches of a skeleton for a lantern show among papers of 1659, and built lanterns on request in the next few years. He thought the device frivolous."
-msgstr "Tekende tussen papieren uit 1659 tien schetsen van een skelet voor een lantaarnvoorstelling, en bouwde de jaren daarna lantaarns op bestelling. Hij vond het apparaat lichtzinnig."
-
-#: hall-4/magic-lantern
-#. People section: what Thomas Rasmussen Walgensten did. The names stand above this line.
-msgctxt "piece.magic-lantern.people.2"
-msgid "Danish mathematician who showed lanterns at courts across Europe in the 1660s, and the first known to call the device laterna magica, the Magic Lantern Society says."
-msgstr "Deense wiskundige die in de jaren 1660 lantaarns aan hoven door heel Europa toonde, en de eerste van wie bekend is dat hij het apparaat laterna magica noemde, zegt de Magic Lantern Society."
-
-#: hall-4/magic-lantern
-#. People section: what Athanasius Kircher did. The names stand above this line.
-msgctxt "piece.magic-lantern.people.3"
-msgid "Printed a picture of a projecting lantern in the second edition of his Ars Magna Lucis et Umbrae in 1671, and took credit for it."
-msgstr "Drukte in 1671 in de tweede druk van zijn Ars Magna Lucis et Umbrae een afbeelding van een projectielantaarn, en eiste de eer ervoor op."
-
-#: hall-4/magic-lantern
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.magic-lantern.view.audience.label"
-msgid "Sit with the audience"
-msgstr "Zit bij het publiek"
-
-#: hall-4/magic-lantern
-#. Line shown while the visitor is at that place.
-msgctxt "piece.magic-lantern.view.audience.hint"
-msgid "Behind the lantern, as a room full of people sat. Switch the daylight off: the picture needs a dark room."
-msgstr "Achter de lantaarn, zoals een volle zaal zat. Zet het daglicht uit: het beeld heeft een donkere kamer nodig."
-
-#: hall-4/magic-lantern
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.magic-lantern.view.slide.label"
-msgid "Go close to the slide"
-msgstr "Ga dicht bij het plaatje"
-
-#: hall-4/magic-lantern
-#. Line shown while the visitor is at that place.
-msgctxt "piece.magic-lantern.view.slide.hint"
-msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
-msgstr "Het plaatje is klein en ondersteboven geschilderd. De lens zet het rechtop en maakt het groot op het laken."
-
-#: hall-4/liquid-crystal
-#. Name of a piece.
-msgctxt "piece.liquid-crystal.name"
-msgid "Liquid crystal display"
-msgstr "Vloeibaarkristaldisplay"
-
-#: hall-4/liquid-crystal
-#. Other names the piece goes by.
-msgctxt "piece.liquid-crystal.aka"
-msgid "LCD, twisted nematic"
-msgstr "LCD, twisted nematic"
-
-#: hall-4/liquid-crystal
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.liquid-crystal.origin"
-msgid "Martin Schadt and Wolfgang Helfrich, Hoffmann-La Roche, Switzerland. Patent filed 4 December 1970"
-msgstr "Martin Schadt en Wolfgang Helfrich, Hoffmann-La Roche, Zwitserland. Octrooi aangevraagd op 4 december 1970"
-
-#: hall-4/liquid-crystal
-#. Where this kind of display stands today.
-msgctxt "piece.liquid-crystal.statusNote"
-msgid "In most monitors, televisions and instruments. Liquid crystal televisions overtook cathode ray tube televisions in worldwide sales at the end of 2007."
-msgstr "In de meeste monitoren, televisies en instrumenten. Eind 2007 haalden vloeibaarkristaltelevisies de televisies met kathodestraalbuis in wereldwijde verkoop in."
-
-#: hall-4/liquid-crystal
-#. First sentence of the label.
-msgctxt "piece.liquid-crystal.lead"
-msgid "A thin layer of liquid crystal twists light, a voltage removes the twist, and two polarising filters turn that difference into bright and dark."
-msgstr "Een dun laagje vloeibaar kristal draait licht, een spanning heft die draaiing op, en twee polarisatiefilters maken van dat verschil licht en donker."
-
-#: hall-4/liquid-crystal
-#. How it works, paragraph 1 of 3.
-msgctxt "piece.liquid-crystal.how.1"
-msgid "The panel makes no light. The light comes from a lamp behind it, the backlight, or from the room. It first passes a polariser, a filter that lets through only light that vibrates in one direction. Next comes a thin layer of liquid crystal, a liquid whose molecules line up in order. Here they form a quarter-turn spiral that rotates the light."
-msgstr "Het paneel maakt geen licht. Het licht komt van een lamp erachter, de achtergrondverlichting, of uit de ruimte. Eerst gaat het door een polarisator, een filter dat alleen licht doorlaat dat in één richting trilt. Daarna komt een dun laagje vloeibaar kristal, een vloeistof waarvan de moleculen zich ordelijk rangschikken. Hier vormen ze een spiraal van een kwartslag die het licht draait."
-
-#: hall-4/liquid-crystal
-#. How it works, paragraph 2 of 3.
-msgctxt "piece.liquid-crystal.how.2"
-msgid "A second polariser, set crosswise to the first, lets only rotated light through. A voltage straightens the spiral. The light is then no longer rotated, and the second polariser blocks it."
-msgstr "Een tweede polarisator, dwars op de eerste, laat alleen gedraaid licht door. Een spanning trekt de spiraal recht. Het licht wordt dan niet meer gedraaid, en de tweede polarisator houdt het tegen."
-
-#: hall-4/liquid-crystal
-#. How it works, paragraph 3 of 3.
-msgctxt "piece.liquid-crystal.how.3"
-msgid "Colour comes from a red, green or blue filter over each cell. Everything else in a modern panel serves that one effect. The transistor (a tiny switch) behind every cell and the backlight make it faster and more even."
-msgstr "Kleur komt van een rood, groen of blauw filter boven elke cel. Al het andere in een modern paneel dient dat ene effect. De transistor (een piepkleine schakelaar) achter elke cel en de achtergrondverlichting maken het sneller en gelijkmatiger."
-
-#: hall-4/liquid-crystal
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.good.1"
-msgid "Is thin and cheap, and comes in every size"
-msgstr "Is dun en goedkoop, en bestaat in elke maat"
-
-#: hall-4/liquid-crystal
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.good.2"
-msgid "Uses very little power when it works with room light instead of a backlight"
-msgstr "Verbruikt heel weinig stroom als het met licht uit de ruimte werkt in plaats van met achtergrondverlichting"
-
-#: hall-4/liquid-crystal
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.good.3"
-msgid "Lasts a long time"
-msgstr "Gaat lang mee"
-
-#: hall-4/liquid-crystal
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.bad.1"
-msgid "Shows black by blocking the backlight, so black is never fully dark"
-msgstr "Toont zwart door de achtergrondverlichting tegen te houden, dus zwart is nooit helemaal donker"
-
-#: hall-4/liquid-crystal
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.bad.2"
-msgid "Changes in contrast and colour when viewed from an angle"
-msgstr "Verandert van contrast en kleur als je er schuin op kijkt"
-
-#: hall-4/liquid-crystal
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.bad.3"
-msgid "Smears motion, because the liquid takes time to turn"
-msgstr "Laat beweging uitsmeren, omdat de vloeistof tijd nodig heeft om te draaien"
-
-#: hall-4/liquid-crystal
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.liquid-crystal.look"
-msgid "The model pulls the panel apart into its layers. From the back they are: the lamp, a polariser, the liquid crystal between glass, the colour filter and the second polariser. Look from the side to see the layers, then from the front, where they combine into a picture."
-msgstr "Het model trekt het paneel uit elkaar in zijn lagen. Van achteren zijn dat: de lamp, een polarisator, het vloeibaar kristal tussen glas, het kleurfilter en de tweede polarisator. Kijk van opzij om de lagen te zien, en dan van voren, waar ze samen een beeld vormen."
-
-#: hall-4/liquid-crystal
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.liquid-crystal.fact"
-msgid "The twist comes from rubbing. Traditionally, a thin plastic film on each glass plate is rubbed in one direction, at right angles to the other plate, and the molecules line up along the strokes. Why this works was debated for most of a century."
-msgstr "De draaiing komt van wrijven. Van oudsher wordt een dun plastic laagje op elke glasplaat in één richting gewreven, haaks op de andere plaat, en de moleculen richten zich langs de streken. Waarom dat werkt, was het grootste deel van een eeuw onderwerp van discussie."
-
-#: hall-4/liquid-crystal
-#. People section: what Martin Schadt, Wolfgang Helfrich did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.1"
-msgid "Filed the patent for the twisted cell at Hoffmann-La Roche in Switzerland on 4 December 1970."
-msgstr "Vroegen op 4 december 1970 bij Hoffmann-La Roche in Zwitserland het octrooi aan voor de gedraaide cel."
-
-#: hall-4/liquid-crystal
-#. People section: what James Fergason did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.2"
-msgid "Filed a similar patent in the United States in 1971. The dispute over who came first was settled out of court."
-msgstr "Vroeg in 1971 in de Verenigde Staten een vergelijkbaar octrooi aan. Het geschil over wie het eerst was, werd buiten de rechter om geschikt."
-
-#: hall-4/liquid-crystal
-#. People section: what George Heilmeier did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.3"
-msgid "With a group at RCA Laboratories, he built liquid crystal displays in the 1960s that worked by scattering light. Its members included Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano and Lucian Barton."
-msgstr "Met een groep bij RCA Laboratories bouwde hij in de jaren 1960 vloeibaarkristaldisplays die werkten door licht te verstrooien. Tot de leden van die groep behoorden Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano en Lucian Barton."
-
-#: hall-4/liquid-crystal
-#. People section: what Sivaramakrishna Chandrasekhar, B. K. Sadashiva, K. A. Suresh did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.4"
-msgid "In 1977 at the Raman Research Institute in Bangalore they found liquid crystals whose molecules are discs, not rods. Films of such liquid crystals later widened the angle a screen can be read from."
-msgstr "In 1977 vonden ze aan het Raman Research Institute in Bangalore vloeibare kristallen waarvan de moleculen schijfjes zijn, geen staafjes. Laagjes van zulke vloeibare kristallen maakten later de hoek groter waaronder een scherm te lezen is."
-
-#: hall-4/liquid-crystal
-#. People section: what Mohamed Atalla, Dawon Kahng did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.5"
-msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
-msgstr "Maakten in 1959 de MOS-transistor bij Bell Laboratories, zegt het Computer History Museum, en kondigden hem in 1960 aan. De dunnefilmtransistor van elke cel werkt op dezelfde manier. Atalla werd geboren in Port Said, Kahng in Seoul."
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.front.label"
-msgid "Look straight on"
-msgstr "Kijk er recht op"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.front.hint"
-msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
-msgstr "Van voren vallen de lagen samen tot één scherm. Van opzij gezien, zoals bij de rail, vallen ze uiteen."
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.layers.label"
-msgid "Go between the layers"
-msgstr "Ga tussen de lagen"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.layers.hint"
-msgid "The crystal layer alone shows only grey. It sets how far each cell twists the light. The colour comes from the filter."
-msgstr "Op zichzelf toont de kristallaag alleen grijs. Ze bepaalt hoever elke cel het licht draait. De kleur komt van het filter."
-
-#: hall-4/liquid-crystal
-#. Caption of a picture or film from an archive.
-msgctxt "piece.liquid-crystal.media.patent-1.caption"
-msgid "The twisted cell, from James Fergason's patent of 1973. The second figure shows the two glass plates rubbed at right angles to each other. The third shows the cell between two polarisers, with light passing through."
-msgstr "De gedraaide cel, uit het octrooi van James Fergason van 1973. De tweede figuur toont de twee glasplaten, haaks op elkaar gewreven. De derde toont de cel tussen twee polarisatoren, met licht dat erdoorheen gaat."
-
-#: hall-4/liquid-crystal
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.liquid-crystal.media.patent-1.alt"
-msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
-msgstr "Lijntekeningen: een cel in doorsnede aangesloten op een batterij, twee platen met lijnen in gekruiste richtingen, en een vierkante cel tussen twee schijven voor een lichtbron."
 
 #: hall-4/hidden-lcd
 #. Name of a piece.
@@ -9289,6 +8839,180 @@ msgctxt "piece.micromirror.media.patent-1.alt"
 msgid "Three line drawings of one square plate with four small holes, joined to its frame at a corner: in perspective over a hollow, in cross-section, and from above."
 msgstr "Drie lijntekeningen van één vierkant plaatje met vier gaatjes, op een hoek aan zijn frame vastgemaakt: in perspectief boven een holte, in doorsnede en van bovenaf."
 
+#: hall-4/shadow-play
+#. Name of a piece.
+msgctxt "piece.shadow-play.name"
+msgid "Shadow play"
+msgstr "Schimmenspel"
+
+#: hall-4/shadow-play
+#. Other names the piece goes by.
+msgctxt "piece.shadow-play.aka"
+msgid "Shadow theatre, shadow puppets"
+msgstr "Schaduwtheater, schaduwpoppen"
+
+#: hall-4/shadow-play
+#. The date of the piece, as its label gives it.
+msgctxt "piece.shadow-play.yearText"
+msgid "about 1000 CE or earlier"
+msgstr "omstreeks 1000 n.Chr. of eerder"
+
+#: hall-4/shadow-play
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.shadow-play.origin"
+msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
+msgstr "Ongeveer duizend jaar geleden vastgelegd op Java en in China. Waar het begon, en hoeveel ouder het is, staat niet vast. Er is geen uitvinder bekend"
+
+#: hall-4/shadow-play
+#. Where this kind of display stands today.
+msgctxt "piece.shadow-play.statusNote"
+msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
+msgstr "Wordt nu opgevoerd in Indonesië, China, Turkije en andere landen. UNESCO heeft wayang, het Chinese schimmenspel en Karagöz op de lijst van immaterieel cultureel erfgoed staan."
+
+#: hall-4/shadow-play
+#. First sentence of the label.
+msgctxt "piece.shadow-play.lead"
+msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
+msgstr "Een lamp schijnt van achteren op een doek, en platte figuren die ertussen worden gehouden, werpen de schaduwen waar het publiek naar kijkt."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.shadow-play.how.1"
+msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
+msgstr "Het scherm is dun doek, gespannen in een frame, en erachter brandt één lamp. De poppenspeler houdt platte figuren aan stokjes tussen de lamp en het doek. Waar een figuur het licht tegenhoudt, blijft het doek donker, en het publiek aan de andere kant ziet de omtrek. Gaten in een figuur laten het licht door en tekenen een oog, een veer of het patroon van een kledingstuk als heldere lijnen."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.shadow-play.how.2"
+msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
+msgstr "De afstand doet de rest. Een figuur tegen het doek werpt een schaduw van zijn eigen grootte, met een scherpe rand. Hoe verder van het doek, hoe groter de schaduw. De rand wordt ook zacht, omdat een vlam geen punt is: naast de volle schaduw ligt een band die een deel van de vlam nog bereikt. Een vlam beweegt bovendien, dus de schaduwen staan nooit helemaal stil."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.shadow-play.how.3"
+msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
+msgstr "Op Java en Bali heet het theater wayang kulit. De figuren zijn van buffelhuid, geperforeerd en beschilderd, en één poppenspeler, de dalang, bespeelt ze allemaal bij een kokosolielamp, tegenwoordig meestal een elektrische. Chinese figuren worden uit gekleurd leer of papier gesneden, met twaalf tot vierentwintig beweegbare gewrichten. In het Turkse theater, genoemd naar zijn held Karagöz, wordt de huid bewerkt tot er licht doorheen valt en daarna gekleurd, zodat de schaduwen kleur hebben."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.shadow-play.how.4"
+msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
+msgstr "Waar het begon en hoe oud het is, staat niet vast. Eén encyclopedie noemt China en de eilanden Java en Bali als waarschijnlijke plaatsen. Een andere noemt India, of Centraal-Azië en China, meer dan tweeduizend jaar geleden. Wat is vastgelegd, is later. Een Javaans gedicht uit de elfde eeuw beschrijft een leren schaduwfiguur, en de eerste duidelijke vermelding in China stamt uit de Noordelijke Song-dynastie, 960 tot 1127. De oudste bewaarde teksten van het Arabische schaduwtheater zijn drie stukken van Ibn Daniyal, die zich in Caïro vestigde en omstreeks 1311 stierf. Karagöz zou voor het eerst zijn gespeeld in Egypte, voor de Ottomaanse sultan Selim I, die regeerde van 1512 tot 1520."
+
+#: hall-4/shadow-play
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.1"
+msgid "Needs only a lamp, a cloth and figures that one person can carry"
+msgstr "Heeft alleen een lamp, een doek en figuren nodig die één persoon kan dragen"
+
+#: hall-4/shadow-play
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.2"
+msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
+msgstr "Verandert de grootte van een figuur in een oogwenk, door de figuur tussen doek en lamp te verplaatsen"
+
+#: hall-4/shadow-play
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.3"
+msgid "Lets one performer work a whole cast of figures"
+msgstr "Laat één speler alle figuren van een stuk bespelen"
+
+#: hall-4/shadow-play
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.1"
+msgid "Shows outlines only: whatever is not cut through the figure is not seen"
+msgstr "Toont alleen omtrekken: wat niet uit de figuur is gesneden, is niet te zien"
+
+#: hall-4/shadow-play
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.2"
+msgid "Needs darkness on the side of the audience"
+msgstr "Heeft duisternis nodig aan de kant van het publiek"
+
+#: hall-4/shadow-play
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.3"
+msgid "Depends on a living performer, and has to compete with television and video for its audience"
+msgstr "Hangt af van een levende speler, en moet met televisie en video om zijn publiek concurreren"
+
+#: hall-4/shadow-play
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.shadow-play.look"
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "Het model toont een doek in een houten frame, met een olielamp die erachter hangt. Drie platte figuren staan op stokjes tussen de lamp en het doek: een boom, een hert en een vogel. De andere figuren wachten in rijen aan beide kanten, en de poppenspeler zit onder de lamp. Van voren zie je alleen de schaduwen van de figuren. De boom en het hert worden tegen het doek gehouden, dus hun schaduwen zijn scherp. De vogel komt dicht langs het doek en gaat dan terug naar de lamp: zijn schaduw wordt groot en zacht, en het hert heft zijn kop. Kijk hoe de randen trillen met de vlam. Maakt het daglicht de schaduwen bleek, zet het dan uit. Druk dan op de knop Zit bij de poppenspeler om de figuren zelf te zien, geperforeerd en beschilderd. Elke minuut sluit het irisdiafragma, verschijnt een titelkaart ter nagedachtenis aan Lotte Reiniger, en een tweede bedrijf speelt in zwart karton onder blauw licht, zoals de getinte kopieën van haar tijd de nacht lieten zien."
+
+#: hall-4/shadow-play
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.shadow-play.fact"
+msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
+msgstr "Op Java heeft de lamp een eigen naam, de blencong, en een eigen hoeder: een toneelassistent verzorgt de vlam zodat de schaduwen op het scherm helder blijven. Bij veel voorstellingen heeft elektrisch licht nu zijn plaats ingenomen."
+
+#: hall-4/shadow-play
+#. People section: what Ibn Daniyal did. The names stand above this line.
+msgctxt "piece.shadow-play.people.1"
+msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
+msgstr "Oogarts, geboren in Mosul in 1248. Hij vestigde zich in Caïro en schreef daar drie schimmenspelen. Een studie in Muqarnas noemt ze de enige toneelstukken uit die tijd die op schrift bewaard zijn gebleven."
+
+#: hall-4/shadow-play
+#. People section: what François Dominique Séraphin did. The names stand above this line.
+msgctxt "piece.shadow-play.people.2"
+msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
+msgstr "Opende een schimmentheater in Versailles en verhuisde het in 1784 naar Parijs, al laat Britannica hem in 1776 in Parijs beginnen. Zijn Franse stukken werden aangekondigd als ombres chinoises, Chinese schaduwen, een handelsnaam."
+
+#: hall-4/shadow-play
+#. People section: what Henri Rivière did. The names stand above this line.
+msgctxt "piece.shadow-play.people.3"
+msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
+msgstr "Werkte met maximaal twintig assistenten aan de schimmenspelen van cabaret Le Chat Noir in Parijs, dat er tussen 1885 en 1896 45 opvoerde. Vanaf 1887 waren de figuren van zink."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.4"
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "Regisseerde in Duitsland De avonturen van prins Achmed (1926), de oudste bewaarde lange animatiefilm, met figuren van zwart karton en lood waarvan de ledematen met draadscharniertjes vastzaten."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "Het tweede bedrijf op dit doek is op haar manier geknipt."
+
+#: hall-4/shadow-play
+#. People section: what Kara Walker did. The names stand above this line.
+msgctxt "piece.shadow-play.people.6"
+msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
+msgstr "Amerikaanse kunstenaar, bekend om silhouetten die uit zwart papier zijn geknipt. Sinds 2004 maakt zij films waarin gelede papieren poppen, met de hand aan stokjes bewogen, verhalen over de slavernij in Amerika naspelen."
+
+#: hall-4/shadow-play
+#. Note under the People section.
+msgctxt "piece.shadow-play.note"
+msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
+msgstr "Voor wayang, het Chinese schimmentheater en Karagöz is geen uitvinder vastgelegd. Op Java is het ambacht doorgegeven binnen families van poppenspelers, muzikanten en poppenmakers."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.audience.label"
+msgid "Sit with the audience"
+msgstr "Ga bij het publiek zitten"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.audience.hint"
+msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
+msgstr "Alleen schaduwen bereiken deze kant. Tegen het doek is een figuur klein en scherp. Bij de lamp wordt hij groot en wazig."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.behind.label"
+msgid "Sit by the puppeteer"
+msgstr "Zit bij de poppenspeler"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.behind.hint"
+msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
+msgstr "Een deel van het publiek zat aan deze kant, en keek naar de poppenspeler, de lamp en de beschilderde figuren."
+
 #: hall-4/lcos
 #. Name of a piece.
 msgctxt "piece.lcos.name"
@@ -9414,168 +9138,6 @@ msgstr "De vloeibaarkristallichtklep van Hughes in doorsnede, uit een octrooi va
 msgctxt "piece.lcos.media.patent-1.alt"
 msgid "Cross-section of a thick sandwich of hatched layers round a central fluid layer. Arrows point in from the right, and double-headed arrows stand on the left."
 msgstr "Doorsnede van een dikke sandwich van gearceerde lagen rond een vloeistoflaag in het midden. Pijlen wijzen van rechts naar binnen, en links staan dubbele pijlen."
-
-#: hall-4/eidophor
-#. Name of a piece.
-msgctxt "piece.eidophor.name"
-msgid "Eidophor"
-msgstr "Eidophor"
-
-#: hall-4/eidophor
-#. Other names the piece goes by.
-msgctxt "piece.eidophor.aka"
-msgid "Oil film projector"
-msgstr "Oliefilmprojector"
-
-#: hall-4/eidophor
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.eidophor.origin"
-msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
-msgstr "Fritz Fischer, ETH Zürich, Zwitserland. Eerste prototype in werking in 1944"
-
-#: hall-4/eidophor
-#. Where this kind of display stands today.
-msgctxt "piece.eidophor.statusNote"
-msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
-msgstr "Gebruikt voor schermen in arena’s en in controlekamers tot vloeibaarkristal- en microspiegelprojectoren het in de jaren 1990 vervingen."
-
-#: hall-4/eidophor
-#. First sentence of the label.
-msgctxt "piece.eidophor.lead"
-msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
-msgstr "De Eidophor, een televisieprojector die fel genoeg was voor een bioscoopscherm, schreef met een elektronenstraal rimpels in een laagje olie."
-
-#: hall-4/eidophor
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.eidophor.how.1"
-msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
-msgstr "Een krachtige lamp schijnt op een rooster van spiegelende staven. De staven weerkaatsen het licht omlaag op een langzaam draaiende spiegel met een dun laagje olie. Als de olie glad is, gaat het licht recht terug naar de staven en verlaat het de machine nooit."
-
-#: hall-4/eidophor
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.eidophor.how.2"
-msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
-msgstr "Een elektronenstraal tast de olie af en laat een patroon van elektrische lading achter, dat het oppervlak doet rimpelen. Gerimpelde olie buigt het licht een beetje af. Op de terugweg gaat dat licht tussen de staven door, door de lens en op het scherm. Hoe dieper de rimpel, hoe helderder de plek."
-
-#: hall-4/eidophor
-#. What it is good at, point 1 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.1"
-msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
-msgstr "Haalt zijn helderheid uit een lamp, niet uit een gloeiende buis, en dat is genoeg voor een bioscoop of een stadion"
-
-#: hall-4/eidophor
-#. What it is good at, point 2 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.2"
-msgid "Was decades ahead of any alternative for large-screen video"
-msgstr "Was elk alternatief voor video op groot scherm tientallen jaren voor"
-
-#: hall-4/eidophor
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.1"
-msgid "Was the size of a wardrobe and needed a vacuum pump"
-msgstr "Was zo groot als een kledingkast en had een vacuümpomp nodig"
-
-#: hall-4/eidophor
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.2"
-msgid "Needed engineers to set it up, and industrial three-phase power"
-msgstr "Had technici nodig om hem op te stellen, en industriële driefasenstroom"
-
-#: hall-4/eidophor
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.3"
-msgid "Showed any dust or contamination in the oil on the screen"
-msgstr "Toonde elk stofje en elke verontreiniging in de olie op het scherm"
-
-#: hall-4/eidophor
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.eidophor.look"
-msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
-msgstr "Het model toont de machine zonder panelen. Volg het licht van het lamphuis links naar de staven. Het gaat omlaag naar de schaal met olie, die onder een glazen stolp draait, en weer omhoog door de lens. De bovenste spiegel stuurt het dan naar het kleine scherm."
-
-#: hall-4/eidophor
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.eidophor.fact"
-msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
-msgstr "Drie Eidophors werkten achter de grote schermen van de Apollo Mission Control-zaal in Houston. NASA beschrijft ze als het belangrijkste middel om video op het grote scherm voor de vluchtleiders te krijgen."
-
-#: hall-4/eidophor
-#. People section: what Fritz Fischer did. The names stand above this line.
-msgctxt "piece.eidophor.people.1"
-msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
-msgstr "Vroeg in november 1939 aan de ETH Zürich octrooi aan op de projector. Volgens een verslag uit 1953 werkte het eerste prototype in 1944."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "Kijk naar het scherm"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "Het publiek zag alleen dit: een televisiebeeld dat fel genoeg was voor een grote zaal."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.oil.label"
-msgid "Go close to the oil"
-msgstr "Ga dicht bij de olie"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.oil.hint"
-msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
-msgstr "Een laagje olie op een draaiende spiegel. De elektronenstraal maakt er deukjes in, en alleen licht dat door een deukje is afgebogen, komt langs de staven."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.prototype.caption"
-msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
-msgstr "Het tweede prototype van de Eidophor, de televisieprojector voor groot scherm, omstreeks 1948. De beschrijving van de ETH-bibliotheek noemt de beeldbuis, de Eidophor-cassette, de schlierenoptiek, een hoogvacuümpomp en een koelmachine."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.prototype.alt"
-msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
-msgstr "Zwart-witfoto van een machine die een kamer vult: rekken met elektronica links, buizen, pompen en meters rechts, een hoge zuil in het midden."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.mission-control.caption"
-msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
-msgstr "Mission Control in Houston op 22 juli 1969, tijdens de terugkeer van Apollo 11. De bestandspagina geeft aan dat het grote beeld vooraan in de zaal een display van een Eidophor is."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.mission-control.alt"
-msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
-msgstr "Een schemerige controlekamer. Vluchtleiders, van achteren gezien, zitten aan consoles met kleine schermen, met hun gezicht naar een wand waar een groot geprojecteerd beeld figuren op de maan toont."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.machine.caption"
-msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
-msgstr "Een Eidophor-projector met zijn voeding en zijn projectielens, van opzij gezien. Eén paneel staat open en toont het binnenwerk."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.machine.alt"
-msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
-msgstr "Een hoge blauwgrijze kast met het opschrift Eidophor, met een bedieningspaneel met schakelaars en meters, een open vak en een grote zwarte lensbuis op vloerhoogte."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.patent-1.caption"
-msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
-msgstr "De Eidophor, uit het Amerikaanse octrooi van Fritz Fischer van 1945. Een elektronenstraal schrijft op een laagje vloeistof dat op een draaiende plaat wordt rondgevoerd, en licht van een lamp gaat op weg naar het scherm door dat laagje."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.patent-1.alt"
-msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
-msgstr "Lijntekeningen: een glazen vat met twee schuine elektronenkanonnen boven een ronde schaal, een lichtweg die erdoorheen omhoog loopt naar een spiegel en een scherm, en een draaitafel."
 
 #: hall-4/scanned-laser
 #. Name of a piece.
@@ -10945,138 +10507,6 @@ msgctxt "piece.photochromic-paint.view.study.hint"
 msgid "The beam darkens one column of paint at a time, then moves on."
 msgstr "De straal maakt de verf kolom voor kolom donker."
 
-#: hall-6/peppers-ghost
-#. Name of a piece.
-msgctxt "piece.peppers-ghost.name"
-msgid "Pepper's ghost"
-msgstr "Pepper’s ghost"
-
-#: hall-6/peppers-ghost
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.peppers-ghost.origin"
-msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
-msgstr "Henry Dircks en John Henry Pepper, Royal Polytechnic Institution, Londen"
-
-#: hall-6/peppers-ghost
-#. Where this kind of display stands today.
-msgctxt "piece.peppers-ghost.statusNote"
-msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
-msgstr "Gebruikt in pretparken, musea en teleprompters, en bij concerten die als hologram worden aangeprezen."
-
-#: hall-6/peppers-ghost
-#. First sentence of the label.
-msgctxt "piece.peppers-ghost.lead"
-msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
-msgstr "Een schuin geplaatste glasplaat weerkaatst iets fel verlichts dat het publiek niet rechtstreeks kan zien."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.peppers-ghost.how.1"
-msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
-msgstr "Glas laat het meeste licht door en weerkaatst een beetje. Een grote, schone glasplaat staat schuin over de breedte van een schemerig toneel. Een lamp verlicht een figuur die eronder of opzij verborgen is. Het publiek kijkt door het glas naar het toneel. Het ziet ook de zwakke weerspiegeling van de verborgen figuur, die tussen het meubilair lijkt te staan."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.peppers-ghost.how.2"
-msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
-msgstr "Het effect werd in de 16e eeuw beschreven. Dircks ontwikkelde vanaf 1858 een versie voor het theater. Pepper paste die aan en toonde die naar eigen zeggen voor het eerst aan genodigde vrienden, vlak voor Kerstmis 1862. De twee mannen lieten het effect het jaar daarop octrooieren. De toneelshows van nu vervangen de verborgen acteur door een videoscherm en het glas door gespannen folie."
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.1"
-msgid "Shows a bright, full-colour figure that seems to stand in real space"
-msgstr "Toont een felle figuur in volle kleur die in de echte ruimte lijkt te staan"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.2"
-msgid "Needs no special glasses, and a whole audience can see it"
-msgstr "Heeft geen speciale bril nodig, en een heel publiek kan het zien"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.3"
-msgid "Mixes with real actors and scenery"
-msgstr "Gaat samen met echte acteurs en decors"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.1"
-msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
-msgstr "Geeft een platte weerspiegeling op één vaste diepte, geen driedimensionaal beeld"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.2"
-msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
-msgstr "Heeft een donker toneel nodig, een verborgen fel verlichte plek en zorgvuldige controle over wat het publiek kan zien"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.3"
-msgid "Is not a hologram, although concerts that use it are advertised as holograms"
-msgstr "Is geen hologram, al worden concerten die het gebruiken als hologram aangeprezen"
-
-#: hall-6/peppers-ghost
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "Druk op de knop Ga zitten voor een stoel in het publiek. Een bleke figuur loopt over het toneel, en de stoel is erdoorheen te zien. Beweeg je hoofd: de figuur blijft op dezelfde plek, zoals een echt spiegelbeeld doet, en houdt op bij de rand van het glas. Druk dan op de knop Kijk in de put. De echte figuur ligt daar in kalklicht, een felle toneellamp, onder het schuine glas."
-
-#: hall-6/peppers-ghost
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.peppers-ghost.fact"
-msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
-msgstr "Pepper schreef dat zelfs Michael Faraday, die achter de schermen was meegenomen, zei dat hij niet begreep hoe de geest werd gemaakt. Pepper legde de hand van Faraday op een van de enorme glasplaten, en pas toen zei Faraday dat hij het begreep."
-
-#: hall-6/peppers-ghost
-#. People section: what Henry Dircks did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.1"
-msgid "Engineer who devised the illusion."
-msgstr "Ingenieur die de illusie bedacht."
-
-#: hall-6/peppers-ghost
-#. People section: what John Henry Pepper did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.2"
-msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
-msgstr "Bracht de illusie op het toneel in de Royal Polytechnic Institution in Londen, en ze kreeg zijn naam. Naar eigen zeggen was de eerste voorstelling vlak voor Kerstmis 1862."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.seat.label"
-msgid "Sit down"
-msgstr "Ga zitten"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.seat.hint"
-msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
-msgstr "Beweeg je hoofd: de figuur houdt zijn plaats tussen de meubels, zoals een spiegelbeeld doet."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.pit.label"
-msgid "Look into the pit"
-msgstr "Kijk in de put"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.pit.hint"
-msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
-msgstr "Onder de voorrand van het toneel ligt de verlichte figuur. Het schuine glas weerspiegelt hem, en hij lijkt op het toneel te staan."
-
-#: hall-6/peppers-ghost
-#. Caption of a picture or film from an archive.
-msgctxt "piece.peppers-ghost.media.stage-1865.caption"
-msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
-msgstr "De opstelling op het toneel voor Pepper’s ghost, uit Le Monde Illustré van 21 januari 1865. Een figuur in het wit onder het toneel, verlicht door een lamp, wordt weerkaatst in een schuine glasplaat en verschijnt naast de acteur."
-
-#: hall-6/peppers-ghost
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.peppers-ghost.media.stage-1865.alt"
-msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
-msgstr "Gravure in doorsnede: een publiek, een schuine glasruit, een acteur tegenover een bleke figuur op het toneel, onder het toneel een man die een lantaarn richt op een gedrapeerde figuur."
-
 #: hall-6/lancework
 #. Name of a piece.
 msgctxt "piece.lancework.name"
@@ -11478,6 +10908,138 @@ msgstr "Het principe van het mistscherm, uit het octrooi van Karri Palovuori en 
 msgctxt "piece.fog-screen.media.patent-1.alt"
 msgid "Perspective line drawing: a flat dotted sheet stretched between two box shapes inside an outlined slab, with a small lamp shape above sending rays toward it."
 msgstr "Perspectivische lijntekening: een vlakke gestippelde laag gespannen tussen twee doosvormen in een omlijnde plaat, met daarboven een kleine lampvorm die er stralen naartoe stuurt."
+
+#: hall-6/peppers-ghost
+#. Name of a piece.
+msgctxt "piece.peppers-ghost.name"
+msgid "Pepper's ghost"
+msgstr "Pepper’s ghost"
+
+#: hall-6/peppers-ghost
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.peppers-ghost.origin"
+msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
+msgstr "Henry Dircks en John Henry Pepper, Royal Polytechnic Institution, Londen"
+
+#: hall-6/peppers-ghost
+#. Where this kind of display stands today.
+msgctxt "piece.peppers-ghost.statusNote"
+msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
+msgstr "Gebruikt in pretparken, musea en teleprompters, en bij concerten die als hologram worden aangeprezen."
+
+#: hall-6/peppers-ghost
+#. First sentence of the label.
+msgctxt "piece.peppers-ghost.lead"
+msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
+msgstr "Een schuin geplaatste glasplaat weerkaatst iets fel verlichts dat het publiek niet rechtstreeks kan zien."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.peppers-ghost.how.1"
+msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
+msgstr "Glas laat het meeste licht door en weerkaatst een beetje. Een grote, schone glasplaat staat schuin over de breedte van een schemerig toneel. Een lamp verlicht een figuur die eronder of opzij verborgen is. Het publiek kijkt door het glas naar het toneel. Het ziet ook de zwakke weerspiegeling van de verborgen figuur, die tussen het meubilair lijkt te staan."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.peppers-ghost.how.2"
+msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
+msgstr "Het effect werd in de 16e eeuw beschreven. Dircks ontwikkelde vanaf 1858 een versie voor het theater. Pepper paste die aan en toonde die naar eigen zeggen voor het eerst aan genodigde vrienden, vlak voor Kerstmis 1862. De twee mannen lieten het effect het jaar daarop octrooieren. De toneelshows van nu vervangen de verborgen acteur door een videoscherm en het glas door gespannen folie."
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.1"
+msgid "Shows a bright, full-colour figure that seems to stand in real space"
+msgstr "Toont een felle figuur in volle kleur die in de echte ruimte lijkt te staan"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.2"
+msgid "Needs no special glasses, and a whole audience can see it"
+msgstr "Heeft geen speciale bril nodig, en een heel publiek kan het zien"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.3"
+msgid "Mixes with real actors and scenery"
+msgstr "Gaat samen met echte acteurs en decors"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.1"
+msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
+msgstr "Geeft een platte weerspiegeling op één vaste diepte, geen driedimensionaal beeld"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.2"
+msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
+msgstr "Heeft een donker toneel nodig, een verborgen fel verlichte plek en zorgvuldige controle over wat het publiek kan zien"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.3"
+msgid "Is not a hologram, although concerts that use it are advertised as holograms"
+msgstr "Is geen hologram, al worden concerten die het gebruiken als hologram aangeprezen"
+
+#: hall-6/peppers-ghost
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.peppers-ghost.look"
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "Druk op de knop Ga zitten voor een stoel in het publiek. Een bleke figuur loopt over het toneel, en de stoel is erdoorheen te zien. Beweeg je hoofd: de figuur blijft op dezelfde plek, zoals een echt spiegelbeeld doet, en houdt op bij de rand van het glas. Druk dan op de knop Kijk in de put. De echte figuur ligt daar in kalklicht, een felle toneellamp, onder het schuine glas."
+
+#: hall-6/peppers-ghost
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.peppers-ghost.fact"
+msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
+msgstr "Pepper schreef dat zelfs Michael Faraday, die achter de schermen was meegenomen, zei dat hij niet begreep hoe de geest werd gemaakt. Pepper legde de hand van Faraday op een van de enorme glasplaten, en pas toen zei Faraday dat hij het begreep."
+
+#: hall-6/peppers-ghost
+#. People section: what Henry Dircks did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.1"
+msgid "Engineer who devised the illusion."
+msgstr "Ingenieur die de illusie bedacht."
+
+#: hall-6/peppers-ghost
+#. People section: what John Henry Pepper did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.2"
+msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
+msgstr "Bracht de illusie op het toneel in de Royal Polytechnic Institution in Londen, en ze kreeg zijn naam. Naar eigen zeggen was de eerste voorstelling vlak voor Kerstmis 1862."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.seat.label"
+msgid "Sit down"
+msgstr "Ga zitten"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.seat.hint"
+msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
+msgstr "Beweeg je hoofd: de figuur houdt zijn plaats tussen de meubels, zoals een spiegelbeeld doet."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.pit.label"
+msgid "Look into the pit"
+msgstr "Kijk in de put"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.pit.hint"
+msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
+msgstr "Onder de voorrand van het toneel ligt de verlichte figuur. Het schuine glas weerspiegelt hem, en hij lijkt op het toneel te staan."
+
+#: hall-6/peppers-ghost
+#. Caption of a picture or film from an archive.
+msgctxt "piece.peppers-ghost.media.stage-1865.caption"
+msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
+msgstr "De opstelling op het toneel voor Pepper’s ghost, uit Le Monde Illustré van 21 januari 1865. Een figuur in het wit onder het toneel, verlicht door een lamp, wordt weerkaatst in een schuine glasplaat en verschijnt naast de acteur."
+
+#: hall-6/peppers-ghost
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.peppers-ghost.media.stage-1865.alt"
+msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
+msgstr "Gravure in doorsnede: een publiek, een schuine glasruit, een acteur tegenover een bleke figuur op het toneel, onder het toneel een man die een lantaarn richt op een gedrapeerde figuur."
 
 #: hall-6/persistence-of-vision
 #. Name of a piece.

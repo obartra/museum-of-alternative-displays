@@ -1,6 +1,6 @@
 // The museum's mark: MU over AD, four enamel plates of the same family as the hall numbers. Together they are one
 // pixel of the museum with four sub-pixels, in red lead, cobalt, turquoise and chrome yellow (halls 2, 3, 6 and 4).
-// The reasoning is in docs/brand. This file is the one drawing: the header draws it from here, and
+// The reasoning is in docs/brand. This file is the one drawing:
 // scripts/icons.ts writes the files in public/icons and the plate on public/og.jpg from it.
 // Even the smallest tab keeps all four letters, enlarged within their plates, and there the M is drawn by hand.
 
@@ -47,13 +47,6 @@ function plate(i: number, x: number, y: number, s: number, round = 0, tab = fals
     line: `<rect x="${n(x + s * 0.065)}" y="${n(y + s * 0.065)}" width="${n(s * 0.87)}" height="${n(s * 0.87)}" rx="${n(s * 0.05)}" fill="none" stroke="${ink}" stroke-opacity=".62" stroke-width="${n(s * 0.018)}"/>`,
     letter: `<path transform="${transform}" fill="${ink}" d="${drawn ? TAB_M : LETTER[letter]}"/>`,
   };
-}
-
-/** The mark on its own, for a page: four plates with a gap between them, on a grid of 100. */
-export function markSvg(cls = 'mark'): string {
-  const gap = 7, s = (100 - gap) / 2;
-  const parts = [[0, 0], [s + gap, 0], [0, s + gap], [s + gap, s + gap]].map(([x, y], i) => plate(i, x, y, s, 0.09));
-  return `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${parts.map((p) => p.enamel + p.line + p.letter).join('')}</svg>`;
 }
 
 /**

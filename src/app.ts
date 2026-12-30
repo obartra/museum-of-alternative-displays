@@ -1,5 +1,5 @@
 import { tx } from './i18n';
-import { link, beforePlace } from './place';
+import { beforePlace } from './place';
 import { justAsked, voice } from './tour';
 
 /**
@@ -10,10 +10,9 @@ import { justAsked, voice } from './tour';
  * server runs without. It asks for a newer build whenever the page comes back into view, because an installed
  * app is more often brought back than opened. When a newer build has taken over, the page reloads by itself and
  * says nothing: at once if the visitor has not touched it yet, and otherwise at their next change of page. It
- * never reloads while the guide is speaking, while the walk or a model fills the window, or while a closer look
- * or a dialog is open.
+ * never reloads while the guide is speaking, while the visitor is in the hall, or while a dialog is open.
  *
- * It also offers the installing, on the About page: a button where the browser hands the page its own prompt,
+ * It also offers the installing, on the settings page: a button where the browser hands the page its own prompt,
  * and on an iPhone or iPad a line that says where Safari keeps it. An installed copy offers nothing.
  */
 
@@ -32,37 +31,27 @@ const iosSafari = (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navig
 let offer: InstallOffer | undefined;
 
 const inner = (): string => {
-  const how = offer ? `<p class="ways"><button type="button" class="btn" data-install>${tx('about.app.install')}</button></p>` : iosSafari ? `<p>${tx('about.app.ios')}</p>` : '';
-  return how && !installed ? `<h2 class="h-sec">${tx('about.app')}</h2><p>${tx('about.app.1')}</p>${how}` : '';
+  const how = offer ? `<button type="button" class="key key--row" data-install><span>${tx('about.app.install')}</span></button>` : iosSafari ? `<p>${tx('about.app.ios')}</p>` : '';
+  return how && !installed ? `<h2>${tx('about.app')}</h2><p>${tx('about.app.1')}</p>${how}` : '';
 };
-/** Whether there is a way to install that this page can offer: the browser's own prompt, or Safari's Share menu. */
-const offered = (): boolean => !installed && (!!offer || iosSafari);
-/**
- * The way to install at the foot of every page. Where the browser has handed over its prompt, the link makes it.
- * Where it has not, on an iPhone or iPad, the link leads to the About page, which says where Safari keeps it.
- */
-export const appFoot = (): string => `<a href="${link('about')}" data-install data-app-foot${offered() ? '' : ' hidden'}>${tx('about.app.install')}</a>`;
-/** What the About page says about installing. It is empty until there is a way to install, and is filled in when one turns up. */
+/** What the settings page says about installing. It is empty until there is a way to install, and is filled in when one turns up. */
 export function appHtml(): string {
   const html = inner();
-  return `<div class="stack" style="--gap: 12px" data-app${html ? '' : ' hidden'}>${html}</div>`;
+  return `<section data-app${html ? '' : ' hidden'}>${html}</section>`;
 }
 const show = (): void => {
   const html = inner();
   for (const el of document.querySelectorAll<HTMLElement>('[data-app]')) { el.innerHTML = html; el.hidden = !html; }
-  for (const el of document.querySelectorAll<HTMLElement>('[data-app-foot]')) el.hidden = !offered();
 };
 
 /** Start all of it. Called before the router is wired: see `hashchange` below. */
 export function wireApp(): void {
-  // The browser's own banner is held back. Its prompt is kept for the button on the About page.
+  // The browser's own banner is held back. Its prompt is kept for the button on the settings page.
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); offer = e as InstallOffer; show(); });
   window.addEventListener('appinstalled', () => { offer = undefined; installed = true; show(); });
   document.addEventListener('click', (e) => {
     const btn = (e.target as Element).closest<HTMLElement>('[data-install]'), asked = offer;
     if (!btn || !asked) return;
-    // the link at the foot of a page leads to the About page only where there is no prompt to make
-    e.preventDefault();
     // an offer can be made once: the browser hands over another if this one is turned down
     offer = undefined;
     void asked.prompt().then(() => asked.userChoice).catch(() => undefined).then(() => {
@@ -100,7 +89,7 @@ function keepCurrent(sw: ServiceWorkerContainer): void {
   /** Whether a reload now would take something from the visitor. */
   const busy = (): boolean => {
     const sounding = (a: HTMLMediaElement) => !a.paused && !a.ended;
-    return sounding(voice()) || [...document.querySelectorAll('audio')].some(sounding) || !!document.querySelector('.walk.is-full, .stage.is-full, .walk.is-near, dialog[open]');
+    return sounding(voice()) || [...document.querySelectorAll('audio')].some(sounding) || !!document.querySelector('.scr--hall, dialog[open]');
   };
   /** Reload into the newer build, if there is one and this is a good moment. The address stays as it is. Says whether it did. */
   const renew = (): boolean => {

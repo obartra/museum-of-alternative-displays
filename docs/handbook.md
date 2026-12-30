@@ -12,7 +12,8 @@ File paths below start at the repository root.
 | Check a credit | [People](#people) · [Archive pictures](#archive-pictures) · [Missing sources](#sources-that-go-away) · [Licence](#licence) |
 | Make a tour | [Guided tours](#guided-tours) · [Recording a tour](#having-a-tour-spoken) |
 | Work on the site | [Addresses](#addresses-and-what-a-search-engine-finds) · [Offline use](#the-museum-as-an-app) · [Updates](#how-a-new-build-reaches-an-installed-copy) |
-| Look at the design | [The room](#the-room-behind-the-page) · [The mark](#the-mark) · [Brand study](brand/) |
+| Change a screen or a key | [The interface](interface.md) |
+| Look at the design | [The mark](#the-mark) · [Brand study](brand/) |
 
 ## The room and the walk
 
@@ -24,16 +25,15 @@ on, and the moon rises. The page goes through the same dusk. Whoever asked for l
 page that spares the battery, gets the other light at once. A hall is not a room: it is a group of pieces that make a picture in the
 same way.
 
-The museum can also be walked through. It is a building of seven halls in a row, one for each
-hall of the collection, with a doorway between each and the next and the same windows down one
-side. Every piece stands in its own hall. Arrow keys walk and turn, a click or a tap on a piece
-goes to it, and a plan of the building shows where the visitor is. On a phone the walk waits to
-be started, and runs a lighter version.
+The museum is one building of seven halls in a row, one for each hall of the collection, with a
+doorway between each and the next and the same windows down one side. Every piece stands in its own
+hall. A visitor comes in through the door, steps up to a piece and steps back. A phone has a lighter
+version of the hall. [The interface](interface.md) says how the screens and the keys work.
 
 From one piece to another nobody is carried through the hall, since most of those ways would be half
 turns. The next view fades in over the one before in 0.45 seconds and slides its last half metre into
 place, from the right on the way on and from the left on the way back (`LEAN` in `gallery.ts`). That
-holds for Next and Previous, for a piece that is clicked or chosen, and for the stops of a tour. Going to
+holds for Next and Previous, for a piece that is chosen, and for the stops of a tour. Going to
 a hall or to a place on the floor is still a walk. Whoever asked for less motion gets a plain cut.
 
 ## Rules of the collection
@@ -58,6 +58,7 @@ npm ci
 npm run dev        # local server
 npm run check      # typecheck and validate the collection
 npm run build      # static site in dist/
+npm run stands     # re-take the view in front of every piece in the hall (the same)
 npm run posters    # re-render the still pictures (dev server running, Playwright installed)
 npm run cutouts    # re-photograph the pieces for the walk, and the hall from its door (the same)
 ```
@@ -75,10 +76,11 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/data/views.ts` | The words for each piece's own places to look from: the button and a line about what to notice. |
 | `src/data/media.ts`, `public/media/` | Archive photographs, engravings and films, most from Wikimedia Commons, with captions and full credits. |
 | `src/data/media-patents.ts` | Drawings from United States patents, one or two for most pieces. `scripts/patents.mjs` cuts them from the sheets listed in `scripts/patents.json`. |
-| `src/archive.ts` | The "From the archive" row on a piece page, its viewer, and the credits list. |
+| `src/archive.ts` | "From the archive", among who made a piece and its sources, with its viewer, and the credits list. |
 | `src/i18n/en.ts` | Every word of the interface, in English. The list a translation has to cover. |
 | `src/i18n/locales/` | One file per language, with the interface and the whole collection in that language. Loaded on demand. |
-| `public/posters/` | A still picture of every piece by day and by night, in two sizes. Lists show these, and a piece page shows one until its model is running. Made by `scripts/posters.mjs`. |
+| `public/posters/` | A still picture of every piece by day and by night, in two sizes. Lists show these. Made by `scripts/posters.mjs`. |
+| `public/stands/` | What a visitor sees standing in front of every piece in the hall, by day and by night, for a tall window and for a wide one. The hall comes up in the place of this picture. Made by `scripts/stands.mjs`. |
 | `public/og/` | The day poster of every piece as a JPEG: the picture a chat shows beside a link to the piece's own page. Made by `python3 scripts/og.py` (needs Pillow). Run it again when the posters change. The same script cuts `public/og.jpg`, the picture for every page with none of its own, from `docs/brand/museum-poster.jpg`. |
 | `src/three/models/h1.ts` to `h7.ts` | One model builder per piece. |
 | `src/three/kit.ts` | Materials and shapes shared by every model: glass, finishes, eased edges, glow, and portals for things seen through other things. |
@@ -89,12 +91,20 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/three/roomlight.ts` | The light of the rooms. How much of each of up to four sources reaches each corner of each surface is worked out once, with soft shadows (`bake`). What the sources give out changes from picture to picture. `roomLit` puts a whole model in that light and leaves the lamps of the hall out of it. |
 | `src/three/models/obscura.ts`, `shadows.ts`, `ghost.ts` | The other three pieces with a room. The camera obscura draws the hall itself from its hole (`before`, called by the walk just before each picture). |
 | `src/three/parts.ts` | Small hardware: screws, louvres, knobs, feet, lenses, posts, breadboards. |
-| `src/three/engine.ts` | The one 3D engine of the site: a canvas, a renderer and the models already made (`pool.ts`). The walk and the page of a piece take turns with it, so what one has compiled and any model it has made is there for the other. |
-| `src/three/look.ts` | How a piece is turned, zoomed and looked at from its own places, on its page and up close in the hall alike. |
-| `src/three/stage.ts` | The room of a single piece, and the piece on show in it. |
+| `src/three/engine.ts` | The one 3D engine of the site: a canvas, a renderer and the models already made (`pool.ts`). |
+| `src/three/look.ts` | How a piece is turned, zoomed and looked at from its own places. |
+| `src/three/stage.ts` | The room of a single piece. No page shows it any more: the posters and the review of the models are made in it. |
 | `src/three/room.ts` | The room around the piece: glazed walls, the mirroring floor, the cast block, and the sun and moon that light it. |
-| `src/walk.ts` | The page round the walk: the plan of the hall, the line that says where the visitor is, the buttons that do what the keys do. |
-| `src/near.ts` | What lies over the picture while the visitor is up close to a piece in the hall. |
+| `src/building.ts` | The door, the hall, stepping up to a piece and looking closer, with the guided tours and the short visit. |
+| `src/open-hall.ts` | The one place where the page opens the 3D hall, and how a visitor is carried from one piece to the next. |
+| `src/turning.ts` | Turning a piece round with one press, and coming nearer. |
+| `src/frame.ts` | The frame of every screen: its top, its row of keys and its words. |
+| `src/lists.ts` | Find an object, Choose a hall, Language and the people. |
+| `src/reading.ts` | The pages to read: who made a piece, a person, the words of a tour, About, the settings. |
+| `src/label.ts` | The words of a piece and the page behind them. |
+| `src/lights.ts` | Day and night as the visitor chose it, and the still pictures that follow the sky. |
+| `src/power.ts` | Low power, less motion, and whether 3D may start by itself. |
+| `src/door-signs.ts` | The names on the signs of the door picture, in the visitor's language. `scripts/door.mjs` takes the picture. |
 | `src/three/walk/` | The long hall and the visitor in it. `plan.ts` is the floor plan and the way round the blocks, `hall.ts` the building, `stands.ts` the blocks and what stands on them, `gallery.ts` the walking and the stepping up to a piece, `leaving.ts` the view that fades on the way to the next one, `vr.ts` the headset. |
 | `public/cutouts/` | Each piece photographed alone on its block from three sides, by day and by night, and a sheet of the same pictures small. In the walk only the few pieces nearest the visitor are models. The rest are these pictures, stood upright and turned to the visitor. Made by `scripts/cutouts.mjs`, with `public/walk-*.webp`, the hall from its door. |
 | `src/three/ar.ts` | A piece in the visitor's own room: built again at table size and shown through the browser's own room view (WebXR), where there is one. |
@@ -103,13 +113,11 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/dusk.ts` | The same dusk for the colours of the page. The ink changes over once, at the moment both inks read equally well. |
 | `src/three/skylight.ts` | How much of the sky each part of a room sees through its windows, worked out once, and what the glass reflects. |
 | `src/sims/draw.ts` | The shared test signal: the time of day as digits, dots and segments. |
-| `src/main.ts` | Pages and routing. |
 | `src/place.ts` | The addresses of the museum: which place an address stands for, the address of each place, and following a link without loading a page. |
 | `src/data/persons.ts` | Everyone named on a label, each once, with the address of their page (`person/<name>/`) and their lines. |
 | `src/data/person-bios.ts` | A short sourced account of a person, where one has been written. `docs/people/VOICE.md` sets its voice and `docs/people/CURATOR.md` records each reading of the set. |
 | `src/data/helped.ts` | Those outside the museum who read a label and made it better. The About page thanks them under Corrections. |
-| `src/beyond.ts` | The room carried on behind the page of a piece, and the Low power switch that turns it off. |
-| `src/mark.ts` | The museum's mark, MU over AD on four plates: the one drawing behind the header and the icons. |
+| `src/mark.ts` | The museum's mark, MU over AD on four plates: the one drawing behind the icons. |
 | `scripts/static-pages.ts` | The page the server sends for every place, in every language, with the sitemap and the page for a missing address. |
 | `scripts/icons.ts` | Writes the app icon and the icon for a browser tab from `src/mark.ts`, with the two files that are asked for by address alone, `public/favicon.ico` and `public/apple-touch-icon.png`. |
 | `scripts/validate.ts` | The collection's rules as code. |
@@ -119,10 +127,9 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 
 ## Exhibit of the Week
 
-The entrance changes at midnight UTC every Monday, even if the page stays open.
+About this museum leads to it. It changes at midnight UTC every Monday.
 The browser counts weeks from 14 December 2026 and follows the order in
-`src/data/week.ts`. All languages share one rotation. The arrows let visitors browse
-the whole cycle and a button takes them back to this week.
+`src/data/week.ts`. All languages share one rotation.
 
 Give each new exhibit one short detail from its label or Worth knowing note.
 Keep neighbouring exhibits in different halls, including the last and first.
@@ -169,22 +176,20 @@ someone else, the guide says why. The third hands over to the next stop. `who` n
 people a stop is about, and `npm run check` holds the numbers the tour gives about the
 collection to the data.
 
-A tour is taken in the walk. Its address is `#tour-women`, or `#tour-women-microled` for
-one of its stops (its words alone are at `tour/women/`), and following the trail in the walk takes up the tour too. A band under
-the picture (`src/guide.ts`) shows the stops along the line and carries the visitor to the
-stop before or after. The guide speaks once the visitor stands there, and not on the way.
-The person the stop is about is shown in a corner of the picture, with a portrait where
-there is one. The visitor can switch her voice off and read the same words, and can leave
-the tour and go on walking. A phone gives a tour the whole screen, and folds the walking
-buttons behind one key. The words of the whole tour are also on one page, `#words-women`.
+A tour is taken in the hall. Its address is `#tour-women`, or `#tour-women-microled` for one of its
+stops (its words alone are at `tour/women/`). The row of keys is the one of the hall, with Next stop in
+place of Next object and Leave the tour in place of Way out. The guide speaks once the visitor stands at
+the stop, and not on the way. What she says at that moment is shown under the picture, and the words of
+the whole stop stand below it, with the key that pauses her. A visitor who pauses her reads the same
+words, and she stays silent until they ask for her again.
 
 A stop may say where the tour stands the visitor (`stand` in the tour's data), when the
 usual place in front of the block is too far back to show what the guide points at. The
 tour is written for the walk: it names only what a visitor in the halls can see or press.
 
 A language offers a tour only when it tells all of it, and the translations are in the PO
-files with everything else. In the other languages the tour's address opens the walk on its
-trail. A tour marked `draft` is not linked from anywhere. Its own address opens it, and
+files with everything else. In the other languages the tour's address opens the hall at the
+same object. A tour marked `draft` is not linked from anywhere. Its own address opens it, and
 shows that visitor the rest.
 
 ### Having a tour spoken
@@ -322,7 +327,7 @@ says which of those things was done to it.
    A builder that sets `metres` has built its piece in metres on the top of the block, and it is shown just as large.
    Any other is made as large as the block allows. Use the ways of `src/three/scale.ts`, and give a number only with a
    source in `docs/sizes.md`.
-3. Run `npm run posters` so the new piece has its still pictures, `npm run cutouts` so
+3. Run `npm run posters` and `npm run stands` so the new piece has its still pictures, `npm run cutouts` so
    it has its place in the walk, and `python3 scripts/og.py` so a link to its own page
    shows its picture.
 4. `npm run check`.
@@ -341,11 +346,10 @@ are taken in the hall, in its own light and shadow, by `scripts/cutouts.mjs`. Th
 writes `src/three/walk/glows.ts`, the colour of every piece that glows, which at night
 becomes a pool of light on the floor in front of it.
 
-A piece page shows its still picture first and starts the model by itself only where the
-device draws 3D with its graphics chip and the visitor has not asked to save data. Anywhere
-else it waits to be asked: by the Start 3D button, or by anything done to the still picture itself, a press,
-the start of a drag, a tap, or a mouse that comes to rest on it. `?gl=force` or `?gl=off` before the `#` overrides that,
-which is how the software-rendered test browser is made to run the model.
+The hall starts by itself only where the device draws 3D with its graphics chip and the visitor has not
+asked to save data or power. Anywhere else a still picture stands in its place, with the key Start 3D.
+`?gl=force` or `?gl=off` before the `#` overrides that, which is how the software-rendered test browser
+is made to run the hall.
 
 Models are built from code, with no mesh files. What makes them read as objects is in the
 kit: edges are eased by default, glass shows a dark line where it turns away, and a lamp is a
@@ -360,8 +364,9 @@ See the [portrait records](portraits/v6/README.md), [offline gallery](portraits/
 
 `src/data/people.ts` names the people behind each piece: who they were and what they did for it, in one
 line each, with any extra sources. A piece with no named maker has no entry. Where credit is shared or
-contested, the entry carries a note, which the page prints under the names. The page for a piece shows its
-people under the registry card, and `#people` lists everyone, with a filter for the women among them.
+contested, the entry carries a note, which the page prints under the names. The page behind the
+words of a piece shows its people, and `people/` lists everyone. `people/?who=women` and `?who=black` list the
+people of a guided tour.
 The lines are translated in each language file under `people`. Until a language has them, the English
 stands in and `npm run validate` says how many sections are still owed.
 
@@ -383,8 +388,8 @@ at it (`scripts/static-pages.ts` writes them at build time):
 | Place | Address |
 | --- | --- |
 | Entrance | `./` |
-| A hall | `hall/2/` |
-| A piece | `piece/nixie-tube/` |
+| A hall, at its first piece | `hall/2/` |
+| A piece, with the visitor stepped up to it | `piece/nixie-tube/` |
 | Index, People, About | `index/`, `people/`, `about/` |
 | Teacher index and pupil activity | `teach/`, `teach/peppers-ghost/try/` |
 | The words of a guided tour | `tour/women/` |
@@ -394,7 +399,8 @@ language opens in the visitor's own, and the address bar then shows that languag
 bar always shows the address of the place on the page, and Share gives the same one.
 
 What is a state of the building and no text keeps a `#` at the entrance: `#walk`,
-`#walk-<piece>`, `#tour-women`, `#tour-women-<stop>`, `#visit`. The older addresses
+`#walk-<piece>` (in front of a piece), `#more-<piece>` (who made it), `#tour-women`, `#tour-women-<stop>`,
+`#visit`, `#halls`, `#language`, `#settings`, `#credits`. The older addresses
 (`#piece-nixie-tube`, `#hall-2`, `#index`) still open their place, and the address bar then
 shows the new form.
 
@@ -434,9 +440,9 @@ one, when a source answers 404 or 410. Sources that only refuse a script are lis
 
 The site can be installed, on a phone and on a desk machine. `public/manifest.webmanifest` gives the app
 its name, its colours and its icons, and `index.html` carries the tags an iPhone reads. Under its icon the
-app is called Alt Displays. A browser that installs sites has its own control for it. The About page adds a
+app is called Alt Displays. A browser that installs sites has its own control for it. The settings page, behind About, adds a
 button, Install the app, wherever the browser hands the page its prompt, which Chrome, Edge and the other
-browsers built on Chromium do. Safari on an iPhone or iPad hands over nothing, so there the About page says
+browsers built on Chromium do. Safari on an iPhone or iPad hands over nothing, so there the settings page says
 where to tap: Share, then Add to Home Screen. A copy that is already installed offers neither.
 
 A worker, `src/sw.ts`, built into `sw.js`, keeps the museum on the device. It serves a plain tab as well as
@@ -446,7 +452,7 @@ an installed copy. It keeps three things:
 - A language, from the first time a visitor reads in it.
 - Pictures as the visitor sees them. The build writes a mark of every picture into the worker. A kept picture that still has it appears at once, and one that was made again since is fetched anew.
 
-The About page lets visitors save the pictures and the guide recordings for their language
+The settings page lets visitors save the pictures and the guide recordings for their language
 before going offline. See `src/keep.ts` and the build’s `offline.json`. Archive films still
 need a connection. A visitor who has asked the browser to save data gets only what the first
 page needs, and the rest as it is used.
@@ -465,8 +471,8 @@ nothing keeps its mark.
    it, and takes over at once.
 4. A page that was open at that moment is of the older build. It reloads by itself, at the same address,
    when that costs the visitor nothing: at once if they have not touched the page yet, and otherwise at
-   their next change of page. It never reloads while the guide is speaking, while the walk or a model fills
-   the window, or while a closer look or a dialog is open.
+   their next change of page. It never reloads while the guide is speaking, while the visitor is in the hall,
+   or while a dialog is open.
 5. Until that page has reloaded, the files of its own build are kept for it. They are removed once no open
    page is of an older build.
 
@@ -483,27 +489,16 @@ machine can test (sources, length, no praise, no first without a witness), and `
 records each reading of the whole set. The accounts are written in English and marked as English on the
 pages of other languages.
 
-### The room behind the page
+### Low power
 
-On the page of a piece the hall goes on past the frame of the model. A small canvas lies behind the page
-around the stage (`src/beyond.ts`), and each second frame the stage draws the room into it through a wider
-lens, off its centre, whose middle is exactly the picture in the frame (`Stage.beyond` in
-`src/three/stage.ts`). The piece keeps its place and shape, and turning it moves the light of the room
-across the whole page. Only the room is drawn there, at a twenty-fifth of the page's pixels, without the
-piece, a second reflection or new shadows.
-
-It is kept faint enough for the small print to hold a contrast of 4.5 to 1 (AA) in the worst case: 15% by
-day and 17% by night. The sums are beside the rule in `src/styles/base.css`.
-
-It is off where the browser draws in software, for a visitor who asks for less motion or is saving data,
-and in **Low power**, a switch at the foot of every page. Low power also makes a model wait until it is
-asked for. `?surround=1` and `?surround=0` in the address force it on or off, to compare.
+Low power is a switch on the settings page. With it on, the hall waits until it is asked for, and every
+movement is a cut. A visitor who asks their device for less motion gets the cuts as well.
 
 ### The mark
 
 The museum's mark is MU over AD on four enamel plates, in red lead, cobalt, turquoise and chrome yellow:
-one pixel of the museum with four sub-pixels. `src/mark.ts` is the one drawing. The header draws the mark
-from it, and `npx tsx scripts/icons.ts` writes every file that carries it: the app icon
+one pixel of the museum with four sub-pixels. `src/mark.ts` is the one drawing, and
+`npx tsx scripts/icons.ts` writes every file that carries it: the app icon
 (`public/icons/icon.svg` and the PNG files beside it) and the icon for the tab of a browser. The script
 needs Playwright as the posters do. A phone cuts an icon to a shape of its own, so two of the files run
 the enamel out to the edges and keep the letters near the middle.
@@ -530,8 +525,8 @@ iPhone in particular, how the bar at the top of an installed copy looks by night
 ## Measuring the walk on a phone
 
 On a build containing the walk diagnostic, open `/?benchmark=walk#walk` at the
-site's address. Hold the phone in the orientation you want to test, tap Start
-the walk, and leave the page alone. On the first frame after at least five seconds of warmup, the camera
+site's address. Hold the phone in the orientation you want to test, tap Start 3D,
+and leave the page alone. On the first frame after at least five seconds of warmup, the camera
 travels along the centre aisle of all seven halls for 90 seconds, turning to
 look at the pieces. Copy the JSON report using the button below the picture
 (or select and copy the text).

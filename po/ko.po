@@ -2454,12 +2454,6 @@ msgstr "대안 디스플레이 박물관"
 
 #: interface
 #. Name and description of the site.
-msgctxt "ui.site.skip"
-msgid "Skip to content"
-msgstr "본문으로 건너뛰기"
-
-#: interface
-#. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
 msgstr "스플릿 플랩 표시판부터 홀로그램까지, 여러 디스플레이 기술을 모은 박물관입니다. 하나하나 돌려 보며 영상이 만들어지는 원리를 확인해 보세요."
@@ -2489,52 +2483,28 @@ msgid "{name}: how it works"
 msgstr "{name}: 작동 원리"
 
 #: interface
-#. Menu at the top.
-msgctxt "ui.nav.halls"
-msgid "Halls"
-msgstr "전시실"
-
-#: interface
-#. Menu at the top. Keep the words in curly brackets as they are.
+#. Names of pages and halls. Keep the words in curly brackets as they are.
 msgctxt "ui.nav.hall"
 msgid "Hall {n}, {name}"
 msgstr "제{n}전시실 {name}"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.depot"
 msgid "Index"
 msgstr "색인"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.about"
 msgid "About"
 msgstr "소개"
 
 #: interface
-#. Switch at the top that turns day into night in the halls.
-msgctxt "ui.switch.daylight"
-msgid "Daylight"
-msgstr "햇빛"
-
-#: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.label"
 msgid "Language"
 msgstr "언어"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.sourced"
-msgid "Sources and credits"
-msgstr "출처와 크레디트"
-
-#: interface
-#. Foot of the page.
-msgctxt "ui.foot.repo"
-msgid "Corrections"
-msgstr "정정 제보"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2543,28 +2513,16 @@ msgid "Keyboard shortcuts"
 msgstr "키보드 단축키"
 
 #: interface
-#. Foot of the page.
+#. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
 msgstr "절전"
 
 #: interface
-#. Foot of the page.
-msgctxt "ui.foot.calm.says"
-msgid "Low power: the hall is not drawn behind the page, and a model waits until it is asked for."
-msgstr "절전: 전시실을 페이지 뒤에 그리지 않으며, 모형은 요청할 때까지 기다립니다."
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.anywhere"
-msgid "On any page"
-msgstr "모든 페이지에서"
-
-#: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
-msgid "The piece or hall before, and the next one"
-msgstr "이전 또는 다음 전시품, 이전 또는 다음 전시실"
+msgid "The next object, and the one before"
+msgstr "다음 전시물과 이전 전시물"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2574,39 +2532,9 @@ msgstr "다음 조작 요소로 이동"
 
 #: interface
 #. List of keyboard shortcuts.
-msgctxt "ui.keys.esc"
-msgid "Close what is open"
-msgstr "열려 있는 것 닫기"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.model"
-msgid "With the 3D model in focus"
-msgstr "3D 모델에 초점이 있을 때"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.turn"
-msgid "Turn and tilt"
-msgstr "돌리기와 기울이기"
-
-#: interface
-#. List of keyboard shortcuts.
 msgctxt "ui.keys.zoom"
 msgid "Zoom in and out"
 msgstr "확대와 축소"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.views"
-msgid "The whole piece and each of its views, in the order of their buttons"
-msgstr "전체 보기와 각 시점, 버튼 순서대로"
-
-#: interface
-#. List of keyboard shortcuts.
-msgctxt "ui.keys.full"
-msgid "Expand or close"
-msgstr "크게 보기 또는 닫기"
 
 #: interface
 #. A number of pieces. Give every form your language has for a number. Keep the words in curly brackets as they are.
@@ -2616,127 +2544,259 @@ msgid_plural "{n} pieces"
 msgstr[0] "{n}점"
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.lead"
-msgid "Welcome to the Museum of Alternative Displays"
-msgstr "대안 디스플레이 박물관에 오신 것을 환영합니다"
+#. The first screen: the door of the museum.
+msgctxt "ui.door.hello"
+msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
+msgstr "그림을 보여 주는 여러 방법을 모은 박물관입니다. 플랩 안내판부터 홀로그램까지."
 
 #: interface
-#. Entrance page.
+#. The first screen: the door of the museum.
+msgctxt "ui.door.in"
+msgid "Come in"
+msgstr "들어가기"
+
+#: interface
+#. The first screen: the door of the museum.
+msgctxt "ui.door.picture"
+msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
+msgstr "박물관의 첫 전시실입니다. 높은 창 옆 콘크리트 받침대 위에 전시물이 있고, 다음 전시실로 가는 문이 보입니다."
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.row"
+msgid "What you can do here"
+msgstr "여기서 할 수 있는 일"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.find"
+msgid "Find an object"
+msgstr "전시물 찾기"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.halls"
+msgid "Choose a hall"
+msgstr "전시실 고르기"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.about"
+msgid "About this museum"
+msgstr "박물관 소개"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.out"
+msgid "Way out"
+msgstr "나가기"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.door"
+msgid "Go to the front door"
+msgstr "입구로 가기"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.goback"
+msgid "Go back"
+msgstr "돌아가기"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.up"
+msgid "Step up to it"
+msgstr "다가가기"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.back"
+msgid "Step back"
+msgstr "물러서기"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.return"
+msgid "Go back to the object"
+msgstr "전시물로 돌아가기"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.dark"
+msgid "Make it dark"
+msgstr "어둡게 하기"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.light"
+msgid "Make it light"
+msgstr "밝게 하기"
+
+#: interface
+#. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
+msgctxt "ui.key.next"
+msgid "Next object"
+msgstr "다음 전시물"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.turn"
+msgid "Touch it to turn it"
+msgstr "만지면 돌아갑니다"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.more"
+msgid "Who made it, and sources"
+msgstr "만든 사람과 출처"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.print"
+msgid "Print"
+msgstr "인쇄"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.ready"
+msgid "Getting it ready"
+msgstr "준비 중"
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.still"
+msgid "This is a still picture. Press Start 3D to see it move."
+msgstr "이것은 멈춘 그림입니다. 3D 시작을 누르면 움직입니다."
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.behind"
+msgid "You are looking at the back."
+msgstr "지금 뒷면을 보고 있습니다."
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.nearest"
+msgid "This is as close as you can get."
+msgstr "더 가까이 갈 수 없습니다."
+
+#: interface
+#. One line under the picture of an object.
+msgctxt "ui.say.dark"
+msgid "You see it better in the dark."
+msgstr "어두울 때 더 잘 보입니다."
+
+#: interface
+#. Box to type in, on the lists of objects and of people.
+msgctxt "ui.find.type"
+msgid "Type a name"
+msgstr "이름 입력"
+
+#: interface
+#. Box to type in, on the lists of objects and of people.
+msgctxt "ui.find.none"
+msgid "Nothing has that name. Try a shorter word."
+msgstr "그런 이름이 없습니다. 더 짧은 말로 찾아 보세요."
+
+#: interface
+#. About page.
+msgctxt "ui.about.use"
+msgid "More to do with it"
+msgstr "더 할 수 있는 일"
+
+#: interface
+#. About page.
+msgctxt "ui.about.record"
+msgid "In short"
+msgstr "요약"
+
+#: interface
+#. About page.
+msgctxt "ui.about.people"
+msgid "The people who made them"
+msgstr "만든 사람들"
+
+#: interface
+#. About page.
+msgctxt "ui.about.settings"
+msgid "Settings and offline use"
+msgstr "설정과 오프라인 사용"
+
+#: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.minutes"
+msgid "{n} minutes"
+msgstr "{n}분"
+
+#: interface
+#. Settings page.
+msgctxt "ui.settings.power"
+msgid "With low power the hall waits until you ask for it, and nothing glides."
+msgstr "저전력에서는 요청할 때까지 전시실이 기다리고, 부드러운 움직임이 없습니다."
+
+#: interface
+#. Settings page.
+msgctxt "ui.settings.power.on"
+msgid "Turn low power on"
+msgstr "저전력 켜기"
+
+#: interface
+#. Settings page.
+msgctxt "ui.settings.power.off"
+msgid "Turn low power off"
+msgstr "저전력 끄기"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.press"
+msgid "Press the key you are on"
+msgstr "지금 있는 버튼 누르기"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.sides"
+msgid "Turn the object"
+msgstr "전시물 돌리기"
+
+#: interface
+#. List of keyboard shortcuts.
+msgctxt "ui.keys.walk"
+msgid "Walk through the hall"
+msgstr "전시실 걷기"
+
+#: interface
+#. About page.
 msgctxt "ui.entrance.intro"
 msgid "The collection fills seven halls, from the split-flap board to the hologram. Every piece in the museum is running. Turn each one around, look inside it, and switch the daylight off to see which of them still show a picture at night."
 msgstr "소장품은 일곱 전시실에 걸쳐 스플릿 플랩 표시판부터 홀로그램까지 있습니다. 박물관의 전시품은 모두 작동하고 있습니다. 하나하나 돌려 보고, 안을 들여다보고, 햇빛을 꺼서 밤에도 영상이 보이는 것이 어느 것인지 확인해 보세요."
 
 #: interface
-#. Entrance page.
-msgctxt "ui.entrance.start"
-msgid "Start in hall 1"
-msgstr "제1전시실부터 보기"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.browse"
-msgid "Look through the index"
-msgstr "색인 살펴보기"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.label"
-msgid "Directory of halls"
-msgstr "전시실 안내판"
-
-#: interface
-#. Board at the entrance that lists the halls.
+#. The word for a hall, before its number.
 msgctxt "ui.board.hall"
 msgid "Hall"
 msgstr "전시실"
 
 #: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.pieces"
-msgid "Pieces"
-msgstr "점수"
-
-#: interface
-#. Board at the entrance that lists the halls.
-msgctxt "ui.board.clock"
-msgid "Time now"
-msgstr "현재 시각"
-
-#: interface
-#. Board at the entrance that lists the halls. Keep the words in curly brackets as they are.
-msgctxt "ui.board.row"
-msgid "Hall {n}, {name}, {count}"
-msgstr "제{n}전시실 {name}, {count}"
-
-#: interface
-#. Entrance page.
-msgctxt "ui.entrance.room.alt"
-msgid "One piece on its block in a hall of the museum: a row of glowing number tubes. Tall windows show a mountain ridge above a town."
-msgstr "박물관 전시실의 받침대 위에 놓인 전시품 하나. 빛나는 숫자 표시관이 한 줄로 늘어서 있습니다. 높은 창 너머로 마을 위에 솟은 산등성이가 보입니다."
-
-#: interface
-#. Page of a hall. Keep the words in curly brackets as they are.
+#. Title of a hall. Keep the words in curly brackets as they are.
 msgctxt "ui.hall.title"
 msgid "Hall {n}, {name}"
 msgstr "제{n}전시실 {name}"
 
 #: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.halls"
-msgid "Previous and next hall"
-msgstr "이전 전시실과 다음 전시실"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.backHall"
-msgid "Back to hall {n}, {name}"
-msgstr "이전: 제{n}전시실 {name}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.entrance"
-msgid "Back to the entrance"
-msgstr "입구로 돌아가기"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.nextHall"
-msgid "On to hall {n}, {name}"
-msgstr "다음: 제{n}전시실 {name}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.depot"
-msgid "On to the index"
-msgstr "색인으로 가기"
-
-#: interface
-#. Tile of a piece in a hall. Keep the words in curly brackets as they are.
-msgctxt "ui.tile.no"
-msgid "No. {no}"
-msgstr "No. {no}"
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
+#. The picture of an object in 3D. Keep the words in curly brackets as they are.
 msgctxt "ui.stage.poster"
 msgid "{name}, on its stand."
 msgstr "받침대 위의 전시품: {name}."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.start"
 msgid "Start 3D"
 msgstr "3D 시작"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.views"
-msgid "Views"
-msgstr "시점"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.homage"
 msgid "In memory of"
 msgstr "추모"
@@ -2766,223 +2826,145 @@ msgid "picture"
 msgstr "그림"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.home"
-msgid "Whole piece"
-msgstr "전체 보기"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.front"
-msgid "Front"
-msgstr "정면"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo"
 msgid "3D glasses"
 msgstr "3D 안경"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.stereo.on"
 msgid "Put on red and cyan glasses, with red over the left eye."
 msgstr "빨강과 청록 안경을 쓰세요. 빨강이 왼쪽 눈입니다."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar"
 msgid "In your room"
 msgstr "내 방에서 보기"
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.preparing"
 msgid "Preparing the model for your room."
 msgstr "방에 놓을 모델을 준비하고 있습니다."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.fail"
 msgid "This device could not show the model in your room."
 msgstr "이 기기에서는 모델을 방에 표시할 수 없습니다."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.hint"
 msgid "Move the phone until a ring shows on a table or the floor. Tap to put the piece there."
 msgstr "탁자나 바닥 위에 고리가 나타날 때까지 휴대폰을 움직이세요. 탭하면 그 자리에 전시품이 놓입니다."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.ar.placed"
 msgid "Walk round it. Tap another place to move it."
 msgstr "주위를 걸어 보세요. 다른 곳을 탭하면 옮겨집니다."
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.expand"
-msgid "Expand"
-msgstr "크게 보기"
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.close"
 msgid "Close"
 msgstr "닫기"
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear"
-msgid "Picture only"
-msgstr "그림만 보기"
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.clear.back"
-msgid "Tap or click to bring the controls back."
-msgstr "화면을 누르거나 클릭하면 조작 단추가 돌아옵니다."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.turn"
-msgid "Drag to turn. Pinch or scroll to zoom."
-msgstr "드래그해서 돌립니다. 두 손가락을 벌리거나 스크롤해서 확대합니다."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.person"
-msgid "Drag to move your head."
-msgstr "드래그해서 머리를 움직입니다."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.hint.detail"
-msgid "Drag to look round it. Pinch or scroll to zoom."
-msgstr "드래그해서 둘러봅니다. 두 손가락을 벌리거나 스크롤해서 확대합니다."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.loading"
-msgid "Loading the 3D model."
-msgstr "3D 모델을 불러오고 있습니다."
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.note.vanishes"
 msgid "It is night and this piece makes no light of its own."
 msgstr "지금은 밤이고, 이 전시품은 스스로 빛을 내지 않습니다."
 
 #: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.town"
-msgid "It is night. The lamps of the town are on the paper, upside down."
-msgstr "지금은 밤입니다. 마을의 불빛이 종이 위에 거꾸로 비칩니다."
-
-#: interface
-#. The 3D viewer of a piece.
-msgctxt "ui.stage.note.better"
-msgid "This piece is clearer in the dark. Switch the daylight off."
-msgstr "이 전시품은 어두울 때 더 잘 보입니다. 햇빛을 꺼 보세요."
-
-#: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.graphics"
 msgid "This browser could not start 3D graphics, so the picture stays still."
 msgstr "이 브라우저에서 3D 그래픽을 시작할 수 없어 그림이 멈춰 있습니다."
 
 #: interface
-#. The 3D viewer of a piece.
+#. The picture of an object in 3D.
 msgctxt "ui.stage.fail.load"
 msgid "The 3D viewer did not load, so the picture stays still. Check the connection and reload."
 msgstr "3D 뷰어를 불러오지 못해 그림이 멈춰 있습니다. 연결을 확인하고 새로 고치세요."
 
 #: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.canvas"
-msgid "3D model of {name}. Drag or use the arrow keys to turn it, plus and minus to zoom."
-msgstr "3D 모델: {name}. 드래그하거나 화살표 키로 돌리고, 더하기와 빼기 키로 확대하고 축소합니다."
-
-#: interface
-#. The 3D viewer of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.stage.surface"
-msgid "The lit surface of the {name}, shown flat."
-msgstr "빛나는 면을 평평하게 보여 주는 그림: {name}."
-
-#: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.no"
 msgid "No."
 msgstr "No."
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.year"
 msgid "Year"
 msgstr "연도"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.origin"
 msgid "Origin"
 msgstr "기원"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.status"
 msgid "Status"
 msgstr "현황"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.principle"
 msgid "Principle"
 msgstr "원리"
 
 #: interface
-#. Table of facts on the page of a piece.
+#. Table of facts about an object.
 msgctxt "ui.card.properties"
 msgid "Properties"
 msgstr "특성"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.how"
 msgid "How it works"
 msgstr "작동 원리"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.good"
 msgid "Good at"
 msgstr "잘하는 것"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.bad"
 msgid "Fails at"
 msgstr "못하는 것"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.look"
 msgid "What to look for"
 msgstr "눈여겨볼 점"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
+msgctxt "ui.piece.places"
+msgid "Look at it from another place:"
+msgstr "다른 자리에서 보기:"
+
+#: interface
+#. Headings among the words of an object.
 msgctxt "ui.piece.fact"
 msgid "Worth knowing"
 msgstr "알아 두면 좋은 이야기"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.fact.source"
-msgid "Source: {a}{label}{/a}"
-msgstr "출처: {a}{label}{/a}"
-
-#: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sound"
 msgid "Hear it"
 msgstr "소리 듣기"
@@ -3000,7 +2982,7 @@ msgid "Unknown artist"
 msgstr "작자 미상"
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.sound.credit"
 msgid "Recording: {a}{title}{/a} by {by}, {licence}"
 msgstr "녹음: {a}{title}{/a} ({by}, {licence})"
@@ -3036,19 +3018,19 @@ msgid "The lever of a View-Master, pressed again and again"
 msgstr "View-Master의 레버를 거듭 누르는 소리"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.sources"
 msgid "Sources"
 msgstr "출처"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.people"
 msgid "People"
 msgstr "인물"
 
 #: interface
-#. Menu at the top.
+#. Names of pages and halls.
 msgctxt "ui.nav.people"
 msgid "People"
 msgstr "인물"
@@ -3085,30 +3067,6 @@ msgstr "라벨에 이름이 나오는 모든 사람과, 그 사람이 관여한 
 
 #: interface
 #. People page.
-msgctxt "ui.people.show"
-msgid "Show"
-msgstr "보기"
-
-#: interface
-#. People page.
-msgctxt "ui.people.all"
-msgid "Everyone"
-msgstr "전체"
-
-#: interface
-#. People page.
-msgctxt "ui.people.women"
-msgid "Women"
-msgstr "여성"
-
-#: interface
-#. People page. Keep the words in curly brackets as they are.
-msgctxt "ui.people.count"
-msgid "{n} people"
-msgstr "{n}명"
-
-#: interface
-#. People page.
 msgctxt "ui.people.more"
 msgid "Everyone in the collection"
 msgstr "컬렉션의 모든 인물"
@@ -3138,28 +3096,10 @@ msgid "The portraits are pen drawings made with an AI image model, and the line 
 msgstr "초상은 이미지 생성 AI 모델로 그린 펜 소묘이며, 두 종류가 있고 어느 쪽인지는 각각 옆의 한 줄에 밝혀 두었습니다. 하나는 그림 한 점을 바탕으로 한 소묘로, 퍼블릭 도메인이거나 오픈 라이선스인 사진이나 예전 초상을 따라 그렸고 같은 조건으로 제공합니다. 다른 하나는 습작으로, 사진이 모두 누군가의 소유인 인물을 위한 것입니다. 얼굴은 옆에 이름을 밝힌 곳에서 공개한 사진에서 가져왔고, 자세와 옷은 소묘가 새로 정한 것이며, 그 사진들은 여기에 싣지 않았습니다. 모두 해석이며, 기록 사진이 아닙니다."
 
 #: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
+#. Headings among the words of an object. Keep the words in curly brackets as they are.
 msgctxt "ui.piece.aka"
 msgid "Also called: {names}"
 msgstr "다른 이름: {names}"
-
-#: interface
-#. Links to the page before and the page after.
-msgctxt "ui.pager.pieces"
-msgid "Previous and next piece"
-msgstr "이전 전시품과 다음 전시품"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.back"
-msgid "Back: {name}"
-msgstr "이전: {name}"
-
-#: interface
-#. Links to the page before and the page after. Keep the words in curly brackets as they are.
-msgctxt "ui.pager.next"
-msgid "Next: {name}"
-msgstr "다음: {name}"
 
 #: interface
 #. Archive pictures and films.
@@ -3270,124 +3210,22 @@ msgid "by {author}"
 msgstr "만든 이: {author}"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.title"
 msgid "Index"
 msgstr "색인"
 
 #: interface
-#. Index page and its filters.
-msgctxt "ui.depot.lead"
-msgid "The whole collection in one list."
-msgstr "컬렉션 전체를 하나의 목록으로."
-
-#: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.head"
 msgid "Index of display technologies"
 msgstr "디스플레이 기술 색인"
 
 #: interface
-#. Index page and its filters.
+#. The list of all objects.
 msgctxt "ui.depot.says"
-msgid "Every piece of the museum in one list, to sort by hall, year or name and to filter by how each one makes its picture."
-msgstr "박물관의 모든 전시품을 하나의 목록으로 모았습니다. 전시실, 연도, 이름순으로 정렬하고 영상을 만드는 방식으로 걸러 볼 수 있습니다."
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.light"
-msgid "How it makes the picture"
-msgstr "영상을 만드는 방식"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.any"
-msgid "Any"
-msgstr "전체"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must"
-msgid "It has to"
-msgstr "조건"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.daylight"
-msgid "Be readable in daylight"
-msgstr "햇빛 아래에서 읽을 수 있음"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.unpowered"
-msgid "Hold its image with the power off"
-msgstr "전원을 꺼도 영상이 남음"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.seethrough"
-msgid "Be see-through"
-msgstr "투명함"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.depth"
-msgid "Give depth without glasses"
-msgstr "안경 없이 깊이가 보임"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.must.midair"
-msgid "Put the image in mid-air"
-msgstr "공중에 영상이 뜸"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.status"
-msgid "Is it still made?"
-msgstr "지금도 만들어지나요?"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.order"
-msgid "Order"
-msgstr "정렬"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.hall"
-msgid "By hall"
-msgstr "전시실순"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.year"
-msgid "Oldest first"
-msgstr "오래된 순"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.sort.name"
-msgid "A to Z"
-msgstr "이름순"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.all"
-msgid "All pieces"
-msgstr "전체 전시품"
-
-#: interface
-#. Index page and its filters. Keep the words in curly brackets as they are.
-msgctxt "ui.depot.count.some"
-msgid "{n} of {total} pieces"
-msgstr "{total}점 중 {n}점"
-
-#: interface
-#. Index page and its filters.
-msgctxt "ui.depot.count.none"
-msgid "Nothing in the collection does all of that. Remove a requirement."
-msgstr "이 조건을 모두 만족하는 전시품은 없습니다. 조건을 하나 빼 보세요."
+msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
+msgstr "박물관의 모든 전시물을 한 목록에 모았습니다. 이름, 만든 사람, 연도, 그림을 만드는 방식으로 찾을 수 있습니다."
 
 #: interface
 #. About page.
@@ -3540,220 +3378,22 @@ msgid "The town outside the windows is a real place: Manresa, with Montserrat be
 msgstr "창밖의 도시는 실제 장소입니다. 만레사와 그 뒤의 몬세라트산으로, 공개된 지도와 측량 자료로 만든 3D 모형에서 가져왔습니다. 산은 그곳에서 보이는 크기의 2배로 그렸습니다."
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.title"
-msgid "Walk the museum"
-msgstr "박물관 걷기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.lead"
-msgid "Seven halls. Walk through them in order, or go straight to a piece."
-msgstr "전시실 일곱 개. 순서대로 걸어서 둘러보거나 전시품으로 바로 갈 수 있습니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.loading"
-msgid "Opening the hall."
-msgstr "전시실을 여는 중입니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail.graphics"
-msgid "This browser could not start 3D graphics, so the hall stays a picture. Every hall is also a page: the numbers at the top lead to them."
-msgstr "이 브라우저에서는 3D 그래픽을 시작할 수 없어 전시실이 그림으로 남습니다. 전시실마다 쪽이 따로 있습니다. 위의 번호를 누르면 갈 수 있습니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.fail"
-msgid "The hall did not load. Check the connection and reload. Every piece is also in the index."
-msgstr "전시실을 불러오지 못했습니다. 연결을 확인하고 새로 고치세요. 전시품은 모두 색인에도 있습니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.start"
-msgid "Start the walk"
-msgstr "걷기 시작"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.still"
-msgid "The first hall of the museum: pieces on concrete blocks beside tall windows, and the doorway to the next hall."
-msgstr "박물관의 첫 전시실. 높은 창 옆 콘크리트 받침대 위에 전시품들이 놓여 있고, 다음 전시실로 가는 문이 보입니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.canvas"
-msgid "The halls of the museum, with every piece on its block. Arrow keys walk and turn. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you."
-msgstr "박물관의 전시실들. 전시품은 저마다 받침대 위에 있습니다. 화살표 키로 걷고 방향을 바꿉니다. N과 P는 다음 전시품과 이전 전시품으로 갑니다. 1부터 7까지의 키는 각 전시실로 갑니다. Enter는 앞에 있는 전시품을 엽니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.keys"
-msgid "Drag to look around. Scroll to zoom. Click a piece to go to it."
-msgstr "드래그하면 주위를 둘러봅니다. 스크롤해서 확대합니다. 전시품을 클릭하면 그리로 갑니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hint.touch"
-msgid "Drag to look around, pinch to zoom. Tap a piece to go to it, or tap the floor to walk there."
-msgstr "드래그하면 주위를 둘러보고, 두 손가락을 벌려 확대합니다. 전시품을 탭하면 그리로 가고, 바닥을 탭하면 그곳까지 걸어갑니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.keys"
-msgid "Arrow keys, or W, A, S and D, walk and turn. Shift walks fast. N and P go to the next piece and the one before. The keys 1 to 7 go to a hall. Enter opens the piece in front of you. A click on a piece or on the floor takes you there. Plus and minus zoom. Shift and a drag slides you sideways."
-msgstr "화살표 키나 W, A, S, D로 걷고 방향을 바꿉니다. Shift를 누르면 빨리 걷습니다. N과 P는 다음 전시품과 이전 전시품으로 갑니다. 1부터 7까지의 키는 각 전시실로 갑니다. Enter는 앞에 있는 전시품을 엽니다. 전시품이나 바닥을 클릭하면 그곳으로 갑니다. 더하기와 빼기 키로 확대하고 축소합니다. Shift를 누른 채 드래그하면 옆으로 움직입니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.in"
-msgid "Zoom in"
-msgstr "확대"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.zoom.out"
-msgid "Zoom out"
-msgstr "축소"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.open"
-msgid "{name}: open its page"
-msgstr "{name}: 페이지 열기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.prev"
-msgid "Previous piece"
-msgstr "이전 전시품"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.next"
-msgid "Next piece"
-msgstr "다음 전시품"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.goto"
-msgid "Go to a piece"
-msgstr "전시품으로 가기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.plan"
-msgid "Plan of the museum"
-msgstr "박물관 평면도"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.pad"
-msgid "Walking"
-msgstr "걷기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.walk"
-msgid "Walk"
-msgstr "걷기"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.near"
 msgid "Look closer"
 msgstr "가까이에서 보기"
 
 #: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.near.back"
-msgid "Back to the hall"
-msgstr "전시실로 돌아가기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who"
-msgid "People of this piece"
-msgstr "이 전시품의 사람들"
-
-#: interface
-#. The walk through the halls in 3D. Keep the words in curly brackets as they are.
-msgctxt "ui.walk.who.more"
-msgid "{n} more"
-msgstr "{n}명 더"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.back"
-msgid "Back to the list"
-msgstr "목록으로 돌아가기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.who.page"
-msgid "Open the full page"
-msgstr "전체 페이지 열기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.forward"
-msgid "Walk forward"
-msgstr "앞으로 걷기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.back"
-msgid "Step back"
-msgstr "한 걸음 물러서기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.left"
-msgid "Turn left"
-msgstr "왼쪽으로 돌기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.go.right"
-msgid "Turn right"
-msgstr "오른쪽으로 돌기"
-
-#: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr"
 msgid "Enter with a headset"
 msgstr "헤드셋으로 들어가기"
 
 #: interface
-#. The walk through the halls in 3D.
+#. The hall in 3D.
 msgctxt "ui.walk.vr.fail"
 msgid "The headset did not start."
 msgstr "헤드셋을 시작하지 못했습니다."
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.piece"
-msgid "See it in its hall"
-msgstr "전시실에서 보기"
-
-#: interface
-#. The walk through the halls in 3D.
-msgctxt "ui.walk.hall"
-msgid "Walk this hall"
-msgstr "이 전시실 걷기"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.label"
-msgid "Trail"
-msgstr "동선"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.none"
-msgid "Every piece"
-msgstr "모든 전시품"
 
 #: interface
 #. A trail is a route through the halls.
@@ -3766,12 +3406,6 @@ msgstr "여성"
 msgctxt "ui.trail.black"
 msgid "Black inventors and artists"
 msgstr "흑인 발명가와 예술가"
-
-#: interface
-#. A trail is a route through the halls.
-msgctxt "ui.trail.walk"
-msgid "Walk this trail"
-msgstr "이 동선 걷기"
 
 #: interface
 #. A trail is a route through the halls.
@@ -3793,27 +3427,9 @@ msgstr "가이드 투어"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.take"
-msgid "Take the guided tour"
-msgstr "가이드 투어 시작하기"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.tour.spoken"
-msgid "With a spoken guide, about {n} minutes"
-msgstr "음성 가이드와 함께, 약 {n}분"
-
-#: interface
-#. Interface.
 msgctxt "ui.tour.follow"
 msgid "Take the tour in the halls"
 msgstr "전시실에서 투어 따라가기"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.start"
-msgid "Start the tour"
-msgstr "투어 시작"
 
 #: interface
 #. Interface.
@@ -3823,9 +3439,9 @@ msgstr "투어 그만두기"
 
 #: interface
 #. Interface.
-msgctxt "ui.tour.prev"
-msgid "Previous stop"
-msgstr "이전 지점"
+msgctxt "ui.tour.first"
+msgid "First stop"
+msgstr "첫 번째 지점"
 
 #: interface
 #. Interface.
@@ -3844,24 +3460,6 @@ msgstr "가이드 듣기"
 msgctxt "ui.tour.pause"
 msgid "Pause the guide"
 msgstr "가이드 일시 정지"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.sound"
-msgid "Audio guide"
-msgstr "음성 가이드"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.captions"
-msgid "Captions"
-msgstr "자막"
-
-#: interface
-#. Interface.
-msgctxt "ui.tour.line"
-msgid "The stops of the tour"
-msgstr "투어의 지점들"
 
 #: interface
 #. Interface. Keep the words in curly brackets as they are.
@@ -3888,12 +3486,6 @@ msgid "What the guide says"
 msgstr "가이드가 하는 말"
 
 #: interface
-#. Interface.
-msgctxt "ui.tour.whole"
-msgid "The whole tour on one page"
-msgstr "투어 전체를 한 쪽에서 보기"
-
-#: interface
 #. About page.
 msgctxt "ui.about.tour"
 msgid "The guided tour was written for this museum. It adds no facts to the labels, only the thread from one to the next. Where it can be heard, the voice is synthetic: it is made with ElevenLabs from the words shown beside it."
@@ -3912,7 +3504,7 @@ msgid "Nothing at this address"
 msgstr "이 주소에는 아무것도 없습니다"
 
 #: interface
-#. Language menu.
+#. Language list.
 msgctxt "ui.lang.offline"
 msgid "That language needs a connection the first time it is chosen."
 msgstr "이 언어는 처음 고를 때 인터넷 연결이 필요합니다."
@@ -3954,22 +3546,10 @@ msgid "On an iPhone or iPad, tap Share in Safari, then Add to Home Screen."
 msgstr "iPhone이나 iPad에서는 Safari에서 공유를 탭한 다음 홈 화면에 추가를 탭하세요."
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.share"
 msgid "Share"
 msgstr "공유"
-
-#: interface
-#. Headings on the page of a piece. Keep the words in curly brackets as they are.
-msgctxt "ui.piece.line"
-msgid "Trail: {name}"
-msgstr "동선: {name}"
-
-#: interface
-#. People page.
-msgctxt "ui.people.jump"
-msgid "Go to hall"
-msgstr "전시실로 가기"
 
 #: interface
 #. Interface.
@@ -4026,7 +3606,7 @@ msgid "Record"
 msgstr "기록"
 
 #: interface
-#. Headings on the page of a piece.
+#. Headings among the words of an object.
 msgctxt "ui.piece.copied"
 msgid "Address copied"
 msgstr "주소를 복사했습니다"
@@ -4092,28 +3672,10 @@ msgid "Three pieces in three minutes"
 msgstr "3분에 보는 전시품 세 점"
 
 #: interface
-#. Interface.
-msgctxt "ui.visit.lead"
-msgid "One display that moves real flaps, one that makes its own light and one that borrows the light of the room."
-msgstr "진짜 플랩을 움직이는 것, 스스로 빛을 내는 것, 주변의 빛을 빌리는 것."
-
-#: interface
 #. Interface. Keep the words in curly brackets as they are.
 msgctxt "ui.visit.step"
 msgid "Short visit, {n} of {of}"
 msgstr "짧은 관람 {n}/{of}"
-
-#: interface
-#. Interface. Keep the words in curly brackets as they are.
-msgctxt "ui.visit.next"
-msgid "Next: {name}"
-msgstr "다음: {name}"
-
-#: interface
-#. Interface.
-msgctxt "ui.visit.finish"
-msgid "Finish the visit"
-msgstr "관람 마치기"
 
 #: interface
 #. Interface.
@@ -8273,6 +7835,468 @@ msgctxt "piece.flexible-display.view.back.hint"
 msgid "Behind the picture there is only the film: no lamp, no glass and no frame."
 msgstr "영상 뒤에는 막뿐입니다. 램프도, 유리도, 틀도 없습니다."
 
+#: hall-4/magic-lantern
+#. Name of a piece.
+msgctxt "piece.magic-lantern.name"
+msgid "Magic lantern"
+msgstr "환등기"
+
+#: hall-4/magic-lantern
+#. Other names the piece goes by.
+msgctxt "piece.magic-lantern.aka"
+msgid "Laterna magica, lantern slide projector"
+msgstr "라테르나 마기카, 환등 슬라이드 영사기"
+
+#: hall-4/magic-lantern
+#. The date of the piece, as its label gives it.
+msgctxt "piece.magic-lantern.yearText"
+msgid "by 1659"
+msgstr "1659년까지"
+
+#: hall-4/magic-lantern
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.magic-lantern.origin"
+msgid "Christiaan Huygens, The Hague, by 1659. Shown and sold at courts across Europe by Thomas Rasmussen Walgensten in the 1660s"
+msgstr "크리스티안 하위헌스, 헤이그, 1659년까지. 1660년대에 토마스 라스무센 발겐스텐이 유럽 곳곳의 궁정에서 보여 주고 팔았다"
+
+#: hall-4/magic-lantern
+#. Where this kind of display stands today.
+msgctxt "piece.magic-lantern.statusNote"
+msgid "Gave way to cinema after 1895, though lanterns stayed in schools and churches for decades. Collectors and performers still give shows."
+msgstr "1895년 이후 영화에 자리를 내주었지만, 환등기는 수십 년 동안 학교와 교회에 남았습니다. 수집가와 상영자들은 지금도 상영회를 엽니다."
+
+#: hall-4/magic-lantern
+#. First sentence of the label.
+msgctxt "piece.magic-lantern.lead"
+msgid "A lamp, a picture painted on glass and a lens throw a large picture on the wall of a dark room."
+msgstr "램프와 유리에 그린 그림과 렌즈가 어두운 방의 벽에 큰 그림을 비춥니다."
+
+#: hall-4/magic-lantern
+#. How it works, paragraph 1 of 3.
+msgctxt "piece.magic-lantern.how.1"
+msgid "A lamp burns in a box with a chimney, in front of a curved mirror. Its light passes through a small picture painted on glass, slid in upside down, and the lens in the tube in front throws it on a wall or a sheet, enlarged and the right way up."
+msgstr "굴뚝이 달린 상자 안에서 굽은 거울 앞에 램프가 탑니다. 그 빛은 유리에 그린 작은 그림을 지나는데, 그림은 거꾸로 꽂혀 있고, 앞쪽 통의 렌즈가 그것을 벽이나 천 위에 크고 바로 선 모습으로 비춥니다."
+
+#: hall-4/magic-lantern
+#. How it works, paragraph 2 of 3.
+msgctxt "piece.magic-lantern.how.2"
+msgid "Slides with moving parts, worked by a lever or a crank, made figures move. Two lanterns aimed at one screen could fade one picture into the next, a show called dissolving views. Brighter lamps, from oil to limelight and the electric arc, let the picture grow to fill a hall."
+msgstr "레버나 손잡이로 움직이는 부품이 달린 슬라이드는 인물을 움직였습니다. 한 화면을 겨눈 환등기 두 대는 한 그림을 다음 그림으로 녹아들듯 바꿀 수 있었는데, 이를 디졸빙 뷰라고 불렀습니다. 기름에서 석회광, 전기 아크로 더 밝은 등이 나오면서 그림은 강당을 채울 만큼 커졌습니다."
+
+#: hall-4/magic-lantern
+#. How it works, paragraph 3 of 3.
+msgctxt "piece.magic-lantern.how.3"
+msgid "The oldest known record is a page of ten sketches by Christiaan Huygens of a skeleton taking off its skull, found among his papers of 1659 and marked for showing by convex glasses with the lamp. In the 1660s the Dane Thomas Rasmussen Walgensten showed lanterns at courts across Europe under the name laterna magica. Samuel Pepys bought one in London in 1666, and Athanasius Kircher printed a picture of one in 1671."
+msgstr "알려진 가장 오래된 기록은 크리스티안 하위헌스가 해골이 자기 두개골을 벗는 모습을 그린 열 장의 스케치가 담긴 종이 한 장입니다. 1659년 문서들 사이에서 발견되었고, 볼록 유리와 램프로 보여 주기 위한 것이라고 적혀 있었습니다. 1660년대에 덴마크 사람 토마스 라스무센 발겐스텐이 라테르나 마기카라는 이름으로 유럽 곳곳의 궁정에서 환등기를 보였습니다. 새뮤얼 피프스는 1666년 런던에서 한 대를 샀고, 아타나시우스 키르허는 1671년에 그 그림을 인쇄했습니다."
+
+#: hall-4/magic-lantern
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.good.1"
+msgid "Shows one large picture to a whole room"
+msgstr "방 안의 모두에게 큰 그림 한 장을 보인다"
+
+#: hall-4/magic-lantern
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.good.2"
+msgid "Needs only a lamp, a lens and painted glass"
+msgstr "램프와 렌즈와 그림 그린 유리만 있으면 된다"
+
+#: hall-4/magic-lantern
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.good.3"
+msgid "Shows anything an artist can paint small"
+msgstr "화가가 작게 그릴 수 있는 것은 무엇이든 비춘다"
+
+#: hall-4/magic-lantern
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.bad.1"
+msgid "Needs a dark room"
+msgstr "어두운 방이 필요하다"
+
+#: hall-4/magic-lantern
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.bad.2"
+msgid "Shows a still picture, unless the slide itself has moving parts"
+msgstr "슬라이드 자체에 움직이는 부품이 없으면 그림은 멈춰 있다"
+
+#: hall-4/magic-lantern
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.magic-lantern.bad.3"
+msgid "Was dim and small until brighter lamps came"
+msgstr "밝은 등이 나오기 전까지는 어둡고 작았다"
+
+#: hall-4/magic-lantern
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.magic-lantern.look"
+msgid "Switch the daylight off. The picture on the wall is the slide in the holder, painted upside down and made large and upright by the lens. Each minute a new slide is pushed in."
+msgstr "낮 조명을 끄세요. 벽의 그림은 틀 속의 슬라이드로, 거꾸로 그려진 것을 렌즈가 크고 바로 서게 만든 것입니다. 일 분마다 새 슬라이드가 밀려 들어갑니다."
+
+#: hall-4/magic-lantern
+#. People section: what Christiaan Huygens did. The names stand above this line.
+msgctxt "piece.magic-lantern.people.1"
+msgid "Drew ten sketches of a skeleton for a lantern show among papers of 1659, and built lanterns on request in the next few years. He thought the device frivolous."
+msgstr "1659년 문서들 사이에 환등 상영을 위한 해골 스케치 열 장을 그렸고, 그 뒤 몇 해 동안 주문을 받아 환등기를 만들었습니다. 그는 이 장치를 하찮게 여겼습니다."
+
+#: hall-4/magic-lantern
+#. People section: what Thomas Rasmussen Walgensten did. The names stand above this line.
+msgctxt "piece.magic-lantern.people.2"
+msgid "Danish mathematician who showed lanterns at courts across Europe in the 1660s, and the first known to call the device laterna magica, the Magic Lantern Society says."
+msgstr "1660년대에 유럽 곳곳의 궁정에서 환등기를 보인 덴마크 수학자로, 매직 랜턴 협회에 따르면 이 장치를 라테르나 마기카라고 부른 최초의 인물로 알려져 있습니다."
+
+#: hall-4/magic-lantern
+#. People section: what Athanasius Kircher did. The names stand above this line.
+msgctxt "piece.magic-lantern.people.3"
+msgid "Printed a picture of a projecting lantern in the second edition of his Ars Magna Lucis et Umbrae in 1671, and took credit for it."
+msgstr "1671년 『빛과 그림자의 위대한 기술』 제2판에 영사용 환등기 그림을 인쇄하고, 그 공을 자기 것으로 했습니다."
+
+#: hall-4/magic-lantern
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.magic-lantern.view.audience.label"
+msgid "Sit with the audience"
+msgstr "관객과 함께 앉기"
+
+#: hall-4/magic-lantern
+#. Line shown while the visitor is at that place.
+msgctxt "piece.magic-lantern.view.audience.hint"
+msgid "Behind the lantern, as a room full of people sat. Switch the daylight off: the picture needs a dark room."
+msgstr "환등기 뒤, 사람들로 가득 찬 방이 앉던 자리입니다. 낮 조명을 끄세요. 그림에는 어두운 방이 필요합니다."
+
+#: hall-4/magic-lantern
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.magic-lantern.view.slide.label"
+msgid "Go close to the slide"
+msgstr "슬라이드 가까이 가기"
+
+#: hall-4/magic-lantern
+#. Line shown while the visitor is at that place.
+msgctxt "piece.magic-lantern.view.slide.hint"
+msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
+msgstr "슬라이드는 작고 거꾸로 그려져 있습니다. 렌즈가 그것을 바로 세우고 천 위에 크게 비춥니다."
+
+#: hall-4/eidophor
+#. Name of a piece.
+msgctxt "piece.eidophor.name"
+msgid "Eidophor"
+msgstr "아이도포르"
+
+#: hall-4/eidophor
+#. Other names the piece goes by.
+msgctxt "piece.eidophor.aka"
+msgid "Oil film projector"
+msgstr "유막 프로젝터"
+
+#: hall-4/eidophor
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.eidophor.origin"
+msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
+msgstr "프리츠 피셔, 취리히 연방 공과대학교, 스위스. 1944년 첫 시제품 가동"
+
+#: hall-4/eidophor
+#. Where this kind of display stands today.
+msgctxt "piece.eidophor.statusNote"
+msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
+msgstr "경기장의 대형 화면과 관제실에서 쓰이다가, 1990년대에 액정과 마이크로미러 프로젝터로 바뀌었습니다."
+
+#: hall-4/eidophor
+#. First sentence of the label.
+msgctxt "piece.eidophor.lead"
+msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
+msgstr "영화관 스크린에 쓸 만큼 밝은 텔레비전 프로젝터인 아이도포르는, 전자 빔으로 기름 막에 잔물결을 썼습니다."
+
+#: hall-4/eidophor
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.eidophor.how.1"
+msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
+msgstr "강한 램프가 거울 막대를 늘어놓은 격자를 비춥니다. 막대는 빛을 아래로, 기름을 얇게 입히고 천천히 도는 거울 위로 반사합니다. 기름이 매끄러우면 빛은 곧장 막대로 돌아가고, 기계 밖으로 나가지 못합니다."
+
+#: hall-4/eidophor
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.eidophor.how.2"
+msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
+msgstr "전자 빔이 기름을 주사하며 전하의 무늬를 남기고, 그 무늬가 표면에 잔물결을 일으킵니다. 물결친 기름은 빛을 살짝 꺾습니다. 그 빛은 돌아가는 길에 막대 사이를 빠져나가, 렌즈를 지나 스크린에 닿습니다. 물결이 깊을수록 그 점은 더 밝습니다."
+
+#: hall-4/eidophor
+#. What it is good at, point 1 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.1"
+msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
+msgstr "밝기를 빛나는 관이 아니라 램프에서 얻으므로, 영화관이나 경기장에도 충분하다"
+
+#: hall-4/eidophor
+#. What it is good at, point 2 of 2. No full stop at the end.
+msgctxt "piece.eidophor.good.2"
+msgid "Was decades ahead of any alternative for large-screen video"
+msgstr "대형 화면 영상에서는 다른 어떤 방식보다 수십 년 앞서 있었다"
+
+#: hall-4/eidophor
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.1"
+msgid "Was the size of a wardrobe and needed a vacuum pump"
+msgstr "옷장만 한 크기였고 진공 펌프가 필요했다"
+
+#: hall-4/eidophor
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.2"
+msgid "Needed engineers to set it up, and industrial three-phase power"
+msgstr "설치하려면 기술자가, 전원으로는 산업용 삼상 전력이 필요했다"
+
+#: hall-4/eidophor
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.eidophor.bad.3"
+msgid "Showed any dust or contamination in the oil on the screen"
+msgstr "기름 속의 먼지나 오염이 그대로 스크린에 비쳤다"
+
+#: hall-4/eidophor
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.eidophor.look"
+msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
+msgstr "모델은 덮개를 벗긴 기계를 보여 줍니다. 왼쪽의 램프 함에서 막대까지 빛을 따라가 보세요. 빛은 유리 덮개 아래에서 도는 기름 접시까지 내려갔다가, 렌즈를 지나 다시 올라옵니다. 그러면 위의 거울이 그 빛을 작은 스크린으로 보냅니다."
+
+#: hall-4/eidophor
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.eidophor.fact"
+msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
+msgstr "휴스턴의 아폴로 임무 관제실에서는 대형 스크린 뒤에서 아이도포르 세 대가 일했습니다. NASA는 이것을, 비행 관제사들 앞의 큰 화면에 영상을 올리는 주된 수단이었다고 설명합니다."
+
+#: hall-4/eidophor
+#. People section: what Fritz Fischer did. The names stand above this line.
+msgctxt "piece.eidophor.people.1"
+msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
+msgstr "1939년 11월 취리히 연방 공과대학교에서 이 프로젝터의 특허를 출원했습니다. 1953년의 한 기록에 따르면 첫 시제품은 1944년에 가동되었습니다."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.screen.label"
+msgid "Watch the screen"
+msgstr "스크린 보기"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.screen.hint"
+msgid "The audience saw only this: a television picture bright enough for a large hall."
+msgstr "관객이 본 것은 이것뿐이었습니다. 큰 강당에 충분할 만큼 밝은 텔레비전 영상입니다."
+
+#: hall-4/eidophor
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.eidophor.view.oil.label"
+msgid "Go close to the oil"
+msgstr "기름 가까이 가기"
+
+#: hall-4/eidophor
+#. Line shown while the visitor is at that place.
+msgctxt "piece.eidophor.view.oil.hint"
+msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
+msgstr "도는 거울 위의 기름 막입니다. 전자 빔이 거기에 오목한 자국을 내고, 그 자국에서 꺾인 빛만 막대 사이를 지나갑니다."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.prototype.caption"
+msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
+msgstr "대형 화면 텔레비전 프로젝터 아이도포르의 두 번째 시제품, 1948년경. 취리히 연방 공과대학교 도서관의 기록에는 수상관, 아이도포르 카세트, 슐리렌 광학계, 고진공 펌프, 냉각기가 적혀 있습니다."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.prototype.alt"
+msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
+msgstr "방을 가득 채운 기계를 찍은 흑백 사진. 왼쪽에 전자 장비 선반, 오른쪽에 배관과 펌프와 계기, 가운데에 높은 기둥이 있습니다."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.mission-control.caption"
+msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
+msgstr "1969년 7월 22일, 아폴로 11호가 돌아오는 동안의 휴스턴 임무 관제실. 파일 페이지는 방 앞쪽의 큰 그림을 아이도포르 화면이라고 밝힙니다."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.mission-control.alt"
+msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
+msgstr "어둑한 관제실. 뒷모습이 보이는 비행 관제사들이 작은 화면이 달린 콘솔 앞에 앉아, 벽을 향해 있습니다. 벽에는 달 위의 사람 모습을 비춘 큰 투사 영상이 있습니다."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.machine.caption"
+msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
+msgstr "전원 장치와 투사 렌즈를 갖춘 아이도포르 프로젝터를 옆에서 본 모습. 덮개 하나가 열려 있어 안의 기구가 보입니다."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.machine.alt"
+msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
+msgstr "Eidophor라고 적힌 키 큰 청회색 함. 스위치와 계기가 달린 조작반, 열린 칸, 바닥 높이에 달린 크고 검은 렌즈 통이 있습니다."
+
+#: hall-4/eidophor
+#. Caption of a picture or film from an archive.
+msgctxt "piece.eidophor.media.patent-1.caption"
+msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
+msgstr "아이도포르. 프리츠 피셔의 1945년 미국 특허에서. 전자 빔이 도는 판에 실려 가는 액체 막에 쓰고, 램프의 빛이 그 막을 지나 스크린으로 갑니다."
+
+#: hall-4/eidophor
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.eidophor.media.patent-1.alt"
+msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
+msgstr "선 그림: 둥근 접시 위로 비스듬한 전자총 두 개가 있는 유리 용기, 그것을 지나 거울과 스크린으로 올라가는 빛의 길, 그리고 회전판."
+
+#: hall-4/liquid-crystal
+#. Name of a piece.
+msgctxt "piece.liquid-crystal.name"
+msgid "Liquid crystal display"
+msgstr "액정 디스플레이"
+
+#: hall-4/liquid-crystal
+#. Other names the piece goes by.
+msgctxt "piece.liquid-crystal.aka"
+msgid "LCD, twisted nematic"
+msgstr "LCD, 트위스티드 네마틱"
+
+#: hall-4/liquid-crystal
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.liquid-crystal.origin"
+msgid "Martin Schadt and Wolfgang Helfrich, Hoffmann-La Roche, Switzerland. Patent filed 4 December 1970"
+msgstr "마르틴 샤트, 볼프강 헬프리히. 호프만 라 로슈, 스위스. 특허 출원일은 1970년 12월 4일"
+
+#: hall-4/liquid-crystal
+#. Where this kind of display stands today.
+msgctxt "piece.liquid-crystal.statusNote"
+msgid "In most monitors, televisions and instruments. Liquid crystal televisions overtook cathode ray tube televisions in worldwide sales at the end of 2007."
+msgstr "대부분의 모니터와 텔레비전, 계기에 쓰입니다. 액정 텔레비전은 2007년 말에 세계 판매량에서 브라운관 텔레비전을 앞질렀습니다."
+
+#: hall-4/liquid-crystal
+#. First sentence of the label.
+msgctxt "piece.liquid-crystal.lead"
+msgid "A thin layer of liquid crystal twists light, a voltage removes the twist, and two polarising filters turn that difference into bright and dark."
+msgstr "액정의 얇은 층이 빛을 비틀고, 전압이 그 비틀림을 없애며, 편광 필터 두 장이 그 차이를 밝음과 어둠으로 바꿉니다."
+
+#: hall-4/liquid-crystal
+#. How it works, paragraph 1 of 3.
+msgctxt "piece.liquid-crystal.how.1"
+msgid "The panel makes no light. The light comes from a lamp behind it, the backlight, or from the room. It first passes a polariser, a filter that lets through only light that vibrates in one direction. Next comes a thin layer of liquid crystal, a liquid whose molecules line up in order. Here they form a quarter-turn spiral that rotates the light."
+msgstr "패널은 빛을 내지 않습니다. 빛은 뒤에 있는 램프인 백라이트나 방에서 옵니다. 빛은 먼저 편광판을 지납니다. 편광판은 한 방향으로 진동하는 빛만 통과시키는 필터입니다. 다음은 액정의 얇은 층입니다. 액정은 분자들이 가지런히 줄을 서는 액체입니다. 여기서 분자들은 4분의 1바퀴의 나선을 이루어 빛을 돌려놓습니다."
+
+#: hall-4/liquid-crystal
+#. How it works, paragraph 2 of 3.
+msgctxt "piece.liquid-crystal.how.2"
+msgid "A second polariser, set crosswise to the first, lets only rotated light through. A voltage straightens the spiral. The light is then no longer rotated, and the second polariser blocks it."
+msgstr "첫 번째와 엇갈리게 놓은 두 번째 편광판은 돌아간 빛만 통과시킵니다. 전압을 걸면 나선이 곧게 펴집니다. 그러면 빛은 더는 돌아가지 않고, 두 번째 편광판이 그 빛을 막습니다."
+
+#: hall-4/liquid-crystal
+#. How it works, paragraph 3 of 3.
+msgctxt "piece.liquid-crystal.how.3"
+msgid "Colour comes from a red, green or blue filter over each cell. Everything else in a modern panel serves that one effect. The transistor (a tiny switch) behind every cell and the backlight make it faster and more even."
+msgstr "색은 셀마다 얹은 빨강, 초록, 파랑 필터에서 나옵니다. 현대의 패널에 있는 나머지는 모두 이 한 가지 효과를 위한 것입니다. 셀마다 뒤에 있는 트랜지스터(아주 작은 스위치)와 백라이트가 그것을 더 빠르고 더 고르게 만듭니다."
+
+#: hall-4/liquid-crystal
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.good.1"
+msgid "Is thin and cheap, and comes in every size"
+msgstr "얇고 싸며, 온갖 크기로 나온다"
+
+#: hall-4/liquid-crystal
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.good.2"
+msgid "Uses very little power when it works with room light instead of a backlight"
+msgstr "백라이트 대신 방의 빛으로 작동할 때는 전력을 아주 조금 쓴다"
+
+#: hall-4/liquid-crystal
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.good.3"
+msgid "Lasts a long time"
+msgstr "오래간다"
+
+#: hall-4/liquid-crystal
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.bad.1"
+msgid "Shows black by blocking the backlight, so black is never fully dark"
+msgstr "백라이트를 막아서 검은색을 내므로, 검은색이 완전히 어둡지는 않다"
+
+#: hall-4/liquid-crystal
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.bad.2"
+msgid "Changes in contrast and colour when viewed from an angle"
+msgstr "비스듬히 보면 명암비와 색이 달라진다"
+
+#: hall-4/liquid-crystal
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.liquid-crystal.bad.3"
+msgid "Smears motion, because the liquid takes time to turn"
+msgstr "액체가 돌아서는 데 시간이 걸려서, 움직임이 번진다"
+
+#: hall-4/liquid-crystal
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.liquid-crystal.look"
+msgid "The model pulls the panel apart into its layers. From the back they are: the lamp, a polariser, the liquid crystal between glass, the colour filter and the second polariser. Look from the side to see the layers, then from the front, where they combine into a picture."
+msgstr "모델은 패널을 층층이 떼어 놓았습니다. 뒤에서부터 램프, 편광판, 유리 사이의 액정, 컬러 필터, 두 번째 편광판입니다. 옆에서 층들을 보고, 그런 다음 앞에서 보세요. 앞에서는 층들이 합쳐져 그림이 됩니다."
+
+#: hall-4/liquid-crystal
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.liquid-crystal.fact"
+msgid "The twist comes from rubbing. Traditionally, a thin plastic film on each glass plate is rubbed in one direction, at right angles to the other plate, and the molecules line up along the strokes. Why this works was debated for most of a century."
+msgstr "비틀림은 문지르는 데서 나옵니다. 전통적인 방법으로는, 유리판마다 입힌 얇은 플라스틱 막을 한 방향으로 문지르되 다른 판과는 직각이 되게 합니다. 그러면 분자들이 문지른 결을 따라 줄을 섭니다. 이것이 왜 통하는지는 거의 한 세기 동안 논쟁거리였습니다."
+
+#: hall-4/liquid-crystal
+#. People section: what Martin Schadt, Wolfgang Helfrich did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.1"
+msgid "Filed the patent for the twisted cell at Hoffmann-La Roche in Switzerland on 4 December 1970."
+msgstr "1970년 12월 4일, 스위스의 호프만 라 로슈에서 비틀린 셀의 특허를 출원했습니다."
+
+#: hall-4/liquid-crystal
+#. People section: what James Fergason did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.2"
+msgid "Filed a similar patent in the United States in 1971. The dispute over who came first was settled out of court."
+msgstr "1971년 미국에서 비슷한 특허를 출원했습니다. 누가 먼저였는가를 둘러싼 다툼은 법정 밖에서 마무리되었습니다."
+
+#: hall-4/liquid-crystal
+#. People section: what George Heilmeier did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.3"
+msgid "With a group at RCA Laboratories, he built liquid crystal displays in the 1960s that worked by scattering light. Its members included Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano and Lucian Barton."
+msgstr "RCA 연구소의 한 그룹과 함께, 1960년대에 빛을 산란시켜 작동하는 액정 디스플레이를 만들었습니다. 이 그룹에는 Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano, Lucian Barton이 있었습니다."
+
+#: hall-4/liquid-crystal
+#. People section: what Sivaramakrishna Chandrasekhar, B. K. Sadashiva, K. A. Suresh did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.4"
+msgid "In 1977 at the Raman Research Institute in Bangalore they found liquid crystals whose molecules are discs, not rods. Films of such liquid crystals later widened the angle a screen can be read from."
+msgstr "1977년 방갈로르의 라만 연구소에서, 분자가 막대가 아니라 원반 모양인 액정을 찾아냈습니다. 이런 액정으로 만든 막은 나중에 화면을 읽을 수 있는 각도를 넓혔습니다."
+
+#: hall-4/liquid-crystal
+#. People section: what Mohamed Atalla, Dawon Kahng did. The names stand above this line.
+msgctxt "piece.liquid-crystal.people.5"
+msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
+msgstr "컴퓨터 역사 박물관에 따르면 1959년 벨 연구소에서 MOS 트랜지스터를 만들었고, 1960년에 이를 발표했습니다. 셀마다 있는 박막 트랜지스터도 같은 원리로 작동합니다. 아탈라는 포트사이드에서, 강대원은 서울에서 태어났습니다."
+
+#: hall-4/liquid-crystal
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.liquid-crystal.view.front.label"
+msgid "Look straight on"
+msgstr "정면에서 똑바로 보기"
+
+#: hall-4/liquid-crystal
+#. Line shown while the visitor is at that place.
+msgctxt "piece.liquid-crystal.view.front.hint"
+msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
+msgstr "정면에서는 층들이 겹쳐 화면 하나가 됩니다. 레일에서처럼 옆에서 보면 흩어집니다."
+
+#: hall-4/liquid-crystal
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.liquid-crystal.view.layers.label"
+msgid "Go between the layers"
+msgstr "층 사이로 들어가기"
+
+#: hall-4/liquid-crystal
+#. Line shown while the visitor is at that place.
+msgctxt "piece.liquid-crystal.view.layers.hint"
+msgid "The crystal layer alone shows only grey. It sets how far each cell twists the light. The colour comes from the filter."
+msgstr "액정 층만으로는 회색밖에 보이지 않습니다. 이 층은 셀마다 빛을 얼마나 비틀지를 정합니다. 색은 필터에서 나옵니다."
+
+#: hall-4/liquid-crystal
+#. Caption of a picture or film from an archive.
+msgctxt "piece.liquid-crystal.media.patent-1.caption"
+msgid "The twisted cell, from James Fergason's patent of 1973. The second figure shows the two glass plates rubbed at right angles to each other. The third shows the cell between two polarisers, with light passing through."
+msgstr "비틀린 셀. 제임스 퍼거슨의 1973년 특허에서. 두 번째 그림은 서로 직각으로 문지른 유리판 두 장을 보여 줍니다. 세 번째 그림은 편광판 두 장 사이의 셀을 빛이 지나가는 모습입니다."
+
+#: hall-4/liquid-crystal
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.liquid-crystal.media.patent-1.alt"
+msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
+msgstr "선 그림: 전지에 배선된 셀의 단면, 엇갈린 방향으로 선을 그은 판 두 장, 광원 앞에서 원판 두 장 사이에 놓인 네모난 셀."
+
 #: hall-4/camera-obscura
 #. Name of a piece.
 msgctxt "piece.camera-obscura.name"
@@ -8446,480 +8470,6 @@ msgstr "구멍 가까이 가기"
 msgctxt "piece.camera-obscura.view.hole.hint"
 msgid "A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light."
 msgstr "황동 원판이 작은 구멍과 렌즈 사이를 돕니다. 렌즈 쪽 구멍이 더 넓어서 빛이 더 많이 들어옵니다."
-
-#: hall-4/shadow-play
-#. Name of a piece.
-msgctxt "piece.shadow-play.name"
-msgid "Shadow play"
-msgstr "그림자극"
-
-#: hall-4/shadow-play
-#. Other names the piece goes by.
-msgctxt "piece.shadow-play.aka"
-msgid "Shadow theatre, shadow puppets"
-msgstr "그림자 연극, 그림자 인형"
-
-#: hall-4/shadow-play
-#. The date of the piece, as its label gives it.
-msgctxt "piece.shadow-play.yearText"
-msgid "about 1000 CE or earlier"
-msgstr "서기 1000년경 또는 그 이전"
-
-#: hall-4/shadow-play
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.shadow-play.origin"
-msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
-msgstr "약 천 년 전 자와와 중국에 기록이 있습니다. 어디에서 시작되었는지, 그보다 얼마나 더 오래되었는지는 밝혀지지 않았습니다. 발명자는 알려져 있지 않습니다"
-
-#: hall-4/shadow-play
-#. Where this kind of display stands today.
-msgctxt "piece.shadow-play.statusNote"
-msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
-msgstr "오늘날에도 인도네시아, 중국, 튀르키예 등 여러 나라에서 공연됩니다. 유네스코는 와양, 중국 그림자극, 카라괴즈를 무형문화유산으로 등재했습니다."
-
-#: hall-4/shadow-play
-#. First sentence of the label.
-msgctxt "piece.shadow-play.lead"
-msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
-msgstr "램프가 천으로 된 막을 뒤에서 비추고, 그 사이에 든 납작한 인형이 관객이 보는 그림자를 드리웁니다."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 1 of 4.
-msgctxt "piece.shadow-play.how.1"
-msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
-msgstr "막은 틀에 팽팽하게 맨 얇은 천이고, 그 뒤에 등불 하나가 탑니다. 인형사는 막대에 단 납작한 인형을 등불과 천 사이에 듭니다. 인형이 빛을 가린 곳은 천이 어두운 채로 남고, 반대편의 관객은 그 윤곽을 봅니다. 인형에 뚫은 구멍은 빛을 통과시켜 눈이나 깃털이나 옷의 무늬를 밝은 선으로 그립니다."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 2 of 4.
-msgctxt "piece.shadow-play.how.2"
-msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
-msgstr "나머지는 거리가 합니다. 천에 바짝 댄 인형은 제 크기 그대로, 가장자리가 또렷한 그림자를 드리웁니다. 천에서 멀어질수록 그림자는 커집니다. 가장자리도 부드러워집니다. 불꽃은 점이 아니어서, 온전한 그림자 옆에 불꽃의 일부만 닿는 띠가 생기기 때문입니다. 불꽃은 움직이기도 하므로, 그림자는 결코 완전히 멈추지 않습니다."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 3 of 4.
-msgctxt "piece.shadow-play.how.3"
-msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
-msgstr "자와와 발리에서는 이 연극을 와양 쿨릿이라고 합니다. 인형은 물소 가죽에 구멍을 뚫고 색을 칠한 것이며, 달랑이라는 인형사 한 사람이 코코넛 기름 등불 아래에서 모든 인형을 놀립니다. 오늘날 등불은 대개 전등입니다. 중국의 인형은 가죽이나 종이를 오려 색을 입힌 것으로, 움직이는 관절이 열두 개에서 스물네 개 있습니다. 주인공 카라괴즈의 이름으로 불리는 튀르키예의 연극에서는 가죽을 빛이 비칠 때까지 다듬은 뒤 색을 입히므로, 그림자에도 색이 있습니다."
-
-#: hall-4/shadow-play
-#. How it works, paragraph 4 of 4.
-msgctxt "piece.shadow-play.how.4"
-msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
-msgstr "어디에서 시작되었고 얼마나 오래되었는지는 밝혀지지 않았습니다. 한 백과사전은 중국과 자와섬, 발리섬을 유력한 곳으로 꼽습니다. 다른 백과사전은 이천 년도 더 전의 인도, 또는 중앙아시아와 중국을 꼽습니다. 기록으로 남은 것은 그보다 뒤의 일입니다. 11세기 자와의 시에 가죽 그림자 인형이 묘사되어 있고, 중국에서 분명한 언급이 처음 나오는 것은 북송(960년부터 1127년) 때입니다. 아랍 그림자극에서 지금까지 전하는 가장 오래된 대본은 이븐 다니얄의 작품 세 편입니다. 그는 카이로에 정착했고 1311년경에 세상을 떠났습니다. 카라괴즈는 1512년부터 1520년까지 재위한 오스만 제국의 술탄 셀림 1세 앞에서, 이집트에서 처음 공연되었다고 전해집니다."
-
-#: hall-4/shadow-play
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.1"
-msgid "Needs only a lamp, a cloth and figures that one person can carry"
-msgstr "등불과 천, 그리고 한 사람이 들고 다닐 수 있는 인형만 있으면 된다"
-
-#: hall-4/shadow-play
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.2"
-msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
-msgstr "인형을 천과 등불 사이에서 움직이기만 하면 크기가 곧바로 바뀐다"
-
-#: hall-4/shadow-play
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.good.3"
-msgid "Lets one performer work a whole cast of figures"
-msgstr "연희자 한 사람이 등장하는 인형을 모두 놀릴 수 있다"
-
-#: hall-4/shadow-play
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.1"
-msgid "Shows outlines only: whatever is not cut through the figure is not seen"
-msgstr "윤곽만 보여 준다. 인형에 뚫어 놓지 않은 것은 보이지 않는다"
-
-#: hall-4/shadow-play
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.2"
-msgid "Needs darkness on the side of the audience"
-msgstr "관객 쪽이 어두워야 한다"
-
-#: hall-4/shadow-play
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.shadow-play.bad.3"
-msgid "Depends on a living performer, and has to compete with television and video for its audience"
-msgstr "살아 있는 연희자가 있어야 하고, 텔레비전이나 비디오와 관객을 두고 겨루어야 한다"
-
-#: hall-4/shadow-play
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "모델은 나무 틀에 맨 천 막과, 그 뒤에 매단 기름 등불을 보여 줍니다. 등불과 천 사이에는 막대에 단 납작한 인형 셋이 있습니다. 나무와 사슴과 새입니다. 나머지 인형들은 양쪽에 줄지어 기다리고, 인형 놀리는 이는 등불 아래에 앉아 있습니다. 앞에서는 인형의 그림자만 보입니다. 나무와 사슴은 천에 바짝 대어 있어서 그림자가 또렷합니다. 새는 천 가까이를 지나갔다가 등불 쪽으로 돌아옵니다. 그러면 새의 그림자가 크고 부드러워지고, 사슴이 고개를 듭니다. 그림자의 가장자리가 불꽃을 따라 떨리는 것을 보세요. 햇빛 때문에 그림자가 옅으면 햇빛을 끄세요. 그런 다음 인형 놀리는 이 옆에 앉기 버튼을 누르면, 구멍을 뚫고 색을 칠한 인형 자체를 볼 수 있습니다. 1분마다 아이리스가 닫히고, Lotte Reiniger를 추모하는 타이틀 카드가 나오고, 파란 빛 아래 검은 판지로 된 제2막이 펼쳐집니다. 그녀의 시대에 착색 필름은 밤을 그렇게 보여 주었습니다."
-
-#: hall-4/shadow-play
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.shadow-play.fact"
-msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
-msgstr "자와에서는 이 등불에 블렌총이라는 이름이 있고, 돌보는 사람도 따로 있습니다. 무대 조수가 불꽃을 살펴서 막의 그림자가 또렷하게 보이도록 합니다. 오늘날에는 많은 공연에서 전등이 그 자리를 대신합니다."
-
-#: hall-4/shadow-play
-#. People section: what Ibn Daniyal did. The names stand above this line.
-msgctxt "piece.shadow-play.people.1"
-msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
-msgstr "안과 의사. 1248년 모술에서 태어났습니다. 카이로에 정착해 그곳에서 그림자극 세 편을 썼습니다. Muqarnas에 실린 한 연구는 이것들을 그 시대의 극 가운데 글로 남아 전하는 유일한 작품이라고 부릅니다."
-
-#: hall-4/shadow-play
-#. People section: what François Dominique Séraphin did. The names stand above this line.
-msgctxt "piece.shadow-play.people.2"
-msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
-msgstr "베르사유에서 그림자 극장을 열었고, 1784년에 파리로 옮겼습니다. 다만 브리태니커는 그의 시작을 1776년 파리로 봅니다. 그의 프랑스 극은 상표명인 옹브르 시누아즈, 곧 중국 그림자라는 이름으로 광고되었습니다."
-
-#: hall-4/shadow-play
-#. People section: what Henri Rivière did. The names stand above this line.
-msgctxt "piece.shadow-play.people.3"
-msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
-msgstr "파리의 카바레 르 샤 누아르의 그림자극을 많게는 스무 명의 조수와 함께 만들었습니다. 이 카바레는 1885년부터 1896년 사이에 그림자극 45편을 올렸습니다. 1887년부터는 인형을 아연판으로 만들었습니다."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.4"
-msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
-msgstr "독일에서 현존하는 가장 오래된 장편 애니메이션 「아흐메드 왕자의 모험」(1926)을 연출했습니다. 인형은 검은 판지와 납으로 만들고 팔다리를 철사 경첩으로 이었습니다."
-
-#: hall-4/shadow-play
-#. People section: what Lotte Reiniger did. The names stand above this line.
-msgctxt "piece.shadow-play.people.5"
-msgid "The second act on this cloth is cut in her manner."
-msgstr "이 천의 제2막은 그녀의 방식으로 오려 낸 것입니다."
-
-#: hall-4/shadow-play
-#. People section: what Kara Walker did. The names stand above this line.
-msgctxt "piece.shadow-play.people.6"
-msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
-msgstr "미국의 미술가. 검은 종이를 오려 만든 실루엣으로 알려져 있습니다. 2004년부터, 막대에 달린 관절 있는 종이 인형을 손으로 움직여 미국 노예제의 이야기를 펼치는 영상 작품을 만들고 있습니다."
-
-#: hall-4/shadow-play
-#. Note under the People section.
-msgctxt "piece.shadow-play.note"
-msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
-msgstr "와양에도, 중국 그림자극에도, 카라괴즈에도 발명자의 기록은 없습니다. 자와에서는 이 기술이 인형사, 악사, 인형 제작자의 집안 안에서 전해져 왔습니다."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.audience.label"
-msgid "Sit with the audience"
-msgstr "관객과 함께 앉기"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.audience.hint"
-msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
-msgstr "이쪽에는 그림자만 옵니다. 천에 바짝 댄 인형은 작고 또렷합니다. 등불 가까이에서는 커지고 흐려집니다."
-
-#: hall-4/shadow-play
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shadow-play.view.behind.label"
-msgid "Sit by the puppeteer"
-msgstr "인형 놀리는 이 옆에 앉기"
-
-#: hall-4/shadow-play
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shadow-play.view.behind.hint"
-msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
-msgstr "관객의 일부는 이쪽에 앉아 인형 놀리는 이와 등불과 색칠한 인형들을 보았습니다."
-
-#: hall-4/magic-lantern
-#. Name of a piece.
-msgctxt "piece.magic-lantern.name"
-msgid "Magic lantern"
-msgstr "환등기"
-
-#: hall-4/magic-lantern
-#. Other names the piece goes by.
-msgctxt "piece.magic-lantern.aka"
-msgid "Laterna magica, lantern slide projector"
-msgstr "라테르나 마기카, 환등 슬라이드 영사기"
-
-#: hall-4/magic-lantern
-#. The date of the piece, as its label gives it.
-msgctxt "piece.magic-lantern.yearText"
-msgid "by 1659"
-msgstr "1659년까지"
-
-#: hall-4/magic-lantern
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.magic-lantern.origin"
-msgid "Christiaan Huygens, The Hague, by 1659. Shown and sold at courts across Europe by Thomas Rasmussen Walgensten in the 1660s"
-msgstr "크리스티안 하위헌스, 헤이그, 1659년까지. 1660년대에 토마스 라스무센 발겐스텐이 유럽 곳곳의 궁정에서 보여 주고 팔았다"
-
-#: hall-4/magic-lantern
-#. Where this kind of display stands today.
-msgctxt "piece.magic-lantern.statusNote"
-msgid "Gave way to cinema after 1895, though lanterns stayed in schools and churches for decades. Collectors and performers still give shows."
-msgstr "1895년 이후 영화에 자리를 내주었지만, 환등기는 수십 년 동안 학교와 교회에 남았습니다. 수집가와 상영자들은 지금도 상영회를 엽니다."
-
-#: hall-4/magic-lantern
-#. First sentence of the label.
-msgctxt "piece.magic-lantern.lead"
-msgid "A lamp, a picture painted on glass and a lens throw a large picture on the wall of a dark room."
-msgstr "램프와 유리에 그린 그림과 렌즈가 어두운 방의 벽에 큰 그림을 비춥니다."
-
-#: hall-4/magic-lantern
-#. How it works, paragraph 1 of 3.
-msgctxt "piece.magic-lantern.how.1"
-msgid "A lamp burns in a box with a chimney, in front of a curved mirror. Its light passes through a small picture painted on glass, slid in upside down, and the lens in the tube in front throws it on a wall or a sheet, enlarged and the right way up."
-msgstr "굴뚝이 달린 상자 안에서 굽은 거울 앞에 램프가 탑니다. 그 빛은 유리에 그린 작은 그림을 지나는데, 그림은 거꾸로 꽂혀 있고, 앞쪽 통의 렌즈가 그것을 벽이나 천 위에 크고 바로 선 모습으로 비춥니다."
-
-#: hall-4/magic-lantern
-#. How it works, paragraph 2 of 3.
-msgctxt "piece.magic-lantern.how.2"
-msgid "Slides with moving parts, worked by a lever or a crank, made figures move. Two lanterns aimed at one screen could fade one picture into the next, a show called dissolving views. Brighter lamps, from oil to limelight and the electric arc, let the picture grow to fill a hall."
-msgstr "레버나 손잡이로 움직이는 부품이 달린 슬라이드는 인물을 움직였습니다. 한 화면을 겨눈 환등기 두 대는 한 그림을 다음 그림으로 녹아들듯 바꿀 수 있었는데, 이를 디졸빙 뷰라고 불렀습니다. 기름에서 석회광, 전기 아크로 더 밝은 등이 나오면서 그림은 강당을 채울 만큼 커졌습니다."
-
-#: hall-4/magic-lantern
-#. How it works, paragraph 3 of 3.
-msgctxt "piece.magic-lantern.how.3"
-msgid "The oldest known record is a page of ten sketches by Christiaan Huygens of a skeleton taking off its skull, found among his papers of 1659 and marked for showing by convex glasses with the lamp. In the 1660s the Dane Thomas Rasmussen Walgensten showed lanterns at courts across Europe under the name laterna magica. Samuel Pepys bought one in London in 1666, and Athanasius Kircher printed a picture of one in 1671."
-msgstr "알려진 가장 오래된 기록은 크리스티안 하위헌스가 해골이 자기 두개골을 벗는 모습을 그린 열 장의 스케치가 담긴 종이 한 장입니다. 1659년 문서들 사이에서 발견되었고, 볼록 유리와 램프로 보여 주기 위한 것이라고 적혀 있었습니다. 1660년대에 덴마크 사람 토마스 라스무센 발겐스텐이 라테르나 마기카라는 이름으로 유럽 곳곳의 궁정에서 환등기를 보였습니다. 새뮤얼 피프스는 1666년 런던에서 한 대를 샀고, 아타나시우스 키르허는 1671년에 그 그림을 인쇄했습니다."
-
-#: hall-4/magic-lantern
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.good.1"
-msgid "Shows one large picture to a whole room"
-msgstr "방 안의 모두에게 큰 그림 한 장을 보인다"
-
-#: hall-4/magic-lantern
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.good.2"
-msgid "Needs only a lamp, a lens and painted glass"
-msgstr "램프와 렌즈와 그림 그린 유리만 있으면 된다"
-
-#: hall-4/magic-lantern
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.good.3"
-msgid "Shows anything an artist can paint small"
-msgstr "화가가 작게 그릴 수 있는 것은 무엇이든 비춘다"
-
-#: hall-4/magic-lantern
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.bad.1"
-msgid "Needs a dark room"
-msgstr "어두운 방이 필요하다"
-
-#: hall-4/magic-lantern
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.bad.2"
-msgid "Shows a still picture, unless the slide itself has moving parts"
-msgstr "슬라이드 자체에 움직이는 부품이 없으면 그림은 멈춰 있다"
-
-#: hall-4/magic-lantern
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.magic-lantern.bad.3"
-msgid "Was dim and small until brighter lamps came"
-msgstr "밝은 등이 나오기 전까지는 어둡고 작았다"
-
-#: hall-4/magic-lantern
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.magic-lantern.look"
-msgid "Switch the daylight off. The picture on the wall is the slide in the holder, painted upside down and made large and upright by the lens. Each minute a new slide is pushed in."
-msgstr "낮 조명을 끄세요. 벽의 그림은 틀 속의 슬라이드로, 거꾸로 그려진 것을 렌즈가 크고 바로 서게 만든 것입니다. 일 분마다 새 슬라이드가 밀려 들어갑니다."
-
-#: hall-4/magic-lantern
-#. People section: what Christiaan Huygens did. The names stand above this line.
-msgctxt "piece.magic-lantern.people.1"
-msgid "Drew ten sketches of a skeleton for a lantern show among papers of 1659, and built lanterns on request in the next few years. He thought the device frivolous."
-msgstr "1659년 문서들 사이에 환등 상영을 위한 해골 스케치 열 장을 그렸고, 그 뒤 몇 해 동안 주문을 받아 환등기를 만들었습니다. 그는 이 장치를 하찮게 여겼습니다."
-
-#: hall-4/magic-lantern
-#. People section: what Thomas Rasmussen Walgensten did. The names stand above this line.
-msgctxt "piece.magic-lantern.people.2"
-msgid "Danish mathematician who showed lanterns at courts across Europe in the 1660s, and the first known to call the device laterna magica, the Magic Lantern Society says."
-msgstr "1660년대에 유럽 곳곳의 궁정에서 환등기를 보인 덴마크 수학자로, 매직 랜턴 협회에 따르면 이 장치를 라테르나 마기카라고 부른 최초의 인물로 알려져 있습니다."
-
-#: hall-4/magic-lantern
-#. People section: what Athanasius Kircher did. The names stand above this line.
-msgctxt "piece.magic-lantern.people.3"
-msgid "Printed a picture of a projecting lantern in the second edition of his Ars Magna Lucis et Umbrae in 1671, and took credit for it."
-msgstr "1671년 『빛과 그림자의 위대한 기술』 제2판에 영사용 환등기 그림을 인쇄하고, 그 공을 자기 것으로 했습니다."
-
-#: hall-4/magic-lantern
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.magic-lantern.view.audience.label"
-msgid "Sit with the audience"
-msgstr "관객과 함께 앉기"
-
-#: hall-4/magic-lantern
-#. Line shown while the visitor is at that place.
-msgctxt "piece.magic-lantern.view.audience.hint"
-msgid "Behind the lantern, as a room full of people sat. Switch the daylight off: the picture needs a dark room."
-msgstr "환등기 뒤, 사람들로 가득 찬 방이 앉던 자리입니다. 낮 조명을 끄세요. 그림에는 어두운 방이 필요합니다."
-
-#: hall-4/magic-lantern
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.magic-lantern.view.slide.label"
-msgid "Go close to the slide"
-msgstr "슬라이드 가까이 가기"
-
-#: hall-4/magic-lantern
-#. Line shown while the visitor is at that place.
-msgctxt "piece.magic-lantern.view.slide.hint"
-msgid "The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet."
-msgstr "슬라이드는 작고 거꾸로 그려져 있습니다. 렌즈가 그것을 바로 세우고 천 위에 크게 비춥니다."
-
-#: hall-4/liquid-crystal
-#. Name of a piece.
-msgctxt "piece.liquid-crystal.name"
-msgid "Liquid crystal display"
-msgstr "액정 디스플레이"
-
-#: hall-4/liquid-crystal
-#. Other names the piece goes by.
-msgctxt "piece.liquid-crystal.aka"
-msgid "LCD, twisted nematic"
-msgstr "LCD, 트위스티드 네마틱"
-
-#: hall-4/liquid-crystal
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.liquid-crystal.origin"
-msgid "Martin Schadt and Wolfgang Helfrich, Hoffmann-La Roche, Switzerland. Patent filed 4 December 1970"
-msgstr "마르틴 샤트, 볼프강 헬프리히. 호프만 라 로슈, 스위스. 특허 출원일은 1970년 12월 4일"
-
-#: hall-4/liquid-crystal
-#. Where this kind of display stands today.
-msgctxt "piece.liquid-crystal.statusNote"
-msgid "In most monitors, televisions and instruments. Liquid crystal televisions overtook cathode ray tube televisions in worldwide sales at the end of 2007."
-msgstr "대부분의 모니터와 텔레비전, 계기에 쓰입니다. 액정 텔레비전은 2007년 말에 세계 판매량에서 브라운관 텔레비전을 앞질렀습니다."
-
-#: hall-4/liquid-crystal
-#. First sentence of the label.
-msgctxt "piece.liquid-crystal.lead"
-msgid "A thin layer of liquid crystal twists light, a voltage removes the twist, and two polarising filters turn that difference into bright and dark."
-msgstr "액정의 얇은 층이 빛을 비틀고, 전압이 그 비틀림을 없애며, 편광 필터 두 장이 그 차이를 밝음과 어둠으로 바꿉니다."
-
-#: hall-4/liquid-crystal
-#. How it works, paragraph 1 of 3.
-msgctxt "piece.liquid-crystal.how.1"
-msgid "The panel makes no light. The light comes from a lamp behind it, the backlight, or from the room. It first passes a polariser, a filter that lets through only light that vibrates in one direction. Next comes a thin layer of liquid crystal, a liquid whose molecules line up in order. Here they form a quarter-turn spiral that rotates the light."
-msgstr "패널은 빛을 내지 않습니다. 빛은 뒤에 있는 램프인 백라이트나 방에서 옵니다. 빛은 먼저 편광판을 지납니다. 편광판은 한 방향으로 진동하는 빛만 통과시키는 필터입니다. 다음은 액정의 얇은 층입니다. 액정은 분자들이 가지런히 줄을 서는 액체입니다. 여기서 분자들은 4분의 1바퀴의 나선을 이루어 빛을 돌려놓습니다."
-
-#: hall-4/liquid-crystal
-#. How it works, paragraph 2 of 3.
-msgctxt "piece.liquid-crystal.how.2"
-msgid "A second polariser, set crosswise to the first, lets only rotated light through. A voltage straightens the spiral. The light is then no longer rotated, and the second polariser blocks it."
-msgstr "첫 번째와 엇갈리게 놓은 두 번째 편광판은 돌아간 빛만 통과시킵니다. 전압을 걸면 나선이 곧게 펴집니다. 그러면 빛은 더는 돌아가지 않고, 두 번째 편광판이 그 빛을 막습니다."
-
-#: hall-4/liquid-crystal
-#. How it works, paragraph 3 of 3.
-msgctxt "piece.liquid-crystal.how.3"
-msgid "Colour comes from a red, green or blue filter over each cell. Everything else in a modern panel serves that one effect. The transistor (a tiny switch) behind every cell and the backlight make it faster and more even."
-msgstr "색은 셀마다 얹은 빨강, 초록, 파랑 필터에서 나옵니다. 현대의 패널에 있는 나머지는 모두 이 한 가지 효과를 위한 것입니다. 셀마다 뒤에 있는 트랜지스터(아주 작은 스위치)와 백라이트가 그것을 더 빠르고 더 고르게 만듭니다."
-
-#: hall-4/liquid-crystal
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.good.1"
-msgid "Is thin and cheap, and comes in every size"
-msgstr "얇고 싸며, 온갖 크기로 나온다"
-
-#: hall-4/liquid-crystal
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.good.2"
-msgid "Uses very little power when it works with room light instead of a backlight"
-msgstr "백라이트 대신 방의 빛으로 작동할 때는 전력을 아주 조금 쓴다"
-
-#: hall-4/liquid-crystal
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.good.3"
-msgid "Lasts a long time"
-msgstr "오래간다"
-
-#: hall-4/liquid-crystal
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.bad.1"
-msgid "Shows black by blocking the backlight, so black is never fully dark"
-msgstr "백라이트를 막아서 검은색을 내므로, 검은색이 완전히 어둡지는 않다"
-
-#: hall-4/liquid-crystal
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.bad.2"
-msgid "Changes in contrast and colour when viewed from an angle"
-msgstr "비스듬히 보면 명암비와 색이 달라진다"
-
-#: hall-4/liquid-crystal
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.liquid-crystal.bad.3"
-msgid "Smears motion, because the liquid takes time to turn"
-msgstr "액체가 돌아서는 데 시간이 걸려서, 움직임이 번진다"
-
-#: hall-4/liquid-crystal
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.liquid-crystal.look"
-msgid "The model pulls the panel apart into its layers. From the back they are: the lamp, a polariser, the liquid crystal between glass, the colour filter and the second polariser. Look from the side to see the layers, then from the front, where they combine into a picture."
-msgstr "모델은 패널을 층층이 떼어 놓았습니다. 뒤에서부터 램프, 편광판, 유리 사이의 액정, 컬러 필터, 두 번째 편광판입니다. 옆에서 층들을 보고, 그런 다음 앞에서 보세요. 앞에서는 층들이 합쳐져 그림이 됩니다."
-
-#: hall-4/liquid-crystal
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.liquid-crystal.fact"
-msgid "The twist comes from rubbing. Traditionally, a thin plastic film on each glass plate is rubbed in one direction, at right angles to the other plate, and the molecules line up along the strokes. Why this works was debated for most of a century."
-msgstr "비틀림은 문지르는 데서 나옵니다. 전통적인 방법으로는, 유리판마다 입힌 얇은 플라스틱 막을 한 방향으로 문지르되 다른 판과는 직각이 되게 합니다. 그러면 분자들이 문지른 결을 따라 줄을 섭니다. 이것이 왜 통하는지는 거의 한 세기 동안 논쟁거리였습니다."
-
-#: hall-4/liquid-crystal
-#. People section: what Martin Schadt, Wolfgang Helfrich did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.1"
-msgid "Filed the patent for the twisted cell at Hoffmann-La Roche in Switzerland on 4 December 1970."
-msgstr "1970년 12월 4일, 스위스의 호프만 라 로슈에서 비틀린 셀의 특허를 출원했습니다."
-
-#: hall-4/liquid-crystal
-#. People section: what James Fergason did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.2"
-msgid "Filed a similar patent in the United States in 1971. The dispute over who came first was settled out of court."
-msgstr "1971년 미국에서 비슷한 특허를 출원했습니다. 누가 먼저였는가를 둘러싼 다툼은 법정 밖에서 마무리되었습니다."
-
-#: hall-4/liquid-crystal
-#. People section: what George Heilmeier did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.3"
-msgid "With a group at RCA Laboratories, he built liquid crystal displays in the 1960s that worked by scattering light. Its members included Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano and Lucian Barton."
-msgstr "RCA 연구소의 한 그룹과 함께, 1960년대에 빛을 산란시켜 작동하는 액정 디스플레이를 만들었습니다. 이 그룹에는 Nunzio Luce, Louis Zanoni, Joel Goldmacher, Joseph Castellano, Lucian Barton이 있었습니다."
-
-#: hall-4/liquid-crystal
-#. People section: what Sivaramakrishna Chandrasekhar, B. K. Sadashiva, K. A. Suresh did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.4"
-msgid "In 1977 at the Raman Research Institute in Bangalore they found liquid crystals whose molecules are discs, not rods. Films of such liquid crystals later widened the angle a screen can be read from."
-msgstr "1977년 방갈로르의 라만 연구소에서, 분자가 막대가 아니라 원반 모양인 액정을 찾아냈습니다. 이런 액정으로 만든 막은 나중에 화면을 읽을 수 있는 각도를 넓혔습니다."
-
-#: hall-4/liquid-crystal
-#. People section: what Mohamed Atalla, Dawon Kahng did. The names stand above this line.
-msgctxt "piece.liquid-crystal.people.5"
-msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
-msgstr "컴퓨터 역사 박물관에 따르면 1959년 벨 연구소에서 MOS 트랜지스터를 만들었고, 1960년에 이를 발표했습니다. 셀마다 있는 박막 트랜지스터도 같은 원리로 작동합니다. 아탈라는 포트사이드에서, 강대원은 서울에서 태어났습니다."
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.front.label"
-msgid "Look straight on"
-msgstr "정면에서 똑바로 보기"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.front.hint"
-msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
-msgstr "정면에서는 층들이 겹쳐 화면 하나가 됩니다. 레일에서처럼 옆에서 보면 흩어집니다."
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.layers.label"
-msgid "Go between the layers"
-msgstr "층 사이로 들어가기"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.layers.hint"
-msgid "The crystal layer alone shows only grey. It sets how far each cell twists the light. The colour comes from the filter."
-msgstr "액정 층만으로는 회색밖에 보이지 않습니다. 이 층은 셀마다 빛을 얼마나 비틀지를 정합니다. 색은 필터에서 나옵니다."
-
-#: hall-4/liquid-crystal
-#. Caption of a picture or film from an archive.
-msgctxt "piece.liquid-crystal.media.patent-1.caption"
-msgid "The twisted cell, from James Fergason's patent of 1973. The second figure shows the two glass plates rubbed at right angles to each other. The third shows the cell between two polarisers, with light passing through."
-msgstr "비틀린 셀. 제임스 퍼거슨의 1973년 특허에서. 두 번째 그림은 서로 직각으로 문지른 유리판 두 장을 보여 줍니다. 세 번째 그림은 편광판 두 장 사이의 셀을 빛이 지나가는 모습입니다."
-
-#: hall-4/liquid-crystal
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.liquid-crystal.media.patent-1.alt"
-msgid "Line drawings: a cell in cross-section wired to a battery, two plates ruled with lines in crossed directions, and a square cell between two discs before a light source."
-msgstr "선 그림: 전지에 배선된 셀의 단면, 엇갈린 방향으로 선을 그은 판 두 장, 광원 앞에서 원판 두 장 사이에 놓인 네모난 셀."
 
 #: hall-4/hidden-lcd
 #. Name of a piece.
@@ -9293,6 +8843,180 @@ msgctxt "piece.micromirror.media.patent-1.alt"
 msgid "Three line drawings of one square plate with four small holes, joined to its frame at a corner: in perspective over a hollow, in cross-section, and from above."
 msgstr "작은 구멍 네 개가 뚫린 네모난 판을 그린 선 그림 세 개. 판은 한 모서리에서 틀과 이어져 있습니다. 우묵한 곳 위의 투시도, 단면도, 위에서 본 그림입니다."
 
+#: hall-4/shadow-play
+#. Name of a piece.
+msgctxt "piece.shadow-play.name"
+msgid "Shadow play"
+msgstr "그림자극"
+
+#: hall-4/shadow-play
+#. Other names the piece goes by.
+msgctxt "piece.shadow-play.aka"
+msgid "Shadow theatre, shadow puppets"
+msgstr "그림자 연극, 그림자 인형"
+
+#: hall-4/shadow-play
+#. The date of the piece, as its label gives it.
+msgctxt "piece.shadow-play.yearText"
+msgid "about 1000 CE or earlier"
+msgstr "서기 1000년경 또는 그 이전"
+
+#: hall-4/shadow-play
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.shadow-play.origin"
+msgid "Recorded in Java and in China about a thousand years ago. Where it began, and how much older it is, are not settled. No inventor is known"
+msgstr "약 천 년 전 자와와 중국에 기록이 있습니다. 어디에서 시작되었는지, 그보다 얼마나 더 오래되었는지는 밝혀지지 않았습니다. 발명자는 알려져 있지 않습니다"
+
+#: hall-4/shadow-play
+#. Where this kind of display stands today.
+msgctxt "piece.shadow-play.statusNote"
+msgid "Performed today in Indonesia, China, Türkiye and other countries. UNESCO lists wayang, Chinese shadow puppetry and Karagöz as intangible cultural heritage."
+msgstr "오늘날에도 인도네시아, 중국, 튀르키예 등 여러 나라에서 공연됩니다. 유네스코는 와양, 중국 그림자극, 카라괴즈를 무형문화유산으로 등재했습니다."
+
+#: hall-4/shadow-play
+#. First sentence of the label.
+msgctxt "piece.shadow-play.lead"
+msgid "A lamp shines on a cloth screen from behind, and flat figures held between the two cast the shadows that the audience watches."
+msgstr "램프가 천으로 된 막을 뒤에서 비추고, 그 사이에 든 납작한 인형이 관객이 보는 그림자를 드리웁니다."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 1 of 4.
+msgctxt "piece.shadow-play.how.1"
+msgid "The screen is thin cloth stretched in a frame, and one lamp burns behind it. The puppeteer holds flat figures on rods between the lamp and the cloth. Where a figure blocks the light the cloth stays dark, and the audience on the other side sees its outline. Holes cut through a figure let the light pass and draw an eye, a feather or the pattern of a garment as bright lines."
+msgstr "막은 틀에 팽팽하게 맨 얇은 천이고, 그 뒤에 등불 하나가 탑니다. 인형사는 막대에 단 납작한 인형을 등불과 천 사이에 듭니다. 인형이 빛을 가린 곳은 천이 어두운 채로 남고, 반대편의 관객은 그 윤곽을 봅니다. 인형에 뚫은 구멍은 빛을 통과시켜 눈이나 깃털이나 옷의 무늬를 밝은 선으로 그립니다."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 2 of 4.
+msgctxt "piece.shadow-play.how.2"
+msgid "Distance does the rest. A figure held against the cloth casts a shadow of its own size, with a sharp edge. The further it is from the cloth, the larger its shadow. The edge also goes soft, because a flame is not a point: beside the full shadow lies a band that part of the flame still reaches. A flame moves, too, so the shadows are never quite still."
+msgstr "나머지는 거리가 합니다. 천에 바짝 댄 인형은 제 크기 그대로, 가장자리가 또렷한 그림자를 드리웁니다. 천에서 멀어질수록 그림자는 커집니다. 가장자리도 부드러워집니다. 불꽃은 점이 아니어서, 온전한 그림자 옆에 불꽃의 일부만 닿는 띠가 생기기 때문입니다. 불꽃은 움직이기도 하므로, 그림자는 결코 완전히 멈추지 않습니다."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 3 of 4.
+msgctxt "piece.shadow-play.how.3"
+msgid "In Java and Bali the theatre is called wayang kulit. Its figures are of buffalo hide, pierced and painted, and one puppeteer, the dalang, works them all by a coconut oil lamp, today usually an electric one. Chinese figures are cut from leather or paper in colour, with twelve to twenty-four moving joints. In the Turkish theatre, named after its hero Karagöz, the hide is worked until light passes through it and is then coloured, so the shadows have colour."
+msgstr "자와와 발리에서는 이 연극을 와양 쿨릿이라고 합니다. 인형은 물소 가죽에 구멍을 뚫고 색을 칠한 것이며, 달랑이라는 인형사 한 사람이 코코넛 기름 등불 아래에서 모든 인형을 놀립니다. 오늘날 등불은 대개 전등입니다. 중국의 인형은 가죽이나 종이를 오려 색을 입힌 것으로, 움직이는 관절이 열두 개에서 스물네 개 있습니다. 주인공 카라괴즈의 이름으로 불리는 튀르키예의 연극에서는 가죽을 빛이 비칠 때까지 다듬은 뒤 색을 입히므로, 그림자에도 색이 있습니다."
+
+#: hall-4/shadow-play
+#. How it works, paragraph 4 of 4.
+msgctxt "piece.shadow-play.how.4"
+msgid "Where it began and how old it is are not settled. One encyclopedia names China and the islands of Java and Bali as the likely places. Another names India, or Central Asia and China, more than two thousand years ago. What is recorded is later. A Javanese poem of the eleventh century describes a leather shadow figure, and the first clear mention in China is from the Northern Song dynasty, 960 to 1127. The oldest texts that survive for the Arabic shadow theatre are three plays by Ibn Daniyal, who settled in Cairo and died about 1311. Karagöz is said to have been first played in Egypt for the Ottoman sultan Selim I, who reigned from 1512 to 1520."
+msgstr "어디에서 시작되었고 얼마나 오래되었는지는 밝혀지지 않았습니다. 한 백과사전은 중국과 자와섬, 발리섬을 유력한 곳으로 꼽습니다. 다른 백과사전은 이천 년도 더 전의 인도, 또는 중앙아시아와 중국을 꼽습니다. 기록으로 남은 것은 그보다 뒤의 일입니다. 11세기 자와의 시에 가죽 그림자 인형이 묘사되어 있고, 중국에서 분명한 언급이 처음 나오는 것은 북송(960년부터 1127년) 때입니다. 아랍 그림자극에서 지금까지 전하는 가장 오래된 대본은 이븐 다니얄의 작품 세 편입니다. 그는 카이로에 정착했고 1311년경에 세상을 떠났습니다. 카라괴즈는 1512년부터 1520년까지 재위한 오스만 제국의 술탄 셀림 1세 앞에서, 이집트에서 처음 공연되었다고 전해집니다."
+
+#: hall-4/shadow-play
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.1"
+msgid "Needs only a lamp, a cloth and figures that one person can carry"
+msgstr "등불과 천, 그리고 한 사람이 들고 다닐 수 있는 인형만 있으면 된다"
+
+#: hall-4/shadow-play
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.2"
+msgid "Changes the size of a figure in a moment, by moving it between the cloth and the lamp"
+msgstr "인형을 천과 등불 사이에서 움직이기만 하면 크기가 곧바로 바뀐다"
+
+#: hall-4/shadow-play
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.good.3"
+msgid "Lets one performer work a whole cast of figures"
+msgstr "연희자 한 사람이 등장하는 인형을 모두 놀릴 수 있다"
+
+#: hall-4/shadow-play
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.1"
+msgid "Shows outlines only: whatever is not cut through the figure is not seen"
+msgstr "윤곽만 보여 준다. 인형에 뚫어 놓지 않은 것은 보이지 않는다"
+
+#: hall-4/shadow-play
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.2"
+msgid "Needs darkness on the side of the audience"
+msgstr "관객 쪽이 어두워야 한다"
+
+#: hall-4/shadow-play
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.shadow-play.bad.3"
+msgid "Depends on a living performer, and has to compete with television and video for its audience"
+msgstr "살아 있는 연희자가 있어야 하고, 텔레비전이나 비디오와 관객을 두고 겨루어야 한다"
+
+#: hall-4/shadow-play
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.shadow-play.look"
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "모델은 나무 틀에 맨 천 막과, 그 뒤에 매단 기름 등불을 보여 줍니다. 등불과 천 사이에는 막대에 단 납작한 인형 셋이 있습니다. 나무와 사슴과 새입니다. 나머지 인형들은 양쪽에 줄지어 기다리고, 인형 놀리는 이는 등불 아래에 앉아 있습니다. 앞에서는 인형의 그림자만 보입니다. 나무와 사슴은 천에 바짝 대어 있어서 그림자가 또렷합니다. 새는 천 가까이를 지나갔다가 등불 쪽으로 돌아옵니다. 그러면 새의 그림자가 크고 부드러워지고, 사슴이 고개를 듭니다. 그림자의 가장자리가 불꽃을 따라 떨리는 것을 보세요. 햇빛 때문에 그림자가 옅으면 햇빛을 끄세요. 그런 다음 인형 놀리는 이 옆에 앉기 버튼을 누르면, 구멍을 뚫고 색을 칠한 인형 자체를 볼 수 있습니다. 1분마다 아이리스가 닫히고, Lotte Reiniger를 추모하는 타이틀 카드가 나오고, 파란 빛 아래 검은 판지로 된 제2막이 펼쳐집니다. 그녀의 시대에 착색 필름은 밤을 그렇게 보여 주었습니다."
+
+#: hall-4/shadow-play
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.shadow-play.fact"
+msgid "In Java the lamp has a name of its own, the blencong, and a keeper of its own: a stage assistant tends the flame so that the shadows on the screen stay clear. In many performances today electric light has taken its place."
+msgstr "자와에서는 이 등불에 블렌총이라는 이름이 있고, 돌보는 사람도 따로 있습니다. 무대 조수가 불꽃을 살펴서 막의 그림자가 또렷하게 보이도록 합니다. 오늘날에는 많은 공연에서 전등이 그 자리를 대신합니다."
+
+#: hall-4/shadow-play
+#. People section: what Ibn Daniyal did. The names stand above this line.
+msgctxt "piece.shadow-play.people.1"
+msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
+msgstr "안과 의사. 1248년 모술에서 태어났습니다. 카이로에 정착해 그곳에서 그림자극 세 편을 썼습니다. Muqarnas에 실린 한 연구는 이것들을 그 시대의 극 가운데 글로 남아 전하는 유일한 작품이라고 부릅니다."
+
+#: hall-4/shadow-play
+#. People section: what François Dominique Séraphin did. The names stand above this line.
+msgctxt "piece.shadow-play.people.2"
+msgid "Opened a shadow theatre at Versailles and moved it to Paris in 1784, though Britannica starts him in Paris in 1776. His French plays were billed as ombres chinoises, Chinese shadows, a trade name."
+msgstr "베르사유에서 그림자 극장을 열었고, 1784년에 파리로 옮겼습니다. 다만 브리태니커는 그의 시작을 1776년 파리로 봅니다. 그의 프랑스 극은 상표명인 옹브르 시누아즈, 곧 중국 그림자라는 이름으로 광고되었습니다."
+
+#: hall-4/shadow-play
+#. People section: what Henri Rivière did. The names stand above this line.
+msgctxt "piece.shadow-play.people.3"
+msgid "Worked with up to twenty assistants on the shadow plays of the cabaret Le Chat Noir in Paris, which staged 45 of them between 1885 and 1896. From 1887 the figures were of zinc."
+msgstr "파리의 카바레 르 샤 누아르의 그림자극을 많게는 스무 명의 조수와 함께 만들었습니다. 이 카바레는 1885년부터 1896년 사이에 그림자극 45편을 올렸습니다. 1887년부터는 인형을 아연판으로 만들었습니다."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.4"
+msgid "In Germany she directed The Adventures of Prince Achmed (1926), the oldest surviving animated feature, using figures of black card and lead with wire-hinged limbs."
+msgstr "독일에서 현존하는 가장 오래된 장편 애니메이션 「아흐메드 왕자의 모험」(1926)을 연출했습니다. 인형은 검은 판지와 납으로 만들고 팔다리를 철사 경첩으로 이었습니다."
+
+#: hall-4/shadow-play
+#. People section: what Lotte Reiniger did. The names stand above this line.
+msgctxt "piece.shadow-play.people.5"
+msgid "The second act on this cloth is cut in her manner."
+msgstr "이 천의 제2막은 그녀의 방식으로 오려 낸 것입니다."
+
+#: hall-4/shadow-play
+#. People section: what Kara Walker did. The names stand above this line.
+msgctxt "piece.shadow-play.people.6"
+msgid "American artist, known for silhouettes cut from black paper. Since 2004 she has made films in which jointed paper puppets, worked by hand on sticks, play out stories of slavery in America."
+msgstr "미국의 미술가. 검은 종이를 오려 만든 실루엣으로 알려져 있습니다. 2004년부터, 막대에 달린 관절 있는 종이 인형을 손으로 움직여 미국 노예제의 이야기를 펼치는 영상 작품을 만들고 있습니다."
+
+#: hall-4/shadow-play
+#. Note under the People section.
+msgctxt "piece.shadow-play.note"
+msgid "No inventor is recorded for wayang, for the Chinese shadow theatre or for Karagöz. In Java the craft has been handed down within families of puppeteers, musicians and puppet makers."
+msgstr "와양에도, 중국 그림자극에도, 카라괴즈에도 발명자의 기록은 없습니다. 자와에서는 이 기술이 인형사, 악사, 인형 제작자의 집안 안에서 전해져 왔습니다."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.audience.label"
+msgid "Sit with the audience"
+msgstr "관객과 함께 앉기"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.audience.hint"
+msgid "Only shadows reach this side. Held against the cloth, a figure is small and sharp. Out by the lamp it grows and blurs."
+msgstr "이쪽에는 그림자만 옵니다. 천에 바짝 댄 인형은 작고 또렷합니다. 등불 가까이에서는 커지고 흐려집니다."
+
+#: hall-4/shadow-play
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.shadow-play.view.behind.label"
+msgid "Sit by the puppeteer"
+msgstr "인형 놀리는 이 옆에 앉기"
+
+#: hall-4/shadow-play
+#. Line shown while the visitor is at that place.
+msgctxt "piece.shadow-play.view.behind.hint"
+msgid "Some of the audience sat on this side, watching the puppeteer, the lamp and the painted figures."
+msgstr "관객의 일부는 이쪽에 앉아 인형 놀리는 이와 등불과 색칠한 인형들을 보았습니다."
+
 #: hall-4/lcos
 #. Name of a piece.
 msgctxt "piece.lcos.name"
@@ -9418,168 +9142,6 @@ msgstr "휴스 액정 라이트 밸브의 단면. 1974년 특허에서. 한쪽�
 msgctxt "piece.lcos.media.patent-1.alt"
 msgid "Cross-section of a thick sandwich of hatched layers round a central fluid layer. Arrows point in from the right, and double-headed arrows stand on the left."
 msgstr "가운데의 액체 층을 빗금 친 층들이 두껍게 감싼 단면도. 오른쪽에서 화살표들이 안쪽을 가리키고, 왼쪽에는 양쪽 화살표가 서 있습니다."
-
-#: hall-4/eidophor
-#. Name of a piece.
-msgctxt "piece.eidophor.name"
-msgid "Eidophor"
-msgstr "아이도포르"
-
-#: hall-4/eidophor
-#. Other names the piece goes by.
-msgctxt "piece.eidophor.aka"
-msgid "Oil film projector"
-msgstr "유막 프로젝터"
-
-#: hall-4/eidophor
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.eidophor.origin"
-msgid "Fritz Fischer, ETH Zurich, Switzerland. First prototype running in 1944"
-msgstr "프리츠 피셔, 취리히 연방 공과대학교, 스위스. 1944년 첫 시제품 가동"
-
-#: hall-4/eidophor
-#. Where this kind of display stands today.
-msgctxt "piece.eidophor.statusNote"
-msgid "Used for arena screens and control rooms until liquid crystal and micromirror projectors replaced it in the 1990s."
-msgstr "경기장의 대형 화면과 관제실에서 쓰이다가, 1990년대에 액정과 마이크로미러 프로젝터로 바뀌었습니다."
-
-#: hall-4/eidophor
-#. First sentence of the label.
-msgctxt "piece.eidophor.lead"
-msgid "The Eidophor, a television projector bright enough for a cinema screen, used an electron beam to write ripples into a film of oil."
-msgstr "영화관 스크린에 쓸 만큼 밝은 텔레비전 프로젝터인 아이도포르는, 전자 빔으로 기름 막에 잔물결을 썼습니다."
-
-#: hall-4/eidophor
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.eidophor.how.1"
-msgid "A powerful lamp shines onto a grille of mirrored bars. The bars reflect the light down onto a slowly turning mirror with a thin coat of oil. If the oil is smooth, the light returns straight to the bars and never leaves the machine."
-msgstr "강한 램프가 거울 막대를 늘어놓은 격자를 비춥니다. 막대는 빛을 아래로, 기름을 얇게 입히고 천천히 도는 거울 위로 반사합니다. 기름이 매끄러우면 빛은 곧장 막대로 돌아가고, 기계 밖으로 나가지 못합니다."
-
-#: hall-4/eidophor
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.eidophor.how.2"
-msgid "An electron beam scans the oil and leaves a pattern of electric charge, which ripples the surface. Rippled oil bends the light slightly. On its way back, that light passes between the bars, through the lens and onto the screen. The deeper the ripple, the brighter the spot."
-msgstr "전자 빔이 기름을 주사하며 전하의 무늬를 남기고, 그 무늬가 표면에 잔물결을 일으킵니다. 물결친 기름은 빛을 살짝 꺾습니다. 그 빛은 돌아가는 길에 막대 사이를 빠져나가, 렌즈를 지나 스크린에 닿습니다. 물결이 깊을수록 그 점은 더 밝습니다."
-
-#: hall-4/eidophor
-#. What it is good at, point 1 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.1"
-msgid "Takes its brightness from a lamp, not a glowing tube, which is enough for a cinema or a stadium"
-msgstr "밝기를 빛나는 관이 아니라 램프에서 얻으므로, 영화관이나 경기장에도 충분하다"
-
-#: hall-4/eidophor
-#. What it is good at, point 2 of 2. No full stop at the end.
-msgctxt "piece.eidophor.good.2"
-msgid "Was decades ahead of any alternative for large-screen video"
-msgstr "대형 화면 영상에서는 다른 어떤 방식보다 수십 년 앞서 있었다"
-
-#: hall-4/eidophor
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.1"
-msgid "Was the size of a wardrobe and needed a vacuum pump"
-msgstr "옷장만 한 크기였고 진공 펌프가 필요했다"
-
-#: hall-4/eidophor
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.2"
-msgid "Needed engineers to set it up, and industrial three-phase power"
-msgstr "설치하려면 기술자가, 전원으로는 산업용 삼상 전력이 필요했다"
-
-#: hall-4/eidophor
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.eidophor.bad.3"
-msgid "Showed any dust or contamination in the oil on the screen"
-msgstr "기름 속의 먼지나 오염이 그대로 스크린에 비쳤다"
-
-#: hall-4/eidophor
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.eidophor.look"
-msgid "The model shows the machine with its panels off. Follow the light from the lamp house at the left across to the bars. It goes down to the dish of oil, which turns under a glass bell, and back up through the lens. The top mirror then sends it to the small screen."
-msgstr "모델은 덮개를 벗긴 기계를 보여 줍니다. 왼쪽의 램프 함에서 막대까지 빛을 따라가 보세요. 빛은 유리 덮개 아래에서 도는 기름 접시까지 내려갔다가, 렌즈를 지나 다시 올라옵니다. 그러면 위의 거울이 그 빛을 작은 스크린으로 보냅니다."
-
-#: hall-4/eidophor
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.eidophor.fact"
-msgid "Three Eidophors worked behind the big screens of the Apollo Mission Control room in Houston. NASA describes them as the main means of putting video on the large screen in front of the flight controllers."
-msgstr "휴스턴의 아폴로 임무 관제실에서는 대형 스크린 뒤에서 아이도포르 세 대가 일했습니다. NASA는 이것을, 비행 관제사들 앞의 큰 화면에 영상을 올리는 주된 수단이었다고 설명합니다."
-
-#: hall-4/eidophor
-#. People section: what Fritz Fischer did. The names stand above this line.
-msgctxt "piece.eidophor.people.1"
-msgid "Applied for a patent on the projector at ETH Zurich in November 1939. An account of 1953 has the first prototype running in 1944."
-msgstr "1939년 11월 취리히 연방 공과대학교에서 이 프로젝터의 특허를 출원했습니다. 1953년의 한 기록에 따르면 첫 시제품은 1944년에 가동되었습니다."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "스크린 보기"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "관객이 본 것은 이것뿐이었습니다. 큰 강당에 충분할 만큼 밝은 텔레비전 영상입니다."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.oil.label"
-msgid "Go close to the oil"
-msgstr "기름 가까이 가기"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.oil.hint"
-msgid "A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars."
-msgstr "도는 거울 위의 기름 막입니다. 전자 빔이 거기에 오목한 자국을 내고, 그 자국에서 꺾인 빛만 막대 사이를 지나갑니다."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.prototype.caption"
-msgid "The second prototype of the Eidophor large-screen television projector, about 1948. The ETH library's record lists the picture tube, the Eidophor cassette, the schlieren optics, a high-vacuum pump and a cooling machine."
-msgstr "대형 화면 텔레비전 프로젝터 아이도포르의 두 번째 시제품, 1948년경. 취리히 연방 공과대학교 도서관의 기록에는 수상관, 아이도포르 카세트, 슐리렌 광학계, 고진공 펌프, 냉각기가 적혀 있습니다."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.prototype.alt"
-msgid "Black and white photograph of a machine filling a room: racks of electronics at the left, pipes, pumps and gauges at the right, a tall column in the middle."
-msgstr "방을 가득 채운 기계를 찍은 흑백 사진. 왼쪽에 전자 장비 선반, 오른쪽에 배관과 펌프와 계기, 가운데에 높은 기둥이 있습니다."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.mission-control.caption"
-msgid "Mission control in Houston on 22 July 1969, during the return of Apollo 11. The file page identifies the large picture at the front of the room as an Eidophor display."
-msgstr "1969년 7월 22일, 아폴로 11호가 돌아오는 동안의 휴스턴 임무 관제실. 파일 페이지는 방 앞쪽의 큰 그림을 아이도포르 화면이라고 밝힙니다."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.mission-control.alt"
-msgid "A dim control room. Flight controllers seen from behind sit at consoles with small screens, facing a wall where a large projected picture shows figures on the Moon."
-msgstr "어둑한 관제실. 뒷모습이 보이는 비행 관제사들이 작은 화면이 달린 콘솔 앞에 앉아, 벽을 향해 있습니다. 벽에는 달 위의 사람 모습을 비춘 큰 투사 영상이 있습니다."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.machine.caption"
-msgid "An Eidophor projector with its power supply and its projection lens, seen from the side. One panel is open on the works inside."
-msgstr "전원 장치와 투사 렌즈를 갖춘 아이도포르 프로젝터를 옆에서 본 모습. 덮개 하나가 열려 있어 안의 기구가 보입니다."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.machine.alt"
-msgid "A tall blue-grey cabinet marked Eidophor, with a control panel of switches and meters, an open compartment, and a large black lens barrel at floor level."
-msgstr "Eidophor라고 적힌 키 큰 청회색 함. 스위치와 계기가 달린 조작반, 열린 칸, 바닥 높이에 달린 크고 검은 렌즈 통이 있습니다."
-
-#: hall-4/eidophor
-#. Caption of a picture or film from an archive.
-msgctxt "piece.eidophor.media.patent-1.caption"
-msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
-msgstr "아이도포르. 프리츠 피셔의 1945년 미국 특허에서. 전자 빔이 도는 판에 실려 가는 액체 막에 쓰고, 램프의 빛이 그 막을 지나 스크린으로 갑니다."
-
-#: hall-4/eidophor
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.eidophor.media.patent-1.alt"
-msgid "Line drawings: a glass vessel with two angled electron guns over a round dish, a light path rising through it to a mirror and a screen, and a turntable."
-msgstr "선 그림: 둥근 접시 위로 비스듬한 전자총 두 개가 있는 유리 용기, 그것을 지나 거울과 스크린으로 올라가는 빛의 길, 그리고 회전판."
 
 #: hall-4/scanned-laser
 #. Name of a piece.
@@ -10949,138 +10511,6 @@ msgctxt "piece.photochromic-paint.view.study.hint"
 msgid "The beam darkens one column of paint at a time, then moves on."
 msgstr "빛줄기가 페인트를 한 열씩 어둡게 만듭니다."
 
-#: hall-6/peppers-ghost
-#. Name of a piece.
-msgctxt "piece.peppers-ghost.name"
-msgid "Pepper's ghost"
-msgstr "페퍼의 유령"
-
-#: hall-6/peppers-ghost
-#. Who made it first, and where. No full stop at the end.
-msgctxt "piece.peppers-ghost.origin"
-msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
-msgstr "헨리 더크스, 존 헨리 페퍼. 런던 왕립 폴리테크닉"
-
-#: hall-6/peppers-ghost
-#. Where this kind of display stands today.
-msgctxt "piece.peppers-ghost.statusNote"
-msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
-msgstr "테마파크, 박물관, 프롬프터에 쓰이고, 홀로그램이라고 광고하는 공연에도 쓰입니다."
-
-#: hall-6/peppers-ghost
-#. First sentence of the label.
-msgctxt "piece.peppers-ghost.lead"
-msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
-msgstr "비스듬히 세운 유리판이, 관객이 직접 볼 수 없는 밝은 무언가를 비춥니다."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 1 of 2.
-msgctxt "piece.peppers-ghost.how.1"
-msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
-msgstr "유리는 빛의 대부분을 통과시키고 조금만 반사합니다. 크고 깨끗한 유리판 한 장을 어둑한 무대를 가로질러 비스듬히 세웁니다. 램프가 아래나 옆에 숨은 인물을 비춥니다. 관객은 유리 너머로 무대를 봅니다. 동시에 숨은 인물의 희미한 반사도 보게 되고, 그 인물은 가구 사이에 서 있는 것처럼 보입니다."
-
-#: hall-6/peppers-ghost
-#. How it works, paragraph 2 of 2.
-msgctxt "piece.peppers-ghost.how.2"
-msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
-msgstr "이 효과는 16세기에 기록되었습니다. 더크스는 1858년부터 극장용 방식을 개발했습니다. 페퍼가 그것을 고쳐 만들었고, 본인의 말에 따르면 1862년 크리스마스 직전에 초대한 친구들에게 처음 선보였습니다. 두 사람은 이듬해에 특허를 받았습니다. 오늘날의 무대 공연은 숨은 배우 대신 영상 화면을, 유리 대신 팽팽하게 당긴 필름을 씁니다."
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.1"
-msgid "Shows a bright, full-colour figure that seems to stand in real space"
-msgstr "실제 공간에 서 있는 듯한, 밝은 컬러의 인물을 보여 준다"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.2"
-msgid "Needs no special glasses, and a whole audience can see it"
-msgstr "특수 안경이 필요 없고, 관객 전체가 볼 수 있다"
-
-#: hall-6/peppers-ghost
-#. What it is good at, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.good.3"
-msgid "Mixes with real actors and scenery"
-msgstr "실제 배우와 무대 장치와 어우러진다"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 1 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.1"
-msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
-msgstr "정해진 한 깊이에 있는 평평한 반사일 뿐, 입체 영상이 아니다"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 2 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.2"
-msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
-msgstr "어두운 무대와 숨긴 밝은 공간, 그리고 관객이 무엇을 볼 수 있는지에 대한 세심한 통제가 필요하다"
-
-#: hall-6/peppers-ghost
-#. Where it fails, point 3 of 3. No full stop at the end.
-msgctxt "piece.peppers-ghost.bad.3"
-msgid "Is not a hologram, although concerts that use it are advertised as holograms"
-msgstr "이것을 쓰는 공연이 홀로그램이라고 광고되지만, 홀로그램이 아니다"
-
-#: hall-6/peppers-ghost
-#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
-msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "자리에 앉기 버튼을 누르면 객석에 앉습니다. 창백한 인물이 무대를 걷고, 그 몸 너머로 의자가 비쳐 보입니다. 머리를 움직여 보세요. 인물은 진짜 거울상처럼 제자리를 지키고, 유리의 가장자리에서 끊깁니다. 그런 다음 구덩이 들여다보기 버튼을 누르세요. 진짜 인물은 거기, 기울어진 유리 아래에서, 라임라이트라는 밝은 무대 조명을 받으며 누워 있습니다."
-
-#: hall-6/peppers-ghost
-#. A short story about the piece, under the heading Worth knowing.
-msgctxt "piece.peppers-ghost.fact"
-msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
-msgstr "페퍼는, 무대 뒤로 안내받은 마이클 패러데이조차 유령이 어떻게 만들어지는지 모르겠다고 말했다고 썼습니다. 페퍼가 패러데이의 손을 커다란 유리판 한 장에 대어 주자, 그제야 패러데이는 알겠다고 말했습니다."
-
-#: hall-6/peppers-ghost
-#. People section: what Henry Dircks did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.1"
-msgid "Engineer who devised the illusion."
-msgstr "이 착시를 고안한 기술자."
-
-#: hall-6/peppers-ghost
-#. People section: what John Henry Pepper did. The names stand above this line.
-msgctxt "piece.peppers-ghost.people.2"
-msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
-msgstr "런던의 왕립 폴리테크닉에서 이것을 무대에 올렸고, 여기에 그의 이름이 붙었습니다. 본인의 말에 따르면 첫 공연은 1862년 크리스마스 직전이었습니다."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.seat.label"
-msgid "Sit down"
-msgstr "자리에 앉기"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.seat.hint"
-msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
-msgstr "고개를 움직여 보세요. 형상은 거울에 비친 모습처럼 가구들 사이에서 제자리를 지킵니다."
-
-#: hall-6/peppers-ghost
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.peppers-ghost.view.pit.label"
-msgid "Look into the pit"
-msgstr "구덩이 들여다보기"
-
-#: hall-6/peppers-ghost
-#. Line shown while the visitor is at that place.
-msgctxt "piece.peppers-ghost.view.pit.hint"
-msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
-msgstr "무대 앞 가장자리 아래에 불 밝힌 인물이 누워 있습니다. 기울어진 유리가 그것을 비추어, 인물이 무대에 서 있는 것처럼 보입니다."
-
-#: hall-6/peppers-ghost
-#. Caption of a picture or film from an archive.
-msgctxt "piece.peppers-ghost.media.stage-1865.caption"
-msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
-msgstr "페퍼의 유령을 위한 무대 배치. 르 몽드 일뤼스트레 1865년 1월 21일 자에서. 무대 아래에서 램프를 받는 흰옷의 인물이 비스듬한 유리판에 비쳐, 배우 옆에 나타납니다."
-
-#: hall-6/peppers-ghost
-#. The same picture described for someone who cannot see it.
-msgctxt "piece.peppers-ghost.media.stage-1865.alt"
-msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
-msgstr "단면으로 그린 판화: 관객, 비스듬한 유리판, 무대 위에서 창백한 인물과 마주한 배우, 그리고 무대 아래에서 천을 두른 인물에게 등불을 겨눈 남자."
-
 #: hall-6/lancework
 #. Name of a piece.
 msgctxt "piece.lancework.name"
@@ -11482,6 +10912,138 @@ msgstr "포그 스크린의 원리. 카리 팔로부오리와 이스모 라콜�
 msgctxt "piece.fog-screen.media.patent-1.alt"
 msgid "Perspective line drawing: a flat dotted sheet stretched between two box shapes inside an outlined slab, with a small lamp shape above sending rays toward it."
 msgstr "선으로 그린 투시도: 윤곽만 그린 판 안에서, 점선으로 된 평평한 막이 상자 모양 두 개 사이에 걸려 있고, 위의 작은 램프 모양에서 광선이 그쪽으로 향합니다."
+
+#: hall-6/peppers-ghost
+#. Name of a piece.
+msgctxt "piece.peppers-ghost.name"
+msgid "Pepper's ghost"
+msgstr "페퍼의 유령"
+
+#: hall-6/peppers-ghost
+#. Who made it first, and where. No full stop at the end.
+msgctxt "piece.peppers-ghost.origin"
+msgid "Henry Dircks and John Henry Pepper, Royal Polytechnic Institution, London"
+msgstr "헨리 더크스, 존 헨리 페퍼. 런던 왕립 폴리테크닉"
+
+#: hall-6/peppers-ghost
+#. Where this kind of display stands today.
+msgctxt "piece.peppers-ghost.statusNote"
+msgid "Used in theme parks, museums and teleprompters, and in concerts that are advertised as holograms."
+msgstr "테마파크, 박물관, 프롬프터에 쓰이고, 홀로그램이라고 광고하는 공연에도 쓰입니다."
+
+#: hall-6/peppers-ghost
+#. First sentence of the label.
+msgctxt "piece.peppers-ghost.lead"
+msgid "A tilted sheet of glass reflects something bright that the audience cannot see directly."
+msgstr "비스듬히 세운 유리판이, 관객이 직접 볼 수 없는 밝은 무언가를 비춥니다."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 1 of 2.
+msgctxt "piece.peppers-ghost.how.1"
+msgid "Glass lets most light through and reflects a little. A large, clean sheet of glass stands across a dim stage at a tilt. A lamp lights a figure that is hidden below or to the side. The audience looks through the glass at the stage. It also sees the faint reflection of the hidden figure, which seems to stand among the furniture."
+msgstr "유리는 빛의 대부분을 통과시키고 조금만 반사합니다. 크고 깨끗한 유리판 한 장을 어둑한 무대를 가로질러 비스듬히 세웁니다. 램프가 아래나 옆에 숨은 인물을 비춥니다. 관객은 유리 너머로 무대를 봅니다. 동시에 숨은 인물의 희미한 반사도 보게 되고, 그 인물은 가구 사이에 서 있는 것처럼 보입니다."
+
+#: hall-6/peppers-ghost
+#. How it works, paragraph 2 of 2.
+msgctxt "piece.peppers-ghost.how.2"
+msgid "The effect was described in the 1500s. Dircks developed a version for the theatre from 1858. Pepper adapted it and, by his own account, first showed it to invited friends just before Christmas 1862. The two men patented it the following year. The stage shows of today replace the hidden actor with a video screen and the glass with stretched film."
+msgstr "이 효과는 16세기에 기록되었습니다. 더크스는 1858년부터 극장용 방식을 개발했습니다. 페퍼가 그것을 고쳐 만들었고, 본인의 말에 따르면 1862년 크리스마스 직전에 초대한 친구들에게 처음 선보였습니다. 두 사람은 이듬해에 특허를 받았습니다. 오늘날의 무대 공연은 숨은 배우 대신 영상 화면을, 유리 대신 팽팽하게 당긴 필름을 씁니다."
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.1"
+msgid "Shows a bright, full-colour figure that seems to stand in real space"
+msgstr "실제 공간에 서 있는 듯한, 밝은 컬러의 인물을 보여 준다"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.2"
+msgid "Needs no special glasses, and a whole audience can see it"
+msgstr "특수 안경이 필요 없고, 관객 전체가 볼 수 있다"
+
+#: hall-6/peppers-ghost
+#. What it is good at, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.good.3"
+msgid "Mixes with real actors and scenery"
+msgstr "실제 배우와 무대 장치와 어우러진다"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 1 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.1"
+msgid "Gives a flat reflection at one fixed depth, not a three-dimensional picture"
+msgstr "정해진 한 깊이에 있는 평평한 반사일 뿐, 입체 영상이 아니다"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 2 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.2"
+msgid "Needs a dark stage, a hidden bright area and careful control of what the audience can see"
+msgstr "어두운 무대와 숨긴 밝은 공간, 그리고 관객이 무엇을 볼 수 있는지에 대한 세심한 통제가 필요하다"
+
+#: hall-6/peppers-ghost
+#. Where it fails, point 3 of 3. No full stop at the end.
+msgctxt "piece.peppers-ghost.bad.3"
+msgid "Is not a hologram, although concerts that use it are advertised as holograms"
+msgstr "이것을 쓰는 공연이 홀로그램이라고 광고되지만, 홀로그램이 아니다"
+
+#: hall-6/peppers-ghost
+#. What to look for in the 3D model. Where it names a button, use the words you gave that button.
+msgctxt "piece.peppers-ghost.look"
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "자리에 앉기 버튼을 누르면 객석에 앉습니다. 창백한 인물이 무대를 걷고, 그 몸 너머로 의자가 비쳐 보입니다. 머리를 움직여 보세요. 인물은 진짜 거울상처럼 제자리를 지키고, 유리의 가장자리에서 끊깁니다. 그런 다음 구덩이 들여다보기 버튼을 누르세요. 진짜 인물은 거기, 기울어진 유리 아래에서, 라임라이트라는 밝은 무대 조명을 받으며 누워 있습니다."
+
+#: hall-6/peppers-ghost
+#. A short story about the piece, under the heading Worth knowing.
+msgctxt "piece.peppers-ghost.fact"
+msgid "Pepper wrote that even Michael Faraday, taken behind the scenes, said he did not understand how the ghost was made. Pepper put Faraday's hand on one of the huge glass plates, and only then did Faraday say he understood."
+msgstr "페퍼는, 무대 뒤로 안내받은 마이클 패러데이조차 유령이 어떻게 만들어지는지 모르겠다고 말했다고 썼습니다. 페퍼가 패러데이의 손을 커다란 유리판 한 장에 대어 주자, 그제야 패러데이는 알겠다고 말했습니다."
+
+#: hall-6/peppers-ghost
+#. People section: what Henry Dircks did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.1"
+msgid "Engineer who devised the illusion."
+msgstr "이 착시를 고안한 기술자."
+
+#: hall-6/peppers-ghost
+#. People section: what John Henry Pepper did. The names stand above this line.
+msgctxt "piece.peppers-ghost.people.2"
+msgid "Staged it at the Royal Polytechnic Institution in London, and it took his name. By his own account the first showing was just before Christmas 1862."
+msgstr "런던의 왕립 폴리테크닉에서 이것을 무대에 올렸고, 여기에 그의 이름이 붙었습니다. 본인의 말에 따르면 첫 공연은 1862년 크리스마스 직전이었습니다."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.seat.label"
+msgid "Sit down"
+msgstr "자리에 앉기"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.seat.hint"
+msgid "Move your head: the figure keeps its place among the furniture, as a mirror image does."
+msgstr "고개를 움직여 보세요. 형상은 거울에 비친 모습처럼 가구들 사이에서 제자리를 지킵니다."
+
+#: hall-6/peppers-ghost
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.peppers-ghost.view.pit.label"
+msgid "Look into the pit"
+msgstr "구덩이 들여다보기"
+
+#: hall-6/peppers-ghost
+#. Line shown while the visitor is at that place.
+msgctxt "piece.peppers-ghost.view.pit.hint"
+msgid "Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage."
+msgstr "무대 앞 가장자리 아래에 불 밝힌 인물이 누워 있습니다. 기울어진 유리가 그것을 비추어, 인물이 무대에 서 있는 것처럼 보입니다."
+
+#: hall-6/peppers-ghost
+#. Caption of a picture or film from an archive.
+msgctxt "piece.peppers-ghost.media.stage-1865.caption"
+msgid "The stage arrangement for Pepper's ghost, from Le Monde Illustré of 21 January 1865. A figure in white below the stage, lit by a lamp, is reflected in a tilted sheet of glass and appears beside the actor."
+msgstr "페퍼의 유령을 위한 무대 배치. 르 몽드 일뤼스트레 1865년 1월 21일 자에서. 무대 아래에서 램프를 받는 흰옷의 인물이 비스듬한 유리판에 비쳐, 배우 옆에 나타납니다."
+
+#: hall-6/peppers-ghost
+#. The same picture described for someone who cannot see it.
+msgctxt "piece.peppers-ghost.media.stage-1865.alt"
+msgid "Engraving in cross-section: an audience, a sloping pane of glass, an actor facing a pale figure on stage, under the stage a man aiming a lantern at a draped figure."
+msgstr "단면으로 그린 판화: 관객, 비스듬한 유리판, 무대 위에서 창백한 인물과 마주한 배우, 그리고 무대 아래에서 천을 두른 인물에게 등불을 겨눈 남자."
 
 #: hall-6/persistence-of-vision
 #. Name of a piece.
