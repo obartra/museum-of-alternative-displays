@@ -243,11 +243,11 @@ export class Gallery {
       if (document.hidden) until += performance.now() - t;
     }
     if (!this.here_ || this.lost) return;
-    this.stood = true;
+    this.stood = there();
   }
   /** The visitor walks in: the hall takes the place of the still picture. */
   enter(): void {
-    this.waiting = false; this.seen = document.documentElement.lang;
+    this.waiting = false; this.stood = true; this.seen = document.documentElement.lang;
     // at the door, begin with the very cut that the still picture has in this window: it was taken from there, 16 to 9, with a lens of 50 degrees
     if (this.o.start || this.o.calm || this.touched || this.glide) return;
     const tan = (deg: number) => Math.tan(THREE.MathUtils.degToRad(deg / 2));
@@ -497,6 +497,8 @@ export class Gallery {
     this.stands.restored(); this.stands.stale = true; this.owed = 8;
     if (this.stopped && this.here_ && !document.hidden) this.start();
     this.stopped = false;
+    // behind a still picture it waits until all is there again
+    if (!this.here_ || this.hidden) this.stood = false;
   }
 
   private onDown = (e: PointerEvent): void => {

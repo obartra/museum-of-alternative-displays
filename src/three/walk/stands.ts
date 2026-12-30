@@ -1,6 +1,6 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { THREE, ownLamps, type Built } from '../kit';
-import { fetchRest, makerOf } from '../roster';
+import { fetchRest, makerNow, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
 import { compiled } from '../card';
 import { shared, surface } from '../picture';
@@ -456,6 +456,8 @@ export class Stands {
   /** The model of the piece the visitor stands in front of, as soon as it is on its block. */
   async ready(id: string): Promise<Built> {
     const s = this.byId.get(id)!;
+    // its file may never come: whoever asks is told so after a while
+    if (!s.built && !this.pool.has(id)) await Promise.race([makerOf(id), new Promise((_, no) => setTimeout(() => no(new Error(`the file with ${id} does not come`)), 15000))]);
     for (let tries = 0; !this.gone && tries < 3; ) {
       if (s.built && s.state === 'live') return s.built;
       if (s.state === 'still' && !this.busy) { tries++; await this.make(s); } else await new Promise((r) => setTimeout(r, 40));
@@ -504,7 +506,7 @@ export class Stands {
       else if (s.state === 'making' && !wanted.has(s)) s.state = 'still';
     }
     const running = this.stands.filter((s) => s.state !== 'still').length;
-    if (!hold && !this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still' && performance.now() >= s.again); if (next) void this.make(next); }
+    if (!hold && !this.busy && running < this.liveCap) { const next = order.find((s) => wanted.has(s) && s.state === 'still' && performance.now() >= s.again && (this.pool.has(s.place.id) || !!makerNow(s.place.id, (came) => { if (!came) s.again = performance.now() + 15000; }))); if (next) void this.make(next); }
 
     // the full pictures of the pieces round about, and no others. After the sheet of small ones: without that the hall does not open
     if (!this.furnished && ++this.put < 32) return;

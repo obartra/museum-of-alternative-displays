@@ -12,9 +12,21 @@ export const makerOf = async (id: string): Promise<Maker> => {
   const get = files[id];
   if (!get) throw new Error(`no model of ${id}`);
   // a request can fail once on a phone's line and work a moment later
-  for (const wait of [300, 1200]) try { return await get(); } catch { await new Promise((r) => setTimeout(r, wait)); }
-  return get();
+  let make: Maker | undefined;
+  for (const wait of [300, 1200]) try { make = await get(); break; } catch { await new Promise((r) => setTimeout(r, wait)); }
+  makers.set(id, make ??= await get());
+  return make;
 };
+const makers = new Map<string, Maker>(), asking = new Set<string>();
+/**
+ * The maker of a model, if it is there. If not it is asked for, and `then` is called when it has come or could not be had. Nobody waits for it:
+ * a line can leave one file hanging for good, and the models in the others are not to hang with it.
+ */
+export function makerNow(id: string, then: (came: boolean) => void): Maker | undefined {
+  const make = makers.get(id);
+  if (!make && !asking.has(id)) { asking.add(id); void makerOf(id).then(() => true, () => false).then((came) => { asking.delete(id); then(came); }); }
+  return make;
+}
 
 let asked = false;
 /**

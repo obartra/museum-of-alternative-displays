@@ -323,12 +323,26 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
     } finally { there(); }
   })();
 
+  /** The graphics card may be away for a moment, or for longer. The still picture stays until it is back, and after a while the visitor is told why. */
+  const cardFor = async (up: Gallery): Promise<void> => {
+    while (up.lost && !closed) {
+      const back = new Promise((done) => up.canvas.addEventListener('webglcontextrestored', done, { once: true }));
+      await up.whole();
+      if (!up.lost || closed) return;
+      hint.textContent = ''; note.textContent = t('walk.fail.graphics'); guide.stranded();
+      await back;
+      if (closed) return;
+      note.textContent = ''; hint.textContent = t('walk.loading');
+      await up.whole();
+    }
+  };
+
   const go = async () => {
     if (begun || closed) return;
     begun = true;
     startBtn.hidden = true;
     // the hall as the visitor left it a moment ago stands there at once. In another language it is made anew, behind the still picture
-    host.classList.toggle('is-hot', shared.engine?.gallery?.seen === document.documentElement.lang);
+    host.classList.toggle('is-hot', shared.engine?.gallery?.seen === document.documentElement.lang && !shared.engine?.gallery.lost);
     // a visitor who has started the walk once in this tab gets it back by itself, after Back from a page opened in it
     if (!benchmark) { try { sessionStorage.setItem('walked', '1'); } catch { /* it waits for a tap again */ } }
     window.clearTimeout(quieting); hint.style.opacity = '';
@@ -339,13 +353,12 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
         const up = await getReady();
         if (closed) return;
         if (!up) throw new Error('the hall did not come up');
-        // the graphics card may be away for a moment
-        if (up.lost) await up.whole();
+        await cardFor(up);
         if (closed) return;
-        if (up.lost) throw new Error('the graphics card has not come back');
         gallery = up;
         canvas = gallery.canvas;
-        host.classList.toggle('is-hot', !!gallery.seen);
+        // in another language it is another hall, and has not been seen
+        if (!gallery.seen) host.classList.remove('is-hot');
         canvas.setAttribute('aria-label', t('walk.canvas'));
         gallery.setFree(host.classList.contains('is-full'));
         gallery.tapped = () => { if (!bare.on) return false; bare.set(false); return true; };
@@ -395,7 +408,7 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
       if (held && !benchmark) gallery.grab(held);
       track();
       // the still picture stays until the live hall can show all that it shows, the town and the mountain too
-      if (!hot && !benchmark) { await gallery.whole(); if (closed) return; }
+      if (!hot && !benchmark) { await gallery.whole(); if (gallery.lost) await cardFor(gallery); if (closed) return; }
       gallery.enter();
       requestAnimationFrame(() => { canvas!.classList.add('is-live'); window.setTimeout(() => { if (!closed) stillImg.hidden = true; }, 500); });
       for (const b of host.querySelectorAll<HTMLButtonElement>('[data-walk]')) b.disabled = false;
