@@ -1,5 +1,5 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { THREE } from './kit';
 import { glassy, skylight, underSky, type Opening as Light } from './skylight';
 import { MOON_AT, SUN_AT, type Sky } from '../daylight';
@@ -90,6 +90,41 @@ export function lettering(w: number, h: number, d = w): { number: { x: number; y
   const beside = w > 1.4, k = w > 1.9 ? 1 : beside ? 0.78 : (w * 0.82) / 0.94;
   return { number: beside ? { x: -w / 4, y: h - 0.03 - 0.51 * (h - 0.03), k: w > 1.9 ? 1 : 0.86 } : w > 0.8 ? { x: 0, y: (top - high * k) * 0.56, k: 0.8 } : { x: -w * 0.32, y: top - high * k - 0.058, k: 0.17 }, plate: { x: beside ? w > 1.9 ? 0.506 : w * 0.236 : 0, y: top - (high * k) / 2, z: w / 2 + 0.0048, k } };
 }
+/**
+ * A box with its edges taken off, `r` wide, and light that runs round them as round a rounded one: a face in one piece, an edge in
+ * one strip. That is less than half of what a rounded box is made of, and there are as many blocks as pieces. What no one sees is left out: the
+ * underside, and with `lid` the edge round it too. `lay` says where on the picture a point of a face lies, by the axis the face looks along.
+ */
+function eased(w: number, h: number, d: number, r: number, lid: boolean, lay: (p: number[], axis: number, sign: number) => [number, number]): THREE.BufferGeometry {
+  const H = [w / 2, h / 2, d / 2], pos: number[] = [], nor: number[] = [], uv: number[] = [], index: number[] = [];
+  type Side = [axis: number, sign: number];
+  // the corner of one face, on the side of the box that `signs` says
+  const corner = ([a]: Side, signs: number[]) => signs.map((s, i) => s * (i === a ? H[i] : H[i] - (lid && i === 1 && s < 0 ? 0 : r)));
+  const put = (points: { of: Side; signs: number[] }[], like: Side) => {
+    const P = points.map((q) => corner(q.of, q.signs)), [a, b, c] = P, u = [0, 1, 2].map((i) => b[i] - a[i]), v = [0, 1, 2].map((i) => c[i] - a[i]);
+    const out = [0, 1, 2].reduce((t, i) => t + (u[(i + 1) % 3] * v[(i + 2) % 3] - u[(i + 2) % 3] * v[(i + 1) % 3]) * points.reduce((k, q) => k + (q.of[0] === i ? q.of[1] : 0), 0), 0);
+    const at = pos.length / 3, turn = out < 0;
+    points.forEach((q, n) => { pos.push(...P[n]); nor.push(...[0, 1, 2].map((i) => (i === q.of[0] ? q.of[1] : 0))); uv.push(...lay(P[n], ...like)); });
+    for (let n = 2; n < points.length; n++) index.push(at, at + (turn ? n : n - 1), at + (turn ? n - 1 : n));
+  };
+  const at = (...s: [number, number][]) => { const q = [0, 0, 0]; for (const [i, k] of s) q[i] = k; return q; };
+  for (const a of [0, 1, 2]) for (const s of [1, -1]) {
+    if (a === 1 && s < 0) continue;
+    const b = (a + 1) % 3, c = (a + 2) % 3, f: Side = [a, s];
+    put([[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([p, q]) => ({ of: f, signs: at([a, s], [b, p], [c, q]) })), f);
+  }
+  // the edges: along x, y and z. An edge between two sides takes the picture of the upright one
+  for (const c of [0, 1, 2]) for (const p of [1, -1]) for (const q of [1, -1]) {
+    const a = (c + 1) % 3, b = (c + 2) % 3, A: Side = [a, p], B: Side = [b, q];
+    if (lid && ((a === 1 && p < 0) || (b === 1 && q < 0))) continue;
+    const sg = (k: number) => at([a, p], [b, q], [c, k]);
+    put([{ of: A, signs: sg(-1) }, { of: A, signs: sg(1) }, { of: B, signs: sg(1) }, { of: B, signs: sg(-1) }], a === 1 ? B : A);
+  }
+  for (const x of [1, -1]) for (const y of lid ? [1] : [1, -1]) for (const z of [1, -1]) put([[0, x], [1, y], [2, z]].map((of) => ({ of: of as Side, signs: [x, y, z] })), [0, x]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index);
+  return g;
+}
 /** Where a block stands, which way it is turned, and how wide and high it is. */
 export interface Stone { x: number; z: number; turn: number; w: number; h: number; d?: number }
 /**
@@ -101,16 +136,13 @@ export function stones(list: Stone[]): { cast: THREE.BufferGeometry; gap: THREE.
   const WIDE = 2.2, HIGH = TOP - 0.03 - FLOOR, m = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0), lots: [THREE.BufferGeometry[], THREE.BufferGeometry[], THREE.BufferGeometry[]] = [[], [], []];
   const put = (g: THREE.BufferGeometry, s: Stone, y: number, into: THREE.BufferGeometry[]) => into.push(g.applyMatrix4(m.makeRotationAxis(up, s.turn).setPosition(s.x, FLOOR + y, s.z)));
   list.forEach((s, n) => {
-    const tall = s.h - 0.03, d = s.d ?? s.w, wide = Math.max(WIDE, s.w), cast = mergeVertices(new RoundedBoxGeometry(s.w, tall, d, 1, 0.014)), P = cast.attributes.position, N = cast.attributes.normal, U = cast.attributes.uv;
+    const tall = s.h - 0.03, d = s.d ?? s.w, wide = Math.max(WIDE, s.w);
     // the piece of the picture: the joint in the middle of a wide face, and on a narrow one a place with a hole or two
     const from = s.w > 1.9 ? 0 : s.w > 1.4 ? 0.114 : s.w > 0.8 ? (n % 2) / 2 : 0.27;
-    for (let i = 0; i < P.count; i++) {
-      const nx = N.getX(i), ny = N.getY(i), nz = N.getZ(i), side = Math.abs(nx) > Math.abs(nz), a = side ? -Math.sign(nx) * P.getZ(i) : (Math.sign(nz) || 1) * P.getX(i);
-      U.setXY(i, from + (a + (side ? d : s.w) / 2) / wide, Math.abs(ny) > 0.9 ? 0.5 + P.getZ(i) / wide : (P.getY(i) + tall / 2) / HIGH);
-    }
+    const cast = eased(s.w, tall, d, 0.014, false, ([x, y, z], axis, sign) => [from + ((axis === 0 ? -sign * z : (axis === 2 ? sign : 1) * x) + (axis === 0 ? d : s.w) / 2) / wide, axis === 1 ? 0.5 + z / wide : (y + tall / 2) / HIGH]);
     put(cast, s, tall / 2, lots[0]);
     put(new THREE.BoxGeometry(s.w - 0.2, 0.014, d - 0.2), s, s.h - 0.023, lots[1]);
-    put(mergeVertices(new RoundedBoxGeometry(s.w - 0.1, 0.016, d - 0.1, 1, 0.004)), s, s.h - 0.008, lots[2]);
+    put(eased(s.w - 0.1, 0.016, d - 0.1, 0.004, true, () => [0, 0]), s, s.h - 0.008, lots[2]);
     // what holds up the name plate on the edge of a low one, before and behind
     if (s.h < 0.6) { const { plate: q } = lettering(s.w, s.h, d); for (const f of [1, -1]) put(new THREE.BoxGeometry(0.96 * q.k, 0.3 * q.k, 0.008).translate(f * q.x, 0, f * (q.z - 0.005)), s, s.h + 0.15 * q.k, lots[2]); }
   });
@@ -318,7 +350,7 @@ export interface Opening { from: number; to: number; panes: number }
 /** Where the cross bars of a window are, as shares of its height. */
 const BARS = [0.36, 0.72];
 /** A straight bar without the faces that nobody sees: the one towards the window, and the two short ends. */
-function trough(w: number, h: number, d: number): THREE.BufferGeometry {
+export function trough(w: number, h: number, d: number): THREE.BufferGeometry {
   const g = new THREE.BoxGeometry(w, h, d), i = g.index!.array, long = w >= h ? [2, 3, 4] : [0, 1, 4];
   g.setIndex(long.flatMap((f) => Array.from(i.slice(f * 6, f * 6 + 6)))); g.clearGroups();
   return g;

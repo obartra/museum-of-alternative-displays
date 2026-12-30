@@ -1,7 +1,7 @@
 import { deep as deepOf } from '../plinths';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { THREE } from '../kit';
-import { DAY, DUSK, HEAD, NIGHT, SILL, TALL, crease, glazed, lampAt, mirror, once, polished, sheet, shine, wear, type Skin } from '../room';
+import { DAY, DUSK, HEAD, NIGHT, SILL, TALL, crease, glazed, lampAt, mirror, once, polished, sheet, shine, trough, wear, type Skin } from '../room';
 import { SUN_AT, type Sky } from '../../daylight';
 import { glassy, skylight, underSky, type Skylight } from '../skylight';
 import { toward, vista } from '../vista';
@@ -146,7 +146,7 @@ export function buildHall(o: HallOptions): Hall {
   const pane = glassy(new THREE.Box3(new THREE.Vector3(0, FLOOR, -HALF), new THREE.Vector3(LENGTH, FLOOR + TALL, HALF)));
   const y0 = FLOOR - 0.2, y1 = FLOOR + TALL, mid = (y0 + y1) / 2;
   const share = shareOfSky();
-  underSky(plaster, share, 0.6, 0.7);
+  underSky(plaster, share, 0.6, 0.7, PITCH);
   const wall = (w: number, h: number, mat: THREE.Material = plaster) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.castShadow = m.receiveShadow = true; return m; };
 
   // the long walls: windows the whole length of the south one, the north one blind
@@ -161,7 +161,7 @@ export function buildHall(o: HallOptions): Hall {
   const door = wall(2 * HALF + 0.4, y1 - y0); door.position.set(0, mid, 0); door.rotation.y = Math.PI / 2;
   const far = glazed(-(HALF + 0.2), HALF + 0.2, [{ from: -2.1, to: 2.1, panes: 4 }], plaster, frame, pane);
   far.wall.position.x = LENGTH; far.wall.rotation.y = -Math.PI / 2;
-  const lid = wall(LENGTH + 1.4, 2 * HALF + 1.4, underSky(new THREE.MeshLambertMaterial({ color: 0xf3f2ee }), share));
+  const lid = wall(LENGTH + 1.4, 2 * HALF + 1.4, underSky(new THREE.MeshLambertMaterial({ color: 0xf3f2ee }), share, 0.68, 0.56, PITCH));
   lid.rotation.x = Math.PI / 2; lid.position.set(LENGTH / 2, y1, 0);
   raw.add(south.wall, north, door, far.wall, lid);
   // a second skin over the ceiling, which only the shadow map ever sees. What throws a shadow on something nearer than the leeway of the map throws none:
@@ -194,6 +194,36 @@ export function buildHall(o: HallOptions): Hall {
     const under = wall(broad, 2 * HALF); under.rotation.x = Math.PI / 2; under.position.set(x, y1 - deep, 0); raw.add(under);
     for (const f of [-1, 1]) { const m = wall(2 * HALF, deep); m.rotation.y = (f * Math.PI) / 2; m.position.set(x + (f * broad) / 2, y1 - deep / 2, 0); raw.add(m); }
   }
+
+  // What a hall has overhead. Along the blind side a duct painted with the ceiling, from hall to hall, hung from the beams, with a grille in every
+  // bay. Under the beams two dark rails for lamps, a few of which were left where the last show had them. A conduit with its boxes over the windows.
+  // All of it is of the plaster or of the dark of the frames, so that it is drawn with them, and only the sides that are seen from below are there
+  const DUCT = { r: 0.21, y: y1 - deep - 0.25, z: HALF - 0.95 }, RAIL = 2.35, under = y1 - deep;
+  const hang = (geo: THREE.BufferGeometry, x: number, y: number, z: number, mat: THREE.Material) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; raw.add(m); return m; };
+  const tube = (x0: number, x1: number, r: number) => hang(new THREE.CylinderGeometry(r, r, x1 - x0, 16, 1, true).rotateZ(Math.PI / 2), (x0 + x1) / 2, DUCT.y, DUCT.z, plaster);
+  /** A small box against the ceiling: its underside and two long sides. */
+  const lying = (w: number, h: number, d: number, x: number, y: number, z: number, mat: THREE.Material) => hang(trough(w, d, h).rotateX(Math.PI / 2), x, y, z, mat);
+  const chance = (i: number, k: number) => Math.abs(Math.sin((i + 1) * k) * 43758.5453) % 1;
+  bays.forEach((b, n) => {
+    const a = b.from + (b.from ? WALL / 2 : 0), z = b.to - (b.to < LENGTH ? WALL / 2 : 0);
+    tube(a, z, DUCT.r); lying(z - a, 0.02, 0.022, (a + z) / 2, y1 - 0.045, -HALF + 0.42, plaster);
+    for (const s of [-1, 1]) lying(z - a - 0.5, 0.034, 0.036, (a + z) / 2, under - 0.018, s * RAIL, frame);
+    for (let x = Math.ceil((a + 0.1) / PITCH) * PITCH, i = 0; x < z; x += PITCH, i++) {
+      const id = n * 20 + i;
+      if (!walls.some((w) => Math.abs(w - x) < 0.6)) for (const q of [-1, 1]) hang(new THREE.PlaneGeometry(0.014, 0.26).rotateY((q * Math.PI) / 2 - q * 0.6), x, under - 0.12, DUCT.z + q * DUCT.r, frame);
+      if (x + PITCH / 2 < z) { tube(x + PITCH / 2 - 0.012, x + PITCH / 2 + 0.012, DUCT.r + 0.007); hang(new THREE.PlaneGeometry(0.5, 0.13).rotateY(Math.PI), x + PITCH / 2 - 0.75, DUCT.y - 0.13, DUCT.z - 0.172, frame).rotation.x = -0.65; }
+      lying(0.09, 0.05, 0.09, x + 0.6, y1 - 0.03, -HALF + 0.42, plaster);
+      // a lamp on the rail: a box that clips in, a yoke, and the head, turned to where something stood
+      for (const s of [-1, 1]) for (let k = 0; k < 2; k++) if (chance(id * 4 + k + (s > 0 ? 2 : 0), 7.31) > 0.45) {
+        const lx = x + 0.7 + k * 1.3 + chance(id + k, 3.17) * 0.9; if (lx > z - 0.5) continue;
+        const ry = (chance(id + k, 5.71) - 0.5) * 1.8, rx = 0.45 + chance(id + k, 9.13) * 0.5, y = under - 0.036;
+        lying(0.13, 0.03, 0.034, lx, y - 0.015, s * RAIL, frame); hang(new THREE.CylinderGeometry(0.007, 0.007, 0.09, 3, 1, true), lx, y - 0.07, s * RAIL, frame);
+        hang(new THREE.CylinderGeometry(0.043, 0.038, 0.17, 8), lx, y - 0.15, s * RAIL, frame).rotation.set(s * rx, s * ry, 0, 'YXZ');
+      }
+      // a smoke detector to a bay
+      hang(new THREE.CylinderGeometry(0.055, 0.045, 0.04, 10), x + 1.3, y1 - 0.02, 0.4, plaster);
+    }
+  });
 
   // the soft shadow where two surfaces meet, along every wall, top and foot, and up every corner
   const tops = crease(1, 0.7, 0.3), feet = crease(1, 0.3, 0.3, 0.07), ups = crease(1, 0.6, 0.22);
