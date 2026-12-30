@@ -52,11 +52,11 @@ function aircraft(): THREE.Group {
 /** A corner of the take-off grid: three marks across and two deep, on a rubber mat. */
 const ACROSS = 3, DEEP = 2, APART = 1.5, BACK = -0.33, MAT = { w: 3.48, d: 1.98 };
 function marks(): THREE.Mesh {
-  const s = screen(1408, 801), g = s.ctx, k = 1408 / MAT.w;
-  g.fillStyle = '#26282a'; g.fillRect(0, 0, 1408, 801);
+  const W = 960, H = 546, s = screen(W, H), g = s.ctx, k = W / MAT.w;
+  g.fillStyle = '#26282a'; g.fillRect(0, 0, W, H);
   // rubber that has been rolled out on grass and tarmac: scuffed, a little dusty where people walk between the rows
   const rnd = (i: number, q: number) => Math.abs(Math.sin((i + 1) * q) * 43758.5453) % 1;
-  for (let i = 0; i < 420; i++) { g.fillStyle = i % 3 ? 'rgba(150,146,134,.035)' : 'rgba(0,0,0,.07)'; g.beginPath(); g.ellipse(rnd(i, 12.9898) * 1408, rnd(i, 78.233) * 801, 10 + rnd(i, 3.7) * 70, 4 + rnd(i, 9.1) * 22, rnd(i, 5.3) * 6, 0, 7); g.fill(); }
+  for (let i = 0; i < 420; i++) { g.fillStyle = i % 3 ? 'rgba(150,146,134,.035)' : 'rgba(0,0,0,.07)'; g.beginPath(); g.ellipse(rnd(i, 12.9898) * W, rnd(i, 78.233) * H, 7 + rnd(i, 3.7) * 48, 3 + rnd(i, 9.1) * 15, rnd(i, 5.3) * 6, 0, 7); g.fill(); }
   for (let j = 0; j < DEEP; j++) for (let i = 0; i < ACROSS; i++) {
     const x = (MAT.w / 2 + (i - (ACROSS - 1) / 2) * APART) * k, y = (MAT.d / 2 + (j - (DEEP - 1) / 2) * APART) * k, q = 0.27 * k;
     g.strokeStyle = 'rgba(232,230,220,.92)'; g.lineWidth = 0.02 * k; g.strokeRect(x - q, y - q, 2 * q, 2 * q);
