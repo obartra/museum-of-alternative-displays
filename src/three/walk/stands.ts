@@ -440,7 +440,8 @@ export class Stands {
   private lift(s: Stand): Made {
     const built = s.built!, bringing = ownLamps(built.root);
     if (bringing) this.unlamp(bringing);
-    s.anchor.remove(built.root); s.built = undefined; s.state = 'still'; s.fade = 1; this.stale = true;
+    // nothing of it is kept here, or the whole model would stay in memory with it when it is thrown away
+    s.anchor.remove(built.root); s.built = s.plain = undefined; s.state = 'still'; s.fade = 1; this.stale = true;
     built.root.visible = true;
     return { built, t: this.since - s.born };
   }
