@@ -304,6 +304,8 @@ export function openWalk(host: HTMLElement, o: WalkOptions): Walk {
   const getReady = () => readying ??= (async () => {
     const there = pending();
     try {
+      // the picture of it comes first, and the hall after that. A hall that is standing already needs none
+      if (!shared.engine?.gallery) { await Promise.race([stillImg.decode(), new Promise((r) => setTimeout(r, 2500))]).catch(() => undefined); if (closed) return null; }
       missing = true;
       const { prepareHall } = await import('./three/walk/ahead');
       missing = false;

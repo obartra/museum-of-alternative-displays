@@ -517,7 +517,7 @@ iPhone in particular, how the bar at the top of an installed copy looks by night
 
 The hall is brought up behind a still picture of it, and stands there when the visitor walks in. A page that opens it does three things:
 
-1. `sendEarly(start, day)` from `src/three/walk/early.ts`, as early as the page can. It asks for the code, the first model and the pictures at the same moment.
+1. `sendEarly(start, day)` from `src/three/walk/early.ts`, as early as the page can, but after the still picture: on a slow line all that would hold up the one thing there is to look at. It asks for the code, the first model and the pictures at the same moment.
 2. `prepareHall(options, box)` from `src/three/walk/ahead.ts`. It puts the hall into `box`, under whatever is there, one piece of work at a time, so that the page goes on answering. Nothing in it can be touched or focused yet. `start` names the piece the visit begins in front of: that one becomes a model first, and then the next one.
 3. When the visitor wants in: `await hall.whole()`, which resolves when nothing will come up late, and then `hall.enter()`. If it was ready before, that takes no time.
 

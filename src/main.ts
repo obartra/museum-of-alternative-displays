@@ -1348,7 +1348,11 @@ function walkView(start?: string, toured?: { tour: Tour; part: string }): void {
   void typed();
   // a page that brings the hall up by itself has the line to itself from the start
   const claimed = auto ? pending() : () => undefined;
-  if (able && !shared.engine?.gallery) sendEarly(from?.id, lightsOn);
+  if (able && !shared.engine?.gallery) {
+    // after the picture that stands there meanwhile: on a slow line they would hold it up, and the visitor would look at an empty frame
+    const first = new Image(); first.sizes = '100vw'; first.srcset = hallPicSet(); first.src = hallPic(800);
+    void Promise.race([first.decode(), new Promise((r) => setTimeout(r, 2500))]).catch(() => undefined).then(() => { if (!gone) sendEarly(from?.id, lightsOn); });
+  }
   void import('./walk').then(({ openWalk }) => { if (!gone) hall = openWalk(host, { start: from?.id, lights: lightsOn, auto, ahead: able, asked, switchHtml: daylightKey(lightsOn, t('switch.daylight')), tour: toured && { id: toured.tour.id, part: toured.part }, onTour: title }); })
     .catch(() => { hush(); host.innerHTML = `<p class="prose">${tx('walk.fail')}</p>`; })
     .finally(claimed);

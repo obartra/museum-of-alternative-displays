@@ -50,6 +50,7 @@
   var hash = location.hash.replace(/^#\/?/, '');
   var place = (hash === 'main' ? '' : hash) || (folders[0] === 'piece' || folders[0] === 'hall' ? folders[0] + '-' + folders[1] : folders[0] || '');
   var piece = /^piece-([a-z0-9-]+)/.exec(place), hall = /^hall-(\d)/.exec(place);
+  var walk = /^(walk|tour)(-|$)/.test(place);
   var first = __FIRST_IN_HALL__;
   var id = piece ? piece[1] : hall ? first[hall[1]] : '';
   // Match the UTC rotation before the app loads, including an opening from an offline copy.
@@ -72,6 +73,11 @@
     link.imageSrcset = './room' + when + '600.webp 600w, ./room' + when + '1200.webp 1200w';
     link.imageSizes = entranceSizes;
     link.href = './room' + when + '1200.webp';
+  } else if (walk) {
+    // the hall from its door, which stands there until the hall itself does
+    link.imageSrcset = './walk' + when + '800.webp 800w, ./walk' + when + '1600.webp 1600w';
+    link.imageSizes = '100vw';
+    link.href = './walk' + when + '800.webp';
   } else link = null;
   if (link) document.head.appendChild(link);
   // A visitor who reads in another language needs its words before a page can be shown. They are asked for now,
@@ -90,11 +96,12 @@
   }
   var soon = function (file) { var hint = document.createElement('link'); hint.rel = 'modulepreload'; hint.crossOrigin = ''; hint.href = './' + file; document.head.appendChild(hint); };
   if (words[lang]) soon(words[lang]);
-  // the walk brings up the hall at once: its scripts are asked for beside the page's own, and not after them
+  // the walk brings up the hall at once: its scripts are asked for beside the page's own, and not after them.
+  // But after the picture of it, or a slow line would leave the visitor before an empty frame.
   // Not where 3D waits to be asked for: when saving data, in low power and with reduced motion, as `wants3d` in main.ts has it.
   var spare = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData) || /[?&]gl=off/.test(location.search);
   try { spare = spare || localStorage.getItem('calm') === '1'; } catch (e) {}
-  if (!spare && /^(walk|tour)(-|$)/.test(place)) __HALL_FILES__.forEach(soon);
+  if (!spare && walk) link.onload = link.onerror = function () { __HALL_FILES__.forEach(soon); };
 })();
 </script>
     <link rel="alternate" type="application/atom+xml" title="Museum of Alternative Displays: what is new" href="./feed.xml">

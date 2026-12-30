@@ -107,11 +107,14 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     }, (v) => v);
     const img = new Image();
     // the drawing's paper counts as no ink at all and its darkest line as full ink
-    img.onload = () => { under--; send(); add(d.x, cx, cy, PH, () => c.drawImage(img, 0, 0, CW, PH), (v) => 255 - Math.max(0, Math.min(255, ((v - 16) * 255) / 216))); };
-    const ask = () => { img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`; };
+    let sent = false, slow = 0;
+    /** It is no longer on its way: another can go. Also when no answer comes for a long time, or a few that hang would hold up all the others. */
+    const over = () => { clearTimeout(slow); if (sent) { sent = false; under--; send(); } };
+    img.onload = () => { over(); add(d.x, cx, cy, PH, () => c.drawImage(img, 0, 0, CW, PH), (v) => 255 - Math.max(0, Math.min(255, ((v - 16) * 255) / 216))); };
+    const ask = () => { sent = true; slow = window.setTimeout(over, 10_000); img.src = `./people/${o.lite ? 'small/' : ''}${portraits[d.name].file}`; };
     // the line may be back in a while
     const one = { along: d.x, ask };
-    img.onerror = () => { under--; missing.push(one); again.failed(); send(); };
+    img.onerror = () => { missing.push(one); again.failed(); over(); };
     wanted.push(one);
     // the wall faces the hall, so left and right are turned about for whoever stands in front of it
     const x0 = d.x + d.w / 2, x1 = d.x - d.w / 2, y0 = FOOT, y1 = FOOT + d.w * TALL, z = HALF - 0.012, n = pos.length / 3;
