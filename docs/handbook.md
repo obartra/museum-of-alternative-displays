@@ -499,6 +499,8 @@ Two more files lie at the top of `public` and are named on no page: `favicon.ico
 and 48 pixels, and a copy of `apple-touch-icon.png`. A feed reader, a bookmark, or a tab that shows a
 picture or a recording by itself asks for an icon at those addresses and nowhere else.
 
+The front page shows the mark beside the name on a phone and above it on a computer, and nowhere else: in the hall the plate of the object has that place. It is hidden from screen readers, and goes where there is no room for it (`hangMark` in `src/building.ts`).
+
 The mark is never shown without its letters. In a browser tab all four letters are enlarged within
 their plates, and the M is drawn by hand: at 16 pixels the M of the typeface fills in and reads as an H.
 The [brand study](brand/) explains the mark.
@@ -521,6 +523,8 @@ The hall is brought up behind a still picture of it, and stands there when the v
 1. `sendEarly(start, day)` from `src/three/walk/early.ts`, as early as the page can, but after the still picture: on a slow line all that would hold up the one thing there is to look at. It asks for the code, the first model and the pictures at the same moment.
 2. `prepareHall(options, box)` from `src/three/walk/ahead.ts`. It puts the hall into `box`, under whatever is there, one piece of work at a time, so that the page goes on answering. Nothing in it can be touched or focused yet. `start` names the piece the visit begins in front of: that one becomes a model first, and then the next one.
 3. When the visitor wants in: `await hall.whole()`, which resolves when nothing will come up late, and then `hall.enter()`. If it was ready before, that takes no time.
+
+The page does all three in `src/open-hall.ts`. When the graphics card is taken away from it, the picture of the object comes back to where the hall was, and `openHall` begins again as soon as the card is there (`cardGone` in `src/building.ts`, `cardBack` in `src/open-hall.ts`).
 
 Leave `lite` out of the options. The hall finds out for itself: a phone or a tablet has fewer models and no mirror in the floor, and a computer has all of it, however small its window.
 
