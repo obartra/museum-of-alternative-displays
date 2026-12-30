@@ -1,7 +1,7 @@
 import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
 import { littlePanel, under, underItself } from '../lens';
 import { coloured, painted, realSize, toScale, type Paint } from '../scale';
-import { fused, groundEdge, sheetOfGlass } from './h3';
+import { fusedApart as fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SEG, SEG_LINES, bigTime, clockStrokes, dots, now } from '../../sims/draw';

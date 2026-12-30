@@ -36,6 +36,22 @@ function publicMuseum(): Plugin {
 }
 
 /**
+ * The build takes the comments out of the code, but not out of the shaders, which are text to it. Whoever visits would
+ * download them. Here every line that is only a comment goes, and what lines are set in by, in the 3D part alone.
+ */
+function quietShaders(): Plugin {
+  return {
+    name: 'quiet-shaders',
+    apply: 'build',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!/\/src\/three\/.*\.ts$/.test(id)) return;
+      return { code: code.replace(/^[ \t]*\/\/.*$/gm, '').replace(/\n\s+/g, '\n'), map: null };
+    },
+  };
+}
+
+/**
  * The makers of the models, each to be fetched with the rest of its file and not all at once: `virtual:models`, which
  * `src/three/roster.ts` reads. It is made from the list in `src/three/models/index.ts`, which stays the one place where a piece is entered.
  */
@@ -217,5 +233,5 @@ export default defineConfig({
   base: './',
   define: { __CHANGED__: JSON.stringify(changed.slice(0, 10)) },
   build: { target: 'es2022', chunkSizeWarningLimit: 900 },
-  plugins: [publicMuseum(), apart(), firstInHall(), inlineCss(), langFiles(), keeper(), noSecondStyles()],
+  plugins: [quietShaders(), publicMuseum(), apart(), firstInHall(), inlineCss(), langFiles(), keeper(), noSecondStyles()],
 });

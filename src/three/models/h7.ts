@@ -1,58 +1,8 @@
 import { G, M, Swarm, beam, halo, opening, portal, screen, spline, THREE, type Built, type Env, type P2, type V3 } from '../kit';
 import { underItself } from '../lens';
+import { crafted, faintly, fuse } from '../craft';
 import { jewel, post, screws, toggle, vents } from '../parts';
 import { bigTime, now } from '../../sims/draw';
-
-/**
- * Bakes the still, solid parts of a model into one mesh for each kind of material, so that a hundred small parts
- * cost a handful of draw calls. Glass, light, instanced parts and what is seen through a window stay as they are.
- * So does anything that moves: name it in `keep`, or mark it with `userData.moves`.
- */
-function fuse(root: THREE.Object3D, keep: THREE.Object3D[] = []): void {
-  root.updateMatrixWorld(true);
-  const inv = root.matrixWorld.clone().invert(), turn = new THREE.Matrix3(), grain = new THREE.Vector3();
-  const lots = new Map<string, { mat: THREE.Material; geos: THREE.BufferGeometry[]; from: THREE.Mesh[]; quiet: boolean }>();
-  const walk = (o: THREE.Object3D): void => {
-    if (keep.includes(o) || o.userData.moves || o.userData.noFit) return;
-    const m = o as THREE.Mesh, mat = m.material as THREE.MeshStandardMaterial;
-    if (m.isMesh && !(o as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(mat) && mat.isMeshStandardMaterial && !mat.transparent && !o.children.length && !o.renderOrder) {
-      const at = inv.clone().multiply(m.matrixWorld), kind = mat.defines?.FINISH as number | undefined, own = (mat.defines?.GRAIN ?? 0) as number;
-      let axis = own;
-      if (kind === 2) {
-        // wood keeps its grain along the part, so find which way the part now lies. One that lies askew is left alone
-        grain.set(own === 0 ? 1 : 0, own === 1 ? 1 : 0, own === 2 ? 1 : 0).applyMatrix3(turn.setFromMatrix4(at)).normalize();
-        axis = [Math.abs(grain.x), Math.abs(grain.y), Math.abs(grain.z)].findIndex((c) => c > 0.96);
-        if (axis < 0) return;
-      }
-      // two materials that were made alike are one kind. A lamp or a picture is only ever itself
-      const plain = kind !== undefined || (!mat.map && !mat.emissiveMap && mat.emissive.getHex() === 0);
-      const quiet = !!o.userData.noShadow, key = (plain ? [mat.color.getHex(), mat.roughness, mat.metalness, kind, axis, mat.side].join() : mat.uuid) + (quiet ? 'q' : '');
-      const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
-      for (const name of Object.keys(g.attributes)) if (name !== 'position' && name !== 'normal' && name !== 'uv') g.deleteAttribute(name);
-      if (!g.attributes.normal) g.computeVertexNormals();
-      if (!g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(g.attributes.position.count * 2, 2));
-      g.applyMatrix4(at);
-      // a mirrored part comes out inside out: turn every triangle over
-      if (at.determinant() < 0) for (const a of Object.values(g.attributes)) {
-        const v = a.array, n = a.itemSize;
-        for (let i = 0; i < v.length; i += 3 * n) for (let k = 0; k < n; k++) { const t = v[i + n + k]; v[i + n + k] = v[i + 2 * n + k]; v[i + 2 * n + k] = t; }
-      }
-      let lot = lots.get(key);
-      if (!lot) lots.set(key, lot = { mat: kind === 2 && axis !== own ? M.wood(mat.color.getHex(), axis) : mat, geos: [], from: [], quiet });
-      lot.geos.push(g); lot.from.push(m);
-    }
-    for (const kid of [...o.children]) walk(kid);
-  };
-  walk(root);
-  for (const lot of lots.values()) {
-    if (lot.geos.length < 2) { for (const g of lot.geos) g.dispose(); continue; }
-    const all = new THREE.Mesh(G.merge(lot.geos), lot.mat);
-    for (const g of lot.geos) g.dispose();
-    all.userData.noShadow = lot.quiet;
-    root.add(all);
-    for (const m of lot.from) { m.removeFromParent(); m.geometry.dispose(); }
-  }
-}
 
 /** Every mesh under a group as one shape, in the group's own coordinates: for a figure that is all of one material. */
 function weld(g: THREE.Object3D): THREE.BufferGeometry {
@@ -204,12 +154,18 @@ export function stereoscope(): Built {
     if (j === NV && i % 2 === 0) rim.push([x, y, z]);
     if (j < NV && i < NU) { const k = j * (NU + 1) + i; tri.push(k, k + NU + 1, k + 1, k + 1, k + NU + 1, k + NU + 2); }
   }
-  const sheet = new THREE.BufferGeometry(), tin = M.plastic(0x2a211b, 0.7);
+  const sheet = new THREE.BufferGeometry(), tin = M.plastic(0x2a211b, 0.7), velvet = M.cloth(0x4a1218); velvet.side = THREE.FrontSide;
   sheet.setAttribute('position', new THREE.Float32BufferAttribute(bent, 3)); sheet.setIndex(tri); sheet.computeVertexNormals();
-  tin.side = THREE.DoubleSide;
-  v.add(new THREE.Mesh(sheet, tin), G.wire(rim, 0.009, M.cloth(0x4a1218), false, 5), G.box(0.012, 0.49, 0.42, walnut, [0, -0.0925, LZ - 0.23], 0.003));
+  // the sheet has an inner and an outer face, 3 mm apart in the model
+  const hood = (out: number) => {
+    const g = sheet.clone(), p = g.attributes.position, n = g.attributes.normal;
+    for (let i = 0; i < p.count; i++) { p.setXYZ(i, p.getX(i) + out * 0.0015 * n.getX(i), p.getY(i) + out * 0.0015 * n.getY(i), p.getZ(i) + out * 0.0015 * n.getZ(i)); n.setXYZ(i, out * n.getX(i), out * n.getY(i), out * n.getZ(i)); }
+    if (out < 0) g.setIndex([...tri].reverse());
+    return new THREE.Mesh(g, tin);
+  };
+  v.add(hood(1), hood(-1), G.wire(rim, 0.009, velvet, false, 5), G.box(0.012, 0.49, 0.42, walnut, [0, -0.0925, LZ - 0.23], 0.003));
   for (const x of [-0.2, 0.2]) {
-    const glass = G.sph(0.115, M.glass(0x9fb6b8, 0.07, 0.75), [x, 0, LZ], 24), ring = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.0127, 8, 28), brass);
+    const glass = G.sph(0.115, M.glass(0x9fb6b8, 0.07, 0.75), [x, 0, LZ], 24), ring = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.0127, 8, 26), brass);
     glass.scale.z = 0.26; ring.position.set(x, 0, LZ);
     v.add(glass, ring);
   }
@@ -238,8 +194,6 @@ export function stereoscope(): Built {
     G.box(0.09, 0.008, 0.07, brass, [0, -0.387, 0.22], 0));
   // where the viewer rests on the post: a brass saddle that grips the tongue, with a thumbscrew
   v.add(G.box(0.13, 0.014, 0.2, brass, [0, -0.39, 0], 0), G.box(0.014, 0.07, 0.2, brass, [-0.049, -0.362, 0], 0), G.box(0.014, 0.07, 0.2, brass, [0.049, -0.362, 0], 0), stub(0.02, 0.03, brass, [0.07, -0.362, 0]).rotateZ(T));
-  // wood keeps its grain along the part: the parts are joined while the viewer still lies square
-  fuse(v);
   v.position.set(0, 1.26, 0); v.rotation.set(-0.06, 0.78, 0);
 
   // through each lens: the same view with real depth, the way the two prints fuse in the head
@@ -288,11 +242,11 @@ export function stereoscope(): Built {
   const foot: P2[] = [[0, 0], [0.9, 0], [0.9, 0.022], [0.885, 0.034], [0.868, 0.04], [0.852, 0.052], [0.836, 0.06], [0, 0.06]];
   const base = G.lathe(foot, M.wood(0x3b2616), 48); base.position.z = 0.1;
   root.add(v, specs, G.lathe(post, brass, 24), base);
-  fuse(root);
+  fuse(root, [], false);
   v.updateMatrixWorld(true);
   const at = v.localToWorld(new THREE.Vector3(0.212, 0, LZ + 0.17)), to = v.localToWorld(new THREE.Vector3(0.3, 0, CZ));
   // the holder of the card is 182 mm wide
-  return underItself({ root, inDark: 'vanishes', view: [-8, 14], views: { card: { at: [-0.3, 1.6, 1.4], to: [-0.6, 1.25, 0], fov: 34, play: 0.1 }, eyepiece: { at: [at.x, at.y, at.z], to: [to.x, to.y, to.z], fov: 33, play: 0.045 } } }, { unit: 0.182 / 1.26, times: 4, centre: [0.04, 0.8, 0], reach: [0.95, 1], clear: true });
+  return underItself(crafted({ root, inDark: 'vanishes', view: [-8, 14], views: { card: { at: [-0.3, 1.6, 1.4], to: [-0.6, 1.25, 0], fov: 34, play: 0.1 }, eyepiece: { at: [at.x, at.y, at.z], to: [to.x, to.y, to.z], fov: 33, play: 0.045 } } }), { unit: 0.182 / 1.26, times: 4, centre: [0.04, 0.8, 0], reach: [0.95, 1], clear: true });
 }
 
 /** Parallax barrier: a mask of slits in front of the pixels. Each eye sees through the slits to a different set of columns. */
@@ -308,7 +262,12 @@ export function parallaxBarrier(): Built {
     g.fillStyle = fg; g.font = '900 300px "Sofia Sans Extra Condensed Variable", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(letter, 256, 172);
     for (let x = odd * 8; x < 512; x += 16) c.drawImage(t, x, 0, 8, 320, x, 0, 8, 320);
   };
-  strip('L', '#3a0a06', '#ff5a44', 0); strip('R', '#04303a', '#4fe6f5', 1);
+  strip('L', '#4a0a04', '#ff4a30', 0); strip('R', '#043a48', '#38e8ff', 1);
+  // every column of the screen is three lamps side by side, and dark lines part one row from the next: from afar the colours merge
+  c.globalCompositeOperation = 'multiply';
+  for (let x = 0; x < 512; x += 8) ['#ff2a1c', '#22ff3a', '#2c50ff'].forEach((lamp, k) => { c.fillStyle = lamp; c.fillRect(x + 0.5 + k * 2.5, 0, 2, 320); });
+  c.globalCompositeOperation = 'source-over'; c.fillStyle = 'rgba(0,0,0,.72)';
+  for (let y = 7; y < 320; y += 8) c.fillRect(0, y, 512, 1);
   s.tex.needsUpdate = true;
   // Project column boundaries towards the midpoint of the eyes at the 3 m viewing spot.
   // With equal pitches only the centre works. A left eye sees the strip right of a slit.
@@ -320,7 +279,7 @@ export function parallaxBarrier(): Built {
   const maskMat = new THREE.MeshStandardMaterial({ map: mask.tex, alphaTest: 0.5, transparent: false, roughness: 0.8, side: THREE.DoubleSide });
   const W = 1.8, H = 1.12, y = 0.9;
   const dark = M.dark(), black = M.black(), steel = M.steel(), shell = M.plastic(0x1d1f22, 0.5), T = Math.PI / 2;
-  root.add(G.rbox(W + 0.14, H + 0.14, 0.07, 0.02, dark, [0, y, -0.04]), G.plane(W, H, M.lit(s, 1.3, 0.2), [0, y, 0]), G.plane(W, H, maskMat, [0, y, gap]), G.pane(W + 0.06, H + 0.06, 0.012, [0, y, 0.093]));
+  root.add(G.rbox(W + 0.14, H + 0.14, 0.07, 0.02, dark, [0, y, -0.04]), G.plane(W, H, M.lit(s, 2.1, 0.2), [0, y, 0]), G.plane(W, H, maskMat, [0, y, gap]), G.pane(W + 0.06, H + 0.06, 0.012, [0, y, 0.093]));
   // The mask and its glass stand off the screen on four pillars.
   for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
     const x = sx * (W / 2 + 0.01), yy = y + sy * (H / 2 + 0.01);
@@ -343,9 +302,9 @@ export function parallaxBarrier(): Built {
   }
   // a lamp in the frame shows that it is on
   root.add(pilot(0x40d070, 0.008, [W / 2 + 0.035, y - H / 2 - 0.02, -0.004]).rotateX(T));
-  fuse(root);
+  fuse(root, [], false);
   // the best-known screen of this kind is 76.8 mm wide
-  return underItself({ root, views: { slits: { at: [0.4, 1.05, 1.4], to: [0, 0.9, 0], fov: 30, play: 0.1 }, spot: { at: [-(W / 128) * (distance / gap - 1), 0.95, distance], to: [0, 0.9, 0], fov: 34, play: 0.2 } }, inDark: 'glows', glow: 0xff8fb0, view: [9, 4] }, { unit: 0.0768 / W, times: 14, centre: [0, 0.76, 0], reach: [1.05, 0.31] });
+  return underItself(crafted({ root, views: { slits: { at: [0.4, 1.05, 1.4], to: [0, 0.9, 0], fov: 30, play: 0.1 }, spot: { at: [-(W / 128) * (distance / gap - 1), 0.95, distance], to: [0, 0.9, 0], fov: 34, play: 0.2 } }, inDark: 'glows', glow: 0xff8fb0, view: [9, 4] }), { unit: 0.0768 / W, times: 14, centre: [0, 0.76, 0], reach: [1.05, 0.31] });
 }
 
 /** Lenticular sheet: ribs of plastic lens over a striped print. Which stripe each rib shows depends on where you stand. */
@@ -381,10 +340,10 @@ export function lenticular(): Built {
       hush(G.rod([0, cy, cz + side * 0.012], [0, cy, cz + side * 0.043], 0.004, brass, 8)));
   }
   root.add(hush(G.wire([[0, bottom - 0.033, -0.19], [0, 0.21, -0.3], [0, 0.2, -0.4], [0, 0.255, -0.49], [0, 0.317, -0.516]], 0.005, M.plastic(0xd8cfb8, 0.9), false, 4)));
-  fuse(root);
+  fuse(root, [], false);
   let shown = -99;
   // a postcard is 148 mm wide
-  return underItself({
+  return underItself(crafted({
     root, views: { ribs: { at: [0.4, 1, 1.4], to: [0, 0.92, -0.12], fov: 30, play: 0.1 }, pass: { at: [0, 1.05, 3.0], to: [0, 0.92, 0], fov: 34, play: 0.45, sway: { rate: 4.2, reach: 0.28 } } }, inDark: 'vanishes', view: [-20, 8], surface: s.canvas,
     update: (env) => {
       const eye = tilt.worldToLocal(env.camera.position.clone());
@@ -415,7 +374,7 @@ export function lenticular(): Built {
       c.fillStyle = '#14171a'; c.font = '20px "PT Mono", monospace'; c.textAlign = 'center'; c.fillText(`view ${frame + 5} of 9`, 256, 322);
       s.tex.needsUpdate = true;
     },
-  }, { unit: 0.148 / (W + 0.1), times: 8, centre: [0, 0.8, -0.32], reach: [0.95, 0.4] });
+  }), { unit: 0.148 / (W + 0.1), times: 8, centre: [0, 0.8, -0.32], reach: [0.95, 0.4] });
 }
 
 /** Integral imaging: a sheet of tiny round lenses, each showing a slightly different view. Depth works up and down as well as sideways. */
@@ -423,7 +382,7 @@ export function integral(): Built {
   const root = G.group();
   // The lens close-up spans only a small patch of the panel. Sample the
   // artwork at twice the design resolution, still only on a view change.
-  const s = screen(1024, 768);
+  const s = screen(1024, 768, 0.99);
   s.ctx.scale(2, 2);
   const W = 1.7, H = 1.27, y = 0.9, NX = 26, NY = 19;
   const lensMat = M.bulb(0xb9c6c4, 0.2), lensR = (W / NX - 0.002) / 2;
@@ -459,7 +418,7 @@ export function integral(): Built {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(hush(stub(0.04, 0.012, M.rubber(), [sx * 0.5, -0.006, sz * 0.22], 10)));
   fuse(root);
   let key = '';
-  return {
+  return crafted({
     root, views: { lenses: { at: [0.3, 1, 0.55], to: [0, 0.9, 0], fov: 30, play: 0.1 }, round: { at: [0, 0.98, 2.8], to: [0, 0.9, 0], fov: 34, play: 0.35, sway: { rate: 1.6, reach: 0.12, up: 0.8 } } }, inDark: 'glows', glow: 0xffd9a0, view: [-16, 10], surface: s.canvas,
     update: (env) => {
       const eye = root.worldToLocal(env.camera.position.clone());
@@ -475,7 +434,7 @@ export function integral(): Built {
       depthScene(s.ctx, 512, 384, Math.tan(qa * 0.09), Math.tan(qe * 0.09), qd / 32);
       s.tex.needsUpdate = true;
     },
-  };
+  });
 }
 
 /** Something lit by one colour of laser light: a single hue, bright where it faces the beam, and grainy with speckle. */
@@ -610,10 +569,10 @@ export function hologram(): Built {
   root.add(supply, lead);
   for (const [tx, ty] of [[-0.6, 0.5], [0.6, 0.5], [-0.6, -0.5], [0.6, -0.5]]) { const b = beam(RED, 0.2); b.aim(src, [tx, y + ty, -0.012]); root.add(b.line); }
   fuse(root);
-  return {
+  return crafted({
     root, views: { bench: { at: [-2, 1.7, 1.2], to: [-0.4, 0.7, -0.5], fov: 40, play: 0.1 }, plate: { at: [0.2, 1.12, 2.3], to: [0, 1.0, -0.3], fov: 34, play: 0.3, sway: { rate: 1.4, reach: 0.12, up: 0.7 } } }, inDark: 'better', glow: 0x7a140c, view: [-18, 8],
     update: ({ lights }) => { mat.uniforms.uGain.value = 1 - 0.5 * lights; },
-  };
+  }, { cells: 32 });
 }
 
 /**
@@ -755,10 +714,10 @@ function nestingDoll(): THREE.BufferGeometry {
 
 /** The paint of the doll in greys: a scarf round the face, a shawl, and an apron with one flower. */
 function dollPaint(small = false): THREE.Texture {
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 1024;
+  const N = 1008, canvas = document.createElement('canvas');
+  canvas.width = canvas.height = N;
   const c = canvas.getContext('2d', { willReadFrequently: true })!, X = 256, Y = (v: number) => 512 * (1 - v);
-  c.scale(2, 2);
+  c.scale(N / 512, N / 512);
   const grey = (v: number) => `rgb(${v},${v},${v})`;
   const oval = (x: number, y: number, rx: number, ry: number, v: number) => { c.fillStyle = grey(v); c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill(); };
   c.fillStyle = grey(120); c.fillRect(0, 0, 512, 512);
@@ -803,12 +762,12 @@ function dollPaint(small = false): THREE.Texture {
   }
   // Mip filtering must still happen in linear light. Decode the grey once, before
   // upload, and retain a single byte per texel instead of the two RGBA canvases.
-  const pixels = c.getImageData(0, 0, 1024, 1024).data;
-  const red = new Uint8Array(1024 * 1024);
+  const pixels = c.getImageData(0, 0, N, N).data;
+  const red = new Uint8Array(N * N);
   const sample = new THREE.Color();
   const greyToLinear = Uint8Array.from({ length: 256 }, (_, i) => Math.round(255 * sample.setScalar(i / 255).convertSRGBToLinear().r));
   for (let i = 0; i < red.length; i++) red[i] = greyToLinear[pixels[4 * i]];
-  const tex = new THREE.DataTexture(red, 1024, 1024, THREE.RedFormat);
+  const tex = new THREE.DataTexture(red, N, N, THREE.RedFormat);
   tex.flipY = true;
   tex.anisotropy = 4;
   tex.generateMipmaps = true;
@@ -1012,10 +971,11 @@ export function reflectionHologram(): Built {
   }));
   pool.position.set(0, 0.0615, 0.26); root.add(hush(pool)); pool.userData.noFit = true;
   fuse(root, [bail]);
+  const metal = faintly(root);
   let layers: ReturnType<typeof reflectionLayers> | undefined;
   const ease = (x: number) => THREE.MathUtils.smoothstep(x, 0, 1);
   let last = HOME, before = Number.NaN, behindFor = 0;
-  return {
+  return crafted({
     root, views: {
       round: { at: [0.58, 1.18, 2.4], to: [0.025, 1.025, -0.2], keepWidth: true, fov: 30, play: 0.3, sway: { rate: 1.4, reach: 0.135, up: 0.4 } },
       behind: { at: [1.67, 0.67, -1.85], to: [0.13, 1.11, 0], keepWidth: true, fov: 36, play: 0.18, sway: { rate: 0.85, reach: 0.065 } },
@@ -1048,12 +1008,10 @@ export function reflectionHologram(): Built {
       pool.visible = night > 0;
       pool.material.uniforms.uGlow.value = 0.1 * night;
       // in the dark the metal keeps a trace of the light of the hall, so that the stand can be told from the card
-      brass.emissive.setRGB(0.13 * night, 0.069 * night, 0.018 * night);
-      enamel.emissive.setRGB(0.18 * night, 0.15 * night, 0.1 * night);
-      dark.emissive.setRGB(0.013 * night, 0.0125 * night, 0.0125 * night); steel.emissive.setRGB(0.026 * night, 0.027 * night, 0.029 * night);
+      metal(0.1 * night);
       grey.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night); uLit.value.setRGB(0.05 + 0.05 * night, 0.048 + 0.044 * night, 0.045 + 0.036 * night); paper.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night);
     },
-  };
+  });
 }
 
 /** Only the layers view needs this illustration. Keep it attached for normal stage and walk cleanup. */
@@ -1373,10 +1331,10 @@ export function hmd(): Built {
   }
   kit.position.set(0.86, 0.34, 0.5); kit.rotation.y = -0.5;
   root.add(kit, G.rod([0.86, 0.02, 0.5], [0.86, 0.165, 0.5], 0.02, steel, 12), G.cyl(0.1, 0.022, dark, [0.86, 0.011, 0.5], 24));
-  fuse(root);
+  fuse(root, [], false);
   let stamp = -1;
   // the headset is 184 mm wide
-  return underItself({
+  return underItself(crafted({
     root, inDark: 'glows', glow: 0x9fc0ff, view: [28, 8],
     views: { kit: { at: [1.35, 0.75, 1.3], to: [0.86, 0.36, 0.5], fov: 32, play: 0.1 }, worn: { at: [0.09, EY, FZ - 0.09], to: [0.09, EY, FZ + 0.5], fov: 62, play: 0.1 } },
     update: ({ t }) => {
@@ -1392,7 +1350,7 @@ export function hmd(): Built {
       c.fillStyle = '#fff'; c.font = '700 34px "Sofia Sans Extra Condensed Variable", sans-serif'; c.textAlign = 'center'; c.fillText(n.hhmmss, 128, 140);
       s.tex.needsUpdate = true;
     },
-  }, { unit: 0.184 / 0.904, times: 3, centre: [0.18, 0.8, 0.15], reach: [0.85, 0.75] });
+  }), { unit: 0.184 / 0.904, times: 3, centre: [0.18, 0.8, 0.15], reach: [0.85, 0.75] });
 }
 
 /** Retinal display: no screen at all. A scanned beam goes in through the pupil and paints the picture on the retina. */
@@ -1492,13 +1450,13 @@ export function retinal(): Built {
   const origin = port(-0.12, 0, -0.155);
   root.add(mod, post([-0.8, y - 0.25, 1.5], 0, 0.022), G.rbox(0.5, 0.04, 0.4, 0.015, dark, [-0.8, 0.02, 1.5]), stub(0.04, 0.05, dark, [-0.8, y - 0.25, 1.5], 12));
   root.add(hush(G.wire([port(0.1, -0.04, 0.17), port(0.1, -0.08, 0.23), [-0.82, 0.5, 1.6], [-0.83, 0.12, 1.56], [-0.75, 0.05, 1.62], [-0.62, 0.05, 1.65]], 0.011, M.rubber(), false, 5)));
-  fuse(root);
+  fuse(root, [], false);
   const b1 = beam(0xff4030, 0.9), b2 = beam(0xff4030, 0.7);
   root.add(b1.line, b2.line);
   b2.line.name = 'Retinal scan';
   let lastRow = -1;
   // an eye is 24 mm across
-  return underItself({
+  return underItself(crafted({
     root, views: { retina: { at: [1.25, 1.35, 0.95], to: [0, 1.05, -0.5], fov: 30 } }, inDark: 'glows', glow: 0xff5040, view: [38, 10], zoom: 1.05, surface: s.canvas,
     update: ({ t }) => {
       const n = now(), c = s.ctx;
@@ -1520,13 +1478,13 @@ export function retinal(): Built {
       const z = rimZ + sag * (1 - (x * x + dy * dy) / (radius * radius));
       b1.aim(origin, pupil); b2.aim(pupil, [x, y + dy, z]);
     },
-  }, { unit: 0.024 / (2 * R), times: 32, centre: [-0.28, 0.92, 0.2], reach: [0.85, 1.3], clear: true });
+  }), { unit: 0.024 / (2 * R), times: 32, centre: [-0.28, 0.92, 0.2], reach: [0.85, 1.3], clear: true });
 }
 
 /** Head-up display: symbols reflected in a sloping sheet of glass, focused far away so they sit on the world outside. */
 export function hud(): Built {
   const root = G.group();
-  const s = screen(512, 400);
+  const s = screen(512, 400, 0.95);
   const dark = M.dark(), black = M.black(), steel = M.steel(), cover = M.plastic(0x191a1c, 0.85), GY = 1.42, GZ = -0.05, T = Math.PI / 2;
   // glareshield, and the projector let into the top of it. Its edge overhangs the instruments to keep the sky off them
   root.add(G.rbox(2.0, 0.34, 1.0, 0.07, cover, [0, 0.52, -0.2]), G.rbox(2.0, 0.07, 0.24, 0.032, cover, [0, 0.655, 0.3]), G.box(1.3, 0.36, 0.7, dark, [0, 0.18, -0.2]), G.rbox(0.56, 0.2, 0.46, 0.04, dark, [0, 0.77, -0.05]));
@@ -1588,7 +1546,7 @@ export function hud(): Built {
   root.add(image);
   for (const [tx, tz] of [[-0.3, 0.2], [0.3, 0.2], [0, -0.05]]) { const b = beam(0x40ff70, 0.16); b.aim([0, 0.89, -0.05], [tx, GY + tz * 0.7, GZ + tz * 0.7]); root.add(b.line); }
   fuse(root);
-  return {
+  return crafted({
     root, inDark: 'glows', glow: 0x40ff70, view: [7, 4], surface: s.canvas,
     views: { lens: { at: [0.45, 1.45, 0.6], to: [0, 0.88, -0.05], fov: 34, play: 0.1 }, seat: { at: [eyeAt.x, eyeAt.y, eyeAt.z], to: [0, GY, GZ], fov: 30, play: 0.12 } },
     update: ({ t, lights }) => {
@@ -1619,7 +1577,7 @@ export function hud(): Built {
       s.tex.needsUpdate = true;
       symMat.opacity = 1 - 0.35 * lights;
     },
-  };
+  });
 }
 
 /**
@@ -1630,7 +1588,7 @@ export function hud(): Built {
  */
 export function stereoGlasses(): Built {
   const root = G.group();
-  const s = screen(512, 320);
+  const s = screen(512, 320, 0.92);
   const W = 1.7, H = 1.06, y = 1.02, T = Math.PI / 2;
   const dark = M.dark(), black = M.black(), steel = M.steel(), shell = M.plastic(0x1d1f22, 0.5);
   // the screen in its bezel, with a cover over the electronics behind, a lead and a lamp, as the other screens here have
@@ -1743,7 +1701,7 @@ export function stereoGlasses(): Built {
     c.stroke();
   };
   let shown = '';
-  return {
+  return crafted({
     root, views: {
       front: { at: [0, 1.05, 3.2], to: [0, 0.95, 0], fov: 34, play: 0.2 },
       table: { at: [0, 1.05, 2.3], to: [0, 0.42, 0.9], fov: 52, play: 0.15 },
@@ -1779,5 +1737,5 @@ export function stereoGlasses(): Built {
       c.fillText(['red + cyan', 'left / right', '45° / 135°'][act], 256, 300);
       s.tex.needsUpdate = true;
     },
-  };
+  });
 }

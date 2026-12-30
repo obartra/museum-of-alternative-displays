@@ -1,4 +1,5 @@
 import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
+import { crafted } from '../craft';
 import { littlePanel, under, underItself } from '../lens';
 import { block, can, flatLead, fused, groundEdge, heads, lead, patch, put, roundedRect, sheetOfGlass } from './h3';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -12,24 +13,31 @@ export function gyricon(): Built {
   const two = screen(8, 32);
   two.ctx.fillStyle = '#f4f2ea'; two.ctx.fillRect(0, 0, 8, 16); two.ctx.fillStyle = '#0e0f10'; two.ctx.fillRect(0, 16, 8, 16);
   two.tex.needsUpdate = true;
-  const beads = new Swarm(new THREE.SphereGeometry(0.072, 24, 16), new THREE.MeshStandardMaterial({ map: two.tex, roughness: 0.5 }), N);
+  const beads = new Swarm(new THREE.SphereGeometry(0.072, 30, 18), new THREE.MeshStandardMaterial({ map: two.tex, roughness: 0.78 }), N);
   // every bead in its own pocket of oil: a round hollow in the rubber, a little wider than the bead, seen by its rim
   const hollow = M.bulb(0xb6ad90, 0.6);
   // oil and rubber bend light almost alike: the wall of a pocket shows where it turns away, and does not glint
   hollow.specularIntensity = 0;
-  const pockets = new THREE.InstancedMesh(new THREE.SphereGeometry(0.078, 24, 16), hollow, N), place = new THREE.Matrix4();
+  const pockets = new THREE.InstancedMesh(new THREE.SphereGeometry(0.078, 30, 6, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2), hollow, N), place = new THREE.Matrix4();
   const ang = new Float32Array(N).fill(-Math.PI / 2);
   const xy = (i: number): [number, number] => [((i % COLS) - (COLS - 1) / 2) * P, y + ((ROWS - 1) / 2 - Math.floor(i / COLS)) * P];
-  for (let i = 0; i < N; i++) { const [x, yy] = xy(i); beads.put(i, x, yy, 0, ang[i], 0, 0); pockets.setMatrixAt(i, place.makeTranslation(x, yy, 0)); }
+  // The balls are stirred into the rubber and cured where they happen to lie: no two are of a size, in line, or turned quite alike.
+  // For each: how far out of its place across, up and to the front, its size, and how far it is turned askew two ways
+  const lies = new Float32Array(N * 6); let seed = 29;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5;
+  for (let i = 0; i < N; i++) lies.set([rnd() * 0.01, rnd() * 0.01, rnd() * 0.03, 0.89 + rnd() * 0.15, rnd() * 0.5, rnd() * 0.5], i * 6);
+  const lay = (i: number) => { const [x, yy] = xy(i), k = i * 6; beads.put(i, x + lies[k], yy + lies[k + 1], lies[k + 2], ang[i] + lies[k + 4], 0, lies[k + 5], lies[k + 3]); };
+  for (let i = 0; i < N; i++) { const [x, yy] = xy(i), k = i * 6, r = lies[k + 3]; lay(i); pockets.setMatrixAt(i, place.makeScale(r, r, r).setPosition(x + lies[k], yy + lies[k + 1], lies[k + 2])); }
   beads.done();
   // The beads turn where they are, so they can be left out of any picture they are not in. They cast no shadows:
   // behind them is only the dark plate, where a shadow could not be seen.
-  beads.mesh.frustumCulled = true; beads.mesh.userData.noShadow = true;
+  beads.mesh.frustumCulled = true; beads.mesh.userData.noShadow = beads.mesh.userData.airy = true;
   const W = COLS * P + 0.14, H = ROWS * P + 0.14, low = y - H / 2;
   const dark = M.dark(), steel = M.steel(1), brass = M.brass(), rubber = M.rubber(), red = M.plastic(0xb5281d, 0.5);
-  // the sheet, between a clear electrode in front and a plain one behind
-  root.add(beads.mesh, pockets, G.rbox(W, H, 0.19, 0.03, M.glass(0xb6ad90, 0.07, 0.5), [0, y, 0]));
-  made.add(sheetOfGlass(W + 0.04, H + 0.04, 0.014, M.glass(0xb9c9c6, 0.08), groundEdge(), [0, y, 0.104]), G.box(W + 0.08, H + 0.08, 0.03, dark, [0, y, -0.115], 0.008));
+  // the sheet, between a clear electrode in front and a plain one of aluminium behind. Coated glass gives back little of the hall
+  const clear = M.glass(0xb6ad90, 0.07, 0.5), cover = M.glass(0xb9c9c6, 0.05), plate = M.steel(0); clear.envMapIntensity = cover.envMapIntensity = 0.45; plate.color.set(0x8f9296); plate.roughness = 0.6;
+  root.add(beads.mesh, pockets, G.rbox(W, H, 0.19, 0.03, clear, [0, y, 0]));
+  made.add(sheetOfGlass(W + 0.04, H + 0.04, 0.014, cover, groundEdge(), [0, y, 0.104]), G.box(W + 0.08, H + 0.08, 0.03, plate, [0, y, -0.115], 0.008));
   // A continuous edge seal retains the oil, with contacts along opposite faces.
   made.add(G.bezel(W, H, W - 0.09, H - 0.09, 0.01, 0.018, rubber, [0, y, 0.09], 0.018, 0));
   for (const z of [0.098, -0.099]) made.add(G.box(0.021, H - 0.05, 0.003, brass, [W / 2 - 0.014, y, z], 0),
@@ -58,7 +66,7 @@ export function gyricon(): Built {
   let first = true, sec = -1, d = dots('00');
   const pc = pace();
   // the beads are a tenth of a millimetre across
-  return under({
+  return under(crafted({
     root, views: { beads: { at: [0.6, 1.05, 1.0], to: [0.1, 0.8, 0], fov: 28 } }, inDark: 'vanishes', view: [20, 6],
     update: (env) => { pc.at(env.t);
       const n = now();
@@ -68,20 +76,20 @@ export function gyricon(): Built {
         const want = d.on((i % COLS) - 1, Math.floor(i / COLS)) ? Math.PI / 2 : -Math.PI / 2;
         if (Math.abs(want - ang[i]) < 0.001) continue;
         ang[i] = first ? want : ang[i] + (want - ang[i]) * pc.k(0.14);
-        beads.put(i, ((i % COLS) - (COLS - 1) / 2) * P, y + ((ROWS - 1) / 2 - Math.floor(i / COLS)) * P, 0, ang[i], 0, 0);
+        lay(i);
         turned = true;
       }
       first = false;
       if (turned) beads.mesh.instanceMatrix.needsUpdate = true;
     },
-  }, { unit: 0.0001 / 0.144, times: 700, real: sheetOfBeads(), centre: [0, 0.72, 0], reach: [1.26, 0.3] });
+  }), { unit: 0.0001 / 0.144, times: 700, real: sheetOfBeads(), centre: [0, 0.72, 0], reach: [1.26, 0.3] });
 }
 
 /** The label moulded and printed on the back of the reader. */
 function readerLabel(): THREE.CanvasTexture {
   const s = screen(128, 64), c = s.ctx;
-  c.fillStyle = '#4a4c4f'; c.fillRect(0, 0, 128, 64);
-  c.fillStyle = '#9a9c9f'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+  c.fillStyle = '#1f1f20'; c.fillRect(0, 0, 128, 64);
+  c.fillStyle = '#6c6d6f'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
   c.font = '700 17px "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif'; c.fillText('ELECTRONIC READER', 64, 20);
   c.font = '9px "PT Mono", monospace'; c.fillText('5 V =  1 A', 64, 33);
   for (let i = 0; i < 3; i++) c.fillRect(14 + i * 6, 42 + i * 6, 100 - i * 12, 2);
@@ -96,26 +104,21 @@ export function eink(): Built {
   const s = screen(768, 1024);
   s.ctx.setTransform(2, 0, 0, 2, 0, 0);
   const TILT = 0.2, cs = Math.cos(TILT), sn = Math.sin(TILT);
-  // the frame is whiter than the page: the white of this ink is the light grey of its pigment
-  const shell = M.plastic(0xe9e7e0, 0.55), soft = M.plastic(0x55585c, 0.85), key = M.plastic(0xc9c6be, 0.5), dark = M.dark(), black = M.black();
-  // the case is two mouldings: a pale frame with the window for the page, on a back of soft dark plastic
+  // the case is black, and so the light grey of the pigment reads as paper white
+  const shell = M.plastic(0x1b1b1c, 0.62), soft = M.plastic(0x1f1f20, 0.8), key = M.plastic(0x2b2c2e, 0.45), dark = M.dark(), black = M.black();
+  // the case is two mouldings: a front in one pane with the page, on a back of soft dark plastic
   const frame = roundedRect(new THREE.Shape(), 1.5, 2.0, 0.11);
   frame.holes.push(roundedRect(new THREE.Path(), 1.27, 1.69, 0.012, 0, 0.06));
   const dev = G.group(
     G.slab(1.5, 2.0, 0.11, 0.05, soft, [0, 0, -0.01], 0.016), G.extruded(frame, 0.022, shell, [0, 0, 0.026], 0.005),
-    G.plane(1.27, 1.69, M.printed(s, 0.96), [0, 0.06, 0.0265]),
-    // page keys down both edges, a long one for the next page and a short one for the last, and one round key below
-    can(0.05, 0.008, key, [0, -0.9, 0.039], 24).rotateX(Math.PI / 2),
+    // border and page lie in one plane, with a hair of a joint between them
+    G.plane(1.266, 1.686, M.printed(s, 0.96), [0, 0.06, 0.0368]),
   );
-  for (const k of [-1, 1]) dev.add(block(0.045, 0.36, 0.008, key, [k * 0.69, 0.32, 0.039], 0.003), block(0.045, 0.2, 0.008, key, [k * 0.69, -0.02, 0.039], 0.003));
-  // the power slide on the top edge. On the back, the label and two groups of slots for the loudspeaker
-  dev.add(block(0.18, 0.004, 0.028, black, [0.42, 1, -0.004], 0.002),
-    block(0.112, 0.014, 0.022, key, [0.445, 1.007, -0.004], 0.004));
-  for (let i = -3; i <= 3; i++) dev.add(G.box(0.005, 0.003, 0.017, key, [0.445 + i * 0.012, 1.015, -0.004], 0));
+  // in the lower edge the button that wakes it, its lamp, and the socket for the charger. On the back only the printed label
+  dev.add(block(0.13, 0.008, 0.026, key, [0.3, -1.0, -0.006], 0.003), G.box(0.012, 0.004, 0.012, M.plastic(0xd9d6cb, 0.4), [0.19, -1.0, -0.006], 0), G.rbox(0.1, 0.006, 0.034, 0.0028, black, [0, -1.0, -0.006]));
   const label = patch(0.5, 0.25, new THREE.MeshStandardMaterial({ map: readerLabel(), roughness: 0.85 }), [0, -0.5, -0.0353], 0, 0, 1, 1);
   label.rotation.y = Math.PI;
   dev.add(label);
-  for (const k of [-1, 1]) for (let i = 0; i < 4; i++) dev.add(G.box(0.12, 0.012, 0.004, black, [k * 0.42, -0.8 + i * 0.03, -0.0355], 0));
   dev.position.set(0, 1.1, 0); dev.rotation.x = -TILT;
   // a point of the reader as it stands in the room, from its own height and depth
   const at = (y: number, z: number): [number, number] => [-y * sn + z * cs, 1.1 + y * cs + z * sn];
@@ -150,7 +153,7 @@ export function eink(): Built {
   };
   let slot = -1, stamp = '', flashAt = -9, shown = -1;
   // a reader with a page of 7 inches is 127.6 mm wide
-  return underItself({
+  return underItself(crafted({
     root, views: { night: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 }, page: { at: [0.15, 1.3, 1.7], to: [0, 1.15, 0], fov: 32, play: 0.1 }, read: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 } }, inDark: 'vanishes', view: [22, 8], surface: s.canvas,
     update: ({ t }) => {
       const n = now(), q = Math.floor((n.h * 3600 + n.m * 60 + n.s) / 15);
@@ -160,97 +163,104 @@ export function eink(): Built {
       const dt = t - flashAt, phase = dt < 0.2 ? 0 : dt < 0.4 ? 1 : 2;
       if (phase === shown) return;
       shown = phase;
-      if (phase === 0) page(s.ctx, stamp, '#d9d6cb', '#1b1b1a');
+      if (phase === 0) page(s.ctx, stamp, '#d8d7cc', '#1b1b1a');
       else if (phase === 1) { s.ctx.fillStyle = '#dedbd0'; s.ctx.fillRect(0, 0, 384, 512); }
-      else page(s.ctx, stamp, '#1b1b1a', '#d9d6cb');
+      else page(s.ctx, stamp, '#1b1b1a', '#d8d7cc');
       s.tex.needsUpdate = true;
     },
-  }, { unit: 0.1276 / 1.5, times: 6, centre: [0, 1.04, -0.08], reach: [0.75, 0.38] });
+  }), { unit: 0.1276 / 1.5, times: 6, centre: [0, 1.04, -0.08], reach: [0.75, 0.38] });
 }
 
 /** Cholesteric writing tablet: pressure flips the crystal to its reflecting state and the stroke stays, unpowered. */
 export function chlcd(): Built {
   const root = G.group(), made = G.group();
-  const s = screen(512, 340);
-  const TILT = 0.95, cs = Math.cos(TILT), sn = Math.sin(TILT);
-  const shell = M.plastic(0xd1481f, 0.5), pale = M.plastic(0xf2efe6, 0.4), ink = M.plastic(0x1c1d20, 0.4), dark = M.dark(), steel = M.steel(1), rubber = M.rubber();
-  // the case: one flat moulding with round corners, and a frame round the writing film with the window where it belongs
-  const frame = roundedRect(new THREE.Shape(), 1.8, 1.25, 0.09);
-  frame.holes.push(roundedRect(new THREE.Path(), 1.57, 1.03, 0.03, 0, 0.03));
+  // the writing field is higher than wide, as the tablet is
+  const FW = 1.0, FH = 1.44, FY = 0.045, PX = 512, PY = Math.round((PX * FH) / FW), s = screen(PX, PY);
+  const TILT = 0.6, cs = Math.cos(TILT), sn = Math.sin(TILT);
+  const shell = M.plastic(0x1f56a8, 0.42), front = M.plastic(0x303335, 0.42), ink = M.plastic(0x141516, 0.5), dark = M.dark(), disc = M.steel(0), ring = M.plastic(0x2f7fd8, 0.35), felt = M.rubber(), pale = M.plastic(0xd8d9d6, 0.5);
+  // the outline: 146 by 227 mm, drawn in at a waist, its lower end the wider, all corners round. `d` draws it smaller by so much
+  const outline = (d: number): [number, number][] => {
+    const right: [number, number][] = [], R = 0.085 - d * 0.6;
+    const half = (y: number) => 0.548 + 0.031 * (y < 0.1 ? ((y - 0.1) / 1) ** 2 : 0.55 * ((y - 0.1) / 0.8) ** 2) - d;
+    const Y = 0.9 - d;
+    for (let i = 0; i <= 5; i++) { const q = -Math.PI / 2 + (i / 5) * (Math.PI / 2); right.push([half(-Y + R) - R + Math.cos(q) * R, -Y + R + Math.sin(q) * R]); }
+    for (let i = 1; i < 12; i++) { const y = -Y + R + (i / 12) * 2 * (Y - R); right.push([half(y), y]); }
+    for (let i = 0; i <= 5; i++) { const q = (i / 5) * (Math.PI / 2); right.push([half(Y - R) - R + Math.cos(q) * R, Y - R + Math.sin(q) * R]); }
+    return [...right, ...right.map(([x, y]): [number, number] => [-x, y]).reverse()];
+  };
+  const shape = (d: number) => new THREE.Shape(outline(d).map(([x, y]) => new THREE.Vector2(x, y)));
+  // a slot for the stylus right through the lower edge, wider at its ends
+  const slot = () => { const h = new THREE.Path(), y = -0.795; h.moveTo(-0.4, y - 0.03); h.lineTo(0.4, y - 0.03); h.absarc(0.4, y, 0.03, -Math.PI / 2, Math.PI / 2, false); h.lineTo(-0.4, y + 0.03); h.absarc(-0.4, y, 0.03, Math.PI / 2, 1.5 * Math.PI, false); return h; };
+  const back = shape(0), face = shape(0.012); back.holes.push(slot()); face.holes.push(slot());
+  // in one satin moulding of colour lies the dark front, and in that the writing field, a shade darker, behind a hair of a joint
   const tab = G.group(
-    G.slab(1.8, 1.25, 0.09, 0.05, shell, [0, 0, 0], 0.014), G.extruded(frame, 0.014, shell, [0, 0, 0.031], 0.004), G.plane(1.57, 1.03, M.printed(s, 0.4), [0, 0.03, 0.0265]),
-    // one button: it sends the pulse that wipes the sheet
-    can(0.05, 0.012, pale, [0, -0.555, 0.04], 28).rotateX(Math.PI / 2), put(new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.004, 6, 28), ink), [0, -0.555, 0.0385]),
+    G.extruded(back, 0.03, shell, [0, 0, 0.007], 0.01), G.extruded(face, 0.006, front, [0, 0, 0.0215], 0.002),
+    G.box(FW + 0.008, FH + 0.008, 0.001, ink, [0, FY, 0.0246], 0), G.plane(FW, FH, M.printed(s, 0.3), [0, FY, 0.0254]),
+    // the key at the top: it sends the pulse that wipes the sheet
+    can(0.036, 0.006, disc, [0, 0.832, 0.027], 28).rotateX(Math.PI / 2), put(new THREE.Mesh(new THREE.TorusGeometry(0.039, 0.0024, 5, 32), ring), [0, 0.832, 0.0252]),
   );
-  // The open side of each C-clip faces out. Leave room for the pen's grip and pocket clip.
-  const parkX = 0.945;
-  for (const y of [-0.22, 0.09]) {
-    const clip = new THREE.Shape();
-    clip.absarc(0, 0, 0.038, 0.78, 2 * Math.PI - 0.78, false);
-    clip.absarc(0, 0, 0.029, 2 * Math.PI - 0.78, 0.78, true);
-    clip.closePath();
-    // The upper clip meets the bare barrel, the lower one grips its rubber ribs.
-    const radius = y < 0 ? 0.026 : 0.024;
-    for (const a of [1.13, Math.PI, 2 * Math.PI - 1.13]) {
-      const r = (0.031 + radius) / 2;
-      tab.add(G.box(0.031 - radius, 0.052, 0.014, rubber,
-        [parkX + r * Math.cos(a), y, 0.004 + r * Math.sin(a)], 0).rotateY(-a));
-    }
-    for (const sign of [-1, 1]) tab.add(can(0.006, 0.062, shell, [parkX + 0.024, y, 0.004 + sign * 0.024], 12));
-    tab.add(G.extruded(clip, 0.062, shell, [parkX, y, 0.004], 0).rotateX(Math.PI / 2),
-      G.box(0.024, 0.062, 0.03, shell, [0.902, y, 0.004], 0));
-  }
-  for (const s of [-1, 1]) tab.add(G.box(0.035, 0.007, 0.002, ink, [0, -0.555, 0.0465], 0).rotateZ(s * 0.76));
-  // on the back: the round door of the coin cell with its slot, and four rubber feet
-  tab.add(G.rod([-0.55, 0.3, -0.025], [-0.55, 0.3, -0.03], 0.08, pale, 20), G.box(0.09, 0.012, 0.002, ink, [-0.55, 0.3, -0.0305], 0));
-  for (const x of [-0.75, 0.75]) for (const y of [-0.5, 0.5]) tab.add(G.rod([x, y, -0.025], [x, y, -0.031], 0.035, rubber, 12));
-  // the rest holds it by two hooks under its lower edge, clear of the button
-  for (const x of [-0.55, 0.55]) tab.add(block(0.22, 0.024, 0.1, dark, [x, -0.639, 0.01], 0.004), block(0.22, 0.07, 0.016, dark, [x, -0.616, 0.052], 0.004));
-  tab.position.set(0, 0.68, 0); tab.rotation.x = -TILT;
+  // on the back two strips of magnet, a raised rim round them, and the small white label
+  for (const y of [0.72, -0.62]) tab.add(block(0.36, 0.075, 0.008, felt, [0, y, -0.0105], 0.003));
+  tab.add(G.box(0.12, 0.05, 0.001, M.paper(), [0.4, -0.68, -0.0086], 0));
+  // the rest holds it by two hooks under its lower edge
+  for (const x of [-0.36, 0.36]) tab.add(block(0.14, 0.024, 0.09, dark, [x, -0.914, 0.006], 0.004), block(0.14, 0.05, 0.014, dark, [x, -0.9, 0.04], 0.004));
+  tab.position.set(0, 0.86, 0); tab.rotation.x = -TILT;
   // the stylus: a pen without ink, with a hard point. It is built point down, at the point
   const pen = fused(G.group(
-    ...Array.from({ length: 6 }, (_, i) => can(0.026, 0.012, rubber, [0, 0.135 + i * 0.023, 0], 12)),
-    can(0.004, 0.05, pale, [0, 0.025, 0], 10, 0.012), can(0.012, 0.06, ink, [0, 0.08, 0], 12, 0.024), can(0.024, 0.6, ink, [0, 0.41, 0], 14), can(0.025, 0.03, steel, [0, 0.725, 0], 14),
-    block(0.012, 0.2, 0.008, steel, [0, 0.62, 0.028], 0.003), block(0.016, 0.02, 0.012, steel, [0, 0.715, 0.022], 0.003),
+    can(0.004, 0.03, pale, [0, 0.015, 0], 10, 0.01), G.lathe([[0.01, 0.028], [0.02, 0.07], [0.027, 0.16], [0.025, 0.3], [0.021, 0.62], [0.023, 0.74], [0.019, 0.775], [0, 0.78]], ink, 18, true),
+    put(new THREE.Mesh(new THREE.TorusGeometry(0.014, 0.005, 6, 16), ink), [0, 0.792, 0]),
   ));
   // it is moved in the tablet's own plane: a holder that leans as the tablet does
   const hand = G.group(pen);
   hand.position.copy(tab.position); hand.rotation.copy(tab.rotation);
-  const park = () => { pen.position.set(parkX, -0.37, 0.004); pen.rotation.set(0, 0, 0); };
+  // at rest it lies in the slot, its point to the left
+  const park = () => { pen.position.set(-0.4, -0.795, 0.014); pen.rotation.set(0, 0, -Math.PI / 2); };
   park();
   // a point of the tablet as it lies in the room, from its own height and depth
-  const at = (y: number, z: number): [number, number] => [-y * sn + z * cs, 0.68 + y * cs + z * sn];
-  const low = at(-0.66, -0.029), high = at(0.5, -0.029);
-  made.add(tab, G.rbox(1.9, 0.05, 1.15, 0.02, dark, [0, 0.025, 0]));
-  // the console under it: folded sheet steel, its top cut to the lean of the tablet
-  made.add(G.profile([[low[0] + 0.05, 0.05], [low[0] + 0.05, low[1] - 0.04], low, high, [high[0] - 0.06, high[1] - 0.06], [high[0] - 0.06, 0.05]], 1.6, dark, undefined, 0.012));
+  const at = (y: number, z: number): [number, number] => [-y * sn + z * cs, 0.86 + y * cs + z * sn];
+  // an easel of bent sheet steel: a foot, a rest for the lower edge, and one arm up the middle of the back
+  const low = at(-0.93, -0.03), pad = at(0.28, -0.02), foot: [number, number] = [-0.42, 0.055];
+  made.add(tab, G.rbox(1.0, 0.04, 1.15, 0.018, dark, [0, 0.02, 0]));
+  made.add(G.profile([[low[0] - 0.02, 0.04], [low[0] + 0.1, 0.04], [low[0] + 0.1, low[1] - 0.01], [low[0] - 0.02, low[1] + 0.03]], 0.8, dark, undefined, 0.006));
+  const from = new THREE.Vector3(0, foot[1], foot[0]), to = new THREE.Vector3(0, pad[1], pad[0] - 0.02), arm = block(0.12, from.distanceTo(to), 0.016, dark, undefined, 0.005);
+  arm.position.copy(from).lerp(to, 0.5); arm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
+  made.add(arm, block(0.2, 0.03, 0.12, dark, [0, 0.052, foot[0]], 0.006), block(0.12, 0.09, 0.014, felt, [0, pad[1], pad[0] - 0.008], 0.004).rotateX(-TILT));
   root.add(fused(made), hand);
   // every stroke as a list of points in screen pixels, and the length of them all with the lifts of the pen between
   let path: [number, number][][] = [], total = 0, cycle = -1, shown = 0;
+  /** A line as a hand draws it: bends are rounded off, and only a sharp turn stays a corner. */
+  const byHand = (line: [number, number][]): [number, number][] => {
+    for (let k = 0; k < 3; k++) line = line.flatMap((p, i): [number, number][] => {
+      const a = line[i - 1], b = line[i + 1]; if (!a || !b) return [p];
+      const u = [p[0] - a[0], p[1] - a[1]], v = [b[0] - p[0], b[1] - p[1]], turn = (u[0] * v[0] + u[1] * v[1]) / ((Math.hypot(u[0], u[1]) * Math.hypot(v[0], v[1])) || 1);
+      return k === 0 && turn < 0.15 ? [p, p, p] : [[p[0] - u[0] / 4, p[1] - u[1] / 4], [p[0] + v[0] / 4, p[1] + v[1] / 4]];
+    });
+    return line;
+  };
   const plan = (text: string) => {
     path = []; total = 0;
     [...text].forEach((ch, i) => {
-      if (ch === ':') { path.push([[258, 130], [258, 134]], [[254, 216], [254, 220]]); return; }
+      if (ch === ':') { path.push([[258, 290], [258, 294]], [[254, 376], [254, 380]]); return; }
       const x0 = [52, 142, 0, 292, 382][i];
-      for (const st of strokesOf(Number(ch))) path.push(st.map(([x, y]) => [x0 + x * 76, 256 - y * 108]));
+      for (const st of strokesOf(Number(ch))) path.push(byHand(st.map(([x, y]) => [x0 + x * 76, 416 - y * 108])));
     });
     for (const p of path) { for (let i = 1; i < p.length; i++) total += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); total += 30; }
   };
   // a writing slate of 8.5 inches is 227 mm wide
-  return underItself({
-    root, views: { stroke: { at: [0.3, 1.05, 0.65], to: [0, 0.75, 0.05], fov: 34, play: 0.1 }, slate: { at: [0, 2.2, 1.12], to: [0, 0.7, 0.02], fov: 38, play: 0.1 } }, inDark: 'vanishes', view: [18, 18], surface: s.canvas,
+  return underItself(crafted({
+    root, views: { stroke: { at: [0.3, 1.4, 0.75], to: [-0.02, 1.0, -0.1], fov: 34, play: 0.1 }, slate: { at: [0, 2.15, 1.9], to: [0, 0.88, -0.02], fov: 42, play: 0.1 } }, inDark: 'vanishes', view: [18, 18], surface: s.canvas,
     update: ({ t }) => {
       const T = 13, u = t % T, k = Math.floor(t / T);
       if (k !== cycle || !path.length) { cycle = k; plan(now().hhmm); shown = 0; }
       // what the sheet has to show now: 1 the blink that wipes it, 2 blank, 3 being written, 4 written and left alone
       const budget = Math.max(0, (u - 0.5) / 7) * total, state = u < 0.25 ? 1 : u < 0.5 ? 2 : budget < total ? 3 : 4;
       const writing = u > 0.5 && u < 7.6;
-      if (state === shown && state !== 3) { if (!writing && pen.position.x < 0.9) park(); return; }
+      if (state === shown && state !== 3) { if (!writing && pen.position.y > -0.79) park(); return; }
       shown = state;
       const c = s.ctx;
-      c.fillStyle = state === 1 ? '#3a4a2a' : '#0b0e0c'; c.fillRect(0, 0, 512, 340); // erase is one blink of the whole sheet
+      c.fillStyle = state === 1 ? '#5d7f5e' : '#2a2f2d'; c.fillRect(0, 0, PX, PY); // erase is one blink of the whole sheet
       let left = budget, tx = path[0][0][0], ty = path[0][0][1];
-      c.strokeStyle = '#c4f060'; c.lineWidth = 7; c.lineCap = 'round'; c.lineJoin = 'round';
+      c.strokeStyle = '#9be3ab'; c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round';
       for (let j = 0; j < path.length && left > 0; j++) {
         const p = path[j];
         c.beginPath(); c.moveTo(p[0][0], p[0][1]); tx = p[0][0]; ty = p[0][1];
@@ -262,9 +272,9 @@ export function chlcd(): Built {
         c.stroke(); left -= 30;
       }
       s.tex.needsUpdate = true;
-      if (writing) { pen.position.set((tx / 512 - 0.5) * 1.57, 0.03 + (0.5 - ty / 340) * 1.03, 0.028); pen.rotation.set(0.5, 0, -0.45); } else park();
+      if (writing) { pen.position.set((tx / PX - 0.5) * FW, FY + (0.5 - ty / PY) * FH, 0.027); pen.rotation.set(0.5, 0, -0.45); } else park();
     },
-  }, { unit: 0.227 / 1.8, times: 5, centre: [0, 0.5, 0], reach: [0.98, 0.57] }, [pen]);
+  }), { unit: 0.227 / 1.8, times: 5, centre: [0, 0.8, 0], reach: [0.62, 0.66] }, [pen]);
 }
 
 /** The floor of the cells: white, with the faint outline of the clear electrode that lies under each one. */
@@ -417,7 +427,7 @@ export function electrowetting(): Built {
   let first = true;
   const pc = pace();
   // the cells of the test sample are 0.2 mm wide
-  return under({
+  return under(crafted({
     root, views: { oil: { at: [1.8, 0.95, 0.6], to: [0, 0.75, 0.1], fov: 32, play: 0.1 }, cells: { at: [0.5, 1.6, 1.2], to: [0, 0.85, 0.15], fov: 30 } }, inDark: 'vanishes', view: [22, 16],
     update: (env) => { const { t } = env; pc.at(env.t);
       for (let i = 0; i < N; i++) {
@@ -429,7 +439,7 @@ export function electrowetting(): Built {
       first = false;
       gathered.needsUpdate = true;
     },
-  }, { unit: 0.0002 / C, times: 1300, real: testSlide(), centre: [0, 0.66, 0], reach: [1.15, 0.83] });
+  }), { unit: 0.0002 / C, times: 1300, real: testSlide(), centre: [0, 0.66, 0], reach: [1.15, 0.83] });
 }
 
 /** Interferometric modulator, magnified: a mirror on springs behind glass. The gap picks the colour, collapsing it gives black. */
@@ -486,7 +496,7 @@ export function imod(): Built {
   const sprung = new THREE.Mesh(G.merge(works), silver);
   sprung.customDepthMaterial = shade;
   // the glass in front, the posts that set the gaps, and the plate behind
-  const arr = G.group(sheetOfGlass(AW + 0.08, AH + 0.08, 0.04, M.glass(0xb9c9c6, 0.08), groundEdge(), [0, 0, 0.024]), G.box(AW + 0.12, AH + 0.12, 0.03, dark, [0, 0, -0.3], 0.008));
+  const arr = G.group(sheetOfGlass(AW + 0.08, AH + 0.08, 0.04, M.glass(0xb9c9c6, 0.08), groundEdge(), [0, 0, 0.024]), G.box(AW + 0.12, AH + 0.12, 0.03, M.plastic(0x5b6066, 0.45), [0, 0, -0.3], 0.008));
   for (let c = 0; c <= COLS; c++) for (let r = 0; r <= ROWS; r++) arr.add(G.rod([(c - COLS / 2) * C, (r - ROWS / 2) * C, 0.004], [(c - COLS / 2) * C, (r - ROWS / 2) * C, -0.285], 0.012, dark, 10));
   // A collar on each support picks up the spring at its rest depth. The three
   // different rest gaps are easiest to compare across the top of the array.
@@ -522,7 +532,7 @@ export function imod(): Built {
   let first = true;
   const pc = pace();
   // the mirrors are too small to see. What one sees of the thing is a small screen, as on a watch
-  return under({
+  return under(crafted({
     // from above the top row: the eye goes in behind the glass and finds a mirror at a different depth behind each colour
     root, views: { gaps: { at: [1.08, 2.07, 0.59], to: [0.56, 1.12, -0.08], fov: 30 } }, inDark: 'vanishes', view: [40, 10],
     update: (env) => { const { t } = env; pc.at(env.t);
@@ -537,7 +547,7 @@ export function imod(): Built {
       first = false;
       if (colour.mesh.instanceColor) colour.mesh.instanceColor.needsUpdate = true;
     },
-  }, { part: { name: 'mirror', times: 5500 }, unit: 0.508, times: 1, real: littlePanel(0.036, 0.03, 'cells'), centre: [0, 0.61, -0.1], reach: [1.15, 0.38] });
+  }), { part: { name: 'mirror', times: 5500 }, unit: 0.508, times: 1, real: littlePanel(0.036, 0.03, 'cells'), centre: [0, 0.61, -0.1], reach: [1.15, 0.38] });
 }
 
 /** Electrochromic: ions soak into a printed film and darken it. Slow, cheap, and it keeps its state. */
@@ -554,8 +564,9 @@ export function electrochromic(): Built {
   const printBlank = () => {
     const b = blank.getContext('2d')!;
     b.setTransform(2, 0, 0, 2, 0, 0);
-    b.fillStyle = '#f1efe6'; b.fillRect(0, 0, 384, 256);
-    b.strokeStyle = '#b3b7bb'; b.lineWidth = 1.6; b.lineJoin = 'round';
+    b.fillStyle = '#b9d3e0'; b.fillRect(0, 0, 384, 256);
+    b.fillStyle = '#eef3f4'; b.fillRect(0, 0, 384, 9);
+    b.strokeStyle = '#9c9c94'; b.lineWidth = 1.6; b.lineJoin = 'round';
     const track = (...at: number[]) => { b.beginPath(); b.moveTo(at[0], at[1]); for (let i = 2; i < at.length; i += 2) b.lineTo(at[i], at[i + 1]); b.stroke(); };
     for (const x of [70, 200]) {
       // top bar straight up, the three on the left out to the left, the bottom one round underneath, the two on the right out to the right
@@ -567,7 +578,7 @@ export function electrochromic(): Built {
     for (const x of [70, 200]) for (const dx of [-19, -14, -9, -4, 48, 100, 104.5]) b.fillRect(x + dx - 1.6, 0, 3.2, 10);
     // the printer's register marks in the corners
     for (const x of [16, 368]) for (const y of [18, 240]) { track(x - 6, y, x + 6, y); track(x, y - 6, x, y + 6); b.beginPath(); b.arc(x, y, 3.2, 0, 7); b.stroke(); }
-    b.fillStyle = '#1c3f9e'; b.font = '600 22px "Sofia Sans Variable", sans-serif'; b.textAlign = 'left'; b.fillText('minutes past the hour', 70, 236);
+    b.fillStyle = '#16305f'; b.font = '600 22px "Sofia Sans Variable", sans-serif'; b.textAlign = 'left'; b.fillText('minutes past the hour', 70, 236);
   };
   printBlank();
   // a printed label: plastic film on a card, a coin cell, nothing else. The film goes over the top of the card and
@@ -601,7 +612,7 @@ export function electrochromic(): Built {
   made.add(G.profile([[heel[0] - 0.25, 0.05], [toe[0] + 0.04, 0.05], [lip[0] + 0.03, lip[1] + 0.003], [lip[0], lip[1]], [toe[0] + 0.002, toe[1] - 0.002], [heel[0] - 0.004, heel[1] - 0.003], [top[0], top[1]], [top[0] - 0.035, top[1] - 0.012]], 0.5, frame, [CX, 0, 0], 0.006));
   // and at the other end of the scale: a window that tints itself. Two panes with a spacer bar between them and the
   // film on one of them, in a painted sash with its handle. Below the glass, the two keys that darken and clear it.
-  const tint = new THREE.MeshStandardMaterial({ color: 0x1c3f9e, transparent: true, opacity: 0.1, roughness: 0.05, depthWrite: false, side: THREE.DoubleSide });
+  const tint = new THREE.MeshStandardMaterial({ color: 0x0f5a73, transparent: true, opacity: 0.1, roughness: 0.05, depthWrite: false, side: THREE.DoubleSide });
   const glass = M.glass(0xb9c9c6, 0.08), ground = groundEdge(), WX = 0.62, WY = 0.84, WZ = -0.35;
   root.add(G.box(0.93, 1.38, 0.004, tint, [WX, WY, WZ], 0));
   made.add(sheetOfGlass(0.95, 1.4, 0.012, glass, ground, [WX, WY, WZ + 0.02]), sheetOfGlass(0.95, 1.4, 0.012, glass, ground, [WX, WY, WZ - 0.02]));
@@ -616,7 +627,7 @@ export function electrochromic(): Built {
   void document.fonts?.ready.then(() => { printBlank(); settled = false; });
   const pc = pace();
   // the label is as wide as one with two figures that its maker sells: 46 mm
-  return underItself({
+  return underItself(crafted({
     root, views: { label: { at: [-0.1, 1.15, 1.75], to: [-0.38, 0.62, 0.32], fov: 30 } }, inDark: 'vanishes', view: [20, 12], surface: s.canvas,
     update: (env) => { const { t } = env; pc.at(env.t);
       tint.opacity = 0.42 + 0.36 * Math.sin(t * 0.5);
@@ -640,12 +651,12 @@ export function electrochromic(): Built {
       c.globalAlpha = 1;
       s.tex.needsUpdate = true;
     },
-  }, { unit: 0.046 / 1.5, times: 15, centre: [0.05, 0.8, 0], reach: [1.2, 0.68] });
+  }), { unit: 0.046 / 1.5, times: 15, centre: [0.05, 0.8, 0], reach: [1.2, 0.68] });
 }
 
 function segment(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, seg: string): void {
-  const t = 0.18 * w, [x0, y0, x1, y1] = SEG_LINES[seg];
-  c.strokeStyle = '#1c3f9e'; c.lineCap = 'round'; c.lineWidth = t;
+  const t = 0.15 * w, [x0, y0, x1, y1] = SEG_LINES[seg];
+  c.strokeStyle = '#16305f'; c.lineCap = 'round'; c.lineWidth = t;
   c.beginPath(); c.moveTo(x + t / 2 + x0 * (w - t), y + t / 2 + (1 - y0 / 2) * (h - t)); c.lineTo(x + t / 2 + x1 * (w - t), y + t / 2 + (1 - y1 / 2) * (h - t)); c.stroke();
 }
 
@@ -674,6 +685,7 @@ export function photochromicPaint(): Built {
     bmc.fillStyle = hi ? 'rgba(210,210,210,0.35)' : 'rgba(65,65,65,0.35)';
     bmc.fillRect(gx * 0.5, gy * 0.5, gr * 0.65, gr * 0.65);
   }
+  bumpC.tex.colorSpace = THREE.NoColorSpace; bumpC.tex.format = THREE.RedFormat; // only one of its colours is read
   bumpC.tex.needsUpdate = true;
   // Narrow uncoated gypsum/primer swatch strip along the bottom edge showing the photochromic topcoat boundary.
   bc.fillStyle = '#dfd8ca';
@@ -842,7 +854,7 @@ export function photochromicPaint(): Built {
 
   let priorView: string | undefined, start = 0, lastTime = -1;
   let frame = -1, d = dots(now().hhmm), cycle = -1, held = false, blank = false;
-  return {
+  return crafted({
     root, inDark: 'vanishes', view: [12, 12], surface: s.canvas,
     views: {
       paint: { at: [0.94, 1.25, 2.72], to: [0.02, 0.76, 0.08], fov: 45 },
@@ -903,7 +915,7 @@ export function photochromicPaint(): Built {
       c.globalAlpha = 1;
       s.tex.needsUpdate = true;
     },
-  };
+  });
 }
 
 /** A piece of the sheet with the beads in it, at its real size: a grey card on a little easel. */

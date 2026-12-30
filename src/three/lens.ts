@@ -1,5 +1,6 @@
 import { G, M, THREE, footprint, pace, screen, type Built, type Env, type V3 } from './kit';
 import type { PartName } from '../words';
+import { dress, type Craft } from './craft';
 import { lightPlates, partPlate, placed, plate } from './scale';
 
 /**
@@ -62,7 +63,8 @@ function brass(): Kit {
   const ring = plain(turned([[0.357, -0.03], [0.437, -0.03], [0.437, 0.03], [0.357, 0.01], [0.357, -0.03]], 64).rotateX(Math.PI / 2)), post = plain(turned([[0, 0], [0.05, 0], [0.05, 0.02], [0.018, 0.05], [0.018, 0.97], [0, 0.97]], 20));
   // until its picture has come, each is one dot of plain brass
   const dot = (c: string) => { const cv = document.createElement('canvas'); cv.width = cv.height = 1; const g = cv.getContext('2d')!; g.fillStyle = c; g.fillRect(0, 0, 1, 1); return cv; };
-  const pic = (name: string, plain: string, colour = false) => { const t: THREE.Texture = new THREE.Texture(dot(plain)); t.needsUpdate = true; t.anisotropy = 4; if (colour) t.colorSpace = THREE.SRGBColorSpace; return [t, new Promise<void>((done, no) => { const i = new Image(); i.onload = () => { t.dispose(); t.image = i; t.needsUpdate = true; done(); }; i.onerror = () => no(new Error(name)); i.src = `./parts/lens-${name}.webp`; })] as const; };
+  // the relief is kept as two numbers a point, since the third follows from them: half the memory
+  const pic = (name: string, plain: string, colour = false) => { const t: THREE.Texture = new THREE.Texture(dot(plain)); t.needsUpdate = true; t.anisotropy = 4; if (colour) t.colorSpace = THREE.SRGBColorSpace; else if (name === 'relief') t.format = THREE.RGFormat; return [t, new Promise<void>((done, no) => { const i = new Image(); i.onload = () => { t.dispose(); t.image = i; t.needsUpdate = true; done(); }; i.onerror = () => no(new Error(name)); i.src = `./parts/lens-${name}.webp`; })] as const; };
   const [map, a] = pic('colour', '#a8874e', true), [normalMap, b] = pic('relief', '#8080ff'), [roughnessMap, c] = pic('metal', '#0050ff');
   const k: Kit = { ring, stand: pair(post), here: plain(new THREE.RingGeometry(0.05, 0.056, 48).rotateX(-Math.PI / 2).translate(0, 0.0015, 0)), maps: { map, normalMap, roughnessMap }, ready: Promise.resolve() };
   k.ready = Promise.all([fetch('./parts/lens.bin').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.arrayBuffer(); }), a, b, c])
@@ -147,6 +149,8 @@ const SAID = 0.13;
  * the glass, the glass is gone and the enlarged model stands there by itself.
  */
 export function under(b: Built, o: Under): Built {
+  // what lies on the block is of the same stuff as its model
+  let made = false; b.root.traverse((q) => { made ||= !!((q as THREE.Mesh).material as Craft | undefined)?.stuff; }); if (made) dress(o.real);
   const g = GLASS, k = o.unit * o.times, root = G.group(o.real), parts = brass(), turning = G.group(), tilting = G.group();
   const metal = new THREE.MeshStandardMaterial({ ...parts.maps, metalnessMap: parts.maps.roughnessMap, metalness: 1, roughness: 1, envMapIntensity: 2.1, color: new THREE.Color(1.5, 1.32, 1.02) });
   const frame = new THREE.Mesh(parts.ring, metal), stand = new THREE.Mesh(parts.stand, metal);
@@ -281,7 +285,7 @@ export function underItself(b: Built, o: Omit<Under, 'real'> & { /** What the mo
     if ((q as THREE.Light).isLight || (q as THREE.Sprite).isSprite || q.userData.noFit && !moving.includes(q) || !q.visible) return;
     if (o.less && q === o.less.of) { const g = new THREE.Group(), { at: c, by } = o.less; g.scale.setScalar(by); g.position.set(c[0] * (1 - by), c[1] * (1 - by), c[2] * (1 - by)); (into ?? real).add(g); into = g; }
     // points of light are shared as they are: they know how large they are drawn
-    if ((q as THREE.Points).isPoints) { const p = q as THREE.Points, d = new THREE.Points(p.geometry, p.material); d.frustumCulled = p.frustumCulled; d.userData.noFit = d.userData.noShadow = true; if (moving.includes(q)) goes.push([q, d]); if (!into) { d.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)); real.add(d); } else into.add(d); return; }
+    if ((q as THREE.Points).isPoints) { const p = q as THREE.Points, d = new THREE.Points(p.geometry, p.material); d.frustumCulled = p.frustumCulled; d.onBeforeRender = p.onBeforeRender; d.userData.noFit = d.userData.noShadow = true; if (moving.includes(q)) goes.push([q, d]); if (!into) { d.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)); real.add(d); } else into.add(d); return; }
     if (moving.includes(q)) { const c = new THREE.Group(); goes.push([q, c]); real.add(c); into = c; }
     const m = q as THREE.Mesh, mat = [m.material].flat()[0] as THREE.MeshStandardMaterial | undefined, crowd = q as THREE.InstancedMesh;
     if (m.isMesh && mat) {
@@ -294,13 +298,14 @@ export function underItself(b: Built, o: Omit<Under, 'real'> & { /** What the mo
           let shape = g;
           if ((g.index?.count ?? g.attributes.position.count) > 60) {
             shape = new THREE.BoxGeometry(size.x, size.y, size.z).translate(mid.x, mid.y, mid.z);
-            for (const [name, a] of Object.entries(g.attributes)) if (!shape.attributes[name]) { const v = new Float32Array(24 * a.itemSize); for (let i = 0; i < v.length; i++) v[i] = a.array[i % a.itemSize] as number; shape.setAttribute(name, new THREE.BufferAttribute(v, a.itemSize)); }
+            for (const [name, a] of Object.entries(g.attributes)) if (!shape.attributes[name]) { const v = new Float32Array(24 * a.itemSize); for (let i = 0; i < v.length; i++) v[i] = a.getComponent(0, i % a.itemSize); shape.setAttribute(name, new THREE.BufferAttribute(v, a.itemSize)); }
           }
           const d = new THREE.InstancedMesh(shape, crowd.material, 1); d.instanceMatrix = crowd.instanceMatrix; d.instanceColor = crowd.instanceColor; d.frustumCulled = false; d.userData.noShadow = true;
           if (!into) { d.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)); real.add(d); } else into.add(d);
           many.push([crowd, d]);
         }
-      } else if (picture && !clear) {
+      } else if ((picture || (mat as Craft).stuff) && !clear) {
+        // a picture, and all that is drawn as one thing already (craft.ts), is the same shape here as in the glass
         const d = new THREE.Mesh(m.geometry, m.material); d.userData.noShadow = true;
         if (!into) { d.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)); real.add(d); } else into.add(d);
       } else if (known && (!clear || (o.clear && !picture)) && mat.visible !== false) {

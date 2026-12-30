@@ -5,7 +5,7 @@ import { walkIn } from '../scale';
 import { chamber } from '../walk/chamber';
 import { ROOMS } from '../walk/plan';
 import { fused } from './h3';
-import { fuse } from './h6';
+import { fuse } from '../craft';
 
 /** 0 below 0, 1 above 1, and an eased step between. */
 const ease = (x: number) => { const k = Math.min(1, Math.max(0, x)); return k * k * (3 - 2 * k); };

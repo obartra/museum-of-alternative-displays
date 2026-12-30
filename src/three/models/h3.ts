@@ -1,6 +1,7 @@
 import { G, M, Swarm, glows, lamps, screen, THREE, type Built, type V3 } from '../kit';
 import { littlePanel, under, underItself } from '../lens';
 import { realSize } from '../scale';
+import { crafted, knit, plain, type Part } from '../craft';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { bigTime, dotMatrix, dots, hsl, now } from '../../sims/draw';
 
@@ -12,11 +13,16 @@ import { bigTime, dotMatrix, dots, hsl, now } from '../../sims/draw';
  * Pass plain meshes and groups of them, built from shared materials. Anything else (a Swarm, a pane with two
  * materials, a sprite, a lamp) is kept as it is.
  */
-export function fused(...parts: THREE.Object3D[]): THREE.Group {
-  const by = new Map<THREE.Material, THREE.BufferGeometry[]>(), kept: THREE.Object3D[] = [];
+export function fused(...parts: THREE.Object3D[]): THREE.Group { return gathered(parts, true); }
+/** The same, but with a mesh for each material, for the models that do not use craft.ts. */
+export function fusedApart(...parts: THREE.Object3D[]): THREE.Group { return gathered(parts, false); }
+function gathered(parts: THREE.Object3D[], asOne: boolean): THREE.Group {
+  const by = new Map<THREE.Material, THREE.BufferGeometry[]>(), kept: THREE.Object3D[] = [], stuff: Part[] = [];
   const walk = (o: THREE.Object3D): void => {
     const m = o as THREE.Mesh;
     if (m.isMesh && !(m as THREE.InstancedMesh).isInstancedMesh && !Array.isArray(m.material) && !o.children.length) {
+      // paint, metal, wood, paper and rubber are all one thing to draw: see craft.ts
+      if (asOne && plain(m.material)) { stuff.push({ geo: m.geometry, mat: m.material as THREE.MeshStandardMaterial, at: m.matrixWorld }); return; }
       const geo = m.geometry.clone().applyMatrix4(m.matrixWorld);
       for (const k of Object.keys(geo.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'uv') geo.deleteAttribute(k);
       const list = by.get(m.material);
@@ -26,6 +32,7 @@ export function fused(...parts: THREE.Object3D[]): THREE.Group {
   };
   for (const p of parts) { p.updateMatrixWorld(true); walk(p); }
   const out = G.group();
+  if (stuff.length) out.add(knit(stuff));
   for (const [mat, geos] of by) {
     out.add(new THREE.Mesh(G.merge(geos), mat));
     for (const g of geos) g.dispose();
@@ -213,7 +220,7 @@ export function led(): Built {
   const placement = new THREE.Matrix4();
   let stamp = -1, merge = -1;
   // lamps 10 mm apart: one module of an outdoor wall, 320 mm wide
-  return underItself({
+  return underItself(crafted({
     root, inDark: 'glows', glow: 0xff9a4a, view: [20, 8], zoom: 1.05,
     views: {
       below: { room: true, at: [-2.3, 0.1, 2.2], to: [-0.3, 0.05, 0], fov: 50 },
@@ -261,7 +268,7 @@ export function led(): Built {
       if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
       bloom.flush();
     },
-  }, { unit: 0.01 / P, times: 3, centre: [0, -0.12, 0], reach: [1.21, 0.3] });
+  }), { unit: 0.01 / P, times: 3, centre: [0, -0.12, 0], reach: [1.21, 0.3] });
 }
 
 /** The rating label on the back of the set. */
@@ -279,7 +286,7 @@ function setLabel(): THREE.CanvasTexture {
 /** OLED: a sheet a few millimetres thick where every pixel is its own lamp, so black is simply off. */
 export function oled(): Built {
   const root = G.group(), made = G.group();
-  const s = screen(640, 360);
+  const s = screen(640, 360, 0.96);
   const skin = M.dark(), shell = M.plastic(0x0d0e10, 0.5), black = M.black(), steel = M.steel(1), zinc = M.steel(0);
   const TILT = 0.09, cs = Math.cos(TILT), sn = Math.sin(TILT);
   // the sheet itself: glass in front, black right out to its rounded corners, and a skin of metal behind
@@ -311,17 +318,19 @@ export function oled(): Built {
   // under the bottom edge, the small window of the remote control's receiver
   panel.add(block(0.1, 0.02, 0.016, shell, [0, -0.658, 0], 0.004));
   panel.position.set(0, 0.95, 0); panel.rotation.x = -TILT;
-  root.add(G.plane(2.2, 1.24, M.lit(s, 1.5, 1), [0, 0.95 + 0.0108 * sn, 0.0108 * cs]).rotateX(-TILT));
+  // the glass of a set is coated against reflections, so that by day the unlit parts are still nearly black
+  const face = M.lit(s, 1.5, 0.4); face.specularIntensity = glass.specularIntensity = 0.3; glass.clearcoat = 0.4;
+  root.add(G.plane(2.2, 1.24, face, [0, 0.95 + 0.0108 * sn, 0.0108 * cs]).rotateX(-TILT));
   // the stand: a plate, and a flat neck up to the plate on the back of the shell
   const foot = new THREE.Vector3(0, 0.035, -0.15), head = new THREE.Vector3(0, 0.95 - 0.2 * cs - 0.099 * sn, 0.2 * sn - 0.099 * cs);
   const neck = block(0.16, foot.distanceTo(head), 0.03, steel, undefined, 0.006);
   neck.position.copy(foot).lerp(head, 0.5); neck.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), head.clone().sub(foot).normalize());
   made.add(panel, neck, G.rbox(1.15, 0.035, 0.52, 0.016, steel, [0, 0.0175, -0.04]), block(0.24, 0.012, 0.1, steel, [0, 0.041, -0.15], 0.003));
   // the mains lead comes out of the socket bay, is clipped to the neck and leaves under the back of the plate
-  made.add(lead([[0.4, 0.95 - 0.47 * cs - 0.104 * sn, 0.47 * sn - 0.104 * cs], [0.37, 0.4, -0.13], [0.11, 0.3, -0.135], [0.1, 0.07, -0.19], [0.14, 0.012, -0.27], [0.2, 0.012, -0.29]], 0.011, black, 24));
+  made.add(lead([[0.4, 0.95 - 0.47 * cs - 0.104 * sn, 0.47 * sn - 0.104 * cs], [0.37, 0.4, -0.13], [0.11, 0.3, -0.135], [0.1, 0.07, -0.19], [0.14, 0.012, -0.27], [0.2, 0.012, -0.29]], 0.011, black, 23));
   made.add(G.box(0.2, 0.03, 0.012, zinc, [0.02, 0.27, -0.14], 0));
   root.add(fused(made));
-  return {
+  return crafted({
     root, inDark: 'glows', glow: 0xb8a0ff, view: [28, 8], surface: s.canvas,
     views: { edge: { at: [2, 1.25, 1.1], to: [0.7, 0.95, 0], fov: 40, play: 0.1 }, seat: { at: [0, 1, 3.6], to: [0, 0.95, 0] } },
     update: ({ t }) => {
@@ -338,12 +347,12 @@ export function oled(): Built {
       for (let i = 0; i < 5; i++) { const a = t * 0.7 + i * 1.26; c.fillStyle = hsl(i * 72 + t * 30, 100, 60); c.beginPath(); c.arc(320 + Math.cos(a) * 285, 180 + Math.sin(a) * 150, 5, 0, 7); c.fill(); }
       s.tex.needsUpdate = true;
     },
-  };
+  });
 }
 
 /** The board behind a tile of the wall, which the tile plugs into: tracks, and rows of contacts down both sides. */
 function backplane(): THREE.CanvasTexture {
-  const s = screen(1024, 1024), c = s.ctx;
+  const s = screen(1024, 1024, 0.99), c = s.ctx;
   c.fillStyle = '#17432b'; c.fillRect(0, 0, 1024, 1024);
   // the copper of the ground plane shows through the green as a lighter field, cut back from the edge of the board
   c.fillStyle = '#1d5236'; c.fillRect(18, 18, 988, 988);
@@ -522,7 +531,7 @@ export function microled(): Built {
   spare.add(G.rod([0, 0, 0.07], [0, 0, 0.1], 0.012, nickel, 10), block(0.11, 0.03, 0.012, orange, [0.036, 0, 0.104], 0.004), G.rod([0, -0.022, 0.1], [0, 0.022, 0.1], 0.006, nickel, 8));
   made.add(spare);
   root.add(fused(made));
-  return {
+  return crafted({
     root, inDark: 'glows', glow: 0xffb0d0, view: [26, 8], surface: s.canvas,
     views: { wall: { at: [0, 1.2, 5], to: [0, 1, 0], fov: 34, play: 0.2 }, socket: { at: [1.35, top + 0.25, 1.05], to: [0.74, top, -0.06], play: 0.4 } },
     update: ({ t }) => {
@@ -534,7 +543,24 @@ export function microled(): Built {
       bigTime(c, 512, 512, now().hhmm, '#ffffff', 800, 0.5, 490);
       s.tex.needsUpdate = true;
     },
-  };
+  });
+}
+
+/** What is printed on the bare board behind the panel: its tracks, and the white frames round the parts. */
+function panelBoard(): THREE.CanvasTexture {
+  const s = screen(512, 340), c = s.ctx; let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  c.fillStyle = '#0f6b3a'; c.fillRect(0, 0, 512, 340);
+  c.strokeStyle = '#1c8a4e'; c.lineWidth = 2; c.lineJoin = 'round';
+  // bundles of tracks from the chips at the long edges to the parts in the middle, each with one slanting stretch
+  for (let k = 0; k < 14; k++) { const x = 22 + k * 34, to = 40 + rnd() * 430, y = k % 2 ? 84 : 256, m = 150 + rnd() * 50; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(x + i * 4, y); c.lineTo(x + i * 4, (y + m) / 2 + i * 3); c.lineTo(to + i * 4, m + i * 3); c.stroke(); } }
+  // the legs of the driver chips, soldered down in a row along both their long sides
+  c.fillStyle = '#c9cdc9'; for (let i = -2; i <= 2; i++) for (const k of [-1, 1]) for (const j of [-1, 1]) for (let q = -7; q <= 7; q++) c.fillRect(256 + (i * 0.33 + q * 0.0155) * 278 - 1, 170 - (k * 0.44 + j * 0.088) * 279 - 5, 2.4, 10);
+  // plated holes, and small parts in their thousands: a pale end, a dark body, a pale end
+  c.fillStyle = '#b9c7a6'; for (let k = 0; k < 170; k++) c.fillRect(8 + rnd() * 496, 8 + rnd() * 324, 3, 3);
+  for (let k = 0; k < 74; k++) { const x = 16 + rnd() * 470, y = 96 + rnd() * 148, up = rnd() > 0.5; c.fillStyle = '#d5d8d2'; c.fillRect(x, y, up ? 6 : 12, up ? 12 : 6); c.fillStyle = rnd() > 0.4 ? '#22231f' : '#a08562'; c.fillRect(up ? x : x + 3, up ? y + 3 : y, 6, 6); }
+  s.tex.needsUpdate = true;
+  return s.tex;
 }
 
 /** Thin-film electroluminescent panel: a yellow glow from zinc sulphide, built for cockpits, cold and vibration. */
@@ -543,66 +569,60 @@ export function tfel(): Built {
   const s = screen(1280, 800);
   s.ctx.setTransform(2, 0, 0, 2, 0, 0);
   const TILT = 0.22, cs = Math.cos(TILT), sn = Math.sin(TILT);
-  const cast = M.dark(), face = M.plastic(0x1a1c1f, 0.5), black = M.black(), steel = M.steel(1), zinc = M.steel(0), rubber = M.rubber();
+  const cast = M.dark(), black = M.black(), steel = M.steel(1), zinc = M.steel(0), rubber = M.rubber(), rail = M.plastic(0x0e0f10, 0.42), ear = M.plastic(0x2c7f3f, 0.5), blue = M.plastic(0x1d2f8a, 0.4), paper = M.paper(0xf1f0ea), chip = M.plastic(0x17181a, 0.5);
   // a point of the unit, as it stands in the room once the unit is leant back
   const at = (x: number, y: number, z: number): V3 => [x, 0.9 + y * cs + z * sn, -y * sn + z * cs];
+  // the panel as it is sold: a sheet of glass, dark indigo while it is off, on a green board, held together by four black rails
+  const lit = M.lit(s, 1.5, 0.6); lit.color.set(0x07081c); lit.specularIntensity = 0.5;
   const unit = G.group(
-    G.rbox(2.0, 1.36, 0.22, 0.03, cast, [0, 0, -0.02]),
-    G.bezel(2.0, 1.36, 1.68, 1.06, 0.02, 0.05, face, [0, 0, 0.1], 0.03, 0.012),
-    G.plane(1.7, 1.08, M.lit(s, 1.5, 0.8), [0, 0, 0.094]),
+    G.box(1.82, 1.2, 0.045, black, [0, 0, 0.0615], 0), G.plane(1.8, 1.18, lit, [0, 0, 0.0895]),
+    G.box(1.86, 1.24, 0.034, M.pcb(), [0, 0, -0.005], 0),
   );
-  // the glass sits in a rubber seal, and the frame is held by four slotted screws
-  for (const k of [-1, 1]) unit.add(G.box(1.68, 0.03, 0.01, rubber, [0, k * 0.515, 0.099], 0), G.box(0.03, 1.0, 0.01, rubber, [k * 0.825, 0, 0.099], 0));
-  for (const x of [-0.92, 0.92]) for (const y of [-0.6, 0.6]) unit.add(heads([[x, y, 0.125]], 0.026, zinc), G.box(0.04, 0.007, 0.004, black, [x, y, 0.1385], 0).rotateZ(x * y > 0 ? 0.5 : -0.9));
-  // one control: the brightness
-  unit.add(G.rod([0.62, -0.605, 0.125], [0.62, -0.605, 0.137], 0.05, face, 20), can(0.042, 0.04, face, [0.62, -0.605, 0.157], 20, 0.036).rotateX(Math.PI / 2), G.box(0.008, 0.03, 0.003, zinc, [0.62, -0.587, 0.1775], 0));
-  // A scale around the brightness potentiometer, indexed to the pointer on its cap.
-  for (let i = -5; i <= 5; i++) {
-    const a = i * Math.PI * 0.15;
-    unit.add(G.box(0.004, i % 5 ? 0.01 : 0.018, 0.002, zinc, [0.62 - 0.061 * Math.sin(a), -0.605 + 0.061 * Math.cos(a), 0.126], 0).rotateZ(a));
-  }
-  // at the back: slots, the round plug that brings supply and signals, a plate
-  for (let i = 0; i < 6; i++) unit.add(G.box(1.4, 0.033, 0.01, black, [0, 0.06 + i * 0.078, -0.131], 0));
-  unit.add(G.rod([0.55, -0.38, -0.13], [0.55, -0.38, -0.2], 0.085, zinc, 20), G.rod([0.55, -0.38, -0.165], [0.55, -0.38, -0.215], 0.1, black, 20), G.rod([0.55, -0.38, -0.215], [0.55, -0.38, -0.27], 0.066, zinc, 14));
-  // A hand-tightened coupling with straight knurling grips the plug.
-  for (let i = 0; i < 28; i++) {
-    const a = 2 * Math.PI * i / 28, x = 0.55 + Math.sin(a) * 0.1, y = -0.38 + Math.cos(a) * 0.1;
-    unit.add(G.rod([x, y, -0.17], [x, y, -0.212], 0.0055, face, 6));
-  }
-  unit.add(G.rod([0.55, -0.38, -0.216], [0.55, -0.38, -0.226], 0.086, zinc, 28),
-    G.rod([0.55, -0.38, -0.267], [0.55, -0.38, -0.295], 0.047, rubber, 16));
-  const plate = patch(0.36, 0.135, typePlate('EL PANEL UNIT', ['ZINC SULPHIDE THIN FILM', '28 V =  12 W']), [-0.5, -0.42, -0.1306], 0, 0, 1, 1);
-  plate.rotation.y = Math.PI;
-  unit.add(plate);
-  // flanges for bolting it into a console. Here they are bolted to two lengths of steel angle that stand in for one
+  // the rails are slipped on to the edges and do not meet: in each corner an ear of the bare board shows, with its screw
   for (const k of [-1, 1]) {
-    unit.add(G.box(0.16, 0.6, 0.02, steel, [k * 1.07, 0, -0.06], 0.004), heads([[k * 1.1, 0.2, -0.05], [k * 1.1, -0.2, -0.05]], 0.02, cast));
-    unit.add(G.box(0.1, 1.19, 0.008, steel, [k * 1.09, -0.255, -0.074], 0), G.box(0.008, 1.19, 0.06, steel, [k * 1.136, -0.255, -0.104], 0));
+    unit.add(block(1.76, 0.062, 0.135, rail, [0, k * 0.596, 0.045], 0.006), block(0.062, 1.13, 0.135, rail, [k * 0.915, 0, 0.045], 0.006));
+    for (const j of [-1, 1]) unit.add(G.box(0.17, 0.17, 0.03, ear, [k * 0.95, j * 0.64, -0.005], 0));
+  }
+  // the back: a driver chip for every stretch of electrodes along the long sides, and in the middle what makes the high voltage
+  const board = G.plane(1.84, 1.22, new THREE.MeshStandardMaterial({ map: panelBoard(), roughness: 0.55, metalness: 0.1 }), [0, 0, -0.0226]); board.rotation.y = Math.PI;
+  unit.add(board);
+  for (let i = 0; i < 5; i++) for (const k of [-1, 1]) {
+    const x = (i - 2) * 0.33, y = k * 0.44;
+    unit.add(G.box(0.24, 0.15, 0.04, chip, [x, y, -0.046], 0));
+  }
+  // the transformer under its paper label, four capacitors lying on their sides, a smaller chip and the paper with the bar code
+  unit.add(block(0.24, 0.24, 0.1, black, [-0.1, 0.04, -0.075], 0.01), G.box(0.18, 0.15, 0.002, paper, [-0.1, 0.04, -0.126], 0), G.box(0.4, 0.13, 0.002, paper, [0.5, -0.22, -0.0236], 0));
+  for (let i = 0; i < 18; i++) unit.add(G.box(0.005 + (i % 3) * 0.004, 0.06, 0.001, black, [0.35 + i * 0.018, -0.22, -0.025], 0));
+  ([[0.42, 0.13, blue], [0.42, 0.02, blue], [-0.5, 0.12, black], [-0.5, 0.0, black]] as const).forEach(([x, y, mat]) => unit.add(can(0.042, 0.17, mat, [x, y, -0.066], 16).rotateZ(Math.PI / 2), can(0.036, 0.003, zinc, [x + 0.086, y, -0.066], 14).rotateZ(Math.PI / 2)));
+  unit.add(block(0.17, 0.17, 0.03, chip, [0.13, 0.08, -0.04], 0.005), block(0.12, 0.05, 0.03, chip, [-0.44, -0.2, -0.04], 0.005));
+  // the socket for the ribbon that brings the supply and the signals, and its plug
+  unit.add(G.box(0.52, 0.07, 0.07, black, [-0.36, -0.31, -0.057], 0), block(0.44, 0.05, 0.03, rail, [-0.36, -0.31, -0.105], 0.004));
+  // pillars from the ears to two lengths of steel angle, which stand in for the console it is made to go into
+  for (const k of [-1, 1]) {
+    for (const j of [-1, 1]) unit.add(G.rod([k * 0.97, j * 0.66, 0.01], [k * 0.97, j * 0.66, -0.066], 0.032, zinc, 6), G.rod([k * 0.97, j * 0.66, 0.01], [k * 0.97, j * 0.66, 0.026], 0.046, zinc, 14), G.box(0.05, 0.008, 0.004, black, [k * 0.97, j * 0.66, 0.0265], 0).rotateZ(k * j * 0.6 + 0.3));
+    unit.add(G.box(0.1, 1.6, 0.008, steel, [k * 0.98, -0.1, -0.07], 0), G.box(0.008, 1.6, 0.07, steel, [k * 1.026, -0.1, -0.105], 0));
   }
   unit.position.set(0, 0.9, 0); unit.rotation.x = -TILT;
   made.add(unit, G.rbox(2.3, 0.05, 0.85, 0.02, zinc, [0, 0.025, -0.05]));
   for (const k of [-1, 1]) {
-    const foot = at(k * 1.09, -0.85, -0.1);
-    made.add(block(0.2, 0.034, 0.22, steel, [foot[0], 0.067, foot[2]], 0.006), G.rod(at(k * 1.136, 0.25, -0.13), [k * 1.136, 0.06, -0.41], 0.018, steel, 8), block(0.07, 0.03, 0.1, steel, [k * 1.136, 0.065, -0.41], 0.006));
+    const foot = at(k * 0.98, -0.85, -0.1);
+    made.add(block(0.2, 0.034, 0.22, steel, [foot[0], 0.067, foot[2]], 0.006), G.rod(at(k * 1.026, 0.25, -0.13), [k * 1.026, 0.06, -0.41], 0.018, steel, 8), block(0.07, 0.03, 0.1, steel, [k * 1.026, 0.065, -0.41], 0.006));
   }
-  // the supply stands on the base: the panel needs a high alternating voltage, and this box makes it
-  made.add(block(0.34, 0.12, 0.2, cast, [0.4, 0.11, -0.3], 0.012), heads([[0.26, 0.171, -0.36], [0.54, 0.171, -0.36], [0.26, 0.171, -0.24], [0.54, 0.171, -0.24]], 0.012, zinc, [0, 1, 0]));
-  made.add(lead([at(0.55, -0.38, -0.27), at(0.55, -0.42, -0.36), [0.56, 0.36, -0.44], [0.5, 0.22, -0.4], [0.47, 0.17, -0.33]], 0.026, rubber, 20, 8));
+  // the ribbon goes down behind the panel and in through a slot in the base
+  const r0 = at(0, -0.31, -0.12), r1 = at(0, -0.36, -0.19), r2 = at(0, -0.62, -0.15);
+  made.add(flatLead([[r0[2], r0[1]], [r1[2], r1[1]], [r2[2] + 0.02, r2[1]], [-0.1, 0.12], [-0.13, 0.045]], 0.4, -0.36, 20), G.box(0.46, 0.006, 0.05, rubber, [-0.36, 0.051, -0.13], 0), heads([[-1.05, 0.05, 0.3], [1.05, 0.05, 0.3], [-1.05, 0.05, -0.4], [1.05, 0.05, -0.4]], 0.016, cast, [0, 1, 0]));
   root.add(fused(made));
   // the lit part of the smallest of these is 80 mm wide
-  return underItself({
+  return underItself(crafted({
     root, inDark: 'glows', glow: 0xffb21a, view: [22, 10], surface: s.canvas,
     views: { side: { at: [2.6, 0.7, 1.6], to: [0, 0.95, 0], fov: 34, play: 0.12 }, dots: { at: [-1.15, 1.5, 0.8], to: [-0.6, 1.05, 0.06], play: 0.35 } },
     update: () => {
       const c = s.ctx, n = now();
-      c.fillStyle = '#060400'; c.fillRect(0, 0, 640, 400);
-      // the two sets of electrode strips, seen as fine lines between the dots: a dot is one crossing
-      const cell = 640 / 41, ox = cell, oy = 30 + (210 - 7 * cell) / 2;
-      c.fillStyle = 'rgba(255,178,26,.085)';
-      for (let x = ox % cell; x < 640; x += cell) c.fillRect(x - 0.4, 0, 0.8, 400);
-      for (let y = oy % cell; y < 400; y += cell) c.fillRect(0, y - 0.4, 640, 0.8);
-      c.save(); c.translate(0, 30); dotMatrix(c, 640, 210, n.hhmmss, '#ffb21a', null, false, 0.86, 4); c.restore();
-      c.strokeStyle = c.fillStyle = '#ffb21a'; c.lineWidth = 2;
+      // the unlit field is one even dark: nothing of the electrodes can be seen in it
+      c.fillStyle = '#000'; c.fillRect(0, 0, 640, 400);
+      const cell = 640 / 41;
+      c.save(); c.translate(0, 30); dotMatrix(c, 640, 210, n.hhmmss, '#ffbf24', null, false, 0.86, 4); c.restore();
+      c.strokeStyle = c.fillStyle = '#ffbf24'; c.lineWidth = 2;
       // The seconds bar is addressed on the same column grid as the digits.
       const count = Math.floor(37 * (n.s + n.ms / 1000) / 60);
       c.strokeRect(30, 280, 580, 34);
@@ -610,13 +630,13 @@ export function tfel(): Built {
       for (let i = 0; i <= 12; i++) c.fillRect(30 + (580 * i) / 12, 320, 2, i % 3 === 0 ? 16 : 8);
       s.tex.needsUpdate = true;
     },
-  }, { unit: 0.08 / 1.7, times: 10, centre: [0, 0.85, 0], reach: [1.2, 0.45] });
+  }), { unit: 0.08 / 1.768, times: 10, centre: [0, 0.85, 0], reach: [1.2, 0.45] });
 }
 
 /** Transparent display: a shop case whose front pane is the screen. It adds light to the view of the thing behind it and cannot draw black. */
 export function transparent(): Built {
   const root = G.group(), made = G.group();
-  const s = screen(512, 448);
+  const s = screen(512, 448, 0.95);
   const frame = M.dark(1), paint = M.plastic(0x1b1d20, 0.6), black = M.black(), chrome = M.chrome(), steel = M.steel(), brass = M.brass(), red = M.enamel(0xb5281d);
   const W = 1.7, D = 1.1, H = 1.5, y0 = 0.36;
   // plinth cabinet on a recessed kick, glass on three sides and the top, the screen as the fourth
@@ -632,7 +652,7 @@ export function transparent(): Built {
   const border = roundedRect(new THREE.Shape(), W - 0.04, H, 0.004);
   border.holes.push(roundedRect(new THREE.Path(), W - 0.07, H - 0.06, 0.004, 0, 0.012));
   made.add(sheetOfGlass(W - 0.04, H, 0.016, M.glass(0x8fa4b4, 0.12), ground, [0, y0 + H / 2, D / 2]), G.extruded(border, 0.002, black, [0, y0 + H / 2, D / 2 + 0.0092], 0));
-  root.add(G.plane(W - 0.08, H - 0.06, new THREE.MeshBasicMaterial({ map: s.tex, transparent: true, depthWrite: false, side: THREE.DoubleSide }), [0, y0 + H / 2, D / 2 + 0.0106]), G.box(W - 0.2, 0.02, 0.1, M.glow(0xfff4e0, 1.2), [0, y0 + H - 0.01, 0.2], 0));
+  root.add(G.plane(W - 0.08, H - 0.06, new THREE.MeshBasicMaterial({ map: s.tex, transparent: true, depthWrite: false, side: THREE.DoubleSide }), [0, y0 + H / 2, D / 2 + 0.0106]), G.box(W - 0.2, 0.02, 0.1, M.glow(0xfff4e0, 1), [0, y0 + H - 0.01, 0.2], 0));
   // the plinth holds what drives the pane: a door at the back with a lock and two hinges, slots for air on both ends,
   // a plate, and the mains lead
   made.add(block(1.0, 0.22, 0.012, paint, [0, 0.2, -D / 2 - 0.022], 0.004), G.rod([0.4, 0.2, -D / 2 - 0.026], [0.4, 0.2, -D / 2 - 0.038], 0.022, chrome, 12), G.box(0.006, 0.02, 0.003, black, [0.4, 0.2, -D / 2 - 0.039], 0));
@@ -678,11 +698,11 @@ export function transparent(): Built {
   made.add(clock, G.cyl(0.42, 0.2, M.cloth(0x1c2030), [0, y0 + 0.1, -0.05], 40));
   root.add(fused(made));
   // the case lights its own contents, so the clock can still be seen when the hall goes dark
-  const lamp = new THREE.PointLight(0xfff0dc, 1.6, 4, 1.6); lamp.position.set(0, y0 + H - 0.15, 0.25);
+  const lamp = new THREE.PointLight(0xfff0dc, 0.5, 4, 1.6); lamp.position.set(0, y0 + H - 0.15, 0.25);
   root.add(lamp);
   let stamp = -1;
   // a transparent panel of 55 inches is 1.23 m wide
-  return realSize({
+  return realSize(crafted({
     root, inDark: 'glows', glow: 0x9fe8ff, view: [16, 8], surface: s.canvas,
     // a standing visitor square to the pane: from this height the ring on the glass sits round the clock behind it
     views: { pane: { at: [0.8, 1.2, 1.8], to: [0.1, 1, 0.3], fov: 34, play: 0.1 }, window: { room: true, at: [0, 0.62, 3], to: [0, 0.94, -0.05], fov: 42, play: 0.14 } },
@@ -729,13 +749,13 @@ export function transparent(): Built {
       c.shadowBlur = 0;
       s.tex.needsUpdate = true;
     },
-  }, 1.2255 / W);
+  }), 1.2255 / W);
 }
 
 /** Flexible display: the same thin films laid on plastic instead of glass, so the sheet can roll. */
 export function flexible(): Built {
   const root = G.group(), made = G.group();
-  const s = screen(512, 448);
+  const s = screen(512, 448, 0.97);
   // the drum, where the sheet leaves it (at the front, going straight up), and the bar that holds its free edge
   const YC = 0.25, ZC = -0.06, R = 0.15, RS = R + 0.0036, ZF = ZC + RS, TOP = 1.66, ZT = -0.243, WRAP = 1.0, ROWS = 72;
   // The line of the sheet seen from the side, in small steps: the last of a turn still on the drum, then up from the
@@ -834,16 +854,19 @@ export function flexible(): Built {
   }
   for (const x of [-1.05, 1.05]) for (const z of [-0.33, 0.21]) made.add(can(0.05, 0.03, rubber, [x, -0.015, z], 14, 0.044));
   root.add(front, back, fused(made));
-  return {
+  return crafted({
     root, inDark: 'glows', glow: 0x7fe0c0, view: [34, 10], surface: s.canvas,
     views: { back: { at: [1.2, 1.3, -3.2], to: [0, 0.9, 0], fov: 38, play: 0.12 }, edge: { at: [1.95, 0.75, 0.95], to: [0.9, 0.6, 0] } },
     update: ({ t }) => {
       const c = s.ctx;
-      for (let y = 0; y < 448; y += 8) { c.fillStyle = hsl(160 + 70 * Math.sin(y / 70 + t * 0.9), 85, 30 + 14 * Math.sin(y / 31 - t)); c.fillRect(0, y, 512, 8); }
+      const flow = c.createLinearGradient(0, 0, 0, 448);
+      for (let k = 0; k <= 28; k++) flow.addColorStop(k / 28, hsl(160 + 70 * Math.sin(k * 16 / 70 + t * 0.9), 85, 30 + 14 * Math.sin(k * 16 / 31 - t)));
+      // the film goes on a little past the picture, with nothing on it
+      c.fillStyle = '#050607'; c.fillRect(0, 0, 512, 448); c.fillStyle = flow; c.fillRect(9, 6, 494, 442);
       bigTime(c, 512, 448, now().hhmm, '#ffffff', 800, 0.42, 476);
       s.tex.needsUpdate = true;
     },
-  };
+  });
 }
 
 /** The four upright sides of a box, mapped from bottom to top: a shaft of light wears a picture that fades as it rises. */
@@ -937,9 +960,11 @@ export function quantumDots(): Built {
   // the resin that fills the wells takes a little of the colour of the dots stirred into it
   [0xff9a7c, 0xb4ff8a, 0xe6f0ff].forEach((tint, i) => root.add(G.box(0.5, TALL - 0.004, 0.41, M.glass(tint, i < 2 ? 0.15 : 0.07), [XS[i], FILM + TALL / 2, Z + 0.025], 0)));
   // the dots themselves, as the crystals they are: few and large for red, many and small for green, none where the blue passes
+  /** A crystal of twenty faces, shaded as the round thing it is from any distance. */
+  const ball = (r: number) => { const g = new THREE.IcosahedronGeometry(r, 0), n = g.attributes.position.clone(); for (let i = 0; i < n.count * 3; i++) (n.array as Float32Array)[i] /= r; return g.setAttribute('normal', n); };
   const sown = (count: number, r: number, colour: number, x0: number) => {
-    const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(colour).multiplyScalar(0.3), emissive: colour, emissiveIntensity: 1.8, roughness: 0.35, flatShading: true });
-    const mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(r, 0), mat, count);
+    const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color(colour).multiplyScalar(0.75), emissive: colour, emissiveIntensity: 1.8, roughness: 0.3 });
+    const mesh = new THREE.InstancedMesh(ball(r), mat, count);
     const at = new THREE.Matrix4(), turn = new THREE.Quaternion(), tilt = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3(), placed: number[] = [];
     let seed = count * 7919 + 13;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -971,15 +996,15 @@ export function quantumDots(): Built {
   const hue = new THREE.Color();
   let drawn = '', due = 0;
   // the pixel is far too small to see. The thing is the screen that it is taken from
-  return under({
+  return under(crafted({
     views: { screen: { at: [0, 1.45, 3.4], to: [0, 1.35, -0.4], fov: 36, play: 0.2 }, pixel: { at: [0.45, 1, 1.45], to: [0, 0.45, 0.15], fov: 34, play: 0.1 } },
     root, inDark: 'glows', glow: 0x9db4ff, view: [22, 14], surface: s.canvas,
     update: ({ t }) => {
       hue.setHSL((t * 0.045) % 1, 1, 0.5);
       const level = [hue.r, hue.g, hue.b];
-      level.forEach((v, i) => { lampsLit[i].emissiveIntensity = 0.25 + 2.3 * v; rising[i].opacity = 0.04 + 0.24 * v; leaving[i].opacity = 0.03 + 0.3 * v; });
+      level.forEach((v, i) => { lampsLit[i].emissiveIntensity = 0.25 + 2.3 * v; rising[i].opacity = 0.03 + 0.12 * v; leaving[i].opacity = 0.02 + 0.14 * v; });
       // no brighter than the picture can hold without paling: the purity of the two colours is the point of the dots
-      dotsLit[0].emissiveIntensity = 0.1 + 1.3 * level[0]; dotsLit[1].emissiveIntensity = 0.1 + 1.15 * level[1];
+      dotsLit[0].emissiveIntensity = 0.08 + 0.6 * level[0]; dotsLit[1].emissiveIntensity = 0.06 + 0.42 * level[1];
       mixed.emissive.copy(hue);
       const text = now().hhmm;
       if (text !== drawn || t > due) {
@@ -991,5 +1016,5 @@ export function quantumDots(): Built {
         s.tex.needsUpdate = true; drawn = text; due = t + 0.2;
       }
     },
-  }, { part: { name: 'pixel', times: 3000 }, unit: 0.45, times: 1, real: littlePanel(0.24, 0.145, 'rainbow'), centre: [0, 1.02, -0.1], reach: [1.3, 0.85] });
+  }), { part: { name: 'pixel', times: 3000 }, unit: 0.45, times: 1, real: littlePanel(0.24, 0.145, 'rainbow'), centre: [0, 1.02, -0.1], reach: [1.3, 0.85] });
 }
