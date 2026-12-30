@@ -1,9 +1,11 @@
 import { G, M, NOISE, Swarm, beam, glows, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
 import { underItself } from '../lens';
 import { crafted, fuse } from '../craft';
+import { outdoors } from '../outdoors';
 import { realSize, toScale } from '../scale';
 import { breadboard, feet, jewel, post, screws, vents } from '../parts';
 import { bigTime, dotMatrix, now } from '../../sims/draw';
+import { BURN, BX, CYCLE, DW, FOOT, H, HUES, LEFTS, SWEEP, W, WAIT, Y, chance, picture, reach, setPiece, steps } from './fire';
 
 /** A plain cylinder for a small part: a tenth of the triangles of a turned one with eased edges. */
 const stub = (r: number, h: number, mat: THREE.Material, p?: V3, seg = 12, rTop = r): THREE.Mesh => {
@@ -850,27 +852,6 @@ export function illusionTransmitter(): Built {
   }, { cells: 35 });
 }
 
-/** The figures as strips of cane bent to shape, in a box one wide and one high. A corner starts a new strip. */
-const FIGURES: Record<string, () => [number, number][][]> = (() => {
-  const rad = Math.PI / 180;
-  /** Part of an oval, from one angle to another in degrees, anticlockwise from the right. */
-  const arc = (cx: number, cy: number, rx: number, ry: number, from: number, to: number): [number, number][] =>
-    Array.from({ length: 41 }, (_, i) => { const a = (from + ((to - from) * i) / 40) * rad; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
-  const six = () => [arc(0.8, 0.33, 0.76, 0.65, 84, 180), arc(0.5, 0.31, 0.46, 0.31, 180, 540)];
-  return {
-    0: () => [arc(0.5, 0.5, 0.46, 0.5, 90, 450)],
-    1: () => [[[0.16, 0.76], [0.54, 1]], [[0.54, 1], [0.54, 0]], [[0.2, 0], [0.88, 0]]],
-    2: () => [[...arc(0.5, 0.7, 0.43, 0.3, 168, -30), [0.04, 0]], [[0.04, 0], [0.97, 0]]],
-    3: () => [arc(0.47, 0.75, 0.4, 0.25, 155, -90), arc(0.47, 0.25, 0.47, 0.25, 90, -155)],
-    4: () => [[[0.74, 0], [0.74, 1]], [[0.74, 1], [0.02, 0.28]], [[0.02, 0.28], [1, 0.28]]],
-    5: () => [[[0.9, 1], [0.2, 1]], [[0.2, 1], [0.13, 0.55]], arc(0.47, 0.32, 0.47, 0.32, 134, -152)],
-    6: six,
-    7: () => [[[0.03, 1], [0.97, 1]], [[0.97, 1], [0.34, 0]]],
-    8: () => [arc(0.5, 0.765, 0.37, 0.235, -90, 270), arc(0.5, 0.265, 0.46, 0.265, 90, 450)],
-    9: () => six().map((s) => s.map(([x, y]): [number, number] => [1 - x, 1 - y])),
-  };
-})();
-
 /**
  * A lancework set piece, built as Alan St. H. Brock describes it in 1922: light battens in foot squares, ten feet by five.
  * Cane is nailed on to follow the drawing and pegged about every four inches. A lance stands out from each peg, and quickmatch is led over
@@ -878,7 +859,7 @@ const FIGURES: Record<string, () => [number, number][][]> = (() => {
  */
 export function lancework(): Built {
   const root = G.group();
-  const FOOT = 0.224, W = 10 * FOOT, H = 5 * FOOT, Y = 1.12, LOW = Y - H / 2, PITCH = FOOT / 3, LONG = 0.1, CANE = 0.022, PEG = CANE + 0.006, T = Math.PI / 2;
+  const LOW = Y - H / 2, PITCH = FOOT / 3, LONG = 0.1, CANE = 0.022, PEG = CANE + 0.006, T = Math.PI / 2;
   const pole = M.wood(0x6f5236, 1), sole = M.wood(0x5f4630, 2), strut = M.wood(0x7a5c3e, 1), up = M.wood(0xc2a071, 1), along = M.wood(0xcbab7c, 0);
   const cord = M.cloth(0xa8906a), iron = M.steel(), cane = M.wood(0xa9713a, 0);
 
@@ -908,28 +889,7 @@ export function lancework(): Built {
   fuse(root);
 
   // what is drawn on it: the time, and a border with its corners cut in
-  type Path = { pts: [number, number][]; closed: boolean; kind: 0 | 1 };
-  const DW = 0.37, DH = 0.74, LEFTS = [-0.9, -0.44, 0.085, 0.545], BX = W / 2 - 0.075, BY = H / 2 - 0.075, CUT = 0.13;
-  const border: [number, number][] = [];
-  for (const [cx, cy, a0] of [[BX, BY, 270], [-BX, BY, 360], [-BX, -BY, 90], [BX, -BY, 180]]) {
-    for (let i = 0; i <= 12; i++) { const a = ((a0 - (90 * i) / 12) * Math.PI) / 180; border.push([cx + CUT * Math.cos(a), Y + cy + CUT * Math.sin(a)]); }
-  }
-  const edge: Path = { pts: [...border, border[0]], closed: true, kind: 1 };
-  const reach = (p: [number, number][]) => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
-  /** Even steps along a strip, both ends included. */
-  const steps = (p: [number, number][], n: number) => {
-    const all = reach(p), out: [number, number][] = [];
-    for (let i = 0, k = 0, done = 0; i <= n; i++) {
-      const want = Math.min(all, (all * i) / n);
-      while (k < p.length - 2 && done + Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]) < want) { done += Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]); k++; }
-      const d = Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]) || 1, u = Math.min(1, (want - done) / d);
-      out.push([p[k][0] + (p[k + 1][0] - p[k][0]) * u, p[k][1] + (p[k + 1][1] - p[k][1]) * u]);
-    }
-    return out;
-  };
-
-  const MAX = 300, SWEEP = 2.4, WAIT = 3, BURN = 27, CYCLE = 44;
-  const chance = (i: number, k: number) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+  const MAX = 300;
   type Lance = { x: number; y: number; at: number; till: number; kind: 0 | 1 };
   let pinned: Lance[] = [], cycle = -1;
 
@@ -1056,11 +1016,9 @@ export function lancework(): Built {
       gl_FragColor = vec4(shown(mix(day, night, uDark)) * k, k);
     }`, 5);
 
-  const HUES: V3[] = [[1.0, 0.56, 0.1], [0.98, 0.1, 0.07]];
   /** Nail on the cane for a picture, peg it, and lead the match over the tips. */
   const draw = (hhmm: string) => {
-    const paths: Path[] = [edge];
-    [...hhmm.replace(':', '')].forEach((d, i) => { for (const s of FIGURES[d]()) paths.push({ pts: s.map(([x, y]): [number, number] => [LEFTS[i] + x * DW, Y - DH / 2 + y * DH]), closed: s.length > 20 && Math.hypot(s[0][0] - s[s.length - 1][0], s[0][1] - s[s.length - 1][1]) < 1e-3, kind: 0 }); });
+    const paths = picture(hhmm);
     const canes: THREE.BufferGeometry[] = [], leads: THREE.BufferGeometry[] = [], when = (x: number) => WAIT + ((x + W / 2) / W) * SWEEP;
     pinned = [];
     const lead = (pts: V3[]) => {
@@ -1101,7 +1059,7 @@ export function lancework(): Built {
   };
   draw(now().hhmm);
   // a frame of ten feet by five
-  return toScale(crafted({
+  const made = toScale(crafted({
     root, inDark: 'glows', glow: 0xffa040, view: [14, 5],
     views: {
       crowd: { at: [0.35, 1.15, 4.6], to: [0, 1.0, 0], fov: 32, play: 0.15 },
@@ -1127,6 +1085,15 @@ export function lancework(): Built {
       uSmoke.value = Math.min(1, Math.max(0, (ph - WAIT - 0.6) / 2.2)) * Math.min(1, Math.max(0, (WAIT + SWEEP + BURN + 7 - ph) / 6));
     },
   }, { cells: 34 }), 0.3048 / FOOT, 2, [0.96, 0.5, -0.5], [-0.85, 0.62]);
+  const show = setPiece(), run = made.update!;
+  // after dark the same picture burns at 200 feet over the edge of the town. In the hall it is in the window to the left of the block, in the room of one piece in the one past it
+  const out = outdoors(made.root, show.group, (at, alone) => ({ from: alone ? at : at.setZ(0), dir: alone ? -0.873 : -0.37, far: 340, sunk: 34, high: 34 }));
+  return { ...made, views: { ...made.views, night: out.night }, update: (env) => {
+    run(env);
+    // it comes up a moment after the piece does: until then there is only the picture of it that was taken for every hour
+    const dark = (1 - env.lights) * Math.min(1, Math.max(0, (env.t - 4) / 2));
+    if (out.show(env.camera, 60) && (show.group.visible = dark > 0.02)) show.update(env.t, dark);
+  } };
 }
 
 /** A transmissive corner reflector plate. The real image is the reflection of the source across the plate plane.

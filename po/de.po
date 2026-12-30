@@ -10638,6 +10638,18 @@ msgstr "Vom Rasen aus fügen sich die Flammen zu Ziffern. Aus der Nähe sind es 
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.night.label"
+msgid "Watch after dark"
+msgstr "Nach Einbruch der Nacht"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.night.hint"
+msgid "The same picture over the town, 200 feet long, with shells above it. The largest at the Crystal Palace were this size."
+msgstr "Dasselbe Bild am Rand der Stadt, 61 Meter lang, darüber platzen Feuerwerksbomben. Die größten am Crystal Palace waren so groß."
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "Nah an die Lanzen"
