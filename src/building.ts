@@ -7,6 +7,7 @@ import { visit } from './data/visit';
 import { onTap } from './tap';
 import { brief } from './brief';
 import { acts, app, lay, leaveScreen, onLeave, screen, setKey, titled, toTop, type Key } from './frame';
+import { glassesAhead, putOn, wear, wearing } from './glasses';
 import { keyTaken } from './hands';
 import { esc } from './html';
 import { icon } from './icons';
@@ -188,6 +189,7 @@ function enter(first: At): void {
     { act: 'back', icon: 'out', word: t('key.out') },
     { act: 'closer', icon: 'closer', word: t('walk.near') },
     { act: 'light', icon: isDay() ? 'dark' : 'light', word: t(isDay() ? 'key.dark' : 'key.light') },
+    { act: 'glasses', icon: wearing() ? 'worn' : 'glasses', word: t('stage.stereo'), on: wearing() },
     ...(alone ? [] : [{ act: 'next', icon: 'next', word: t('key.next'), go: true } as Key]),
   ];
   screen({
@@ -233,6 +235,8 @@ function enter(first: At): void {
   const fitted = new ResizeObserver(() => { evenPlates(plateHtml, now.id); draw(); });
   /** One line under the picture: what is to be seen from here. */
   let line = '';
+  /** The 3D glasses have just gone on, or the hall has come up for somebody who left them on: until the next step the line says which ones to wear. */
+  let paired = false;
   const speakLine = (text: string, english = false) => { line = text; if (english) say.lang = 'en'; else say.removeAttribute('lang'); say.textContent = text; };
   const sayPlace = () => {
     if (state === 'flat') return speakLine(t(offline ? 'stage.fail.load' : 'stage.fail.graphics'));
@@ -244,16 +248,20 @@ function enter(first: At): void {
       return speakLine((said.view(now.id, v).hint ?? '') + dark, !!standIn.view(now.id, v.id));
     }
     if (state === 'live' && now.up === 1 && hall?.closeTo && fromBehind(hall.look)) return speakLine(t('say.behind'));
-    speakLine(gone ? t('stage.note.vanishes') : '');
+    speakLine([...(paired ? [t('stage.stereo.on')] : []), ...(gone ? [t('stage.note.vanishes')] : [])].join(' '));
   };
   /** The words on the keys and on the picture. */
   const sign = () => {
     const near = now.up > 0;
     const tour = now.by && 'tour' in now.by, visiting = now.by && 'visit' in now.by;
     if (alone) { const key = app.querySelector<HTMLElement>('.dock [data-act="back"]')!; if (key.hidden !== now.up < 2) { key.hidden = now.up < 2; lay(); } }
-    setKey('back', t(near ? 'key.back' : tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out'), near ? 'back' : 'out');
+    // the glasses need the hall itself: before a still picture there is no key for them
+    const pair = app.querySelector<HTMLElement>('.dock [data-act="glasses"]')!, none = state !== 'live' && state !== 'opening';
+    if (pair.hidden !== none) { if (document.activeElement === pair) app.querySelector<HTMLElement>('.dock [data-act="light"]')!.focus({ preventScroll: true }); pair.hidden = none; lay(); }
+    setKey('back', t(near ? 'key.back' : tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out'), near ? 'back' : 'out', [t('key.back'), t(tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out')]);
+    setKey('light', t(isDay() ? 'key.dark' : 'key.light'), undefined, [t('key.dark'), t('key.light')]);
     const part = tour ? (now.by as { part: TourPart }).part.id : '';
-    setKey('next', t(part === 'start' ? 'tour.first' : part && part !== 'end' ? 'tour.next' : 'key.next'), 'next');
+    setKey('next', t(part === 'start' ? 'tour.first' : part && part !== 'end' ? 'tour.next' : 'key.next'), 'next', tour ? [t('tour.first'), t('tour.next'), t('key.next')] : []);
     const [word, pict] = state === 'opening' && eager ? [t('key.ready'), 'turn' as const] : state === 'flat' ? (offline ? [t('stage.start'), 'play' as const] : near ? [t('key.back'), 'back' as const] : [t('key.up'), 'up' as const]) : state === 'asks' ? [t('stage.start'), 'play' as const] : !near ? (astray ? [t('key.return'), 'back' as const] : [t('key.up'), 'up' as const]) : [t('key.turn'), 'turn' as const];
     chip.innerHTML = `${icon(pict)}<span>${esc(word)}</span>`;
     box.dataset.up = String(Math.min(3, now.up));
@@ -334,6 +342,7 @@ function enter(first: At): void {
     if (to.up !== 1 || to.id !== now.id) { further = false; turning = undefined; }
     if (to.up === 0 || to.id !== now.id) wishes.length = 0;
     const was = now, other = to.id !== was.id;
+    paired = false;
     now = to;
     if (other || to.up !== was.up || nameBy(to) !== nameBy(was)) { if (other || nameBy(to) !== nameBy(was)) toTop(); else if (box.getBoundingClientRect().top < -40 || say.getBoundingClientRect().top < 0) toTop(true); }
     light(); letter(); sign();
@@ -415,9 +424,22 @@ function enter(first: At): void {
     if (over && !alone) giveBack(soft - 1, () => stepTo(here(), { step: { up: 1, soft: 1 }, replace: true }));
     else if (!alone && soft >= n) history.go(-n); else stepTo(here(), { step: { up: 1 }, replace: true });
   };
+  /** Have the hall drawn for the glasses, or without them. If what they need does not come down the line they are off again, and the line says so. */
+  const fit = (g: Gallery) => void putOn(g).catch(() => { if (alive && wearing()) { glasses(); speakLine(t('stage.fail.load')); } });
+  /** The red and cyan glasses go on or come off, here and wherever the visitor goes next. While the hall is on its way they are kept for it. */
+  const glasses = () => {
+    const on = !wearing();
+    wear(on);
+    const key = app.querySelector<HTMLElement>('.dock [data-act="glasses"]')!;
+    key.setAttribute('aria-pressed', String(on)); setKey('glasses', t('stage.stereo'), on ? 'worn' : 'glasses');
+    if (hall) fit(hall);
+    paired = on; sayPlace();
+    // up close the line has words of its own, which make way for once
+    if (on && !line.startsWith(t('stage.stereo.on'))) speakLine(t('stage.stereo.on'));
+  };
   acts({
     back, closer: () => closer(), next, touch,
-    light: () => setDay(!isDay()),
+    light: () => setDay(!isDay()), glasses: () => glasses(),
     listen: () => { if (telling()) { keepVoice(false); hush(); } else { keepVoice(true); tell(); } },
     vr: () => { if (!hall) return; if (now.up) stepTo(stand(), { step: { up: 0 }, replace: true }); void hall.enterVR(() => undefined).catch(() => speakLine(t('walk.vr.fail'))); },
   });
@@ -508,6 +530,7 @@ function enter(first: At): void {
     const own = (fn: () => void) => { e.preventDefault(); if (!e.repeat) fn(); };
     if (k === 'Escape') { if (now.up) own(back); return; }
     if (k === 'l') return own(() => setDay(!isDay()));
+    if (k === 'g' && (state === 'live' || state === 'opening')) return own(glasses);
     if (!alone && k === 'n') return own(next);
     if (!alone && k === 'p') return own(() => goBeyond(-1));
     if (!alone && /^[1-7]$/.test(k) && Number(k) <= halls.length) return own(() => stepTo(`hall-${k}`));
@@ -550,7 +573,7 @@ function enter(first: At): void {
   /** What a bad line cost is tried once more by itself. After that the key on the picture asks for it again. */
   let tried = 0;
   const open = async () => {
-    state = 'opening'; speakLine(''); sign();
+    state = 'opening'; speakLine(''); sign(); glassesAhead();
     try {
       const g = await openHall(box, {
         start: now.id, at: () => now.id, day: isDay(), picture: pic.querySelector('img'), onWhere, onTouched: () => { if (!now.up) touch(); },
@@ -558,7 +581,7 @@ function enter(first: At): void {
         onAway: () => { if (alive && state === 'opening') { state = 'flat'; eager = offline = false; wishes.length = 0; sign(); sayPlace(); } },
       }, () => alive);
       if (!g || !alive) return;
-      hall = g;
+      hall = g; fit(g);
       g.canvas.addEventListener('webglcontextlost', cardGone, { once: true });
       g.canvas.tabIndex = -1; g.canvas.setAttribute('role', 'img'); g.canvas.setAttribute('aria-label', nameOf(now.id));
       // the visitor may have gone on while the hall was opening
@@ -569,7 +592,7 @@ function enter(first: At): void {
       requestAnimationFrame(() => {
         // the card may have gone again before the page was shown
         if (!alive || hall !== g) return;
-        g.canvas.classList.add('is-live'); sign(); sayPlace(); arrived(); grant();
+        g.canvas.classList.add('is-live'); sign(); paired = wearing(); sayPlace(); arrived(); grant();
         window.setTimeout(() => { if (alive && hall === g) pic.hidden = true; }, 300);
         if (now.up) window.setTimeout(() => { if (alive && now.up && !up) void follow(undefined); }, 500);
       });

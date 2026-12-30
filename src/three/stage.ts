@@ -1,6 +1,5 @@
 import { Daylight, theSky } from '../daylight';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { Anaglyph } from './anaglyph';
 import { render, type Engine } from './engine';
 import { THREE, ownLamps, type Built } from './kit';
 import { Look } from './look';
@@ -53,8 +52,6 @@ export class Stage {
   private still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   /** Motion that starts by itself can be stopped. A visitor who asked for less motion starts with it stopped. */
   private paused = this.still;
-  /** Set while the picture is drawn for red and cyan glasses. */
-  private stereo?: Anaglyph;
   /** Pixels of the picture to one of the page, and whether this is a phone or a tablet, where a costly piece gets fewer. */
   private ratio = 1;
   private sparing = false;
@@ -103,20 +100,12 @@ export class Stage {
     this.ro?.disconnect();
     this.look.listen(false); this.look.onTouch = undefined;
     this.outer = undefined;
-    this.setStereo(false);
     this.clear();
     this.canvas.remove();
   }
 
   get inDark(): Built['inDark'] | undefined { return this.piece?.inDark; }
   get surface(): HTMLCanvasElement | undefined { return this.piece?.surface; }
-  get isStereo(): boolean { return !!this.stereo; }
-  /** Draw for red and cyan glasses, or go back to the plain picture. */
-  setStereo(on: boolean): void {
-    if (on && !this.stereo) this.stereo = new Anaglyph(this.renderer, !matchMedia('(pointer: coarse)').matches);
-    if (!on) { this.stereo?.dispose(); this.stereo = undefined; }
-    this.owed = 3;
-  }
   get isPaused(): boolean { return this.paused; }
   setPaused(paused: boolean): void { this.paused = paused; this.owed = 3; }
   /** Have the shaders built off the main thread where the browser can, so the first frame does not stall the page. */
@@ -256,12 +245,6 @@ export class Stage {
     this.glow.intensity = this.piece?.glow ? (1 - L) * 9 * (this.room.glow?.gain ?? 1) : 0;
     (this.scene.background as THREE.Color).set(OUTSIDE).multiplyScalar(0.02 + 0.98 * L);
     this.piece?.update?.({ t: at ?? this.clock, lights: L, camera, view: this.look.inView ?? undefined });
-    if (this.stereo) {
-      // whatever is being looked at sits on the glass of the screen: the room falls away behind it
-      const focus = camera.position.distanceTo(this.look.target);
-      this.stereo.render(this.scene, camera, focus, (eye) => this.room.prepare?.(this.renderer, this.scene, eye));
-      return;
-    }
     // the room behind the page is drawn every other frame: it is out of focus, and nobody reads motion from it
     if (this.outer && live && ++this.outerBeat % 2 === 0) this.drawBeyond();
     if (live && this.running) this.economise(gap);

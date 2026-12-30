@@ -195,8 +195,10 @@ export function under(b: Built, o: Under): Built {
   const eyeAt = new THREE.Vector3(), mid = new THREE.Vector3(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3();
   let lampsOf: THREE.Scene | undefined;
   glass.onBeforeRender = (renderer, scene, camera) => {
-    if (!due || cam.userData.busy) return;
-    due = false;
+    // with the red and cyan glasses on, each eye looks through the glass from where it is, and sees the depth in it
+    const apart = !!camera.userData.apart;
+    if ((!due && !apart) || cam.userData.busy) return;
+    due = false; if (apart) eyeAt.setFromMatrixPosition(camera.matrixWorld);
     if (!target) {
       // toned as the screen is, so that the code compiled for the screen serves here as well: the floor's mirror does the same (room.ts)
       const float = renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'), size = matchMedia('(pointer: coarse)').matches ? 512 : 1024;

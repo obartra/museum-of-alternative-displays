@@ -132,6 +132,8 @@ export const arrival = (hall: number): { x: number; z: number; yaw: number; pitc
   // facing the blind wall, the rest of the hall is on the left
   return { x, z, yaw: Math.atan2(-1.1, -(HALF - z)), pitch: 0.08 };
 };
+/** How far across the hall the middle of a piece is: of its block, or of what there is to be seen in its room. */
+export const middleOf = (p: Place): number => (p.room ? (p.room.core[2] + p.room.core[3]) / 2 : p.z);
 /** The place to stand to look at a piece, `back` metres from the middle of its block, on the aisle side. A piece with a room is looked at from inside it. */
 export const standing = (p: Place, back: number): { x: number; z: number; yaw: number } => {
   let d = back;

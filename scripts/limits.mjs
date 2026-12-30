@@ -3,7 +3,7 @@
 // contrast of 4.5 to 1, and that nothing is cut off, lies under something else or widens the page.
 //   npm run preview        (in one terminal, after a build)
 //   npm run limits         (in another; SITE, CHROME and PLAYWRIGHT work as in scripts/cutouts.mjs)
-// LANGS=en,de measures some languages. The 3D is left out: `?gl=off`, and FIVE=1 adds a fifth key, as wide as the 3D glasses will be.
+// LANGS=en,de measures some languages. The 3D is left out: `?gl=off`. The key for the 3D glasses, which is only there with 3D, is shown all the same.
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 const site = process.env.SITE ?? 'http://localhost:4173/';
 const all = ['en', 'ca', 'es', 'de', 'pt', 'fr', 'ja', 'zh', 'zh-hant', 'ko', 'eo', 'nl', 'it', 'pl', 'ru'], langs = process.env.LANGS?.split(',') ?? all;
@@ -56,7 +56,7 @@ for (const [size, width, height, text] of SIZES) for (const lang of langs) {
     await page.goto('about:blank');
     await page.goto(site + at);
     await page.waitForSelector('body[data-ready="1"]', { state: 'attached' });
-    if (process.env.FIVE && (most === 7)) await page.evaluate((word) => { const next = document.querySelector('.dock [data-act="next"]'), k = next.previousElementSibling.cloneNode(true); k.dataset.act = 'glasses'; k.querySelector('span').textContent = word; next.before(k); }, (await import(`../src/i18n/locales/${lang === 'en' ? 'ca' : lang}.ts`).catch(() => undefined))?.default?.ui['stage.stereo'] ?? '3D glasses');
+    await page.evaluate(() => { const k = document.querySelector('.dock [data-act="glasses"]'); if (k) k.hidden = false; });
     await page.evaluate(() => dispatchEvent(new Event('resize')));
     await page.waitForTimeout(120);
     for (const night of size === '390' && lang === 'en' ? [false, true] : [false]) {
