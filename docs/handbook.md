@@ -58,7 +58,7 @@ npm ci
 npm run dev        # local server
 npm run check      # typecheck and validate the collection
 npm run build      # static site in dist/
-npm run stills     # re-take the view in front of every piece in the hall (the same)
+npm run stands     # re-take the view in front of every piece in the hall (the same)
 npm run posters    # re-render the still pictures (dev server running, Playwright installed)
 npm run cutouts    # re-photograph the pieces for the walk, and the hall from its door (the same)
 ```
@@ -80,7 +80,7 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/i18n/en.ts` | Every word of the interface, in English. The list a translation has to cover. |
 | `src/i18n/locales/` | One file per language, with the interface and the whole collection in that language. Loaded on demand. |
 | `public/posters/` | A still picture of every piece by day and by night, in two sizes. Lists show these. Made by `scripts/posters.mjs`. |
-| `public/stands/` | What a visitor sees standing in front of every piece in the hall, by day and by night, for a tall window and for a wide one. The hall comes up in the place of this picture. Made by `scripts/stills.mjs`. |
+| `public/stands/` | What a visitor sees standing in front of every piece in the hall, by day and by night, for a tall window and for a wide one. The hall comes up in the place of this picture. Made by `scripts/stands.mjs`. |
 | `public/og/` | The day poster of every piece as a JPEG: the picture a chat shows beside a link to the piece's own page. Made by `python3 scripts/og.py` (needs Pillow). Run it again when the posters change. The same script cuts `public/og.jpg`, the picture for every page with none of its own, from `docs/brand/museum-poster.jpg`. |
 | `src/three/models/h1.ts` to `h7.ts` | One model builder per piece. |
 | `src/three/kit.ts` | Materials and shapes shared by every model: glass, finishes, eased edges, glow, and portals for things seen through other things. |
@@ -318,7 +318,7 @@ says which of those things was done to it.
    be looked into or sat in front of, or has a part worth going close to, give it `views`:
    the camera's two points under an id, with the words for that id in `src/data/views.ts`.
    The page then offers a button that puts the visitor there.
-3. Run `npm run posters` and `npm run stills` so the new piece has its still pictures, `npm run cutouts` so
+3. Run `npm run posters` and `npm run stands` so the new piece has its still pictures, `npm run cutouts` so
    it has its place in the walk, and `python3 scripts/og.py` so a link to its own page
    shows its picture.
 4. `npm run check`.

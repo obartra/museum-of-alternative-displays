@@ -30,7 +30,7 @@ export const ownLight = (): void => { if (lightsOn !== preferred) setDay(preferr
 /** Every piece on its stand, made ahead of time by scripts/posters.mjs. */
 export const poster = (id: string, w: 380 | 760, on = lightsOn): string => `./posters/${id}-${on ? 'day' : 'night'}-${w}.webp`;
 export const posterSet = (id: string, on = lightsOn): string => `${poster(id, 380, on)} 380w, ${poster(id, 760, on)} 760w`;
-/** What a visitor sees who stands in front of a piece, made by scripts/stills.mjs: for a tall window from the lighter hall of a phone, for a wide one from the whole hall. */
+/** What a visitor sees who stands in front of a piece, made by scripts/stands.mjs: for a tall window from the lighter hall of a phone, for a wide one from the whole hall. */
 export type Shape = 'tall' | 'wide';
 export const standPic = (id: string, shape: Shape, on = lightsOn): string => `./stands/${id}-${on ? 'day' : 'night'}-${shape}.webp`;
 /** The hall seen from its door, with no words on its signs, so that it is the same picture in every language. */

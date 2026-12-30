@@ -10,7 +10,7 @@ import { standPic, type Shape } from './lights';
 
 /**
  * The picture that stands where the hall will be, until it is there. It was taken from where the visitor will stand,
- * with the same light (scripts/stills.mjs), and takes in more than any window shows. Here it is cut to what the lens
+ * with the same light (scripts/stands.mjs), and takes in more than any window shows. Here it is cut to what the lens
  * of the hall takes in, in a window of this shape, so that the hall can come up in its place unseen.
  */
 const tan = (deg: number): number => Math.tan((deg * Math.PI) / 180);

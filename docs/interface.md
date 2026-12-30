@@ -51,7 +51,7 @@ They hold on every screen, on a phone of 390 by 844 and of 320 by 640, on its si
 
 ## The picture while the hall loads
 
-It is what the visitor will see, standing in front of the object: the same eye, the same lens, the same light. `npm run stills` photographs it for each object, by day and by night, once from the lighter hall of a phone and once from the whole hall. Each photograph takes in more than any window shows, and `src/still.ts` cuts out of it what this window shows. The name on the block is lettered by the page, in the visitor's language. Take them again after a change to a model, the hall or its light.
+It is what the visitor will see, standing in front of the object: the same eye, the same lens, the same light. `npm run stands` photographs it for each object, by day and by night, once from the lighter hall of a phone and once from the whole hall. Each photograph takes in more than any window shows, and `src/still.ts` cuts out of it what this window shows. The name on the block is lettered by the page, in the visitor's language. Take them again after a change to a model, the hall or its light.
 
 The address of an object opens in front of it too, and the visitor then steps up to it, half a second after the hall has come up. So the hall never takes the place of a picture that was seen from somewhere else.
 
