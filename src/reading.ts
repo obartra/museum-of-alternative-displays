@@ -141,10 +141,10 @@ ${rowKey(link('people'), t('about.people'))}
 ${rowKey(link('teach'), t('teach.nav'), ' data-reload')}
 ${rowKey(link('settings'), t('about.settings'))}</div>
 <p class="lead">${tx('entrance.intro')}</p>
-<section><h2>${tx('about.view')}</h2><p>${tx('about.view.1')}</p>
-<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org/">Overture Maps</a>, <a href="https://www.scne.es/">scne.es</a>, <a href="https://www.icgc.cat/">Institut Cartogràfic i Geològic de Catalunya</a></p></section>
 <section><h2>${tx('about.began')}</h2><p>${rich('about.began.1', { a: 'https://blair-neal.gitbook.io/survey-of-alternative-displays' })}</p></section>
 <section><h2>${tx('about.piece')}</h2><p>${tx('about.piece.1')}</p></section>
+<section><h2>${tx('about.view')}</h2><p>${tx('about.view.1')}</p>
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://overturemaps.org/">Overture Maps</a>, <a href="https://www.scne.es/">scne.es</a>, <a href="https://www.icgc.cat/">Institut Cartogràfic i Geològic de Catalunya</a></p></section>
 <section><h2>${tx('about.sourced')}</h2><p>${tx('about.sourced.1')}</p><p>${tx('about.sourced.2', { links: total, kinds: byKind })}</p><p>${tx('about.sourced.3')}</p></section>
 <section><h2>${tx('about.pictures')}</h2><p>${tx('about.pictures.1')}</p><p>${tx('about.pictures.2')}</p>${held ? `<p>${tx('about.pictures.archive')}</p>` : ''}<p>${tx('about.portraits')}</p>${toursNow().length ? `<p>${tx('about.tour')}</p>` : ''}</section>
 <section><h2>${tx('about.corrections')}</h2><p>${rich('about.corrections.1', { a: `${REPO}/issues`, b: REPO })}</p></section>

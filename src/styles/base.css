@@ -239,6 +239,10 @@ kbd { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 5p
   .rows--language { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rows--language .row { min-height: 6.2rem; }
   .row { min-height: 5.6rem; } .row--hall img { height: 5.2rem; }
 }
+/* two keys on a wide window are no wider than they need to be, and the sign of the guide stands beside its words */
+@media (min-width: 900px) { .dock[data-keys="2"][data-rows="1"] { grid-auto-columns: minmax(0, 20rem); justify-content: center; } }
+.key--row[data-act="listen"] { justify-content: flex-start; }
+
 /* large text on a phone on its side: the keys keep to two low rows, and the words get the rest */
 .is-low .dock { gap: 5px; padding-block: 5px 6px; }
 .is-low .dock .key { min-height: 48px; padding: 3px 5px; font-size: min(1.0625rem, 5.2vh); line-height: 1.05; } .is-low .dock .key .ic { display: none; }

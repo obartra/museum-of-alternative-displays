@@ -51,9 +51,9 @@ try {
     .some(entry => /assets\/(classroom|teaching|class)-/.test(entry.name))));
   await page.goto(label + '#in-class-guess');
   await page.waitForSelector('.lesson');
-  // A class visit goes on from object to object, and into the address that is shared.
+  // A class visit goes on from object to object, up close all the way, and into the address that is shared.
   const share = page.locator('[data-share]').first(), before = () => page.keyboard.press('p');
-  const zipper = () => page.waitForFunction(() => location.hash === '#walk-news-zipper' && document.querySelector('.lesson'));
+  const zipper = () => page.waitForFunction(() => location.pathname.endsWith('/piece/news-zipper/') && document.querySelector('.lesson'));
   await page.locator('[data-more]').click();
   await share.waitFor();
   const shared = new URL(await share.getAttribute('data-share'), site);
@@ -224,7 +224,7 @@ try {
   await page.waitForSelector('.lesson');
   await before();
   await zipper();
-  assert(new URL(page.url()).pathname.endsWith('/ca/'));
+  assert(new URL(page.url()).pathname.endsWith('/ca/piece/news-zipper/'));
   assert(new URL(page.url()).searchParams.has('class'));
   await page.reload();
   await page.waitForSelector('.lesson');
