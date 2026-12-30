@@ -182,7 +182,7 @@ export const en = {
   'about.pictures': 'Models and archive pictures',
   'about.pictures.1': 'Each piece is a model built in code and drawn live. That is why you can turn it, and why its lit surface is running.',
   'about.pictures.archive': 'Some pieces also have a strip called From the archive. It holds real photographs, patent drawings and short films of the technology, from Wikimedia Commons and other open archives. Each one is free to reuse, and each one carries its credit and its licence. The models explain how a display works. The archive shows what it looked like.',
-  'about.pictures.2': 'The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so.',
+  'about.pictures.2': 'The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so.',
   'about.credits': 'Picture credits',
   'about.credits.1': '{n} archive pictures and films, all hosted here and none changed beyond what each line says.',
   'about.corrections': 'Corrections',

@@ -1,5 +1,5 @@
 import { G, M, Swarm, glows, lamps, screen, THREE, type Built, type V3 } from '../kit';
-import { underItself } from '../lens';
+import { littlePanel, under, underItself } from '../lens';
 import { realSize } from '../scale';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { bigTime, dotMatrix, dots, hsl, now } from '../../sims/draw';
@@ -970,7 +970,8 @@ export function quantumDots(): Built {
   root.add(fused(made));
   const hue = new THREE.Color();
   let drawn = '', due = 0;
-  return {
+  // the pixel is far too small to see. The thing is the screen that it is taken from
+  return under({
     views: { screen: { at: [0, 1.45, 3.4], to: [0, 1.35, -0.4], fov: 36, play: 0.2 }, pixel: { at: [0.45, 1, 1.45], to: [0, 0.45, 0.15], fov: 34, play: 0.1 } },
     root, inDark: 'glows', glow: 0x9db4ff, view: [22, 14], surface: s.canvas,
     update: ({ t }) => {
@@ -990,5 +991,5 @@ export function quantumDots(): Built {
         s.tex.needsUpdate = true; drawn = text; due = t + 0.2;
       }
     },
-  };
+  }, { unmeasured: true, unit: 0.45, times: 1, real: littlePanel(0.24, 0.145, 'rainbow'), centre: [0, 1.02, -0.1], reach: [1.3, 0.85] });
 }

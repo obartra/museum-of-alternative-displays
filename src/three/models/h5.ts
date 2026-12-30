@@ -1,5 +1,5 @@
 import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
-import { under, underItself } from '../lens';
+import { littlePanel, under, underItself } from '../lens';
 import { block, can, flatLead, fused, groundEdge, heads, lead, patch, put, roundedRect, sheetOfGlass } from './h3';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SEG, SEG_LINES, bigTime, dots, now } from '../../sims/draw';
@@ -149,7 +149,8 @@ export function eink(): Built {
     c.font = '16px "PT Mono", monospace'; c.textAlign = 'left'; c.fillText(`page set at ${stamp}`, 40, 484);
   };
   let slot = -1, stamp = '', flashAt = -9, shown = -1;
-  return {
+  // a reader with a page of 7 inches is 127.6 mm wide
+  return underItself({
     root, views: { night: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 }, page: { at: [0.15, 1.3, 1.7], to: [0, 1.15, 0], fov: 32, play: 0.1 }, read: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 } }, inDark: 'vanishes', view: [22, 8], surface: s.canvas,
     update: ({ t }) => {
       const n = now(), q = Math.floor((n.h * 3600 + n.m * 60 + n.s) / 15);
@@ -164,7 +165,7 @@ export function eink(): Built {
       else page(s.ctx, stamp, '#1b1b1a', '#d9d6cb');
       s.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.1276 / 1.5, times: 6, centre: [0, 1.04, -0.08], reach: [0.75, 0.38] });
 }
 
 /** Cholesteric writing tablet: pressure flips the crystal to its reflecting state and the stroke stays, unpowered. */
@@ -520,7 +521,8 @@ export function imod(): Built {
   const palette = [[1, 1, 1], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1], [1, 0, 1], [0, 0, 0]], open = new Float32Array(N).fill(1);
   let first = true;
   const pc = pace();
-  return {
+  // the mirrors are too small to see. What one sees of the thing is a small screen, as on a watch
+  return under({
     // from above the top row: the eye goes in behind the glass and finds a mirror at a different depth behind each colour
     root, views: { gaps: { at: [1.08, 2.07, 0.59], to: [0.56, 1.12, -0.08], fov: 30 } }, inDark: 'vanishes', view: [40, 10],
     update: (env) => { const { t } = env; pc.at(env.t);
@@ -535,7 +537,7 @@ export function imod(): Built {
       first = false;
       if (colour.mesh.instanceColor) colour.mesh.instanceColor.needsUpdate = true;
     },
-  };
+  }, { unmeasured: true, unit: 0.52, times: 1, real: littlePanel(0.036, 0.03, 'cells'), centre: [0, 0.61, -0.1], reach: [1.15, 0.38] });
 }
 
 /** Electrochromic: ions soak into a printed film and darken it. Slow, cheap, and it keeps its state. */
@@ -613,7 +615,8 @@ export function electrochromic(): Built {
   // the words are printed again once their typeface has arrived
   void document.fonts?.ready.then(() => { printBlank(); settled = false; });
   const pc = pace();
-  return {
+  // a label to stick on a parcel
+  return underItself({
     root, views: { label: { at: [-0.1, 1.15, 1.75], to: [-0.38, 0.62, 0.32], fov: 30 } }, inDark: 'vanishes', view: [20, 12], surface: s.canvas,
     update: (env) => { const { t } = env; pc.at(env.t);
       tint.opacity = 0.42 + 0.36 * Math.sin(t * 0.5);
@@ -637,7 +640,7 @@ export function electrochromic(): Built {
       c.globalAlpha = 1;
       s.tex.needsUpdate = true;
     },
-  };
+  }, { unmeasured: true, unit: 0.05, times: 9, centre: [0.05, 0.8, 0], reach: [1.2, 0.68] });
 }
 
 function segment(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, seg: string): void {

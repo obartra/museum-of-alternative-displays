@@ -383,7 +383,8 @@ export function lenticular(): Built {
   root.add(hush(G.wire([[0, bottom - 0.033, -0.19], [0, 0.21, -0.3], [0, 0.2, -0.4], [0, 0.255, -0.49], [0, 0.317, -0.516]], 0.005, M.plastic(0xd8cfb8, 0.9), false, 4)));
   fuse(root);
   let shown = -99;
-  return {
+  // a postcard is 148 mm wide
+  return underItself({
     root, views: { ribs: { at: [0.4, 1, 1.4], to: [0, 0.92, -0.12], fov: 30, play: 0.1 }, pass: { at: [0, 1.05, 3.0], to: [0, 0.92, 0], fov: 34, play: 0.45, sway: { rate: 4.2, reach: 0.28 } } }, inDark: 'vanishes', view: [-20, 8], surface: s.canvas,
     update: (env) => {
       const eye = tilt.worldToLocal(env.camera.position.clone());
@@ -414,7 +415,7 @@ export function lenticular(): Built {
       c.fillStyle = '#14171a'; c.font = '20px "PT Mono", monospace'; c.textAlign = 'center'; c.fillText(`view ${frame + 5} of 9`, 256, 322);
       s.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.148 / (W + 0.1), times: 8, centre: [0, 0.8, -0.32], reach: [0.95, 0.4] });
 }
 
 /** Integral imaging: a sheet of tiny round lenses, each showing a slightly different view. Depth works up and down as well as sideways. */
@@ -1496,7 +1497,8 @@ export function retinal(): Built {
   root.add(b1.line, b2.line);
   b2.line.name = 'Retinal scan';
   let lastRow = -1;
-  return {
+  // an eye is 24 mm across
+  return underItself({
     root, views: { retina: { at: [1.25, 1.35, 0.95], to: [0, 1.05, -0.5], fov: 30 } }, inDark: 'glows', glow: 0xff5040, view: [38, 10], zoom: 1.05, surface: s.canvas,
     update: ({ t }) => {
       const n = now(), c = s.ctx;
@@ -1518,7 +1520,7 @@ export function retinal(): Built {
       const z = rimZ + sag * (1 - (x * x + dy * dy) / (radius * radius));
       b1.aim(origin, pupil); b2.aim(pupil, [x, y + dy, z]);
     },
-  };
+  }, { unit: 0.024 / (2 * R), times: 32, centre: [-0.28, 0.92, 0.2], reach: [0.85, 1.3], clear: true });
 }
 
 /** Head-up display: symbols reflected in a sloping sheet of glass, focused far away so they sit on the world outside. */

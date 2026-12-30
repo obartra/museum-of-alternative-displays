@@ -145,7 +145,7 @@ export const views: Record<string, ViewInfo[]> = {
   ],
   // hall 4, light valves
   'camera-obscura': [
-    { id: 'inside', kind: 'person', label: 'Step inside', hint: 'The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above.' },
+    { id: 'inside', kind: 'person', label: 'Step inside', hint: 'The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above.' },
     { id: 'hole', kind: 'detail', label: 'Go close to the hole', hint: 'A brass disc turns between a small hole and a lens. The lens has the wider opening, so it lets in more light.' },
   ],
   'shadow-play': [

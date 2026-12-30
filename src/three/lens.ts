@@ -1,4 +1,4 @@
-import { G, THREE, footprint, pace, type Built, type Env, type V3 } from './kit';
+import { G, M, THREE, footprint, pace, screen, type Built, type Env, type V3 } from './kit';
 import { lightPlates, placed, plate } from './scale';
 
 /**
@@ -122,6 +122,8 @@ function behind(): THREE.Mesh {
 }
 
 export interface Under {
+  /** Nobody has measured it: no number stands on the ring or beside the thing. */
+  unmeasured?: boolean;
   /** How many metres one unit of the model really is. */
   unit: number;
   /** How many times larger than real it is seen. */
@@ -149,16 +151,18 @@ export function under(b: Built, o: Under): Built {
   const u = { tSeen: { value: null as THREE.Texture | null }, uL: { value: 1 }, uOn: { value: 1 } };
   const glass = new THREE.Mesh(dome, new THREE.ShaderMaterial({ uniforms: u, toneMapped: false, fragmentShader: BEND, vertexShader: `varying vec2 vP; void main() { vP = position.xy / ${g.r.toFixed(3)}; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }` }));
   glass.userData.noShadow = true;
-  const tag = plate(`×${o.times}`, 0.085); tag.position.set(0, -g.r - 0.085, 0.085); tag.userData.noShadow = true;
-  tilting.position.set(0, g.y, g.z); tilting.add(frame, glass, tag);
-  const own = plate('1:1', 0.045, true); own.position.set(0.23, 0, 0.16);
-  turning.add(stand, tilting, own); root.add(turning);
+  // no number where nobody has measured
+  const tag = o.unmeasured ? undefined : plate(`×${o.times}`, 0.085), own = o.unmeasured ? undefined : plate('1:1', 0.045, true);
+  if (tag) { tag.position.set(0, -g.r - 0.085, 0.085); tag.userData.noShadow = true; tilting.add(tag); }
+  tilting.position.set(0, g.y, g.z); tilting.add(frame, glass);
+  if (own) { own.position.set(0.23, 0, 0.16); turning.add(own); }
+  turning.add(stand, tilting); root.add(turning);
   // what is so small that it could be a crumb on the stand gets a ring of brass round it
   const small = footprint(o.real).getSize(new THREE.Vector3());
   // and what is so large that the rim would hide it stands in front of the lens, to its left, where one sees all of it
   const beside = small.y > 0.07 || small.x > 0.13 ? G.group(o.real) : undefined;
-  if (beside) { const x = -0.52, z = 0.62; beside.position.set(x, 0, z); turning.add(beside); own.position.set(x + Math.hypot(small.x, small.z) / 2 + 0.09, 0, z + 0.08); }
-  if (Math.max(small.x, small.z) < 0.06) { own.position.set(0.14, 0, 0.05); turning.add(new THREE.Mesh(parts.here, metal)); }
+  if (beside) { const x = -0.52, z = 0.62; beside.position.set(x, 0, z); turning.add(beside); own?.position.set(x + Math.hypot(small.x, small.z) / 2 + 0.09, 0, z + 0.08); }
+  if (Math.max(small.x, small.z) < 0.06) { own?.position.set(0.14, 0, 0.05); turning.add(new THREE.Mesh(parts.here, metal)); }
 
   // the model as the glass shows it: lit by the lamps of the hall, and seen by nothing but the lens
   const low = footprint(b.root).min.y, image = G.group(b.root), back = behind();
@@ -220,7 +224,7 @@ export function under(b: Built, o: Under): Built {
   const drawnFrom = new THREE.Vector3(Infinity);
   const update = (env: Env) => {
     ease.at(env.t);
-    b.update?.(env); lightPlates([tag, own], env.lights); u.uL.value = env.lights;
+    b.update?.(env); if (tag && own) lightPlates([tag, own], env.lights); u.uL.value = env.lights;
     const aside = !!env.view && !o.near?.includes(env.view);
     if (aside !== wasAside) { wasAside = aside; lensed(!aside); turning.visible = o.real.visible = !aside; }
     if (aside) { image.position.set(0, stands, 0); image.quaternion.identity(); return; }
@@ -254,7 +258,7 @@ export function under(b: Built, o: Under): Built {
  * for what is lit, one for what shines and one for glass. Pictures and crowds of like things are shared with the model.
  * What is in `moving` moves as it does in the glass.
  */
-export function underItself(b: Built, o: Omit<Under, 'real'> & { /** Its glass is a part of what it is, and is drawn in the thing as well. */ clear?: boolean }, moving: THREE.Object3D[] = []): Built {
+export function underItself(b: Built, o: Omit<Under, 'real'> & { /** What the model shows larger than its machine would make it: this part, made so many times smaller round a point. */ less?: { of: THREE.Object3D; at: V3; by: number }; /** Its glass is a part of what it is, and is drawn in the thing as well. */ clear?: boolean }, moving: THREE.Object3D[] = []): Built {
   type Kind = 'lit' | 'shines' | 'glass';
   const lots: Record<Kind, THREE.BufferGeometry[]> = { lit: [], shines: [], glass: [] }, real = new THREE.Group(), goes: [THREE.Object3D, THREE.Object3D][] = [], many: [THREE.InstancedMesh, THREE.InstancedMesh][] = [];
   b.root.updateMatrixWorld(true);
@@ -270,8 +274,9 @@ export function underItself(b: Built, o: Omit<Under, 'real'> & { /** Its glass i
   const walk = (q: THREE.Object3D, into?: THREE.Object3D): void => {
     // one lamp is enough, and a halo is only there for what is large enough to be looked into
     if ((q as THREE.Light).isLight || (q as THREE.Sprite).isSprite || q.userData.noFit && !moving.includes(q) || !q.visible) return;
+    if (o.less && q === o.less.of) { const g = new THREE.Group(), { at: c, by } = o.less; g.scale.setScalar(by); g.position.set(c[0] * (1 - by), c[1] * (1 - by), c[2] * (1 - by)); (into ?? real).add(g); into = g; }
     // points of light are shared as they are: they know how large they are drawn
-    if ((q as THREE.Points).isPoints) { const p = q as THREE.Points, d = new THREE.Points(p.geometry, p.material); d.frustumCulled = p.frustumCulled; d.userData.noFit = d.userData.noShadow = true; if (!into) { d.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)); real.add(d); } else into.add(d); return; }
+    if ((q as THREE.Points).isPoints) { const p = q as THREE.Points, d = new THREE.Points(p.geometry, p.material); d.frustumCulled = p.frustumCulled; d.userData.noFit = d.userData.noShadow = true; if (moving.includes(q)) goes.push([q, d]); if (!into) { d.applyMatrix4(at.multiplyMatrices(inv, q.matrixWorld)); real.add(d); } else into.add(d); return; }
     if (moving.includes(q)) { const c = new THREE.Group(); goes.push([q, c]); real.add(c); into = c; }
     const m = q as THREE.Mesh, mat = [m.material].flat()[0] as THREE.MeshStandardMaterial | undefined, crowd = q as THREE.InstancedMesh;
     if (m.isMesh && mat) {
@@ -322,4 +327,20 @@ export function underItself(b: Built, o: Omit<Under, 'real'> & { /** Its glass i
     for (const [q, d] of goes) { d.position.copy(q.position); d.quaternion.copy(q.quaternion); d.scale.copy(q.scale); }
     for (const [q, d] of many) { d.count = q.count; d.visible = q.visible || !!(q.parent as THREE.LOD | null)?.isLOD; d.instanceColor = q.instanceColor; }
   } }, { ...o, real: small });
+}
+
+/** A small flat screen at its real size, for a model that shows one spot of such a screen: what one would hold in the hand. */
+export function littlePanel(w: number, h: number, look: 'grey' | 'rainbow' | 'cells'): THREE.Object3D {
+  const s = screen(128, 96), c = s.ctx;
+  if (look === 'cells') for (let y = 0; y < 6; y++) for (let x = 0; x < 8; x++) { c.fillStyle = ['#3f6a45', '#b5543c', '#4a69a8', '#22271f'][(x * 7 + y * 5 + x * y) % 4]; c.fillRect(x * 16, y * 16, 16, 16); }
+  else {
+    const g = c.createLinearGradient(0, 0, 128, 0);
+    (look === 'grey' ? ['#cfe6dd', '#7fb5a4', '#e8f5ef'] : ['#ff2b5a', '#ffb020', '#38d060', '#2f8cff', '#b040ff']).forEach((q, i, all) => g.addColorStop(i / (all.length - 1), q));
+    c.fillStyle = g; c.fillRect(0, 0, 128, 96);
+    if (look === 'grey') { c.fillStyle = '#2c5a50'; c.beginPath(); c.moveTo(0, 96); c.lineTo(38, 40); c.lineTo(62, 70); c.lineTo(92, 28); c.lineTo(128, 80); c.lineTo(128, 96); c.fill(); }
+  }
+  s.tex.needsUpdate = true;
+  const t = Math.min(0.006, h * 0.08), rim = h * 0.06, lean = G.group(G.box(w + 2 * rim, h + 2 * rim, t, M.dark(), [0, h / 2 + rim, 0], 0), G.plane(w, h, look === 'cells' ? M.printed(s, 0.4) : M.lit(s, 0.9), [0, h / 2 + rim, t / 2 + 0.0003]));
+  lean.rotation.x = -0.16; lean.position.y = 0.002;
+  return G.group(lean, G.box(w * 0.5, h * 0.05, h * 0.4, M.dark(), [0, h * 0.025, -h * 0.08], 0));
 }

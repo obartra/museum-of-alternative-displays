@@ -3446,8 +3446,8 @@ msgstr "일부 전시품에는 아카이브에서라는 띠도 있습니다. 여
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so."
-msgstr "모델은 단순화했고 축척도 맞지 않습니다. 모델을 확대했거나 느리게 한 경우에는 글에서 밝혔습니다."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "모델은 단순화했습니다. 대부분은 작은 명판에 크기가 적혀 있습니다. 1:1은 실제 크기, 1:5는 그 5분의 1이고, 렌즈의 ×10은 열 배 크다는 뜻입니다. 빨간 인물은 키 1.70미터인 사람을 나타냅니다. 들어갈 수 있는 방 네 개는 실제 크기입니다. 그 밖에 명판이 없는 모델은 축척이 맞지 않습니다. 모델을 느리게 한 경우에는 글에서 밝혔습니다."
 
 #: interface
 #. About page.
@@ -4466,8 +4466,8 @@ msgstr "닳는 가동 부품이 있어 손으로 정비해야 한다"
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.split-flap.look"
-msgid "Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second."
-msgstr "위가 열린 케이스 안을 위에서 내려다보세요. 드럼마다, 이쪽을 향한 두 장 뒤로 차례를 기다리는 플랩들이 부채처럼 펼쳐져 있습니다. 마지막 두 자리는 초를 세기 때문에, 1초마다 플랩이 한 장씩 떨어집니다."
+msgid "Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left."
+msgstr "플랩 가까이 가기 버튼을 누르면 안내판 위에 있는 시계의 열린 케이스 안을 위에서 내려다볼 수 있습니다. 드럼마다, 이쪽을 향한 두 장 뒤로 차례를 기다리는 플랩들이 부채처럼 펼쳐져 있습니다. 마지막 두 자리는 초를 세기 때문에, 1초마다 플랩이 한 장씩 떨어집니다. 아래 안내판에서는 열차가 떠나면 줄이 바뀝니다."
 
 #: hall-1/split-flap
 #. A short story about the piece, under the heading Worth knowing.
@@ -5348,8 +5348,8 @@ msgstr "배터리 하나로 몇 분밖에 날지 못하고, 기체들을 정비�
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "모델은 작은 장면입니다. 해 질 녘 하늘을 그린 그림, 들판 위의 이륙용 격자, 그리고 비행체 300대. 비행체들은 고리 안에 시각을 쓰고, 이어서 도는 지구 모양으로 다시 모입니다. 확대하면 빛 하나하나가 회전 날개 네 개짜리 작은 비행체 아래에 달려 있는 것이 보입니다. 그런 다음 햇빛을 끄세요. 드론 쇼에는 어둠이 필요합니다."
+msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
+msgstr "여기에는 실물 크기의 비행체 한 대가 있고, 그 옆에 쇼 전체가 작은 모형으로 있습니다. 들판 위의 이륙용 격자와 비행체 300대입니다. 비행체들은 고리 안에 시각을 쓰고, 이어서 도는 지구 모양으로 다시 모입니다. 모형에서는 비행체 하나하나가 빛의 점입니다. 실제 쇼에서는 빛 하나하나가 큰 것과 같은, 회전 날개 네 개짜리 비행체 아래에 달려 있습니다. 그런 다음 햇빛을 끄고 창밖을 보세요. 그곳에서 실제 크기의 쇼가 날고 있습니다."
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -7820,8 +7820,8 @@ msgstr "전류로 구동하는 파란 점은 아직 너무 빨리 닳는다"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "앞에 있는 것은 잘라 열어 수천 배로 확대한 화소 하나입니다. 기판의 램프에서 파란빛이 올라옵니다. 왼쪽 우물에서는 큰 점이 그 빛을 빨강으로 바꿉니다. 가운데 우물에서는 작은 점이 초록으로 바꿉니다. 오른쪽 우물에는 점이 없어서 파란빛이 그대로 지나갑니다. 위의 막대는 세 가지 색이 섞여 눈에 보이는 색을 나타냅니다."
+msgid "The lens shows one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "렌즈가 보여 주는 것은 잘라 열어 수천 배로 확대한 화소 하나입니다. 기판의 램프에서 파란빛이 올라옵니다. 왼쪽 우물에서는 큰 점이 그 빛을 빨강으로 바꿉니다. 가운데 우물에서는 작은 점이 초록으로 바꿉니다. 오른쪽 우물에는 점이 없어서 파란빛이 그대로 지나갑니다. 위의 막대는 세 가지 색이 섞여 눈에 보이는 색을 나타냅니다."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.
@@ -8354,8 +8354,8 @@ msgstr "아무것도 남기지 않는다. 상은 빛이 있는 동안에만 있�
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
-msgstr "모델은 널빤지로 만든 작은 방으로, 안쪽을 검게 칠했습니다. 구멍은 창을 향한 벽에 있고, 맞은편 벽은 얇은 종이 한 장입니다. 그 종이에 창밖 풍경이 거꾸로 비칩니다. 하늘이 아래에, 산과 마을이 위에 있습니다. 밖에서 볼 때는 안을 들여다볼 수 있도록 지붕과 가까운 쪽 옆벽을 떼어 두었습니다. 안으로 들어가기 버튼을 누르면 닫힌 어두운 방을 볼 수 있습니다. 바깥에서는 황동 원판이 작은 구멍에서 렌즈로, 다시 구멍으로 돕니다. 렌즈일 때 상이 더 밝고 또렷합니다. 그런 다음 햇빛을 끄세요. 이 방은 빛을 내지 않으므로 상은 낮의 빛과 함께 사라집니다. 마을의 불빛만 작은 빛의 점으로 남습니다. 렌즈가 제자리로 돌아와 그대로 머무릅니다. 작은 구멍으로는 그 빛이 너무 적게 들어오기 때문입니다."
+msgid "This is a dark room with a small hole in one wall. On the wall opposite lies the view outside, upside down: the sky at the bottom, the ground at the top. In the hall, that view is the hall itself. On the page of the piece it is the mountain and the town, and there the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only what gives its own light stays, such as the lamps of the town. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "이곳은 한쪽 벽에 작은 구멍이 난 어두운 방입니다. 맞은편 벽에 바깥 풍경이 거꾸로 비칩니다. 하늘이 아래에, 땅이 위에 있습니다. 전시실에서는 그 풍경이 전시실 자체입니다. 작품 페이지에서는 산과 마을이며, 거기서는 안을 들여다볼 수 있도록 지붕과 가까운 쪽 옆벽을 떼어 두었습니다. 안으로 들어가기 버튼을 누르면 닫힌 어두운 방을 볼 수 있습니다. 황동 원판이 작은 구멍에서 렌즈로, 다시 구멍으로 돕니다. 렌즈일 때 상이 더 밝고 또렷합니다. 그런 다음 햇빛을 끄세요. 이 방은 빛을 내지 않으므로 상은 낮의 빛과 함께 사라집니다. 마을의 불빛처럼 스스로 빛나는 것만 남습니다. 렌즈가 제자리로 돌아와 그대로 머무릅니다. 작은 구멍으로는 그 빛이 너무 적게 들어오기 때문입니다."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -8408,8 +8408,8 @@ msgstr "안으로 들어가기"
 #: hall-4/camera-obscura
 #. Line shown while the visitor is at that place.
 msgctxt "piece.camera-obscura.view.inside.hint"
-msgid "The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above."
-msgstr "방은 닫혀 있고 어둡습니다. 창밖 풍경이 종이 위에 거꾸로 비칩니다. 하늘이 아래, 마을이 위입니다."
+msgid "The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above."
+msgstr "방은 닫혀 있고 어둡습니다. 바깥 풍경이 벽 위에 거꾸로 비칩니다. 하늘이 아래, 땅이 위입니다."
 
 #: hall-4/camera-obscura
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8522,8 +8522,8 @@ msgstr "살아 있는 연희자가 있어야 하고, 텔레비전이나 비디�
 #: hall-4/shadow-play
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. From the front you see only their shadows. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. By day the shadows are pale, so switch the daylight off. Then press the Go behind the screen button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "모델은 나무 틀에 맨 천 막과, 그 뒤에 매단 기름 등불을 보여 줍니다. 등불과 천 사이에는 막대에 단 납작한 인형 셋이 있습니다. 나무와 사슴과 새입니다. 앞에서는 그림자만 보입니다. 나무와 사슴은 천에 바짝 대어 있어서 그림자가 또렷합니다. 새는 천 가까이를 지나갔다가 등불 쪽으로 돌아옵니다. 그러면 새의 그림자가 크고 부드러워지고, 사슴이 고개를 듭니다. 그림자의 가장자리가 불꽃을 따라 떨리는 것을 보세요. 낮에는 그림자가 옅으니 햇빛을 끄세요. 그런 다음 막 뒤로 가기 버튼을 누르면, 구멍을 뚫고 색을 칠한 인형 자체를 볼 수 있습니다. 1분마다 아이리스가 닫히고, Lotte Reiniger를 추모하는 타이틀 카드가 나오고, 파란 빛 아래 검은 판지로 된 제2막이 펼쳐집니다. 그녀의 시대에 착색 필름은 밤을 그렇게 보여 주었습니다."
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "모델은 나무 틀에 맨 천 막과, 그 뒤에 매단 기름 등불을 보여 줍니다. 등불과 천 사이에는 막대에 단 납작한 인형 셋이 있습니다. 나무와 사슴과 새입니다. 나머지 인형들은 양쪽에 줄지어 기다리고, 인형 놀리는 이는 등불 아래에 앉아 있습니다. 앞에서는 인형의 그림자만 보입니다. 나무와 사슴은 천에 바짝 대어 있어서 그림자가 또렷합니다. 새는 천 가까이를 지나갔다가 등불 쪽으로 돌아옵니다. 그러면 새의 그림자가 크고 부드러워지고, 사슴이 고개를 듭니다. 그림자의 가장자리가 불꽃을 따라 떨리는 것을 보세요. 햇빛 때문에 그림자가 옅으면 햇빛을 끄세요. 그런 다음 인형 놀리는 이 옆에 앉기 버튼을 누르면, 구멍을 뚫고 색을 칠한 인형 자체를 볼 수 있습니다. 1분마다 아이리스가 닫히고, Lotte Reiniger를 추모하는 타이틀 카드가 나오고, 파란 빛 아래 검은 판지로 된 제2막이 펼쳐집니다. 그녀의 시대에 착색 필름은 밤을 그렇게 보여 주었습니다."
 
 #: hall-4/shadow-play
 #. A short story about the piece, under the heading Worth knowing.
@@ -9764,8 +9764,8 @@ msgstr "디스플레이로는 제품이 되지 못했다"
 #: hall-4/scanning-fiber
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.scanning-fiber.look"
-msgid "The model is enlarged and slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
-msgstr "나선을 눈으로 따라갈 수 있도록 모형은 확대하고 수천 배 느리게 했습니다. 빛점이 앞의 화면에 고리를 하나씩 그리며 시각을 칠합니다."
+msgid "The lens shows the device at 80 times its real size. It is also slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
+msgstr "렌즈는 장치를 실제 크기의 80배로 보여 줍니다. 나선을 눈으로 따라갈 수 있도록 수천 배 느리게 하기도 했습니다. 빛점이 앞의 화면에 고리를 하나씩 그리며 시각을 칠합니다."
 
 #: hall-4/scanning-fiber
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
@@ -11000,8 +11000,8 @@ msgstr "이것을 쓰는 공연이 홀로그램이라고 광고되지만, 홀로
 #: hall-6/peppers-ghost
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Whole piece button and look into the pit in front of the stage. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "자리에 앉기 버튼을 누르면 객석에 앉습니다. 창백한 인물이 무대를 걷고, 그 몸 너머로 의자가 비쳐 보입니다. 머리를 움직여 보세요. 인물은 진짜 거울상처럼 제자리를 지키고, 유리의 가장자리에서 끊깁니다. 그런 다음 전체 보기 버튼을 누르고, 무대 앞의 구덩이를 들여다보세요. 진짜 인물은 거기, 기울어진 유리 아래에서, 라임라이트라는 밝은 무대 조명을 받으며 누워 있습니다."
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "자리에 앉기 버튼을 누르면 객석에 앉습니다. 창백한 인물이 무대를 걷고, 그 몸 너머로 의자가 비쳐 보입니다. 머리를 움직여 보세요. 인물은 진짜 거울상처럼 제자리를 지키고, 유리의 가장자리에서 끊깁니다. 그런 다음 구덩이 들여다보기 버튼을 누르세요. 진짜 인물은 거기, 기울어진 유리 아래에서, 라임라이트라는 밝은 무대 조명을 받으며 누워 있습니다."
 
 #: hall-6/peppers-ghost
 #. A short story about the piece, under the heading Worth knowing.
@@ -11990,8 +11990,8 @@ msgstr "아주 작은 그림을 위해 레이저와 정밀 광학계가 필요�
 #: hall-6/optical-trap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.optical-trap.look"
-msgid "Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
-msgstr "렌즈에서 나오는 보랏빛 빔을 찾아보세요. 그것이 알갱이를 붙잡고 함께 움직입니다. 색이 있는 도형은 알갱이가 방금 지나간 길입니다. 도형은 어두울 때 가장 잘 보이니 햇빛을 끄세요."
+msgid "Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
+msgstr "장치의 작은 렌즈에서 나오는 보랏빛 빔을 찾아보세요. 그것이 알갱이를 붙잡고 함께 움직입니다. 색이 있는 도형은 알갱이가 방금 지나간 길입니다. 도형은 어두울 때 가장 잘 보이니 햇빛을 끄세요."
 
 #: hall-6/optical-trap
 #. A short story about the piece, under the heading Worth knowing.
@@ -13778,8 +13778,8 @@ msgstr "첫 형태에서는 한쪽 면이 열려 있고 천장이 없어서, 장
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "방은 첫 방이 그랬듯이 여러분 쪽이 열려 있습니다. 셔터 안경을 쓴 인형이 안에서 걸어 다니고, 그림은 인형의 눈에 맞춰 그려집니다. 여기서 보면 장면의 선이 모서리에서 꺾입니다. 인형 자리에 서기 버튼을 누르세요. 그러면 그림이 여러분의 눈에 맞춰 그려지고, 모서리가 사라지며 장면이 방 안에 섭니다. 벽 뒤로 가기 버튼을 누르면 프로젝터와, 그 빔을 화면 뒷면으로 꺾어 보내는 거울이 보입니다. 모델은 한 벽의 프로젝터만 보여 줍니다."
+msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "방은 첫 방이 그랬듯이 여러분 쪽이 열려 있습니다. 셔터 안경을 쓴 인형이 안에서 걸어 다니고, 그림은 인형의 눈에 맞춰 그려집니다. 여기서 보면 장면의 선이 모서리에서 꺾입니다. 인형 자리에 서기 버튼을 누르세요. 그러면 그림이 여러분의 눈에 맞춰 그려지고, 모서리가 사라지며 장면이 방 안에 섭니다. 벽 뒤로 가기 버튼을 누르면 프로젝터와, 그 빔을 화면 뒷면으로 꺾어 보내는 거울이 보입니다. 벽마다 프로젝터와 거울이 따로 있고, 네 번째 한 쌍이 바닥을 비춥니다."
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.

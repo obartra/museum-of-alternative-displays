@@ -10,15 +10,16 @@ Every piece belongs to one of five groups, and each group is shown in one way (`
 - **D, larger than the block.** A model to scale with a standing person of 1.70 m at the same scale: "1:5". What one can go into has a room of its own behind the blind wall of its hall, at its real size, with a doorway to walk through (`ROOMS` in `src/three/walk/plan.ts`). Four have one: the camera obscura, the shadow play, Pepper's ghost and the CAVE.
 - **E, huge.** The thing outside the windows at its real size, its parts on the block at theirs, and a small model. One view stands at the window, by night.
 
-Built so far, 36 of 70:
+Built so far, 47 of 70:
 
 - A: split-flap, flip-disc, mechanical-television, shape-display, storage-tube, transparent-display, magic-lantern, switchable-glass, persistence-of-vision
-- B: braille-display, ferrofluid-display, nixie-tube, numitron, led-display, thin-film-el, lcos, scanning-fiber, cholesteric-lcd, swept-volume, acoustic-levitation, stereoscope, parallax-barrier, head-mounted. Whatever would be less than about 0.4 m wide on its block goes under the lens, however large it is in the hand
+- B: braille-display, ferrofluid-display, nixie-tube, numitron, led-display, thin-film-el, lcos, scanning-fiber, cholesteric-lcd, swept-volume, acoustic-levitation, stereoscope, parallax-barrier, head-mounted, vacuum-fluorescent, electrophoretic-ink, lenticular, retinal-display. Whatever would be less than about 0.4 m wide on its block goes under the lens, however large it is in the hand
 - C: micromirror, gyricon, electrowetting
 - D: kinetic-mirror, water-curtain, news-zipper, lancework, fog-screen, and with a room camera-obscura, shadow-play, peppers-ghost, cave
 - E: drone-show
+- Under the lens without a number, because no source has been found (or, for quantum-dot, looked for) that gives a size for the whole of what the model shows: field-emission, quantum-dot, grating-light-valve, interferometric-modulator, electrochromic, optical-trap, laser-plasma. The ribbons of the grating light valve do have a source, but not the chip, the lenses and the screen that stand beside them in the same model. The small thing on the stand has a likely size and no plate, and the lens says no "×". In code: `unmeasured: true`
 
-The other 34 stand as they were: for most no size with a source has been found yet, and a few (flexible-display, static-volume, grating-light-valve) are models of something else than what the source measured. 
+The other 23 stand as they were. They are things that can be seen without a lens (a set, a wall, a table), and no source has been found, or for eleven of them looked for yet, that gives a size for what the model shows, so they have no plate: cathode-ray-tube, neon-sign, colour-wheel-television, vector-display, plasma-panel, eggcrate, oled, microled, flexible-display, liquid-crystal, hidden-lcd, eidophor, scanned-laser, projection-mapping, photochromic-paint, illusion-transmitter, static-volume, aerial-imaging-plate, stereo-glasses, integral-imaging, holography, reflection-hologram, head-up.
 A number is engraved only where there is a source. "Unknown" says so. **No source found** means that somebody looked, in this work or when halls 1 and 2 were rebuilt (`docs/references/`). **Not looked up yet** means just that. "Before" is the size of the model as it stood in the hall before this work, and its factor against the real thing.
 
 | Piece | Group | Real size | Example and source | Before, m | Factor before |
@@ -38,7 +39,7 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | vector-display | A | unknown | No source found | 1.40 x 1.14 x 1.95 | unknown |
 | storage-tube | A | 1.05 m high, 0.46 m wide, 0.72 m deep | Tektronix 4010: [Maintenance manual, table 2-11 (repo reference sheet)](https://www.manualslib.com/manual/828101/Tektronix-4010.html?page=36) | 0.67 x 1.50 x 1.03 | ×1.4 |
 | nixie-tube | B | Glass 29.5 mm across, figure 40 mm high. Our six-tube clock: 229 mm wide | IN-18: [tube-tester.com; neonixie-l for the glass](https://www.tube-tester.com/sites/nixie/data/in18.htm) | 1.95 x 0.74 x 0.54 | ×8.5 |
-| vacuum-fluorescent | B | unknown | No source found | 1.95 x 0.90 x 0.70 | unknown |
+| vacuum-fluorescent | B | Module 103 x 53.5 mm | Futaba GP9002A01A: [application note](https://cdn-shop.adafruit.com/datasheets/GP9002A%20Appnote.pdf) | 1.95 x 0.90 x 0.70 | ×19 |
 | numitron | B | Glass 20.5 mm across, 41 mm high, figure 15 mm | RCA DR2010: [tube-tester.com (repo reference sheet)](https://www.tube-tester.com/sites/nixie/data/DR2010/dr2010.htm) | 1.95 x 1.00 x 0.77 | ×18 |
 | plasma-panel | A | unknown | No source found | 1.53 x 1.50 x 1.79 | unknown |
 | field-emission | C | unknown | No source found | 1.95 x 0.92 x 1.15 | unknown |
@@ -65,11 +66,11 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | projection-mapping | D | unknown | Not looked up yet | 1.43 x 0.82 x 1.95 | unknown |
 | grating-light-valve | C | Ribbons 3 µm wide, 100 µm long, 4 µm apart | Six-ribbon GLV: [Taylor & Francis engineering reference](https://taylorandfrancis.com/knowledge/Engineering_and_technology/Electrical_%26_electronic_engineering/Grating_light_valve) | 1.95 x 0.98 x 1.13 | ×3,226 (across), ×3,728 (along) |
 | gyricon | C | Beads about 100 µm across | Gyricon sheet: [US patent 8,830,072 (cites the Gyricon patents)](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8830072) | 1.95 x 1.12 x 0.46 | ×1,114 |
-| electrophoretic-ink | A (moved, Os agreed: our model is a whole reader, not capsules) | Capsules about 100 µm. The reader itself: unknown | [US patent 6,621,766](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6621766) | 1.07 x 1.50 x 0.54 | unknown |
+| electrophoretic-ink | B (first sorted C, then A: a reader lies in a hand) | Reader 176.7 x 127.6 x 7.8 mm. Capsules about 100 µm | Kindle Paperwhite, 2024: [iFixit](https://www.ifixit.com/c/Kindle_Paperwhite_12th_Gen). Capsules: [US patent 6,621,766](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/6621766) | 1.07 x 1.50 x 0.54 | unknown |
 | cholesteric-lcd | B (first sorted A: too small to be seen on the block) | 146 x 227 x 4.4 mm | Boogie Board Jot 8.5: [Officeworks](https://officeworks.com.au/shop/officeworks/p/boogie-board-8-5-jot-ewriter-grey-bbjot85gy) | 1.95 x 1.51 x 1.17 | unknown |
 | electrowetting | C | Cells 200 x 200 µm | Test sample, Micromachines 2019: [Micromachines 10, 341, figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC6562537/figure/micromachines-10-00341-f001) | 1.95 x 1.19 x 1.40 | ×2,120 |
 | interferometric-modulator | C | unknown | No source found | 1.95 x 1.09 x 0.64 | unknown |
-| electrochromic | A (moved, Os agreed: our model is a printed label with a coin cell) | Segments 1 to 100 mm, sheet 0.3 mm thick. A whole label: unknown | Ynvisible: [Electronics-Lab](https://www.electronics-lab.com/news/ynvisible-introduces-a-low-power-printed-e-paper-display-for-high-reliability-applications/) | 1.95 x 1.33 x 1.10 | unknown |
+| electrochromic | B (first sorted A: a printed label lies in a hand) | Segments 1 to 100 mm, sheet 0.3 mm thick. A whole label: unknown | Ynvisible: [Electronics-Lab](https://www.electronics-lab.com/news/ynvisible-introduces-a-low-power-printed-e-paper-display-for-high-reliability-applications/) | 1.95 x 1.33 x 1.10 | unknown |
 | photochromic-paint | A? (first sorted B: our model is a piece of wall with a writer. Size to be found) | unknown | Not looked up yet | 1.95 x 1.27 x 0.98 | unknown |
 | peppers-ghost | D | unknown. Ours, to the size of its ghost and furniture: 5.2 m wide, 3.8 m high | No measure found. Construction: [Pepper, 1890](https://www.gutenberg.org/ebooks/72672) | 1.95 x 1.42 x 1.71 | 1:1.7 |
 | lancework | E, or D (first sorted E: our frame is 10 x 5 ft, not a 200 ft set piece) | Set pieces up to 61 m (200 ft) long. Our frame: 10 x 5 ft | Brock displays, Crystal Palace: [Brock, Pyrotechnics, 1922 (label)](https://www.gutenberg.org/ebooks/64922) | 1.89 x 1.50 x 0.72 | 1:1.6 |
@@ -85,11 +86,11 @@ A number is engraved only where there is a source. "Unknown" says so. **No sourc
 | stereoscope | B (first sorted A: too small to be seen on the block) | Viewer 182 mm broad, 172 mm high, 125 mm deep | Whipple Museum 12798: [Whipple Museum catalogue](https://collections.whipplemuseum.cam.ac.uk/objects/12798) | 1.80 x 1.50 x 1.78 | not yet |
 | stereo-glasses | A | unknown | Not looked up yet | 1.71 x 1.50 x 1.34 | unknown |
 | parallax-barrier | B (first sorted A: too small to be seen on the block) | Console 134 x 74 x 21 mm closed, screen 76.8 x 46.1 mm | Nintendo 3DS: [manual](https://manualsonline.com/manuals/mfg/nintendo/ctrsbaaa.html?p=42), [screen, 2DS manual](https://www.manualslib.com/manual/1091678/Nintendo-2ds.html?page=45) | 1.95 x 1.43 x 0.56 | unknown |
-| lenticular | B | unknown | Not looked up yet | 1.84 x 1.50 x 0.68 | unknown |
+| lenticular | B | Postcard 148 x 105 mm (A6) | [MOO, postcard sizes](https://www.moo.com/blog/au/inspiration/postcard-sizes-dimensions-guide) | 1.84 x 1.50 x 0.68 | unknown |
 | integral-imaging | B | unknown | Not looked up yet | 1.71 x 1.50 x 0.56 | unknown |
 | holography | A | unknown | Not looked up yet | 1.95 x 1.44 x 1.68 | unknown |
 | reflection-hologram | A | unknown | Not looked up yet | 1.55 x 1.50 x 0.98 | unknown |
 | head-mounted | B (first sorted A: too small to be seen on the block) | Headset 184 x 160 x 98 mm | Meta Quest 3: [Android Central](https://www.androidcentral.com/gaming/virtual-reality/meta-quest-3) | 1.49 x 1.50 x 1.30 | unknown |
 | cave | D | Room 3.05 x 3.05 x 3.05 m (10 ft), in a hall 9.1 x 6.1 x 4.0 m | The CAVE, EVL Chicago: [Cruz-Neira and others, SIGGRAPH 93](https://www.evl.uic.edu/documents/siggraph93-cave-cruz-neira.pdf) | 1.86 x 1.50 x 1.48 | 1:2.9 |
-| retinal-display | B | unknown | Not looked up yet | 1.10 x 1.26 x 1.95 | unknown |
+| retinal-display | B | Eye 24 mm across. The projector: unknown | [BioNumbers 109680](https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109680) | 1.10 x 1.26 x 1.95 | unknown |
 | head-up | A | unknown | Not looked up yet | 1.64 x 1.50 x 0.92 | unknown |
