@@ -1,8 +1,8 @@
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { THREE } from '../kit';
-import { DAY, DUSK, HEAD, NIGHT, SILL, TALL, crease, glazed, lampAt, mirror, once, polished, sheet, shine, wear } from '../room';
+import { DAY, DUSK, HEAD, NIGHT, SILL, TALL, crease, glazed, lampAt, mirror, once, polished, sheet, shine, wear, type Skin } from '../room';
 import { SUN_AT, type Sky } from '../../daylight';
-import { glassy, skylight, underSky } from '../skylight';
+import { glassy, skylight, underSky, type Skylight } from '../skylight';
 import { toward, vista } from '../vista';
 import { trails } from '../../data/trails';
 import { buildDecals, type Hung } from './decals';
@@ -25,6 +25,12 @@ export interface Hall {
   prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, spare?: boolean) => void;
   /** The portraits on the blind wall, for finding the one under a click. */
   hung: Hung[];
+  /** Whether some that have arrived still have to be put up, of all of them or of those within so many metres of the visitor: a few go up with each picture that is drawn. */
+  hanging: (near?: number) => boolean;
+  /** Send for the portraits further off as well. */
+  sendForRest: () => void;
+  /** Send for those round this place along the hall: where the visitor is, or is going. */
+  sendForNear: (x: number) => void;
   /** Whether the floor mirrors at all. Not in a headset, where the mirror is not redrawn for each eye. */
   reflect: (on: boolean) => void;
   /** What shiny things in the hall see around them. */
@@ -116,18 +122,25 @@ function plate(s: Sign, display: string, numbered = true): THREE.CanvasTexture {
  */
 const slant = (at: { az: number; el: number }): { az: number; el: number } => { const k = 1 - Math.min(1, Math.max(0, (at.az - SUN_AT.az) / 70)); return { az: at.az + 40 * k, el: at.el + 12 * k }; };
 
+let share: Skylight | undefined;
+/** How much of the sky each part of the building sees, bay by bay: the cross walls stand between one hall's windows and the next hall's floor. */
+export const shareOfSky = (): Skylight => share ??= (() => {
+  const wm = FLOOR + (SILL + HEAD) / 2, tall = (HEAD - SILL) / 2, bayOf = (x: number) => walls.filter((w) => w < x).length;
+  return skylight(new THREE.Box3(new THREE.Vector3(0, FLOOR, -HALF), new THREE.Vector3(LENGTH, FLOOR + TALL, HALF)), [Math.min(256, Math.round(LENGTH / 0.8)), 8, 14],
+    [...windows.map((w) => ({ at: new THREE.Vector3((w.from + w.to) / 2, wm, -HALF), half: new THREE.Vector3((w.to - w.from) / 2, 0, 0), tall, faces: new THREE.Vector3(0, 0, 1) })),
+      { at: new THREE.Vector3(LENGTH, wm, 0), half: new THREE.Vector3(0, 0, 2.1), tall, faces: new THREE.Vector3(-1, 0, 0) }],
+    (p, o) => bayOf(p.x) === bayOf(Math.min(o.at.x, LENGTH - 0.1)));
+})();
+/** The one slab of the floor. Smaller on a phone. */
+export const slab = (lite: boolean): Skin => once('polished', () => polished(lite ? 1024 : 2048, 13));
+
 export function buildHall(o: HallOptions): Hall {
   const g = new THREE.Group(), raw = new THREE.Group();
   const plaster = new THREE.MeshLambertMaterial({ color: 0xf1f1ef });
   const frame = new THREE.MeshStandardMaterial({ color: 0x1d2023, roughness: 0.45, metalness: 0.4 });
   const pane = glassy(new THREE.Box3(new THREE.Vector3(0, FLOOR, -HALF), new THREE.Vector3(LENGTH, FLOOR + TALL, HALF)));
   const y0 = FLOOR - 0.2, y1 = FLOOR + TALL, mid = (y0 + y1) / 2;
-  // how much of the sky each part of the building sees, bay by bay: the cross walls stand between one hall's windows and the next hall's floor
-  const wm = FLOOR + (SILL + HEAD) / 2, tall = (HEAD - SILL) / 2, bayOf = (x: number) => walls.filter((w) => w < x).length;
-  const share = skylight(new THREE.Box3(new THREE.Vector3(0, FLOOR, -HALF), new THREE.Vector3(LENGTH, y1, HALF)), [Math.min(256, Math.round(LENGTH / 0.8)), 8, 14],
-    [...windows.map((w) => ({ at: new THREE.Vector3((w.from + w.to) / 2, wm, -HALF), half: new THREE.Vector3((w.to - w.from) / 2, 0, 0), tall, faces: new THREE.Vector3(0, 0, 1) })),
-      { at: new THREE.Vector3(LENGTH, wm, 0), half: new THREE.Vector3(0, 0, 2.1), tall, faces: new THREE.Vector3(-1, 0, 0) }],
-    (p, o) => bayOf(p.x) === bayOf(Math.min(o.at.x, LENGTH - 0.1)));
+  const share = shareOfSky();
   underSky(plaster, share);
   const wall = (w: number, h: number, mat: THREE.Material = plaster) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.castShadow = m.receiveShadow = true; return m; };
 
@@ -222,7 +235,7 @@ export function buildHall(o: HallOptions): Hall {
   }
 
   // the floor: one slab, polished, the whole length
-  const ground = once('polished', () => polished(o.lite ? 1024 : 2048, 13));
+  const ground = slab(o.lite);
   const fw = LENGTH + 0.3, fd = 2 * HALF + 0.3;
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(fw, fd), wear(ground, [fw, fd], [6.5, 6.5], { bump: 0, rough: 1 }));
   floor.rotation.x = -Math.PI / 2; floor.position.set(LENGTH / 2, FLOOR, 0); floor.receiveShadow = true;
@@ -311,7 +324,7 @@ export function buildHall(o: HallOptions): Hall {
   const glare = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), flat(0xffe6c0, 26));
   glare.position.copy(sunward).multiplyScalar((-HALF + 0.04) / sunward.z); around.add(glare);
 
-  return { hung: decals.hung, 
+  return { hung: decals.hung, hanging: decals.hanging, sendForRest: () => decals.send(), sendForNear: (x) => decals.send(x),
     group: g, shell, surroundings: around, sunward, sun, ready: out.ready, settle: out.settle,
     prepare: mirrored?.prepare,
     reflect: (on) => mirrored?.show(on),

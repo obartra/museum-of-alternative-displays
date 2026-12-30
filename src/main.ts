@@ -3,7 +3,7 @@ import './styles/tokens.css';
 import './styles/base.css';
 import { wireApp } from './app';
 import { benchmarkPage, wantsBenchmark } from './benchmark';
-import { building, door, inHallNow } from './building';
+import { building, door, getReady, inHallNow } from './building';
 import { pieceById } from './data/pieces';
 import { acts, app, leaveScreen, titled } from './frame';
 import { esc } from './html';
@@ -40,8 +40,8 @@ let teaching: typeof import('./teaching') | undefined, shown: string | null = nu
 function page(name: string): boolean {
   const rest = (kind: string) => (name.startsWith(`${kind}-`) ? name.slice(kind.length + 1) : '');
   if (!name) door();
-  else if (name === 'index' || name === 'depot') findPage();
-  else if (name === 'halls') hallsPage();
+  else if (name === 'index' || name === 'depot') { findPage(); getReady(); }
+  else if (name === 'halls') { hallsPage(); getReady(); }
   else if (name === 'language') languagePage(pickLanguage);
   else if (name === 'people') peoplePage();
   else if (name === 'about') aboutPage();

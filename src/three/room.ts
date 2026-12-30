@@ -2,6 +2,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { THREE } from './kit';
 import { glassy, skylight, underSky, type Opening as Light } from './skylight';
 import { MOON_AT, SUN_AT, type Sky } from '../daylight';
+import { shared } from './picture';
 import { toward, vista } from './vista';
 
 /**
@@ -210,8 +211,10 @@ export function mirror(floor: THREE.Mesh, hide: THREE.Object3D[]): { prepare: No
       const want = Math.min(1024, Math.max(256, 2 ** Math.round(Math.log2(Math.max(size.x, size.y) * 0.62))));
       if (!target || target.width !== want) {
         target?.dispose();
-        const float = renderer.capabilities.isWebGL2 !== false && (renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'));
-        target = new THREE.WebGLRenderTarget(want, want, { type: float ? THREE.HalfFloatType : THREE.UnsignedByteType, colorSpace: THREE.SRGBColorSpace, stencilBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
+        // the same kind of picture as the screen's, down to the samples at each point: a graphics card builds what it draws a
+        // surface with once for each kind, so a mirror of another kind has all of it built twice. What is kept here has been
+        // through the tone and the colours of the screen, and so has nothing above white to lose
+        target = new THREE.WebGLRenderTarget(want, want, { internalFormat: 'RGBA8', colorSpace: THREE.SRGBColorSpace, samples: renderer.getContext().getContextAttributes()?.antialias ? 4 : 0, stencilBuffer: true, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
         u.tMirror.value = target.texture; u.uTexel.value = 1 / want;
         // drawn exactly as the screen is, tone and all, so that the mirror reuses the code already compiled for the room instead of a second copy of it
         (target as unknown as { isXRRenderTarget: boolean }).isXRRenderTarget = true;
@@ -363,7 +366,9 @@ function house(): Room {
   // From indoors the terraces are put away: they would lie across the view from the windows.
   const OUT = 16;
   const terraces = walls.map((w, i) => {
-    const along = i === 1 || i === 2 ? ZF - BACK : XR - XL, slabs = new THREE.MeshStandardMaterial({ map: tex(ground.map), roughness: 0.5 });
+    const along = i === 1 || i === 2 ? ZF - BACK : XR - XL, slabs = new THREE.MeshStandardMaterial({ map: shared((floor.material as THREE.MeshStandardMaterial).map!), roughness: 0.5 });
+    // the floor's own picture, laid at another length
+    slabs.map!.offset.set(0, 0);
     slabs.map!.repeat.set((along + OUT * 2) / 6.5, OUT / 6.5);
     const t = new THREE.Mesh(new THREE.PlaneGeometry(along + OUT * 2, OUT), slabs);
     t.rotation.x = -Math.PI / 2; t.position.set(i === 0 ? (XL + XR) / 2 : i === 3 ? -(XL + XR) / 2 : i === 1 ? -(BACK + ZF) / 2 : (BACK + ZF) / 2, FLOOR - 0.002 - i * 0.001, -OUT / 2); t.receiveShadow = true; t.visible = false;

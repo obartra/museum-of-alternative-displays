@@ -1,6 +1,6 @@
 import { lensReady } from './lens';
 import { Stage } from './stage';
-import { builders } from './models';
+import { makerOf } from './roster';
 import { pieceById } from '../data/pieces';
 import { viewsOf } from '../data/views';
 
@@ -24,8 +24,7 @@ export function thumb(id: string, hallColour: string, lightsOn: boolean, size = 
         // a still should show the whole room: wait for whatever of it is still on its way
         await stage.ready; stage.settle();
         stage.resize(shot?.w ?? size, shot?.h ?? size);
-        const make = builders[id];
-        if (!make) return resolve('');
+        const make = await makerOf(id);
         stage.setPiece(id, make, hallColour, shot?.no ?? pieceById(id)?.hall);
         stage.setLights(lightsOn);
         await lensReady();

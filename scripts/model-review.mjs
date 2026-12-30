@@ -113,9 +113,18 @@ async function checkModels({ ids, details }) {
     const check = (ok, detail) => {
       if (!ok) throw new Error(id + ' has invalid ' + detail);
     };
+    // a piece under a lens is measured as it was built, whatever the lens makes of its size and place
+    const model = piece.root.getObjectByName('In the glass') ?? piece.root;
+    const asBuilt = () => {
+      piece.root.updateMatrixWorld(true);
+      if (model === piece.root) return;
+      model.matrixWorld.identity();
+      for (const part of model.children) part.updateMatrixWorld(true);
+    };
+    asBuilt();
     const step = (t, lights, view) => {
       piece.update?.({ t, lights, camera, view });
-      piece.root.updateMatrixWorld(true);
+      asBuilt();
       updates++;
       piece.root.traverse(o => {
         check(o.matrixWorld.elements.every(Number.isFinite), 'transform at ' + t);
@@ -158,7 +167,7 @@ async function checkModels({ ids, details }) {
     }
 
     if (id === 'aerial-imaging-plate') {
-      const optics = piece.root.getObjectByName('Aerial plate optical assembly');
+      const optics = model.getObjectByName('Aerial plate optical assembly');
       const mirrors = optics?.getObjectByName('Orthogonal mirror cells');
       const source = optics?.getObjectByName('Aerial plate source');
       const image = optics?.getObjectByName('Aerial plate real image proxy');
@@ -167,7 +176,7 @@ async function checkModels({ ids, details }) {
         source.position.y < 0 && source.position.x === image.position.x &&
         source.position.z === image.position.z && source.scale.y === -1, 'plane-symmetric image');
       const pads=optics.children.filter(o=>o.name==='Aerial rail mounting pad');
-      const seats=piece.root.children.filter(o=>o.name==='Aerial support seat');
+      const seats=model.children.filter(o=>o.name==='Aerial support seat');
       check(pads.length===2 && seats.length===2,'two aerial plate rail seats');
       for(const pad of pads){
         const seat=seats.find(o=>Math.abs(o.position.x-pad.position.x)<1e-6);
@@ -185,22 +194,22 @@ async function checkModels({ ids, details }) {
       }
     }
     if (id === 'grating-light-valve') {
-      const ribbons = piece.root.getObjectByName('Reflective ribbons');
+      const ribbons = model.getObjectByName('Reflective ribbons');
       const pos = ribbons.geometry.attributes.position;
       let lowest = Infinity, highest = -Infinity;
-      const zero = piece.root.getObjectByName('Stopped zero order');
-      const plus = piece.root.getObjectByName('Upper diffraction order');
-      const minus = piece.root.getObjectByName('Lower diffraction order');
+      const zero = model.getObjectByName('Stopped zero order');
+      const plus = model.getObjectByName('Upper diffraction order');
+      const minus = model.getObjectByName('Lower diffraction order');
       check(zero && plus && minus, 'named GLV optical paths');
-      const lens=piece.root.getObjectByName('GLV projection lens');
-      const stop=piece.root.getObjectByName('GLV Fourier stop');
-      const sample=piece.root.getObjectByName('GLV sample image plane');
-      const spot=piece.root.getObjectByName('GLV selected image spot');
-      const rejected=piece.root.getObjectByName('GLV rejected first order stop');
+      const lens=model.getObjectByName('GLV projection lens');
+      const stop=model.getObjectByName('GLV Fourier stop');
+      const sample=model.getObjectByName('GLV sample image plane');
+      const spot=model.getObjectByName('GLV selected image spot');
+      const rejected=model.getObjectByName('GLV rejected first order stop');
       check(lens && stop && sample && spot && rejected,'mounted GLV optical elements');
-      const upper=piece.root.getObjectByName('GLV Fourier stop upper jaw');
-      const cheeks=piece.root.children.filter(o=>o.name==='GLV Fourier slit holder');
-      const pads=piece.root.getObjectByName('GLV bond pads');
+      const upper=model.getObjectByName('GLV Fourier stop upper jaw');
+      const cheeks=model.children.filter(o=>o.name==='GLV Fourier slit holder');
+      const pads=model.getObjectByName('GLV bond pads');
       check(upper && cheeks.length===2 && pads?.count===84 && pads.material.isMeshStandardMaterial && pads.material.emissive.getHex()===0,'supported slit and non-emissive bond pads');
       const lowerBox=new THREE.Box3().setFromObject(stop),upperBox=new THREE.Box3().setFromObject(upper);
       check(upperBox.min.y>lowerBox.max.y,'open Fourier slit');
@@ -234,29 +243,29 @@ async function checkModels({ ids, details }) {
       }
       check(reflected > 0 && diffracted > 0, 'both GLV optical states during one sweep');
       console.log('GLV sweep states', { reflected, diffracted });
-      const aperture = piece.root.getObjectByName('Collimated source aperture');
+      const aperture = model.getObjectByName('Collimated source aperture');
       check(aperture, 'source aperture');
       const axis = new THREE.Vector3(0,1,0).applyQuaternion(aperture.quaternion);
       const target = new THREE.Vector3(-0.77,0.77,0.048).sub(aperture.position).normalize();
       check(axis.dot(target) > 0.99999, 'collimated incident axis');
-      const electrodes = piece.root.getObjectByName('Lower electrodes');
+      const electrodes = model.getObjectByName('Lower electrodes');
       check(electrodes?.count === 42, 'electrode count');
       const bounds = new THREE.Box3().setFromObject(electrodes);
       check(lowest > Math.max(0.0075, bounds.max.z) && highest - lowest > 0.03, 'ribbon stroke or electrode clearance');
     }
     if (id === 'photochromic-paint') {
-      const indicator = piece.root.getObjectByName('Write indicator');
+      const indicator = model.getObjectByName('Write indicator');
       const sample = t => {
         step(t, 1);
         check(indicator.visible === (t < 2.2), 'writer at ' + t);
-        const writer = piece.root.getObjectByName('Photochromic writer');
+        const writer = model.getObjectByName('Photochromic writer');
         const aim = new THREE.Vector3(0,0,1).applyQuaternion(writer.quaternion);
         const aperture = writer.getObjectByName('Writing aperture');
         check(aperture, 'writing aperture');
         const target = new THREE.Vector3(0,0.91,-0.036).sub(aperture.getWorldPosition(new THREE.Vector3())).normalize();
         check(aim.dot(target) > 0.99999, 'projector optical axis');
-        const base = new THREE.Box3().setFromObject(piece.root.getObjectByName('Photochromic instrument base'));
-        const foot = new THREE.Box3().setFromObject(piece.root.getObjectByName('Photochromic swivel foot'));
+        const base = new THREE.Box3().setFromObject(model.getObjectByName('Photochromic instrument base'));
+        const foot = new THREE.Box3().setFromObject(model.getObjectByName('Photochromic swivel foot'));
         check(foot.min.x >= base.min.x && foot.max.x <= base.max.x &&
           foot.min.z >= base.min.z && foot.max.z <= base.max.z &&
           Math.abs(foot.min.y-base.max.y)<0.002,'swivel foot supported by common base');
@@ -281,16 +290,16 @@ async function checkModels({ ids, details }) {
         held !== fading && blank === sample(13.8), 'write, hold or fade');
     }
     if (id === 'ferrofluid-display') {
-      const drops = piece.root.getObjectByName('Magnetic droplets');
-      const bars = piece.root.getObjectByName('Propagation bars');
-      const stems = piece.root.getObjectByName('Propagation stems');
+      const drops = model.getObjectByName('Magnetic droplets');
+      const bars = model.getObjectByName('Propagation bars');
+      const stems = model.getObjectByName('Propagation stems');
       check(bars?.count > 0 && stems?.count >= bars.count / 2 && stems.count <= bars.count / 2 + 4, 'T/I propagation element counts');
-      const front = new THREE.Box3().setFromObject(piece.root.getObjectByName('Liquid cell front glass'));
-      const rear = new THREE.Box3().setFromObject(piece.root.getObjectByName('Liquid cell rear glass'));
-      const seal = new THREE.Box3().setFromObject(piece.root.getObjectByName('Liquid cell perimeter seal'));
+      const front = new THREE.Box3().setFromObject(model.getObjectByName('Liquid cell front glass'));
+      const rear = new THREE.Box3().setFromObject(model.getObjectByName('Liquid cell rear glass'));
+      const seal = new THREE.Box3().setFromObject(model.getObjectByName('Liquid cell perimeter seal'));
       check(front.min.z > rear.max.z && Math.abs(seal.min.z-rear.max.z)<0.002 &&
         Math.abs(seal.max.z-front.min.z)<0.002,'liquid cell sealed between glass plates');
-      const peripheral=piece.root.getObjectByName('Peripheral magnetic return structures');
+      const peripheral=model.getObjectByName('Peripheral magnetic return structures');
       check(peripheral && peripheral.children.length>0,'schematic magnetic return and selectors');
       const hardware=new THREE.Box3().setFromObject(peripheral);
       drops.geometry.computeBoundingBox();
@@ -327,7 +336,7 @@ async function checkModels({ ids, details }) {
 
     if (id === 'mechanical-television') {
       // Each field must bring all thirty apertures past the hood in turn.
-      const disc = piece.root.getObjectByName('Nipkow disc');
+      const disc = model.getObjectByName('Nipkow disc');
       for (let i = 0; i <= 30; i++) {
         step(50 + i / (30 * 12.5), 1);
         const phase = disc.rotation.z + i * Math.PI / 15;
@@ -335,8 +344,8 @@ async function checkModels({ ids, details }) {
       }
     }
     if (id === 'hidden-lcd') {
-      const ring = piece.root.getObjectByName('Analyser ring');
-      const wheel = piece.root.getObjectByName('Drive wheel');
+      const ring = model.getObjectByName('Analyser ring');
+      const wheel = model.getObjectByName('Drive wheel');
       check(Math.abs(ring.position.distanceTo(wheel.position) - 0.36) < 1e-6, 'drive clearance');
       step(50, 1);
       const a = ring.rotation.z, b = wheel.rotation.z;
@@ -348,7 +357,7 @@ async function checkModels({ ids, details }) {
       check(Math.abs(ring.rotation.z - a + 2 * Math.PI) < 1e-6, 'filter period');
     }
     if (id === 'retinal-display') {
-      const beam = piece.root.getObjectByName('Retinal scan');
+      const beam = model.getObjectByName('Retinal scan');
       const pos = beam.geometry.attributes.position;
       for (let row = 0; row < 32; row++) for (const u of [0, 0.5, 0.99]) {
         step(64 + (row + u + 1e-6) / 22, 1);
@@ -359,7 +368,7 @@ async function checkModels({ ids, details }) {
       }
     }
     if (id === 'persistence-of-vision') {
-      const leds = piece.root.getObjectByName('Rotor emitters');
+      const leds = model.getObjectByName('Rotor emitters');
       const { position, uv } = leds.geometry.attributes;
       const centre = new THREE.Vector3(), v = new THREE.Vector3();
       const stride = position.count / 36;

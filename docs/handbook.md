@@ -11,7 +11,7 @@ File paths below start at the repository root.
 | Write or translate | [Exhibit of the Week](#exhibit-of-the-week) · [Languages](#languages) · [Class notes](class/WRITING.md) |
 | Check a credit | [People](#people) · [Archive pictures](#archive-pictures) · [Missing sources](#sources-that-go-away) · [Licence](#licence) |
 | Make a tour | [Guided tours](#guided-tours) · [Recording a tour](#having-a-tour-spoken) |
-| Work on the site | [Addresses](#addresses-and-what-a-search-engine-finds) · [Offline use](#the-museum-as-an-app) · [Updates](#how-a-new-build-reaches-an-installed-copy) |
+| Work on the site | [How the hall gets ready](#how-the-hall-gets-ready) · [Addresses](#addresses-and-what-a-search-engine-finds) · [Offline use](#the-museum-as-an-app) · [Updates](#how-a-new-build-reaches-an-installed-copy) |
 | Change a screen or a key | [The interface](interface.md) |
 | Look at the design | [The mark](#the-mark) · [Brand study](brand/) |
 
@@ -109,6 +109,7 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `public/cutouts/` | Each piece photographed alone on its block from three sides, by day and by night, and a sheet of the same pictures small. In the walk only the few pieces nearest the visitor are models. The rest are these pictures, stood upright and turned to the visitor. Made by `scripts/cutouts.mjs`, with `public/walk-*.webp`, the hall from its door. |
 | `src/three/ar.ts` | A piece in the visitor's own room: built again at table size and shown through the browser's own room view (WebXR), where there is one. |
 | `src/three/vista.ts` | What the windows look out on: the sky, and Manresa with Montserrat behind it. The land is three small pictures in `src/three/window/`, put together again for the hour, with traffic, mist and lamps. |
+| `src/three/walk/ahead.ts`, `early.ts` | Bringing the hall up behind its still picture, and asking for everything it opens with at the same moment. See [How the hall gets ready](#how-the-hall-gets-ready). |
 | `src/daylight.ts` | The course of the sky from day to night and back: where the sun and the moon stand, how much day is left, and the clock that runs it. The rooms and the page follow the same one. |
 | `src/dusk.ts` | The same dusk for the colours of the page. The ink changes over once, at the moment both inks read equally well. |
 | `src/three/skylight.ts` | How much of the sky each part of a room sees through its windows, worked out once, and what the glass reflects. |
@@ -507,6 +508,8 @@ Two more files lie at the top of `public` and are named on no page: `favicon.ico
 and 48 pixels, and a copy of `apple-touch-icon.png`. A feed reader, a bookmark, or a tab that shows a
 picture or a recording by itself asks for an icon at those addresses and nowhere else.
 
+The front page shows the mark beside the name on a phone and above it on a computer, and nowhere else: in the hall the plate of the object has that place. It is hidden from screen readers, and goes where there is no room for it (`hangMark` in `src/building.ts`).
+
 The mark is never shown without its letters. In a browser tab all four letters are enlarged within
 their plates, and the M is drawn by hand: at 16 pixels the M of the typeface fills in and reads as an H.
 The [brand study](brand/) explains the mark.
@@ -521,6 +524,26 @@ shows (`site.picture.alt`). Every page also tells a search engine that it may sh
 
 All of this has been run in a test browser on a desk machine. It has not been tried on a phone. On an
 iPhone in particular, how the bar at the top of an installed copy looks by night is not known.
+
+## How the hall gets ready
+
+The hall is brought up behind a still picture of it, and stands there when the visitor walks in. A page that opens it does three things:
+
+1. `sendEarly(start, day)` from `src/three/walk/early.ts`, as early as the page can, but after the still picture: on a slow line all that would hold up the one thing there is to look at. It asks for the code, the first model and the pictures at the same moment.
+2. `prepareHall(options, box)` from `src/three/walk/ahead.ts`. It puts the hall into `box`, under whatever is there, one piece of work at a time, so that the page goes on answering. Nothing in it can be touched or focused yet. `start` names the piece the visit begins in front of: that one becomes a model first, and then the next one.
+3. When the visitor wants in: `await hall.whole()`, which resolves when nothing will come up late, and then `hall.enter()`. If it was ready before, that takes no time.
+
+The page does all three in `src/open-hall.ts`. When the graphics card is taken away from it, the picture of the object comes back to where the hall was, and `openHall` begins again as soon as the card is there (`cardGone` in `src/building.ts`, `cardBack` in `src/open-hall.ts`).
+
+Leave `lite` out of the options. The hall finds out for itself: a phone or a tablet has fewer models and no mirror in the floor, and a computer has all of it, however small its window.
+
+What keeps the page from standing still, and what new work has to keep to:
+
+- **Never ask the graphics card a question while it is busy.** It answers after everything it was sent before, and the page waits. `card.ts` tells when it is done.
+- **Code for a surface is built beside the page**, all of it together (`compiled` in `card.ts`, `shadows.ts`, `around.ts`), and each kind of surface is then drawn once where nobody sees it (`rehearse.ts`). A model that gets another kind of surface only after its first picture stops the hall at that moment. A swarm that takes colours has to have them from its first `update`.
+- **Pictures are unpacked beside the page** (`picture.ts`), handed over once, and then kept by the graphics card only. After a lost graphics card they are fetched again.
+- **Models go to what the visitor looks at**, then to the next stop, and only then to what is near.
+- **One place draws the scene for one eye**: `eyeful` in `gallery.ts`.
 
 ## Measuring the walk on a phone
 

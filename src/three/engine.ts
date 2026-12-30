@@ -21,6 +21,9 @@ export class Engine {
   constructor() {
     this.canvas.tabIndex = 0;
     this.renderer = render(this.canvas);
+    // A phone may take the graphics card away from a page and give it back. three.js then hands over again what it was given,
+    // but not what was drawn on the card itself, and it does so before this is heard
+    this.canvas.addEventListener('webglcontextrestored', () => this.gallery?.restored());
     const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
     this.pool = new Pool(matchMedia('(pointer: coarse)').matches ? 2 : memory <= 4 ? 3 : 6);
   }
@@ -30,6 +33,13 @@ export class Engine {
     if (who !== this.stage) this.stage?.rest();
     if (who !== this.gallery) this.gallery?.rest();
     this.canvas.className = dress;
+  }
+
+  /** Have the canvas fill this box, as finely as the screen shows, or as a phone can carry. */
+  size(box: HTMLElement, lite: boolean, thrift = 1): { W: number; H: number } {
+    const W = Math.max(1, box.clientWidth), H = Math.max(1, box.clientHeight), ratio = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2) * thrift, now = this.renderer.getSize(new THREE.Vector2());
+    if (now.x !== W || now.y !== H || this.renderer.getPixelRatio() !== ratio) { this.renderer.setPixelRatio(ratio); this.renderer.setSize(W, H, false); }
+    return { W, H };
   }
 
   /** Whether this piece is made already, wherever it stands. */
@@ -44,6 +54,8 @@ export function render(canvas: HTMLCanvasElement, keep = false): THREE.WebGLRend
   r.shadowMap.enabled = true;
   r.shadowMap.type = THREE.PCFShadowMap;
   r.shadowMap.autoUpdate = false;
+  // asking the graphics card after every surface whether its code was in order makes the page wait for the answer. That is asked while the site is being written
+  r.debug.checkShaderErrors = import.meta.env.DEV;
   return r;
 }
 

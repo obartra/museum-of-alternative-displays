@@ -4,7 +4,7 @@ import { halls } from '../../data/halls';
 import { pieces } from '../../data/pieces';
 import { Engine } from '../engine';
 import { THREE } from '../kit';
-import { builders } from '../models';
+import { makerOf } from '../roster';
 import { Gallery, type GalleryOptions } from './gallery';
 import { lensReady } from '../lens';
 import * as plan from './plan';
@@ -58,8 +58,8 @@ function hall(): Gallery {
  * With it, the colour the piece throws round it in the dark, if it glows.
  */
 export async function shoot(id: string, day: boolean): Promise<[string, number | null]> {
-  const g = hall(), p = plan.placeOf(id), make = builders[id];
-  if (!p || !make) throw new Error(`no such piece: ${id}`);
+  const g = hall(), p = plan.placeOf(id), make = await makerOf(id);
+  if (!p) throw new Error(`no such piece: ${id}`);
   // the land outside is painted over several frames: a piece that shows the view, like the camera obscura, waits for it
   await g.hall.ready;
   const L = day ? 1 : 0, r = g.renderer, anchor = g.stands.models.children[p.no];

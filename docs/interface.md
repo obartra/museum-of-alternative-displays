@@ -22,7 +22,7 @@ The words of an object stand below its picture. "Who made it, and sources" is be
 
 Where a visitor is follows from the address and from the entry of the browser's history, and from nothing else (`src/place.ts`). A key writes the next place there, and `src/building.ts` brings the hall to it. So three things always agree: the Step back key, the back button of a phone, and a link from outside.
 
-- Each step nearer is one entry. The back button gives them back one by one: closer, up, the object before, the door.
+- One press, one entry. The back button undoes what the last press did: from a close-up that Look closer opened from the hall it leads to the hall, and after Next object to what was seen before it.
 - Next object first gives back the steps towards the object it leaves. No press of the back button is then wasted on a close-up of an object already left.
 - Next object always shows the new object from the top of the page.
 - Whoever is up close and goes to the next object, or to the one before, is up close to that one. It is one movement: the close view of the next fades in over the one that is left. Whoever presses several times quickly goes that many objects on, and is still up close (`goBeyond` in `src/building.ts`, `carryClose` in `src/open-hall.ts`).
@@ -75,10 +75,10 @@ After a build, with `npm run preview` running:
 
 The interface was built without touching `src/three`. These are the things it needs from there. None of them stops it from working today.
 
-1. **Opening the hall.** `src/open-hall.ts` is the one place that opens it. `prepareHall` and `enter` of the branch `perf/hall` go there: the hall can then be got ready behind the picture of the door, since `door()` in `src/building.ts` knows the object that "Come in" leads to, the first one. The picture of the door is now `public/door-*.webp`, taken from the same place with the same lens as `walk-*.webp`.
+1. **Opening the hall.** Done: `perf/hall` has it. `src/open-hall.ts` is the one place that opens it. `getReady` in `src/building.ts` has `hallAhead` bring it up while the visitor is at the door or in a list, in a box that nobody sees, with `prepareHall`. `openHall` then takes it over with `enter`, as far as it is. Until it is there the picture of the object stands in its place, and nothing says that it is a picture. Only a press that has to wait for the hall is answered with "Getting it ready", and is done as soon as the hall is there.
 2. **The places of an object.** `src/turning.ts` reads three things that `Look` keeps to itself: the object's views, the scale of its root, and what becomes of it at night. A method on `Look` that gives the width of the picture now, the width of each view, and `inDark` would do.
 3. **A turn by a set angle that eases by itself.** The page now nudges the camera a little on each frame.
-4. **A model for what is looked at.** On a phone `choose` in `stands.ts` can leave the object that the visitor steps up to without a model, because the ones behind them are nearer. `perf/hall` has the answer already. Until it is merged, `stepUpTo` in `src/open-hall.ts` asks the others to make room.
+4. **A model for what is looked at.** Done: `choose` in `stands.ts` puts what the visitor looks at before what is near.
 5. **From close up to close up.** `goPiece` fades only between places in the hall. The page does the fade between two close views itself, with a copy of the canvas, and reaches into `letClose` and `close.t` for it. A `leanUp(id)` in `gallery.ts` that does this with `Leaving` would take that away, and would keep the depth of the 3D glasses through the fade.
 6. **How near stepping up brings the visitor.** On a phone the usual place to see a tall object is further off than the aisle, so "Step up to it" made it smaller. `comeUp` in `src/turning.ts` corrects that from outside. The right place for it is `CLOSE` in `gallery.ts`.
 7. **Whether an object has a back worth seeing.** Some are only a block and a wall from behind.

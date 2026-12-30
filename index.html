@@ -79,7 +79,14 @@
       if (code === 'en' || words[code]) lang = code;
     }
   }
-  if (words[lang]) { var hint = document.createElement('link'); hint.rel = 'modulepreload'; hint.crossOrigin = ''; hint.href = './' + words[lang]; document.head.appendChild(hint); }
+  var soon = function (file) { var hint = document.createElement('link'); hint.rel = 'modulepreload'; hint.crossOrigin = ''; hint.href = './' + file; document.head.appendChild(hint); };
+  if (words[lang]) soon(words[lang]);
+  // An address of an object, a hall or a tour brings up the hall at once: its scripts are asked for beside the page's own, and not after them.
+  // But after the picture of it, or a slow line would leave the visitor before an empty frame.
+  // Not where the hall waits to be asked for: with saved data or low power, as `wants3d` in src/power.ts has it.
+  var spare = !!(navigator.connection && navigator.connection.saveData) || /[?&]gl=off/.test(location.search);
+  try { spare = spare || localStorage.getItem('calm') === '1'; } catch (e) {}
+  if (!spare && id && link) link.onload = link.onerror = function () { __HALL_FILES__.forEach(soon); };
 })();
 </script>
     <link rel="alternate" type="application/atom+xml" title="Museum of Alternative Displays: what is new" href="./feed.xml">

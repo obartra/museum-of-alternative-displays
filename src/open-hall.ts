@@ -1,61 +1,136 @@
 import { halls } from './data/halls';
 import { pieces } from './data/pieces';
+import { pending } from './hush';
 import { said } from './i18n';
 import { still } from './power';
 import { inkOf, makersOf } from './still';
 import { shared } from './three/shared';
-import type { Gallery } from './three/walk/gallery';
+import { sendEarly } from './three/walk/early';
+import type { Gallery, GalleryOptions } from './three/walk/gallery';
 
 /**
- * The one place where the page opens the 3D hall. Everything else of the page asks for it here, so that another way
- * of opening it, such as getting it ready behind the picture of the door, changes this file and no other.
+ * The one place where the page opens the 3D hall. Everything else of the page asks for it here. How the hall itself gets ready is in
+ * `src/three/walk/ahead.ts`, and "How the hall gets ready" in docs/handbook.md says what a page has to do for it.
  */
 export interface Visitor {
   /** The object to begin in front of. */
   start: string;
   day: boolean;
+  /** The picture that is there to be looked at meanwhile. It comes down the line before anything of the hall. */
+  picture?: HTMLImageElement | null;
   /** The visitor stands in front of another object, or of none. */
-  onWhere: (piece: string | undefined) => void;
+  onWhere?: (piece: string | undefined) => void;
   /** The object the visitor stands in front of was touched. */
-  onTouched: (piece: string) => void;
+  onTouched?: (piece: string) => void;
+  /** The graphics card has been away for a while. The hall comes back by itself when the card does. */
+  onAway?: () => void;
 }
 
 const css = (name: string): string => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-/** Whether the hall is standing already, as the visitor left it: then there is nothing to wait for. */
-export const hallStands = (): boolean => !!shared.engine?.gallery;
+/** The language on the walls of a hall: in another one it is another hall. */
+const worded = new WeakMap<Gallery, string>();
+/** Whether the hall is standing already, got ready in time or as the visitor left it: then there is nothing to wait for. */
+export const hallStands = (): boolean => { const g = shared.engine?.gallery; return !!g && g.stood && !g.lost && worded.get(g) === document.documentElement.lang; };
+/** Whether the visitor has been in the hall since the page was opened. */
+export const beenInHall = (): boolean => !!shared.engine?.gallery?.seen;
 
+const hallFor = (v: Visitor): GalleryOptions => ({
+  lights: v.day, start: v.start, calm: still(), fixed: false,
+  display: css('--display'), text: css('--text') || undefined,
+  signs: halls.map((h) => ({ no: h.id, name: said.hall(h).name, ground: css(`--h${h.id}`), ink: inkOf(h.id) })),
+  names: Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name])), makers: Object.fromEntries(pieces.map((p) => [p.id, makersOf(p.id)])),
+  onWhere: (w) => v.onWhere?.(w.piece), onOpen: (id) => v.onTouched?.(id), onLook: (id) => v.onTouched?.(id),
+  onRelease: () => undefined, onTouch: () => undefined,
+});
+
+/** There is one hall, and one who brings it up at a time: whoever comes after waits, and finds it as far as it is. */
+let last: Promise<unknown> = Promise.resolve();
+function bringUp(into: HTMLElement, v: Visitor, wanted: () => boolean): Promise<Gallery | undefined> {
+  const mine = last.then(async () => {
+    if (!wanted()) return;
+    const lang = document.documentElement.lang;
+    const there = pending();
+    try {
+      if (!shared.engine?.gallery) {
+        await Promise.race([v.picture?.decode().catch(() => undefined), new Promise((done) => setTimeout(done, 2500))]);
+        if (!wanted()) return;
+        sendEarly(v.start, v.day);
+        // the face of the lines that some models type
+        void document.fonts.load('16px "PT Mono"').catch(() => undefined);
+      }
+      const { prepareHall } = await import('./three/walk/ahead');
+      if (!wanted()) return;
+      const hall = await prepareHall(hallFor(v), into, wanted);
+      if (hall) worded.set(hall, lang);
+      return hall;
+    } finally { there(); }
+  });
+  last = mine.catch(() => undefined);
+  return mine;
+}
+
+/** The ring and the posts of the magnifying lenses, if there is one to be seen. A line that hangs is not waited for. */
+const lens = async (): Promise<unknown> => Promise.race([(await import('./three/lens')).lensReady(), new Promise((done) => setTimeout(done, 5000))]);
 /** The first second of the hall, before anyone sees it: a lens turns to whoever stands in front of it. The pictures are taken after the same four steps (scripts/stands.mjs). */
 const firstSecond = (hall: Gallery): void => { for (let i = 0; i < 4; i++) hall.step(0.25); };
-/** The ring and the posts of the magnifying lenses, if there is one to be seen: they come in a file of their own. A line that hangs is not waited for. */
-const lens = async (): Promise<unknown> => Promise.race([(await import('./three/lens')).lensReady(), new Promise((done) => setTimeout(done, 5000))]);
+/** Wait until nothing in the hall will come up late. While the page is at the back nothing is drawn, and so nothing gets there: it goes on when the page is seen again. */
+async function whole(hall: Gallery, wanted: () => boolean): Promise<void> {
+  const seen = () => { if (!wanted()) return; if (document.hidden) hall.stop(); else hall.start(); };
+  document.addEventListener('visibilitychange', seen);
+  seen();
+  // and the brass of a lens, which comes in a file of its own
+  try { await hall.whole(); await lens(); } finally { document.removeEventListener('visibilitychange', seen); }
+}
+
+/** Counts the visitors who have asked to come in. Whoever gets the hall ready ahead lets go of it as soon as somebody does. */
+let entries = 0, ahead = false, next: (() => void) | undefined;
+/**
+ * Get the hall ready while the visitor is still somewhere else, such as at the door, so that they walk straight into it. It comes up in
+ * a box that nobody sees or touches, and stands still there once it is whole. Whoever comes in earlier takes it over as far as it is.
+ */
+export async function hallAhead(v: Visitor): Promise<void> {
+  if (hallStands()) return;
+  const mine = entries, lang = document.documentElement.lang, free = () => mine === entries && lang === document.documentElement.lang;
+  // one that is under way for a visitor who has come in and gone again, or in another language, comes to its end first
+  if (ahead) { next = () => { if (free()) void hallAhead(v); }; return; }
+  ahead = true;
+  try {
+    let box = document.querySelector<HTMLElement>('.hall-ahead');
+    if (!box) { box = document.createElement('div'); box.className = 'hall-ahead'; box.inert = true; box.setAttribute('aria-hidden', 'true'); document.body.append(box); }
+    const hall = await bringUp(box, v, free);
+    if (hall && free()) await whole(hall, free);
+    if (free()) hall?.stop();
+  } catch (err) { console.warn('the hall could not be got ready early', err); } finally { ahead = false; const then = next; next = undefined; then?.(); }
+}
+
+/** The graphics card can be taken away from a page and given back, on a phone above all. Nothing can be brought up until it is there again. */
+async function cardBack(hall: Gallery, away?: () => void): Promise<void> {
+  if (!hall.lost) return;
+  const late = window.setTimeout(() => away?.(), 8000);
+  await new Promise((done) => hall.canvas.addEventListener('webglcontextrestored', done, { once: true }));
+  window.clearTimeout(late);
+}
 
 /**
- * Bring the hall up in `into`, and answer once nothing in it will come up late. Where it is no longer `wanted` by
- * then, nothing is left there. Fails where 3D cannot start.
+ * Bring the hall up in `into`, behind the picture that is there, and answer once nothing in it will come up late. Where it is no longer
+ * `wanted` by then, nothing is left there. Fails where 3D cannot start.
  */
 export async function openHall(into: HTMLElement, v: Visitor, wanted: () => boolean): Promise<Gallery | undefined> {
-  const [{ openGallery }] = await Promise.all([import('./three/walk/gallery'), document.fonts.load('16px "PT Mono"').catch(() => undefined)]);
-  if (!wanted()) return;
-  const was = shared.engine?.gallery;
-  const hall = openGallery({
-    lights: v.day, start: v.start, calm: still(), fixed: false,
-    // a phone or a tablet has a lighter hall. A computer has the whole of it, however small its window
-    lite: matchMedia('(pointer: coarse)').matches,
-    display: css('--display'), text: css('--text') || undefined,
-    signs: halls.map((h) => ({ no: h.id, name: said.hall(h).name, ground: css(`--h${h.id}`), ink: inkOf(h.id) })),
-    names: Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name])), makers: Object.fromEntries(pieces.map((p) => [p.id, makersOf(p.id)])),
-    onWhere: (w) => v.onWhere(w.piece), onOpen: v.onTouched, onLook: v.onTouched,
-    onRelease: () => undefined, onTouch: () => undefined,
-  });
-  hall.attach(into);
-  // nothing moves before it can be seen, so that the hall comes up just as it is in the picture before it
-  hall.setPaused(true);
-  if (hall !== was) { await hall.warm(); if (!wanted()) return; }
-  if (!document.hidden) hall.start();
-  if (hall !== was) { await hall.whole(); await lens(); }
-  if (!wanted()) return;
-  hall.setPaused(false); firstSecond(hall); hall.setPaused(still());
-  return hall;
+  entries++;
+  for (;;) {
+    if (shared.engine?.gallery) await cardBack(shared.engine.gallery, v.onAway);
+    const hall = await bringUp(into, v, wanted);
+    if (!hall) { if (wanted()) throw new Error('the hall did not come up'); return; }
+    document.querySelector('.hall-ahead')?.remove();
+    await whole(hall, wanted);
+    if (!wanted()) { if (into.contains(hall.canvas)) hall.rest(); return; }
+    // the card has gone meanwhile, and what was made on it is lost: once more, when it is back
+    if (hall.lost) continue;
+    hall.enter();
+    hall.setPaused(false); firstSecond(hall); hall.setPaused(still());
+    if (!document.hidden) hall.start();
+    return hall;
+  }
 }
 
 /**
@@ -65,21 +140,10 @@ export async function openHall(into: HTMLElement, v: Visitor, wanted: () => bool
 export const carry = (hall: Gallery, to: string, o: { cut?: boolean; stand?: { wide?: number; aim?: number } } = {}): void => hall.goPiece(to, o.cut, o.stand);
 
 /** What the hall keeps to itself and the page needs to go from close up to close up. Asked for in docs/interface.md. */
-type Inside = { letClose(): void; close?: { t: number }; stands: { tick: number; stands: { place: { id: string }; state: string }[] } };
-/**
- * Step up to an object. On a phone only a few models run at once, and those nearest the visitor keep their place: someone who
- * looks at an object stands back from it, and so nearer to the ones behind them, and it could be left without a model for good.
- * So the others are asked to make room first. The branch perf/hall puts that right in `choose` of stands.ts. Then this is only `stepUp`.
- */
+type Inside = { letClose(): void; close?: { t: number } };
+/** Step up to an object. Its model may come late down a slow line, or not at first: it is asked for twice more. */
 export async function stepUpTo(hall: Gallery, id: string, wanted: () => boolean = () => true): Promise<void> {
-  const { stands } = hall as unknown as Inside;
-  for (let tries = 0; ; tries++) {
-    if (!stands.stands.some((s) => s.place.id === id && s.state === 'live')) {
-      for (const s of stands.stands) if (s.place.id !== id && s.state === 'live') s.state = 'leaving';
-      stands.tick = 0;
-    }
-    try { return await hall.stepUp(id); } catch (err) { if (tries > 4) throw err; if (!wanted()) return; }
-  }
+  for (let tries = 0; ; tries++) try { return await hall.stepUp(id); } catch (err) { if (!wanted()) return; if (tries > 1) throw err; }
 }
 /** How long the view that is left can still be seen, in milliseconds, and how far it slides meanwhile, in widths of the picture: as `LEAN` in gallery.ts has it. */
 const FADE = 450, SLIDE = 0.12;
