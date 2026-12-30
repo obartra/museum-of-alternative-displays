@@ -128,6 +128,7 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .is-full .scr--hall :is(.scr__top, .dock, .words) { display: none; }
 @media (max-width: 699px) { .is-full .scr.scr--hall .view .chip { top: auto; bottom: max(16px, env(safe-area-inset-bottom)); max-width: calc(100% - 24px); } }
 .is-full .scr--hall .view__say { position: fixed; z-index: 21; bottom: calc(max(16px, env(safe-area-inset-bottom)) + 68px); inset-inline: 12px; margin-inline: auto; width: fit-content; max-width: 34rem; border: 0; border-radius: 10px; text-align: center; pointer-events: none; }
+@media (min-width: 700px) { .is-full .scr.scr--hall .view .chip { max-width: calc(100% - 276px); } }
 .is-full .embed__name { max-width: calc(100% - 146px); }
 /* in front of an object its name plate on the block is at the foot of the picture: the key stands above */
 .view:is([data-up="0"]):not([data-state="asks"], .view--door) .chip { bottom: auto; top: 12px; }
