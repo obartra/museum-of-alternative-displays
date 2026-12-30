@@ -24,6 +24,7 @@
     "cutouts": "node scripts/cutouts.mjs",
     "door": "node scripts/door.mjs",
     "stands": "node scripts/stands.mjs",
+    "clocks": "python3 scripts/clocks.py",
     "limits": "node --import tsx scripts/limits.mjs"
   },
   "dependencies": {

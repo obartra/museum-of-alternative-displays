@@ -1,4 +1,5 @@
 import { lensReady } from './lens';
+import type { THREE } from './kit';
 import { Stage } from './stage';
 import { makerOf } from './roster';
 import { pieceById } from '../data/pieces';
@@ -11,7 +12,7 @@ let chain: Promise<unknown> = Promise.resolve();
 const idle = (fn: () => void) => ('requestIdleCallback' in window ? window.requestIdleCallback(fn, { timeout: 400 }) : setTimeout(fn, 16));
 
 /** A view other than the opening one, for checking models: one of the piece's named views, or any angle. */
-export interface Shot { view?: string; az?: number; el?: number; zoom?: number; no?: number; w?: number; h?: number; /** Not packed. */ raw?: boolean }
+export interface Shot { view?: string; az?: number; el?: number; zoom?: number; no?: number; w?: number; h?: number; /** Not packed. */ raw?: boolean; /** Told what is on the plinth and which eye sees it, once it has been taken. */ seen?: (root: THREE.Object3D, eye: THREE.PerspectiveCamera) => void }
 
 /** A still of a piece on its plinth, rendered once and kept. One at a time, so the page stays responsive. */
 export function thumb(id: string, hallColour: string, lightsOn: boolean, size = 420, shot?: Shot): Promise<string> {
@@ -33,6 +34,7 @@ export function thumb(id: string, hallColour: string, lightsOn: boolean, size = 
         else if (shot?.az !== undefined) stage.look.goTo(shot.az, shot.el ?? 10, shot.zoom ?? 1);
         const url = stage.snapshot(shownAt(id), shot?.raw ? 'image/png' : undefined);
         if (!shot) cache.set(key, url);
+        if (stage.seen) shot?.seen?.(...stage.seen);
         resolve(url);
       } catch (err) {
         console.error('thumbnail failed for', id, err);

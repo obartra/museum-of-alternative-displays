@@ -10639,6 +10639,18 @@ msgstr "잔디밭에서 보면 불꽃이 모여 숫자가 됩니다. 가까이�
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.night.label"
+msgid "Watch after dark"
+msgstr "어두워진 뒤 보기"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.night.hint"
+msgid "The same picture over the town, 200 feet long, with shells above it. The largest at the Crystal Palace were this size."
+msgstr "같은 그림이 도시 가장자리에서 길이 61미터로 타오르고, 그 위에서 폭죽이 터집니다. 수정궁에서 가장 큰 것이 이 크기였습니다."
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "랜스 가까이 가기"
