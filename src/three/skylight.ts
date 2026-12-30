@@ -61,7 +61,11 @@ export function underSky<T extends THREE.MeshStandardMaterial | THREE.MeshLamber
         vec4 seen = texture(tSkylight, (vSkyAt + skyN * 0.22 - uSkyMin) / uSkySize);
         // light from one side falls on what faces it, and a little round the edge
         float skyShare = uSkyMix.x + uSkyMix.y * max(0.0, dot(seen.xyz, skyN) * 0.8 + seen.w * 0.2);
-        reflectedLight.indirectDiffuse *= skyShare;`);
+        // no wall is painted quite evenly: broad patches a shade lighter and darker
+        vec3 q = vSkyAt; skyShare *= 1.0 + 0.03 * sin(q.x * 0.83 + 1.7 * sin(q.y * 0.61 + q.z * 0.37)) * sin(q.y * 1.13 + q.z * 0.71 + 1.3 * sin(q.x * 0.47));
+        reflectedLight.indirectDiffuse *= skyShare;`)
+      // a wall in the dark has only a few tones to go from one end to the other: a grain finer than the eye sees hides the steps
+      .replace('#include <dithering_fragment>', 'gl_FragColor.rgb += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 160.0;');
   };
   mat.customProgramCacheKey = () => `${key.call(mat)}|sky`;
   return mat;

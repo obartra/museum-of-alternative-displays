@@ -41,6 +41,8 @@ export interface Room {
 /** Top of every stand. Pieces are set down here. */
 export const TOP = 0.22;
 export const FLOOR = -0.95, BACK = -1.5;
+/** How high a low plinth is, for a thing as large as a person that is met standing in front of it. */
+export const PLINTH = 0.12;
 
 // ---------- surfaces, drawn rather than photographed ----------
 
@@ -118,11 +120,16 @@ export function stones(list: Stone[]): { cast: THREE.BufferGeometry; gap: THREE.
 
 /** The darkening where two surfaces meet, which a rendered room otherwise lacks: a soft-edged patch laid on the floor. */
 export function contact(w: number, d: number, x: number, z: number, strength: number, edge = 0.3): THREE.Mesh {
-  const [small, sc] = sheet(32, 32), [big, bc] = sheet(128, 128), m = Math.round(16 * edge);
-  sc.fillStyle = '#000'; sc.fillRect(m, m, 32 - 2 * m, 32 - 2 * m);
-  bc.imageSmoothingEnabled = true; bc.imageSmoothingQuality = 'high'; bc.drawImage(small, 0, 0, 128, 128);
+  // two shadows in one: a thin dark line where the two touch, which no light gets under, and the wide soft one round it
+  const N = 128, [big, bc] = sheet(N, N), im = bc.createImageData(N, N), ex = (edge * w) / 2, ez = (edge * d) / 2;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const px = Math.abs((i + 0.5) / N - 0.5) * w, pz = Math.abs((j + 0.5) / N - 0.5) * d, dx = Math.max(0, px - (w / 2 - ex)), dz = Math.max(0, pz - (d / 2 - ez)), out = Math.hypot(dx / ex, dz / ez), far = Math.hypot(dx, dz);
+    const soft = out < 1 ? (1 - out) * (1 - out) * (1 + 0.6 * out) : 0;
+    im.data[(j * N + i) * 4 + 3] = Math.round(255 * Math.min(1, 0.42 * soft + 0.58 * Math.exp(-far / 0.035) * (soft ? 1 : 0)));
+  }
+  bc.putImageData(im, 0, 0);
   const t = new THREE.CanvasTexture(big);
-  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: strength, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: Math.min(1, strength * 1.7), depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
   p.rotation.x = -Math.PI / 2; p.position.set(x, FLOOR + 0.0015, z);
   return p;
 }
@@ -148,9 +155,16 @@ export function polished(w: number, seed: number): Skin {
   for (let i = 0; i < 70; i++) { c.strokeStyle = r() > 0.5 ? `rgba(255,255,255,${0.012 + r() * 0.02})` : `rgba(0,0,0,${0.012 + r() * 0.024})`; c.lineWidth = (0.03 + r() * 0.14) * w; c.beginPath(); c.arc(r() * w, r() * w, (0.1 + r() * 0.3) * w, r() * 6, r() * 6 + 0.8 + r() * 1.4); c.stroke(); }
   for (let i = 0; i < (w * w) / 240; i++) { const v = r(); c.fillStyle = v > 0.62 ? `rgba(236,236,228,${0.18 + r() * 0.3})` : v > 0.2 ? `rgba(62,66,66,${0.16 + r() * 0.3})` : `rgba(150,132,110,${0.2 + r() * 0.25})`; const d = 0.6 + r() * r() * 1.9; c.fillRect(r() * w, r() * w, d, d * (0.6 + r() * 0.8)); }
   for (let i = 0; i < 2; i++) { let x = r() * w, y = r() * w; c.strokeStyle = 'rgba(40,42,42,.22)'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(x, y); for (let n = 0; n < 50; n++) { x += (r() - 0.35) * 22; y += (r() - 0.5) * 20; c.lineTo(x, y); } c.stroke(); }
+  // two long cuts of the saw, which run through the whole building: they lie on the edges of the picture, and it is laid
+  // mirrored, so that two halves meet. The slab is ground a little hollow beside them
+  const cut = Math.max(0.6, (0.003 * w) / 6.5), worn = (0.05 * w) / 6.5;
+  for (const [x1, y1] of [[1, 0], [0, 1]]) { const g = c.createLinearGradient(0, 0, x1 * worn, y1 * worn); g.addColorStop(0, 'rgba(40,43,43,.2)'); g.addColorStop(1, 'rgba(40,43,43,0)'); c.fillStyle = g; c.fillRect(0, 0, x1 ? worn : w, y1 ? worn : w); c.fillStyle = 'rgba(26,28,28,.85)'; c.fillRect(0, 0, x1 ? cut : w, y1 ? cut : w); c.fillStyle = 'rgba(236,238,232,.16)'; c.fillRect(x1 * cut, y1 * cut, x1 ? cut : w, y1 ? cut : w); }
+  // scuffs of crates and trolleys
+  for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * w, a = r() * 6.3, l = (0.01 + r() * r() * 0.07) * w; c.strokeStyle = r() > 0.35 ? `rgba(38,40,40,${0.05 + r() * 0.09})` : `rgba(240,240,232,${0.05 + r() * 0.07})`; c.lineWidth = 0.6 + r() * 1.6; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + (r() - 0.5) * l * 0.2, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
   // how well each part took the polish: dark is glassy
   q.fillStyle = grey(66); q.fillRect(0, 0, h, h);
-  mottle(q, h, h, r, [4, 9, 21], 0.6, 20); mottle(q, h, h, r, [60, 200], 0.4, 12);
+  mottle(q, h, h, r, [4, 9, 21], 0.6, 30); mottle(q, h, h, r, [60, 200], 0.4, 14);
+  q.fillStyle = grey(210); q.fillRect(0, 0, Math.max(1, cut / 2), h); q.fillRect(0, 0, h, Math.max(1, cut / 2));
   for (let i = 0; i < 16; i++) { q.strokeStyle = grey(140, 0.05 + r() * 0.08); q.lineWidth = 2 + r() * 12; const x = r() * h, y = r() * h; q.beginPath(); q.moveTo(x, y); q.lineTo(x + (r() - 0.5) * h * 0.3, y + (r() - 0.5) * h * 0.3); q.stroke(); }
   return { map, bump, rough };
 }
@@ -166,6 +180,12 @@ export function fairFaced(seed: number, wide: number, tall: number): Skin {
   // two lifts: the second pour sat a shade lighter on the first
   const lift = h * (0.52 + r() * 0.06);
   c.fillStyle = 'rgba(255,255,255,.045)'; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, 0); for (let x = w; x >= 0; x -= 16) c.lineTo(x, lift + Math.sin(x * 0.013 + seed) * 5 + (r() - 0.5) * 5); c.closePath(); c.fill();
+  // no two panels take the same tone, and the step falls on the joint
+  c.fillStyle = 'rgba(58,62,62,.075)'; c.fillRect(w / 2, 0, w / 2, h);
+  // rain and mops: a darker foot, and a pale worn line along the edges
+  const foot = c.createLinearGradient(0, h, 0, h - 0.13 * ppm); foot.addColorStop(0, 'rgba(48,50,48,.3)'); foot.addColorStop(0.35, 'rgba(48,50,48,.1)'); foot.addColorStop(1, 'rgba(48,50,48,0)'); c.fillStyle = foot; c.fillRect(0, h - 0.13 * ppm, w, 0.13 * ppm);
+  for (const x of [0, w]) { const g = c.createLinearGradient(x, 0, x ? x - 0.035 * ppm : 0.035 * ppm, 0); g.addColorStop(0, 'rgba(236,238,232,.3)'); g.addColorStop(0.4, 'rgba(236,238,232,.07)'); g.addColorStop(1, 'rgba(236,238,232,0)'); c.fillStyle = g; c.fillRect(x ? x - 0.035 * ppm : 0, 0, 0.035 * ppm, h); }
+  for (let i = 0; i < 18; i++) { const x = r() * w, y = r() * h * 0.5, l = (0.15 + r() * 0.4) * h, g = c.createLinearGradient(0, y, 0, y + l); g.addColorStop(0, `rgba(52,56,56,${0.03 + r() * 0.05})`); g.addColorStop(1, 'rgba(52,56,56,0)'); c.fillStyle = g; for (let k = 1, wide = 6 + r() * 18; k < 5; k++) { c.globalAlpha = 0.4; c.fillRect(x - (wide * k) / 8, y, (wide * k) / 4, l); } c.globalAlpha = 1; }
   // the seam between panels, with the fines that bled out of it
   for (const x of [w / 2]) {
     c.fillStyle = 'rgba(30,32,32,.2)'; c.fillRect(x - 0.7, 0, 1.4, h); c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(x + 0.8, 0, 1.2, h);
@@ -295,6 +315,14 @@ export function mirror(floor: THREE.Mesh, hide: THREE.Object3D[]): { prepare: No
 }
 
 export interface Opening { from: number; to: number; panes: number }
+/** Where the cross bars of a window are, as shares of its height. */
+const BARS = [0.36, 0.72];
+/** A straight bar without the faces that nobody sees: the one towards the window, and the two short ends. */
+function trough(w: number, h: number, d: number): THREE.BufferGeometry {
+  const g = new THREE.BoxGeometry(w, h, d), i = g.index!.array, long = w >= h ? [2, 3, 4] : [0, 1, 4];
+  g.setIndex(long.flatMap((f) => Array.from(i.slice(f * 6, f * 6 + 6)))); g.clearGroups();
+  return g;
+}
 
 /**
  * A wall seen from inside, standing in the plane z = 0 and facing +z, with tall windows let into it.
@@ -316,10 +344,16 @@ export function glazed(from: number, to: number, openings: Opening[], plaster: T
     side(o.from, Math.PI / 2); side(o.to, -Math.PI / 2);
     const ledge = (py: number, rx: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, REVEAL), plaster); m.position.set(mid, py, -REVEAL / 2); m.rotation.x = rx; m.receiveShadow = m.castShadow = true; fit.add(m); };
     ledge(sill, -Math.PI / 2); ledge(head, Math.PI / 2);
-    // slim dark frames, one mullion between every two panes
-    const bar = (bw: number, bh: number, px: number, py: number) => { const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.07), frame); m.position.set(px, py, -REVEAL + 0.02); m.castShadow = m.receiveShadow = true; fit.add(m); };
+    // slim dark frames, one mullion between every two panes, and cross bars as steel windows have them: the panes above are
+    // the ones that open. Of a bar only the front and the sides are ever seen
+    const bar = (bw: number, bh: number, px: number, py: number, deep = 0.07) => {
+      const m = new THREE.Mesh(trough(bw, bh, deep), frame); m.position.set(px, py, -REVEAL + 0.02 - 0.035 + deep / 2); m.castShadow = m.receiveShadow = true; fit.add(m);
+    };
     bar(w, 0.05, mid, sill + 0.025); bar(w, 0.05, mid, head - 0.025);
     for (let i = 0; i <= o.panes; i++) bar(i === 0 || i === o.panes ? 0.05 : 0.044, h, o.from + (w * i) / o.panes + (i === 0 ? 0.025 : i === o.panes ? -0.025 : 0), ym);
+    for (const y of BARS) bar(w, 0.034, mid, sill + h * y, 0.05);
+    // a board on the sill, that stands a little out from the wall
+    const board = new THREE.Mesh(trough(w + 0.06, 0.03, 0.05), plaster); board.position.set(mid, sill - 0.015, 0.025); board.castShadow = board.receiveShadow = true; fit.add(board);
     const glass = new THREE.Mesh(new THREE.PlaneGeometry(w, h), pane); glass.position.set(mid, ym, -REVEAL - 0.005); glass.renderOrder = -5; fit.add(glass);
   }
   if (x < to) rect(x, to, y0, y1);
@@ -340,11 +374,12 @@ function socket(plastic: THREE.Material): THREE.Group {
 }
 
 /** A soft shadow along the line where two surfaces meet. Dark at one edge of the strip, gone at the other. */
-export function crease(len: number, wide: number, strength: number): THREE.Mesh {
+export function crease(len: number, wide: number, strength: number, /** The shadow gap along the edge, as a share of the width: walls end a finger above the floor. */ gap = 0): THREE.Mesh {
   const [cv, c] = sheet(4, 64), g = c.createLinearGradient(0, 0, 0, 64);
-  g.addColorStop(0, 'rgba(22,24,28,1)'); g.addColorStop(0.35, 'rgba(22,24,28,.36)'); g.addColorStop(1, 'rgba(22,24,28,0)');
-  c.fillStyle = g; c.fillRect(0, 0, 4, 64);
-  return new THREE.Mesh(new THREE.PlaneGeometry(len, wide), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: strength, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  g.addColorStop(0, 'rgba(22,24,28,1)'); g.addColorStop(0.12, 'rgba(22,24,28,.66)'); g.addColorStop(0.35, 'rgba(22,24,28,.3)'); g.addColorStop(0.65, 'rgba(22,24,28,.09)'); g.addColorStop(1, 'rgba(22,24,28,0)');
+  c.fillStyle = g; if (gap) c.globalAlpha = strength; c.fillRect(0, 0, 4, 64);
+  if (gap) { c.globalAlpha = 0.86; c.fillStyle = 'rgb(16,17,19)'; c.fillRect(0, 0, 4, 64 * gap); }
+  return new THREE.Mesh(new THREE.PlaneGeometry(len, wide), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: gap ? 1 : strength, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
 }
 
 /**
@@ -388,8 +423,8 @@ function house(): Room {
   for (const [w, len] of [[south, XR - XL], [east, ZF - BACK], [west, ZF - BACK], [north, XR - XL]] as const) {
     const mid = w === south ? (XL + XR) / 2 : w === north ? -(XL + XR) / 2 : w === east ? -(BACK + ZF) / 2 : (BACK + ZF) / 2;
     const top = crease(len, 0.7, 0.2); top.position.set(mid, FLOOR + TALL - 0.35, 0.003); w.fit.add(top);
-    const foot = crease(len, 0.3, 0.26); foot.rotation.z = Math.PI; foot.position.set(mid, FLOOR + 0.15, 0.003); w.fit.add(foot);
-    for (const end of [-1, 1]) { const up = crease(TALL, 0.6, 0.16); up.rotation.z = (end * Math.PI) / 2; up.position.set(mid + end * (len / 2 - 0.3), FLOOR + TALL / 2, 0.003); w.fit.add(up); }
+    const foot = crease(len, 0.3, 0.3, 0.07); foot.rotation.z = Math.PI; foot.position.set(mid, FLOOR + 0.15, 0.003); w.fit.add(foot);
+    for (const end of [-1, 1]) { const up = crease(TALL, 0.6, 0.16); up.rotation.z = (-end * Math.PI) / 2; up.position.set(mid + end * (len / 2 - 0.3), FLOOR + TALL / 2, 0.003); w.fit.add(up); }
   }
 
   // the floor
@@ -470,7 +505,7 @@ function house(): Room {
       sky.color.copy(NIGHT.sky).lerp(DAY.sky, e).lerp(DUSK.sky, now.warm * 0.8); sky.groundColor.copy(NIGHT.ground).lerp(DAY.ground, e).lerp(DUSK.ground, now.warm * 0.6); sky.intensity = 0.78 + 1.14 * e;
       // what the far wall sends back: next to nothing by day, and at dusk the gold that has come in through the windows
       fill.color.copy(DAY.sky).lerp(DUSK.sun, now.warm); fill.intensity = 0.2 * e + 0.34 * now.warm * (0.25 + 0.75 * e);
-      scene.environmentIntensity = 0.035 + 0.5 * e;
+      scene.environmentIntensity = 0.085 + 0.45 * e;
       out.set(now, dt); pane.hour(now);
     },
     stand: (w, h, d = w) => {
@@ -495,7 +530,8 @@ function house(): Room {
 
 /** What each hour gives to the rooms: the light that falls through the windows, the sky over it, and what the ground sends back. */
 export const DAY = { sun: new THREE.Color(1, 0.93, 0.82), sky: new THREE.Color(0.9, 0.95, 1), ground: new THREE.Color(0.76, 0.74, 0.7) };
-export const NIGHT = { sun: new THREE.Color(0.58, 0.72, 1), sky: new THREE.Color(0.11, 0.16, 0.3), ground: new THREE.Color(0.03, 0.04, 0.06) };
+// at night the eye has had its time to get used to the dark: it reads the plates and the large shapes, and hardly any colour
+export const NIGHT = { sun: new THREE.Color(0.66, 0.77, 1), sky: new THREE.Color(0.33, 0.4, 0.55), ground: new THREE.Color(0.125, 0.14, 0.175) };
 export const DUSK = { sun: new THREE.Color(1, 0.42, 0.13), sky: new THREE.Color(1.05, 0.62, 0.5), ground: new THREE.Color(0.72, 0.4, 0.27) };
 /** One lamp stands for both: the sun until it has set, then the moon. They change over while neither gives any light. */
 export const sunlit = (now: Sky): boolean => now.sun.up * Math.max(now.day, now.warm * 0.5) > now.moon.up * (1 - now.day) * 0.2;
