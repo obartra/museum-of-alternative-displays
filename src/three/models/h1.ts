@@ -778,7 +778,7 @@ export function kineticMirror(): Built {
     update: (env) => { const { t, camera } = env; pc.at(env.t);
       // from across the room it shows a visitor passing. Stand close in front and the visitor is you
       root.worldToLocal(eye.copy(camera.position));
-      const near = eye.z > 0 ? THREE.MathUtils.smoothstep(7.4 - Math.hypot(eye.x, eye.z), 0, 0.9) : 0;
+      const near = eye.z > 0 ? THREE.MathUtils.smoothstep(9.6 - Math.hypot(eye.x, eye.z), 0, 0.9) : 0;
       const cx = THREE.MathUtils.lerp(0.42 * Math.sin(t * 0.55), THREE.MathUtils.clamp(eye.x, -0.7, 0.7), near);
       for (let i = 0; i < N; i++) {
         const [x, y] = cells[i];
