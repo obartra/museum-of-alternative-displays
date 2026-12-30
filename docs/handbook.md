@@ -530,7 +530,7 @@ iPhone in particular, how the bar at the top of an installed copy looks by night
 The hall is brought up behind a still picture of it, and stands there when the visitor walks in. A page that opens it does three things:
 
 1. `sendEarly(start, day)` from `src/three/walk/early.ts`, as early as the page can, but after the still picture: on a slow line all that would hold up the one thing there is to look at. It asks for the code, the first model and the pictures at the same moment.
-2. `prepareHall(options, box)` from `src/three/walk/ahead.ts`. It puts the hall into `box`, under whatever is there, one piece of work at a time, so that the page goes on answering. Nothing in it can be touched or focused yet. `start` names the piece the visit begins in front of: that one becomes a model first, and then the next one.
+2. `prepareHall(options, box)` from `src/three/walk/ahead.ts`. It puts the hall into `box`, under whatever is there, one piece of work at a time, so that the page goes on answering. Nothing in it can be touched or focused yet. `start` names the piece the visit begins in front of: that one becomes a model first. What the visitor sees from there is made ready before the hall opens, and the rest after that (`warm` and `later` in `gallery.ts`), with the piece that Next leads to.
 3. When the visitor wants in: `await hall.whole()`, which resolves when nothing will come up late, and then `hall.enter()`. If it was ready before, that takes no time.
 
 The page does all three in `src/open-hall.ts`. When the graphics card is taken away from it, the picture of the object comes back to where the hall was, and `openHall` begins again as soon as the card is there (`cardGone` in `src/building.ts`, `cardBack` in `src/open-hall.ts`).
@@ -539,8 +539,8 @@ Leave `lite` out of the options. The hall finds out for itself: a phone or a tab
 
 What keeps the page from standing still, and what new work has to keep to:
 
-- **Never ask the graphics card a question while it is busy.** It answers after everything it was sent before, and the page waits. `card.ts` tells when it is done.
-- **Code for a surface is built beside the page**, all of it together (`compiled` in `card.ts`, `shadows.ts`, `around.ts`), and each kind of surface is then drawn once where nobody sees it (`rehearse.ts`). A model that gets another kind of surface only after its first picture stops the hall at that moment. A swarm that takes colours has to have them from its first `update`.
+- **Never ask the graphics card a question while it is busy.** It answers after everything it was sent before, and the page waits. `card.ts` tells when it is done, asks every code in one place, and puts off the next piece of work for as long as the card was found to need.
+- **Code for a surface is built beside the page**, all of it together (`compiled` in `card.ts`, `shadows.ts`, `around.ts`), and each kind of surface is drawn once, as soon as its own code is there, where nobody sees it (`rehearse.ts`). What only a lens sees is drawn on a picture like that of the lens, because for the card that is another kind. A model that gets another kind of surface only after its first picture stops the hall at that moment. A swarm that takes colours has to have them from its first `update`.
 - **Pictures are unpacked beside the page** (`picture.ts`), handed over once, and then kept by the graphics card only. After a lost graphics card they are fetched again.
 - **Models go to what the visitor looks at**, then to the next stop, and only then to what is near.
 - **One place draws the scene for one eye**: `eyeful` in `gallery.ts`.

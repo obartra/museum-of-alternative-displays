@@ -108,8 +108,10 @@ function keepCurrent(sw: ServiceWorkerContainer): void {
       // The first worker this page has had. What the page fetched before it is asked for once more, so that the
       // worker keeps it too. The browser still has it all at hand, so nothing crosses the network.
       had = true;
-      // One after another: the visitor may be waiting for something else by now.
+      // One after another: the visitor may be waiting for something else by now. What the hall cannot do without comes first.
       const seen = [...new Set(performance.getEntriesByType('resource').map((r) => r.name))].filter((url) => url.startsWith(home) && !/\.(?:mp3|mp4|webm)$/.test(url));
+      const last = (url: string) => (/\/people\/|\/posters\//.test(url) ? 1 : 0);
+      seen.sort((a, b) => last(a) - last(b));
       void (async () => { for (const url of seen) await fetch(url, { priority: 'low' }).catch(() => undefined); })();
     }
     // a page of the same build has nothing to gain from a reload

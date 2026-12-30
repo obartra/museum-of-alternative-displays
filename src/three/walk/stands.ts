@@ -410,9 +410,12 @@ export class Stands {
       b.update?.({ t: 2.6, lights: this.uL.value, camera: this.camera });
       const bringing = ownLamps(b.root);
       try {
-        await this.withLamp(bringing, () => Promise.all([compiled(this.renderer, b.root, this.camera, this.scene), compileShadows(this.renderer, b.root, this.camera, this.scene)]));
+        const built = this.withLamp(bringing, () => Promise.all([compiled(this.renderer, b.root, this.camera, this.scene), compileShadows(this.renderer, b.root, this.camera, this.scene)]));
         // it is on its block for the length of each such drawing only: the visitor goes on seeing its picture
         await rehearse(this.renderer, this.scene, b.root, (draw) => { s.anchor.add(b.root); try { this.withLamp(bringing, draw); } finally { s.anchor.remove(b.root); } }, () => this.gone);
+        await built;
+        // it draws the hall on a picture of its own. Behind the still picture nobody sees the page stand still, and there it is not worth the wait
+        if (s.place.id === 'camera-obscura' && !this.unseen) await rehearse(this.renderer, this.scene, this.scene, undefined, () => this.gone, true);
       } catch { /* the first frame builds the shaders instead */ }
       if (this.gone || s.state !== 'making') { shed(b.root); return; }
       this.stand(s, { built: b, t: 2.6 }, !this.pictured(s) || this.unseen);
@@ -585,6 +588,8 @@ export class Stands {
   private put = 0;
   /** There is a picture for every block. */
   get furnished(): boolean { return !!(this.far.day ?? this.far.night); }
+  /** And it is one taken in the light there is now. */
+  get lit(): boolean { const key = this.lastDay ? 'day' : 'night'; return !!this.far[key] || this.stands.every((s) => !!s.near[key]); }
   private toEye = new THREE.Vector3();
   private spot = new THREE.Vector3();
 
