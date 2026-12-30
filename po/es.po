@@ -2744,6 +2744,30 @@ msgid "In memory of"
 msgstr "En memoria de"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "píxel"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "cintas"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "espejo"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "imagen"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3448,8 +3472,8 @@ msgstr "Algunas piezas tienen además una tira llamada «Del archivo». Reúne f
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "Los modelos están simplificados. Una plaquita indica el tamaño de la mayoría: 1:1 es el tamaño real, 1:5 es la quinta parte, y ×10 en una lente significa diez veces más grande. Una figura roja representa a una persona de 1,70 metros. Las cuatro salas en las que se puede entrar están a tamaño real. Cualquier otro modelo sin plaquita no está a escala. Cuando un modelo está ralentizado, el texto lo dice."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "Los modelos están simplificados. Una plaquita indica el tamaño de la mayoría: 1:1 es el tamaño real, 1:5 es la quinta parte, y ×10 en una lente significa diez veces más grande. Si hay una palabra delante del número, este solo vale para esa parte. Una figura roja representa a una persona de 1,70 metros. Las cuatro salas en las que se puede entrar están a tamaño real. Cualquier otro modelo sin plaquita no está a escala. Cuando un modelo está ralentizado, el texto lo dice."
 
 #: interface
 #. About page.
@@ -7822,8 +7846,8 @@ msgstr "Los puntos azules excitados con corriente todavía se desgastan demasiad
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "The lens shows one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "La lente muestra un solo píxel, abierto y ampliado muchos miles de veces. La luz azul sube desde las lámparas de la placa. En el pozo de la izquierda, los puntos grandes la vuelven roja. En el del centro, los puntos pequeños la vuelven verde. El pozo de la derecha no tiene puntos y deja pasar el azul. La barra de arriba muestra los tres colores mezclados, como los ve el ojo."
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "La lente muestra un solo píxel, abierto y ampliado unas 3000 veces. La luz azul sube desde las lámparas de la placa. En el pozo de la izquierda, los puntos grandes la vuelven roja. En el del centro, los puntos pequeños la vuelven verde. El pozo de la derecha no tiene puntos y deja pasar el azul. La barra de arriba muestra los tres colores mezclados, como los ve el ojo."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.

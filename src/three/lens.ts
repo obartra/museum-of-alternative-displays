@@ -1,5 +1,6 @@
 import { G, M, THREE, footprint, pace, screen, type Built, type Env, type V3 } from './kit';
-import { lightPlates, placed, plate } from './scale';
+import type { PartName } from '../words';
+import { lightPlates, partPlate, placed, plate } from './scale';
 
 /**
  * The magnifying lens: a small thing at its real size on the block, and over it a lens on two posts in which it is seen
@@ -122,8 +123,8 @@ function behind(): THREE.Mesh {
 }
 
 export interface Under {
-  /** Nobody has measured it: no number stands on the ring or beside the thing. */
-  unmeasured?: boolean;
+  /** Only this part of it has a size that somebody has published. The plate on the ring names it, with how many times larger it is seen, and nothing beside the thing says 1:1. */
+  part?: { name: PartName; times: number };
   /** How many metres one unit of the model really is. */
   unit: number;
   /** How many times larger than real it is seen. */
@@ -151,8 +152,7 @@ export function under(b: Built, o: Under): Built {
   const u = { tSeen: { value: null as THREE.Texture | null }, uL: { value: 1 }, uOn: { value: 1 } };
   const glass = new THREE.Mesh(dome, new THREE.ShaderMaterial({ uniforms: u, toneMapped: false, fragmentShader: BEND, vertexShader: `varying vec2 vP; void main() { vP = position.xy / ${g.r.toFixed(3)}; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }` }));
   glass.userData.noShadow = true;
-  // no number where nobody has measured
-  const tag = o.unmeasured ? undefined : plate(`×${o.times}`, 0.085), own = o.unmeasured ? undefined : plate('1:1', 0.045, true);
+  const named = o.part && partPlate(o.part.name, o.part.times, 0.085), tag = o.part ? named?.mesh : plate(`×${o.times}`, 0.085), own = o.part ? undefined : plate('1:1', 0.045, true);
   if (tag) { tag.position.set(0, -g.r - 0.085, 0.085); tag.userData.noShadow = true; tilting.add(tag); }
   tilting.position.set(0, g.y, g.z); tilting.add(frame, glass);
   if (own) { own.position.set(0.23, 0, 0.16); turning.add(own); }
@@ -224,7 +224,7 @@ export function under(b: Built, o: Under): Built {
   const drawnFrom = new THREE.Vector3(Infinity);
   const update = (env: Env) => {
     ease.at(env.t);
-    b.update?.(env); if (tag && own) lightPlates([tag, own], env.lights); u.uL.value = env.lights;
+    b.update?.(env); named?.update(); for (const p of [tag, own]) if (p) lightPlates([p], env.lights); u.uL.value = env.lights;
     const aside = !!env.view && !o.near?.includes(env.view);
     if (aside !== wasAside) { wasAside = aside; lensed(!aside); turning.visible = o.real.visible = !aside; }
     if (aside) { image.position.set(0, stands, 0); image.quaternion.identity(); return; }

@@ -991,5 +991,5 @@ export function quantumDots(): Built {
         s.tex.needsUpdate = true; drawn = text; due = t + 0.2;
       }
     },
-  }, { unmeasured: true, unit: 0.45, times: 1, real: littlePanel(0.24, 0.145, 'rainbow'), centre: [0, 1.02, -0.1], reach: [1.3, 0.85] });
+  }, { part: { name: 'pixel', times: 3000 }, unit: 0.45, times: 1, real: littlePanel(0.24, 0.145, 'rainbow'), centre: [0, 1.02, -0.1], reach: [1.3, 0.85] });
 }

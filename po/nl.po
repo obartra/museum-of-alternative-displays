@@ -2738,6 +2738,30 @@ msgid "In memory of"
 msgstr "Ter nagedachtenis aan"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "pixel"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "lintjes"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "spiegel"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "beeld"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3442,8 +3466,8 @@ msgstr "Sommige objecten hebben ook een strook die Uit het archief heet. Daarin 
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "De modellen zijn vereenvoudigd. Een klein bordje geeft bij de meeste de grootte aan: 1:1 is de ware grootte, 1:5 is een vijfde daarvan, en ×10 op een lens is tien keer zo groot. Een rode figuur staat voor een mens van 1,70 meter. De vier kamers waar je in kunt lopen zijn op ware grootte. Elk ander model zonder bordje is niet op schaal. Waar een model vertraagd is, staat dat in de tekst."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "De modellen zijn vereenvoudigd. Een klein bordje geeft bij de meeste de grootte aan: 1:1 is de ware grootte, 1:5 is een vijfde daarvan, en ×10 op een lens is tien keer zo groot. Staat er een woord voor het getal, dan geldt het alleen voor dat deel. Een rode figuur staat voor een mens van 1,70 meter. De vier kamers waar je in kunt lopen zijn op ware grootte. Elk ander model zonder bordje is niet op schaal. Waar een model vertraagd is, staat dat in de tekst."
 
 #: interface
 #. About page.
@@ -7816,8 +7840,8 @@ msgstr "Blauwe dots die door een stroom worden aangestuurd, slijten nog te snel"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "The lens shows one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "De lens toont één pixel, opengesneden en vele duizenden keren vergroot. Blauw licht stijgt op uit de lampjes op de printplaat. In het linkervakje maken grote dots er rood van. In het middelste vakje maken kleine dots er groen van. Het rechtervakje heeft geen dots, en het blauw gaat erdoorheen. De balk bovenop toont de drie kleuren gemengd, zoals het oog ze ziet."
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "De lens toont één pixel, opengesneden en ongeveer 3000 keer vergroot. Blauw licht stijgt op uit de lampjes op de printplaat. In het linkervakje maken grote dots er rood van. In het middelste vakje maken kleine dots er groen van. Het rechtervakje heeft geen dots, en het blauw gaat erdoorheen. De balk bovenop toont de drie kleuren gemengd, zoals het oog ze ziet."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.

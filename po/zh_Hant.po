@@ -2737,6 +2737,30 @@ msgid "In memory of"
 msgstr "紀念"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "像素"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "微帶"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "鏡子"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "畫面"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3441,8 +3465,8 @@ msgstr "有些展品還有一欄叫「檔案資料」。裡面是這項技術的
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "模型經過簡化。多數模型有一塊小牌標明大小：1:1是實物大小，1:5是實物的五分之一，透鏡上的×10表示放大到十倍。紅色人形代表一個身高1.70公尺的人。可以走進去的四個房間是實物大小。其他沒有小牌的模型不按比例製作。凡是模型放慢的地方，文字裡都有說明。"
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "模型經過簡化。多數模型有一塊小牌標明大小：1:1是實物大小，1:5是實物的五分之一，透鏡上的×10表示放大到十倍。數字前面有詞的，倍數只適用於那個部分。紅色人形代表一個身高1.70公尺的人。可以走進去的四個房間是實物大小。其他沒有小牌的模型不按比例製作。凡是模型放慢的地方，文字裡都有說明。"
 
 #: interface
 #. About page.
@@ -7815,8 +7839,8 @@ msgstr "用電流驅動的藍色量子點，壽命仍然太短"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "The lens shows one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "透鏡裡是一個像素，剖開後放大了幾千倍。藍光從電路板上的燈升起。在左邊的小格裡，大的量子點把它變成紅光。在中間的小格裡，小的量子點把它變成綠光。右邊的小格裡沒有量子點，藍光直接穿過。頂上的橫條顯示三種顏色混合後眼睛看到的顏色。"
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "透鏡裡是一個像素，剖開後放大到約3000倍。藍光從電路板上的燈升起。在左邊的小格裡，大的量子點把它變成紅光。在中間的小格裡，小的量子點把它變成綠光。右邊的小格裡沒有量子點，藍光直接穿過。頂上的橫條顯示三種顏色混合後眼睛看到的顏色。"
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.

@@ -1,3 +1,4 @@
+import { words } from '../../words';
 import { restSky } from '../../daylight';
 import { halls } from '../../data/halls';
 import { pieces } from '../../data/pieces';
@@ -173,6 +174,7 @@ export async function still(day: boolean, w = 1600, h = 900, reference = false):
 
 /** The page of the workshop: it says what it can do and waits to be told. */
 export function workshop(app: HTMLElement): void {
+  words.parts = null;
   app.innerHTML = '<p style="padding:24px;font:16px/1.5 system-ui">The workshop of the walk. <code>scripts/cutouts.mjs</code> drives this page and saves the pictures it makes.</p>';
   Object.assign(window, { cutouts: { ids: plan.places.map((p) => p.id), shoot, sheet, still } });
   document.body.dataset.ready = '1';

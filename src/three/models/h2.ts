@@ -1399,7 +1399,7 @@ export function fed(): Built {
       }
       ph.tex.needsUpdate = true; bg.attributes.color.needsUpdate = true;
     },
-  }, { unmeasured: true, unit: 0.52, times: 1, real: littlePanel(0.11, 0.082, 'grey'), centre: [0, 0.52, 0], reach: [1.1, 0.64] });
+  }, { part: { name: 'pixel', times: 250 }, unit: 0.52, times: 1, real: littlePanel(0.11, 0.082, 'grey'), centre: [0, 0.52, 0], reach: [1.1, 0.64] });
 }
 
 /** Eggcrate: a matrix of ordinary lamps, each in its own cell of a baffle so its light does not spill. */

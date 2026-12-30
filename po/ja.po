@@ -2742,6 +2742,30 @@ msgid "In memory of"
 msgstr "追悼"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "画素"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "リボン"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "鏡"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "映像"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3446,8 +3470,8 @@ msgstr "一部の展示品には「アーカイブから」という欄もあり
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "モデルは簡略化してあります。多くには大きさを示す小さな札が付いています。1:1は実物大、1:5は実物の5分の1、レンズの×10は10倍の大きさです。赤い人形は身長1.70メートルの人を表します。中に入れる四つの部屋は実物大です。それ以外の札のないモデルは縮尺が正確ではありません。遅くしてある場合は、本文にそう書いています。"
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "モデルは簡略化してあります。多くには大きさを示す小さな札が付いています。1:1は実物大、1:5は実物の5分の1、レンズの×10は10倍の大きさです。数字の前に言葉があるときは、その部分だけの倍率です。赤い人形は身長1.70メートルの人を表します。中に入れる四つの部屋は実物大です。それ以外の札のないモデルは縮尺が正確ではありません。遅くしてある場合は、本文にそう書いています。"
 
 #: interface
 #. About page.
@@ -7820,8 +7844,8 @@ msgstr "電流で光らせる青のドットは、まだ寿命が短すぎる"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "The lens shows one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "レンズの中に見えるのは、切り開いて何千倍にも拡大した一つの画素です。基板のランプから青い光が上っていきます。左のくぼみでは、大きなドットがそれを赤に変えます。真ん中のくぼみでは、小さなドットが緑に変えます。右のくぼみにはドットがなく、青がそのまま通ります。上のバーは、三つの色が混ざって目に見える色を示しています。"
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "レンズの中に見えるのは、切り開いて約3000倍に拡大した一つの画素です。基板のランプから青い光が上っていきます。左のくぼみでは、大きなドットがそれを赤に変えます。真ん中のくぼみでは、小さなドットが緑に変えます。右のくぼみにはドットがなく、青がそのまま通ります。上のバーは、三つの色が混ざって目に見える色を示しています。"
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.

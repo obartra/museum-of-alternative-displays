@@ -1635,7 +1635,7 @@ export function gratingLightValve(): Built {
       diffTubeMat.uniforms.uOpacity.value = 0.24 + 0.18 * (1 - lights);
       scanFanMat.opacity = 0.16 + 0.22 * (1 - lights);
     },
-  }, { unmeasured: true, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0], reach: [1.36, 0.79] });
+  }, { part: { name: 'ribbons', times: 2300 }, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0], reach: [1.36, 0.79] });
 }
 
 /** The chip with the ribbons as it leaves the factory: a flat housing with gold contacts, and in its window a strip that shines. */

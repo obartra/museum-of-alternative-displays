@@ -1,4 +1,5 @@
 import { FLOOR, TOP } from './room';
+import { words, type PartName } from '../words';
 import { G, THREE, footprint, type Built, type Env, type Spot, type V3 } from './kit';
 
 /**
@@ -88,6 +89,44 @@ export function plate(text: string, h = 0.09, wedge = false): THREE.Mesh {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   return new THREE.Mesh(geo, painted());
+}
+
+/**
+ * A plate that says which part of the thing its number counts for: "pixel ×250". The word is in the language of the page,
+ * so it has a small picture of its own. A model is kept while the visitor changes the language, so the plate is cut again
+ * when `update` finds other words, and when a face with the letters of this one has arrived.
+ */
+export function partPlate(part: PartName, times: number, h = 0.09): { mesh: THREE.Mesh; update: () => void } | undefined {
+  if (words.parts === null) return undefined;
+  const c = document.createElement('canvas'), g = c.getContext('2d')!, H = h * 1.18, D = 0.012, FACE = '"Sofia Sans Extra Condensed Variable"';
+  c.width = 1280; c.height = TALL;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.minFilter = THREE.LinearMipmapLinearFilter;
+  const geo = new THREE.BoxGeometry(1, H, D).translate(0, 0, -D / 2), uv = geo.attributes.uv, u0 = Array.from({ length: uv.count }, (_, i) => uv.getX(i));
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.42, metalness: 0.25, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0 }));
+  const font = (size: number) => { g.font = `800 ${TALL * size}px ${FACE}, "Arial Narrow", sans-serif`; }, gap = TALL * 0.2, edge = TALL * 0.25;
+  let cut: typeof words.parts | null, done = false;
+  const draw = () => {
+    // the × is small in this face, and is cut larger, as on the other plates
+    const run: [string, number, number][] = [[cut?.[part] ?? part, 0.92, 0.8], ['×', 1.4, 0.9], [String(times), 0.92, 0.8]];
+    const wide = run.map(([s, size]) => { font(size); return g.measureText(s).width; }), W = Math.min(c.width, wide[0] + wide[1] + wide[2] + gap + edge * 2);
+    g.fillStyle = '#cdb27a'; g.fillRect(0, 0, c.width, TALL); g.textBaseline = 'alphabetic';
+    let x = edge;
+    run.forEach(([s, size, y], i) => {
+      font(size);
+      g.fillStyle = 'rgba(255,246,214,.75)'; g.fillText(s, x + 1.5, TALL * y + 2); g.fillStyle = '#1b1710'; g.fillText(s, x, TALL * y);
+      x += wide[i] + (i ? 0 : gap);
+    });
+    // the picture lies on the face, the fifth of the six sides. The others are bare brass
+    for (let i = 0; i < uv.count; i++) if (i < 16 || i >= 20) uv.setXY(i, 0.005, 0.5); else uv.setX(i, (u0[i] * W) / c.width);
+    uv.needsUpdate = tex.needsUpdate = true; mesh.scale.x = (H * W) / TALL;
+  };
+  const update = () => {
+    if (done && cut === words.parts) return;
+    cut = words.parts; done = true; draw();
+    const now = cut; void document.fonts?.load(`800 40px ${FACE}`, now?.[part] ?? part).then((faces) => { if (faces.length && cut === now) draw(); }, () => undefined);
+  };
+  update();
+  return { mesh, update };
 }
 
 /** At night the numbers are lit, just enough to be read. */

@@ -2742,6 +2742,30 @@ msgid "In memory of"
 msgstr "En record de"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "píxel"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "cintes"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "mirall"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "imatge"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3446,8 +3470,8 @@ msgstr "Algunes peces també tenen una franja anomenada «De l'arxiu». Conté f
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "Els models són simplificats. Una plaqueta indica la mida de la majoria: 1:1 és la mida real, 1:5 n'és una cinquena part, i ×10 en una lent vol dir deu vegades més gran. Una figura vermella representa una persona d'1,70 metres. Les quatre sales on es pot entrar són a mida real. Qualsevol altre model sense plaqueta no està fet a escala. Quan un model està alentit, el text ho diu."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "Els models són simplificats. Una plaqueta indica la mida de la majoria: 1:1 és la mida real, 1:5 n'és una cinquena part, i ×10 en una lent vol dir deu vegades més gran. Si hi ha una paraula davant del número, el número només val per a aquella part. Una figura vermella representa una persona d'1,70 metres. Les quatre sales on es pot entrar són a mida real. Qualsevol altre model sense plaqueta no està fet a escala. Quan un model està alentit, el text ho diu."
 
 #: interface
 #. About page.
@@ -7820,8 +7844,8 @@ msgstr "Els punts blaus excitats amb corrent encara es gasten massa aviat"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "The lens shows one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "La lent mostra un sol píxel, obert i ampliat molts milers de vegades. La llum blava puja des dels llums de la placa. Al pou de l'esquerra, els punts grans la tornen vermella. Al del mig, els punts petits la tornen verda. El pou de la dreta no té punts i deixa passar el blau. La barra de dalt mostra els tres colors barrejats, tal com els veu l'ull."
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "La lent mostra un sol píxel, obert i ampliat unes 3000 vegades. La llum blava puja des dels llums de la placa. Al pou de l'esquerra, els punts grans la tornen vermella. Al del mig, els punts petits la tornen verda. El pou de la dreta no té punts i deixa passar el blau. La barra de dalt mostra els tres colors barrejats, tal com els veu l'ull."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.

@@ -561,7 +561,7 @@ export function opticalTrap(): Built {
       speck.position.set(p[0], p[1], p[2]);
       b1.aim([0.25, 0.78, 0], p);
     },
-  }, { unmeasured: true, unit: 0.15, times: 3.1, centre: [0, 0.8, 0], reach: [1.15, 0.7], clear: true, less: { of: trail.points, at: [0.25, 1.36, 0], by: 0.08 } });
+  }, { part: { name: 'picture', times: 33 }, unit: 0.15, times: 3.1, centre: [0, 0.8, 0], reach: [1.15, 0.7], clear: true, less: { of: trail.points, at: [0.25, 1.36, 0], by: 0.094 } });
 }
 
 /** Acoustic levitation display: ultrasound from two arrays holds a bead in the air and throws it around a figure. */
@@ -717,7 +717,7 @@ export function laserPlasma(): Built {
       flash.position.set(p.x + 0.48, p.y, p.z);
       c1.aim([0.32, 0.66, 0], [p.x + 0.48, p.y, p.z]); c2.aim([0.64, 0.66, 0], [p.x + 0.48, p.y, p.z]);
     },
-  }, { unmeasured: true, unit: 0.15, times: 3.1, centre: [0, 0.76, 0], reach: [1.17, 0.6], clear: true, less: { of: vox.points, at: [0.48, 1.32, 0], by: 0.1 } }, [vox.points]);
+  }, { part: { name: 'picture', times: 110 }, unit: 0.15, times: 3.1, centre: [0, 0.76, 0], reach: [1.17, 0.6], clear: true, less: { of: vox.points, at: [0.48, 1.32, 0], by: 0.028 } }, [vox.points]);
 }
 
 /**

@@ -3,6 +3,7 @@ import './styles/fonts.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import { en } from './i18n/en';
+import { words as stillWords } from './words';
 import { halls, hallById } from './data/halls';
 import { inHall, inv, pieceById, pieces } from './data/pieces';
 import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL, type Need, type Piece, type Principle, type SourceKind, type Status } from './data/schema';
@@ -1370,6 +1371,7 @@ function closest(word: string, list: string[]): string | undefined {
 
 // ---------- contact sheet, for checking every model at once ----------
 async function sheet(q: URLSearchParams): Promise<void> {
+  stillWords.parts = null;
   const on = q.get('lights') !== 'off';
   const size = Number(q.get('size') ?? 240);
   const only = q.get('ids')?.split(',');

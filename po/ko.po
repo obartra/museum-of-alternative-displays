@@ -2742,6 +2742,30 @@ msgid "In memory of"
 msgstr "추모"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "화소"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "리본"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "거울"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "그림"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3446,8 +3470,8 @@ msgstr "일부 전시품에는 아카이브에서라는 띠도 있습니다. 여
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "모델은 단순화했습니다. 대부분은 작은 명판에 크기가 적혀 있습니다. 1:1은 실제 크기, 1:5는 그 5분의 1이고, 렌즈의 ×10은 열 배 크다는 뜻입니다. 빨간 인물은 키 1.70미터인 사람을 나타냅니다. 들어갈 수 있는 방 네 개는 실제 크기입니다. 그 밖에 명판이 없는 모델은 축척이 맞지 않습니다. 모델을 느리게 한 경우에는 글에서 밝혔습니다."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 on a lens is ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "모델은 단순화했습니다. 대부분은 작은 명판에 크기가 적혀 있습니다. 1:1은 실제 크기, 1:5는 그 5분의 1이고, 렌즈의 ×10은 열 배 크다는 뜻입니다. 숫자 앞에 낱말이 있으면 그 부분에만 해당하는 배율입니다. 빨간 인물은 키 1.70미터인 사람을 나타냅니다. 들어갈 수 있는 방 네 개는 실제 크기입니다. 그 밖에 명판이 없는 모델은 축척이 맞지 않습니다. 모델을 느리게 한 경우에는 글에서 밝혔습니다."
 
 #: interface
 #. About page.
@@ -7820,8 +7844,8 @@ msgstr "전류로 구동하는 파란 점은 아직 너무 빨리 닳는다"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "The lens shows one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "렌즈가 보여 주는 것은 잘라 열어 수천 배로 확대한 화소 하나입니다. 기판의 램프에서 파란빛이 올라옵니다. 왼쪽 우물에서는 큰 점이 그 빛을 빨강으로 바꿉니다. 가운데 우물에서는 작은 점이 초록으로 바꿉니다. 오른쪽 우물에는 점이 없어서 파란빛이 그대로 지나갑니다. 위의 막대는 세 가지 색이 섞여 눈에 보이는 색을 나타냅니다."
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "렌즈가 보여 주는 것은 잘라 열어 약 3000배로 확대한 화소 하나입니다. 기판의 램프에서 파란빛이 올라옵니다. 왼쪽 우물에서는 큰 점이 그 빛을 빨강으로 바꿉니다. 가운데 우물에서는 작은 점이 초록으로 바꿉니다. 오른쪽 우물에는 점이 없어서 파란빛이 그대로 지나갑니다. 위의 막대는 세 가지 색이 섞여 눈에 보이는 색을 나타냅니다."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.

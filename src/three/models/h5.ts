@@ -537,7 +537,7 @@ export function imod(): Built {
       first = false;
       if (colour.mesh.instanceColor) colour.mesh.instanceColor.needsUpdate = true;
     },
-  }, { unmeasured: true, unit: 0.52, times: 1, real: littlePanel(0.036, 0.03, 'cells'), centre: [0, 0.61, -0.1], reach: [1.15, 0.38] });
+  }, { part: { name: 'mirror', times: 5500 }, unit: 0.508, times: 1, real: littlePanel(0.036, 0.03, 'cells'), centre: [0, 0.61, -0.1], reach: [1.15, 0.38] });
 }
 
 /** Electrochromic: ions soak into a printed film and darken it. Slow, cheap, and it keeps its state. */
@@ -615,7 +615,7 @@ export function electrochromic(): Built {
   // the words are printed again once their typeface has arrived
   void document.fonts?.ready.then(() => { printBlank(); settled = false; });
   const pc = pace();
-  // a label to stick on a parcel
+  // the label is as wide as one with two figures that its maker sells: 46 mm
   return underItself({
     root, views: { label: { at: [-0.1, 1.15, 1.75], to: [-0.38, 0.62, 0.32], fov: 30 } }, inDark: 'vanishes', view: [20, 12], surface: s.canvas,
     update: (env) => { const { t } = env; pc.at(env.t);
@@ -640,7 +640,7 @@ export function electrochromic(): Built {
       c.globalAlpha = 1;
       s.tex.needsUpdate = true;
     },
-  }, { unmeasured: true, unit: 0.05, times: 9, centre: [0.05, 0.8, 0], reach: [1.2, 0.68] });
+  }, { unit: 0.046 / 1.5, times: 15, centre: [0.05, 0.8, 0], reach: [1.2, 0.68] });
 }
 
 function segment(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, seg: string): void {
