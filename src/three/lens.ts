@@ -123,7 +123,7 @@ function behind(): THREE.Mesh {
 }
 
 export interface Under {
-  /** Only this part of it has a size that somebody has published. The plate on the ring names it, with how many times larger it is seen, and nothing beside the thing says 1:1. */
+  /** Only this part of it has a size that somebody has published. The plaque on the stand names it, with how many times larger it is seen, and nothing beside the thing says 1:1. */
   part?: { name: PartName; times: number };
   /** How many metres one unit of the model really is. */
   unit: number;
@@ -137,6 +137,9 @@ export interface Under {
   /** Places to look from that belong to the real thing, not to what is in the glass. Already in metres. */
   near?: string[];
 }
+
+/** How high the figures stand on the plaque that says how many times larger. It stands in front of the lens and goes round with it, so that it always looks at who reads it. */
+const SAID = 0.13;
 
 /**
  * The thing at its real size, and today's model of it seen in the lens. The glass goes round the thing to face whoever
@@ -152,8 +155,10 @@ export function under(b: Built, o: Under): Built {
   const u = { tSeen: { value: null as THREE.Texture | null }, uL: { value: 1 }, uOn: { value: 1 } };
   const glass = new THREE.Mesh(dome, new THREE.ShaderMaterial({ uniforms: u, toneMapped: false, fragmentShader: BEND, vertexShader: `varying vec2 vP; void main() { vP = position.xy / ${g.r.toFixed(3)}; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }` }));
   glass.userData.noShadow = true;
-  const named = o.part && partPlate(o.part.name, o.part.times, 0.085), tag = o.part ? named?.mesh : plate(`×${o.times}`, 0.085), own = o.part ? undefined : plate('1:1', 0.045, true);
-  if (tag) { tag.position.set(0, -g.r - 0.085, 0.085); tag.userData.noShadow = true; tilting.add(tag); }
+  const named = o.part && partPlate(o.part.name, o.part.times, SAID, true), tag = o.part ? named?.mesh : plate(`×${o.times}`, SAID, true), own = o.part ? undefined : plate('1:1', 0.045, true);
+  /** To the right, where it hides neither a thing in the middle nor one to the left. A long word is made smaller to keep it so. */
+  const lay = () => { if (!tag) return; const w = named ? named.wide() : footprint(tag).getSize(new THREE.Vector3()).x, s = Math.min(1, 0.56 / w); tag.scale.set(named ? w * s : s, s, s); tag.position.set(0.66 - (w * s) / 2, 0, 0.74); };
+  if (tag) { lay(); tag.userData.noShadow = true; turning.add(tag); }
   tilting.position.set(0, g.y, g.z); tilting.add(frame, glass);
   if (own) { own.position.set(0.23, 0, 0.16); turning.add(own); }
   turning.add(stand, tilting); root.add(turning);
@@ -224,7 +229,7 @@ export function under(b: Built, o: Under): Built {
   const drawnFrom = new THREE.Vector3(Infinity);
   const update = (env: Env) => {
     ease.at(env.t);
-    b.update?.(env); named?.update(); for (const p of [tag, own]) if (p) lightPlates([p], env.lights); u.uL.value = env.lights;
+    b.update?.(env); if (named) { named.update(); lay(); } for (const p of [tag, own]) if (p) lightPlates([p], env.lights); u.uL.value = env.lights;
     const aside = !!env.view && !o.near?.includes(env.view);
     if (aside !== wasAside) { wasAside = aside; lensed(!aside); turning.visible = o.real.visible = !aside; }
     if (aside) { image.position.set(0, stands, 0); image.quaternion.identity(); return; }

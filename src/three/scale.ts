@@ -66,10 +66,12 @@ export function coloured(...parts: [THREE.BufferGeometry, Paint][]): THREE.Buffe
   return out;
 }
 
-/** A plate with a number on its face, which looks to +z. `h` is how high the figures stand. `wedge` gives it a back to stand on: it then lies back a little, its foot at y = 0. */
-export function plate(text: string, h = 0.09, wedge = false): THREE.Mesh {
-  const t = type(), signs = [...text], wide = signs.reduce((w, s) => w + t.at[s].w * h, 0), W = wide + h * 0.5, H = h * 1.18, D = 0.012;
-  const pos: number[] = [], nor: number[] = [], uv: number[] = [];
+/**
+ * The brass of a plate, W by H, which looks to +z. `wedge` gives it a back to stand on: it then lies back a little, its foot
+ * at y = 0. `b` is the place of bare brass in its picture. The first quad is the face.
+ */
+function brass(W: number, H: number, wedge: boolean, b: number): { quad: (a: V3, b: V3, c: V3, d: V3, u0: number, u1: number, v0?: number, v1?: number) => void; on: (x: number, y: number, z?: number) => V3; done: () => THREE.BufferGeometry } {
+  const D = 0.012, pos: number[] = [], nor: number[] = [], uv: number[] = [];
   const quad = (a: V3, b: V3, c: V3, d: V3, u0: number, u1: number, v0 = 0.5, v1 = 0.5) => {
     const n = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).cross(new THREE.Vector3(d[0] - a[0], d[1] - a[1], d[2] - a[2])).normalize();
     for (const [p, u, v] of [[a, u0, v0], [b, u1, v0], [c, u1, v1], [a, u0, v0], [c, u1, v1], [d, u0, v1]] as [V3, number, number][]) { pos.push(...p); nor.push(n.x, n.y, n.z); uv.push(u, v); }
@@ -77,48 +79,57 @@ export function plate(text: string, h = 0.09, wedge = false): THREE.Mesh {
   const lean = wedge ? 0.62 : 0, cs = Math.cos(lean), sn = Math.sin(lean), y0 = wedge ? 0 : -H / 2;
   /** A place on the face: across, and up it. */
   const on = (x: number, y: number, z = 0): V3 => [x, y0 + y * cs - z * sn + (wedge ? 0.004 : 0), -y * sn + z * cs];
-  const b = t.blank;
   quad(on(-W / 2, 0), on(W / 2, 0), on(W / 2, H), on(-W / 2, H), b, b);
-  let x = -wide / 2;
-  for (const s of signs) { const c = t.at[s], w = c.w * h; quad(on(x, H * 0.075, 0.0006), on(x + w, H * 0.075, 0.0006), on(x + w, H * 0.925, 0.0006), on(x, H * 0.925, 0.0006), c.u0, c.u1, 0, 1); x += w; }
   if (wedge) {
     // the sides and the back of the block it is cut on, down to the plate of the stand
     const T: V3 = on(W / 2, H), foot = T[2] - 0.02, l = (p: V3): V3 => [-p[0], p[1], p[2]], A: V3 = [W / 2, 0, 0.004], B: V3 = [W / 2, 0, foot];
     quad(l(T), T, B, l(B), b, b); quad(l(A), A, on(W / 2, 0), on(-W / 2, 0), b, b); quad(A, B, T, on(W / 2, 0), b, b); quad(l(B), l(A), on(-W / 2, 0), l(T), b, b);
   } else for (const [p, q] of [[on(-W / 2, 0), on(W / 2, 0)], [on(W / 2, 0), on(W / 2, H)], [on(W / 2, H), on(-W / 2, H)], [on(-W / 2, H), on(-W / 2, 0)]] as [V3, V3][]) quad([p[0], p[1], p[2] - D], [q[0], q[1], q[2] - D], q, p, b, b);
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  return new THREE.Mesh(geo, painted());
+  const done = () => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    return geo;
+  };
+  return { quad, on, done };
+}
+
+/** A plate with a number on its face. `h` is how high the figures stand. */
+export function plate(text: string, h = 0.09, wedge = false): THREE.Mesh {
+  const t = type(), signs = [...text], wide = signs.reduce((w, s) => w + t.at[s].w * h, 0), H = h * 1.18, p = brass(wide + h * 0.5, H, wedge, t.blank);
+  let x = -wide / 2;
+  for (const s of signs) { const c = t.at[s], w = c.w * h; p.quad(p.on(x, H * 0.075, 0.0006), p.on(x + w, H * 0.075, 0.0006), p.on(x + w, H * 0.925, 0.0006), p.on(x, H * 0.925, 0.0006), c.u0, c.u1, 0, 1); x += w; }
+  return new THREE.Mesh(p.done(), painted());
 }
 
 /**
  * A plate that says which part of the thing its number counts for: "pixel ×250". The word is in the language of the page,
  * so it has a small picture of its own. A model is kept while the visitor changes the language, so the plate is cut again
- * when `update` finds other words, and when a face with the letters of this one has arrived.
+ * when `update` finds other words, and when a face with the letters of this one has arrived. Its brass is one unit wide,
+ * and whoever puts it up makes it as `wide` as the word needs.
  */
-export function partPlate(part: PartName, times: number, h = 0.09): { mesh: THREE.Mesh; update: () => void } | undefined {
+export function partPlate(part: PartName, times: number, h = 0.09, wedge = false): { mesh: THREE.Mesh; wide: () => number; update: () => void } | undefined {
   if (words.parts === null) return undefined;
-  const c = document.createElement('canvas'), g = c.getContext('2d')!, H = h * 1.18, D = 0.012, FACE = '"Sofia Sans Extra Condensed Variable"';
+  const c = document.createElement('canvas'), g = c.getContext('2d')!, H = h * 1.18, FACE = '"Sofia Sans Extra Condensed Variable"';
   c.width = 1280; c.height = TALL;
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.minFilter = THREE.LinearMipmapLinearFilter;
-  const geo = new THREE.BoxGeometry(1, H, D).translate(0, 0, -D / 2), uv = geo.attributes.uv, u0 = Array.from({ length: uv.count }, (_, i) => uv.getX(i));
+  const geo = brass(1, H, wedge, 0.005).done(), uv = geo.attributes.uv;
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.42, metalness: 0.25, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0 }));
   const font = (size: number) => { g.font = `800 ${TALL * size}px ${FACE}, "Arial Narrow", sans-serif`; }, gap = TALL * 0.2, edge = TALL * 0.25;
-  let cut: typeof words.parts | null, done = false;
+  let cut: typeof words.parts | null, done = false, wide = 1;
   const draw = () => {
     // the × is small in this face, and is cut larger, as on the other plates
     const run: [string, number, number][] = [[cut?.[part] ?? part, 0.92, 0.8], ['×', 1.4, 0.9], [String(times), 0.92, 0.8]];
-    const wide = run.map(([s, size]) => { font(size); return g.measureText(s).width; }), W = Math.min(c.width, wide[0] + wide[1] + wide[2] + gap + edge * 2);
+    const each = run.map(([s, size]) => { font(size); return g.measureText(s).width; }), W = Math.min(c.width, each[0] + each[1] + each[2] + gap + edge * 2);
     g.fillStyle = '#cdb27a'; g.fillRect(0, 0, c.width, TALL); g.textBaseline = 'alphabetic';
     let x = edge;
     run.forEach(([s, size, y], i) => {
       font(size);
       g.fillStyle = 'rgba(255,246,214,.75)'; g.fillText(s, x + 1.5, TALL * y + 2); g.fillStyle = '#1b1710'; g.fillText(s, x, TALL * y);
-      x += wide[i] + (i ? 0 : gap);
+      x += each[i] + (i ? 0 : gap);
     });
-    // the picture lies on the face, the fifth of the six sides. The others are bare brass
-    for (let i = 0; i < uv.count; i++) if (i < 16 || i >= 20) uv.setXY(i, 0.005, 0.5); else uv.setX(i, (u0[i] * W) / c.width);
-    uv.needsUpdate = tex.needsUpdate = true; mesh.scale.x = (H * W) / TALL;
+    // the picture lies on the face, whose six corners come first. The rest is bare brass
+    [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]].forEach(([u, v], i) => uv.setXY(i, (u * W) / c.width, v));
+    uv.needsUpdate = tex.needsUpdate = true; wide = (H * W) / TALL;
   };
   const update = () => {
     if (done && cut === words.parts) return;
@@ -126,7 +137,7 @@ export function partPlate(part: PartName, times: number, h = 0.09): { mesh: THRE
     const now = cut; void document.fonts?.load(`800 40px ${FACE}`, now?.[part] ?? part).then((faces) => { if (faces.length && cut === now) draw(); }, () => undefined);
   };
   update();
-  return { mesh, update };
+  return { mesh, wide: () => wide, update };
 }
 
 /** At night the numbers are lit, just enough to be read. */
