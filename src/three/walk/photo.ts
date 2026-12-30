@@ -9,7 +9,13 @@ import { Gallery, type GalleryOptions } from './gallery';
 import { lensReady } from '../lens';
 import * as plan from './plan';
 import { seat, shed } from '../pool';
-import { CARD, SHEET, VIEWS, cutout } from './stands';
+import { pretend } from '../../sims/draw';
+import { COLS, DRUM, ROWS } from '../../clock/board';
+import { SMALL, strips } from './clocks';
+import { figures } from './figures';
+import { momentOf } from './moments';
+import { thumb } from '../thumbs';
+import { CARD, SHEET, VIEWS } from './stands';
 
 /**
  * The workshop behind the walk, not a part of the museum: `scripts/cutouts.mjs` opens it and saves what it makes.
@@ -53,11 +59,91 @@ function hall(): Gallery {
   return studio;
 }
 
+/** Put these figures on every clock, eight characters as in `12:38:56`. A `_` leaves its place empty, and `--` takes that hand off a clock with hands, as `bare` does with the two of the hours and minutes. With `only`, a time that is set in type shows that one character, where it stands in the whole. `noted` then says how it was set: the weight, the width it may take in heights of the type, and how many characters. */
+let noted: [number, number, number] | undefined;
+function stage(said: string, only?: number, bare = false): () => void {
+  const [say, sign] = said.split('#');
+  // with nothing at all to say, a clock with hands has none
+  const none = say === '__:__:__', at = (i: number) => (none || bare && i < 6 ? NaN : Number(say.slice(i, i + 2).replace(/_/g, '0'))), digits = [0, 1, 3, 4, 6, 7].map((i) => (say[i] === '_' ? NaN : Number(say[i])));
+  pretend({ h: at(0), m: at(3), s: at(6), ms: 0, hhmm: say.slice(0, 5), hhmmss: say, digits });
+  const P = CanvasRenderingContext2D.prototype, write = P.fillText;
+  noted = undefined;
+  P.fillText = function (this: CanvasRenderingContext2D, text: string, x: number, y: number, most?: number) {
+    if (text !== say && text !== say.slice(0, 5) || !/Sofia/.test(this.font)) return most === undefined ? write.call(this, text, x, y) : write.call(this, text, x, y, most);
+    const px = parseFloat(/([\d.]+)px/.exec(this.font)![1]);
+    noted = [Number(/^\d+/.exec(this.font)?.[0] ?? 400), most ? most / px : 0, text.length];
+    if (only === undefined) return most === undefined ? write.call(this, text, x, y) : write.call(this, text, x, y, most);
+    if (only >= text.length) return;
+    const all = this.measureText(text).width, k = most ? Math.min(1, most / all) : 1, from = this.measureText(text.slice(0, only)).width;
+    // nothing is moved or scaled, or a colour that runs across the line would run along with it
+    const own = this.measureText(text[only]).width; this.save(); this.textAlign = 'left'; write.call(this, text[only], x + (from - all / 2) * k, y, own * k); this.restore();
+  };
+  // the board of the split-flap has rows of its own, which follow from the time. After a `#` stands what is on it instead: one sign on every flap, or on those that are counted after it
+  const find = String.prototype.indexOf, on = sign?.slice(1) ? new Set(sign.slice(1).split(',').map(Number)) : undefined; let flap = 0;
+  if (sign) String.prototype.indexOf = function (this: string, what: string, from?: number) { if (String(this) !== DRUM) return find.call(this, what, from); const n = flap++ % (COLS * ROWS); return !on || on.has(n) ? find.call(this, sign[0]) : 0; };
+  return () => { pretend(); P.fillText = write; String.prototype.indexOf = find; };
+}
+
 /**
  * One piece, by day or by night: its three sides one under another, each with its cover beside it, as a WebP in a data address.
  * With it, the colour the piece throws round it in the dark, if it glows.
  */
-export async function shoot(id: string, day: boolean): Promise<[string, number | null]> {
+export async function shoot(id: string, day: boolean, say?: string, only?: number, bare?: boolean): Promise<[string, number | null, unknown?]> {
+  const free = say === undefined ? () => undefined : stage(say, only, bare);
+  try { return [...(await take(id, day, say !== undefined)), noted]; } finally { free(); }
+}
+/**
+ * One of the still pictures with these figures on every clock, not packed: a piece on its stand (its id), the view in front of it in the hall
+ * (its id with `.tall` or `.wide` behind it), or the hall from its door (`door`). `parts` are the places in a picture of the hall where there are clocks.
+ */
+export async function pose(id: string, day: boolean, say: string, only?: number, bare?: boolean, parts: [number, number, number, number][] = []): Promise<[string, null, unknown?]> {
+  const free = stage(say, only, bare), [piece, shape] = id.split('.');
+  try {
+    if (id === 'door' || shape) return [(await inHall(piece, shape as 'tall' | 'wide' | undefined, day, parts)).toDataURL('image/png'), null, noted];
+    const img = new Image(), hall = plan.placeOf(id)!.hall;
+    img.src = await thumb(id, css(`--h${hall}`), day, 760, { no: hall, raw: true }); await img.decode();
+    const [out, ox] = pad(img.naturalWidth, img.naturalHeight); ox.drawImage(img, 0, 0);
+    return [out.toDataURL('image/png'), null, noted];
+  } finally { free(); }
+}
+type Open = { of?: string; whole?: HTMLCanvasElement; w: number; h: number } & Awaited<ReturnType<typeof opened>>;
+/** The halls that are kept open, by day and by night: each takes minutes to settle in software. */
+const open = new Map<string, Open>();
+/** The same sizes as scripts/door.mjs and scripts/stands.mjs have. */
+const SIZE = { door: [1600, 900], tall: [640, 964], wide: [1520, 760] } as const;
+/** The hall is slow to draw in software: after the first time only what is round the clocks is drawn again. */
+async function inHall(piece: string, shape: 'tall' | 'wide' | undefined, day: boolean, parts: [number, number, number, number][]): Promise<HTMLCanvasElement> {
+  const key = `${shape ?? 'door'} ${day}`, [w, h] = SIZE[shape ?? 'door'];
+  // the page letters the signs and the plates, in the visitor's language
+  const blank = Object.fromEntries(plan.places.map((p) => [p.id, ' '])), o = options(day);
+  const it: Open = open.get(key) ?? { w, h, ...(await opened(day, w, h, false, { names: blank, makers: blank, signs: o.signs.map((x) => ({ ...x, name: ' ' })), lite: shape === 'tall', text: css('--text'), ...(shape && { start: piece, cap: 1 }) })) };
+  open.set(key, it);
+  const { g, on, canvas } = it, { renderer: r, camera } = g;
+  // the neighbours are photographs here: a view in front of a piece is taken whole by scripts/stands.mjs, and of this one only the piece is kept
+  if (shape && it.of !== piece) { r.setSize(80, 60, false); g.goPiece(piece, true); await g.stands.ready(piece); await settled(g, piece); r.setSize(w, h, false); it.whole = undefined; it.of = piece; }
+  // a model that has shown another time would be on its way from that to this one: these are made anew
+  const old: THREE.Object3D[] = [];
+  for (const p of plan.places.filter((x) => (shape ? x.id === piece : figures[x.id] && x.x < 12) && g.stands.holds(x.id))) {
+    const m = g.stands.give(p.id), b = (await makerOf(p.id))(), at = momentOf(p.id);
+    await lensReady();
+    if (m) old.push(m.built.root);
+    seat(b); b.update?.({ t: at, lights: day ? 1 : 0, camera: g.camera }); on.pool.put(p.id, b, at); g.stands.greet(p.id);
+  }
+  // the view in front of a piece is that of its first second in the hall: a lens turns to whoever stands there. See scripts/stands.mjs
+  if (shape) { r.setSize(80, 60, false); g.setPaused(false); for (let i = 0; i < 4; i++) g.step(0.25); g.setPaused(true); r.setSize(w, h, false); }
+  if (!it.whole) { g.step(0, true); const [whole, wx] = pad(w, h); wx.drawImage(canvas, 0, 0); it.whole = whole; }
+  const [out, ox] = pad(w, h); ox.drawImage(it.whole, 0, 0);
+  for (const [x0, y0, x1, y1] of parts) {
+    r.setSize(x1 - x0, y1 - y0, false); camera.setViewOffset(w, h, x0, y0, x1 - x0, y1 - y0);
+    g.step(0, true); ox.drawImage(canvas, x0, y0);
+  }
+  r.setSize(w, h, false); camera.clearViewOffset();
+  // only now, or their shaders would go with them and have to be built again
+  for (const o of old) shed(o);
+  return out;
+}
+
+async function take(id: string, day: boolean, exact: boolean): Promise<[string, number | null]> {
   const g = hall(), p = plan.placeOf(id), make = await makerOf(id);
   if (!p) throw new Error(`no such piece: ${id}`);
   // the land outside is painted over several frames: a piece that shows the view, like the camera obscura, waits for it
@@ -88,7 +174,7 @@ export async function shoot(id: string, day: boolean): Promise<[string, number |
       cam.position.set(Math.sin(turn) * CARD.back, eyeY, Math.cos(turn) * CARD.back).applyMatrix4(anchor.matrixWorld);
       cam.lookAt(p.x, eyeY, p.z);
       cam.updateMatrixWorld(true);
-      b.update?.({ t: 2.6, lights: L, camera: cam });
+      b.update?.({ t: momentOf(id), lights: L, camera: cam });
       // the shadows as they fall in the hall, with everything in its place. The picture this draws is not kept, so it is drawn small
       show(true);
       r.setPixelRatio(1); r.setSize(32, 24, false);
@@ -118,64 +204,89 @@ export async function shoot(id: string, day: boolean): Promise<[string, number |
   }
   // one turn of the page between pieces, so that the browser can let go of what the last one used
   await new Promise((done) => setTimeout(done, 0));
-  return [out.toDataURL('image/webp', 0.9), b.glow ?? null];
+  return [exact ? out.toDataURL('image/png') : out.toDataURL('image/webp', 0.9), b.glow ?? null];
 }
 
-/** The sheet of small pictures for day or for night, made from the pieces' own files as they are now on disk. */
-export async function sheet(day: boolean): Promise<string> {
-  const n = VIEWS.length, [out, ox] = pad(SHEET.cols * 2 * SW, SHEET.rows * n * SH);
+/** The figures of a clock, as small as the sheet. What is kept in them is a change, drawn out (see `keep` in scripts/clocks.py): it is taken back first, or the mean of some dots would be another change. */
+function smaller(img: HTMLImageElement, rows: number, to: CanvasRenderingContext2D, x: number, y: number): void {
+  const [, c] = pad(2 * W, rows), w = (2 * W) / SMALL, h = rows / SMALL;
+  c.drawImage(img, 0, VIEWS.length * H, 2 * W, rows, 0, 0, 2 * W, rows);
+  const a = c.getImageData(0, 0, 2 * W, rows).data, o = to.createImageData(w, h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) for (let k = 0; k < 4; k++) {
+    let sum = 0;
+    for (let r = 0; r < SMALL; r++) for (let s = 0; s < SMALL; s++) { const e = a[((j * SMALL + r) * 2 * W + i * SMALL + s) * 4 + k] / 127.5 - 1; sum += e * Math.abs(e); }
+    const d = sum / SMALL ** 2;
+    o.data[(j * w + i) * 4 + k] = k === 3 ? 255 : Math.round(127.5 + 127.5 * Math.sign(d) * Math.sqrt(Math.abs(d)));
+  }
+  to.putImageData(o, x, y);
+}
+
+/** The sheet of small pictures for day or for night, made from the pieces' own files as they are now on disk: the ordinary one, or that of the clocks without their time, with the figures beside it. */
+export async function sheet(day: boolean, timed = false): Promise<string> {
+  const n = VIEWS.length, [out, ox] = pad((SHEET.cols + Number(timed)) * 2 * SW, SHEET.rows * n * SH);
   ox.fillStyle = '#000'; ox.fillRect(0, 0, out.width, out.height);
   await Promise.all(plan.places.map(async (p) => {
     const img = new Image();
-    img.src = `${cutout(p.id, day)}?${Date.now()}`;
+    img.src = `./${timed && figures[p.id] ? 'timed/' : ''}cutouts/${p.id}-${day ? 'day' : 'night'}.webp?${Date.now()}`;
     await img.decode();
-    if (img.naturalWidth !== 2 * W || img.naturalHeight !== n * H) throw new Error(`${p.id}: its picture is ${img.naturalWidth} by ${img.naturalHeight}`);
+    const rows = timed ? figures[p.id]?.rows ?? 0 : 0;
+    if (img.naturalWidth !== 2 * W || img.naturalHeight !== n * H + rows) throw new Error(`${p.id}: its picture is ${img.naturalWidth} by ${img.naturalHeight}`);
     for (let view = 0; view < n; view++) ox.drawImage(img, 0, view * H, 2 * W, H, (p.no % SHEET.cols) * 2 * SW, (view * SHEET.rows + Math.floor(p.no / SHEET.cols)) * SH, 2 * SW, SH);
+    if (rows) smaller(img, rows, ox, SHEET.cols * 2 * SW, strips.get(p.id)!);
   }));
-  return out.toDataURL('image/webp', 0.9);
+  // the hall cannot open without it, so it weighs no more than it did before the figures were in it
+  return out.toDataURL('image/webp', timed ? 0.86 : 0.9);
 }
 
 /** The hall from the door, as it stands when a visitor arrives: the picture the page shows first. Two sizes. */
 export async function still(day: boolean, w = 1600, h = 900, reference = false): Promise<[string, string]> {
+  const { canvas, shut } = await opened(day, w, h, reference);
+  try {
+    const big = canvas.toDataURL('image/webp', 0.86);
+    const [half, hx] = pad(w / 2, h / 2);
+    hx.drawImage(canvas, 0, 0, w / 2, h / 2);
+    return [big, half.toDataURL('image/webp', 0.84)];
+  } finally { shut(); }
+}
+/** Wait for the models nearest the visitor, that of one piece among them, and for the pictures of everything else, to arrive and settle. */
+async function settled(g: Gallery, id?: string, reference = false): Promise<void> {
+  let same = 0, last = '';
+  for (let i = 0; i < 6000 && same < 50; i++) {
+    // With a fixed, paused camera, let Gallery's existing idle policy skip
+    // redundant draws. Every update, readiness check and settling step still
+    // runs; the final image is always drawn at full resolution.
+    // The reference path forces every frame for a reproducible comparison.
+    g.step(0.05, reference);
+    const c = g.stands.count, now = `${c.live}/${c.making}/${c.pictured}`;
+    same = now === last && !c.making && (id ? g.stands.holds(id) : c.live > 0) && c.pictured === plan.places.length ? same + 1 : 0;
+    last = now;
+    await new Promise((done) => setTimeout(done, 25));
+  }
+  if (same < 50) throw new Error('the hall did not settle');
+}
+async function opened(day: boolean, w: number, h: number, reference = false, other: Partial<GalleryOptions> = {}): Promise<{ g: Gallery; on: Engine; canvas: HTMLCanvasElement; shut: () => void }> {
   const box = document.createElement('div');
   box.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;opacity:0;pointer-events:none`;
   const on = new Engine(), canvas = on.canvas;
   canvas.style.cssText = 'display:block;width:100%;height:100%';
   document.body.append(box);
-  const g = new Gallery(on, options(day));
+  const g = new Gallery(on, { ...options(day), ...other });
   g.attach(box);
+  const shut = () => { g.dispose(); on.renderer.dispose(); box.remove(); };
   try {
     await g.hall.ready;
-    // wait for the models nearest the door, and for the pictures of everything else, to arrive and settle
-    let same = 0, last = '';
-    for (let i = 0; i < 6000 && same < 50; i++) {
-      // With a fixed, paused camera, let Gallery's existing idle policy skip
-      // redundant draws. Every update, readiness check and settling step still
-      // runs; the final image below is always drawn at full resolution.
-      // The reference path forces every frame for a reproducible comparison.
-      g.step(0.05, reference);
-      const c = g.stands.count, now = `${c.live}/${c.making}/${c.pictured}`;
-      same = now === last && !c.making && c.live > 0 && c.pictured === plan.places.length ? same + 1 : 0;
-      last = now;
-      await new Promise((done) => setTimeout(done, 25));
-    }
-    if (same < 50) throw new Error('the hall did not settle');
+    await settled(g, undefined, reference);
     g.step(0.05, true);
     // a browser that draws in software sometimes drops the picture altogether: say so, and let the script try again
     if (g.renderer.getContext().isContextLost()) throw new Error('the graphics context was lost');
-    const big = canvas.toDataURL('image/webp', 0.86);
-    const [half, hx] = pad(w / 2, h / 2);
-    hx.drawImage(canvas, 0, 0, w / 2, h / 2);
-    return [big, half.toDataURL('image/webp', 0.84)];
-  } finally {
-    g.dispose(); on.renderer.dispose(); box.remove();
-  }
+    return { g, on, canvas, shut };
+  } catch (err) { shut(); throw err; }
 }
 
 /** The page of the workshop: it says what it can do and waits to be told. */
 export function workshop(app: HTMLElement): void {
   words.parts = null;
   app.innerHTML = '<p style="padding:24px;font:16px/1.5 system-ui">The workshop of the walk. <code>scripts/cutouts.mjs</code> drives this page and saves the pictures it makes.</p>';
-  Object.assign(window, { cutouts: { ids: plan.places.map((p) => p.id), shoot, sheet, still } });
+  Object.assign(window, { cutouts: { ids: plan.places.map((p) => p.id), clocks: plan.places.map((p) => p.id).filter((id) => figures[id]), shoot, pose, sheet, still } });
   document.body.dataset.ready = '1';
 }

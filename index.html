@@ -58,11 +58,12 @@
   if (id) {
     // the view in front of the piece, in the shape that src/still.ts will ask for in this window
     var wide = innerWidth >= 900 && innerHeight > 520 ? innerWidth * 0.65 > innerHeight * 0.88 : innerWidth > innerHeight;
-    link.href = './stands/' + id + when + (wide ? 'wide' : 'tall') + '.webp';
+    var timed = '__TIMED_STANDS__'.indexOf(' ' + id + ' ') >= 0;
+    link.href = (timed ? './timed/stands/' : './stands/') + id + when + (wide ? 'wide' : 'tall') + (timed ? '.webp?__EDITION__' : '.webp');
   } else if (!place) {
-    link.imageSrcset = './door' + when + '800.webp 800w, ./door' + when + '1600.webp 1600w';
+    link.imageSrcset = '__DOOR__' + when + '800.webp__MARK__ 800w, __DOOR__' + when + '1600.webp__MARK__ 1600w';
     link.imageSizes = '(min-width: 900px) 70vw, 180vh';
-    link.href = './door' + when + '1600.webp';
+    link.href = '__DOOR__' + when + '1600.webp__MARK__';
   } else link = null;
   if (link) document.head.appendChild(link);
   // A visitor who reads in another language needs its words before a page can be shown. They are asked for now,

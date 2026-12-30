@@ -3,6 +3,7 @@ import { lessons, type Note } from './data/class';
 import { pieceById } from './data/pieces';
 import { levels, materials, preparation, supplies, type Supply } from './data/preparation';
 import { tours } from './data/tours';
+import { address } from './clock/edition';
 import { esc } from './html';
 import { deskGuide } from './desk-guides';
 import { AUTHOR, CLASS_EMAIL, LICENCE } from './site';
@@ -83,7 +84,7 @@ function preview(w: Words, id: string, n: Note) {
         <label class="add-kit" hidden><input type="checkbox" value="${id}"> ${esc(w.ui('teach.add'))}</label>
         <button hidden type="button" class="text-key" data-jump="materials">${esc(w.ui('teach.plan'))}</button>
       </div>` : ''}
-      <div class="trial-prompt">${!prep ? `<img class="preview-piece" src="posters/${id}-day-380.webp" width="380" height="380" loading="lazy" alt="">` : ''}${promptText(w, id, n)}
+      <div class="trial-prompt">${!prep ? `<img class="preview-piece" src="${address('posters', id!, 'day-380')}" width="380" height="380" loading="lazy" alt="">` : ''}${promptText(w, id, n)}
         <details><summary>${esc(w.ui('teach.answer'))}</summary><p>${field(w, id, n, 'teacher')}</p></details>
       </div>
     </div>
@@ -115,7 +116,7 @@ const starts = ['colour-wheel-television', 'flexible-display', 'split-flap', 'pa
 function starters(w: Words, rows: ReturnType<typeof activities>) {
   const chosen = starts.flatMap(id => rows.filter(row => row.id === id).slice(0, 1));
   return [...new Set([...chosen, ...rows])].slice(0, 6).map(({ id, n }) =>
-    `<a href="${target(w, id, n)}"><img src="posters/${id}-${id === 'peppers-ghost' ? 'night' : 'day'}-380.webp" width="380" height="380" alt="">
+    `<a href="${target(w, id, n)}"><img src="${address('posters', id, `${id === 'peppers-ghost' ? 'night' : 'day'}-380`)}" width="380" height="380" alt="">
     <span><span class="muted small">${pieceName(w, id)}</span><strong>${field(w, id, n, 'hook')}</strong><span class="small">${meta(w, n)}</span></span></a>`).join('');
 }
 
@@ -236,6 +237,10 @@ async function printSheet(content: string) {
   document.getElementById('app')!.append(sheet);
   window.addEventListener('afterprint', () => sheet.remove(), { once: true });
   await Promise.all([...sheet.querySelectorAll('img')].map(img => img.decode().catch(() => {})));
+  // and the clocks among them get their time a moment later (src/clock/face.ts)
+  const clocks = [...sheet.querySelectorAll('img')].filter(img => img.src.includes('/timed/'));
+  for (let i = 0; i < 30 && clocks.some(img => !img.dataset.time); i++) await new Promise(done => setTimeout(done, 100));
+  await Promise.all(clocks.map(img => img.decode().catch(() => {})));
   if (sheet.isConnected) window.print();
 }
 
@@ -366,7 +371,7 @@ export function wireTeach(w: Words) {
       const p = pieceById(id!)!;
       const before = n.kind === 'try' && available(w, id!) ? deskGuide(id!, w.ui) + advice(w, id!) : '';
       void printSheet(`<h1>${pieceName(w, id!)}</h1>
-        <img class="print-picture" src="posters/${id}-day-760.webp" alt="">
+        <img class="print-picture" src="${address('posters', id!, 'day-760')}" alt="">
         <p class="lead">${esc(w.piece(p).lead)}</p>
         ${inClass(w, p, [n], before && `<div class="print-prep">${before}</div>`)}`);
     }

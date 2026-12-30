@@ -9,7 +9,10 @@ import { compileShadows } from '../shadows';
 import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
 import { BLOCK, FLOOR, HALF, places, type Place } from './plan';
 import { cutout, near as nearby, sheetOf } from './early';
+import { BESIDE, FIGURES, H, MOST, SMALL, boarded, clockOf, lay, point, signs, strips, timeNow } from './clocks';
+import type { Clock } from '../../clock/lay';
 import { glows } from './glows';
+import { momentOf } from './moments';
 import type { Sign } from './hall';
 
 /**
@@ -69,16 +72,20 @@ function unlit(o: THREE.Object3D): THREE.Object3D[] {
  * what is behind it the piece hides. Kept apart like this, a glow can add its light to the hall and hide nothing.
  */
 const FRAG = /* glsl */ `
-  uniform sampler2D tDay, tNight; uniform vec4 cDay, cNight, cDay2, cNight2; uniform float uL, uShow, uMix; varying vec2 vUv;
+  uniform sampler2D tDay, tNight; uniform vec4 cDay, cNight, cDay2, cNight2, sDay, sNight; uniform float uL, uShow, uMix; varying vec2 vUv;
+  ${FIGURES}
   // the colour of one picture, and in the fourth place how much it hides
   vec4 look(sampler2D t, vec4 c) { vec2 a = c.xy + vUv * c.zw; return vec4(texture2D(t, a).rgb, texture2D(t, a + vec2(c.z, 0.0)).g); }
   // one side of the piece, or two while the visitor passes from one to the next
-  vec4 seen(sampler2D t, vec4 c, vec4 c2) { vec4 one = look(t, c); if (uMix > 0.0) one = mix(one, look(t, c2), uMix); return one; }
+  vec4 seen(sampler2D t, vec4 c, vec4 c2, vec4 s, int ink) {
+    vec4 one = uFigures + uHands > 0 ? timed(t, c, s, 0, ink) : look(t, c);
+    return uMix > 0.0 ? mix(one, uFigures2 + uHands2 > 0 ? timed(t, c2, s, 1, ink) : look(t, c2), uMix) : one;
+  }
   void main() {
     vec4 px;
-    if (uL >= 1.0) px = seen(tDay, cDay, cDay2);
-    else if (uL <= 0.0) px = seen(tNight, cNight, cNight2);
-    else px = mix(seen(tNight, cNight, cNight2), seen(tDay, cDay, cDay2), uL);
+    if (uL >= 1.0) px = seen(tDay, cDay, cDay2, sDay, 0);
+    else if (uL <= 0.0) px = seen(tNight, cNight, cNight2, sNight, 2);
+    else px = mix(seen(tNight, cNight, cNight2, sNight, 2), seen(tDay, cDay, cDay2, sDay, 0), uL);
     gl_FragColor = px * uShow;
     #include <colorspace_fragment>
   }`;
@@ -97,6 +104,8 @@ interface Stand {
   /** Whether the picture now shown for day, and for night, is the piece's own file or a corner of the sheet. */
   own: { day: boolean; night: boolean };
   built?: Built;
+  /** The time and the sides its picture has the figures for. */
+  told?: string;
   /** Its swarms that have had no colours of their own so far. */
   plain?: THREE.InstancedMesh[];
   /** The model is being made, is on its block, or is on its way out. */
@@ -238,13 +247,18 @@ export class Stands {
     const [bc] = sheet(2, 2);
     this.blank = new THREE.CanvasTexture(bc);
     const plane = new THREE.PlaneGeometry(CARD.w, CARD.h), sunYaw = Math.atan2(o.sunward.x, o.sunward.z);
+    const none = Array.from({ length: MOST }, () => new THREE.Vector4());
+    const pair = () => [new THREE.Vector4(), new THREE.Vector4()], inks = (c?: Clock) => (c?.hands ? [...c.hands.ink.day, ...c.hands.ink.night] : [[], [], [], []]).map(([r = 0, g = 0, b = 0]) => new THREE.Vector3(r, g, b));
     this.stands = places.map((p, i) => {
       const anchor = new THREE.Group();
       anchor.position.set(p.x, 0, p.z); anchor.rotation.y = p.side < 0 ? 0 : Math.PI;
       this.models.add(anchor);
-      const corner = () => ({ value: new THREE.Vector4(0, 0, 0.5, 1) });
+      const corner = () => ({ value: new THREE.Vector4(0, 0, 0.5, 1) }), some = () => ({ value: clockOf(p.id) ? Array.from({ length: MOST }, () => new THREE.Vector4()) : none });
       const card = new THREE.Mesh(plane, new THREE.ShaderMaterial({
-        uniforms: { tDay: { value: this.blank }, tNight: { value: this.blank }, cDay: corner(), cNight: corner(), cDay2: corner(), cNight2: corner(), uMix: { value: 0 }, uL: this.uL, uShow: { value: 0 } },
+        uniforms: { tDay: { value: this.blank }, tNight: { value: this.blank }, cDay: corner(), cNight: corner(), cDay2: corner(), cNight2: corner(), uMix: { value: 0 }, uL: this.uL, uShow: { value: 0 },
+          sDay: { value: new THREE.Vector4() }, sNight: { value: new THREE.Vector4() }, uFigures: { value: 0 }, uFigures2: { value: 0 }, uCover: { value: clockOf(p.id)?.cover ? 1 : 0 }, uTo: some(), uFrom: some(), uTo2: some(), uFrom2: some(),
+          uHands: { value: 0 }, uHands2: { value: 0 }, uHand: { value: pair() }, uHand2: { value: pair() }, uWide: { value: new THREE.Vector2() }, uWide2: { value: new THREE.Vector2() }, uInk: { value: inks(clockOf(p.id)) },
+          uPaint: { value: Array.from({ length: 4 }, () => new THREE.Vector4(0, 0, 0, 0)) }, tSigns: { value: clockOf(p.id)?.sides[0]?.grid ? signs(this.told) : this.blank }, uGrid: { value: new THREE.Matrix3() }, uGrid2: { value: new THREE.Matrix3() }, uSign: { value: new THREE.Vector4() }, uSign2: { value: new THREE.Vector4() } },
         vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, premultipliedAlpha: true,
       }));
       card.position.set(p.x, CARD.y0 + CARD.h / 2, p.z); card.visible = false;
@@ -342,11 +356,32 @@ export class Stands {
    * The cover half lies beside it, one width to the right.
    */
   private corner(out: Cell, s: Stand, own: boolean, view: number): Cell {
-    const n = VIEWS.length;
+    const n = VIEWS.length, tall = own ? n * H + (clockOf(s.place.id)?.rows ?? 0) : (SHEET.rows * n * H) / SMALL, h = own ? H : H / SMALL;
     return own
-      ? out.set(0, 1 - (view + 1) / n, 0.5, 1 / n)
-      : out.set((s.no % SHEET.cols) / SHEET.cols, 1 - (view * SHEET.rows + Math.floor(s.no / SHEET.cols) + 1) / (SHEET.rows * n), 0.5 / SHEET.cols, 1 / (SHEET.rows * n));
+      ? out.set(0, 1 - ((view + 1) * h) / tall, 0.5, h / tall)
+      : out.set((s.no % SHEET.cols) / (SHEET.cols + BESIDE), 1 - ((view * SHEET.rows + Math.floor(s.no / SHEET.cols) + 1) * h) / tall, 0.5 / (SHEET.cols + BESIDE), h / tall);
   }
+  /** Where the figures of a clock lie in a picture: under its own three sides, or in the sheet of small ones in a column beside them all. */
+  private strip(out: Cell, s: Stand, own: boolean): void {
+    const c = clockOf(s.place.id);
+    if (!c?.rows) return;
+    if (own) { const tall = VIEWS.length * H + c.rows; out.set(0, 0, 1, c.rows / tall); return; }
+    const tall = (SHEET.rows * VIEWS.length * H) / SMALL, rows = c.rows / SMALL;
+    out.set(SHEET.cols / (SHEET.cols + BESIDE), 1 - (strips.get(s.place.id)! + rows) / tall, 1 / (SHEET.cols + BESIDE), rows / tall);
+  }
+  /** Put the time on a clock, on the sides of it that are seen. */
+  private time(s: Stand, first: number, second: number): void {
+    const c = clockOf(s.place.id), key = `${this.told}${first}${second}`;
+    if (!c || s.told === key) return;
+    s.told = key;
+    const u = s.card.material.uniforms;
+    u.uFigures.value = lay(c, first, this.told, u.uTo.value, u.uFrom.value); u.uFigures2.value = second === first ? 0 : lay(c, second, this.told, u.uTo2.value, u.uFrom2.value);
+    u.uHands.value = Number(point(c, first, this.told, u.uHand.value, u.uWide.value)); u.uHands2.value = Number(second !== first && point(c, second, this.told, u.uHand2.value, u.uWide2.value));
+    if (c.paint) (['day', 'night'] as const).forEach((when, i) => [first, second].forEach((view, k) => { const [r, g, b] = c.paint![when][view] ?? [0, 0, 0]; (u.uPaint.value as THREE.Vector4[])[i * 2 + k].set(r, g, b, 1); }));
+    if (c.sides[0]?.grid) { signs(this.told, u.tSigns.value as THREE.DataTexture); boarded(c, first, u.uGrid.value, u.uSign.value); if (second === first || !boarded(c, second, u.uGrid2.value, u.uSign2.value)) u.uSign2.value.set(0, 0, 0, 0); }
+  }
+  /** The time on the clocks that are photographs. */
+  private told = timeNow();
 
   /** Show the side of a piece that someone standing `turn` round from straight in front of it would see. */
   private face(s: Stand, turn: number): void {
@@ -357,6 +392,8 @@ export class Stands {
     this.corner(u.cDay.value as Cell, s, s.own.day, first); this.corner(u.cNight.value as Cell, s, s.own.night, first);
     this.corner(u.cDay2.value as Cell, s, s.own.day, second); this.corner(u.cNight2.value as Cell, s, s.own.night, second);
     u.uMix.value = second === first ? 0 : k;
+    this.strip(u.sDay.value as Cell, s, s.own.day); this.strip(u.sNight.value as Cell, s, s.own.night);
+    this.time(s, first, second);
   }
 
   /** Give a stand the best pictures there are for it now. */
@@ -407,7 +444,8 @@ export class Stands {
       if (this.gone || s.state !== 'making') return;
       const b = make();
       seat(b);
-      b.update?.({ t: 2.6, lights: this.uL.value, camera: this.camera });
+      const t = momentOf(s.place.id);
+      b.update?.({ t, lights: this.uL.value, camera: this.camera });
       const bringing = ownLamps(b.root);
       try {
         const built = this.withLamp(bringing, () => Promise.all([compiled(this.renderer, b.root, this.camera, this.scene), compileShadows(this.renderer, b.root, this.camera, this.scene)]));
@@ -418,7 +456,7 @@ export class Stands {
         if (s.place.id === 'camera-obscura' && !this.unseen) await rehearse(this.renderer, this.scene, this.scene, undefined, () => this.gone, true);
       } catch { /* the first frame builds the shaders instead */ }
       if (this.gone || s.state !== 'making') { shed(b.root); return; }
-      this.stand(s, { built: b, t: 2.6 }, !this.pictured(s) || this.unseen);
+      this.stand(s, { built: b, t }, !this.pictured(s) || this.unseen);
       fetchRest();
     } catch (err) {
       console.error('the model did not start for', s.place.id, err);
@@ -604,6 +642,9 @@ export class Stands {
     if (v.first[0] !== this.led) { this.led = v.first[0]; this.tick = 0; }
     if ((this.tick -= dt) <= 0) { this.tick = 0.25; this.choose(v.focus, v.first, v.hold); }
 
+    // the photographs keep time as well
+    const time = timeNow();
+    if (time.slice(0, 5) !== this.told.slice(0, 5)) { this.told = time; this.fresh = true; }
     let busy = this.busy;
     for (const s of this.stands) {
       const has = this.pictured(s), to = s.state === 'live' ? 0 : 1;
