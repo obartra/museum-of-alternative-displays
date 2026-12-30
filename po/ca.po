@@ -2742,6 +2742,30 @@ msgid "In memory of"
 msgstr "En record de"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "píxel"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "cintes"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "mirall"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "imatge"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3446,8 +3470,8 @@ msgstr "Algunes peces també tenen una franja anomenada «De l'arxiu». Conté f
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so."
-msgstr "Els models són simplificats i no estan fets a escala. Quan un model està ampliat o alentit, el text ho diu."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "Els models són simplificats. Una plaqueta indica la mida de la majoria: 1:1 és la mida real, 1:5 n'és una cinquena part, i ×10 davant d'una lent vol dir deu vegades més gran. Si hi ha una paraula davant del número, el número només val per a aquella part. Una figura vermella representa una persona d'1,70 metres. Les quatre sales on es pot entrar són a mida real. Qualsevol altre model sense plaqueta no està fet a escala. Quan un model està alentit, el text ho diu."
 
 #: interface
 #. About page.
@@ -4466,8 +4490,8 @@ msgstr "Té peces mòbils que es gasten i que cal mantenir a mà"
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.split-flap.look"
-msgid "Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second."
-msgstr "Mira des de dalt dins la caixa, que és oberta. A cada tambor, les lamel·les que esperen s'obren en ventall darrere les dues que tens de cara. Les dues últimes posicions compten els segons, o sigui que cada segon cau una lamel·la."
+msgid "Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left."
+msgstr "Prem el botó «Acosta't a les lamel·les» per mirar des de dalt dins la caixa oberta del rellotge que hi ha sobre el tauler. A cada tambor, les lamel·les que esperen s'obren en ventall darrere les dues que tens de cara. Les dues últimes posicions compten els segons, o sigui que cada segon cau una lamel·la. Al tauler de sota, les files canvien quan un tren ha marxat."
 
 #: hall-1/split-flap
 #. A short story about the piece, under the heading Worth knowing.
@@ -5348,8 +5372,8 @@ msgstr "Cada bateria només dona per a uns minuts de vol, i la flota necessita m
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "El model és una petita escena: un cel pintat al capvespre, una graella d'enlairament en un camp i 300 aeronaus. Escriuen l'hora dins d'un anell i després es reagrupen en una esfera que gira. Acosta-t'hi per veure que cada llum penja sota una petita aeronau de quatre rotors. Després apaga la llum del dia, perquè els espectacles de drons necessiten la foscor."
+msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
+msgstr "Aquí hi ha una aeronau a mida real i, al costat, tot l'espectacle en un model petit: una graella d'enlairament en un camp i 300 aeronaus. Escriuen l'hora dins d'un anell i després es reagrupen en una esfera que gira. Al model, cada aeronau és un punt de llum. A l'espectacle real, cada llum penja sota una aeronau com la gran, de quatre rotors. Després apaga la llum del dia i mira per les finestres: l'espectacle de debò vola allà fora."
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -7820,8 +7844,8 @@ msgstr "Els punts blaus excitats amb corrent encara es gasten massa aviat"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "Al davant hi ha un sol píxel, obert i ampliat molts milers de vegades. La llum blava puja des dels llums de la placa. Al pou de l'esquerra, els punts grans la tornen vermella. Al del mig, els punts petits la tornen verda. El pou de la dreta no té punts i deixa passar el blau. La barra de dalt mostra els tres colors barrejats, tal com els veu l'ull."
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "La lent mostra un sol píxel, obert i ampliat unes 3000 vegades. La llum blava puja des dels llums de la placa. Al pou de l'esquerra, els punts grans la tornen vermella. Al del mig, els punts petits la tornen verda. El pou de la dreta no té punts i deixa passar el blau. La barra de dalt mostra els tres colors barrejats, tal com els veu l'ull."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.
@@ -8354,8 +8378,8 @@ msgstr "No conserva res: la imatge només hi és mentre hi ha llum"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
-msgstr "El model és una cambra petita de taulons, ennegrida per dins. El forat és a la paret que mira cap a les finestres, i la paret del davant és un full de paper fi. S'hi veu la vista d'aquestes finestres, cap per avall: el cel a baix, la muntanya i la vila a dalt. Des de fora, el model no té el sostre ni la paret lateral més propera, perquè puguis mirar a dins. Prem el botó «Entra-hi» per veure la cambra tancada i fosca. A fora, un disc de llautó gira d'un forat petit a una lent i torna enrere: amb la lent la imatge és més clara i més nítida. Després apaga la llum del dia. La cambra no fa llum, i la imatge se'n va amb el dia. Només queden els llums de la vila, com a petits punts de llum. La lent gira fins al seu lloc i s'hi queda, perquè el forat petit deixaria passar massa poca llum seva."
+msgid "This is a dark room with a small hole in one wall. On the wall opposite lies the view outside, upside down: the sky at the bottom, the ground at the top. In the hall, that view is the hall itself. On the page of the piece it is the mountain and the town, and there the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only what gives its own light stays, such as the lamps of the town. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "Això és una cambra fosca amb un forat petit en una paret. A la paret del davant hi ha la vista de fora, cap per avall: el cel a baix, el terra a dalt. A la sala, aquesta vista és la sala mateixa. A la pàgina de la peça són la muntanya i la vila, i allà el model no té el sostre ni la paret lateral més propera, perquè puguis mirar a dins. Prem el botó «Entra-hi» per veure la cambra tancada i fosca. Un disc de llautó gira d'un forat petit a una lent i torna enrere: amb la lent la imatge és més clara i més nítida. Després apaga la llum del dia. La cambra no fa llum, i la imatge se'n va amb el dia. Només queda el que fa llum pròpia, com els llums de la vila. La lent gira fins al seu lloc i s'hi queda, perquè el forat petit deixaria passar massa poca llum seva."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -8408,8 +8432,8 @@ msgstr "Entra-hi"
 #: hall-4/camera-obscura
 #. Line shown while the visitor is at that place.
 msgctxt "piece.camera-obscura.view.inside.hint"
-msgid "The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above."
-msgstr "La cambra és tancada i fosca. La vista de les finestres és al paper cap per avall: el cel a baix, la vila a dalt."
+msgid "The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above."
+msgstr "La cambra és tancada i fosca. La vista de fora és a la paret cap per avall: el cel a baix, el terra a dalt."
 
 #: hall-4/camera-obscura
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8522,8 +8546,8 @@ msgstr "Depèn d'un intèrpret viu, i ha de competir amb la televisió i el víd
 #: hall-4/shadow-play
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. From the front you see only their shadows. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. By day the shadows are pale, so switch the daylight off. Then press the Go behind the screen button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "El model mostra una pantalla de tela en un bastidor de fusta, amb una làmpada d'oli penjada al darrere. Tres figures planes s'aguanten amb varetes entre la làmpada i la tela: un arbre, un cérvol i un ocell. Des de davant només en veus les ombres. L'arbre i el cérvol estan arrambats a la tela, i per això fan ombres nítides. L'ocell passa arran de la tela i després torna pel costat de la làmpada: la seva ombra es fa gran i tova, i el cérvol aixeca el cap. Fixa't com les vores tremolen amb la flama. De dia les ombres són pàl·lides, de manera que apaga la llum del dia. Després prem el botó «Ves darrere la pantalla» per veure les figures mateixes, calades i pintades. Cada minut l'iris es tanca, apareix un cartell en record de Lotte Reiniger, i s'hi representa un segon acte en cartró negre sota una llum blava, com les còpies virades de la seva època mostraven la nit."
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "El model mostra una pantalla de tela en un bastidor de fusta, amb una làmpada d'oli penjada al darrere. Tres figures planes s'aguanten amb varetes entre la làmpada i la tela: un arbre, un cérvol i un ocell. La resta de personatges espera en fileres a banda i banda, i el titellaire seu sota la làmpada. Des de davant només veus les ombres de les figures. L'arbre i el cérvol estan arrambats a la tela, i per això fan ombres nítides. L'ocell passa arran de la tela i després torna pel costat de la làmpada: la seva ombra es fa gran i tova, i el cérvol aixeca el cap. Fixa't com les vores tremolen amb la flama. Si la llum del dia fa pàl·lides les ombres, apaga-la. Després prem el botó «Seu al costat del titellaire» per veure les figures mateixes, calades i pintades. Cada minut l'iris es tanca, apareix un cartell en record de Lotte Reiniger, i s'hi representa un segon acte en cartró negre sota una llum blava, com les còpies virades de la seva època mostraven la nit."
 
 #: hall-4/shadow-play
 #. A short story about the piece, under the heading Worth knowing.
@@ -9764,8 +9788,8 @@ msgstr "No ha arribat a ser un producte com a pantalla"
 #: hall-4/scanning-fiber
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.scanning-fiber.look"
-msgid "The model is enlarged and slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
-msgstr "El model està ampliat i alentit molts milers de vegades, perquè es pugui seguir l'espiral. El punt pinta l'hora a la pantalla del davant, anell per anell."
+msgid "The lens shows the device at 80 times its real size. It is also slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
+msgstr "La lent mostra l'aparell 80 vegades més gran que la mida real. També està alentit molts milers de vegades, perquè es pugui seguir l'espiral. El punt pinta l'hora a la pantalla del davant, anell per anell."
 
 #: hall-4/scanning-fiber
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
@@ -11000,8 +11024,8 @@ msgstr "No és un holograma, encara que els concerts que el fan servir s'anunci�
 #: hall-6/peppers-ghost
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Whole piece button and look into the pit in front of the stage. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "Prem el botó «Asseu-te» per ocupar un seient entre el públic. Una figura pàl·lida camina per l'escenari, i la cadira es veu a través seu. Mou el cap: la figura no es mou de lloc, com fa una imatge de mirall autèntica, i s'acaba a la vora del vidre. Després prem el botó «Peça sencera» i mira dins el fossat de davant de l'escenari. La figura real és allà estirada, sota el vidre inclinat, banyada per la llum de calç, un llum d'escenari molt potent."
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "Prem el botó «Asseu-te» per ocupar un seient entre el públic. Una figura pàl·lida camina per l'escenari, i la cadira es veu a través seu. Mou el cap: la figura no es mou de lloc, com fa una imatge de mirall autèntica, i s'acaba a la vora del vidre. Després prem el botó «Mira dins del fossat». La figura real és allà estirada, sota el vidre inclinat, banyada per la llum de calç, un llum d'escenari molt potent."
 
 #: hall-6/peppers-ghost
 #. A short story about the piece, under the heading Worth knowing.
@@ -11990,8 +12014,8 @@ msgstr "Necessita làsers i òptica de precisió per a una imatge molt petita"
 #: hall-6/optical-trap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.optical-trap.look"
-msgid "Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
-msgstr "Busca el feix violeta que surt de la lent: reté la volva i es mou amb ella. La figura de colors és el camí que la volva acaba de recórrer. Apaga la llum del dia, perquè la figura es veu millor a les fosques."
+msgid "Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
+msgstr "Busca el feix violeta que surt de la lent petita de l'aparell: reté la volva i es mou amb ella. La figura de colors és el camí que la volva acaba de recórrer. Apaga la llum del dia, perquè la figura es veu millor a les fosques."
 
 #: hall-6/optical-trap
 #. A short story about the piece, under the heading Worth knowing.
@@ -13778,8 +13802,8 @@ msgstr "En la seva primera forma té un costat obert i no té sostre, i l'escena
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "La sala és oberta pel teu costat, com ho era la primera. A dins s'hi passeja un maniquí amb ulleres d'obturació, i la imatge es dibuixa per als seus ulls. Des d'aquí, les línies de l'escena es trenquen a les cantonades. Prem «Posa't on és el maniquí»: llavors la imatge es dibuixa per al teu ull, les cantonades desapareixen i l'escena es dreça dins la sala. Prem «Passa darrere la paret» per veure el projector i el mirall que en doblega el feix cap a la part posterior de la pantalla. El model només mostra el projector d'una paret."
+msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "La sala és oberta pel teu costat, com ho era la primera. A dins s'hi passeja un maniquí amb ulleres d'obturació, i la imatge es dibuixa per als seus ulls. Des d'aquí, les línies de l'escena es trenquen a les cantonades. Prem «Posa't on és el maniquí»: llavors la imatge es dibuixa per al teu ull, les cantonades desapareixen i l'escena es dreça dins la sala. Prem «Passa darrere la paret» per veure el projector i el mirall que en doblega el feix cap a la part posterior de la pantalla. Cada paret té el seu projector i el seu mirall, i una quarta parella il·lumina el terra."
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.

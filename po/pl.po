@@ -2739,6 +2739,30 @@ msgid "In memory of"
 msgstr "Pamięci"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "piksel"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "wstęgi"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "lusterko"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "obraz"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3443,8 +3467,8 @@ msgstr "Niektóre eksponaty mają też pasek Z archiwum. Są w nim prawdziwe fot
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so."
-msgstr "Modele są uproszczone i nie zachowują skali. Gdy model jest powiększony lub spowolniony, tekst o tym mówi."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "Modele są uproszczone. Mała tabliczka podaje wielkość większości z nich: 1:1 to wielkość naturalna, 1:5 to jej jedna piąta, a ×10 przed soczewką oznacza dziesięć razy większy. Jeśli przed liczbą stoi słowo, liczba dotyczy tylko tej części. Czerwona postać to człowiek o wzroście 1,70 metra. Cztery pomieszczenia, do których można wejść, mają naturalną wielkość. Każdy inny model bez tabliczki nie zachowuje skali. Gdy model jest spowolniony, tekst o tym mówi."
 
 #: interface
 #. About page.
@@ -4463,8 +4487,8 @@ msgstr "Ma ruchome części, które się zużywają i wymagają ręcznej konserw
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.split-flap.look"
-msgid "Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second."
-msgstr "Spójrz z góry do wnętrza otwartej obudowy. Na każdym bębnie czekające klapki rozkładają się wachlarzem za dwiema, które są zwrócone do ciebie. Dwa ostatnie miejsca liczą sekundy, więc co sekundę opada jedna klapka."
+msgid "Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left."
+msgstr "Naciśnij przycisk „Podejdź do klapek”, aby spojrzeć z góry do otwartej obudowy zegara nad tablicą. Na każdym bębnie czekające klapki rozkładają się wachlarzem za dwiema, które są zwrócone do ciebie. Dwa ostatnie miejsca liczą sekundy, więc co sekundę opada jedna klapka. Na tablicy poniżej wiersze zmieniają się, gdy pociąg odjedzie."
 
 #: hall-1/split-flap
 #. A short story about the piece, under the heading Worth knowing.
@@ -5345,8 +5369,8 @@ msgstr "Lot na jednej baterii trwa tylko minuty, a flota wymaga konserwacji"
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "Model to mała scena: malowane niebo o zmierzchu, siatka startowa na polu i 300 maszyn latających. Piszą godzinę wewnątrz pierścienia, a potem przegrupowują się w obracający się glob. Przybliż, aby zobaczyć, że każde światło wisi pod małą maszyną z czterema wirnikami. Potem wyłącz światło dzienne, bo pokazy dronów potrzebują ciemności."
+msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
+msgstr "Stoi tu jedna maszyna latająca naturalnej wielkości, a obok cały pokaz jako mały model: siatka startowa na polu i 300 maszyn. Piszą godzinę wewnątrz pierścienia, a potem przegrupowują się w obracający się glob. W modelu każda maszyna jest punktem światła. W prawdziwym pokazie każde światło wisi pod maszyną taką jak ta duża, z czterema wirnikami. Potem wyłącz światło dzienne i wyjrzyj przez okna: tam lata sam pokaz."
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -7817,8 +7841,8 @@ msgstr "Niebieskie kropki zasilane prądem wciąż zużywają się zbyt szybko"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "Z przodu jest jeden piksel, przecięty i powiększony wiele tysięcy razy. Niebieskie światło wznosi się z diod na płytce. W lewej komorze duże kropki zmieniają je na czerwone. W środkowej komorze małe kropki zmieniają je na zielone. W prawej komorze nie ma kropek i niebieskie światło przechodzi przez nią. Pasek na górze pokazuje trzy barwy zmieszane tak, jak widzi je oko."
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "Soczewka pokazuje jeden piksel, przecięty i powiększony około 3000 razy. Niebieskie światło wznosi się z diod na płytce. W lewej komorze duże kropki zmieniają je na czerwone. W środkowej komorze małe kropki zmieniają je na zielone. W prawej komorze nie ma kropek i niebieskie światło przechodzi przez nią. Pasek na górze pokazuje trzy barwy zmieszane tak, jak widzi je oko."
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.
@@ -8351,8 +8375,8 @@ msgstr "Niczego nie zachowuje: obraz istnieje tylko dopóty, dopóki jest świat
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
-msgstr "Model to mała komora z desek, poczerniona od środka. Otwór jest w ścianie zwróconej do okien, a przeciwległa ściana to arkusz cienkiego papieru. Widać na nim widok z tych okien, do góry nogami: niebo na dole, a góra i miasto nad nim. Z zewnątrz dach i bliższa ściana boczna są pominięte, żeby można było zajrzeć do środka. Naciśnij przycisk „Wejdź do środka”, by zobaczyć komorę zamkniętą i ciemną. Mosiężna tarcza na zewnątrz obraca się od małego otworu do soczewki i z powrotem: z soczewką obraz jest jaśniejszy i ostrzejszy. Potem wyłącz światło dzienne. Komora nie wytwarza światła, a obraz odchodzi razem z dniem. Zostają tylko światła miasta jako małe świetlne punkty. Soczewka obraca się na swoje miejsce i tam zostaje, bo mały otwór wpuściłby zbyt mało ich światła."
+msgid "This is a dark room with a small hole in one wall. On the wall opposite lies the view outside, upside down: the sky at the bottom, the ground at the top. In the hall, that view is the hall itself. On the page of the piece it is the mountain and the town, and there the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only what gives its own light stays, such as the lamps of the town. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "To ciemne pomieszczenie z małym otworem w jednej ścianie. Na przeciwległej ścianie widać świat na zewnątrz do góry nogami: niebo na dole, ziemia na górze. W sali jest to widok samej sali. Na stronie eksponatu są to góra i miasto, a dach i bliższa ściana boczna są tam pominięte, żeby można było zajrzeć do środka. Naciśnij przycisk „Wejdź do środka”, by zobaczyć komorę zamkniętą i ciemną. Mosiężna tarcza obraca się od małego otworu do soczewki i z powrotem: z soczewką obraz jest jaśniejszy i ostrzejszy. Potem wyłącz światło dzienne. Komora nie wytwarza światła, a obraz odchodzi razem z dniem. Zostaje tylko to, co samo świeci, na przykład światła miasta. Soczewka obraca się na swoje miejsce i tam zostaje, bo mały otwór wpuściłby zbyt mało ich światła."
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -8405,8 +8429,8 @@ msgstr "Wejdź do środka"
 #: hall-4/camera-obscura
 #. Line shown while the visitor is at that place.
 msgctxt "piece.camera-obscura.view.inside.hint"
-msgid "The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above."
-msgstr "Komora jest zamknięta i ciemna. Widok z okien leży na papierze do góry nogami: niebo na dole, miasto na górze."
+msgid "The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above."
+msgstr "Komora jest zamknięta i ciemna. Widok tego, co na zewnątrz, leży na ścianie do góry nogami: niebo na dole, ziemia na górze."
 
 #: hall-4/camera-obscura
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8519,8 +8543,8 @@ msgstr "Zależy od wykonawcy na żywo i musi konkurować o publiczność z telew
 #: hall-4/shadow-play
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. From the front you see only their shadows. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. By day the shadows are pale, so switch the daylight off. Then press the Go behind the screen button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "Model pokazuje płócienny ekran w drewnianej ramie, a za nim wiszącą lampę olejną. Trzy płaskie figury stoją na prętach między lampą a płótnem: drzewo, jeleń i ptak. Z przodu widzisz tylko ich cienie. Drzewo i jeleń są przyłożone do płótna, więc ich cienie są ostre. Ptak przelatuje blisko płótna, a potem wraca w stronę lampy: jego cień robi się duży i miękki, a jeleń podnosi głowę. Zobacz, jak krawędzie drżą razem z płomieniem. Za dnia cienie są blade, więc wyłącz światło dzienne. Potem naciśnij przycisk „Idź za ekran”, żeby zobaczyć same figury, ażurowe i malowane. Co minutę przesłona irysowa się zamyka, pojawia się plansza pamięci Lotte Reiniger, a drugi akt rozgrywa się w czarnym kartonie w niebieskim świetle, tak jak barwione kopie z jej czasów pokazywały noc."
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "Model pokazuje płócienny ekran w drewnianej ramie, a za nim wiszącą lampę olejną. Trzy płaskie figury stoją na prętach między lampą a płótnem: drzewo, jeleń i ptak. Pozostałe postacie czekają w rzędach po obu stronach, a lalkarz siedzi pod lampą. Z przodu widzisz tylko cienie figur. Drzewo i jeleń są przyłożone do płótna, więc ich cienie są ostre. Ptak przelatuje blisko płótna, a potem wraca w stronę lampy: jego cień robi się duży i miękki, a jeleń podnosi głowę. Zobacz, jak krawędzie drżą razem z płomieniem. Jeśli światło dzienne sprawia, że cienie są blade, wyłącz je. Potem naciśnij przycisk „Usiądź przy lalkarzu”, żeby zobaczyć same figury, ażurowe i malowane. Co minutę przesłona irysowa się zamyka, pojawia się plansza pamięci Lotte Reiniger, a drugi akt rozgrywa się w czarnym kartonie w niebieskim świetle, tak jak barwione kopie z jej czasów pokazywały noc."
 
 #: hall-4/shadow-play
 #. A short story about the piece, under the heading Worth knowing.
@@ -9761,8 +9785,8 @@ msgstr "Jako wyświetlacz nie stał się produktem"
 #: hall-4/scanning-fiber
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.scanning-fiber.look"
-msgid "The model is enlarged and slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
-msgstr "Model jest powiększony i spowolniony wiele tysięcy razy, żeby dało się śledzić spiralę. Punkt maluje godzinę na ekranie z przodu, pierścień po pierścieniu."
+msgid "The lens shows the device at 80 times its real size. It is also slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
+msgstr "Soczewka pokazuje urządzenie w 80-krotnym powiększeniu. Jest też spowolnione wiele tysięcy razy, żeby dało się śledzić spiralę. Punkt maluje godzinę na ekranie z przodu, pierścień po pierścieniu."
 
 #: hall-4/scanning-fiber
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
@@ -10997,8 +11021,8 @@ msgstr "Nie jest hologramem, choć koncerty, które go wykorzystują, reklamuje 
 #: hall-6/peppers-ghost
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Whole piece button and look into the pit in front of the stage. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "Naciśnij przycisk „Usiądź”, żeby zająć miejsce na widowni. Po scenie przechodzi blada postać, a przez nią widać krzesło. Porusz głową: postać zostaje na swoim miejscu, tak jak prawdziwe odbicie lustrzane, i kończy się na krawędzi szkła. Potem naciśnij przycisk „Cały eksponat” i zajrzyj do kanału przed sceną. Leży tam prawdziwa postać, oświetlona światłem wapiennym, czyli jasną lampą sceniczną, pod pochyloną szybą."
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "Naciśnij przycisk „Usiądź”, żeby zająć miejsce na widowni. Po scenie przechodzi blada postać, a przez nią widać krzesło. Porusz głową: postać zostaje na swoim miejscu, tak jak prawdziwe odbicie lustrzane, i kończy się na krawędzi szkła. Potem naciśnij przycisk „Zajrzyj do kanału”. Leży tam prawdziwa postać, oświetlona światłem wapiennym, czyli jasną lampą sceniczną, pod pochyloną szybą."
 
 #: hall-6/peppers-ghost
 #. A short story about the piece, under the heading Worth knowing.
@@ -11987,8 +12011,8 @@ msgstr "Potrzebuje laserów i precyzyjnej optyki dla bardzo małego obrazu"
 #: hall-6/optical-trap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.optical-trap.look"
-msgid "Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
-msgstr "Znajdź fioletową wiązkę wychodzącą z soczewki: to ona trzyma drobinę i porusza się razem z nią. Kolorowa figura to tor, który drobina właśnie przebyła. Wyłącz światło dzienne, bo figura najlepiej wygląda w ciemności."
+msgid "Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
+msgstr "Znajdź fioletową wiązkę wychodzącą z małej soczewki urządzenia: to ona trzyma drobinę i porusza się razem z nią. Kolorowa figura to tor, który drobina właśnie przebyła. Wyłącz światło dzienne, bo figura najlepiej wygląda w ciemności."
 
 #: hall-6/optical-trap
 #. A short story about the piece, under the heading Worth knowing.
@@ -13775,8 +13799,8 @@ msgstr "W pierwszej wersji ma jeden bok otwarty i nie ma sufitu, więc tam scena
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "Pomieszczenie jest otwarte od twojej strony, tak jak pierwsze. W środku chodzi manekin w okularach migawkowych, a obraz jest rysowany dla jego oczu. Stąd linie sceny łamią się w narożnikach. Naciśnij przycisk „Zajmij miejsce manekina”: wtedy obraz jest rysowany dla twojego oka, narożniki znikają, a scena stoi w pomieszczeniu. Zajdź za ścianę, aby zobaczyć projektor i lustro, które kieruje jego wiązkę na tył ekranu. Model pokazuje projektor tylko jednej ściany."
+msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "Pomieszczenie jest otwarte od twojej strony, tak jak pierwsze. W środku chodzi manekin w okularach migawkowych, a obraz jest rysowany dla jego oczu. Stąd linie sceny łamią się w narożnikach. Naciśnij przycisk „Zajmij miejsce manekina”: wtedy obraz jest rysowany dla twojego oka, narożniki znikają, a scena stoi w pomieszczeniu. Zajdź za ścianę, aby zobaczyć projektor i lustro, które kieruje jego wiązkę na tył ekranu. Każda ściana ma własny projektor i lustro, a czwarta para oświetla podłogę."
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.

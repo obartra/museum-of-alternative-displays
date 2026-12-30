@@ -14,7 +14,7 @@ export const h1: Piece[] = [
     ],
     good: ['Is as easy to read as print, even in full daylight and across a station hall', 'Holds its message with no power at all', 'Announces every change by its sound'],
     bad: ['Shows only what is printed on its flaps', 'Takes seconds, not milliseconds, to change a row', 'Has moving parts that wear and need maintenance by hand'],
-    look: 'Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second.',
+    look: 'Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left.',
     sources: [wiki('Split-flap_display'), wiki('Solari_di_Udine'), src('archive', 'Cifra 5 electro-mechanical clock, ADI Design Museum', 'https://www.adidesignmuseum.org/en/collection/cifra-5-electro-mechanical-clock/')],
   },
   {
@@ -105,7 +105,7 @@ export const h1: Piece[] = [
     ],
     good: ['Makes a picture hundreds of metres across with no screen and no structure', 'Is three-dimensional and visible from a whole city', 'Is quieter and cleaner than fireworks, which it has started to replace'],
     bad: ['Has very few pixels: the record show had 10,197', 'Rain and strong wind cancel the show', 'Flies for only minutes on each battery, and the fleet needs maintenance'],
-    look: 'The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark.',
+    look: 'One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there.',
     sources: [wiki('Drone_art', 'Drone art'), src('press', 'KMel Robotics Uses Vicon System for Live Robotic Light Show, Computer Graphics World (2012)', 'https://cgw.com/Press-Center/Web-Exclusives/2012/KMel-Robotics-Uses-Vicon-System-for-Live-Robotic.aspx'), src('maker', 'Meet your creator (2012), Memo Akten', 'https://www.memo.tv/?p=73172'), src('lab', 'Drone 100: A World Record with 100 Points, Ars Electronica', 'https://ars.electronica.art/aeblog/?p=20615')],
   },
   {

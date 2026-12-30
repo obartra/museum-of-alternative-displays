@@ -2737,6 +2737,30 @@ msgid "In memory of"
 msgstr "纪念"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "像素"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "微带"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "镜子"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "画面"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3441,8 +3465,8 @@ msgstr "有些展品还有一栏叫“档案资料”。里面是这项技术的
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so."
-msgstr "模型经过简化，也没有按实际比例制作。凡是放大或放慢了的地方，文字里都有说明。"
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "模型经过简化。多数模型有一块小牌标明大小：1:1是实物大小，1:5是实物的五分之一，透镜前的×10表示放大到十倍。数字前面有词的，倍数只适用于那个部分。红色人形代表一个身高1.70米的人。可以走进去的四个房间是实物大小。其他没有小牌的模型不按比例制作。凡是放慢了的地方，文字里都有说明。"
 
 #: interface
 #. About page.
@@ -4461,8 +4485,8 @@ msgstr "活动部件会磨损，需要人工维护"
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.split-flap.look"
-msgid "Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second."
-msgstr "从机箱敞开的顶部往下看。每个转鼓上，待用的页片在朝向你的那两片后面呈扇形散开。最后两个字位显示秒数，所以每秒都有一片页片翻落。"
+msgid "Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left."
+msgstr "按“凑近看页片”按钮，从上往下看显示牌上方那座时钟敞开的机箱。每个转鼓上，待用的页片在朝向你的那两片后面呈扇形散开。最后两个字位显示秒数，所以每秒都有一片页片翻落。下面的显示牌上，列车开走后各行就会更换。"
 
 #: hall-1/split-flap
 #. A short story about the piece, under the heading Worth knowing.
@@ -5343,8 +5367,8 @@ msgstr "每块电池只够飞几分钟，整个机队还需要维护"
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "模型是一个小场景：一片画出来的黄昏天空，空地上的起飞方阵，还有300架飞行器。它们先在一个圆环里写出时间，再重新编队，组成一个转动的球体。拉近看，每个光点都挂在一架四旋翼的小型飞行器下面。然后关掉日光，因为无人机表演需要黑夜。"
+msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
+msgstr "这里有一架实物大小的飞行器，旁边是整场表演的小模型：空地上的起飞方阵和300架飞行器。它们先在一个圆环里写出时间，再重新编队，组成一个转动的球体。在模型里，每架飞行器只是一个光点。在真正的表演中，每个光点都挂在一架四旋翼飞行器下面，和那架大的一样。然后关掉日光，看看窗外：真正大小的表演就在那里飞行。"
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -7815,8 +7839,8 @@ msgstr "用电流驱动的蓝色量子点，寿命仍然太短"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "前面是一个像素，剖开后放大了几千倍。蓝光从电路板上的灯升起。在左边的小格里，大的量子点把它变成红光；在中间的小格里，小的量子点把它变成绿光；右边的小格里没有量子点，蓝光直接穿过。顶上的横条显示三种颜色混合后眼睛看到的颜色。"
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "透镜里是一个像素，剖开后放大到约3000倍。蓝光从电路板上的灯升起。在左边的小格里，大的量子点把它变成红光；在中间的小格里，小的量子点把它变成绿光；右边的小格里没有量子点，蓝光直接穿过。顶上的横条显示三种颜色混合后眼睛看到的颜色。"
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.
@@ -8349,8 +8373,8 @@ msgstr "什么也留不住：光在，图像才在"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
-msgstr "模型是一间用木板钉成的小室，里面涂成黑色。小孔开在朝着窗户的那面墙上，对面的墙是一张薄纸。纸上是窗外的景色，上下颠倒：天空在下，山和小镇在上。从外面看时，模型去掉了屋顶和靠近你的那面侧墙，好让你看到里面。按“走进去”按钮，可以看到封闭而黑暗的小室。室外有一块黄铜圆盘，从小孔转到透镜，再转回来：用透镜时，图像更亮、更清晰。然后关掉日光。小室自己不发光，图像随着白天一起消失。只有小镇的灯火还留着，是些小小的光点。透镜会转到位并停在那里，因为小孔能放进来的灯光太少。"
+msgid "This is a dark room with a small hole in one wall. On the wall opposite lies the view outside, upside down: the sky at the bottom, the ground at the top. In the hall, that view is the hall itself. On the page of the piece it is the mountain and the town, and there the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only what gives its own light stays, such as the lamps of the town. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "这是一间黑暗的房间，一面墙上有个小孔。对面的墙上是外面的景色，上下颠倒：天空在下，地面在上。在展厅里，这景色就是展厅本身。在展品页面上，它是山和小镇，那里的模型去掉了屋顶和靠近你的那面侧墙，好让你看到里面。按“走进去”按钮，可以看到封闭而黑暗的小室。有一块黄铜圆盘，从小孔转到透镜，再转回来：用透镜时，图像更亮、更清晰。然后关掉日光。小室自己不发光，图像随着白天一起消失。只有自己发光的东西还留着，比如小镇的灯火。透镜会转到位并停在那里，因为小孔能放进来的灯光太少。"
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -8403,8 +8427,8 @@ msgstr "走进去"
 #: hall-4/camera-obscura
 #. Line shown while the visitor is at that place.
 msgctxt "piece.camera-obscura.view.inside.hint"
-msgid "The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above."
-msgstr "小室封闭而黑暗。窗外的景色上下颠倒地落在纸上：天空在下，小镇在上。"
+msgid "The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above."
+msgstr "小室封闭而黑暗。外面的景色上下颠倒地落在墙上：天空在下，地面在上。"
 
 #: hall-4/camera-obscura
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8517,8 +8541,8 @@ msgstr "离不开活生生的艺人，还要同电视和录像争夺观众"
 #: hall-4/shadow-play
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. From the front you see only their shadows. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. By day the shadows are pale, so switch the daylight off. Then press the Go behind the screen button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "模型里有一个木框，框上绷着布幕，幕后吊着一盏油灯。灯和布之间有三个装在杆上的扁平影人：一棵树、一头鹿和一只鸟。从正面只能看到它们的影子。树和鹿贴着布，所以影子清晰。鸟先贴着布飞过，然后从靠灯的一侧飞回来：它的影子变得又大又软，鹿也抬起了头。留意影子的边缘怎样随着火焰颤动。白天影子很淡，所以请关掉日光。然后按“绕到幕后”按钮，看看镂空并上色的影人本身。每过一分钟，光圈就会合上，出现一张纪念Lotte Reiniger的字幕卡，接着在蓝光下用黑卡纸演出第二幕，就像她那个时代的染色胶片表现夜晚那样。"
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "模型里有一个木框，框上绷着布幕，幕后吊着一盏油灯。灯和布之间有三个装在杆上的扁平影人：一棵树、一头鹿和一只鸟。其余的影人在两侧排队等候，操偶师坐在灯下。从正面只能看到影人的影子。树和鹿贴着布，所以影子清晰。鸟先贴着布飞过，然后从靠灯的一侧飞回来：它的影子变得又大又软，鹿也抬起了头。留意影子的边缘怎样随着火焰颤动。如果日光让影子变淡，就把日光关掉。然后按“坐在操偶师旁边”按钮，看看镂空并上色的影人本身。每过一分钟，光圈就会合上，出现一张纪念Lotte Reiniger的字幕卡，接着在蓝光下用黑卡纸演出第二幕，就像她那个时代的染色胶片表现夜晚那样。"
 
 #: hall-4/shadow-play
 #. A short story about the piece, under the heading Worth knowing.
@@ -9759,8 +9783,8 @@ msgstr "作为显示器始终没成为产品"
 #: hall-4/scanning-fiber
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.scanning-fiber.look"
-msgid "The model is enlarged and slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
-msgstr "为了让眼睛跟得上螺旋，模型放大并放慢了几千倍。光点在前面的屏幕上一圈一圈画出时间。"
+msgid "The lens shows the device at 80 times its real size. It is also slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
+msgstr "透镜里的装置放大到实物的80倍。为了让眼睛跟得上螺旋，它还放慢了几千倍。光点在前面的屏幕上一圈一圈画出时间。"
 
 #: hall-4/scanning-fiber
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
@@ -10995,8 +11019,8 @@ msgstr "它不是全息图，尽管用它的演唱会都宣传成“全息”"
 #: hall-6/peppers-ghost
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Whole piece button and look into the pit in front of the stage. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "按“入座”按钮，坐到观众席上。一个淡淡的人影在舞台上走动，椅子从它身上透了出来。动一动头：人影待在原处不动，和真正的镜像一样，而且到玻璃的边缘就没有了。然后按“全貌”按钮，往舞台前面的地坑里看。真正的人物就躺在那里，在倾斜的玻璃下面，被石灰灯照着，那是一种很亮的舞台灯。"
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "按“入座”按钮，坐到观众席上。一个淡淡的人影在舞台上走动，椅子从它身上透了出来。动一动头：人影待在原处不动，和真正的镜像一样，而且到玻璃的边缘就没有了。然后按“看进台坑”按钮。真正的人物就躺在那里，在倾斜的玻璃下面，被石灰灯照着，那是一种很亮的舞台灯。"
 
 #: hall-6/peppers-ghost
 #. A short story about the piece, under the heading Worth knowing.
@@ -11985,8 +12009,8 @@ msgstr "为了一幅很小的画面，要动用激光器和精密光学器件"
 #: hall-6/optical-trap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.optical-trap.look"
-msgid "Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
-msgstr "找到从透镜射出的那束紫色光：它抓着微粒，和微粒一起移动。那个彩色的图形，就是微粒刚刚走过的路径。关掉日光，因为图形在黑暗中最清楚。"
+msgid "Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
+msgstr "找到从装置的小透镜射出的那束紫色光：它抓着微粒，和微粒一起移动。那个彩色的图形，就是微粒刚刚走过的路径。关掉日光，因为图形在黑暗中最清楚。"
 
 #: hall-6/optical-trap
 #. A short story about the piece, under the heading Worth knowing.
@@ -13773,8 +13797,8 @@ msgstr "最初的形式有一面敞开，也没有天花板，场景到那里就
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "房间朝你这一面是敞开的，和最早的那个一样。一个戴着快门眼镜的人偶在里面走动，画面是按它的眼睛绘制的。从这里看，场景的线条在墙角处折断。按“站到人偶的位置”按钮：这时画面按你的眼睛绘制，墙角消失，场景立在房间里。按“绕到墙后”按钮，看看投影机和把光束折到屏幕背面的反射镜。模型只展示了一面墙的投影机。"
+msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "房间朝你这一面是敞开的，和最早的那个一样。一个戴着快门眼镜的人偶在里面走动，画面是按它的眼睛绘制的。从这里看，场景的线条在墙角处折断。按“站到人偶的位置”按钮：这时画面按你的眼睛绘制，墙角消失，场景立在房间里。按“绕到墙后”按钮，看看投影机和把光束折到屏幕背面的反射镜。每面墙都有自己的投影机和反射镜，第四组照亮地面。"
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.

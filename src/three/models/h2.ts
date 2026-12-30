@@ -1,5 +1,5 @@
 import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
-import { under, underItself } from '../lens';
+import { littlePanel, under, underItself } from '../lens';
 import { coloured, painted, realSize, toScale, type Paint } from '../scale';
 import { fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
@@ -1053,7 +1053,8 @@ export function vfd(): Built {
   }
   root.add(weld(M.steel(), ...metal), weld(M.plastic(0xffffff, 0.55), ...body));
   let shown = '';
-  return {
+  // a display module of this kind is 103 mm wide
+  return underItself({
     root, inDark: 'glows', glow: 0x58ffd8, view: [18, 8], zoom: 1.08, surface: s.canvas,
     views: { grid: { at: [-1.75, 1, 0.75], to: [-0.95, 0.78, 0], play: 0.3 } },
     update: ({ lights }) => {
@@ -1067,7 +1068,7 @@ export function vfd(): Built {
       s.ctx.shadowBlur = 0;
       s.tex.needsUpdate = true;
     },
-  };
+  }, { unit: 0.103 / 3.22, times: 10, centre: [0, 0.71, -0.3], reach: [1.62, 0.6], clear: true });
 }
 
 /** A coil of wire lying along x: `turns` turns of radius `r` over the length `len`. */
@@ -1377,7 +1378,8 @@ export function fed(): Built {
   const beams = new THREE.LineSegments(bg, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
   root.add(beams);
   let stamp = -1;
-  return {
+  // the tips stand closer together than anyone could see. What one sees of the thing is a small flat screen
+  return under({
     root, inDark: 'glows', glow: 0x9db8ff, view: [28, 20],
     // from the open side, low enough to see the tips in their wells at the cut edge, and up to the phosphor
     views: { phosphor: { at: [0.35, 1.95, 0.95], to: [0, 0.94, 0], fov: 36, play: 0.1 }, tips: { at: [1.8, 0.56, 0.55], to: [0.42, 0.3, 0], play: 0.35 } },
@@ -1397,7 +1399,7 @@ export function fed(): Built {
       }
       ph.tex.needsUpdate = true; bg.attributes.color.needsUpdate = true;
     },
-  };
+  }, { part: { name: 'pixel', times: 250 }, unit: 0.52, times: 1, real: littlePanel(0.11, 0.082, 'grey'), centre: [0, 0.52, 0], reach: [1.1, 0.64] });
 }
 
 /** Eggcrate: a matrix of ordinary lamps, each in its own cell of a baffle so its light does not spill. */

@@ -1,6 +1,6 @@
 import { G, M, Swarm, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
 import { realSize } from '../scale';
-import { under as seenUnder, underItself } from '../lens';
+import { under, under as seenUnder, underItself } from '../lens';
 import { breadboard, lens, screws, toggle, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -1563,7 +1563,8 @@ export function gratingLightValve(): Built {
   const out = { zero: zero.line.material as THREE.LineBasicMaterial, plus: plus.line.material as THREE.LineBasicMaterial, minus: minus.line.material as THREE.LineBasicMaterial };
   // A sweep latches its input. Columns ahead of the beam retain the previous pass.
   let previous = dots(now().hhmmss), current = previous, sweep = -1, lastColumn = -1;
-  return {
+  // the ribbons lie on a chip in its housing
+  return under({
     root, inDark: 'better', glow: 0x80ffab, view: [18, 16],
     views: {
       ribbons: { at: [X + 0.94, Y + 0.50, 1.06], to: [X, Y, Z + 0.26], fov: 42 },
@@ -1634,5 +1635,11 @@ export function gratingLightValve(): Built {
       diffTubeMat.uniforms.uOpacity.value = 0.24 + 0.18 * (1 - lights);
       scanFanMat.opacity = 0.16 + 0.22 * (1 - lights);
     },
-  };
+  }, { part: { name: 'ribbons', times: 2300 }, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0], reach: [1.36, 0.79] });
+}
+
+/** The chip with the ribbons as it leaves the factory: a flat housing with gold contacts, and in its window a strip that shines. */
+function ribbonChip(): THREE.Object3D {
+  const gold = G.merge([-1, 1].flatMap((s) => Array.from({ length: 9 }, (_, i) => new THREE.BoxGeometry(0.0016, 0.0006, 0.003).translate((i - 4) * 0.0034, 0.0008, s * 0.0105))));
+  return G.group(G.box(0.034, 0.003, 0.02, M.ceramic(), [0, 0.0015, 0], 0), new THREE.Mesh(gold, M.brass()), G.box(0.028, 0.0004, 0.007, M.black(), [0, 0.0032, 0], 0), G.box(0.025, 0.0004, 0.0016, M.chrome(), [0, 0.0035, 0], 0));
 }

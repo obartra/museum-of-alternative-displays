@@ -2742,6 +2742,30 @@ msgid "In memory of"
 msgstr "追悼"
 
 #: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.pixel"
+msgid "pixel"
+msgstr "画素"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.ribbons"
+msgid "ribbons"
+msgstr "リボン"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.mirror"
+msgid "mirror"
+msgstr "鏡"
+
+#: interface
+#. One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.
+msgctxt "ui.stage.part.picture"
+msgid "picture"
+msgstr "映像"
+
+#: interface
 #. The 3D viewer of a piece.
 msgctxt "ui.stage.home"
 msgid "Whole piece"
@@ -3446,8 +3470,8 @@ msgstr "一部の展示品には「アーカイブから」という欄もあり
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified and not to scale. Where a model is enlarged or slowed down, the text says so."
-msgstr "モデルは簡略化してあり、縮尺も正確ではありません。拡大したり遅くしたりしている場合は、本文にそう書いています。"
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "モデルは簡略化してあります。多くには大きさを示す小さな札が付いています。1:1は実物大、1:5は実物の5分の1、レンズの前の×10は10倍の大きさです。数字の前に言葉があるときは、その部分だけの倍率です。赤い人形は身長1.70メートルの人を表します。中に入れる四つの部屋は実物大です。それ以外の札のないモデルは縮尺が正確ではありません。遅くしてある場合は、本文にそう書いています。"
 
 #: interface
 #. About page.
@@ -4466,8 +4490,8 @@ msgstr "すり減る可動部品があり、手作業の保守が必要"
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.split-flap.look"
-msgid "Look down into the open top of the case. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second."
-msgstr "上が開いているケースを、上からのぞき込んでください。どのドラムでも、こちらを向いた二枚の後ろに、出番を待つフラップが扇のように広がっています。右端の二つの位置は秒を数えているので、一秒ごとにフラップが一枚倒れます。"
+msgid "Press the Go close to the leaves button to look down into the open top of the clock above the board. On each drum, the waiting flaps fan out behind the two that face you. The last two positions count seconds, so one flap falls every second. On the board below, the rows change when a train has left."
+msgstr "「フラップに近づく」ボタンを押すと、発車標の上にある時計の、開いたケースを上からのぞき込めます。どのドラムでも、こちらを向いた二枚の後ろに、出番を待つフラップが扇のように広がっています。右端の二つの位置は秒を数えているので、一秒ごとにフラップが一枚倒れます。下の発車標では、列車が出ると行が変わります。"
 
 #: hall-1/split-flap
 #. A short story about the piece, under the heading Worth knowing.
@@ -5348,8 +5372,8 @@ msgstr "一回の充電で飛べるのは数分だけで、機体の群れには
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "The model is a small scene: a painted sky at dusk, a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. Zoom in to see that each light hangs under a small aircraft with four rotors. Then switch the daylight off, because drone shows need the dark."
-msgstr "モデルは小さな情景です。夕暮れの空の絵、野原に並んだ離陸用の格子、そして300機の機体。機体は輪の中に時刻を描き、それから回る地球の形に並び替わります。拡大すると、一つひとつの光が、回転翼が四つある小さな機体の下に付いているのが分かります。それから日光を消してください。ドローンショーには暗さが必要です。"
+msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
+msgstr "ここには実物大の機体が一機あり、その横にショー全体の小さな模型があります。野原に並んだ離陸用の格子と、300機の機体です。機体は輪の中に時刻を描き、それから回る地球の形に並び替わります。模型の中では、機体は一つひとつが光の点です。本物のショーでは、どの光も、大きい機体と同じ、回転翼が四つある機体の下に付いています。それから日光を消して、窓の外を見てください。そこを本物の大きさのショーが飛んでいます。"
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -7820,8 +7844,8 @@ msgstr "電流で光らせる青のドットは、まだ寿命が短すぎる"
 #: hall-3/quantum-dot
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.quantum-dot.look"
-msgid "In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
-msgstr "手前にあるのは、切り開いて何千倍にも拡大した一つの画素です。基板のランプから青い光が上っていきます。左のくぼみでは、大きなドットがそれを赤に変えます。真ん中のくぼみでは、小さなドットが緑に変えます。右のくぼみにはドットがなく、青がそのまま通ります。上のバーは、三つの色が混ざって目に見える色を示しています。"
+msgid "The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them."
+msgstr "レンズの中に見えるのは、切り開いて約3000倍に拡大した一つの画素です。基板のランプから青い光が上っていきます。左のくぼみでは、大きなドットがそれを赤に変えます。真ん中のくぼみでは、小さなドットが緑に変えます。右のくぼみにはドットがなく、青がそのまま通ります。上のバーは、三つの色が混ざって目に見える色を示しています。"
 
 #: hall-3/quantum-dot
 #. A short story about the piece, under the heading Worth knowing.
@@ -8354,8 +8378,8 @@ msgstr "何も残らない。像は光があるあいだだけそこにある"
 #: hall-4/camera-obscura
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.camera-obscura.look"
-msgid "The model is a small chamber of boards, blackened inside. The hole is in the wall that faces the windows, and the wall opposite is a sheet of thin paper. On it is the view from those windows, upside down: the sky at the bottom, the mountain and the town above. From outside, the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc outside turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only the lamps of the town stay, as small points of light. The lens turns into place and stays there, because the small hole would let in too little of their light."
-msgstr "モデルは板でできた小さな部屋で、内側は黒く塗ってあります。穴は窓に向いた壁にあり、向かいの壁は一枚の薄い紙です。その紙に、窓からの眺めが上下さかさまに映っています。空が下、山と町が上です。外から見るときは、中をのぞけるように、屋根と手前の側壁を外してあります。「中に入る」ボタンを押すと、閉じた暗い部屋を見ることができます。外側では、真鍮の円板が小さな穴からレンズへ、またもとへと回ります。レンズのときは像が明るく、くっきりします。それから日光を消してください。この部屋は光を出さないので、像は昼の光と一緒に消えます。残るのは、小さな光の点になった町の灯りだけです。夜はレンズが穴の位置まで回って、そのまま止まります。小さな穴では、灯りの光がわずかしか入らないからです。"
+msgid "This is a dark room with a small hole in one wall. On the wall opposite lies the view outside, upside down: the sky at the bottom, the ground at the top. In the hall, that view is the hall itself. On the page of the piece it is the mountain and the town, and there the roof and the nearer side wall are left off so that you can look in. Press the Step inside button to see the chamber closed and dark. A brass disc turns from a small hole to a lens and back: with the lens the picture is brighter and sharper. Then switch the daylight off. The chamber makes no light, and the picture goes with the day. Only what gives its own light stays, such as the lamps of the town. The lens turns into place and stays there, because the small hole would let in too little of their light."
+msgstr "これは、一つの壁に小さな穴を開けた暗い部屋です。向かいの壁に、外の眺めが上下さかさまに映っています。空が下、地面が上です。展示室では、その眺めは展示室そのものです。作品のページでは山と町で、中をのぞけるように、屋根と手前の側壁を外してあります。「中に入る」ボタンを押すと、閉じた暗い部屋を見ることができます。真鍮の円板が小さな穴からレンズへ、またもとへと回ります。レンズのときは像が明るく、くっきりします。それから日光を消してください。この部屋は光を出さないので、像は昼の光と一緒に消えます。残るのは、町の灯りのように自分で光るものだけです。夜はレンズが穴の位置まで回って、そのまま止まります。小さな穴では、灯りの光がわずかしか入らないからです。"
 
 #: hall-4/camera-obscura
 #. A short story about the piece, under the heading Worth knowing.
@@ -8408,8 +8432,8 @@ msgstr "中に入る"
 #: hall-4/camera-obscura
 #. Line shown while the visitor is at that place.
 msgctxt "piece.camera-obscura.view.inside.hint"
-msgid "The chamber is closed and dark. The view from the windows lies on the paper upside down: sky below, town above."
-msgstr "部屋は閉じていて暗く、窓からの眺めが紙の上にさかさまに映っています。空が下、町が上です。"
+msgid "The chamber is closed and dark. The view outside lies on the wall upside down: sky below, ground above."
+msgstr "部屋は閉じていて暗く、外の眺めが壁の上にさかさまに映っています。空が下、地面が上です。"
 
 #: hall-4/camera-obscura
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8522,8 +8546,8 @@ msgstr "生身の演者がいなければ成り立たず、テレビやビデオ
 #: hall-4/shadow-play
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.shadow-play.look"
-msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. From the front you see only their shadows. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. By day the shadows are pale, so switch the daylight off. Then press the Go behind the screen button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
-msgstr "モデルは、木の枠に張った布の幕と、そのうしろに吊るした油のランプを見せています。ランプと布のあいだに、棒のついた平たい人形が三つあります。木と鹿と鳥です。正面からは影しか見えません。木と鹿は布にぴったりつけてあるので、影はくっきりしています。鳥は布のすぐそばを通り過ぎ、それからランプの側を通って戻ってきます。すると鳥の影は大きく、やわらかくなり、鹿が頭を上げます。影の縁が炎と一緒にふるえるのを見てください。昼は影が薄いので、日光を消してください。それから「幕の裏へ回る」ボタンを押すと、透かし彫りと彩色をほどこした人形そのものが見えます。1分ごとにアイリスが閉じ、Lotte Reinigerを偲ぶタイトルカードが現れ、青い光の下で黒いボール紙の第二幕が演じられます。彼女の時代の着色フィルムは、夜をそう見せていました。"
+msgid "The model shows a cloth screen in a wooden frame, with an oil lamp hanging behind it. Three flat figures stand on rods between the lamp and the cloth: a tree, a deer and a bird. The rest of the cast waits in rows at both sides, and the puppeteer sits under the lamp. From the front you see only the shadows of the figures. The tree and the deer are held against the cloth, so their shadows are sharp. The bird passes close to the cloth, then comes back out by the lamp: its shadow grows large and soft, and the deer lifts its head. Watch the edges tremble with the flame. If daylight makes the shadows pale, switch it off. Then press the Sit by the puppeteer button to see the figures themselves, pierced and painted. Each minute the iris closes, a title card in memory of Lotte Reiniger appears, and a second act plays in black card under blue light, as the tinted prints of her time showed night."
+msgstr "モデルは、木の枠に張った布の幕と、そのうしろに吊るした油のランプを見せています。ランプと布のあいだに、棒のついた平たい人形が三つあります。木と鹿と鳥です。ほかの人形は両側に列をつくって出番を待ち、人形遣いはランプの下に座っています。正面からは人形の影しか見えません。木と鹿は布にぴったりつけてあるので、影はくっきりしています。鳥は布のすぐそばを通り過ぎ、それからランプの側を通って戻ってきます。すると鳥の影は大きく、やわらかくなり、鹿が頭を上げます。影の縁が炎と一緒にふるえるのを見てください。日光で影が薄いときは、日光を消してください。それから「人形遣いの側に座る」ボタンを押すと、透かし彫りと彩色をほどこした人形そのものが見えます。1分ごとにアイリスが閉じ、Lotte Reinigerを偲ぶタイトルカードが現れ、青い光の下で黒いボール紙の第二幕が演じられます。彼女の時代の着色フィルムは、夜をそう見せていました。"
 
 #: hall-4/shadow-play
 #. A short story about the piece, under the heading Worth knowing.
@@ -9764,8 +9788,8 @@ msgstr "ディスプレイとしては製品になっていない"
 #: hall-4/scanning-fiber
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.scanning-fiber.look"
-msgid "The model is enlarged and slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
-msgstr "渦巻きを目で追えるよう、模型は拡大し、何千倍も遅くしてあります。光の点が前の幕に、輪をひとつずつ重ねて時刻を描きます。"
+msgid "The lens shows the device at 80 times its real size. It is also slowed down many thousands of times, so that the spiral can be followed. The spot paints the time on the screen in front, one ring at a time."
+msgstr "レンズの中の装置は実物の80倍の大きさです。渦巻きを目で追えるよう、何千倍も遅くしてあります。光の点が前の幕に、輪をひとつずつ重ねて時刻を描きます。"
 
 #: hall-4/scanning-fiber
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
@@ -11000,8 +11024,8 @@ msgstr "これを使うコンサートはホログラムと宣伝されるが、
 #: hall-6/peppers-ghost
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.peppers-ghost.look"
-msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Whole piece button and look into the pit in front of the stage. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "「席に着く」ボタンを押すと、客席に座れます。青白い人物が舞台を歩き、その体ごしに椅子が透けて見えます。頭を動かしてみてください。人物は本物の鏡像と同じように位置を変えず、ガラスの縁で途切れます。それから「全体」ボタンを押して、舞台の前の奈落をのぞいてください。本物の人物は、傾いたガラスの下で、ライムライトという明るい舞台照明を浴びて横たわっています。"
+msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
+msgstr "「席に着く」ボタンを押すと、客席に座れます。青白い人物が舞台を歩き、その体ごしに椅子が透けて見えます。頭を動かしてみてください。人物は本物の鏡像と同じように位置を変えず、ガラスの縁で途切れます。それから「奈落をのぞく」ボタンを押してください。本物の人物は、傾いたガラスの下で、ライムライトという明るい舞台照明を浴びて横たわっています。"
 
 #: hall-6/peppers-ghost
 #. A short story about the piece, under the heading Worth knowing.
@@ -11990,8 +12014,8 @@ msgstr "ごく小さな映像のために、レーザーと精密な光学系が
 #: hall-6/optical-trap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.optical-trap.look"
-msgid "Find the violet beam from the lens: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
-msgstr "レンズから出ている紫のビームを見つけてください。これが粒を捕まえ、粒と一緒に動いています。色のついた図形は、粒がたったいま通った道筋です。図形は暗いほうがよく見えるので、日光を消してください。"
+msgid "Find the violet beam from the small lens of the device: it holds the speck and moves with it. The coloured figure is the path that the speck has just travelled. Switch the daylight off, because the figure shows best in the dark."
+msgstr "装置の小さなレンズから出ている紫のビームを見つけてください。これが粒を捕まえ、粒と一緒に動いています。色のついた図形は、粒がたったいま通った道筋です。図形は暗いほうがよく見えるので、日光を消してください。"
 
 #: hall-6/optical-trap
 #. A short story about the piece, under the heading Worth knowing.
@@ -13778,8 +13802,8 @@ msgstr "最初の形では一方の側が開いていて天井もなく、情景
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. The model shows the projector of one wall only."
-msgstr "部屋は、最初の部屋と同じく、手前が開いています。シャッターメガネをかけた人形が中を歩きまわり、絵はその人形の目に合わせて描かれます。ここからだと、情景の線は角で折れて見えます。「人形の位置に立つ」ボタンを押してください。すると絵は見る人の目に合わせて描かれ、角が消えて、情景が部屋の中に立ち上がります。「壁の裏に回る」ボタンを押すと、プロジェクターと、そのビームを画面の裏へ折り返す鏡が見えます。モデルが見せているのは、一つの壁のプロジェクターだけです。"
+msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "部屋は、最初の部屋と同じく、手前が開いています。シャッターメガネをかけた人形が中を歩きまわり、絵はその人形の目に合わせて描かれます。ここからだと、情景の線は角で折れて見えます。「人形の位置に立つ」ボタンを押してください。すると絵は見る人の目に合わせて描かれ、角が消えて、情景が部屋の中に立ち上がります。「壁の裏に回る」ボタンを押すと、プロジェクターと、そのビームを画面の裏へ折り返す鏡が見えます。どの壁にもそれぞれプロジェクターと鏡があり、四つ目の組が床を照らします。"
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.

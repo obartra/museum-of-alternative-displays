@@ -59,7 +59,7 @@ export const h3: Piece[] = [
     ],
     good: ['Gives very pure red, green and blue, and so a wide range of colours', 'One material makes several colours, and only the size of the crystal changes', 'Turns blue light into another colour, where a colour filter would throw most of the light away'],
     bad: ['The dots with the purest colours long depended on cadmium, a toxic metal', 'Air and moisture damage the dots, so they have to be sealed in', 'Blue dots driven by a current still wear out too quickly'],
-    look: 'In front is one pixel, cut open and enlarged many thousands of times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them.',
+    look: 'The lens shows one pixel, cut open and enlarged about 3000 times. Blue light rises from the lamps on the board. In the left well, large dots turn it red. In the middle well, small dots turn it green. The right well has no dots, and the blue passes through. The bar on top shows the three colours mixed, as the eye sees them.',
     sources: [src('paper', 'Colvin, Schlamp and Alivisatos, Nature (1994)', 'https://doi.org/10.1038/370354a0'), src('archive', 'The Nobel Prize in Chemistry 2023, press release', 'https://www.nobelprize.org/prizes/chemistry/2023/press-release/'), wiki('Quantum_dot_display', 'Quantum dot display')],
   },
   {

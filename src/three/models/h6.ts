@@ -551,7 +551,8 @@ export function opticalTrap(): Built {
   b0.aim([-0.26, Y, 0], [0.25, Y, 0]);
   root.add(trail.points, speck, b0.line, b1.line);
   fuse(root);
-  return {
+  // the figures drawn so far are a centimetre across, far smaller than what draws them
+  return underItself({
     root, views: { speck: { at: [1.1, 1.6, 1.5], to: [0.25, 1.5, 0], fov: 32 } }, inDark: 'better', glow: 0xb090ff, view: [26, 12],
     update: ({ t }) => {
       const ph = (t * 0.35) % 1;
@@ -560,7 +561,7 @@ export function opticalTrap(): Built {
       speck.position.set(p[0], p[1], p[2]);
       b1.aim([0.25, 0.78, 0], p);
     },
-  };
+  }, { part: { name: 'picture', times: 33 }, unit: 0.15, times: 3.1, centre: [0, 0.8, 0], reach: [1.15, 0.7], clear: true, less: { of: trail.points, at: [0.25, 1.36, 0], by: 0.094 } });
 }
 
 /** Acoustic levitation display: ultrasound from two arrays holds a bead in the air and throws it around a figure. */
@@ -702,7 +703,8 @@ export function laserPlasma(): Built {
   root.add(vox.points, c1.line, c2.line, flash);
   fuse(root);
   const spin = new THREE.Matrix4(), p = new THREE.Vector3();
-  return {
+  // the figure is a few millimetres across, far smaller than what draws it
+  return underItself({
     root, views: { points: { at: [1.6, 1.75, 1.5], to: [0.48, 1.32, 0], fov: 28 } }, inDark: 'better', glow: 0xa8c8ff, view: [24, 10],
     update: ({ t }) => {
       vox.points.rotation.y = t * 0.4; vox.points.position.set(0.48 - 0.48 * Math.cos(t * 0.4), 0, 0.48 * Math.sin(t * 0.4));
@@ -715,7 +717,7 @@ export function laserPlasma(): Built {
       flash.position.set(p.x + 0.48, p.y, p.z);
       c1.aim([0.32, 0.66, 0], [p.x + 0.48, p.y, p.z]); c2.aim([0.64, 0.66, 0], [p.x + 0.48, p.y, p.z]);
     },
-  };
+  }, { part: { name: 'picture', times: 110 }, unit: 0.15, times: 3.1, centre: [0, 0.76, 0], reach: [1.17, 0.6], clear: true, less: { of: vox.points, at: [0.48, 1.32, 0], by: 0.028 } }, [vox.points]);
 }
 
 /**

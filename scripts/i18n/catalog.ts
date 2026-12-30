@@ -54,6 +54,7 @@ const UI_NOTE: [RegExp, string][] = [
   [/^switch\./, 'Switch at the top that turns day into night in the halls.'], [/^lang\./, 'Language menu.'], [/^foot\./, 'Foot of the page.'],
   [/^keys\./, 'List of keyboard shortcuts.'], [/^entrance\./, 'Entrance page.'], [/^board\./, 'Board at the entrance that lists the halls.'],
   [/^hall\./, 'Page of a hall.'], [/^pager\./, 'Links to the page before and the page after.'], [/^tile\./, 'Tile of a piece in a hall.'],
+  [/^stage\.part\./, 'One word on a small brass plate, before a number, as in "pixel ×250": the part of the model that is seen so many times larger. The mirror is a tiny one on springs, the picture is one drawn in the air by a laser. At most 12 characters.'],
   [/^stage\./, 'The 3D viewer of a piece.'], [/^card\./, 'Table of facts on the page of a piece.'], [/^piece\./, 'Headings on the page of a piece.'],
   [/^people\./, 'People page.'], [/^archive\./, 'Archive pictures and films.'], [/^depot\./, 'Index page and its filters.'],
   [/^about\./, 'About page.'], [/^walk\./, 'The walk through the halls in 3D.'], [/^trail\./, 'A trail is a route through the halls.'],
