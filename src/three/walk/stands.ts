@@ -108,6 +108,8 @@ const FRAG = /* glsl */ `
     else if (uL <= 0.0) px = seen(tNight, cNight, cNight2, sNight, 2);
     else px = mix(seen(tNight, cNight, cNight2, sNight, 2), seen(tDay, cDay, cDay2, sDay, 0), uL);
     if (max(px.a, max(px.r, max(px.g, px.b))) < 0.015) discard;
+    // how much is hidden was measured as the screen shows it, and is laid on as the screen shows it
+    px.a = sRGBTransferOETF(vec4(px.a)).r;
     gl_FragColor = px * uShow * (vOver > 0.5 ? uMix : uPlain > 0.5 ? 1.0 - uMix : 1.0);
     #include <colorspace_fragment>
   }`;

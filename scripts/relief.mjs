@@ -13,7 +13,7 @@ function shape(d, w, h, card, most) {
   // the edge of a piece is drawn by its photograph, which is finer than any shape: the shape goes a little further
   let now = d; for (let k = 0; k < 3; k++) { const next = Float32Array.from(now); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; if (!Number.isNaN(now[i])) continue; let near = Infinity; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + a, Y = y + b; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const v = now[Y * w + X]; if (v < near) near = v; } if (near < Infinity) next[i] = near; } now = next; }
   const pos = [], uv = [], put = (x, y) => { const i = y * w + x; if (at[i] < 0) { at[i] = uv.length / 2; const u = (x + 0.5) / w, v = (y + 0.5) / h, k = (card.back + now[i]) / card.back; pos.push((u - 0.5) * card.w * k, (card.low + v * card.h) * k, now[i]); uv.push(u, v); } return at[i]; };
-  const idx = [], jump = 9 * dot, flat = (...i) => { let lo = Infinity, hi = -Infinity; for (const k of i) { const v = now[k]; if (Number.isNaN(v)) return false; lo = Math.min(lo, v); hi = Math.max(hi, v); } return hi - lo < jump; };
+  const idx = [], jump = 20 * dot, flat = (...i) => { let lo = Infinity, hi = -Infinity; for (const k of i) { const v = now[k]; if (Number.isNaN(v)) return false; lo = Math.min(lo, v); hi = Math.max(hi, v); } return hi - lo < jump; };
   for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) {
     const a = y * w + x, b = a + 1, c = a + w, e = c + 1;
     if (flat(a, b, e)) idx.push(put(x, y), put(x + 1, y), put(x + 1, y + 1)); if (flat(a, e, c)) idx.push(put(x, y), put(x + 1, y + 1), put(x, y + 1));
@@ -35,8 +35,8 @@ export async function relief({ depth, w, h, card, glass }) {
   await M.ready; M.useExperimentalFeatures = true;
   const mm = new Int16Array(new Uint8Array(Buffer.from(depth, 'base64')).buffer), n = w * h, V = [], lots = { fills: [], sides: [], front: [] };
   const of = (view) => Float32Array.from({ length: n }, (_, i) => { const x = mm[view * n + i]; return x === -32768 ? NaN : x / 1000; }), ahead = of(0);
-  // how far away the eye in front sees something at this place of a side, or at its neighbours: the furthest of them, and nothing at all as further still
-  const seen = (x, y) => { let far = -Infinity; for (const a of [-3, 0, 3]) for (const b of [-3, 0, 3]) { const X = Math.min(w - 1, Math.max(0, x + a)), Y = Math.min(h - 1, Math.max(0, y + b)), v = ahead[Y * w + X]; far = Math.max(far, Number.isNaN(v) ? 99 : v > 25 ? -99 : v > 5 ? 0 : v); } return far; };
+  // how far away the eye in front sees something at this place of a side, or at its neighbours: the nearest of them, and nothing at all as very far
+  const seen = (x, y) => { let far = Infinity; for (const a of [-3, 0, 3]) for (const b of [-3, 0, 3]) { const X = Math.min(w - 1, Math.max(0, x + a)), Y = Math.min(h - 1, Math.max(0, y + b)), v = ahead[Y * w + X]; far = Math.min(far, Number.isNaN(v) ? 99 : v > 25 ? -99 : v > 5 ? 0 : v); } return far; };
   for (const view of [1, 2, 0]) {
     const all = of(view), turn = [0, 72, -72][view] * Math.PI / 180, kinds = [all.map((x) => (x > 25 ? 0 : x > 5 ? NaN : x))];
     // through the glass one sees the thing, and round it what lies far behind: that is as flat as it looks

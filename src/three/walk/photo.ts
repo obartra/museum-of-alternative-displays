@@ -326,7 +326,10 @@ export async function measure(id: string): Promise<{ depth: string; w: number; h
       };
       // what is written on a clear pane is where the pane is
       const written: THREE.Material[] = []; b.root.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat() as THREE.MeshBasicMaterial[]) if (m.transparent && !m.depthWrite && (m.map || m.userData.wall) && m.blending === THREE.NormalBlending && !m.alphaTest) { m.depthWrite = true; m.alphaTest = m.userData.wall ? 0 : 0.3; m.needsUpdate = true; written.push(m); } });
+      // and what is seen only through an opening, as the scene in a hologram, lies in the opening
+      const inside: THREE.Object3D[] = []; b.root.traverse((o) => { const m = [(o as THREE.Mesh).material ?? []].flat()[0] as THREE.Material | undefined; if (m?.stencilWrite && m.stencilFunc === THREE.EqualStencilFunc && o.visible) { o.visible = false; inside.push(o); } });
       const all = lights(depth()); for (const m of written) { m.depthWrite = false; m.alphaTest = 0; m.needsUpdate = true; }
+      for (const o of inside) o.visible = true;
       if (inGlass) {
         const panes: THREE.Object3D[] = []; b.root.traverse((o) => { if (((o as THREE.Mesh).material as THREE.ShaderMaterial | undefined)?.uniforms?.tSeen && o.visible) panes.push(o); });
         { const m = panes[0].matrixWorld, c = new THREE.Vector3().setFromMatrixPosition(m), z = new THREE.Vector3().setFromMatrixColumn(m, 2).normalize(); round = { at: [c.x - p.x, c.y, c.z - p.z], to: z.toArray(), r: 0.64 * m.getMaxScaleOnAxis() }; }
