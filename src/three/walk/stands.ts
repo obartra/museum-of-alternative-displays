@@ -5,12 +5,14 @@ import { seat, shed, type Made, type Pool } from '../pool';
 import { compiled } from '../card';
 import { shared, surface } from '../picture';
 import { rehearse } from '../rehearse';
+import { BEYOND } from '../lens';
 import { compileShadows } from '../shadows';
 import { TOP, contact, fairFaced, lettering, once, sheet, stones, wear } from '../room';
-import { BLOCK, FLOOR, HALF, places, type Place } from './plan';
-import { cutout, near as nearby, sheetOf } from './early';
+import { BLOCK, EYE, FLOOR, HALF, places, type Place } from './plan';
+import { cutout, near as nearby, reliefFile, sheetOf } from './early';
 import { BESIDE, FIGURES, H, MOST, SMALL, boarded, clockOf, lay, point, signs, strips, timeNow } from './clocks';
 import type { Clock } from '../../clock/lay';
+import { RELIEF, eyeOf, plain, reliefs, type Relief } from './relief';
 import { glows } from './glows';
 import { beginsAt } from './moments';
 import type { Sign } from './hall';
@@ -26,14 +28,18 @@ import type { Sign } from './hall';
 /** The upright rectangle over a block that a cut-out covers, and how far in front of the block it was taken from. */
 export const CARD = { w: 2.6, h: 1.95, y0: TOP - 0.1, back: 9 };
 /** The same for one piece: what is small has a small one, as fine as that of a large one. */
-export const cardOf = (p: Place): typeof CARD => { const k = p.plinth.card; return { w: CARD.w * k, h: CARD.h * k, y0: TOP + p.rise - 0.1 * k, back: CARD.back }; };
+export const cardOf = (p: Place): typeof CARD => {
+  // the eye looks down on the block, and so its front edge is lower in the picture than its middle
+  const far = Math.max(p.plinth.w, deep(p.plinth)) / 2, low = 0.05 * p.plinth.card + (Math.max(0, EYE - p.plinth.h) * far) / (CARD.back - far), k = p.plinth.card * 1.03 + low / CARD.h;
+  return { w: CARD.w * k, h: CARD.h * k, y0: TOP + p.rise - low, back: CARD.back };
+};
 /**
  * The sides a piece is photographed from, as turns about the upright away from straight in front of it:
  * straight on, and from 72 degrees round to either side, which is how a piece further down the hall is seen.
  */
 export const VIEWS = [0, 72, -72].map((deg) => (deg * Math.PI) / 180);
 /** Between which angles one picture gives way to the next. */
-const TURNING = [(30 * Math.PI) / 180, (42 * Math.PI) / 180];
+const TURNING = [(48 * Math.PI) / 180, (60 * Math.PI) / 180];
 /** How the small pictures of every piece are laid out in the one sheet used for those far away: once for each side, one set under another. */
 export const SHEET = { cols: 5, rows: Math.ceil(places.length / 5) };
 /**
@@ -64,7 +70,6 @@ class Quads {
   }
 }
 
-const VERT = /* glsl */ 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 /** The largest parts of a model that have no lamp in them. */
 function unlit(o: THREE.Object3D): THREE.Object3D[] {
   let lamp = false; o.traverse((c) => { lamp ||= !!(c as THREE.Light).isLight; });
@@ -76,21 +81,36 @@ function unlit(o: THREE.Object3D): THREE.Object3D[] {
  * what is behind it the piece hides. Kept apart like this, a glow can add its light to the hall and hide nothing.
  */
 const FRAG = /* glsl */ `
-  uniform sampler2D tDay, tNight; uniform vec4 cDay, cNight, cDay2, cNight2, sDay, sNight; uniform float uL, uShow, uMix; varying vec2 vUv;
+  uniform sampler2D tDay, tNight; uniform vec4 cDay, cNight, cDay2, cNight2, sDay, sNight; uniform float uL, uShow, uMix; varying vec2 vUv; varying float vSide, vFar, vOver; varying vec3 vPane; uniform float uPlain; uniform vec4 uCard, uGlass; uniform vec3 uAt[2], uRight[2], uAhead[2], uGlassTo;
   ${FIGURES}
   // the colour of one picture, and in the fourth place how much it hides
-  vec4 look(sampler2D t, vec4 c) { vec2 a = c.xy + vUv * c.zw; return vec4(texture2D(t, a).rgb, texture2D(t, a + vec2(c.z, 0.0)).g); }
-  // one side of the piece, or two while the visitor passes from one to the next
+  // What lies far behind a glass is hidden in the photograph by the thing that is seen in it, but not at the rim: the middle has what is there at the rim
+  const float uRoom = 0.0;
+  ${BEYOND}
+  vec2 place(vec3 on, int s) { vec3 p = uGlass.xyz + on * uGlass.w - uAt[s]; float k = uCard.w / dot(p, uAhead[s]); return vec2(dot(p, uRight[s]) * k / uCard.x + 0.5, (p.y * k - uCard.z) / uCard.y); }
+  vec4 plainly(sampler2D t, vec4 c, vec2 uv) { vec2 a = c.xy + uv * c.zw; float b = 0.5 * log2(float(textureSize(t, 0).x) * c.z) - 1.5; return vec4(textureLod(t, a, b).rgb, textureLod(t, a + vec2(c.z, 0.0), b).g); }
+  vec4 look(sampler2D t, vec4 c) {
+    if (vFar > 0.5) {
+      // above as in the lens itself, and below it what the photograph has at the lower rim
+      int s = vSide < 0.5 ? 0 : 1; vec3 up = normalize(vec3(0.0, 1.0, 0.0) - uGlassTo * uGlassTo.y);
+      return mix(plainly(t, c, place(up * -0.84, s)), vec4(sRGBTransferEOTF(vec4(beyond(uGlass.xyz + vPane * uGlass.w, normalize(normalize(uGlass.xyz + vPane * uGlass.w - cameraPosition) - 0.3 * vPane)), 1.0)).rgb, 1.0), smoothstep(-0.2, 0.1, dot(vPane, up)));
+    }
+    vec2 a = c.xy + vUv * c.zw; return vec4(texture2D(t, a).rgb, texture2D(t, a + vec2(c.z, 0.0)).g);
+  }
+  // from in front, or from round the side
   vec4 seen(sampler2D t, vec4 c, vec4 c2, vec4 s, int ink) {
-    vec4 one = uFigures + uHands > 0 ? timed(t, c, s, 0, ink) : look(t, c);
-    return uMix > 0.0 ? mix(one, uFigures2 + uHands2 > 0 ? timed(t, c2, s, 1, ink) : look(t, c2), uMix) : one;
+    return vSide < 0.5 ? (uFigures + uHands > 0 && vFar < 0.5 ? timed(t, c, s, 0, ink) : look(t, c)) : (uFigures2 + uHands2 > 0 && vFar < 0.5 ? timed(t, c2, s, 1, ink) : look(t, c2));
   }
   void main() {
+    float round_ = length(vPane); if (round_ > 0.995) discard;
     vec4 px;
     if (uL >= 1.0) px = seen(tDay, cDay, cDay2, sDay, 0);
     else if (uL <= 0.0) px = seen(tNight, cNight, cNight2, sNight, 2);
     else px = mix(seen(tNight, cNight, cNight2, sNight, 2), seen(tDay, cDay, cDay2, sDay, 0), uL);
-    gl_FragColor = px * uShow;
+    if (max(px.a, max(px.r, max(px.g, px.b))) < 0.015) discard;
+    // how much is hidden was measured as the screen shows it, and is laid on as the screen shows it
+    px.a = sRGBTransferOETF(vec4(px.a)).r;
+    gl_FragColor = px * uShow * (vOver > 0.5 ? uMix : uPlain > 0.5 ? 1.0 - uMix : 1.0);
     #include <colorspace_fragment>
   }`;
 
@@ -99,7 +119,9 @@ interface Stand {
   place: Place;
   /** Where the model goes: the middle of the block, turned to face the aisle. */
   anchor: THREE.Group;
-  card: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
+  card: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  /** The shape its pictures lie on, and the flat card that does for it at the far end of the hall. */
+  relief: Relief; flat: Relief;
   /** The same cut-out, turned to the sun and seen by nothing but the shadow map. */
   shade: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   /** Its number in the collection, which is its place in the sheet of small pictures. */
@@ -161,6 +183,9 @@ export interface StandsOptions {
 
 /** The face of a block, as in the single room: cast concrete. */
 export const concrete = () => once('fair', () => fairFaced(21, BLOCK, TOP - 0.03 - FLOOR));
+
+/** The corners of a relief are not where three.js thinks: say how much room it takes. */
+const round = (r: Relief, size: typeof CARD) => { r.geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 0.75 * Math.hypot(size.w, size.h)); };
 
 /** Let go of a picture, on the graphics card and beside it. */
 const drop = (t?: THREE.Texture) => { t?.dispose(); (t?.image as Partial<ImageBitmap> | undefined)?.close?.(); };
@@ -257,21 +282,24 @@ export class Stands {
       anchor.position.set(p.x, p.rise, p.z); anchor.rotation.y = p.side < 0 ? 0 : Math.PI;
       this.models.add(anchor);
       const corner = () => ({ value: new THREE.Vector4(0, 0, 0.5, 1) }), some = () => ({ value: clockOf(p.id) ? Array.from({ length: MOST }, () => new THREE.Vector4()) : none });
-      const size = cardOf(p), card = new THREE.Mesh(plane, new THREE.ShaderMaterial({
+      const two = () => [new THREE.Vector3(), new THREE.Vector3()], relief = plain(), size = cardOf(p), card = new THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>(relief.geometry, new THREE.ShaderMaterial({
         uniforms: { tDay: { value: this.blank }, tNight: { value: this.blank }, cDay: corner(), cNight: corner(), cDay2: corner(), cNight2: corner(), uMix: { value: 0 }, uL: this.uL, uShow: { value: 0 },
+          uCard: { value: new THREE.Vector4(size.w, size.h, size.y0 - FLOOR - EYE, size.back) }, uSide: { value: 0 }, uNear: { value: 0 }, uPlain: { value: 1 }, uGlass: { value: new THREE.Vector4() }, uGlassTo: { value: new THREE.Vector3(0, 0, 1) }, uAt: { value: two() }, uRight: { value: two() }, uAhead: { value: two() },
           sDay: { value: new THREE.Vector4() }, sNight: { value: new THREE.Vector4() }, uFigures: { value: 0 }, uFigures2: { value: 0 }, uCover: { value: clockOf(p.id)?.cover ? 1 : 0 }, uTo: some(), uFrom: some(), uTo2: some(), uFrom2: some(),
           uHands: { value: 0 }, uHands2: { value: 0 }, uHand: { value: pair() }, uHand2: { value: pair() }, uWide: { value: new THREE.Vector2() }, uWide2: { value: new THREE.Vector2() }, uInk: { value: inks(clockOf(p.id)) },
           uPaint: { value: Array.from({ length: 4 }, () => new THREE.Vector4(0, 0, 0, 0)) }, tSigns: { value: clockOf(p.id)?.sides[0]?.grid ? signs(this.told) : this.blank }, uGrid: { value: new THREE.Matrix3() }, uGrid2: { value: new THREE.Matrix3() }, uSign: { value: new THREE.Vector4() }, uSign2: { value: new THREE.Vector4() } },
-        vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, premultipliedAlpha: true,
+        vertexShader: RELIEF, fragmentShader: FRAG, transparent: true, side: THREE.DoubleSide, forceSinglePass: true, premultipliedAlpha: true,
       }));
-      card.position.set(p.x, size.y0 + size.h / 2, p.z); card.scale.setScalar(size.w / CARD.w); card.visible = false;
+      card.position.set(p.x, size.y0 + size.h / 2, p.z); card.visible = false; round(relief, size);
+      const u = card.material.uniforms; eyeOf(p, VIEWS[0], CARD.back, u.uAt.value[0], u.uRight.value[0], u.uAhead.value[0]);
       const shade = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ alphaMap: this.blank, colorWrite: false, depthWrite: false, alphaTest: 0.5, side: THREE.DoubleSide }));
-      shade.position.copy(card.position); shade.scale.copy(card.scale); shade.rotation.y = sunYaw; shade.castShadow = true; shade.visible = false;
+      shade.position.copy(card.position); shade.scale.setScalar(size.w / CARD.w); shade.rotation.y = sunYaw; shade.castShadow = true; shade.visible = false;
       this.group.add(card, shade);
-      const stand: Stand = { place: p, anchor, card, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, again: 0, aside: false };
+      const stand: Stand = { place: p, anchor, card, relief, flat: relief, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, again: 0, aside: false };
       this.byId.set(p.id, stand);
       return stand;
     });
+    this.raise();
 
     // what the pieces that glow throw on the floor at night: a soft pool of their own colour in front of each, the whole length of the hall.
     // They are painted on the floor and are not lamps: a lamp is worked out for every surface in the building, and its glint slides about the polish
@@ -364,6 +392,27 @@ export class Stands {
     }, () => done(undefined));
   }
 
+  /** Fetch the shapes the pictures lie on. Until they are there these are flat. */
+  private raise(): void {
+    void reliefs().then((all) => {
+      if (this.gone) return;
+      this.raised = all; this.stashed.add(reliefFile); this.shape();
+    }, () => { setTimeout(() => { if (!this.gone && !this.raised) this.raise(); }, 8000); });
+  }
+  private raised?: Map<string, Relief>;
+  /** Lay the pictures on their shapes, or for the workshop (photo.ts) on flat cards. */
+  shape(flat = false): void {
+    for (const s of this.stands) {
+      const r = (!flat && this.raised?.get(s.place.id)) || s.flat, u = s.card.material.uniforms, g = r.glass, p = s.place;
+      round(r, cardOf(p)); s.relief = r; this.lay(s, r);
+      if (g) { u.uGlass.value.set(p.x + g.at.x, g.at.y, p.z + g.at.z, g.r); u.uGlassTo.value.copy(g.to); }
+    }
+    this.fresh = true;
+  }
+  private lay(s: Stand, r: Relief): void { s.card.geometry = r.geometry; s.card.material.uniforms.uPlain.value = r.plain ? 1 : 0; }
+  /** For the workshop: whether the shapes are there, and the large picture of this piece. */
+  sharp(id: string): boolean { return !!this.raised && !!this.byId.get(id)!.near[this.lastDay ? 'day' : 'night']; }
+
   private asking = new Set<string>();
   /** Fetch the sheet of small pictures for day or for night. */
   private sheet(day: boolean): void {
@@ -415,13 +464,13 @@ export class Stands {
   private face(s: Stand, turn: number): void {
     const u = s.card.material.uniforms, by = Math.abs(turn), side = turn >= 0 ? 1 : 2;
     const k = THREE.MathUtils.smoothstep(by, TURNING[0], TURNING[1]);
-    // one picture where one will do, so that the other is not even looked up
-    const first = k >= 1 ? side : 0, second = k > 0 && k < 1 ? side : first;
-    this.corner(u.cDay.value as Cell, s, s.own.day, first); this.corner(u.cNight.value as Cell, s, s.own.night, first);
-    this.corner(u.cDay2.value as Cell, s, s.own.day, second); this.corner(u.cNight2.value as Cell, s, s.own.night, second);
-    u.uMix.value = second === first ? 0 : k;
+    this.corner(u.cDay.value as Cell, s, s.own.day, 0); this.corner(u.cNight.value as Cell, s, s.own.night, 0);
+    this.corner(u.cDay2.value as Cell, s, s.own.day, side); this.corner(u.cNight2.value as Cell, s, s.own.night, side);
+    u.uMix.value = k;
+    if (u.uSide.value !== side) { u.uSide.value = side; eyeOf(s.place, VIEWS[side], CARD.back, u.uAt.value[1], u.uRight.value[1], u.uAhead.value[1]); }
+    s.card.geometry.setDrawRange(0, k > 0 ? Infinity : (s.card.geometry === s.flat.geometry ? s.flat : s.relief).under);
     this.strip(u.sDay.value as Cell, s, s.own.day); this.strip(u.sNight.value as Cell, s, s.own.night);
-    this.time(s, first, second);
+    this.time(s, 0, side);
   }
 
   /** Give a stand the best pictures there are for it now. */
@@ -657,7 +706,6 @@ export class Stands {
   /** And it is one taken in the light there is now. */
   get lit(): boolean { const key = this.lastDay ? 'day' : 'night'; return !!this.far[key] || this.stands.every((s) => !!s.near[key]); }
   private toEye = new THREE.Vector3();
-  private spot = new THREE.Vector3();
 
   /** Once a frame. Says whether anything is still on its way in or out, so the hall knows to keep drawing. */
   update(dt: number, v: Viewer): boolean {
@@ -677,7 +725,7 @@ export class Stands {
     for (const s of this.stands) {
       const has = this.pictured(s), to = s.state === 'live' ? 0 : 1;
       if (s.fade !== to) {
-        s.fade = !has ? to : to > s.fade ? Math.min(1, s.fade + dt / 0.3) : Math.max(0, s.fade - dt / 0.4);
+        s.fade = !has ? to : to > s.fade ? Math.min(1, s.fade + dt / 0.3) : Math.max(0, s.fade - dt / 0.7);
         busy = true;
         if (s.fade === to) this.stale = true;
       }
@@ -697,17 +745,12 @@ export class Stands {
       if (!show) continue;
       const k = s.fade * s.fade * (3 - 2 * s.fade);
       s.card.material.uniforms.uShow.value = k;
-      // upright, and turned to whoever is looking, with the side of the piece that they would see from there
-      const c = s.card, p = s.place, size = p.plinth.card, high = TOP + p.rise + (CARD.h / 2 - 0.1) * size;
-      c.rotation.y = Math.atan2(v.eye.x - p.x, v.eye.z - p.z);
-      const turn = c.rotation.y - s.anchor.rotation.y;
+      // the side of the piece that whoever is looking would see from there, and in front of the model while the two change places
+      const p = s.place, away = Math.hypot(v.eye.x - p.x, v.eye.z - p.z), r = away > (s.card.geometry === s.flat.geometry ? 21 : 23) ? s.flat : s.relief;
+      if (r.geometry !== s.card.geometry) this.lay(s, r);
+      const turn = Math.atan2(v.eye.x - p.x, v.eye.z - p.z) - s.anchor.rotation.y;
       this.face(s, turn - Math.round(turn / (2 * Math.PI)) * 2 * Math.PI);
-      if (s.built) {
-        // while the two change places, the picture stands just in front of the model and is drawn that much smaller, so it covers it exactly
-        this.spot.set(p.x, high, p.z);
-        const d = this.spot.distanceTo(v.eye), near = Math.max(0.5, (d - 1.5) / d);
-        c.position.copy(v.eye).lerp(this.spot, near); c.scale.setScalar(near * size);
-      } else { c.position.set(p.x, high, p.z); c.scale.setScalar(size); }
+      s.card.material.uniforms.uNear.value = s.built ? 0.16 : 0.05;
     }
 
     // night: the pools on the floor come up as the daylight goes
@@ -768,7 +811,7 @@ export class Stands {
     for (const s of this.stands) {
       if (s.built) shed(s.built.root);
       drop(s.near.day); drop(s.near.night);
-      s.shade.material.alphaMap?.dispose(); s.shade.material.dispose(); s.card.material.dispose();
+      s.shade.material.alphaMap?.dispose(); s.shade.material.dispose(); s.card.material.dispose(); s.relief.geometry.dispose(); s.flat.geometry.dispose();
     }
     drop(this.far.day); drop(this.far.night); this.blank.dispose();
     this.group.traverse((o) => {

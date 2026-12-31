@@ -84,6 +84,8 @@ export function fogScreen(): Built {
   fogMat.customProgramCacheKey = () => 'fog';
   const img = screen(512, 448, 0.96);
   const imgMat = M.add(img, 0xffffff, 0.9);
+  // from afar the fog counts as a wall, with the picture on it (walk/photo.ts)
+  fogMat.userData.wall = true;
   root.add(G.plane(W, H, fogMat, [0, cy, 0]), G.plane(W, H, imgMat, [0, cy, 0.004]));
   // the projector stands behind and shines through
   const pz = -1.7, py = 0.95;

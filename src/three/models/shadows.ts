@@ -432,5 +432,5 @@ export function shadowPlay(): Built {
       const within = housed || view === 'audience' || view === 'behind'; hall.visible = seats.visible = within; root.userData.within = within && !housed;
       lit.place(); lit.hall.value = within ? 0 : 1; lit.own.value = within ? 1 : 0.35 + 0.65 * (1 - lights); play(t, housed ? day ?? 0 : 0);
     },
-  }, 3, [0.8, 0.46], [-0.72, 0.62]);
+  }, 3, [-0.72, 0.62]);
 }

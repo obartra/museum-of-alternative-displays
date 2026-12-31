@@ -281,5 +281,5 @@ export function peppersGhost(): Built {
       for (const [i, m] of [ghostMat, secondMat].entries()) { m.uniforms.uEye.value.copy(eye).applyMatrix4(toFigure.copy(ghosts[i].matrix).invert()); m.uniforms.uFace.value.copy(face).transformDirection(toFigure); m.uniforms.uWash.value = within ? 1 : 1 - 0.45 * lights; }
       lit.place(); lit.hall.value = within ? 0 : 1; lit.own.value = within ? 1 : 0.4 + 0.6 * (1 - lights);
     },
-  }, 4, [0.82, 0.62], [-0.72, 0.72]);
+  }, 4, [-0.72, 0.72]);
 }

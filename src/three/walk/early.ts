@@ -7,6 +7,8 @@ import { DOOR, placeOf, places, standing } from './plan';
 /** How far round the visitor each block has its own picture and not a small one from the sheet: less on a phone. */
 export const near = (lite: boolean): number => (lite ? 20 : 30);
 export const cutout = (id: string, day: boolean) => address('cutouts', id, day ? 'day' : 'night');
+/** The shapes on which the pictures lie (relief.ts). */
+export const reliefFile = './cutouts/relief.bin';
 export const sheetOf = (day: boolean) => address('cutouts', 'far', day ? 'day' : 'night');
 
 /**
@@ -20,5 +22,5 @@ export function sendEarly(start: string | undefined, day: boolean): void {
   void makerOf(first.id).catch(() => undefined);
   landPictures().catch(() => undefined);
   // the hall opens with a small picture on every block. The large ones of those nearby come after that, and do not hold it up on a slow line
-  early(sheetOf(day)).then(() => { for (const p of [first, ...round.filter((x) => x !== first)]) if (by(p) < Math.min(12, near(lite))) early(cutout(p.id, day)).catch(() => undefined); }, () => undefined);
+  early(sheetOf(day)).then(() => { early(reliefFile).catch(() => undefined); for (const p of [first, ...round.filter((x) => x !== first)]) if (by(p) < Math.min(12, near(lite))) early(cutout(p.id, day)).catch(() => undefined); }, () => undefined);
 }

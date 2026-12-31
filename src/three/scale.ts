@@ -12,12 +12,9 @@ import { G, THREE, footprint, type Built, type Env, type Spot, type V3 } from '.
  *   out of doors     what is too large for any hall is shown outside the windows (see the drone show in models/drones.ts)
  *
  * Everything here is in metres. The top of the block is y = 0, its middle x = z = 0, and the visitor comes from +z.
- * The shapes of the lens, the person and the figures are each made once, the first time a piece asks for them, and
+ * The shapes of the lens and the figures are each made once, the first time a piece asks for them, and
  * drawn by all of them. The lens is in lens.ts. docs/sizes.md holds the sizes and where each was read.
  */
-
-/** How tall the standing person is. */
-export const PERSON = 1.7;
 
 const made = new Map<string, unknown>();
 /** One of each, however many pieces ask. */
@@ -27,7 +24,7 @@ const shared = <T>(key: string, make: () => T): T => { let v = made.get(key) as 
 
 const SIGNS = '0123456789:×', CELL = 128, TALL = 160;
 /** Every colour that the shared parts and the small things on the block are painted in. Each is a patch on the same strip as the figures, so that all of it is one material. */
-const PAINTS = [0xcdb27a, 0x3a3f45, 0x1c1f23, 0xb99653, 0xd9dbd8, 0xd23a22, 0xc9402c, 0x3d7ec2, 0xd9b13a, 0x4b2f1b, 0xb08d4a, 0x15130f, 0x2a2c2e,
+const PAINTS = [0xb4b8ba, 0x3a3f45, 0x1c1f23, 0xb99653, 0xd9dbd8, 0xd23a22, 0xc9402c, 0x3d7ec2, 0xd9b13a, 0x4b2f1b, 0xb08d4a, 0x15130f, 0x2a2c2e,
   0xe9ebec, 0x1a1c1f, 0x6a6f75, 0x1b1d20, 0xe0cfae, 0xd7b58e, 0xe9dfc9, 0xe5d3b2, 0xb0603e, 0x3a4148, 0x6b5138, 0x54733f, 0x688249, 0xf3f1ea, 0x9aa0a5, 0x33517a, 0x9b9fa3, 0x8c1f1f] as const;
 export type Paint = (typeof PAINTS)[number];
 interface Type { tex: THREE.CanvasTexture; at: Record<string, { u0: number; u1: number; w: number }>; blank: number; patch: (c: number) => number }
@@ -35,14 +32,14 @@ interface Type { tex: THREE.CanvasTexture; at: Record<string, { u0: number; u1: 
 const type = (): Type => shared('type', () => {
   const c = document.createElement('canvas'), P = 16, W = CELL * SIGNS.length + P * PAINTS.length; c.width = W; c.height = TALL;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#cdb27a'; g.fillRect(0, 0, W, TALL);
+  g.fillStyle = '#b4b8ba'; g.fillRect(0, 0, W, TALL);
   g.font = `800 ${TALL * 1.12}px "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   const at: Type['at'] = {};
   [...SIGNS].forEach((s, i) => {
     g.font = g.font.replace(/[\d.]+px/, `${TALL * (s === '×' ? 1.5 : 1.12)}px`);
     const w = Math.min(CELL, g.measureText(s).width + 8), x = (i + 0.5) * CELL, y = TALL * (s === '×' ? 0.93 : 0.87);
-    g.fillStyle = 'rgba(255,246,214,.75)'; g.fillText(s, x + 1.5, y + 2);
-    g.fillStyle = '#1b1710'; g.fillText(s, x, y);
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText(s, x + 1.5, y + 2);
+    g.fillStyle = '#121416'; g.fillText(s, x, y);
     at[s] = { u0: (x - w / 2) / W, u1: (x + w / 2) / W, w: w / TALL };
   });
   const patch = (col: number) => { const i = PAINTS.indexOf(col as Paint); if (i < 0) throw new Error(`no such paint: ${col.toString(16)}`); return (CELL * SIGNS.length + P * (i + 0.5)) / W; };
@@ -121,11 +118,11 @@ export function partPlate(part: PartName, times: number, h = 0.09, wedge = false
     // the × is small in this face, and is cut larger, as on the other plates
     const run: [string, number, number][] = [[cut?.[part] ?? part, 0.92, 0.8], ['×', 1.4, 0.9], [String(times), 0.92, 0.8]];
     const each = run.map(([s, size]) => { font(size); return g.measureText(s).width; }), W = Math.min(c.width, each[0] + each[1] + each[2] + gap + edge * 2);
-    g.fillStyle = '#cdb27a'; g.fillRect(0, 0, c.width, TALL); g.textBaseline = 'alphabetic';
+    g.fillStyle = '#b4b8ba'; g.fillRect(0, 0, c.width, TALL); g.textBaseline = 'alphabetic';
     let x = edge;
     run.forEach(([s, size, y], i) => {
       font(size);
-      g.fillStyle = 'rgba(255,246,214,.75)'; g.fillText(s, x + 1.5, TALL * y + 2); g.fillStyle = '#1b1710'; g.fillText(s, x, TALL * y);
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText(s, x + 1.5, TALL * y + 2); g.fillStyle = '#121416'; g.fillText(s, x, TALL * y);
       x += each[i] + (i ? 0 : gap);
     });
     // the picture lies on the face, whose six corners come first. The rest is bare brass
@@ -143,33 +140,6 @@ export function partPlate(part: PartName, times: number, h = 0.09, wedge = false
 
 /** At night the numbers are lit, just enough to be read. */
 export const lightPlates = (plates: THREE.Mesh[], lights: number): void => { for (const p of plates) (p.material as THREE.MeshStandardMaterial).emissiveIntensity = 0.32 * (1 - lights) ** 2; };
-
-// ---------- the standing person ----------
-
-/** Somebody standing with their arms at their sides, 1.70 m tall, feet at y = 0, looking to +z. Without a face, and all in red lead, so that nobody takes them for a part of the piece. */
-export const person = (): THREE.BufferGeometry => shared('person', () => {
-  const parts: THREE.BufferGeometry[] = [];
-  const blob = (r: number, at: V3, s: V3) => parts.push(new THREE.SphereGeometry(r, 10, 7).scale(...s).translate(...at));
-  const limb = (a: V3, b: V3, r0: number, r1: number) => {
-    const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), g = new THREE.CylinderGeometry(r1, r0, d.length(), 8, 1, true);
-    parts.push(g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize())).translate(...A.addScaledVector(d, 0.5).toArray() as V3));
-  };
-  // a coat to the hips, turned like a vase and pressed flat from the front
-  parts.push(new THREE.LatheGeometry([[0, 0.8], [0.165, 0.8], [0.17, 0.9], [0.148, 1.06], [0.172, 1.24], [0.182, 1.34], [0.15, 1.41], [0.06, 1.45], [0.052, 1.52], [0, 1.52]].map(([r, y]) => new THREE.Vector2(r, y)), 14).scale(1, 1, 0.62));
-  blob(0.095, [0, 1.585, 0.012], [0.82, 1.21, 0.98]);
-  for (const s of [-1, 1]) {
-    blob(0.058, [s * 0.178, 1.365, 0], [1, 1, 1]);
-    limb([s * 0.186, 1.36, 0], [s * 0.225, 1.08, -0.012], 0.05, 0.04); blob(0.04, [s * 0.225, 1.08, -0.012], [1, 1, 1]);
-    limb([s * 0.225, 1.08, -0.012], [s * 0.232, 0.84, 0.03], 0.039, 0.029); blob(0.04, [s * 0.233, 0.79, 0.036], [0.6, 1.35, 0.95]);
-    limb([s * 0.088, 0.84, 0], [s * 0.094, 0.46, 0.012], 0.084, 0.058); blob(0.058, [s * 0.094, 0.46, 0.012], [1, 1, 1]);
-    limb([s * 0.094, 0.46, 0.012], [s * 0.1, 0.07, -0.012], 0.057, 0.043);
-    blob(0.06, [s * 0.106, 0.036, 0.042], [0.78, 0.6, 2.1]);
-  }
-  const g = coloured(...parts.map((p): [THREE.BufferGeometry, Paint] => [p, 0xc9402c]));
-  // the soles stand on the ground, and the crown is at 1.70 m
-  g.computeBoundingBox(); const { min, max } = g.boundingBox!; g.translate(0, -min.y, 0); g.scale(1, PERSON / (max.y - min.y), 1);
-  return g;
-});
 
 // ---------- the thing itself, and a model with somebody beside it ----------
 
@@ -252,20 +222,19 @@ export function inHand(b: Built, unit: number): Built {
   return { ...b, root, metres: true, update: lit(b, tag), views: placed(b.views, b.root), narrow: undefined, nearest: 0.3, ...framed(Math.max(size.x + 0.05, size.z * 0.8), size.y, 0) };
 }
 
-/** A model one to `times`, with a standing person at the same scale at `who`, and the scale on a plate at `tag`. Only for a piece with a room, on its own page: nothing in the hall stands beside a figure. */
-function toScale(b: Built, unit: number, times: number, who: [number, number, number?], tag: [number, number], at: [number, number] = [0, 0]): Built {
-  const root = stood(b, unit / times, at), p = new THREE.Mesh(person(), painted(0.9, 0)), t = plate(`1:${times}`, 0.1, true);
-  p.scale.setScalar(1 / times); p.position.set(who[0], 0, who[1]); p.rotation.y = who[2] ?? 0; t.position.set(tag[0], 0, tag[1]);
-  root.add(p, t);
+/** A model one to `times`, with the scale on a plate at `tag`. Only for a piece with a room, on its own page. */
+function toScale(b: Built, unit: number, times: number, tag: [number, number], at: [number, number] = [0, 0]): Built {
+  const root = stood(b, unit / times, at), t = plate(`1:${times}`, 0.1, true);
+  t.position.set(tag[0], 0, tag[1]); root.add(t);
   return { ...b, root, metres: true, update: lit(b, t), views: placed(b.views, b.root) };
 }
 
 /**
- * For what is entered and not looked at from outside: a model on a block with somebody beside it, and in the hall, where it
+ * For what is entered and not looked at from outside: a model on a block, and in the hall, where it
  * has a room of its own, the thing at its real size on the floor. The model is built in metres.
  */
-export function walkIn(b: Built, times: number, who: [number, number, number?], tag: [number, number], at: [number, number] = [0, 0]): Built {
-  const own = b.views, out = toScale(b, 1, times, who, tag, at), beside = out.root.children.filter((c) => !c.children.includes(b.root) && c !== b.root);
+export function walkIn(b: Built, times: number, tag: [number, number], at: [number, number] = [0, 0]): Built {
+  const own = b.views, out = toScale(b, 1, times, tag, at), beside = out.root.children.filter((c) => !c.children.includes(b.root) && c !== b.root);
   const small = { s: b.root.scale.x, p: b.root.position.clone(), views: out.views, view: b.view, zoom: b.zoom, aimLift: b.aimLift };
   // the lamps of the hall do not know that there is a wall between, so what they light is painted so much darker. What a room lights itself needs none of that
   const lit = new Map<THREE.MeshStandardMaterial, { c: THREE.Color; env: number }>();

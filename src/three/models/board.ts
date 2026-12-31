@@ -1,14 +1,15 @@
 import { G, THREE, screen, type Built } from '../kit';
 import { coloured, painted, realSize, type Paint } from '../scale';
 import { now } from '../../sims/draw';
+import { plinthOf } from '../plinths';
 import { flapClock } from './h1';
 
 /**
- * The departures board of hall 1, at its real size: seven rows of twenty-six flaps, with the clock on top of it.
+ * The departures board of hall 1, at its real size: nine rows of thirty-five flaps on two posts, 2.6 m wide, with the clock on top of it.
  * One module is 73.6 mm wide and 152.4 mm high and its letters stand 63.5 mm, as in the boards that are still made
  * (Oat Foundry). A board that hung in an airport was larger: MoMA's, by Solari di Udine, is 330 x 167 cm.
  */
-const COLS = 26, ROWS = 7, PX = 0.0736, PY = 0.1524, FW = 0.056, FH = 0.0943;
+const COLS = 35, ROWS = 9, PX = 0.0736, PY = 0.1524, FW = 0.056, FH = 0.0943;
 /** One unit of the clock's own drawing, in metres: its figures stand 0.566 of them high. */
 const CLOCK = 0.0635 / 0.566;
 const FONT = '"Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif';
@@ -27,8 +28,8 @@ function timetable(h: number, m: number, s: number): string[] {
     const t = k % 1440;
     if (some(t, 1) < 0.34) continue;
     const moved = s >= 30 && Math.floor(some(at, 5) * ROWS) === rows.length ? 1 : 0;
-    const city = CITIES[(t * 7 + Math.floor(t / 20)) % CITIES.length], line = LINES[Math.floor(some(t, 2) * LINES.length)];
-    rows.push(`${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')} ${city.padEnd(14)} ${line.padEnd(3)} ${1 + ((Math.floor(some(t, 3) * 9) + moved * 4) % 9)}`);
+    const n = (t * 7 + Math.floor(t / 20)) % CITIES.length, city = CITIES[n], via = CITIES[(n + 1 + Math.floor(some(t, 4) * (CITIES.length - 1))) % CITIES.length], line = LINES[Math.floor(some(t, 2) * LINES.length)];
+    rows.push(`${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')} ${city.padEnd(9)} VIA ${via.padEnd(9)} ${line.padEnd(3)} ${1 + ((Math.floor(some(t, 3) * 9) + moved * 4) % 9)}`);
   }
   return rows;
 }
@@ -36,7 +37,7 @@ function timetable(h: number, m: number, s: number): string[] {
 /** Split-flap: a departures board, with a clock on it whose case is open, so that the drums can be seen at work. */
 export function splitFlap(): Built {
   const clock = flapClock();
-  const N = COLS * ROWS, W = COLS * PX, HEAD = 0.125, FOOT = 0.05, H = ROWS * PY + HEAD + 0.035, front = 0.075, face = front - 0.012;
+  const N = COLS * ROWS, W = COLS * PX, HEAD = 0.125, FOOT = 0.66, H = ROWS * PY + HEAD + 0.035, front = 0.075, face = front - 0.012;
   const x0 = -W / 2, top = FOOT + H - HEAD;
   // the alphabet, and under it the heading of the board, all on one sheet
   const CW = 96, CH = Math.round((CW * FH) / FW), SW = CW * ACROSS, HH = Math.round((SW * 2 * HEAD * 0.62) / W), SH = CH * DOWN + 8 + HH * 2, atlas = screen(SW, SH), g = atlas.ctx;
@@ -102,8 +103,9 @@ export function splitFlap(): Built {
   box(W, HEAD, 0.03, 0, top + HEAD / 2, front - 0.008, DARK);
   // behind: four doors on hinges, and a rail to lift it by
   for (let k = 0; k < 4; k++) { const x = x0 + (k + 0.5) * (W / 4); box(W / 4 - 0.012, H - 0.06, 0.006, x, FOOT + H / 2, -0.088, STEEL); box(0.012, 0.09, 0.012, x + W / 8 - 0.05, FOOT + H / 2, -0.095, DARK); }
-  // two feet across, and what the clock stands on
-  for (const s of [-1, 1]) { box(0.09, 0.014, 0.42, s * 0.68, 0.007, 0, STEEL); box(0.05, FOOT, 0.1, s * 0.68, FOOT / 2, 0, STEEL); }
+  // two square posts, each on a flat bar that lies across, and between them a third bar
+  for (const s of [-1, 1]) { box(0.16, 0.016, 0.86, s * 0.98, 0.008, 0, STEEL); box(0.08, FOOT, 0.08, s * 0.98, FOOT / 2, 0, STEEL); for (const z of [-0.34, 0.34]) box(0.03, 0.012, 0.03, s * 0.98, 0.022, z, DARK); }
+  box(1.96 - 0.08, 0.05, 0.03, 0, 0.2, 0, STEEL);
   const body = new THREE.Mesh(coloured(...parts), painted(0.55, 0.15));
 
   // the clock stands on the case, at its right end: over the platforms, where the eye of a reader comes to rest
@@ -117,7 +119,7 @@ export function splitFlap(): Built {
     root, inDark: 'vanishes', view: [18, 8], narrow: 1.05,
     views: {
       // among the people who wait, a few steps back, with the board over their heads
-      hall: { room: true, at: [0.5, 0.1, 2.5], to: [0, 0.78, 0], fov: 44 },
+      hall: { room: true, at: [0.7, 1.42, 3.3], to: [0, 1.5, 0], fov: 46 },
       flaps: { at: v(2.3, 1.25, 1.05), to: v(1.4, 0.15, -0.05) },
     },
     update: ({ t }) => {
@@ -136,5 +138,5 @@ export function splitFlap(): Built {
       }
       if (moved) P.needsUpdate = NO.needsUpdate = U.needsUpdate = true;
     },
-  }, 1);
+  }, 1, plinthOf('split-flap'));
 }

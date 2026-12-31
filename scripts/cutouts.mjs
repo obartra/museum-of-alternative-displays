@@ -1,5 +1,6 @@
 // Photographs what the walk needs, into public/cutouts and public:
 //   <id>-<day|night>.webp      one piece on its block, alone, from three sides, each with its cover beside it
+//   relief.bin                 the shape each of them lies on, from how far away everything in it is (scripts/relief.mjs)
 //   far-<day|night>.webp       the same for every piece, small, in one sheet
 //   walk-<day|night>-<800|1600>.webp   the hall from the door, shown before the hall itself has started
 // and writes src/three/walk/glows.ts: the colour of every piece that glows in the dark, read from its model.
@@ -8,8 +9,9 @@
 //   npm run dev            (in one terminal)
 //   npm run cutouts        (in another; needs Playwright: npm i -D playwright, or set PLAYWRIGHT to its path)
 // SITE points it at another address, CHROME at a browser to use, IDS limits it to some pieces,
-// and ONLY=pieces|sheets|stills does one part of the work.
+// and ONLY=pieces|shapes|sheets|stills does one part of the work.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { pack, relief } from './relief.mjs';
 const { chromium } = await import(process.env.PLAYWRIGHT ?? 'playwright');
 const pub = new URL('../public/', import.meta.url).pathname, out = `${pub}cutouts/`, base = process.env.SITE ?? 'http://localhost:5173/';
 const only = process.env.ONLY, wanted = process.env.IDS?.split(',');
@@ -49,6 +51,19 @@ export const glows: Record<string, number> = {
 ${all.filter((id) => id in glows).map((id) => `  '${id}': 0x${glows[id].toString(16).padStart(6, '0')},`).join('\n')}
 };
 `);
+  await page.close();
+}
+if (!only || only === 'pieces' || only === 'shapes') {
+  const page = await open(), shapes = {};
+  page.setDefaultTimeout(0);
+  for (const id of (await page.evaluate(() => window.cutouts.shapes)).filter((id) => !wanted || wanted.includes(id))) {
+    const m = await page.evaluate((id) => window.cutouts.measure(id), id); shapes[id] = await relief(m);
+    // what reaches the edge of its photograph is cut off there: it needs a larger card (plinths.ts)
+    const mm = new Int16Array(new Uint8Array(Buffer.from(m.depth, 'base64')).buffer), edge = [0, 0, 0, 0];
+    for (let v = 0; v < 3; v++) { for (let x = 0; x < m.w; x++) for (const [k, y] of [[0, m.h - 1], [1, 0]]) if (mm[v * m.w * m.h + y * m.w + x] !== -32768) edge[k]++; for (let y = 0; y < m.h; y++) for (const [k, x] of [[2, 0], [3, m.w - 1]]) if (mm[v * m.w * m.h + y * m.w + x] !== -32768) edge[k]++; }
+    console.log('shape', id, shapes[id].T.length / 3, edge.some(Boolean) ? `CUT OFF at the top, below, left, right: ${edge.join(' ')} dots` : '');
+  }
+  console.log('relief.bin', pack(`${out}relief.bin`, shapes));
   await page.close();
 }
 if (!only || only === 'sheets') {
