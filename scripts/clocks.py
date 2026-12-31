@@ -52,7 +52,7 @@ LIGHT = {'water-curtain'}
 # they change with the time, and show none that could be read
 SKIP = {'lenticular', 'magic-lantern', 'head-mounted', 'scanning-fiber'}
 # this one shows the hall itself, upside down, with the clocks that stand in it. In the view in front of it they show no time
-MIRROR = {'camera-obscura'}
+MIRROR = {'camera-obscura', 'drone-show'}
 # a board of many signs, whose rows follow from the time, with a clock on it. The board is taken with every sign on every flap, and laid on in one piece
 BOARD = {'split-flap'}; COLS, ROWS, DRUM = 26, 7, ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:'
 # clocks with hands: how long the one of the hours is and how far both reach back past the middle, as shares of the one of the minutes
@@ -627,7 +627,7 @@ def write(done, what='figures'):
     else: head = "import type { Clock } from './lay';\n\n/** The clocks in the still pictures: of each piece on its stand, of the view in front of each in the hall, for a tall window and for a wide one, and of the hall from its door. */\nexport const stills: Record<string, Clock[]> = {\n"
     open(tables[what], 'w').write(made + head + rows + '};\n')
     # the pictures that have a table are asked for by a mark of it, so that a table never meets a picture of another time
-    now = {k: read(p) for k, p in tables.items()}; sets = {'posters': [k for k in now['stills'] if '.' not in k and k != 'door'], 'stands': sorted({k.split('.')[0] for k in now['stills'] if '.' in k}), 'cutouts': [*now['figures'], 'far']}
+    now = {k: read(p) for k, p in tables.items()}; sets = {'posters': [k for k in now['stills'] if '.' not in k and k != 'door'], 'stands': sorted({k.split('.')[0] for k in now['stills'] if k.endswith('.tall') and k[:-4] + 'wide' in now['stills']}), 'cutouts': [*now['figures'], 'far']}
     mark = hashlib.sha256(json.dumps(now, sort_keys=True).encode()).hexdigest()[:6]
     open(f'{ROOT}/src/clock/edition.ts', 'w').write(made + "\n/** The mark of the tables that say where the figures go. The pictures without a time, in public/timed, are asked for with it: one that a browser has kept from before would not fit them. */\nexport const edition = '" + mark + "';\n/** The pieces with such a picture. */\nexport const timed: Record<'posters' | 'stands' | 'cutouts', string> = {\n" + ''.join(f"  {k}: ' {' '.join(v)} ',\n" for k, v in sets.items()) + "};\n/** Written in by the build (scripts/old-pictures.ts): the pieces whose ordinary picture has been taken again since. Until they are done again they go by that one, with no time laid on it. */\ndeclare const __OLD__: string | undefined;\n/** Whether a piece goes by its picture without a time. In the hall it is all or none. */\nexport const isTimed = (kind: keyof typeof timed, id: string): boolean => { const old = typeof __OLD__ === 'string' ? __OLD__ : ''; return timed[kind].includes(` ${id} `) && !old.includes(kind === 'cutouts' ? ' cutouts ' : ` ${kind}/${id} `); };\n/** And the hall from its door. */\nexport const doorTimed = (): boolean => !(typeof __OLD__ === 'string' && __OLD__.includes(' door '));\n/** What the address of a picture is: that of a clock is in the folder of its own, with the mark behind it. */\nexport const address = (kind: keyof typeof timed, id: string, rest: string): string => (isTimed(kind, id) ? `./timed/${kind}/${id}-${rest}.webp?${edition}` : `./${kind}/${id}-${rest}.webp`);\n")
     used = sorted({int(x) for p in tables.values() for v in read(p).values() for x in re.findall(r'type: \[(\d+)', v)})
@@ -663,7 +663,7 @@ def stills(cam, ids):
     global W, H, VIEWS, OWN
     if VIEWS > 1: VIEWS, OWN = 1, OWN | {'mechanical-television', 'split-flap'}
     for id in ids:
-        if id.split('.')[0] in MIRROR: mirrored(cam, id); continue
+        if '.' in id and id.split('.')[0] in MIRROR: mirrored(cam, id); continue
         parts_of(cam, id); size = size_of(id); parts = [f'{id}@{k}' for k in several(id)] or [id]; all_ = []
         for one in parts:
             box_ = several(id)[one.split('@')[1]] if '@' in one else (0, 0, *size); W, H = box_[2] - box_[0], box_[3] - box_[1]
