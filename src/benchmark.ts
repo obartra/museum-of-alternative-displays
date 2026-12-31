@@ -9,7 +9,8 @@ import { openHall } from './open-hall';
 export const wantsBenchmark = (name: string): boolean => name === 'walk' && new URLSearchParams(location.search).get('benchmark') === 'walk';
 export function benchmarkPage(): void {
   let alive = true;
-  app.innerHTML = `<main id="main" class="bench" tabindex="-1"><div id="walk-view"></div><button type="button" class="key key--row" id="walk-start">${tx('stage.start')}</button></main>`;
+  // the hall fills the window and keeps its size, or the report would be worth nothing
+  app.innerHTML = `<style>.bench #walk-view{position:fixed;inset:0}.bench #walk-view canvas{position:absolute;inset:0;width:100%;height:100%}.bench #walk-start,.bench section{position:relative;z-index:2;margin:16px}.bench progress{position:fixed;left:0;right:0;bottom:0;width:100%;z-index:2}</style><main id="main" class="bench" tabindex="-1"><div id="walk-view"></div><button type="button" class="key key--row" id="walk-start">${tx('stage.start')}</button></main>`;
   const view = document.getElementById('walk-view')!, start = document.getElementById('walk-start') as HTMLButtonElement;
   onLeave(() => { alive = false; });
   start.addEventListener('click', () => void (async () => {
