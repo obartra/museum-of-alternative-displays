@@ -3332,6 +3332,12 @@ msgid "{n} archive pictures and films, all hosted here and none changed beyond w
 msgstr "{n} imágenes y películas de archivo, todas alojadas aquí y ninguna modificada más allá de lo que indica cada línea."
 
 #: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.credits.night"
+msgid "The evening view of Manresa, for the drones and the fireworks, is made from {a}a photograph by Jorge Franganillo{/a} ({b}CC BY 2.0{/b}). It was darkened and cut into layers, and the sky, the show and the people were added. The people are {c}Microsoft Rocketbox{/c} characters, under the MIT licence."
+msgstr "La vista nocturna de Manresa, para los drones y los fuegos artificiales, está hecha a partir de {a}una fotografía de Jorge Franganillo{/a} ({b}CC BY 2.0{/b}). Se ha oscurecido y cortado en capas, y se han añadido el cielo, el espectáculo y la gente. Las personas son personajes de {c}Microsoft Rocketbox{/c}, con licencia MIT."
+
+#: interface
 #. About page.
 msgctxt "ui.about.corrections"
 msgid "Corrections"
