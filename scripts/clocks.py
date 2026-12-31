@@ -282,6 +282,10 @@ def clock_(cam, id):
         cuts = {(d, c): cam.shoot(id, d, say(c), 3)[0] for d in lights for c in '0123456789'}
         for d in lights: cuts[d, ':'] = cam.shoot(id, d, '88:88:88', 2)[0]
         if kind in OWN: cuts = {(d, (q, c)): cam.shoot(id, d, '88:88:88' if c == ':' else say(c), q)[0] for d in lights for q in range(n) for c in NEED[q]}
+        if kind in LENS:
+            # the same time stands in more than one place, such as on a chip and on the screen it is thrown on: each part that changes is laid on by itself. The colon stays
+            dots = {d: cuts[d, (2, ':')] - base[d] for d in lights}; cuts = {k: np.clip(a + dots[k[0]], 0, 255).astype(np.int16) for k, a in cuts.items() if k[1][0] in AT}; base = {d: np.clip(base[d] + dots[d], 0, 255).astype(np.int16) for d in lights}
+            return {'own': True, 'each': True, 'type': None, 'at': 1, 'base': base, 'cuts': cuts, 'sides': [{}] * VIEWS}
         lit = lambda p: [(ones[d, p], base[d]) for d in lights]; within = rooms(id, [lit(p) for p in AT], a, b, 1)
         if within and n > 5:
             # the seconds stand in the same row: the minutes and they are four figures as well
@@ -460,7 +464,7 @@ def taken(cam, id):
             if now < off: data, off = less, now
         if os.environ.get('SAY'): print('  ', id, 'try', go, f'{off:.2f}', flush=True)
         if best is None or off < best[3]: best = (data, pics, m, off)
-        if off < GOOD or data.get('hands') or 'board' in c or kind in PAINT or go == 1 and kind in LENS or c['type'] and go == 1: break
+        if off < GOOD or data.get('hands') or 'board' in c or kind in PAINT or go == 1 and kind in LENS: break
     return best
 def onto(was, base, m, soft=10):
     """The picture there is, with nothing changed but where the time can be read. There the clock without its time is put in, in the light of what is round it."""
