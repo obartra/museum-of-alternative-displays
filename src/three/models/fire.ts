@@ -63,7 +63,7 @@ const edge = (): Path => {
 /** What is drawn on the frame: the time, and a border. */
 export const picture = (hhmm: string): Path[] => {
   const paths: Path[] = [edge()];
-  [...hhmm.replace(':', '')].forEach((d, i) => { for (const s of FIGURES[d]()) paths.push({ pts: s.map(([x, y]): [number, number] => [LEFTS[i] + x * DW, Y - DH / 2 + y * DH]), closed: s.length > 20 && Math.hypot(s[0][0] - s[s.length - 1][0], s[0][1] - s[s.length - 1][1]) < 1e-3, kind: 0 }); });
+  [...hhmm.replace(':', '')].forEach((d, i) => { for (const s of FIGURES[d]?.() ?? []) paths.push({ pts: s.map(([x, y]): [number, number] => [LEFTS[i] + x * DW, Y - DH / 2 + y * DH]), closed: s.length > 20 && Math.hypot(s[0][0] - s[s.length - 1][0], s[0][1] - s[s.length - 1][1]) < 1e-3, kind: 0 }); });
   return paths;
 };
 

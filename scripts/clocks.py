@@ -186,6 +186,8 @@ def hands(cam, id):
         # across the hand, at some places along it: what it changes there in all, over what it changes in the middle, is how wide it is
         over = lambda k, a, e: float(np.median([across(k, middle + a * e * q, a).sum() / max(1, 2 * across(k, middle + a * e * q, a).max()) for q in (0.3, 0.45, 0.6, 0.75)]))
         h = np.maximum(*[seen(three[d], at[d, '00'], v) for d in none]); wide.append([over(h, right, hour), (over(masks['45'], turned(3), 1) + over(masks['30'], turned(2), 1)) / 2])
+    # hands that are a few dots long, on a clock as small as one beside a bed, are not to be found: that dial is shown without them
+    if not sides[0]: return None
     for d in none:
         got = []; x, y, *a = sides[0]
         for new, old, e, g in ((three[d], at[d, '00'], hour, 15), (at[d, '45'], none[d], 1, 45 + 1 / 3)):
@@ -320,7 +322,7 @@ def clock_(cam, id):
                 paint['day' if d else 'night'] = inks = []
                 for v in range(VIEWS):
                     a, b = part(cuts[d, '8'], v)[:, :W].astype(float), part(base[d], v)[:, :W].astype(float); much = np.abs(a - b).max(2); inks.append([float(z) for z in np.median(a[much > 0.8 * much.max()], 0) / 255] if much.max() > 24 else None)
-        return {'own': kind in OWN, 'type': [weight, most, n], 'base': base, 'cuts': cuts, 'sides': sides, **({'paint': paint} if paint else {}), **({'hands': hands(cam, id)} if kind in HANDS else {})}
+        return {'own': kind in OWN, 'type': [weight, most, n], 'base': base, 'cuts': cuts, 'sides': sides, **({'paint': paint} if paint else {}), **({'hands': turn} if kind in HANDS and (turn := hands(cam, id)) else {})}
     empty = '__:__:56'; base = {d: cam.shoot(id, d, empty)[0] for d in lights}
     if kind in ZERO or any(base[d] is None for d in lights): empty = '00:00:56'; base = {d: cam.shoot(id, d, empty)[0] for d in lights}
     put = lambda p, c: empty[:p] + c + empty[p + 1:]
@@ -451,6 +453,11 @@ def taken(cam, id):
         if c is None: return None
         if isinstance(c, str): return best or c
         data, pics = pack(c); m = areas(cam, id, c, data); off = proof(cam, id, data, pics, m)
+        # seen from the side a hand is thinnest where it stands upright, and thinner than it was measured lying down
+        full = data['hands']['wide'] if data.get('hands') else []
+        for thin in (0.8, 0.65, 0.5) if off >= GOOD and len(full) == VIEWS and all(full) else ():
+            less = {**data, 'hands': {**data['hands'], 'wide': [full[0], *([q * thin for q in w] for w in full[1:])]}}; now = proof(cam, id, less, pics, m)
+            if now < off: data, off = less, now
         if os.environ.get('SAY'): print('  ', id, 'try', go, f'{off:.2f}', flush=True)
         if best is None or off < best[3]: best = (data, pics, m, off)
         if off < GOOD or data.get('hands') or 'board' in c or kind in PAINT or go == 1 and kind in LENS or c['type'] and go == 1: break
@@ -646,6 +653,8 @@ def parts_of(cam, id):
 def mirrored(cam, id):
     """The view in front of the piece that shows the clocks of others: it is photographed whole, with no time on any of them, and no figures are laid on it."""
     w, h = size_of(id); PARTS[id] = {'whole': (0, 0, w, h)}; names = pictures_of(id)
+    # the hall may still hold clocks from the picture before, and some of them do not know a figure that is empty
+    cam.open()
     for d, name in zip((True, False), names): Image.fromarray(cam.shoot(id, d, '__:__:__')[0][:, :w].astype(np.uint8)).save(f'{ROOT}/public/timed/{name}.webp', 'webp', quality=86, method=6)
     write({id: []}, 'stills'); took(names); print(f'{id}: the clocks in it show no time', flush=True)
 
