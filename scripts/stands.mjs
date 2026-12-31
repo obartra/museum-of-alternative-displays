@@ -130,7 +130,7 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
         const a = o.isMesh && o.geometry.attributes.position;
         if (!a || at || !o.material.alphaTest || o.material.roughness !== 0.36) return;
         const v = new THREE.Vector3(), near = [];
-        for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); if (Math.abs(v.x - p.x) < 1.2 && Math.abs(v.z - p.z) < 1.3 && (v.z - p.z) * t > 0) near.push(v.clone().project(g.camera)); }
+        for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); if (Math.abs(v.x - p.x) < Math.max(1.2, p.plinth.w / 2 + 0.1) && Math.abs(v.z - p.z) < Math.max(1.3, (p.plinth.d ?? p.plinth.w) / 2 + 0.3) && (v.z - p.z) * t > 0) near.push(v.clone().project(g.camera)); }
         const xs = near.map((n) => (n.x + 1) * 50), ys = near.map((n) => (1 - n.y) * 50);
         at = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)].map((n) => +n.toFixed(3));
       });
@@ -150,6 +150,7 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
     const [url, at, hung] = shot;
     if (day) found[id] = hung;
     writeFileSync(`${root}public/stands/${id}-${day ? 'day' : 'night'}-${shape}.webp`, Buffer.from(url.split(',')[1], 'base64'));
+    if (at && !at.every(Number.isFinite)) throw new Error(`${id}: the plate was not found, so the picture has nowhere to write the name`);
     if (at) { const all = (plates[shape] ??= { usual: at }); if (all.usual.some((v, i) => Math.abs(v - at[i]) > 0.1)) all[id] = at; else delete all[id]; }
     console.log(shape, day ? 'day' : 'night', ++n, id);
   }
