@@ -490,5 +490,5 @@ export function cave(): Built {
       if (far && ![H, -H].some((z) => { const k = (cam.z - z) / (cam.z - ROOMS.cave.front); return cam.x + (gate - cam.x) * k > -H && cam.x - (gate + cam.x) * k < H; })) { due = false; return; }
       if (!far || ++wait % 3 === 0) due = true;
     },
-  }, 5, [-0.62, 0.42, 0.5], [-0.62, 0.72]);
+  }, 5, [-0.62, 0.72]);
 }

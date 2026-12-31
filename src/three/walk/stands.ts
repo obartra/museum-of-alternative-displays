@@ -120,8 +120,8 @@ interface Stand {
   /** Where the model goes: the middle of the block, turned to face the aisle. */
   anchor: THREE.Group;
   card: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
-  /** The shape its pictures lie on. */
-  relief: Relief;
+  /** The shape its pictures lie on, and the flat card that does for it at the far end of the hall. */
+  relief: Relief; flat: Relief;
   /** The same cut-out, turned to the sun and seen by nothing but the shadow map. */
   shade: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
   /** Its number in the collection, which is its place in the sheet of small pictures. */
@@ -295,7 +295,7 @@ export class Stands {
       const shade = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ alphaMap: this.blank, colorWrite: false, depthWrite: false, alphaTest: 0.5, side: THREE.DoubleSide }));
       shade.position.copy(card.position); shade.scale.setScalar(size.w / CARD.w); shade.rotation.y = sunYaw; shade.castShadow = true; shade.visible = false;
       this.group.add(card, shade);
-      const stand: Stand = { place: p, anchor, card, relief, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, again: 0, aside: false };
+      const stand: Stand = { place: p, anchor, card, relief, flat: relief, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, again: 0, aside: false };
       this.byId.set(p.id, stand);
       return stand;
     });
@@ -403,13 +403,13 @@ export class Stands {
   /** Lay the pictures on their shapes, or for the workshop (photo.ts) on flat cards. */
   shape(flat = false): void {
     for (const s of this.stands) {
-      const r = (!flat && this.raised?.get(s.place.id)) || plain(), u = s.card.material.uniforms, g = r.glass, p = s.place;
-      if (s.relief.plain) s.relief.geometry.dispose();
-      round(r, cardOf(p)); s.relief = r; s.card.geometry = r.geometry; u.uPlain.value = r.plain ? 1 : 0;
+      const r = (!flat && this.raised?.get(s.place.id)) || s.flat, u = s.card.material.uniforms, g = r.glass, p = s.place;
+      round(r, cardOf(p)); s.relief = r; this.lay(s, r);
       if (g) { u.uGlass.value.set(p.x + g.at.x, g.at.y, p.z + g.at.z, g.r); u.uGlassTo.value.copy(g.to); }
     }
     this.fresh = true;
   }
+  private lay(s: Stand, r: Relief): void { s.card.geometry = r.geometry; s.card.material.uniforms.uPlain.value = r.plain ? 1 : 0; }
   /** For the workshop: whether the shapes are there, and the large picture of this piece. */
   sharp(id: string): boolean { return !!this.raised && !!this.byId.get(id)!.near[this.lastDay ? 'day' : 'night']; }
 
@@ -468,7 +468,7 @@ export class Stands {
     this.corner(u.cDay2.value as Cell, s, s.own.day, side); this.corner(u.cNight2.value as Cell, s, s.own.night, side);
     u.uMix.value = k;
     if (u.uSide.value !== side) { u.uSide.value = side; eyeOf(s.place, VIEWS[side], CARD.back, u.uAt.value[1], u.uRight.value[1], u.uAhead.value[1]); }
-    s.card.geometry.setDrawRange(0, k > 0 ? Infinity : s.relief.under);
+    s.card.geometry.setDrawRange(0, k > 0 ? Infinity : (s.card.geometry === s.flat.geometry ? s.flat : s.relief).under);
     this.strip(u.sDay.value as Cell, s, s.own.day); this.strip(u.sNight.value as Cell, s, s.own.night);
     this.time(s, 0, side);
   }
@@ -746,7 +746,9 @@ export class Stands {
       const k = s.fade * s.fade * (3 - 2 * s.fade);
       s.card.material.uniforms.uShow.value = k;
       // the side of the piece that whoever is looking would see from there, and in front of the model while the two change places
-      const p = s.place, turn = Math.atan2(v.eye.x - p.x, v.eye.z - p.z) - s.anchor.rotation.y;
+      const p = s.place, away = Math.hypot(v.eye.x - p.x, v.eye.z - p.z), r = away > (s.card.geometry === s.flat.geometry ? 21 : 23) ? s.flat : s.relief;
+      if (r.geometry !== s.card.geometry) this.lay(s, r);
+      const turn = Math.atan2(v.eye.x - p.x, v.eye.z - p.z) - s.anchor.rotation.y;
       this.face(s, turn - Math.round(turn / (2 * Math.PI)) * 2 * Math.PI);
       s.card.material.uniforms.uNear.value = s.built ? 0.16 : 0.05;
     }
@@ -809,7 +811,7 @@ export class Stands {
     for (const s of this.stands) {
       if (s.built) shed(s.built.root);
       drop(s.near.day); drop(s.near.night);
-      s.shade.material.alphaMap?.dispose(); s.shade.material.dispose(); s.card.material.dispose(); s.relief.geometry.dispose();
+      s.shade.material.alphaMap?.dispose(); s.shade.material.dispose(); s.card.material.dispose(); s.relief.geometry.dispose(); s.flat.geometry.dispose();
     }
     drop(this.far.day); drop(this.far.night); this.blank.dispose();
     this.group.traverse((o) => {

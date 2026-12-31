@@ -261,5 +261,5 @@ export function cameraObscura(): Built {
       // the opening itself, as a point of daylight in the dark wall: larger and brighter with the lens in it
       flare.material.opacity = (0.08 + 0.92 * e) * (0.4 * hole + 0.8 * glass); flare.scale.setScalar((0.16 + 0.2 * glass) * (housed || within ? 1.6 : 1));
     },
-  }, 3, [1.02, 0.6], [-0.92, 0.9]);
+  }, 3, [-0.92, 0.9]);
 }
