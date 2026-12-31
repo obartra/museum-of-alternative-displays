@@ -54,9 +54,9 @@ function made(): NonNullable<typeof shapes> {
   const inside = new THREE.CylinderGeometry(IN, IN, DEEP * 2, 72, 1, true); inside.scale(-1, 1, 1); { const n = inside.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), 0, -n.getZ(i)); } hoop.push(inside);
   for (const g of hoop) ring.push(new THREE.Mesh(g.rotateX(T - GLASS.tip), across));
   for (const k of [-1, 1]) {
-    const x = k * POST.x, foot = 0.17;
-    stand.push(G.box(TUBE, POST.high, TUBE, along, [x, POST.high / 2, GLASS.z], 0.002), G.box(foot, 0.012, foot, across, [x, 0.006, GLASS.z], 0.001));
-    for (const a of [-1, 1]) for (const c of [-1, 1]) stand.push(bolt(0.0105, 0.009, across, [x + a * 0.062, 0.0165, GLASS.z + c * 0.062]));
+    const x = k * POST.x, foot = 0.15, under = k * (POST.x + TUBE / 2 - foot / 2); // the foot reaches inwards only: the block ends just outside the post
+    stand.push(G.box(TUBE, POST.high, TUBE, along, [x, POST.high / 2, GLASS.z], 0.002), G.box(foot, 0.012, 0.15, across, [under, 0.006, GLASS.z], 0.001));
+    for (const a of [0.07, 0.125]) for (const c of [-1, 1]) stand.push(bolt(0.0105, 0.009, across, [k * (POST.x + TUBE / 2 - a), 0.0165, GLASS.z + c * 0.05]));
     for (let y = 0.09; y < POST.high - 0.02; y += 0.06) stand.push(bolt(0.0075, 0.0012, hole, [x, y, GLASS.z + TUBE / 2 + 0.0004], 'z', 14));
     // a flat bar from the hoop to the post, bolted through both, and the washer and the bolt on the face of the post
     const from = OUT - 0.004, to = POST.x + TUBE / 2, z = TUBE / 2 + 0.005;
