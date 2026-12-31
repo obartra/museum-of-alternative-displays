@@ -1,6 +1,7 @@
+import { deep } from '../plinths';
 import { THREE } from '../kit';
 import { TOP } from '../room';
-import { BLOCK, FLOOR, type Place } from './plan';
+import { FLOOR, type Place } from './plan';
 
 /** How far apart the two eyes are at most, in metres: as far as people's are, since the hall is measured in metres. */
 const APART = 0.065;
@@ -89,7 +90,7 @@ export class Glasses {
 
   /** How far from the eye the block of an object is where it is nearest in the picture. */
   private nearest(cam: THREE.PerspectiveCamera, p: Place): number {
-    this.block.min.set(p.x - BLOCK / 2, FLOOR, p.z - BLOCK / 2); this.block.max.set(p.x + BLOCK / 2, TOP, p.z + BLOCK / 2);
+    const half = p.plinth.w / 2, far = deep(p.plinth) / 2; this.block.min.set(p.x - half, FLOOR, p.z - far); this.block.max.set(p.x + half, TOP + p.rise, p.z + far);
     let least = Infinity; const { origin, direction } = this.ray;
     origin.setFromMatrixPosition(cam.matrixWorld); this.side.setFromMatrixColumn(cam.matrixWorld, 2);
     for (const x of [-1, -0.5, 0, 0.5, 1]) for (const y of [-1, 0]) {

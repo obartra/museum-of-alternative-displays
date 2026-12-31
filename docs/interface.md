@@ -27,7 +27,7 @@ Where a visitor is follows from the address and from the entry of the browser's 
 - Next object first gives back the steps towards the object it leaves. No press of the back button is then wasted on a close-up of an object already left.
 - Next object always shows the new object from the top of the page.
 - Whoever is up close and goes to the next object, or to the one before, is up close to that one. It is one movement: the close view of the next fades in over the one that is left. Whoever presses several times quickly goes that many objects on, and is still up close (`goBeyond` in `src/building.ts`, `carryClose` in `src/open-hall.ts`).
-- From in front of an object, Look closer steps up to it and goes on to its first close-up: two entries.
+- From in front of an object, Look closer steps up to it and goes on to its first close-up: two entries. Where a magnifying lens stands over the object there is one more thing to see on the way, so it is one entry: stepping up goes through the glass to the enlarged object alone, which can be turned and looked at from behind. The close-ups follow from there, and Step back returns to the lens (`throughGlass` in `src/turning.ts`).
 
 ## Turning and looking closer
 
@@ -52,7 +52,7 @@ They hold on every screen, on a phone of 390 by 844 and of 320 by 640, on its si
 
 ## The picture while the hall loads
 
-It is what the visitor will see, standing in front of the object: the same eye, the same lens, the same light. `npm run stands` photographs it for each object, by day and by night, once from the lighter hall of a phone and once from the whole hall. Each photograph takes in more than any window shows, and `src/still.ts` cuts out of it what this window shows. The name on the block is lettered by the page, in the visitor's language. Take them again after a change to a model, the hall or its light.
+It is what the visitor will see, standing in front of the object: the same eye, the same lens, the same light. `npm run stands` photographs it for each object, by day and by night, once from the lighter hall of a phone and once from the whole hall. Each photograph takes in more than any window shows, and `src/still.ts` cuts out of it what this window shows. The name on the block is lettered by the page, in the visitor's language. Take them again after a change to a model, the hall or its light. Before a small object the visitor stands nearer and looks closer (`src/three/plinths.ts`), and the cut follows the same rule.
 
 The address of an object opens in front of it too, and the visitor then steps up to it, half a second after the hall has come up. So the hall never takes the place of a picture that was seen from somewhere else.
 

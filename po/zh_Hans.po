@@ -3309,8 +3309,8 @@ msgstr "有些展品还有一栏叫“档案资料”。里面是这项技术的
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "模型经过简化。多数模型有一块小牌标明大小：1:1是实物大小，1:5是实物的五分之一，透镜前的×10表示放大到十倍。数字前面有词的，倍数只适用于那个部分。红色人形代表一个身高1.70米的人。可以走进去的四个房间是实物大小。其他没有小牌的模型不按比例制作。凡是放慢了的地方，文字里都有说明。"
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "模型经过简化。多数模型有一块小牌标明大小：1:1是实物大小，1:5是实物的五分之一，透镜前的×10表示放大到十倍。数字前面有词的，倍数只适用于那个部分。可以走进去的四个房间是实物大小。其他没有小牌的模型不按比例制作。凡是放慢了的地方，文字里都有说明。"
 
 #: interface
 #. About page.
@@ -4941,8 +4941,8 @@ msgstr "每块电池只够飞几分钟，整个机队还需要维护"
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
-msgstr "这里有一架实物大小的飞行器，旁边是整场表演的小模型：空地上的起飞方阵和300架飞行器。它们先在一个圆环里写出时间，再重新编队，组成一个转动的球体。在模型里，每架飞行器只是一个光点。在真正的表演中，每个光点都挂在一架四旋翼飞行器下面，和那架大的一样。然后关掉日光，看看窗外：真正大小的表演就在那里飞行。"
+msgid "Six aircraft wait here at their real size, each on its numbered mark, as they stand before a show. Each has four rotors and carries one light. Then switch the daylight off and look out of the windows: the show flies there. In it 300 aircraft write the time inside a ring, then regroup into a turning globe."
+msgstr "这里有六架实物大小的飞行器，各自停在带编号的标记上，就像表演开始前那样等待起飞。每架有四个旋翼，带着一盏灯。然后关掉日光，看看窗外：表演就在那里飞行。300架飞行器先在一个圆环里写出时间，再重新编队，组成一个转动的球体。"
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -4977,8 +4977,8 @@ msgstr "站到场地上"
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
 msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "每个光点都是一架飞行器，各有规划好的航线。它们先写出时间，再重新编队，组成一个球体。"
+msgid "Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route."
+msgstr "蹲在等待起飞的飞行器后面。天黑以后，城市上空的每个光点都是一架飞行器，各有规划好的航线。"
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7563,8 +7563,8 @@ msgstr "和夺走它市场的液晶面板相比，更暗，也更贵"
 #: hall-3/thin-film-el
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.thin-film-el.look"
-msgid "The model is an instrument panel, complete with its frame. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
-msgstr "模型是一块带边框的仪表面板。看看显示的颜色。这种颜色不是滤光片滤出来的：它就是硫化锌里的锰发出的光。"
+msgid "The model is the bare panel, as it is sold to the makers of instruments. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
+msgstr "模型是一块裸屏，和卖给仪表制造商的一样。看看显示的颜色。这种颜色不是滤光片滤出来的：它就是硫化锌里的锰发出的光。"
 
 #: hall-3/thin-film-el
 #. A short story about the piece, under the heading Worth knowing.

@@ -199,7 +199,7 @@ export class Gallery {
   /** Stand the visitor where this visit begins: in front of a piece, or at the door. */
   private arrive(): void {
     const start = this.o.start ? plan.placeOf(this.o.start) : undefined;
-    if (start) { this.stands.greet(start.id); this.put(plan.standing(start, this.back), this.tilt()); } else this.put(plan.DOOR);
+    if (start) { this.stands.greet(start.id); this.put(plan.standing(start, plan.backFrom(start, this.back)), this.tilt(start)); } else this.put(plan.DOOR);
     this.pose();
     this.here = { hall: 0 };
     this.locate();
@@ -232,7 +232,7 @@ export class Gallery {
     this.resize();
     // the window is only known now: stand as far back as it asks for
     const p = this.here.piece ? plan.placeOf(this.here.piece) : undefined;
-    if (p && was !== this.back) { this.put(plan.standing(p, this.back), this.tilt()); this.pose(); }
+    if (p && was !== this.back) { this.put(plan.standing(p, plan.backFrom(p, this.back)), this.tilt(p)); this.pose(); }
   }
   /**
    * Have the shaders built that the first picture needs, beside the page where the browser can, and draw each surface once out of sight, so that the first
@@ -341,7 +341,7 @@ export class Gallery {
   private letClose(): void {
     if (!this.close) return;
     this.close = undefined; this.look.listen(false); this.look.onTouch = undefined; this.look.take(undefined);
-    this.hall.focus(); this.stands.glow(undefined); this.stands.stale = true; this.owed = 4;
+    this.hall.focus(); this.stands.glow(undefined); this.stands.plates(); this.stands.stale = true; this.owed = 4;
     if (this.here_) this.resize();
   }
 
@@ -353,7 +353,7 @@ export class Gallery {
     c.t = THREE.MathUtils.clamp(c.t + (c.way * dt) / STEP_UP, 0, 1);
     if (c.way < 0 && c.t === 0) { this.letClose(); return true; }
     // from the measures of the stand to those of the building
-    const turn = c.place.side < 0 ? 0 : Math.PI, out = (v: THREE.Vector3) => { if (turn) { v.x = -v.x; v.z = -v.z; } v.x += c.place.x; v.z += c.place.z; return v; };
+    const turn = c.place.side < 0 ? 0 : Math.PI, out = (v: THREE.Vector3) => { if (turn) { v.x = -v.x; v.z = -v.z; } v.x += c.place.x; v.y += c.place.rise; v.z += c.place.z; return v; };
     const at = out(this.spotAt.copy(look.camera.position)), to = out(this.spotTo.copy(look.target));
     this.quat.copy(look.camera.quaternion); if (turn) this.quat.premultiply(this.own.set(0, 1, 0, 0));
     // the walls and the roof stop the camera: it comes in along its own line of sight, with a lens that much wider
@@ -371,13 +371,14 @@ export class Gallery {
     const n = this.near;
     n.position.copy(at); n.quaternion.copy(this.quat); n.near = near; n.aspect = this.camera.aspect; n.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(lens));
     n.updateProjectionMatrix(); n.updateMatrixWorld();
+    if (c.place.plinth.w < 1.2) this.stands.plates(c.place.id, n, c.way > 0);
     return moved || going;
   }
 
   // ---------- where the visitor is ----------
 
-  /** How far to look up to take in a piece from where one stands to see it. */
-  private tilt(): number { return Math.atan2(TOP + 0.62 - (plan.FLOOR + plan.EYE), this.back); }
+  /** How far to look up or down to take in a piece from where one stands to see it. */
+  private tilt(p: plan.Place, aim = p.plinth.aim, back = plan.backFrom(p, this.back)): number { return Math.atan2(TOP + p.rise + aim - (plan.FLOOR + plan.EYE), back); }
 
   private put(to: { x: number; z: number; yaw: number }, pitch = 0): void {
     this.x = to.x; this.z = to.z; this.yaw = to.yaw; this.pitch = pitch;
@@ -413,13 +414,14 @@ export class Gallery {
       const dx = p.x - this.x, dz = p.z - this.z, d = Math.hypot(dx, dz);
       // in front of it means on its aisle side, near enough, and looking its way. Once there, a little more is forgiven
       const held = this.here.piece === p.id ? 1 : 0;
-      if (d < 1.4 || d > 5.6 + held * 0.6 || Math.abs(dx) > 1.7 + held * 0.5 || dz * p.side < 1.3) continue;
+      if (d < plan.deep(p.plinth) / 2 + 0.3 || d > 5.6 + held * 0.6 || Math.abs(dx) > 1.7 + held * 0.5 || dz * p.side < plan.deep(p.plinth) / 2 + 0.2) continue;
       const facing = (dx * fx + dz * fz) / d;
       if (facing < 0.62 - held * 0.2) continue;
       const score = facing - d * 0.02 + held * 0.1;
       if (score > best) { best = score; piece = p; }
     }
     if (hall !== this.here.hall || piece?.id !== this.here.piece) { this.here = { hall, piece: piece?.id }; this.o.onWhere(this.here); }
+    this.attend();
   }
 
   get where(): Where { return this.here; }
@@ -482,8 +484,8 @@ export class Gallery {
     // how much is seen to either side of the middle of the picture, for each metre of distance
     const reach = Math.tan(THREE.MathUtils.degToRad(this.baseFov / 2)) * this.camera.aspect;
     // never nearer than a body can stand to the block, and never further than the usual place
-    const back = how?.wide ? Math.min(this.back, Math.max(plan.BLOCK / 2 + 0.65, 0.4 + how.wide / 2 / reach)) : this.back;
-    const to = plan.standing(p, back), pitch = how ? Math.atan2(TOP + (how.aim ?? 0.62) - (plan.FLOOR + plan.EYE), back) : this.tilt();
+    const usual = plan.backFrom(p, this.back), k = p.plinth.seen / plan.BLOCK, back = how?.wide ? Math.min(usual, Math.max(plan.deep(p.plinth) / 2 + 0.65, (0.4 + how.wide / 2 / reach) * k)) : usual;
+    const to = plan.standing(p, back), pitch = this.tilt(p, how?.aim === undefined ? undefined : how.aim * k, back);
     // on the way there already: only the place may be another, as when a tour asks for a nearer one
     if (this.glide?.lean?.id === id && !cut) { Object.assign(this.glide, { pts: [[to.x, to.z]], pitch0: pitch, pitch1: pitch }); this.pitch = pitch; return; }
     // in front of the piece already there is only a step to take. And there is no fade in a headset, where nobody sees the hall, or for whoever asked for less motion
@@ -503,7 +505,7 @@ export class Gallery {
   }
   /** The stop nearest to where the visitor is, by its number. */
   private get nearest(): number {
-    const far = (p: plan.Place) => { const at = plan.standing(p, this.back); return Math.hypot(at.x - this.x, at.z - this.z); };
+    const far = (p: plan.Place) => { const at = plan.standing(p, plan.backFrom(p, this.back)); return Math.hypot(at.x - this.x, at.z - this.z); };
     return (this.stops?.length ? this.stops.map((n) => plan.places[n]) : plan.places).reduce((a, p) => (far(p) < far(a) ? p : a)).no;
   }
   /** The piece the visitor stands in front of, or is on the way to, by its number. -1 for none. */
@@ -532,8 +534,21 @@ export class Gallery {
 
   /** Set the lens from the window's own and from how near things are brought. */
   private lens(): void {
-    this.camera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(this.baseFov / 2)) / this.zoom));
+    this.camera.fov = 2 * THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(this.baseFov / 2)) / (this.zoom * this.heed)));
     this.camera.updateProjectionMatrix();
+  }
+  /** How much closer the visitor looks at the small thing they stand before. It comes and goes with the last step to it. */
+  private heed = 1;
+  /** For the still pictures, which are cut afterwards to what a window shows: no closer than the lens is. */
+  heedless = false;
+  private attend(): void {
+    const p = this.here.piece && !this.heedless ? plan.placeOf(this.here.piece) : undefined;
+    let to = 1;
+    if (p?.plinth.fills) {
+      const at = plan.standing(p, plan.backFrom(p, this.back)), off = Math.hypot(this.x - at.x, this.z - at.z), turned = Math.abs(wrap(this.yaw - at.yaw));
+      to += (plan.heed(p, Math.tan(THREE.MathUtils.degToRad(this.baseFov / 2)), this.camera.aspect) - 1) * (1 - THREE.MathUtils.smoothstep(off, 0.05, 0.9)) * (1 - THREE.MathUtils.smoothstep(turned, 0.15, 0.7));
+    }
+    if (Math.abs(to - this.heed) > 0.0005) { this.heed = to; this.lens(); }
   }
   /** Ask for things so many times nearer than they stand. It goes there smoothly, or `now` at once. */
   private zoomTo(to: number, now = false): void {
@@ -977,13 +992,11 @@ export class Gallery {
     const fov = Math.min(THREE.MathUtils.clamp(2 * THREE.MathUtils.radToDeg(Math.atan(0.5 / aspect)), 50, 74), 2 * THREE.MathUtils.radToDeg(Math.atan(1.11 / aspect)));
     this.baseFov = fov; this.camera.aspect = aspect; this.lens(); this.look.shape(aspect);
     const was = this.back;
-    // far enough for the piece to fit across the window, and for the name plate on its block to be in the picture under it
-    const half = THREE.MathUtils.degToRad(fov / 2);
-    this.back = THREE.MathUtils.clamp(Math.max(0.4 + 1.25 / (Math.tan(half) * aspect), 1.1 + 0.85 / Math.tan(Math.max(0.1, half - 0.05))), 3.3, 4.9);
+    this.back = plan.backIn(Math.tan(THREE.MathUtils.degToRad(fov / 2)), aspect);
     // someone standing in front of a piece stays in front of it
     const p = this.here.piece ? plan.placeOf(this.here.piece) : undefined;
-    if (p && !this.glide && Math.abs(was - this.back) > 0.05 && Math.abs(this.x - p.x) < 0.3 && Math.abs(Math.abs(this.z - p.z) - was) < 0.3) { this.put(plan.standing(p, this.back), this.tilt()); this.pose(); }
-    this.owed = 4;
+    if (p && !this.glide && Math.abs(was - this.back) > 0.05 && Math.abs(this.x - p.x) < 0.3 && Math.abs(Math.abs(this.z - p.z) - plan.backFrom(p, was)) < 0.3) { this.put(plan.standing(p, plan.backFrom(p, this.back)), this.tilt(p)); this.pose(); }
+    this.attend(); this.owed = 4;
   }
 
   /** Full view hands every gesture to the hall. Inline, vertical swipes belong to the page. */

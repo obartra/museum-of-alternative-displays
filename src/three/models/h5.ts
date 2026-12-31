@@ -1,6 +1,8 @@
+import { MIDDLE } from '../plinths';
 import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
 import { crafted } from '../craft';
 import { littlePanel, under, underItself } from '../lens';
+import { inHand, realSize } from '../scale';
 import { block, can, flatLead, fused, groundEdge, heads, lead, patch, put, roundedRect, sheetOfGlass } from './h3';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SEG, SEG_LINES, bigTime, dots, now } from '../../sims/draw';
@@ -82,7 +84,7 @@ export function gyricon(): Built {
       first = false;
       if (turned) beads.mesh.instanceMatrix.needsUpdate = true;
     },
-  }), { unit: 0.0001 / 0.144, times: 700, real: sheetOfBeads(), centre: [0, 0.72, 0], reach: [1.26, 0.3] });
+  }), { unit: 0.0001 / 0.144, times: 700, real: sheetOfBeads(), centre: [0, 0.72, 0] });
 }
 
 /** The label moulded and printed on the back of the reader. */
@@ -153,7 +155,7 @@ export function eink(): Built {
   };
   let slot = -1, stamp = '', flashAt = -9, shown = -1;
   // a reader with a page of 7 inches is 127.6 mm wide
-  return underItself(crafted({
+  return inHand(crafted({
     root, views: { night: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 }, page: { at: [0.15, 1.3, 1.7], to: [0, 1.15, 0], fov: 32, play: 0.1 }, read: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 } }, inDark: 'vanishes', view: [22, 8], surface: s.canvas,
     update: ({ t }) => {
       const n = now(), q = Math.floor((n.h * 3600 + n.m * 60 + n.s) / 15);
@@ -168,7 +170,7 @@ export function eink(): Built {
       else page(s.ctx, stamp, '#1b1b1a', '#d8d7cc');
       s.tex.needsUpdate = true;
     },
-  }), { unit: 0.1276 / 1.5, times: 6, centre: [0, 1.04, -0.08], reach: [0.75, 0.38] });
+  }), 0.1276 / 1.5);
 }
 
 /** Cholesteric writing tablet: pressure flips the crystal to its reflecting state and the stroke stays, unpowered. */
@@ -247,7 +249,7 @@ export function chlcd(): Built {
     for (const p of path) { for (let i = 1; i < p.length; i++) total += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]); total += 30; }
   };
   // a writing slate of 8.5 inches is 227 mm wide
-  return underItself(crafted({
+  return inHand(crafted({
     root, views: { stroke: { at: [0.3, 1.4, 0.75], to: [-0.02, 1.0, -0.1], fov: 34, play: 0.1 }, slate: { at: [0, 2.15, 1.9], to: [0, 0.88, -0.02], fov: 42, play: 0.1 } }, inDark: 'vanishes', view: [18, 18], surface: s.canvas,
     update: ({ t }) => {
       const T = 13, u = t % T, k = Math.floor(t / T);
@@ -274,7 +276,7 @@ export function chlcd(): Built {
       s.tex.needsUpdate = true;
       if (writing) { pen.position.set((tx / PX - 0.5) * FW, FY + (0.5 - ty / PY) * FH, 0.027); pen.rotation.set(0.5, 0, -0.45); } else park();
     },
-  }), { unit: 0.227 / 1.8, times: 5, centre: [0, 0.8, 0], reach: [0.62, 0.66] }, [pen]);
+  }), 0.227 / 1.8);
 }
 
 /** The floor of the cells: white, with the faint outline of the clear electrode that lies under each one. */
@@ -439,7 +441,7 @@ export function electrowetting(): Built {
       first = false;
       gathered.needsUpdate = true;
     },
-  }), { unit: 0.0002 / C, times: 1300, real: testSlide(), centre: [0, 0.66, 0], reach: [1.15, 0.83] });
+  }), { unit: 0.0002 / C, times: 1300, real: testSlide(), centre: [0, 0.66, 0] });
 }
 
 /** Interferometric modulator, magnified: a mirror on springs behind glass. The gap picks the colour, collapsing it gives black. */
@@ -547,7 +549,7 @@ export function imod(): Built {
       first = false;
       if (colour.mesh.instanceColor) colour.mesh.instanceColor.needsUpdate = true;
     },
-  }), { part: { name: 'mirror', times: 5500 }, unit: 0.508, times: 1, real: littlePanel(0.036, 0.03, 'cells'), centre: [0, 0.61, -0.1], reach: [1.15, 0.38] });
+  }), { part: { name: 'mirror', times: 5500 }, unit: 0.508, times: 1, real: littlePanel(0.036, 0.03, 'cells'), centre: [0, 0.61, -0.1] });
 }
 
 /** Electrochromic: ions soak into a printed film and darken it. Slow, cheap, and it keeps its state. */
@@ -651,7 +653,7 @@ export function electrochromic(): Built {
       c.globalAlpha = 1;
       s.tex.needsUpdate = true;
     },
-  }), { unit: 0.046 / 1.5, times: 15, centre: [0.05, 0.8, 0], reach: [1.2, 0.68] });
+  }), { unit: 0.046 / 1.5, times: 15, centre: [0.05, 0.8, 0] });
 }
 
 function segment(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, seg: string): void {
@@ -854,7 +856,8 @@ export function photochromicPaint(): Built {
 
   let priorView: string | undefined, start = 0, lastTime = -1;
   let frame = -1, d = dots(now().hhmm), cycle = -1, held = false, blank = false;
-  return crafted({
+  // its size is a likely one: the width of the board
+  return realSize(crafted({
     root, inDark: 'vanishes', view: [12, 12], surface: s.canvas,
     views: {
       paint: { at: [0.94, 1.25, 2.72], to: [0.02, 0.76, 0.08], fov: 45 },
@@ -915,7 +918,7 @@ export function photochromicPaint(): Built {
       c.globalAlpha = 1;
       s.tex.needsUpdate = true;
     },
-  });
+  }), 0.85 / 2.12, MIDDLE, true);
 }
 
 /** A piece of the sheet with the beads in it, at its real size: a grey card on a little easel. */

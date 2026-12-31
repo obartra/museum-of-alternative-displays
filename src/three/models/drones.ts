@@ -4,14 +4,14 @@ import { DOT, at as above, seat } from '../seat';
 import { dots, now } from '../../sims/draw';
 
 /**
- * The drone light show of hall 1. What it is made of stands on the block at its real size: one aircraft. The show itself is
- * as large as a district, so it is where a show is, over the town outside the windows, at its real size and by night.
- * Beside the aircraft stands the same show as a model, one to two hundred, with its field, its crew and its public.
+ * The drone light show of hall 1. On the plinth stand aircraft at their real size, as the crew sets them out before a show: a corner of the
+ * take-off grid, each on its numbered mark. The show itself is as large as a district, so it is where a show is, over the town outside the
+ * windows, at its real size and by night.
  *
- * Everything is worked out in metres of the real show. The model and the show outside are the same lights, drawn twice.
- * The sizes are Intel's: 300 aircraft in a space of 150 by 140 m, between 30 and 120 m up, each 384 mm across.
+ * Everything is in metres. The sizes are Intel's: 300 aircraft in a space of 150 by 140 m, between 30 and 120 m up, each 384 mm across.
+ * The marks are 1.5 m apart: Intel asks for 25 by 45 m of ground for 500 aircraft, which leaves each a square of that size.
  */
-const N = 300, SCALE = 200;
+const N = 300;
 /** One unit of the figures as they were drawn first, in metres of the show: with it the widest of them is 148 m across. */
 const K = 54, MID = 75;
 /** How far the show is from the museum. Nobody may stand under one: Intel asks for 130 m clear on every side of it. */
@@ -50,57 +50,27 @@ function aircraft(): THREE.Group {
   return G.group(body, lamp);
 }
 
-/** The ground of the model, in metres of the show: a park at the edge of a town, the take-off grid behind a fence, the crew's tent and the public. */
-const FIELD = { w: 196, d: 116 };
-const padAt = (i: number): V3 => [((i % 30) - 14.5) * 1.5, 0.1, -20 + Math.floor(i / 30) * 1.5];
-function ground(): THREE.Group {
-  const rnd = (i: number, s: number) => Math.abs(Math.sin(i * s) * 43758.5453) % 1, { w, d } = FIELD;
-  const turf = screen(1024, 606), g = turf.ctx, px = (x: number) => (x / w + 0.5) * 1024, pz = (z: number) => (z / d + 0.5) * 606;
-  g.fillStyle = '#4a5f3a'; g.fillRect(0, 0, 1024, 606);
-  g.fillStyle = 'rgba(120,150,84,.2)'; for (let s = 0; s < 1024; s += 42) g.fillRect(s, 0, 21, 606);
-  for (let i = 0; i < 900; i++) { const r = rnd(i, 3.7); g.fillStyle = r < 0.5 ? 'rgba(24,36,18,.12)' : 'rgba(150,170,104,.1)'; g.beginPath(); g.ellipse(rnd(i, 12.9898) * 1024, rnd(i, 78.233) * 606, 3 + r * 10, 2 + r * 6, r * 6, 0, 7); g.fill(); }
-  // a street along the front and one up the side, with kerbs and a line
-  g.fillStyle = '#8d8c86'; g.fillRect(0, pz(47), 1024, pz(56) - pz(47)); g.fillStyle = '#55575a'; g.fillRect(0, pz(48.6), 1024, pz(54.6) - pz(48.6));
-  g.fillStyle = '#d8d6cc'; for (let x = 0; x < 1024; x += 26) g.fillRect(x, pz(51.6) - 0.8, 13, 1.6);
-  // the grid: one mark for each aircraft, in a fence of 47 by 19 m
-  g.strokeStyle = '#d9d5c4'; g.lineWidth = 1.6; g.strokeRect(px(-23.5), pz(-22), px(23.5) - px(-23.5), pz(-3) - pz(-22));
-  g.fillStyle = '#e6e3d6'; for (let i = 0; i < N; i++) { const [x, , z] = padAt(i); g.fillRect(px(x) - 1.3, pz(z) - 1.3, 2.6, 2.6); }
-  turf.tex.needsUpdate = true;
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2).translate(0, 0.02, 0), new THREE.MeshStandardMaterial({ map: turf.tex, roughness: 1 }));
-  const parts: [THREE.BufferGeometry, Paint][] = [[new THREE.BoxGeometry(w + 3, 4, d + 3).translate(0, -2.02, 0), 0x1b1d20]];
-  const house = (x: number, z: number, a: number, b: number, h: number, wall: Paint, turn = 0) => {
-    // three metres to a storey, a dark window every three metres, and a roof of tiles
-    const roof = new THREE.CylinderGeometry(0, Math.SQRT1_2, 1, 4, 1).rotateY(Math.PI / 4).scale(a + 1, 2.4, b + 1).translate(0, h + 1.2, 0);
-    const put = (geo: THREE.BufferGeometry, c: Paint) => parts.push([geo.rotateY(turn).translate(x, 0, z), c]);
-    put(new THREE.BoxGeometry(a, h, b).translate(0, h / 2, 0), wall); put(roof, 0xb0603e);
-    for (let f = 0; f < Math.round(h / 3); f++) for (let i = 0; i < Math.floor(a / 3); i++) put(new THREE.BoxGeometry(1.1, 1.5, b + 0.1).translate((i - (Math.floor(a / 3) - 1) / 2) * 3, f * 3 + 1.7, 0), 0x3a4148);
-  };
-  house(-84, -46, 15, 10, 12, 0xe0cfae); house(-66, -48, 12, 10, 9, 0xd7b58e); house(-51, -47, 12, 11, 15, 0xe9dfc9); house(50, -48, 15, 10, 9, 0xe5d3b2); house(68, -47, 12, 11, 12, 0xd7b58e); house(85, -46, 15, 10, 15, 0xe9dfc9);
-  for (let i = 0; i < 26; i++) {
-    // trees of eight to eleven metres along the back and the sides
-    const back = i < 12, x = back ? -34 + i * 6.2 : (i % 2 ? -1 : 1) * (80 + rnd(i, 5.1) * 12), z = back ? -51 + rnd(i, 9.3) * 4 : -30 + ((i - 12) >> 1) * 10, h = 8 + rnd(i, 3.3) * 3;
-    parts.push([new THREE.CylinderGeometry(0.2, 0.3, h * 0.4, 5).translate(x, h * 0.2, z), 0x6b5138], [new THREE.IcosahedronGeometry(1, 1).scale(h * 0.27, h * 0.36, h * 0.27).translate(x, h * 0.66, z), i % 3 ? 0x54733f : 0x688249]);
+/** A corner of the take-off grid: three marks across and two deep, on a rubber mat. */
+const ACROSS = 3, DEEP = 2, APART = 1.5, BACK = -0.33, MAT = { w: 3.48, d: 1.98 };
+function marks(): THREE.Mesh {
+  const W = 960, H = 546, s = screen(W, H), g = s.ctx, k = W / MAT.w;
+  g.fillStyle = '#26282a'; g.fillRect(0, 0, W, H);
+  // rubber that has been rolled out on grass and tarmac: scuffed, a little dusty where people walk between the rows
+  const rnd = (i: number, q: number) => Math.abs(Math.sin((i + 1) * q) * 43758.5453) % 1;
+  for (let i = 0; i < 420; i++) { g.fillStyle = i % 3 ? 'rgba(150,146,134,.035)' : 'rgba(0,0,0,.07)'; g.beginPath(); g.ellipse(rnd(i, 12.9898) * W, rnd(i, 78.233) * H, 7 + rnd(i, 3.7) * 48, 3 + rnd(i, 9.1) * 15, rnd(i, 5.3) * 6, 0, 7); g.fill(); }
+  for (let j = 0; j < DEEP; j++) for (let i = 0; i < ACROSS; i++) {
+    const x = (MAT.w / 2 + (i - (ACROSS - 1) / 2) * APART) * k, y = (MAT.d / 2 + (j - (DEEP - 1) / 2) * APART) * k, q = 0.27 * k;
+    g.strokeStyle = 'rgba(232,230,220,.92)'; g.lineWidth = 0.02 * k; g.strokeRect(x - q, y - q, 2 * q, 2 * q);
+    // which way is front, and whose place it is: a show has rows of thirty
+    g.fillStyle = 'rgba(232,230,220,.92)'; g.beginPath(); g.moveTo(x - 0.035 * k, y + q + 0.018 * k); g.lineTo(x + 0.035 * k, y + q + 0.018 * k); g.lineTo(x, y + q + 0.06 * k); g.fill();
+    g.font = `700 ${0.125 * k}px "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif`; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillText(String((DEEP - 1 - j) * 30 + i + 1), x + q + 0.03 * k, y + q);
   }
-  // the crew: a white tent of six by four metres, two vans, and the base station on its tripod
-  parts.push([new THREE.CylinderGeometry(0, Math.SQRT1_2, 1, 4, 1).rotateY(Math.PI / 4).scale(6.6, 1.6, 4.6).translate(-32, 3.3, -8), 0xf3f1ea]);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push([new THREE.CylinderGeometry(0.07, 0.07, 2.5, 5).translate(-32 + sx * 2.9, 1.25, -8 + sz * 1.9), 0x9aa0a5]);
-  parts.push([new THREE.BoxGeometry(3, 0.8, 1).translate(-32, 0.4, -8.6), 0xd9dbd8]);
-  for (const [x, z, c] of [[-41, -12, 0xf3f1ea], [-41, -7, 0x33517a]] as [number, number, Paint][]) parts.push([new THREE.BoxGeometry(5.4, 1.9, 2).translate(x, 1.45, z), c], [new THREE.BoxGeometry(4.6, 0.6, 1.8).translate(x, 0.35, z), 0x1c1f23]);
-  for (const [x, z, c] of [[-60, 50.2, 0x9b9fa3], [-18, 53.2, 0x8c1f1f], [37, 50.2, 0xf3f1ea], [66, 53.2, 0x33517a]] as [number, number, Paint][]) parts.push([new THREE.BoxGeometry(4.2, 0.8, 1.75).translate(x, 0.75, z), c], [new THREE.BoxGeometry(2.2, 0.65, 1.6).translate(x - 0.1, 1.4, z), 0x1c1f23]);
-  return G.group(face, new THREE.Mesh(coloured(...parts), painted(0.85, 0)));
-}
-/** The public behind its rope, the crew, a few on the pavement: 1.70 m tall, plain as pins, since on the block they are 8.5 mm. */
-function public_(): THREE.InstancedMesh {
-  const rnd = (i: number, s: number) => Math.abs(Math.sin(i * s) * 43758.5453) % 1, HOW = 210;
-  const pin = G.merge([new THREE.LatheGeometry([[0.12, 0], [0.16, 0.7], [0.23, 1.28], [0.08, 1.42]].map(([r, y]) => new THREE.Vector2(r, y)), 6), new THREE.SphereGeometry(0.14, 6, 5).translate(0, 1.56, 0)]);
-  const all = new Swarm(pin, M.plastic(0xffffff, 0.9), HOW), coats = [0xd8d2c4, 0x2f3b4c, 0xa63a2c, 0x4b5a45, 0xc79a3e, 0x6d7f93, 0x20242a];
-  for (let i = 0; i < HOW; i++) {
-    const crew = i < 8, walk = i > 196, x = crew ? -32 + (rnd(i, 7.1) - 0.5) * 9 : walk ? (rnd(i, 7.1) - 0.5) * 180 : (rnd(i, 12.9898) - 0.5) * 92, z = crew ? -8 + (rnd(i, 5.3) - 0.5) * 8 : walk ? 47.8 : 30 + rnd(i, 78.233) ** 1.4 * 13;
-    all.put(i, x, 0.02, z, 0, rnd(i, 3.1) * 6, 0, 1, 0.93 + rnd(i, 9.9) * 0.12, 1);
-    const c = new THREE.Color(coats[Math.floor(rnd(i, 1.7) * coats.length)]); all.tint(i, c.r, c.g, c.b);
-  }
-  all.done();
-  return all.mesh;
+  s.tex.needsUpdate = true;
+  const mat = new THREE.Mesh(new THREE.BoxGeometry(MAT.w, 0.006, MAT.d).translate(0, 0.003, 0), new THREE.MeshStandardMaterial({ map: s.tex, roughness: 0.93 }));
+  // the picture lies on its top. Round the edge there is plain rubber
+  const uv = mat.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) if (i < 8 || i > 11) uv.setXY(i, 0.002, 0.002);
+  return mat;
 }
 
 interface Place { p: V3; hue: number; sat: number; lum: number }
@@ -148,22 +118,26 @@ export function overTown(): { points: THREE.Points; update: (t: number, dark: nu
   };
 }
 
-/** Drone light show: one aircraft as large as it is, the show in miniature, and at night the show itself over the town. */
+/** Drone light show: aircraft as large as they are, waiting on their marks, and at night the show itself over the town. */
 export function droneShow(): Built {
-  const root = G.group(), one = aircraft(), small = G.group(ground(), public_()), lights = glows(N, 3.4);
-  one.position.set(-0.6, 0, 0.3); one.rotation.y = 0.35;
-  small.scale.setScalar(1 / SCALE); small.position.set(0.32, 0.02, -0.3);
-  const tag1 = plate('1:1', 0.07, true), tag2 = plate(`1:${SCALE}`, 0.07, true);
-  tag1.position.set(-0.6, 0, 0.88); tag2.position.set(0.84, 0, 0.2);
-  // by day a light is seen as a small ball in its own colour, by night as light
-  const balls = new Swarm(new THREE.IcosahedronGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }), N);
-  balls.mesh.userData.noShadow = true;
-  for (let i = 0; i < N; i++) balls.tint(i, 1, 1, 1);
-  small.add(balls.mesh, lights.points);
-  // the show itself. It is not a part of what stands on the block, and is put where it belongs whatever the block does
-  const sky = new THREE.Points(lights.points.geometry, lights.points.material), over = G.group(sky);
-  sky.frustumCulled = false; sky.onBeforeRender = lights.points.onBeforeRender; over.matrixAutoUpdate = false; over.userData.noFit = true; over.visible = false;
-  root.add(one, small, tag1, tag2, over);
+  const root = G.group(), one = aircraft(), lights = glows(N, 3.4), many = ACROSS * DEEP;
+  // all of them are one shape, drawn several times. Whoever set them out had a mark for each and no ruler
+  const fleet = one.children.map((q) => {
+    const m = q as THREE.Mesh, all = new Swarm(m.geometry, m.material as THREE.Material, many);
+    for (let i = 0; i < many; i++) all.put(i, ((i % ACROSS) - (ACROSS - 1) / 2) * APART + Math.sin(i * 5.1) * 0.012, 0.006, (Math.floor(i / ACROSS) - (DEEP - 1) / 2) * APART + Math.sin(i * 3.3 + 1) * 0.012, 0, Math.sin(i * 7.7) * 0.06, 0);
+    all.done(); all.mesh.userData.noShadow = m.userData.noShadow; return all.mesh;
+  });
+  const tag = plate('1:1', 0.055, true); tag.position.set(-1.66, 0, 1.2);
+  // the show itself. It is not a part of what stands on the plinth, and is put where it belongs whatever that does
+  const sky = lights.points, over = G.group(sky);
+  sky.frustumCulled = false; over.matrixAutoUpdate = false; over.userData.noFit = true; over.visible = false;
+  // a little back from the edge, so that the name of the piece hides none of them
+  const field = G.group(marks(), ...fleet); field.position.z = BACK;
+  // after dark the lamps under them light the mat
+  const lit = glows(many, 0.34);
+  for (let i = 0; i < many; i++) lit.pos.set([((i % ACROSS) - (ACROSS - 1) / 2) * APART, 0.022, (Math.floor(i / ACROSS) - (DEEP - 1) / 2) * APART], i * 3);
+  field.add(lit.points);
+  root.add(field, tag, over);
 
   const { spell, place } = figure();
   // Who goes where. Two aircraft whose ways would cross change places, until no two do: then all can fly straight and at the same time
@@ -196,33 +170,29 @@ export function droneShow(): Built {
       for (let c = 0; c < 3; c++) cur[j + c] = from[j + c] + (at.p[c] - from[j + c]) * k;
       // no aircraft holds perfectly still
       const x = cur[j] + Math.sin(t * 1.7 + i * 1.3) * 0.05, y = cur[j + 1] + Math.sin(t * 2.1 + i) * 0.05;
-      balls.put(i, x, y, cur[j + 2]);
       lights.pos[j] = x; lights.pos[j + 1] = y; lights.pos[j + 2] = cur[j + 2];
       next.setHSL(at.hue, at.sat, at.lum); if (u >= 1) was[i].copy(next);
       col.copy(was[i]).lerp(next, k);
       lights.col[j] = col.r * dark; lights.col[j + 1] = col.g * dark; lights.col[j + 2] = col.b * dark;
-      // by day the same colours, deeper
-      col.setHSL(at.hue, 0.9, 0.36); balls.tint(i, col.r, col.g, col.b);
     }
-    balls.mesh.instanceMatrix.needsUpdate = true; balls.mesh.instanceColor!.needsUpdate = true; lights.flush(true);
+    lights.flush(true);
   };
   // the show is already under way when the visitor arrives, with the time in the air
   stamp = now().hhmm; spell(stamp);
   for (let i = 0; i < N; i++) cur.set(place(false, i, 0).p, i * 3);
   from.set(cur); fly(0);
-  balls.done();
 
-  const m4 = new THREE.Matrix4(), turn = new THREE.Matrix4(), at = new THREE.Vector3(), eye = new THREE.Vector3(), ahead = new THREE.Vector3(), where = new THREE.Vector3();
+  const show = new THREE.Vector3(), m4 = new THREE.Matrix4(), turn = new THREE.Matrix4(), at = new THREE.Vector3(), eye = new THREE.Vector3(), ahead = new THREE.Vector3(), where = new THREE.Vector3();
   /** Whether something so large, there, can be in the picture. The hall tells a model where the eye is and which way it looks, and not how wide its lens is. */
   const seen = (p: THREE.Vector3, r: number): boolean => { const d = p.distanceTo(eye); return d < r || where.copy(p).sub(eye).angleTo(ahead) < 0.8 + Math.asin(r / d); };
   // at the glass: half a metre from it, where one looks out between two bars and the show is all there is to see
   const STAND: V3 = [-4.95, 0.65, 1.8], GAZE: V3 = [-7.25, 0.68, -0.13];
-  let stand = STAND, gaze = GAZE;
+  let stand = STAND, gaze = GAZE, low: V3 = [-1.05, 0.66, 1.75], up: V3 = [-2, 0.9, -2];
   // asked for before the first moment has been drawn, as a link to it does, it still has to be the right window
   const night: Spot = { room: true, get at() { settle(); return stand; }, get to() { settle(); return gaze; }, fov: 36, sway: { rate: 0.25, reach: 0.01 } };
   /**
    * Put the show over the town. In the room of one piece it is in the window seen past the block. In the hall the block
-   * stands by the windows, and the show is in the one to its left, over the aircraft and clear of the model. Both have their windows to the south, -z.
+   * stands by the windows, and the show is in the one to its left. Both have their windows to the south, -z.
    */
   const hang = () => {
     root.updateWorldMatrix(true, false); at.setFromMatrixPosition(root.matrixWorld);
@@ -233,13 +203,14 @@ export function droneShow(): Built {
     show.copy(at).setY(MID - SUNK);
     // the same model goes from the hall to the room of one piece and back
     stand = STAND; gaze = GAZE;
+    // somebody who crouches behind the aircraft and looks up past them to where they will fly
+    up = root.worldToLocal(eye.copy(show).sub(root.localToWorld(ahead.set(...low))).normalize().multiplyScalar(3).add(ahead)).toArray() as V3;
     if (!alone) {
       // the same two points in the measures of the block: at the window beside it
-      root.worldToLocal(eye.set(base.x - 2.08, 0.65, -5.75)); stand = [eye.x, 0.65, eye.z];
+      root.worldToLocal(eye.set(base.x - 2.08, 0.65, -5.75)); stand = eye.toArray() as V3;
       root.worldToLocal(eye.set(base.x - 2.08 + 3 * Math.sin(dir), 0.68, -5.75 - 3 * Math.cos(dir))); gaze = eye.toArray() as V3;
     }
   };
-  const show = new THREE.Vector3();
   let home: THREE.Object3D | null = null;
   // from among the crowd: the same lights once more, over La Seu, 760 dots from side to side
   const own = (lights.points.material as THREE.ShaderMaterial).clone(), aloft = new THREE.Points(lights.points.geometry, own), k = (760 * DOT) / 148, [ox, oy, oz] = above(1165, 350), sit = seat({ glow: [0.10, 0.26, 0.46], show: [[aloft, 0]] });
@@ -247,26 +218,26 @@ export function droneShow(): Built {
   /** Hung again whenever the block turns up in another room. */
   const settle = () => { if (root.parent !== home) { home = root.parent; hang(); } };
   return {
-    root, inDark: 'better', glow: 0x8fb4ff, view: [40, 6], metres: true, zoom: 1.12, aimLift: 0.12, nearest: 0.2, narrow: 1.1,
+    root, inDark: 'better', glow: 0x8fb4ff, view: [28, 16], metres: true, zoom: 0.72, aimLift: -0.05, nearest: 0.2, narrow: 1.1,
     views: {
       night: sit.spot(() => night.at, () => night.to),
-      // on the grass of the model, where its public stands
-      field: { at: [0.32, 0.034, -0.02], to: [0.32, 0.26, -0.3], fov: 70 },
-      // the aircraft as large as it is
-      close: { at: [-0.34, 0.24, 0.86], to: [-0.6, 0.045, 0.3] },
+      field: { get at() { settle(); return low; }, get to() { settle(); return up; }, fov: 60, play: 0.1 },
+      // one of them, as large as it is
+      close: { at: [0.3, 0.27, 1.32 + BACK], to: [0, 0.05, 0.75 + BACK] },
     },
     update: (env: Env) => {
       settle();
       const cam = env.camera as THREE.PerspectiveCamera;
-      dark = 1 - env.lights; lightPlates([tag1, tag2], env.lights);
+      dark = 1 - env.lights; lightPlates([tag], env.lights);
+      for (let i = 0; i < many; i++) lit.col.set([0.34 * dark, 0.55 * dark, dark], i * 3);
+      lit.flush();
       // the show is up at night, for whoever is near this block and looks its way
       eye.setFromMatrixPosition(cam.matrixWorld); at.setFromMatrixPosition(root.matrixWorld);
       cam.getWorldDirection(ahead);
       const near = !!(home as THREE.Scene | null)?.isScene || Math.hypot(eye.x - at.x, eye.z - at.z) < 9;
       over.visible = dark > 0.02 && near && seen(show, 80);
-      lights.points.visible = dark > 0.02; (balls.mesh.material as THREE.MeshBasicMaterial).opacity = env.lights; balls.mesh.visible = env.lights > 0.02;
-      // nobody sees either of them: the aircraft wait where they are
-      if (!sit.update(env.t, env.view === 'night' && dark > 0.1) && !over.visible && !seen(at, 1.6)) return;
+      // nobody sees either of the two shows: they wait as they are
+      if (!sit.update(env.t, env.view === 'night' && dark > 0.1) && !over.visible) return;
       fly(env.t);
     },
   };

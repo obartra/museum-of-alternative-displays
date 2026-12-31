@@ -3,7 +3,8 @@ import { underItself } from '../lens';
 import { crafted, fuse } from '../craft';
 import { outdoors } from '../outdoors';
 import { DOT, at as over, seat } from '../seat';
-import { realSize, toScale } from '../scale';
+import { plinthOf, MIDDLE } from '../plinths';
+import { realSize, inHand } from '../scale';
 import { breadboard, feet, jewel, post, screws, vents } from '../parts';
 import { bigTime, dotMatrix, now } from '../../sims/draw';
 import { BURN, BX, CYCLE, DW, FOOT, H, HUES, LEFTS, SWEEP, W, WAIT, Y, chance, picture, reach, setPiece, steps } from './fire';
@@ -105,7 +106,7 @@ export function fogScreen(): Built {
   root.add(proj, new THREE.Mesh(cone, throwMat), post([-0.12, py - 0.12, pz], 0, 0.03), G.cyl(0.24, 0.03, dark, [-0.12, 0.015, pz], 32));
   fuse(root);
   // the curtain of fog is 2.20 m wide
-  return toScale(crafted({
+  return realSize(crafted({
     root, views: { projector: { at: [0.3, 1.3, -2.2], to: [0, 1.05, 0], fov: 40, play: 0.12 }, slot: { at: [0.5, 1.45, 1.6], to: [0, 2, 0], fov: 50, play: 0.1 }, fog: { at: [0.1, 1.3, 1.9], to: [0, 1.05, 0], fov: 46, play: 0.12 } }, inDark: 'better', glow: 0xcfe8ff, view: [22, 10], surface: img.canvas,
     update: ({ t, lights, camera }) => {
       uT.value = t;
@@ -121,7 +122,7 @@ export function fogScreen(): Built {
       imgMat.opacity = (1 - 0.78 * lights) * (0.4 + 0.6 * facing);
       throwMat.opacity = 0.06 - 0.045 * lights;
     },
-  }), 2.2 / W, 2, [0.95, 0.45, -0.5], [-0.88, 0.86]);
+  }), 2.2 / W, plinthOf('fog-screen'));
 }
 
 /** Persistence of vision: one bar of LEDs, spun fast enough that the eye fills in the disc. */
@@ -230,7 +231,7 @@ export function pov(): Built {
       }
       s.tex.needsUpdate = true;
     },
-  }), 0.42 / 1.96);
+  }), 0.42 / 1.96, plinthOf('persistence-of-vision'));
 }
 
 const helix: V3[] = [];
@@ -289,7 +290,7 @@ export function sweptVolume(): Built {
   fuse(root, [spin], false);
   const col = new THREE.Color();
   // the dome of the Perspecta is 25 cm across
-  return underItself(crafted({
+  return inHand(crafted({
     root, views: { round: { at: [0, 1.2, 3], to: [0, 0.8, 0], fov: 34, play: 0.3, walk: { period: 30, round: true } }, dome: { at: [0.95, 1.25, 1.55], to: [0, 0.9, 0], fov: 30 }, speed: { at: [0, 1.2, 3], to: [0, 0.8, 0], fov: 34 } }, inDark: 'glows', glow: 0x8fd0ff, view: [24, 14],
     update: ({ t, view }) => {
       // at its real rate the screen turns many times a second: it blurs into a faint disc, and every point it
@@ -305,7 +306,7 @@ export function sweptVolume(): Built {
       });
       vox.flush();
     },
-  }), { unit: 0.25 / 1.8, times: 4, centre: [0, 0.74, 0], reach: [1.01, 1.01], clear: true });
+  }), 0.25 / 1.8);
 }
 
 /**
@@ -399,7 +400,8 @@ export function staticVolume(): Built {
   fuse(root);
 
   const col = new THREE.Color();
-  return crafted({
+  // its size is a likely one: across the corners of a sheet
+  return realSize(crafted({
     root, views: { sheets: { at: [1.8, 1.25, 0.55], to: [0, 1.0, 0], fov: 32 }, glass: { at: [GX + 0.5, 1.14, GZ + 1.5], to: [GX - 0.03, yc - 0.02, GZ], fov: 30 }, speed: { at: [0.7, 1.35, 2.5], to: [0, 1.0, 0], fov: 32 } }, inDark: 'glows', glow: 0xffb070, view: [32, 12],
     update: ({ t, view }) => {
       // slowed far down: the real stack cycles every sheet about fifty times a second, and at that rate the eye
@@ -417,7 +419,7 @@ export function staticVolume(): Built {
       up.aim(from1, [from1[0] + (at[0] - from1[0]) * k1, y0 + C, from1[2] + (at[2] - from1[2]) * k1]);
       across.aim(from2, [GX + C / 2, from2[1] + (at[1] - from2[1]) * k2, from2[2] + (at[2] - from2[2]) * k2]);
     },
-  }, { cells: 31 });
+  }, { cells: 31 }), 0.508 / Math.hypot(1.3, 1.3), MIDDLE, true);
 }
 
 /** A beam that is turned while it shines: a thin rod of light from one point to another. */
@@ -514,7 +516,7 @@ export function opticalTrap(): Built {
       speck.position.set(p[0], p[1], p[2]);
       b1.aim([0.25, 0.78, 0], p);
     },
-  }), { part: { name: 'picture', times: 33 }, unit: 0.15, times: 3.1, centre: [0, 0.8, 0], reach: [1.15, 0.7], clear: true, less: { of: trail.points, at: [0.25, 1.36, 0], by: 0.094 } });
+  }), { part: { name: 'picture', times: 33 }, unit: 0.15, times: 3.1, card: true, centre: [0, 0.8, 0], clear: true, less: { of: trail.points, at: [0.25, 1.36, 0], by: 0.094 } });
 }
 
 /** Acoustic levitation display: ultrasound from two arrays holds a bead in the air and throws it around a figure. */
@@ -594,7 +596,7 @@ export function acousticLev(): Built {
       const p = path(ph); bead.position.set(p[0], p[1], p[2]); spark.position.copy(bead.position);
       (spark.material as THREE.SpriteMaterial).color.setHSL(ph, 1, 0.65);
     },
-  }), { unit: 0.01 / 0.092, times: 7, centre: [0, 0.91, 0], reach: [0.72, 0.72] }, [bead]);
+  }), { unit: 0.01 / 0.092, times: 7, card: true, centre: [0, 0.91, 0] }, [bead]);
 }
 
 /** Laser plasma: a pulsed laser focused so tightly that the air itself flashes at the focal point. */
@@ -670,7 +672,7 @@ export function laserPlasma(): Built {
       flash.position.set(p.x + 0.48, p.y, p.z);
       c1.aim([0.32, 0.66, 0], [p.x + 0.48, p.y, p.z]); c2.aim([0.64, 0.66, 0], [p.x + 0.48, p.y, p.z]);
     },
-  }), { part: { name: 'picture', times: 110 }, unit: 0.15, times: 3.1, centre: [0, 0.76, 0], reach: [1.17, 0.6], clear: true, less: { of: vox.points, at: [0.48, 1.32, 0], by: 0.028 } }, [vox.points]);
+  }), { part: { name: 'picture', times: 110 }, unit: 0.15, times: 3.1, card: true, centre: [0, 0.76, 0], clear: true, less: { of: vox.points, at: [0.48, 1.32, 0], by: 0.028 } }, [vox.points]);
 }
 
 /**
@@ -841,7 +843,8 @@ export function illusionTransmitter(): Built {
   fuse(root);
   // the bulb burns, fades and comes back. What the far side shows is the same, a moment late
   const burn = (t: number) => { const u = ((t % 9) + 9) % 9; return u < 6 ? 1 : u < 6.6 ? 1 - (u - 6) / 0.6 : u < 8.4 ? 0 : (u - 8.4) / 0.6; };
-  return crafted({
+  // its size is a likely one: a light bulb
+  return realSize(crafted({
     views: { front: { at: [0, 1, 3.4], to: [0, 0.8, 0.5], fov: 34, play: 0.2 }, mirror: { at: [-0.25, 0.95, 2], to: [-0.55, 0.7, 0.6], fov: 34, play: 0.1 } },
     root, inDark: 'better', glow: 0xffd9a0, view: [22, 13],
     update: ({ t, lights }) => {
@@ -850,7 +853,7 @@ export function illusionTransmitter(): Built {
       eye.emissiveIntensity = 0.2 + 2.2 * there;
       for (const r of rays) (r.line.material as THREE.LineBasicMaterial).opacity = 0.3 * (r.side === LEFT ? here : there);
     },
-  }, { cells: 35 });
+  }, { cells: 35 }), 0.105 / 0.36, MIDDLE, true);
 }
 
 /**
@@ -1060,7 +1063,7 @@ export function lancework(): Built {
   };
   draw(now().hhmm);
   // a frame of ten feet by five
-  const made = toScale(crafted({
+  const made = realSize(crafted({
     root, inDark: 'glows', glow: 0xffa040, view: [14, 5],
     views: {
       crowd: { at: [0.35, 1.15, 4.6], to: [0, 1.0, 0], fov: 32, play: 0.15 },
@@ -1085,7 +1088,7 @@ export function lancework(): Built {
       uShare.value = burning / Math.max(1, pinned.length);
       uSmoke.value = Math.min(1, Math.max(0, (ph - WAIT - 0.6) / 2.2)) * Math.min(1, Math.max(0, (WAIT + SWEEP + BURN + 7 - ph) / 6));
     },
-  }, { cells: 34 }), 0.3048 / FOOT, 2, [0.96, 0.5, -0.5], [-0.85, 0.62]);
+  }, { cells: 34 }), 0.3048 / FOOT, plinthOf('lancework'));
   const show = setPiece(), run = made.update!;
   // after dark the same picture burns at 200 feet over the edge of the town. In the hall it is in the window to the left of the block, in the room of one piece in the one past it
   const out = outdoors(made.root, show.group, (at, alone) => ({ from: alone ? at : at.setZ(0), dir: alone ? -0.873 : -0.37, far: 340, sunk: 34, high: 34 }));
@@ -1326,7 +1329,8 @@ export function aerialImagingPlate(): Built {
   optics.add(image);
   let last = '';
   const eye = new THREE.Vector3();
-  return crafted({
+  // its size is a likely one: the width of the plate
+  return realSize(crafted({
     root, inDark: 'better', glow: 0xb5ddff, view: [12, 16],
     views: {
       study: {
@@ -1362,5 +1366,5 @@ export function aerialImagingPlate(): Built {
         img.tex.needsUpdate = true;
       }
     },
-  });
+  }), 0.63 / 1.84, MIDDLE, true);
 }

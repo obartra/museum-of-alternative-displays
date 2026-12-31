@@ -1,4 +1,4 @@
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { deep } from '../plinths';
 import { THREE, ownLamps, type Built } from '../kit';
 import { fetchRest, makerNow, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
@@ -6,7 +6,7 @@ import { compiled } from '../card';
 import { shared, surface } from '../picture';
 import { rehearse } from '../rehearse';
 import { compileShadows } from '../shadows';
-import { TOP, contact, fairFaced, once, sheet, wear } from '../room';
+import { TOP, contact, fairFaced, lettering, once, sheet, stones, wear } from '../room';
 import { BLOCK, FLOOR, HALF, places, type Place } from './plan';
 import { cutout, near as nearby, sheetOf } from './early';
 import { BESIDE, FIGURES, H, MOST, SMALL, boarded, clockOf, lay, point, signs, strips, timeNow } from './clocks';
@@ -25,6 +25,8 @@ import type { Sign } from './hall';
 
 /** The upright rectangle over a block that a cut-out covers, and how far in front of the block it was taken from. */
 export const CARD = { w: 2.6, h: 1.95, y0: TOP - 0.1, back: 9 };
+/** The same for one piece: what is small has a small one, as fine as that of a large one. */
+export const cardOf = (p: Place): typeof CARD => { const k = p.plinth.card; return { w: CARD.w * k, h: CARD.h * k, y0: TOP + p.rise - 0.1 * k, back: CARD.back }; };
 /**
  * The sides a piece is photographed from, as turns about the upright away from straight in front of it:
  * straight on, and from 72 degrees round to either side, which is how a piece further down the hall is seen.
@@ -52,6 +54,8 @@ class Quads {
     }
     this.idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
   }
+  /** How many there are. */
+  get count(): number { return this.idx.length / 6; }
   mesh(mat: THREE.Material): THREE.Mesh {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.nor, 3));
@@ -189,26 +193,22 @@ export class Stands {
   constructor(private renderer: THREE.WebGLRenderer, private scene: THREE.Scene, private camera: THREE.Camera, private pool: Pool, private o: StandsOptions) {
     this.lastDay = o.day;
     this.spare.forEach((l) => this.scene.add(l));
-    const n = places.length, tall = TOP - 0.03 - FLOOR;
-    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), at = new THREE.Vector3();
+    const n = places.length;
+    const m4 = new THREE.Matrix4(), as = new THREE.Vector3(), at = new THREE.Vector3();
     const UPRIGHT = new THREE.Vector3(0, 1, 0), flat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
 
     // the blocks, as in the single room: cast concrete, and a steel plate floating a finger's width above. A piece with a room of its own has none
     const blocks = places.filter((p) => !p.room);
     const cast = concrete();
-    const many = (geo: THREE.BufferGeometry, mat: THREE.Material, y: number, shadows = true) => {
-      const im = new THREE.InstancedMesh(geo, mat, blocks.length);
-      blocks.forEach((p, i) => im.setMatrixAt(i, m4.compose(at.set(p.x, y, p.z), q.setFromAxisAngle(UPRIGHT, p.side < 0 ? 0 : Math.PI), one)));
-      im.instanceMatrix.needsUpdate = true; im.castShadow = im.receiveShadow = shadows; im.frustumCulled = false;
-      this.group.add(im);
-      return im;
-    };
-    many(new RoundedBoxGeometry(BLOCK, tall, BLOCK, 3, 0.014), wear(cast, [1, 1], [1, 1], { bump: 0.9, rough: 0.82 }), (TOP - 0.03 + FLOOR) / 2);
-    many(new THREE.BoxGeometry(2.0, 0.014, 2.0), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 1 }), TOP - 0.023, false);
-    many(new RoundedBoxGeometry(2.1, 0.016, 2.1, 1, 0.004), new THREE.MeshStandardMaterial({ color: 0x2a2e32, roughness: 0.4, metalness: 0.55 }), TOP - 0.008);
+    // Each as large as its piece asks for, and all of them one shape
+    const shape = stones(blocks.map((p) => ({ x: p.x, z: p.z, turn: p.side < 0 ? 0 : Math.PI, w: p.plinth.w, d: p.plinth.d, h: p.plinth.h })));
+    const many = (geo: THREE.BufferGeometry, mat: THREE.Material, shadows = true) => { const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = shadows; m.frustumCulled = false; this.group.add(m); };
+    many(shape.cast, wear(cast, [1, 1], [1, 1], { bump: 0.9, rough: 0.82 }));
+    many(shape.gap, new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 1 }), false);
+    many(shape.steel, new THREE.MeshStandardMaterial({ color: 0x2a2e32, roughness: 0.4, metalness: 0.55 }));
     // the darkening of the floor where a block meets it
     const patch = contact(3.2, 3.2, 0, 0, 0.42), under = new THREE.InstancedMesh(patch.geometry, patch.material, blocks.length);
-    blocks.forEach((p, i) => under.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.0015, p.z), flat, one)));
+    blocks.forEach((p, i) => under.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.0015, p.z), flat, as.set(p.plinth.w / BLOCK, deep(p.plinth) / BLOCK, 1))));
     under.instanceMatrix.needsUpdate = true; under.frustumCulled = false;
     this.group.add(under);
 
@@ -230,9 +230,12 @@ export class Stands {
       // that of a room hangs on the wall beside the way in, to the left of whoever comes, at the height of the eyes. To the right are the portraits
       if (p.room) labels.add(face.set(p.x + p.room.gate / 2 + 0.72, FLOOR + 1.55, HALF - 0.012), Math.PI, 0.94, PLATE, (i % COLS) / COLS, 1 - (Math.floor(i / COLS) + 1) / ROWS, ((i % COLS) + 1) / COLS, 1 - Math.floor(i / COLS) / ROWS);
       // on the face towards the aisle and on the one behind, as the single room has them
-      else for (const [fx, fz, ry] of [[-0.55, 1.1004, 0], [0.55, -1.1004, Math.PI]] as const) {
-        numerals.add(face.set(fx, TOP - 0.03 - 0.51 * tall, fz).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.36, 0.45, u, 0, u + 1 / o.signs.length, 1);
-        labels.add(face.set(-fx * 0.92, TOP - 0.07 - PLATE / 2, fz * 1.004).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.94, PLATE, (i % COLS) / COLS, 1 - (Math.floor(i / COLS) + 1) / ROWS, ((i % COLS) + 1) / COLS, 1 - Math.floor(i / COLS) / ROWS);
+      else for (const [f, ry] of [[1, 0], [-1, Math.PI]] as const) {
+        const { number: a, plate: b } = lettering(p.plinth.w, p.plinth.h, deep(p.plinth));
+        if (a.k) numerals.add(face.set(f * a.x, FLOOR + a.y, f * (deep(p.plinth) / 2 + 0.0004)).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.36 * a.k, 0.45 * a.k, u, 0, u + 1 / o.signs.length, 1);
+        // that of a low plinth stands on a board of its own, which would be left there empty: its name stays, cut or not
+        if (f === 1 && p.plinth.h >= 0.6) this.plateAt.set(p.id, [labels.count, a.k ? numerals.count - 1 : -1]);
+        labels.add(face.set(f * b.x, FLOOR + b.y, f * b.z).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.94 * b.k, PLATE * b.k, (i % COLS) / COLS, 1 - (Math.floor(i / COLS) + 1) / ROWS, ((i % COLS) + 1) / COLS, 1 - Math.floor(i / COLS) / ROWS);
       }
       this.label(lx, (i % COLS) * CW, Math.floor(i / COLS) * CH, CW, CH, o.names[p.id] ?? p.id, s, o.makers?.[p.id]);
     });
@@ -241,7 +244,7 @@ export class Stands {
     const names = new THREE.CanvasTexture(lc); names.colorSpace = THREE.SRGBColorSpace; names.anisotropy = 8;
     const nameMesh = labels.mesh(new THREE.MeshStandardMaterial({ map: names, roughness: 0.36, alphaTest: 0.5 }));
     nameMesh.receiveShadow = true;
-    this.group.add(cutMesh, nameMesh);
+    this.group.add(cutMesh, nameMesh); this.names = nameMesh; this.numbers = cutMesh;
 
     // the pictures: nothing to show until the sheet of small ones has come
     const [bc] = sheet(2, 2);
@@ -251,19 +254,19 @@ export class Stands {
     const pair = () => [new THREE.Vector4(), new THREE.Vector4()], inks = (c?: Clock) => (c?.hands ? [...c.hands.ink.day, ...c.hands.ink.night] : [[], [], [], []]).map(([r = 0, g = 0, b = 0]) => new THREE.Vector3(r, g, b));
     this.stands = places.map((p, i) => {
       const anchor = new THREE.Group();
-      anchor.position.set(p.x, 0, p.z); anchor.rotation.y = p.side < 0 ? 0 : Math.PI;
+      anchor.position.set(p.x, p.rise, p.z); anchor.rotation.y = p.side < 0 ? 0 : Math.PI;
       this.models.add(anchor);
       const corner = () => ({ value: new THREE.Vector4(0, 0, 0.5, 1) }), some = () => ({ value: clockOf(p.id) ? Array.from({ length: MOST }, () => new THREE.Vector4()) : none });
-      const card = new THREE.Mesh(plane, new THREE.ShaderMaterial({
+      const size = cardOf(p), card = new THREE.Mesh(plane, new THREE.ShaderMaterial({
         uniforms: { tDay: { value: this.blank }, tNight: { value: this.blank }, cDay: corner(), cNight: corner(), cDay2: corner(), cNight2: corner(), uMix: { value: 0 }, uL: this.uL, uShow: { value: 0 },
           sDay: { value: new THREE.Vector4() }, sNight: { value: new THREE.Vector4() }, uFigures: { value: 0 }, uFigures2: { value: 0 }, uCover: { value: clockOf(p.id)?.cover ? 1 : 0 }, uTo: some(), uFrom: some(), uTo2: some(), uFrom2: some(),
           uHands: { value: 0 }, uHands2: { value: 0 }, uHand: { value: pair() }, uHand2: { value: pair() }, uWide: { value: new THREE.Vector2() }, uWide2: { value: new THREE.Vector2() }, uInk: { value: inks(clockOf(p.id)) },
           uPaint: { value: Array.from({ length: 4 }, () => new THREE.Vector4(0, 0, 0, 0)) }, tSigns: { value: clockOf(p.id)?.sides[0]?.grid ? signs(this.told) : this.blank }, uGrid: { value: new THREE.Matrix3() }, uGrid2: { value: new THREE.Matrix3() }, uSign: { value: new THREE.Vector4() }, uSign2: { value: new THREE.Vector4() } },
         vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, premultipliedAlpha: true,
       }));
-      card.position.set(p.x, CARD.y0 + CARD.h / 2, p.z); card.visible = false;
+      card.position.set(p.x, size.y0 + size.h / 2, p.z); card.scale.setScalar(size.w / CARD.w); card.visible = false;
       const shade = new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ alphaMap: this.blank, colorWrite: false, depthWrite: false, alphaTest: 0.5, side: THREE.DoubleSide }));
-      shade.position.copy(card.position); shade.rotation.y = sunYaw; shade.castShadow = true; shade.visible = false;
+      shade.position.copy(card.position); shade.scale.copy(card.scale); shade.rotation.y = sunYaw; shade.castShadow = true; shade.visible = false;
       this.group.add(card, shade);
       const stand: Stand = { place: p, anchor, card, shade, no: i, near: { asked: {} }, own: { day: false, night: false }, state: 'still', fade: 1, born: 0, dist: 0, again: 0, aside: false };
       this.byId.set(p.id, stand);
@@ -281,7 +284,7 @@ export class Stands {
       const tint = new THREE.Color();
       lit.forEach((p, i) => {
         // in front of the block, on its aisle side, or before the doorway of its room
-        pools.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.006, p.room ? HALF - 1.5 : p.z - p.side * (BLOCK / 2 + 0.75)), flat, one));
+        pools.setMatrixAt(i, m4.compose(at.set(p.x, FLOOR + 0.006, p.room ? HALF - 1.5 : p.z - p.side * (deep(p.plinth) / 2 + 0.75)), flat, as.setScalar(1)));
         pools.setColorAt(i, tint.setHex(glows[p.id]));
       });
       pools.instanceMatrix.needsUpdate = true; pools.instanceColor!.needsUpdate = true; pools.frustumCulled = false; pools.visible = false; pools.renderOrder = 1;
@@ -289,6 +292,31 @@ export class Stands {
       this.group.add(pools);
     }
     this.sheet(o.day);
+  }
+
+  private names!: THREE.Mesh; private numbers!: THREE.Mesh; private plateAt = new Map<string, [number, number]>(); private corner_ = new THREE.Vector3();
+  private bare: [string | undefined, string | undefined] = [undefined, undefined];
+  /**
+   * The name plates and the hall numbers of a plinth, front and back, as the near eye `cam` sees them. What the edge of the
+   * picture would cut through goes, for as long as the visitor is up close (`stay`), and with no eye given all are there.
+   */
+  plates(id?: string, cam?: THREE.Camera, stay = true): void {
+    const first = id === undefined ? undefined : this.plateAt.get(id);
+    [this.names, this.numbers].forEach((m, kind) => {
+      const from = first?.[kind] ?? -1, P = m.geometry.attributes.position;
+      let cut = from >= 0 && !!cam && stay && this.bare[kind] === id;
+      if (from >= 0 && cam && !cut) for (const q of [from, from + 1]) {
+        let inside = 0;
+        for (let i = 0; i < 4; i++) { const v = this.corner_.fromBufferAttribute(P, q * 4 + i).project(cam); if (v.z < 1 && Math.abs(v.x) < 0.98 && Math.abs(v.y) < 0.98) inside++; }
+        cut ||= inside > 0 && inside < 4;
+      }
+      const bare = cut ? id : undefined;
+      if (bare === this.bare[kind]) return;
+      this.bare[kind] = bare;
+      const all = m.geometry.index!, gone = bare ? [from, from + 1] : [];
+      for (let i = 0; i < all.count; i++) { const q = Math.floor(i / 6); all.setX(i, gone.includes(q) ? 0 : q * 4 + [0, 1, 2, 0, 2, 3][i % 6]); }
+      all.needsUpdate = true;
+    });
   }
 
   /** One name plate, drawn into its corner of the sheet of plates. */
@@ -670,16 +698,16 @@ export class Stands {
       const k = s.fade * s.fade * (3 - 2 * s.fade);
       s.card.material.uniforms.uShow.value = k;
       // upright, and turned to whoever is looking, with the side of the piece that they would see from there
-      const c = s.card, p = s.place;
+      const c = s.card, p = s.place, size = p.plinth.card, high = TOP + p.rise + (CARD.h / 2 - 0.1) * size;
       c.rotation.y = Math.atan2(v.eye.x - p.x, v.eye.z - p.z);
       const turn = c.rotation.y - s.anchor.rotation.y;
       this.face(s, turn - Math.round(turn / (2 * Math.PI)) * 2 * Math.PI);
       if (s.built) {
         // while the two change places, the picture stands just in front of the model and is drawn that much smaller, so it covers it exactly
-        this.spot.set(p.x, CARD.y0 + CARD.h / 2, p.z);
+        this.spot.set(p.x, high, p.z);
         const d = this.spot.distanceTo(v.eye), near = Math.max(0.5, (d - 1.5) / d);
-        c.position.copy(v.eye).lerp(this.spot, near); c.scale.setScalar(near);
-      } else { c.position.set(p.x, CARD.y0 + CARD.h / 2, p.z); c.scale.setScalar(1); }
+        c.position.copy(v.eye).lerp(this.spot, near); c.scale.setScalar(near * size);
+      } else { c.position.set(p.x, high, p.z); c.scale.setScalar(size); }
     }
 
     // night: the pools on the floor come up as the daylight goes
@@ -712,7 +740,7 @@ export class Stands {
     if (!s?.built || s.state !== 'live') return true;
     const p = s.place;
     if (p.room) return true;
-    const block = new THREE.Box3(new THREE.Vector3(p.x - BLOCK / 2, FLOOR, p.z - BLOCK / 2), new THREE.Vector3(p.x + BLOCK / 2, TOP, p.z + BLOCK / 2));
+    const block = new THREE.Box3(new THREE.Vector3(p.x - p.plinth.w / 2, FLOOR, p.z - deep(p.plinth) / 2), new THREE.Vector3(p.x + p.plinth.w / 2, TOP + p.rise, p.z + deep(p.plinth) / 2));
     if (ray.ray.intersectsBox(block)) return true;
     // a line or a cloud of points is not struck by coming within a metre of it, which is what the rule would otherwise be
     const was = { line: ray.params.Line.threshold, points: ray.params.Points.threshold };

@@ -2,7 +2,8 @@ import { G, M, Swarm, creased, pace, screen, THREE, type Built, type V3 } from '
 import { dots, now } from '../../sims/draw';
 import { underItself } from '../lens';
 import { jewel, screws, toggle, vents } from '../parts';
-import { realSize, toScale } from '../scale';
+import { plinthOf } from '../plinths';
+import { realSize } from '../scale';
 
 const FONT = '"Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif';
 
@@ -472,7 +473,7 @@ export function flipDisc(): Built {
       if (moved) discs.mesh.instanceMatrix.needsUpdate = true;
       first = false;
     },
-  }, 0.0135 / 0.088);
+  }, 0.0135 / 0.088, plinthOf('flip-disc'));
 }
 
 /** Mechanical television: a spinning disc with thirty holes in a spiral, a neon lamp behind it and a lens in front. */
@@ -655,7 +656,7 @@ export function nipkow(): Built {
       }
       img.tex.needsUpdate = true;
     },
-  }, 0.508 / 1.992);
+  }, 0.508 / 1.992, plinthOf('mechanical-television'));
 }
 
 /** Kinetic mirror: wooden tiles on servos. Tilted up they catch the light, tilted down they go dark. */
@@ -766,8 +767,8 @@ export function kineticMirror(): Built {
   const pc = pace();
   // the colour of each piece of wood, to be darkened as it tips down into the shade of its neighbours
   const own = (tiles.mesh.instanceColor!.array as Float32Array).slice();
-  // the Wooden Mirror is 1.70 m wide, and with its stand taller than a person
-  return toScale({
+  // the Wooden Mirror is 1.70 m wide, and with its stand taller than a person: one stands in front of it as in front of a mirror
+  return realSize({
     root, inDark: 'vanishes', view: [18, 6],
     views: {
       // level with the middle, as a mirror is met, and free to move the head a good way
@@ -777,12 +778,14 @@ export function kineticMirror(): Built {
     update: (env) => { const { t, camera } = env; pc.at(env.t);
       // from across the room it shows a visitor passing. Stand close in front and the visitor is you
       root.worldToLocal(eye.copy(camera.position));
-      const near = eye.z > 0 ? THREE.MathUtils.smoothstep(11 - Math.hypot(eye.x, eye.z), 0, 0.9) : 0;
-      const cx = THREE.MathUtils.lerp(0.42 * Math.sin(t * 0.55), THREE.MathUtils.clamp(eye.x, -0.7, 0.7), near);
+      const away = Math.hypot(eye.x, eye.z), near = eye.z > 0 ? THREE.MathUtils.smoothstep(11 - away, 0, 0.9) : 0;
+      // At its real size it is met as a mirror is: the shape stands where one's own reflection would, half as far to the side
+      // as the visitor, may leave at the edge, and grows as one comes nearer
+      const cx = THREE.MathUtils.lerp(0.42 * Math.sin(t * 0.55), THREE.MathUtils.clamp(eye.x / 2, -1.9, 1.9), near), big = THREE.MathUtils.lerp(1, THREE.MathUtils.clamp(6.6 / away, 0.8, 1.35), near);
       for (let i = 0; i < N; i++) {
-        const [x, y] = cells[i];
+        const x = cells[i][0], y = (cells[i][1] + 0.3) / big - 0.3;
         // A figure lit from one side, as the camera sees it: each tile takes one of many angles between bright and dark.
-        const u = x - cx, face = Math.hypot(u / 0.38, (y - 0.56) / 0.46), chest = Math.hypot(u / 0.92, (y + 1.12) / 1.0);
+        const u = (x - cx) / big, face = Math.hypot(u / 0.38, (y - 0.56) / 0.46), chest = Math.hypot(u / 0.92, (y + 1.12) / 1.0);
         const inside = face < 1 || chest < 1 || (Math.abs(u) < 0.2 && y < 0.3 && y > -0.4);
         // As in a photograph: hair and coat are darkest, the face is lit from one side, with the eyes and the mouth in shadow, and
         // the coat has a pale collar.
@@ -798,7 +801,7 @@ export function kineticMirror(): Built {
       tiles.mesh.instanceMatrix.needsUpdate = tiles.mesh.instanceColor!.needsUpdate = true;
       first = false;
     },
-  }, 1.7 / 3.37, 2, [0.86, 0.35, -0.5], [-0.8, 0.6]);
+  }, 1.7 / 3.37, plinthOf('kinetic-mirror'));
 }
 
 /** Shape display: a table of motorised pins that rise into whatever form is asked for. */
@@ -966,7 +969,7 @@ export function shapeDisplay(): Built {
       pins: { at: [0.9, 0.62, 0.7], to: [0.15, 0.1, 0.05] },
     },
     update: ({ t }) => { draw(t); pins.mesh.instanceMatrix.needsUpdate = true; rods.mesh.instanceMatrix.needsUpdate = true; },
-  }, 0.0127 / P);
+  }, 0.0127 / P, plinthOf('shape-display'));
 }
 
 const BRAILLE: Record<string, number[]> = {
@@ -1123,7 +1126,7 @@ export function braille(): Built {
       work(); heads.mesh.instanceMatrix.needsUpdate = true; stems.mesh.instanceMatrix.needsUpdate = true; reeds.mesh.instanceMatrix.needsUpdate = true;
       settled = true;
     },
-  }, { unit: 0.0025 / DP, times: 14, centre: [0, 0.05, 0], reach: [1.75, 0.65] });
+  }, { unit: 0.0025 / DP, times: 14, centre: [0, 0.05, 0] });
 }
 
 /** Five by seven dots for the digits and the colon, row by row from the top: the time is spelled in falling water. */
@@ -1250,8 +1253,8 @@ export function waterCurtain(): Built {
   };
   const EVERY = 2.5, FALL = 1.05, G2 = (2 * (TOP - FLOOR)) / (FALL * FALL), LAND = Math.sqrt((2 * (TOP - 0.04 - FLOOR)) / G2), SPREAD = 0.7;
   let shownTime = '', pattern: [number, number][] = [];
-  // under three metres of fall no letters can form. Ours is a little more than that
-  return toScale({
+  // under three metres of fall no letters can form. Ours is a little more than that, and stands in the hall as large as it is
+  return realSize({
     root, views: {
       across: { at: [0, 1.35, 4.2], to: [0, 1.15, 0], fov: 36, play: 0.25 },
       under: { at: [0.3, 1.6, 0.9], to: [0, 2.0, 0], fov: 42, play: 0.15 },
@@ -1286,7 +1289,7 @@ export function waterCurtain(): Built {
       drops.mesh.count = k; rings.mesh.count = n;
       drops.done(); rings.done();
     },
-  }, 1.65, 3, [0.84, 0.05, -0.5], [-0.76, 0.3]);
+  }, 1.65, plinthOf('water-curtain'));
 }
 
 /** Enlarged droplet shift register after US3972595A. The edge reservoir and
@@ -1453,6 +1456,8 @@ export function ferrofluidDisplay(): Built {
   // hours over minutes
   const read = (text: string) => { const over = figures(text.slice(0, 2)), under = figures(text.slice(3)); return (c: number, r: number) => (r < 7 ? over.on(c - 2, r) : r > 8 && under.on(c - 2, r - 9)); };
   let cycle = -1, a = read(now().hhmm), b = a;
+  // so many places are left empty behind the old picture. Without them the end of the new one stands beside the start of the old, and 23:49 reads 32:94 on the way
+  const GAP = 9, ALL = C + GAP;
   // the patent's largest droplets are 2.5 mm
   return underItself({
     root, inDark: 'vanishes', view: [18, 8],
@@ -1460,7 +1465,7 @@ export function ferrofluidDisplay(): Built {
     update: ({ t }) => {
       const k = Math.floor(t / 12), phase = t % 12;
       if (k !== cycle) { a = b; b = read(now().hhmm); if (cycle < 0) a = b; cycle = k; }
-      const n = Math.min(C, Math.max(0, (phase - 4) * C / 5)), shift = Math.floor(n), f = n - shift;
+      const n = Math.min(ALL, Math.max(0, (phase - 4) * ALL / 6)), shift = Math.floor(n), f = n - shift;
       // one turn of the magnet to each place, clockwise as the patent has it
       magnet.rotation.z = -2 * Math.PI * f;
       // The field lies from pole to pole. Every drop is drawn out along it and turns with it, most while it crosses from
@@ -1468,8 +1473,8 @@ export function ferrofluidDisplay(): Built {
       const field = magnet.rotation.z, pull = Math.sin(f * Math.PI), tall = 1.1 + 0.42 * pull, slim = 1 / Math.sqrt(tall), dip = -0.008 * Math.sin(f * Math.PI * 2);
       let j = 0;
       for (let r = 0; r < R; r++) for (let c = -1; c < C; c++) {
-        if (c < 0 && (shift >= C || f === 0)) continue;
-        const from = c - shift, on = from >= 0 ? a(from, r) : b(C + from, r);
+        if (c < 0 && (shift >= ALL || f === 0)) continue;
+        const from = c - shift, on = from >= 0 ? a(from, r) : from < -GAP && b(ALL + from, r);
         if (!on) continue;
         const x = xAt(c + f), y = yAt(r) + dip;
         drops.put(j, x, y, 0.066, 0, 0, field, slim, tall, 0.49);
@@ -1479,7 +1484,7 @@ export function ferrofluidDisplay(): Built {
       const shown = j;
       // those that have left a row go home round the edge, half of them over the top and half below
       for (let i = 0; i < BACKS; i++) {
-        const u = ((i + (i % 2) * 0.5) / BACKS + (k + n / C) * 0.75) % 1, p = loop(i % 2 ? 0.02 + u * 0.46 : 0.98 - u * 0.46);
+        const u = ((i + (i % 2) * 0.5) / BACKS + (k + n / ALL) * 0.75) % 1, p = loop(i % 2 ? 0.02 + u * 0.46 : 0.98 - u * 0.46);
         drops.put(j++, p.x + p.nx * 0.03, p.y + p.ny * 0.03, 0.064, 0, 0, field, 0.6, 1, 0.5);
       }
       for (let i = 0; i < STORE; i++) {
@@ -1489,5 +1494,5 @@ export function ferrofluidDisplay(): Built {
       drops.mesh.count = j; drops.done();
       dropShadows.mesh.count = shown; dropShadows.done();
     },
-  }, { unit: 0.0025 / (2 * radius), times: 15, centre: [0, Y - 0.1, 0], reach: [1, 0.4] }, [magnet]);
+  }, { unit: 0.0025 / (2 * radius), times: 15, centre: [0, Y - 0.1, 0] }, [magnet]);
 }

@@ -1,5 +1,7 @@
+import { BENCH, MIDDLE } from '../plinths';
 import { G, M, Swarm, beam, halo, opening, portal, screen, spline, THREE, type Built, type Env, type P2, type V3 } from '../kit';
 import { underItself } from '../lens';
+import { inHand, realSize } from '../scale';
 import { crafted, faintly, fuse } from '../craft';
 import { jewel, post, screws, toggle, vents } from '../parts';
 import { bigTime, now } from '../../sims/draw';
@@ -246,7 +248,7 @@ export function stereoscope(): Built {
   v.updateMatrixWorld(true);
   const at = v.localToWorld(new THREE.Vector3(0.212, 0, LZ + 0.17)), to = v.localToWorld(new THREE.Vector3(0.3, 0, CZ));
   // the holder of the card is 182 mm wide
-  return underItself(crafted({ root, inDark: 'vanishes', view: [-8, 14], views: { card: { at: [-0.3, 1.6, 1.4], to: [-0.6, 1.25, 0], fov: 34, play: 0.1 }, eyepiece: { at: [at.x, at.y, at.z], to: [to.x, to.y, to.z], fov: 33, play: 0.045 } } }), { unit: 0.182 / 1.26, times: 4, centre: [0.04, 0.8, 0], reach: [0.95, 1], clear: true });
+  return inHand(crafted({ root, inDark: 'vanishes', view: [-8, 14], views: { card: { at: [-0.3, 1.6, 1.4], to: [-0.6, 1.25, 0], fov: 34, play: 0.1 }, eyepiece: { at: [at.x, at.y, at.z], to: [to.x, to.y, to.z], fov: 33, play: 0.045 } } }), 0.182 / 1.26);
 }
 
 /** Parallax barrier: a mask of slits in front of the pixels. Each eye sees through the slits to a different set of columns. */
@@ -304,7 +306,7 @@ export function parallaxBarrier(): Built {
   root.add(pilot(0x40d070, 0.008, [W / 2 + 0.035, y - H / 2 - 0.02, -0.004]).rotateX(T));
   fuse(root, [], false);
   // the best-known screen of this kind is 76.8 mm wide
-  return underItself(crafted({ root, views: { slits: { at: [0.4, 1.05, 1.4], to: [0, 0.9, 0], fov: 30, play: 0.1 }, spot: { at: [-(W / 128) * (distance / gap - 1), 0.95, distance], to: [0, 0.9, 0], fov: 34, play: 0.2 } }, inDark: 'glows', glow: 0xff8fb0, view: [9, 4] }), { unit: 0.0768 / W, times: 14, centre: [0, 0.76, 0], reach: [1.05, 0.31] });
+  return underItself(crafted({ root, views: { slits: { at: [0.4, 1.05, 1.4], to: [0, 0.9, 0], fov: 30, play: 0.1 }, spot: { at: [-(W / 128) * (distance / gap - 1), 0.95, distance], to: [0, 0.9, 0], fov: 34, play: 0.2 } }, inDark: 'glows', glow: 0xff8fb0, view: [9, 4] }), { unit: 0.0768 / W, times: 14, centre: [0, 0.76, 0] });
 }
 
 /** Lenticular sheet: ribs of plastic lens over a striped print. Which stripe each rib shows depends on where you stand. */
@@ -343,7 +345,7 @@ export function lenticular(): Built {
   fuse(root, [], false);
   let shown = -99;
   // a postcard is 148 mm wide
-  return underItself(crafted({
+  return inHand(crafted({
     root, views: { ribs: { at: [0.4, 1, 1.4], to: [0, 0.92, -0.12], fov: 30, play: 0.1 }, pass: { at: [0, 1.05, 3.0], to: [0, 0.92, 0], fov: 34, play: 0.45, sway: { rate: 4.2, reach: 0.28 } } }, inDark: 'vanishes', view: [-20, 8], surface: s.canvas,
     update: (env) => {
       const eye = tilt.worldToLocal(env.camera.position.clone());
@@ -374,7 +376,7 @@ export function lenticular(): Built {
       c.fillStyle = '#14171a'; c.font = '20px "PT Mono", monospace'; c.textAlign = 'center'; c.fillText(`view ${frame + 5} of 9`, 256, 322);
       s.tex.needsUpdate = true;
     },
-  }), { unit: 0.148 / (W + 0.1), times: 8, centre: [0, 0.8, -0.32], reach: [0.95, 0.4] });
+  }), 0.148 / (W + 0.1));
 }
 
 /** Integral imaging: a sheet of tiny round lenses, each showing a slightly different view. Depth works up and down as well as sideways. */
@@ -394,7 +396,7 @@ export function integral(): Built {
   if (lenslets.mesh.boundingBox) lensletsLo.boundingBox = lenslets.mesh.boundingBox.clone();
   if (lenslets.mesh.boundingSphere) lensletsLo.boundingSphere = lenslets.mesh.boundingSphere.clone();
   lensletsLo.frustumCulled = true; lensletsLo.userData.noShadow = true;
-  const lensLod = new THREE.LOD(); lensLod.addLevel(lenslets.mesh, 0); lensLod.addLevel(lensletsLo, 2.0);
+  const lensLod = new THREE.LOD(); lensLod.addLevel(lenslets.mesh, 0); lensLod.addLevel(lensletsLo, 0.6);
   const dark = M.dark(), black = M.black(), steel = M.steel(), shell = M.plastic(0x1d1f22, 0.5), T = Math.PI / 2;
   // Fill the rebate behind the display. Each lens fits between the black
   // dividers, whose front edges rise just above the picture plane.
@@ -418,7 +420,8 @@ export function integral(): Built {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) root.add(hush(stub(0.04, 0.012, M.rubber(), [sx * 0.5, -0.006, sz * 0.22], 10)));
   fuse(root);
   let key = '';
-  return crafted({
+  // its size is a likely one: the width of a picture of 24 inches
+  return realSize(crafted({
     root, views: { lenses: { at: [0.3, 1, 0.55], to: [0, 0.9, 0], fov: 30, play: 0.1 }, round: { at: [0, 0.98, 2.8], to: [0, 0.9, 0], fov: 34, play: 0.35, sway: { rate: 1.6, reach: 0.12, up: 0.8 } } }, inDark: 'glows', glow: 0xffd9a0, view: [-16, 10], surface: s.canvas,
     update: (env) => {
       const eye = root.worldToLocal(env.camera.position.clone());
@@ -434,7 +437,7 @@ export function integral(): Built {
       depthScene(s.ctx, 512, 384, Math.tan(qa * 0.09), Math.tan(qe * 0.09), qd / 32);
       s.tex.needsUpdate = true;
     },
-  });
+  }), 0.517 / 1.7, MIDDLE, true);
 }
 
 /** Something lit by one colour of laser light: a single hue, bright where it faces the beam, and grainy with speckle. */
@@ -569,10 +572,11 @@ export function hologram(): Built {
   root.add(supply, lead);
   for (const [tx, ty] of [[-0.6, 0.5], [0.6, 0.5], [-0.6, -0.5], [0.6, -0.5]]) { const b = beam(RED, 0.2); b.aim(src, [tx, y + ty, -0.012]); root.add(b.line); }
   fuse(root);
-  return crafted({
+  // its size: the width of the plate
+  return inHand(crafted({
     root, views: { bench: { at: [-2, 1.7, 1.2], to: [-0.4, 0.7, -0.5], fov: 40, play: 0.1 }, plate: { at: [0.2, 1.12, 2.3], to: [0, 1.0, -0.3], fov: 34, play: 0.3, sway: { rate: 1.4, reach: 0.12, up: 0.7 } } }, inDark: 'better', glow: 0x7a140c, view: [-18, 8],
     update: ({ lights }) => { mat.uniforms.uGain.value = 1 - 0.5 * lights; },
-  }, { cells: 32 });
+  }, { cells: 32 }), 0.127 / 1.3);
 }
 
 /**
@@ -975,7 +979,8 @@ export function reflectionHologram(): Built {
   let layers: ReturnType<typeof reflectionLayers> | undefined;
   const ease = (x: number) => THREE.MathUtils.smoothstep(x, 0, 1);
   let last = HOME, before = Number.NaN, behindFor = 0;
-  return crafted({
+  // its size is a likely one: the width of the plate
+  return realSize(crafted({
     root, views: {
       round: { at: [0.58, 1.18, 2.4], to: [0.025, 1.025, -0.2], keepWidth: true, fov: 30, play: 0.3, sway: { rate: 1.4, reach: 0.135, up: 0.4 } },
       behind: { at: [1.67, 0.67, -1.85], to: [0.13, 1.11, 0], keepWidth: true, fov: 36, play: 0.18, sway: { rate: 0.85, reach: 0.065 } },
@@ -1011,7 +1016,7 @@ export function reflectionHologram(): Built {
       metal(0.1 * night);
       grey.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night); uLit.value.setRGB(0.05 + 0.05 * night, 0.048 + 0.044 * night, 0.045 + 0.036 * night); paper.emissive.setRGB(0.026 * night, 0.0262 * night, 0.027 * night);
     },
-  });
+  }), 0.406 / 1.3, MIDDLE, true);
 }
 
 /** Only the layers view needs this illustration. Keep it attached for normal stage and walk cleanup. */
@@ -1243,20 +1248,22 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
 export function hmd(): Built {
   const root = G.group();
   const EY = 1.04;
-  const head = G.lathe([[0.5, 0], [0.5, 0.05, 1], [0.36, 0.2], [0.2, 0.3], [0.17, 0.44], [0.21, 0.56], [0.36, 0.72], [0.425, 0.95], [0.4, 1.2], [0.28, 1.4], [0.1, 1.5], [0, 1.52]], M.ceramic(), 48, true);
-  head.scale.z = 1.06;
+  // Everything here is in units of 219 mm, by the headset, which is 184 mm wide. The head under it is that of a grown-up: 152 mm
+  // wide, 197 mm deep, and 230 mm from chin to crown, so the headset stands out at both sides of it
+  const head = G.lathe([[0.5, 0], [0.5, 0.05, 1], [0.38, 0.18], [0.27, 0.28], [0.25, 0.4], [0.28, 0.52], [0.37, 0.7], [0.425, 0.95], [0.41, 1.2], [0.3, 1.4], [0.11, 1.5], [0, 1.52]], M.ceramic(), 48, true);
+  head.scale.set(0.816, 1, 1.06);
   root.add(head);
   const shell = M.plastic(0x1b1d20, 0.4), gloss = M.plastic(0x050506, 0.1), dark = M.dark(), black = M.black(), steel = M.steel(), webbing = M.cloth(0x34363a);
   const FZ = 0.44, T = Math.PI / 2;
   // visor and face gasket. The front is a glossy plate with a tracking camera looking out of each corner
-  root.add(G.rbox(0.84, 0.4, 0.32, 0.1, shell, [0, EY, FZ + 0.2]), G.bezel(0.78, 0.36, 0.62, 0.24, 0.1, 0.1, M.rubber(), [0, EY, FZ + 0.02], 0.12, 0.02), G.slab(0.62, 0.2, 0.05, 0.012, gloss, [0, EY, FZ + 0.361], 0.003));
-  for (const [x, yy] of [[-0.33, 0.13], [0.33, 0.13], [-0.33, -0.13], [0.33, -0.13]]) {
+  root.add(G.rbox(0.84, 0.447, 0.32, 0.1, shell, [0, EY, FZ + 0.2]), G.bezel(0.72, 0.4, 0.58, 0.26, 0.1, 0.1, M.rubber(), [0, EY, FZ + 0.02], 0.12, 0.02), G.slab(0.62, 0.2, 0.05, 0.012, gloss, [0, EY, FZ + 0.361], 0.003));
+  for (const [x, yy] of [[-0.33, 0.15], [0.33, 0.15], [-0.33, -0.15], [0.33, -0.15]]) {
     const ring = G.lathe([[0.038, 0], [0.038, 0.006], [0.031, 0.011], [0.027, 0.005]], shell, 16); ring.rotation.x = T; ring.position.set(x, EY + yy, FZ + 0.357);
     root.add(ring, stub(0.028, 0.012, gloss, [x, EY + yy, FZ + 0.358], 16).rotateX(T));
   }
   // on top: slots that let the heat of the electronics out, the volume rocker and the power button. At the side, the charging socket
-  const slots = vents(0.32, 0.05, 10, [0, EY + 0.1995, FZ + 0.22], true); slots.rotation.x = -T; slots.userData.noShadow = true;
-  root.add(slots, G.rbox(0.11, 0.012, 0.028, 0.006, M.plastic(0x2e3136, 0.4), [0.25, EY + 0.202, FZ + 0.22]), stub(0.016, 0.008, M.plastic(0x2e3136, 0.4), [-0.25, EY + 0.202, FZ + 0.22]), G.box(0.004, 0.014, 0.034, black, [-0.42, EY - 0.06, FZ + 0.24], 0));
+  const slots = vents(0.32, 0.05, 10, [0, EY + 0.223, FZ + 0.22], true); slots.rotation.x = -T; slots.userData.noShadow = true;
+  root.add(slots, G.rbox(0.11, 0.012, 0.028, 0.006, M.plastic(0x2e3136, 0.4), [0.25, EY + 0.2255, FZ + 0.22]), stub(0.016, 0.008, M.plastic(0x2e3136, 0.4), [-0.25, EY + 0.2255, FZ + 0.22]), G.box(0.004, 0.014, 0.034, black, [-0.42, EY - 0.06, FZ + 0.24], 0));
   // a strip of a ring seen from above, given some height: a strap that lies round the back of the head
   const band = (rx: number, rz: number, t: number, hgt: number, a0: number, a1: number, n: number, mat: THREE.Material) => {
     const sh = new THREE.Shape();
@@ -1267,8 +1274,8 @@ export function hmd(): Built {
     return m;
   };
   // a stiff arm on a pivot at each side of the visor, webbing from arm to arm, and at the back a padded cradle with the wheel that tightens it
-  for (const sx of [-1, 1]) root.add(G.rbox(0.022, 0.075, 0.6, 0.01, shell, [sx * 0.452, EY + 0.02, 0.24]), stub(0.05, 0.036, shell, [sx * 0.437, EY + 0.02, FZ + 0.1], 20).rotateZ(T), stub(0.02, 0.04, steel, [sx * 0.437, EY + 0.02, FZ + 0.1], 12).rotateZ(T));
-  root.add(band(0.45, 0.475, 0.012, 0.07, 0.1, Math.PI - 0.1, 28, webbing), band(0.468, 0.497, 0.022, 0.16, 1.0, Math.PI - 1.0, 14, shell), band(0.446, 0.475, 0.016, 0.14, 1.05, Math.PI - 1.05, 14, M.rubber()));
+  for (const sx of [-1, 1]) root.add(G.rbox(0.022, 0.075, 0.6, 0.01, shell, [sx * 0.381, EY + 0.02, 0.24]), stub(0.05, 0.036, shell, [sx * 0.372, EY + 0.02, FZ - 0.05], 20).rotateZ(T), stub(0.02, 0.04, steel, [sx * 0.372, EY + 0.02, FZ - 0.05], 12).rotateZ(T));
+  root.add(band(0.38, 0.475, 0.012, 0.07, 0.1, Math.PI - 0.1, 28, webbing), band(0.398, 0.497, 0.022, 0.16, 1.0, Math.PI - 1.0, 14, shell), band(0.376, 0.475, 0.016, 0.14, 1.05, Math.PI - 1.05, 14, M.rubber()));
   root.add(G.cyl(0.062, 0.034, shell, [0, EY + 0.02, -0.512], 24).rotateX(T), stub(0.03, 0.006, steel, [0, EY + 0.02, -0.531], 16).rotateX(T));
   // Give the rear tension wheel a grip and an index on its face.
   for (let i = 0; i < 24; i++) {
@@ -1303,7 +1310,7 @@ export function hmd(): Built {
     mesh.position.set(x, EY + dy, z); world.add(mesh, new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.4, 0.1), flat(hue)).translateX(x).translateY(EY + dy - 1.5).translateZ(z));
     things.push(mesh);
   });
-  const holes = [-1, 1].map((sx) => { const hole = opening(new THREE.CircleGeometry(0.1, 28), [sx * 0.09, EY, FZ + 0.03]); hole.rotation.y = Math.PI; return hole; });
+  const holes = [-1, 1].map((sx) => { const hole = opening(new THREE.CircleGeometry(0.1, 28), [sx * 0.144, EY, FZ + 0.03]); hole.rotation.y = Math.PI; return hole; });
   portal(holes, world, { ref: 3 });
   root.add(...holes, world);
   // beside it, the works of one eye taken out: a lens, and the little screen it looks at
@@ -1333,10 +1340,10 @@ export function hmd(): Built {
   root.add(kit, G.rod([0.86, 0.02, 0.5], [0.86, 0.165, 0.5], 0.02, steel, 12), G.cyl(0.1, 0.022, dark, [0.86, 0.011, 0.5], 24));
   fuse(root, [], false);
   let stamp = -1;
-  // the headset is 184 mm wide
-  return underItself(crafted({
+  // the headset is 184 mm wide and 98 mm high, and its two lenses are as far apart as a pair of eyes, 63 mm
+  return inHand(crafted({
     root, inDark: 'glows', glow: 0x9fc0ff, view: [28, 8],
-    views: { kit: { at: [1.35, 0.75, 1.3], to: [0.86, 0.36, 0.5], fov: 32, play: 0.1 }, worn: { at: [0.09, EY, FZ - 0.09], to: [0.09, EY, FZ + 0.5], fov: 62, play: 0.1 } },
+    views: { kit: { at: [1.35, 0.75, 1.3], to: [0.86, 0.36, 0.5], fov: 32, play: 0.1 }, worn: { at: [0.144, EY, FZ - 0.09], to: [0.144, EY, FZ + 0.5], fov: 62, play: 0.1 } },
     update: ({ t }) => {
       things.forEach((mesh, i) => { mesh.rotation.set(t * 0.4 + i, t * 0.3, 0); });
       const n = now();
@@ -1350,7 +1357,7 @@ export function hmd(): Built {
       c.fillStyle = '#fff'; c.font = '700 34px "Sofia Sans Extra Condensed Variable", sans-serif'; c.textAlign = 'center'; c.fillText(n.hhmmss, 128, 140);
       s.tex.needsUpdate = true;
     },
-  }), { unit: 0.184 / 0.904, times: 3, centre: [0.18, 0.8, 0.15], reach: [0.85, 0.75] });
+  }), 0.184 / 0.84);
 }
 
 /** Retinal display: no screen at all. A scanned beam goes in through the pupil and paints the picture on the retina. */
@@ -1478,7 +1485,7 @@ export function retinal(): Built {
       const z = rimZ + sag * (1 - (x * x + dy * dy) / (radius * radius));
       b1.aim(origin, pupil); b2.aim(pupil, [x, y + dy, z]);
     },
-  }), { unit: 0.024 / (2 * R), times: 32, centre: [-0.28, 0.92, 0.2], reach: [0.85, 1.3], clear: true });
+  }), { unit: 0.024 / (2 * R), times: 32, centre: [-0.28, 0.92, 0.2], clear: true });
 }
 
 /** Head-up display: symbols reflected in a sloping sheet of glass, focused far away so they sit on the world outside. */
@@ -1546,7 +1553,8 @@ export function hud(): Built {
   root.add(image);
   for (const [tx, tz] of [[-0.3, 0.2], [0.3, 0.2], [0, -0.05]]) { const b = beam(0x40ff70, 0.16); b.aim([0, 0.89, -0.05], [tx, GY + tz * 0.7, GZ + tz * 0.7]); root.add(b.line); }
   fuse(root);
-  return crafted({
+  // its size is a likely one: the width of the glass
+  return realSize(crafted({
     root, inDark: 'glows', glow: 0x40ff70, view: [7, 4], surface: s.canvas,
     views: { lens: { at: [0.45, 1.45, 0.6], to: [0, 0.88, -0.05], fov: 34, play: 0.1 }, seat: { at: [eyeAt.x, eyeAt.y, eyeAt.z], to: [0, GY, GZ], fov: 30, play: 0.12 } },
     update: ({ t, lights }) => {
@@ -1577,7 +1585,7 @@ export function hud(): Built {
       s.tex.needsUpdate = true;
       symMat.opacity = 1 - 0.35 * lights;
     },
-  });
+  }), 0.285, MIDDLE, true);
 }
 
 /**
@@ -1701,7 +1709,8 @@ export function stereoGlasses(): Built {
     c.stroke();
   };
   let shown = '';
-  return crafted({
+  // its size: a pair of glasses
+  return realSize(crafted({
     root, views: {
       front: { at: [0, 1.05, 3.2], to: [0, 0.95, 0], fov: 34, play: 0.2 },
       table: { at: [0, 1.05, 2.3], to: [0, 0.42, 0.9], fov: 52, play: 0.15 },
@@ -1737,5 +1746,5 @@ export function stereoGlasses(): Built {
       c.fillText(['red + cyan', 'left / right', '45° / 135°'][act], 256, 300);
       s.tex.needsUpdate = true;
     },
-  });
+  }), 0.1677 / (0.146 * 1.75), BENCH);
 }

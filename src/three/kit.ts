@@ -96,6 +96,11 @@ export interface Built {
   metres?: boolean;
   /** For a piece that has a room of its own in the hall (walk/plan.ts): told when it is put there, at its real size on the floor, and when it is a model on a block again. */
   house?: (at: boolean) => void;
+  /**
+   * For what is shown otherwise to one who has stepped up to it, as the thing under a lens is: told when the visitor begins to step
+   * up, and when they begin to step back. Where it is looked at from follows from it (`view`, `zoom`, `aimLift`).
+   */
+  approach?: (near: boolean) => void;
   /** For what has pictures of its own to draw before the picture it is seen in. In a room it is told so just before each; elsewhere it has to see to it when it is drawn itself. */
   before?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) => void;
   /** How near the visitor may come, as a share of where they first stand. 0.4 unless a small thing asks for less. */

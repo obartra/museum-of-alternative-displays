@@ -33,13 +33,19 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
   // again. Four with a stretch of wall to themselves spread over all of it that their own model leaves in view.
   // All stand on one line.
   const GAP = 0.1, FOOT = FLOOR + 1.32, TALL = 1.25 + 0.33, COLS = 8, CLEAR = 1.85, BESIDE = 1.05;
+  // Three pieces are looked through, and whoever hung behind them read as a part of their picture. That wall stays empty, for so far to either side of
+  // the block as it shows through the pane from in front and from where one steps up to. Those for whom no wall is left there hang one stretch further along
+  const PANES: Record<string, [number, number]> = { 'transparent-display': [1.8, 2.35], 'switchable-glass': [3.2, 1.75], 'holography': [2.1, 1.25] }, ALONG: Record<string, number> = { 'liquid-crystal': 1, 'switchable-glass': 1, 'shadow-play': 1 };
+  const panes = places.filter((p) => PANES[p.id]).map((p) => [p.x - PANES[p.id][0], p.x + PANES[p.id][1]]);
+  /** How far from the middle of the block of this wall that stands here. */
+  const beside = (x: number): number => { const p = places.find((q) => q.side > 0 && Math.abs(q.x - x) < 0.1); return p ? Math.min(BESIDE, p.plinth.w / 2 + 0.35) : 0; };
   const list: { name: string; piece: string; x: number; w: number; up?: number }[] = [];
   // the groups, by the stretch of wall each hangs in: a stretch is known by its middle, half way from one block to the next
   const groups = new Map<number, { piece: string; who: string[]; side: number }[]>();
   for (const p of places) {
     const who = [...new Set((people[p.id]?.people ?? []).flatMap((e) => e.who))].filter((n) => portraits[n] && !portraits[n].small).slice(0, 4);
     if (!who.length) continue;
-    const mid = Math.round((p.x + (p.side > 0 ? -PITCH / 2 : PITCH / 2)) * 100) / 100;
+    const mid = Math.round((p.x + (p.side > 0 ? -PITCH / 2 : PITCH / 2) + (ALONG[p.id] ?? 0) * PITCH) * 100) / 100;
     groups.set(mid, [...(groups.get(mid) ?? []), { piece: p.id, who, side: p.side }]);
   }
   for (const [mid, here] of groups) for (const g of here) {
@@ -52,10 +58,10 @@ export function buildDecals(o: DecalOptions): { mesh?: THREE.Mesh; hung: Hung[];
     const from = here.length === 1 ? CLEAR : PITCH / 2 + GAP / 2, top = dir > 0 ? own + from + span : own - from;
     // facing this wall, the hall runs from right to left: the first name hangs furthest along it, and so on the left
     // where the way into a room and its plate are, nobody hangs. Those who would are moved up on the wall that is left of the stretch, all of them together
-    const holes = rooms.map((c) => [c.x - c.gate / 2 - 0.22, c.x + c.gate / 2 + 1.34]).filter(([a, b]) => a < mid + PITCH / 2 && b > mid - PITCH / 2);
+    const near = ([a, b]: number[]) => a < mid + PITCH / 2 && b > mid - PITCH / 2, looked = panes.some(near), holes = [...rooms.map((c) => [c.x - c.gate / 2 - 0.22, c.x + c.gate / 2 + 1.34]), ...panes].filter(near);
     if (holes.length) {
       // and nobody hangs behind what stands on a block of this wall
-      const west = holes.find(([a]) => a <= mid - PITCH / 2 + 0.01), east = holes.find(([, b]) => b >= mid + PITCH / 2 - 0.01), lo = west ? west[1] : mid - PITCH / 2 + BESIDE, hi = east ? east[0] : mid + PITCH / 2 - BESIDE;
+      const west = holes.find(([a]) => a <= mid - PITCH / 2 + 0.01), east = holes.find(([, b]) => b >= mid + PITCH / 2 - 0.01), lo = west ? west[1] : mid - PITCH / 2 + (looked ? beside(mid - PITCH / 2) : BESIDE), hi = east ? east[0] : mid + PITCH / 2 - (looked ? beside(mid + PITCH / 2) : BESIDE);
       // in one line if they fit, or else in two: a line for each piece, or half of them all in each
       const order = [...here].sort((a, b) => b.side - a.side), one = order.flatMap((q) => q.who.map((name) => ({ name, piece: q.piece }))), half = Math.ceil(one.length / 2);
       const fits = (lines: (typeof one)[]) => { const most = Math.max(...lines.map((l) => l.length + (l.length - 1) * 0.18)); return Math.min(lines.length > 1 ? 0.5 : 0.72, (hi - lo - 0.1) / most); };

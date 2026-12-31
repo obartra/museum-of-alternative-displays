@@ -3311,8 +3311,8 @@ msgstr "У некоторых экспонатов есть еще лента «
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "Модели упрощены. Маленькая табличка указывает размер большинства из них: 1:1 означает натуральную величину, 1:5 означает одну пятую от нее, а ×10 перед линзой означает увеличение в десять раз. Если перед числом стоит слово, число относится только к этой части. Красная фигура изображает человека ростом 1,70 метра. Четыре комнаты, в которые можно войти, сделаны в натуральную величину. Любая другая модель без таблички выполнена не в масштабе. Если модель замедлена, в тексте об этом сказано."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "Модели упрощены. Маленькая табличка указывает размер большинства из них: 1:1 означает натуральную величину, 1:5 означает одну пятую от нее, а ×10 перед линзой означает увеличение в десять раз. Если перед числом стоит слово, число относится только к этой части. Четыре комнаты, в которые можно войти, сделаны в натуральную величину. Любая другая модель без таблички выполнена не в масштабе. Если модель замедлена, в тексте об этом сказано."
 
 #: interface
 #. About page.
@@ -4943,8 +4943,8 @@ msgstr "Летает на одной батарее лишь несколько 
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
-msgstr "Здесь стоит один аппарат в натуральную величину, а рядом все шоу в виде маленькой модели: стартовая сетка на поле и 300 аппаратов. Они пишут время внутри кольца, а затем перестраиваются во вращающийся глобус. В модели каждый аппарат показан точкой света. В настоящем шоу каждый огонек висит под таким же аппаратом, как большой, с четырьмя винтами. Затем выключите дневной свет и посмотрите в окна: там летает само шоу."
+msgid "Six aircraft wait here at their real size, each on its numbered mark, as they stand before a show. Each has four rotors and carries one light. Then switch the daylight off and look out of the windows: the show flies there. In it 300 aircraft write the time inside a ring, then regroup into a turning globe."
+msgstr "Здесь ждут шесть аппаратов в натуральную величину, каждый на своей пронумерованной отметке, как они стоят перед шоу. У каждого четыре винта и один огонек. Затем выключите дневной свет и посмотрите в окна: там летает шоу. В нем 300 аппаратов пишут время внутри кольца, а затем перестраиваются во вращающийся глобус."
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -4979,8 +4979,8 @@ msgstr "Встаньте на поле"
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
 msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "Каждая световая точка это летательный аппарат на своем маршруте. Они пишут время, а затем перестраиваются в глобус."
+msgid "Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route."
+msgstr "Присядьте позади ожидающих аппаратов. В темноте каждая световая точка над городом это летательный аппарат на своем маршруте."
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7565,8 +7565,8 @@ msgstr "Тусклее и дороже жидкокристаллических 
 #: hall-3/thin-film-el
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.thin-film-el.look"
-msgid "The model is an instrument panel, complete with its frame. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
-msgstr "Модель представляет собой приборную панель вместе с рамкой. Посмотрите на цвет дисплея. Этот цвет дает не фильтр: так светится марганец в сульфиде цинка."
+msgid "The model is the bare panel, as it is sold to the makers of instruments. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
+msgstr "Модель представляет собой саму панель без корпуса, в том виде, в каком ее продают изготовителям приборов. Посмотрите на цвет дисплея. Этот цвет дает не фильтр: так светится марганец в сульфиде цинка."
 
 #: hall-3/thin-film-el
 #. A short story about the piece, under the heading Worth knowing.

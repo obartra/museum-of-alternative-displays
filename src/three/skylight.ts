@@ -44,8 +44,8 @@ export function skylight(box: THREE.Box3, cells: [number, number, number], openi
   return { texture, min, size };
 }
 
-/** Let a surface take the light of the sky by how much of it that surface sees. `even` is the share every part gets, thrown on by the walls. */
-export function underSky<T extends THREE.MeshStandardMaterial | THREE.MeshLambertMaterial>(mat: T, sky: Skylight, even = 0.68, gain = 0.56): T {
+/** Let a surface take the light of the sky by how much of it that surface sees. `even` is the share every part gets, thrown on by the walls. `bays` is how far apart the bays of a long hall are, for its plaster: no two of them are quite alike. */
+export function underSky<T extends THREE.MeshStandardMaterial | THREE.MeshLambertMaterial>(mat: T, sky: Skylight, even = 0.68, gain = 0.56, bays = 0): T {
   const before = mat.onBeforeCompile, key = mat.customProgramCacheKey;
   const u = { tSkylight: { value: sky.texture }, uSkyMin: { value: sky.min }, uSkySize: { value: sky.size }, uSkyMix: { value: new THREE.Vector2(even, gain) } };
   mat.onBeforeCompile = (sh, renderer) => {
@@ -61,9 +61,27 @@ export function underSky<T extends THREE.MeshStandardMaterial | THREE.MeshLamber
         vec4 seen = texture(tSkylight, (vSkyAt + skyN * 0.22 - uSkyMin) / uSkySize);
         // light from one side falls on what faces it, and a little round the edge
         float skyShare = uSkyMix.x + uSkyMix.y * max(0.0, dot(seen.xyz, skyN) * 0.8 + seen.w * 0.2);
-        reflectedLight.indirectDiffuse *= skyShare;`);
+        // no wall is painted quite evenly: broad patches a shade lighter and darker
+        vec3 q = vSkyAt;
+        ${bays ? `// Nor two bays alike. Plaster goes on in strokes as long as an arm and a roller leaves lanes, there is a joint at every pier, and
+        // where something hung before is a patch of another white. s runs along the wall and h up it
+        vec3 on = abs(skyN); float wall = 1.0 - step(0.7, on.y), s = on.x > 0.7 ? q.z : q.x, h = wall > 0.5 ? q.y : q.z;
+        float bay = floor(s / BAY + 0.5), odd = fract(sin(bay * 12.9898 + on.x * 4.1 + wall) * 437.5853), lane = fract(sin(floor(s / 0.86 + odd) * 78.233) * 437.5853);
+        vec2 w = vec2(s, h) * 2.3 + 0.9 * sin(vec2(h, s) * 1.9 + odd * 6.0);
+        float strokes = sin(w.x + 2.1 * sin(w.y * 0.8)) * sin(w.y * 1.4 + 1.6 * sin(w.x * 1.1 + bay));
+        vec2 fix = abs(vec2(s - (bay + (odd - 0.5) * 0.62) * BAY, h - 0.35 - odd * 1.5)) - vec2(0.19 + 0.2 * odd, 0.13);
+        float marks = 1.0 + 0.03 * (odd - 0.5) + 0.016 * (lane - 0.5) + 0.014 * strokes;
+        marks += wall * step(0.45, odd) * (1.0 - smoothstep(-0.03, 0.05, max(fix.x, fix.y))) * (0.022 - 0.05 * step(0.78, odd));
+        // as high as a hand and a shoe come it is a little greyer, here more and there less
+        marks -= wall * smoothstep(-0.1, -0.9, q.y) * (0.03 + 0.035 * strokes * lane);
+        marks -= 0.075 * (1.0 - smoothstep(0.0015, 0.003 + fwidth(s), abs(s - bay * BAY))) * wall;
+        skyShare *= marks; reflectedLight.directDiffuse *= marks;`.replaceAll('BAY', bays.toFixed(2)) : ''}
+        skyShare *= 1.0 + 0.03 * sin(q.x * 0.83 + 1.7 * sin(q.y * 0.61 + q.z * 0.37)) * sin(q.y * 1.13 + q.z * 0.71 + 1.3 * sin(q.x * 0.47));
+        reflectedLight.indirectDiffuse *= skyShare;`)
+      // a wall in the dark has only a few tones to go from one end to the other: a grain finer than the eye sees hides the steps
+      .replace('#include <dithering_fragment>', 'gl_FragColor.rgb += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 160.0;');
   };
-  mat.customProgramCacheKey = () => `${key.call(mat)}|sky`;
+  mat.customProgramCacheKey = () => `${key.call(mat)}|sky${bays}`;
   return mat;
 }
 

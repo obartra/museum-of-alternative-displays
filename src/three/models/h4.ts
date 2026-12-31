@@ -1,3 +1,4 @@
+import { BENCH, MIDDLE, plinthOf } from '../plinths';
 import { G, M, Swarm, creased, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
 import { realSize } from '../scale';
 import { under, under as seenUnder, underItself } from '../lens';
@@ -264,7 +265,8 @@ export function lcd(): Built {
   // the grey map is laid on the front of the cell, where the glare of the glass does not hide it
   root.add(weld(...fixed), cellGlass, filterGlass, G.plane(W, H, lampMat, [0, y, Z[0] + 0.004]), G.plane(W, H, film(lines(true, '#4d545d'), 0.5), [0, y, Z[1]]), G.plane(W, H, cellMat, [0, y, Z[2] + 0.0225]), G.plane(W, H, film(stripes, 0.55, 2), [0, y, Z[3]]), G.plane(W, H, finalMat, [0, y, Z[4]]));
   let stamp = -1;
-  return crafted({
+  // its size: the picture of a panel of 24 inches
+  return realSize(crafted({
     root, views: { front: { at: [0, 1.1, 4.8], to: [0, 0.86, 0], fov: 34, play: 0.2 }, layers: { at: [1.5, 1.2, 0.3], to: [0.25, 0.86, -0.1], fov: 32 } }, inDark: 'glows', glow: 0xdde8ff, view: [38, 12], surface: final.canvas,
     update: ({ t }) => {
       const n = now();
@@ -279,7 +281,7 @@ export function lcd(): Built {
       bigTime(c, 384, 240, n.hhmmss, '#ffe9a8', 800, 0.5, 360);
       final.tex.needsUpdate = true;
     },
-  });
+  }), 0.5184 / 1.8, MIDDLE);
 }
 
 /** Digital micromirror device: the chip, and a corner of its mirror field enlarged. Each mirror tips one way for light, the other for dark. */
@@ -371,7 +373,7 @@ export function dmd(): Built {
       mirrors.mesh.instanceMatrix.needsUpdate = true;
       if (mirrors.mesh.instanceColor) mirrors.mesh.instanceColor.needsUpdate = true;
     },
-  }), { unit: 13.68e-6 / P, times: 6000, real: chip, centre: [0, 1.08, 0.05], reach: [0.9, 0.35], near: ['chip'] });
+  }), { unit: 13.68e-6 / P, times: 6000, real: chip, centre: [0, 1.08, 0.05], near: ['chip'] });
 }
 
 /** Liquid crystal on silicon: a mirror-backed liquid crystal chip under a splitter cube, a lamp beside it, and above it a mirror that turns the picture into the lens. */
@@ -455,7 +457,7 @@ export function lcos(): Built {
       shot.ctx.fillStyle = '#000'; shot.ctx.fillRect(0, 0, 320, 240); bigTime(shot.ctx, 320, 240, hhmm, '#ffd27a', 800, 0.6, 300); shot.tex.needsUpdate = true;
       thrown.opacity = 1 - 0.6 * lights;
     },
-  }), { unit: 0.01536 / 0.54, times: 16, centre: [0.02, 0.68, 0], reach: [1.32, 0.69], clear: true });
+  }), { unit: 0.01536 / 0.54, times: 16, centre: [0.02, 0.68, 0], clear: true });
 }
 
 /** Eidophor: an electron beam dimples a film of oil on a mirror, and a grille of bars turns the dimples into light. The machine with its panels off. */
@@ -578,7 +580,8 @@ export function eidophor(): Built {
   const eb = ray(0x7fb0ff, MUZZLE, E, 0.004, 0.5);
   root.add(weld(...fixed), table, face, ripples, eb.obj, halo(0xeaf2ff, 0.4, [-0.88, 1.2, 0], 0.5));
   root.add(rays([[[-0.78, 1.2, 0], [0, 1.2, 0], 0xffffff], [[0, 1.2, 0], [0, level(0, 0) + 0.003, 0], 0xffffff], [[0.04, level(0.04, 0) + 0.003, 0], [0.04, 2.16, 0], 0xcfe0ff], [[0.04, 2.16, 0], [1.08, 2.16, 0.12], 0xcfe0ff]], 0.006, 0.6));
-  return crafted({
+  // its size is a likely one: the height of the cabinet
+  return realSize(crafted({
     root, views: { screen: { at: [0.25, 2.2, 1.25], to: [1.12, 2.16, 0.12], fov: 38, play: 0.1 }, oil: { at: [0.5, 0.85, 1.2], to: [0, 0.3, 0], fov: 30 } }, inDark: 'glows', glow: 0xdde8ff, view: [30, 8], surface: s.canvas,
     update: ({ t, lights }) => {
       table.rotation.y = t * 0.25;
@@ -591,7 +594,7 @@ export function eidophor(): Built {
       E[0] = 0.12 * Math.sin(t * 9); E[2] = 0.1 * Math.sin(t * 2.3); E[1] = level(E[0], E[2]) + 0.003;
       eb.aim(MUZZLE, E);
     },
-  });
+  }), 1.92 / 2.485, plinthOf('eidophor'), true);
 }
 
 /** Scanned laser: two small mirrors on fast motors steer one beam. The eye sees the path, not the dot. */
@@ -734,7 +737,8 @@ export function laserScan(): Built {
   hits.col.fill(0.8, 9); hits.flush();
   const spot = halo(0xffffff, 0.12, [0, 1, WALL + 0.015]);
   root.add(base, weld(...fixed), rotor1, rotor2, figure, rays(still), up.obj, out.obj, hits.points, spot);
-  return crafted({
+  // its size is a likely one: from hole to hole of the breadboard
+  return realSize(crafted({
     root, views: { galvos: { at: [0.01, 1.03, 1.11], to: [0.66, 0.54, 0.05], fov: 32 } }, inDark: 'better', glow: 0x40ff70, view: [24, 12], surface: s.canvas,
     update: ({ t }) => {
       const strokes = clockStrokes(now());
@@ -760,7 +764,7 @@ export function laserScan(): Built {
       rotor1.rotation.z = Math.PI / 4 - Math.atan2(P[0] - GX, Y2 - y) / 2;
       rotor2.rotation.x = Math.PI / 4 + Math.atan2(py - Y2, Math.hypot(GZ - T[2], px - P[0])) / 2;
     },
-  });
+  }), 0.025 / 0.08, MIDDLE, true);
 }
 
 /** Projection mapping: an ordinary projector, and a picture cut to fit the plaster shapes it lands on. */
@@ -908,7 +912,8 @@ export function projectionMapping(): Built {
   // the light on its way cannot be seen in clean air: only what it falls on shows it
   const [gx, gy, gz] = from(0, 0, -0.015);
   root.add(weld(...fixed, ...solids), weld(...lit), halo(0xfff6e6, 0.4, [gx, gy, gz], 0.5));
-  return crafted({
+  // its size is a likely one: a head as large as a head
+  return realSize(crafted({
     root, views: { shapes: { at: [-0.45, 1, 1.45], to: [-0.3, 0.6, -0.4], fov: 34, play: 0.1 }, lens: { at: [0.1, 1.42, 2.2], to: [0.1, 0.75, -0.45], fov: 40, play: 0.12 } }, inDark: 'better', glow: 0x6a5f55, view: [-24, 14], surface: frame.canvas,
     update: ({ t, lights }) => {
       const c = frame.ctx;
@@ -930,7 +935,7 @@ export function projectionMapping(): Built {
       // a projected image is only as strong as the room is dark
       light.opacity = 1 - 0.7 * lights;
     },
-  });
+  }), 0.44, BENCH, true);
 }
 
 /**
@@ -1024,7 +1029,8 @@ export function hiddenLcd(): Built {
     bigTime(c, 512, 320, now().hhmm, flip ? '#fff0dc' : '#16222c', 800, 0.2);
   };
   let shown = '';
-  return crafted({
+  // its size is a likely one: the same
+  return realSize(crafted({
     root, views: {
       front: { at: [0, 1.05, 3.0], to: [0, 1.0, 0], fov: 34, play: 0.2 },
       close: { at: [0.1, 1.04, 1.1], to: [0, 1.02, 0], fov: 40, play: 0.1 },
@@ -1043,7 +1049,7 @@ export function hiddenLcd(): Built {
       u.repeat.set((2 * R) / W, (2 * R) / H); u.offset.set(0.5 - R / W, 0.5 - R / H);
       (disc.material as THREE.MeshBasicMaterial).opacity = Math.abs(2 * c2 - 1);
     },
-  });
+  }), 0.5184 / 1.5, MIDDLE, true);
 }
 
 /**
@@ -1117,7 +1123,7 @@ export function switchableGlass(): Built {
         face.tex.needsUpdate = true;
       }
     },
-  }, { cells: 38 }), 1);
+  }, { cells: 38 }), 1, plinthOf('switchable-glass'));
 }
 
 /**
@@ -1267,7 +1273,7 @@ export function scanningFiber(): Built {
       if (ph0 < ph) paintSpan(ph0, ph, 0.95);
       paint.tex.needsUpdate = true;
     },
-  }), { unit: 0.00008 / 0.011, times: 80, centre: [0, 0.52, 0.1], reach: [1.1, 0.6], clear: true });
+  }), { unit: 0.00008 / 0.011, times: 80, centre: [0, 0.52, 0.1], clear: true });
 }
 
 /** Seven enlarged pixels of a linear reflective grating, plus the image built by scanning it.
@@ -1643,7 +1649,7 @@ export function gratingLightValve(): Built {
       diffTubeMat.uniforms.uOpacity.value = 0.24 + 0.18 * (1 - lights);
       scanFanMat.opacity = 0.16 + 0.22 * (1 - lights);
     },
-  }), { part: { name: 'ribbons', times: 2300 }, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0], reach: [1.36, 0.79] });
+  }), { part: { name: 'ribbons', times: 2300 }, unit: 0.44, times: 1, real: ribbonChip(), centre: [0, 0.68, 0] });
 }
 
 /** The chip with the ribbons as it leaves the factory: a flat housing with gold contacts, and in its window a strip that shines. */

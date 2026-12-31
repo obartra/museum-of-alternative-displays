@@ -1,4 +1,5 @@
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { THREE } from './kit';
 import { glassy, skylight, underSky, type Opening as Light } from './skylight';
 import { MOON_AT, SUN_AT, type Sky } from '../daylight';
@@ -16,6 +17,8 @@ export interface Room {
   light: (sky: Sky, scene: THREE.Scene, dt?: number) => void;
   /** Whatever in the room carries the hall's colour and number. */
   hall: (colour: string, no?: number) => void;
+  /** Make the stand as wide and as high as this. Its top is always where the pieces are set down: a lower one stands on a floor that much nearer. */
+  stand: (w: number, h: number, d?: number) => void;
   /** Height the camera looks at, and how far back it stands compared with the original hall. */
   targetY: number;
   reach: number;
@@ -38,6 +41,8 @@ export interface Room {
 /** Top of every stand. Pieces are set down here. */
 export const TOP = 0.22;
 export const FLOOR = -0.95, BACK = -1.5;
+/** How high a low plinth is, for a thing as large as a person that is met standing in front of it. */
+export const PLINTH = 0.12;
 
 // ---------- surfaces, drawn rather than photographed ----------
 
@@ -78,13 +83,85 @@ export function wear(skin: Skin, size: [number, number], covers: [number, number
   });
 }
 
+/** Where the number of the hall is cast into the front of a block, and where its name plate is: beside each other on a wide one, one under the other on a narrow one. `y` is above the floor, `k` how large against those of the widest. On a plinth too low for either there is no number, and the plate stands on its edge. */
+export function lettering(w: number, h: number, d = w): { number: { x: number; y: number; k: number }; plate: { x: number; y: number; z: number; k: number } } {
+  const high = 0.94 * (152 / 512), top = h - 0.07;
+  if (h < 0.6) { const k = w > 1.9 ? 1 : 0.72; return { number: { x: 0, y: 0, k: 0 }, plate: { x: w / 2 - 0.1 - 0.47 * k, y: h + 0.01 + (high * k) / 2, z: d / 2 - 0.076, k } }; }
+  const beside = w > 1.4, k = w > 1.9 ? 1 : beside ? 0.78 : (w * 0.82) / 0.94;
+  return { number: beside ? { x: -w / 4, y: h - 0.03 - 0.51 * (h - 0.03), k: w > 1.9 ? 1 : 0.86 } : w > 0.8 ? { x: 0, y: (top - high * k) * 0.56, k: 0.8 } : { x: -w * 0.32, y: top - high * k - 0.058, k: 0.17 }, plate: { x: beside ? w > 1.9 ? 0.506 : w * 0.236 : 0, y: top - (high * k) / 2, z: w / 2 + 0.0048, k } };
+}
+/**
+ * A box with its edges taken off, `r` wide, and light that runs round them as round a rounded one: a face in one piece, an edge in
+ * one strip. That is less than half of what a rounded box is made of, and there are as many blocks as pieces. What no one sees is left out: the
+ * underside, and with `lid` the edge round it too. `lay` says where on the picture a point of a face lies, by the axis the face looks along.
+ */
+function eased(w: number, h: number, d: number, r: number, lid: boolean, lay: (p: number[], axis: number, sign: number) => [number, number]): THREE.BufferGeometry {
+  const H = [w / 2, h / 2, d / 2], pos: number[] = [], nor: number[] = [], uv: number[] = [], index: number[] = [];
+  type Side = [axis: number, sign: number];
+  // the corner of one face, on the side of the box that `signs` says
+  const corner = ([a]: Side, signs: number[]) => signs.map((s, i) => s * (i === a ? H[i] : H[i] - (lid && i === 1 && s < 0 ? 0 : r)));
+  const put = (points: { of: Side; signs: number[] }[], like: Side) => {
+    const P = points.map((q) => corner(q.of, q.signs)), [a, b, c] = P, u = [0, 1, 2].map((i) => b[i] - a[i]), v = [0, 1, 2].map((i) => c[i] - a[i]);
+    const out = [0, 1, 2].reduce((t, i) => t + (u[(i + 1) % 3] * v[(i + 2) % 3] - u[(i + 2) % 3] * v[(i + 1) % 3]) * points.reduce((k, q) => k + (q.of[0] === i ? q.of[1] : 0), 0), 0);
+    const at = pos.length / 3, turn = out < 0;
+    points.forEach((q, n) => { pos.push(...P[n]); nor.push(...[0, 1, 2].map((i) => (i === q.of[0] ? q.of[1] : 0))); uv.push(...lay(P[n], ...like)); });
+    for (let n = 2; n < points.length; n++) index.push(at, at + (turn ? n : n - 1), at + (turn ? n - 1 : n));
+  };
+  const at = (...s: [number, number][]) => { const q = [0, 0, 0]; for (const [i, k] of s) q[i] = k; return q; };
+  for (const a of [0, 1, 2]) for (const s of [1, -1]) {
+    if (a === 1 && s < 0) continue;
+    const b = (a + 1) % 3, c = (a + 2) % 3, f: Side = [a, s];
+    put([[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([p, q]) => ({ of: f, signs: at([a, s], [b, p], [c, q]) })), f);
+  }
+  // the edges: along x, y and z. An edge between two sides takes the picture of the upright one
+  for (const c of [0, 1, 2]) for (const p of [1, -1]) for (const q of [1, -1]) {
+    const a = (c + 1) % 3, b = (c + 2) % 3, A: Side = [a, p], B: Side = [b, q];
+    if (lid && ((a === 1 && p < 0) || (b === 1 && q < 0))) continue;
+    const sg = (k: number) => at([a, p], [b, q], [c, k]);
+    put([{ of: A, signs: sg(-1) }, { of: A, signs: sg(1) }, { of: B, signs: sg(1) }, { of: B, signs: sg(-1) }], a === 1 ? B : A);
+  }
+  for (const x of [1, -1]) for (const y of lid ? [1] : [1, -1]) for (const z of [1, -1]) put([[0, x], [1, y], [2, z]].map((of) => ({ of: of as Side, signs: [x, y, z] })), [0, x]);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(index);
+  return g;
+}
+/** Where a block stands, which way it is turned, and how wide and high it is. */
+export interface Stone { x: number; z: number; turn: number; w: number; h: number; d?: number }
+/**
+ * All the blocks there are, as three shapes: the concrete, the dark gap over it, and the steel plate that floats a finger's width
+ * above. The picture of the concrete is laid on at its true size, so that a small block shows a smaller piece of it, and not
+ * all of it made small.
+ */
+export function stones(list: Stone[]): { cast: THREE.BufferGeometry; gap: THREE.BufferGeometry; steel: THREE.BufferGeometry } {
+  const WIDE = 2.2, HIGH = TOP - 0.03 - FLOOR, m = new THREE.Matrix4(), up = new THREE.Vector3(0, 1, 0), lots: [THREE.BufferGeometry[], THREE.BufferGeometry[], THREE.BufferGeometry[]] = [[], [], []];
+  const put = (g: THREE.BufferGeometry, s: Stone, y: number, into: THREE.BufferGeometry[]) => into.push(g.applyMatrix4(m.makeRotationAxis(up, s.turn).setPosition(s.x, FLOOR + y, s.z)));
+  list.forEach((s, n) => {
+    const tall = s.h - 0.03, d = s.d ?? s.w, wide = Math.max(WIDE, s.w);
+    // the piece of the picture: the joint in the middle of a wide face, and on a narrow one a place with a hole or two
+    const from = s.w > 1.9 ? 0 : s.w > 1.4 ? 0.114 : s.w > 0.8 ? (n % 2) / 2 : 0.27;
+    const cast = eased(s.w, tall, d, 0.014, false, ([x, y, z], axis, sign) => [from + ((axis === 0 ? -sign * z : (axis === 2 ? sign : 1) * x) + (axis === 0 ? d : s.w) / 2) / wide, axis === 1 ? 0.5 + z / wide : (y + tall / 2) / HIGH]);
+    put(cast, s, tall / 2, lots[0]);
+    put(new THREE.BoxGeometry(s.w - 0.2, 0.014, d - 0.2), s, s.h - 0.023, lots[1]);
+    put(eased(s.w - 0.1, 0.016, d - 0.1, 0.004, true, () => [0, 0]), s, s.h - 0.008, lots[2]);
+    // what holds up the name plate on the edge of a low one, before and behind
+    if (s.h < 0.6) { const { plate: q } = lettering(s.w, s.h, d); for (const f of [1, -1]) put(new THREE.BoxGeometry(0.96 * q.k, 0.3 * q.k, 0.008).translate(f * q.x, 0, f * (q.z - 0.005)), s, s.h + 0.15 * q.k, lots[2]); }
+  });
+  const [cast, gap, steel] = lots.map((l) => mergeGeometries(l, false)!);
+  return { cast, gap, steel };
+}
+
 /** The darkening where two surfaces meet, which a rendered room otherwise lacks: a soft-edged patch laid on the floor. */
 export function contact(w: number, d: number, x: number, z: number, strength: number, edge = 0.3): THREE.Mesh {
-  const [small, sc] = sheet(32, 32), [big, bc] = sheet(128, 128), m = Math.round(16 * edge);
-  sc.fillStyle = '#000'; sc.fillRect(m, m, 32 - 2 * m, 32 - 2 * m);
-  bc.imageSmoothingEnabled = true; bc.imageSmoothingQuality = 'high'; bc.drawImage(small, 0, 0, 128, 128);
+  // two shadows in one: a thin dark line where the two touch, which no light gets under, and the wide soft one round it
+  const N = 128, [big, bc] = sheet(N, N), im = bc.createImageData(N, N), ex = (edge * w) / 2, ez = (edge * d) / 2;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const px = Math.abs((i + 0.5) / N - 0.5) * w, pz = Math.abs((j + 0.5) / N - 0.5) * d, dx = Math.max(0, px - (w / 2 - ex)), dz = Math.max(0, pz - (d / 2 - ez)), out = Math.hypot(dx / ex, dz / ez), far = Math.hypot(dx, dz);
+    const soft = out < 1 ? (1 - out) * (1 - out) * (1 + 0.6 * out) : 0;
+    im.data[(j * N + i) * 4 + 3] = Math.round(255 * Math.min(1, 0.42 * soft + 0.58 * Math.exp(-far / 0.035) * (soft ? 1 : 0)));
+  }
+  bc.putImageData(im, 0, 0);
   const t = new THREE.CanvasTexture(big);
-  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: strength, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
+  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: Math.min(1, strength * 1.7), depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }));
   p.rotation.x = -Math.PI / 2; p.position.set(x, FLOOR + 0.0015, z);
   return p;
 }
@@ -110,9 +187,16 @@ export function polished(w: number, seed: number): Skin {
   for (let i = 0; i < 70; i++) { c.strokeStyle = r() > 0.5 ? `rgba(255,255,255,${0.012 + r() * 0.02})` : `rgba(0,0,0,${0.012 + r() * 0.024})`; c.lineWidth = (0.03 + r() * 0.14) * w; c.beginPath(); c.arc(r() * w, r() * w, (0.1 + r() * 0.3) * w, r() * 6, r() * 6 + 0.8 + r() * 1.4); c.stroke(); }
   for (let i = 0; i < (w * w) / 240; i++) { const v = r(); c.fillStyle = v > 0.62 ? `rgba(236,236,228,${0.18 + r() * 0.3})` : v > 0.2 ? `rgba(62,66,66,${0.16 + r() * 0.3})` : `rgba(150,132,110,${0.2 + r() * 0.25})`; const d = 0.6 + r() * r() * 1.9; c.fillRect(r() * w, r() * w, d, d * (0.6 + r() * 0.8)); }
   for (let i = 0; i < 2; i++) { let x = r() * w, y = r() * w; c.strokeStyle = 'rgba(40,42,42,.22)'; c.lineWidth = 0.7; c.beginPath(); c.moveTo(x, y); for (let n = 0; n < 50; n++) { x += (r() - 0.35) * 22; y += (r() - 0.5) * 20; c.lineTo(x, y); } c.stroke(); }
+  // two long cuts of the saw, which run through the whole building: they lie on the edges of the picture, and it is laid
+  // mirrored, so that two halves meet. The slab is ground a little hollow beside them
+  const cut = Math.max(0.6, (0.003 * w) / 6.5), worn = (0.05 * w) / 6.5;
+  for (const [x1, y1] of [[1, 0], [0, 1]]) { const g = c.createLinearGradient(0, 0, x1 * worn, y1 * worn); g.addColorStop(0, 'rgba(40,43,43,.2)'); g.addColorStop(1, 'rgba(40,43,43,0)'); c.fillStyle = g; c.fillRect(0, 0, x1 ? worn : w, y1 ? worn : w); c.fillStyle = 'rgba(26,28,28,.85)'; c.fillRect(0, 0, x1 ? cut : w, y1 ? cut : w); c.fillStyle = 'rgba(236,238,232,.16)'; c.fillRect(x1 * cut, y1 * cut, x1 ? cut : w, y1 ? cut : w); }
+  // scuffs of crates and trolleys
+  for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * w, a = r() * 6.3, l = (0.01 + r() * r() * 0.07) * w; c.strokeStyle = r() > 0.35 ? `rgba(38,40,40,${0.05 + r() * 0.09})` : `rgba(240,240,232,${0.05 + r() * 0.07})`; c.lineWidth = 0.6 + r() * 1.6; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + (r() - 0.5) * l * 0.2, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
   // how well each part took the polish: dark is glassy
   q.fillStyle = grey(66); q.fillRect(0, 0, h, h);
-  mottle(q, h, h, r, [4, 9, 21], 0.6, 20); mottle(q, h, h, r, [60, 200], 0.4, 12);
+  mottle(q, h, h, r, [4, 9, 21], 0.6, 30); mottle(q, h, h, r, [60, 200], 0.4, 14);
+  q.fillStyle = grey(210); q.fillRect(0, 0, Math.max(1, cut / 2), h); q.fillRect(0, 0, h, Math.max(1, cut / 2));
   for (let i = 0; i < 16; i++) { q.strokeStyle = grey(140, 0.05 + r() * 0.08); q.lineWidth = 2 + r() * 12; const x = r() * h, y = r() * h; q.beginPath(); q.moveTo(x, y); q.lineTo(x + (r() - 0.5) * h * 0.3, y + (r() - 0.5) * h * 0.3); q.stroke(); }
   return { map, bump, rough };
 }
@@ -128,6 +212,12 @@ export function fairFaced(seed: number, wide: number, tall: number): Skin {
   // two lifts: the second pour sat a shade lighter on the first
   const lift = h * (0.52 + r() * 0.06);
   c.fillStyle = 'rgba(255,255,255,.045)'; c.beginPath(); c.moveTo(0, 0); c.lineTo(w, 0); for (let x = w; x >= 0; x -= 16) c.lineTo(x, lift + Math.sin(x * 0.013 + seed) * 5 + (r() - 0.5) * 5); c.closePath(); c.fill();
+  // no two panels take the same tone, and the step falls on the joint
+  c.fillStyle = 'rgba(58,62,62,.075)'; c.fillRect(w / 2, 0, w / 2, h);
+  // rain and mops: a darker foot, and a pale worn line along the edges
+  const foot = c.createLinearGradient(0, h, 0, h - 0.13 * ppm); foot.addColorStop(0, 'rgba(48,50,48,.3)'); foot.addColorStop(0.35, 'rgba(48,50,48,.1)'); foot.addColorStop(1, 'rgba(48,50,48,0)'); c.fillStyle = foot; c.fillRect(0, h - 0.13 * ppm, w, 0.13 * ppm);
+  for (const x of [0, w]) { const g = c.createLinearGradient(x, 0, x ? x - 0.035 * ppm : 0.035 * ppm, 0); g.addColorStop(0, 'rgba(236,238,232,.3)'); g.addColorStop(0.4, 'rgba(236,238,232,.07)'); g.addColorStop(1, 'rgba(236,238,232,0)'); c.fillStyle = g; c.fillRect(x ? x - 0.035 * ppm : 0, 0, 0.035 * ppm, h); }
+  for (let i = 0; i < 18; i++) { const x = r() * w, y = r() * h * 0.5, l = (0.15 + r() * 0.4) * h, g = c.createLinearGradient(0, y, 0, y + l); g.addColorStop(0, `rgba(52,56,56,${0.03 + r() * 0.05})`); g.addColorStop(1, 'rgba(52,56,56,0)'); c.fillStyle = g; for (let k = 1, wide = 6 + r() * 18; k < 5; k++) { c.globalAlpha = 0.4; c.fillRect(x - (wide * k) / 8, y, (wide * k) / 4, l); } c.globalAlpha = 1; }
   // the seam between panels, with the fines that bled out of it
   for (const x of [w / 2]) {
     c.fillStyle = 'rgba(30,32,32,.2)'; c.fillRect(x - 0.7, 0, 1.4, h); c.fillStyle = 'rgba(255,255,255,.14)'; c.fillRect(x + 0.8, 0, 1.2, h);
@@ -257,6 +347,14 @@ export function mirror(floor: THREE.Mesh, hide: THREE.Object3D[]): { prepare: No
 }
 
 export interface Opening { from: number; to: number; panes: number }
+/** Where the cross bars of a window are, as shares of its height. */
+const BARS = [0.36, 0.72];
+/** A straight bar without the faces that nobody sees: the one towards the window, and the two short ends. */
+export function trough(w: number, h: number, d: number): THREE.BufferGeometry {
+  const g = new THREE.BoxGeometry(w, h, d), i = g.index!.array, long = w >= h ? [2, 3, 4] : [0, 1, 4];
+  g.setIndex(long.flatMap((f) => Array.from(i.slice(f * 6, f * 6 + 6)))); g.clearGroups();
+  return g;
+}
 
 /**
  * A wall seen from inside, standing in the plane z = 0 and facing +z, with tall windows let into it.
@@ -278,10 +376,16 @@ export function glazed(from: number, to: number, openings: Opening[], plaster: T
     side(o.from, Math.PI / 2); side(o.to, -Math.PI / 2);
     const ledge = (py: number, rx: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, REVEAL), plaster); m.position.set(mid, py, -REVEAL / 2); m.rotation.x = rx; m.receiveShadow = m.castShadow = true; fit.add(m); };
     ledge(sill, -Math.PI / 2); ledge(head, Math.PI / 2);
-    // slim dark frames, one mullion between every two panes
-    const bar = (bw: number, bh: number, px: number, py: number) => { const m = new THREE.Mesh(new THREE.BoxGeometry(bw, bh, 0.07), frame); m.position.set(px, py, -REVEAL + 0.02); m.castShadow = m.receiveShadow = true; fit.add(m); };
+    // slim dark frames, one mullion between every two panes, and cross bars as steel windows have them: the panes above are
+    // the ones that open. Of a bar only the front and the sides are ever seen
+    const bar = (bw: number, bh: number, px: number, py: number, deep = 0.07) => {
+      const m = new THREE.Mesh(trough(bw, bh, deep), frame); m.position.set(px, py, -REVEAL + 0.02 - 0.035 + deep / 2); m.castShadow = m.receiveShadow = true; fit.add(m);
+    };
     bar(w, 0.05, mid, sill + 0.025); bar(w, 0.05, mid, head - 0.025);
     for (let i = 0; i <= o.panes; i++) bar(i === 0 || i === o.panes ? 0.05 : 0.044, h, o.from + (w * i) / o.panes + (i === 0 ? 0.025 : i === o.panes ? -0.025 : 0), ym);
+    for (const y of BARS) bar(w, 0.034, mid, sill + h * y, 0.05);
+    // a board on the sill, that stands a little out from the wall
+    const board = new THREE.Mesh(trough(w + 0.06, 0.03, 0.05), plaster); board.position.set(mid, sill - 0.015, 0.025); board.castShadow = board.receiveShadow = true; fit.add(board);
     const glass = new THREE.Mesh(new THREE.PlaneGeometry(w, h), pane); glass.position.set(mid, ym, -REVEAL - 0.005); glass.renderOrder = -5; fit.add(glass);
   }
   if (x < to) rect(x, to, y0, y1);
@@ -302,11 +406,12 @@ function socket(plastic: THREE.Material): THREE.Group {
 }
 
 /** A soft shadow along the line where two surfaces meet. Dark at one edge of the strip, gone at the other. */
-export function crease(len: number, wide: number, strength: number): THREE.Mesh {
+export function crease(len: number, wide: number, strength: number, /** The shadow gap along the edge, as a share of the width: walls end a finger above the floor. */ gap = 0): THREE.Mesh {
   const [cv, c] = sheet(4, 64), g = c.createLinearGradient(0, 0, 0, 64);
-  g.addColorStop(0, 'rgba(22,24,28,1)'); g.addColorStop(0.35, 'rgba(22,24,28,.36)'); g.addColorStop(1, 'rgba(22,24,28,0)');
-  c.fillStyle = g; c.fillRect(0, 0, 4, 64);
-  return new THREE.Mesh(new THREE.PlaneGeometry(len, wide), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: strength, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  g.addColorStop(0, 'rgba(22,24,28,1)'); g.addColorStop(0.12, 'rgba(22,24,28,.66)'); g.addColorStop(0.35, 'rgba(22,24,28,.3)'); g.addColorStop(0.65, 'rgba(22,24,28,.09)'); g.addColorStop(1, 'rgba(22,24,28,0)');
+  c.fillStyle = g; if (gap) c.globalAlpha = strength; c.fillRect(0, 0, 4, 64);
+  if (gap) { c.globalAlpha = 0.86; c.fillStyle = 'rgb(16,17,19)'; c.fillRect(0, 0, 4, 64 * gap); }
+  return new THREE.Mesh(new THREE.PlaneGeometry(len, wide), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, opacity: gap ? 1 : strength, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
 }
 
 /**
@@ -350,8 +455,8 @@ function house(): Room {
   for (const [w, len] of [[south, XR - XL], [east, ZF - BACK], [west, ZF - BACK], [north, XR - XL]] as const) {
     const mid = w === south ? (XL + XR) / 2 : w === north ? -(XL + XR) / 2 : w === east ? -(BACK + ZF) / 2 : (BACK + ZF) / 2;
     const top = crease(len, 0.7, 0.2); top.position.set(mid, FLOOR + TALL - 0.35, 0.003); w.fit.add(top);
-    const foot = crease(len, 0.3, 0.26); foot.rotation.z = Math.PI; foot.position.set(mid, FLOOR + 0.15, 0.003); w.fit.add(foot);
-    for (const end of [-1, 1]) { const up = crease(TALL, 0.6, 0.16); up.rotation.z = (end * Math.PI) / 2; up.position.set(mid + end * (len / 2 - 0.3), FLOOR + TALL / 2, 0.003); w.fit.add(up); }
+    const foot = crease(len, 0.3, 0.3, 0.07); foot.rotation.z = Math.PI; foot.position.set(mid, FLOOR + 0.15, 0.003); w.fit.add(foot);
+    for (const end of [-1, 1]) { const up = crease(TALL, 0.6, 0.16); up.rotation.z = (-end * Math.PI) / 2; up.position.set(mid + end * (len / 2 - 0.3), FLOOR + TALL / 2, 0.003); w.fit.add(up); }
   }
 
   // the floor
@@ -378,18 +483,20 @@ function house(): Room {
 
   // the stand: one cast block, a steel plate floating a finger's width above it
   const cast = once('fair', () => fairFaced(21, 2.2, TOP - 0.03 - FLOOR));
-  const block = solid(new THREE.Mesh(new RoundedBoxGeometry(2.2, TOP - 0.03 - FLOOR, 2.2, 3, 0.014), underSky(wear(cast, [1, 1], [1, 1], { bump: 0.9, rough: 0.82 }), seen)));
-  block.position.y = (TOP - 0.03 + FLOOR) / 2;
-  const spacer = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.014, 2.0), new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 1 })); spacer.position.y = TOP - 0.023;
-  const plate = solid(new THREE.Mesh(new RoundedBoxGeometry(2.1, 0.016, 2.1, 1, 0.004), new THREE.MeshStandardMaterial({ color: 0x2a2e32, roughness: 0.4, metalness: 0.55 }))); plate.position.y = TOP - 0.008;
+  const first = stones([{ x: 0, z: 0, turn: 0, w: 2.2, h: TOP - FLOOR }]);
+  const block = solid(new THREE.Mesh(first.cast, underSky(wear(cast, [1, 1], [1, 1], { bump: 0.9, rough: 0.82 }), seen)));
+  const spacer = new THREE.Mesh(first.gap, new THREE.MeshStandardMaterial({ color: 0x060606, roughness: 1 }));
+  const plate = solid(new THREE.Mesh(first.steel, new THREE.MeshStandardMaterial({ color: 0x2a2e32, roughness: 0.4, metalness: 0.55 })));
   // the hall number, cast into the block: a form liner fixed to the shutter before the pour
   const [nc, nx] = sheet(256, 320), cut = new THREE.CanvasTexture(nc); cut.colorSpace = THREE.SRGBColorSpace;
   const cutMat = new THREE.MeshStandardMaterial({ map: cut, transparent: true, roughness: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   underSky(cutMat, seen);
+  const numbers: THREE.Mesh[] = [];
   for (const [x, z, ry] of [[-0.55, 1.1004, 0], [0.55, -1.1004, Math.PI]] as const) {
-    const n = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.45), cutMat); n.position.set(x, TOP - 0.03 - 0.51 * (TOP - 0.03 - FLOOR), z); n.rotation.y = ry; n.receiveShadow = true; g.add(n);
+    const n = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.45), cutMat); n.position.set(x, TOP - 0.03 - 0.51 * (TOP - 0.03 - FLOOR), z); n.rotation.y = ry; n.receiveShadow = true; numbers.push(n);
   }
-  g.add(block, spacer, plate, contact(3.2, 3.2, 0, 0, 0.42));
+  const under = contact(3.2, 3.2, 0, 0, 0.42);
+  g.add(block, spacer, plate, under, ...numbers);
 
   // outside
   const out = vista();
@@ -430,8 +537,14 @@ function house(): Room {
       sky.color.copy(NIGHT.sky).lerp(DAY.sky, e).lerp(DUSK.sky, now.warm * 0.8); sky.groundColor.copy(NIGHT.ground).lerp(DAY.ground, e).lerp(DUSK.ground, now.warm * 0.6); sky.intensity = 0.78 + 1.14 * e;
       // what the far wall sends back: next to nothing by day, and at dusk the gold that has come in through the windows
       fill.color.copy(DAY.sky).lerp(DUSK.sun, now.warm); fill.intensity = 0.2 * e + 0.34 * now.warm * (0.25 + 0.75 * e);
-      scene.environmentIntensity = 0.035 + 0.5 * e;
+      scene.environmentIntensity = 0.085 + 0.45 * e;
       out.set(now, dt); pane.hour(now);
+    },
+    stand: (w, h, d = w) => {
+      const g = stones([{ x: 0, z: 0, turn: 0, w, d, h: TOP - FLOOR }]);
+      [block, spacer, plate].forEach((m, i) => { m.geometry.dispose(); m.geometry = [g.cast, g.gap, g.steel][i]; });
+      under.scale.set(w / 2.2, d / 2.2, 1);
+      numbers.forEach((n, i) => { const s = i ? -1 : 1, at = lettering(w, TOP - FLOOR).number; n.position.set(s * at.x, FLOOR + at.y, s * (w / 2 + 0.0004)); n.scale.setScalar(h < 0.6 ? 0 : at.k); });
     },
     hall: (_colour, no) => {
       nx.clearRect(0, 0, 256, 320);
@@ -449,7 +562,8 @@ function house(): Room {
 
 /** What each hour gives to the rooms: the light that falls through the windows, the sky over it, and what the ground sends back. */
 export const DAY = { sun: new THREE.Color(1, 0.93, 0.82), sky: new THREE.Color(0.9, 0.95, 1), ground: new THREE.Color(0.76, 0.74, 0.7) };
-export const NIGHT = { sun: new THREE.Color(0.58, 0.72, 1), sky: new THREE.Color(0.11, 0.16, 0.3), ground: new THREE.Color(0.03, 0.04, 0.06) };
+// at night the eye has had its time to get used to the dark: it reads the plates and the large shapes, and hardly any colour
+export const NIGHT = { sun: new THREE.Color(0.66, 0.77, 1), sky: new THREE.Color(0.33, 0.4, 0.55), ground: new THREE.Color(0.125, 0.14, 0.175) };
 export const DUSK = { sun: new THREE.Color(1, 0.42, 0.13), sky: new THREE.Color(1.05, 0.62, 0.5), ground: new THREE.Color(0.72, 0.4, 0.27) };
 /** One lamp stands for both: the sun until it has set, then the moon. They change over while neither gives any light. */
 export const sunlit = (now: Sky): boolean => now.sun.up * Math.max(now.day, now.warm * 0.5) > now.moon.up * (1 - now.day) * 0.2;

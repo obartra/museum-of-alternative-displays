@@ -1,6 +1,7 @@
 import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
 import { littlePanel, under, underItself } from '../lens';
-import { coloured, painted, realSize, toScale, type Paint } from '../scale';
+import { plinthOf, LARGE, MIDDLE, TABLE } from '../plinths';
+import { realSize, inHand } from '../scale';
 import { fusedApart as fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -283,7 +284,8 @@ export function crt(): Built {
   wc.fillStyle = fade; wc.fillRect(0, 0, 1, 70);
   // what this pass of the beam is drawing, and what the last pass left below it
   let pass = -1, text = '', left = '';
-  return {
+  // its size: a tube of twelve inches
+  return realSize({
     root, inDark: 'glows', glow: 0xbfd8ff, view: [30, 12], surface: face.canvas,
     views: {
       // far enough back that the whole face fits a narrow frame
@@ -342,7 +344,7 @@ export function crt(): Built {
       c.restore();
       face.tex.needsUpdate = true;
     },
-  };
+  }, 0.316 / 2, TABLE);
 }
 
 /** A turned control knob with a skirt and a pointer line, shaft along +z, turned to `angle`. Light enough to weld by the dozen. */
@@ -460,7 +462,8 @@ export function vector(): Built {
   metal.push(pen, G.cyl(0.05, 0.014, chrome, [-0.86, 0.4, 0.522], 6).rotateX(Q));
   soft.push(G.cyl(0.026, 0.07, rubber, [-0.86, 0.4, 0.55], 10).rotateX(Q), cord([[tail.x, tail.y, tail.z], [tail.x - 0.12, tail.y + 0.012, tail.z - 0.03], [-0.36, 0.285, 0.8], [-0.74, 0.33, 0.7], [-0.86, 0.39, 0.6], [-0.86, 0.4, 0.57]], 0.012, rubber, 30, 6));
   root.add(weld(M.enamel(0xffffff), ...paint), weld(M.plastic(0xffffff, 0.5), ...soft), weld(M.steel(1), ...metal));
-  return {
+  // its size is a likely one: the width of a cabinet
+  return realSize({
     root, inDark: 'glows', glow: 0x58ff8a, view: [24, 10], zoom: 0.9, surface: scope.canvas,
     views: { pen: { at: [0.75, 0.68, 1.55], to: [0.3, 0.26, 0.95], fov: 34, play: 0.1 },
       seat: { at: [-0.25, 1.3, 3], to: [cx, cy, 0.52], fov: 46 },
@@ -489,7 +492,7 @@ export function vector(): Built {
       c.restore();
       scope.tex.needsUpdate = true;
     },
-  };
+  }, 0.318 / 2.2, TABLE, true);
 }
 
 /** A knurled wheel: a disc with a toothed edge, its axis along z. */
@@ -671,7 +674,7 @@ export function storageTube(): Built {
       }
       s.tex.needsUpdate = true;
     },
-  }, 0.0254 / INCH);
+  }, 0.0254 / INCH, plinthOf('storage-tube'));
 }
 
 const NIXIE: Record<number, [number, number][]> = {
@@ -751,32 +754,6 @@ function envelopeGeo(r: number, h: number, seg = 52): THREE.BufferGeometry {
   const inside = spline([[q, h * 0.8], [q * 0.93, h * 0.89], [q * 0.68, h * 0.957], [q * 0.3, h * 0.98], [0, h * 0.984]], 3);
   const profile = [[0, 0], [r * 0.93, 0], [r, 0.03], [r, 0.06], ...shoulder, ...inside.reverse(), [q, 0.085], [q * 0.9, 0.05], [0, 0.05]];
   return new THREE.LatheGeometry(profile.map(([x, y]) => new THREE.Vector2(x, y)), seg);
-}
-
-/** The same clock at its real size, as it is seen from a few steps away: wood, brass, six dark tubes and the lit figures. `k` is metres to a unit. */
-function nixieClock(k: number): THREE.Object3D {
-  const xs = [-1.78, -1.12, -0.33, 0.33, 1.12, 1.78], tube = (r: number, h: number, y: number, seg = 14) => xs.map((x) => new THREE.CylinderGeometry(r, r, h, seg).translate(x, y, 0));
-  const body = new THREE.Mesh(coloured([new THREE.BoxGeometry(4.5, 0.3, 1).translate(0, 0.15, 0), 0x4b2f1b], [new THREE.BoxGeometry(4.3, 0.014, 0.82).translate(0, 0.302, 0), 0xb08d4a],
-    ...tube(0.32, 0.1, 0.35).map((g): [THREE.BufferGeometry, Paint] => [g, 0x15130f]), ...xs.map((x): [THREE.BufferGeometry, Paint] => [new THREE.LatheGeometry([[0.29, 0.4], [0.29, 1.4], [0.25, 1.53], [0.14, 1.63], [0, 1.66]].map(([r, y]) => new THREE.Vector2(r, y)), 14).translate(x, 0, 0), 0x6a6f75])), painted(0.1, 0.1));
-  // the six figures and the two colons on one strip, drawn again each second
-  const s = screen(1024, 208), c = s.ctx, lit = new THREE.Mesh(new THREE.PlaneGeometry(4.3, 0.874).translate(0, 0.98, 0.3), M.add(s, 0xffffff, 1));
-  lit.userData.noShadow = true;
-  let shown = '';
-  lit.onBeforeRender = () => {
-    const d = now().digits, key = d.join('');
-    if (key === shown) return;
-    shown = key; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#000'; c.fillRect(0, 0, 1024, 208);
-    const px = (x: number) => (x / 4.3 + 0.5) * 1024, u = 1024 / 4.3;
-    for (const [w, ink] of [[13, 'rgba(255,72,8,.5)'], [6, '#ffa24a']] as const) {
-      c.strokeStyle = c.fillStyle = ink; c.lineWidth = w; c.lineCap = c.lineJoin = 'round';
-      d.forEach((n, i) => { for (const line of strokesOf(n)) { c.beginPath(); line.forEach(([x, y], q) => { const X = px(xs[i] + (x - 0.5) * 0.42), Y = 104 + (0.4 - y * 0.5) * u; if (q) c.lineTo(X, Y); else c.moveTo(X, Y); }); c.stroke(); } });
-      for (const x of [-0.725, 0.725]) for (const y of [-0.24, 0.06]) { c.beginPath(); c.arc(px(x), 104 - y * u, w / 2, 0, 7); c.fill(); }
-    }
-    s.tex.needsUpdate = true;
-  };
-  const g = G.group(body, lit);
-  g.scale.setScalar(k);
-  return g;
 }
 
 /** Nixie tubes: ten shaped cathodes stacked in neon behind a mesh anode. The one that is energised glows. */
@@ -880,7 +857,7 @@ export function nixie(): Built {
   sockets.push(put(hoop(0.036, 0.014, ink(0x151515)).rotateX(Math.PI / 2), 1.7, 0.12, -0.5), ...sunk([[1.7, 0.12, -0.47], [1.7, 0.115, -0.58], [1.7, 0.07, -0.65], [1.7, -0.04, -0.67]], 0.03, ink(0x151515), 18, 6));
   root.add(G.rbox(4.5, 0.3, 1.0, 0.05, M.wood(0x4b2f1b), [0, 0.15, 0]), weld(M.brass(), ...metal), weld(M.plastic(0xffffff, 0.4), ...sockets));
   // An IN-18 is 29.5 mm across, and our glass is 0.58 of our units
-  return under({
+  return inHand({
     root, inDark: 'glows', glow: 0xff6a1a, view: [20, 9], zoom: 1.12,
     // the tube that counts seconds, from far enough round that the stack shows as a stack, and far enough back that a
     // square frame holds the whole numeral between its two micas
@@ -893,7 +870,7 @@ export function nixie(): Built {
         tb.hot[d[i]].visible = true; tb.lit = d[i];
       });
     },
-  }, { unit: 0.0295 / 0.58, times: 5, real: nixieClock(0.0295 / 0.58), centre: [0, 0.98, 0], reach: [2.25, 0.5] });
+  }, 0.0295 / 0.58);
 }
 
 /** Vacuum fluorescent display: hot filaments in front, mesh grids, phosphor segments behind, all in a flat glass box. */
@@ -1068,7 +1045,7 @@ export function vfd(): Built {
       s.ctx.shadowBlur = 0;
       s.tex.needsUpdate = true;
     },
-  }, { unit: 0.103 / 3.22, times: 10, centre: [0, 0.71, -0.3], reach: [1.62, 0.6], clear: true });
+  }, { unit: 0.103 / 3.22, times: 10, centre: [0, 0.71, -0.3], clear: true });
 }
 
 /** A coil of wire lying along x: `turns` turns of radius `r` over the length `len`. */
@@ -1189,7 +1166,7 @@ export function numitron(): Built {
         m.computeBoundingBox(); m.computeBoundingSphere();
       }
     },
-  }, { unit: 0.0205 / 0.58, times: 10, centre: [0, 0.72, 0], reach: [1.55, 0.6], clear: true });
+  }, { unit: 0.0205 / 0.58, times: 10, centre: [0, 0.72, 0], clear: true });
 }
 
 /** Plasma panel: the flat orange terminal screen of the early 1970s. Every dot is a tiny neon discharge. */
@@ -1258,7 +1235,8 @@ export function plasma(): Built {
   const CELLS = 96, CP = 512 / CELLS, bed = document.createElement('canvas'); bed.width = bed.height = 1024;
   const bc = bed.getContext('2d')!; bc.scale(2, 2); bc.fillStyle = '#070301'; bc.fillRect(0, 0, 512, 512); bc.fillStyle = '#150903';
   for (let y = 0; y < CELLS; y++) for (let x = 0; x < CELLS; x++) { bc.beginPath(); bc.arc((x + 0.5) * CP, (y + 0.5) * CP, CP * 0.34, 0, 7); bc.fill(); }
-  return {
+  // its size is a likely one: from key to key
+  return realSize({
     root, inDark: 'glows', glow: 0xff7a22, view: [24, 10], surface: s.canvas,
     views: {
       seat: { at: [0, 1.75, 3.6], to: [0, 1.15, 0.26], fov: 44 },
@@ -1283,7 +1261,7 @@ export function plasma(): Built {
       c.shadowBlur = 0;
       s.tex.needsUpdate = true;
     },
-  };
+  }, 0.019 / 0.122, TABLE, true);
 }
 
 /** Field emission display, a corner of one enlarged a few thousand times: a cold cathode tip under every dot of phosphor. */
@@ -1399,7 +1377,7 @@ export function fed(): Built {
       }
       ph.tex.needsUpdate = true; bg.attributes.color.needsUpdate = true;
     },
-  }, { part: { name: 'pixel', times: 250 }, unit: 0.52, times: 1, real: littlePanel(0.11, 0.082, 'grey'), centre: [0, 0.52, 0], reach: [1.1, 0.64] });
+  }, { part: { name: 'pixel', times: 250 }, unit: 0.52, times: 1, real: littlePanel(0.11, 0.082, 'grey'), centre: [0, 0.52, 0] });
 }
 
 /** Eggcrate: a matrix of ordinary lamps, each in its own cell of a baffle so its light does not spill. */
@@ -1525,7 +1503,8 @@ export function eggcrate(): Built {
   // a nought on such a board was left open in the middle
   const open = (ch: string, x: number, y: number) => ch === '0' && x > 0 && x < 4 && y > 0 && y < 6;
   const pc = pace();
-  return {
+  // its size is a likely one: from lamp to lamp
+  return realSize({
     root, inDark: 'glows', glow: 0xffc070, view: [18, 6], zoom: 1.08,
     views: {
       below: { room: true, at: [2.5, 0.25, 2.2], to: [0.5, 0, 0], fov: 50 },
@@ -1552,7 +1531,7 @@ export function eggcrate(): Built {
       if (light.mesh.instanceColor) light.mesh.instanceColor.needsUpdate = true;
       bloom.flush();
     },
-  };
+  }, 0.0603 / 0.15, LARGE, true);
 }
 
 /**
@@ -1729,7 +1708,8 @@ export function colourWheel(): Built {
     s.tex.needsUpdate = true;
   };
   let angle = 0, before = 0, shown = -1, label = '';
-  return {
+  // its size is a likely one: a tube of seven inches behind the wheel
+  return realSize({
     views: {
       set: { at: [0.05, 0.85, 2.75], to: [0.16, 0.68, 0], fov: 34, play: 0.2 },
       // the whole wheel, so that its three filters can be counted
@@ -1749,7 +1729,7 @@ export function colourWheel(): Built {
       // at speed the arms are lost in a faint veil
       still.visible = !fast; rushing.visible = veil.visible = fast;
     },
-  };
+  }, 0.178 / 0.352, MIDDLE, true);
 }
 
 /**
@@ -1884,7 +1864,8 @@ export function neonSign(): Built {
   const level = new Float32Array(segs.length + 2);
   const neonC = new THREE.Color(NEON), blueC = new THREE.Color(BLUE);
   let shown = '', since = 0, order: number[] = [];
-  return {
+  // its size is a likely one: the width of the board
+  return realSize({
     root, inDark: 'glows', glow: NEON, view: [10, 4],
     views: {
       street: { at: [0.5, 1.15, 5.2], to: [0, 1.0, 0], fov: 32, play: 0.15 },
@@ -1906,7 +1887,7 @@ export function neonSign(): Built {
       for (let i = 0; i < BN; i++) halo.col.set([blueC.r * 0.2, blueC.g * 0.2, blueC.b * 0.2], (segs.length * PER + 2 + i) * 3);
       halo.flush();
     },
-  };
+  }, 0.813 / 2.36, MIDDLE, true);
 }
 
 /**
@@ -1917,86 +1898,70 @@ export function neonSign(): Built {
  */
 export function newsZipper(): Built {
   const root = G.group(), house = G.group();
-  const ROWS = 12, P = 0.044, BY = 1.18, CX = 0.62, FA = 2.0, FB = 1.15;
-  const colsA = Math.round(FA / P), colsB = Math.round(FB / P), COLS = colsA + colsB;
-  const stone = M.plastic(0xc9c2b2, 0.85), trim = M.plastic(0xb3ab98, 0.8), dark = M.dark(), black = M.black();
-  // the building: two faces of pale stone meeting at the corner, opened at the back
-  const H = 2.25, D = 0.12;
-  house.add(G.box(FA + 1.5 * D, H, D, stone, [CX - FA / 2 + D / 4, H / 2, -D / 2], 0.004), G.box(D, H, FB, stone, [CX + D / 2, H / 2, -FB / 2 - D], 0.004));
-  // the band is set into a recess, with a ledge below and a cornice above, and windows in the floors around it
-  for (const y of [BY - (ROWS / 2) * P - 0.05, BY + (ROWS / 2) * P + 0.05]) house.add(G.box(FA + 0.18, 0.05, 0.08, trim, [CX - FA / 2 + 0.03, y, 0.02], 0), G.box(0.08, 0.05, FB + 0.18, trim, [CX + 0.14, y, -FB / 2 - 0.03], 0));
-  const glassDark = M.plastic(0x23282c, 0.2);
-  for (const y of [1.85]) {
-    // the panes go right through the wall, so that the openings show at the back as well, and each has a frame with a bar across
-    for (let i = 0; i < 4; i++) {
-      const x = CX - 0.3 - i * 0.48;
-      house.add(G.box(0.28, 0.42, D + 0.012, glassDark, [x, y, -D / 2], 0), G.box(0.34, 0.03, 0.05, trim, [x, y - 0.23, 0.02], 0), G.box(0.28, 0.018, 0.022, trim, [x, y + 0.02, 0.008], 0), G.box(0.33, 0.03, 0.03, trim, [x, y + 0.222, 0.012], 0));
-      for (const q of [-1, 1]) house.add(G.box(0.025, 0.42, 0.03, trim, [x + q * 0.1525, y, 0.012], 0));
-    }
-    for (let i = 0; i < 2; i++) {
-      const z = -0.32 - i * 0.48;
-      house.add(G.box(D + 0.012, 0.42, 0.28, glassDark, [CX + D / 2, y, z], 0), G.box(0.05, 0.03, 0.34, trim, [CX + 0.14, y - 0.23, z], 0), G.box(0.022, 0.018, 0.28, trim, [CX + D + 0.008, y + 0.02, z], 0), G.box(0.03, 0.03, 0.33, trim, [CX + D + 0.012, y + 0.222, z], 0));
-      for (const q of [-1, 1]) house.add(G.box(0.03, 0.42, 0.025, trim, [CX + D + 0.012, y, z + q * 0.1525], 0));
-    }
-  }
-  // at street level a shop front with its door, and a canopy on two stays, so that the band reads as a building's, not a screen's
-  const SX = CX - FA / 2 - 0.05, red = M.enamel(0x6b1f1a);
-  house.add(G.box(FA - 0.36, 0.55, D + 0.012, glassDark, [SX, 0.42, -D / 2], 0), G.box(FA - 0.3, 0.04, 0.22, red, [SX, 0.74, 0.1], 0.006), G.box(FA - 0.36, 0.1, 0.03, trim, [SX, 0.12, 0.012], 0));
-  for (const o of [-0.82, -0.42, 0.02, 0.24, 0.82]) house.add(G.box(0.025, 0.55, 0.03, trim, [SX + o, 0.42, 0.012], 0));
-  house.add(G.box(0.195, 0.16, 0.034, dark, [SX + 0.13, 0.08, 0.014], 0), G.box(0.24, 0.02, 0.07, trim, [SX + 0.13, 0.01, 0.034], 0), G.box(0.012, 0.09, 0.02, M.brass(), [SX + 0.21, 0.4, 0.018], 0));
-  for (const q of [-1, 1]) house.add(G.rod([SX + q * 0.7, 0.755, 0.19], [SX + q * 0.7, 0.86, 0], 0.007, dark, 6));
-  house.add(G.box(FA + 0.22, 0.1, 0.16, trim, [CX - FA / 2, H + 0.05, 0.02], 0), G.box(0.16, 0.1, FB + 0.26, trim, [CX + 0.14, H + 0.05, -FB / 2 - 0.03], 0));
+  // In metres. The band on the Times Tower was five feet high and twelve lamps, so that they stood 127 mm apart. This is the end of it at one
+  // corner: 24 columns of 368 feet, and 8 round the corner
+  const ROWS = 12, P = 1.524 / 12, colsA = 24, colsB = 8, COLS = colsA + colsB, WA = colsA * P, WB = colsB * P, D = 0.12, LOW = 0.34, BY = LOW + 0.13 + (ROWS / 2) * P, CX = WA / 2 - D;
+  const stone = M.plastic(0xc9c2b2, 0.85), trim = M.plastic(0xb3ab98, 0.8), dark = M.dark(), black = M.black(), iron = M.steel(1);
+  // cut out of the building with the stone it was set in: a ledge under it, a cornice over it, and a strip of the wall
+  const top = BY + (ROWS / 2) * P, foot = BY - (ROWS / 2) * P;
+  for (const [y, h] of [[foot - 0.09, 0.14], [top + 0.09, 0.14]]) house.add(G.box(WA + 0.02, h, D, stone, [CX + D - WA / 2 - 0.01, y, -D / 2], 0.004), G.box(D, h, WB - D, stone, [CX + D / 2, y, -D - (WB - D) / 2], 0.004));
+  for (const y of [foot - 0.045, top + 0.045]) house.add(G.box(WA + 0.12, 0.06, 0.09, trim, [CX + D - WA / 2 + 0.05, y, 0.045], 0.006), G.box(0.09, 0.06, WB, trim, [CX + D + 0.045, y, -WB / 2], 0.006));
   // A dark lamp bed wraps the corner. Without it the transparent lamps add
   // their light to brightly lit masonry and the moving letters wash out.
-  house.add(G.box(FA, ROWS * P + 0.03, 0.008, black, [CX + D - FA / 2 + 0.004, BY, 0.004], 0),
-    G.box(0.008, ROWS * P + 0.03, FB, black, [CX + D + 0.004, BY, -FB / 2], 0));
+  house.add(G.box(WA, ROWS * P, 0.01, black, [CX + D - WA / 2 + 0.005, BY, 0.005], 0), G.box(0.01, ROWS * P, WB, black, [CX + D + 0.005, BY, -WB / 2], 0));
+  // sheet iron behind it, on a frame of angle iron that stands on the plinth
+  house.add(G.box(WA - D, ROWS * P, 0.01, dark, [CX - (WA - D) / 2, BY, -0.03], 0), G.box(0.01, ROWS * P, WB - 0.03, dark, [CX + D - 0.03, BY, -(WB + 0.03) / 2], 0));
+  for (const x of [CX + D - WA + 0.03, CX - WA / 2, CX + 0.02]) house.add(G.box(0.05, top + 0.1, 0.05, iron, [x, (top + 0.1) / 2, -D - 0.03], 0), G.box(0.12, 0.012, 0.12, iron, [x, 0.006, -D - 0.03], 0));
+  house.add(G.box(0.05, top + 0.1, 0.05, iron, [CX + D / 2, (top + 0.1) / 2, -WB + 0.03], 0), G.box(0.12, 0.012, 0.12, iron, [CX + D / 2, 0.006, -WB + 0.03], 0));
+  for (const y of [0.12, foot - 0.02, top + 0.02]) house.add(G.box(WA - 0.06, 0.04, 0.04, iron, [CX + D - WA / 2, y, -D - 0.03], 0), G.box(0.04, 0.04, WB - 0.1, iron, [CX + D / 2, y, -WB / 2 - 0.02], 0));
   root.add(fused(house));
   // where each lamp goes, column by column round the corner, and the lamps themselves in their sockets
   const at: V3[] = [];
   for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) {
     const y = BY + (ROWS / 2 - 0.5 - r) * P;
-    at.push(c < colsA ? [CX + D - (colsA - c - 0.5) * P, y, 0.035] : [CX + 0.035 + D, y, -(c - colsA + 0.5) * P]);
+    at.push(c < colsA ? [CX + D - (colsA - c - 0.5) * P, y, 0.075] : [CX + 0.075 + D, y, -(c - colsA + 0.5) * P]);
   }
   const N = at.length;
-  const sockets = new Swarm(new THREE.CylinderGeometry(0.012, 0.012, 0.025, 8), black, N);
-  const light = lamps(new THREE.SphereGeometry(0.0145, 10, 8), N);
+  const sockets = new Swarm(new THREE.CylinderGeometry(0.021, 0.024, 0.05, 10), black, N);
+  // an ordinary bulb, 60 mm across
+  const light = lamps(new THREE.SphereGeometry(0.03, 14, 10), N);
   at.forEach(([x, y, z], i) => {
     const side = i < colsA * ROWS;
-    if (side) sockets.mesh.setMatrixAt(i, new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(x, y, z - 0.02));
-    else sockets.mesh.setMatrixAt(i, new THREE.Matrix4().makeRotationZ(Math.PI / 2).setPosition(x - 0.02, y, z));
+    if (side) sockets.mesh.setMatrixAt(i, new THREE.Matrix4().makeRotationX(Math.PI / 2).setPosition(x, y, z - 0.045));
+    else sockets.mesh.setMatrixAt(i, new THREE.Matrix4().makeRotationZ(-Math.PI / 2).setPosition(x - 0.045, y, z));
     light.put(i, x, y, z);
   });
   sockets.done(); light.done();
   sockets.mesh.userData.noShadow = true;
   root.add(sockets.mesh, light.mesh);
-  const bloom = glows(N, 0.06);
+  const bloom = glows(N, 0.15);
   at.forEach((p, i) => bloom.pos.set(p, i * 3));
   bloom.flush(true);
   root.add(bloom.points);
   // inside, behind the long face: the track, a row of brushes over it, and the holder of metal letters riding along
-  const TY = 0.62, TZ = -0.55, BX0 = CX - FA / 2, BCOLS = COLS, pitch = 0.025;
+  const FA = 2, FX = CX - 0.35, TY = 0.62, TZ = -0.62, BX0 = FX - FA / 2, BCOLS = COLS, pitch = 0.025, HALF = (BCOLS * pitch) / 2;
   const brushX = (c: number) => BX0 + (c - BCOLS / 2 + 0.5) * pitch;
-  root.add(G.box(FA - 0.1, 0.05, 0.3, dark, [CX - FA / 2, TY - 0.06, TZ], 0.006));
-  for (const sz of [-1, 1]) root.add(G.box(FA - 0.1, 0.031, 0.02, M.steel(0), [CX - FA / 2, TY - 0.0195, TZ + sz * 0.124], 0));
+  root.add(G.box(FA - 0.1, 0.05, 0.3, dark, [FX - FA / 2, TY - 0.06, TZ], 0.006));
+  for (const sz of [-1, 1]) root.add(G.box(FA - 0.1, 0.031, 0.02, M.steel(0), [FX - FA / 2, TY - 0.0195, TZ + sz * 0.124], 0));
   // two frames carry the bed: a leg each side, a foot across and a rail between
   const leg = M.steel(1), stand: THREE.BufferGeometry[] = [];
-  for (const x of [CX - FA + 0.2, CX - 0.2]) { for (const q of [-1, 1]) stand.push(new THREE.BoxGeometry(0.04, TY - 0.08, 0.04).translate(x, (TY - 0.08) / 2, TZ + q * 0.12)); stand.push(new THREE.BoxGeometry(0.05, 0.03, 0.42).translate(x, 0.015, TZ)); }
-  stand.push(new THREE.BoxGeometry(FA - 0.44, 0.03, 0.03).translate(CX - FA / 2, 0.18, TZ + 0.12));
+  for (const x of [FX - FA + 0.2, FX - 0.2]) { for (const q of [-1, 1]) stand.push(new THREE.BoxGeometry(0.04, TY - 0.08, 0.04).translate(x, (TY - 0.08) / 2, TZ + q * 0.12)); stand.push(new THREE.BoxGeometry(0.05, 0.03, 0.42).translate(x, 0.015, TZ)); }
+  stand.push(new THREE.BoxGeometry(FA - 0.44, 0.03, 0.03).translate(FX - FA / 2, 0.18, TZ + 0.12));
   // The strip runs over a roller at each end and back under the bed. A motor on the foot rail turns one of them by a belt.
-  for (const x of [CX - FA + 0.07, CX - 0.07]) stand.push(new THREE.CylinderGeometry(0.055, 0.055, 0.27, 18).rotateX(Math.PI / 2).translate(x, TY - 0.052, TZ), new THREE.CylinderGeometry(0.012, 0.012, 0.34, 8).rotateX(Math.PI / 2).translate(x, TY - 0.052, TZ),
-    ...[-1, 1].map((q) => new THREE.BoxGeometry(0.16, 0.03, 0.012).translate(x + (x > CX - 1 ? -0.05 : 0.05), TY - 0.052, TZ + q * 0.158)));
-  root.add(new THREE.Mesh(G.merge(stand), leg), new THREE.Mesh(G.merge([new THREE.BoxGeometry(FA - 0.14, 0.006, 0.24).translate(CX - FA / 2, TY - 0.11, TZ), new THREE.CylinderGeometry(0.07, 0.07, 0.2, 16).rotateX(Math.PI / 2).translate(CX - 0.36, 0.265, TZ + 0.06), new THREE.BoxGeometry(0.16, 0.03, 0.2).translate(CX - 0.36, 0.195, TZ + 0.06),
-    new THREE.CylinderGeometry(0.04, 0.04, 0.02, 14).rotateX(Math.PI / 2).translate(CX - 0.36, 0.265, TZ + 0.17), new THREE.CylinderGeometry(0.04, 0.04, 0.02, 14).rotateX(Math.PI / 2).translate(CX - 0.07, TY - 0.052, TZ + 0.17),
-    ...[-1, 1].map((q) => new THREE.BoxGeometry(0.42, 0.008, 0.016).translate(0, q * 0.04, 0).rotateZ(Math.atan2(0.303, 0.29)).translate(CX - 0.215, 0.4165, TZ + 0.17))]), black));
+  for (const x of [FX - FA + 0.07, FX - 0.07]) stand.push(new THREE.CylinderGeometry(0.055, 0.055, 0.27, 18).rotateX(Math.PI / 2).translate(x, TY - 0.052, TZ), new THREE.CylinderGeometry(0.012, 0.012, 0.34, 8).rotateX(Math.PI / 2).translate(x, TY - 0.052, TZ),
+    ...[-1, 1].map((q) => new THREE.BoxGeometry(0.16, 0.03, 0.012).translate(x + (x > FX - 1 ? -0.05 : 0.05), TY - 0.052, TZ + q * 0.158)));
+  root.add(new THREE.Mesh(G.merge(stand), leg), new THREE.Mesh(G.merge([new THREE.BoxGeometry(FA - 0.14, 0.006, 0.24).translate(FX - FA / 2, TY - 0.11, TZ), new THREE.CylinderGeometry(0.07, 0.07, 0.2, 16).rotateX(Math.PI / 2).translate(FX - 0.36, 0.265, TZ + 0.06), new THREE.BoxGeometry(0.16, 0.03, 0.2).translate(FX - 0.36, 0.195, TZ + 0.06),
+    new THREE.CylinderGeometry(0.04, 0.04, 0.02, 14).rotateX(Math.PI / 2).translate(FX - 0.36, 0.265, TZ + 0.17), new THREE.CylinderGeometry(0.04, 0.04, 0.02, 14).rotateX(Math.PI / 2).translate(FX - 0.07, TY - 0.052, TZ + 0.17),
+    ...[-1, 1].map((q) => new THREE.BoxGeometry(0.42, 0.008, 0.016).translate(0, q * 0.04, 0).rotateZ(Math.atan2(0.303, 0.29)).translate(FX - 0.215, 0.4165, TZ + 0.17))]), black));
   // the brush block: one brush to each lamp of the band, and the cables up to it
   root.add(G.box(BCOLS * pitch + 0.03, 0.06, 0.3, M.enamel(0x2f3a42), [BX0, TY + 0.24, TZ], 0.008));
   // The brush comb straddles the moving carrier on two end brackets.
   const bridge = [-1, 1].flatMap(sign => [
-    new THREE.BoxGeometry(0.024, 0.315, 0.018).translate(BX0 + sign * 0.88, TY + 0.08, TZ - 0.148),
-    new THREE.BoxGeometry(0.024, 0.02, 0.082).translate(BX0 + sign * 0.88, TY - 0.06, TZ - 0.128),
+    new THREE.BoxGeometry(0.024, 0.315, 0.018).translate(BX0 + sign * (HALF + 0.03), TY + 0.08, TZ - 0.148),
+    new THREE.BoxGeometry(0.024, 0.02, 0.082).translate(BX0 + sign * (HALF + 0.03), TY - 0.06, TZ - 0.128),
   ]);
   // the grommets in the stand that the leads of the lamps and of the motor come up through
-  const rings = [[CX - 1.84, -0.22], [CX - 0.565, TZ - 0.035]].map(([x, z]) => grommet(0.012, 0, 0, 0).geometry.translate(x, 0, z));
+  const rings = [[FX - 1.84, -0.22], [FX - 0.565, TZ - 0.035]].map(([x, z]) => grommet(0.012, 0, 0, 0).geometry.translate(x, 0, z));
   root.add(new THREE.Mesh(G.merge([...bridge, ...rings]), M.steel(1)));
   const brushes = new Swarm(G.merge([
     new THREE.BoxGeometry(0.006, 0.174, 0.006).translate(0, 0.023, 0),
@@ -2006,22 +1971,22 @@ export function newsZipper(): Built {
   brushes.done(); brushes.mesh.userData.noShadow = true;
   root.add(brushes.mesh, new THREE.Mesh(G.merge([
     // four thick bundles, one wire to a lamp, from the block to the boxes behind the lamp bed, and the supply from the street
-    ...[-0.66, -0.22, 0.22, 0.66].flatMap((o) => [G.wire([[BX0 + o, TY + 0.26, TZ], [BX0 + o, TY + 0.4, TZ + 0.04], [BX0 + o, BY - 0.12, -0.26], [BX0 + o, BY - 0.02, -0.19]], 0.026, black, false, 5).geometry, new THREE.BoxGeometry(0.34, 0.3, 0.08).translate(BX0 + o, BY, -0.158).toNonIndexed()]),
-    new THREE.BoxGeometry(0.4, 0.09, 0.12).translate(CX - 0.2, BY + 0.02, -0.18).toNonIndexed(), new THREE.BoxGeometry(0.08, 0.3, 0.7).translate(CX - 0.04, BY, -0.12 - FB / 2).toNonIndexed(), new THREE.BoxGeometry(0.06, 0.09, 0.4).translate(CX - 0.03, BY + 0.02, -0.32).toNonIndexed(),
+    ...[-0.3, -0.1, 0.1, 0.3].flatMap((o) => [G.wire([[BX0 + o, TY + 0.26, TZ], [BX0 + o, TY + 0.4, TZ + 0.02], [BX0 + o * 2.2, TY + 0.62, -0.4], [BX0 + o * 3.4, BY + 0.02, -0.2]], 0.024, black, false, 5).geometry, new THREE.BoxGeometry(0.5, 0.3, 0.1).translate(BX0 + o * 3.4, BY + 0.1, -0.12).toNonIndexed()]),
+    new THREE.BoxGeometry(0.08, 0.3, 0.5).translate(CX + D - 0.09, BY + 0.1, -WB / 2 - 0.1).toNonIndexed(), G.wire([[BX0 + 1.02, BY + 0.1, -0.16], [CX - 0.05, BY + 0.1, -0.2], [CX + D - 0.12, BY + 0.1, -0.35]], 0.024, black, false, 5).geometry,
     // current for the lamps: from the street to a switch box on the wall, on to the lamps, and by a second lead to the metal under the letters
-    new THREE.BoxGeometry(0.2, 0.26, 0.09).translate(CX - 1.78, 0.62, -0.165).toNonIndexed(),
-    G.wire([[CX - 1.78, 0.74, -0.17], [CX - 1.78, 0.9, -0.17], [CX - 1.74, 1.05, -0.17], [CX - 1.62, BY - 0.12, -0.16]], 0.014, black, false, 4).geometry,
-    G.wire([[CX - 1.7, 0.5, -0.17], [CX - 1.7, 0.42, -0.2], [CX - 1.7, 0.42, TZ + 0.1], [CX - 1.7, TY - 0.08, TZ + 0.1]], 0.012, black, false, 4).geometry,
-    G.wire([[CX - 1.84, 0.5, -0.17], [CX - 1.84, 0.2, -0.18], [CX - 1.84, 0.08, -0.22], [CX - 1.84, 0, -0.22]], 0.012, black, false, 4).geometry,
-    G.wire([[CX - 0.44, 0.27, TZ + 0.05], [CX - 0.5, 0.2, TZ + 0.02], [CX - 0.56, 0.08, TZ - 0.03], [CX - 0.565, 0, TZ - 0.035]], 0.011, black, false, 5).geometry,
+    new THREE.BoxGeometry(0.2, 0.26, 0.09).translate(FX - 1.78, 0.62, -0.165).toNonIndexed(),
+    G.wire([[FX - 1.78, 0.74, -0.17], [FX - 1.78, 0.9, -0.17], [FX - 1.74, 1.05, -0.17], [FX - 1.62, BY - 0.12, -0.16]], 0.014, black, false, 4).geometry,
+    G.wire([[FX - 1.7, 0.5, -0.17], [FX - 1.7, 0.42, -0.2], [FX - 1.7, 0.42, TZ + 0.1], [FX - 1.7, TY - 0.08, TZ + 0.1]], 0.012, black, false, 4).geometry,
+    G.wire([[FX - 1.84, 0.5, -0.17], [FX - 1.84, 0.2, -0.18], [FX - 1.84, 0.08, -0.22], [FX - 1.84, 0, -0.22]], 0.012, black, false, 4).geometry,
+    G.wire([[FX - 0.44, 0.27, TZ + 0.05], [FX - 0.5, 0.2, TZ + 0.02], [FX - 0.56, 0.08, TZ - 0.03], [FX - 0.565, 0, TZ - 0.035]], 0.011, black, false, 5).geometry,
   ]), M.rubber()));
   // the letters: little raised blocks of metal on a Bakelite strip, one block where a lamp is to light
   // Allow one extra column at each end as the carrier crosses a pitch.
-  const firstColumn = Math.floor((CX - FA + 0.08 - brushX(0)) / pitch);
-  const last = Math.ceil((CX - 0.08 - brushX(0)) / pitch) + 1;
+  const firstColumn = Math.floor((FX - FA + 0.08 - brushX(0)) / pitch);
+  const last = Math.ceil((FX - 0.08 - brushX(0)) / pitch) + 1;
   const MAXL = (last - firstColumn + 1) * ROWS;
   // it is an endless belt, and goes round the roller at either end
-  const strip = new THREE.Mesh(G.merge([new THREE.BoxGeometry(FA - 0.14, 0.012, 0.26).translate(CX - FA / 2, TY + 0.002, TZ), ...[-1, 1].map((q) => new THREE.CylinderGeometry(0.0595, 0.0595, 0.26, 12, 1, true, q > 0 ? 0 : Math.PI, Math.PI).rotateX(-Math.PI / 2).translate(CX - FA / 2 + q * (FA / 2 - 0.07), TY - 0.052, TZ))]), M.plastic(0x3b2418, 0.4));
+  const strip = new THREE.Mesh(G.merge([new THREE.BoxGeometry(FA - 0.14, 0.012, 0.26).translate(FX - FA / 2, TY + 0.002, TZ), ...[-1, 1].map((q) => new THREE.CylinderGeometry(0.0595, 0.0595, 0.26, 12, 1, true, q > 0 ? 0 : Math.PI, Math.PI).rotateX(-Math.PI / 2).translate(FX - FA / 2 + q * (FA / 2 - 0.07), TY - 0.052, TZ))]), M.plastic(0x3b2418, 0.4));
   root.add(strip);
   const metal = new Swarm(new THREE.BoxGeometry(0.022, 0.02, 0.016), M.steel(0), MAXL);
   metal.mesh.userData.noShadow = true;
@@ -2047,12 +2012,11 @@ export function newsZipper(): Built {
   };
   let lastColumn = -1;
   const SPEED = 9;
-  // the band on the Times Tower was five feet high
-  return toScale({
+  return realSize({
     root, inDark: 'glows', glow: 0xffc26a, view: [-24, 6],
     views: {
-      square: { at: [2.6, 1.0, 3.2], to: [0.2, 1.15, -0.2], fov: 34, play: 0.15 },
-      brushes: { at: [CX - 0.5, 0.86, -1.6], to: [BX0, TY + 0.1, TZ], fov: 34, play: 0.15 },
+      square: { at: [3.4, 1.35, 4.2], to: [0.25, 1.2, -0.3], fov: 40, play: 0.15 },
+      brushes: { at: [BX0 + 0.5, 1.0, -1.75], to: [BX0, TY + 0.1, TZ], fov: 34, play: 0.15 },
     },
     update: (env) => {
       const n = now();
@@ -2082,11 +2046,11 @@ export function newsZipper(): Built {
       for (let j = firstColumn; j <= last; j++) {
         const col = message[((lastColumn + j) % L + L) % L];
         const x = brushX(j) + (0.5 - frac) * pitch;
-        if (x < CX - FA + 0.08 || x > CX - 0.08) continue;
+        if (x < FX - FA + 0.08 || x > FX - 0.08) continue;
         for (let r = 0; r < ROWS; r++) if (col[r]) metal.put(k++, x, TY + 0.018, TZ + (r - ROWS / 2 + 0.5) * 0.02);
       }
       metal.mesh.count = k;
       metal.done();
     },
-  }, 1.52 / (ROWS * P), 5, [0.86, 0.35, -0.5], [-0.8, 0.62]);
+  }, 1, plinthOf('news-zipper'));
 }

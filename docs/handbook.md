@@ -18,7 +18,7 @@ File paths below start at the repository root.
 ## The room and the walk
 
 Every piece is shown in the same room. It has a polished concrete floor that mirrors what
-stands on it, white walls, a cast concrete block for a stand, and tall windows that look
+stands on it, white walls, a cast concrete plinth for a stand, and tall windows that look
 across Manresa to Montserrat. Nothing lights it but those windows. One switch turns
 day into night: the sun crosses the south and sets behind the mountain, the lamps of the town come
 on, and the moon rises. The page goes through the same dusk. Whoever asked for less motion, or for a
@@ -88,8 +88,9 @@ Use Node.js 22 or newer. After building, run `npm run crawl` with Python 3 to ch
 | `src/three/models/h1.ts` to `h7.ts` | One model builder per piece. |
 | `src/three/kit.ts` | Materials and shapes shared by every model: glass, finishes, eased edges, glow, and portals for things seen through other things. |
 | `src/three/craft.ts` | The one material of all plain solid parts: paint, metal, wood, cloth. `crafted`, the last step of a builder, puts the model into a small block of cells once, and from it the shader knows where little light gets in: joints, slots, the ground under a foot. What stands still is drawn in one go. A part that moves is marked with `userData.moves`, a shape bent anew as it moves with `userData.own`. The builders of halls 3 to 7 use it. |
-| `src/three/scale.ts` | How a piece says how large it really is: at real size, to scale with a standing person. The person and the engraved figures are each made once. The sizes and their sources are in [`docs/sizes.md`](sizes.md). |
-| `src/three/lens.ts`, `public/parts/` | The magnifying lens over a small thing. What is in the glass is drawn as a picture of its own and then bent, blurred and split into colours at the rim. The brass ring and posts were made in Meshy; `lens.bin` holds their shapes (5,500 triangles) and three pictures their surface. |
+| `src/three/scale.ts` | How a piece says how large it really is: at real size, or, for the four pieces with a room and only on their own pages, to scale with a standing person. The person and the engraved numbers are each made once. The sizes and their sources are in [`docs/sizes.md`](sizes.md). |
+| `src/three/lens.ts` | The magnifying lens over a thing that the bare eye cannot make out. The thing stands at its real size on the black top of the plinth, with the plate that says 1:1 beside it. A deep brass ring with the glass leans over it, held by two rods, tipped 37 degrees back from upright, and stands still. It hangs as high as it takes to see the thing under its lower rim. What is in the glass is drawn as a picture of its own, and only as often as somebody can see it change: the thing enlarged on the same black, bent and split into colours at the rim, and past it the hall without any edges. A figure made of light gets a black card behind it (`card`). Stepping up goes through the glass (`approach` in `kit.ts`): the ring comes towards the visitor and past them, the rods go down, and the enlarged thing stands alone on the plinth. References are in [`docs/references/lens.md`](references/lens.md). |
+| `src/three/plinths.ts` | What each object stands on. A small thing gets small furniture: how wide and how high the plinth is, how high one looks and how much one takes in from in front of it. The floor plan, the way round the plinths, the place to stand, the name plate, the pictures and the framing all follow from here. Before a small thing (`fills`) the visitor also looks closer (`heed` in `walk/plan.ts`). |
 | `ROOMS` in `src/three/walk/plan.ts`, `src/three/walk/chamber.ts` | A room that one piece has to itself behind the blind wall, with a doorway in place of its block. The piece must stand on that side, in second place of its pair. Its model says with `walkIn` (`scale.ts`) how it stands there, and brings its walls with it. From a room only what its doorway shows is drawn of the hall, and from the hall a room only while its doorway is in sight (`screen` in `gallery.ts`). |
 | `src/three/models/cave.ts`, `src/three/models/worlds.ts` | The CAVE and what its screens show. Each screen is a window: the same small world is drawn once for each, with a skewed view from the tracked eye, just before the screens themselves are drawn. A world is a group, a length in seconds and the colour of its light. |
 | `src/three/roomlight.ts` | The light of the rooms. How much of each of up to four sources reaches each corner of each surface is worked out once, with soft shadows (`bake`). What the sources give out changes from picture to picture. `roomLit` puts a whole model in that light and leaves the lamps of the hall out of it. |
@@ -332,8 +333,8 @@ says which of those things was done to it.
    the camera's two points under an id, with the words for that id in `src/data/views.ts`.
    The page then offers a button that puts the visitor there.
    A builder that sets `metres` has built its piece in metres on the top of the block, and it is shown just as large.
-   Any other is made as large as the block allows. Use the ways of `src/three/scale.ts`, and give a number only with a
-   source in `docs/sizes.md`.
+   Any other is made as large as the block allows. Use the ways of `src/three/scale.ts`, give it the plinth of its size
+   in `src/three/plinths.ts`, and give a number only with a source in `docs/sizes.md`.
 3. Run `npm run posters` and `npm run stands` so the new piece has its still pictures, `npm run cutouts` so
    it has its place in the walk, `scripts/clocks.py` if it shows the time, and `python3 scripts/og.py` so a link to its own page
    shows its picture.
