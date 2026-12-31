@@ -33,6 +33,7 @@ const ON: Record<string, Plinth> = {
   'projection-mapping': BENCH, 'stereo-glasses': BENCH,
   // these are as large as they are in truth. The hall leaves a way past each
   'water-curtain': low(3.5, 1.72, 3.1, 2.02, 1.5), 'fog-screen': low(3.1, 1.2, 2.8, 1.5, 2.9), 'lancework': low(3.5, 1.05, 3.1, 1.5, 1.5), 'news-zipper': low(3.6, 1.05, 3.1, 1.5, 1.9),
+  'split-flap': low(3, 1.36, 2.75, 1.4, 1.3),
   'drone-show': low(3.7, 0.3, 2.9, 1.45, 2.8),
   'eidophor': low(2.2, 0.9, 2.4, 1.16), 'flexible-display': low(1.9, 0.6, 1.95, 0.92),
 };

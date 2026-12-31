@@ -9,13 +9,13 @@ import { framed, layInSight, lightPlates, partPlate, placed, plate } from './sca
  * all of them, whatever the number on it says.
  *
  * The thing lies in the middle of the black top of the block, with the plate that says 1:1 at its side. Over it and a
- * little in front of it leans a deep brass ring with the glass, held by two rods. It is tipped well back, as a reading lens
+ * little in front of it leans a deep steel hoop with the glass, held by two posts of square tube. It is tipped well back, as a reading lens
  * is for who looks down through it. The plinth is lower than the others, so that the visitor's eye is
  * 0.74 m above its top, some three metres away, and looks a little down on both. The ring hangs
  * as high on its rods as it takes to see the thing under its lower rim. So both are seen at once: how small it is, and how
  * it is made. The lens stands still and is made to be met from the front, where the visitor comes to stand.
  *
- * Whoever steps up goes through the glass (`approach`): it comes towards them and past them, the rods go down, and the
+ * Whoever steps up goes through the glass (`approach`): it comes towards them and past them, the posts go down, and the
  * enlarged thing stands on the block by itself, to be turned and seen from all sides. Stepping back is the same the other
  * way round.
  *
@@ -35,7 +35,7 @@ const POST = { x: 0.755, high: 1.12 };
 /** What only the lens sees. */
 const LAYER = 3;
 
-// ---------- the brass ----------
+// ---------- the steel ----------
 
 let shapes: { stand: THREE.BufferGeometry; ring: THREE.BufferGeometry; field: THREE.BufferGeometry; /** The same with a black card standing on it, for what is made of nothing but light. */ card: THREE.BufferGeometry } | undefined;
 /** The black of the top of the block (room.ts). */
@@ -43,19 +43,25 @@ const black = () => new THREE.MeshStandardMaterial({ color: 0x2a2e32, roughness:
 /** What stands, what hangs on it, and the top of the block as the glass shows it: each one shape (craft.ts), made once for all the lenses there are. */
 function made(): NonNullable<typeof shapes> {
   if (shapes) return shapes;
-  const T = Math.PI / 2, bright = M.brass(), along = M.brass(1), across = M.brass(0), dark = black(), r = GLASS.r;
+  // plain steel as it comes from the yard: a hoop of flat bar, two posts of square tube with holes to set the height, flat feet, hexagon bolts
+  const T = Math.PI / 2, bare = (axis: number) => { const m = M.steel(axis); m.color.set(0x74797d); m.roughness = 0.58; m.metalness = 0.7; return m; }, along = bare(1), across = bare(0), hole = M.black(), dark = black(), r = GLASS.r;
   const one = (...parts: THREE.Object3D[]): THREE.BufferGeometry => { const g = G.group(...parts); fuse(g, [], false); const m = g.children.find((q) => ((q as THREE.Mesh).material as Craft | undefined)?.stuff) as THREE.Mesh<THREE.BufferGeometry, Craft>; m.material.dispose(); return m.geometry; };
-  const pin = (rad: number, h: number, mat: THREE.Material, p: V3, n: number) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad, h, n), mat); m.position.set(...p); return m; };
-  const round = Math.hypot(POST.x, GLASS.z), stand: THREE.Object3D[] = [new THREE.Mesh(new THREE.RingGeometry(round - 0.005, round + 0.005, 64).rotateX(-T).translate(0, 0.0015, 0), bright)], ring: THREE.Object3D[] = [];
-  // the ring: a deep band with a rolled edge on both sides, that holds the glass between them
-  ring.push(G.lathe([[r - 0.006, -DEEP + 0.004], [r + 0.001, -DEEP - 0.002], [r + 0.01, -DEEP - 0.002], [r + 0.016, -DEEP + 0.005], [r + 0.011, -DEEP + 0.013], [r + 0.011, DEEP - 0.013], [r + 0.016, DEEP - 0.005], [r + 0.01, DEEP + 0.002], [r + 0.001, DEEP + 0.002], [r - 0.006, DEEP - 0.004], [r - 0.002, DEEP - 0.016], [r - 0.002, -DEEP + 0.016], [r - 0.006, -DEEP + 0.004]], bright, 64).rotateX(T - GLASS.tip));
+  /** The head of a bolt, or with more sides a disc, lying on a face that looks to `to`. */
+  const bolt = (rad: number, h: number, mat: THREE.Material, p: V3, to: 'x' | 'y' | 'z' = 'y', n = 6) => { const g = new THREE.CylinderGeometry(rad, rad, h, n).toNonIndexed(); if (n < 8) g.computeVertexNormals(); if (to === 'x') g.rotateZ(T); if (to === 'z') g.rotateX(T); const m = new THREE.Mesh(g, mat); m.position.set(...p); return m; };
+  const stand: THREE.Object3D[] = [], ring: THREE.Object3D[] = [], TUBE = 0.045, IN = r - 0.006, OUT = r + 0.014;
+  // the hoop: a flat bar bent round the glass, with sharp edges
+  const hoop = [new THREE.CylinderGeometry(OUT, OUT, DEEP * 2, 72, 1, true), new THREE.RingGeometry(IN, OUT, 72, 1).rotateX(-T).translate(0, DEEP, 0), new THREE.RingGeometry(IN, OUT, 72, 1).rotateX(T).translate(0, -DEEP, 0)];
+  const inside = new THREE.CylinderGeometry(IN, IN, DEEP * 2, 72, 1, true); inside.scale(-1, 1, 1); { const n = inside.attributes.normal; for (let i = 0; i < n.count; i++) n.setXYZ(i, -n.getX(i), 0, -n.getZ(i)); } hoop.push(inside);
+  for (const g of hoop) ring.push(new THREE.Mesh(g.rotateX(T - GLASS.tip), across));
   for (const k of [-1, 1]) {
-    const x = k * POST.x;
-    // a plain rod on a wide foot, with a small knob on its end
-    stand.push(G.lathe([[0, 0], [0.085, 0], [0.085, 0.01], [0.078, 0.016], [0.05, 0.021], [0.032, 0.034], [0.026, 0.05], [0.03, 0.056], [0.03, 0.066], [0.018, 0.074], [0.0125, 0.085], [0.0125, POST.high - 0.03], [0.018, POST.high - 0.026], [0.02, POST.high - 0.014], [0.014, POST.high - 0.002], [0, POST.high]], along, 16).translateX(x).translateZ(GLASS.z));
-    // a sleeve that slides on the rod, with a screw to hold it, and through it the pin on which the ring is tipped, with a milled head
-    ring.push(pin(0.024, 0.085, across, [x, 0, 0], 18), pin(0.028, 0.008, across, [x, 0.043, 0], 18), pin(0.028, 0.008, across, [x, -0.043, 0], 18), pin(0.011, POST.x - r + 0.05, across, [k * ((POST.x + 0.05 + r) / 2), 0, 0], 12).rotateZ(T), pin(0.032, 0.02, across, [x + k * 0.052, 0, 0], 26).rotateZ(T), G.box(0.02, 0.075, 0.05, bright, [k * (r + 0.021), 0, 0], 0.005).rotateX(-GLASS.tip));
-    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; ring.push(G.box(0.018, 0.005, 0.004, across, [x + k * 0.052, 0.032 * Math.cos(a), 0.032 * Math.sin(a)], 0)); }
+    const x = k * POST.x, foot = 0.17;
+    stand.push(G.box(TUBE, POST.high, TUBE, along, [x, POST.high / 2, GLASS.z], 0.002), G.box(foot, 0.012, foot, across, [x, 0.006, GLASS.z], 0.001));
+    for (const a of [-1, 1]) for (const c of [-1, 1]) stand.push(bolt(0.0105, 0.009, across, [x + a * 0.062, 0.0165, GLASS.z + c * 0.062]));
+    for (let y = 0.09; y < POST.high - 0.02; y += 0.06) stand.push(bolt(0.0075, 0.0012, hole, [x, y, GLASS.z + TUBE / 2 + 0.0004], 'z', 14));
+    // a flat bar from the hoop to the post, bolted through both, and the washer and the bolt on the face of the post
+    const from = OUT - 0.004, to = POST.x + TUBE / 2, z = TUBE / 2 + 0.005;
+    ring.push(G.box(to - from, 0.07, 0.009, across, [k * (from + to) / 2, 0, z], 0.001), bolt(0.02, 0.003, along, [x, 0, z + 0.006], 'z', 20), bolt(0.014, 0.011, across, [x, 0, z + 0.013], 'z'),
+      G.box(0.012, 0.07, 0.06, across, [k * (OUT + 0.005), 0, 0.004], 0.001));
   }
   // the black top as the glass shows it, with its far edge not too far behind the thing, and dark where the thing stands on it
   const top = (...more: THREE.Object3D[]) => {

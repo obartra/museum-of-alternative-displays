@@ -54,7 +54,7 @@ SKIP = {'lenticular', 'magic-lantern', 'head-mounted', 'scanning-fiber'}
 # this one shows the hall itself, upside down, with the clocks that stand in it. In the view in front of it they show no time
 MIRROR = {'camera-obscura', 'drone-show'}
 # a board of many signs, whose rows follow from the time, with a clock on it. The board is taken with every sign on every flap, and laid on in one piece
-BOARD = {'split-flap'}; COLS, ROWS, DRUM = 26, 7, ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:'
+BOARD = {'split-flap'}; COLS, ROWS, DRUM = 35, 9, ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:'
 # clocks with hands: how long the one of the hours is and how far both reach back past the middle, as shares of the one of the minutes
 HANDS = {'vector-display': (0.5 / 0.78, 0), 'scanned-laser': (0.5 / 0.78, 0), 'transparent-display': (56 / 84, 14 / 84)}
 QUIET = 0.003              # the same for a piece that has no figures laid on it
@@ -400,7 +400,7 @@ def signs(text):
     while len(rows) < ROWS:
         k += 1; t = k % 1440
         if some(t, 1) < 0.34: continue
-        moved = int(s >= 30 and math.floor(some(at, 5) * ROWS) == len(rows)); rows.append(f'{t // 60:02}:{t % 60:02} {cities[(t * 7 + t // 20) % len(cities)]:14} {lines[math.floor(some(t, 2) * len(lines))]:3} {1 + (math.floor(some(t, 3) * 9) + moved * 4) % 9}')
+        moved = int(s >= 30 and math.floor(some(at, 5) * ROWS) == len(rows)); n = (t * 7 + t // 20) % len(cities); via = (n + 1 + math.floor(some(t, 4) * (len(cities) - 1))) % len(cities); rows.append(f'{t // 60:02}:{t % 60:02} {cities[n]:9} VIA {cities[via]:9} {lines[math.floor(some(t, 2) * len(lines))]:3} {1 + (math.floor(some(t, 3) * 9) + moved * 4) % 9}')
     return np.array([[DRUM.index(c) for c in r.ljust(COLS)] for r in rows])
 
 

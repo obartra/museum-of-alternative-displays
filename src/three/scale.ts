@@ -27,7 +27,7 @@ const shared = <T>(key: string, make: () => T): T => { let v = made.get(key) as 
 
 const SIGNS = '0123456789:×', CELL = 128, TALL = 160;
 /** Every colour that the shared parts and the small things on the block are painted in. Each is a patch on the same strip as the figures, so that all of it is one material. */
-const PAINTS = [0xcdb27a, 0x3a3f45, 0x1c1f23, 0xb99653, 0xd9dbd8, 0xd23a22, 0xc9402c, 0x3d7ec2, 0xd9b13a, 0x4b2f1b, 0xb08d4a, 0x15130f, 0x2a2c2e,
+const PAINTS = [0xb4b8ba, 0x3a3f45, 0x1c1f23, 0xb99653, 0xd9dbd8, 0xd23a22, 0xc9402c, 0x3d7ec2, 0xd9b13a, 0x4b2f1b, 0xb08d4a, 0x15130f, 0x2a2c2e,
   0xe9ebec, 0x1a1c1f, 0x6a6f75, 0x1b1d20, 0xe0cfae, 0xd7b58e, 0xe9dfc9, 0xe5d3b2, 0xb0603e, 0x3a4148, 0x6b5138, 0x54733f, 0x688249, 0xf3f1ea, 0x9aa0a5, 0x33517a, 0x9b9fa3, 0x8c1f1f] as const;
 export type Paint = (typeof PAINTS)[number];
 interface Type { tex: THREE.CanvasTexture; at: Record<string, { u0: number; u1: number; w: number }>; blank: number; patch: (c: number) => number }
@@ -35,14 +35,14 @@ interface Type { tex: THREE.CanvasTexture; at: Record<string, { u0: number; u1: 
 const type = (): Type => shared('type', () => {
   const c = document.createElement('canvas'), P = 16, W = CELL * SIGNS.length + P * PAINTS.length; c.width = W; c.height = TALL;
   const g = c.getContext('2d')!;
-  g.fillStyle = '#cdb27a'; g.fillRect(0, 0, W, TALL);
+  g.fillStyle = '#b4b8ba'; g.fillRect(0, 0, W, TALL);
   g.font = `800 ${TALL * 1.12}px "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   const at: Type['at'] = {};
   [...SIGNS].forEach((s, i) => {
     g.font = g.font.replace(/[\d.]+px/, `${TALL * (s === '×' ? 1.5 : 1.12)}px`);
     const w = Math.min(CELL, g.measureText(s).width + 8), x = (i + 0.5) * CELL, y = TALL * (s === '×' ? 0.93 : 0.87);
-    g.fillStyle = 'rgba(255,246,214,.75)'; g.fillText(s, x + 1.5, y + 2);
-    g.fillStyle = '#1b1710'; g.fillText(s, x, y);
+    g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText(s, x + 1.5, y + 2);
+    g.fillStyle = '#121416'; g.fillText(s, x, y);
     at[s] = { u0: (x - w / 2) / W, u1: (x + w / 2) / W, w: w / TALL };
   });
   const patch = (col: number) => { const i = PAINTS.indexOf(col as Paint); if (i < 0) throw new Error(`no such paint: ${col.toString(16)}`); return (CELL * SIGNS.length + P * (i + 0.5)) / W; };
@@ -121,11 +121,11 @@ export function partPlate(part: PartName, times: number, h = 0.09, wedge = false
     // the × is small in this face, and is cut larger, as on the other plates
     const run: [string, number, number][] = [[cut?.[part] ?? part, 0.92, 0.8], ['×', 1.4, 0.9], [String(times), 0.92, 0.8]];
     const each = run.map(([s, size]) => { font(size); return g.measureText(s).width; }), W = Math.min(c.width, each[0] + each[1] + each[2] + gap + edge * 2);
-    g.fillStyle = '#cdb27a'; g.fillRect(0, 0, c.width, TALL); g.textBaseline = 'alphabetic';
+    g.fillStyle = '#b4b8ba'; g.fillRect(0, 0, c.width, TALL); g.textBaseline = 'alphabetic';
     let x = edge;
     run.forEach(([s, size, y], i) => {
       font(size);
-      g.fillStyle = 'rgba(255,246,214,.75)'; g.fillText(s, x + 1.5, TALL * y + 2); g.fillStyle = '#1b1710'; g.fillText(s, x, TALL * y);
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.fillText(s, x + 1.5, TALL * y + 2); g.fillStyle = '#121416'; g.fillText(s, x, TALL * y);
       x += each[i] + (i ? 0 : gap);
     });
     // the picture lies on the face, whose six corners come first. The rest is bare brass
