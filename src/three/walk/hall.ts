@@ -24,7 +24,7 @@ export interface Hall {
   follow: (eye: THREE.Vector3) => void;
   /** What the polished floor mirrors, drawn before each picture. Only where the device can afford it. */
   prepare?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, spare?: boolean) => void;
-  /** The portraits on the blind wall, for finding the one under a click. */
+  /** The portraits on the two long walls, for finding the one under a click. */
   hung: Hung[];
   /** Whether some that have arrived still have to be put up, of all of them or of those within so many metres of the visitor: a few go up with each picture that is drawn. */
   hanging: (near?: number) => boolean;
@@ -294,7 +294,7 @@ export function buildHall(o: HallOptions): Hall {
   shell.add(floor);
   const mirrored = o.lite ? undefined : mirror(floor, [floor]);
   underSky(floor.material as THREE.MeshStandardMaterial, share);
-  // the people: ink portraits on the blind wall, opposite the pieces they worked on
+  // the people: ink portraits on the wall behind the piece they worked on
   const decals = buildDecals({ lite: o.lite, names: o.names ?? {}, text: o.text ?? o.display });
   if (decals.mesh) shell.add(decals.mesh);
   // the trails: a painted line down the aisle for each, with a spur and a dot at every piece it stops at
