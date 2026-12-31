@@ -6,7 +6,7 @@ import { Engine } from '../engine';
 import { THREE } from '../kit';
 import { makerOf } from '../roster';
 import { Gallery, type GalleryOptions } from './gallery';
-import { lensReady } from '../lens';
+import { bulge, lensReady } from '../lens';
 import * as plan from './plan';
 import { seat, shed } from '../pool';
 import { pretend } from '../../sims/draw';
@@ -337,7 +337,13 @@ export async function measure(id: string): Promise<{ depth: string; w: number; h
         { const m = panes[0].matrixWorld, c = new THREE.Vector3().setFromMatrixPosition(m), z = new THREE.Vector3().setFromMatrixColumn(m, 2).normalize(); round = { at: [c.x - p.x, c.y, c.z - p.z], to: z.toArray(), r: 0.64 * m.getMaxScaleOnAxis() }; }
         for (const o of panes) o.visible = false; const bare = depth(); for (const o of panes) o.visible = true;
         const shown = inGlass.visible; inGlass.visible = true; cam.layers.set(3); g.scene.traverse((q) => { if ((q as THREE.Light).isLight) q.layers.enable(3); }); const seen = lights(depth()); cam.layers.set(0); inGlass.visible = shown;
-        for (let i = 0; i < n; i++) if (!Number.isNaN(all[i]) && !(bare[i] <= all[i] + 0.004)) all[i] = 10 + (Number.isNaN(seen[i]) ? 9 : Math.max(all[i], seen[i]));
+        // the glass bends its picture: what is seen at a place is what stands behind another one, on the same line from the middle
+        const face = panes[0].matrixWorld, back = face.clone().invert(), o = cam.position.clone().applyMatrix4(back), q = new THREE.Vector3(), far = (x: number, y: number): number => {
+          q.set(((x + 0.5) / W) * 2 - 1, ((y + 0.5) / H) * 2 - 1, 0).unproject(cam).applyMatrix4(back).sub(o); q.multiplyScalar(-o.z / q.z).add(o); q.z = 0;
+          q.multiplyScalar(bulge(Math.min(1, Math.hypot(q.x, q.y) / 0.64))).applyMatrix4(face).project(cam);
+          const u = Math.floor((q.x * 0.5 + 0.5) * W), v = Math.floor((q.y * 0.5 + 0.5) * H); return u < 0 || v < 0 || u >= W || v >= H ? NaN : seen[v * W + u];
+        };
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x; if (Number.isNaN(all[i]) || bare[i] <= all[i] + 0.004) continue; const s = far(x, y); all[i] = 10 + (Number.isNaN(s) ? 9 : Math.max(all[i], s)); }
       }
       for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, j = ((H - 1 - y) * W + x) * 4; if (Number.isNaN(all[i]) && Math.max(lit[j], lit[j + 1], lit[j + 2]) > 10) all[i] = 30; }
       out.set(all, view * n);

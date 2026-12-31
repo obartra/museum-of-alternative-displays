@@ -136,7 +136,7 @@ export function setPiece(alone = false): { group: THREE.Group; update: (t: numbe
         #include <colorspace_fragment>
       }` }));
   glow.frustumCulled = false; glow.renderOrder = -1;
-  const group = new THREE.Group(); if (!alone) group.add(glow); group.add(points); group.traverse((o) => { o.userData.noFit = o.userData.noShadow = true; });
+  const group = new THREE.Group(); group.name = 'Fire outside'; if (!alone) group.add(glow); group.add(points); group.traverse((o) => { o.userData.noFit = o.userData.noShadow = true; });
 
   /** Pin the lances of a new picture, all at the same distance from the next. */
   const pin = (hhmm: string) => {

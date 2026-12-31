@@ -53,6 +53,31 @@ interface Code { program?: unknown; isReady: () => boolean; getUniforms: () => u
  */
 export async function compiled(renderer: THREE.WebGLRenderer, root: THREE.Object3D, camera: THREE.Camera, scene: THREE.Scene): Promise<void> {
   renderer.compile(root, camera, scene);
+  return answered(renderer, root);
+}
+/**
+ * The same for a model that joins while somebody looks. To hand over the code of a surface takes an iPhone some twenty milliseconds, before it is even
+ * built, and a model has up to thirteen: so they are handed over a few at a time, with a breath in between in which the hall is drawn. `within` runs
+ * each part, with everything as it has to be for that. Resolves when all are handed over, with what resolves when they are done.
+ */
+export async function handedOver(renderer: THREE.WebGLRenderer, root: THREE.Object3D, camera: THREE.Camera, scene: THREE.Scene, within: (go: () => void) => void, over: () => boolean): Promise<{ done: Promise<void> }> {
+  const all: THREE.Object3D[] = []; root.traverse((o) => { if ((o as THREE.Mesh).material) all.push(o); });
+  // three.js looks at what is drawn in `traverse` and for lamps in `traverseVisible`
+  let some: THREE.Object3D[] = [];
+  const part = { traverse: (f: (o: THREE.Object3D) => void) => some.forEach(f), traverseVisible: (f: (o: THREE.Object3D) => void) => root.traverseVisible(f) } as unknown as THREE.Object3D;
+  const met = new Set<THREE.Material>(), news = (o: THREE.Object3D) => [(o as THREE.Mesh).material].flat().some((m) => !met.has(m));
+  for (let i = 0; i < all.length && !over(); ) {
+    // one surface that is new, and with it those after it that are of the same stuff
+    some = [all[i++]]; [(some[0] as THREE.Mesh).material].flat().forEach((m) => met.add(m));
+    while (i < all.length && !news(all[i])) some.push(all[i++]);
+    const t = performance.now(); within(() => renderer.compile(part, camera, scene));
+    spent += performance.now() - t; if (spent > 5) { spent = 0; await new Promise((r) => setTimeout(r, 0)); }
+  }
+  return { done: answered(renderer, root) };
+}
+let spent = 0;
+/** Resolves when the code of all surfaces under `root` is built and has been asked what it wants to know. */
+async function answered(renderer: THREE.WebGLRenderer, root: THREE.Object3D): Promise<void> {
   const mine: Code[] = [], until = performance.now() + 10000;
   root.traverse((o) => { for (const p of codes(renderer, o)) if (!told.has(p)) { mine.push(p); left.add(p); } });
   while (mine.some((p) => waits(renderer, p)) && performance.now() < until) await new Promise((r) => setTimeout(r, 6));

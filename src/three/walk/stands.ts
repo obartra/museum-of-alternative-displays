@@ -2,7 +2,7 @@ import { deep } from '../plinths';
 import { THREE, ownLamps, type Built } from '../kit';
 import { fetchRest, makerNow, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
-import { compiled } from '../card';
+import { compiled, handedOver } from '../card';
 import { shared, surface } from '../picture';
 import { rehearse } from '../rehearse';
 import { BEYOND } from '../lens';
@@ -132,6 +132,8 @@ interface Stand {
   built?: Built;
   /** The time and the sides its picture has the figures for. */
   told?: string;
+  /** The minute its model has come to rest at, while time stands still. */
+  rests?: string;
   /** Its swarms that have had no colours of their own so far. */
   plain?: THREE.InstancedMesh[];
   /** The model is being made, is on its block, or is on its way out. */
@@ -160,6 +162,8 @@ export interface Viewer {
   day: boolean;
   /** Seconds of the pieces' own time, which stands still when paused. */
   clock: number;
+  /** It stands still while somebody looks: paused, or for whoever asked for no movement. */
+  calm?: boolean;
   camera: THREE.Camera;
   /** The piece being looked at up close, and the place it is being looked at from. */
   close?: { id: string; view?: string };
@@ -525,10 +529,15 @@ export class Stands {
       b.update?.({ t, lights: this.uL.value, camera: this.camera });
       const bringing = ownLamps(b.root);
       try {
-        const built = this.withLamp(bringing, () => Promise.all([compiled(this.renderer, b.root, this.camera, this.scene), compileShadows(this.renderer, b.root, this.camera, this.scene)]));
+        // where somebody looks, the hall is drawn in between: after the model is made, and after every few of its surfaces
+        const bit = (go: () => void) => this.withLamp(bringing, go), over = () => this.gone || s.state !== 'making';
+        if (!this.unseen) await new Promise((r) => setTimeout(r, 0));
+        const built = this.unseen
+          ? this.withLamp(bringing, () => [compiled(this.renderer, b.root, this.camera, this.scene), compileShadows(this.renderer, b.root, this.camera, this.scene).then((x) => x.done)])
+          : [(await handedOver(this.renderer, b.root, this.camera, this.scene, bit, over)).done, (await compileShadows(this.renderer, b.root, this.camera, this.scene, bit, over)).done];
         // it is on its block for the length of each such drawing only: the visitor goes on seeing its picture
         await rehearse(this.renderer, this.scene, b.root, (draw) => { s.anchor.add(b.root); try { this.withLamp(bringing, draw); } finally { s.anchor.remove(b.root); } }, () => this.gone);
-        await built;
+        await Promise.all(built);
         // it draws the hall on a picture of its own. Behind the still picture nobody sees the page stand still, and there it is not worth the wait
         if (s.place.id === 'camera-obscura' && !this.unseen) await rehearse(this.renderer, this.scene, this.scene, undefined, () => this.gone, true);
       } catch { /* the first frame builds the shaders instead */ }
@@ -739,7 +748,11 @@ export class Stands {
         s.built.root.visible = s.fade < 1 && !aside;
         // a piece behind the visitor's back keeps its place in time but is not redrawn
         this.toEye.set(s.place.x - v.eye.x, 0, s.place.z - v.eye.z);
-        s.built.update?.({ t: v.clock - s.born, lights: v.L, camera: v.camera, view: v.close?.id === s.place.id ? v.close.view : undefined });
+        const go = () => s.built!.update?.({ t: v.clock - s.born, lights: v.L, camera: v.camera, view: v.close?.id === s.place.id ? v.close.view : undefined });
+        // while its own time stands still a clock would stop in the middle of a figure: with each new minute it is taken on ten seconds at once, to where nothing in it turns any more
+        if (!v.calm) s.rests = undefined;
+        else if (s.state === 'live' && s.rests !== time.slice(0, 5) && clockOf(s.place.id)) { s.rests = time.slice(0, 5); for (let i = 0; i < 100; i++) { s.born -= 0.1; go(); } this.fresh = true; }
+        go();
         if (s.plain?.some((x) => x.instanceColor)) this.coloured(s);
       }
       if (!show) continue;
