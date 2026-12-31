@@ -109,6 +109,8 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
         await new Promise((done) => setTimeout(done, 15));
       }
       g.setPaused(false); for (let i = 0; i < 4; i++) g.step(0.25); g.setPaused(true);
+      // the fireworks outside have a time in them, and only on the picture of their own piece is another laid over it
+      if (id !== 'lancework') { const all = []; g.stands.group.traverse((o) => { if (o.name === 'Fire outside') all.push(o); }); for (const o of all) o.removeFromParent(); }
       small(false); g.resize();
       // some models are given a picture of their own a moment later: take the view once it has stopped changing
       let url = '';

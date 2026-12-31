@@ -8,7 +8,7 @@ import { G, THREE, footprint, type Built, type Env, type Spot, type V3 } from '.
  *   real size        the thing itself on the block, and "1:1"
  *   under a lens     the thing at its real size, and in front of it a lens in which it is seen enlarged: "×5". It is one
  *                    lens for all of them, also for what no real one could show ("×6000"): it says "enlarged", and how much
- *   a model          to a scale, with a standing person at the same scale beside it: "1:3"
+ *   a model          to a scale: "1:3"
  *   out of doors     what is too large for any hall is shown outside the windows (see the drone show in models/drones.ts)
  *
  * Everything here is in metres. The top of the block is y = 0, its middle x = z = 0, and the visitor comes from +z.
@@ -247,7 +247,7 @@ export function walkIn(b: Built, times: number, tag: [number, number], at: [numb
     // it is always night in there
     update: (env: Env) => {
       update(here ? { ...env, lights: 0, day: env.lights } : env);
-      // nor is the person or the plate there for somebody who has stepped into the room from the model
+      // nor is the plate there for somebody who has stepped into the room from the model
       for (const c of beside) c.visible = !here && !b.root.userData.within;
     },
     house: (inside: boolean) => {

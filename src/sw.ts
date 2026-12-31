@@ -45,7 +45,7 @@ const HOME = self.registration.scope;
 const MINE = `museum ${new URL(HOME).pathname} `, SHELL = `${MINE}building ${BUILD}`, PICTURES = `${MINE}pictures`;
 /** The recordings a visitor asked to keep (`keep.ts`). The page fills this store and reads it: the worker only leaves it alone. */
 const SOUND = `${MINE}sound`;
-const PICTURE = /\.(?:webp|png|jpe?g|gif|svg|avif|ico)$/i;
+const PICTURE = /\.(?:webp|png|jpe?g|gif|svg|avif|ico|bin)$/i;
 /** The folder of a place with words, with or without a language in front, as `src/place.ts` writes them. */
 const PLACE = /^(?:[a-z]{2}(?:-[a-z]+)?\/)?(?:(?:piece|hall|person|tour)\/[a-z0-9-]+\/|teach\/[a-z0-9-]+\/(?:try|work|guess|argue)\/|(?:index|people|about|teach)\/)?(?:index\.html)?$/;
 /** How long the network may take to hand over the page before the kept one is shown instead, in milliseconds. */
