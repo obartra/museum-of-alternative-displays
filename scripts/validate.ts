@@ -26,6 +26,7 @@ import { helped } from '../src/data/helped';
 import { media } from '../src/data/media';
 import { views } from '../src/data/views';
 import { stills } from '../src/clock/stills';
+import { figures as photographed } from '../src/three/walk/figures';
 import { builders } from '../src/three/models';
 
 import { classKey, slots } from './i18n/catalog';
@@ -92,6 +93,13 @@ for (const [name, clocks] of Object.entries(stills)) for (const when of ['day', 
 }
 
 // and is no older than the ordinary picture it was made from. If it is, the site goes by the ordinary one, which shows 12:38
+// a photograph in the hall has its figures below it, as many rows as the table says: with another table the whole sheet would be read wrongly
+/** How high a WebP is, from its first bytes. */
+const tall = (b: Buffer): number => { const kind = b.toString('latin1', 12, 16); return kind === 'VP8 ' ? b.readUInt16LE(28) & 0x3fff : kind === 'VP8L' ? ((b.readUInt32LE(21) >> 14) & 0x3fff) + 1 : b.readUIntLE(27, 3) + 1; };
+for (const [id, c] of Object.entries(photographed)) for (const when of ['day', 'night']) {
+  const file = new URL(`../public/timed/cutouts/${id}-${when}.webp`, import.meta.url), own = new URL(`../public/cutouts/${id}-${when}.webp`, import.meta.url);
+  if (existsSync(file) && tall(readFileSync(file)) !== tall(readFileSync(own)) + c.rows) errors.push(`${id}: public/timed/cutouts/${id}-${when}.webp and src/three/walk/figures.ts are not of the same run. Run IDS=${id} npm run clocks`);
+}
 if (changed().length) console.warn(`The time stands still at 12:38 on ${changed().length} pictures that have been taken again (${changed().slice(0, 3).join(', ')}${changed().length > 3 ? ' and others' : ''}). Run python3 scripts/clocks.py`);
 
 // every piece has the picture a chat shows beside a link to its own page

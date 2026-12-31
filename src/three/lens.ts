@@ -194,7 +194,9 @@ export function under(b: Built, o: Under): Built {
   glass.rotation.x = -g.tip; hangs.add(frame, glass); hangs.position.z = g.z;
   // the plate that says 1:1 at the side of the thing, where it does not get in the way of it from any side
   const lies = footprint(o.real), tall = Math.min(0.3, lies.max.y), wide = Math.max(...[lies.min.x, lies.max.x].flatMap((x) => [lies.min.z, lies.max.z].map((z) => Math.hypot(x, z))));
-  if (own) { own.position.set(-Math.min(0.55, wide + 0.09), 0.001, 0.04); turning.add(own); }
+  // what lies flat would be hidden by the lower rim from where one stands: it lies further to the front
+  const fore = tall < 0.02 ? 0.22 : 0; o.real.position.z += fore;
+  if (own) { own.position.set(-Math.min(0.55, wide + 0.09), 0.001, 0.04 + fore); turning.add(own); }
   turning.add(stand, hangs); root.add(turning);
 
   // the model as the glass shows it: lit by the lamps of the hall, and seen by nothing but the lens
@@ -287,7 +289,7 @@ export function under(b: Built, o: Under): Built {
     const moved = way.copy(eye).sub(was).length(), ahead_ = eye.z > 0.6;
     if (single || e > 0 || (ahead_ && (moved > flat * 0.012 || (--wait < 0 && flat < 9)))) { due = true; wait = flat < 5.2 && Math.abs(eye.x) < 2 ? 2 : 14; was.copy(eye); image.updateMatrixWorld(true); }
   };
-  for (const id of o.near ?? []) if (views && b.views) views[id] = b.views[id];
+  for (const id of o.near ?? []) if (views && b.views) { const s = b.views[id], on = (p: V3): V3 => [p[0], p[1], p[2] + fore]; views[id] = { ...s, at: s.room ? s.at : on(s.at), to: on(s.to) }; }
   // in front of it one sees the whole lens. Whoever has gone through the glass sees the enlarged one, and may come nearer and turn it
   const size = footprint(b.root).getSize(new THREE.Vector3()), whole = { view: [0, 7] as [number, number], zoom: 1.12, aimLift: 0.13, narrow: 1.28, nearest: undefined as number | undefined };
   const itself = { view: b.view, narrow: undefined, nearest: 0.3, ...framed(Math.max(size.x, size.z * 0.8), size.y, 0, 2.6) };

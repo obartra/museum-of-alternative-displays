@@ -1021,6 +1021,7 @@ export function lancework(): Built {
       float reach = exp(-max(0.0, h - 0.8) * 1.7); vec3 night = vec3(0.62, 0.24, 0.1) * reach * (0.3 + 1.1 * smoothstep(0.3, 0.75, body)) + vec3(0.03, 0.032, 0.046);
       gl_FragColor = vec4(shown(mix(day, night, uDark)) * k, k);
     }`, 5);
+  root.children[root.children.length - 1].name = 'Smoke';
 
   /** Nail on the cane for a picture, peg it, and lead the match over the tips. */
   const draw = (hhmm: string) => {
