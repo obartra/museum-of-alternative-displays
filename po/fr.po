@@ -32,7 +32,7 @@ msgstr "Mathématiques"
 #. School subject in the teacher filters.
 msgctxt "subject.design"
 msgid "Design and technology"
-msgstr "Conception et technologie"
+msgstr "Technologie"
 
 #: teach/
 #. School subject in the teacher filters.
@@ -2036,7 +2036,7 @@ msgstr "Adhésif"
 #. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
 msgctxt "ui.teach.diagram.clay"
 msgid "Clay"
-msgstr "Pâte"
+msgstr "Pâte à modeler"
 
 #: interface
 #. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
@@ -2186,7 +2186,7 @@ msgstr "Sans matériel d’expérience"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr "Imprimer les notes de classe et les réponses"
+msgstr "Imprimer les activités et les réponses"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2438,7 +2438,7 @@ msgstr "À qui revient le mérite ?"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.credit"
 msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
-msgstr "Utilisez l’une ou l’autre visite guidée comme leçon. À chaque étape, comparez le nom sur le socle au travail décrit par le guide. Quel nom inscririez-vous sur le socle ?"
+msgstr "Utilisez l’une ou l’autre visite guidée comme leçon. À chaque étape, comparez le nom sur le socle au travail décrit par la guide. Quel nom inscririez-vous sur le socle ?"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2516,7 +2516,7 @@ msgstr "Raccourcis clavier"
 #. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
-msgstr "Basse consommation"
+msgstr "Mode économie"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2548,7 +2548,7 @@ msgstr[1] "{n} pièces"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.hello"
 msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
-msgstr "Un musée des nombreuses façons de montrer une image, du tableau à palettes à l’hologramme."
+msgstr "Un musée consacré aux nombreuses façons de montrer une image, du tableau à palettes à l’hologramme."
 
 #: interface
 #. The first screen: the door of the museum.
@@ -2626,13 +2626,13 @@ msgstr "Revenir à l’objet"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.dark"
 msgid "Make it dark"
-msgstr "Faire la nuit"
+msgstr "Éteindre la lumière"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.light"
 msgid "Make it light"
-msgstr "Faire le jour"
+msgstr "Rallumer la lumière"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2662,7 +2662,7 @@ msgstr "Imprimer"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.ready"
 msgid "Getting it ready"
-msgstr "Préparation"
+msgstr "Préparation en cours"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2674,7 +2674,7 @@ msgstr "Plein écran"
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
-msgstr "Ceci est une image fixe. Appuyez sur Lancer la 3D pour le voir bouger."
+msgstr "Ceci est une image fixe. Appuyez sur « Lancer la 3D » pour voir l’objet bouger."
 
 #: interface
 #. One line under the picture of an object.
@@ -2722,7 +2722,7 @@ msgstr "En bref"
 #. About page.
 msgctxt "ui.about.people"
 msgid "The people who made them"
-msgstr "Les personnes qui les ont faits"
+msgstr "Les personnes qui ont fait ces objets"
 
 #: interface
 #. About page.
@@ -2740,7 +2740,7 @@ msgstr "{n} minutes"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "En mode économie, la galerie attend que vous la demandiez, et rien ne glisse."
+msgstr "En mode économie, la galerie ne s’ouvre que si vous le demandez, et les déplacements se font sans animation."
 
 #: interface
 #. Settings page.
@@ -2758,7 +2758,7 @@ msgstr "Désactiver le mode économie"
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.press"
 msgid "Press the key you are on"
-msgstr "Appuyer sur le bouton où vous êtes"
+msgstr "Activer la commande sélectionnée"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2776,7 +2776,7 @@ msgstr "Marcher dans la galerie"
 #. About page.
 msgctxt "ui.entrance.intro"
 msgid "The collection fills seven halls, from the split-flap board to the hologram. Every piece in the museum is running. Turn each one around, look inside it, and switch the daylight off to see which of them still show a picture at night."
-msgstr "La collection occupe sept galeries, de l’afficheur à palettes à l’hologramme. Toutes les pièces du musée fonctionnent. Faites tourner chacune, regardez à l’intérieur, puis éteignez la lumière du jour pour voir lesquelles montrent encore une image la nuit."
+msgstr "La collection occupe sept galeries, de l’afficheur à palettes à l’hologramme. Toutes les pièces du musée fonctionnent. Faites-les tourner une à une, regardez à l’intérieur, puis éteignez la lumière du jour pour voir lesquelles montrent encore une image la nuit."
 
 #: interface
 #. The word for a hall, before its number.
@@ -2974,7 +2974,7 @@ msgstr "Bon à savoir"
 #. Headings among the words of an object.
 msgctxt "ui.piece.sound"
 msgid "Hear it"
-msgstr "L’entendre"
+msgstr "À écouter"
 
 #: interface
 #. Interface.
@@ -3286,7 +3286,7 @@ msgstr "Chaque date et chaque nom d’une fiche viennent d’une source citée a
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.sourced.2"
 msgid "The labels cite {links} source links: {kinds}."
-msgstr "Les cartels citent {links} liens vers des sources : {kinds}."
+msgstr "Les fiches citent {links} liens vers des sources : {kinds}."
 
 #: interface
 #. About page.
@@ -3388,7 +3388,7 @@ msgstr "La vue depuis les fenêtres"
 #. About page.
 msgctxt "ui.about.view.1"
 msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "La ville que l'on voit par les fenêtres est un lieu réel : Manresa, avec Montserrat derrière, tirée d'un modèle 3D fait à partir de cartes et de relevés publics. La montagne y est dessinée deux fois plus grande qu'on ne la voit de là-bas."
+msgstr "La ville que l’on voit par les fenêtres est un lieu réel : Manresa, avec Montserrat derrière, tirée d’un modèle 3D fait à partir de cartes et de relevés publics. La montagne y est dessinée deux fois plus grande qu’on ne la voit de là-bas."
 
 #: interface
 #. The hall in 3D.
@@ -3466,7 +3466,7 @@ msgstr "Étape suivante"
 #. Interface.
 msgctxt "ui.tour.play"
 msgid "Hear the guide"
-msgstr "Entendre la guide"
+msgstr "Écouter la guide"
 
 #: interface
 #. Interface.
@@ -3718,13 +3718,13 @@ msgstr "Cette page ne produit pas de lumière. Elle emprunte celle de la salle, 
 #. Interface.
 msgctxt "ui.visit.end.title"
 msgid "That was three pieces"
-msgstr "C’étaient trois pièces"
+msgstr "Vous avez vu trois pièces"
 
 #: interface
 #. Interface.
 msgctxt "ui.visit.end.1"
 msgid "Every piece in the museum chooses where the light of its picture comes from, and gives something up for that choice. Each label says what its piece is good at and where it fails."
-msgstr "Chaque pièce du musée choisit d’où vient la lumière de son image, et renonce à quelque chose pour ce choix. Chaque fiche dit en quoi sa pièce est bonne et où elle échoue."
+msgstr "Chaque pièce du musée choisit d’où vient la lumière de son image, et ce choix l’oblige à renoncer à quelque chose. Chaque fiche indique les points forts et les points faibles de sa pièce."
 
 #: interface
 #. Interface.
@@ -3742,13 +3742,13 @@ msgstr "Licence"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.licence.1"
 msgid "The museum's own texts and models are by {name}. They may be shared and adapted under {a}Creative Commons Attribution-ShareAlike 4.0{/a}. Credit {name} and the Museum of Alternative Displays with a link, say what you changed, and share your version under the same licence."
-msgstr "Les textes et les modèles propres au musée sont de {name}. Ils peuvent être partagés et adaptés sous la licence {a}Creative Commons Attribution - Partage dans les mêmes conditions 4.0{/a}. Il faut citer {name} et le Museum of Alternative Displays avec un lien, dire ce qui a été modifié et partager la nouvelle version sous la même licence."
+msgstr "Les textes et les modèles propres au musée sont de {name}. Ils peuvent être partagés et adaptés sous la licence {a}Creative Commons Attribution - Partage dans les mêmes conditions 4.0{/a}. Il faut citer {name} et le Musée des afficheurs alternatifs avec un lien, dire ce qui a été modifié et partager la nouvelle version sous la même licence."
 
 #: interface
 #. About page.
 msgctxt "ui.about.licence.2"
 msgid "The licence does not cover the portraits, the recordings of the tour or the archive pictures and films. Each archive picture keeps the licence named in its credit."
-msgstr "La licence ne couvre ni les portraits, ni les enregistrements de la visite guidée, ni les images et les films d'archives. Chaque image d'archives garde la licence indiquée dans son crédit."
+msgstr "La licence ne couvre ni les portraits, ni les enregistrements de la visite guidée, ni les images et les films d’archives. Chaque image d’archives garde la licence indiquée dans son crédit."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.

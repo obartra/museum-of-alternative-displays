@@ -2187,7 +2187,7 @@ msgstr "Sin material experimental"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr "Imprimir las notas de clase y las respuestas"
+msgstr "Imprimir las actividades de clase y las respuestas"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2259,7 +2259,7 @@ msgstr "Imprimir actividad y respuesta"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.sheet"
 msgid "Print pupil page"
-msgstr "Imprimir hoja del alumno"
+msgstr "Imprimir la página del alumnado"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2349,7 +2349,7 @@ msgstr "Haz las actividades una tras otra. Reutiliza las linternas, los móviles
 #. On the piece and teacher pages.
 msgctxt "ui.teach.minPair"
 msgid "This activity needs a partner. Set at least 2 pupils per group."
-msgstr "Se necesita pareja. Indica al menos 2 alumnos por grupo."
+msgstr "Esta actividad se hace en pareja. Indica al menos 2 alumnos por grupo."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2439,7 +2439,7 @@ msgstr "¿De quién es el mérito?"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.credit"
 msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
-msgstr "Aprovecha cualquiera de las dos visitas guiadas para dar una clase. En cada parada, compara el nombre de la peana con el trabajo que describe el guía. ¿Qué nombre pondrías en la peana?"
+msgstr "Aprovecha cualquiera de las dos visitas guiadas para dar una clase. En cada parada, compara el nombre que figura en el pedestal con el trabajo que describe la guía. ¿Qué nombre pondrías en el pedestal?"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2549,7 +2549,7 @@ msgstr[1] "{n} piezas"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.hello"
 msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
-msgstr "Un museo de las muchas formas de mostrar una imagen, de los paneles de paletas a los hologramas."
+msgstr "Un museo de las muchas formas de mostrar una imagen, de los paneles de láminas a los hologramas."
 
 #: interface
 #. The first screen: the door of the museum.
@@ -2615,7 +2615,7 @@ msgstr "Acercarse"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.back"
 msgid "Step back"
-msgstr "Paso atrás"
+msgstr "Alejarse"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2627,13 +2627,13 @@ msgstr "Volver al objeto"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.dark"
 msgid "Make it dark"
-msgstr "Hacer de noche"
+msgstr "Apagar la luz"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.light"
 msgid "Make it light"
-msgstr "Hacer de día"
+msgstr "Encender la luz"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2651,7 +2651,7 @@ msgstr "Tócalo para girarlo"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
-msgstr "Quién lo hizo, y fuentes"
+msgstr "Autores y fuentes"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2675,7 +2675,7 @@ msgstr "Pantalla completa"
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
-msgstr "Esta es una imagen fija. Pulsa Ver en 3D para verlo moverse."
+msgstr "Esta es una imagen fija. Pulsa «Ver en 3D» para ver el objeto en movimiento."
 
 #: interface
 #. One line under the picture of an object.
@@ -2705,13 +2705,13 @@ msgstr "Escribe un nombre"
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
-msgstr "Nada se llama así. Prueba con una palabra más corta."
+msgstr "No hay resultados con ese nombre. Prueba con una palabra más corta."
 
 #: interface
 #. About page.
 msgctxt "ui.about.use"
 msgid "More to do with it"
-msgstr "Más cosas que hacer con él"
+msgstr "Qué más puedes hacer con el museo"
 
 #: interface
 #. About page.
@@ -2741,19 +2741,19 @@ msgstr "{n} minutos"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "Con el modo de ahorro, la sala espera a que la pidas y nada se desliza."
+msgstr "Con el modo de bajo consumo, la sala no aparece hasta que la pides y la vista cambia sin movimiento."
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.on"
 msgid "Turn low power on"
-msgstr "Activar el modo de ahorro"
+msgstr "Activar el modo de bajo consumo"
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.off"
 msgid "Turn low power off"
-msgstr "Desactivar el modo de ahorro"
+msgstr "Desactivar el modo de bajo consumo"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2999,13 +2999,13 @@ msgstr "Grabación: {a}{title}{/a}, de {by}, {licence}"
 #. Interface.
 msgctxt "ui.sound.split-flap"
 msgid "The board at 30th Street Station, Philadelphia, turning over"
-msgstr "El tablero de la estación de 30th Street, en Filadelfia, mientras cambia"
+msgstr "El panel de la estación de 30th Street, en Filadelfia, mientras cambia"
 
 #: interface
 #. Interface.
 msgctxt "ui.sound.pragotron"
 msgid "One module of a Pragotron board, close up"
-msgstr "Un módulo de un tablero Pragotron, de muy cerca"
+msgstr "Un módulo de un panel Pragotron, de muy cerca"
 
 #: interface
 #. Interface.
@@ -3017,7 +3017,7 @@ msgstr "Un televisor que se enciende, con el silbido de sus líneas"
 #. Interface.
 msgctxt "ui.sound.crt-degauss"
 msgid "A computer monitor switched on, degaussed and switched off"
-msgstr "Un monitor de computadora que se enciende, se desmagnetiza y se apaga"
+msgstr "Un monitor de ordenador que se enciende, se desmagnetiza y se apaga"
 
 #: interface
 #. Interface.
@@ -3287,7 +3287,7 @@ msgstr "Cada fecha y cada nombre de una ficha proceden de una fuente citada junt
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.sourced.2"
 msgid "The labels cite {links} source links: {kinds}."
-msgstr "Las cartelas citan {links} enlaces a fuentes. Por tipo: {kinds}."
+msgstr "Las fichas citan {links} enlaces a fuentes. Por tipo: {kinds}."
 
 #: interface
 #. About page.
@@ -3389,7 +3389,7 @@ msgstr "La vista desde los ventanales"
 #. About page.
 msgctxt "ui.about.view.1"
 msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "La ciudad que se ve desde los ventanales es un lugar real: Manresa, con Montserrat al fondo, tomada de un modelo 3D hecho con mapas y levantamientos públicos. La montaña aparece el doble de grande de como se ve desde allí."
+msgstr "La ciudad que se ve desde los ventanales es un lugar real: Manresa, con Montserrat al fondo, tomada de un modelo 3D hecho con mapas y levantamientos topográficos públicos. La montaña está dibujada al doble del tamaño con que se ve desde allí."
 
 #: interface
 #. The hall in 3D.
@@ -3701,31 +3701,31 @@ msgstr "Dejar la visita"
 #. Interface.
 msgctxt "ui.visit.note.1"
 msgid "Nothing here makes light. Every character is a pair of real flaps, and the board holds its message with no power at all. What it gives up: it shows only what is printed on its flaps."
-msgstr "Aquí nada hace luz. Cada carácter es un par de láminas de verdad, y el panel conserva el mensaje sin nada de corriente. Lo que pierde: solo muestra lo que lleva impreso en sus láminas."
+msgstr "Aquí nada produce luz. Cada carácter es un par de láminas de verdad, y el panel conserva el mensaje sin nada de corriente. Lo que pierde: solo muestra lo que lleva impreso en sus láminas."
 
 #: interface
 #. Interface.
 msgctxt "ui.visit.note.2"
 msgid "Here every point makes its own light. Switch the daylight off: the black parts of the panel disappear into the dark and the colours stay. What it gives up: lit pixels age, so a still picture leaves a ghost."
-msgstr "Aquí cada punto hace su propia luz. Apaga la luz del día: las partes negras del panel desaparecen en la oscuridad y los colores siguen ahí. Lo que pierde: los píxeles encendidos envejecen, y una imagen fija deja un fantasma."
+msgstr "Aquí cada punto produce su propia luz. Apaga la luz del día: las partes negras del panel desaparecen en la oscuridad y los colores siguen ahí. Lo que pierde: los píxeles encendidos envejecen, y una imagen fija deja una marca fantasma."
 
 #: interface
 #. Interface.
 msgctxt "ui.visit.note.3"
 msgid "This page makes no light. It borrows the light of the room, like print, and uses power only to change the page. Switch the daylight off: the page is still there, but you cannot read it."
-msgstr "Esta página no hace luz. Toma prestada la luz ambiente, como el papel impreso, y solo consume electricidad para cambiar de página. Apaga la luz del día: la página sigue ahí, pero no puedes leerla."
+msgstr "Esta página no produce luz. Toma prestada la luz ambiente, como el papel impreso, y solo consume electricidad para cambiar de página. Apaga la luz del día: la página sigue ahí, pero no puedes leerla."
 
 #: interface
 #. Interface.
 msgctxt "ui.visit.end.title"
 msgid "That was three pieces"
-msgstr "Eran tres piezas"
+msgstr "Ya has visto las tres piezas"
 
 #: interface
 #. Interface.
 msgctxt "ui.visit.end.1"
 msgid "Every piece in the museum chooses where the light of its picture comes from, and gives something up for that choice. Each label says what its piece is good at and where it fails."
-msgstr "Cada pieza del museo elige de dónde viene la luz de su imagen, y renuncia a algo por esa elección. Cada ficha dice en qué es buena la pieza y dónde falla."
+msgstr "Cada pieza del museo elige de dónde viene la luz de su imagen, y renuncia a algo por esa elección. Cada ficha dice qué hace bien la pieza y dónde falla."
 
 #: interface
 #. Interface.
@@ -3743,7 +3743,7 @@ msgstr "Licencia"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.licence.1"
 msgid "The museum's own texts and models are by {name}. They may be shared and adapted under {a}Creative Commons Attribution-ShareAlike 4.0{/a}. Credit {name} and the Museum of Alternative Displays with a link, say what you changed, and share your version under the same licence."
-msgstr "Los textos y los modelos propios del museo son de {name}. Se pueden compartir y adaptar bajo la licencia {a}Creative Commons Atribución-CompartirIgual 4.0{/a}. Hay que citar a {name} y el Museum of Alternative Displays con un enlace, decir qué se ha cambiado y compartir la versión nueva con la misma licencia."
+msgstr "Los textos y los modelos propios del museo son de {name}. Se pueden compartir y adaptar bajo la licencia {a}Creative Commons Atribución-CompartirIgual 4.0{/a}. Hay que citar a {name} y al Museo de Pantallas Alternativas con un enlace, decir qué se ha cambiado y compartir la versión nueva con la misma licencia."
 
 #: interface
 #. About page.
@@ -3959,7 +3959,7 @@ msgstr "Papel"
 #. Introduction at the top of the page of a hall.
 msgctxt "hall.5.intro"
 msgid "These displays behave like print. They use the light of the room and make none of their own, and most of them keep their picture with the power off. Switch the daylight off to see the cost: in the dark there is nothing to read."
-msgstr "Estas pantallas se comportan como el papel impreso. Usan la luz ambiente y no producen ninguna propia, y la mayoría conserva la imagen sin corriente. Apaga la luz del día para ver el precio: a oscuras no hay nada que leer."
+msgstr "Estas pantallas se comportan como el papel impreso. Usan la luz ambiente y no producen ninguna propia, y la mayoría conserva la imagen sin corriente. Apaga la luz del día para ver el inconveniente: a oscuras no hay nada que leer."
 
 #: hall-6
 #. Name of a hall. It must fit a board on a small phone. At most 16 characters.

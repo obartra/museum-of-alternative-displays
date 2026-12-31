@@ -2331,7 +2331,7 @@ msgstr "1 dimostrazione dell’insegnante"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.pairs"
 msgid "Work in pairs. Take turns in larger groups. If a pupil is left over, join in or make a group of 3."
-msgstr "Dividi la classe in coppie. Nei gruppi più grandi organizza dei turni. Se un alunno rimane solo, partecipa o forma un gruppo di 3."
+msgstr "Dividi la classe in coppie. Nei gruppi più grandi organizza dei turni. Se un alunno rimane solo, partecipa anche tu oppure crea un gruppo di 3."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2511,7 +2511,7 @@ msgstr "Scorciatoie da tastiera"
 #. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
-msgstr "Basso consumo"
+msgstr "Risparmio energetico"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2579,7 +2579,7 @@ msgstr "Scegli una sala"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.about"
 msgid "About this museum"
-msgstr "Sul museo"
+msgstr "Il museo"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2609,7 +2609,7 @@ msgstr "Avvicinati"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.back"
 msgid "Step back"
-msgstr "Fai un passo indietro"
+msgstr "Allontanati"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2621,13 +2621,13 @@ msgstr "Torna all’oggetto"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.dark"
 msgid "Make it dark"
-msgstr "Fai buio"
+msgstr "Spegni la luce"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.light"
 msgid "Make it light"
-msgstr "Fai luce"
+msgstr "Accendi la luce"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2645,7 +2645,7 @@ msgstr "Tocca per girarlo"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
-msgstr "Chi l’ha fatto, e fonti"
+msgstr "Chi l’ha fatto e le fonti"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2669,7 +2669,7 @@ msgstr "Schermo intero"
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
-msgstr "Questa è un’immagine ferma. Premi Avvia il 3D per vederlo muoversi."
+msgstr "Questa è un’immagine ferma. Premi «Avvia il 3D» per vedere l’oggetto in movimento."
 
 #: interface
 #. One line under the picture of an object.
@@ -2699,7 +2699,7 @@ msgstr "Scrivi un nome"
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
-msgstr "Niente ha questo nome. Prova una parola più corta."
+msgstr "Nessun risultato con questo nome. Prova una parola più corta."
 
 #: interface
 #. About page.
@@ -2735,7 +2735,7 @@ msgstr "{n} minuti"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "Con il risparmio energetico la sala aspetta che tu la chieda, e nulla scorre."
+msgstr "Con il risparmio energetico la sala si apre solo quando lo chiedi, e senza movimenti graduali."
 
 #: interface
 #. Settings page.
@@ -2753,19 +2753,19 @@ msgstr "Disattiva il risparmio energetico"
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.press"
 msgid "Press the key you are on"
-msgstr "Premere il pulsante su cui sei"
+msgstr "Premi il pulsante selezionato"
 
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
 msgid "Turn the object"
-msgstr "Girare l’oggetto"
+msgstr "Gira l’oggetto"
 
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.walk"
 msgid "Walk through the hall"
-msgstr "Camminare nella sala"
+msgstr "Cammina nella sala"
 
 #: interface
 #. About page.
@@ -3047,7 +3047,7 @@ msgstr "Incorpora"
 #. Interface.
 msgctxt "ui.embed.says"
 msgid "Paste this into a web page to show the 3D model there, with a link back to this page."
-msgstr "Incolla questo in una pagina web per mostrarvi il modello 3D, con un link a questa pagina."
+msgstr "Incolla questo in una pagina web per mostrare lì il modello 3D, con un link a questa pagina."
 
 #: interface
 #. Interface.
@@ -3305,7 +3305,7 @@ msgstr "Ogni pezzo è un modello costruito in codice e disegnato in tempo reale.
 #. About page.
 msgctxt "ui.about.pictures.archive"
 msgid "Some pieces also have a strip called From the archive. It holds real photographs, patent drawings and short films of the technology, from Wikimedia Commons and other open archives. Each one is free to reuse, and each one carries its credit and its licence. The models explain how a display works. The archive shows what it looked like."
-msgstr "Alcuni pezzi hanno anche una striscia chiamata «Dall'archivio». Contiene fotografie vere, disegni di brevetto e brevi filmati della tecnologia, da Wikimedia Commons e da altri archivi aperti. Ciascuno è liberamente riutilizzabile, e ciascuno porta il suo credito e la sua licenza. I modelli spiegano come funziona un display. L'archivio mostra che aspetto aveva."
+msgstr "Alcuni pezzi hanno anche una striscia chiamata «Dall'archivio». Contiene fotografie vere, disegni di brevetto e brevi filmati della tecnologia, da Wikimedia Commons e da altri archivi aperti. Ciascuno è liberamente riutilizzabile, e ciascuno è accompagnato dai suoi crediti e dalla sua licenza. I modelli spiegano come funziona un display. L'archivio mostra che aspetto aveva."
 
 #: interface
 #. About page.
@@ -3743,13 +3743,13 @@ msgstr "I testi e i modelli propri del museo sono di {name}. Si possono condivid
 #. About page.
 msgctxt "ui.about.licence.2"
 msgid "The licence does not cover the portraits, the recordings of the tour or the archive pictures and films. Each archive picture keeps the licence named in its credit."
-msgstr "La licenza non copre i ritratti, le registrazioni della visita né le immagini e i filmati d'archivio. Ogni immagine d'archivio mantiene la licenza indicata nel suo credito."
+msgstr "La licenza non copre i ritratti, le registrazioni della visita né le immagini e i filmati d'archivio. Ogni immagine d'archivio mantiene la licenza indicata nei suoi crediti."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.changed"
 msgid "Last changed on {date}."
-msgstr "Ultima modifica il {date}."
+msgstr "Ultima modifica: {date}."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -3977,7 +3977,7 @@ msgstr "Profondità"
 #. Introduction at the top of the page of a hall.
 msgctxt "hall.7.intro"
 msgid "You have two eyes, and depth needs a picture for each. Some of these pieces give each eye its own view. Others go further and rebuild the light that a real object would send out."
-msgstr "Hai due occhi, e la profondità richiede un'immagine per ciascuno. Alcuni di questi pezzi danno a ogni occhio la sua vista. Altri vanno oltre e ricostruiscono la luce che un oggetto reale emetterebbe."
+msgstr "Hai due occhi, e la profondità richiede un'immagine per ciascuno. Alcuni di questi pezzi danno a ogni occhio un'immagine diversa. Altri vanno oltre e ricostruiscono la luce che un oggetto reale emetterebbe."
 
 #: hall-1/split-flap
 #. Name of a piece.

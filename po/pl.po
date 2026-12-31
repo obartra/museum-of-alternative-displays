@@ -1959,7 +1959,7 @@ msgstr "Najpierw przewidź"
 #. Discussion with two defensible positions. Leave the question open.
 msgctxt "ui.class.argue"
 msgid "Argue it"
-msgstr "Uzasadnij"
+msgstr "Przedyskutuj"
 
 #: interface
 #. Calculation. Keep units, figures and assumptions.
@@ -2433,7 +2433,7 @@ msgstr "Komu należy się uznanie?"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.credit"
 msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
-msgstr "Wykorzystaj na lekcji jedną z dwóch tras z przewodnikiem. Przy każdym przystanku porównaj nazwisko na podstawie eksponatu z pracą opisaną przez przewodnika. Czyje nazwisko tam umieścisz?"
+msgstr "Wykorzystaj na lekcji jedną z dwóch tras z przewodnikiem. Przy każdym przystanku porównaj nazwisko na postumencie eksponatu z pracą opisaną przez przewodnika. Czyje nazwisko tam umieścisz?"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2622,13 +2622,13 @@ msgstr "Wróć do obiektu"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.dark"
 msgid "Make it dark"
-msgstr "Zrób ciemno"
+msgstr "Wyłącz światło"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.light"
 msgid "Make it light"
-msgstr "Zrób jasno"
+msgstr "Włącz światło"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2646,7 +2646,7 @@ msgstr "Dotknij, aby obrócić"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
-msgstr "Kto to zrobił i źródła"
+msgstr "Twórcy i źródła"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2670,7 +2670,7 @@ msgstr "Pełny ekran"
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
-msgstr "To nieruchomy obraz. Naciśnij Uruchom 3D, aby zobaczyć ruch."
+msgstr "To nieruchomy obraz. Naciśnij „Uruchom 3D”, aby zobaczyć, jak się porusza."
 
 #: interface
 #. One line under the picture of an object.
@@ -2694,13 +2694,13 @@ msgstr "W ciemności widać lepiej."
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.type"
 msgid "Type a name"
-msgstr "Wpisz nazwę"
+msgstr "Wpisz nazwę lub nazwisko"
 
 #: interface
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
-msgstr "Nic się tak nie nazywa. Spróbuj krótszego słowa."
+msgstr "Nic nie znaleziono. Spróbuj krótszego słowa."
 
 #: interface
 #. About page.
@@ -3006,7 +3006,7 @@ msgstr "Jeden moduł tablicy Pragotron z bliska"
 #. Interface.
 msgctxt "ui.sound.crt-on"
 msgid "A television switched on, with the whistle of its lines"
-msgstr "Telewizor przy włączaniu, z piskiem swoich linii"
+msgstr "Włączanie telewizora, z wysokim piskiem, który towarzyszy kreśleniu linii obrazu"
 
 #: interface
 #. Interface.
@@ -3096,7 +3096,7 @@ msgstr "Studium na podstawie fotografii opublikowanych przez: {by}"
 #. About page.
 msgctxt "ui.about.portraits"
 msgid "The portraits are pen drawings made with an AI image model, and the line beside each says which of two kinds it is. A drawing after a picture follows a photograph or an earlier portrait that is in the public domain or under an open licence, and is offered on the same terms. A study is for a person whose photographs all belong to somebody. It takes the face from photographs published by those named beside it, the pose and the clothing are the drawing's own, and none of those photographs is shown here. All are interpretations, not archive pictures."
-msgstr "Portrety to rysunki piórkiem wykonane za pomocą modelu AI do tworzenia obrazów, a podpis obok każdego mówi, którym z dwóch rodzajów jest. Rysunek na podstawie pracy odwzorowuje fotografię lub wcześniejszy portret, który należy do domeny publicznej lub jest na otwartej licencji, i jest udostępniany na tych samych warunkach. Studium powstaje dla osoby, której wszystkie fotografie do kogoś należą. Twarz bierze z fotografii opublikowanych przez wymienionych obok, poza i ubiór są własnym pomysłem rysunku, a żadna z tych fotografii nie jest tu pokazana. Wszystkie są interpretacjami, nie zdjęciami archiwalnymi."
+msgstr "Portrety to rysunki piórkiem wykonane za pomocą modelu AI do tworzenia obrazów, a podpis obok każdego mówi, do którego z dwóch rodzajów należy. Rysunek na podstawie pracy odwzorowuje fotografię lub wcześniejszy portret, który należy do domeny publicznej lub jest na otwartej licencji, i jest udostępniany na tych samych warunkach. Studium powstaje dla osoby, której wszystkie fotografie do kogoś należą. Twarz odtworzono z fotografii opublikowanych przez osoby wymienione obok, poza i ubiór zostały wymyślone na potrzeby rysunku, a żadna z tych fotografii nie jest tu pokazana. Wszystkie są interpretacjami, nie zdjęciami archiwalnymi."
 
 #: interface
 #. Headings among the words of an object. Keep the words in curly brackets as they are.
@@ -3276,13 +3276,13 @@ msgstr "Źródła"
 #. About page.
 msgctxt "ui.about.sourced.1"
 msgid "Every date and name on a label comes from a source listed with its piece. The sources are labelled by kind: first publications and patents, museum and university records, the maker's own pages, journalism, and encyclopedia articles."
-msgstr "Każda data i każde nazwisko w opisie pochodzą ze źródła podanego przy eksponacie. Źródła są oznaczone według rodzaju: pierwsze publikacje i patenty, dokumenty muzeów i uniwersytetów, strony samych twórców, dziennikarstwo i artykuły encyklopedyczne."
+msgstr "Każda data i każde nazwisko w opisie pochodzą ze źródła podanego przy eksponacie. Źródła są oznaczone według rodzaju: pierwsze publikacje i patenty, dokumenty muzeów i uniwersytetów, strony samych twórców, materiały prasowe i artykuły encyklopedyczne."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.sourced.2"
 msgid "The labels cite {links} source links: {kinds}."
-msgstr "Opisy cytują odnośniki do źródeł, w liczbie {links}: {kinds}."
+msgstr "Liczba odnośników do źródeł w opisach: {links}. W tym: {kinds}."
 
 #: interface
 #. About page.
@@ -3384,7 +3384,7 @@ msgstr "Widok z okien"
 #. About page.
 msgctxt "ui.about.view.1"
 msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "Miasto za oknami to prawdziwe miejsce: Manresa z Montserratem w tle, ujęta z modelu 3D zrobionego na podstawie publicznych map i pomiarów. Góra jest narysowana dwa razy większa, niż wygląda stamtąd."
+msgstr "Miasto za oknami to prawdziwe miejsce: Manresa, a za nią Montserrat. Widok pochodzi z modelu 3D zrobionego na podstawie publicznych map i pomiarów. Góra jest narysowana dwa razy większa, niż wygląda stamtąd."
 
 #: interface
 #. The hall in 3D.
@@ -3438,7 +3438,7 @@ msgstr "Zwiedzanie z przewodnikiem"
 #. Interface.
 msgctxt "ui.tour.follow"
 msgid "Take the tour in the halls"
-msgstr "Zwiedzaj w salach"
+msgstr "Zwiedzaj sale z przewodnikiem"
 
 #: interface
 #. Interface.
@@ -3498,7 +3498,7 @@ msgstr "Co mówi przewodnik"
 #. About page.
 msgctxt "ui.about.tour"
 msgid "The guided tour was written for this museum. It adds no facts to the labels, only the thread from one to the next. Where it can be heard, the voice is synthetic: it is made with ElevenLabs from the words shown beside it."
-msgstr "Zwiedzanie z przewodnikiem napisano dla tego muzeum. Nie dodaje żadnych faktów do opisów, tylko nić prowadzącą od jednego do następnego. Tam, gdzie można je usłyszeć, głos jest syntetyczny: powstaje w ElevenLabs ze słów pokazanych obok."
+msgstr "Zwiedzanie z przewodnikiem napisano dla tego muzeum. Nie dodaje do opisów żadnych faktów, a jedynie łączy je w jedną opowieść. Tam, gdzie jest nagranie, głos jest syntetyczny: powstaje w ElevenLabs ze słów pokazanych obok."
 
 #: interface
 #. Page shown for an address that does not exist.
@@ -3630,7 +3630,7 @@ msgstr "Całe muzeum bez połączenia"
 #. About page.
 msgctxt "ui.about.keep.1"
 msgid "The museum keeps each picture you have seen. You can fetch them all now, so that every page opens without a connection. The voice of the guided tour is kept apart, one language at a time. Archive films are not kept."
-msgstr "Muzeum przechowuje każdy obejrzany obraz. Możesz teraz pobrać je wszystkie, aby każda strona otwierała się bez połączenia. Głos przewodnika jest przechowywany osobno, po jednym języku. Filmy archiwalne nie są przechowywane."
+msgstr "Muzeum przechowuje każdy obejrzany obraz. Możesz teraz pobrać je wszystkie, aby każda strona otwierała się bez połączenia. Głos przewodnika zachowuje się osobno, dla każdego języka oddzielnie. Filmy archiwalne nie są przechowywane."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -3696,13 +3696,13 @@ msgstr "Przerwij wizytę"
 #. Interface.
 msgctxt "ui.visit.note.1"
 msgid "Nothing here makes light. Every character is a pair of real flaps, and the board holds its message with no power at all. What it gives up: it shows only what is printed on its flaps."
-msgstr "Nic tu nie wytwarza światła. Każdy znak to para prawdziwych klapek, a tablica utrzymuje komunikat zupełnie bez zasilania. Co za to oddaje: pokazuje tylko to, co jest nadrukowane na jej klapkach."
+msgstr "Nic tu nie wytwarza światła. Każdy znak to para prawdziwych klapek, a tablica utrzymuje komunikat zupełnie bez zasilania. Czym za to płaci: pokazuje tylko to, co jest nadrukowane na jej klapkach."
 
 #: interface
 #. Interface.
 msgctxt "ui.visit.note.2"
 msgid "Here every point makes its own light. Switch the daylight off: the black parts of the panel disappear into the dark and the colours stay. What it gives up: lit pixels age, so a still picture leaves a ghost."
-msgstr "Tutaj każdy punkt sam wytwarza światło. Wyłącz światło dzienne: czarne części panelu znikają w ciemności, a kolory zostają. Co za to oddaje: świecące piksele się starzeją, więc nieruchomy obraz zostawia powidok."
+msgstr "Tutaj każdy punkt sam wytwarza światło. Wyłącz światło dzienne: czarne części panelu znikają w ciemności, a kolory zostają. Czym za to płaci: świecące piksele się starzeją, więc nieruchomy obraz zostawia na ekranie trwały ślad."
 
 #: interface
 #. Interface.
@@ -3720,7 +3720,7 @@ msgstr "To były trzy eksponaty"
 #. Interface.
 msgctxt "ui.visit.end.1"
 msgid "Every piece in the museum chooses where the light of its picture comes from, and gives something up for that choice. Each label says what its piece is good at and where it fails."
-msgstr "Każdy eksponat w muzeum wybiera, skąd pochodzi światło jego obrazu, i coś za ten wybór oddaje. Każdy opis mówi, w czym jego eksponat jest dobry i gdzie zawodzi."
+msgstr "Każdy eksponat w muzeum wybiera, skąd pochodzi światło jego obrazu, i czymś za ten wybór płaci. Każdy opis mówi, w czym jego eksponat jest dobry i gdzie zawodzi."
 
 #: interface
 #. Interface.
@@ -3954,7 +3954,7 @@ msgstr "Papier"
 #. Introduction at the top of the page of a hall.
 msgctxt "hall.5.intro"
 msgid "These displays behave like print. They use the light of the room and make none of their own, and most of them keep their picture with the power off. Switch the daylight off to see the cost: in the dark there is nothing to read."
-msgstr "Te wyświetlacze zachowują się jak druk. Korzystają ze światła pomieszczenia i same go nie wytwarzają, a większość z nich zachowuje obraz bez zasilania. Wyłącz światło dzienne, aby zobaczyć cenę: w ciemności nie ma czego czytać."
+msgstr "Te wyświetlacze zachowują się jak druk. Korzystają ze światła pomieszczenia i same go nie wytwarzają, a większość z nich zachowuje obraz bez zasilania. Wyłącz światło dzienne, aby zobaczyć, jaka jest tego cena: w ciemności nie ma czego czytać."
 
 #: hall-6
 #. Name of a hall. It must fit a board on a small phone. At most 16 characters.

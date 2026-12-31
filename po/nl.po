@@ -2085,7 +2085,7 @@ msgstr "De meeste activiteiten zijn geschikt voor leerlingen van 11 tot 15 jaar.
 #. On the piece and teacher pages.
 msgctxt "ui.teach.trial"
 msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
-msgstr "Voorproef voor docenten. De proeven aan tafel moeten nog worden getest. Probeer de opstelling zelf voor je die in de klas gebruikt."
+msgstr "Proefversie voor docenten. De tafelproeven moeten nog worden getest. Probeer de opstelling zelf uit voordat je die in de klas gebruikt."
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2181,19 +2181,19 @@ msgstr "Geen proefmateriaal"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr "Lesnotities en antwoorden afdrukken"
+msgstr "Lesactiviteiten en antwoorden afdrukken"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.ageKind"
 msgid "No activity of this kind covers these ages. Try another kind."
-msgstr "Er zijn geen activiteiten van dit type voor deze leeftijden. Kies een ander type."
+msgstr "Er zijn geen activiteiten van deze soort voor deze leeftijden. Kies een andere soort."
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
 msgctxt "ui.teach.setup"
 msgid "Setup time in class trials · {minutes} min"
-msgstr "Opsteltijd bij lesproeven · {minutes} min"
+msgstr "Opsteltijd bij tests in de klas · {minutes} min"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2253,7 +2253,7 @@ msgstr "Activiteit en antwoord afdrukken"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.sheet"
 msgid "Print pupil page"
-msgstr "Leerlingblad afdrukken"
+msgstr "Leerlingenpagina afdrukken"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2343,7 +2343,7 @@ msgstr "Voer de activiteiten na elkaar uit. Gebruik zaklampen, telefoons en pola
 #. On the piece and teacher pages.
 msgctxt "ui.teach.minPair"
 msgid "This activity needs a partner. Set at least 2 pupils per group."
-msgstr "Deze activiteit vraagt een partner. Kies ten minste 2 leerlingen per groep."
+msgstr "Voor deze activiteit heb je een partner nodig. Kies ten minste 2 leerlingen per groep."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2379,7 +2379,7 @@ msgstr "Antwoord bekijken"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.prepTime"
 msgid "Times are estimates for the activity. Allow extra time to gather materials."
-msgstr "De tijden zijn schattingen voor de activiteit zelf. Reken extra tijd om het materiaal te verzamelen."
+msgstr "De tijden zijn schattingen voor de activiteit zelf. Trek extra tijd uit om het materiaal te verzamelen."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2427,7 +2427,7 @@ msgstr "Geen resultaten. Verwijder een filter of trek meer tijd uit."
 #. On the piece and teacher pages.
 msgctxt "ui.teach.tours"
 msgid "Who gets the credit?"
-msgstr "Wie verdient de eer?"
+msgstr "Wie krijgt de eer?"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2511,7 +2511,7 @@ msgstr "Sneltoetsen"
 #. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
-msgstr "Zuinige modus"
+msgstr "Spaarstand"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2523,7 +2523,7 @@ msgstr "Het volgende object en het vorige"
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.tab"
 msgid "Move to the next control"
-msgstr "Ga naar het volgende bedieningselement"
+msgstr "Naar de volgende knop gaan"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2543,7 +2543,7 @@ msgstr[1] "{n} objecten"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.hello"
 msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
-msgstr "Een museum van de vele manieren om een beeld te tonen, van klappenbord tot hologram."
+msgstr "Een museum over de vele manieren om een beeld te tonen, van borden met omklappende letters tot hologrammen."
 
 #: interface
 #. The first screen: the door of the museum.
@@ -2591,7 +2591,7 @@ msgstr "Uitgang"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.door"
 msgid "Go to the front door"
-msgstr "Naar de voordeur"
+msgstr "Naar de ingang"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2603,7 +2603,7 @@ msgstr "Terug"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.up"
 msgid "Step up to it"
-msgstr "Stap erheen"
+msgstr "Loop ernaartoe"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2735,7 +2735,7 @@ msgstr "{n} minuten"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "In de spaarstand wacht de zaal tot je erom vraagt, en glijdt er niets."
+msgstr "In de spaarstand verschijnt de zaal pas als je erom vraagt, en zijn er geen glijdende bewegingen."
 
 #: interface
 #. Settings page.
@@ -2753,7 +2753,7 @@ msgstr "Spaarstand uitzetten"
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.press"
 msgid "Press the key you are on"
-msgstr "Druk op de knop waar je bent"
+msgstr "De geselecteerde knop indrukken"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2993,7 +2993,7 @@ msgstr "Opname: {a}{title}{/a}, door {by}, {licence}"
 #. Interface.
 msgctxt "ui.sound.split-flap"
 msgid "The board at 30th Street Station, Philadelphia, turning over"
-msgstr "Het bord in station 30th Street, Philadelphia, terwijl het omslaat"
+msgstr "Het bord in station 30th Street, Philadelphia, terwijl de kleppen omslaan"
 
 #: interface
 #. Interface.
@@ -3695,7 +3695,7 @@ msgstr "Verlaat het bezoek"
 #. Interface.
 msgctxt "ui.visit.note.1"
 msgid "Nothing here makes light. Every character is a pair of real flaps, and the board holds its message with no power at all. What it gives up: it shows only what is printed on its flaps."
-msgstr "Hier maakt niets licht. Elk teken is een paar echte kleppen, en het bord houdt zijn boodschap vast zonder enige stroom. Wat het inlevert: het toont alleen wat er op zijn kleppen gedrukt staat."
+msgstr "Hier maakt niets licht. Elk teken bestaat uit twee echte kleppen, en het bord houdt zijn boodschap vast zonder enige stroom. Wat het inlevert: het toont alleen wat er op zijn kleppen gedrukt staat."
 
 #: interface
 #. Interface.
@@ -3953,7 +3953,7 @@ msgstr "Papier"
 #. Introduction at the top of the page of a hall.
 msgctxt "hall.5.intro"
 msgid "These displays behave like print. They use the light of the room and make none of their own, and most of them keep their picture with the power off. Switch the daylight off to see the cost: in the dark there is nothing to read."
-msgstr "Deze displays gedragen zich als drukwerk. Ze gebruiken het licht van de ruimte en maken zelf geen licht, en de meeste houden hun beeld vast zonder stroom. Zet het daglicht uit om de prijs te zien: in het donker valt er niets te lezen."
+msgstr "Deze displays gedragen zich als drukwerk. Ze gebruiken het licht van de ruimte en maken zelf geen licht, en de meeste houden hun beeld vast zonder stroom. Zet het daglicht uit en je ziet het nadeel: in het donker valt er niets te lezen."
 
 #: hall-6
 #. Name of a hall. It must fit a board on a small phone. At most 16 characters.

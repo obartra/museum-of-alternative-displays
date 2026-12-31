@@ -2437,7 +2437,7 @@ msgstr "De qui és el mèrit?"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.credit"
 msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
-msgstr "Aprofita qualsevol de les dues visites guiades per fer classe. A cada parada, compara el nom de la peanya amb la feina que descriu el guia. Quin nom posaries a la peanya?"
+msgstr "Aprofita qualsevol de les dues visites guiades per fer classe. A cada parada, compara el nom de la peanya amb la feina que descriu la guia. Quin nom posaries a la peanya?"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2547,7 +2547,7 @@ msgstr[1] "{n} peces"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.hello"
 msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
-msgstr "Un museu de les moltes maneres de mostrar una imatge, dels panells de paletes als hologrames."
+msgstr "Un museu sobre les moltes maneres de mostrar una imatge, dels panells de lamel·les als hologrames."
 
 #: interface
 #. The first screen: the door of the museum.
@@ -2571,7 +2571,7 @@ msgstr "Què pots fer aquí"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.find"
 msgid "Find an object"
-msgstr "Troba un objecte"
+msgstr "Busca un objecte"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2613,7 +2613,7 @@ msgstr "Acosta-t'hi"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.back"
 msgid "Step back"
-msgstr "Pas enrere"
+msgstr "Allunya-te'n"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2625,13 +2625,13 @@ msgstr "Torna a l'objecte"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.dark"
 msgid "Make it dark"
-msgstr "Fes-ho fosc"
+msgstr "Apaga la llum"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.light"
 msgid "Make it light"
-msgstr "Fes-ho clar"
+msgstr "Encén la llum"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2649,7 +2649,7 @@ msgstr "Toca'l per girar-lo"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
-msgstr "Qui el va fer, i fonts"
+msgstr "Autoria i fonts"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2661,7 +2661,7 @@ msgstr "Imprimeix"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.ready"
 msgid "Getting it ready"
-msgstr "Preparant-ho"
+msgstr "S'està preparant"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2673,7 +2673,7 @@ msgstr "Pantalla completa"
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
-msgstr "Això és una imatge fixa. Prem Engega el 3D per veure'l moure's."
+msgstr "Això és una imatge fixa. Prem «Engega el 3D» per veure com es mou."
 
 #: interface
 #. One line under the picture of an object.
@@ -2739,25 +2739,25 @@ msgstr "{n} minuts"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "Amb el mode d'estalvi, l'àmbit espera que el demanis i res no llisca."
+msgstr "Amb el mode de baix consum, l'àmbit no apareix fins que el demanes, i la vista canvia de cop, sense lliscar."
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.on"
 msgid "Turn low power on"
-msgstr "Activa el mode d'estalvi"
+msgstr "Activa el mode de baix consum"
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.off"
 msgid "Turn low power off"
-msgstr "Desactiva el mode d'estalvi"
+msgstr "Desactiva el mode de baix consum"
 
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.press"
 msgid "Press the key you are on"
-msgstr "Prem el botó on ets"
+msgstr "Prem el botó seleccionat"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2997,13 +2997,13 @@ msgstr "Gravació: {a}{title}{/a}, de {by}, {licence}"
 #. Interface.
 msgctxt "ui.sound.split-flap"
 msgid "The board at 30th Street Station, Philadelphia, turning over"
-msgstr "El tauler de l'estació de 30th Street, a Filadèlfia, mentre canvia"
+msgstr "El panell de l'estació de 30th Street, a Filadèlfia, mentre canvia"
 
 #: interface
 #. Interface.
 msgctxt "ui.sound.pragotron"
 msgid "One module of a Pragotron board, close up"
-msgstr "Un mòdul d'un tauler Pragotron, de molt a prop"
+msgstr "Un mòdul d'un panell Pragotron, de molt a prop"
 
 #: interface
 #. Interface.
@@ -3231,7 +3231,7 @@ msgstr "Índex de tecnologies de visualització"
 #. The list of all objects.
 msgctxt "ui.depot.says"
 msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
-msgstr "Tots els objectes del museu en una llista. Troba'n un pel nom, pel seu creador, per l'any o per la manera com fa la imatge."
+msgstr "Tots els objectes del museu en una llista. Busca'n un pel nom, per qui el va fer, per l'any o per la manera com forma la imatge."
 
 #: interface
 #. About page.
@@ -3255,7 +3255,7 @@ msgstr "On va començar"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.began.1"
 msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
-msgstr "Aquest museu va començar amb {a}Survey of Alternative Displays{/a}, de Blair Neal, una guia de tecnologies de pantalla per a artistes i dissenyadors que es manté al dia des del 2015."
+msgstr "Aquest museu va començar amb {a}Survey of Alternative Displays{/a}, de Blair Neal, una guia de tecnologies de visualització per a artistes i dissenyadors que es manté al dia des del 2015."
 
 #: interface
 #. About page.
@@ -3285,7 +3285,7 @@ msgstr "Cada data i cada nom d'una fitxa provenen d'una font citada al costat de
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.sourced.2"
 msgid "The labels cite {links} source links: {kinds}."
-msgstr "Les cartel·les citen {links} enllaços a fonts: {kinds}."
+msgstr "Les fitxes citen {links} enllaços a fonts: {kinds}."
 
 #: interface
 #. About page.
@@ -3387,19 +3387,19 @@ msgstr "La vista des dels finestrals"
 #. About page.
 msgctxt "ui.about.view.1"
 msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "La vila que es veu des dels finestrals és un lloc real: Manresa, amb Montserrat al darrere, treta d'un model 3D fet amb mapes i aixecaments públics. La muntanya hi surt el doble de gran de com es veu des d'allà."
+msgstr "La ciutat que es veu des dels finestrals és un lloc real: Manresa, amb Montserrat al darrere, treta d'un model 3D fet amb mapes i aixecaments topogràfics públics. La muntanya hi surt el doble de gran de com es veu des d'allà."
 
 #: interface
 #. The hall in 3D.
 msgctxt "ui.walk.near"
 msgid "Look closer"
-msgstr "Mira-la de prop"
+msgstr "Mira-ho de prop"
 
 #: interface
 #. The hall in 3D.
 msgctxt "ui.walk.vr"
 msgid "Enter with a headset"
-msgstr "Entra-hi amb un casc"
+msgstr "Entra-hi amb un casc de realitat virtual"
 
 #: interface
 #. The hall in 3D.
@@ -3519,7 +3519,7 @@ msgstr "No hi ha res en aquesta adreça"
 #. Language list.
 msgctxt "ui.lang.offline"
 msgid "That language needs a connection the first time it is chosen."
-msgstr "Aquest idioma necessita connexió la primera vegada que es tria."
+msgstr "Aquesta llengua necessita connexió la primera vegada que es tria."
 
 #: interface
 #. Page shown for an address that does not exist. Keep the words in curly brackets as they are.
@@ -3651,7 +3651,7 @@ msgstr "Desa la veu de la guia en aquesta llengua, {mb} MB"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.keep.going"
 msgid "Fetching: {n} of {of}"
-msgstr "Baixant: {n} de {of}"
+msgstr "S'està baixant: {n} de {of}"
 
 #: interface
 #. About page.
@@ -3717,7 +3717,7 @@ msgstr "Aquesta pàgina no fa llum. Manlleva la llum de la sala, com el paper im
 #. Interface.
 msgctxt "ui.visit.end.title"
 msgid "That was three pieces"
-msgstr "Eren tres peces"
+msgstr "Ja has vist les tres peces"
 
 #: interface
 #. Interface.
@@ -3741,7 +3741,7 @@ msgstr "Llicència"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.licence.1"
 msgid "The museum's own texts and models are by {name}. They may be shared and adapted under {a}Creative Commons Attribution-ShareAlike 4.0{/a}. Credit {name} and the Museum of Alternative Displays with a link, say what you changed, and share your version under the same licence."
-msgstr "Els textos i els models propis del museu són de {name}. Es poden compartir i adaptar sota la llicència {a}Creative Commons Reconeixement-CompartirIgual 4.0{/a}. Cal citar {name} i el Museum of Alternative Displays amb un enllaç, dir què s'ha canviat i compartir la versió nova amb la mateixa llicència."
+msgstr "Els textos i els models propis del museu són de {name}. Es poden compartir i adaptar sota la llicència {a}Creative Commons Reconeixement-CompartirIgual 4.0{/a}. Cal citar {name} i el Museu de Pantalles Alternatives amb un enllaç, dir què s'ha canviat i compartir la versió nova amb la mateixa llicència."
 
 #: interface
 #. About page.

@@ -1959,7 +1959,7 @@ msgstr "Сначала предположите"
 #. Discussion with two defensible positions. Leave the question open.
 msgctxt "ui.class.argue"
 msgid "Argue it"
-msgstr "Обоснуйте"
+msgstr "Поспорьте"
 
 #: interface
 #. Calculation. Keep units, figures and assumptions.
@@ -2085,7 +2085,7 @@ msgstr "Большинство заданий подходит для учени
 #. On the piece and teacher pages.
 msgctxt "ui.teach.trial"
 msgid "Teacher preview. The desk activities still need testing. Try the setup yourself before using it with pupils."
-msgstr "Предварительный просмотр для учителей. Опыты за партой ещё предстоит проверить. Опробуйте установку сами перед занятием с учениками."
+msgstr "Предварительная версия для учителей. Опыты за партой ещё предстоит проверить. Опробуйте установку сами перед занятием с учениками."
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2295,7 +2295,7 @@ msgstr "Убрать"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.empty"
 msgid "Add desk activities from their previews to make a single checklist."
-msgstr "Добавляйте опыты за столом из окна просмотра задания, чтобы составить общий список материалов."
+msgstr "Добавляйте опыты за партой из окна просмотра задания, чтобы составить общий список материалов."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2325,7 +2325,7 @@ msgstr "Сколько групп нужно обеспечить"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.demo"
 msgid "1 teacher demonstration"
-msgstr "1 показ учителя"
+msgstr "1 демонстрация учителем"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2433,7 +2433,7 @@ msgstr "Кому принадлежит заслуга?"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.credit"
 msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
-msgstr "Проведите урок по любой из двух экскурсий. На каждой остановке сравните имя на стенде с работой, о которой рассказывает экскурсовод. Чьё имя вы поместили бы на стенд?"
+msgstr "Проведите урок по любой из двух экскурсий. На каждой остановке сравните имя на табличке с работой, о которой рассказывает гид. Чьё имя вы поместили бы на табличку?"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2451,7 +2451,7 @@ msgstr "Музей альтернативных дисплеев"
 #. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
-msgstr "Музей технологий отображения, от перекидного табло до голограммы. Поверните каждый экспонат и посмотрите, как он создает изображение."
+msgstr "Музей технологий отображения, от перекидного табло до голограммы. Поверните каждый экспонат и посмотрите, как он создаёт изображение."
 
 #: interface
 #. Name and description of the site.
@@ -2511,13 +2511,13 @@ msgstr "Сочетания клавиш"
 #. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
-msgstr "Экономный режим"
+msgstr "Режим экономии"
 
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
 msgid "The next object, and the one before"
-msgstr "Следующий предмет и предыдущий"
+msgstr "Следующий экспонат и предыдущий"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2550,13 +2550,13 @@ msgstr "Музей множества способов показать изоб
 #. The first screen: the door of the museum.
 msgctxt "ui.door.in"
 msgid "Come in"
-msgstr "Войти"
+msgstr "Войти в музей"
 
 #: interface
 #. The first screen: the door of the museum.
 msgctxt "ui.door.picture"
 msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
-msgstr "Первый зал музея: предметы на бетонных блоках у высоких окон и проходы в следующие залы."
+msgstr "Первый зал музея: экспонаты на бетонных блоках у высоких окон и проходы в следующие залы."
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2568,7 +2568,7 @@ msgstr "Что здесь можно сделать"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.find"
 msgid "Find an object"
-msgstr "Найти предмет"
+msgstr "Найти экспонат"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2616,25 +2616,25 @@ msgstr "Отойти назад"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.return"
 msgid "Go back to the object"
-msgstr "Вернуться к предмету"
+msgstr "Вернуться к экспонату"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.dark"
 msgid "Make it dark"
-msgstr "Сделать темно"
+msgstr "Выключить свет"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.light"
 msgid "Make it light"
-msgstr "Сделать светло"
+msgstr "Включить свет"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.next"
 msgid "Next object"
-msgstr "Следующий предмет"
+msgstr "Следующий экспонат"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2646,7 +2646,7 @@ msgstr "Коснитесь, чтобы повернуть"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
-msgstr "Кто это сделал и источники"
+msgstr "Авторы и источники"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2658,7 +2658,7 @@ msgstr "Печать"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.ready"
 msgid "Getting it ready"
-msgstr "Готовим"
+msgstr "Идёт подготовка"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2694,13 +2694,13 @@ msgstr "В темноте видно лучше."
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.type"
 msgid "Type a name"
-msgstr "Введите название"
+msgstr "Введите название или имя"
 
 #: interface
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
-msgstr "Ничего с таким названием нет. Попробуйте слово короче."
+msgstr "Ничего не найдено. Попробуйте ввести слово короче."
 
 #: interface
 #. About page.
@@ -2736,7 +2736,7 @@ msgstr "{n} мин"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "В режиме экономии зал ждёт, пока вы его не включите, и ничего не скользит."
+msgstr "В режиме экономии зал в 3D запускается только по вашей команде, а плавные перемещения отключены."
 
 #: interface
 #. Settings page.
@@ -2760,7 +2760,7 @@ msgstr "Нажать выбранную кнопку"
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
 msgid "Turn the object"
-msgstr "Повернуть предмет"
+msgstr "Повернуть экспонат"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -3006,7 +3006,7 @@ msgstr "Один модуль табло Pragotron, вблизи"
 #. Interface.
 msgctxt "ui.sound.crt-on"
 msgid "A television switched on, with the whistle of its lines"
-msgstr "Телевизор включается, со свистом своих строк"
+msgstr "Включение телевизора, слышен свист строчной развёртки"
 
 #: interface
 #. Interface.
@@ -3018,7 +3018,7 @@ msgstr "Компьютерный монитор включается, разма
 #. Interface.
 msgctxt "ui.sound.view-master"
 msgid "The lever of a View-Master, pressed again and again"
-msgstr "Рычаг View-Master, нажатый снова и снова"
+msgstr "Рычажок View-Master, который нажимают снова и снова"
 
 #: interface
 #. Headings among the words of an object.
@@ -3078,7 +3078,7 @@ msgstr "Все люди коллекции"
 #. People page. Keep the words in curly brackets as they are.
 msgctxt "ui.people.portrait"
 msgid "Drawing after {by}. {licence}"
-msgstr "Рисунок по изображению: {by}. {licence}"
+msgstr "Рисунок по изображению, автор: {by}. {licence}"
 
 #: interface
 #. People page. Keep the words in curly brackets as they are.
@@ -3096,7 +3096,7 @@ msgstr "Этюд по фотографиям, которые опубликов�
 #. About page.
 msgctxt "ui.about.portraits"
 msgid "The portraits are pen drawings made with an AI image model, and the line beside each says which of two kinds it is. A drawing after a picture follows a photograph or an earlier portrait that is in the public domain or under an open licence, and is offered on the same terms. A study is for a person whose photographs all belong to somebody. It takes the face from photographs published by those named beside it, the pose and the clothing are the drawing's own, and none of those photographs is shown here. All are interpretations, not archive pictures."
-msgstr "Портреты представляют собой рисунки пером, созданные моделью ИИ для изображений, и строка рядом с каждым указывает, к какому из двух видов он относится. Рисунок по изображению повторяет фотографию или более ранний портрет, находящийся в общественном достоянии или под открытой лицензией, и предлагается на тех же условиях. Этюд делается для человека, все фотографии которого кому-то принадлежат. Лицо в нем взято с фотографий, опубликованных теми, кто назван рядом, поза и одежда придуманы для рисунка, и ни одна из этих фотографий здесь не показана. Все портреты это интерпретации, а не архивные снимки."
+msgstr "Портреты представляют собой рисунки пером, созданные моделью ИИ для изображений, и строка рядом с каждым указывает, к какому из двух видов он относится. Рисунок по изображению повторяет фотографию или более ранний портрет, находящийся в общественном достоянии или под открытой лицензией, и предлагается на тех же условиях. Этюд делается для человека, все фотографии которого кому-то принадлежат. Лицо в нём взято с фотографий, опубликованных теми, кто назван рядом, поза и одежда придуманы для рисунка, и ни одна из этих фотографий здесь не показана. Все портреты представляют собой интерпретации, а не архивные снимки."
 
 #: interface
 #. Headings among the words of an object. Keep the words in curly brackets as they are.
@@ -3228,7 +3228,7 @@ msgstr "Указатель технологий отображения"
 #. The list of all objects.
 msgctxt "ui.depot.says"
 msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
-msgstr "Все предметы музея в одном списке. Найдите нужный по названию, автору, году или способу создания изображения."
+msgstr "Все экспонаты музея в одном списке. Найдите нужный по названию, автору, году или способу создания изображения."
 
 #: interface
 #. About page.
@@ -3264,7 +3264,7 @@ msgstr "Что считается экспонатом"
 #. About page.
 msgctxt "ui.about.piece.1"
 msgid "A piece is a principle: one physical way of putting a picture in front of an eye. It is never a product. A product is named only when it was the first of its kind or is the example everyone means."
-msgstr "Экспонат представляет собой принцип: один физический способ поставить изображение перед глазом. Экспонат никогда не бывает продуктом. Продукт назван, только если он был первым в своем роде или это тот образец, который все имеют в виду."
+msgstr "Экспонат представляет собой принцип: один физический способ показать глазу изображение. Это никогда не конкретное изделие. Изделие названо, только если оно было первым в своём роде или если именно его все имеют в виду как образец."
 
 #: interface
 #. About page.
@@ -3390,19 +3390,19 @@ msgstr "Город за окнами настоящий: это Манреса, 
 #. The hall in 3D.
 msgctxt "ui.walk.near"
 msgid "Look closer"
-msgstr "Крупнее"
+msgstr "Посмотреть вблизи"
 
 #: interface
 #. The hall in 3D.
 msgctxt "ui.walk.vr"
 msgid "Enter with a headset"
-msgstr "Войти в гарнитуре"
+msgstr "Войти в VR-гарнитуре"
 
 #: interface
 #. The hall in 3D.
 msgctxt "ui.walk.vr.fail"
 msgid "The headset did not start."
-msgstr "Гарнитура не запустилась."
+msgstr "VR-гарнитура не запустилась."
 
 #: interface
 #. A trail is a route through the halls.
@@ -3582,7 +3582,7 @@ msgstr "С {born} по {died}"
 #. Interface. Keep the words in curly brackets as they are.
 msgctxt "ui.person.born"
 msgid "Born {born}"
-msgstr "Дата рождения: {born}"
+msgstr "Год рождения: {born}"
 
 #: interface
 #. Interface. Keep the words in curly brackets as they are.
@@ -3654,7 +3654,7 @@ msgstr "Загрузка: {n} из {of}"
 #. About page.
 msgctxt "ui.about.keep.pictures.done"
 msgid "Every picture is on this device."
-msgstr "Все изображения на этом устройстве."
+msgstr "Все изображения сохранены на этом устройстве."
 
 #: interface
 #. About page.
@@ -3690,7 +3690,7 @@ msgstr "Короткий визит, {n} из {of}"
 #. Interface.
 msgctxt "ui.visit.leave"
 msgid "Leave the visit"
-msgstr "Выйти из визита"
+msgstr "Завершить визит"
 
 #: interface
 #. Interface.
@@ -3708,7 +3708,7 @@ msgstr "Здесь каждая точка излучает собственны
 #. Interface.
 msgctxt "ui.visit.note.3"
 msgid "This page makes no light. It borrows the light of the room, like print, and uses power only to change the page. Switch the daylight off: the page is still there, but you cannot read it."
-msgstr "Эта страница не излучает свет. Она берет взаймы свет помещения, как печать, и тратит энергию только на смену страницы. Выключите дневной свет: страница никуда не делась, но прочитать ее нельзя."
+msgstr "Эта страница не излучает свет. Она берёт взаймы свет помещения, как книжная страница, и тратит энергию только на смену страницы. Выключите дневной свет: страница никуда не делась, но прочитать её нельзя."
 
 #: interface
 #. Interface.
@@ -3798,7 +3798,7 @@ msgstr "Излучает собственный свет"
 #. How a piece makes its picture. Shown in the table of facts and in the index.
 msgctxt "principle.gates"
 msgid "Shapes light from the sun, a lamp or a laser"
-msgstr "Модулирует свет солнца, лампы или лазера"
+msgstr "Управляет светом солнца, лампы или лазера"
 
 #: interface
 #. How a piece makes its picture. Shown in the table of facts and in the index.
@@ -3906,7 +3906,7 @@ msgstr "Механика"
 #. Introduction at the top of the page of a hall.
 msgctxt "hall.1.intro"
 msgid "Here a pixel is an object that you could pick up. Every piece in this hall makes its picture by moving real things: flaps, discs, pins, tiles and drones."
-msgstr "Здесь пиксель это предмет, который можно взять в руки. Каждый экспонат этого зала создает изображение, двигая настоящие вещи: пластинки, диски, штифты, плитки и дроны."
+msgstr "Здесь пикселем служит предмет, который можно взять в руки. Каждый экспонат этого зала создаёт изображение, двигая настоящие вещи: пластинки, диски, штифты, плитки и дроны."
 
 #: hall-2
 #. Name of a hall. It must fit a board on a small phone. At most 16 characters.
@@ -3954,7 +3954,7 @@ msgstr "Бумага"
 #. Introduction at the top of the page of a hall.
 msgctxt "hall.5.intro"
 msgid "These displays behave like print. They use the light of the room and make none of their own, and most of them keep their picture with the power off. Switch the daylight off to see the cost: in the dark there is nothing to read."
-msgstr "Эти дисплеи ведут себя как печать. Они используют свет помещения и не излучают своего, а большинство из них сохраняет изображение без питания. Выключите дневной свет, чтобы увидеть цену: в темноте читать нечего."
+msgstr "Эти дисплеи ведут себя как печатная страница. Они используют свет помещения и не излучают своего, а большинство из них сохраняет изображение без питания. Выключите дневной свет, чтобы увидеть цену: в темноте читать нечего."
 
 #: hall-6
 #. Name of a hall. It must fit a board on a small phone. At most 16 characters.
@@ -13614,13 +13614,13 @@ msgstr "Кадрировано, изменен размер"
 #. What was done to an archive picture or film before it was put on the site.
 msgctxt "changes.6"
 msgid "Cropped, turned upright, resized"
-msgstr "Кадрировано, выпрямлено, изменен размер"
+msgstr "Кадрировано, повёрнуто в правильное положение, изменён размер"
 
 #: archive
 #. What was done to an archive picture or film before it was put on the site.
 msgctxt "changes.7"
 msgid "Cropped, marks from the rest of the sheet painted out, turned upright, resized"
-msgstr "Кадрировано, пометки с остальной части листа закрашены, выпрямлено, изменен размер"
+msgstr "Кадрировано, пометки с остальной части листа закрашены, повёрнуто в правильное положение, изменён размер"
 
 #: archive
 #. A year standing alone under an archive picture, as in "1930". Most languages leave it as it is, and some add a word to it. Keep the words in curly brackets as they are.
