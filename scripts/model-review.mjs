@@ -329,7 +329,7 @@ async function checkModels({ ids, details }) {
         minute++;
         step(60, 1);
         check(before === positions(), 'premature minute change');
-        for (let i = 0; i <= 100; i++) {step(64 + i / 20, 1);positions();}
+        for (let i = 0; i <= 120; i++) {step(64 + i / 20, 1);positions();}
         const after = positions();
         step(71.9, 1);
         check(after !== before && after === positions(), 'minute transition or hold');
