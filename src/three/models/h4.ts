@@ -1123,7 +1123,7 @@ export function switchableGlass(): Built {
         face.tex.needsUpdate = true;
       }
     },
-  }, { cells: 38 }), 1);
+  }, { cells: 38 }), 1, plinthOf('switchable-glass'));
 }
 
 /**

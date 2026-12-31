@@ -74,7 +74,7 @@ export const h3: Piece[] = [
     ],
     good: ['Works from deep cold to the heat of an engine compartment', 'Is sharp, fast and readable at any angle', 'Lasts for decades', 'Can be made transparent'],
     bad: ['Shows one colour only, in practice', 'Needs a high voltage to drive it', 'Is dimmer and costlier than the liquid crystal panels that took over its markets'],
-    look: 'The model is an instrument panel, complete with its frame. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off.',
+    look: 'The model is the bare panel, as it is sold to the makers of instruments. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off.',
     sources: [wiki('Electroluminescent_display', 'Electroluminescent display'), wiki('Electroluminescence'), wiki('History_of_display_technology', 'History of display technology'), src('archive', '50 Years of SID Symposia: Nurturing Progress in EL and OLED Technologies, Society for Information Display', 'https://sid.org/Portals/sid/Files/DisplayHistory/EL-OLED_History.pdf'), src('paper', 'Takeda and others, Inherent Memory Effects in ZnS:Mn Thin-Film EL Devices, Conference on Solid State Devices, Sharp Central Research Laboratory (1974)', 'https://doi.org/10.7567/SSDM.1974.A3-4')],
   },
   {

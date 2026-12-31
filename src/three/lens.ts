@@ -1,7 +1,8 @@
 import { G, M, THREE, footprint, screen, type Built, type Env, type V3 } from './kit';
 import type { PartName } from '../words';
 import { craft, dress, fuse, type Craft } from './craft';
-import { framed, lightPlates, partPlate, placed, plate } from './scale';
+import { LENS } from './plinths';
+import { framed, layInSight, lightPlates, partPlate, placed, plate } from './scale';
 
 /**
  * The magnifying lens: a small thing at its real size, and a glass in which it is seen enlarged. There is one stand for
@@ -156,7 +157,22 @@ export function under(b: Built, o: Under): Built {
   glass.userData.noShadow = true;
   const named = o.part && partPlate(o.part.name, o.part.times, SAID, true), tag = o.part ? named?.mesh : plate(`×${o.times}`, SAID, true), own = o.part ? undefined : plate('1:1', 0.08, true);
   /** To the right, in front of the rod. A long word is made smaller to keep it on the top of the block. */
-  const lay = () => { if (!tag) return; const w = named ? named.wide() : footprint(tag).getSize(new THREE.Vector3()).x, s = Math.min(1, 0.46 / w); tag.scale.set(named ? w * s : s, s, s); tag.position.set(0.6 - (w * s) / 2, 0, 0.68); };
+  const bare = tag && !named ? footprint(tag).getSize(new THREE.Vector3()).x : 0;
+  const lay = () => {
+    if (!tag) return;
+    const w = named ? named.wide() : bare, s = Math.min(1, 0.46 / w);
+    tag.scale.set(named ? w * s : s, s, s); tag.position.set(0.6 - (w * s) / 2, 0, 0.68);
+    // for whoever has gone through the glass it lies where that one can read it, and it goes there meanwhile
+    if (!met) return;
+    if (met.w !== w) {
+      // a long word beside a wide model: one stands a little further back
+      const near = itself.zoom; for (const back of [1, 0.92, 0.85, 0.78]) { met.zoom = near * back; if (layInSight(tag, met.box, met, LENS)) break; }
+      if (met.w < 0) itself.zoom = met.zoom!;
+      met = { ...met, w, x: tag.position.x, z: tag.position.z, k: tag.scale.y / s }; tag.scale.set(named ? w * s : s, s, s); tag.position.set(0.6 - (w * s) / 2, 0, 0.68);
+    }
+    tag.scale.multiplyScalar(1 + (met.k - 1) * gone); tag.position.x += (met.x - tag.position.x) * gone; tag.position.z += (met.z - tag.position.z) * gone;
+  };
+  let met: (Pick<Built, 'view' | 'zoom' | 'aimLift' | 'narrow'> & { box: THREE.Box3; w: number; x: number; z: number; k: number }) | undefined, gone = 0;
   if (tag) { lay(); tag.userData.noShadow = true; turning.add(tag); }
   // the ring hangs on the rods, over the thing and in front of it
   glass.rotation.x = -g.tip; hangs.add(frame, glass); hangs.position.z = g.z;
@@ -177,7 +193,7 @@ export function under(b: Built, o: Under): Built {
   b.root.traverse((q) => { for (const m of [(q as THREE.Mesh).material ?? []].flat() as THREE.Material[]) if (m.blending === THREE.AdditiveBlending) Object.assign(m, { blending: THREE.CustomBlending, blendSrc: m.premultipliedAlpha ? THREE.OneFactor : THREE.SrcAlphaFactor, blendDst: THREE.OneFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }); });
   // by itself it stands on the block. Its places to look from are those of the model as it stands there
   image.position.y = stands; root.updateMatrixWorld(true);
-  const views = placed(b.views, b.root);
+  const views = placed(b.views, b.root), alone = footprint(b.root);
   image.position.y = 0.6; root.updateMatrixWorld(true);
   /** Show the model in the lens alone, or by itself without it. */
   const lensed = (on: boolean) => { image.visible = !on; back.visible = on; image.traverse((q) => { if (!(q as THREE.Light).isLight) q.layers.set(on ? LAYER : 0); }); };
@@ -242,6 +258,7 @@ export function under(b: Built, o: Under): Built {
     const now = performance.now(), dt = Math.max(0, Math.min(0.1, env.t - then), Math.min(0.1, (now - told) / 1000)); then = env.t; told = now;
     through = aside ? 1 : close ? 0 : THREE.MathUtils.clamp(through + (going ? dt : -dt) / 0.8, 0, 1);
     const e = THREE.MathUtils.smoothstep(through, 0, 1), past = e > 0.94;
+    if (gone !== e) { gone = e; lay(); }
     if (past !== image.visible) lensed(!past);
     env.camera.getWorldPosition(eyeAt); root.worldToLocal(eye.copy(eyeAt));
     hangs.position.lerpVectors(hung, eye, e); stand.position.y = -POST.high * 1.1 * Math.min(1, e * 1.7);
@@ -259,7 +276,7 @@ export function under(b: Built, o: Under): Built {
   const size = footprint(b.root).getSize(new THREE.Vector3()), whole = { view: [0, 7] as [number, number], zoom: 1.12, aimLift: 0.13, narrow: 1.28, nearest: undefined as number | undefined };
   const itself = { view: b.view, narrow: undefined, nearest: 0.3, ...framed(Math.max(size.x, size.z * 0.8), size.y, 0, 2.6) };
   const out: Built = { ...b, root, metres: true, update, views, ...whole };
-  out.approach = (on) => { going = on; Object.assign(out, on ? itself : whole); };
+  out.approach = (on) => { if (on && !met) { met = { ...itself, box: alone, w: -1, x: 0, z: 0, k: 1 }; lay(); } going = on; Object.assign(out, on ? itself : whole); };
   return out;
 }
 

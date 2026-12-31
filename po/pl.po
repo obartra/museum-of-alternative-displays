@@ -3311,8 +3311,8 @@ msgstr "Niektóre eksponaty mają też pasek Z archiwum. Są w nim prawdziwe fot
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "Modele są uproszczone. Mała tabliczka podaje wielkość większości z nich: 1:1 to wielkość naturalna, 1:5 to jej jedna piąta, a ×10 przed soczewką oznacza dziesięć razy większy. Jeśli przed liczbą stoi słowo, liczba dotyczy tylko tej części. Czerwona postać to człowiek o wzroście 1,70 metra. Cztery pomieszczenia, do których można wejść, mają naturalną wielkość. Każdy inny model bez tabliczki nie zachowuje skali. Gdy model jest spowolniony, tekst o tym mówi."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "Modele są uproszczone. Mała tabliczka podaje wielkość większości z nich: 1:1 to wielkość naturalna, 1:5 to jej jedna piąta, a ×10 przed soczewką oznacza dziesięć razy większy. Jeśli przed liczbą stoi słowo, liczba dotyczy tylko tej części. Cztery pomieszczenia, do których można wejść, mają naturalną wielkość. Każdy inny model bez tabliczki nie zachowuje skali. Gdy model jest spowolniony, tekst o tym mówi."
 
 #: interface
 #. About page.
@@ -4943,8 +4943,8 @@ msgstr "Lot na jednej baterii trwa tylko minuty, a flota wymaga konserwacji"
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
-msgstr "Stoi tu jedna maszyna latająca naturalnej wielkości, a obok cały pokaz jako mały model: siatka startowa na polu i 300 maszyn. Piszą godzinę wewnątrz pierścienia, a potem przegrupowują się w obracający się glob. W modelu każda maszyna jest punktem światła. W prawdziwym pokazie każde światło wisi pod maszyną taką jak ta duża, z czterema wirnikami. Potem wyłącz światło dzienne i wyjrzyj przez okna: tam lata sam pokaz."
+msgid "Six aircraft wait here at their real size, each on its numbered mark, as they stand before a show. Each has four rotors and carries one light. Then switch the daylight off and look out of the windows: the show flies there. In it 300 aircraft write the time inside a ring, then regroup into a turning globe."
+msgstr "Czeka tu sześć maszyn latających naturalnej wielkości, każda na swoim numerowanym znaku, tak jak stoją przed pokazem. Każda ma cztery wirniki i niesie jedno światło. Potem wyłącz światło dzienne i wyjrzyj przez okna: tam lata pokaz. Bierze w nim udział 300 maszyn, które piszą godzinę wewnątrz pierścienia, a potem przegrupowują się w obracający się glob."
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -4979,8 +4979,8 @@ msgstr "Stań na polu"
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
 msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "Każdy punkt światła to maszyna latająca na własnej zaplanowanej trasie. Piszą godzinę, a potem przegrupowują się w glob."
+msgid "Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route."
+msgstr "Kucnij za czekającymi maszynami. Po zmroku każdy punkt światła nad miastem to maszyna latająca na własnej zaplanowanej trasie."
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7565,8 +7565,8 @@ msgstr "Jest ciemniejszy i droższy od paneli ciekłokrystalicznych, które prze
 #: hall-3/thin-film-el
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.thin-film-el.look"
-msgid "The model is an instrument panel, complete with its frame. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
-msgstr "Model to panel przyrządów razem z ramą. Przyjrzyj się barwie wyświetlacza. Nie daje jej żaden filtr: to światło, które wysyła mangan w siarczku cynku."
+msgid "The model is the bare panel, as it is sold to the makers of instruments. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
+msgstr "Model to sam panel, taki, jaki kupują producenci przyrządów. Przyjrzyj się barwie wyświetlacza. Nie daje jej żaden filtr: to światło, które wysyła mangan w siarczku cynku."
 
 #: hall-3/thin-film-el
 #. A short story about the piece, under the heading Worth knowing.

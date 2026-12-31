@@ -105,7 +105,7 @@ export const h1: Piece[] = [
     ],
     good: ['Makes a picture hundreds of metres across with no screen and no structure', 'Is three-dimensional and visible from a whole city', 'Is quieter and cleaner than fireworks, which it has started to replace'],
     bad: ['Has very few pixels: the record show had 10,197', 'Rain and strong wind cancel the show', 'Flies for only minutes on each battery, and the fleet needs maintenance'],
-    look: 'One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there.',
+    look: 'Six aircraft wait here at their real size, each on its numbered mark, as they stand before a show. Each has four rotors and carries one light. Then switch the daylight off and look out of the windows: the show flies there. In it 300 aircraft write the time inside a ring, then regroup into a turning globe.',
     sources: [wiki('Drone_art', 'Drone art'), src('press', 'KMel Robotics Uses Vicon System for Live Robotic Light Show, Computer Graphics World (2012)', 'https://cgw.com/Press-Center/Web-Exclusives/2012/KMel-Robotics-Uses-Vicon-System-for-Live-Robotic.aspx'), src('maker', 'Meet your creator (2012), Memo Akten', 'https://www.memo.tv/?p=73172'), src('lab', 'Drone 100: A World Record with 100 Points, Ars Electronica', 'https://ars.electronica.art/aeblog/?p=20615')],
   },
   {

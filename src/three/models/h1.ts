@@ -1456,6 +1456,8 @@ export function ferrofluidDisplay(): Built {
   // hours over minutes
   const read = (text: string) => { const over = figures(text.slice(0, 2)), under = figures(text.slice(3)); return (c: number, r: number) => (r < 7 ? over.on(c - 2, r) : r > 8 && under.on(c - 2, r - 9)); };
   let cycle = -1, a = read(now().hhmm), b = a;
+  // so many places are left empty behind the old picture. Without them the end of the new one stands beside the start of the old, and 23:49 reads 32:94 on the way
+  const GAP = 9, ALL = C + GAP;
   // the patent's largest droplets are 2.5 mm
   return underItself({
     root, inDark: 'vanishes', view: [18, 8],
@@ -1463,7 +1465,7 @@ export function ferrofluidDisplay(): Built {
     update: ({ t }) => {
       const k = Math.floor(t / 12), phase = t % 12;
       if (k !== cycle) { a = b; b = read(now().hhmm); if (cycle < 0) a = b; cycle = k; }
-      const n = Math.min(C, Math.max(0, (phase - 4) * C / 5)), shift = Math.floor(n), f = n - shift;
+      const n = Math.min(ALL, Math.max(0, (phase - 4) * ALL / 6)), shift = Math.floor(n), f = n - shift;
       // one turn of the magnet to each place, clockwise as the patent has it
       magnet.rotation.z = -2 * Math.PI * f;
       // The field lies from pole to pole. Every drop is drawn out along it and turns with it, most while it crosses from
@@ -1471,8 +1473,8 @@ export function ferrofluidDisplay(): Built {
       const field = magnet.rotation.z, pull = Math.sin(f * Math.PI), tall = 1.1 + 0.42 * pull, slim = 1 / Math.sqrt(tall), dip = -0.008 * Math.sin(f * Math.PI * 2);
       let j = 0;
       for (let r = 0; r < R; r++) for (let c = -1; c < C; c++) {
-        if (c < 0 && (shift >= C || f === 0)) continue;
-        const from = c - shift, on = from >= 0 ? a(from, r) : b(C + from, r);
+        if (c < 0 && (shift >= ALL || f === 0)) continue;
+        const from = c - shift, on = from >= 0 ? a(from, r) : from < -GAP && b(ALL + from, r);
         if (!on) continue;
         const x = xAt(c + f), y = yAt(r) + dip;
         drops.put(j, x, y, 0.066, 0, 0, field, slim, tall, 0.49);
@@ -1482,7 +1484,7 @@ export function ferrofluidDisplay(): Built {
       const shown = j;
       // those that have left a row go home round the edge, half of them over the top and half below
       for (let i = 0; i < BACKS; i++) {
-        const u = ((i + (i % 2) * 0.5) / BACKS + (k + n / C) * 0.75) % 1, p = loop(i % 2 ? 0.02 + u * 0.46 : 0.98 - u * 0.46);
+        const u = ((i + (i % 2) * 0.5) / BACKS + (k + n / ALL) * 0.75) % 1, p = loop(i % 2 ? 0.02 + u * 0.46 : 0.98 - u * 0.46);
         drops.put(j++, p.x + p.nx * 0.03, p.y + p.ny * 0.03, 0.064, 0, 0, field, 0.6, 1, 0.5);
       }
       for (let i = 0; i < STORE; i++) {

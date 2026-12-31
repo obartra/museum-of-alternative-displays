@@ -3314,8 +3314,8 @@ msgstr "一部の展示品には「アーカイブから」という欄もあり
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "モデルは簡略化してあります。多くには大きさを示す小さな札が付いています。1:1は実物大、1:5は実物の5分の1、レンズの前の×10は10倍の大きさです。数字の前に言葉があるときは、その部分だけの倍率です。赤い人形は身長1.70メートルの人を表します。中に入れる四つの部屋は実物大です。それ以外の札のないモデルは縮尺が正確ではありません。遅くしてある場合は、本文にそう書いています。"
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "モデルは簡略化してあります。多くには大きさを示す小さな札が付いています。1:1は実物大、1:5は実物の5分の1、レンズの前の×10は10倍の大きさです。数字の前に言葉があるときは、その部分だけの倍率です。中に入れる四つの部屋は実物大です。それ以外の札のないモデルは縮尺が正確ではありません。遅くしてある場合は、本文にそう書いています。"
 
 #: interface
 #. About page.
@@ -4946,8 +4946,8 @@ msgstr "一回の充電で飛べるのは数分だけで、機体の群れには
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
-msgstr "ここには実物大の機体が一機あり、その横にショー全体の小さな模型があります。野原に並んだ離陸用の格子と、300機の機体です。機体は輪の中に時刻を描き、それから回る地球の形に並び替わります。模型の中では、機体は一つひとつが光の点です。本物のショーでは、どの光も、大きい機体と同じ、回転翼が四つある機体の下に付いています。それから日光を消して、窓の外を見てください。そこを本物の大きさのショーが飛んでいます。"
+msgid "Six aircraft wait here at their real size, each on its numbered mark, as they stand before a show. Each has four rotors and carries one light. Then switch the daylight off and look out of the windows: the show flies there. In it 300 aircraft write the time inside a ring, then regroup into a turning globe."
+msgstr "ここには実物大の機体が六機、ショーの前と同じように、それぞれ番号の付いた印の上で待っています。どの機体にも回転翼が四つあり、光を一つ持っています。それから日光を消して、窓の外を見てください。そこをショーが飛んでいます。300機の機体が輪の中に時刻を描き、それから回る地球の形に並び替わります。"
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -4982,8 +4982,8 @@ msgstr "野原に立つ"
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
 msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "光の点はどれも、自分用の経路を飛ぶ機体です。時刻を描き、それから地球の形に並び替わります。"
+msgid "Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route."
+msgstr "待っている機体の後ろにしゃがんでください。暗くなると、町の上の光の点はどれも、自分用の経路を飛ぶ機体です。"
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7568,8 +7568,8 @@ msgstr "その市場を奪った液晶パネルより暗く、高価"
 #: hall-3/thin-film-el
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.thin-film-el.look"
-msgid "The model is an instrument panel, complete with its frame. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
-msgstr "モデルは、枠までそろった計器のパネルです。表示の色を見てください。フィルターの色ではありません。硫化亜鉛の中のマンガンが出す光そのものです。"
+msgid "The model is the bare panel, as it is sold to the makers of instruments. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
+msgstr "モデルは、計器メーカーに売られるときのままの、むき出しのパネルです。表示の色を見てください。フィルターの色ではありません。硫化亜鉛の中のマンガンが出す光そのものです。"
 
 #: hall-3/thin-film-el
 #. A short story about the piece, under the heading Worth knowing.

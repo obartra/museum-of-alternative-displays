@@ -3314,8 +3314,8 @@ msgstr "일부 전시품에는 아카이브에서라는 띠도 있습니다. 여
 #: interface
 #. About page.
 msgctxt "ui.about.pictures.2"
-msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
-msgstr "모델은 단순화했습니다. 대부분은 작은 명판에 크기가 적혀 있습니다. 1:1은 실제 크기, 1:5는 그 5분의 1이고, 렌즈 앞의 ×10은 열 배 크다는 뜻입니다. 숫자 앞에 낱말이 있으면 그 부분에만 해당하는 배율입니다. 빨간 인물은 키 1.70미터인 사람을 나타냅니다. 들어갈 수 있는 방 네 개는 실제 크기입니다. 그 밖에 명판이 없는 모델은 축척이 맞지 않습니다. 모델을 느리게 한 경우에는 글에서 밝혔습니다."
+msgid "The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so."
+msgstr "모델은 단순화했습니다. 대부분은 작은 명판에 크기가 적혀 있습니다. 1:1은 실제 크기, 1:5는 그 5분의 1이고, 렌즈 앞의 ×10은 열 배 크다는 뜻입니다. 숫자 앞에 낱말이 있으면 그 부분에만 해당하는 배율입니다. 들어갈 수 있는 방 네 개는 실제 크기입니다. 그 밖에 명판이 없는 모델은 축척이 맞지 않습니다. 모델을 느리게 한 경우에는 글에서 밝혔습니다."
 
 #: interface
 #. About page.
@@ -4946,8 +4946,8 @@ msgstr "배터리 하나로 몇 분밖에 날지 못하고, 기체들을 정비�
 #: hall-1/drone-show
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.drone-show.look"
-msgid "One aircraft stands here at its real size, and beside it the whole show as a small model: a take-off grid on a field and 300 aircraft. They write the time inside a ring, then regroup into a turning globe. In the model each aircraft is a point of light. In the real show each light hangs under an aircraft like the large one, with four rotors. Then switch the daylight off and look out of the windows: the show itself flies there."
-msgstr "여기에는 실물 크기의 비행체 한 대가 있고, 그 옆에 쇼 전체가 작은 모형으로 있습니다. 들판 위의 이륙용 격자와 비행체 300대입니다. 비행체들은 고리 안에 시각을 쓰고, 이어서 도는 지구 모양으로 다시 모입니다. 모형에서는 비행체 하나하나가 빛의 점입니다. 실제 쇼에서는 빛 하나하나가 큰 것과 같은, 회전 날개 네 개짜리 비행체 아래에 달려 있습니다. 그런 다음 햇빛을 끄고 창밖을 보세요. 그곳에서 실제 크기의 쇼가 날고 있습니다."
+msgid "Six aircraft wait here at their real size, each on its numbered mark, as they stand before a show. Each has four rotors and carries one light. Then switch the daylight off and look out of the windows: the show flies there. In it 300 aircraft write the time inside a ring, then regroup into a turning globe."
+msgstr "여기에는 실물 크기의 비행체 여섯 대가 쇼를 앞둔 모습 그대로 저마다 번호가 적힌 자리에서 기다립니다. 비행체마다 회전 날개가 네 개이고 빛을 하나씩 답니다. 그런 다음 햇빛을 끄고 창밖을 보세요. 그곳에서 쇼가 날고 있습니다. 비행체 300대가 고리 안에 시각을 쓰고, 이어서 도는 지구 모양으로 다시 모입니다."
 
 #: hall-1/drone-show
 #. A short story about the piece, under the heading Worth knowing.
@@ -4982,8 +4982,8 @@ msgstr "들판에 서기"
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
 msgctxt "piece.drone-show.view.field.hint"
-msgid "Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe."
-msgstr "빛점 하나하나가 자기 경로를 나는 비행체입니다. 시각을 쓰고, 이어서 지구 모양으로 다시 모입니다."
+msgid "Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route."
+msgstr "기다리는 비행체 뒤에 쪼그리고 앉아 보세요. 어두워지면 도시 위의 빛점 하나하나가 자기 경로를 나는 비행체입니다."
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7568,8 +7568,8 @@ msgstr "그 시장을 차지한 액정 패널보다 어둡고 비싸다"
 #: hall-3/thin-film-el
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.thin-film-el.look"
-msgid "The model is an instrument panel, complete with its frame. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
-msgstr "모델은 틀까지 갖춘 계기판입니다. 표시의 색을 보세요. 필터가 만든 색이 아닙니다. 황화 아연 속의 망가니즈가 내는 빛입니다."
+msgid "The model is the bare panel, as it is sold to the makers of instruments. Look at the colour of the display. No filter makes that colour: it is the light that manganese in zinc sulphide gives off."
+msgstr "모델은 계기 제조사에 팔리는 그대로의, 덮개 없는 패널입니다. 표시의 색을 보세요. 필터가 만든 색이 아닙니다. 황화 아연 속의 망가니즈가 내는 빛입니다."
 
 #: hall-3/thin-film-el
 #. A short story about the piece, under the heading Worth knowing.

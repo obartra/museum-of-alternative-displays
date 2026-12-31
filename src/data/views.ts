@@ -78,7 +78,7 @@ export const views: Record<string, ViewInfo[]> = {
   ],
   'drone-show': [
     { id: 'night', kind: 'person', label: 'Watch after dark', hint: 'After dark the aircraft vanish, and only their lamps are left to draw the figure.', dark: true },
-    { id: 'field', kind: 'person', label: 'Stand on the field', hint: 'Each point of light is an aircraft on its own planned route. They write the time, then regroup into a globe.' },
+    { id: 'field', kind: 'person', label: 'Stand on the field', hint: 'Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route.' },
     { id: 'close', kind: 'detail', label: 'Fly up to one', hint: 'Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning.' },
   ],
   // hall 2, glass and glow
