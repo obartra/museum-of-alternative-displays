@@ -28,6 +28,8 @@ export function shed(root: THREE.Object3D): void {
   root.traverse((o) => {
     const m = o as THREE.Mesh;
     m.geometry?.dispose?.();
+    // a swarm has places and colours of its own on the card
+    (m as THREE.InstancedMesh).isInstancedMesh && (m as THREE.InstancedMesh).dispose();
     const mats = Array.isArray(m.material) ? m.material : m.material ? [m.material] : [];
     for (const mat of mats as THREE.Material[]) {
       for (const v of Object.values(mat)) if (v && (v as THREE.Texture).isTexture) (v as THREE.Texture).dispose();

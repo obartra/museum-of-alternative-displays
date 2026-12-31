@@ -864,7 +864,7 @@ export class Gallery {
     w.position.copy(this.eye); w.quaternion.setFromRotationMatrix(cam.matrixWorld); w.updateMatrixWorld();
     if (this.close) this.stands.glow(this.close.place.id, (1 - this.daylight.sky.L) * 0.99 * ease(this.close.t));
     const focus = this.glide ? { x: this.glide.pts[this.glide.pts.length - 1][0], z: this.glide.pts[this.glide.pts.length - 1][1] } : { x: this.eye.x, z: this.eye.z };
-    const busy = this.stands.update(dt, { eye: this.eye, focus, first: this.first, hold: this.hidden && !this.stood && (!this.here.piece || this.stands.holds(this.here.piece)), L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
+    const busy = this.stands.update(dt, { eye: this.eye, focus, first: this.first, hold: this.hidden && !this.stood && (!this.here.piece || this.stands.holds(this.here.piece)), L: this.daylight.sky.L, day: this.daylight.on, clock: this.clock, calm: this.still && !this.hidden && !this.o.fixed, camera: w, close: this.close && { id: this.close.place.id, view: this.look.inView ?? undefined } });
     if (Math.abs(focus.x - this.toward) > 2) this.hall.sendForNear(this.toward = focus.x);
     // what the hall cannot open without comes down the line before a hundred portraits that are too far off to be seen
     if (!this.sent && (this.stands.furnished || (this.waited += dt) > 8)) { this.sent = true; this.hall.sendForRest(); }
