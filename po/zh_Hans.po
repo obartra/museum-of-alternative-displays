@@ -13383,8 +13383,8 @@ msgstr "最初的形式有一面敞开，也没有天花板，场景到那里就
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
-msgstr "房间朝你这一面是敞开的，和最早的那个一样。一个戴着快门眼镜的人偶在里面走动，画面是按它的眼睛绘制的。从这里看，场景的线条在墙角处折断。按“站到人偶的位置”按钮：这时画面按你的眼睛绘制，墙角消失，场景立在房间里。按“绕到墙后”按钮，看看投影机和把光束折到屏幕背面的反射镜。每面墙都有自己的投影机和反射镜，第四组照亮地面。"
+msgid "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "房间朝你这一面是敞开的，和最早的那个一样。画面是按房间中央一个人的眼睛绘制的。从这里看，场景的线条在墙角处折断。按“站到中央”按钮：这时画面按你的眼睛绘制，墙角消失，场景立在房间里。按“绕到墙后”按钮，看看投影机和把光束折到屏幕背面的反射镜。每面墙都有自己的投影机和反射镜，第四组照亮地面。"
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.
@@ -13437,8 +13437,8 @@ msgstr "这就是它的真实大小：长、宽、高各三米，外面的放映
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
-msgstr "站到人偶的位置"
+msgid "Stand in the middle"
+msgstr "站到中央"
 
 #: hall-7/cave
 #. Line shown while the visitor is at that place.
@@ -14055,8 +14055,8 @@ msgstr "为一个人的视角而画的房间"
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.1"
-msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure's place. The scene joins up."
-msgstr "站到房间敞开的那一面。三面墙和地板都是屏幕。里面的人偶戴着立体眼镜，系统跟踪它的眼睛位置，让屏幕按那个视角绘制画面。从你站的地方看，场景在墙角处错开。打开近距离观察界面，选择“站到人偶的位置”按钮。场景就连起来了。"
+msgid "Stand at the open side of the room. Three walls and the floor are screens. The screens draw the scene for one person inside, whose 3D glasses are tracked. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Stand in the middle. The scene joins up."
+msgstr "站到房间敞开的那一面。三面墙和地板都是屏幕。屏幕只为里面的一个人绘制画面，系统跟踪这个人的立体眼镜的位置。从你站的地方看，场景在墙角处错开。打开近距离观察界面，选择“站到中央”按钮。场景就连起来了。"
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.

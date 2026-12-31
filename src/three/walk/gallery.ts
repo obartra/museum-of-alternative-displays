@@ -165,6 +165,8 @@ export class Gallery {
     started?: number; routeStarted?: number; previous?: number; second: number; elapsed: number; warmupElapsed: number;
     gaps: number[]; halls: number[]; ratios: Set<number>; maxLive: number;
     width: number; height: number; lights: number; pixelRatio: number;
+    /** Every wait of over a tenth of a second: how long, when, in front of what, and what the card was given meanwhile. */
+    waits: Record<string, number | string>[]; held?: number[];
   };
 
   constructor(private engine: Engine, private o: GalleryOptions) {
@@ -779,7 +781,7 @@ export class Gallery {
   beginBenchmark(report: (json: string) => void, progress: (seconds: number) => void): void {
     const el = this.canvas.parentElement ?? this.canvas;
     this.benchmark = {
-      report, progress, gaps: [], halls: [], ratios: new Set(), maxLive: 0, second: -1, elapsed: 0, warmupElapsed: 0,
+      report, progress, waits: [], gaps: [], halls: [], ratios: new Set(), maxLive: 0, second: -1, elapsed: 0, warmupElapsed: 0,
       width: el.clientWidth, height: el.clientHeight, lights: this.daylight.on ? 1 : 0, pixelRatio: window.devicePixelRatio,
     };
     this.keys.clear(); this.held = { go: 0, turn: 0 };
@@ -803,7 +805,7 @@ export class Gallery {
       viewport: [b.width, b.height], device_pixel_ratio: b.pixelRatio,
       render_pixel_ratios: [...b.ratios], live_model_target: this.stands.liveTarget, live_model_cap: this.stands.liveCap, max_live_models: b.maxLive,
       elapsed_ms: Math.round(b.elapsed),
-      halls, overall: summarise(b.gaps),
+      halls, overall: summarise(b.gaps), waits: b.waits,
       user_agent: navigator.userAgent,
     }, null, 2));
   }
@@ -837,6 +839,9 @@ export class Gallery {
         }
         if (elapsed >= 0) {
           if (b.previous !== undefined) b.gaps.push(now - b.previous);
+          const info = this.renderer.info, has = [info.programs?.length ?? 0, info.memory.textures, info.memory.geometries, this.stands.liveCount], had = b.held ?? has;
+          if (b.previous !== undefined && now - b.previous > 100) b.waits.push({ ms: Math.round(now - b.previous), second: +(elapsed / 1000).toFixed(1), hall: this.where.hall, near: plan.places.reduce((h, m) => (Math.abs(m.x - this.x) < Math.abs(h.x - this.x) ? m : h)).id, programs: has[0] - had[0], textures: has[1] - had[1], shapes: has[2] - had[2], models: has[3] - had[3] });
+          b.held = has;
           b.previous = now;
           b.halls.push(this.where.hall);
           b.ratios.add(this.renderer.getPixelRatio());

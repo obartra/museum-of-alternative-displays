@@ -278,7 +278,7 @@ export const views: Record<string, ViewInfo[]> = {
   ],
   'cave': [
     { id: 'room', kind: 'person', label: 'Step into the room', hint: 'This is how large it is: three metres each way, with a projection hall round it that is larger still.', dark: true },
-    { id: 'inside', kind: 'person', label: 'Take the figure\'s place', hint: 'Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish.', dark: true },
+    { id: 'inside', kind: 'person', label: 'Stand in the middle', hint: 'Now the picture is drawn for your eye. The walls and floor join into one scene, and the corners vanish.', dark: true },
     { id: 'behind', kind: 'detail', label: 'Go behind the wall', hint: 'The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow.', dark: true },
   ],
   'head-up': [

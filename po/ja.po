@@ -13388,8 +13388,8 @@ msgstr "最初の形では一方の側が開いていて天井もなく、情景
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
-msgstr "部屋は、最初の部屋と同じく、手前が開いています。シャッターメガネをかけた人形が中を歩きまわり、絵はその人形の目に合わせて描かれます。ここからだと、情景の線は角で折れて見えます。「人形の位置に立つ」ボタンを押してください。すると絵は見る人の目に合わせて描かれ、角が消えて、情景が部屋の中に立ち上がります。「壁の裏に回る」ボタンを押すと、プロジェクターと、そのビームを画面の裏へ折り返す鏡が見えます。どの壁にもそれぞれプロジェクターと鏡があり、四つ目の組が床を照らします。"
+msgid "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "部屋は、最初の部屋と同じく、手前が開いています。絵は、部屋の中央にいる一人の目に合わせて描かれます。ここからだと、情景の線は角で折れて見えます。「中央に立つ」ボタンを押してください。すると絵は見る人の目に合わせて描かれ、角が消えて、情景が部屋の中に立ち上がります。「壁の裏に回る」ボタンを押すと、プロジェクターと、そのビームを画面の裏へ折り返す鏡が見えます。どの壁にもそれぞれプロジェクターと鏡があり、四つ目の組が床を照らします。"
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.
@@ -13442,8 +13442,8 @@ msgstr "これが実際の大きさです。縦、横、高さがそれぞれ3�
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
-msgstr "人形の位置に立つ"
+msgid "Stand in the middle"
+msgstr "中央に立つ"
 
 #: hall-7/cave
 #. Line shown while the visitor is at that place.
@@ -14060,8 +14060,8 @@ msgstr "一つの頭のために描かれる部屋"
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.1"
-msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure's place. The scene joins up."
-msgstr "部屋の開いている側に立ってください。三方の壁と床が画面です。中の人形は3Dメガネをかけていて、画面は、その目の位置を追跡して情景を描きます。今立っている場所から見ると情景が角でずれて見えます。拡大表示を開き、「人形の位置に立つ」ボタンを選んでください。情景がつながります。"
+msgid "Stand at the open side of the room. Three walls and the floor are screens. The screens draw the scene for one person inside, whose 3D glasses are tracked. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Stand in the middle. The scene joins up."
+msgstr "部屋の開いている側に立ってください。三方の壁と床が画面です。画面は、中にいる一人の3Dメガネの位置を追跡して、その人に合わせて情景を描きます。今立っている場所から見ると情景が角でずれて見えます。拡大表示を開き、「中央に立つ」ボタンを選んでください。情景がつながります。"
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.

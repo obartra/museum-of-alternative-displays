@@ -13388,8 +13388,8 @@ msgstr "첫 형태에서는 한쪽 면이 열려 있고 천장이 없어서, 장
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
-msgstr "방은 첫 방이 그랬듯이 여러분 쪽이 열려 있습니다. 셔터 안경을 쓴 인형이 안에서 걸어 다니고, 그림은 인형의 눈에 맞춰 그려집니다. 여기서 보면 장면의 선이 모서리에서 꺾입니다. 인형 자리에 서기 버튼을 누르세요. 그러면 그림이 여러분의 눈에 맞춰 그려지고, 모서리가 사라지며 장면이 방 안에 섭니다. 벽 뒤로 가기 버튼을 누르면 프로젝터와, 그 빔을 화면 뒷면으로 꺾어 보내는 거울이 보입니다. 벽마다 프로젝터와 거울이 따로 있고, 네 번째 한 쌍이 바닥을 비춥니다."
+msgid "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "방은 첫 방이 그랬듯이 여러분 쪽이 열려 있습니다. 그림은 방 한가운데에 있는 한 사람의 눈에 맞춰 그려집니다. 여기서 보면 장면의 선이 모서리에서 꺾입니다. 한가운데 서기 버튼을 누르세요. 그러면 그림이 여러분의 눈에 맞춰 그려지고, 모서리가 사라지며 장면이 방 안에 섭니다. 벽 뒤로 가기 버튼을 누르면 프로젝터와, 그 빔을 화면 뒷면으로 꺾어 보내는 거울이 보입니다. 벽마다 프로젝터와 거울이 따로 있고, 네 번째 한 쌍이 바닥을 비춥니다."
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.
@@ -13442,8 +13442,8 @@ msgstr "실제 크기입니다. 가로, 세로, 높이가 각각 3미터이고, 
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
-msgstr "인형 자리에 서기"
+msgid "Stand in the middle"
+msgstr "한가운데 서기"
 
 #: hall-7/cave
 #. Line shown while the visitor is at that place.
@@ -14060,8 +14060,8 @@ msgstr "한 사람의 머리에 맞춰 그린 방"
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.1"
-msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure's place. The scene joins up."
-msgstr "방의 열린 쪽에 서세요. 벽 세 면과 바닥이 화면입니다. 안의 인형은 3D 안경을 쓰고 있습니다. 시스템은 인형의 눈 위치를 추적해 그 위치에 맞춰 장면을 그립니다. 지금 서 있는 자리에서는 장면이 모서리에서 어긋납니다. 가까이 보기 화면을 열고 「인형 자리에 서기」 버튼을 선택하세요. 장면이 이어집니다."
+msgid "Stand at the open side of the room. Three walls and the floor are screens. The screens draw the scene for one person inside, whose 3D glasses are tracked. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Stand in the middle. The scene joins up."
+msgstr "방의 열린 쪽에 서세요. 벽 세 면과 바닥이 화면입니다. 시스템은 안에 있는 한 사람의 3D 안경 위치를 추적해 그 사람에게 맞춰 장면을 그립니다. 지금 서 있는 자리에서는 장면이 모서리에서 어긋납니다. 가까이 보기 화면을 열고 「한가운데 서기」 버튼을 선택하세요. 장면이 이어집니다."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.

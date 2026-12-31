@@ -53,31 +53,10 @@ function fuse(root: THREE.Object3D, keep: THREE.Object3D[] = []): void {
   }
 }
 
-/** Every mesh under a group as one shape, in the group's own coordinates. */
-function weld(g: THREE.Object3D): THREE.BufferGeometry {
-  g.updateMatrixWorld(true);
-  const inv = g.matrixWorld.clone().invert(), geos: THREE.BufferGeometry[] = [];
-  g.traverse((o) => {
-    const m = o as THREE.Mesh;
-    if (!m.isMesh) return;
-    const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
-    for (const name of Object.keys(geo.attributes)) if (name !== 'position' && name !== 'normal' && name !== 'uv') geo.deleteAttribute(name);
-    geos.push(geo.applyMatrix4(inv.clone().multiply(m.matrixWorld)));
-  });
-  const out = G.merge(geos);
-  for (const geo of geos) geo.dispose();
-  return out;
-}
-
 /** A plain cylinder for a small part. */
 const stub = (r: number, h: number, mat: THREE.Material, p?: V3, seg = 12, rTop = r): THREE.Mesh => {
   const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, r, h, seg), mat);
   if (p) m.position.set(p[0], p[1], p[2]);
-  return m;
-};
-const ball = (r: number, mat: THREE.Material, p: V3, sx = 1, sy = 1, sz = 1): THREE.Mesh => {
-  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mat);
-  m.position.set(p[0], p[1], p[2]); m.scale.set(sx, sy, sz);
   return m;
 };
 
@@ -108,7 +87,7 @@ const LIGHT: { from: V3; by: V3 }[] = [
 const SHINE = /* glsl */ `uniform sampler2D tL; uniform float uAvg, uPower; uniform vec3 uView; vec3 shine(int i) { vec3 c = textureLod(tL, vec2(i == 1 || i == 3 ? 0.75 : 0.25, i > 1 ? 0.75 : 0.25), uAvg).rgb; c = mix(vec3(dot(c, vec3(0.333))), c, 0.75); return c * (0.25 + 0.75 * c) * uPower; }`;
 const PICTURE = /* glsl */ `
   ${SHINE}
-  uniform sampler2D tR; uniform vec3 uFig, uProj, uLens[4]; uniform float uL, uBoth, uFigOn; varying vec3 vObj, vUv, vOther; varying float vKind;
+  uniform sampler2D tR; uniform vec3 uLens[4]; uniform float uL, uBoth; varying vec3 vObj, vUv, vOther; varying float vKind;
   vec3 at(sampler2D t, vec2 uv, float k) { return texture2D(t, (clamp(uv, 0.002, 0.998) + vec2(mod(k, 2.0), floor(k * 0.5 + 0.01))) * 0.5).rgb; }
   void main() {
     float k = floor(vUv.z + 0.5);
@@ -119,13 +98,8 @@ const PICTURE = /* glsl */ `
     vec3 src = k < 0.5 ? uLens[0] : k < 1.5 ? uLens[1] : k < 2.5 ? uLens[2] : uLens[3], to = normalize(uView - vObj);
     if (k < 2.5) { float line = max(0.0, dot(normalize(vObj - src), to)); c *= (gl_FrontFacing ? 0.74 : 0.34) + (gl_FrontFacing ? 0.5 : 0.1) * pow(line, 3.5); }
     else {
-      // the floor is painted board, lit from the front and above: whoever stands in the room throws a shadow on it, mostly behind them
+      // the floor is painted board, lit from the front and above
       c *= 0.8;
-      if (uFigOn > 0.5) {
-        vec3 ray = normalize(uProj - vObj); float t = (uFig.z - vObj.z) / ray.z; vec3 q = vObj + ray * max(t, 0.0); float y = clamp(q.y, ${(Y0 + 0.05).toFixed(3)}, ${(Y0 + 1.6).toFixed(3)});
-        float d = length(q.xz - uFig.xz), r = y > ${(Y0 + 1.45).toFixed(3)} ? 0.1 : y < ${(Y0 + 0.85).toFixed(3)} ? 0.14 : 0.2;
-        c *= 1.0 - 0.9 * (1.0 - smoothstep(r - 0.04, r + 0.06, d)) * step(0.0, t) * step(q.y, ${(Y0 + 1.76).toFixed(3)});
-      }
     }
     // the sheet goes round a thin cable at the two back corners, and ends a hair above the floor
     float e = min(min(length(vObj.xz - vec2(-${H.toFixed(4)}, -${H.toFixed(4)})), length(vObj.xz - vec2(${H.toFixed(4)}, -${H.toFixed(4)}))), max(vObj.y - ${Y0.toFixed(3)}, min(${H.toFixed(4)} - abs(vObj.x), vObj.z + ${H.toFixed(4)})));
@@ -139,66 +113,6 @@ const PICTURE = /* glsl */ `
 /** Plain ways to make boxes and cables: hardly anything here is looked at from closer than an arm's length, and there is a lot of it. */
 const soft = (w: number, h: number, d: number, r: number, mat: THREE.Material, p: V3 = [0, 0, 0]) => { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 1, r), mat); m.position.set(...p); return m; };
 const flex = (pts: V3[], r: number, mat: THREE.Material) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q))), pts.length * 3, r, 4), mat);
-
-/** The lay figure: a jointed dummy of turned wood, with no face. Each limb is its own part, so that it can walk. */
-function layFigure(wood: THREE.Material, steel: THREE.Material) {
-  const limb = (r0: number, r1: number, len: number) => stub(r0, len, wood, [0, -len / 2, 0], 14, r1);
-  const body = G.group(
-    ball(0.15, wood, [0, 0.95, 0], 1, 0.72, 0.7), ball(0.085, wood, [0, 1.08, 0]), ball(0.17, wood, [0, 1.3, 0], 1, 1.12, 0.66),
-    stub(0.045, 0.1, wood, [0, 1.52, 0]), ball(0.1, wood, [0, 1.64, 0.005], 0.92, 1.2, 1.05),
-    ball(0.055, wood, [-0.19, 1.42, 0]), ball(0.055, wood, [0.19, 1.42, 0]), ball(0.062, wood, [-0.09, 0.87, 0]), ball(0.062, wood, [0.09, 0.87, 0]),
-  );
-  // the shutter glasses, with the sensor that reports where the head is on the bridge, and its cable leaving at the back.
-  // Frame, lenses and sensor are each one shape
-  const pale = M.plastic(0xe4e2dc, 0.45), lens = new THREE.MeshStandardMaterial({ color: 0x14161b, roughness: 0.1, metalness: 0.4 });
-  const one = (mat: THREE.Material, quiet: boolean, ...parts: THREE.Object3D[]) => { const m = new THREE.Mesh(weld(G.group(...parts)), mat); m.userData.noShadow = quiet; return m; };
-  // white, with the works in thick temples. The sensor stands off from them on a stalk, five and a half inches above the eyes, away from their metal
-  const specs = G.group(
-    one(pale, false, soft(0.196, 0.066, 0.034, 0.012, pale, [0, 1.655, 0.108]), soft(0.026, 0.044, 0.19, 0.009, pale, [-0.1, 1.66, 0.02]), soft(0.026, 0.044, 0.19, 0.009, pale, [0.1, 1.66, 0.02]), soft(0.04, 0.03, 0.045, 0.006, pale, [0.03, 1.8, 0.075]), G.box(0.03, 0.02, 0.03, pale, [0.1, 1.688, -0.01], 0)),
-    one(steel, true, flex([[0.1, 1.69, -0.01], [0.105, 1.75, -0.02], [0.09, 1.79, 0.02], [0.05, 1.8, 0.07]], 0.004, steel)),
-    one(lens, true, ...[-1, 1].map((sx) => G.box(0.078, 0.046, 0.006, lens, [sx * 0.046, 1.655, 0.126], 0))),
-  );
-  body.add(specs);
-  /** A leg: the thigh turns at the hip, the shin at the knee. */
-  const leg = (sx: number) => {
-    const shin = G.group(limb(0.048, 0.036, 0.4), ball(0.04, wood, [0, -0.41, 0]), G.box(0.075, 0.05, 0.21, wood, [0, -0.425, 0.05], 0.02));
-    shin.position.y = -0.42;
-    const thigh = G.group(limb(0.07, 0.052, 0.42), ball(0.05, wood, [0, -0.42, 0]), shin);
-    thigh.position.set(sx * 0.09, 0.87, 0);
-    return { thigh, shin };
-  };
-  /** An arm: the upper arm turns at the shoulder, the forearm at the elbow. */
-  const arm = (sx: number) => {
-    const hand = ball(0.045, wood, [0, -0.3, 0.01], 0.7, 1.3, 1);
-    const fore = G.group(limb(0.036, 0.028, 0.25), ball(0.03, wood, [0, -0.255, 0]), hand);
-    fore.position.y = -0.29;
-    const upper = G.group(limb(0.048, 0.04, 0.28), ball(0.04, wood, [0, -0.29, 0]), fore);
-    upper.position.set(sx * 0.2, 1.42, 0);
-    return { upper, fore };
-  };
-  const L = leg(-1), R = leg(1), LA = arm(-1), RA = arm(1);
-  // the wand, held in the right hand along the line of the forearm: a long white bar with three buttons, and its cable out of the end
-  const grey = M.plastic(0x2a2c30, 0.45), wand = G.group(one(pale, false, soft(0.045, 0.27, 0.036, 0.012, pale, [0, -0.4, 0])), one(grey, true, ...[0, 1, 2].map((i) => stub(0.008, 0.008, grey, [0, -0.43 - i * 0.026, 0.02], 8).rotateX(Math.PI / 2))));
-  RA.fore.add(wand);
-  // each limb, like the body, becomes one shape, so the figure costs a few draw calls
-  const solid = (g: THREE.Group, keep: THREE.Object3D[] = []) => {
-    const kids = g.children.filter((k) => !keep.includes(k));
-    const tmp = G.group(); for (const k of kids) tmp.add(k.clone());
-    const one = new THREE.Mesh(weld(tmp), wood);
-    for (const k of kids) g.remove(k);
-    g.add(one);
-    return g;
-  };
-  solid(L.shin); solid(R.shin); solid(L.thigh, [L.shin]); solid(R.thigh, [R.shin]);
-  solid(LA.fore); solid(LA.upper, [LA.fore]); solid(RA.fore, [wand]); solid(RA.upper, [RA.fore]);
-  const frame = body.children.filter((k) => k !== specs && (k as THREE.Mesh).material === wood);
-  const torso = new THREE.Mesh(weld(G.group(...frame.map((k) => k.clone()))), wood);
-  for (const k of frame) body.remove(k);
-  body.add(torso, L.thigh, R.thigh, LA.upper, RA.upper);
-  const fig = G.group(body);
-  fig.traverse((o) => { o.userData.moves = true; });
-  return { fig, body, L, R, LA, RA, wand };
-}
 
 /** One of the big projectors: three picture tubes behind three lenses, red, green and blue, in a pale cabinet with rounded shoulders. Its lenses face -z. */
 function projector(): { body: THREE.Group; /** What shines on it: three lenses and a lamp. */ lit: THREE.BufferGeometry[] } {
@@ -216,13 +130,13 @@ function sides(apex: V3, quad: V3[], out: number[]): void { for (let i = 0; i < 
 
 export function cave(): Built {
   const root = G.group(), v = (p: V3) => new THREE.Vector3(...p), arr = (p: THREE.Vector3) => p.toArray() as V3;
-  const tube = M.plastic(0xc4c8cc, 0.32), board = M.plastic(0x34363a, 0.75), steel = M.steel(), black = M.black(), pale = M.plastic(0xb9b3a6, 0.5), dark = M.dark(), wood = M.wood(0xd9b98c, 1), ply = M.plastic(0x8f8577, 0.8);
+  const tube = M.plastic(0xc4c8cc, 0.32), board = M.plastic(0x34363a, 0.75), steel = M.steel(), black = M.black(), pale = M.plastic(0xb9b3a6, 0.5), dark = M.dark(), ply = M.plastic(0x8f8577, 0.8);
 
   // ---------- the pictures ----------
   const worlds = new Worlds(PANES, Y0, matchMedia('(pointer: coarse)').matches ? 512 : 1024);
   const u = {
-    tL: { value: worlds.seen[1].texture }, tR: { value: worlds.seen[2].texture }, uAvg: { value: Math.log2(worlds.seen[1].width / 2) }, uPower: { value: 1 }, uView: { value: new THREE.Vector3(0, 1.6, 4) }, uFig: { value: new THREE.Vector3() }, uProj: { value: new THREE.Vector3() },
-    uLens: { value: PANES.map(() => new THREE.Vector3()) }, uL: { value: 1 }, uBoth: { value: 1 }, uFigOn: { value: 1 },
+    tL: { value: worlds.seen[1].texture }, tR: { value: worlds.seen[2].texture }, uAvg: { value: Math.log2(worlds.seen[1].width / 2) }, uPower: { value: 1 }, uView: { value: new THREE.Vector3(0, 1.6, 4) },
+    uLens: { value: PANES.map(() => new THREE.Vector3()) }, uL: { value: 1 }, uBoth: { value: 1 },
   };
   const picture = new THREE.ShaderMaterial({ uniforms: u, side: THREE.DoubleSide, toneMapped: false, fragmentShader: PICTURE,
     vertexShader: SHINE + 'attribute vec3 at; attribute float kind; varying vec3 vObj, vUv, vOther; varying float vKind; void main() { vObj = position; vUv = at; vKind = kind; vOther = vec3(0.0); for (int i = 0; i < 4; i++) if (abs(float(i) - at.z) > 0.5) vOther += shine(i) * 0.0018; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }' });
@@ -270,7 +184,6 @@ export function cave(): Built {
     // it tips its nose up on a stand with four legs
     if (k < 3) for (const x of [-0.27, 0.27]) for (const z of [0.1, 0.84]) { const q = pr.localToWorld(new THREE.Vector3(x, -0.13, z)); root.add(G.rod(arr(q), [q.x, 0, q.z], 0.016, black, 6), G.box(0.09, 0.02, 0.09, black, [q.x, 0.01, q.z], 0)); }
   });
-  u.uProj.value.copy(u.uLens.value[3]);
   const lamps = new THREE.Mesh(G.merge(lenses), new THREE.MeshBasicMaterial({ vertexColors: true })); lamps.userData.noShadow = true; root.add(lamps);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('at', new THREE.Float32BufferAttribute(at, 3)); g.setAttribute('kind', new THREE.Float32BufferAttribute(kind, 1)); g.setIndex(idx);
@@ -338,20 +251,7 @@ export function cave(): Built {
   // on a block the whole of it stands on a violet floor, as it did in the laboratory's animation
   const slab = G.box(9.9, 0.08, 10.2, M.paper(0x4a2f86), [0, -0.042, -1.05], 0); root.add(slab); slab.userData.moves = true;
 
-  // the visitor inside: a lay figure in shutter glasses, with the wand
-  const { fig, body, L, R, LA, RA, wand } = layFigure(wood, steel);
-  root.add(fig);
-  // the cables of the two sensors, thin and tethered: down the back of the figure, onto the floor, and out under the
-  // back right corner of the screen to the electronics
-  const exit = new THREE.Vector3(H - 0.04, Y0 + 0.006, -H + 0.04);
-  const cables = [0, 1].map(() => {
-    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6 * 3), 3));
-    const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x8d9096 })); line.frustumCulled = false; line.userData.noFit = true;
-    root.add(line);
-    return line;
-  });
-
-  fuse(root, [fig, screens, beams, panels, slab]);
+  fuse(root, [screens, beams, panels, slab]);
   // ---------- the light in the hall ----------
   // each screen shines to both sides: most of it on through the cloth into the room, and some back at the projector
   const shining: Lights = { uniforms: u, head: SHINE, light: (i) => `shine(${i})` };
@@ -364,74 +264,16 @@ export function cave(): Built {
     [-4.75, -4.12, 0, 0.74, 1.85, 3.95], [4.03, 4.77, 0.7, 0.8, 1.73, 3.77],
   ];
   const light = { from: [...sheet(0, [-1, 0, 0]), ...sheet(1, [0, 0, -1]), ...sheet(2, [1, 0, 0]), { of: 3, a: [-H, Y0 + 0.01, H] as V3, u: [S, 0, 0] as V3, v: [0, 0, -S] as V3, gain: 0.8 }], blocks, back: 0.22 };
-  const lit = roomLit(root, shining, light, [fig], [[-H, 1.6, 0], [0, 1.6, -H], [H, 1.6, 0], [0, 0.1, 0]]);
+  const lit = roomLit(root, shining, light, [], [[-H, 1.6, 0], [0, 1.6, -H], [H, 1.6, 0], [0, 0.1, 0]]);
 
-  // the figure's walk: from one place to the next, a pause at each to look at one thing
-  const stops: { x: number; z: number; look: V3; rest: number }[] = [
-    { x: -0.72, z: 0.2, look: [0.42, Y0 + 1.5, -0.8], rest: 4.0 },
-    { x: 0.35, z: 0.35, look: [-1.04, Y0 + 0.5, -1.0], rest: 3.0 },
-    { x: 0.05, z: -0.3, look: [0.0, Y0 + 2.2, -11], rest: 3.4 },
-  ];
-  const V = 0.5, TURN = 0.9;
-  const legsOf = stops.map((a, i) => { const b = stops[(i + 1) % stops.length]; return Math.hypot(b.x - a.x, b.z - a.z) / V; });
-  const cycle = stops.reduce((s, st, i) => s + st.rest + TURN + legsOf[i], 0);
-  const eye = new THREE.Vector3(), cam = new THREE.Vector3(), head = new THREE.Vector3(), left = new THREE.Vector3(), right = new THREE.Vector3(), wtip = new THREE.Vector3();
-  const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
-  /** Where the figure is at a moment: position, which way it faces, and how far it has walked since the cycle began. */
-  const now = { x: 0, z: 0, face: 0, walked: 0 };
-  const pose = (t: number): typeof now => {
-    let at = t % cycle, walked = 0;
-    for (let i = 0; i < stops.length; i++) {
-      const a = stops[i], b = stops[(i + 1) % stops.length], dir = Math.atan2(b.x - a.x, b.z - a.z);
-      const face = Math.atan2(a.look[0] - a.x, a.look[2] - a.z);
-      now.x = a.x; now.z = a.z; now.face = face; now.walked = walked;
-      if (at < a.rest) return now;
-      at -= a.rest;
-      if (at < TURN) { const k = at / TURN; now.face = face + wrap(dir - face) * k * k * (3 - 2 * k); return now; }
-      at -= TURN;
-      if (at < legsOf[i]) { const k = at / legsOf[i]; now.x = a.x + (b.x - a.x) * k; now.z = a.z + (b.z - a.z) * k; now.face = dir; now.walked = walked + at * V; return now; }
-      at -= legsOf[i]; walked += legsOf[i] * V;
-    }
-    return now;
+  // for whoever looks from outside the pictures are drawn for one visitor in the middle of the room, who looks at the far wall. Two eyes, a little more than six centimetres apart
+  const eye = new THREE.Vector3(0, Y0 + 1.65, 0), cam = new THREE.Vector3(), left = new THREE.Vector3(), right = new THREE.Vector3();
+  const place = (lights: number, inside: boolean) => {
+    u.uL.value = lights;
+    // inside, the visitor's own eye is the one that is tracked, and the pictures are drawn for the camera
+    if (inside) { left.copy(cam); right.copy(cam); } else { left.set(-0.032, 0, 0).add(eye); right.set(0.032, 0, 0).add(eye); }
   };
-  const place = (t: number, lights: number, inside: boolean) => {
-    const ahead = pose(t + 0.05).walked, { x, z, face: yaw, walked } = pose(t);
-    // one stride, two steps, is 1.3 metres
-    const ph = (walked / 1.3) * Math.PI * 2, moving = ahead !== walked ? 1 : 0;
-    fig.position.set(x, Y0, z); fig.rotation.y = yaw;
-    body.position.y = moving * 0.012 * Math.abs(Math.cos(ph));
-    L.thigh.rotation.x = -0.34 * Math.sin(ph) * moving; R.thigh.rotation.x = 0.34 * Math.sin(ph) * moving;
-    L.shin.rotation.x = Math.max(0, Math.sin(ph + 1.4)) * 0.6 * moving + 0.03; R.shin.rotation.x = Math.max(0, -Math.sin(ph + 1.4)) * 0.6 * moving + 0.03;
-    LA.upper.rotation.x = 0.28 * Math.sin(ph) * moving + 0.06; LA.fore.rotation.x = -0.25;
-    // the right arm holds the wand out in front
-    RA.upper.rotation.set(-0.75 - 0.05 * Math.sin(t * 0.7), 0, 0.08); RA.fore.rotation.x = -0.55;
-    // the eyes, behind the glasses, a little in front of the middle of the head
-    head.set(x, Y0 + 1.65 + body.position.y, z);
-    eye.set(Math.sin(yaw) * 0.08, 0, Math.cos(yaw) * 0.08).add(head);
-    u.uFig.value.set(x, Y0, z);
-    // inside, the visitor's own eye is the one that is tracked: the figure steps aside and the pictures are drawn for the camera
-    fig.visible = !inside; u.uFigOn.value = inside ? 0 : 1; u.uL.value = lights;
-    // two eyes, a little more than six centimetres apart, on the line across the head
-    if (inside) { left.copy(cam); right.copy(cam); } else { left.set(-Math.cos(yaw) * 0.032, 0, Math.sin(yaw) * 0.032).add(eye); right.set(Math.cos(yaw) * 0.032, 0, -Math.sin(yaw) * 0.032).add(eye); }
-    for (const line of cables) line.visible = !inside;
-    if (inside) return;
-    // the tethers: from the sensor on the glasses down the back, and from the end of the wand to the hip. Both reach the
-    // floor behind the heels and lie on it to the corner
-    fig.updateMatrixWorld(true);
-    wand.localToWorld(wtip.set(0, -0.27, -0.025)); root.worldToLocal(wtip);
-    const sy = Math.sin(yaw), cy = Math.cos(yaw);
-    for (let k = 0; k < 2; k++) {
-      const arr = (cables[k].geometry.attributes.position as THREE.BufferAttribute).array as Float32Array, side = k ? 0.12 : 0.02;
-      if (k) { arr[0] = wtip.x; arr[1] = wtip.y; arr[2] = wtip.z; arr[3] = x + cy * side - sy * 0.02; arr[4] = Y0 + 0.95; arr[5] = z - sy * side - cy * 0.02; }
-      else { arr[0] = head.x - sy * 0.1; arr[1] = head.y + 0.05; arr[2] = head.z - cy * 0.1; arr[3] = x - sy * 0.13; arr[4] = Y0 + 1.35; arr[5] = z - cy * 0.13; }
-      arr[6] = x + cy * side - sy * 0.14; arr[7] = Y0 + 0.9; arr[8] = z - sy * side - cy * 0.14;
-      arr[9] = x + cy * side - sy * 0.3; arr[10] = Y0 + 0.006; arr[11] = z - sy * side - cy * 0.3;
-      arr[12] = (arr[9] + exit.x) / 2 + 0.05 * k; arr[13] = Y0 + 0.006; arr[14] = (arr[11] + exit.z) / 2 + 0.08;
-      arr[15] = exit.x; arr[16] = exit.y; arr[17] = exit.z;
-      cables[k].geometry.attributes.position.needsUpdate = true;
-    }
-  };
-  place(0, 1, false);
+  place(1, false);
 
   // ---------- the hall it stands in ----------
   // On a block it is a model. Whoever steps up to the screens from there is in the hall, dark, and everything has its real
@@ -479,7 +321,7 @@ export function cave(): Built {
       const dt = t - last; last = t; if (dt > 0 && dt < 0.4) slow = Math.max(0, Math.min(60, slow + (dt > 0.03 ? 1 : -0.5)));
       // only one person's eye is tracked. Inside the room that is the visitor's
       inside = Math.abs(cam.x) < H - 0.03 && Math.abs(cam.z) < H + 0.35 && cam.y > Y0 && cam.y < TOP;
-      place(t, within ? 0 : lights, inside); worlds.at(t, inside ? cam : eye);
+      place(within ? 0 : lights, inside); worlds.at(t, inside ? cam : eye);
       u.uBoth.value = inside ? 0 : 1;
       const now = worlds.seen[inside ? 0 : 1]; u.tL.value = now.texture; u.uAvg.value = Math.log2(now.width / 2);
       lit.place(); lit.hall.value = within ? 0 : 1; lit.own.value = within ? 1 : 0.25;
