@@ -1,5 +1,6 @@
 import { get } from '../line';
 import { THREE } from '../kit';
+import { reliefFile } from './early';
 import { EYE, FLOOR, type Place } from './plan';
 
 /**
@@ -11,9 +12,8 @@ import { EYE, FLOOR, type Place } from './plan';
  * All of them come in one file, packed. Each corner says where it is in the photograph and how far behind the picture plane, from which the shader
  * works out where it is in the hall, which side it belongs to, and whether it is seen in a glass (1) or lies far behind one (2).
  */
-export const reliefFile = './cutouts/relief.bin';
 export interface Relief {
-  /** All triangles of the front, then those of the sides, which fill in what the front left out, and those of the sides once more, to be laid over both. */
+  /** All triangles of the front, then those of the sides that fill in what the front left out, and those of the sides once more, to be laid over both. */
   geometry: THREE.BufferGeometry; /** How many there are without the last lot. */ under: number;
   /** The glass it is seen in, if it is: its middle, from the middle of the block on the floor plan and in true height, the way it looks, and how large it is. */
   glass?: { at: THREE.Vector3; to: THREE.Vector3; r: number };
@@ -21,8 +21,8 @@ export interface Relief {
   plain?: boolean;
 }
 
-function shaped(v: Float32Array, kind: Float32Array, sides: number[], front: number[]): THREE.BufferGeometry {
-  const g = new THREE.BufferGeometry(), n = kind.length, at = new Float32Array(n * 6), what = new Float32Array(n * 2), all = [...front, ...sides, ...sides.map((i) => i + n)];
+function shaped(v: Float32Array, kind: Float32Array, sides: number[], front: number[], fills = sides.length): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry(), n = kind.length, at = new Float32Array(n * 6), what = new Float32Array(n * 2), all = [...front, ...sides.slice(0, fills), ...sides.map((i) => i + n)];
   at.set(v); at.set(v, n * 3); what.set(kind); what.set(kind.map((k) => k + 16), n);
   g.setAttribute('position', new THREE.BufferAttribute(at, 3)); g.setAttribute('aKind', new THREE.BufferAttribute(what, 1)); g.setIndex(new THREE.BufferAttribute(new Uint16Array(all), 1));
   return g;
@@ -37,14 +37,14 @@ export function plain(): Relief {
 export async function reliefs(): Promise<Map<string, Relief>> {
   const r = await get(reliefFile); if (!r.ok || !r.body) throw new Error(reliefFile);
   const b = await new Response(r.body.pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(), n = new DataView(b).getUint32(0, true), out = new Map<string, Relief>();
-  const head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))) as Record<string, { at: number; v: number; t: number; glass?: number[] }>;
-  for (const [id, { at, v: c, t, glass }] of Object.entries(head)) {
+  const head = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))) as Record<string, { at: number; v: number; t: number; f: number; glass?: number[] }>;
+  for (const [id, { at, v: c, t, f, glass }] of Object.entries(head)) {
     const from = 4 + n + at, A = new Int16Array(b, from, c * 3), K = new Uint8Array(b, from + c * 6, c), S = new Int16Array(b, from + c * 6 + c + (c % 2), t);
     // every number is the step from the one before (`pack`)
     const v = new Float32Array(c * 3), kind = Float32Array.from(K), sides: number[] = [], front: number[] = [];
     for (let k = 0; k < 3; k++) for (let i = 0, s = 0; i < c; i++) { s += A[k * c + i]; v[i * 3 + k] = k < 2 ? s / 4095 : s / 1000; }
     for (let i = 0, s = 0; i < t; i += 3) { const three = [0, 1, 2].map((j) => (s = (s + S[i + j]) & 65535)); ((K[three[0]] & 3) === 0 ? front : sides).push(...three); }
-    out.set(id, { geometry: shaped(v, kind, sides, front), under: sides.length + front.length, ...(glass && { glass: { at: new THREE.Vector3(...glass.slice(0, 3)), to: new THREE.Vector3(...glass.slice(3, 6)), r: glass[6] } }) });
+    out.set(id, { geometry: shaped(v, kind, sides, front, f), under: f + front.length, ...(glass && { glass: { at: new THREE.Vector3(...glass.slice(0, 3)), to: new THREE.Vector3(...glass.slice(3, 6)), r: glass[6] } }) });
   }
   return out;
 }

@@ -13,7 +13,7 @@ export interface Plinth { w: number; d?: number; h: number; aim: number; seen: n
 /** For sets, boards and models, and the height that all models are built for. */
 const LARGE: Plinth = { w: 2.2, h: 1.17, aim: 0.62, seen: 2.2, card: 1 };
 /** For the magnifying lens with what lies under it. Lower, so that one looks a little down on both. */
-const LENS: Plinth = { w: 1.7, h: 0.86, aim: 0.46, seen: 1.8, card: 0.78 };
+const LENS: Plinth = { w: 1.7, h: 0.86, aim: 0.46, seen: 1.8, card: 0.8 };
 /** For a table with things on it, or a set as wide as a sideboard. */
 const BENCH: Plinth = { w: 1.7, h: 0.95, aim: 0.35, seen: 1.66, card: 0.82 };
 /** For what one could carry in both arms. */
@@ -28,11 +28,11 @@ const BUST: Plinth = { w: 0.5, h: 1.14, aim: 0.03, seen: 0.42, card: 0.3, fills:
 const low = (w: number, aim: number, seen: number, card: number, d?: number): Plinth => ({ w, d, h: 0.12, aim, seen, card });
 
 const ON: Record<string, Plinth> = {
-  'kinetic-mirror': low(2.2, 0.93, 2.3, 1.16), 'shape-display': low(1.3, 0.74, 1.5, 0.7), 'storage-tube': low(1.1, 0.58, 1.35, 0.64), 'switchable-glass': low(2.2, 0.86, 2.2, 1.04),
+  'kinetic-mirror': low(2.2, 0.93, 2.3, 1.24), 'shape-display': low(1.3, 0.74, 1.5, 0.7), 'storage-tube': low(1.1, 0.58, 1.35, 0.64), 'switchable-glass': low(2.2, 0.86, 2.2, 1.04),
   'flip-disc': MIDDLE, 'mechanical-television': MIDDLE, 'persistence-of-vision': MIDDLE,
   'projection-mapping': BENCH, 'stereo-glasses': BENCH,
   // these are as large as they are in truth. The hall leaves a way past each
-  'water-curtain': low(3.5, 1.72, 3.1, 2.02, 1.5), 'fog-screen': low(3.1, 1.2, 2.8, 1.5, 2.9), 'lancework': low(3.5, 1.05, 3.1, 1.5, 1.5), 'news-zipper': low(3.6, 1.05, 3.1, 1.5, 1.9),
+  'water-curtain': low(3.5, 1.72, 3.1, 2.1, 1.5), 'fog-screen': low(3.1, 1.2, 2.8, 1.56, 2.9), 'lancework': low(3.5, 1.05, 3.1, 1.5, 1.5), 'news-zipper': low(3.6, 1.05, 3.1, 1.5, 1.9),
   'split-flap': low(3, 1.36, 2.75, 1.4, 1.3),
   'drone-show': low(3.7, 0.3, 2.9, 1.45, 2.8),
   'eidophor': low(2.2, 0.9, 2.4, 1.16), 'flexible-display': low(1.9, 0.6, 1.95, 0.92),

@@ -5,13 +5,14 @@ import { seat, shed, type Made, type Pool } from '../pool';
 import { compiled } from '../card';
 import { shared, surface } from '../picture';
 import { rehearse } from '../rehearse';
+import { BEYOND } from '../lens';
 import { compileShadows } from '../shadows';
 import { TOP, contact, fairFaced, lettering, once, sheet, stones, wear } from '../room';
 import { BLOCK, EYE, FLOOR, HALF, places, type Place } from './plan';
-import { cutout, near as nearby, sheetOf } from './early';
+import { cutout, near as nearby, reliefFile, sheetOf } from './early';
 import { BESIDE, FIGURES, H, MOST, SMALL, boarded, clockOf, lay, point, signs, strips, timeNow } from './clocks';
 import type { Clock } from '../../clock/lay';
-import { RELIEF, eyeOf, plain, reliefFile, reliefs, type Relief } from './relief';
+import { RELIEF, eyeOf, plain, reliefs, type Relief } from './relief';
 import { glows } from './glows';
 import { beginsAt } from './moments';
 import type { Sign } from './hall';
@@ -27,7 +28,11 @@ import type { Sign } from './hall';
 /** The upright rectangle over a block that a cut-out covers, and how far in front of the block it was taken from. */
 export const CARD = { w: 2.6, h: 1.95, y0: TOP - 0.1, back: 9 };
 /** The same for one piece: what is small has a small one, as fine as that of a large one. */
-export const cardOf = (p: Place): typeof CARD => { const k = p.plinth.card; return { w: CARD.w * k, h: CARD.h * k, y0: TOP + p.rise - 0.1 * k, back: CARD.back }; };
+export const cardOf = (p: Place): typeof CARD => {
+  // the eye looks down on the block, and so its front edge is lower in the picture than its middle
+  const far = Math.max(p.plinth.w, deep(p.plinth)) / 2, low = 0.05 * p.plinth.card + (Math.max(0, EYE - p.plinth.h) * far) / (CARD.back - far), k = p.plinth.card * 1.03 + low / CARD.h;
+  return { w: CARD.w * k, h: CARD.h * k, y0: TOP + p.rise - low, back: CARD.back };
+};
 /**
  * The sides a piece is photographed from, as turns about the upright away from straight in front of it:
  * straight on, and from 72 degrees round to either side, which is how a piece further down the hall is seen.
@@ -80,13 +85,15 @@ const FRAG = /* glsl */ `
   ${FIGURES}
   // the colour of one picture, and in the fourth place how much it hides
   // What lies far behind a glass is hidden in the photograph by the thing that is seen in it, but not at the rim: the middle has what is there at the rim
+  const float uRoom = 0.0;
+  ${BEYOND}
   vec2 place(vec3 on, int s) { vec3 p = uGlass.xyz + on * uGlass.w - uAt[s]; float k = uCard.w / dot(p, uAhead[s]); return vec2(dot(p, uRight[s]) * k / uCard.x + 0.5, (p.y * k - uCard.z) / uCard.y); }
   vec4 plainly(sampler2D t, vec4 c, vec2 uv) { vec2 a = c.xy + uv * c.zw; float b = 0.5 * log2(float(textureSize(t, 0).x) * c.z) - 1.5; return vec4(textureLod(t, a, b).rgb, textureLod(t, a + vec2(c.z, 0.0), b).g); }
   vec4 look(sampler2D t, vec4 c) {
     if (vFar > 0.5) {
-      // from the rim to the left and from that to the right, at the same height
-      int s = vSide < 0.5 ? 0 : 1; vec3 up = normalize(vec3(0.0, 1.0, 0.0) - uGlassTo * uGlassTo.y), x = cross(up, uGlassTo); float h = clamp(dot(vPane, up), -0.86, 0.86), w = sqrt(0.7569 - h * h);
-      return mix(plainly(t, c, place(up * h - x * w, s)), plainly(t, c, place(up * h + x * w, s)), smoothstep(-w, w, dot(vPane, x)));
+      // above as in the lens itself, and below it what the photograph has at the lower rim
+      int s = vSide < 0.5 ? 0 : 1; vec3 up = normalize(vec3(0.0, 1.0, 0.0) - uGlassTo * uGlassTo.y);
+      return mix(plainly(t, c, place(up * -0.84, s)), vec4(sRGBTransferEOTF(vec4(beyond(uGlass.xyz + vPane * uGlass.w, normalize(normalize(uGlass.xyz + vPane * uGlass.w - cameraPosition) - 0.3 * vPane)), 1.0)).rgb, 1.0), smoothstep(-0.2, 0.1, dot(vPane, up)));
     }
     vec2 a = c.xy + vUv * c.zw; return vec4(texture2D(t, a).rgb, texture2D(t, a + vec2(c.z, 0.0)).g);
   }

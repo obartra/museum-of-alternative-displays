@@ -283,8 +283,9 @@ export async function sheet(day: boolean, timed = false): Promise<string> {
 /** What turns the depth of the graphics card into millimetres, 16 bits in two channels. */
 let gauge: { scene: THREE.Scene; cam: THREE.Camera; mat: THREE.ShaderMaterial; from: THREE.WebGLRenderTarget; to: THREE.WebGLRenderTarget } | undefined;
 const gaugeOf = () => (gauge ??= (() => {
-  const from = new THREE.WebGLRenderTarget(W, H, { type: THREE.UnsignedByteType, stencilBuffer: false }), to = new THREE.WebGLRenderTarget(W, H, { type: THREE.UnsignedByteType, depthBuffer: false });
-  from.depthTexture = new THREE.DepthTexture(W, H, THREE.FloatType);
+  const from = new THREE.WebGLRenderTarget(W, H, { type: THREE.UnsignedByteType, stencilBuffer: true }), to = new THREE.WebGLRenderTarget(W, H, { type: THREE.UnsignedByteType, depthBuffer: false });
+  // with a stencil: there are pieces with a scene inside that is drawn only where it can be seen
+  from.depthTexture = new THREE.DepthTexture(W, H, THREE.UnsignedInt248Type, undefined, undefined, undefined, undefined, undefined, undefined, THREE.DepthStencilFormat);
   const mat = new THREE.ShaderMaterial({ uniforms: { t: { value: from.depthTexture } }, depthTest: false, depthWrite: false, toneMapped: false, vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: 'uniform sampler2D t; varying vec2 v; void main() { float d = texture2D(t, v).r, far = 80.0, z = far / (far - d * (far - 1.0)), mm = floor(z * 1000.0 + 0.5); if (d >= 1.0) mm = 0.0; gl_FragColor = vec4(floor(mm / 256.0) / 255.0, mod(mm, 256.0) / 255.0, 0.0, 1.0); }' });
   const scene = new THREE.Scene(); scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
@@ -292,7 +293,7 @@ const gaugeOf = () => (gauge ??= (() => {
 })());
 /**
  * Measure one piece from the three places its photographs are taken from: millimetres behind the picture plane, side after side, each row by row from the
- * bottom. In a lens it is the thing in the glass that counts, as far behind the glass as it is seen: there ten metres are added, and nineteen say that there is only what lies far behind it.
+ * bottom. In a lens it is the thing in the glass that counts, as far behind the glass as it is seen: there ten metres are added, and nineteen say that there is only what lies far behind it. Thirty stand for light alone.
  */
 export async function measure(id: string): Promise<{ depth: string; w: number; h: number; card: { w: number; h: number; low: number; back: number }; glass?: { at: number[]; to: number[]; r: number } }> {
   const g = hall(), p = plan.placeOf(id)!, r = g.renderer, anchor = g.stands.models.children[p.no], b = (await makerOf(id))(), gg = gaugeOf(), n = W * H, out = new Float32Array(n * VIEWS.length).fill(NaN);
@@ -313,16 +314,27 @@ export async function measure(id: string): Promise<{ depth: string; w: number; h
       cam.position.set(p.x + Math.sin(turn) * card.back * -p.side, eyeY, p.z + Math.cos(turn) * card.back * -p.side); cam.lookAt(p.x, eyeY, p.z); cam.updateMatrixWorld(true);
       b.update?.({ t: momentOf(id), lights: 1, camera: cam }); b.root.updateMatrixWorld(true);
       // what gives light and hides nothing has no depth of its own: it is taken to be where the middle of the piece is
-      const [, sx] = pad(W, H); r.setSize(W, H, false); ground.setRGB(0, 0, 0); r.render(g.scene, cam); sx.drawImage(r.domElement, 0, 0); const lit = sx.getImageData(0, 0, W, H).data;
-      const all = depth();
+      const seenAs = () => { const [, sx] = pad(W, H); r.setSize(W, H, false); ground.setRGB(0, 0, 0); r.render(g.scene, cam); sx.drawImage(r.domElement, 0, 0); return sx.getImageData(0, 0, W, H).data; }, lit = seenAs();
+      // Light that is drawn as a line or a cloud has a place all the same, unless there is something behind it: then it lies on that
+      const glow: [THREE.Object3D, THREE.Material][] = []; b.root.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat() as THREE.Material[]) if (m.transparent && !m.depthWrite && !(o as THREE.Sprite).isSprite && (m.blending === THREE.AdditiveBlending || (m.blending === THREE.CustomBlending && m.blendDst === THREE.OneFactor))) glow.push([o, m]); });
+      const lights = (d: Float32Array) => {
+        if (!glow.length) return d;
+        const on = seenAs(); for (const [o] of glow) o.userData.was = o.visible, o.visible = false; const off = seenAs(); for (const [o, m] of glow) { o.visible = o.userData.was; m.depthWrite = true; }
+        const near = depth(); for (const [, m] of glow) m.depthWrite = false;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, j = ((H - 1 - y) * W + x) * 4; if (!Number.isNaN(near[i]) && Number.isNaN(d[i]) && Math.max(on[j] - off[j], on[j + 1] - off[j + 1], on[j + 2] - off[j + 2]) > 60) d[i] = near[i]; }
+        return d;
+      };
+      // what is written on a clear pane is where the pane is
+      const written: THREE.Material[] = []; b.root.traverse((o) => { for (const m of [(o as THREE.Mesh).material ?? []].flat() as THREE.MeshBasicMaterial[]) if (m.transparent && !m.depthWrite && (m.map || m.userData.wall) && m.blending === THREE.NormalBlending && !m.alphaTest) { m.depthWrite = true; m.alphaTest = m.userData.wall ? 0 : 0.3; m.needsUpdate = true; written.push(m); } });
+      const all = lights(depth()); for (const m of written) { m.depthWrite = false; m.alphaTest = 0; m.needsUpdate = true; }
       if (inGlass) {
         const panes: THREE.Object3D[] = []; b.root.traverse((o) => { if (((o as THREE.Mesh).material as THREE.ShaderMaterial | undefined)?.uniforms?.tSeen && o.visible) panes.push(o); });
         { const m = panes[0].matrixWorld, c = new THREE.Vector3().setFromMatrixPosition(m), z = new THREE.Vector3().setFromMatrixColumn(m, 2).normalize(); round = { at: [c.x - p.x, c.y, c.z - p.z], to: z.toArray(), r: 0.64 * m.getMaxScaleOnAxis() }; }
         for (const o of panes) o.visible = false; const bare = depth(); for (const o of panes) o.visible = true;
-        const shown = inGlass.visible; inGlass.visible = true; cam.layers.set(3); const seen = depth(); cam.layers.set(0); inGlass.visible = shown;
+        const shown = inGlass.visible; inGlass.visible = true; cam.layers.set(3); g.scene.traverse((q) => { if ((q as THREE.Light).isLight) q.layers.enable(3); }); const seen = lights(depth()); cam.layers.set(0); inGlass.visible = shown;
         for (let i = 0; i < n; i++) if (!Number.isNaN(all[i]) && !(bare[i] <= all[i] + 0.004)) all[i] = 10 + (Number.isNaN(seen[i]) ? 9 : Math.max(all[i], seen[i]));
       }
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, j = ((H - 1 - y) * W + x) * 4; if (Number.isNaN(all[i]) && Math.max(lit[j], lit[j + 1], lit[j + 2]) > 10) all[i] = 0; }
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = y * W + x, j = ((H - 1 - y) * W + x) * 4; if (Number.isNaN(all[i]) && Math.max(lit[j], lit[j + 1], lit[j + 2]) > 10) all[i] = 30; }
       out.set(all, view * n);
     });
   } finally { rest.forEach((o, i) => { o.visible = was[i]; }); anchor.remove(b.root); shed(b.root); }
@@ -399,6 +411,6 @@ export async function compare(id: string, day: boolean): Promise<string[]> {
 export function workshop(app: HTMLElement): void {
   words.parts = null;
   app.innerHTML = '<p style="padding:24px;font:16px/1.5 system-ui">The workshop of the walk. <code>scripts/cutouts.mjs</code> drives this page and saves the pictures it makes.</p>';
-  Object.assign(window, { cutouts: { ids: plan.places.map((p) => p.id), clocks: plan.places.map((p) => p.id).filter((id) => figures[id]), shoot, pose, where, sheet, still, measure } });
+  Object.assign(window, { cutouts: { ids: plan.places.map((p) => p.id), shapes: plan.places.filter((p) => !p.room).map((p) => p.id), clocks: plan.places.map((p) => p.id).filter((id) => figures[id]), shoot, pose, where, sheet, still, measure } });
   document.body.dataset.ready = '1';
 }

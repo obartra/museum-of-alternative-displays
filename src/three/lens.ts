@@ -76,10 +76,8 @@ export const lensReady = (): Promise<void> => Promise.resolve();
 
 // ---------- the glass ----------
 
-const BEND = /* glsl */ `
-  uniform sampler2D tSeen; uniform float uL, uRoom; varying vec2 vP, vOff; varying vec3 vAt, vOut, vSide;
-  const float ROOM = 1.12;
-  vec4 seen(vec2 d, float b) { return texture2D(tSeen, 0.5 + 0.5 * d / ROOM, b); }
+/** What there is far behind a lens, for the glass itself and for the pictures of it (walk/stands.ts): as the screen shows it. `uL` is the daylight, `uRoom` whether it stands in the single room. */
+export const BEYOND = /* glsl */ `
   // how much of a window there is at a place on the wall: panes a metre wide between dark bars. The hall has one every
   // 4.4 m, the single room has one in its east wall (plan.ts, room.ts)
   float window(vec2 q, float soft) {
@@ -87,8 +85,6 @@ const BEND = /* glsl */ `
     float bar = abs(fract((along + half_) + 0.5) - 0.5);
     return smoothstep(half_ + soft, half_ - soft, abs(along)) * smoothstep(-0.61 - soft, -0.61 + soft, q.y) * smoothstep(3.25 + soft, 3.25 - soft, q.y) * smoothstep(0.02, 0.02 + soft, bar + 0.4 * soft);
   }
-  // what is solid hides what is behind it, and so does light, as far as it is bright: otherwise a pale wall would drown it
-  float hides(vec4 p) { return clamp(max(p.a, 1.15 * max(p.r, max(p.g, p.b))), 0.0, 1.0); }
   // what lies far behind the thing, seen along d: walls, floor and windows without any edges, since the lens is set for what is near
   vec3 beyond(vec3 at, vec3 d) {
     float wall = uRoom > 0.5 ? (d.z > 0.0 ? 8.5 : -1.5) : (d.z > 0.0 ? 6.3 : -6.3), far = min((wall - at.z) / (abs(d.z) < 0.05 ? 0.05 * sign(d.z + 1e-4) : d.z), 14.0);
@@ -96,7 +92,14 @@ const BEND = /* glsl */ `
     vec3 c = mix(vec3(0.075, 0.1, 0.155), vec3(0.79, 0.8, 0.79), uL) * mix(0.62, 1.0, smoothstep(-1.5, 0.1, p.y)) * mix(1.0, 0.86, smoothstep(3.0, 5.5, p.y));
     if (uRoom < 0.5 && d.z < 0.0) c = mix(c * 0.86, mix(vec3(0.15, 0.17, 0.27), vec3(0.93, 0.96, 0.98), uL), window(p.xy, 0.75));
     return c;
-  }
+  }`;
+const BEND = /* glsl */ `
+  uniform sampler2D tSeen; uniform float uL, uRoom; varying vec2 vP, vOff; varying vec3 vAt, vOut, vSide;
+  const float ROOM = 1.12;
+  vec4 seen(vec2 d, float b) { return texture2D(tSeen, 0.5 + 0.5 * d / ROOM, b); }
+  ${BEYOND}
+  // what is solid hides what is behind it, and so does light, as far as it is bright: otherwise a pale wall would drown it
+  float hides(vec4 p) { return clamp(max(p.a, 1.15 * max(p.r, max(p.g, p.b))), 0.0, 1.0); }
   void main() {
     float r = length(vP), rim = smoothstep(0.88, 1.0, r);
     // where in the picture this ray ends: at the middle just where it is, and nearer the middle towards the edge
