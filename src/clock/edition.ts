@@ -1,7 +1,7 @@
 // Written by scripts/clocks.py from the models themselves. Do not edit: run it again.
 
 /** The mark of the tables that say where the figures go. The pictures without a time, in public/timed, are asked for with it: one that a browser has kept from before would not fit them. */
-export const edition = '81cda9';
+export const edition = '9fde46';
 /** The pieces with such a picture. */
 export const timed: Record<'posters' | 'stands' | 'cutouts', string> = {
   posters: ' aerial-imaging-plate braille-display cathode-ray-tube colour-wheel-television eggcrate eidophor electrochromic electrophoretic-ink ferrofluid-display flexible-display flip-disc fog-screen grating-light-valve hidden-lcd lancework lcos led-display liquid-crystal mechanical-television microled neon-sign news-zipper nixie-tube numitron oled persistence-of-vision photochromic-paint plasma-panel projection-mapping quantum-dot scanned-laser split-flap switchable-glass thin-film-el transparent-display vacuum-fluorescent vector-display water-curtain ',
