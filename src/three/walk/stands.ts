@@ -233,7 +233,8 @@ export class Stands {
       else for (const [f, ry] of [[1, 0], [-1, Math.PI]] as const) {
         const { number: a, plate: b } = lettering(p.plinth.w, p.plinth.h, deep(p.plinth));
         if (a.k) numerals.add(face.set(f * a.x, FLOOR + a.y, f * (deep(p.plinth) / 2 + 0.0004)).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.36 * a.k, 0.45 * a.k, u, 0, u + 1 / o.signs.length, 1);
-        if (f === 1) this.plateAt.set(p.id, [labels.count, a.k ? numerals.count - 1 : -1]);
+        // that of a low plinth stands on a board of its own, which would be left there empty: its name stays, cut or not
+        if (f === 1 && p.plinth.h >= 0.6) this.plateAt.set(p.id, [labels.count, a.k ? numerals.count - 1 : -1]);
         labels.add(face.set(f * b.x, FLOOR + b.y, f * b.z).applyAxisAngle(UPRIGHT, turn).add(at.set(p.x, 0, p.z)), ry + turn, 0.94 * b.k, PLATE * b.k, (i % COLS) / COLS, 1 - (Math.floor(i / COLS) + 1) / ROWS, ((i % COLS) + 1) / COLS, 1 - Math.floor(i / COLS) / ROWS);
       }
       this.label(lx, (i % COLS) * CW, Math.floor(i / COLS) * CH, CW, CH, o.names[p.id] ?? p.id, s, o.makers?.[p.id]);
