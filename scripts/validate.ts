@@ -3,6 +3,7 @@
  * usage: tsx scripts/validate.ts
  */
 import { changed } from './old-pictures';
+import { address } from '../src/clock/edition';
 import { halls } from '../src/data/halls';
 import { NEED_LABEL, PRINCIPLE_LABEL, STATUS_LABEL } from '../src/data/schema';
 import { en, type UiKey } from '../src/i18n/en';
@@ -74,6 +75,8 @@ for (const p of pieces) for (const when of ['day', 'night']) for (const w of [38
 // and the view in front of it in the hall, which is what the hall comes up in place of
 for (const p of pieces) for (const when of ['day', 'night']) for (const shape of ['tall', 'wide']) {
   if (!existsSync(new URL(`../public/stands/${p.id}-${when}-${shape}.webp`, import.meta.url))) fail(p.id, `no ${shape} picture of the view in front of it for ${when}. Run npm run stands`);
+  const asked = address('stands', p.id, `${when}-${shape}`).replace(/^\.\/|\?.*/g, '');
+  if (!existsSync(new URL(`../public/${asked}`, import.meta.url))) fail(p.id, `the page asks for public/${asked}, and it is not there. Run npm run clocks`);
 }
 
 // the pictures of the departures board say the same as the board itself

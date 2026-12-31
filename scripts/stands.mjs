@@ -150,7 +150,7 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
     const [url, at, hung] = shot;
     if (day) found[id] = hung;
     writeFileSync(`${root}public/stands/${id}-${day ? 'day' : 'night'}-${shape}.webp`, Buffer.from(url.split(',')[1], 'base64'));
-    if (at && !at.every(Number.isFinite)) throw new Error(`${id}: the plate was not found, so the picture has nowhere to write the name`);
+    if (at && !(at[2] - at[0] > 5)) throw new Error(`${id}: the plate was not found, so the picture has nowhere to write the name`);
     if (at) { const all = (plates[shape] ??= { usual: at }); if (all.usual.some((v, i) => Math.abs(v - at[i]) > 0.1)) all[id] = at; else delete all[id]; }
     console.log(shape, day ? 'day' : 'night', ++n, id);
   }
