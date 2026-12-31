@@ -165,7 +165,7 @@ export const h7: Piece[] = [
       'Lets a hand hide a virtual object that should appear in front of it',
       'Has an open side and no ceiling in its first form, so the scene stops there',
     ],
-    look: "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor.",
+    look: "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor.",
     sources: [
       src('paper', 'Cruz-Neira, Sandin, DeFanti, Kenyon and Hart, The CAVE: Audio Visual Experience Automatic Virtual Environment, Communications of the ACM 35 (6), pp. 64 to 72 (1992)', 'https://www.evl.uic.edu/documents/cacm92-cave-cruz-neira.pdf'),
       src('paper', 'Cruz-Neira, Sandin and DeFanti, Surround-Screen Projection-Based Virtual Reality: The Design and Implementation of the CAVE, Proceedings of SIGGRAPH 93, pp. 135 to 142', 'https://www.evl.uic.edu/documents/siggraph93-cave-cruz-neira.pdf'),

@@ -13382,7 +13382,7 @@ msgstr ""
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgid "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
 msgstr ""
 
 #: hall-7/cave
@@ -13436,7 +13436,7 @@ msgstr ""
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
+msgid "Stand in the middle"
 msgstr ""
 
 #: hall-7/cave
@@ -14054,7 +14054,7 @@ msgstr ""
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.1"
-msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure's place. The scene joins up."
+msgid "Stand at the open side of the room. Three walls and the floor are screens. The screens draw the scene for one person inside, whose 3D glasses are tracked. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Stand in the middle. The scene joins up."
 msgstr ""
 
 #: tour-women

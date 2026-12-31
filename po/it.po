@@ -13384,8 +13384,8 @@ msgstr "Nella sua prima forma ha un lato aperto e nessun soffitto, così lì la 
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
-msgstr "La stanza è aperta dal tuo lato, come lo era la prima. Dentro si muove un manichino con occhiali a otturatore, e l'immagine è disegnata per i suoi occhi. Da qui le linee della scena si spezzano negli angoli. Premi il pulsante Prendi il suo posto: l'immagine viene allora disegnata per il tuo occhio, gli angoli scompaiono e la scena si erge nella stanza. Premi il pulsante Vai dietro la parete per vedere il proiettore e lo specchio che ripiega il suo fascio sul retro dello schermo. Ogni parete ha il suo proiettore e il suo specchio, e una quarta coppia illumina il pavimento."
+msgid "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "La stanza è aperta dal tuo lato, come lo era la prima. L'immagine è disegnata per un solo paio d'occhi, al centro della stanza. Da qui le linee della scena si spezzano negli angoli. Premi il pulsante Mettiti al centro: l'immagine viene allora disegnata per il tuo occhio, gli angoli scompaiono e la scena si erge nella stanza. Premi il pulsante Vai dietro la parete per vedere il proiettore e lo specchio che ripiega il suo fascio sul retro dello schermo. Ogni parete ha il suo proiettore e il suo specchio, e una quarta coppia illumina il pavimento."
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.
@@ -13438,8 +13438,8 @@ msgstr "Ecco quanto è grande: tre metri per lato, dentro una sala di proiezione
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
-msgstr "Prendi il suo posto"
+msgid "Stand in the middle"
+msgstr "Mettiti al centro"
 
 #: hall-7/cave
 #. Line shown while the visitor is at that place.
@@ -14056,8 +14056,8 @@ msgstr "Una stanza disegnata per una testa"
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.1"
-msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure's place. The scene joins up."
-msgstr "Mettiti sul lato aperto della stanza. Tre pareti e il pavimento sono schermi. Il manichino all'interno porta occhiali 3D, e gli schermi disegnano la scena in base alla posizione dei suoi occhi, rilevata dal sistema. Da dove sei, la scena si spezza negli angoli. Apri la vista ravvicinata e scegli il pulsante «Prendi il suo posto». La scena si ricompone."
+msgid "Stand at the open side of the room. Three walls and the floor are screens. The screens draw the scene for one person inside, whose 3D glasses are tracked. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Stand in the middle. The scene joins up."
+msgstr "Mettiti sul lato aperto della stanza. Tre pareti e il pavimento sono schermi. Gli schermi disegnano la scena per una sola persona all'interno, e il sistema segue la posizione dei suoi occhiali 3D. Da dove sei, la scena si spezza negli angoli. Apri la vista ravvicinata e scegli il pulsante «Mettiti al centro». La scena si ricompone."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.

@@ -122,7 +122,7 @@ export const tours: Tour[] = [
         'The last stop, in the same hall, puts screens all round the visitor. Go to the room called the CAVE.',
       ] },
       { id: 'cave', title: 'A room drawn for one head', who: ['Carolina Cruz-Neira'], text: [
-        'Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure\'s place. The scene joins up.',
+        'Stand at the open side of the room. Three walls and the floor are screens. The screens draw the scene for one person inside, whose 3D glasses are tracked. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Stand in the middle. The scene joins up.',
         'The plate names three people from the Electronic Visualization Laboratory, at the University of Illinois at Chicago. Carolina Cruz-Neira is the first author of both papers that set out the room. The sources then part ways. A 1997 biography from SIGGRAPH, the computer graphics society, calls the room her doctoral research. A biography from 2022 says she invented it.',
         'A headset, nearby in this hall, turns its screens with the head. Here the screens stay still, and the visitor walks among them. That was the last stop of the green line.',
       ] },

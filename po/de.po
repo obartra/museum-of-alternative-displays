@@ -13387,8 +13387,8 @@ msgstr "Hat in der ersten Form eine offene Seite und keine Decke, sodass die Sze
 #: hall-7/cave
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
-msgid "The room is open on your side, as the first one was. A lay figure in shutter glasses walks about inside, and the picture is drawn for its eyes. From here the lines of the scene break at the corners. Press Take the figure's place: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
-msgstr "Der Raum ist auf Ihrer Seite offen, wie es der erste war. Eine Gliederpuppe mit Shutterbrille geht darin umher, und das Bild wird für ihre Augen gezeichnet. Von hier aus brechen die Linien der Szene an den Ecken. Drücken Sie auf „An die Stelle der Figur“: Dann wird das Bild für Ihr Auge gezeichnet, die Ecken verschwinden, und die Szene steht im Raum. Drücken Sie auf „Hinter die Wand“, um den Projektor zu sehen und den Spiegel, der seinen Strahl auf die Rückseite des Schirms umlenkt. Jede Wand hat ihren eigenen Projektor und Spiegel, und ein viertes Paar beleuchtet den Boden."
+msgid "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
+msgstr "Der Raum ist auf Ihrer Seite offen, wie es der erste war. Das Bild wird für ein einziges Augenpaar in der Mitte des Raums gezeichnet. Von hier aus brechen die Linien der Szene an den Ecken. Drücken Sie auf „In die Mitte stellen“: Dann wird das Bild für Ihr Auge gezeichnet, die Ecken verschwinden, und die Szene steht im Raum. Drücken Sie auf „Hinter die Wand“, um den Projektor zu sehen und den Spiegel, der seinen Strahl auf die Rückseite des Schirms umlenkt. Jede Wand hat ihren eigenen Projektor und Spiegel, und ein viertes Paar beleuchtet den Boden."
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.
@@ -13441,8 +13441,8 @@ msgstr "So groß ist er wirklich: drei Meter in jede Richtung, in einer Projekti
 #: hall-7/cave
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.cave.view.inside.label"
-msgid "Take the figure's place"
-msgstr "An die Stelle der Figur"
+msgid "Stand in the middle"
+msgstr "In die Mitte stellen"
 
 #: hall-7/cave
 #. Line shown while the visitor is at that place.
@@ -14059,8 +14059,8 @@ msgstr "Ein Raum, für einen Kopf gezeichnet"
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.1"
-msgid "Stand at the open side of the room. Three walls and the floor are screens. The figure inside wears 3D glasses, and the screens draw the scene for its tracked viewpoint. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Take the figure's place. The scene joins up."
-msgstr "Stellen Sie sich an die offene Seite des Raums. Drei Wände und der Boden sind Bildschirme. Die Figur darin trägt eine 3D-Brille, und die Bildschirme zeichnen die Szene entsprechend ihrer erfassten Blickposition. Von Ihrem Platz aus bricht die Szene an den Ecken. Öffnen Sie die Nahansicht und wählen Sie die Schaltfläche „An die Stelle der Figur“. Die Szene fügt sich zusammen."
+msgid "Stand at the open side of the room. Three walls and the floor are screens. The screens draw the scene for one person inside, whose 3D glasses are tracked. From where you stand, the scene breaks at the corners. Open the closer look and choose the button marked Stand in the middle. The scene joins up."
+msgstr "Stellen Sie sich an die offene Seite des Raums. Drei Wände und der Boden sind Bildschirme. Die Bildschirme zeichnen die Szene für eine einzige Person im Raum, und das System erfasst die Position ihrer 3D-Brille. Von Ihrem Platz aus bricht die Szene an den Ecken. Öffnen Sie die Nahansicht und wählen Sie die Schaltfläche „In die Mitte stellen“. Die Szene fügt sich zusammen."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.

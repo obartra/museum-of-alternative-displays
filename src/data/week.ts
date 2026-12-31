@@ -19,7 +19,7 @@ export const weeklyFacts: Record<string, string> = {
   'micromirror': 'This chip’s first job was printing airline tickets with a row of 840 mirrors.',
   'cholesteric-lcd': 'A jewel beetle’s shell reflects green light much as this screen does.',
   'laser-plasma': 'The brighter a point of plasma glows, the louder it sounds.',
-  'cave': 'Take the figure\'s place and the corners of the room disappear.',
+  'cave': 'Stand in the middle and the corners of the room disappear.',
   'mechanical-television': 'Baird put a dummy called Stooky Bill on TV. The lamps were too hot for a human face.',
   'vacuum-fluorescent': 'The parts that stay lit longest are the first to fade.',
   'camera-obscura': 'During a partial solar eclipse, the crescents under a tree are tiny pictures of the sun.',
