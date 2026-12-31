@@ -191,6 +191,8 @@ async function take(id: string, day: boolean, exact: boolean): Promise<[string, 
   const L = day ? 1 : 0, r = g.renderer, anchor = g.stands.models.children[p.no];
   const b = make();
   seat(b);
+  // by day smoke is no more than a grey breath, and in a picture that stands still it looks like dirt on the wall behind
+  if (day) b.root.getObjectByName('Smoke')?.removeFromParent();
   await lensReady();
   anchor.add(b.root);
   anchor.updateMatrixWorld(true);

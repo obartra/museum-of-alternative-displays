@@ -83,10 +83,10 @@ export function wear(skin: Skin, size: [number, number], covers: [number, number
   });
 }
 
-/** Where the number of the hall is cast into the front of a block, and where its name plate is: beside each other on a wide one, one under the other on a narrow one. `y` is above the floor, `k` how large against those of the widest. On a plinth too low for either there is no number, and the plate stands on its edge. */
+/** Where the number of the hall is cast into the front of a block, and where its name plate is: beside each other on a wide one, one under the other on a narrow one. `y` is above the floor, `k` how large against those of the widest. On a plinth too low for either there is no number, and the plate stands on its edge, and where that comes far towards the visitor not so far out that a phone would cut it off. */
 export function lettering(w: number, h: number, d = w): { number: { x: number; y: number; k: number }; plate: { x: number; y: number; z: number; k: number } } {
   const high = 0.94 * (152 / 512), top = h - 0.07;
-  if (h < 0.6) { const k = w > 1.9 ? 1 : 0.72; return { number: { x: 0, y: 0, k: 0 }, plate: { x: w / 2 - 0.1 - 0.47 * k, y: h + 0.01 + (high * k) / 2, z: d / 2 - 0.076, k } }; }
+  if (h < 0.6) { const k = w > 1.9 ? 1 : 0.72; return { number: { x: 0, y: 0, k: 0 }, plate: { x: Math.min(w / 2 - 0.1 - 0.47 * k, d > 2.4 ? 0.8 : Infinity), y: h + 0.01 + (high * k) / 2, z: d / 2 - 0.076, k } }; }
   const beside = w > 1.4, k = w > 1.9 ? 1 : beside ? 0.78 : (w * 0.82) / 0.94;
   return { number: beside ? { x: -w / 4, y: h - 0.03 - 0.51 * (h - 0.03), k: w > 1.9 ? 1 : 0.86 } : w > 0.8 ? { x: 0, y: (top - high * k) * 0.56, k: 0.8 } : { x: -w * 0.32, y: top - high * k - 0.058, k: 0.17 }, plate: { x: beside ? w > 1.9 ? 0.506 : w * 0.236 : 0, y: top - (high * k) / 2, z: w / 2 + 0.0048, k } };
 }
@@ -143,8 +143,8 @@ export function stones(list: Stone[]): { cast: THREE.BufferGeometry; gap: THREE.
     put(cast, s, tall / 2, lots[0]);
     put(new THREE.BoxGeometry(s.w - 0.2, 0.014, d - 0.2), s, s.h - 0.023, lots[1]);
     put(eased(s.w - 0.1, 0.016, d - 0.1, 0.004, true, () => [0, 0]), s, s.h - 0.008, lots[2]);
-    // what holds up the name plate on the edge of a low one, before and behind
-    if (s.h < 0.6) { const { plate: q } = lettering(s.w, s.h, d); for (const f of [1, -1]) put(new THREE.BoxGeometry(0.96 * q.k, 0.3 * q.k, 0.008).translate(f * q.x, 0, f * (q.z - 0.005)), s, s.h + 0.15 * q.k, lots[2]); }
+    // what holds up the name plate on the edge of a low one. There is none behind: past a thing that one sees through, the back of it would be a black board
+    if (s.h < 0.6) { const { plate: q } = lettering(s.w, s.h, d); put(new THREE.BoxGeometry(0.96 * q.k, 0.3 * q.k, 0.008).translate(q.x, 0, q.z - 0.005), s, s.h + 0.15 * q.k, lots[2]); }
   });
   const [cast, gap, steel] = lots.map((l) => mergeGeometries(l, false)!);
   return { cast, gap, steel };
