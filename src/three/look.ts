@@ -114,7 +114,7 @@ export class Look {
 
   private project(): void {
     const spot = this.viewId && this.piece?.views?.[this.viewId];
-    this.camera.zoom = (spot && spot.keepWidth ? Math.min(1, this.camera.aspect) : 1) * this.crop;
+    this.camera.zoom = (spot && spot.keepWidth ? Math.min(1, this.camera.aspect) : 1) * (spot && spot.across ? Math.max(1, (Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * this.camera.aspect) / Math.tan(THREE.MathUtils.degToRad(spot.across / 2))) : 1) * this.crop;
     this.camera.updateProjectionMatrix();
   }
 

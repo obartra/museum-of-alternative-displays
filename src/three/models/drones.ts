@@ -1,5 +1,6 @@
 import { G, M, Swarm, glows, screen, THREE, type Built, type Env, type Spot, type V3 } from '../kit';
 import { coloured, lightPlates, painted, plate, type Paint } from '../scale';
+import { DOT, at as above, seat } from '../seat';
 import { dots, now } from '../../sims/draw';
 
 /**
@@ -211,12 +212,15 @@ export function droneShow(): Built {
     }
   };
   let home: THREE.Object3D | null = null;
+  // from among the crowd: the same lights once more, over La Seu, 760 dots from side to side
+  const own = (lights.points.material as THREE.ShaderMaterial).clone(), aloft = new THREE.Points(lights.points.geometry, own), k = (760 * DOT) / 148, [ox, oy, oz] = above(1165, 350), sit = seat({ glow: [0.10, 0.26, 0.46], show: [[aloft, 0]] });
+  own.uniforms = (lights.points.material as THREE.ShaderMaterial).uniforms; aloft.onBeforeRender = lights.points.onBeforeRender; aloft.scale.setScalar(k); aloft.position.set(ox, oy - MID * k, oz); root.add(sit.group);
   /** Hung again whenever the block turns up in another room. */
   const settle = () => { if (root.parent !== home) { home = root.parent; hang(); } };
   return {
     root, inDark: 'better', glow: 0x8fb4ff, view: [28, 16], metres: true, zoom: 0.72, aimLift: -0.05, nearest: 0.2, narrow: 1.1,
     views: {
-      night: night,
+      night: sit.spot(() => night.at, () => night.to),
       field: { get at() { settle(); return low; }, get to() { settle(); return up; }, fov: 60, play: 0.1 },
       // one of them, as large as it is
       close: { at: [0.3, 0.27, 1.32 + BACK], to: [0, 0.05, 0.75 + BACK] },
@@ -232,8 +236,8 @@ export function droneShow(): Built {
       cam.getWorldDirection(ahead);
       const near = !!(home as THREE.Scene | null)?.isScene || Math.hypot(eye.x - at.x, eye.z - at.z) < 9;
       over.visible = dark > 0.02 && near && seen(show, 80);
-      // nobody sees it: the show waits as it is
-      if (!over.visible) return;
+      // nobody sees either of the two shows: they wait as they are
+      if (!sit.update(env.t, env.view === 'night' && dark > 0.1) && !over.visible) return;
       fly(env.t);
     },
   };

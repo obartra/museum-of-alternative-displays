@@ -76,13 +76,14 @@ const LANCES = 1100, SHELLS = 5, STARS = 90;
  * The picture in fire at 200 feet, with a few shells above it, as it is seen from the windows after dark. In metres, with the ground
  * under the middle of the frame at 0, 0, 0. All of it is points of light, and nearly all of the work is done by the card.
  */
-export function setPiece(): { group: THREE.Group; update: (t: number, dark: number) => void } {
-  const N = LANCES + SHELLS * STARS, geo = new THREE.BufferGeometry(), pos = new Float32Array(N * 3), hue = new Float32Array(N * 3), seed = new Float32Array(N * 2);
+/** `alone`: only the picture, without shells and smoke. */
+export function setPiece(alone = false): { group: THREE.Group; update: (t: number, dark: number) => void } {
+  const N = LANCES + (alone ? 0 : SHELLS * STARS), geo = new THREE.BufferGeometry(), pos = new Float32Array(N * 3), hue = new Float32Array(N * 3), seed = new Float32Array(N * 2);
   const P = new THREE.BufferAttribute(pos, 3), C = new THREE.BufferAttribute(hue, 3);
   geo.setAttribute('position', P); geo.setAttribute('aHue', C); geo.setAttribute('aSeed', new THREE.BufferAttribute(seed, 2));
   // a shell bursts into a ball of stars: where each flies to, and which shell it is of
   const SHOTS: V3[] = [[1, 0.72, 0.35], [0.45, 0.75, 1], [1, 0.3, 0.2], [0.55, 1, 0.5], [1, 0.85, 0.7]];
-  for (let k = 0, i = LANCES; k < SHELLS; k++) for (let j = 0; j < STARS; j++, i++) {
+  for (let k = 0, i = LANCES; !alone && k < SHELLS; k++) for (let j = 0; j < STARS; j++, i++) {
     const y = 1 - (2 * (j + 0.5)) / STARS, r = Math.sqrt(1 - y * y), a = j * 2.39996, w = 0.9 + 0.2 * chance(i, 1);
     pos.set([Math.cos(a) * r * w, y * w, Math.sin(a) * r * w], i * 3); hue.set(SHOTS[k], i * 3); seed.set([chance(i, 2), k + 1], i * 2);
   }
@@ -135,7 +136,7 @@ export function setPiece(): { group: THREE.Group; update: (t: number, dark: numb
         #include <colorspace_fragment>
       }` }));
   glow.frustumCulled = false; glow.renderOrder = -1;
-  const group = new THREE.Group(); group.add(glow, points); group.traverse((o) => { o.userData.noFit = o.userData.noShadow = true; });
+  const group = new THREE.Group(); if (!alone) group.add(glow); group.add(points); group.traverse((o) => { o.userData.noFit = o.userData.noShadow = true; });
 
   /** Pin the lances of a new picture, all at the same distance from the next. */
   const pin = (hhmm: string) => {

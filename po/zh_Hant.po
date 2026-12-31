@@ -3325,6 +3325,12 @@ msgid "{n} archive pictures and films, all hosted here and none changed beyond w
 msgstr "共{n}件檔案圖片和影片，全部存放在本站，除了每行註明的改動，沒有做過其他修改。"
 
 #: interface
+#. About page. Keep the words in curly brackets as they are.
+msgctxt "ui.about.credits.night"
+msgid "The evening view of Manresa, for the drones and the fireworks, is made from {a}a photograph by Jorge Franganillo{/a} ({b}CC BY 2.0{/b}). It was darkened and cut into layers, and the sky, the show and the people were added. The people are {c}Microsoft Rocketbox{/c} characters, under the MIT licence."
+msgstr "用於無人機和煙火的曼雷薩夜景，取自{a}豪爾赫·弗蘭加尼略的照片{/a}（{b}CC BY 2.0{/b}）。照片經過調暗並切成圖層，天空、表演和人群是後加的。人物來自{c}Microsoft Rocketbox{/c}，採用 MIT 授權條款。"
+
+#: interface
 #. About page.
 msgctxt "ui.about.corrections"
 msgid "Corrections"

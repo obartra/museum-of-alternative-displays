@@ -163,6 +163,7 @@ export const en = {
   'about.pictures.2': 'The models are simplified. A small plate gives the size of most of them: 1:1 is the real size, 1:5 is a fifth of it, and ×10 in front of a lens means ten times larger. Where a word stands before the number, it counts for that part only. A red figure stands for a person 1.70 metres tall. The four rooms that you can walk into are at their real size. Any other model without a plate is not to scale. Where a model is slowed down, the text says so.',
   'about.credits': 'Picture credits',
   'about.credits.1': '{n} archive pictures and films, all hosted here and none changed beyond what each line says.',
+  'about.credits.night': 'The evening view of Manresa, for the drones and the fireworks, is made from {a}a photograph by Jorge Franganillo{/a} ({b}CC BY 2.0{/b}). It was darkened and cut into layers, and the sky, the show and the people were added. The people are {c}Microsoft Rocketbox{/c} characters, under the MIT licence.',
   'about.corrections': 'Corrections',
   'about.corrections.1': 'If something on a label is wrong, or you hold a better source, {a}report it{/a}.',
   'about.helped': 'Thanks',

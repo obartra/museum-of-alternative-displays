@@ -2,6 +2,7 @@ import { G, M, NOISE, Swarm, beam, glows, halo, screen, spline, voxels, THREE, t
 import { underItself } from '../lens';
 import { crafted, fuse } from '../craft';
 import { outdoors } from '../outdoors';
+import { DOT, at as over, seat } from '../seat';
 import { plinthOf, MIDDLE } from '../plinths';
 import { realSize, inHand } from '../scale';
 import { breadboard, feet, jewel, post, screws, vents } from '../parts';
@@ -1091,8 +1092,11 @@ export function lancework(): Built {
   const show = setPiece(), run = made.update!;
   // after dark the same picture burns at 200 feet over the edge of the town. In the hall it is in the window to the left of the block, in the room of one piece in the one past it
   const out = outdoors(made.root, show.group, (at, alone) => ({ from: alone ? at : at.setZ(0), dir: alone ? -0.873 : -0.37, far: 340, sunk: 34, high: 34 }));
-  return { ...made, views: { ...made.views, night: out.night }, update: (env) => {
+  // from among the crowd: there it stands at the foot of the rock below La Seu, 340 dots wide, and the shells go up behind the church
+  const large = setPiece(true), sit = seat({ shells: true, show: [[large.group, 1]] }); large.group.scale.setScalar((320 * DOT) / 61); large.group.position.set(...over(1275, 1008)); made.root.add(sit.group);
+  return { ...made, views: { ...made.views, night: sit.spot(() => out.night.at, () => out.night.to) }, update: (env) => {
     run(env);
+    if (sit.update(env.t, env.view === 'night' && env.lights < 0.9)) { large.update(env.t, 1); return; }
     // it comes up a moment after the piece does: until then there is only the picture of it that was taken for every hour
     const dark = (1 - env.lights) * Math.min(1, Math.max(0, (env.t - 4) / 2));
     if (out.show(env.camera, 60) && (show.group.visible = dark > 0.02)) show.update(env.t, dark);

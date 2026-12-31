@@ -53,6 +53,8 @@ export interface Spot {
   fov?: number;
   /** Keep at least the width of a square view when the canvas goes into portrait. */
   keepWidth?: boolean;
+  /** Never take in more than this from side to side, in degrees: in a wide window the lens is longer. */
+  across?: number;
   /** How far the camera may swing about `to`, in radians. A person view defaults to 0.1, a detail view to 0.5. */
   play?: number;
   /**
