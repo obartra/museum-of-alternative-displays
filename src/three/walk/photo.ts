@@ -154,6 +154,8 @@ async function inHall(piece: string, shape: 'tall' | 'wide' | undefined, day: bo
   // the page letters the signs and the plates, in the visitor's language
   const blank = Object.fromEntries(plan.places.map((p) => [p.id, ' '])), o = options(day);
   const it: Open = open.get(key) ?? { w, h, ...(await opened(day, w, h, false, { names: blank, makers: blank, signs: o.signs.map((x) => ({ ...x, name: ' ' })), lite: shape === 'tall', text: css('--text'), ...(shape && { start: piece, cap: 1 }) })) };
+  // as scripts/stands.mjs takes them: a tall window is cut afterwards, so there nobody bends towards a small thing
+  it.g.heedless = shape === 'tall';
   open.set(key, it);
   const { g, on, canvas } = it, { renderer: r, camera } = g;
   // the neighbours are photographs here: a view in front of a piece is taken whole by scripts/stands.mjs, and of this one only the piece is kept
