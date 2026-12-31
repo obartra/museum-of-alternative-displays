@@ -2084,7 +2084,7 @@ msgstr "빛과 디스플레이로 하는 수업 활동"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.intro"
 msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
-msgstr "대부분의 활동은 11~15세 학생에게 적합합니다. 더 어리거나 나이가 많은 학생을 위한 활동도 일부 있습니다. 휴대 전화나 프로젝터로 모형을 함께 보고 해답은 따로 인쇄하세요."
+msgstr "대부분의 활동은 11~15세 학생에게 적합합니다. 더 어리거나 나이가 많은 학생을 위한 활동도 일부 있습니다. 휴대 전화나 프로젝터로 모델을 함께 보고 해답은 따로 인쇄하세요."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2252,7 +2252,7 @@ msgstr "링크를 복사했습니다"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.print"
 msgid "Print activity and answer"
-msgstr "활동과 해설 인쇄"
+msgstr "활동과 해답 인쇄"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2516,13 +2516,13 @@ msgstr "키보드 단축키"
 #. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
-msgstr "절전"
+msgstr "절전 모드"
 
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
 msgid "The next object, and the one before"
-msgstr "다음 전시물과 이전 전시물"
+msgstr "다음 전시품과 이전 전시품"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2547,7 +2547,7 @@ msgstr[0] "{n}점"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.hello"
 msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
-msgstr "그림을 보여 주는 여러 방법을 모은 박물관입니다. 플랩 안내판부터 홀로그램까지."
+msgstr "판이 넘어가는 안내판부터 홀로그램까지, 영상을 보여 주는 여러 방법을 모은 박물관입니다."
 
 #: interface
 #. The first screen: the door of the museum.
@@ -2559,7 +2559,7 @@ msgstr "들어가기"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.picture"
 msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
-msgstr "박물관의 첫 전시실입니다. 높은 창 옆 콘크리트 받침대 위에 전시물이 있고, 다음 전시실로 가는 문이 보입니다."
+msgstr "박물관의 첫 전시실입니다. 높은 창 옆 콘크리트 받침대 위에 전시품이 있고, 다음 전시실로 가는 문이 보입니다."
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2571,7 +2571,7 @@ msgstr "여기서 할 수 있는 일"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.find"
 msgid "Find an object"
-msgstr "전시물 찾기"
+msgstr "전시품 찾기"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2619,7 +2619,7 @@ msgstr "물러서기"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.return"
 msgid "Go back to the object"
-msgstr "전시물로 돌아가기"
+msgstr "전시품으로 돌아가기"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2637,13 +2637,13 @@ msgstr "밝게 하기"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.next"
 msgid "Next object"
-msgstr "다음 전시물"
+msgstr "다음 전시품"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.turn"
 msgid "Touch it to turn it"
-msgstr "만지면 돌아갑니다"
+msgstr "만져서 돌려 보기"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2703,7 +2703,7 @@ msgstr "이름 입력"
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
-msgstr "그런 이름이 없습니다. 더 짧은 말로 찾아 보세요."
+msgstr "그런 이름은 없습니다. 더 짧은 말로 찾아보세요."
 
 #: interface
 #. About page.
@@ -2739,31 +2739,31 @@ msgstr "{n}분"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "저전력에서는 요청할 때까지 전시실이 기다리고, 부드러운 움직임이 없습니다."
+msgstr "절전 모드를 켜면 전시실이 저절로 시작되지 않고 원할 때만 시작되며, 화면이 미끄러지듯 움직이지 않습니다."
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.on"
 msgid "Turn low power on"
-msgstr "저전력 켜기"
+msgstr "절전 모드 켜기"
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.off"
 msgid "Turn low power off"
-msgstr "저전력 끄기"
+msgstr "절전 모드 끄기"
 
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.press"
 msgid "Press the key you are on"
-msgstr "지금 있는 버튼 누르기"
+msgstr "현재 선택된 버튼 누르기"
 
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
 msgid "Turn the object"
-msgstr "전시물 돌리기"
+msgstr "전시품 돌리기"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2841,7 +2841,7 @@ msgstr "3D 안경"
 #. The picture of an object in 3D.
 msgctxt "ui.stage.stereo.on"
 msgid "Put on red and cyan glasses, with red over the left eye."
-msgstr "빨강과 청록 안경을 쓰세요. 빨강이 왼쪽 눈입니다."
+msgstr "빨강과 청록 안경을 쓰세요. 빨간 쪽이 왼쪽 눈에 오게 하세요."
 
 #: interface
 #. The picture of an object in 3D.
@@ -3015,7 +3015,7 @@ msgstr "텔레비전을 켜는 소리와 주사선의 높은 소리"
 #. Interface.
 msgctxt "ui.sound.crt-degauss"
 msgid "A computer monitor switched on, degaussed and switched off"
-msgstr "컴퓨터 모니터를 켜고, 자기를 없애고, 끄는 소리"
+msgstr "컴퓨터 모니터를 켜고, 화면의 자성을 제거한 뒤(디가우스) 끄는 소리"
 
 #: interface
 #. Interface.
@@ -3231,7 +3231,7 @@ msgstr "디스플레이 기술 색인"
 #. The list of all objects.
 msgctxt "ui.depot.says"
 msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
-msgstr "박물관의 모든 전시물을 한 목록에 모았습니다. 이름, 만든 사람, 연도, 그림을 만드는 방식으로 찾을 수 있습니다."
+msgstr "박물관의 모든 전시품을 한 목록에 모았습니다. 이름, 만든 사람, 연도, 영상을 만드는 방식으로 찾을 수 있습니다."
 
 #: interface
 #. About page.
@@ -3243,7 +3243,7 @@ msgstr "컬렉션과 그 출처, 크레디트."
 #. About page.
 msgctxt "ui.about.says"
 msgid "What counts as a piece, where every date and name comes from, how the models were made, and the licence the museum is shared under."
-msgstr "무엇을 전시품으로 보는지, 날짜와 이름의 출처, 모형을 만든 방법, 그리고 박물관을 공유하는 라이선스를 설명합니다."
+msgstr "무엇을 전시품으로 보는지, 날짜와 이름의 출처, 모델을 만든 방법, 그리고 박물관을 공유하는 라이선스를 설명합니다."
 
 #: interface
 #. About page.
@@ -3285,7 +3285,7 @@ msgstr "라벨에 적힌 모든 연도와 이름은 해당 전시품에 달린 �
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.sourced.2"
 msgid "The labels cite {links} source links: {kinds}."
-msgstr "설명판이 인용하는 출처 링크는 {links}개입니다: {kinds}."
+msgstr "라벨이 인용하는 출처 링크는 {links}개입니다: {kinds}."
 
 #: interface
 #. About page.
@@ -3309,7 +3309,7 @@ msgstr "전시품은 모두 코드로 만들어 실시간으로 그리는 모델
 #. About page.
 msgctxt "ui.about.pictures.archive"
 msgid "Some pieces also have a strip called From the archive. It holds real photographs, patent drawings and short films of the technology, from Wikimedia Commons and other open archives. Each one is free to reuse, and each one carries its credit and its licence. The models explain how a display works. The archive shows what it looked like."
-msgstr "일부 전시품에는 아카이브에서라는 띠도 있습니다. 여기에는 위키미디어 공용과 그 밖의 열린 아카이브에서 가져온, 그 기술의 실제 사진과 특허 도면, 짧은 영상이 실려 있습니다. 모두 자유롭게 다시 쓸 수 있고, 저마다 크레디트와 라이선스를 달았습니다. 모델은 디스플레이가 어떻게 작동하는지 설명하고, 아카이브는 그것이 어떻게 생겼는지 보여 줍니다."
+msgstr "일부 전시품에는 「아카이브에서」라는 띠도 있습니다. 여기에는 위키미디어 공용과 그 밖의 열린 아카이브에서 가져온, 그 기술의 실제 사진과 특허 도면, 짧은 영상이 실려 있습니다. 모두 자유롭게 다시 쓸 수 있고, 저마다 크레디트와 라이선스를 달았습니다. 모델은 디스플레이가 어떻게 작동하는지 설명하고, 아카이브는 그것이 어떻게 생겼는지 보여 줍니다."
 
 #: interface
 #. About page.
@@ -3423,13 +3423,13 @@ msgstr "흑인 발명가와 예술가"
 #. A trail is a route through the halls.
 msgctxt "ui.trail.list"
 msgid "Who is on this trail"
-msgstr "이 동선에 있는 사람"
+msgstr "이 관람 코스에서 만나는 사람들"
 
 #: interface
 #. A trail is a route through the halls.
 msgctxt "ui.trail.list.black"
 msgid "This trail is a list of people, written down by name. Each one is on it because the source given here describes that person as Black, as African American, or as born and raised in an African country."
-msgstr "이 동선은 이름을 하나씩 적어 만든 사람들의 목록입니다. 여기에 밝힌 출처가 그 사람을 흑인, 아프리카계 미국인, 또는 아프리카의 나라에서 태어나 자란 사람이라고 적고 있기에 목록에 들어 있습니다."
+msgstr "이 관람 코스는 사람들의 이름을 하나하나 적어 만든 목록입니다. 한 사람 한 사람이 목록에 오른 까닭은, 여기에 밝힌 출처가 그 사람을 흑인, 아프리카계 미국인, 또는 아프리카의 나라에서 태어나 자란 사람이라고 적고 있기 때문입니다."
 
 #: interface
 #. Interface.
@@ -3501,7 +3501,7 @@ msgstr "가이드가 하는 말"
 #. About page.
 msgctxt "ui.about.tour"
 msgid "The guided tour was written for this museum. It adds no facts to the labels, only the thread from one to the next. Where it can be heard, the voice is synthetic: it is made with ElevenLabs from the words shown beside it."
-msgstr "가이드 투어는 이 박물관을 위해 쓴 것입니다. 라벨에 없는 사실을 더하지 않고, 한 전시품에서 다음 전시품으로 이어지는 실마리만 더합니다. 들을 수 있는 경우 그 음성은 합성 음성입니다. 옆에 보이는 글을 가지고 ElevenLabs로 만들었습니다."
+msgstr "가이드 투어는 이 박물관을 위해 쓴 것입니다. 라벨에 없는 사실을 더하지 않고, 한 전시품과 다음 전시품을 이어 주는 이야기만 더합니다. 들을 수 있는 경우 그 음성은 합성 음성입니다. 옆에 보이는 글을 가지고 ElevenLabs로 만들었습니다."
 
 #: interface
 #. Page shown for an address that does not exist.
@@ -3633,7 +3633,7 @@ msgstr "연결 없이 박물관 전체를"
 #. About page.
 msgctxt "ui.about.keep.1"
 msgid "The museum keeps each picture you have seen. You can fetch them all now, so that every page opens without a connection. The voice of the guided tour is kept apart, one language at a time. Archive films are not kept."
-msgstr "박물관은 보신 그림을 기기에 보관합니다. 지금 모든 그림을 한꺼번에 받아 두면 어느 쪽이든 연결 없이 열립니다. 가이드 투어의 음성은 따로, 언어별로 보관합니다. 자료 영상은 보관하지 않습니다."
+msgstr "박물관은 보신 그림을 기기에 보관합니다. 지금 모든 그림을 한꺼번에 받아 두면 모든 페이지가 연결 없이 열립니다. 가이드 투어의 음성은 따로, 언어별로 보관합니다. 아카이브 영상은 보관하지 않습니다."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -3741,13 +3741,13 @@ msgstr "라이선스"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.licence.1"
 msgid "The museum's own texts and models are by {name}. They may be shared and adapted under {a}Creative Commons Attribution-ShareAlike 4.0{/a}. Credit {name} and the Museum of Alternative Displays with a link, say what you changed, and share your version under the same licence."
-msgstr "이 박물관이 직접 만든 글과 모형은 {name} 저작물입니다. {a}크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0{/a}에 따라 공유하고 고쳐 쓸 수 있습니다. {name} 및 Museum of Alternative Displays의 이름과 링크를 밝히고, 무엇을 바꾸었는지 알리고, 새 판도 같은 라이선스로 공유해 주세요."
+msgstr "이 박물관이 직접 만든 글과 모델은 {name}의 저작물입니다. {a}크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0{/a}에 따라 공유하고 고쳐 쓸 수 있습니다. 출처로 {name} 및 대안 디스플레이 박물관을 링크와 함께 밝히고, 무엇을 바꾸었는지 알리고, 고친 판도 같은 라이선스로 공유해 주세요."
 
 #: interface
 #. About page.
 msgctxt "ui.about.licence.2"
 msgid "The licence does not cover the portraits, the recordings of the tour or the archive pictures and films. Each archive picture keeps the licence named in its credit."
-msgstr "초상화, 가이드 투어 녹음, 자료 사진과 영상에는 이 라이선스가 적용되지 않습니다. 자료 사진은 각 출처 표시에 적힌 라이선스를 따릅니다."
+msgstr "초상화, 가이드 투어 녹음, 아카이브 사진과 영상에는 이 라이선스가 적용되지 않습니다. 아카이브 사진은 각 출처 표시에 적힌 라이선스를 따릅니다."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -3843,7 +3843,7 @@ msgstr "투명함"
 #. A property of a piece. Shown in the table of facts and in the index.
 msgctxt "need.depth"
 msgid "Depth without glasses"
-msgstr "안경 없는 깊이"
+msgstr "안경 없이 입체로 보임"
 
 #: interface
 #. A property of a piece. Shown in the table of facts and in the index.
@@ -3957,7 +3957,7 @@ msgstr "종이"
 #. Introduction at the top of the page of a hall.
 msgctxt "hall.5.intro"
 msgid "These displays behave like print. They use the light of the room and make none of their own, and most of them keep their picture with the power off. Switch the daylight off to see the cost: in the dark there is nothing to read."
-msgstr "이 디스플레이들은 인쇄물처럼 행동합니다. 주변의 빛을 쓰고 스스로는 빛을 내지 않으며, 대부분 전원을 꺼도 영상이 남습니다. 햇빛을 꺼서 그 대가를 확인해 보세요. 어둠 속에서는 읽을 것이 없습니다."
+msgstr "이 디스플레이들은 인쇄물과 비슷합니다. 주변의 빛을 쓰고 스스로는 빛을 내지 않으며, 대부분 전원을 꺼도 영상이 남습니다. 햇빛을 꺼서 그 대가를 확인해 보세요. 어둠 속에서는 읽을 것이 없습니다."
 
 #: hall-6
 #. Name of a hall. It must fit a board on a small phone. At most 16 characters.

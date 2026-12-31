@@ -2091,7 +2091,7 @@ msgstr "教師預覽版。桌上實驗尚待驗證。請先親自架好裝置試
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
 msgctxt "ui.teach.report"
 msgid "Have you tried an activity with a class? Write to {email} and tell us how it went."
-msgstr "您在課堂上試過其中的活動嗎？請寫信至 {email}，告訴我們效果如何。"
+msgstr "你在課堂上試過其中的活動嗎？請寫信至 {email}，告訴我們效果如何。"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2181,7 +2181,7 @@ msgstr "無需實驗器材"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr "列印課堂筆記和答案"
+msgstr "列印課堂活動和答案"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2295,7 +2295,7 @@ msgstr "移除"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.empty"
 msgid "Add desk activities from their previews to make a single checklist."
-msgstr "在桌面實驗的預覽中添加活動，合成一份清單。"
+msgstr "在桌上實驗的預覽中按「加入清單」，就能合成一份清單。"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2325,7 +2325,7 @@ msgstr "需配備材料的組數"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.demo"
 msgid "1 teacher demonstration"
-msgstr "教師演示1次"
+msgstr "教師示範1次"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2433,7 +2433,7 @@ msgstr "功勞歸誰？"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.credit"
 msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
-msgstr "兩條導覽路線都能用來上課。每到一站，比較展台上的姓名和導覽員描述的工作。你會把誰的名字寫在展台上？"
+msgstr "兩條導覽路線都能用來上課。每到一站，比較台座上的姓名和導覽員描述的工作。你會把誰的名字寫在台座上？"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2451,7 +2451,7 @@ msgstr "另類顯示博物館"
 #. Name and description of the site.
 msgctxt "ui.site.description"
 msgid "A museum of display technologies, from split-flap boards to holograms. Turn each one around and see how it makes a picture."
-msgstr "一座收藏顯示技術的博物館，從翻頁顯示板到全像圖。每件展品都可以轉著看，看它怎樣形成畫面。"
+msgstr "一座收藏顯示技術的博物館，從翻牌顯示板到全像圖。每件展品都可以轉著看，看它怎樣形成畫面。"
 
 #: interface
 #. Name and description of the site.
@@ -2554,7 +2554,7 @@ msgstr "進來"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.picture"
 msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
-msgstr "博物館的第一個展廳：高窗旁的混凝土台上擺著展品，後面是通往下一個展廳的門洞。"
+msgstr "博物館的第一個展廳：高大的窗戶旁，混凝土台座上擺著展品，還有通往其他展廳的門口。"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2644,7 +2644,7 @@ msgstr "觸碰即可轉動"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
-msgstr "製作者與來源"
+msgstr "製作者與資料來源"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2692,13 +2692,13 @@ msgstr "暗的時候看得更清楚。"
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.type"
 msgid "Type a name"
-msgstr "輸入名稱"
+msgstr "輸入名字"
 
 #: interface
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
-msgstr "沒有這個名稱。請試試更短的詞。"
+msgstr "找不到這個名字。請少打幾個字再試一次。"
 
 #: interface
 #. About page.
@@ -2734,19 +2734,19 @@ msgstr "{n}分鐘"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "低功耗時，展廳會等你要求才啟動，移動也不再平滑。"
+msgstr "在省電模式下，展廳會等你需要時才啟動，畫面直接切換，不再滑動。"
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.on"
 msgid "Turn low power on"
-msgstr "開啟低功耗"
+msgstr "開啟省電模式"
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.off"
 msgid "Turn low power off"
-msgstr "關閉低功耗"
+msgstr "關閉省電模式"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2770,7 +2770,7 @@ msgstr "在展廳裡走動"
 #. About page.
 msgctxt "ui.entrance.intro"
 msgid "The collection fills seven halls, from the split-flap board to the hologram. Every piece in the museum is running. Turn each one around, look inside it, and switch the daylight off to see which of them still show a picture at night."
-msgstr "館藏分布在七個展廳，從翻頁顯示板到全像圖。館裡的每件展品都在運轉。把它轉著看一看，往裡面瞧一瞧，再關掉日光，看哪些展品到了夜裡還能顯示畫面。"
+msgstr "館藏分布在七個展廳，從翻牌顯示板到全像圖。館裡的每件展品都在運轉。把它轉著看一看，往裡面瞧一瞧，再關掉日光，看哪些展品到了夜裡還能顯示畫面。"
 
 #: interface
 #. The word for a hall, before its number.
@@ -3130,7 +3130,7 @@ msgstr "照片"
 #. Archive pictures and films.
 msgctxt "ui.archive.kind.drawing"
 msgid "Drawing"
-msgstr "圖畫"
+msgstr "繪圖"
 
 #: interface
 #. Archive pictures and films.
@@ -3352,7 +3352,7 @@ msgstr "致謝"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.helped.1"
 msgid "The {a}Museum of the History of ITMO University{/a} in Saint Petersburg read the label on holography and pointed out that Yuri Denisyuk's own works were missing from it."
-msgstr "聖彼得堡的{a}ITMO大學歷史博物館{/a}讀了全像術的說明，並指出其中沒有提到Yuri Denisyuk本人的工作。"
+msgstr "聖彼得堡的{a}ITMO大學歷史博物館{/a}讀了全像術的說明，並指出其中缺少Yuri Denisyuk本人的著作。"
 
 #: interface
 #. About page.
@@ -3382,7 +3382,7 @@ msgstr "窗外的景色"
 #. About page.
 msgctxt "ui.about.view.1"
 msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "窗外的城鎮是真實的地方：曼雷薩，背後是蒙塞拉特山，取自用公開地圖和測繪資料製作的三維模型。山畫得有從那裡看到的兩倍大。"
+msgstr "窗外的城鎮是真實的地方：曼雷薩，背後是蒙塞拉特山，取自以公開地圖和測量資料製作的3D模型。圖中的山，是從那裡實際看到的兩倍大。"
 
 #: interface
 #. The hall in 3D.
@@ -3628,19 +3628,19 @@ msgstr "不連網也能看整座博物館"
 #. About page.
 msgctxt "ui.about.keep.1"
 msgid "The museum keeps each picture you have seen. You can fetch them all now, so that every page opens without a connection. The voice of the guided tour is kept apart, one language at a time. Archive films are not kept."
-msgstr "博物館會保存你看過的每張圖片。你也可以現在把所有圖片一次下載下來，這樣每個頁面不連網也能開啟。導覽的語音另外保存，一次一種語言。檔案影片不保存。"
+msgstr "博物館會儲存你看過的每張圖片。你也可以現在把所有圖片一次下載下來，這樣每個頁面不連網也能開啟。導覽的語音另外儲存，一次一種語言。「檔案資料」裡的影片不會儲存。"
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.keep.pictures"
 msgid "Keep every picture, {mb} MB"
-msgstr "保存所有圖片，{mb} MB"
+msgstr "儲存所有圖片，{mb} MB"
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.keep.sound"
 msgid "Keep the voice of the guide in this language, {mb} MB"
-msgstr "保存這種語言的導覽語音，{mb} MB"
+msgstr "儲存這種語言的導覽語音，{mb} MB"
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -3670,7 +3670,7 @@ msgstr "有{n}個檔案沒能下載。等網路好一些再試一次。"
 #. Interface.
 msgctxt "ui.visit.kind"
 msgid "Short visit"
-msgstr "短程參觀"
+msgstr "快速參觀"
 
 #: interface
 #. Interface.
@@ -3682,7 +3682,7 @@ msgstr "三分鐘看三件展品"
 #. Interface. Keep the words in curly brackets as they are.
 msgctxt "ui.visit.step"
 msgid "Short visit, {n} of {of}"
-msgstr "短程參觀，第{n}件，共{of}件"
+msgstr "快速參觀，第{n}件，共{of}件"
 
 #: interface
 #. Interface.
@@ -3694,7 +3694,7 @@ msgstr "退出參觀"
 #. Interface.
 msgctxt "ui.visit.note.1"
 msgid "Nothing here makes light. Every character is a pair of real flaps, and the board holds its message with no power at all. What it gives up: it shows only what is printed on its flaps."
-msgstr "這裡沒有任何東西發光。每個字元都是一對真實的翻片，完全不用電，翻頁顯示板也能保持顯示的內容。它的代價：只能顯示印在翻片上的內容。"
+msgstr "這裡沒有任何東西發光。每個字元都是一對真實的翻片，完全不用電，翻牌顯示板也能保持顯示的內容。它的代價：只能顯示印在翻片上的內容。"
 
 #: interface
 #. Interface.

@@ -2007,7 +2007,7 @@ msgstr "Vido de supre"
 #. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
 msgctxt "ui.teach.diagram.sleeve"
 msgid "Sleeve"
-msgstr "Koverto"
+msgstr "Plasta koverto"
 
 #: interface
 #. Short label inside a classroom setup drawing. Sleeve is a clear document sleeve. Card is a postcard. Clay is modelling clay.
@@ -2067,7 +2067,7 @@ msgstr "Por instruistoj"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.about"
 msgid "Find activities by age, time and subject, then share the question with your class."
-msgstr "Serĉu agadojn laŭ aĝo, daŭro kaj lernobjekto kaj dividu la demandon kun via klaso."
+msgstr "Serĉu agadojn laŭ aĝo, daŭro kaj lernofako, kaj poste konigu la demandon al via klaso."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2133,7 +2133,7 @@ msgstr "Speco"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.age"
 msgid "Youngest age"
-msgstr "Plej juna aĝo"
+msgstr "Plej malalta aĝo"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2223,7 +2223,7 @@ msgstr "Por ĉiu grupo"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.shared"
 msgid "For the room"
-msgstr "Por la ĉambro"
+msgstr "Por la tuta klaso"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2277,7 +2277,7 @@ msgstr "Malfermi la modelon"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.predict"
 msgid "Make your prediction before opening the model."
-msgstr "Antaŭdiru kio okazos antaŭ ol malfermi la modelon."
+msgstr "Antaŭdiru, kio okazos, antaŭ ol malfermi la modelon."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2301,7 +2301,7 @@ msgstr "Forigi"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.empty"
 msgid "Add desk activities from their previews to make a single checklist."
-msgstr "Aldonu tablajn agadojn el la antaŭrigardoj por krei unu komunan kontrolliston."
+msgstr "Aldonu surtablajn agadojn el la antaŭrigardoj por krei unu komunan kontrolliston."
 
 #: interface
 #. On the piece and teacher pages.
@@ -2439,13 +2439,13 @@ msgstr "Kiu meritas la rekonon?"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.credit"
 msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
-msgstr "Uzu iun el la du gvidataj rondiroj kiel lecionon. Ĉe ĉiu haltejo komparu la nomon sur la stando kun la laboro priskribita de la gvidanto. Kies nomon vi metus sur la standon?"
+msgstr "Uzu unu el la du gvidataj vizitoj kiel lecionon. Ĉe ĉiu haltejo komparu la nomon sur la soklo kun la laboro, kiun la gvidisto priskribas. Kies nomon vi metus sur la soklon?"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.reuse"
 msgid "You may print and change the texts. Credit Os Bartra and the Museum of Alternative Displays with a link, say what you changed and share under the same licence."
-msgstr "Vi rajtas presi kaj ŝanĝi la tekstojn. Menciu Os Bartra kaj la Muzeon de Alternativaj Vidigiloj kun ligilo, diru kion vi ŝanĝis kaj kundividu laŭ la sama permesilo."
+msgstr "Vi rajtas presi kaj ŝanĝi la tekstojn. Menciu Os Bartra kaj la Muzeon de Alternativaj Vidigiloj kun ligilo, diru kion vi ŝanĝis kaj kunhavigu vian version laŭ la sama permesilo."
 
 #: interface
 #. Name and description of the site.
@@ -2517,7 +2517,7 @@ msgstr "Fulmoklavoj"
 #. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
-msgstr "Malalta konsumo"
+msgstr "Ŝpara reĝimo"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2663,7 +2663,7 @@ msgstr "Presi"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.ready"
 msgid "Getting it ready"
-msgstr "Preparante"
+msgstr "Prepariĝas"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2711,7 +2711,7 @@ msgstr "Nenio havas tiun nomon. Provu pli mallongan vorton."
 #. About page.
 msgctxt "ui.about.use"
 msgid "More to do with it"
-msgstr "Pli por fari per ĝi"
+msgstr "Pliaj uzeblecoj"
 
 #: interface
 #. About page.
@@ -2759,7 +2759,7 @@ msgstr "Malŝalti la ŝparan reĝimon"
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.press"
 msgid "Press the key you are on"
-msgstr "Premi la klavon, sur kiu vi estas"
+msgstr "Premi la elektitan butonon"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2945,7 +2945,7 @@ msgstr "Kiel ĝi funkcias"
 #. Headings among the words of an object.
 msgctxt "ui.piece.good"
 msgid "Good at"
-msgstr "Fortoj"
+msgstr "Fortaj flankoj"
 
 #: interface
 #. Headings among the words of an object.
@@ -3125,7 +3125,7 @@ msgstr "Pligrandigi"
 #. Archive pictures and films.
 msgctxt "ui.archive.playFilm"
 msgid "Play the film"
-msgstr "Ludi la filmon"
+msgstr "Spekti la filmon"
 
 #: interface
 #. Archive pictures and films.
@@ -3233,7 +3233,7 @@ msgstr "Indekso de vidigaj teknologioj"
 #. The list of all objects.
 msgctxt "ui.depot.says"
 msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
-msgstr "Ĉiuj objektoj de la muzeo en unu listo. Trovu iun laŭ ĝia nomo, kreinto, jaro aŭ maniero fari sian bildon."
+msgstr "Ĉiuj objektoj de la muzeo en unu listo. Trovu objekton laŭ ĝia nomo, kreinto, jaro aŭ maniero fari bildon."
 
 #: interface
 #. About page.
@@ -3647,7 +3647,7 @@ msgstr "Konservi ĉiujn bildojn, {mb} MB"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.keep.sound"
 msgid "Keep the voice of the guide in this language, {mb} MB"
-msgstr "Konservi la voĉon de la gvidanto en ĉi tiu lingvo, {mb} MB"
+msgstr "Konservi la voĉon de la gvidisto en ĉi tiu lingvo, {mb} MB"
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -3665,7 +3665,7 @@ msgstr "Ĉiuj bildoj estas en ĉi tiu aparato."
 #. About page.
 msgctxt "ui.about.keep.sound.done"
 msgid "The voice of the guide is on this device, in this language."
-msgstr "La voĉo de la gvidanto estas en ĉi tiu aparato, en ĉi tiu lingvo."
+msgstr "La voĉo de la gvidisto estas en ĉi tiu aparato, en ĉi tiu lingvo."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -3743,7 +3743,7 @@ msgstr "Permesilo"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.licence.1"
 msgid "The museum's own texts and models are by {name}. They may be shared and adapted under {a}Creative Commons Attribution-ShareAlike 4.0{/a}. Credit {name} and the Museum of Alternative Displays with a link, say what you changed, and share your version under the same licence."
-msgstr "La propraj tekstoj kaj modeloj de la muzeo estas de {name}. Oni rajtas kunhavigi kaj adapti ilin laŭ la permesilo {a}Creative Commons Atribuite-Samkondiĉe 4.0{/a}. Necesas citi {name} kaj la Museum of Alternative Displays kun ligilo, diri kion oni ŝanĝis, kaj kunhavigi la novan version laŭ la sama permesilo."
+msgstr "La propraj tekstoj kaj modeloj de la muzeo estas de {name}. Oni rajtas kunhavigi kaj adapti ilin laŭ la permesilo {a}Creative Commons Atribuite-Samkondiĉe 4.0{/a}. Necesas citi {name} kaj la Muzeon de Alternativaj Vidigiloj kun ligilo, diri kion oni ŝanĝis, kaj kunhavigi la novan version laŭ la sama permesilo."
 
 #: interface
 #. About page.
@@ -13589,7 +13589,7 @@ msgstr "La lenso sube paraleligas la lumon de ĉiu simbolo, do la vitro montras 
 #. What was done to an archive picture or film before it was put on the site. Keep the words in curly brackets as they are.
 msgctxt "changes.1"
 msgid "Cut to {n} seconds, re-encoded"
-msgstr "Filmo tranĉita al {n} sekundoj kaj rekodita"
+msgstr "Filmo mallongigita al {n} sekundoj kaj rekodita"
 
 #: archive
 #. What was done to an archive picture or film before it was put on the site.
@@ -13601,7 +13601,7 @@ msgstr "Bildo kun ŝanĝita grandeco"
 #. What was done to an archive picture or film before it was put on the site. Keep the words in curly brackets as they are.
 msgctxt "changes.3"
 msgid "Cut to {n} seconds, sound removed, re-encoded"
-msgstr "Filmo tranĉita al {n} sekundoj, sen la sono, kaj rekodita"
+msgstr "Filmo mallongigita al {n} sekundoj, sen la sono, kaj rekodita"
 
 #: archive
 #. What was done to an archive picture or film before it was put on the site.

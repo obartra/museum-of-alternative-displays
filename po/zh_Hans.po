@@ -2091,7 +2091,7 @@ msgstr "教师预览版。桌面实验尚待验证。请先亲自搭好装置试
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
 msgctxt "ui.teach.report"
 msgid "Have you tried an activity with a class? Write to {email} and tell us how it went."
-msgstr "您在课堂上试过其中的活动吗？请写信至 {email}，告诉我们效果如何。"
+msgstr "你在课堂上试过其中的活动吗？请写信至 {email}，告诉我们效果如何。"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2139,7 +2139,7 @@ msgstr "最大年龄"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.single"
 msgid "Same age"
-msgstr "同龄"
+msgstr "与最小年龄相同"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2181,7 +2181,7 @@ msgstr "无需实验器材"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.printAll"
 msgid "Print class notes and answers"
-msgstr "打印课堂笔记和答案"
+msgstr "打印课堂活动和答案"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2433,7 +2433,7 @@ msgstr "功劳归谁？"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.credit"
 msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
-msgstr "两条导览路线都能用来上课。每到一站，比较展台上的姓名和讲解员描述的工作。你会把谁的名字写在展台上？"
+msgstr "两条导览路线都能用来上课。每到一站，比较台座上的名字和讲解中描述的工作。你会把谁的名字写在台座上？"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2542,19 +2542,19 @@ msgstr[0] "{n}件展品"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.hello"
 msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
-msgstr "这座博物馆收集了显示图像的多种方式，从翻牌显示板到全息图。"
+msgstr "这座博物馆收集了显示图像的多种方式，从翻页显示屏到全息图。"
 
 #: interface
 #. The first screen: the door of the museum.
 msgctxt "ui.door.in"
 msgid "Come in"
-msgstr "进来"
+msgstr "请进"
 
 #: interface
 #. The first screen: the door of the museum.
 msgctxt "ui.door.picture"
 msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
-msgstr "博物馆的第一个展厅：高窗旁的混凝土台上摆着展品，后面是通往下一个展厅的门洞。"
+msgstr "博物馆的第一个展厅：高大的窗户旁，展品摆在混凝土台座上，还有通往后面几个展厅的门洞。"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2644,7 +2644,7 @@ msgstr "触摸即可转动"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
-msgstr "制作者与来源"
+msgstr "制作者与资料来源"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2692,13 +2692,13 @@ msgstr "暗的时候看得更清楚。"
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.type"
 msgid "Type a name"
-msgstr "输入名称"
+msgstr "输入名字"
 
 #: interface
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
-msgstr "没有这个名称。请试试更短的词。"
+msgstr "没有找到这个名字。请试试更短的词。"
 
 #: interface
 #. About page.
@@ -2716,7 +2716,7 @@ msgstr "概要"
 #. About page.
 msgctxt "ui.about.people"
 msgid "The people who made them"
-msgstr "制作它们的人"
+msgstr "创造这些展品的人"
 
 #: interface
 #. About page.
@@ -2734,25 +2734,25 @@ msgstr "{n}分钟"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "低功耗时，展厅会等你要求才启动，移动也不再平滑。"
+msgstr "开启省电后，展厅要等你按下按钮才会启动，画面直接切换，不再缓缓滑动。"
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.on"
 msgid "Turn low power on"
-msgstr "开启低功耗"
+msgstr "开启省电"
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.off"
 msgid "Turn low power off"
-msgstr "关闭低功耗"
+msgstr "关闭省电"
 
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.press"
 msgid "Press the key you are on"
-msgstr "按下当前所在的按钮"
+msgstr "按下当前选中的按钮"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2992,13 +2992,13 @@ msgstr "录音：{a}{title}{/a}，{by}，{licence}"
 #. Interface.
 msgctxt "ui.sound.split-flap"
 msgid "The board at 30th Street Station, Philadelphia, turning over"
-msgstr "费城30街车站的翻牌显示板翻动的声音"
+msgstr "费城30街车站的翻页显示屏翻动的声音"
 
 #: interface
 #. Interface.
 msgctxt "ui.sound.pragotron"
 msgid "One module of a Pragotron board, close up"
-msgstr "近距离录下的一块Pragotron翻牌显示板模块的声音"
+msgstr "近距离录下的Pragotron翻页显示屏单个模块的声音"
 
 #: interface
 #. Interface.
@@ -3382,7 +3382,7 @@ msgstr "窗外的景色"
 #. About page.
 msgctxt "ui.about.view.1"
 msgid "The town outside the windows is a real place: Manresa, with Montserrat behind it, taken from a 3D model made from public maps and surveys. The mountain is drawn twice as large as it looks from there."
-msgstr "窗外的城镇是真实的地方：曼雷萨，背后是蒙塞拉特山，取自用公开地图和测绘数据制作的三维模型。山画得有从那里看到的两倍大。"
+msgstr "窗外的城镇是真实的地方：曼雷萨，背后是蒙塞拉特山，取自用公开地图和测绘数据制作的三维模型。画中的山，大小是从那里实际看到的两倍。"
 
 #: interface
 #. The hall in 3D.
@@ -3670,7 +3670,7 @@ msgstr "有 {n} 个文件没能下载。等网络好一些再试一次。"
 #. Interface.
 msgctxt "ui.visit.kind"
 msgid "Short visit"
-msgstr "短途参观"
+msgstr "快速参观"
 
 #: interface
 #. Interface.
@@ -3682,13 +3682,13 @@ msgstr "三分钟看三件展品"
 #. Interface. Keep the words in curly brackets as they are.
 msgctxt "ui.visit.step"
 msgid "Short visit, {n} of {of}"
-msgstr "短途参观，第 {n} 件，共 {of} 件"
+msgstr "快速参观，第 {n} 件，共 {of} 件"
 
 #: interface
 #. Interface.
 msgctxt "ui.visit.leave"
 msgid "Leave the visit"
-msgstr "离开参观"
+msgstr "退出参观"
 
 #: interface
 #. Interface.
@@ -3736,7 +3736,7 @@ msgstr "许可协议"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.licence.1"
 msgid "The museum's own texts and models are by {name}. They may be shared and adapted under {a}Creative Commons Attribution-ShareAlike 4.0{/a}. Credit {name} and the Museum of Alternative Displays with a link, say what you changed, and share your version under the same licence."
-msgstr "本馆自己撰写的文字和制作的模型，作者是 {name}，可以按照{a}知识共享 署名-相同方式共享 4.0{/a}许可协议分享和改编。请注明 {name} 和 Museum of Alternative Displays 并附上链接，说明你改动了什么，并以同一许可协议分享你的版本。"
+msgstr "本馆自己撰写的文字和制作的模型，作者是 {name}，可以按照{a}知识共享 署名-相同方式共享 4.0{/a}许可协议分享和改编。请注明 {name} 和另类显示博物馆，附上链接，说明你改动了什么，并以同一许可协议分享你的版本。"
 
 #: interface
 #. About page.

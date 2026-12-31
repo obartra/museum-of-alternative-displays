@@ -2132,13 +2132,13 @@ msgstr "Tipo"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.age"
 msgid "Youngest age"
-msgstr "Menor idade"
+msgstr "Idade mínima"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.oldest"
 msgid "Oldest age"
-msgstr "Maior idade"
+msgstr "Idade máxima"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2438,7 +2438,7 @@ msgstr "De quem é o mérito?"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.credit"
 msgid "Use either guided tour as a lesson. At each stop, compare the name on the stand with the work the guide describes. Whose name would you put on the stand?"
-msgstr "Use qualquer uma das duas visitas guiadas como aula. A cada parada, compare o nome na base com o trabalho descrito pelo guia. Que nome você colocaria na base?"
+msgstr "Use qualquer uma das duas visitas guiadas como aula. A cada parada, compare o nome na base com o trabalho descrito pela guia. Que nome você colocaria na base?"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2516,7 +2516,7 @@ msgstr "Atalhos de teclado"
 #. Settings page.
 msgctxt "ui.foot.calm"
 msgid "Low power"
-msgstr "Baixo consumo"
+msgstr "Economia de energia"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2548,7 +2548,7 @@ msgstr[1] "{n} peças"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.hello"
 msgid "A museum of the many ways to show a picture, from flipping boards to holograms."
-msgstr "Um museu das muitas formas de mostrar uma imagem, dos painéis de paletas aos hologramas."
+msgstr "Um museu das muitas formas de mostrar uma imagem, dos painéis de palhetas aos hologramas."
 
 #: interface
 #. The first screen: the door of the museum.
@@ -2614,7 +2614,7 @@ msgstr "Chegar perto"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.back"
 msgid "Step back"
-msgstr "Passo atrás"
+msgstr "Afastar-se"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2626,13 +2626,13 @@ msgstr "Voltar ao objeto"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.dark"
 msgid "Make it dark"
-msgstr "Fazer escuro"
+msgstr "Apagar a luz"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.light"
 msgid "Make it light"
-msgstr "Fazer claro"
+msgstr "Acender a luz"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2650,7 +2650,7 @@ msgstr "Toque para girar"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.more"
 msgid "Who made it, and sources"
-msgstr "Quem fez, e fontes"
+msgstr "Autores e fontes"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2674,7 +2674,7 @@ msgstr "Tela cheia"
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
-msgstr "Esta é uma imagem parada. Toque em Iniciar 3D para vê-lo se mover."
+msgstr "Esta é uma imagem parada. Toque em Iniciar 3D para ver o objeto se mover."
 
 #: interface
 #. One line under the picture of an object.
@@ -2710,7 +2710,7 @@ msgstr "Nada tem esse nome. Tente uma palavra mais curta."
 #. About page.
 msgctxt "ui.about.use"
 msgid "More to do with it"
-msgstr "Mais o que fazer"
+msgstr "O que mais você pode fazer"
 
 #: interface
 #. About page.
@@ -2722,7 +2722,7 @@ msgstr "Em resumo"
 #. About page.
 msgctxt "ui.about.people"
 msgid "The people who made them"
-msgstr "As pessoas que os fizeram"
+msgstr "As pessoas que fizeram os objetos"
 
 #: interface
 #. About page.
@@ -2758,7 +2758,7 @@ msgstr "Desligar a economia de energia"
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.press"
 msgid "Press the key you are on"
-msgstr "Apertar o botão em que você está"
+msgstr "Apertar o botão selecionado"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2944,7 +2944,7 @@ msgstr "Como funciona"
 #. Headings among the words of an object.
 msgctxt "ui.piece.good"
 msgid "Good at"
-msgstr "O que faz bem"
+msgstr "Pontos fortes"
 
 #: interface
 #. Headings among the words of an object.
@@ -3256,7 +3256,7 @@ msgstr "Onde começou"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.began.1"
 msgid "This museum began with Blair Neal's {a}Survey of Alternative Displays{/a}, an ongoing guide to display technologies for artists and designers since 2015."
-msgstr "Este museu começou com o {a}Survey of Alternative Displays{/a}, de Blair Neal, um guia de tecnologias de exibição para artistas e designers, mantido desde 2015."
+msgstr "Este museu começou com o {a}Survey of Alternative Displays{/a}, de Blair Neal, um guia de tecnologias de display para artistas e designers, mantido desde 2015."
 
 #: interface
 #. About page.
@@ -3742,7 +3742,7 @@ msgstr "Licença"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.licence.1"
 msgid "The museum's own texts and models are by {name}. They may be shared and adapted under {a}Creative Commons Attribution-ShareAlike 4.0{/a}. Credit {name} and the Museum of Alternative Displays with a link, say what you changed, and share your version under the same licence."
-msgstr "Os textos e os modelos próprios do museu são de {name}. Podem ser compartilhados e adaptados sob a licença {a}Creative Commons Atribuição-CompartilhaIgual 4.0{/a}. É preciso citar {name} e o Museum of Alternative Displays com um link, dizer o que foi alterado e compartilhar a nova versão com a mesma licença."
+msgstr "Os textos e os modelos próprios do museu são de {name}. Podem ser compartilhados e adaptados sob a licença {a}Creative Commons Atribuição-CompartilhaIgual 4.0{/a}. É preciso citar {name} e o Museu de Displays Alternativos com um link, dizer o que foi alterado e compartilhar a nova versão com a mesma licença."
 
 #: interface
 #. About page.

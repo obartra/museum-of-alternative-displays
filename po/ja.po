@@ -2066,13 +2066,13 @@ msgstr "先生方へ"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.about"
 msgid "Find activities by age, time and subject, then share the question with your class."
-msgstr "年齢、時間、教科で活動を探し、問いをクラスで共有できます。"
+msgstr "年齢、時間、教科で課題を探し、問いをクラスで共有できます。"
 
 #: interface
 #. On the piece and teacher pages.
 msgctxt "ui.teach.scan"
 msgid "Scan to open the pupil page"
-msgstr "コードを読み取って児童・生徒用のページを開く"
+msgstr "コードを読み取って生徒用のページを開く"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2084,7 +2084,7 @@ msgstr "光とディスプレイを使った授業"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.intro"
 msgid "Most activities suit ages 11 to 15, with a smaller choice for younger and older pupils. Share a model on phones or a projector and print the answers separately."
-msgstr "活動の多くは11〜15歳向けです。それより年下や年上向けの活動も少しあります。スマートフォンやプロジェクターで模型を見せ、解答は別に印刷できます。"
+msgstr "課題の多くは11〜15歳向けです。それより年下や年上向けの課題も少しあります。スマートフォンやプロジェクターでモデルを見せ、解答は別に印刷できます。"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2192,7 +2192,7 @@ msgstr "授業用のメモと解答を印刷する"
 #. On the piece and teacher pages.
 msgctxt "ui.teach.ageKind"
 msgid "No activity of this kind covers these ages. Try another kind."
-msgstr "この年齢に合う活動がこの種類にはありません。別の種類を選んでください。"
+msgstr "この年齢に合う課題がこの種類にはありません。別の種類を選んでください。"
 
 #: interface
 #. On the piece and teacher pages. Keep the words in curly brackets as they are.
@@ -2426,7 +2426,7 @@ msgstr "全員の年齢に合う課題がありません。年齢の範囲を狭
 #. On the piece and teacher pages.
 msgctxt "ui.teach.none"
 msgid "No match. Clear a filter or allow more time."
-msgstr "該当する活動がありません。条件を1つ外すか、時間を長くしてください。"
+msgstr "該当する課題がありません。条件を1つ外すか、時間を長くしてください。"
 
 #: interface
 #. On the piece and teacher pages.
@@ -2522,13 +2522,13 @@ msgstr "省電力"
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.step"
 msgid "The next object, and the one before"
-msgstr "次の展示と前の展示"
+msgstr "次の展示品と前の展示品"
 
 #: interface
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.tab"
 msgid "Move to the next control"
-msgstr "次の操作部品へ移動"
+msgstr "次のボタンへ移動"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2559,7 +2559,7 @@ msgstr "中に入る"
 #. The first screen: the door of the museum.
 msgctxt "ui.door.picture"
 msgid "The first hall of the museum: objects on concrete blocks beside tall windows, and the doorways to the next halls."
-msgstr "博物館の最初の展示室。高い窓のそばにコンクリートの台が並び、その上に展示があります。奥には次の展示室への出入口が見えます。"
+msgstr "博物館の最初の展示室。縦に長い窓のそばにコンクリートの台が並び、その上に展示品が載っています。奥には次の展示室への出入口が見えます。"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2571,7 +2571,7 @@ msgstr "ここでできること"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.find"
 msgid "Find an object"
-msgstr "展示をさがす"
+msgstr "展示品をさがす"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2619,7 +2619,7 @@ msgstr "一歩下がる"
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.return"
 msgid "Go back to the object"
-msgstr "展示に戻る"
+msgstr "展示品に戻る"
 
 #: interface
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
@@ -2637,13 +2637,13 @@ msgstr "明るくする"
 #. Word on a large key at the foot of the screen. Two or three short words: five keys stand side by side on a phone.
 msgctxt "ui.key.next"
 msgid "Next object"
-msgstr "次の展示"
+msgstr "次の展示品"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
 msgctxt "ui.key.turn"
 msgid "Touch it to turn it"
-msgstr "さわると回ります"
+msgstr "さわって回せます"
 
 #: interface
 #. Word on a key. Short, and it says what happens when it is pressed.
@@ -2703,7 +2703,7 @@ msgstr "名前を入力"
 #. Box to type in, on the lists of objects and of people.
 msgctxt "ui.find.none"
 msgid "Nothing has that name. Try a shorter word."
-msgstr "その名前の展示はありません。短い言葉でお試しください。"
+msgstr "その名前は見つかりません。もっと短い言葉でお試しください。"
 
 #: interface
 #. About page.
@@ -2739,19 +2739,19 @@ msgstr "{n}分"
 #. Settings page.
 msgctxt "ui.settings.power"
 msgid "With low power the hall waits until you ask for it, and nothing glides."
-msgstr "低電力にすると、展示室は求められるまで待ち、動きもなめらかには流れません。"
+msgstr "省電力にすると、展示室の3Dは開始を選ぶまで動かず、画面がすべるように動く効果もなくなります。"
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.on"
 msgid "Turn low power on"
-msgstr "低電力をオンにする"
+msgstr "省電力をオンにする"
 
 #: interface
 #. Settings page.
 msgctxt "ui.settings.power.off"
 msgid "Turn low power off"
-msgstr "低電力をオフにする"
+msgstr "省電力をオフにする"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -2763,7 +2763,7 @@ msgstr "選んでいるボタンを押す"
 #. List of keyboard shortcuts.
 msgctxt "ui.keys.sides"
 msgid "Turn the object"
-msgstr "展示を回す"
+msgstr "展示品を回す"
 
 #: interface
 #. List of keyboard shortcuts.
@@ -3099,7 +3099,7 @@ msgstr "{by}が公開した写真をもとにした習作"
 #. About page.
 msgctxt "ui.about.portraits"
 msgid "The portraits are pen drawings made with an AI image model, and the line beside each says which of two kinds it is. A drawing after a picture follows a photograph or an earlier portrait that is in the public domain or under an open licence, and is offered on the same terms. A study is for a person whose photographs all belong to somebody. It takes the face from photographs published by those named beside it, the pose and the clothing are the drawing's own, and none of those photographs is shown here. All are interpretations, not archive pictures."
-msgstr "肖像は画像生成AIで描いたペン画で、二つの種類があり、どちらであるかはそれぞれの横の一行に示しています。一つは一枚の絵をもとにした素描で、パブリックドメインまたはオープンライセンスの写真や過去の肖像に従って描き、同じ条件で提供します。もう一つは習作で、写真がすべて誰かの所有物である人物のためのものです。顔は横に名前を挙げた公開元の写真から取り、姿勢と服装は素描独自のもので、それらの写真そのものはここには掲載していません。いずれも解釈であって、記録写真ではありません。"
+msgstr "肖像は画像生成AIで描いたペン画で、二つの種類があり、どちらであるかはそれぞれの横の一行に示しています。一つは一枚の画像をもとにした素描で、パブリックドメインまたはオープンライセンスの写真や過去の肖像に従って描き、同じ条件で提供します。もう一つは習作で、どの写真にも権利者がいて、自由に使える写真がない人物を描いたものです。顔は横に名前を挙げた公開元の写真から取り、姿勢と服装は素描独自のもので、それらの写真そのものはここには掲載していません。いずれも解釈であって、記録写真ではありません。"
 
 #: interface
 #. Headings among the words of an object. Keep the words in curly brackets as they are.
@@ -3231,7 +3231,7 @@ msgstr "ディスプレイ技術の索引"
 #. The list of all objects.
 msgctxt "ui.depot.says"
 msgid "Every object of the museum in one list. Find one by its name, its maker, its year or the way it makes its picture."
-msgstr "博物館のすべての展示を一覧にしました。名前、作った人、年、画像の作り方で探せます。"
+msgstr "博物館のすべての展示品を一覧にしました。名前、作った人、年、画像の作り方で探せます。"
 
 #: interface
 #. About page.
@@ -3633,7 +3633,7 @@ msgstr "接続なしで博物館のすべてを"
 #. About page.
 msgctxt "ui.about.keep.1"
 msgid "The museum keeps each picture you have seen. You can fetch them all now, so that every page opens without a connection. The voice of the guided tour is kept apart, one language at a time. Archive films are not kept."
-msgstr "この博物館は、ご覧になった画像を端末に保存します。いますべての画像をまとめて取得しておけば、どのページも接続なしで開けます。ガイドツアーの音声は別に、言語ごとに保存します。資料の映像は保存されません。"
+msgstr "この博物館は、ご覧になった画像を端末に保存します。いますべての画像をまとめて取得しておけば、どのページも接続なしで開けます。ガイドツアーの音声は別に、言語ごとに保存します。アーカイブの映像は保存されません。"
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -3741,19 +3741,19 @@ msgstr "ライセンス"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.licence.1"
 msgid "The museum's own texts and models are by {name}. They may be shared and adapted under {a}Creative Commons Attribution-ShareAlike 4.0{/a}. Credit {name} and the Museum of Alternative Displays with a link, say what you changed, and share your version under the same licence."
-msgstr "この博物館が独自に作った文章と模型の作者は {name} です。{a}クリエイティブ・コモンズ 表示 - 継承 4.0{/a} のもとで共有し、改変することができます。{name} と Museum of Alternative Displays の名前とリンクを示し、変更した点を明らかにし、新しい版も同じライセンスで公開してください。"
+msgstr "この博物館が独自に作った文章とモデルの作者は {name} です。{a}クリエイティブ・コモンズ 表示 - 継承 4.0{/a} のもとで共有し、改変することができます。{name} とオルタナティブ・ディスプレイ博物館の名前とリンクを示し、変更した点を明らかにし、新しい版も同じライセンスで公開してください。"
 
 #: interface
 #. About page.
 msgctxt "ui.about.licence.2"
 msgid "The licence does not cover the portraits, the recordings of the tour or the archive pictures and films. Each archive picture keeps the licence named in its credit."
-msgstr "肖像画、ガイドツアーの録音、資料の写真と映像には、このライセンスは及びません。資料の写真には、それぞれのクレジットに書かれたライセンスが適用されます。"
+msgstr "肖像画、ガイドツアーの録音、アーカイブの画像と映像には、このライセンスは及びません。アーカイブの画像には、それぞれのクレジットに書かれたライセンスが適用されます。"
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.changed"
 msgid "Last changed on {date}."
-msgstr "{date}に最後の変更を行いました。"
+msgstr "最終更新：{date}"
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -13617,13 +13617,13 @@ msgstr "切り抜き、サイズを変更"
 #. What was done to an archive picture or film before it was put on the site.
 msgctxt "changes.6"
 msgid "Cropped, turned upright, resized"
-msgstr "切り抜き、縦向きに回転して、サイズを変更"
+msgstr "切り抜き、正しい向きに回転して、サイズを変更"
 
 #: archive
 #. What was done to an archive picture or film before it was put on the site.
 msgctxt "changes.7"
 msgid "Cropped, marks from the rest of the sheet painted out, turned upright, resized"
-msgstr "切り抜き、図面のほかの部分の記号を消し、縦向きに回転して、サイズを変更"
+msgstr "切り抜き、図面のほかの部分の記号を消し、正しい向きに回転して、サイズを変更"
 
 #: archive
 #. A year standing alone under an archive picture, as in "1930". Most languages leave it as it is, and some add a word to it. Keep the words in curly brackets as they are.
