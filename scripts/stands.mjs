@@ -113,6 +113,8 @@ for (const [shape, [w, h]] of Object.entries(SHAPES)) for (const day of [true, f
       // some models are given a picture of their own a moment later: take the view once it has stopped changing
       let url = '';
       for (let i = 0, still = 0; i < 40 && still < 3; i++) {
+        // the fireworks outside have a time in them, and only on the picture of their own piece is another laid over it
+        if (id !== 'lancework') { const all = []; g.scene.traverse((o) => { if (o.name === 'Fire outside') all.push(o); }); for (const o of all) o.removeFromParent(); }
         g.step(0.05, true);
         const now = on.canvas.toDataURL('image/webp', 0.8);
         still = now === url ? still + 1 : 0; url = now;

@@ -22,8 +22,8 @@ import { framed, layInSight, lightPlates, partPlate, placed, plate } from './sca
  * What is in the glass is a picture of its own. The model is enlarged and stands on the same black, over the thing and in
  * line with the middle of the glass, where only the lens can see it (a layer of its own). It is drawn from where the
  * visitor's eye is, through the round of the glass, before the hall is. So it is as many times larger than the thing as the
- * number says, seen from as far away. The glass then bends that picture as a thick lens does: hardly at the middle, more
- * towards the edge, and very much at the rim, where it also goes out of focus and comes apart into colours. Past the thing
+ * number says, seen from as far away. The glass then bends that picture strongly, as a ball of glass does (BULGE), and
+ * towards the rim it also goes out of focus and comes apart into colours. Past the thing
  * one sees what is far behind it, as a lens shows that: without any edges, light where the hall is light. The mirror in the
  * floor shows the same picture again.
  */
@@ -93,6 +93,14 @@ export const BEYOND = /* glsl */ `
     if (uRoom < 0.5 && d.z < 0.0) c = mix(c * 0.86, mix(vec3(0.15, 0.17, 0.27), vec3(0.93, 0.96, 0.98), uL), window(p.xy, 0.75));
     return c;
   }`;
+/**
+ * How strongly the glass bends its picture. What is seen at `r` from the middle, 1 being the rim, is what a flat pane would
+ * show at r (a + b r²): the middle swells towards the visitor, straight lines bow outwards and everything is pressed
+ * together at the rim, as in a ball of glass. It is meant to be too much to read a thing by: whoever wants to see it as it
+ * is goes through the glass, to its other views. Past 1.12 there is no picture (ROOM).
+ */
+const BULGE = [0.68, 0.38] as const;
+export const bulge = (r: number): number => BULGE[0] + BULGE[1] * r * r;
 const BEND = /* glsl */ `
   uniform sampler2D tSeen; uniform float uL, uRoom; varying vec2 vP, vOff; varying vec3 vAt, vOut, vSide;
   const float ROOM = 1.12;
@@ -102,10 +110,9 @@ const BEND = /* glsl */ `
   float hides(vec4 p) { return clamp(max(p.a, 1.15 * max(p.r, max(p.g, p.b))), 0.0, 1.0); }
   void main() {
     float r = length(vP), rim = smoothstep(0.88, 1.0, r);
-    // where in the picture this ray ends: at the middle just where it is, and nearer the middle towards the edge
-    // (never so much that anything is seen there a second time, turned over)
-    float bent = smoothstep(0.78, 1.0, r), s = 1.0 - 0.035 * r * r - 0.1 * bent * bent;
-    float apart = 0.003 * r * r + 0.045 * rim, blur = 1.2 * smoothstep(0.7, 1.0, r) + 2.0 * rim;
+    // where in the picture this ray ends (BULGE)
+    float s = ${BULGE[0].toFixed(3)} + ${BULGE[1].toFixed(3)} * r * r;
+    float apart = 0.02 * r * r + 0.03 * rim, blur = 1.2 * smoothstep(0.7, 1.0, r) + 2.0 * rim;
     vec2 d = vP * s;
     vec4 a = seen(d * (1.0 + apart) + vOff, blur), b = seen(d + vOff, blur), e = seen(d * (1.0 - apart) + vOff, blur);
     vec3 n = normalize(vOut), way = normalize(vAt - cameraPosition), back = reflect(way, n);
@@ -220,7 +227,7 @@ export function under(b: Built, o: Under): Built {
     due = false; if (apart) eyeAt.setFromMatrixPosition(camera.matrixWorld);
     if (!target) {
       // toned as the screen is, so that the code compiled for the screen serves here as well: the floor's mirror does the same (room.ts)
-      const float = renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'), size = matchMedia('(pointer: coarse)').matches ? 512 : 1024;
+      const float = renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float'), size = matchMedia('(pointer: coarse)').matches ? 640 : 1280;
       target = new THREE.WebGLRenderTarget(size, size, { type: float ? THREE.HalfFloatType : THREE.UnsignedByteType, colorSpace: THREE.SRGBColorSpace, stencilBuffer: true, samples: 4, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter });
       (target as unknown as { isXRRenderTarget: boolean }).isXRRenderTarget = true;
       u.tSeen.value = target.texture;
