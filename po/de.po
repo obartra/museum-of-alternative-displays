@@ -3356,7 +3356,7 @@ msgstr "Dank"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.helped.1"
 msgid "The {a}Museum of the History of ITMO University{/a} in Saint Petersburg read the label on holography and pointed out that Yuri Denisyuk's own works were missing from it."
-msgstr "Das {a}Museum of the History of ITMO University{/a} in Sankt Petersburg hat die Angaben zur Holografie gelesen und darauf hingewiesen, dass die Arbeiten von Yuri Denisyuk selbst darin fehlten."
+msgstr "Das {a}Museum für die Geschichte der ITMO-Universität{/a} in Sankt Petersburg hat die Angaben zur Holografie gelesen und darauf hingewiesen, dass die Arbeiten von Yuri Denisyuk selbst darin fehlten."
 
 #: interface
 #. About page.
@@ -3992,7 +3992,7 @@ msgstr "Fallblattanzeige"
 #. Other names the piece goes by.
 msgctxt "piece.split-flap.aka"
 msgid "Solari board, Pragotron"
-msgstr "Solari board, Pragotron"
+msgstr "Solari-Tafel, Pragotron"
 
 #: hall-1/split-flap
 #. Who made it first, and where. No full stop at the end.
@@ -4160,7 +4160,7 @@ msgstr "Flip-Dot-Anzeige"
 #. Other names the piece goes by.
 msgctxt "piece.flip-disc.aka"
 msgid "Flip-dot"
-msgstr "Flip-dot"
+msgstr "Flip-Disc"
 
 #: hall-1/flip-disc
 #. The date of the piece, as its label gives it.
@@ -4346,7 +4346,7 @@ msgstr "Wasservorhang"
 #. Other names the piece goes by.
 msgctxt "piece.water-curtain.aka"
 msgid "Digital water curtain, bit.fall"
-msgstr "Digital water curtain, bit.fall"
+msgstr "Digitaler Wasservorhang, bit.fall"
 
 #: hall-1/water-curtain
 #. The date of the piece, as its label gives it.
@@ -4472,7 +4472,7 @@ msgstr "Mechanisches Fernsehen"
 #. Other names the piece goes by.
 msgctxt "piece.mechanical-television.aka"
 msgid "Nipkow disc, televisor"
-msgstr "Nipkow disc, televisor"
+msgstr "Nipkow-Scheibe, Televisor"
 
 #: hall-1/mechanical-television
 #. Who made it first, and where. No full stop at the end.
@@ -4640,7 +4640,7 @@ msgstr "Kinetischer Spiegel"
 #. Other names the piece goes by.
 msgctxt "piece.kinetic-mirror.aka"
 msgid "Mechanical mirror"
-msgstr "Mechanical mirror"
+msgstr "Mechanischer Spiegel"
 
 #: hall-1/kinetic-mirror
 #. Who made it first, and where. No full stop at the end.
@@ -4760,7 +4760,7 @@ msgstr "Formdisplay"
 #. Other names the piece goes by.
 msgctxt "piece.shape-display.aka"
 msgid "Pin array, inFORM"
-msgstr "Pin array, inFORM"
+msgstr "Shape Display, Stiftmatrix, inFORM"
 
 #: hall-1/shape-display
 #. Who made it first, and where. No full stop at the end.
@@ -5252,7 +5252,7 @@ msgstr "Kathodenstrahlröhre"
 #. Other names the piece goes by.
 msgctxt "piece.cathode-ray-tube.aka"
 msgid "CRT, picture tube"
-msgstr "CRT, picture tube"
+msgstr "CRT, Bildröhre"
 
 #: hall-2/cathode-ray-tube
 #. Who made it first, and where. No full stop at the end.
@@ -5510,7 +5510,7 @@ msgstr "Neonschild"
 #. Other names the piece goes by.
 msgctxt "piece.neon-sign.aka"
 msgid "Luminous tube sign"
-msgstr "Luminous tube sign"
+msgstr "Leuchtröhrenschild"
 
 #: hall-2/neon-sign
 #. The date of the piece, as its label gives it.
@@ -5654,7 +5654,7 @@ msgstr "Farbradfernsehen"
 #. Other names the piece goes by.
 msgctxt "piece.colour-wheel-television.aka"
 msgid "Field-sequential colour, chromoscopic adapter"
-msgstr "Field-sequential colour, chromoscopic adapter"
+msgstr "Zeitsequentielles Farbverfahren, chromoskopischer Adapter"
 
 #: hall-2/colour-wheel-television
 #. Who made it first, and where. No full stop at the end.
@@ -5786,7 +5786,7 @@ msgstr "Vektorbildschirm"
 #. Other names the piece goes by.
 msgctxt "piece.vector-display.aka"
 msgid "Calligraphic display, XY monitor"
-msgstr "Calligraphic display, XY monitor"
+msgstr "Kalligrafischer Bildschirm, XY-Monitor"
 
 #: hall-2/vector-display
 #. Who made it first, and where. No full stop at the end.
@@ -5912,7 +5912,7 @@ msgstr "Speicherröhren-Terminal"
 #. Other names the piece goes by.
 msgctxt "piece.storage-tube.aka"
 msgid "DVST, direct-view bistable storage tube"
-msgstr "DVST, direct-view bistable storage tube"
+msgstr "DVST, bistabile Direktsicht-Speicherröhre"
 
 #: hall-2/storage-tube
 #. The date of the piece, as its label gives it.
@@ -6050,7 +6050,7 @@ msgstr "Nixie-Röhre"
 #. Other names the piece goes by.
 msgctxt "piece.nixie-tube.aka"
 msgid "Cold cathode numeric indicator"
-msgstr "Cold cathode numeric indicator"
+msgstr "Ziffernanzeigeröhre mit Kaltkathode"
 
 #: hall-2/nixie-tube
 #. Who made it first, and where. No full stop at the end.
@@ -6326,7 +6326,7 @@ msgstr "Numitron"
 #. Other names the piece goes by.
 msgctxt "piece.numitron.aka"
 msgid "Incandescent filament display"
-msgstr "Incandescent filament display"
+msgstr "Glühfadenanzeige"
 
 #: hall-2/numitron
 #. Who made it first, and where. No full stop at the end.
@@ -6548,7 +6548,7 @@ msgstr "Feldemissionsbildschirm"
 #. Other names the piece goes by.
 msgctxt "piece.field-emission.aka"
 msgid "FED, the flat CRT"
-msgstr "FED, the flat CRT"
+msgstr "FED, die flache Bildröhre"
 
 #: hall-2/field-emission
 #. Who made it first, and where. No full stop at the end.
@@ -6692,7 +6692,7 @@ msgstr "Nachrichtenband mit Laufschrift"
 #. Other names the piece goes by.
 msgctxt "piece.news-zipper.aka"
 msgid "Motograph News Bulletin, the Times Square zipper"
-msgstr "Motograph News Bulletin, the Times Square zipper"
+msgstr "Motograph News Bulletin, der Times-Square-Zipper"
 
 #: hall-2/news-zipper
 #. Who made it first, and where. No full stop at the end.
@@ -6824,7 +6824,7 @@ msgstr "Glühlampenmatrix"
 #. Other names the piece goes by.
 msgctxt "piece.eggcrate.aka"
 msgid "Lamp matrix"
-msgstr "Lamp matrix"
+msgstr "Eggcrate-Display, Lampenmatrix"
 
 #: hall-2/eggcrate
 #. The date of the piece, as its label gives it.
@@ -7082,7 +7082,7 @@ msgstr "OLED"
 #. Other names the piece goes by.
 msgctxt "piece.oled.aka"
 msgid "Organic light-emitting diode"
-msgstr "Organic light-emitting diode"
+msgstr "Organische Leuchtdiode"
 
 #: hall-3/oled
 #. Who made it first, and where. No full stop at the end.
@@ -7454,7 +7454,7 @@ msgstr "Chemiker am MIT, geboren in Paris. 1993 fanden er und seine Studierenden
 #. People section: what Xiaogang Peng, Yizheng Jin did. The names stand above this line.
 msgctxt "piece.quantum-dot.people.5"
 msgid "At Zhejiang University in 2014 they made a quantum-dot diode from liquids, layer on layer. It glowed deep red, turned a fifth of its electrons into light and was rated for over 100,000 hours."
-msgstr "Bauten 2014 an der Zhejiang University eine Quantenpunkt-Diode aus Flüssigkeiten, Schicht auf Schicht. Sie leuchtete tiefrot, verwandelte ein Fünftel ihrer Elektronen in Licht, und ihre Lebensdauer wurde mit über 100.000 Stunden angegeben."
+msgstr "Bauten 2014 an der Zhejiang-Universität eine Quantenpunkt-Diode aus Flüssigkeiten, Schicht auf Schicht. Sie leuchtete tiefrot, verwandelte ein Fünftel ihrer Elektronen in Licht, und ihre Lebensdauer wurde mit über 100.000 Stunden angegeben."
 
 #: hall-3/quantum-dot
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7490,7 +7490,7 @@ msgstr "Dünnschicht-Elektrolumineszenz-Display"
 #. Other names the piece goes by.
 msgctxt "piece.thin-film-el.aka"
 msgid "TFEL, EL display"
-msgstr "TFEL, EL display"
+msgstr "TFEL, EL-Display"
 
 #: hall-3/thin-film-el
 #. Who made it first, and where. No full stop at the end.
@@ -7622,7 +7622,7 @@ msgstr "Transparentes Display"
 #. Other names the piece goes by.
 msgctxt "piece.transparent-display.aka"
 msgid "See-through display"
-msgstr "See-through display"
+msgstr "Durchsichtiges Display"
 
 #: hall-3/transparent-display
 #. Who made it first, and where. No full stop at the end.
@@ -7730,7 +7730,7 @@ msgstr "Flexibles Display"
 #. Other names the piece goes by.
 msgctxt "piece.flexible-display.aka"
 msgid "Rollable, foldable"
-msgstr "Rollable, foldable"
+msgstr "Rolldisplay, Faltdisplay"
 
 #: hall-3/flexible-display
 #. The date of the piece, as its label gives it.
@@ -7856,7 +7856,7 @@ msgstr "Laterna magica"
 #. Other names the piece goes by.
 msgctxt "piece.magic-lantern.aka"
 msgid "Laterna magica, lantern slide projector"
-msgstr "Laterna magica, lantern slide projector"
+msgstr "Zauberlaterne, Projektor für Laternenbilder"
 
 #: hall-4/magic-lantern
 #. The date of the piece, as its label gives it.
@@ -7994,7 +7994,7 @@ msgstr "Eidophor"
 #. Other names the piece goes by.
 msgctxt "piece.eidophor.aka"
 msgid "Oil film projector"
-msgstr "Oil film projector"
+msgstr "Ölfilmprojektor"
 
 #: hall-4/eidophor
 #. Who made it first, and where. No full stop at the end.
@@ -8156,7 +8156,7 @@ msgstr "Flüssigkristallanzeige"
 #. Other names the piece goes by.
 msgctxt "piece.liquid-crystal.aka"
 msgid "LCD, twisted nematic"
-msgstr "LCD, twisted nematic"
+msgstr "LCD, TN-Zelle (Twisted Nematic)"
 
 #: hall-4/liquid-crystal
 #. Who made it first, and where. No full stop at the end.
@@ -8318,7 +8318,7 @@ msgstr "Camera obscura"
 #. Other names the piece goes by.
 msgctxt "piece.camera-obscura.aka"
 msgid "Dark chamber, pinhole image"
-msgstr "Dark chamber, pinhole image"
+msgstr "Dunkle Kammer, Lochbild"
 
 #: hall-4/camera-obscura
 #. The date of the piece, as its label gives it.
@@ -8492,7 +8492,7 @@ msgstr "Bildschirm mit verborgenem Bild"
 #. Other names the piece goes by.
 msgctxt "piece.hidden-lcd.aka"
 msgid "Secret monitor, LCD without its front polariser"
-msgstr "Secret monitor, LCD without its front polariser"
+msgstr "Geheimer Monitor, LCD ohne vorderen Polarisator"
 
 #: hall-4/hidden-lcd
 #. The date of the piece, as its label gives it.
@@ -8612,7 +8612,7 @@ msgstr "Schaltbares Glas"
 #. Other names the piece goes by.
 msgctxt "piece.switchable-glass.aka"
 msgid "Smart glass, privacy glass, PDLC"
-msgstr "Smart glass, privacy glass, PDLC"
+msgstr "Smart Glass, Sichtschutzglas, PDLC"
 
 #: hall-4/switchable-glass
 #. The date of the piece, as its label gives it.
@@ -8732,7 +8732,7 @@ msgstr "Digitaler Mikrospiegelchip"
 #. Other names the piece goes by.
 msgctxt "piece.micromirror.aka"
 msgid "DMD, DLP"
-msgstr "DMD, DLP"
+msgstr "Digital Micromirror Device (DMD), DLP"
 
 #: hall-4/micromirror
 #. Who made it first, and where. No full stop at the end.
@@ -8864,7 +8864,7 @@ msgstr "Schattenspiel"
 #. Other names the piece goes by.
 msgctxt "piece.shadow-play.aka"
 msgid "Shadow theatre, shadow puppets"
-msgstr "Shadow theatre, shadow puppets"
+msgstr "Schattentheater, Schattenfiguren"
 
 #: hall-4/shadow-play
 #. The date of the piece, as its label gives it.
@@ -9038,7 +9038,7 @@ msgstr "Flüssigkristall auf Silizium"
 #. Other names the piece goes by.
 msgctxt "piece.lcos.aka"
 msgid "LCoS"
-msgstr "LCoS"
+msgstr "LCoS, Liquid Crystal on Silicon"
 
 #: hall-4/lcos
 #. Who made it first, and where. No full stop at the end.
@@ -9164,7 +9164,7 @@ msgstr "Gescannter Laserstrahl"
 #. Other names the piece goes by.
 msgctxt "piece.scanned-laser.aka"
 msgid "Laser show projector, galvanometer scanner"
-msgstr "Laser show projector, galvanometer scanner"
+msgstr "Showlaser, Galvanometer-Scanner"
 
 #: hall-4/scanned-laser
 #. Who made it first, and where. No full stop at the end.
@@ -9278,7 +9278,7 @@ msgstr "Display mit schwingender Glasfaser"
 #. Other names the piece goes by.
 msgctxt "piece.scanning-fiber.aka"
 msgid "Fibre scanning display, scanning fibre projector"
-msgstr "Fibre scanning display, scanning fibre projector"
+msgstr "Fiber Scanning Display, Rasterfaser-Projektor"
 
 #: hall-4/scanning-fiber
 #. The date of the piece, as its label gives it.
@@ -9422,7 +9422,7 @@ msgstr "Projektionsmapping"
 #. Other names the piece goes by.
 msgctxt "piece.projection-mapping.aka"
 msgid "Spatial augmented reality"
-msgstr "Spatial augmented reality"
+msgstr "Spatial Augmented Reality"
 
 #: hall-4/projection-mapping
 #. Who made it first, and where. No full stop at the end.
@@ -9656,7 +9656,7 @@ msgstr "Gyricon"
 #. Other names the piece goes by.
 msgctxt "piece.gyricon.aka"
 msgid "Rotating ball display"
-msgstr "Rotating ball display"
+msgstr "Drehkugel-Display"
 
 #: hall-5/gyricon
 #. The date of the piece, as its label gives it.
@@ -9776,7 +9776,7 @@ msgstr "Elektrophoretische Tinte"
 #. Other names the piece goes by.
 msgctxt "piece.electrophoretic-ink.aka"
 msgid "E Ink, electronic paper"
-msgstr "E Ink, electronic paper"
+msgstr "E Ink, elektronisches Papier"
 
 #: hall-5/electrophoretic-ink
 #. Who made it first, and where. No full stop at the end.
@@ -9926,7 +9926,7 @@ msgstr "Cholesterisches Display"
 #. Other names the piece goes by.
 msgctxt "piece.cholesteric-lcd.aka"
 msgid "Bistable reflective LCD, writing tablet"
-msgstr "Bistable reflective LCD, writing tablet"
+msgstr "Bistabiles reflektives LCD, Schreibtafel"
 
 #: hall-5/cholesteric-lcd
 #. The date of the piece, as its label gives it.
@@ -10304,7 +10304,7 @@ msgstr "Elektrochromes Display"
 #. Other names the piece goes by.
 msgctxt "piece.electrochromic.aka"
 msgid "Printed indicator, smart glass"
-msgstr "Printed indicator, smart glass"
+msgstr "Gedruckte Anzeige, intelligentes Glas"
 
 #: hall-5/electrochromic
 #. The date of the piece, as its label gives it.
@@ -10532,7 +10532,7 @@ msgstr "Feuerwerksbild"
 #. Other names the piece goes by.
 msgctxt "piece.lancework.aka"
 msgid "Lancework, fire picture"
-msgstr "Lancework, fire picture"
+msgstr "Lanzenfeuerwerk, Feuerbild"
 
 #: hall-6/lancework
 #. The date of the piece, as its label gives it.
@@ -10676,7 +10676,7 @@ msgstr "Illusionssender"
 #. Other names the piece goes by.
 msgctxt "piece.illusion-transmitter.aka"
 msgid "Real-image mirror display"
-msgstr "Real-image mirror display"
+msgstr "Illusion Transmitter, Hohlspiegel-Anzeige mit reellem Bild"
 
 #: hall-6/illusion-transmitter
 #. Who made it first, and where. No full stop at the end.
@@ -10796,7 +10796,7 @@ msgstr "Nebelleinwand"
 #. Other names the piece goes by.
 msgctxt "piece.fog-screen.aka"
 msgid "Walk-through screen"
-msgstr "Walk-through screen"
+msgstr "Leinwand zum Durchgehen"
 
 #: hall-6/fog-screen
 #. The date of the piece, as its label gives it.
@@ -10808,7 +10808,7 @@ msgstr "Prototypen in den 1990er-Jahren, erstmals gezeigt 2002"
 #. Who made it first, and where. No full stop at the end.
 msgctxt "piece.fog-screen.origin"
 msgid "Karri Palovuori and Ismo Rakkolainen, Tampere University of Technology, Finland"
-msgstr "Karri Palovuori und Ismo Rakkolainen, Tampere University of Technology, Finnland"
+msgstr "Karri Palovuori und Ismo Rakkolainen, Technische Universität Tampere, Finnland"
 
 #: hall-6/fog-screen
 #. Where this kind of display stands today.
@@ -10880,7 +10880,7 @@ msgstr "Ihre Entwickler berichten, dass die meisten Menschen beim ersten Anblick
 #. People section: what Karri Palovuori, Ismo Rakkolainen did. The names stand above this line.
 msgctxt "piece.fog-screen.people.1"
 msgid "Developed the fog screen that people can walk through, at Tampere University of Technology. Rakkolainen built early prototypes at home in the 1990s, and Lemelson-MIT dates its first showing to 2002."
-msgstr "Entwickelten an der Tampere University of Technology die Nebelleinwand, durch die man hindurchgehen kann. Rakkolainen baute in den 1990er-Jahren zu Hause frühe Prototypen, und Lemelson-MIT datiert die erste Vorführung auf 2002."
+msgstr "Entwickelten an der Technischen Universität Tampere die Nebelleinwand, durch die man hindurchgehen kann. Rakkolainen baute in den 1990er-Jahren zu Hause frühe Prototypen, und Lemelson-MIT datiert die erste Vorführung auf 2002."
 
 #: hall-6/fog-screen
 #. Note under the People section.
@@ -11078,7 +11078,7 @@ msgstr "Display mit Nachbildwirkung"
 #. Other names the piece goes by.
 msgctxt "piece.persistence-of-vision.aka"
 msgid "POV display, LED fan"
-msgstr "POV display, LED fan"
+msgstr "POV-Display (Persistence of Vision), LED-Ventilator"
 
 #: hall-6/persistence-of-vision
 #. Who made it first, and where. No full stop at the end.
@@ -11528,7 +11528,7 @@ msgstr "Display mit optischer Falle"
 #. Other names the piece goes by.
 msgctxt "piece.optical-trap.aka"
 msgid "Photophoretic trap display"
-msgstr "Photophoretic trap display"
+msgstr "Optical Trap Display, Display mit photophoretischer Falle"
 
 #: hall-6/optical-trap
 #. Who made it first, and where. No full stop at the end.
@@ -11636,7 +11636,7 @@ msgstr "Display mit akustischer Levitation"
 #. Other names the piece goes by.
 msgctxt "piece.acoustic-levitation.aka"
 msgid "Multimodal acoustic trap display"
-msgstr "Multimodal acoustic trap display"
+msgstr "Multimodales Display mit akustischer Falle"
 
 #: hall-6/acoustic-levitation
 #. Who made it first, and where. No full stop at the end.
@@ -11738,7 +11738,7 @@ msgstr "Laserplasma-Display"
 #. Other names the piece goes by.
 msgctxt "piece.laser-plasma.aka"
 msgid "Aerial plasma voxels"
-msgstr "Aerial plasma voxels"
+msgstr "Plasma-Voxel in der Luft"
 
 #: hall-6/laser-plasma
 #. Who made it first, and where. No full stop at the end.
@@ -11936,7 +11936,7 @@ msgstr "Stereoskop und 3D-Brille"
 #. Other names the piece goes by.
 msgctxt "piece.stereoscope.aka"
 msgid "Anaglyph, polarised and shutter glasses"
-msgstr "Anaglyph, polarised and shutter glasses"
+msgstr "Anaglyphen-, Polfilter- und Shutterbrille"
 
 #: hall-7/stereoscope
 #. Who made it first, and where. No full stop at the end.
@@ -12068,7 +12068,7 @@ msgstr "Brillen, die Bilder für beide Augen trennen"
 #. Other names the piece goes by.
 msgctxt "piece.stereo-glasses.aka"
 msgid "Anaglyph, polarised and shutter glasses"
-msgstr "Anaglyph, polarised and shutter glasses"
+msgstr "Anaglyphen-, Polarisations- und Shutterbrillen"
 
 #: hall-7/stereo-glasses
 #. The date of the piece, as its label gives it.
@@ -12368,7 +12368,7 @@ msgstr "Linsenrasterbild"
 #. Other names the piece goes by.
 msgctxt "piece.lenticular.aka"
 msgid "Lenticular print"
-msgstr "Lenticular print"
+msgstr "Lentikulardruck"
 
 #: hall-7/lenticular
 #. Who made it first, and where. No full stop at the end.
@@ -12512,7 +12512,7 @@ msgstr "Integrale Bildgebung"
 #. Other names the piece goes by.
 msgctxt "piece.integral-imaging.aka"
 msgid "Light field display, fly's eye lens"
-msgstr "Light field display, fly's eye lens"
+msgstr "Integral Imaging, Lichtfeld-Display, Fliegenaugenlinse"
 
 #: hall-7/integral-imaging
 #. Who made it first, and where. No full stop at the end.
@@ -12812,7 +12812,7 @@ msgstr "Reflexionshologramm"
 #. Other names the piece goes by.
 msgctxt "piece.reflection-hologram.aka"
 msgid "Denisyuk hologram, Lippmann-Bragg hologram"
-msgstr "Denisyuk hologram, Lippmann-Bragg hologram"
+msgstr "Denisjuk-Hologramm, Lippmann-Bragg-Hologramm"
 
 #: hall-7/reflection-hologram
 #. The date of the piece, as its label gives it.
@@ -12824,13 +12824,13 @@ msgstr "aufgenommen 1958 oder 1959, veröffentlicht 1962"
 #. Who made it first, and where. No full stop at the end.
 msgctxt "piece.reflection-hologram.origin"
 msgid "Yuri Denisyuk, State Optical Institute, Leningrad, Soviet Union"
-msgstr "Yuri Denisyuk, State Optical Institute, Leningrad, Sowjetunion"
+msgstr "Yuri Denisyuk, Staatliches Optisches Institut, Leningrad, Sowjetunion"
 
 #: hall-7/reflection-hologram
 #. Where this kind of display stands today.
 msgctxt "piece.reflection-hologram.statusNote"
 msgid "Made as art, and to show rare objects. The Museum of Optics of ITMO University in Saint Petersburg has holograms of museum pieces."
-msgstr "Dient als Kunstwerk und zur Präsentation seltener Gegenstände. Das Museum of Optics of ITMO University in Sankt Petersburg besitzt Hologramme von Museumsstücken."
+msgstr "Dient als Kunstwerk und zur Präsentation seltener Gegenstände. Das Museum für Optik der ITMO-Universität in Sankt Petersburg besitzt Hologramme von Museumsstücken."
 
 #: hall-7/reflection-hologram
 #. First sentence of the label.
@@ -12914,13 +12914,13 @@ msgstr "Eine gewöhnliche weiße Lampe hängt über und vor der Platte, und schw
 #. A short story about the piece, under the heading Worth knowing.
 msgctxt "piece.reflection-hologram.fact"
 msgid "In December 1959 Denisyuk noted in his diary that a plate reflected a lamp in green, as a curved mirror would. When he breathed on it, the layer swelled and the reflections turned redder. The diary is at the Museum of Optics of ITMO University."
-msgstr "Im Dezember 1959 notierte Denisyuk in seinem Tagebuch, dass eine Platte eine Lampe grün spiegelte, wie es ein gekrümmter Spiegel täte. Als er sie anhauchte, quoll die Schicht auf, und die Reflexe wurden röter. Das Tagebuch liegt im Museum of Optics of ITMO University."
+msgstr "Im Dezember 1959 notierte Denisyuk in seinem Tagebuch, dass eine Platte eine Lampe grün spiegelte, wie es ein gekrümmter Spiegel täte. Als er sie anhauchte, quoll die Schicht auf, und die Reflexe wurden röter. Das Tagebuch liegt im Museum für Optik der ITMO-Universität."
 
 #: hall-7/reflection-hologram
 #. People section: what Yuri Denisyuk did. The names stand above this line.
 msgctxt "piece.reflection-hologram.people.1"
 msgid "Worked the method out at the State Optical Institute in Leningrad from 1958 and published it in 1962. He called the result a wave photograph."
-msgstr "Arbeitete das Verfahren ab 1958 am State Optical Institute in Leningrad aus und veröffentlichte es 1962. Das Ergebnis nannte er Wellenfotografie."
+msgstr "Arbeitete das Verfahren ab 1958 am Staatlichen Optischen Institut in Leningrad aus und veröffentlichte es 1962. Das Ergebnis nannte er Wellenfotografie."
 
 #: hall-7/reflection-hologram
 #. People section: what Iva Protas did. The names stand above this line.
@@ -13022,7 +13022,7 @@ msgstr "Head-Mounted Display"
 #. Other names the piece goes by.
 msgctxt "piece.head-mounted.aka"
 msgid "HMD, headset"
-msgstr "HMD, headset"
+msgstr "HMD, Datenbrille"
 
 #: hall-7/head-mounted
 #. Who made it first, and where. No full stop at the end.
@@ -13148,7 +13148,7 @@ msgstr "Virtuelle Netzhautanzeige"
 #. Other names the piece goes by.
 msgctxt "piece.retinal-display.aka"
 msgid "Retinal scan display"
-msgstr "Retinal scan display"
+msgstr "Retinal Scan Display"
 
 #: hall-7/retinal-display
 #. The date of the piece, as its label gives it.
@@ -13286,7 +13286,7 @@ msgstr "CAVE"
 #. Other names the piece goes by.
 msgctxt "piece.cave.aka"
 msgid "CAVE Automatic Virtual Environment, projection room"
-msgstr "CAVE Automatic Virtual Environment, projection room"
+msgstr "CAVE Automatic Virtual Environment, Projektionsraum"
 
 #: hall-7/cave
 #. The date of the piece, as its label gives it.
@@ -14066,7 +14066,7 @@ msgstr "Stellen Sie sich an die offene Seite des Raums. Drei Wände und der Bode
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cave.text.2"
 msgid "The plate names three people from the Electronic Visualization Laboratory, at the University of Illinois at Chicago. Carolina Cruz-Neira is the first author of both papers that set out the room. The sources then part ways. A 1997 biography from SIGGRAPH, the computer graphics society, calls the room her doctoral research. A biography from 2022 says she invented it."
-msgstr "Das Schild nennt drei Personen aus dem Electronic Visualization Laboratory der University of Illinois at Chicago. Carolina Cruz-Neira ist Erstautorin beider Aufsätze, die den Raum vorstellten. Hier gehen die Quellen auseinander. Laut einer Biografie der Computergrafikgesellschaft SIGGRAPH von 1997 war die CAVE ihr Promotionsprojekt. Eine Biografie von 2022 sagt, sie habe ihn erfunden."
+msgstr "Das Schild nennt drei Personen aus dem Labor für elektronische Visualisierung an der Universität von Illinois in Chicago. Carolina Cruz-Neira ist Erstautorin beider Aufsätze, die den Raum vorstellten. Hier gehen die Quellen auseinander. Laut einer Biografie der Computergrafikgesellschaft SIGGRAPH von 1997 war die CAVE ihr Promotionsprojekt. Eine Biografie von 2022 sagt, sie habe die CAVE erfunden."
 
 #: tour-women
 #. Guided tour, at the piece CAVE: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14408,7 +14408,7 @@ msgstr "Er teilte sich den Nobelpreis für Physik von 1909 mit Guglielmo Marconi
 #. About Ferdinand Braun, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.ferdinand-braun.about.3"
 msgid "The Nobel Foundation says he went to New York as a witness in a patent case. Britannica says he was detained there as a German citizen after the United States entered the First World War. He died in Brooklyn."
-msgstr "Die Nobel Foundation schreibt, er sei als Zeuge in einem Patentverfahren nach New York gereist. Britannica schreibt, er sei dort nach dem Eintritt der USA in den Ersten Weltkrieg als deutscher Staatsbürger festgehalten worden. Er starb in Brooklyn."
+msgstr "Die Nobelstiftung schreibt, er sei als Zeuge in einem Patentverfahren nach New York gereist. Britannica schreibt, er sei dort nach dem Eintritt der USA in den Ersten Weltkrieg als deutscher Staatsbürger festgehalten worden. Er starb in Brooklyn."
 
 #: people
 #. About Robert H. Anderson, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14552,7 +14552,7 @@ msgstr "Er ging an die Freie Universität Berlin, nachdem Roche seine Flüssigkr
 #. About Fritz Fischer, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.fritz-fischer.about.1"
 msgid "A physicist, he took up the new chair of technical physics at ETH Zurich, the Swiss Federal Institute of Technology, in 1933. The Neue Deutsche Biographie gives his birthplace as Oberdiessbach in the Emmental, Switzerland."
-msgstr "Der Physiker übernahm 1933 den neuen Lehrstuhl für technische Physik an der ETH Zurich, dem Swiss Federal Institute of Technology. Die Neue Deutsche Biographie nennt als seinen Geburtsort Oberdiessbach im Emmental in der Schweiz."
+msgstr "Der Physiker übernahm 1933 den neuen Lehrstuhl für technische Physik an der ETH Zürich, der Eidgenössischen Technischen Hochschule. Die Neue Deutsche Biographie nennt als seinen Geburtsort Oberdiessbach im Emmental in der Schweiz."
 
 #: people
 #. About Fritz Fischer, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14618,7 +14618,7 @@ msgstr "Im selben Jahr veröffentlichte er seine Idee der Integralfotografie im 
 #. About Gino Valle, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.gino-valle.about.1"
 msgid "An architect and industrial designer from Udine, he graduated from the University Institute of Architecture in Venice in 1948 and held a Fulbright scholarship at the Harvard Graduate School of Design in 1951. He taught architecture in Venice from 1954 to 2001."
-msgstr "Der Architekt und Industriedesigner aus Udine schloss 1948 sein Studium am University Institute of Architecture in Venedig ab und war 1951 Fulbright-Stipendiat an der Harvard Graduate School of Design. Von 1954 bis 2001 lehrte er Architektur in Venedig."
+msgstr "Der Architekt und Industriedesigner aus Udine schloss 1948 sein Studium am Istituto Universitario di Architettura in Venedig ab und war 1951 Fulbright-Stipendiat an der Harvard Graduate School of Design. Von 1954 bis 2001 lehrte er Architektur in Venedig."
 
 #: people
 #. About Gino Valle, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14654,7 +14654,7 @@ msgstr "Er wurde in Lauenburg in Pommern geboren und begann 1882 in Berlin, wo A
 #. About Paul Nipkow, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.paul-nipkow.about.2"
 msgid "His patent for an electric telescope took effect from 6 January 1884. The German Patent and Trade Mark Office says he probably never tried to build it, and that it could hardly have worked at the time."
-msgstr "Sein Patent für ein elektrisches Teleskop galt ab dem 6. Januar 1884. Das German Patent and Trade Mark Office schreibt, er habe wahrscheinlich nie versucht, es zu bauen, und es hätte damals kaum funktionieren können."
+msgstr "Sein Patent für ein elektrisches Teleskop galt ab dem 6. Januar 1884. Das Deutsche Patent- und Markenamt schreibt, er habe wahrscheinlich nie versucht, es zu bauen, und es hätte damals kaum funktionieren können."
 
 #: people
 #. About Paul Nipkow, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14684,7 +14684,7 @@ msgstr "Die BBC erprobte sein mechanisches System im Vergleich mit dem elektroni
 #. About Daniel Rozin, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.daniel-rozin.about.1"
 msgid "He took a degree at the Bezalel Academy of Art and Design in Jerusalem and then spent about ten years as an industrial designer for a large company in Israel."
-msgstr "Er schloss ein Studium an der Bezalel Academy of Art and Design in Jerusalem ab und arbeitete dann etwa zehn Jahre als Industriedesigner für ein großes Unternehmen in Israel."
+msgstr "Er schloss ein Studium an der Bezalel-Akademie für Kunst und Design in Jerusalem ab und arbeitete dann etwa zehn Jahre als Industriedesigner für ein großes Unternehmen in Israel."
 
 #: people
 #. About Daniel Rozin, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14708,7 +14708,7 @@ msgstr "Seine Arbeiten wurden im Victoria and Albert Museum in London und im Isr
 #. About Daniel Leithinger, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.daniel-leithinger.about.1"
 msgid "He took bachelor's and master's degrees at the Upper Austria University of Applied Sciences in Hagenberg in 2005 and 2007, and his doctorate at the MIT Media Lab in 2015."
-msgstr "Er erwarb 2005 und 2007 einen Bachelor und einen Master an der Upper Austria University of Applied Sciences in Hagenberg und 2015 seinen Doktortitel am MIT Media Lab."
+msgstr "Er erwarb 2005 und 2007 einen Bachelor und einen Master an der Fachhochschule Oberösterreich in Hagenberg und 2015 seinen Doktortitel am MIT Media Lab."
 
 #: people
 #. About Daniel Leithinger, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14750,7 +14750,7 @@ msgstr "Er kehrte nach Stanford zurück, wo er außerordentlicher Professor für
 #. About Hiroshi Ishii, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.hiroshi-ishii.about.1"
 msgid "He took degrees in electronic and computer engineering at Hokkaido University, ending with a doctorate in 1992. From 1988 to 1994 he led a research group at NTT Human Interface Laboratories, whose team built TeamWorkStation and ClearBoard."
-msgstr "Er studierte Elektronik und Computertechnik an der Hokkaido University und schloss 1992 mit der Promotion ab. Von 1988 bis 1994 leitete er eine Forschungsgruppe an den NTT Human Interface Laboratories, deren Team TeamWorkStation und ClearBoard baute."
+msgstr "Er studierte Elektronik und Computertechnik an der Universität Hokkaido und schloss 1992 mit der Promotion ab. Von 1988 bis 1994 leitete er eine Forschungsgruppe an den NTT Human Interface Laboratories, deren Team TeamWorkStation und ClearBoard baute."
 
 #: people
 #. About Hiroshi Ishii, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14822,7 +14822,7 @@ msgstr "Laut der Darstellung eines Sammlers zur Geschichte des Rechners Braillot
 #. About Klaus Peter Schönherr, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.klaus-peter-schonherr.about.2"
 msgid "In 1977 Computerwoche reported a braille terminal from the firm, in use at the computing centre of the University of Tübingen since December 1976. The terminal widened the braille cell to eight dots, to cover a set of 96 characters."
-msgstr "1977 berichtete die Computerwoche über ein Brailleterminal der Firma, das seit Dezember 1976 im Rechenzentrum der University of Tübingen im Einsatz war. Das Terminal erweiterte die Braillezelle auf acht Punkte, um einen Satz von 96 Zeichen abzudecken."
+msgstr "1977 berichtete die Computerwoche über ein Brailleterminal der Firma, das seit Dezember 1976 im Rechenzentrum der Universität Tübingen im Einsatz war. Das Terminal erweiterte die Braillezelle auf acht Punkte, um einen Satz von 96 Zeichen abzudecken."
 
 #: people
 #. About Klaus Peter Schönherr, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14834,13 +14834,13 @@ msgstr "Laut der Darstellung des Sammlers erhielt er 1980 den Louis-Braille-Prei
 #. About James Bryce, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.james-bryce.about.1"
 msgid "He joined the Computing-Tabulating-Recording Company in 1917, became its chief engineer in 1923, and in 1926 organised the IBM Patent Department. He held more than 500 patents in the United States and abroad."
-msgstr "1917 trat er in die Computing-Tabulating-Recording Company ein, wurde 1923 ihr Chefingenieur und baute 1926 das IBM Patent Department auf. Er hielt mehr als 500 Patente in den USA und im Ausland."
+msgstr "1917 trat er in die Computing-Tabulating-Recording Company ein, wurde 1923 ihr Chefingenieur und baute 1926 die Patentabteilung von IBM auf. Er hielt mehr als 500 Patente in den USA und im Ausland."
 
 #: people
 #. About James Bryce, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.james-bryce.about.2"
 msgid "His work included an automatic multiplying punch and the use of electron tubes for arithmetic. In 1936 the US Patent Office named him among ten living inventors at its centenary."
-msgstr "Zu seinen Arbeiten gehörten ein automatischer Multiplizierlocher und der Einsatz von Elektronenröhren zum Rechnen. 1936 zählte ihn das US Patent Office anlässlich seines hundertjährigen Bestehens zu den zehn lebenden Erfindern, die es namentlich erwähnte."
+msgstr "Zu seinen Arbeiten gehörten ein automatischer Multiplizierlocher und der Einsatz von Elektronenröhren zum Rechnen. 1936 zählte ihn das US-Patentamt anlässlich seines hundertjährigen Bestehens zu den zehn lebenden Erfindern, die es namentlich erwähnte."
 
 #: people
 #. About James Bryce, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14870,7 +14870,7 @@ msgstr "Ihm wurden Patente auf den Schwarmflug von Drohnen erteilt. Ars Electron
 #. About Kenjiro Takayanagi, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.kenjiro-takayanagi.about.1"
 msgid "Born in what is now Hamamatsu, he trained at the teacher training school of the Tokyo Higher Technical School. In 1924 he became an assistant professor at the new Hamamatsu Higher Technical College and began his television research there."
-msgstr "Er wurde im heutigen Hamamatsu geboren und wurde an der Lehrerbildungsschule der Tokyo Higher Technical School ausgebildet. 1924 wurde er Assistenzprofessor am neuen Hamamatsu Higher Technical College und begann dort mit seiner Fernsehforschung."
+msgstr "Er wurde im heutigen Hamamatsu geboren und wurde an der Lehrerbildungsschule der Höheren Technischen Schule Tokio ausgebildet. 1924 wurde er Assistenzprofessor an der neuen Höheren Technischen Fachschule Hamamatsu und begann dort mit seiner Fernsehforschung."
 
 #: people
 #. About Kenjiro Takayanagi, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15074,7 +15074,7 @@ msgstr "Die National Inventors Hall of Fame schreibt ihm die Langspielplatte von
 #. About Andrew Haeff, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.andrew-haeff.about.1"
 msgid "Born in Moscow, he qualified as an engineer at the Russian Polytechnic Institute in Harbin in 1928 and took master's and doctoral degrees at the California Institute of Technology in 1929 and 1932. He worked at the RCA research laboratories from 1934 to 1941."
-msgstr "Er wurde in Moskau geboren, schloss 1928 am Russian Polytechnic Institute in Harbin als Ingenieur ab und erwarb 1929 und 1932 einen Master und einen Doktortitel am California Institute of Technology. Von 1934 bis 1941 arbeitete er in den Forschungslabors von RCA."
+msgstr "Er wurde in Moskau geboren, schloss 1928 am Russischen Polytechnischen Institut in Harbin als Ingenieur ab und erwarb 1929 und 1932 einen Master und einen Doktortitel am California Institute of Technology. Von 1934 bis 1941 arbeitete er in den Forschungslabors von RCA."
 
 #: people
 #. About Andrew Haeff, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15140,7 +15140,7 @@ msgstr "Am 4. November 2025 erklärte das Institute of Electrical and Electronic
 #. About Tadashi Sasaki, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.tadashi-sasaki.about.1"
 msgid "Born in Shimane Prefecture, he graduated in electrical engineering from Kyoto Imperial University in 1938. At Kawanishi Machine Works he researched and produced vacuum tubes, and he worked on radar during the Second World War."
-msgstr "Er wurde in der Präfektur Shimane geboren und schloss 1938 ein Studium der Elektrotechnik an der Kyoto Imperial University ab. Bei Kawanishi Machine Works erforschte und fertigte er Elektronenröhren, und im Zweiten Weltkrieg arbeitete er an Radar."
+msgstr "Er wurde in der Präfektur Shimane geboren und schloss 1938 ein Studium der Elektrotechnik an der Kaiserlichen Universität Kyoto ab. Bei Kawanishi Machine Works erforschte und fertigte er Elektronenröhren, und im Zweiten Weltkrieg arbeitete er an Radar."
 
 #: people
 #. About Tadashi Sasaki, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15188,7 +15188,7 @@ msgstr "Danach arbeitete er für Thomas Edison als Patentrechercheur und sachver
 #. About Tsutae Shinoda, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.tsutae-shinoda.about.1"
 msgid "He entered the engineering faculty of Hiroshima University in 1968, where his graduation research on protective layers for plasma panels was supervised by Heiju Uchiike. He joined Fujitsu Laboratories in 1973 and worked on AC plasma panels."
-msgstr "1968 begann er ein Studium an der Fakultät für Ingenieurwissenschaften der Hiroshima University, wo seine Abschlussarbeit über Schutzschichten für Plasmabildschirme von Heiju Uchiike betreut wurde. 1973 kam er zu den Fujitsu Laboratories und arbeitete an AC-Plasmabildschirmen."
+msgstr "1968 begann er ein Studium an der Fakultät für Ingenieurwissenschaften der Universität Hiroshima, wo seine Abschlussarbeit über Schutzschichten für Plasmabildschirme von Heiju Uchiike betreut wurde. 1973 kam er zu den Fujitsu Laboratories und arbeitete an AC-Plasmabildschirmen."
 
 #: people
 #. About Tsutae Shinoda, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15302,7 +15302,7 @@ msgstr "1996 erhielt er einen CAREER Award der National Science Foundation. Am M
 #. About Howard Borden, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.howard-borden.about.1"
 msgid "Howard C. Borden began work as a mechanical engineer in 1939. He studied mechanical engineering at the Massachusetts Institute of Technology and electronics at the United States Navy Radio Materiel School, and took a BA in economics at Stanford University in 1961."
-msgstr "Howard C. Borden begann 1939 als Maschinenbauingenieur zu arbeiten. Er studierte Maschinenbau am Massachusetts Institute of Technology und Elektronik an der United States Navy Radio Materiel School und erwarb 1961 an der Stanford University einen BA in Wirtschaftswissenschaften."
+msgstr "Howard C. Borden begann 1939 als Maschinenbauingenieur zu arbeiten. Er studierte Maschinenbau am Massachusetts Institute of Technology und Elektronik an der Radio Materiel School der US Navy und erwarb 1961 an der Stanford University einen BA in Wirtschaftswissenschaften."
 
 #: people
 #. About Howard Borden, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15344,13 +15344,13 @@ msgstr "Mit Howard Borden schrieb er den Artikel im Hewlett-Packard Journal vom 
 #. About Isamu Akasaki, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.isamu-akasaki.about.1"
 msgid "He graduated from Kyoto University in 1952 and joined the research staff of Kobe Kogyo Corporation. From 1959 he taught in the electronics department of Nagoya University, which awarded him a doctorate in engineering in 1964."
-msgstr "Er schloss 1952 sein Studium an der Kyoto University ab und kam zum Forschungspersonal der Kobe Kogyo Corporation. Ab 1959 lehrte er an der Fakultät für Elektronik der Nagoya University, die ihm 1964 einen Doktortitel in Ingenieurwissenschaften verlieh."
+msgstr "Er schloss 1952 sein Studium an der Universität Kyoto ab und kam zum Forschungspersonal der Kobe Kogyo Corporation. Ab 1959 lehrte er an der Fakultät für Elektronik der Universität Nagoya, die ihm 1964 einen Doktortitel in Ingenieurwissenschaften verlieh."
 
 #: people
 #. About Isamu Akasaki, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.isamu-akasaki.about.2"
 msgid "From 1964 he headed a fundamental research laboratory at Matsushita Research Institute Tokyo, and later its semiconductor department. He returned to Nagoya University as professor of electronics in 1981, and from 1992 was also a professor at Meijo University."
-msgstr "Ab 1964 leitete er ein Grundlagenforschungslabor am Matsushita Research Institute Tokyo und später dessen Halbleiterabteilung. 1981 kehrte er als Professor für Elektronik an die Nagoya University zurück, und ab 1992 war er außerdem Professor an der Meijo University."
+msgstr "Ab 1964 leitete er ein Grundlagenforschungslabor am Matsushita Research Institute Tokyo und später dessen Halbleiterabteilung. 1981 kehrte er als Professor für Elektronik an die Universität Nagoya zurück, und ab 1992 war er außerdem Professor an der Meijo-Universität."
 
 #: people
 #. About Isamu Akasaki, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15362,25 +15362,25 @@ msgstr "In Nagoya züchteten er und Hiroshi Amano in den 1980er-Jahren mit metal
 #. About Hiroshi Amano, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.hiroshi-amano.about.1"
 msgid "Born in Hamamatsu, he studied electrical engineering at Nagoya University and joined the nitride semiconductor group of Isamu Akasaki as an undergraduate in 1982. He took his degrees there in 1983, 1985 and 1989."
-msgstr "Er wurde in Hamamatsu geboren, studierte Elektrotechnik an der Nagoya University und kam 1982 noch im Grundstudium in die Nitridhalbleitergruppe von Isamu Akasaki. Dort erwarb er 1983, 1985 und 1989 seine Abschlüsse."
+msgstr "Er wurde in Hamamatsu geboren, studierte Elektrotechnik an der Universität Nagoya und kam 1982 noch im Grundstudium in die Nitridhalbleitergruppe von Isamu Akasaki. Dort erwarb er 1983, 1985 und 1989 seine Abschlüsse."
 
 #: people
 #. About Hiroshi Amano, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.hiroshi-amano.about.2"
 msgid "In 1985, in Akasaki's group, he grew smooth gallium nitride crystal on sapphire over a low temperature buffer layer. There in 1989 he made a gallium nitride LED with a p-n junction, which the Lindau Nobel Laureate Meetings records as the first."
-msgstr "1985 züchtete er in Akasakis Gruppe glatte Galliumnitridkristalle auf Saphir über einer bei niedriger Temperatur aufgebrachten Pufferschicht. Dort baute er 1989 eine Galliumnitrid-LED mit p-n-Übergang, die die Lindau Nobel Laureate Meetings als die erste verzeichnen."
+msgstr "1985 züchtete er in Akasakis Gruppe glatte Galliumnitridkristalle auf Saphir über einer bei niedriger Temperatur aufgebrachten Pufferschicht. Dort baute er 1989 eine Galliumnitrid-LED mit p-n-Übergang, die die Lindauer Nobelpreisträgertagungen als die erste verzeichnen."
 
 #: people
 #. About Hiroshi Amano, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.hiroshi-amano.about.3"
 msgid "He was a research associate at Nagoya University from 1988 and became a professor at Meijo University in 2002. He returned to Nagoya University in 2010, and in 2015 became director of its Center for Integrated Research of Future Electronics."
-msgstr "Ab 1988 war er wissenschaftlicher Mitarbeiter an der Nagoya University und wurde 2002 Professor an der Meijo University. 2010 kehrte er an die Nagoya University zurück und wurde 2015 Direktor ihres Center for Integrated Research of Future Electronics."
+msgstr "Ab 1988 war er wissenschaftlicher Mitarbeiter an der Universität Nagoya und wurde 2002 Professor an der Meijo-Universität. 2010 kehrte er an die Universität Nagoya zurück und wurde 2015 Direktor ihres Center for Integrated Research of Future Electronics."
 
 #: people
 #. About Shuji Nakamura, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.shuji-nakamura.about.1"
 msgid "Born in Ehime, he studied electrical engineering at the University of Tokushima, taking degrees in 1977 and 1979 and a doctorate in 1994. He joined Nichia Chemical Industries in 1979 and spent 1988 at the University of Florida as a visiting research associate."
-msgstr "Er wurde in Ehime geboren, studierte Elektrotechnik an der University of Tokushima und erwarb dort 1977 und 1979 Abschlüsse und 1994 einen Doktortitel. 1979 kam er zu Nichia Chemical Industries und verbrachte 1988 als Gastwissenschaftler an der University of Florida."
+msgstr "Er wurde in Ehime geboren, studierte Elektrotechnik an der Universität Tokushima und erwarb dort 1977 und 1979 Abschlüsse und 1994 einen Doktortitel. 1979 kam er zu Nichia Chemical Industries und verbrachte 1988 als Gastwissenschaftler an der University of Florida."
 
 #: people
 #. About Shuji Nakamura, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15440,7 +15440,7 @@ msgstr "2009 verkaufte Kodak sein geistiges Eigentum an OLEDs. Danach ging er al
 #. About Hongxing Jiang, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.hongxing-jiang.about.1"
 msgid "He took a degree at Fudan University in Shanghai and a doctorate in physics at Syracuse University in 1986. After two years as a research associate at Michigan State University he joined the physics faculty of Kansas State University in 1988."
-msgstr "Er schloss ein Studium an der Fudan University in Shanghai ab und erwarb 1986 an der Syracuse University einen Doktortitel in Physik. Nach zwei Jahren als wissenschaftlicher Mitarbeiter an der Michigan State University kam er 1988 an die Fakultät für Physik der Kansas State University."
+msgstr "Er schloss ein Studium an der Fudan-Universität in Shanghai ab und erwarb 1986 an der Syracuse University einen Doktortitel in Physik. Nach zwei Jahren als wissenschaftlicher Mitarbeiter an der Michigan State University kam er 1988 an die Fakultät für Physik der Kansas State University."
 
 #: people
 #. About Hongxing Jiang, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15476,13 +15476,13 @@ msgstr "Dort sahen sie und Hongxing Jiang nach ihrer eigenen Darstellung im Augu
 #. About Jingyu Lin, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.jingyu-lin.about.3"
 msgid "They filed a patent together and in November 2000 built a 10 by 10 microdisplay. They wrote that no funding agency would then pay for a display driven by a silicon chip, until their company III-N Technology won funding from the United States Army."
-msgstr "Sie meldeten gemeinsam ein Patent an und bauten im November 2000 ein Mikrodisplay mit 10 mal 10 Bildpunkten. Sie schrieben, damals habe keine Förderorganisation eine von einem Siliziumchip angesteuerte Anzeige finanzieren wollen, bis ihre Firma III-N Technology Fördermittel der United States Army erhielt."
+msgstr "Sie meldeten gemeinsam ein Patent an und bauten im November 2000 ein Mikrodisplay mit 10 mal 10 Bildpunkten. Sie schrieben, damals habe keine Förderorganisation eine von einem Siliziumchip angesteuerte Anzeige finanzieren wollen, bis ihre Firma III-N Technology Fördermittel der US Army erhielt."
 
 #: people
 #. About Jingyu Lin, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.jingyu-lin.about.4"
 msgid "In 2008 she and Jiang moved their group to Texas Tech University. There she held a Horn professorship and the Linda F. Whitacre Chair in Electrical and Computer Engineering, and co-directed the Nano-Photonics Center. She became a National Academy of Inventors fellow in 2018."
-msgstr "2008 verlegten sie und Jiang ihre Gruppe an die Texas Tech University. Dort hatte sie eine Horn-Professur und den Linda F. Whitacre Chair in Electrical and Computer Engineering inne und war an der Leitung des Nano-Photonics Center beteiligt. 2018 wurde sie Fellow der National Academy of Inventors."
+msgstr "2008 verlegten sie und Jiang ihre Gruppe an die Texas Tech University. Dort hatte sie eine Horn-Professur und den Linda-F.-Whitacre-Lehrstuhl für Elektro- und Computertechnik inne und war an der Leitung des Nano-Photonics Center beteiligt. 2018 wurde sie Fellow der National Academy of Inventors."
 
 #: people
 #. About Vicki Colvin, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15554,7 +15554,7 @@ msgstr "Am 1. September 2021 wurde er der vierzehnte Präsident der University o
 #. About Aleksey Yekimov, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.aleksey-yekimov.about.1"
 msgid "He graduated in physics from Leningrad State University in 1967 and took a doctorate at the Ioffe Physical-Technical Institute in 1974. He then did research at the Vavilov State Optical Institute in Leningrad."
-msgstr "Er schloss 1967 ein Physikstudium an der Leningrad State University ab und erwarb 1974 am Ioffe Physical-Technical Institute einen Doktortitel. Danach forschte er am Vavilov State Optical Institute in Leningrad."
+msgstr "Er schloss 1967 ein Physikstudium an der Staatlichen Universität Leningrad ab und erwarb 1974 am Ioffe-Institut für Physik und Technik einen Doktortitel. Danach forschte er am Staatlichen Optischen Vavilov-Institut in Leningrad."
 
 #: people
 #. About Aleksey Yekimov, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15626,7 +15626,7 @@ msgstr "An der University of Arkansas hatte er die Scharlau-Professur für Chemi
 #. About Xiaogang Peng, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.xiaogang-peng.about.3"
 msgid "He later moved to the Department of Chemistry at Zhejiang University. There he, Yizheng Jin and others reported in Nature in 2014 a red diode with a thin insulating layer between the dots and the oxide layer that carried electrons."
-msgstr "Später wechselte er an das Department of Chemistry der Zhejiang University. Dort berichteten er, Yizheng Jin und andere 2014 in Nature über eine rote Diode mit einer dünnen isolierenden Schicht zwischen den Punkten und der Oxidschicht, die die Elektronen leitete."
+msgstr "Später wechselte er an die Fakultät für Chemie der Zhejiang-Universität. Dort berichteten er, Yizheng Jin und andere 2014 in Nature über eine rote Diode mit einer dünnen isolierenden Schicht zwischen den Punkten und der Oxidschicht, die die Elektronen leitete."
 
 #: people
 #. About Xiaogang Peng, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15638,7 +15638,7 @@ msgstr "In der Arbeit heißt es, er und Jin hätten die Experimente entworfen un
 #. About Yizheng Jin, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.yizheng-jin.about.1"
 msgid "A chemist, he was a tenured professor at Zhejiang University and directed the Institute of Advanced Materials Chemistry in its Department of Chemistry. His work covered light-emitting diodes made from solutions, with quantum dots or perovskites, and the oxide layers used in them."
-msgstr "Der Chemiker war Professor auf Lebenszeit an der Zhejiang University und leitete das Institute of Advanced Materials Chemistry in deren Department of Chemistry. Seine Arbeit umfasste Leuchtdioden aus Lösungen, mit Quantenpunkten oder Perowskiten, und die darin verwendeten Oxidschichten."
+msgstr "Der Chemiker war Professor auf Lebenszeit an der Zhejiang-Universität und leitete das Institute of Advanced Materials Chemistry an deren Fakultät für Chemie. Seine Arbeit umfasste Leuchtdioden aus Lösungen, mit Quantenpunkten oder Perowskiten, und die darin verwendeten Oxidschichten."
 
 #: people
 #. About Yizheng Jin, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15656,7 +15656,7 @@ msgstr "Ein Rednerprofil für die ICDT, eine Konferenz der Society for Informati
 #. About Tuomo Suntola, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.tuomo-suntola.about.1"
 msgid "Born in Tampere, he took a doctorate at Helsinki University of Technology. When the medical instrument company Instrumentarium asked him for product ideas, he proposed atomic layer deposition, and he filed a patent on it in 1974."
-msgstr "Er wurde in Tampere geboren und erwarb einen Doktortitel an der Helsinki University of Technology. Als das Medizintechnikunternehmen Instrumentarium ihn um Produktideen bat, schlug er die Atomlagenabscheidung vor, und 1974 meldete er ein Patent darauf an."
+msgstr "Er wurde in Tampere geboren und erwarb einen Doktortitel an der Technischen Universität Helsinki. Als das Medizintechnikunternehmen Instrumentarium ihn um Produktideen bat, schlug er die Atomlagenabscheidung vor, und 1974 meldete er ein Patent darauf an."
 
 #: people
 #. About Tuomo Suntola, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15716,7 +15716,7 @@ msgstr "Britannica schreibt, seine Abhandlung On the Shape of the Eclipse, Über
 #. About Gemma Frisius, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.gemma-frisius.about.1"
 msgid "Born in Dokkum in Friesland, he entered the University of Leuven in 1526 as a student without money. He studied medicine but stayed on for mathematics and astronomy, practised as a physician in Leuven, and became professor of medicine and mathematics there."
-msgstr "Er wurde in Dokkum in Friesland geboren und schrieb sich 1526 als mittelloser Student an der University of Leuven ein. Er studierte Medizin, blieb aber für Mathematik und Astronomie, praktizierte als Arzt in Löwen und wurde dort Professor für Medizin und Mathematik."
+msgstr "Er wurde in Dokkum in Friesland geboren und schrieb sich 1526 als mittelloser Student an der Universität Löwen ein. Er studierte Medizin, blieb aber für Mathematik und Astronomie, praktizierte als Arzt in Löwen und wurde dort Professor für Medizin und Mathematik."
 
 #: people
 #. About Gemma Frisius, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15734,7 +15734,7 @@ msgstr "MacTutor schreibt seiner Schrift von 1533 den ersten Vorschlag zu, Orte 
 #. About Daniele Barbaro, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.daniele-barbaro.about.1"
 msgid "Born in Venice, in 1513 by the Museo Galileo and in 1514 by the Online Books Page, he studied philosophy, mathematics and optics at the University of Padua. He served the Venetian state as ambassador in London."
-msgstr "Er wurde in Venedig geboren, 1513 nach dem Museo Galileo und 1514 nach The Online Books Page, und studierte Philosophie, Mathematik und Optik an der University of Padua. Er diente dem venezianischen Staat als Botschafter in London."
+msgstr "Er wurde in Venedig geboren, 1513 nach dem Museo Galileo und 1514 nach The Online Books Page, und studierte Philosophie, Mathematik und Optik an der Universität Padua. Er diente dem venezianischen Staat als Botschafter in London."
 
 #: people
 #. About Daniele Barbaro, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15794,7 +15794,7 @@ msgstr "Das erste Stück scheint Sultan Baybars und seine Gesetze gegen das Last
 #. About Ibn Daniyal, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.ibn-daniyal.about.4"
 msgid "The texts survive in four manuscripts, the oldest of 1425 in the Süleymaniye Library in Istanbul. Paul Kahle edited two of the plays between 1910 and 1912 and found Mamluk leather figures now in the Islamic Museum in Berlin."
-msgstr "Die Texte sind in vier Handschriften erhalten, deren älteste von 1425 in der Süleymaniye Library in Istanbul liegt. Paul Kahle gab zwischen 1910 und 1912 zwei der Stücke heraus und fand mamlukische Lederfiguren, die heute im Islamic Museum in Berlin sind."
+msgstr "Die Texte sind in vier Handschriften erhalten, deren älteste von 1425 in der Süleymaniye-Bibliothek in Istanbul liegt. Paul Kahle gab zwischen 1910 und 1912 zwei der Stücke heraus und fand mamlukische Lederfiguren, die heute im Museum für Islamische Kunst in Berlin sind."
 
 #: people
 #. About François Dominique Séraphin, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15836,7 +15836,7 @@ msgstr "In den 1890er-Jahren schuf er Holzschnitte nach japanischen Vorbildern u
 #. About Lotte Reiniger, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.lotte-reiniger.about.1"
 msgid "Born in Berlin, she loved scherenschnitte, the cutting of paper silhouettes. At seventeen she tried acting at the Max Reinhardt School, and her silhouettes led Paul Wegener to hire her for an animated film, The Pied Piper of Hamelin."
-msgstr "Geboren in Berlin, liebte sie den Scherenschnitt. Mit siebzehn versuchte sie sich an der Max Reinhardt School als Schauspielerin. Wegen ihrer Silhouetten engagierte Paul Wegener sie für den Trickfilm „The Pied Piper of Hamelin“."
+msgstr "Geboren in Berlin, liebte sie den Scherenschnitt. Mit siebzehn versuchte sie sich an der Schauspielschule von Max Reinhardt als Schauspielerin. Wegen ihrer Silhouetten engagierte Paul Wegener sie für den Trickfilm „The Pied Piper of Hamelin“."
 
 #: people
 #. About Lotte Reiniger, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16304,7 +16304,7 @@ msgstr "Sie erwarb 1995 ihren Doktortitel in Chemie an der University of Chicago
 #. About Zhenan Bao, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.zhenan-bao.about.2"
 msgid "She moved to Stanford University in 2004, where she became K.K. Lee Professor and chaired the Department of Chemical Engineering from 2018 to 2022 and in 2025. She founded the Stanford Wearable Electronics Initiative, and her group works on electronics modelled on skin."
-msgstr "2004 wechselte sie an die Stanford University, wo sie K.K. Lee Professor wurde und von 2018 bis 2022 sowie 2025 das Department of Chemical Engineering leitete. Sie gründete die Stanford Wearable Electronics Initiative, und ihre Gruppe arbeitet an Elektronik nach dem Vorbild der Haut."
+msgstr "2004 wechselte sie an die Stanford University, wo sie K.K. Lee Professor wurde und von 2018 bis 2022 sowie 2025 die Fakultät für Chemieingenieurwesen leitete. Sie gründete die Stanford Wearable Electronics Initiative, und ihre Gruppe arbeitet an Elektronik nach dem Vorbild der Haut."
 
 #: people
 #. About Zhenan Bao, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16316,7 +16316,7 @@ msgstr "Sie war Mitgründerin von C3 Nano und PyrAmes. DuPont übernahm später 
 #. About Deng-Ke Yang, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.deng-ke-yang.about.1"
 msgid "He took a physics degree at Tsinghua University in China in 1984 and a doctorate in physics at the University of Hawaii in 1989, when he joined Kent State University. In 1994 he published on cholesteric reflective displays with J. William Doane and others."
-msgstr "Er schloss 1984 ein Physikstudium an der Tsinghua University in China ab und erwarb 1989 an der University of Hawaii einen Doktortitel in Physik, im selben Jahr, in dem er an die Kent State University kam. 1994 veröffentlichte er mit J. William Doane und anderen eine Arbeit über cholesterische reflektierende Anzeigen."
+msgstr "Er schloss 1984 ein Physikstudium an der Tsinghua-Universität in China ab und erwarb 1989 an der University of Hawaii einen Doktortitel in Physik, im selben Jahr, in dem er an die Kent State University kam. 1994 veröffentlichte er mit J. William Doane und anderen eine Arbeit über cholesterische reflektierende Anzeigen."
 
 #: people
 #. About Deng-Ke Yang, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16352,7 +16352,7 @@ msgstr "Er gründete Kent Displays, Inc. mit und war dort Vizepräsident für Fo
 #. About Gerardo Beni, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.gerardo-beni.about.1"
 msgid "He took a degree in physics at the University of Florence, Italy, in 1970 and a doctorate in physics at the University of California, Los Angeles, in 1974."
-msgstr "Er schloss 1970 ein Physikstudium an der University of Florence in Italien ab und erwarb 1974 an der University of California, Los Angeles, einen Doktortitel in Physik."
+msgstr "Er schloss 1970 ein Physikstudium an der Universität Florenz in Italien ab und erwarb 1974 an der University of California, Los Angeles, einen Doktortitel in Physik."
 
 #: people
 #. About Gerardo Beni, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16460,7 +16460,7 @@ msgstr "Nachdem Qualcomm Iridigm 2004 gekauft hatte, beriet er spätestens 2006 
 #. About S. K. Deb, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.s-k-deb.about.1"
 msgid "Satyen Deb studied at Dacca University, graduating in 1953 and 1955, and took a doctorate in solid state physics at the Cavendish Laboratory of Cambridge University."
-msgstr "Satyen Deb studierte an der Dacca University, erwarb dort 1953 und 1955 Abschlüsse und erwarb am Cavendish Laboratory der Cambridge University einen Doktortitel in Festkörperphysik."
+msgstr "Satyen Deb studierte an der Dacca University, erwarb dort 1953 und 1955 Abschlüsse und promovierte am Cavendish Laboratory der University of Cambridge in Festkörperphysik."
 
 #: people
 #. About S. K. Deb, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16502,7 +16502,7 @@ msgstr "2002 gründete sie das Institute for Soldier Nanotechnologies des MIT mi
 #. About Paula Hammond, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.paula-hammond.about.4"
 msgid "She was appointed head of MIT's Department of Chemical Engineering in 2015. The Science History Institute says she was the first woman and the first person of colour to hold that post. It gave her its Othmer Gold Medal in 2024."
-msgstr "2015 wurde sie zur Leiterin des Department of Chemical Engineering des MIT ernannt. Das Science History Institute schreibt, sie sei die erste Frau und die erste Person of Color in diesem Amt gewesen. 2024 verlieh es ihr seine Othmer Gold Medal."
+msgstr "2015 wurde sie zur Leiterin der Fakultät für Chemieingenieurwesen des MIT ernannt. Das Science History Institute schreibt, sie sei die erste Frau und die erste Person of Color in diesem Amt gewesen. 2024 verlieh es ihr seine Othmer Gold Medal."
 
 #: people
 #. About Dean DeLongchamp, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16598,19 +16598,19 @@ msgstr "Später war sie Projektleiterin des Space Physics Analysis Network und g
 #. About Karri Palovuori, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.karri-palovuori.about.1"
 msgid "A professor at Tampere University of Technology, he worked with Ismo Rakkolainen on the fog screen. The two had described a walk-through virtual environment at the IEEE Virtual Reality conference in Orlando in 2002."
-msgstr "Als Professor an der Tampere University of Technology arbeitete er mit Ismo Rakkolainen an der Nebelleinwand. Die beiden hatten 2002 auf der Konferenz IEEE Virtual Reality in Orlando eine begehbare virtuelle Umgebung beschrieben."
+msgstr "Als Professor an der Technischen Universität Tampere arbeitete er mit Ismo Rakkolainen an der Nebelleinwand. Die beiden hatten 2002 auf der Konferenz IEEE Virtual Reality in Orlando eine begehbare virtuelle Umgebung beschrieben."
 
 #: people
 #. About Karri Palovuori, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.karri-palovuori.about.2"
 msgid "At Tampere University he worked in electronics and embedded systems, including the design of custom integrated circuits. His profile there lists more than ten patents."
-msgstr "An der Tampere University arbeitete er auf den Gebieten der Elektronik und der eingebetteten Systeme. Unter anderem entwarf er kundenspezifische integrierte Schaltungen. Sein Profil dort führt mehr als zehn Patente auf."
+msgstr "An der Universität Tampere arbeitete er auf den Gebieten der Elektronik und der eingebetteten Systeme. Unter anderem entwarf er kundenspezifische integrierte Schaltungen. Sein Profil dort führt mehr als zehn Patente auf."
 
 #: people
 #. About Ismo Rakkolainen, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.ismo-rakkolainen.about.1"
 msgid "A senior researcher in the Technology Signal Processing Laboratory at Tampere University of Technology, he worked with Karri Palovuori to create the fog screen."
-msgstr "Als leitender Forscher im Technology Signal Processing Laboratory der Tampere University of Technology schuf er mit Karri Palovuori die Nebelleinwand."
+msgstr "Als leitender Forscher im Technology Signal Processing Laboratory der Technischen Universität Tampere schuf er mit Karri Palovuori die Nebelleinwand."
 
 #: people
 #. About Ismo Rakkolainen, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16628,7 +16628,7 @@ msgstr "Das Lemelson-MIT Program datiert die erste Vorführung auf die Turku Sci
 #. About Ismo Rakkolainen, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.ismo-rakkolainen.about.4"
 msgid "He stayed at Tampere University as a university research fellow and adjunct professor in the TAUCHI Research Center, working on user interfaces, virtual reality and new displays."
-msgstr "Er blieb als University Research Fellow und außerplanmäßiger Professor im TAUCHI Research Center an der Tampere University und arbeitete an Benutzerschnittstellen, virtueller Realität und neuen Displays."
+msgstr "Er blieb als University Research Fellow und außerplanmäßiger Professor im TAUCHI Research Center an der Universität Tampere und arbeitete an Benutzerschnittstellen, virtueller Realität und neuen Displays."
 
 #: people
 #. About Max Hirsch, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16670,7 +16670,7 @@ msgstr "Vor Stanford arbeitete sie als Ingenieurin an Lasergeräten im FMC Corpo
 #. About Elizabeth Downing, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.elizabeth-downing.about.2"
 msgid "As a graduate student she spent eight years on the display, with borrowed laboratory space and donated lasers. It had a United States Navy grant of 350,000 dollars. The prototype cube was a stack of three doped glass layers, one for each primary colour."
-msgstr "Als Doktorandin arbeitete sie acht Jahre an der Anzeige, in leihweise überlassenen Laborräumen und gespendeten Lasern. Die United States Navy förderte das Projekt mit 350.000 Dollar. Der Prototyp war ein Würfel aus drei gestapelten dotierten Glasschichten, eine für jede Grundfarbe."
+msgstr "Als Doktorandin arbeitete sie acht Jahre an der Anzeige, in leihweise überlassenen Laborräumen und mit gespendeten Lasern. Die US Navy förderte das Projekt mit 350.000 Dollar. Der Prototyp war ein Würfel aus drei gestapelten dotierten Glasschichten, eine für jede Grundfarbe."
 
 #: people
 #. About Elizabeth Downing, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16682,7 +16682,7 @@ msgstr "Sie gründete 3D Technology Laboratories in Mountain View, Kalifornien, 
 #. About Lambertus Hesselink, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.lambertus-hesselink.about.1"
 msgid "He studied applied physics and mechanics at Twente University and took his doctorate at the California Institute of Technology in 1977. At Stanford University he became professor of electrical engineering. Elizabeth Downing continued her display research with him there from 1988."
-msgstr "Er studierte angewandte Physik und Mechanik an der Twente University und erwarb 1977 seinen Doktortitel am California Institute of Technology. An der Stanford University wurde er Professor für Elektrotechnik. Elizabeth Downing setzte dort ab 1988 ihre Forschung an der Anzeige bei ihm fort."
+msgstr "Er studierte angewandte Physik und Mechanik an der Universität Twente und erwarb 1977 seinen Doktortitel am California Institute of Technology. An der Stanford University wurde er Professor für Elektrotechnik. Elizabeth Downing setzte dort ab 1988 ihre Forschung an der Anzeige bei ihm fort."
 
 #: people
 #. About Lambertus Hesselink, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16730,7 +16730,7 @@ msgstr "An der Brigham Young University wurde er Professor für Elektro- und Com
 #. About Ryuji Hirayama, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.ryuji-hirayama.about.1"
 msgid "He studied engineering at Chiba University in Japan and took his doctorate there in 2017, with a thesis on volumetric displays that hold several flat images. He then held research fellowships from the Japan Society for the Promotion of Science."
-msgstr "Er studierte Ingenieurwissenschaften an der Chiba University in Japan und erwarb dort 2017 seinen Doktortitel mit einer Arbeit über Volumendisplays, die mehrere flache Bilder enthalten. Danach hatte er Forschungsstipendien der Japan Society for the Promotion of Science."
+msgstr "Er studierte Ingenieurwissenschaften an der Universität Chiba in Japan und erwarb dort 2017 seinen Doktortitel mit einer Arbeit über Volumendisplays, die mehrere flache Bilder enthalten. Danach hatte er Forschungsstipendien der Japan Society for the Promotion of Science."
 
 #: people
 #. About Ryuji Hirayama, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16796,13 +16796,13 @@ msgstr "Das University College London schreibt, aus seinen frühen Hardwareentw�
 #. About Yoichi Ochiai, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.yoichi-ochiai.about.1"
 msgid "He studied information media at the University of Tsukuba and took a doctorate in applied computer science at the University of Tokyo in 2015. He then joined Tsukuba's Institute of Library, Information and Media Science, as assistant professor and from 2017 associate professor."
-msgstr "Er studierte Informationsmedien an der University of Tsukuba und erwarb 2015 an der University of Tokyo einen Doktortitel in angewandter Informatik. Danach kam er an das Institute of Library, Information and Media Science in Tsukuba, als Assistenzprofessor und ab 2017 als außerordentlicher Professor."
+msgstr "Er studierte Informationsmedien an der Universität Tsukuba und erwarb 2015 an der Universität Tokio einen Doktortitel in angewandter Informatik. Danach kam er an das Institute of Library, Information and Media Science in Tsukuba, als Assistenzprofessor und ab 2017 als außerordentlicher Professor."
 
 #: people
 #. About Yoichi Ochiai, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.yoichi-ochiai.about.2"
 msgid "The femtosecond display, called Fairy Lights in Femtoseconds, was shown at SIGGRAPH 2015 with colleagues from Utsunomiya University, the Nagoya Institute of Technology, the University of Tokyo and Sony CSL. The team argued that plasma from femtosecond pulses was safer than from nanosecond pulses."
-msgstr "Die Femtosekundenanzeige mit dem Namen Fairy Lights in Femtoseconds wurde auf der SIGGRAPH 2015 gezeigt, mit Kollegen der Utsunomiya University, des Nagoya Institute of Technology, der University of Tokyo und von Sony CSL. Das Team argumentierte, Plasma aus Femtosekundenpulsen sei sicherer als solches aus Nanosekundenpulsen."
+msgstr "Die Femtosekundenanzeige mit dem Namen Fairy Lights in Femtoseconds wurde auf der SIGGRAPH 2015 gezeigt, mit Kollegen der Universität Utsunomiya, des Nagoya Institute of Technology, der Universität Tokio und von Sony CSL. Das Team argumentierte, Plasma aus Femtosekundenpulsen sei sicherer als solches aus Nanosekundenpulsen."
 
 #: people
 #. About Yoichi Ochiai, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16844,7 +16844,7 @@ msgstr "Die National Business League schreibt, die Idee sei ihm gekommen, als er
 #. About Charles Harrison, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.charles-harrison.about.1"
 msgid "Born in Shreveport, Louisiana, he took a degree in industrial design at the School of the Art Institute of Chicago in 1954, served in the United States Army as a mapmaker in Germany, and later earned a master's in art education at night."
-msgstr "Er wurde in Shreveport, Louisiana, geboren, schloss 1954 ein Studium des Industriedesigns an der School of the Art Institute of Chicago ab, diente in der United States Army als Kartograf in Deutschland und erwarb später in Abendkursen einen Master in Kunstpädagogik."
+msgstr "Er wurde in Shreveport, Louisiana, geboren, schloss 1954 ein Studium des Industriedesigns an der School of the Art Institute of Chicago ab, diente in der US Army als Kartograf in Deutschland und erwarb später in Abendkursen einen Master in Kunstpädagogik."
 
 #: people
 #. About Charles Harrison, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16898,7 +16898,7 @@ msgstr "Sein Patent beschrieb zwei stereoskopische Negative, in Streifen hinter 
 #. About Walter Hess, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.walter-hess.about.3"
 msgid "In 1912 he joined the Physiological Institute of the University of Zurich, and in 1917 became its professor and head, until 1951. He shared the Nobel Prize with Egas Moniz, for work on the diencephalon as a centre coordinating the internal organs."
-msgstr "1912 kam er an das Physiological Institute der University of Zurich. Von 1917 bis 1951 war er dort Professor und Institutsleiter. Er teilte sich den Nobelpreis mit Egas Moniz, für seine Arbeit über das Zwischenhirn als Zentrum, das die inneren Organe koordiniert."
+msgstr "1912 kam er an das Physiologische Institut der Universität Zürich. Von 1917 bis 1951 war er dort Professor und Institutsleiter. Er teilte sich den Nobelpreis mit Egas Moniz, für seine Arbeit über das Zwischenhirn als Zentrum, das die inneren Organe koordiniert."
 
 #: people
 #. About Hank Willis Thomas, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16922,7 +16922,7 @@ msgstr "Zwei seiner Lentikulardrucke von 2017, They are Us, Us is Them und Impos
 #. About Dennis Gabor, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.dennis-gabor.about.1"
 msgid "Born in Budapest, he studied electrical engineering in Berlin, taking a doctorate in 1927, and then worked in research at Siemens and Halske. In 1934 he joined the British Thomson-Houston Company at Rugby."
-msgstr "Er wurde in Budapest geboren, studierte Elektrotechnik in Berlin, wo er 1927 promoviert wurde, und arbeitete dann in der Forschung bei Siemens and Halske. 1934 kam er zur British Thomson-Houston Company in Rugby."
+msgstr "Er wurde in Budapest geboren, studierte Elektrotechnik in Berlin, wo er 1927 promoviert wurde, und arbeitete dann in der Forschung bei Siemens & Halske. 1934 kam er zur British Thomson-Houston Company in Rugby."
 
 #: people
 #. About Dennis Gabor, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16976,7 +16976,7 @@ msgstr "Von 1973 bis 1993 arbeitete er an der University of Michigan, am Environ
 #. About Yuri Denisyuk, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.yuri-denisyuk.about.1"
 msgid "Born in Sochi, he graduated in 1954 from the Leningrad Institute of Fine Mechanics and Optics, now ITMO University, and joined the State Optical Institute. He was a professor at his old institute from 1980 to 1988, and lectured there on holography from 1996."
-msgstr "Geboren in Sotschi, schloss er 1954 sein Studium am Leningrad Institute of Fine Mechanics and Optics ab, der heutigen ITMO University, und ging an das State Optical Institute. Von 1980 bis 1988 war er Professor an seinem alten Institut, und ab 1996 hielt er dort Vorlesungen über Holografie."
+msgstr "Geboren in Sotschi, schloss er 1954 sein Studium am Leningrader Institut für Feinmechanik und Optik ab, der heutigen ITMO-Universität, und ging an das Staatliche Optische Institut. Von 1980 bis 1988 war er Professor an seinem alten Institut, und ab 1996 hielt er dort Vorlesungen über Holografie."
 
 #: people
 #. About Yuri Denisyuk, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16994,13 +16994,13 @@ msgstr "Er schrieb, dass ranghohe Wissenschaftler sich gegen ihn stellten und da
 #. About Yuri Denisyuk, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.yuri-denisyuk.about.4"
 msgid "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992."
-msgstr "1970 erhielt er den Leninpreis. 1983 erhielten er und Leith beide den Dennis Gabor Award der SPIE. Ab 1988 leitete er ein Labor am Ioffe Institute und behielt Ämter am State Optical Institute. 1992 wurde er Vollmitglied der Akademie."
+msgstr "1970 erhielt er den Leninpreis. 1983 erhielten er und Leith beide den Dennis Gabor Award der SPIE. Ab 1988 leitete er ein Labor am Ioffe-Institut und behielt Ämter am Staatlichen Optischen Institut. 1992 wurde er Vollmitglied der Akademie."
 
 #: people
 #. About Iva Protas, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.1"
 msgid "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates."
-msgstr "Sie arbeitete im Labor für wissenschaftliche Fotografie des State Optical Institute in Leningrad. Yuri Denisyuks Tagebuch zu seinen Hologrammen beginnt am 17. Juli 1959 mit einer Notiz zu einem Gespräch mit ihr über die Unterschicht der Platten."
+msgstr "Sie arbeitete im Labor für wissenschaftliche Fotografie des Staatlichen Optischen Instituts in Leningrad. Yuri Denisyuks Tagebuch zu seinen Hologrammen beginnt am 17. Juli 1959 mit einer Notiz zu einem Gespräch mit ihr über die Unterschicht der Platten."
 
 #: people
 #. About Iva Protas, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17018,7 +17018,7 @@ msgstr "Denisyuk nannte 1963 R. R. Protas als seine Mitautorin. Dmitry Staselko 
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.yulia-krakau.about.1"
 msgid "She worked beside Iva Protas in the laboratory for scientific photography of the State Optical Institute in Leningrad. A history of holography in Russia, signed alexandrakilov on Habr in 2024, credits the two with the first Soviet plates for holograms, Mikrat VR, LOI-2 and LOI-3."
-msgstr "Sie arbeitete mit Iva Protas im Labor für wissenschaftliche Fotografie des State Optical Institute in Leningrad zusammen. Eine Geschichte der Holografie in Russland, 2024 auf Habr mit alexandrakilov gezeichnet, schreibt den beiden die ersten sowjetischen Platten für Hologramme zu, Mikrat VR, LOI-2 und LOI-3."
+msgstr "Sie arbeitete mit Iva Protas im Labor für wissenschaftliche Fotografie des Staatlichen Optischen Instituts in Leningrad zusammen. Eine Geschichte der Holografie in Russland, 2024 auf Habr mit alexandrakilov gezeichnet, schreibt den beiden die ersten sowjetischen Platten für Hologramme zu, Mikrat VR, LOI-2 und LOI-3."
 
 #: people
 #. About Edmond Noaillon, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17048,7 +17048,7 @@ msgstr "Er arbeitete am NIKFI, dem Institut für Film und Fotografie in Moskau, 
 #. About Boris Rosing, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.boris-rosing.about.1"
 msgid "Born in Saint Petersburg, he worked at the Technological Institute there until 1917. He began in 1902 to try cathode ray tubes for pictures. Drums of mirrors scanned the scene at the sending end, so only his receiver was electronic."
-msgstr "Geboren in Sankt Petersburg, arbeitete er dort bis 1917 am Technological Institute. Ab 1902 erprobte er Kathodenstrahlröhren für Bilder. Auf der Sendeseite tasteten Spiegeltrommeln die Szene ab, elektronisch war also nur sein Empfänger."
+msgstr "Geboren in Sankt Petersburg, arbeitete er dort bis 1917 am Technologischen Institut. Ab 1902 erprobte er Kathodenstrahlröhren für Bilder. Auf der Sendeseite tasteten Spiegeltrommeln die Szene ab, elektronisch war also nur sein Empfänger."
 
 #: people
 #. About Boris Rosing, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17084,13 +17084,13 @@ msgstr "Er arbeitete in einem Radiolabor in Nischni Nowgorod und später als Tec
 #. About Oleg Losev, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.oleg-losev.about.2"
 msgid "The Ioffe Institute gave him a candidate's degree, comparable to a PhD, without a thesis in 1938. He died during the siege of Leningrad."
-msgstr "Das Ioffe Institute verlieh ihm 1938 ohne Dissertation den Grad eines Kandidaten der Wissenschaften, vergleichbar mit einem Doktorgrad. Er starb während der Belagerung von Leningrad."
+msgstr "Das Ioffe-Institut verlieh ihm 1938 ohne Dissertation den Grad eines Kandidaten der Wissenschaften, vergleichbar mit einem Doktorgrad. Er starb während der Belagerung von Leningrad."
 
 #: people
 #. About Dmitry Staselko, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.dmitry-staselko.about.1"
 msgid "He worked with Yuri Denisyuk at the State Optical Institute in Leningrad. Sean Johnston credits him with the pulsed lasers that made portraits of people possible in the late 1960s."
-msgstr "Er arbeitete mit Yuri Denisyuk am State Optical Institute in Leningrad. Sean Johnston schreibt ihm die Pulslaser zu, die Ende der 1960er Jahre Porträts von Menschen möglich machten."
+msgstr "Er arbeitete mit Yuri Denisyuk am Staatlichen Optischen Institut in Leningrad. Sean Johnston schreibt ihm die Pulslaser zu, die Ende der 1960er Jahre Porträts von Menschen möglich machten."
 
 #: people
 #. About Dmitry Staselko, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17360,7 +17360,7 @@ msgstr "Der Aufsatz von 2009 über eines dieser Displays, die StarCAVE, führt D
 #. About Samuel Achilefu, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.samuel-achilefu.about.1"
 msgid "After college in Nigeria, a French government scholarship took him to the University of Nancy, where he took a doctorate in molecular and materials chemistry. He trained at Oxford, then joined the discovery research department of Mallinckrodt Medical in St. Louis in 1993."
-msgstr "Nach dem College in Nigeria führte ihn ein Stipendium der französischen Regierung an die University of Nancy, wo er einen Doktortitel in molekularer Chemie und Materialchemie erwarb. Er bildete sich in Oxford weiter und kam 1993 zur Abteilung für Wirkstoffforschung von Mallinckrodt Medical in St. Louis."
+msgstr "Nach dem College in Nigeria führte ihn ein Stipendium der französischen Regierung an die Universität Nancy, wo er einen Doktortitel in molekularer Chemie und Materialchemie erwarb. Er bildete sich in Oxford weiter und kam 1993 zur Abteilung für Wirkstoffforschung von Mallinckrodt Medical in St. Louis."
 
 #: people
 #. About Samuel Achilefu, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17462,7 +17462,7 @@ msgstr "Später leitete er Parity Innovations in Kyoto, eine Ausgründung des In
 #. About Kouichi Nitta, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.kouichi-nitta.about.1"
 msgid "Nitta received a doctorate in engineering from Osaka University in 2003 and joined the Faculty of Engineering at Kobe University."
-msgstr "Nitta promovierte 2003 in Ingenieurwissenschaften an der Osaka University und wechselte an die Faculty of Engineering der Kobe University."
+msgstr "Nitta promovierte 2003 in Ingenieurwissenschaften an der Universität Osaka und wechselte an die Fakultät für Ingenieurwissenschaften der Universität Kobe."
 
 #: people
 #. About Kouichi Nitta, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17474,13 +17474,13 @@ msgstr "Gemeinsam mit Satoshi Maekawa und Osamu Matoba beschrieb er 2006 eine tr
 #. About Kouichi Nitta, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.kouichi-nitta.about.3"
 msgid "He is a professor in the Graduate School of System Informatics at Kobe University, working on computational imaging, digital holography and optical information processing."
-msgstr "Er ist Professor an der Graduate School of System Informatics der Kobe University und forscht zu computergestützter Bildgebung, digitaler Holografie und optischer Informationsverarbeitung."
+msgstr "Er ist Professor an der Graduate School of System Informatics der Universität Kobe und forscht zu computergestützter Bildgebung, digitaler Holografie und optischer Informationsverarbeitung."
 
 #: people
 #. About Osamu Matoba, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.osamu-matoba.about.1"
 msgid "Matoba earned a doctorate in engineering from Osaka University in 1996, served as a research associate at the University of Tokyo until 2002, and then joined Kobe University."
-msgstr "Matoba promovierte 1996 in Ingenieurwissenschaften an der Osaka University, war bis 2002 als wissenschaftlicher Mitarbeiter an der University of Tokyo tätig und wechselte anschließend an die Kobe University."
+msgstr "Matoba promovierte 1996 in Ingenieurwissenschaften an der Universität Osaka, war bis 2002 als wissenschaftlicher Mitarbeiter an der Universität Tokio tätig und wechselte anschließend an die Universität Kobe."
 
 #: people
 #. About Osamu Matoba, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17492,7 +17492,7 @@ msgstr "Gemeinsam mit Satoshi Maekawa und Kouichi Nitta beschrieb er 2006 eine t
 #. About Osamu Matoba, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.osamu-matoba.about.3"
 msgid "He is a professor at Kobe University, where he leads the Laboratory of Applied Optics on holographic displays, optical sensing and digital holographic microscopy."
-msgstr "Er ist Professor an der Kobe University und leitet dort das Laboratory of Applied Optics mit Schwerpunkten auf holografischen Displays, optischer Sensorik und digitaler holografischer Mikroskopie."
+msgstr "Er ist Professor an der Universität Kobe und leitet dort das Laboratory of Applied Optics mit Schwerpunkten auf holografischen Displays, optischer Sensorik und digitaler holografischer Mikroskopie."
 
 #: people
 #. About Olav Solgaard, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17642,7 +17642,7 @@ msgstr "Mit Romankiw entwickelte er zudem magnetische Dünnschichtköpfe für Fe
 #. About Sachiko Kodama, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.sachiko-kodama.about.1"
 msgid "Born in Shizuoka, Japan, Kodama studied physics at Hokkaido University before completing master's and doctoral degrees in art at the University of Tsukuba in 2000."
-msgstr "Kodama wurde in Shizuoka in Japan geboren, studierte Physik an der Hokkaido University und erwarb 2000 einen Masterabschluss sowie einen Doktortitel in Kunst an der University of Tsukuba."
+msgstr "Kodama wurde in Shizuoka in Japan geboren, studierte Physik an der Universität Hokkaido und erwarb 2000 einen Masterabschluss sowie einen Doktortitel in Kunst an der Universität Tsukuba."
 
 #: people
 #. About Sachiko Kodama, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17660,7 +17660,7 @@ msgstr "Ihre Installation ist ein eigenständiges Kunstwerk und unabhängig von 
 #. About Minako Takeno, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.minako-takeno.about.1"
 msgid "Born in Tokyo, Takeno studied graphic design at Tama Art University and earned a master's degree in art and design at the University of Tsukuba in 1995, making works around magnetism and gravity."
-msgstr "Takeno wurde in Tokio geboren, studierte Grafikdesign an der Tama Art University und erwarb 1995 einen Masterabschluss in Kunst und Design an der University of Tsukuba, wobei sie Arbeiten zu Magnetismus und Schwerkraft schuf."
+msgstr "Takeno wurde in Tokio geboren, studierte Grafikdesign an der Tama Art University und erwarb 1995 einen Masterabschluss in Kunst und Design an der Universität Tsukuba, wobei sie Arbeiten zu Magnetismus und Schwerkraft schuf."
 
 #: people
 #. About Minako Takeno, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17672,7 +17672,7 @@ msgstr "Gemeinsam mit Sachiko Kodama schuf sie Protrude, Flow, eine interaktive 
 #. About Minako Takeno, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.minako-takeno.about.3"
 msgid "Their installation is an independent artwork, distinct from IBM's earlier droplet display. Takeno later worked in ceramics, taught at Hosei University and directed Ceramic Experience Lab kai."
-msgstr "Ihre Installation ist ein eigenständiges Kunstwerk und unabhängig von IBMs früherem Tropfendisplay. Takeno arbeitete später im Bereich Keramik, lehrte an der Hosei University und leitete das Ceramic Experience Lab kai."
+msgstr "Ihre Installation ist ein eigenständiges Kunstwerk und unabhängig von IBMs früherem Tropfendisplay. Takeno arbeitete später im Bereich Keramik, lehrte an der Hosei-Universität und leitete das Ceramic Experience Lab kai."
 
 #: people
 #. About Amani Alkayyali, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
