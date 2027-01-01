@@ -10677,7 +10677,7 @@ msgstr "Transmissor d'il·lusions"
 #. Other names the piece goes by.
 msgctxt "piece.illusion-transmitter.aka"
 msgid "Real-image mirror display"
-msgstr "Pantalla d'imatge real amb miralls"
+msgstr "Illusion transmitter, pantalla d'imatge real amb miralls"
 
 #: hall-6/illusion-transmitter
 #. Who made it first, and where. No full stop at the end.
@@ -11247,7 +11247,7 @@ msgstr "Una pantalla gira dins d'un volum d'espai mentre un projector ràpid il�
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.swept-volume.how.1"
 msgid "A flat screen that turns about its own axis passes every point inside a cylinder or a sphere once or twice in each turn. At each angle, a projector shows the matching slice of a three-dimensional scene on the screen. When this happens fast enough, the slices merge into an object that looks solid."
-msgstr "Una pantalla plana que gira sobre el seu propi eix passa per tots els punts de l'interior d'un cilindre o d'una esfera una o dues vegades a cada volta. A cada angle, un projector mostra a la pantalla la llesca corresponent d'una escena tridimensional. Quan això passa prou de pressa, les llesques es fonen en un objecte que sembla sòlid."
+msgstr "Una pantalla plana que gira sobre el seu propi eix passa per tots els punts de l'interior d'un cilindre o d'una esfera una o dues vegades a cada volta. A cada angle, un projector mostra a la pantalla el tall corresponent d'una escena tridimensional. Quan això passa prou de pressa, les llesques es fonen en un objecte que sembla sòlid."
 
 #: hall-6/swept-volume
 #. How it works, paragraph 2 of 2.
@@ -11403,7 +11403,7 @@ msgstr "Es pot fer que qualsevol punt de dins d'un bloc d'espai emeti llum o la 
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.static-volume.how.1"
 msgid "One approach is a stack of liquid crystal sheets, each of which can switch from clear to milky. A fast projector behind the stack shows one slice of the scene at a time. Only the matching sheet turns milky and catches that slice. DepthCube used 20 sheets."
-msgstr "Una via és una pila de làmines de cristall líquid, cadascuna de les quals pot passar de transparent a lletosa. Un projector ràpid situat darrere la pila mostra una llesca de l'escena cada vegada. Només la làmina corresponent es torna lletosa i atrapa aquella llesca. DepthCube feia servir 20 làmines."
+msgstr "Una via és una pila de làmines de cristall líquid, cadascuna de les quals pot passar de transparent a lletosa. Un projector ràpid situat darrere la pila mostra un tall de l'escena cada vegada. Només la làmina corresponent es torna lletosa i atrapa aquell tall. DepthCube feia servir 20 làmines."
 
 #: hall-6/static-volume
 #. How it works, paragraph 2 of 2.
@@ -11469,7 +11469,7 @@ msgstr "Mira al llarg de la pila"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.static-volume.view.sheets.hint"
 msgid "Twelve liquid crystal sheets. One at a time turns milky and catches its slice of the picture. The rest stay clear."
-msgstr "Dotze làmines de cristall líquid. Una cada vegada es torna lletosa i recull la seva llesca de la imatge. Les altres continuen transparents."
+msgstr "Dotze làmines de cristall líquid. Una cada vegada es torna lletosa i recull el seu tall de la imatge. Les altres continuen transparents."
 
 #: hall-6/static-volume
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -11511,7 +11511,7 @@ msgstr "Dibuix de línies d'un cub retolat 3D display image volume. Dues línies
 #. Caption of a picture or film from an archive.
 msgctxt "piece.static-volume.media.patent-2.caption"
 msgid "How a stack of switchable screens builds a picture in depth, from Alan Sullivan's patent of 2000. The projector shows one slice at a time, and only the screen that should catch that slice is turned cloudy."
-msgstr "Com una pila de pantalles commutables construeix una imatge en profunditat, de la patent d'Alan Sullivan del 2000. El projector mostra una llesca cada vegada, i només es torna tèrbola la pantalla que l'ha de recollir."
+msgstr "Com una pila de pantalles commutables construeix una imatge en profunditat, de la patent d'Alan Sullivan del 2000. El projector mostra un tall cada vegada, i només es torna tèrbola la pantalla que l'ha de recollir."
 
 #: hall-6/static-volume
 #. The same picture described for someone who cannot see it.
@@ -11793,7 +11793,7 @@ msgstr "Fa imatges de només uns pocs mil·límetres cúbics"
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.laser-plasma.bad.2"
 msgid "Needs a powerful laser, and stray reflections of it can harm the eyes"
-msgstr "Necessita un làser potent, i els seus reflexos perduts poden fer mal als ulls"
+msgstr "Necessita un làser potent, i els seus reflexos paràsits poden fer mal als ulls"
 
 #: hall-6/laser-plasma
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -13317,7 +13317,7 @@ msgstr "Una sala petita amb les parets i el terra fets de pantalles: la imatge e
 #. How it works, paragraph 1 of 4.
 msgctxt "piece.cave.how.1"
 msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
-msgstr "Tres parets i el terra són pantalles. A la sala que es va mostrar a SIGGRAPH, a Chicago, el juliol del 1992, cadascuna era un quadrat d'uns 3 metres de costat. Uns projectors situats darrere les parets il·luminen la part posterior de cada pantalla, i així les persones de dins no hi projecten ombra. Uns miralls dobleguen els feixos per estalviar espai."
+msgstr "Tres parets i el terra són pantalles. A la sala que es va mostrar a SIGGRAPH, a Chicago, el juliol del 1992, cadascuna era un quadrat d'uns 3 metres de costat. Uns projectors situats darrere les parets il·luminen la part posterior de cada pantalla, i així les persones de dins no hi projecten ombra. Uns miralls desvien els feixos per estalviar espai."
 
 #: hall-7/cave
 #. How it works, paragraph 2 of 4.
@@ -13359,7 +13359,7 @@ msgstr "Manté les pantalles quietes quan el cap gira, i per això un sistema de
 #. What it is good at, point 4 of 4. No full stop at the end.
 msgctxt "piece.cave.good.4"
 msgid "Puts the edges of the screens mostly out of sight"
-msgstr "Deixa les vores de les pantalles gairebé sempre fora de la vista"
+msgstr "Deixa les vores de les pantalles en bona part fora de la vista"
 
 #: hall-7/cave
 #. Where it fails, point 1 of 4. No full stop at the end.
@@ -13389,7 +13389,7 @@ msgstr "En la seva primera forma té un costat obert i no té sostre, i l'escena
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
 msgid "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
-msgstr "La sala és oberta pel teu costat, com ho era la primera. La imatge es dibuixa per a un sol parell d'ulls, al mig de la sala. Des d'aquí, les línies de l'escena es trenquen a les cantonades. Prem «Posa't al mig»: llavors la imatge es dibuixa per al teu ull, les cantonades desapareixen i l'escena es dreça dins la sala. Prem «Passa darrere la paret» per veure el projector i el mirall que en doblega el feix cap a la part posterior de la pantalla. Cada paret té el seu projector i el seu mirall, i una quarta parella il·lumina el terra."
+msgstr "La sala és oberta pel teu costat, com ho era la primera. La imatge es dibuixa per a un sol parell d'ulls, al mig de la sala. Des d'aquí, les línies de l'escena es trenquen a les cantonades. Prem «Posa't al mig»: llavors la imatge es dibuixa per al teu ull, les cantonades desapareixen i l'escena es dreça dins la sala. Prem «Passa darrere la paret» per veure el projector i el mirall que en desvia el feix cap a la part posterior de la pantalla. Cada paret té el seu projector i el seu mirall, i una quarta parella il·lumina el terra."
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.
@@ -13461,7 +13461,7 @@ msgstr "Passa darrere la paret"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.cave.view.behind.hint"
 msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
-msgstr "El projector llança la imatge cap a un mirall, que la doblega cap a la part posterior de la pantalla. Ningú de dins no hi projecta ombra."
+msgstr "El projector llança la imatge cap a un mirall, que la desvia cap a la part posterior de la pantalla. Ningú de dins no hi projecta ombra."
 
 #: hall-7/head-up
 #. Name of a piece.
@@ -15333,13 +15333,13 @@ msgstr "Gerald P. Pighini es va llicenciar en enginyeria metal·lúrgica al Broo
 #. About Gerald Pighini, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.gerald-pighini.about.2"
 msgid "He joined Hewlett-Packard in 1965 as chief engineer of Hewlett-Packard Associates and became its production manager for semiconductors. He then managed solid-state displays, and co-wrote a paper on growing large wafers of gallium arsenide phosphide for making LEDs."
-msgstr "El 1965 va entrar a Hewlett-Packard com a enginyer en cap de Hewlett-Packard Associates i en va ser el cap de producció de semiconductors. Després va dirigir l'àrea de visualitzadors d'estat sòlid, i va ser coautor d'un article sobre el creixement d'oblies grans de fosfur arsenur de gal·li per fabricar leds."
+msgstr "El 1965 va entrar a Hewlett-Packard com a enginyer en cap de Hewlett-Packard Associates i en va ser el cap de producció de semiconductors. Després va dirigir l'àrea de visualitzadors d'estat sòlid, i va ser coautor d'un article sobre el creixement d'oblies grans de arsenur fosfur de gal·li per fabricar leds."
 
 #: people
 #. About Gerald Pighini, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.gerald-pighini.about.3"
 msgid "With Howard Borden he wrote the article in the Hewlett-Packard Journal of February 1969 that introduced the company's Model 5082-7000 numeric indicator, built from gallium arsenide phosphide LEDs and an integrated circuit. The article credits the development work to colleagues."
-msgstr "Amb Howard Borden va escriure l'article del Hewlett-Packard Journal del febrer del 1969 que presentava l'indicador numèric Model 5082-7000 de l'empresa, fet amb leds de fosfur arsenur de gal·li i un circuit integrat. L'article atribueix la feina de desenvolupament a uns col·legues."
+msgstr "Amb Howard Borden va escriure l'article del Hewlett-Packard Journal del febrer del 1969 que presentava l'indicador numèric Model 5082-7000 de l'empresa, fet amb leds de arsenur fosfur de gal·li i un circuit integrat. L'article atribueix la feina de desenvolupament a uns col·legues."
 
 #: people
 #. About Isamu Akasaki, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15549,7 +15549,7 @@ msgstr "El 1994 ell, Vicki Colvin i M. C. Schlamp van publicar a Nature un díod
 #. About Paul Alivisatos, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.paul-alivisatos.about.4"
 msgid "He became the fourteenth president of the University of Chicago on 1 September 2021."
-msgstr "L'1 de setembre del 2021 va ser nomenat catorzè president de la Universitat de Chicago."
+msgstr "L'1 de setembre del 2021 va ser nomenat catorzè rector de la Universitat de Chicago."
 
 #: people
 #. About Aleksey Yekimov, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
