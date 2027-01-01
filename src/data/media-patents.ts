@@ -629,7 +629,7 @@ export const patentMedia: Record<string, Media[]> = {
   'braille-display': [
     {
       id: 'patent-1', kind: 'drawing',
-      caption: 'The works of a braille cell, from the patent of Oleg and Andree Tretiakoff of 1977. Thin piezoelectric strips, one for each pin, bend when a voltage is applied and move the pins up and down.',
+      caption: 'The works of a braille cell, from the patent of Oleg and Andrée Tretiakoff of 1977. Thin piezoelectric strips, one for each pin, bend when a voltage is applied and move the pins up and down.',
       alt: 'Cross-section of a box: three upright rods pass through a stack of thin horizontal strips, with coiled wires entering at the left.',
       year: '1977',
       width: 1280, height: 791,
