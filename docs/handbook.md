@@ -34,7 +34,9 @@ From one piece to another nobody is carried through the hall, since most of thos
 turns. The next view fades in over the one before in 0.45 seconds and slides its last half metre into
 place, from the right on the way on and from the left on the way back (`LEAN` in `gallery.ts`). That
 holds for Next and Previous, for a piece that is chosen, and for the stops of a tour. Going to
-a hall or to a place on the floor is still a walk. Whoever asked for less motion gets a plain cut.
+a hall or to a place on the floor is still a walk. So are the last steps to a piece with a room of its own
+(the camera obscura, the shadow play, Pepper's ghost and the CAVE): its doorway fades in, and the visitor
+is carried in through it, as soon as the room is there (`ENTER`). Whoever asked for less motion gets a plain cut.
 
 ## Rules of the collection
 
