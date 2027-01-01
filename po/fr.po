@@ -428,7 +428,7 @@ msgstr "Arrêtez en cas de gêne. Si les vues restent séparées, comparez les p
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.stereo-glasses.before"
 msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
-msgstr "Vérifiez que les 2 paires de lunettes sont identiques. Nettoyez les lunettes partagées entre chaque utilisation. Dans une pièce bien éclairée, essayez à deux de masquer un verre puis l’autre."
+msgstr "Vérifiez que les 2 paires de lunettes sont identiques. Nettoyez les lunettes partagées entre deux utilisations. Dans une pièce bien éclairée, essayez à deux de masquer un verre puis l’autre."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -476,13 +476,13 @@ msgstr "Séquencer un registre à décalage"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.ferrofluid-display.class.work.pupil"
 msgid "You want 5 cells to read 10110 from left to right, with 1 for a droplet and 0 for a gap. Each field rotation shifts the row 1 cell right and admits the next choice at the left. In what order must you admit droplets and gaps into an empty row?"
-msgstr "Tu veux que 5 cellules affichent 10110 de gauche à droite, avec 1 pour une goutte et 0 pour un vide. Chaque tour du champ décale la rangée de 1 cellule vers la droite et admet le choix suivant à gauche. Dans quel ordre introduis-tu les gouttes et les vides dans une rangée vide ?"
+msgstr "Vous voulez que 5 cellules affichent 10110 de gauche à droite, avec 1 pour une goutte et 0 pour un vide. Chaque tour du champ décale la rangée de 1 cellule vers la droite et admet le choix suivant à gauche. Dans quel ordre introduisez-vous les gouttes et les vides dans une rangée vide ?"
 
 #: piece/ferrofluid-display/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.ferrofluid-display.class.work.teacher"
 msgid "Send 0, 1, 1, 0, 1. The first choice travels furthest right. After 5 rotations the row reads 10110. The rotating field moves the droplets together. The selector determines which droplets enter. The model enlarges and slows the motion, and does not simulate the liquid forces."
-msgstr "Introduis 0, 1, 1, 0, 1. Le premier choix va le plus loin à droite. Après 5 tours, la rangée affiche 10110. Le champ tournant déplace les gouttes ensemble. Le sélecteur détermine les gouttes admises. Le modèle agrandit et ralentit le mouvement sans simuler les forces dans le liquide."
+msgstr "Introduisez 0, 1, 1, 0, 1. Le premier choix va le plus loin à droite. Après 5 tours, la rangée affiche 10110. Le champ tournant déplace les gouttes ensemble. Le sélecteur détermine les gouttes admises. Le modèle agrandit et ralentit le mouvement sans simuler les forces dans le liquide."
 
 #: piece/split-flap/
 #. Discussion with two defensible positions. Leave the question open. One short invitation on the label and in the teacher list.
@@ -554,7 +554,7 @@ msgstr "Photographiez un 3 en pleine chute. Ses barres horizontales tombent dep
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.water-curtain.class.work.teacher"
 msgid "Half of 980 cm per second squared gives the factor 490. From rest the average speed is half the final speed. 490 × 0.5² gives 122.5 cm. The others fall 44.1 and 4.9 cm. The gaps are 78.4 and 39.2 cm. Halfway between the outer bars is 63.7 cm below the valves. The middle drops need longer to fall, so open their valves earlier. This centres the bar for just that instant."
-msgstr "Le facteur 490 vaut la moitié de 980 cm par seconde carrée. Au départ du repos, la vitesse moyenne vaut la moitié de la vitesse finale. 490 × 0,5² donne 122,5 cm. Les autres barres descendent de 44,1 et 4,9 cm. Les écarts valent 78,4 et 39,2 cm. Le milieu des deux barres extrêmes est à 63,7 cm sous les vannes. Les gouttes centrales doivent tomber plus longtemps. Ouvrir leurs vannes plus tôt ne centre la barre qu’à cet instant."
+msgstr "Le facteur 490 vaut la moitié de 980 cm par seconde au carré. Au départ du repos, la vitesse moyenne vaut la moitié de la vitesse finale. 490 × 0,5² donne 122,5 cm. Les autres barres descendent de 44,1 et 4,9 cm. Les écarts valent 78,4 et 39,2 cm. Le milieu des deux barres extrêmes est à 63,7 cm sous les vannes. Les gouttes centrales doivent tomber plus longtemps. Ouvrir leurs vannes plus tôt ne centre la barre qu’à cet instant."
 
 #: piece/mechanical-television/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1046,7 +1046,7 @@ msgstr "Comparer le rendement de diffraction"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.grating-light-valve.class.work.pupil"
 msgid "The 1994 paper gives 42% of incoming light in each of 2 first diffraction orders for its example. Your design needs at least 60% of the incoming light. Can you collect just one of the orders? What would collecting both leave for losses in the rest of the optics?"
-msgstr "L'article de 1994 indique que 42% de la lumière incidente se trouve dans chacun des 2 premiers ordres de diffraction de son exemple. Ton dispositif a besoin d'au moins 60% de la lumière incidente. Peux-tu collecter un seul ordre ? Quelle marge de pertes reste dans le reste de l'optique si tu collectes les deux ?"
+msgstr "L'article de 1994 indique que 42% de la lumière incidente se trouve dans chacun des 2 faisceaux diffractés d’ordre 1 de son exemple. Votre dispositif a besoin d'au moins 60% de la lumière incidente. Pouvez-vous collecter un seul ordre ? Quelle marge de pertes reste dans le reste de l'optique si vous collectez les deux ?"
 
 #: piece/grating-light-valve/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -1292,13 +1292,13 @@ msgstr "Comparer les durées d'exposition et d'effacement"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.photochromic-paint.class.work.pupil"
 msgid "UbiChromics images can last up to 16 minutes. Imagine you write the left word at minute 0 and the right word at minute 3. Both stay readable for exactly 16 minutes in your example. When does each disappear? Could you promise a real message lasts that long?"
-msgstr "Les images d'UbiChromics peuvent durer jusqu'à 16 minutes. Imagine que tu écris le mot de gauche à la minute 0 et celui de droite à la minute 3. Dans ton exemple, les deux restent lisibles exactement 16 minutes. Quand chacun disparaît-il ? Pourrais-tu garantir cette durée pour un vrai message ?"
+msgstr "Les images d'UbiChromics peuvent durer jusqu'à 16 minutes. Imaginez que vous écrivez le mot de gauche à la minute 0 et celui de droite à la minute 3. Dans votre exemple, les deux restent lisibles exactement 16 minutes. Quand chacun disparaît-il ? Pourriez-vous garantir cette durée pour un vrai message ?"
 
 #: piece/photochromic-paint/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.photochromic-paint.class.work.teacher"
 msgid "The left word disappears at minute 16 and the right at minute 19. The earlier exposure reaches its limit first. The model shows this sequence on an accelerated timescale. The paper reports an upper duration, not a promise for every surface, exposure or viewing condition."
-msgstr "Le mot de gauche disparaît à la minute 16 et celui de droite à la minute 19. L'exposition la plus ancienne atteint sa limite en premier. Le modèle accélère la séquence. L'article rapporte une durée maximale, sans garantie pour chaque surface, exposition ou condition de vision."
+msgstr "Le mot de gauche disparaît à la minute 16 et celui de droite à la minute 19. L'exposition la plus ancienne atteint sa limite en premier. Le modèle accélère la séquence. L'article rapporte une durée maximale, sans garantie pour chaque surface, exposition ou condition d'observation."
 
 #: piece/gyricon/
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
@@ -1352,7 +1352,7 @@ msgstr "Si la pile lâche après la page blanche, aucun prix ne reste affiché. 
 #. Calculation. Keep units, figures and assumptions. One short invitation on the label and in the teacher list.
 msgctxt "piece.electrowetting.class.work.hook"
 msgid "Does a faster voltage rise move the oil twice as fast?"
-msgstr "Si la tension monte deux fois plus vite, l’huile aussi ?"
+msgstr "Si la tension monte deux fois plus vite, l’huile se déplace-t-elle aussi deux fois plus vite ? ?"
 
 #: piece/electrowetting/
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
@@ -1442,13 +1442,13 @@ msgstr "Symétrie plane et profondeur inversée"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.aerial-imaging-plate.class.work.pupil"
 msgid "You place the tip of a toy 12 cm behind an ideal aerial imaging plate and its tail 18 cm behind it. Draw the plate edge on. The image lies at the reflected position across the plate. Mark both image points. How far apart are they along the perpendicular direction?"
-msgstr "Tu places la pointe d'un jouet à 12 cm derrière une plaque d'imagerie aérienne idéale et sa queue à 18 cm derrière. Dessine la plaque de profil. L'image se trouve en position symétrique de l'autre côté de la plaque. Marque les deux points de l'image. Quelle distance les sépare perpendiculairement à la plaque ?"
+msgstr "Vous placez la pointe d'un jouet à 12 cm derrière une plaque d'imagerie aérienne idéale et sa queue à 18 cm derrière. Dessinez la plaque de profil. L'image se trouve en position symétrique de l'autre côté de la plaque. Marquez les deux points de l'image. Quelle distance les sépare perpendiculairement à la plaque ?"
 
 #: piece/aerial-imaging-plate/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.aerial-imaging-plate.class.work.teacher"
 msgid "The tip appears 12 cm in front of the plate and the tail 18 cm in front. Their separation along the perpendicular is 6 cm. Depth reverses relative to the original toy. The paper describes plane symmetry, not magnification. The model uses an enlarged optical proxy and does not trace each ray."
-msgstr "La pointe apparaît à 12 cm devant la plaque et la queue à 18 cm. Leur écart perpendiculaire est de 6 cm. La profondeur s'inverse par rapport au jouet original. L'article décrit une symétrie plane, pas un grossissement. Le modèle emploie une représentation optique agrandie et ne trace pas chaque rayon."
+msgstr "La pointe apparaît à 12 cm devant la plaque et la queue à 18 cm. Leur écart perpendiculaire est de 6 cm. La profondeur s'inverse par rapport au jouet original. L'article décrit une symétrie par rapport à un plan, pas un grossissement. Le modèle emploie une représentation optique agrandie et ne trace pas chaque rayon."
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -1760,7 +1760,7 @@ msgstr "Une artiste peint un cube en rouge et cyan et souhaite montrer les deux 
 #. Discussion with two defensible positions. Leave the question open. Answer for the teacher.
 msgctxt "piece.stereo-glasses.class.argue.teacher"
 msgid "Keep the colours and ask people to keep their heads upright. With a head tilt of 45 degrees, each linear filter passes half the light from each picture. The views mix. Or keep the movement and replace colour clues with patterns. Red and cyan filters still separate by colour when tilted but change the colours the artist chose. Separating pictures alone does not guarantee comfortable depth."
-msgstr "Gardez les couleurs et demandez au public de garder la tête droite. Si on incline la tête de 45 degrés, chaque filtre linéaire laisse passer la moitié de la lumière de chaque image. Les images se superposent. Autre possibilité, garder le mouvement et remplacer les indices colorés par des motifs. Même inclinés, les filtres rouge et cyan séparent les couleurs, mais modifient celles de l’artiste. Séparer les images ne garantit pas un relief confortable."
+msgstr "Gardez les couleurs et demandez au public de garder la tête droite. Si on incline la tête de 45 degrés, chaque filtre linéaire laisse passer la moitié de la lumière de chaque image. Les images se superposent. Autre possibilité, garder le mouvement et remplacer les indices colorés par des motifs. Même inclinés, les filtres rouge et cyan séparent encore les images par couleur, mais modifient celles de l’artiste. Séparer les images ne garantit pas un relief confortable."
 
 #: piece/parallax-barrier/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -3328,7 +3328,7 @@ msgstr "Crédits des images"
 #. About page. Keep the words in curly brackets as they are.
 msgctxt "ui.about.credits.1"
 msgid "{n} archive pictures and films, all hosted here and none changed beyond what each line says."
-msgstr "{n} images et films d’archives, tous hébergés ici, sans autre modification que celles qu’indique chaque ligne."
+msgstr "{n} images et films d’archives, tous hébergés ici, sans autres modifications que celles qu’indique chaque ligne."
 
 #: interface
 #. About page. Keep the words in curly brackets as they are.
@@ -4060,7 +4060,7 @@ msgstr "Met des secondes, et non des millisecondes, à changer une ligne"
 #. Where it fails, point 3 of 3. No full stop at the end.
 msgctxt "piece.split-flap.bad.3"
 msgid "Has moving parts that wear and need maintenance by hand"
-msgstr "Ses parties mobiles s’usent et demandent un entretien à la main"
+msgstr "Ses pièces mobiles s’usent et demandent un entretien à la main"
 
 #: hall-1/split-flap
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
@@ -4258,7 +4258,7 @@ msgstr "A conçu le système chez Ferranti-Packard, au Canada, selon le récit d
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.flip-disc.view.night.label"
 msgid "Wait after dark"
-msgstr "Attendre à la nuit"
+msgstr "Attendre la nuit"
 
 #: hall-1/flip-disc
 #. Line shown while the visitor is at that place.
@@ -4396,7 +4396,7 @@ msgstr "Un brevet des États-Unis demandé en 1978 décrit une fontaine dont les
 #. What it is good at, point 1 of 3. No full stop at the end.
 msgctxt "piece.water-curtain.good.1"
 msgid "Draws with nothing but water and light"
-msgstr "Dessine avec rien d’autre que de l’eau et de la lumière"
+msgstr "Ne dessine qu’avec de l’eau et de la lumière"
 
 #: hall-1/water-curtain
 #. What it is good at, point 2 of 3. No full stop at the end.
@@ -4540,7 +4540,7 @@ msgstr "Exige que le disque de l’émetteur et celui du récepteur tournent exa
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.mechanical-television.look"
 msgid "The picture window is at the edge of the disc, where the holes move vertically. The picture has only 30 lines, so the model shows the hours above the minutes. Press the Look in button to put your eye to the magnifier. That is how viewers watched it."
-msgstr "La fenêtre de l’image se trouve au bord du disque, là où les trous se déplacent verticalement. L’image n’a que 30 lignes : le modèle montre donc les heures au-dessus des minutes. Appuyez sur le bouton « Regarder dedans » pour approcher votre œil de la loupe. C’est ainsi que les téléspectateurs la regardaient."
+msgstr "La fenêtre de l’image se trouve au bord du disque, là où les trous se déplacent verticalement. L’image n’a que 30 lignes : le modèle montre donc les heures au-dessus des minutes. Appuyez sur le bouton « Regarder dedans » pour approcher votre œil de la loupe. C’est ainsi que les téléspectateurs regardaient l’image."
 
 #: hall-1/mechanical-television
 #. A short story about the piece, under the heading Worth knowing.
@@ -4624,7 +4624,7 @@ msgstr "Dessin au trait légendé : lampe à arc, disque et cellules photoéle
 #. Caption of a picture or film from an archive.
 msgctxt "piece.mechanical-television.media.patent-1.caption"
 msgid "A whole television chain, from John Logie Baird's United States patent of 1929. One spinning disc explores the object, here a cross. A second disc, turning in step, rebuilds the picture on a screen from the light of a lamp."
-msgstr "Toute une chaîne de télévision, d’après le brevet américain de John Logie Baird, de 1929. Un disque tournant explore l’objet, ici une croix. Un second disque, qui tourne au même pas, reconstitue l’image sur un écran avec la lumière d’une lampe."
+msgstr "Toute une chaîne de télévision, d’après le brevet américain de John Logie Baird, de 1929. Un disque tournant explore l’objet, ici une croix. Un second disque, qui tourne en synchronisme, reconstitue l’image sur un écran avec la lumière d’une lampe."
 
 #: hall-1/mechanical-television
 #. The same picture described for someone who cannot see it.
@@ -4726,7 +4726,7 @@ msgstr "L’un des miroirs plus récents de Rozin, réalisé en 2015, est une fo
 #. People section: what Daniel Rozin did. The names stand above this line.
 msgctxt "piece.kinetic-mirror.people.1"
 msgid "Artist. He built Wooden Mirror in 1999, the first of his mechanical mirrors by his own account, and has since made them of chrome balls, wooden pegs and plush penguins."
-msgstr "Artiste. Il a construit Wooden Mirror en 1999, le premier de ses miroirs mécaniques selon son propre récit, et en a fait depuis en billes chromées, en chevilles de bois et en pingouins en peluche."
+msgstr "Artiste. Il a construit Wooden Mirror en 1999, le premier de ses miroirs mécaniques selon son propre récit, et en a fait depuis en billes chromées, en chevilles de bois et en manchots en peluche."
 
 #: hall-1/kinetic-mirror
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4966,7 +4966,7 @@ msgstr "Directeur de l’Ars Electronica Futurelab, à Linz. Son équipe et Inte
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.drone-show.view.night.label"
 msgid "Watch after dark"
-msgstr "Regarder à la nuit"
+msgstr "Regarder à la nuit tombée"
 
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
@@ -5218,7 +5218,7 @@ msgstr "La vitesse de commutation dépend du mouvement des gouttes"
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.ferrofluid-display.look"
 msgid "Watch the clock hold still, then see its dots shift as a new clock enters from the left."
-msgstr "Observe l'horloge immobile, puis ses points qui se déplacent tandis qu'une nouvelle horloge entre par la gauche."
+msgstr "Observez l'horloge immobile, puis ses points qui se déplacent tandis qu'une nouvelle horloge entre par la gauche."
 
 #: hall-1/ferrofluid-display
 #. People section: what Lubomyr T. Romankiw, Marko M. G. Slusarczuk, David A. Thompson did. The names stand above this line.
@@ -5488,7 +5488,7 @@ msgstr "L’idée à l’origine du tube image en couleur, d’après le brevet 
 #. The same picture described for someone who cannot see it.
 msgctxt "piece.cathode-ray-tube.media.patent-1.alt"
 msgid "Line drawings: a picture tube with three guns in its neck and coils round it, three beams crossing at a plate before a screen, and an enlargement labelled with colours."
-msgstr "Dessins au trait : un tube image avec trois canons dans le col et des bobines autour, trois faisceaux qui se croisent à une plaque devant un écran, et un agrandissement légendé avec des couleurs."
+msgstr "Dessins au trait : un tube image avec trois canons dans le col et des bobines autour, trois faisceaux qui se croisent au niveau d’une plaque devant un écran, et un agrandissement légendé avec des couleurs."
 
 #: hall-2/cathode-ray-tube
 #. Caption of a picture or film from an archive.
@@ -5554,7 +5554,7 @@ msgstr "Un transformateur applique une haute tension entre les deux électrodes.
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.neon-sign.how.3"
 msgid "Daniel McFarlan Moore lit rooms in the late 1890s with long tubes of glowing nitrogen or carbon dioxide. Georges Claude, whose company made neon as a by-product of liquefying air, cured the dimming of his tubes with larger, cooler electrodes. He showed red tubes at the Paris Motor Show in December 1910. Signs in the United States are usually dated from two that the Los Angeles car dealer Earle C. Anthony bought in 1923, though the trade paper Signs of the Times found no permit for them before December 1924."
-msgstr "Daniel McFarlan Moore éclaira des salles à la fin des années 1890 avec de longs tubes d’azote ou de gaz carbonique lumineux. Georges Claude, dont l’entreprise produisait du néon comme sous-produit de la liquéfaction de l’air, guérit l’assombrissement de ses tubes avec des électrodes plus grandes et plus froides. Il montra des tubes rouges au Salon de l’automobile de Paris en décembre 1910. Aux États-Unis, on date d’ordinaire les enseignes de deux que le concessionnaire de Los Angeles Earle C. Anthony acheta en 1923, mais la revue professionnelle Signs of the Times n’a trouvé aucun permis pour elles avant décembre 1924."
+msgstr "Daniel McFarlan Moore éclaira des salles à la fin des années 1890 avec de longs tubes d’azote ou de gaz carbonique lumineux. Georges Claude, dont l’entreprise produisait du néon comme sous-produit de la liquéfaction de l’air, remédia à l’assombrissement de ses tubes avec des électrodes plus grandes et plus froides. Il montra des tubes rouges au Salon de l’automobile de Paris en décembre 1910. Aux États-Unis, on fait d’ordinaire remonter les enseignes au néon à deux exemplaires que le concessionnaire de Los Angeles Earle C. Anthony acheta en 1923, mais la revue professionnelle Signs of the Times n’a trouvé aucun permis pour elles avant décembre 1924."
 
 #: hall-2/neon-sign
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -5578,7 +5578,7 @@ msgstr "N’a pas besoin d’écran : le tube lui-même est la lettre"
 #. Where it fails, point 1 of 3. No full stop at the end.
 msgctxt "piece.neon-sign.bad.1"
 msgid "Can only switch its tubes on and off, not change what it says"
-msgstr "Ne peut qu’allumer et éteindre ses tubes, pas changer ce qu’il dit"
+msgstr "Ne peut qu’allumer et éteindre ses tubes, pas changer ce qu’elle dit"
 
 #: hall-2/neon-sign
 #. Where it fails, point 2 of 3. No full stop at the end.
@@ -5602,7 +5602,7 @@ msgstr "Les vraies enseignes ne pouvaient qu’allumer et éteindre des tubes en
 #. People section: what Georges Claude did. The names stand above this line.
 msgctxt "piece.neon-sign.people.1"
 msgid "Showed long red neon tubes at the Paris Motor Show in December 1910, after curing their dimming with larger, cooler electrodes."
-msgstr "Montra de longs tubes de néon rouge au Salon de l’automobile de Paris en décembre 1910, après avoir guéri leur assombrissement avec des électrodes plus grandes et plus froides."
+msgstr "Montra de longs tubes de néon rouge au Salon de l’automobile de Paris en décembre 1910, après avoir remédié à leur assombrissement avec des électrodes plus grandes et plus froides."
 
 #: hall-2/neon-sign
 #. People section: what Jacques Fonsèque did. The names stand above this line.
@@ -5632,7 +5632,7 @@ msgstr "Traverser la rue"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.neon-sign.view.street.hint"
 msgid "From here each tube reads as one even line of light. When the minute changes, the tubes switch one by one."
-msgstr "D’ici, chaque tube se lit comme une ligne de lumière égale. Quand la minute change, les tubes s’allument un à un."
+msgstr "D’ici, chaque tube se lit comme une ligne de lumière égale. Quand la minute change, les tubes s’allument et s’éteignent un à un."
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5944,7 +5944,7 @@ msgstr "Ce tube mémorise sa propre image : un trait, une fois tracé, reste a
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.storage-tube.how.1"
 msgid "A writing beam of electrons draws lines as electric charge on a fine grid just behind the screen. A second, wide flood of electrons then covers the whole screen all the time. It reaches the glowing coating, the phosphor, only where the grid has been written. The picture is therefore stored in the tube itself."
-msgstr "Un faisceau d’électrons, le faisceau d’écriture, trace les traits sous forme de charge électrique sur une fine grille, juste derrière l’écran. Un second flux d’électrons, large, arrose alors tout l’écran en permanence. Il n’atteint le revêtement luminescent, le luminophore, que là où la grille a été écrite. L’image est donc mémorisée dans le tube lui-même."
+msgstr "Un faisceau d’électrons, le faisceau d’écriture, trace les traits sous forme de charge électrique sur une fine grille, juste derrière l’écran. Un second flux d’électrons, large, arrose alors tout l’écran en permanence. Il n’atteint le revêtement luminescent, le luminophore, que là où l’on a écrit sur la grille. L’image est donc mémorisée dans le tube lui-même."
 
 #: hall-2/storage-tube
 #. How it works, paragraph 2 of 2.
@@ -6472,7 +6472,7 @@ msgstr "Consomme beaucoup d’électricité et pèse lourd"
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.plasma-panel.bad.2"
 msgid "Keeps a lasting mark of a picture that stays on screen for a long time, called burn-in"
-msgstr "Garde la marque durable d’une image restée longtemps à l’écran, appelée brûlure d’écran"
+msgstr "Garde la marque durable d’une image restée longtemps à l’écran, appelée marquage d’écran"
 
 #: hall-2/plasma-panel
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -6610,7 +6610,7 @@ msgstr "A besoin d’espaceurs pour maintenir ouvert un intervalle de vide large
 #. Where it fails, point 3 of 3. No full stop at the end.
 msgctxt "piece.field-emission.bad.3"
 msgid "Lost on cost to liquid crystal panels before it was ever sold in volume"
-msgstr "A perdu sur le coût face aux écrans à cristaux liquides avant d’avoir été vendu en série"
+msgstr "A perdu la bataille des coûts face aux écrans à cristaux liquides avant d’avoir été vendu en série"
 
 #: hall-2/field-emission
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
@@ -6724,7 +6724,7 @@ msgstr "Un opérateur composait chaque titre en lettres de métal, comme un typo
 #. How it works, paragraph 2 of 3.
 msgctxt "piece.news-zipper.how.2"
 msgid "Each letter on the band was a grid of bulbs 12 high and 7 wide. As the letters travelled past the brushes, the lit pattern travelled along the band with them, so that the eye saw words gliding round the corner of the building while only the light moved."
-msgstr "Chaque lettre du bandeau était une grille d’ampoules de 12 de haut sur 7 de large. À mesure que les lettres passaient sous les balais, le motif allumé avançait avec elles le long du bandeau, et l’œil voyait des mots tourner l’angle de l’immeuble alors que seule la lumière bougeait."
+msgstr "Chaque lettre du bandeau était une grille d’ampoules de 12 de haut sur 7 de large. À mesure que les lettres passaient sous les balais, le motif allumé avançait avec elles le long du bandeau, et l’œil voyait des mots tourner à l’angle de l’immeuble alors que seule la lumière bougeait."
 
 #: hall-2/news-zipper
 #. How it works, paragraph 3 of 3.
@@ -6772,7 +6772,7 @@ msgstr "Ne montre qu’une couleur, et aucune image hormis les lettres"
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.news-zipper.look"
 msgid "Watch the headline run along the band and round the corner. Then go behind it, where the letters ride past the brushes and light the bulbs as they touch."
-msgstr "Regardez le titre courir le long du bandeau et tourner l’angle. Puis passez derrière, où les lettres défilent sous les balais et allument les ampoules en les touchant."
+msgstr "Regardez le titre courir le long du bandeau et tourner à l’angle. Puis passez derrière, où les lettres défilent sous les balais et allument les ampoules en les touchant."
 
 #: hall-2/news-zipper
 #. People section: what Francis E. J. Wilde did. The names stand above this line.
@@ -6790,7 +6790,7 @@ msgstr "Associé de Wilde, qui vendit l’enseigne au New York Times en 1928 et 
 #. People section: what Everett Bickley did. The names stand above this line.
 msgctxt "piece.news-zipper.people.3"
 msgid "Made the first motograph in 1911, a moving sign driven by rolls of punched paper, Cressman writes."
-msgstr "Construisit le premier motographe en 1911, une enseigne mobile entraînée par des rouleaux de papier perforé, écrit Cressman."
+msgstr "Construisit le premier motographe en 1911, une enseigne à défilement entraînée par des rouleaux de papier perforé, écrit Cressman."
 
 #: hall-2/news-zipper
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -6802,7 +6802,7 @@ msgstr "Se placer sur la place"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.news-zipper.view.square.hint"
 msgid "The headline runs round the corner of the building. No lamp moves: only which lamps are lit."
-msgstr "Le titre tourne l’angle de l’immeuble. Aucune ampoule ne bouge : seul change le choix de celles qui sont allumées."
+msgstr "Le titre tourne à l’angle de l’immeuble. Aucune ampoule ne bouge : seul change le choix de celles qui sont allumées."
 
 #: hall-2/news-zipper
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -6892,7 +6892,7 @@ msgstr "Chauffe et consomme beaucoup d’électricité"
 #. Where it fails, point 3 of 3. No full stop at the end.
 msgctxt "piece.eggcrate.bad.3"
 msgid "Is coarse: it shows a few characters and no pictures"
-msgstr "Est grossier : il affiche quelques caractères et aucune image"
+msgstr "A un affichage grossier : il affiche quelques caractères et aucune image"
 
 #: hall-2/eggcrate
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
@@ -7138,7 +7138,7 @@ msgstr "Est mince et léger, et peut se courber"
 #. Where it fails, point 1 of 3. No full stop at the end.
 msgctxt "piece.oled.bad.1"
 msgid "Static pictures leave a ghost, called burn-in, because lit pixels age"
-msgstr "Les images fixes laissent un fantôme, appelé brûlure d’écran, car les pixels allumés vieillissent"
+msgstr "Les images fixes laissent une image fantôme, appelée marquage d’écran, car les pixels allumés vieillissent"
 
 #: hall-3/oled
 #. Where it fails, point 2 of 3. No full stop at the end.
@@ -7234,13 +7234,13 @@ msgstr "Vendu sous forme de grands murs d’images faits de dalles. Les petits �
 #. First sentence of the label.
 msgctxt "piece.microled.lead"
 msgid "An LED wall is shrunk until each lamp is too small to see, which keeps the brightness and avoids the ghost pictures called burn-in."
-msgstr "C’est un mur de LED réduit jusqu’à ce que chaque lampe soit trop petite pour être vue, ce qui conserve la luminosité et évite les images fantômes appelées brûlures d’écran."
+msgstr "C’est un mur de LED réduit jusqu’à ce que chaque lampe soit trop petite pour être vue, ce qui conserve la luminosité et évite les images fantômes du marquage d’écran."
 
 #: hall-3/microled
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.microled.how.1"
 msgid "The pixels are LEDs like those in a stadium screen, made microscopic. They are inorganic, which means not carbon-based. They are brighter and last longer than the organic material of an OLED, and they do not burn in."
-msgstr "Les pixels sont des LED comme celles d’un écran de stade, rendues microscopiques. Elles sont inorganiques, c’est-à-dire qu’elles ne sont pas à base de carbone. Elles sont plus lumineuses et durent plus longtemps que le matériau organique d’un OLED, et elles ne subissent pas de brûlure d’écran."
+msgstr "Les pixels sont des LED comme celles d’un écran de stade, rendues microscopiques. Elles sont inorganiques, c’est-à-dire qu’elles ne sont pas à base de carbone. Elles sont plus lumineuses et durent plus longtemps que le matériau organique d’un OLED, et elles ne subissent pas de marquage d’écran."
 
 #: hall-3/microled
 #. How it works, paragraph 2 of 2.
@@ -7258,7 +7258,7 @@ msgstr "Est très lumineux et dure très longtemps"
 #. What it is good at, point 2 of 3. No full stop at the end.
 msgctxt "piece.microled.good.2"
 msgid "Does not burn in"
-msgstr "Ne subit pas de brûlure d’écran"
+msgstr "Ne subit pas de marquage d’écran"
 
 #: hall-3/microled
 #. What it is good at, point 3 of 3. No full stop at the end.
@@ -7300,7 +7300,7 @@ msgstr "Les inventeurs sont mari et femme, et l’idée est née d’une questio
 #. People section: what Hongxing Jiang, Jingyu Lin did. The names stand above this line.
 msgctxt "piece.microled.people.1"
 msgid "Physicists at Kansas State University. With their team they saw blue light from a gallium nitride microLED in August 1999, by their own account, and published it in 2000."
-msgstr "Physiciens à l’université d’État du Kansas. Avec leur équipe, ils ont vu la lumière bleue d’une microLED au nitrure de gallium en août 1999, selon leur propre récit, et l’ont publiée en 2000."
+msgstr "Physiciens à l’université d’État du Kansas. Avec leur équipe, ils ont vu la lumière bleue d’une microLED au nitrure de gallium en août 1999, selon leur propre récit, et ont publié ce résultat en 2000."
 
 #: hall-3/microled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7468,7 +7468,7 @@ msgstr "Regarder l’écran"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.quantum-dot.view.screen.hint"
 msgid "Behind the enlarged pixel stands the screen it belongs to. Its red and green are blue light changed by dots."
-msgstr "Derrière le pixel agrandi se tient l’écran auquel il appartient. Son rouge et son vert sont de la lumière bleue changée par des points."
+msgstr "Derrière le pixel agrandi se tient l’écran auquel il appartient. Son rouge et son vert sont de la lumière bleue changée par des boîtes quantiques."
 
 #: hall-3/quantum-dot
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7480,7 +7480,7 @@ msgstr "S’approcher du pixel"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.quantum-dot.view.pixel.hint"
 msgid "Blue lamps below. Large dots turn the blue red, small dots turn it green, and the third well lets the blue through."
-msgstr "En bas, des lampes bleues. Les gros points changent le bleu en rouge, les petits en vert, et le troisième puits laisse passer le bleu."
+msgstr "En bas, des lampes bleues. Les grosses boîtes changent le bleu en rouge, les petites en vert, et le troisième puits laisse passer le bleu."
 
 #: hall-3/thin-film-el
 #. Name of a piece.
@@ -7600,7 +7600,7 @@ msgstr "Lire de côté"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.thin-film-el.view.side.hint"
 msgid "The film gives off its light right at the surface, so the figures stay clear far to one side."
-msgstr "Le film émet sa lumière à la surface même, si bien que les chiffres restent nets très de côté."
+msgstr "Le film émet sa lumière à la surface même, si bien que les chiffres restent nets, même vus très obliquement."
 
 #: hall-3/thin-film-el
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7822,7 +7822,7 @@ msgstr "Un écran OLED flexible est fabriqué sur une plaque de verre rigide. Du
 #. People section: what Nicholas Sheridon did. The names stand above this line.
 msgctxt "piece.flexible-display.people.1"
 msgid "Made Gyricon at the Xerox Palo Alto Research Center in the 1970s, a sheet of tiny turning balls. MIT Technology Review says the circuit board that drove it was rigid."
-msgstr "A réalisé Gyricon au centre de recherche de Xerox à Palo Alto dans les années 1970, une feuille de minuscules billes tournantes. Selon la MIT Technology Review, la carte de circuit qui le pilotait était rigide."
+msgstr "A réalisé Gyricon au centre de recherche de Xerox à Palo Alto dans les années 1970, une feuille de minuscules billes tournantes. Selon la MIT Technology Review, la carte électronique qui le pilotait était rigide."
 
 #: hall-3/flexible-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7864,13 +7864,13 @@ msgstr "Laterna magica, projecteur de plaques de lanterne"
 #. The date of the piece, as its label gives it.
 msgctxt "piece.magic-lantern.yearText"
 msgid "by 1659"
-msgstr "vers 1659"
+msgstr "1659 au plus tard"
 
 #: hall-4/magic-lantern
 #. Who made it first, and where. No full stop at the end.
 msgctxt "piece.magic-lantern.origin"
 msgid "Christiaan Huygens, The Hague, by 1659. Shown and sold at courts across Europe by Thomas Rasmussen Walgensten in the 1660s"
-msgstr "Christiaan Huygens, La Haye, vers 1659. Montrée et vendue dans les cours d’Europe par Thomas Rasmussen Walgensten dans les années 1660"
+msgstr "Christiaan Huygens, La Haye, 1659 au plus tard. Montrée et vendue dans les cours d’Europe par Thomas Rasmussen Walgensten dans les années 1660"
 
 #: hall-4/magic-lantern
 #. Where this kind of display stands today.
@@ -8284,7 +8284,7 @@ msgstr "Regarder bien en face"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.liquid-crystal.view.front.hint"
 msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
-msgstr "De face, les couches s’alignent en un seul écran. De côté, comme sur le rail, elles se séparent."
+msgstr "De face, les couches s’alignent en un seul écran. De côté, comme depuis la rambarde, elles se séparent."
 
 #: hall-4/liquid-crystal
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8362,7 +8362,7 @@ msgstr "La taille du trou est un compromis. Un petit trou donne une image nette,
 #. How it works, paragraph 3 of 4.
 msgctxt "piece.camera-obscura.how.3"
 msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "Une lentille dans l’ouverture change la donne. L’ouverture peut être large, et la lentille rassemble de nouveau en un seul point la lumière venue de chaque point. Dans un livre daté de 1568 ou 1569, le Vénitien Daniele Barbaro a décrit le verre convexe de lunettes de vieillard placé dans le trou, et un cache sur une partie de la lentille pour rendre l’image plus claire."
+msgstr "Une lentille dans l’ouverture change la donne. L’ouverture peut être large, et la lentille rassemble de nouveau en un seul point la lumière venue de chaque point. Dans un livre daté de 1568 ou 1569, le Vénitien Daniele Barbaro a décrit le verre convexe de lunettes de vieillard placé dans le trou, et un cache sur une partie de la lentille pour rendre l’image plus nette."
 
 #: hall-4/camera-obscura
 #. How it works, paragraph 4 of 4.
@@ -8446,7 +8446,7 @@ msgstr "Médecin et fabricant d’instruments. Il a observé l’éclipse de sol
 #. People section: what Daniele Barbaro did. The names stand above this line.
 msgctxt "piece.camera-obscura.people.4"
 msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "Noble vénitien. Son livre sur la perspective, daté de 1568 ou 1569, décrit un verre de lunettes placé dans le trou, et un cache sur une partie de la lentille pour rendre l’image plus claire."
+msgstr "Noble vénitien. Son livre sur la perspective, daté de 1568 ou 1569, décrit un verre de lunettes placé dans le trou, et un cache sur une partie de la lentille pour rendre l’image plus nette."
 
 #: hall-4/camera-obscura
 #. People section: what Johannes Kepler did. The names stand above this line.
@@ -8650,7 +8650,7 @@ msgstr "Entre deux feuilles de verre ou de plastique, chacune recouverte d’un 
 #. How it works, paragraph 2 of 3.
 msgctxt "piece.switchable-glass.how.2"
 msgid "A voltage across the film lines the molecules up with it. The liquid crystal then bends light almost exactly as the plastic around it does, so light passes straight through and the pane looks clear. It is clear or frosted, and draws no picture of its own."
-msgstr "Une tension appliquée au film aligne les molécules sur elle. Le cristal liquide dévie alors la lumière presque exactement comme le plastique qui l’entoure : la lumière passe tout droit et la vitre paraît transparente. Elle est transparente ou dépolie, et ne dessine aucune image à elle."
+msgstr "Une tension appliquée au film aligne les molécules dans son sens. Le cristal liquide dévie alors la lumière presque exactement comme le plastique qui l’entoure : la lumière passe tout droit et la vitre paraît transparente. Elle est transparente ou dépolie, et ne dessine aucune image propre."
 
 #: hall-4/switchable-glass
 #. How it works, paragraph 3 of 3.
@@ -8692,7 +8692,7 @@ msgstr "Doit rester sous tension pour rester transparent"
 #. Where it fails, point 3 of 3. No full stop at the end.
 msgctxt "piece.switchable-glass.bad.3"
 msgid "Shows no picture of its own"
-msgstr "Ne montre aucune image à lui"
+msgstr "Ne montre aucune image propre"
 
 #: hall-4/switchable-glass
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
@@ -8932,7 +8932,7 @@ msgstr "Change la taille d’une figure en un instant, en la déplaçant entre l
 #. What it is good at, point 3 of 3. No full stop at the end.
 msgctxt "piece.shadow-play.good.3"
 msgid "Lets one performer work a whole cast of figures"
-msgstr "Permet à un seul interprète de manier toute une distribution de figures"
+msgstr "Permet à un seul interprète de manier toute une troupe de figures"
 
 #: hall-4/shadow-play
 #. Where it fails, point 1 of 3. No full stop at the end.
@@ -8968,7 +8968,7 @@ msgstr "À Java, la lampe a son nom, le blencong, et son gardien : un assistan
 #. People section: what Ibn Daniyal did. The names stand above this line.
 msgctxt "piece.shadow-play.people.1"
 msgid "Eye doctor, born in Mosul in 1248. He settled in Cairo and wrote three shadow plays there. A study in Muqarnas calls them the only plays of that era to survive in writing."
-msgstr "Médecin des yeux, né à Mossoul en 1248. Il s’est établi au Caire et y a écrit trois pièces pour le théâtre d’ombres. Une étude parue dans Muqarnas les présente comme les seules pièces de cette époque conservées par écrit."
+msgstr "Oculiste, né à Mossoul en 1248. Il s’est établi au Caire et y a écrit trois pièces pour le théâtre d’ombres. Une étude parue dans Muqarnas les présente comme les seules pièces de cette époque conservées par écrit."
 
 #: hall-4/shadow-play
 #. People section: what François Dominique Séraphin did. The names stand above this line.
@@ -9142,7 +9142,7 @@ msgstr "S’approcher de la puce"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.lcos.view.chip.hint"
 msgid "The liquid crystal lies on a mirror-backed silicon chip, so the light passes through it twice, down and back up."
-msgstr "Le cristal liquide repose sur une puce de silicium à miroir, si bien que la lumière la traverse deux fois, à l’aller et au retour."
+msgstr "Le cristal liquide repose sur une puce de silicium à miroir, si bien que la lumière le traverse deux fois, à l’aller et au retour."
 
 #: hall-4/lcos
 #. Caption of a picture or film from an archive.
@@ -9184,7 +9184,7 @@ msgstr "Utilisé dans les concerts, les planétariums et, dans l’industrie, po
 #. First sentence of the label.
 msgctxt "piece.scanned-laser.lead"
 msgid "Two small mirrors on fast motors steer one laser beam, and the eye joins the moving dot into a drawing."
-msgstr "Deux petits miroirs montés sur des moteurs rapides dirigent un seul faisceau laser, et l’œil relie le point mobile en un dessin."
+msgstr "Deux petits miroirs montés sur des moteurs rapides dirigent un seul faisceau laser, et l’œil transforme le point mobile en un dessin."
 
 #: hall-4/scanned-laser
 #. How it works, paragraph 1 of 2.
@@ -9274,19 +9274,19 @@ msgstr "Deux petits miroirs sur des moteurs rapides. L’un déplace le faisceau
 #. Name of a piece.
 msgctxt "piece.scanning-fiber.name"
 msgid "Scanning fibre display"
-msgstr "Écran à fibre balayée"
+msgstr "Écran à balayage par fibre"
 
 #: hall-4/scanning-fiber
 #. Other names the piece goes by.
 msgctxt "piece.scanning-fiber.aka"
 msgid "Fibre scanning display, scanning fibre projector"
-msgstr "Affichage à fibre balayée, projecteur à fibre balayée"
+msgstr "Affichage à balayage par fibre, projecteur à balayage par fibre"
 
 #: hall-4/scanning-fiber
 #. The date of the piece, as its label gives it.
 msgctxt "piece.scanning-fiber.yearText"
 msgid "patent applied for in 1999"
-msgstr "brevet demandé en 1999"
+msgstr "demande de brevet déposée en 1999"
 
 #: hall-4/scanning-fiber
 #. Who made it first, and where. No full stop at the end.
@@ -9298,7 +9298,7 @@ msgstr "Eric Seibel et Thomas Furness, Human Interface Technology Laboratory, un
 #. Where this kind of display stands today.
 msgctxt "piece.scanning-fiber.statusNote"
 msgid "Used in small endoscopes that take pictures. As a display it has stayed in laboratories: Magic Leap filed many patents on fibre scanning projectors, but its first headset used a liquid-crystal-on-silicon chip."
-msgstr "Utilisé dans de petits endoscopes qui prennent des images. Comme écran, il est resté en laboratoire : Magic Leap a déposé de nombreux brevets de projecteurs à fibre balayée, mais son premier casque utilisait une puce à cristaux liquides sur silicium."
+msgstr "Utilisé dans de petits endoscopes qui prennent des images. Comme écran, il est resté en laboratoire : Magic Leap a déposé de nombreux brevets de projecteurs à balayage par fibre, mais son premier casque utilisait une puce à cristaux liquides sur silicium."
 
 #: hall-4/scanning-fiber
 #. First sentence of the label.
@@ -9322,7 +9322,7 @@ msgstr "Les lasers changent de luminosité à mesure que le point avance, point 
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.scanning-fiber.how.3"
 msgid "Eric Seibel and Thomas Furness applied in 1999 for a patent on a fibre that resonates to scan pictures, meant first for taking pictures inside the body. The patent also describes sending the light to a display. A patent on a projection display that scans with a fibre, by Brian Schowengerdt and others at the same university, was granted in 2014."
-msgstr "Eric Seibel et Thomas Furness ont demandé en 1999 un brevet pour une fibre qui résonne afin de balayer des images, pensée d’abord pour prendre des images à l’intérieur du corps. Le brevet décrit aussi l’envoi de la lumière vers un écran. Un brevet sur un écran de projection qui balaie avec une fibre, de Brian Schowengerdt et d’autres de la même université, a été accordé en 2014."
+msgstr "Eric Seibel et Thomas Furness ont déposé en 1999 une demande de brevet pour une fibre qui résonne afin de balayer des images, pensée d’abord pour prendre des images à l’intérieur du corps. Le brevet décrit aussi l’envoi de la lumière vers un écran. Un brevet sur un écran de projection qui balaie avec une fibre, de Brian Schowengerdt et d’autres de la même université, a été accordé en 2014."
 
 #: hall-4/scanning-fiber
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -9370,13 +9370,13 @@ msgstr "La lentille montre l’appareil à 80 fois sa taille réelle. Il est aus
 #. People section: what Eric J. Seibel, Thomas A. Furness III did. The names stand above this line.
 msgctxt "piece.scanning-fiber.people.1"
 msgid "Applied in 1999 for a patent on a fibre that resonates to scan pictures, at the Human Interface Technology Laboratory of the University of Washington. Seibel built it into an endoscope."
-msgstr "A demandé en 1999 un brevet pour une fibre qui résonne afin de balayer des images, au Human Interface Technology Laboratory de l’université de Washington. Seibel l’a mise dans un endoscope."
+msgstr "Ont déposé en 1999 une demande de brevet pour une fibre qui résonne afin de balayer des images, au Human Interface Technology Laboratory de l’université de Washington. Seibel l’a mise dans un endoscope."
 
 #: hall-4/scanning-fiber
 #. People section: what Brian T. Schowengerdt did. The names stand above this line.
 msgctxt "piece.scanning-fiber.people.2"
 msgid "Worked at the same laboratory on displays that scan light into the eye, and with Seibel and others patented a fibre-scanning projector. He later filed many such patents for Magic Leap."
-msgstr "A travaillé dans le même laboratoire sur des écrans qui balaient la lumière dans l’œil, et a breveté avec Seibel et d’autres un projecteur à fibre balayée. Il en a ensuite déposé bien d’autres pour Magic Leap."
+msgstr "A travaillé dans le même laboratoire sur des écrans qui projettent la lumière par balayage dans l’œil, et a breveté avec Seibel et d’autres un projecteur à balayage par fibre. Il en a ensuite déposé bien d’autres pour Magic Leap."
 
 #: hall-4/scanning-fiber
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -9520,7 +9520,7 @@ msgstr "Ont décrit la technique en 2001 sous le nom de shader lamps."
 #. People section: what Lanny Smoot did. The names stand above this line.
 msgctxt "piece.projection-mapping.people.4"
 msgid "Disney research fellow with more than 100 patents. He is credited with making Madame Leota, the head in the crystal ball of the Haunted Mansion, float in her séance room."
-msgstr "Chercheur principal chez Disney, titulaire de plus de 100 brevets. On lui attribue d’avoir fait flotter Madame Leota, la tête dans la boule de cristal de la Haunted Mansion, dans sa salle de spiritisme."
+msgstr "Chercheur principal chez Disney, titulaire de plus de 100 brevets. On lui attribue le mérite d’avoir fait flotter Madame Leota, la tête dans la boule de cristal de la Haunted Mansion, dans sa salle de spiritisme."
 
 #: hall-4/projection-mapping
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -9568,7 +9568,7 @@ msgstr "Les dispositifs commercialisés modulent la lumière laser sur une ligne
 #. First sentence of the label.
 msgctxt "piece.grating-light-valve.lead"
 msgid "Alternate reflective ribbons bend to change the direction in which light leaves a tiny grating."
-msgstr "Des rubans réfléchissants alternés se courbent pour changer la direction dans laquelle la lumière quitte un réseau minuscule."
+msgstr "Un ruban réfléchissant sur deux se courbe pour changer la direction dans laquelle la lumière quitte un réseau minuscule."
 
 #: hall-4/grating-light-valve
 #. How it works, paragraph 1 of 2.
@@ -9616,7 +9616,7 @@ msgstr "Regardez la colonne lumineuse balayer l’horloge. Les rubans agrandis c
 #. People section: what Olav Solgaard, Francisco S. A. Sandejas, David M. Bloom did. The names stand above this line.
 msgctxt "piece.grating-light-valve.people.1"
 msgid "Published the deformable grating modulator in 1992."
-msgstr "Ont publié le modulateur à réseau déformable en 1992."
+msgstr "Ont présenté le modulateur à réseau déformable en 1992."
 
 #: hall-4/grating-light-valve
 #. People section: what Raj B. Apte, Francisco S. A. Sandejas, William C. Banyai, David M. Bloom did. The names stand above this line.
@@ -9628,7 +9628,7 @@ msgstr "Ont publié en 1994 une étude sur les valves de lumière à réseau pou
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.grating-light-valve.view.ribbons.label"
 msgid "Look at the ribbons"
-msgstr "Regardez les rubans"
+msgstr "Regarder les rubans"
 
 #: hall-4/grating-light-valve
 #. Line shown while the visitor is at that place.
@@ -9868,7 +9868,7 @@ msgstr "Ont mis au point l’encre en capsules au MIT Media Lab à partir du mil
 #. People section: what John Rogers, Zhenan Bao did. The names stand above this line.
 msgctxt "piece.electrophoretic-ink.people.2"
 msgid "At Bell Laboratories in 2001 they stamped 256 plastic transistors onto a plastic sheet, one for each dot, and laid this ink over them: electronic paper that bends. Bao, a chemist, designs conducting plastics."
-msgstr "Aux Laboratoires Bell, en 2001, ils ont tamponné 256 transistors en plastique sur une feuille de plastique, un par point, et y ont étendu cette encre : du papier électronique qui se plie. Bao, chimiste, conçoit des plastiques conducteurs."
+msgstr "Aux Laboratoires Bell, en 2001, ils ont imprimé par estampage 256 transistors en plastique sur une feuille de plastique, un par point, et y ont étendu cette encre : du papier électronique qui se plie. Bao, chimiste, conçoit des plastiques conducteurs."
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10162,7 +10162,7 @@ msgstr "Regarder l’huile à ras"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.electrowetting.view.oil.hint"
 msgid "Low across the cells you can see the oil gathered in a corner, standing higher than the film it was."
-msgstr "À ras des cellules, on voit l’huile rassemblée dans un coin, plus haute que la pellicule qu’elle formait."
+msgstr "Au ras des cellules, on voit l’huile rassemblée dans un coin, plus haute que la pellicule qu’elle formait."
 
 #: hall-5/electrowetting
 #. Caption of a picture or film from an archive.
@@ -10210,7 +10210,7 @@ msgstr "De la couleur sans pigment : un minuscule miroir monté sur ressorts s
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.interferometric-modulator.how.1"
 msgid "Some light reflects from the back of the glass, and some reflects from the mirror behind it. The two reflections interfere: their waves add together or cancel. The size of the gap decides which colour is reinforced, and the other colours cancel. A soap film and a butterfly wing get their colour in the same way."
-msgstr "Une partie de la lumière se réfléchit sur l’arrière du verre, et une autre sur le miroir placé derrière. Les deux reflets interfèrent : leurs ondes s’additionnent ou s’annulent. La largeur de l’intervalle décide de la couleur qui est renforcée, et les autres couleurs s’annulent. Un film de savon et une aile de papillon doivent leur couleur au même phénomène."
+msgstr "Une partie de la lumière se réfléchit sur l’arrière du verre, et une autre sur le miroir placé derrière. Les deux réflexions interfèrent : leurs ondes s’additionnent ou s’annulent. La largeur de l’intervalle décide de la couleur qui est renforcée, et les autres couleurs s’annulent. Un film de savon et une aile de papillon doivent leur couleur au même phénomène."
 
 #: hall-5/interferometric-modulator
 #. How it works, paragraph 2 of 2.
@@ -10282,7 +10282,7 @@ msgstr "Regarder les intervalles"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.interferometric-modulator.view.gaps.hint"
 msgid "A mirror on springs behind glass. The width of the gap picks the colour. Pulled against the glass, the cell is black."
-msgstr "Un miroir sur ressorts derrière un verre. La largeur de l’intervalle choisit la couleur. Plaqué contre le verre, la cellule est noire."
+msgstr "Un miroir sur ressorts derrière un verre. La largeur de l’intervalle choisit la couleur. Une fois le miroir plaqué contre le verre, la cellule est noire."
 
 #: hall-5/interferometric-modulator
 #. Caption of a picture or film from an archive.
@@ -10294,7 +10294,7 @@ msgstr "La cellule interférométrique de Mark Miles, d’après son brevet de 1
 #. The same picture described for someone who cannot see it.
 msgctxt "piece.interferometric-modulator.media.patent-1.alt"
 msgid "Two perspective drawings of a strip of membrane on two posts over a flat base, dipping between them, under a flat plate. Wires are marked 0 volts and 7 volts."
-msgstr "Deux dessins en perspective d’une bande de membrane posée sur deux plots au-dessus d’un socle plat, qui s’enfonce entre eux sous une plaque plane. Des fils portent les mentions 0 volts et 7 volts."
+msgstr "Deux dessins en perspective d’une bande de membrane posée sur deux plots au-dessus d’un socle plat, qui s’enfonce entre eux sous une plaque plane. Des fils portent les mentions 0 volt et 7 volts."
 
 #: hall-5/electrochromic
 #. Name of a piece.
@@ -10402,7 +10402,7 @@ msgstr "A montré, dans des travaux commencés dans les années 1960, que des fi
 #. People section: what Paula Hammond, Dean DeLongchamp did. The names stand above this line.
 msgctxt "piece.electrochromic.people.2"
 msgid "Their 2001 paper described layer-by-layer electrochromic devices. Hammond supervised DeLongchamp's 2003 thesis, which reported generally better contrast and switching than films made of the same materials by other methods."
-msgstr "Leur article de 2001 décrivait des dispositifs électrochromes assemblés couche par couche. Hammond a dirigé la thèse de DeLongchamp de 2003, qui montrait en général de meilleurs contraste et commutation que les films des mêmes matériaux fabriqués autrement."
+msgstr "Leur article de 2001 décrivait des dispositifs électrochromes assemblés couche par couche. Hammond a dirigé la thèse de DeLongchamp de 2003, qui montrait en général un meilleur contraste et une meilleure commutation que les films des mêmes matériaux fabriqués autrement."
 
 #: hall-5/electrochromic
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10492,7 +10492,7 @@ msgstr "L'écriture et l'effacement prennent du temps"
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.photochromic-paint.look"
 msgid "Watch the clock appear on the paint, remain after writing stops, then fade. The sequence is sped up."
-msgstr "Observe l'horloge apparaître sur la peinture, rester après l'écriture puis s'estomper. La séquence est accélérée."
+msgstr "Observez l'horloge apparaître sur la peinture, rester après l'écriture puis s'estomper. La séquence est accélérée."
 
 #: hall-5/photochromic-paint
 #. People section: what Amani Alkayyali, Yasha Iravantchi, Jaylin Herskovitz, Alanson P. Sample did. The names stand above this line.
@@ -10570,7 +10570,7 @@ msgstr "Chaque lance est un petit tube de papier garni de composition pyrotechni
 #. How it works, paragraph 2 of 3.
 msgctxt "piece.lancework.how.2"
 msgid "A fast-burning fuse runs from lance to lance, so the whole picture catches almost at once and burns together. Then it fades, and the frame is spent. Lances of different compositions and lengths let a picture change while it burns, one part going out as another catches."
-msgstr "Une mèche rapide court de lance en lance, si bien que toute l’image prend presque d’un coup et brûle ensemble. Puis elle s’éteint, et le cadre est usé. Des lances de compositions et de longueurs différentes laissent l’image changer en brûlant, une partie s’éteignant pendant qu’une autre s’allume."
+msgstr "Une mèche rapide court de lance en lance, si bien que toute l’image prend presque d’un coup et brûle ensemble. Puis elle s’éteint, et le cadre est consumé. Des lances de compositions et de longueurs différentes laissent l’image changer en brûlant, une partie s’éteignant pendant qu’une autre s’allume."
 
 #: hall-6/lancework
 #. How it works, paragraph 3 of 3.
@@ -10654,7 +10654,7 @@ msgstr "Regarder à la nuit"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.lancework.view.night.hint"
 msgid "The same picture over the town, 200 feet long, with shells above it. The largest at the Crystal Palace were this size."
-msgstr "La même image au bord de la ville, longue de 61 mètres, avec des bombes qui éclatent au-dessus. Les plus grandes du Crystal Palace avaient cette taille."
+msgstr "La même image au-dessus de la ville, longue de 61 mètres, avec des bombes qui éclatent au-dessus. Les plus grandes du Crystal Palace avaient cette taille."
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10786,7 +10786,7 @@ msgstr "Regarder dans la boîte"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.illusion-transmitter.view.mirror.hint"
 msgid "The real bulb is hidden from you. The concave mirror at the back makes a picture of it that stands in the empty socket."
-msgstr "La vraie ampoule vous est cachée. Le miroir concave du fond en fait une image qui tient debout dans la douille vide."
+msgstr "La vraie ampoule vous est cachée. Le miroir concave du fond en fait une image qui se tient dans la douille vide."
 
 #: hall-6/fog-screen
 #. Name of a piece.
@@ -11392,7 +11392,7 @@ msgstr "Downing et ses collègues, lumière issue de faisceaux infrarouges crois
 #. Where this kind of display stands today.
 msgctxt "piece.static-volume.statusNote"
 msgid "Demonstrated in several forms. It has no moving parts and no mass market."
-msgstr "Démontré sous plusieurs formes. Il n’a ni parties mobiles ni marché de masse."
+msgstr "Démontré sous plusieurs formes. Il n’a ni pièces mobiles ni marché de masse."
 
 #: hall-6/static-volume
 #. First sentence of the label.
@@ -11416,7 +11416,7 @@ msgstr "Une autre approche utilise un bloc de verre spécial qui ne s’illumine
 #. What it is good at, point 1 of 2. No full stop at the end.
 msgctxt "piece.static-volume.good.1"
 msgid "Gives true depth with no moving parts"
-msgstr "Donne un vrai relief sans aucune partie mobile"
+msgstr "Donne un vrai relief sans aucune pièce mobile"
 
 #: hall-6/static-volume
 #. What it is good at, point 2 of 2. No full stop at the end.
@@ -11470,7 +11470,7 @@ msgstr "Regarder le long de la pile"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.static-volume.view.sheets.hint"
 msgid "Twelve liquid crystal sheets. One at a time turns milky and catches its slice of the picture. The rest stay clear."
-msgstr "Douze feuilles de cristal liquide. Une seule à la fois devient laiteuse et retient sa tranche de l’image. Les autres restent claires."
+msgstr "Douze feuilles de cristal liquide. Une seule à la fois devient laiteuse et retient sa tranche de l’image. Les autres restent transparentes."
 
 #: hall-6/static-volume
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -11590,7 +11590,7 @@ msgstr "Ne trace, avec une seule particule, qu’une longueur de trait limitée 
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.optical-trap.bad.2"
 msgid "Fails in a draught"
-msgstr "Échoue dans un courant d’air"
+msgstr "Ne fonctionne pas dans un courant d’air"
 
 #: hall-6/optical-trap
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -11854,7 +11854,7 @@ msgstr "Des plaques commercialisées servent à former des images dans l’air."
 #. First sentence of the label.
 msgctxt "piece.aerial-imaging-plate.lead"
 msgid "A thin plate of tiny mirrors brings the light from an object to a new image in empty space."
-msgstr "Une plaque mince de minuscules miroirs dirige la lumière d’un objet vers une nouvelle image dans le vide."
+msgstr "Une plaque mince de minuscules miroirs dirige la lumière d’un objet vers une nouvelle image dans l’espace vide."
 
 #: hall-6/aerial-imaging-plate
 #. How it works, paragraph 1 of 2.
@@ -12052,7 +12052,7 @@ msgstr "Deux photographies prises à quelques centimètres l’une de l’autre.
 #. Caption of a picture or film from an archive.
 msgctxt "piece.stereoscope.media.patent-1.caption"
 msgid "A viewer for the Teleview system, from Laurens Hammond's patent of 1924. A small motor spins a shutter in front of the eyes, in step with the projector, so that each eye sees only the pictures meant for it."
-msgstr "Une visionneuse du système Teleview, d’après le brevet de Laurens Hammond, de 1924. Un petit moteur fait tourner un obturateur devant les yeux, au même pas que le projecteur, de sorte que chaque œil ne voit que les images qui lui sont destinées."
+msgstr "Une visionneuse du système Teleview, d’après le brevet de Laurens Hammond, de 1924. Un petit moteur fait tourner un obturateur devant les yeux, en synchronisme avec le projecteur, de sorte que chaque œil ne voit que les images qui lui sont destinées."
 
 #: hall-7/stereoscope
 #. The same picture described for someone who cannot see it.
@@ -12214,7 +12214,7 @@ msgstr "Barrière de parallaxe"
 #. The date of the piece, as its label gives it.
 msgctxt "piece.parallax-barrier.yearText"
 msgid "shown 1901, patent filed 1902"
-msgstr "présenté 1901, brevet déposé 1902"
+msgstr "présentée en 1901, brevet déposé en 1902"
 
 #: hall-7/parallax-barrier
 #. Who made it first, and where. No full stop at the end.
@@ -12850,7 +12850,7 @@ msgstr "Pour l’enregistrer, la lumière traverse la plaque, tombe sur l’obje
 #. How it works, paragraph 2 of 4.
 msgctxt "piece.reflection-hologram.how.2"
 msgid "A plain white lamp then shows the image, from the same side as the viewer. Every layer reflects a little of its light. Only for one colour do all these reflections fall in step. That colour comes back as the waves from the object, and the rest passes through. This is the difference from the Holography piece beside it. That plate needs light of nearly one colour, such as a laser's, because it cannot choose a colour for itself."
-msgstr "Une lampe blanche ordinaire montre ensuite l’image, du même côté que la personne qui regarde. Chaque couche réfléchit un peu de sa lumière. Pour une seule couleur, toutes ces réflexions vont au même pas. Cette couleur revient comme les ondes de l’objet, et le reste passe à travers. C’est la différence avec la pièce Holographie, juste à côté. Cette plaque-là a besoin d’une lumière de presque une seule couleur, comme celle d’un laser, parce qu’elle ne peut pas choisir la couleur elle-même."
+msgstr "Une lampe blanche ordinaire montre ensuite l’image, du même côté que la personne qui regarde. Chaque couche réfléchit un peu de sa lumière. Pour une seule couleur, toutes ces réflexions sont en phase. Cette couleur revient comme les ondes de l’objet, et le reste passe à travers. C’est la différence avec la pièce Holographie, juste à côté. Cette plaque-là a besoin d’une lumière de presque une seule couleur, comme celle d’un laser, parce qu’elle ne peut pas choisir la couleur elle-même."
 
 #: hall-7/reflection-hologram
 #. How it works, paragraph 3 of 4.
@@ -13120,7 +13120,7 @@ msgstr "Mettre le casque"
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.head-mounted.view.kit.label"
 msgid "Look at one eye's parts"
-msgstr "Les pièces d’un œil"
+msgstr "Les éléments pour un œil"
 
 #: hall-7/head-mounted
 #. Line shown while the visitor is at that place.
@@ -13156,7 +13156,7 @@ msgstr "Virtual retinal display, affichage à balayage rétinien"
 #. The date of the piece, as its label gives it.
 msgctxt "piece.retinal-display.yearText"
 msgid "filed 1985, published 1986"
-msgstr "déposé 1985, publié 1986"
+msgstr "déposé en 1985, publié en 1986"
 
 #: hall-7/retinal-display
 #. Who made it first, and where. No full stop at the end.
@@ -13258,7 +13258,7 @@ msgstr "Il n’y a pas d’écran. Le faisceau entre par la pupille et peint l�
 #. Caption of a picture or film from an archive.
 msgctxt "piece.retinal-display.media.patent-1.caption"
 msgid "The virtual retinal display as a block diagram, from the University of Washington patent of 1995. Light is modulated, scanned across and down, and sent into the eye. The lens of the eye itself focuses it on the retina."
-msgstr "L’affichage rétinien virtuel en schéma fonctionnel, d’après le brevet de l’université de Washington, de 1995. La lumière est modulée, balayée en largeur et en hauteur, puis envoyée dans l’œil. C’est le cristallin lui-même qui la met au point sur la rétine."
+msgstr "L’affichage rétinien virtuel en schéma fonctionnel, d’après le brevet de l’université de Washington, de 1995. La lumière est modulée, balayée en largeur et en hauteur, puis envoyée dans l’œil. C’est le cristallin lui-même qui la focalise sur la rétine."
 
 #: hall-7/retinal-display
 #. The same picture described for someone who cannot see it.
@@ -13390,7 +13390,7 @@ msgstr "Présente un côté ouvert et pas de plafond dans sa première forme, si
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
 msgid "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
-msgstr "La salle est ouverte de votre côté, comme l’était la première. L’image est dessinée pour une seule paire d’yeux, au milieu de la salle. D’ici, les lignes de la scène se brisent aux angles. Appuyez sur le bouton « Prendre sa place » : l’image est alors dessinée pour votre œil, les angles disparaissent et la scène se dresse dans la salle. Appuyez sur le bouton « Passer derrière le mur » pour voir le projecteur et le miroir qui replie son faisceau sur l’arrière de l’écran. Chaque mur a son propre projecteur et son miroir, et une quatrième paire éclaire le sol."
+msgstr "La salle est ouverte de votre côté, comme l’était la première. L’image est dessinée pour une seule paire d’yeux, au milieu de la salle. D’ici, les lignes de la scène se brisent aux angles. Appuyez sur le bouton « Se placer au milieu » : l’image est alors dessinée pour votre œil, les angles disparaissent et la scène se dresse dans la salle. Appuyez sur le bouton « Passer derrière le mur » pour voir le projecteur et le miroir qui replie son faisceau sur l’arrière de l’écran. Chaque mur a son propre projecteur et son miroir, et une quatrième paire éclaire le sol."
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.
@@ -13498,7 +13498,7 @@ msgstr "Équipement standard des cockpits militaires et des avions de ligne, et 
 #. First sentence of the label.
 msgctxt "piece.head-up.lead"
 msgid "A sloping sheet of glass reflects symbols that are focused far away, so that they appear to sit on the world outside."
-msgstr "Une plaque de verre inclinée réfléchit des symboles mis au point au loin, de sorte qu’ils semblent posés sur le monde extérieur."
+msgstr "Une plaque de verre inclinée réfléchit des symboles focalisés au loin, de sorte qu’ils semblent posés sur le monde extérieur."
 
 #: hall-7/head-up
 #. How it works, paragraph 1 of 2.
@@ -13546,7 +13546,7 @@ msgstr "Doit être assez lumineux pour se lire sur fond de ciel"
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.head-up.look"
 msgid "The projector sits in the top of the cover over the instruments, and the combiner leans over it. Press the Sit down button to take the seat of the pilot. The green symbols are focused far away, so they stay still against the background when you move your head. From any other position you see part of them or nothing."
-msgstr "Le projecteur est logé dans le dessus du capot qui abrite les instruments, et le combineur est incliné au-dessus de lui. Appuyez sur le bouton « S’asseoir » pour prendre la place du pilote. Les symboles verts sont mis au point au loin : ils restent donc immobiles sur le fond quand vous bougez la tête. De toute autre position, vous n’en voyez qu’une partie, ou rien."
+msgstr "Le projecteur est logé dans le dessus du capot qui abrite les instruments, et le combineur est incliné au-dessus de lui. Appuyez sur le bouton « S’asseoir » pour prendre la place du pilote. Les symboles verts sont focalisés au loin : ils restent donc immobiles sur le fond quand vous bougez la tête. De toute autre position, vous n’en voyez qu’une partie, ou rien."
 
 #: hall-7/head-up
 #. A short story about the piece, under the heading Worth knowing.
@@ -14776,7 +14776,7 @@ msgstr "Avec Andrée Tretiakoff, tous deux domiciliés à Sceaux, en France, il 
 #. About Oleg Tretiakoff, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.oleg-tretiakoff.about.2"
 msgid "The American Printing House for the Blind credits the pair with the first commercially available paperless braille machine, the Digicassette, introduced in Paris in 1976. It kept text on cassette tape and raised one line of braille at a time."
-msgstr "L’American Printing House for the Blind attribue au duo la première machine braille sans papier disponible dans le commerce, le Digicassette, présenté à Paris en 1976. Il conservait le texte sur cassette et soulevait une ligne de braille à la fois."
+msgstr "L’American Printing House for the Blind attribue au duo la première machine braille sans papier disponible dans le commerce, la Digicassette, présentée à Paris en 1976. Elle conservait le texte sur cassette et soulevait une ligne de braille à la fois."
 
 #: people
 #. About Oleg Tretiakoff, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14806,7 +14806,7 @@ msgstr "L’American Printing House for the Blind attribue à tous deux la premi
 #. About Andrée Tretiakoff, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.andree-tretiakoff.about.3"
 msgid "Their second United States patent, granted in 1981, was assigned to Triformation Systems and also covered braille data on magnetic tape. The American Printing House, which spells her name Andie, says braille displays of the following decades largely refined the Tretiakoff design."
-msgstr "Leur second brevet des États-Unis, accordé en 1981, était cédé à Triformation Systems et couvrait aussi des données braille sur bande magnétique. L’American Printing House, qui écrit son prénom Andie, indique que les plages braille des décennies suivantes ont pour l’essentiel perfectionné la conception des Tretiakoff."
+msgstr "Leur second brevet des États-Unis, accordé en 1981, a été cédé à Triformation Systems et couvrait aussi des données braille sur bande magnétique. L’American Printing House, qui écrit son prénom Andie, indique que les plages braille des décennies suivantes ont pour l’essentiel perfectionné la conception des Tretiakoff."
 
 #: people
 #. About Andrée Tretiakoff, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15262,7 +15262,7 @@ msgstr "Il a engagé Charles Spindt à l’institut en 1959. Après l’avoir qu
 #. About Louis Heynick, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.louis-heynick.about.1"
 msgid "Louis N. Heynick was named with Charles Spindt and Kenneth Shoulders on the United States patent for field emission cathode structures with a cellular array of emission sites. It was filed in February 1970 and issued in August 1973, assigned to Stanford Research Institute."
-msgstr "Louis N. Heynick était nommé avec Charles Spindt et Kenneth Shoulders sur le brevet américain pour des structures de cathodes à émission de champ avec un réseau cellulaire de sites d’émission. Déposé en février 1970 et délivré en août 1973, il était cédé au Stanford Research Institute."
+msgstr "Louis N. Heynick était nommé avec Charles Spindt et Kenneth Shoulders sur le brevet américain pour des structures de cathodes à émission de champ avec un réseau cellulaire de sites d’émission. Déposé en février 1970 et délivré en août 1973, il a été cédé au Stanford Research Institute."
 
 #: people
 #. About Louis Heynick, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15460,7 +15460,7 @@ msgstr "Il a dirigé le Kansas Advanced Semiconductor Coordinated Laboratory de 
 #. About Hongxing Jiang, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.hongxing-jiang.about.4"
 msgid "The pair's own account dates their report of an actively driven microdisplay to July 2011. Both held Horn professorships at Texas Tech. In 2021 the International SSL Alliance gave him an award citing the invention of the microLED."
-msgstr "Le propre récit du couple date de juillet 2011 sa communication sur un micro-écran à commande active. Tous deux occupaient des postes de Horn Professor à Texas Tech. En 2021, l’International SSL Alliance lui a décerné un prix citant l’invention de la microLED."
+msgstr "Le propre récit du duo date de juillet 2011 sa communication sur un micro-écran à commande active. Tous deux occupaient des postes de Horn Professor à Texas Tech. En 2021, l’International SSL Alliance lui a décerné un prix citant l’invention de la microLED."
 
 #: people
 #. About Jingyu Lin, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15520,13 +15520,13 @@ msgstr "Schlamp a travaillé avec Paul Alivisatos au département de chimie de l
 #. About M. C. Schlamp, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.m-c-schlamp.about.2"
 msgid "In 1994 Schlamp, Vicki Colvin and Alivisatos reported in Nature a diode that paired cadmium selenide nanocrystals with the semiconducting polymer PPV. Its colour ran from red to yellow with the size of the nanocrystals, at only 4 volts."
-msgstr "En 1994, Schlamp, Vicki Colvin et Alivisatos ont rapporté dans Nature une diode qui associait des nanocristaux de séléniure de cadmium au polymère semi-conducteur PPV. Sa couleur allait du rouge au jaune selon la taille des nanocristaux, sous 4 volts seulement."
+msgstr "En 1994, Schlamp, Vicki Colvin et Alivisatos ont décrit dans Nature une diode qui associait des nanocristaux de séléniure de cadmium au polymère semi-conducteur PPV. Sa couleur allait du rouge au jaune selon la taille des nanocristaux, sous 4 volts seulement."
 
 #: people
 #. About M. C. Schlamp, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.m-c-schlamp.about.3"
 msgid "In 1997 Schlamp, Xiaogang Peng and Alivisatos reported diodes in the Journal of Applied Physics that paired PPV with cadmium selenide nanocrystals in cadmium sulphide shells. They glowed red to green, from as little as 4 volts."
-msgstr "En 1997, Schlamp, Xiaogang Peng et Alivisatos ont rapporté dans le Journal of Applied Physics des diodes qui associaient le PPV à des nanocristaux de séléniure de cadmium dans des coquilles de sulfure de cadmium. Elles émettaient du rouge au vert, à partir de 4 volts seulement."
+msgstr "En 1997, Schlamp, Xiaogang Peng et Alivisatos ont décrit dans le Journal of Applied Physics des diodes qui associaient le PPV à des nanocristaux de séléniure de cadmium dans des coquilles de sulfure de cadmium. Elles émettaient du rouge au vert, à partir de 4 volts seulement."
 
 #: people
 #. About Paul Alivisatos, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15544,7 +15544,7 @@ msgstr "De 2009 à 2016, il a dirigé le Lawrence Berkeley National Laboratory. 
 #. About Paul Alivisatos, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.paul-alivisatos.about.3"
 msgid "In 1994 he, Vicki Colvin and M. C. Schlamp reported in Nature a diode of cadmium selenide nanocrystals and a semiconducting polymer, its colour set by the size of the nanocrystals. The University of Chicago says his inventions are used in QLED television displays."
-msgstr "En 1994, lui, Vicki Colvin et M. C. Schlamp ont rapporté dans Nature une diode faite de nanocristaux de séléniure de cadmium et d’un polymère semi-conducteur, dont la couleur était fixée par la taille des nanocristaux. L’université de Chicago indique que ses inventions sont utilisées dans les écrans de télévision QLED."
+msgstr "En 1994, lui, Vicki Colvin et M. C. Schlamp ont décrit dans Nature une diode faite de nanocristaux de séléniure de cadmium et d’un polymère semi-conducteur, dont la couleur était fixée par la taille des nanocristaux. L’université de Chicago indique que ses inventions sont utilisées dans les écrans de télévision QLED."
 
 #: people
 #. About Paul Alivisatos, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15616,7 +15616,7 @@ msgstr "Il a ensuite trouvé des moyens de régler l’efficacité avec laquelle
 #. About Xiaogang Peng, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.xiaogang-peng.about.1"
 msgid "With M. C. Schlamp and Paul Alivisatos at the University of California, Berkeley, the chemist Xiaogang Peng reported in 1997 diodes made with nanocrystals that had a core and a shell."
-msgstr "Avec M. C. Schlamp et Paul Alivisatos, à l’université de Californie à Berkeley, le chimiste Xiaogang Peng a rapporté en 1997 des diodes faites de nanocristaux dotés d’un cœur et d’une coquille."
+msgstr "Avec M. C. Schlamp et Paul Alivisatos, à l’université de Californie à Berkeley, le chimiste Xiaogang Peng a décrit en 1997 des diodes faites de nanocristaux dotés d’un cœur et d’une coquille."
 
 #: people
 #. About Xiaogang Peng, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15628,7 +15628,7 @@ msgstr "À l’université de l’Arkansas, il a occupé la chaire Scharlau de c
 #. About Xiaogang Peng, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.xiaogang-peng.about.3"
 msgid "He later moved to the Department of Chemistry at Zhejiang University. There he, Yizheng Jin and others reported in Nature in 2014 a red diode with a thin insulating layer between the dots and the oxide layer that carried electrons."
-msgstr "Il est ensuite passé au département de chimie de l’université du Zhejiang. Là, lui, Yizheng Jin et d’autres ont rapporté dans Nature, en 2014, une diode rouge dotée d’une fine couche isolante entre les boîtes et la couche d’oxyde qui transportait les électrons."
+msgstr "Il est ensuite passé au département de chimie de l’université du Zhejiang. Là, lui, Yizheng Jin et d’autres ont décrit dans Nature, en 2014, une diode rouge dotée d’une fine couche isolante entre les boîtes et la couche d’oxyde qui transportait les électrons."
 
 #: people
 #. About Xiaogang Peng, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15646,7 +15646,7 @@ msgstr "Chimiste, il était professeur titulaire à l’université du Zhejiang 
 #. About Yizheng Jin, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.yizheng-jin.about.2"
 msgid "In 2014 he, Xiaogang Peng and others reported in Nature a red diode in which an insulating layer about 6 nanometres thick, between the dots and the oxide, balanced the charge. The paper says he and Peng designed the experiments and supervised the work."
-msgstr "En 2014, lui, Xiaogang Peng et d’autres ont rapporté dans Nature une diode rouge dans laquelle une couche isolante d’environ 6 nanomètres d’épaisseur, entre les boîtes et l’oxyde, équilibrait les charges. L’article indique que Peng et lui ont conçu les expériences et supervisé les travaux."
+msgstr "En 2014, lui, Xiaogang Peng et d’autres ont décrit dans Nature une diode rouge dans laquelle une couche isolante d’environ 6 nanomètres d’épaisseur, entre les boîtes et l’oxyde, équilibrait les charges. L’article indique que Peng et lui ont conçu les expériences et supervisé les travaux."
 
 #: people
 #. About Yizheng Jin, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15832,7 +15832,7 @@ msgstr "Il a fréquenté le Chat Noir dès l’âge d’environ dix-huit ans et 
 #. About Henri Rivière, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.henri-riviere.about.3"
 msgid "In the 1890s he made woodcuts after Japanese models, and in 1902 published lithographs, Trente six vues de la Tour Eiffel, as a tribute to Hokusai. He collected about 800 Japanese objects and gave up printmaking for watercolour in 1916."
-msgstr "Dans les années 1890, il a réalisé des gravures sur bois d’après des modèles japonais, et en 1902 il a publié des lithographies, Trente six vues de la Tour Eiffel, en hommage à Hokusai. Il a réuni environ 800 objets japonais et a abandonné l’estampe pour l’aquarelle en 1916."
+msgstr "Dans les années 1890, il a réalisé des gravures sur bois d’après des modèles japonais, et en 1902 il a publié des lithographies, Trente-six vues de la Tour Eiffel, en hommage à Hokusai. Il a réuni environ 800 objets japonais et a abandonné l’estampe pour l’aquarelle en 1916."
 
 #: people
 #. About Lotte Reiniger, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16096,7 +16096,7 @@ msgstr "La société d’optique SPIE indique que Garmire et Dryer ont fondé l�
 #. About Ivan Dryer, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.ivan-dryer.about.4"
 msgid "Laserium ran at Griffith until January 2002. His company took shows to 46 planetariums and other venues. According to Live Design, the International Laser Display Association gave him its first Career Achievement Award in 1989."
-msgstr "Laserium a été présenté à l’observatoire Griffith jusqu’en janvier 2002. Son entreprise a emmené des spectacles dans 46 planétariums et autres lieux. Selon Live Design, l’International Laser Display Association lui a décerné en 1989 son premier Career Achievement Award."
+msgstr "Laserium a été présenté à l’observatoire Griffith jusqu’en janvier 2002. Son entreprise a présenté des spectacles dans 46 planétariums et autres lieux. Selon Live Design, l’International Laser Display Association lui a décerné en 1989 son premier Career Achievement Award."
 
 #: people
 #. About Leota Toombs, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16582,7 +16582,7 @@ msgstr "Le Lemelson-MIT Program écrit que son lycée de filles ne considérait 
 #. About Valerie Thomas, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.valerie-thomas.about.2"
 msgid "In 1976 she saw an exhibit where a concave mirror made a light bulb appear to glow in an empty socket. She wondered whether such an image could be transmitted, and began experiments with concave mirrors that year."
-msgstr "En 1976, elle a vu une installation où un miroir concave faisait paraître briller une ampoule dans une douille vide. Elle s’est demandé si une telle image pouvait être transmise, et a commencé la même année des expériences avec des miroirs concaves."
+msgstr "En 1976, elle a vu une installation où un miroir concave donnait l’impression qu’une ampoule brillait dans une douille vide. Elle s’est demandé si une telle image pouvait être transmise, et a commencé la même année des expériences avec des miroirs concaves."
 
 #: people
 #. About Valerie Thomas, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
