@@ -1045,7 +1045,7 @@ msgstr "Comparar l'eficiència de difracció"
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
 msgctxt "piece.grating-light-valve.class.work.pupil"
 msgid "The 1994 paper gives 42% of incoming light in each of 2 first diffraction orders for its example. Your design needs at least 60% of the incoming light. Can you collect just one of the orders? What would collecting both leave for losses in the rest of the optics?"
-msgstr "L'article de 1994 indica un 42% de la llum incident en cadascun dels 2 primers ordres de difracció del seu exemple. El teu disseny necessita almenys un 60% de la llum incident. Pots recollir només un ordre? Quin marge de pèrdues a la resta de l'òptica tindries si els recollissis tots dos?"
+msgstr "L'article de 1994 indica un 42% de la llum incident en cadascun dels 2 feixos difractats de primer ordre del seu exemple. El teu disseny necessita almenys un 60% de la llum incident. Pots recollir només un ordre? Quin marge de pèrdues a la resta de l'òptica tindries si els recollissis tots dos?"
 
 #: piece/grating-light-valve/
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
@@ -8361,7 +8361,7 @@ msgstr "La mida del forat és un compromís. Un forat petit dona una imatge nít
 #. How it works, paragraph 3 of 4.
 msgctxt "piece.camera-obscura.how.3"
 msgid "A lens in the opening changes the terms. The opening can be wide, and the lens gathers the light from each point into one spot again. In a book dated 1568 or 1569, the Venetian Daniele Barbaro described the convex glass of an old man's spectacles set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "Una lent a l'obertura canvia les condicions. L'obertura pot ser ampla, i la lent torna a reunir en un sol punt la llum de cada punt. En un llibre datat el 1568 o el 1569, el venecià Daniele Barbaro va descriure el vidre convex d'unes ulleres de vell posat al forat, i una tapa sobre una part de la lent per fer la imatge més clara."
+msgstr "Una lent a l'obertura canvia les condicions. L'obertura pot ser ampla, i la lent torna a reunir en un sol punt la llum de cada punt. En un llibre datat el 1568 o el 1569, el venecià Daniele Barbaro va descriure el vidre convex d'unes ulleres de vell posat al forat, i una tapa sobre una part de la lent per fer la imatge més nítida."
 
 #: hall-4/camera-obscura
 #. How it works, paragraph 4 of 4.
@@ -8445,7 +8445,7 @@ msgstr "Metge i constructor d'instruments. Va observar l'eclipsi de sol del 24 d
 #. People section: what Daniele Barbaro did. The names stand above this line.
 msgctxt "piece.camera-obscura.people.4"
 msgid "Venetian nobleman. His book on perspective, dated 1568 or 1569, describes a spectacle lens set in the hole, and a cover over part of the lens to make the picture clearer."
-msgstr "Noble venecià. El seu llibre sobre la perspectiva, datat el 1568 o el 1569, descriu una lent d'ulleres posada al forat, i una tapa sobre una part de la lent per fer la imatge més clara."
+msgstr "Noble venecià. El seu llibre sobre la perspectiva, datat el 1568 o el 1569, descriu una lent d'ulleres posada al forat, i una tapa sobre una part de la lent per fer la imatge més nítida."
 
 #: hall-4/camera-obscura
 #. People section: what Johannes Kepler did. The names stand above this line.
