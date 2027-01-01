@@ -1,0 +1,999 @@
+key	severity	kind	reason
+subject.history	wrong	meaning	Credit includes recognition of contributions beyond invention.
+prep.item.glasses	unnatural	consistency	Use the spelling for glasses found in the 3D controls and exhibit name.
+prep.shape-display.fallback	wrong	meaning	Pupils should predict the paths of both tubes.
+prep.drone-show.fallback	unnatural	consistency	Use the catalog’s half-width figure for a counted sheet.
+prep.shadow-play.fallback	wrong	number	Keep the instruction to demonstrate once.
+prep.stereo-glasses.before	unnatural	consistency	Use the spelling for glasses found in the 3D controls and exhibit name.
+prep.stereo-glasses.fallback	unnatural	consistency	Use the spelling for glasses found in the 3D controls and exhibit name.
+prep.parallax-barrier.before	wrong	meaning	Specify where to write and the single character to hide.
+prep.parallax-barrier.fallback	unnatural	calque	Describe alternating eyes without the awkward compound phrase.
+piece.ferrofluid-display.class.work.hook	unnatural	consistency	Use a polite question and state that the row displays data.
+piece.ferrofluid-display.class.work.pupil	unnatural	calque	The next input is a droplet or a gap.
+piece.ferrofluid-display.class.work.teacher	unnatural	consistency	Match the polite teacher voice and explain the first input and selector.
+piece.split-flap.class.argue.hook	unnatural	consistency	Use the catalog’s digit format for the timed interval.
+piece.split-flap.class.argue.pupil	unnatural	consistency	Match the timed interval in the question.
+piece.split-flap.class.argue.teacher	unnatural	consistency	Match the interval and specify that the clock display stops updating.
+piece.water-curtain.class.work.teacher	unnatural	calque	Describe the longer fall time in natural Japanese.
+piece.mechanical-television.class.work.pupil	unnatural	calque	Describe equal angular spacing and the gain relative to the camera disc.
+piece.braille-display.class.work.pupil	wrong	number	Make the two-digit grouping explicit.
+piece.braille-display.class.work.teacher	wrong	meaning	Distinguish the counts per time from the combined total.
+piece.drone-show.class.try.teacher	error	grammar	Make the shared flat pattern the object of viewing.
+piece.cathode-ray-tube.class.work.hook	wrong	meaning	Specify the quantity passing through the hole.
+piece.neon-sign.class.work.practice	wrong	term	The sequence includes switching the tubes off.
+piece.neon-sign.class.work.teacher	wrong	meaning	A continuous tube connects the outlines without a joint.
+piece.colour-wheel-television.class.guess.teacher	wrong	meaning	Clarify rotational symmetry and that each image passes through one filter.
+piece.vector-display.class.work.pupil	wrong	meaning	The goal is a hypothetical example for the calculation.
+piece.plasma-panel.class.work.teacher	unnatural	consistency	Match the two alternative labels in the question.
+piece.news-zipper.class.argue.teacher	wrong	meaning	The tape controls the switching of lamps in a moving sign.
+piece.led-display.class.work.hook	unnatural	calque	It is the score display that is amber.
+piece.led-display.class.work.pupil	wrong	meaning	Ask for a fraction of the lamps and identify the colored display.
+piece.oled.class.argue.pupil	wrong	meaning	Ask for the greatest acceptable displacement before distraction.
+piece.oled.class.argue.teacher	unnatural	calque	Distinguish equal time intervals from spatial displacement.
+piece.quantum-dot.class.work.teacher	wrong	term	Identify these dots as quantum dots.
+piece.transparent-display.class.argue.hook	unnatural	calque	The window displays dark lettering rather than someone writing on it.
+piece.flexible-display.class.work.teacher	unnatural	calque	Describe the difference in circumference without making the screen travel.
+piece.grating-light-valve.class.work.hook	wrong	term	Light is collected from one of two first-order beams.
+piece.grating-light-valve.class.work.pupil	wrong	term	Specify the positive and negative first orders and avoid a visitor pronoun.
+piece.grating-light-valve.class.work.teacher	unnatural	consistency	Use the teacher register and state the basis for the loss allowance.
+piece.camera-obscura.class.try.teacher	wrong	meaning	The pinhole camera has no lens mode to select.
+piece.shadow-play.class.try.pupil	wrong	meaning	The safety warning concerns light entering the eyes.
+piece.shadow-play.class.try.teacher	unnatural	consistency	Match the torch name in the pupil instructions.
+piece.magic-lantern.class.argue.practice	wrong	term	A dissolve is a gradual overlap of two images.
+piece.magic-lantern.class.argue.teacher	wrong	meaning	The two projected skulls appear faint rather than thin.
+piece.liquid-crystal.class.try.teacher	unnatural	calque	Use natural optical terminology for transmission.
+piece.hidden-lcd.class.try.teacher	unnatural	consistency	Use the same fractional notation as the wheel exercise.
+piece.projection-mapping.class.argue.hook	wrong	meaning	Refer to the chair in the recorded footage.
+piece.projection-mapping.class.argue.pupil	unnatural	consistency	Match the recorded footage in the question.
+piece.photochromic-paint.class.work.hook	unnatural	consistency	Match the polite questions on the other labels.
+piece.photochromic-paint.class.work.pupil	unnatural	calque	Express the two starting times as elapsed minutes.
+piece.photochromic-paint.class.work.teacher	unnatural	consistency	Use polite teacher prose and clarify the timing and limits.
+piece.gyricon.class.work.pupil	unnatural	consistency	Use the same bead name as the teacher answer.
+piece.electrophoretic-ink.class.argue.hook	unnatural	calque	Ask naturally which price will still be displayed.
+piece.electrowetting.class.work.teacher	error	grammar	The response takes time rather than the oil itself.
+piece.aerial-imaging-plate.class.work.hook	unnatural	consistency	Match the polite form used for pupil questions.
+piece.aerial-imaging-plate.class.work.pupil	wrong	meaning	Specify the plane of symmetry and the direction normal to it.
+piece.aerial-imaging-plate.class.work.teacher	unnatural	consistency	Use the teacher register and specify the normal direction and simplified model.
+piece.peppers-ghost.class.try.teacher	wrong	meaning	Clarify that the reflected object changes rather than the lighting.
+piece.illusion-transmitter.class.argue.pupil	unnatural	calque	Ask pupils to justify their own omission.
+piece.persistence-of-vision.class.try.hook	wrong	meaning	The slit is moved in front of the viewer rather than on the poster.
+piece.persistence-of-vision.class.try.pupil	wrong	meaning	Cup the hand to block stray light without blocking the view.
+piece.static-volume.class.argue.hook	error	grammar	Avoid nesting two incompatible conditional clauses.
+piece.laser-plasma.class.work.teacher	error	grammar	Count points on each edge rather than the edges themselves.
+piece.stereoscope.class.try.pupil	wrong	meaning	The card goes between the eyes edge-on to divide their views.
+piece.stereo-glasses.class.try.hook	unnatural	consistency	Use the spelling for glasses found in the 3D controls and exhibit name.
+piece.stereo-glasses.class.try.pupil	unnatural	consistency	Use the spelling for glasses found in the 3D controls and exhibit name.
+piece.stereo-glasses.class.try.teacher	wrong	meaning	The filters are in the glasses rather than attached to the eyes.
+piece.stereo-glasses.class.try.kit	unnatural	consistency	Use the spelling for glasses found in the 3D controls and exhibit name.
+piece.stereo-glasses.class.argue.pupil	unnatural	consistency	Use the spelling for glasses found in the 3D controls and exhibit name.
+piece.stereo-glasses.class.argue.teacher	unnatural	calque	The retained movement is the audience’s head tilt.
+piece.parallax-barrier.class.try.pupil	unnatural	calque	Specify how to switch eyes while holding still.
+piece.parallax-barrier.class.try.teacher	wrong	meaning	The strips alternate rather than the complete images.
+piece.lenticular.class.work.pupil	wrong	meaning	The fraction counts viewing steps rather than an unspecified whole.
+piece.lenticular.class.work.teacher	unnatural	consistency	Match the fractional notation in the rotation exercise.
+piece.holography.class.argue.teacher	unnatural	term	Use the standard Japanese term for visual noise in reconstructed images.
+piece.head-mounted.class.try.teacher	unnatural	calque	Use the idiomatic expression for viewing with one eye.
+piece.head-mounted.class.argue.teacher	unnatural	calque	Describe the missing optical compensation without attributing forgetfulness to a computer.
+piece.cave.class.argue.pupil	wrong	meaning	Only one change is possible and the glasses are tracked.
+piece.cave.class.argue.teacher	wrong	meaning	Clarify whose head is tracked by the system.
+ui.teach.report	unnatural	consistency	Match the term for a classroom activity in the filters.
+ui.teach.age	unnatural	calque	Remove the redundant reference to age in the minimum label.
+ui.teach.oldest	unnatural	calque	Use the matching upper age label.
+ui.teach.printAll	unnatural	consistency	Use the same class note term as the availability label.
+ui.teach.pairs	unnatural	calque	Use the normal classroom expression for a pupil without a partner.
+ui.teach.total	unnatural	consistency	Use the same activity term as the checklist.
+ui.keys.tab	wrong	meaning	Keyboard focus also moves to controls other than buttons.
+ui.settings.power	unnatural	consistency	Name the actual 3D start button and clarify deferred loading.
+ui.entrance.intro	unnatural	calque	Use the actual control instead of referring to extinguishing sunlight.
+ui.stage.stereo.on	unnatural	grammar	Specify which lens should cover the left eye.
+ui.sound.crt-on	wrong	term	The whistle comes from line scanning.
+ui.sound.crt-degauss	unnatural	grammar	Make the switching sequence grammatically parallel.
+ui.people.lead	unnatural	calque	Describe the people and exhibits as a paired listing.
+ui.about.portraits	unnatural	calque	Distinguish the new pose from the source photographs without suggesting face cutouts.
+ui.about.sourced.3	unnatural	calque	Specify disagreement over attribution.
+ui.about.pictures.1	wrong	meaning	The image updates in real time while the physical surface stays in place.
+ui.about.pictures.archive	unnatural	grammar	Remove the stacked possessives referring to a real device.
+ui.about.removal.1	unnatural	calque	State clearly that removal is immediate and lasts during review.
+ui.about.view.1	error	grammar	Separate the real town from the description of the modeled view.
+ui.walk.vr.fail	unnatural	calque	Use the Japanese verb for starting a device.
+ui.trail.list	unnatural	calque	The people are featured along the route.
+ui.trail.list.black	unnatural	calque	State the selection criteria without describing people as inserted into a route.
+ui.about.tour	unnatural	calque	Describe how the narration connects the labels and how it is voiced.
+ui.visit.note.2	wrong	term	Describe persistent burn-in from a static image and use the actual button.
+ui.visit.note.3	unnatural	consistency	Use the exact lighting control name.
+ui.visit.end.1	unnatural	calque	Describe the trade-off without making an exhibit choose and give things up.
+principle.gates	unnatural	calque	The device controls light to form the image.
+hall.2.intro	unnatural	calque	Describe the sealed glass enclosure and its operating conditions.
+hall.3.intro	wrong	meaning	Low heat generation does not imply the devices never get hot.
+hall.4.intro	unnatural	calque	Describe deflection and steering in optical terms.
+hall.5.intro	unnatural	consistency	Use the lighting button name and explain the drawback directly.
+hall.6.intro	unnatural	calque	Avoid the ambiguous Japanese verb for pointing to a screen.
+piece.split-flap.lead	wrong	meaning	Each character position has a drum with hinged flaps attached to it.
+piece.split-flap.how.1	unnatural	calque	Specify the mechanism per character and what the motor turns.
+piece.split-flap.how.2	unnatural	calque	Describe how stations used the incidental clatter as a cue.
+piece.split-flap.bad.2	unnatural	consistency	Match the row terminology of the departure board.
+piece.split-flap.look	unnatural	calque	Describe the two seconds digits and the changing rows directly.
+piece.split-flap.note	unnatural	consistency	Match Solari’s name and avoid implying the later designers made the 1930s clock.
+piece.split-flap.media.board-updating.caption	unnatural	consistency	Identify rows of flaps consistently.
+piece.split-flap.media.board-updating.alt	wrong	term	The departures are arranged in rows rather than columns.
+piece.split-flap.media.mechanism.caption	error	grammar	The detail shows the tab rather than being the tab.
+piece.split-flap.media.departures.caption	wrong	term	Each train occupies a row.
+piece.split-flap.media.departures.alt	wrong	term	Specify five rows of text.
+piece.flip-disc.lead	wrong	meaning	Independent discs need not flip sequentially.
+piece.flip-disc.how.1	unnatural	calque	Describe the attached magnet and use the standard pulse term.
+piece.flip-disc.bad.3	unnatural	calque	State what remains wrong when a disc sticks.
+piece.flip-disc.look	wrong	consistency	Distinguish the row from the columns and match the lighting control.
+piece.flip-disc.people.1	unnatural	calque	Use the natural attribution for a historical account.
+piece.flip-disc.view.night.label	wrong	meaning	The waiting takes place after dark.
+piece.flip-disc.view.night.hint	unnatural	consistency	Use the device name from the label.
+piece.flip-disc.view.kerb.hint	unnatural	consistency	Match the row and disc terminology in the instructions.
+piece.flip-disc.view.discs.hint	wrong	term	Specify the mounting and current pulse.
+piece.flip-disc.media.patent-1.caption	wrong	meaning	There is a disc in each opening rather than each panel.
+piece.water-curtain.origin	unnatural	calque	Identify computer control of the droplet release.
+piece.water-curtain.statusNote	error	grammar	Avoid the repeated particle in the installation’s status.
+piece.water-curtain.lead	unnatural	calque	State how the valves time the drops and how long the image lasts.
+piece.water-curtain.how.1	unnatural	calque	Use the term for a fast solenoid valve and the museum model name.
+piece.water-curtain.how.2	unnatural	calque	Describe visibility of the picture and locate the lights underwater.
+piece.water-curtain.how.3	unnatural	calque	Describe the fountain and the later installation in natural Japanese.
+piece.water-curtain.bad.2	wrong	meaning	Still air means an absence of wind.
+piece.water-curtain.look	unnatural	consistency	Match both controls and distinguish the digits from time itself.
+piece.water-curtain.people.1	unnatural	consistency	Match the installation description and nozzle count in the history.
+piece.mechanical-television.statusNote	wrong	term	Use the technical term for all-electronic television.
+piece.mechanical-television.how.1	unnatural	consistency	Use the established scanning-line term.
+piece.mechanical-television.how.2	wrong	meaning	Synchronization requires matching phase as well as speed.
+piece.mechanical-television.bad.3	wrong	meaning	The transmitter and receiver discs must be synchronized.
+piece.mechanical-television.look	unnatural	consistency	Use the same term for scan lines as in the classroom notes.
+piece.mechanical-television.view.eyepiece.hint	unnatural	consistency	Identify the thirty lines as scan lines.
+piece.mechanical-television.view.disc.hint	unnatural	calque	Describe the relationship between a rotation and a frame directly.
+piece.mechanical-television.view.sync.hint	wrong	term	The signal feeds the coils whose magnetic pull maintains synchronization.
+piece.mechanical-television.media.system-1928.caption	wrong	meaning	It is the face image that is reconstructed from the signal.
+piece.mechanical-television.media.patent-1.caption	unnatural	term	Use image reconstruction terminology consistently.
+piece.kinetic-mirror.lead	wrong	meaning	The camera captures the person facing the work rather than a person ahead in line.
+piece.kinetic-mirror.how.1	unnatural	term	Specify square tiles and conversion of the image into numerical values.
+piece.kinetic-mirror.good.1	unnatural	calque	Use the normal expression for operation under existing lighting.
+piece.kinetic-mirror.bad.1	unnatural	calque	Relate the detail level to the number of motors within budget.
+piece.kinetic-mirror.bad.2	unnatural	calque	Specify slow mechanical movement and operating noise.
+piece.kinetic-mirror.look	error	grammar	The visitor’s image moves across the wood rather than the model itself.
+piece.kinetic-mirror.fact	unnatural	calque	Describe the later work and how the plush surfaces create a silhouette.
+piece.kinetic-mirror.view.stand.hint	unnatural	calque	Describe the camera capturing movement and the viewer’s image naturally.
+piece.kinetic-mirror.view.tiles.hint	unnatural	consistency	Match the servo motor terminology in the explanation.
+piece.shape-display.statusNote	unnatural	consistency	Use the pin table term from the credits.
+piece.shape-display.lead	unnatural	calque	Clarify the distinction between drawing an object and forming its shape.
+piece.shape-display.how.1	unnatural	calque	Describe how the surface represents the data in relief.
+piece.shape-display.how.2	unnatural	term	Use the device verbs for sensing and responding to touch.
+piece.shape-display.bad.1	unnatural	calque	Identify resolution as the limitation.
+piece.shape-display.bad.3	wrong	meaning	The source does not specify the cabinet size.
+piece.shape-display.fact	wrong	term	Use the audio term for a motorized slider and avoid implying sequential motion.
+piece.shape-display.view.pins.hint	unnatural	calque	Each pin has a designated height.
+piece.drone-show.how.1	unnatural	calque	Describe planned routes and the positioning error directly.
+piece.drone-show.how.2	wrong	number	The count exceeded ten thousand.
+piece.drone-show.good.3	wrong	meaning	Cleaner refers to pollution rather than visual beauty.
+piece.drone-show.bad.3	unnatural	calque	Describe maintenance of the whole fleet idiomatically.
+piece.drone-show.look	unnatural	calque	Describe the outdoor show directly and use the lighting button.
+piece.drone-show.fact	unnatural	calque	Distinguish a record flight from the planned in-person display.
+piece.drone-show.view.field.hint	unnatural	calque	Describe the route assigned to each aircraft.
+piece.drone-show.view.close.hint	wrong	meaning	A lamp is mounted under each aircraft.
+piece.braille-display.statusNote	unnatural	calque	Describe resistance to years of repeated reading.
+piece.braille-display.how.1	unnatural	consistency	Match the braille cell term in the class calculation.
+piece.braille-display.bad.1	unnatural	consistency	Express the cost per cell directly.
+piece.braille-display.bad.3	error	grammar	Make the worn parts the subject of the sentence.
+piece.braille-display.look	unnatural	consistency	Use the technical term for the braille number sign and specify when it recurs.
+piece.braille-display.fact	wrong	number	Preserve the strict lower bound and identify the US tax agency.
+piece.braille-display.people.1	unnatural	consistency	Use the same polite endings as the other credits.
+piece.braille-display.people.2	unnatural	calque	Distinguish the collector’s account from the federation’s technical description.
+piece.braille-display.people.3	unnatural	calque	Clarify what the archive dates and what Bryce started.
+piece.braille-display.view.dark.hint	unnatural	calque	Describe feeling the pins without personifying the finger.
+piece.braille-display.view.touch.hint	unnatural	calque	Describe what the reader feels and use consistent cell counts.
+piece.braille-display.view.cell.hint	wrong	term	Preserve the piezoelectric crystal material.
+piece.ferrofluid-display.statusNote	unnatural	consistency	Use the polite catalog register.
+piece.ferrofluid-display.lead	unnatural	consistency	Match the exhibit’s ferrofluid term and polite voice.
+piece.ferrofluid-display.how.1	wrong	term	Describe a row of magnetizable elements rather than abstract shapes.
+piece.ferrofluid-display.how.2	unnatural	consistency	Describe the temporary pause in polite prose.
+piece.ferrofluid-display.bad.1	unnatural	calque	The liquid must be sealed inside a container.
+piece.ferrofluid-display.look	unnatural	consistency	Use the polite invitation and describe the moving time display.
+piece.ferrofluid-display.people.1	unnatural	consistency	Match polite inventor credits.
+piece.ferrofluid-display.people.2	unnatural	consistency	Use polite credit prose and describe the fluid’s response.
+piece.ferrofluid-display.view.drops.hint	unnatural	consistency	Match the register of the other model views.
+piece.cathode-ray-tube.origin	unnatural	consistency	Match the standard all-electronic television term.
+piece.cathode-ray-tube.how.1	wrong	term	Identify the phosphor as the substance coating the screen.
+piece.cathode-ray-tube.how.2	wrong	term	Use the conventional description of raster scanning and color selection.
+piece.cathode-ray-tube.bad.1	wrong	meaning	The evacuated volume increases rather than the degree of vacuum.
+piece.cathode-ray-tube.people.4	unnatural	consistency	Use the established term for all-electronic television.
+piece.cathode-ray-tube.people.5	wrong	meaning	The laboratory team transmitted the images.
+piece.cathode-ray-tube.people.6	unnatural	calque	Use the idiom for working together and demonstrating reception.
+piece.cathode-ray-tube.view.seat.hint	wrong	term	A raster is the pattern of scan lines rather than the act of scanning.
+piece.cathode-ray-tube.view.speed.hint	unnatural	term	Explain how successive scans appear continuous.
+piece.cathode-ray-tube.media.oscilloscope-warmup.caption	unnatural	consistency	Match the register and clarify which device is warming up.
+piece.cathode-ray-tube.media.electron-gun.caption	wrong	term	Describe the electrical connections passing through the glass.
+piece.cathode-ray-tube.media.patent-1.caption	unnatural	calque	Describe the paths of the three beams without personifying the guns.
+piece.cathode-ray-tube.media.patent-2.caption	unnatural	term	Match the tube anatomy and signal-driven beam deflection.
+piece.cathode-ray-tube.media.patent-2.alt	unnatural	consistency	Use the same tube part and register as the other captions.
+piece.neon-sign.origin	unnatural	consistency	Use the same concise origin phrasing as the preceding sentence.
+piece.neon-sign.statusNote	unnatural	calque	Use the idiom for a modest revival in popularity.
+piece.neon-sign.how.1	wrong	meaning	The artisan keeps the cross-section round while bending the tube.
+piece.neon-sign.how.3	wrong	meaning	The electrodes ran cooler and solved fading rather than being cold.
+piece.neon-sign.bad.1	unnatural	calque	The limitation concerns the displayed message.
+piece.neon-sign.look	unnatural	calque	Describe whole-tube switching and use the lighting control.
+piece.neon-sign.people.1	wrong	meaning	Match the corrected explanation of the dimming solution.
+piece.neon-sign.people.2	unnatural	calque	Attribute the sale directly and use the appropriate counter for a neon sign.
+piece.neon-sign.people.3	wrong	term	The long tubes contain the glowing gases.
+piece.neon-sign.people.4	unnatural	consistency	Match the sign count and publication title and clarify the permit evidence.
+piece.neon-sign.view.street.hint	wrong	meaning	The tubes switch off as well as on.
+piece.neon-sign.view.tube.hint	wrong	meaning	The tube bends back through the board to the electrode.
+piece.colour-wheel-television.statusNote	unnatural	calque	Describe where the principle remains in use.
+piece.colour-wheel-television.lead	wrong	term	The tube displays separate color components rather than colored regions.
+piece.colour-wheel-television.how.1	wrong	term	Describe sequential components and visual fusion consistently.
+piece.colour-wheel-television.good.2	wrong	meaning	Sharpness is limited by the resolving power of the tube.
+piece.colour-wheel-television.bad.2	unnatural	calque	Describe visible flashes rather than flashes of inspiration.
+piece.colour-wheel-television.look	unnatural	consistency	Match the lighting button.
+piece.colour-wheel-television.view.set.label	unnatural	calque	Identify the wheel as the object running at speed.
+piece.colour-wheel-television.view.set.hint	unnatural	calque	Describe continuous high-speed rotation directly.
+piece.colour-wheel-television.view.wheel.hint	wrong	term	Identify the three components during continuous slow rotation.
+piece.vector-display.origin	wrong	meaning	The demonstration ran on a vector display and its name should be preserved.
+piece.vector-display.statusNote	unnatural	calque	Distinguish the cost of frame storage from the scanning method.
+piece.vector-display.how.1	unnatural	calque	Describe how the image is represented as a list.
+piece.vector-display.how.2	unnatural	calque	Describe how the beam is dedicated to tracing lines.
+piece.vector-display.bad.2	wrong	meaning	The limitation is inability to fill shapes.
+piece.vector-display.look	unnatural	consistency	Match the CRT description of the phosphor coating.
+piece.vector-display.fact	unnatural	term	Use the name of the vector display tube.
+piece.vector-display.view.seat.hint	wrong	term	The trail is the phosphor’s afterglow.
+piece.vector-display.view.pen.hint	unnatural	term	Light pens detect light electronically.
+piece.storage-tube.statusNote	unnatural	calque	Identify the replacement and avoid attributing scanning to the screen.
+piece.storage-tube.lead	unnatural	calque	The tube stores the image independently of computer memory.
+piece.storage-tube.how.1	unnatural	consistency	Match the CRT terminology for the phosphor coating.
+piece.storage-tube.how.2	wrong	meaning	Only selective erasure is impossible.
+piece.storage-tube.good.2	unnatural	calque	Describe the cost of memory and the need for image storage directly.
+piece.storage-tube.look	unnatural	calque	Clarify flash erasure and match the thumbwheel control.
+piece.storage-tube.fact	unnatural	calque	Describe the precursor’s new function without assigning agency to computers.
+piece.storage-tube.people.2	unnatural	calque	Clarify how Tektronix adapted the earlier tube.
+piece.storage-tube.view.wheels.hint	unnatural	consistency	The two wheels are the thumbwheels on the button.
+piece.nixie-tube.lead	wrong	term	Identify etching as the process that forms the numerals.
+piece.nixie-tube.look	wrong	meaning	The lit position changes while the metal digits stay still.
+piece.nixie-tube.fact	wrong	number	The operating lifetime exceeded the stated figure.
+piece.nixie-tube.people.1	unnatural	consistency	Match the museum name and express the attribution directly.
+piece.nixie-tube.note	unnatural	calque	State who designed the tube and when without stacked possessives.
+piece.nixie-tube.view.stack.hint	unnatural	grammar	Specify the shape of the cathodes.
+piece.nixie-tube.media.inside.caption	unnatural	calque	Identify the separate metal pieces forming the numerals.
+piece.nixie-tube.media.glow.caption	unnatural	calque	Describe the thin glowing neon layer directly.
+piece.nixie-tube.media.patent-1.caption	wrong	term	Restore the etching distinction between the two designs.
+piece.nixie-tube.media.patent-1.alt	unnatural	grammar	Use parallel terms for three technical views.
+piece.vacuum-fluorescent.origin	unnatural	grammar	Clarify the two distinct milestones and IEEE attribution.
+piece.vacuum-fluorescent.statusNote	unnatural	consistency	Use the class note term for OLED.
+piece.vacuum-fluorescent.how.1	unnatural	calque	Describe the relationship to a CRT and the switching grid in technical Japanese.
+piece.vacuum-fluorescent.bad.2	unnatural	term	Identify the heated wire as a filament.
+piece.vacuum-fluorescent.look	unnatural	term	Use the display terms for filaments and lead wires.
+piece.vacuum-fluorescent.people.1	unnatural	calque	Use a natural Japanese construction for crediting the inventor.
+piece.vacuum-fluorescent.view.grid.hint	unnatural	consistency	Match the filament and lead terminology in the viewing instructions.
+piece.numitron.lead	unnatural	calque	Describe the seven bars without repeating the count and shape.
+piece.numitron.good.1	unnatural	calque	Express the absence of special components idiomatically.
+piece.numitron.bad.3	unnatural	calque	State the timing of LED competition in natural Japanese.
+piece.numitron.look	unnatural	term	Name the heated filament as the light source.
+piece.numitron.fact	wrong	meaning	The expected lifetime exceeded the stated threshold.
+piece.numitron.people.1	unnatural	grammar	Untangle the nested description of breakage during manufacture.
+piece.numitron.view.filaments.label	unnatural	term	Identify the bulb instead of a generic sphere.
+piece.numitron.view.filaments.hint	unnatural	calque	Describe incandescence without the literal repetition of light.
+piece.plasma-panel.origin	unnatural	grammar	Connect the university and teaching system to the developers.
+piece.plasma-panel.lead	unnatural	term	Describe cells filled with gas.
+piece.plasma-panel.good.1	unnatural	term	Use the technical expression for self-emitting cells.
+piece.plasma-panel.good.2	unnatural	calque	Describe when large flat panels became possible.
+piece.plasma-panel.bad.3	unnatural	term	Use resolution to describe the limit on fine detail.
+piece.plasma-panel.look	unnatural	calque	Describe the infrared beams crossing the screen as the sensing mechanism.
+piece.plasma-panel.people.1	error	grammar	Fix the attribution construction and the relationship to their graduate student.
+piece.plasma-panel.people.2	error	grammar	Use the established verb for bringing technology into practical use.
+piece.plasma-panel.view.dots.hint	unnatural	consistency	Match the description of gas-filled cells in the lead.
+piece.field-emission.origin	error	term	Use the established name for Spindt emitters.
+piece.field-emission.how.1	wrong	term	Cold cathodes operate without heating and need no cooling.
+piece.field-emission.good.1	wrong	term	Fast refers to response speed.
+piece.field-emission.bad.1	unnatural	calque	Relate wear to the operating voltage.
+piece.field-emission.bad.2	unnatural	calque	Express the spacing and contamination requirements directly.
+piece.field-emission.fact	unnatural	calque	Explain how the narrowing opening forms a cone in natural Japanese.
+piece.field-emission.people.1	unnatural	grammar	Avoid saying that they obtained a patent in a patent.
+piece.field-emission.view.phosphor.hint	wrong	term	Use the same cold cathode term as in the adjacent view.
+piece.field-emission.media.patent-2.caption	unnatural	term	Describe emission at the selected intersection explicitly.
+piece.field-emission.media.patent-2.alt	error	term	A cutaway is a drawing with part omitted.
+piece.news-zipper.name	unnatural	term	Use the Japanese name for a moving news sign.
+piece.news-zipper.origin	unnatural	grammar	Connect the sign company to the newspaper it supplied.
+piece.news-zipper.lead	unnatural	grammar	Remove competing direction particles.
+piece.news-zipper.how.1	unnatural	grammar	Clarify the conveyor motion and keep the account in past tense.
+piece.news-zipper.how.2	unnatural	calque	Describe the grid in rows and columns.
+piece.news-zipper.how.3	unnatural	term	Identify the business partner and punched paper tape in the account.
+piece.news-zipper.good.1	unnatural	calque	Describe how quickly the news reaches the crowd.
+piece.news-zipper.bad.1	unnatural	grammar	Make the need for an operator unambiguous.
+piece.news-zipper.look	unnatural	grammar	Clarify the point of contact and its effect.
+piece.news-zipper.people.1	unnatural	calque	Integrate the historian attribution into the sentence.
+piece.news-zipper.people.2	wrong	meaning	Identify the partner and the newspaper that called him the inventor.
+piece.news-zipper.people.3	unnatural	consistency	Match the punched tape terminology and attribute the whole claim.
+piece.eggcrate.lead	unnatural	grammar	Bulbs sit in compartments formed by the mask.
+piece.eggcrate.how.2	wrong	meaning	Game show totals need not be cash prizes.
+piece.eggcrate.bad.1	unnatural	calque	Describe the loss of one dot per failure.
+piece.eggcrate.look	wrong	meaning	Explicitly describe the gradual rise in brightness.
+piece.eggcrate.fact	unnatural	consistency	Match the tower name and clarify that contacts switch the bulbs.
+piece.led-display.lead	unnatural	calque	Express pixel composition and outdoor readability naturally.
+piece.led-display.how.2	wrong	meaning	Full colour followed the research rather than the award.
+piece.led-display.good.2	wrong	term	These tiles are LED modules.
+piece.led-display.look	wrong	term	Identify the outdoor LED module and explain its spectrum bar.
+piece.led-display.people.2	unnatural	calque	Describe the resulting screens and the award without repeated literal sequencing.
+piece.led-display.people.3	unnatural	grammar	Complete the sentence identifying when each observation was made.
+piece.led-display.view.below.hint	error	term	The shades run along horizontal rows.
+piece.oled.how.1	unnatural	calque	State that each pixel itself emits light.
+piece.oled.how.2	unnatural	calque	Describe submillimetre panel thickness directly.
+piece.oled.bad.1	unnatural	term	Describe the persistent imprint using the trade term for burn-in.
+piece.oled.bad.2	unnatural	term	Specify degradation of the blue emitter.
+piece.oled.look	error	consistency	Use the exact room control and fix the final sentence structure.
+piece.microled.yearText	wrong	meaning	Restore the first successful emission milestone.
+piece.microled.statusNote	wrong	term	Describe modular video walls and the obstacle to small consumer displays.
+piece.microled.lead	wrong	term	Distinguish a video wall from a wall and burn-in from transient afterimages.
+piece.microled.how.2	wrong	term	Identify the product as a modular video wall.
+piece.microled.good.3	unnatural	consistency	Specify the video wall as in the product description.
+piece.microled.look	wrong	term	Use LED module terminology throughout the repair instructions.
+piece.microled.view.wall.label	unnatural	consistency	Name the video wall consistently in the view control.
+piece.microled.view.wall.hint	wrong	term	Describe how individual modules become visible up close.
+piece.microled.view.socket.hint	wrong	term	Use the LED module term for the removable panel.
+piece.microled.media.patent-1.alt	error	term	Use the electronics term for a contact pad.
+piece.quantum-dot.how.2	unnatural	term	Use colour purity terminology and describe the alternative method directly.
+piece.quantum-dot.good.1	unnatural	term	Use the standard term for colour purity.
+piece.quantum-dot.bad.1	unnatural	term	Colour purity refers to emitted light.
+piece.quantum-dot.people.3	wrong	meaning	Restore the free suspension of the particles and the proof.
+piece.quantum-dot.people.4	unnatural	calque	Use natural phrasing for the Nobel announcement and shared award.
+piece.quantum-dot.view.screen.hint	unnatural	calque	Relate the pixel to the screen without a literal possessive construction.
+piece.thin-film-el.lead	unnatural	grammar	Remove competing subjects and specify the voltage across the strips.
+piece.thin-film-el.how.1	unnatural	term	Identify the strip electrodes directly.
+piece.thin-film-el.how.2	unnatural	calque	Describe the thickness and aviation uses without literal flying digits.
+piece.thin-film-el.good.1	unnatural	calque	Describe the operating temperature range in parallel terms.
+piece.thin-film-el.good.2	unnatural	term	Specify response speed.
+piece.thin-film-el.fact	error	grammar	Atoms are deposited one layer at a time to form the film.
+piece.thin-film-el.people.1	unnatural	consistency	Match the layer-by-layer deposition explanation.
+piece.thin-film-el.view.dots.hint	unnatural	term	Use the standard term for strip electrodes.
+piece.transparent-display.lead	unnatural	calque	Describe the two optical operations directly.
+piece.transparent-display.look	error	consistency	Quote both controls and describe contrast in the displayed digits.
+piece.transparent-display.view.window.hint	unnatural	calque	Explain that the digits are formed by light on the glass.
+piece.flexible-display.origin	unnatural	grammar	Untangle the repeated genitives linking the research centre and substrate.
+piece.flexible-display.statusNote	error	grammar	Identify the screen as curved rather than the phone.
+piece.flexible-display.how.1	unnatural	grammar	Clarify the substrate and remove the dangling condition.
+piece.flexible-display.bad.1	unnatural	term	Use the specified bend radius and cycle count.
+piece.magic-lantern.how.1	unnatural	grammar	Clarify the lamp position and how the inverted slide is projected.
+piece.magic-lantern.how.2	wrong	meaning	The name refers to the show rather than the pair of lanterns.
+piece.magic-lantern.how.3	wrong	meaning	All ten sketches are on one page.
+piece.magic-lantern.look	error	consistency	Use the room control and distinguish the projected image from the glass slide.
+piece.magic-lantern.people.1	unnatural	consistency	Count the sketches as drawings rather than separate sheets.
+piece.magic-lantern.people.3	unnatural	calque	Describe publication and the claim of invention directly.
+piece.magic-lantern.view.audience.hint	error	consistency	Quote the actual control and explain the need for darkness.
+piece.magic-lantern.view.slide.hint	unnatural	grammar	The picture is painted on the slide.
+piece.eidophor.lead	unnatural	calque	Describe the ripples as formed on an oil film.
+piece.eidophor.how.1	unnatural	grammar	Remove the duplicated direction of reflection.
+piece.eidophor.good.1	unnatural	calque	Describe lamp brightness without taking brightness from a tube.
+piece.eidophor.view.screen.hint	unnatural	calque	Relate brightness to visibility in a large hall.
+piece.eidophor.media.prototype.caption	unnatural	consistency	Match the university name in the inventor credit.
+piece.eidophor.media.mission-control.alt	unnatural	grammar	Place the controllers at their consoles and describe the projected scene directly.
+piece.liquid-crystal.lead	wrong	term	The crystal rotates the direction of vibration.
+piece.liquid-crystal.how.1	wrong	meaning	Distinguish polarization rotation from a change in ray direction.
+piece.liquid-crystal.how.2	wrong	meaning	The transmission axes cross while the plates remain parallel.
+piece.liquid-crystal.how.3	unnatural	grammar	Specify one filter colour per cell and use natural response terminology.
+piece.liquid-crystal.bad.3	unnatural	term	Name the liquid crystal molecules responsible for motion blur.
+piece.liquid-crystal.people.1	wrong	term	The twisted nematic alignment is inside the cell.
+piece.liquid-crystal.view.front.hint	wrong	meaning	The visitor stands at a railing.
+piece.liquid-crystal.view.layers.hint	wrong	term	Identify the property rotated by the liquid crystal.
+piece.liquid-crystal.media.patent-1.caption	wrong	term	Use the twisted nematic cell term from the inventor credit.
+piece.camera-obscura.how.1	unnatural	calque	The spots of light combine into the image.
+piece.camera-obscura.how.2	unnatural	calque	Specify what must be balanced in choosing an aperture.
+piece.camera-obscura.how.3	unnatural	term	Use the established term for reading glasses and make sharpness explicit.
+piece.camera-obscura.look	error	consistency	Match the exhibit term and the darkening button.
+piece.camera-obscura.people.1	unnatural	grammar	Connect the origin of the school name to its founder.
+piece.camera-obscura.people.4	unnatural	consistency	Match the glasses terminology and reference to sharpness.
+piece.camera-obscura.people.5	unnatural	grammar	Untangle the stacked modifiers describing the portable tent.
+piece.camera-obscura.view.hole.hint	wrong	meaning	The disc rotates to alternate the apertures.
+piece.hidden-lcd.origin	unnatural	consistency	Match the spelling of glasses in the other entries.
+piece.hidden-lcd.statusNote	wrong	meaning	A working panel displays an image without physically moving.
+piece.hidden-lcd.how.1	wrong	term	Explain how polarization controls transmission at each dot.
+piece.hidden-lcd.how.2	wrong	term	Specify polarization direction and describe colour inversion naturally.
+piece.hidden-lcd.how.3	unnatural	consistency	Use the same glasses spelling and identify the hobbyists.
+piece.hidden-lcd.look	error	consistency	Quote the matching view controls.
+piece.hidden-lcd.view.close.hint	wrong	meaning	The filter reveals variations in polarization rather than beam direction.
+piece.switchable-glass.how.2	wrong	term	Molecules align with the electric field and the glass displays no image.
+piece.switchable-glass.good.3	unnatural	calque	Describe privacy screening directly.
+piece.switchable-glass.bad.2	unnatural	grammar	Use the transitive expression for keeping glass clear.
+piece.switchable-glass.bad.3	wrong	meaning	This refers to the absence of an image generated by the pane.
+piece.micromirror.origin	unnatural	calque	State when the first projectors appeared.
+piece.micromirror.how.1	unnatural	calque	Describe the perceived average brightness of rapid flashes.
+piece.micromirror.how.2	unnatural	term	Use single-chip projector terminology.
+piece.micromirror.bad.2	unnatural	consistency	Match the projector term and describe the visible fringe.
+piece.micromirror.look	error	consistency	Quote the lighting control and clarify the enlarged mirror array.
+piece.micromirror.media.patent-1.alt	unnatural	grammar	The plate sits above the recess in the perspective drawing.
+piece.shadow-play.lead	unnatural	calque	Describe what the audience sees without the literal relative clause.
+piece.shadow-play.how.2	unnatural	calque	Describe how distance affects shadow sharpness.
+piece.shadow-play.bad.1	unnatural	grammar	Specify which details are visible in silhouette.
+piece.shadow-play.look	error	consistency	Name the room control and clarify the blurred shadow and cutout figures.
+piece.shadow-play.people.1	unnatural	grammar	Clarify which texts survive in writing.
+piece.shadow-play.people.5	wrong	meaning	The figures are cut out in her style rather than the act itself.
+piece.lcos.how.1	wrong	term	Locate the mirror below each pixel and describe the polarization splitter.
+piece.lcos.how.2	error	grammar	Separate miniaturization from packing the pixels.
+piece.lcos.bad.1	unnatural	term	Name the polarizing beam splitter.
+piece.lcos.bad.2	unnatural	calque	Avoid the redundant verb for image retention.
+piece.lcos.bad.3	unnatural	calque	Express dependence on lamp performance naturally.
+piece.lcos.look	error	consistency	Quote the light path control.
+piece.lcos.fact	unnatural	calque	Describe the two technologies used for the first paid screenings.
+piece.lcos.view.cube.hint	wrong	term	Specify the change in polarization.
+piece.lcos.view.chip.hint	wrong	meaning	Locate the reflective surface behind the liquid crystal.
+piece.scanned-laser.lead	unnatural	calque	Describe the perceived drawing rather than the eye joining one dot.
+piece.scanned-laser.good.1	unnatural	term	Use colour purity and the visible definition of the beam.
+piece.scanned-laser.bad.2	unnatural	grammar	Express the eye protection rules and permitted exposure duration precisely.
+piece.scanned-laser.people.2	error	grammar	Keep the biography in polite Japanese.
+piece.scanning-fiber.statusNote	unnatural	consistency	Use the LCoS exhibit name and the verb for filing a patent application.
+piece.scanning-fiber.how.2	unnatural	calque	Explain how modulation creates the image along the spiral.
+piece.scanning-fiber.how.3	error	grammar	Attach the university affiliation to the researchers.
+piece.scanning-fiber.bad.2	unnatural	term	Use the electronics term for high-speed circuitry.
+piece.scanning-fiber.look	unnatural	calque	Express the slowdown as a fraction of actual speed.
+piece.scanning-fiber.people.2	unnatural	consistency	Use the patent application verb consistently.
+piece.scanning-fiber.view.picture.hint	error	grammar	Use the natural expression for coming to rest.
+piece.projection-mapping.lead	unnatural	grammar	Specify the projection target unambiguously.
+piece.projection-mapping.how.1	wrong	meaning	The picture is adapted to existing surfaces.
+piece.projection-mapping.how.2	unnatural	calque	Use a direct account of the original projection.
+piece.projection-mapping.good.2	unnatural	calque	State what limits the projection size.
+piece.projection-mapping.look	error	consistency	Use the actual room control and describe projection onto each solid.
+piece.projection-mapping.people.1	unnatural	calque	Identify the blank head as a model.
+piece.projection-mapping.people.4	unnatural	grammar	Clarify the relationship between the head and the crystal ball.
+piece.projection-mapping.view.lens.hint	wrong	meaning	The gaps remain dark rather than receiving black light.
+piece.projection-mapping.view.shapes.label	unnatural	consistency	Refer to the plaster solids as in the label.
+piece.projection-mapping.view.shapes.hint	unnatural	consistency	Match the term for the plaster solids and clarify light shaping.
+piece.grating-light-valve.people.1	unnatural	consistency	Use the full exhibit term for a grating light valve.
+piece.grating-light-valve.people.2	error	consistency	Use the display name and polite verb ending.
+piece.gyricon.how.1	wrong	meaning	Each sphere occupies its own oil-filled cavity rather than a foam bubble.
+piece.gyricon.bad.2	unnatural	term	Describe the required grid of circuits naturally.
+piece.gyricon.view.beads.hint	unnatural	consistency	Match the oil-filled cavities and class terminology for the field.
+piece.gyricon.media.patent-1.caption	unnatural	grammar	Describe the enlarged patent drawing with a complete predicate.
+piece.electrophoretic-ink.lead	unnatural	consistency	Match the classroom term for electric field.
+piece.electrophoretic-ink.how.1	unnatural	grammar	Explain which pigment particles move out of sight.
+piece.electrophoretic-ink.how.2	unnatural	calque	Describe reflected light and the refresh flash without the literal repetition.
+piece.electrophoretic-ink.bad.1	unnatural	term	Identify refresh speed as the limitation.
+piece.electrophoretic-ink.look	error	consistency	Quote the lighting control and restore the full-screen flash.
+piece.electrophoretic-ink.people.1	unnatural	consistency	Use the same names as the accompanying credit.
+piece.electrophoretic-ink.people.2	unnatural	consistency	Match transistor spelling and give the one-per-dot relationship directly.
+piece.electrophoretic-ink.view.night.hint	unnatural	calque	Describe the lack of self-emission naturally.
+piece.electrophoretic-ink.view.read.hint	wrong	meaning	The capsules change colour and the new page appears.
+piece.cholesteric-lcd.how.1	unnatural	term	Identify helical pitch as the axial distance per turn.
+piece.cholesteric-lcd.how.2	unnatural	term	Use the conventional term for a voltage pulse.
+piece.cholesteric-lcd.good.2	unnatural	consistency	Match the LCD term for polarizers.
+piece.cholesteric-lcd.look	wrong	meaning	The writing clears rather than the sheet disappearing.
+piece.cholesteric-lcd.fact	unnatural	term	Use the optics term for circular polarization handedness.
+piece.cholesteric-lcd.view.slate.hint	wrong	meaning	The pulse erases the marks across the sheet.
+piece.cholesteric-lcd.view.stroke.hint	error	consistency	Use the stylus and liquid crystal terms from the explanation.
+piece.electrowetting.statusNote	unnatural	calque	Describe demonstrated video rate and mass-market status naturally.
+piece.electrowetting.how.2	unnatural	term	Express the refresh rate and brightness comparison directly.
+piece.electrowetting.good.1	unnatural	consistency	Use the video rate wording from the explanation.
+piece.electrowetting.bad.2	unnatural	calque	Describe the voltage needed to retain the display.
+piece.electrowetting.people.1	error	grammar	Use polite verb endings throughout the patent history.
+piece.electrowetting.people.2	unnatural	consistency	Match the description of video-rate switching.
+piece.electrowetting.view.oil.label	unnatural	calque	Specify a low viewing angle rather than a low opinion.
+piece.electrowetting.view.oil.hint	unnatural	consistency	Match the low-angle view control.
+piece.interferometric-modulator.how.1	unnatural	term	Reflected light waves interfere.
+piece.interferometric-modulator.bad.1	wrong	meaning	Express a comparison with an emissive screen rather than a location.
+piece.interferometric-modulator.bad.2	unnatural	grammar	Unpack the nested quantifiers and identify the movable mirrors.
+piece.interferometric-modulator.view.gaps.hint	error	grammar	Identify the mirror as the part pulled to the glass.
+piece.interferometric-modulator.media.patent-1.caption	unnatural	calque	Clarify the separation and voltage between the membrane and base.
+piece.electrochromic.statusNote	wrong	meaning	The windows need not dim automatically.
+piece.electrochromic.how.2	wrong	meaning	The active material is printed rather than a chemical reaction.
+piece.electrochromic.bad.2	unnatural	calque	Describe the fixed pattern limitation in display terms.
+piece.electrochromic.fact	unnatural	term	Name the electrochemical properties of the film.
+piece.electrochromic.people.2	error	grammar	Restore polite endings and fix the material particle in the comparison.
+piece.photochromic-paint.statusNote	error	grammar	Use the polite past tense for the prototype announcement.
+piece.photochromic-paint.lead	error	grammar	Use a polite verb in the lead.
+piece.photochromic-paint.how.1	error	grammar	Use polite endings for both sentences about projection.
+piece.photochromic-paint.how.2	error	grammar	Use polite verbs for both fading and redrawing.
+piece.photochromic-paint.look	error	grammar	Address the visitor politely in the viewing instructions.
+piece.photochromic-paint.people.1	error	grammar	Keep the research credit in polite Japanese.
+piece.photochromic-paint.view.paint.hint	error	grammar	Use the polite ending for the viewing explanation.
+piece.lancework.how.1	unnatural	term	Express a steady flame and fastening to the cane accurately.
+piece.lancework.how.2	unnatural	calque	Describe ignition across the frame and its single use.
+piece.lancework.how.3	unnatural	calque	Describe what the increasingly large set pieces depicted.
+piece.lancework.good.1	error	grammar	Make clear that everyone in the crowd can see.
+piece.lancework.look	error	consistency	Use the actual control and identify what travels along the fuse.
+piece.lancework.people.1	unnatural	grammar	Specify what the family company continued.
+piece.lancework.people.2	unnatural	calque	Express the family business and date attribution naturally.
+piece.lancework.view.night.hint	wrong	meaning	Restore the position above the town and the original length unit.
+piece.lancework.view.lances.hint	wrong	meaning	A lance contains coloured firework composition and is pinned to the cane.
+piece.illusion-transmitter.statusNote	unnatural	term	Use the usual Japanese designation for SPIE.
+piece.illusion-transmitter.lead	unnatural	calque	Use the optical expression for forming an image in air.
+piece.illusion-transmitter.how.1	unnatural	calque	Describe the apparent position in a plane mirror directly.
+piece.illusion-transmitter.how.2	unnatural	consistency	Use the same optical description for the second mirror.
+piece.illusion-transmitter.look	error	consistency	Use the room control and describe the bulb and image positions naturally.
+piece.illusion-transmitter.people.1	wrong	meaning	Specify the university cohort and use the Japanese name for Lemelson-MIT.
+piece.illusion-transmitter.view.mirror.hint	unnatural	consistency	Use the same image formation verb as in the lead.
+piece.fog-screen.statusNote	unnatural	grammar	Clarify the stage entrance use.
+piece.fog-screen.how.1	unnatural	term	Use the technical term for dry fog and clarify the air layers.
+piece.fog-screen.look	error	consistency	Quote the actual room control.
+piece.fog-screen.fact	unnatural	calque	Describe the image re-forming behind the person.
+piece.fog-screen.people.1	unnatural	consistency	Match the names of the inventor and Lemelson-MIT across entries.
+piece.fog-screen.view.projector.label	unnatural	consistency	Match the projector name in the exhibit description.
+piece.fog-screen.view.projector.hint	unnatural	consistency	Match the projector term in the view control.
+piece.fog-screen.view.fog.hint	unnatural	calque	Describe image distortion without the textile metaphor.
+piece.fog-screen.view.slot.label	unnatural	term	Identify the fog outlet bar in Japanese.
+piece.peppers-ghost.how.2	unnatural	calque	Remove the redundant expression for video screen.
+piece.peppers-ghost.good.3	unnatural	calque	Use the stage expression for appearing alongside actors and scenery.
+piece.peppers-ghost.bad.2	unnatural	calque	State the need to control the audience sightlines naturally.
+piece.peppers-ghost.look	unnatural	calque	Identify the actual person below the glass without a literal phrase.
+piece.peppers-ghost.view.pit.hint	unnatural	grammar	Unpack the location beneath the stage apron.
+piece.peppers-ghost.media.stage-1865.caption	wrong	meaning	White refers to the clothing.
+piece.persistence-of-vision.origin	unnatural	calque	Identify the visual effect and rotating picture discs naturally.
+piece.persistence-of-vision.how.1	wrong	meaning	The points cover the swept disc rather than just its perimeter.
+piece.persistence-of-vision.how.2	unnatural	calque	Explain why the apparent disc is transparent.
+piece.persistence-of-vision.fact	wrong	meaning	The sensation that persists is visual.
+piece.persistence-of-vision.people.1	unnatural	consistency	Use the same disc term and name the Oxford museum in Japanese.
+piece.persistence-of-vision.view.spin.label	error	consistency	Use the same high-speed viewing label as the other rotating display.
+piece.persistence-of-vision.view.spin.hint	error	grammar	Replace the malformed description of the apparent disc.
+piece.persistence-of-vision.view.bar.hint	unnatural	calque	Describe what the viewer sees at sustained low speed.
+piece.swept-volume.lead	wrong	meaning	Restore the timing of illumination at each point.
+piece.swept-volume.how.1	unnatural	calque	Describe projection of successive cross sections in idiomatic Japanese.
+piece.swept-volume.how.2	unnatural	term	Addressing means individual control of points.
+piece.swept-volume.view.dome.hint	unnatural	calque	Remove the repetition in the movement instruction.
+piece.swept-volume.view.speed.hint	unnatural	calque	Describe the barely perceptible blur in natural Japanese.
+piece.swept-volume.media.patent-1.caption	unnatural	calque	Specify the projected image and depth coordinate.
+piece.static-volume.origin	wrong	meaning	Other elements are added to the glass and it emits light at the beam crossing.
+piece.static-volume.lead	unnatural	calque	Describe a selectable position in space without piled causatives.
+piece.static-volume.how.2	wrong	meaning	Moving the intersection draws a three-dimensional picture.
+piece.static-volume.bad.2	unnatural	term	Use the Japanese term for volumetric displays.
+piece.static-volume.look	wrong	meaning	The illuminated position changes while the sheets stay still.
+piece.static-volume.fact	unnatural	calque	Describe the target price naturally.
+piece.static-volume.view.sheets.hint	unnatural	calque	Each sheet receives the corresponding slice.
+piece.static-volume.view.speed.hint	unnatural	calque	Describe perception of the entire knot directly.
+piece.optical-trap.lead	unnatural	calque	Use a neutral description of optical trapping and movement.
+piece.optical-trap.how.2	unnatural	consistency	Use the same neutral motion verb and describe the visible trajectory.
+piece.optical-trap.good.1	error	grammar	Remove competing location phrases.
+piece.optical-trap.bad.2	unnatural	calque	Describe the operational failure in a draught.
+piece.optical-trap.look	error	consistency	Quote the actual darkening control.
+piece.optical-trap.view.speck.hint	unnatural	consistency	Use the same neutral trapping terminology as the lead.
+piece.acoustic-levitation.how.1	unnatural	calque	Describe how changing emission timing moves the acoustic trap.
+piece.acoustic-levitation.good.2	unnatural	calque	Describe the three functions in technical Japanese.
+piece.acoustic-levitation.look	wrong	meaning	The visible trail covers the most recent fraction of a second.
+piece.acoustic-levitation.fact	unnatural	calque	Describe the tactile response to gestures naturally.
+piece.acoustic-levitation.view.bead.hint	unnatural	consistency	Match the two-dimensional speaker arrays in the explanation.
+piece.laser-plasma.how.1	unnatural	calque	Identify the focus as the only place with sufficient intensity.
+piece.laser-plasma.bad.2	unnatural	term	Use precise wording for the eye hazard from unintended reflections.
+piece.laser-plasma.people.1	error	grammar	He led the development rather than a version.
+piece.laser-plasma.view.points.hint	unnatural	calque	Describe the brief emission and afterimage directly.
+piece.aerial-imaging-plate.look	unnatural	term	Use the viewing angle term from the control.
+piece.stereoscope.lead	unnatural	calque	Describe two flat photographs as images for the two eyes.
+piece.stereoscope.how.2	wrong	meaning	The coloured filters are for viewing the print and each eye has its intended view.
+piece.stereoscope.good.1	unnatural	calque	Use idiomatic wording for convincing depth.
+piece.stereoscope.bad.3	error	grammar	Correct the direction of movement around an object.
+piece.stereoscope.look	unnatural	calque	Explain the simulated parallax and the colour method directly.
+piece.stereoscope.people.2	unnatural	consistency	Match the spelling of glasses throughout the exhibit.
+piece.stereoscope.people.3	wrong	meaning	The device was an accessory used by photographers.
+piece.stereoscope.view.card.hint	wrong	meaning	Specify the separation of the two camera positions.
+piece.stereoscope.media.patent-1.caption	unnatural	calque	Refer to left and right images without personifying the eyes.
+piece.stereo-glasses.name	wrong	meaning	The glasses separate the views for both eyes.
+piece.stereo-glasses.statusNote	unnatural	consistency	Match the control terminology for glasses and cyan.
+piece.stereo-glasses.lead	unnatural	calque	Describe separate views on a shared screen in natural Japanese.
+piece.stereo-glasses.how.1	unnatural	calque	Explain the two views and filtering with the established colour terms.
+piece.stereo-glasses.how.2	wrong	term	Distinguish the perpendicular polarization axes from the orientation of the lenses.
+piece.stereo-glasses.how.3	unnatural	calque	Clarify the use of two colours for separate views.
+piece.stereo-glasses.good.2	unnatural	consistency	Match the class term for red and cyan glasses.
+piece.stereo-glasses.good.3	unnatural	consistency	Match the polarized glasses spelling.
+piece.stereo-glasses.bad.1	error	grammar	State the upper bound on light reaching each eye clearly.
+piece.stereo-glasses.bad.2	unnatural	consistency	Match the class term for red and cyan glasses.
+piece.stereo-glasses.bad.3	unnatural	consistency	Match the shutter glasses spelling.
+piece.stereo-glasses.look	error	consistency	Quote the exact seating and 3D glasses controls.
+piece.stereo-glasses.people.1	wrong	meaning	Restore both pictures and explain the separate views.
+piece.stereo-glasses.view.front.hint	unnatural	consistency	Match the glasses spelling and complete the sequence.
+piece.stereo-glasses.view.table.label	unnatural	consistency	Match the glasses spelling in the control.
+piece.stereo-glasses.view.table.hint	wrong	term	The lenses clear rather than emit light.
+piece.parallax-barrier.lead	unnatural	consistency	Use the slit term in the close-up button and specify pixel columns.
+piece.parallax-barrier.how.1	unnatural	consistency	Use the same slit and mask terminology throughout.
+piece.parallax-barrier.how.2	unnatural	calque	Explain switching off the barrier without implying cutting the material.
+piece.parallax-barrier.good.1	unnatural	calque	Identify the mask as the simple addition.
+piece.parallax-barrier.good.2	unnatural	consistency	Describe disabling the same barrier.
+piece.parallax-barrier.bad.2	unnatural	calque	Specify both viewer count and viewing position.
+piece.parallax-barrier.look	unnatural	consistency	Use the slit term and explain the model geometry directly.
+piece.parallax-barrier.fact	unnatural	calque	Attribute the origin of the idea without literal backtracking.
+piece.parallax-barrier.people.3	unnatural	grammar	Separate the cinema application from the inventor attribution.
+piece.parallax-barrier.view.spot.hint	unnatural	consistency	Use the term in the slit view button.
+piece.parallax-barrier.media.patent-2.alt	wrong	meaning	Two flights of steps need not be two individual seating tiers.
+piece.lenticular.how.1	unnatural	consistency	Connect the raised ridges to their optical function.
+piece.lenticular.how.2	unnatural	consistency	Use the name of the parallax barrier.
+piece.lenticular.good.2	unnatural	consistency	Use the same barrier term as in the comparison.
+piece.lenticular.bad.1	unnatural	term	The shared resource is spatial resolution.
+piece.lenticular.bad.2	unnatural	calque	Describe the visible discontinuity between viewing zones.
+piece.lenticular.bad.3	unnatural	calque	State the viewing distance restriction naturally.
+piece.lenticular.look	unnatural	calque	Describe nine views of an eye without assigning viewpoints to printing.
+piece.lenticular.fact	unnatural	calque	Explain the separate recording strips for each colour.
+piece.lenticular.view.ribs.hint	unnatural	consistency	Describe the strips under each ridge with the established term.
+piece.integral-imaging.how.1	unnatural	calque	Explain reconstruction of light rays directly.
+piece.integral-imaging.bad.1	unnatural	calque	Describe the pixel burden without calling an image humble.
+piece.integral-imaging.bad.3	wrong	meaning	The view changes in discrete steps rather than gradually.
+piece.integral-imaging.look	unnatural	calque	Describe incremental relative motion naturally.
+piece.integral-imaging.fact	unnatural	calque	Refer to the camera as an application of the technique.
+piece.integral-imaging.view.round.hint	unnatural	consistency	Match the incremental motion in the instructions.
+piece.integral-imaging.view.lenses.hint	unnatural	calque	Describe the part visible through each lens without a literal possessive.
+piece.holography.lead	unnatural	term	Use the exhibit term for interference fringes.
+piece.holography.how.3	unnatural	term	Specify recording through the full emulsion depth.
+piece.holography.bad.1	wrong	term	The dimension comparable to a pixel is the wavelength.
+piece.holography.look	wrong	meaning	Describe the intended illumination angle and smooth change in viewpoint.
+piece.holography.fact	unnatural	term	Use the optics terms for noise and reconstruction.
+piece.holography.people.1	unnatural	calque	Attribute the invention to the award citation naturally.
+piece.holography.people.3	unnatural	consistency	Use the same emulsion depth wording as in the method description.
+piece.holography.people.8	wrong	meaning	The group need not have had only two members.
+piece.holography.view.plate.hint	error	consistency	Use the room lighting control.
+piece.reflection-hologram.how.1	unnatural	term	Explain counterpropagation and the recorded curved surfaces naturally.
+piece.reflection-hologram.how.2	wrong	term	The reflected waves are in phase for one colour.
+piece.reflection-hologram.how.4	unnatural	grammar	Make the two historical attributions unambiguous.
+piece.reflection-hologram.good.1	unnatural	consistency	Match the spelling of glasses in the hall.
+piece.reflection-hologram.bad.1	unnatural	term	Describe the incidence angle rather than the lamp standing near an angle.
+piece.reflection-hologram.bad.2	unnatural	term	Use the holography term for reconstructing the image.
+piece.reflection-hologram.look	unnatural	consistency	Use the correct illumination angle from the limitation and specify white light.
+piece.reflection-hologram.people.2	unnatural	grammar	Place the source before the sensitivity claim.
+piece.reflection-hologram.people.4	wrong	meaning	The paper reports a recording made with the laser.
+piece.reflection-hologram.view.round.hint	wrong	term	The absence of grain refers to laser speckle.
+piece.reflection-hologram.view.layers.hint	wrong	number	The scale is thousands rather than tens of thousands.
+piece.reflection-hologram.media.patent-1.caption	unnatural	term	Name the emulsion cross sections and interference fringes.
+piece.reflection-hologram.media.patent-1.alt	error	grammar	Use polite endings for both diagrams.
+piece.head-mounted.how.1	unnatural	grammar	Describe comfortable viewing distance without an awkward object construction.
+piece.head-mounted.bad.1	unnatural	calque	Express the need to wear the device on the face.
+piece.head-mounted.bad.2	unnatural	term	Describe the mismatch between focus and convergence clearly.
+piece.head-mounted.look	unnatural	calque	Remove the repeated literal description of seeing.
+piece.head-mounted.people.2	unnatural	consistency	Use the conventional university name distinguishing it from the Seattle institution.
+piece.head-mounted.view.kit.hint	unnatural	calque	Identify the screen behind the lens without personifying the lens.
+piece.head-mounted.media.patent-1.caption	unnatural	term	Use the television picture tube term.
+piece.retinal-display.origin	unnatural	calque	Express the two milestones in the origin line directly.
+piece.retinal-display.how.2	unnatural	calque	Clarify why eliminating the panel allows miniaturization.
+piece.retinal-display.bad.2	unnatural	term	Identify laser output explicitly in the eye safety warning.
+piece.retinal-display.look	unnatural	grammar	Describe the cutaway and line-by-line scan in natural Japanese.
+piece.retinal-display.fact	unnatural	term	Use the normal term for a desktop monitor.
+piece.retinal-display.people.1	wrong	meaning	The application lists the inventor without implying multiple inventors.
+piece.retinal-display.media.patent-2.caption	unnatural	term	Use the technical name for a raster.
+piece.cave.origin	unnatural	consistency	Use the laboratory name in Japanese alongside its university.
+piece.cave.statusNote	wrong	term	Use the established terms for flat panels and LED modules.
+piece.cave.lead	unnatural	calque	Describe the tracked visitor and separate views for each eye.
+piece.cave.how.2	wrong	meaning	The shutters alternately block the view rather than closing the eyes.
+piece.cave.how.3	unnatural	calque	Clarify who sees the geometrically correct view.
+piece.cave.how.4	unnatural	grammar	Untangle the description of a widely replicated projection system.
+piece.cave.bad.1	unnatural	consistency	Match the explanation of the correct viewing position.
+piece.cave.bad.2	error	grammar	Separate the continuing space requirement from the historical hardware requirement.
+piece.cave.people.1	unnatural	grammar	Clarify the shared authorship of the papers.
+piece.cave.people.2	unnatural	term	Use the conventional expression for a doctoral research topic.
+piece.cave.people.3	unnatural	consistency	Match the laboratory name in the CAVE origin.
+piece.cave.people.4	unnatural	calque	Express the retrospective attribution naturally.
+piece.cave.view.behind.hint	unnatural	calque	Describe projection via the mirror without throwing a picture.
+piece.head-up.lead	unnatural	calque	Explain the apparent overlay on the outside view.
+piece.head-up.how.1	unnatural	grammar	Remove duplicated direction words.
+piece.head-up.bad.2	unnatural	term	Describe the limited field of view in display terminology.
+piece.head-up.look	unnatural	consistency	Match the projector term and identify the combiner position.
+piece.head-up.fact	unnatural	calque	Use the standard expression for fast low-level flight.
+piece.head-up.people.1	unnatural	calque	Use the verb for developing a system.
+piece.head-up.view.lens.hint	unnatural	term	Describe collimation of light from each symbol.
+tour.women.braille-display.text.1	unnatural	calque	Use natural spoken wording for the braille time display.
+tour.women.braille-display.text.2	wrong	meaning	Restore the freely moving end of the reed and remove a stray space.
+tour.women.ferrofluid-display.text.1	unnatural	consistency	Describe the lateral movement along rows consistently.
+tour.women.ferrofluid-display.text.2	error	consistency	Use the installation title from the artists’ biographies.
+tour.women.ferrofluid-display.text.3	unnatural	grammar	Make clear whose name is absent from the patents.
+tour.women.cathode-ray-tube.text.2	wrong	meaning	Restore the claim about early faces and use the all-electronic label term.
+tour.women.cathode-ray-tube.text.3	unnatural	consistency	Match the video wall term in the next stop.
+tour.women.microled.text.1	wrong	term	Identify the removable square LED modules as on the label.
+tour.women.microled.text.2	unnatural	calque	Restore the team affiliation and make the scale easy to hear.
+tour.women.microled.text.3	unnatural	calque	Make the spoken transition to the next exhibit idiomatic.
+tour.women.quantum-dot.text.2	unnatural	grammar	Restore the object of the conversion and clarify first authorship.
+tour.women.quantum-dot.text.3	unnatural	consistency	Match the video wall term and identify the flame as the light source.
+tour.women.shadow-play.text.1	unnatural	consistency	Use the same puppet term as the label and following paragraph.
+tour.women.shadow-play.text.2	unnatural	calque	Describe the second act as performed on the cloth.
+tour.women.shadow-play.text.3	unnatural	calque	Remove the literal repetition in the spoken transition.
+tour.women.scanned-laser.text.1	unnatural	calque	Describe the moving spot as the viewer perceives it.
+tour.women.projection-mapping.text.1	error	consistency	Quote the lighting button and make the mapping explanation natural aloud.
+tour.women.projection-mapping.text.2	unnatural	calque	Describe the model head and projected face without literal lending.
+tour.women.projection-mapping.text.3	error	consistency	Name the actual control for restoring daylight.
+tour.women.electrophoretic-ink.text.1	wrong	meaning	Power is unnecessary between refreshes rather than during them.
+tour.women.electrophoretic-ink.text.2	unnatural	consistency	Match the transistor spelling and clarify the count aloud.
+tour.women.electrophoretic-ink.text.3	unnatural	calque	Specify refresh speed for a listener.
+tour.women.electrowetting.text.2	unnatural	calque	Describe the naming credit and video rate in spoken Japanese.
+tour.women.electrochromic.text.1	unnatural	calque	Use the ordinary wording for minutes on a clock and remove a stray space.
+tour.women.electrochromic.text.2	error	grammar	Clarify what is stacked one molecular layer at a time.
+tour.women.electrochromic.text.3	unnatural	calque	Use an idiomatic spoken direction within the same hall.
+tour.women.photochromic-paint.text.2	unnatural	grammar	Clarify that ordinary room light reveals writing made by the projector.
+tour.women.illusion-transmitter.text.1	wrong	meaning	Restore the suspended bulb and the sequence of the two images going dark.
+tour.women.illusion-transmitter.text.2	unnatural	calque	Make the callback to the dinner question natural to hear.
+tour.women.illusion-transmitter.text.3	unnatural	calque	Use an idiomatic transition and describe the volume occupied.
+tour.women.static-volume.text.1	unnatural	consistency	Match the account of the stacked sheets and the transition.
+tour.women.static-volume.text.2	unnatural	calque	Use the first-author term already introduced in the tour.
+tour.women.static-volume.text.3	unnatural	grammar	Give the repeated drawing verbs an explicit object for listeners.
+tour.women.holography.text.1	unnatural	consistency	Match the interference term and describe the reconstructed waves clearly.
+tour.women.holography.text.2	unnatural	consistency	Use the holographic video display term in the Jepsen credit.
+tour.women.reflection-hologram.text.1	error	consistency	Avoid addressing the listener by pronoun and clarify lamp position.
+tour.women.reflection-hologram.text.2	unnatural	grammar	Move the attribution before the sensitivity claim for spoken clarity.
+tour.women.cave.title	unnatural	calque	Describe the single tracked viewpoint naturally.
+tour.women.cave.text.1	error	consistency	Quote the actual close-view command and clarify tracking.
+tour.women.cave.text.2	unnatural	calque	Make the differences between source accounts clear in speech.
+tour.women.cave.text.3	unnatural	calque	The headset screens move with the head.
+tour.women.end.text.2	error	grammar	Avoid repeating the counter for people.
+tour.women.end.text.3	unnatural	calque	Use natural spoken wording for the displays passed during the tour.
+tour.black.lead	error	grammar	Supply the counter for exhibits.
+tour.black.start.text.1	error	grammar	Use the same exhibit counter in the spoken introduction.
+tour.black.start.text.2	unnatural	calque	Describe the essential part without an ambiguous pronoun.
+tour.black.cathode-ray-tube.text.2	wrong	meaning	Putting the tube to work means finding applications for it.
+tour.black.numitron.text.1	unnatural	consistency	Match the seven-bar arrangement in the Numitron label.
+tour.black.numitron.text.2	unnatural	grammar	Simplify the nested manufacturing description for listeners.
+tour.black.numitron.text.3	wrong	meaning	The filament emits light.
+tour.black.field-emission.text.2	unnatural	consistency	Use the label terms for electron sources and individually switched emitters.
+tour.black.field-emission.text.3	error	consistency	Use the hall number format from the tour.
+tour.black.projection-mapping.text.1	error	consistency	Name the actual lighting control.
+tour.black.projection-mapping.text.2	unnatural	calque	Clarify the significance of the date and the patent attribution.
+tour.black.projection-mapping.text.3	error	grammar	Repair the awkward disjunction in the spoken recap.
+tour.black.electrochromic.text.1	unnatural	calque	Clarify that the bars form the minute digits.
+tour.black.electrochromic.text.2	error	grammar	Remove doubled object particles and align the molecular layer explanation.
+tour.black.electrochromic.text.3	unnatural	calque	Make the transition to an aerial image clear.
+tour.black.illusion-transmitter.title	unnatural	consistency	Use the same term for an image floating in air.
+tour.black.illusion-transmitter.text.1	unnatural	consistency	Match the label and state the delayed disappearance directly.
+tour.black.illusion-transmitter.text.2	unnatural	calque	Describe the focus of the stop in spoken Japanese.
+tour.black.stereoscope.text.1	unnatural	consistency	Use the same colour explanation as on the stereoscope label.
+tour.black.stereoscope.text.2	unnatural	calque	Clarify the two forms of evidence and match the spelling of glasses.
+tour.black.stereoscope.text.3	unnatural	calque	Use the same natural transition within a hall.
+tour.black.lenticular.text.1	unnatural	consistency	Match the label description of the nine printed views.
+tour.black.lenticular.text.2	unnatural	consistency	Carry the callback about evidence through the artist’s work.
+tour.black.head-mounted.text.1	unnatural	consistency	Match the label explanation of the headset view.
+tour.black.head-mounted.text.2	unnatural	consistency	Use the same university name as in the exhibit credit.
+tour.black.end.text.2	unnatural	calque	State the documentary basis for inclusion in natural spoken Japanese.
+person.kenyon-taylor.about.3	unnatural	grammar	State how the two inventors are listed on the patent.
+person.ferdinand-braun.about.2	unnatural	consistency	Use the same joint award wording as in the Nobel credits.
+person.robert-h-anderson.about.2	error	grammar	Repair the two competing objects in the description of capturing a transient signal.
+person.donald-bitzer.about.2	unnatural	calque	Use natural research wording for Willson’s assignment.
+person.gene-slottow.about.3	error	grammar	Use the proper expression for retiring from a faculty position.
+person.robert-willson.about.2	unnatural	calque	Describe the research assignment without repeating display as a verb and noun.
+person.robert-willson.about.3	unnatural	consistency	Use the same joint award construction as in the other biographies.
+person.nicholas-sheridon.about.2	unnatural	calque	Describe the charged black hemisphere and response to the field clearly.
+person.fritz-fischer.about.1	error	term	A university chair is a professorial position.
+person.fritz-fischer.about.2	unnatural	grammar	Attach the publication year to the account instead of the author.
+person.joseph-ostoja-kotkowski.about.3	error	grammar	Identify the returning artist as the subject of the opening clause.
+person.joseph-plateau.about.2	unnatural	calque	Describe the illusion and use the Japanese museum group name.
+person.gino-valle.about.2	unnatural	consistency	Match the Solari company name in the exhibit.
+person.gino-valle.about.3	unnatural	grammar	Clarify the lettering credit and who earned a second award.
+person.paul-nipkow.about.3	unnatural	grammar	Describe the first broadcaster to offer regular television service.
+person.john-logie-baird.about.1	unnatural	consistency	Match the museum group name and use a Japanese name for the college.
+person.john-logie-baird.about.3	unnatural	calque	State the comparative trial and eventual abandonment without tautology.
+person.daniel-rozin.about.3	error	grammar	Use the correct expression for one afternoon and repair the movement construction.
+person.daniel-leithinger.about.2	unnatural	term	Describe the physical rendering of 3D content and identify the paper.
+person.daniel-leithinger.about.4	unnatural	consistency	Use the established spelling of glasses.
+person.sean-follmer.about.2	unnatural	consistency	Match the physical rendering description in Leithinger’s biography.
+person.hiroshi-ishii.about.2	unnatural	calque	Describe tangible manipulation without repeating the abstract noun.
+person.hiroshi-ishii.about.3	error	grammar	Specify election to membership in the academy.
+person.oleg-tretiakoff.about.1	unnatural	calque	Describe the inventors’ residence and the bending piezoelectric strips.
+person.oleg-tretiakoff.about.3	unnatural	grammar	Remove the ambiguous sequence of possessive phrases.
+person.oleg-tretiakoff.about.4	unnatural	grammar	Clarify the priority claim and the effect of the cost of books.
+person.andree-tretiakoff.about.1	error	grammar	Match the other inventor’s account and clarify the six rods per cell.
+person.andree-tretiakoff.about.4	unnatural	consistency	Use the same priority and access statement as in Oleg’s biography.
+person.klaus-peter-schonherr.about.1	unnatural	grammar	Clarify the collector source and patent status.
+person.klaus-peter-schonherr.about.2	unnatural	term	Describe the eight-dot cell and character set directly.
+person.james-bryce.about.3	unnatural	consistency	Match the punched tape term and clarify what Bryce began.
+person.horst-hortner.about.3	unnatural	term	Use the technical term for drone swarm flight.
+person.philo-farnsworth.about.1	unnatural	calque	Describe leaving university for financial reasons naturally.
+person.philo-farnsworth.about.2	unnatural	consistency	Use the same address as on the exhibit label.
+person.elma-farnsworth.about.2	unnatural	calque	Clarify the equal contributions and the effort to secure recognition.
+person.marie-van-brittan-brown.about.1	unnatural	calque	Use the idiomatic expression for fearing for one’s safety.
+person.marie-van-brittan-brown.about.4	unnatural	consistency	Localize the committee name and express the citation count naturally.
+person.mark-dean.about.1	error	grammar	A student receives a scholarship through a program.
+person.mark-dean.about.2	unnatural	calque	Identify the inductees without repeating the Hall of Fame name.
+person.guillermo-gonzalez-camarena.about.1	unnatural	consistency	Use the Japanese name of the engineering school.
+person.guillermo-gonzalez-camarena.about.4	unnatural	calque	Express the inclusion of the initials in the station name naturally.
+person.a-frankenstein.about.2	unnatural	grammar	Explain the alternative spelling of the same applicant’s name.
+person.w-von-jaworski.about.2	error	grammar	Remove the duplicated object particle.
+person.peter-goldmark.about.2	unnatural	term	Describe closed-circuit television and the return transmission.
+person.peter-goldmark.about.3	unnatural	consistency	Use the conventional Japanese name of the broadcasting museum.
+person.andrew-haeff.about.2	unnatural	calque	Name the naval laboratory and describe the tube design directly.
+person.andrew-haeff.about.3	wrong	meaning	Director of research is a research leadership role without a specified laboratory.
+person.david-hagelbarger.about.2	unnatural	consistency	Match the Haydu brothers’ name in the Nixie label.
+person.tadashi-nakamura.about.4	wrong	meaning	Taiki in Mie is 大紀町 while 多気町 is Taki.
+person.lewis-latimer.about.1	unnatural	calque	Describe the parents’ escape from enslavement idiomatically.
+person.lewis-latimer.about.2	unnatural	grammar	Attach the year to the patent application in natural Japanese order.
+person.lewis-latimer.about.3	unnatural	term	Identify the managerial role under Maxim without implying hotel management.
+person.tsutae-shinoda.about.2	error	grammar	Describe the location of the ribs as a feature of the design.
+person.tsutae-shinoda.about.3	unnatural	calque	Explain how the structure facilitated larger higher-resolution panels.
+person.charles-spindt.about.2	unnatural	consistency	Use the conference name in Japanese and separate the technical description.
+person.charles-spindt.about.3	unnatural	calque	Identify the date as the one in the institute’s history.
+person.kenneth-shoulders.about.2	unnatural	consistency	Use the exhibit term for the Spindt cathode array.
+person.louis-heynick.about.3	unnatural	grammar	Separate the institute renaming from the subject of the review.
+person.akintunde-akinwande.about.2	error	term	Use the standard Japanese compound name for gallium arsenide.
+person.howard-borden.about.2	unnatural	calque	Describe the engineering career and store growth in natural Japanese.
+person.howard-borden.about.3	wrong	meaning	They managed a display division rather than maintaining individual devices.
+person.howard-borden.about.4	unnatural	calque	Clarify the laboratory credit without stacking possessives.
+person.gerald-pighini.about.2	wrong	term	Use the semiconductor compound name and specify management of the division.
+person.gerald-pighini.about.3	wrong	term	Match the Japanese name for gallium arsenide phosphide.
+person.steven-van-slyke.about.1	error	grammar	Kodak was the employer rather than the job.
+person.steven-van-slyke.about.2	unnatural	term	Use the research terms for a compound library and basic research.
+person.steven-van-slyke.about.3	unnatural	calque	Describe the move into process engineering and the licensing work.
+person.hongxing-jiang.about.2	unnatural	grammar	Identify the observers before introducing their account.
+person.hongxing-jiang.about.3	unnatural	grammar	State what the CV dates to 2009.
+person.hongxing-jiang.about.4	unnatural	consistency	Use the alliance’s Japanese name and state the award citation naturally.
+person.jingyu-lin.about.2	unnatural	consistency	Match the account of the blue emission in Jiang’s biography.
+person.vicki-colvin.about.1	wrong	meaning	Remove the ambiguous university reference after the Louisiana State attribution.
+person.vicki-colvin.about.2	unnatural	calque	Describe the device made by the three researchers.
+person.m-c-schlamp.about.2	unnatural	grammar	Clarify the diode description and give the emitting device the correct subject.
+person.m-c-schlamp.about.3	unnatural	term	Describe the diode emission range rather than a temporal colour change.
+person.paul-alivisatos.about.3	unnatural	consistency	Match the wording for publication of the diode design.
+person.aleksey-yekimov.about.2	error	grammar	Correct the complement of the verb for identifying a cause.
+person.aleksey-yekimov.about.3	unnatural	consistency	Match the other joint Nobel award credits.
+person.louis-brus.about.1	unnatural	consistency	Match the Japanese name of the US Naval Research Laboratory.
+person.louis-brus.about.3	unnatural	consistency	Match the other joint Nobel award credits.
+person.moungi-bawendi.about.2	unnatural	term	Distinguish a named professorship from the name of a person.
+person.moungi-bawendi.about.3	unnatural	term	Use the terminology for quantum dot emission efficiency and blinking.
+person.xiaogang-peng.about.1	unnatural	term	Use the established core-shell term and publication construction.
+person.xiaogang-peng.about.3	unnatural	consistency	Match the diode publication wording and specify emission colour.
+person.yizheng-jin.about.2	unnatural	consistency	Match the corresponding red diode research credit.
+person.tuomo-suntola.about.2	wrong	meaning	Commercial production began later rather than continuing.
+person.dawon-kahng.about.3	unnatural	calque	Remove the literal repetition of induction into the Hall of Fame.
+person.ibn-al-haytham.about.3	unnatural	calque	Avoid a tautological description of manuscript copying.
+person.gemma-frisius.about.1	wrong	meaning	Practising medicine need not mean opening a private practice.
+person.gemma-frisius.about.3	wrong	term	A cross staff measures angles and is not a right-angle tool.
+person.johannes-kepler.about.2	error	grammar	Use the idiomatic verb for joining a scholar.
+person.ibn-daniyal.about.3	unnatural	calque	Describe the dynasty’s seat of rule naturally.
+person.francois-dominique-seraphin.about.1	wrong	meaning	The scenery changes during the shadow show.
+person.francois-dominique-seraphin.about.2	unnatural	calque	Describe the mixed programme as a deliberate combination.
+person.lotte-reiniger.about.1	wrong	meaning	She tried acting rather than merely intending to study it.
+person.lotte-reiniger.about.3	error	grammar	Clarify who cut the limbs and how the figures were moved.
+person.lotte-reiniger.about.4	unnatural	calque	Describe the stacked planes of the multiplane technique.
+person.kara-walker.about.2	unnatural	grammar	Repair the coordination of the clauses modifying psychological injury.
+person.james-fergason.about.2	unnatural	consistency	Match twisted nematic terminology while retaining both dates.
+person.george-heilmeier.about.3	unnatural	grammar	Use a clause for the disputed date of appointment.
+person.george-heilmeier.about.4	error	grammar	Use the proper award construction for a prize category.
+person.sivaramakrishna-chandrasekhar.about.1	unnatural	calque	Describe the establishment of the physics department naturally.
+person.sivaramakrishna-chandrasekhar.about.3	wrong	meaning	The research concerned disc-shaped molecules rather than physical discs.
+person.b-k-sadashiva.about.1	unnatural	calque	Avoid describing a career as something one spends.
+person.b-k-sadashiva.about.3	unnatural	grammar	Use the journal publication construction instead of writing in a journal.
+person.k-a-suresh.about.2	unnatural	term	Name the disc-shaped molecules studied by diffraction.
+person.mohamed-atalla.about.2	unnatural	term	Clarify that the effect of surface states was suppressed.
+person.mohamed-atalla.about.4	unnatural	calque	Avoid repeating the institution name as the acting subject.
+person.larry-hornbeck.about.2	unnatural	term	Use the established deformable mirror term.
+person.larry-hornbeck.about.3	unnatural	calque	Express the university patent count naturally.
+person.larry-hornbeck.about.4	unnatural	calque	Avoid giving the same Academy Award twice in succession.
+person.elsa-garmire.about.1	unnatural	consistency	Use the same SPIE name and clarify graduate supervision.
+person.elsa-garmire.about.2	unnatural	term	Use the Japanese term for the electrical engineering building.
+person.ivan-dryer.about.2	unnatural	grammar	Clarify the invitation and who incorporated the company.
+person.ivan-dryer.about.3	unnatural	consistency	Match the SPIE and company founding terms.
+person.leota-toombs.about.4	unnatural	calque	Use a natural verb for keeping the shows running.
+person.michael-naimark.about.2	unnatural	grammar	Remove the repeated possessives in the biography attribution.
+person.michael-naimark.about.3	unnatural	consistency	Give the Karlsruhe institution its Japanese name with the familiar acronym.
+person.ramesh-raskar.about.2	unnatural	calque	Identify what the projection method does rather than attributing it to the paper.
+person.greg-welch.about.2	unnatural	consistency	Match the method and affiliation in the other shader lamps biographies.
+person.greg-welch.about.4	wrong	meaning	The article concerns patients in isolation.
+person.lanny-smoot.about.2	unnatural	calque	Use a natural source attribution for the count of patents.
+person.lanny-smoot.about.3	unnatural	consistency	Match the Hall of Fame induction wording.
+person.barrett-comiskey.about.1	error	grammar	Jacobson set him a challenge rather than challenging him to a contest.
+person.barrett-comiskey.about.3	unnatural	consistency	Use the same wording for induction as in the related biographies.
+person.j-d-albert.about.2	wrong	meaning	Later that year need not mean its second half.
+person.joseph-jacobson.about.3	unnatural	consistency	Match the joint induction and use the Japanese name for the research group.
+person.zhenan-bao.about.2	unnatural	term	Distinguish the endowed chair from a personal name.
+person.deng-ke-yang.about.1	unnatural	consistency	Match the full name for reflective cholesteric liquid crystal displays.
+person.deng-ke-yang.about.2	unnatural	consistency	Use the same name for the reflective liquid crystal display.
+person.deng-ke-yang.about.3	error	grammar	Training relates to people in the field rather than to displays themselves.
+person.j-william-doane.about.2	unnatural	consistency	Match the technology name in the Yang biography.
+person.gerardo-beni.about.3	unnatural	calque	Video speed refers to switching fast enough to show moving images.
+person.susan-hackwood.about.1	unnatural	calque	Name the patented method directly instead of stacking nominal clauses.
+person.susan-hackwood.about.2	unnatural	grammar	Make the source of the biography and the laboratory it describes distinct.
+person.susan-hackwood.about.4	unnatural	consistency	Use the Japanese name of the engineering college.
+person.robert-hayes.about.3	unnatural	calque	Attribute brightness to the resulting display rather than an abstract design.
+person.johan-feenstra.about.1	unnatural	calque	Express video speed as the ability to display moving images.
+person.mark-miles.about.1	wrong	number	More than twelve years excludes exactly twelve.
+person.mark-miles.about.2	wrong	term	The modulator is the MEMS component used in the display.
+person.mark-miles.about.3	wrong	number	The development work lasted strictly longer than five years.
+person.s-k-deb.about.3	unnatural	calque	Describe when the discovery occurred and how reversing the field switched the film.
+person.paula-hammond.about.2	wrong	meaning	Restore the given name and specify that the materials form successive layers.
+person.paula-hammond.about.4	unnatural	calque	Use the established Japanese expression for a person of colour.
+person.dean-delongchamp.about.1	wrong	term	Specify the discipline of chemical engineering.
+person.dean-delongchamp.about.2	unnatural	term	Use the technical expression for mechanical integrity.
+person.henry-dircks.about.2	unnatural	calque	Dircks devised a stage effect that made a ghost appear.
+person.henry-dircks.about.3	unnatural	calque	Keep Pepper as the source without suggesting he ordered another inventor to obtain the patent.
+person.henry-dircks.about.4	error	grammar	Fix the double object and distinguish financial proceeds from recognition for the invention.
+person.john-henry-pepper.about.1	unnatural	calque	Describe public lectures with a verb and retain the inclusive ten-year limit.
+person.john-henry-pepper.about.2	unnatural	calque	Make clear that Pepper asked for both names to appear on the patent.
+person.john-henry-pepper.about.3	unnatural	calque	Credit for inventing the illusion was to go to Dircks.
+person.john-henry-pepper.about.4	error	grammar	The name being mentioned requires a possessive instead of a second object.
+person.valerie-thomas.about.1	unnatural	calque	Express the school’s attitude and lack of encouragement in ordinary Japanese.
+person.valerie-thomas.about.3	unnatural	calque	Specify what the systems processed without a chain of possessives.
+person.max-hirsch.about.1	unnatural	calque	Describe the single motor-driven rotation once.
+person.gregg-favalora.about.1	wrong	meaning	The reflected beam lands on the rotating screen.
+person.elizabeth-downing.about.2	unnatural	calque	Describe the eight years of development and count glass layers consistently.
+person.lambertus-hesselink.about.1	wrong	meaning	Restore Downing’s given name as on the exhibit.
+person.roger-macfarlane.about.2	unnatural	grammar	Separate the publication and the operating principle to avoid stacked modifiers.
+person.roger-macfarlane.about.3	unnatural	grammar	Separate the spectroscopy papers from the dated report.
+person.ryuji-hirayama.about.2	unnatural	calque	Specify which kind of fellowship took him to the laboratory.
+person.diego-martinez-plasencia.about.2	unnatural	calque	Describe steering ultrasound and how people perceive the two stimuli.
+person.diego-martinez-plasencia.about.3	unnatural	term	Use the technical term for a multiview display and localize the research group.
+person.sriram-subramanian.about.2	unnatural	consistency	Match the research group name in the co-founder’s biography.
+person.yoichi-ochiai.about.1	wrong	term	Use the Japanese field name for applied computer science.
+person.yoichi-ochiai.about.2	error	grammar	The collaborators presented the display together and were not themselves presented.
+person.charles-wheatstone.about.2	unnatural	grammar	Name the viewing instrument to prevent the pronoun pointing to the journal.
+person.charles-wheatstone.about.3	error	grammar	Separate the inventor from the Royal Society as grammatical subject.
+person.kenneth-dunkley.about.1	unnatural	consistency	Render the museum name in Japanese.
+person.kenneth-dunkley.about.2	unnatural	calque	Describe looking through the tubes rather than passing an object through them.
+person.charles-harrison.about.3	unnatural	calque	Distinguish commissioning a freelancer from hiring a staff member.
+person.charles-harrison.about.4	unnatural	calque	Identify Harrison as the designer of the products credited to him.
+person.frederic-ives.about.3	unnatural	calque	Explain how the screen separates the images for the two eyes.
+person.walter-hess.about.2	error	grammar	The patent describes a process and the stereoscopic pair supplies the negatives.
+person.walter-hess.about.3	unnatural	consistency	Use the established wording for a shared Nobel Prize.
+person.hank-willis-thomas.about.2	unnatural	calque	Use the ordinary expression for Black Americans.
+person.dennis-gabor.about.2	wrong	term	Specify resolving power and coherence length in optical terms.
+person.dennis-gabor.about.3	unnatural	calque	Express the Nobel citation as the reason for the award.
+person.juris-upatnieks.about.2	unnatural	calque	Use the usual expression for obtaining a joint patent on research results.
+person.juris-upatnieks.about.3	error	grammar	Supply parallel particles for the two successive appointments.
+person.yuri-denisyuk.about.2	unnatural	calque	Describe the lifelike face appearing within the plate and clarify the citation.
+person.yuri-denisyuk.about.3	unnatural	calque	The change concerns his scientific standing in his own account.
+person.yuri-denisyuk.about.4	error	grammar	Use a grammatical joint subject for the two recipients.
+person.iva-protas.about.2	unnatural	calque	Attribute development of the plate explicitly to Protas in Denisyuk’s account.
+person.iva-protas.about.3	wrong	meaning	Restore the given name of the source who reports a different year.
+person.yulia-krakau.about.1	unnatural	calque	Clarify authorship of the history and credit for developing the plates.
+person.edmond-noaillon.about.1	wrong	meaning	Restore the cinema shown in the patent drawing.
+person.semyon-ivanov.about.1	unnatural	consistency	Mark the journal title like the other publications.
+person.semyon-ivanov.about.2	wrong	meaning	Specify which Ivanov worked with the three people listed.
+person.victor-komar.about.1	wrong	meaning	The text cites Denisyuk’s account without asserting a personal conversation.
+person.boris-rosing.about.2	unnatural	grammar	Give the location and duration of exile without nested possessives.
+person.vladimir-zworykin.about.1	unnatural	calque	Use the biographical sense of settling in a country.
+person.vladimir-zworykin.about.2	wrong	meaning	The dispute was about inventorship and the ruling concerned Farnsworth’s claim.
+person.henry-round.about.1	wrong	meaning	Only further writing by Round is ruled out.
+person.oleg-losev.about.1	error	grammar	Separate the two jobs and describe the intended use without attributing thoughts to a patent.
+person.dmitry-staselko.about.1	wrong	meaning	Johnston credits the development of the lasers rather than their ownership.
+person.dmitry-staselko.about.2	unnatural	calque	Describe the laboratory diary as the basis for the historical account.
+person.margaret-benyon.about.1	unnatural	consistency	Use a Japanese museum-facing name for the arts center.
+person.margaret-benyon.about.2	unnatural	grammar	The artist returned to Britain and took up the human body as a subject.
+person.mary-lou-jepsen.about.2	wrong	meaning	State that she earned a master’s degree rather than merely describing a course.
+person.mary-lou-jepsen.about.4	unnatural	calque	Describe her leadership roles and wearable imaging goal in idiomatic Japanese.
+person.ali-javan.about.2	unnatural	calque	Describe laser operation and transmission of speech in technical Japanese.
+person.nasser-peyghambarian.about.1	unnatural	term	Use the Japanese term for optical sciences and a neutral biographical viewpoint.
+person.nasser-peyghambarian.about.2	unnatural	term	Use the same field name as in the center’s title.
+person.pierre-alexandre-blanche.about.1	unnatural	term	Use the Japanese name of Arizona’s optics college.
+person.pierre-alexandre-blanche.about.2	error	grammar	The second computer controls the laser that writes the data.
+person.bob-sproull.about.1	error	consistency	Match Sutherland’s name to the spoken tour.
+person.bob-sproull.about.3	unnatural	calque	Specify his final post before retirement.
+person.carolina-cruz-neira.about.1	unnatural	consistency	Use the Japanese rendering of the Caracas university and mark the journal title.
+person.carolina-cruz-neira.about.2	error	consistency	Match the department terminology and distinguish assistant from associate professor.
+person.carolina-cruz-neira.about.3	unnatural	consistency	Provide Japanese names for the three research centers.
+person.carolina-cruz-neira.about.4	error	consistency	Match the academy and computer science names used elsewhere.
+person.daniel-sandin.about.3	error	consistency	Use the Japanese laboratory name from the exhibit.
+person.thomas-defanti.about.2	error	consistency	Match the laboratory and department names in the related entries.
+person.thomas-defanti.about.4	unnatural	consistency	Localize the institute name and use the standard term for a research scientist.
+person.greg-dawe.about.1	unnatural	calque	Describe the later CAVE designs and their room-sized successors directly.
+person.greg-dawe.about.2	unnatural	calque	Use the standard expression for second author and retain the total author count.
+person.samuel-achilefu.about.2	wrong	meaning	Distinguish Washington University in St Louis from the University of Washington.
+person.samuel-achilefu.about.3	wrong	term	The personal name designates an endowed chair and the medical center is part of the University of Texas.
+person.j-m-naish.about.2	unnatural	calque	It is the operation of the display that pilots learn.
+person.j-m-naish.about.3	unnatural	calque	Report the assessment of both formats without a literal double negative.
+person.mozi.about.4	unnatural	calque	State the uncertainty about authorship and explain the inverted image directly.
+person.kazuo-yoshinaka.about.2	unnatural	calque	Describe how the eye detector guides scanning without stacked passives.
+person.satoshi-maekawa.about.3	wrong	meaning	The company manufactures the plates and the founder’s current role is unspecified.
+person.kouichi-nitta.about.3	error	consistency	Match the spelling of digital holography in the other biographies.
+person.olav-solgaard.about.2	wrong	term	Describe light switching and use the label’s term for the deformable grating modulator.
+person.olav-solgaard.about.3	unnatural	consistency	Render the Stanford laboratory name in Japanese.
+person.francisco-s-a-sandejas.about.2	error	consistency	Use the same modulator term and make joint authorship apply to both papers.
+person.david-m-bloom.about.1	error	grammar	Supply the missing particle between the university and faculty position.
+person.david-m-bloom.about.2	error	consistency	Match the device term and publication dates across the three authors.
+person.david-m-bloom.about.3	wrong	meaning	Commercialization was a purpose of founding Echelle rather than a stated result.
+person.raj-b-apte.about.2	wrong	meaning	The inventors obtained a patent rather than just applying.
+person.raj-b-apte.about.3	unnatural	term	Use the standard term for thermal energy storage without repeating storage.
+person.william-c-banyai.about.2	wrong	meaning	Restore his engineering role and specify the jointly written paper.
+person.william-c-banyai.about.3	unnatural	calque	He headed hardware development and used silicon for synthesis and storage.
+person.lubomyr-t-romankiw.about.2	unnatural	consistency	Use the Japanese name of IBM’s research center.
+person.lubomyr-t-romankiw.about.3	error	consistency	Use the catalogue spelling for a generic computer.
+person.marko-m-g-slusarczuk.about.1	wrong	meaning	The source does not specify the level of the law degree.
+person.david-a-thompson.about.1	unnatural	consistency	Use the same Japanese research center name and the appropriate verb for joining it.
+person.sachiko-kodama.about.2	error	consistency	Use the catalogue spelling for computer and clarify what controls the magnets.
+person.minako-takeno.about.2	error	consistency	Match the description of the computer-controlled magnets and preserve the relative chronology.
+person.amani-alkayyali.about.1	error	consistency	Match the computer science spelling and localize the laboratory name.
+person.amani-alkayyali.about.2	wrong	meaning	Only Alkayyali is listed as first author.
+person.amani-alkayyali.about.3	error	consistency	Use the same postdoctoral title as in the other biographies.
+person.jaylin-herskovitz.about.1	error	consistency	Match the spelling of computer science across the biographies.
+person.jaylin-herskovitz.about.2	unnatural	calque	Room scale means the display extends across a whole room.
+person.jaylin-herskovitz.about.3	error	consistency	Match the spelling of computer science across the biographies.
+person.yasha-iravantchi.about.1	error	consistency	Match the field and laboratory names used for Alkayyali.
+person.yasha-iravantchi.about.2	unnatural	calque	Describe developing sensing technology rather than constructing sensing.
+person.yasha-iravantchi.about.3	error	consistency	Match the postdoctoral title used for Alkayyali.
+person.alanson-p-sample.about.2	error	consistency	Use the same Japanese lab name and position as in the coauthors’ biographies.
+person.alanson-p-sample.about.3	error	consistency	Match the spelling of computer science across the biographies.
+ui.entrance.week	error	consistency	Use the museum’s term for an individual exhibit.
+piece.ferrofluid-display.weekly	error	term	Use the exhibit’s technical term for ferrofluid and the required polite ending.
+piece.colour-wheel-television.weekly	wrong	meaning	The wheel produces a colour image on a monochrome tube.
+piece.vector-display.weekly	wrong	meaning	The sheets were placed over the screen without specifying its material.
+piece.nixie-tube.weekly	wrong	number	The lifetime exceeded 200,000 hours.
+piece.field-emission.weekly	wrong	meaning	Each tip grows as its opening shrinks.
+piece.eggcrate.weekly	unnatural	grammar	Use a polite invitation and describe the fading light.
+piece.microled.weekly	error	consistency	Use the device name for the first commercially sold displays.
+piece.thin-film-el.weekly	unnatural	calque	Use the device term and refer to engine heat without implying weather.
+piece.flexible-display.weekly	wrong	term	Laser lift-off peels the flexible display from its substrate.
+piece.switchable-glass.weekly	wrong	meaning	Restore the invitation to watch the clock disappear.
+piece.photochromic-paint.weekly	error	grammar	Use the polite form required for weekly captions.
+piece.fog-screen.weekly	unnatural	calque	Describe the image forming again behind the viewer in idiomatic Japanese.
+piece.acoustic-levitation.weekly	wrong	meaning	Restore the general gesture and the specific sensation of a tap.
+piece.parallax-barrier.weekly	error	consistency	Use the site’s term for the interactive model.
+piece.reflection-hologram.weekly	unnatural	term	The reflected light shifts toward red.
