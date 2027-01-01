@@ -1,4 +1,5 @@
 import { THREE, type V3 } from './kit';
+import { bits } from './swift';
 
 /**
  * The light in the rooms that pieces have to themselves (walk/plan.ts, ROOMS).
@@ -37,8 +38,17 @@ export function bake(geo: THREE.BufferGeometry, b: Bake): THREE.BufferGeometry {
   }
   // light that has been round the room comes from everywhere: as much on every surface
   const round = total.map((t) => (t * (b.back ?? 0.12)) / (b.area ?? 150));
-  for (let i = 0; i < n; i++) {
+  // the triangles of a shape meet in the same corners: each of those is worked out once
+  let size = 64; while (size < n * 2) size *= 2;
+  const first = new Int32Array(size).fill(-1), six = new Float32Array(6), mark = new Int32Array(six.buffer), all = new Float32Array(n * 6), last = new Int32Array(all.buffer);
+  const some = (from: number, to: number): void => { for (let i = from; i < to; i++) {
     const x = P.getX(i), y = P.getY(i), z = P.getZ(i), nx = N.getX(i), ny = N.getY(i), nz = N.getZ(i);
+    six[0] = x; six[1] = y; six[2] = z; six[3] = nx; six[4] = ny; six[5] = nz; all.set(six, i * 6);
+    let h = 7; for (let k = 0; k < 6; k++) { h = Math.imul(h ^ mark[k], 0x9e3779b1); h ^= h >>> 15; }
+    let had = -1;
+    for (h &= size - 1; (had = first[h]) >= 0; h = (h + 1) & (size - 1)) { const q = had * 6; if (last[q] === mark[0] && last[q + 1] === mark[1] && last[q + 2] === mark[2] && last[q + 3] === mark[3] && last[q + 4] === mark[4] && last[q + 5] === mark[5]) break; }
+    if (had >= 0) { out.copyWithin(i * 4, had * 4, had * 4 + 4); continue; }
+    first[h] = i;
     // a hair off the surface, so that nothing lies in its own shadow
     const ox = x + nx * 0.02, oy = y + ny * 0.02, oz = z + nz * 0.02;
     for (let k = 0; k < pts.length; k += 9) {
@@ -60,7 +70,8 @@ export function bake(geo: THREE.BufferGeometry, b: Bake): THREE.BufferGeometry {
       if (free) out[i * 4 + pts[k + 7]] += (here * there * pts[k + 6]) / d2;
     }
     for (let c = 0; c < 4; c++) out[i * 4 + c] += round[c];
-  }
+  } };
+  bits(n, 300, some);
   geo.setAttribute('lit', new THREE.BufferAttribute(out, 4));
   return geo;
 }

@@ -4,7 +4,7 @@ import { plinthOf, LARGE, MIDDLE, TABLE } from '../plinths';
 import { realSize, inHand } from '../scale';
 import { fusedApart as fused, groundEdge, sheetOfGlass } from './h3';
 import { feet, jewel, meshMat, meshTexture, screws, vents } from '../parts';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoundedBoxGeometry } from '../swift';
 import { SEG, SEG_LINES, bigTime, clockStrokes, dots, now } from '../../sims/draw';
 
 const UP = new THREE.Vector3(0, 1, 0);
