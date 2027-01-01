@@ -298,18 +298,18 @@ function cellFloor(cols: number, rows: number): THREE.CanvasTexture {
  */
 function oilSkin(span: number, film: number, drop: number, tall: number) {
   // Cosine spacing concentrates the samples along the curved contact line.
-  const n = 33, T = Array.from({ length: n }, (_, i) => (1 - Math.cos(Math.PI * i / (n - 1))) / 2);
+  const n = 29, T = Array.from({ length: n }, (_, i) => (1 - Math.cos(Math.PI * i / (n - 1))) / 2);
   const flat = new Float32Array(n * n * 3), heap = new Float32Array(n * n * 3), index: number[] = [];
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
     const u = T[i], v = T[j], p = j * n + i;
     // the film: level, and rounded over where it meets the walls
     const rim = Math.min(1, Math.min(u, 1 - u, v, 1 - v) / 0.04);
     flat.set([u * span, film * Math.sqrt(1 - (1 - rim) ** 2), v * span], p * 3);
-    // Map the square to a disk without seams along the diagonals. The
-    // ellipsoid goes to zero height along all four former edges.
+    // Gather into the corner: two straight contact edges and a curved
+    // outer edge. Height closes to the floor along the perimeter.
     const a = 2 * u - 1, b = 2 * v - 1;
-    const x = a * Math.sqrt(1 - b * b / 2), z = b * Math.sqrt(1 - a * a / 2);
-    heap.set([drop * (1 + x), tall * Math.sqrt((1 - a * a) * (1 - b * b)), drop * (1 + z)], p * 3);
+    const x = u * Math.sqrt(1 - v * v / 2), z = v * Math.sqrt(1 - u * u / 2);
+    heap.set([drop * x, tall * Math.sqrt(Math.sqrt((1 - a * a) * (1 - b * b))), drop * z], p * 3);
     if (i < n - 1 && j < n - 1) index.push(p, p + n, p + 1, p + n, p + n + 1, p + 1);
   }
   const shaped = (at: Float32Array) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(at, 3)); g.setIndex(index); g.computeVertexNormals(); return g; };
@@ -350,7 +350,7 @@ export function electrowetting(): Built {
   const COLS = 4, ROWS = 3, C = 0.5, N = COLS * ROWS, TW = COLS * C, TD = ROWS * C;
   // how far the tray leans toward the visitor, where its middle is, and how high the water stands over the floor
   const TILT = 0.62, CY = 0.66, DEEP = 0.2, cs = Math.cos(TILT), sn = Math.sin(TILT), half = TD / 2 + 0.07;
-  const dark = M.dark(), wall = M.plastic(0x101112, 0.6), steel = M.steel(0), rubber = M.rubber();
+  const dark = M.dark(), wall = M.plastic(0xe4e1d7, 0.6), steel = M.steel(0), rubber = M.rubber();
   // the floor: a white sheet on its carrier, coated so that water will not wet it
   const floor = G.plane(TW, TD, new THREE.MeshStandardMaterial({ map: cellFloor(COLS, ROWS), roughness: 0.45 }), [0, 0.0304, 0]);
   floor.rotation.x = -Math.PI / 2;
@@ -360,13 +360,13 @@ export function electrowetting(): Built {
   for (let j = 0; j <= ROWS; j++) tray.add(G.box(TW + 0.03, 0.022, 0.03, wall, [0, 0.041, (j - ROWS / 2) * C], 0));
   // the oil
   const state = new Float32Array(2 * N), gathered = new THREE.InstancedBufferAttribute(state, 2);
-  const { geo: skin, heightScale } = oilSkin(C - 0.034, 0.016, 0.098, 0.105);
+  const { geo: skin, heightScale } = oilSkin(C - 0.034, 0.016, 0.24, 0.105);
   skin.setAttribute('aState', gathered);
   const blend = (sh: { vertexShader: string }) => {
     sh.vertexShader = sh.vertexShader
       .replace('#include <common>', '#include <common>\nattribute vec2 aState;\nattribute vec3 aDrop;\nattribute vec3 aDropN;')
       // dye in a heap looks darker than the same dye spread thin
-      .replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n  vColor.rgb *= 1.0 - 0.3 * aState.x;\n#endif')
+      .replace('#include <color_vertex>', '#include <color_vertex>\n#ifdef USE_INSTANCING_COLOR\n  vColor.rgb *= 1.0 - 0.65 * aState.x;\n#endif')
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nobjectNormal = normalize(mix(objectNormal, aDropN, aState.x) / vec3(1., aState.y, 1.));')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed = mix(transformed, aDrop, aState.x); transformed.y *= aState.y;');
   };

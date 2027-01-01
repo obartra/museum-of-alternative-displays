@@ -1071,11 +1071,18 @@ export function numitron(): Built {
   // tip where it was sealed. The top is flat, and the black plate behind the figure is nearly as wide as the glass.
   const LEN = 0.16, Q = Math.PI / 2, CELL = 0.107, MID = 0.49;
   const coil = new THREE.TubeGeometry(new Coil(LEN, 0.0055, 14), 84, 0.0021, 3);
-  // A lit filament is too bright to see as a wire from any distance: it reads as a soft bar of light. Three shells of
-  // glow round the coil, each fainter than the one inside it.
-  const glare = G.merge([[0.0065, 0.95], [0.0145, 0.55], [0.026, 0.2]].map(([r, k]) => {
+  // Two narrow glow envelopes keep the fine filament readable. The third carries its soft warm light
+  // back onto the support plate, rather than making the wire look thicker.
+  const glare = G.merge([[0.003, 1], [0.006, 0.3], [0.055, 0.3]].map(([r, k], layer) => {
     const geo = new THREE.CapsuleGeometry(r, LEN - 0.012, 2, 12).rotateZ(Q).toNonIndexed();
-    geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3).fill(k), 3));
+    const color = new Float32Array(geo.attributes.position.count * 3);
+    for (let i = 0; i < geo.attributes.position.count; i++) {
+      const light = k * (layer === 2 ? Math.max(0, geo.attributes.normal.getZ(i)) ** 2 : 1);
+      color.fill(light, i * 3, i * 3 + 3);
+    }
+    // The outer shell becomes the soft light falling on the black plate, behind the fine wire.
+    if (layer === 2) geo.scale(1, 1, 0.05).translate(0, 0, -0.088);
+    geo.setAttribute('color', new THREE.BufferAttribute(color, 3));
     return geo;
   }));
   const metal: THREE.Object3D[] = [], dull: THREE.Object3D[] = [], paint: THREE.Object3D[] = [];
@@ -1371,7 +1378,7 @@ export function fed(): Built {
         const x = i % COLS, y = Math.floor(i / COLS), lit = d.on(x - 1, y);
         for (let k = 0; k < 3; k++) {
           c.fillStyle = lit ? HUES[k] : '#11131a'; c.fillRect(stripe(x, k), 5 + y * 32, 8, 22);
-          const v = lit ? 0.2 : 0;
+          const v = lit ? 0.1 : 0;
           for (let q = 0; q < FAN; q++) { const o = ((i * 3 + k) * FAN + q) * 6; col[o] = col[o + 3] = v * 0.5; col[o + 1] = col[o + 4] = v * 0.6; col[o + 2] = col[o + 5] = v; }
         }
       }

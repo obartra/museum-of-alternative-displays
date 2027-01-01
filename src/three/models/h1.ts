@@ -1421,9 +1421,9 @@ export function ferrofluidDisplay(): Built {
   dropShadows.mesh.userData.noShadow = true; root.add(dropShadows.mesh);
 
   // black liquid with a wet shine
-  const liquid = new THREE.MeshPhysicalMaterial({ color: 0x010203, roughness: 0.03, metalness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 1.38 });
+  const liquid = new THREE.MeshPhysicalMaterial({ color: 0x010203, roughness: 0.03, clearcoat: 1.0, clearcoatRoughness: 0.02, envMapIntensity: 1.38 });
   // A confined drop has broad faces and a curved meniscus rim.
-  const radius = P * 0.43, drop = new THREE.SphereGeometry(radius, 12, 7);
+  const radius = P * 0.43, drop = new THREE.SphereGeometry(radius, 24, 4).rotateX(Q);
   const vertices = drop.getAttribute('position'), normals = drop.getAttribute('normal'), normal = new THREE.Vector3();
   for (let i = 0; i < vertices.count; i++) {
     const z = vertices.getZ(i) / radius;
