@@ -427,7 +427,7 @@ msgstr "Atura’t si notes molèsties. Si les vistes continuen separades, compar
 #. Teacher preparation. Keep safety instructions and dimensions.
 msgctxt "prep.stereo-glasses.before"
 msgid "Check both pairs match. Clean shared glasses between users. Try covering alternate lenses with a partner in a bright room."
-msgstr "Comprova que totes dues ulleres siguin del mateix tipus. Neteja les ulleres compartides entre usos. En una sala ben il·luminada, prova amb un company de tapar ara una lent, ara l’altra."
+msgstr "Comprova que tots dos parells d'ulleres siguin del mateix tipus. Neteja les ulleres compartides entre usos. En una sala ben il·luminada, prova amb un company de tapar ara una lent, ara l’altra."
 
 #: teach/
 #. Teacher preparation. Keep safety instructions and dimensions.
@@ -769,7 +769,7 @@ msgstr "Quants traços estalvia cada segon una porteria de plàstic?"
 #. Calculation. Keep units, figures and assumptions. What pupils practise in this note.
 msgctxt "piece.vector-display.class.work.practice"
 msgid "Rates and repeated drawing"
-msgstr "Taxes i repetició d’un dibuix"
+msgstr "Ritmes i repetició d’un dibuix"
 
 #: piece/vector-display/
 #. Calculation. Keep units, figures and assumptions. Speak to pupils directly.
@@ -1099,7 +1099,7 @@ msgstr "Llum i ombres"
 #. Desk experiment. Keep the equipment and the warning. Speak to pupils directly.
 msgctxt "piece.shadow-play.class.try.pupil"
 msgid "Can you give the bird a twin? Aim both torches at the paper, away from eyes. Hold the pencil upright between the lights and paper. Spread the torches apart until you see 2 shadows. From behind the torches, cover the left torch. Which shadow disappears?"
-msgstr "Pots donar un bessó a l’ocell? Apunta les dues llanternes al paper, lluny dels ulls. Posa el llapis vertical entre els llums i el paper. Separa les llanternes fins a veure 2 ombres. Des de darrere de les llanternes, tapa l’esquerra. Quina ombra desapareix?"
+msgstr "Pots donar un bessó a l’ocell? Apunta les dues llanternes al paper, lluny dels ulls. Posa el llapis vertical entre els llums i el paper. Separa les llanternes fins a veure 2 ombres. Des de darrere de les llanternes, tapa la de l’esquerra. Quina ombra desapareix?"
 
 #: piece/shadow-play/
 #. Desk experiment. Keep the equipment and the warning. Answer for the teacher.
@@ -1447,7 +1447,7 @@ msgstr "Situes la punta d'una joguina 12 cm darrere d'una placa d'imatge aèria 
 #. Calculation. Keep units, figures and assumptions. Answer for the teacher.
 msgctxt "piece.aerial-imaging-plate.class.work.teacher"
 msgid "The tip appears 12 cm in front of the plate and the tail 18 cm in front. Their separation along the perpendicular is 6 cm. Depth reverses relative to the original toy. The paper describes plane symmetry, not magnification. The model uses an enlarged optical proxy and does not trace each ray."
-msgstr "La punta apareix 12 cm davant de la placa i la cua 18 cm davant. La separació perpendicular és de 6 cm. La profunditat s'inverteix respecte de la joguina original. L'article descriu simetria plana, no ampliació. El model utilitza una representació òptica ampliada i no traça cada raig."
+msgstr "La punta apareix 12 cm davant de la placa i la cua 18 cm davant. La separació perpendicular és de 6 cm. La profunditat s'inverteix respecte de la joguina original. L'article descriu simetria respecte d'un pla, no ampliació. El model utilitza una representació òptica ampliada i no traça cada raig."
 
 #: piece/peppers-ghost/
 #. Desk experiment. Keep the equipment and the warning. One short invitation on the label and in the teacher list.
@@ -4371,7 +4371,7 @@ msgstr "Feta per a exposicions, fires i espais públics. Diverses empreses en fa
 #. First sentence of the label.
 msgctxt "piece.water-curtain.lead"
 msgid "A row of valves lets water fall in drops, timed so that the drops spell a picture, which lasts as long as it takes to fall."
-msgstr "Una filera de vàlvules deixa caure l'aigua en gotes, a temps perquè les gotes dibuixin una imatge, que dura el que triga a caure."
+msgstr "Una filera de vàlvules deixa caure l'aigua en gotes, sincronitzades perquè dibuixin una imatge, que dura el que triga a caure."
 
 #: hall-1/water-curtain
 #. How it works, paragraph 1 of 3.
@@ -4713,7 +4713,7 @@ msgstr "Cada exemplar es construeix a mà"
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.kinetic-mirror.look"
 msgid "The model shows the head and shoulders of a visitor, moving from side to side across an eight-sided field of tiles. Turn the model until the light falls across the tiles at a low angle. The contrast changes as you turn."
-msgstr "El model mostra el cap i les espatlles d'un visitant, que es mou d'un costat a l'altre sobre un camp de tessel·les de vuit costats. Fes girar el model fins que la llum caigui rasant sobre les tessel·les. El contrast canvia a mesura que el gires."
+msgstr "El model mostra el cap i les espatlles d'un visitant, que es mou d'un costat a l'altre sobre un camp octogonal de tessel·les. Fes girar el model fins que la llum caigui rasant sobre les tessel·les. El contrast canvia a mesura que el gires."
 
 #: hall-1/kinetic-mirror
 #. A short story about the piece, under the heading Worth knowing.
@@ -4989,7 +4989,7 @@ msgstr "Ajup-te darrere les aeronaus que esperen. De nit, cada punt de llum sobr
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.drone-show.view.close.label"
 msgid "Fly up to one"
-msgstr "Vola fins a un"
+msgstr "Vola fins a un dron"
 
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
@@ -5193,7 +5193,7 @@ msgstr "Les gotes recorren la pantalla, s'aturen per formar una imatge i tornen 
 #. What it is good at, point 1 of 2. No full stop at the end.
 msgctxt "piece.ferrofluid-display.good.1"
 msgid "Makes dark dots readable in daylight"
-msgstr "Fa que els punts foscos es llegeixin amb llum de dia"
+msgstr "Fa punts foscos que es llegeixen amb llum de dia"
 
 #: hall-1/ferrofluid-display
 #. What it is good at, point 2 of 2. No full stop at the end.
@@ -5361,7 +5361,7 @@ msgstr "El seu equip del número 202 de Green Street, a San Francisco, va transm
 #. People section: what Elma Farnsworth did. The names stand above this line.
 msgctxt "piece.cathode-ray-tube.people.5"
 msgid "Known as Pem. On the laboratory team she kept the logbooks, made drawings and spot welded tube elements. Hers was among the first faces it sent, the Associated Press reported, citing Donald G. Godfrey."
-msgstr "Coneguda com a Pem. A l'equip del laboratori portava els diaris, feia dibuixos i soldava per punts elements del tub. La seva cara va ser una de les primeres que va transmetre, segons l'Associated Press, que citava Donald G. Godfrey."
+msgstr "Coneguda com a Pem. A l'equip del laboratori portava els quaderns, feia dibuixos i soldava per punts elements del tub. La seva cara va ser una de les primeres que va transmetre, segons l'Associated Press, que citava Donald G. Godfrey."
 
 #: hall-2/cathode-ray-tube
 #. People section: what Vladimir Zworykin did. The names stand above this line.
@@ -5475,7 +5475,7 @@ msgstr "El canó d'electrons al coll d'un tub d'oscil·loscopi fabricat a Hongri
 #. The same picture described for someone who cannot see it.
 msgctxt "piece.cathode-ray-tube.media.electron-gun.alt"
 msgid "The clear glass neck of a tube, seen at an angle. Inside are stacked metal cylinders, plates and fine wires, and a ring of gold pins leaves the end."
-msgstr "El coll de vidre transparent d'un tub, vist en angle. A dins hi ha cilindres metàl·lics apilats, plaques i filferros fins, i de l'extrem en surt un anell de potes daurades."
+msgstr "El coll de vidre transparent d'un tub, vist en angle. A dins hi ha cilindres metàl·lics apilats, plaques i fils metàl·lics fins, i de l'extrem en surt un anell de potes daurades."
 
 #: hall-2/cathode-ray-tube
 #. Caption of a picture or film from an archive.
@@ -5553,7 +5553,7 @@ msgstr "Un transformador aplica una tensió alta entre els dos elèctrodes. El c
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.neon-sign.how.3"
 msgid "Daniel McFarlan Moore lit rooms in the late 1890s with long tubes of glowing nitrogen or carbon dioxide. Georges Claude, whose company made neon as a by-product of liquefying air, cured the dimming of his tubes with larger, cooler electrodes. He showed red tubes at the Paris Motor Show in December 1910. Signs in the United States are usually dated from two that the Los Angeles car dealer Earle C. Anthony bought in 1923, though the trade paper Signs of the Times found no permit for them before December 1924."
-msgstr "Daniel McFarlan Moore va il·luminar sales a finals dels anys 1890 amb tubs llargs de nitrogen o diòxid de carboni lluminós. Georges Claude, l'empresa del qual obtenia neó com a subproducte de liquar l'aire, va curar la pèrdua de brillantor dels seus tubs amb elèctrodes més grans i més freds. Va mostrar tubs vermells al Saló de l'Automòbil de París el desembre de 1910. Els rètols als Estats Units se solen datar a partir de dos que el venedor de cotxes de Los Angeles Earle C. Anthony va comprar el 1923, tot i que la revista del sector Signs of the Times no en va trobar cap permís abans del desembre de 1924."
+msgstr "Daniel McFarlan Moore va il·luminar sales a finals dels anys 1890 amb tubs llargs de nitrogen o diòxid de carboni lluminós. Georges Claude, l'empresa del qual obtenia neó com a subproducte de liquar l'aire, va resoldre la pèrdua de brillantor dels seus tubs amb elèctrodes més grans i més freds. Va mostrar tubs vermells al Saló de l'Automòbil de París el desembre de 1910. Els rètols als Estats Units se solen datar a partir de dos que el venedor de cotxes de Los Angeles Earle C. Anthony va comprar el 1923, tot i que la revista del sector Signs of the Times no en va trobar cap permís abans del desembre de 1924."
 
 #: hall-2/neon-sign
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -5601,7 +5601,7 @@ msgstr "Els rètols de debò només podien encendre i apagar tubs sencers, per a
 #. People section: what Georges Claude did. The names stand above this line.
 msgctxt "piece.neon-sign.people.1"
 msgid "Showed long red neon tubes at the Paris Motor Show in December 1910, after curing their dimming with larger, cooler electrodes."
-msgstr "Va mostrar tubs llargs de neó vermell al Saló de l'Automòbil de París el desembre de 1910, després de curar-ne la pèrdua de brillantor amb elèctrodes més grans i més freds."
+msgstr "Va mostrar tubs llargs de neó vermell al Saló de l'Automòbil de París el desembre de 1910, després de resoldre'n la pèrdua de brillantor amb elèctrodes més grans i més freds."
 
 #: hall-2/neon-sign
 #. People section: what Jacques Fonsèque did. The names stand above this line.
@@ -5631,7 +5631,7 @@ msgstr "Posa't a l'altra vorera"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.neon-sign.view.street.hint"
 msgid "From here each tube reads as one even line of light. When the minute changes, the tubes switch one by one."
-msgstr "D'aquí, cada tub es llegeix com una línia de llum uniforme. Quan canvia el minut, els tubs s'encenen un per un."
+msgstr "D'aquí, cada tub es llegeix com una línia de llum uniforme. Quan canvia el minut, els tubs s'encenen i s'apaguen un per un."
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5943,7 +5943,7 @@ msgstr "Aquest tub guarda la seva pròpia imatge: una línia, un cop dibuixada, 
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.storage-tube.how.1"
 msgid "A writing beam of electrons draws lines as electric charge on a fine grid just behind the screen. A second, wide flood of electrons then covers the whole screen all the time. It reaches the glowing coating, the phosphor, only where the grid has been written. The picture is therefore stored in the tube itself."
-msgstr "Un feix d'electrons d'escriptura dibuixa les línies en forma de càrrega elèctrica sobre una reixeta fina situada just darrere la pantalla. Un segon flux d'electrons, ample, cobreix tota la pantalla tota l'estona. Només arriba al recobriment luminescent, el luminòfor, allà on la reixeta ha estat escrita. Per tant, la imatge queda guardada al mateix tub."
+msgstr "Un feix d'electrons d'escriptura dibuixa les línies en forma de càrrega elèctrica sobre una reixeta fina situada just darrere la pantalla. Un segon flux d'electrons, ample, cobreix tota la pantalla tota l'estona. Només arriba al recobriment luminescent, el luminòfor, allà on s'ha escrit a la reixeta. Per tant, la imatge queda guardada al mateix tub."
 
 #: hall-2/storage-tube
 #. How it works, paragraph 2 of 2.
@@ -6027,19 +6027,19 @@ msgstr "Mira les rodetes"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.storage-tube.view.wheels.hint"
 msgid "Two wheels at right angles steer the crosshair: one up and down, the other from side to side."
-msgstr "Dues rodes en angle recte mouen el punt de mira: una amunt i avall, l'altra de costat a costat."
+msgstr "Dues rodes en angle recte mouen el reticle: una amunt i avall, l'altra de costat a costat."
 
 #: hall-2/storage-tube
 #. Caption of a picture or film from an archive.
 msgctxt "piece.storage-tube.media.patent-1.caption"
 msgid "The storage tube, from Robert Anderson's patent of 1966 for Tektronix. The second view is cut away to show the inside. The patent itself concerns the thin layer on the face that holds the picture."
-msgstr "El tub d'emmagatzematge, de la patent de Robert Anderson del 1966 per a Tektronix. La segona vista està tallada per mostrar-ne l'interior. La patent tracta de la capa fina de la cara que conserva la imatge."
+msgstr "El tub d'emmagatzematge, de la patent de Robert Anderson del 1966 per a Tektronix. La segona vista està seccionada per mostrar-ne l'interior. La patent tracta de la capa fina de la cara que conserva la imatge."
 
 #: hall-2/storage-tube
 #. The same picture described for someone who cannot see it.
 msgctxt "piece.storage-tube.media.patent-1.alt"
 msgid "Two line drawings of a long glass tube that widens to a rectangular face, with pins at the narrow end. In the lower one the wall is partly cut away."
-msgstr "Dos dibuixos de línies d'un tub de vidre llarg que s'eixampla fins a una cara rectangular, amb potes a l'extrem estret. Al de baix, la paret està tallada en part."
+msgstr "Dos dibuixos de línies d'un tub de vidre llarg que s'eixampla fins a una cara rectangular, amb potes a l'extrem estret. Al de baix, la paret està parcialment seccionada."
 
 #: hall-2/nixie-tube
 #. Name of a piece.
@@ -6129,7 +6129,7 @@ msgstr "El primer prototip de Burroughs va durar una nit: al matí s'havia dipos
 #. People section: what David Hagelbarger did. The names stand above this line.
 msgctxt "piece.nixie-tube.people.1"
 msgid "Researcher at Bell Laboratories. He gave the Computer Museum a prototype Nixie tube with its patent papers, and the museum's Report of winter 1987 to 1988 names him its inventor. Other records credit Burroughs."
-msgstr "Investigador dels Laboratoris Bell. Va donar al Computer Museum un prototip de tub Nixie amb els papers de la patent, i el Report del museu de l'hivern del 1987 al 1988 l'anomena inventor d'aquest tub. Altres registres ho atribueixen a Burroughs."
+msgstr "Investigador dels Laboratoris Bell. Va donar al Computer Museum un prototip de tub Nixie amb els papers de la patent, i el Report del museu de l'hivern del 1987 al 1988 el cita com a inventor d'aquest tub. Altres registres ho atribueixen a Burroughs."
 
 #: hall-2/nixie-tube
 #. Note under the People section.
@@ -6411,7 +6411,7 @@ msgstr "Acosta't a una ampolla"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.numitron.view.filaments.hint"
 msgid "Seven lamp filaments strung between posts. The lit ones are glowing wire, and that is all the light there is."
-msgstr "Set filaments de bombeta tibats entre suports. Els encesos són filferro que brilla, i no hi ha cap més llum que aquesta."
+msgstr "Set filaments de bombeta tibats entre suports. Els encesos són fil que brilla, i no hi ha cap més llum que aquesta."
 
 #: hall-2/plasma-panel
 #. Name of a piece.
@@ -6621,13 +6621,13 @@ msgstr "El model mostra un cantó d'un panell, obert i molt ampliat. Segueix les
 #. A short story about the piece, under the heading Worth knowing.
 msgctxt "piece.field-emission.fact"
 msgid "Nobody sharpens the tips. In the method patented at Stanford Research Institute, metal is deposited into holes two thousandths of a millimetre wide while a second material slowly closes each hole from its edge, and the shrinking opening shapes the metal into a cone."
-msgstr "Ningú no esmola les puntes. En el mètode patentat a l'Stanford Research Institute, es diposita metall dins d'uns forats de dues mil·lèsimes de mil·límetre d'amplada mentre un segon material va tancant cada forat des de la vora, i l'obertura que s'estreny dona al metall forma de con."
+msgstr "Ningú no esmola les puntes. En el mètode patentat al Stanford Research Institute, es diposita metall dins d'uns forats de dues mil·lèsimes de mil·límetre d'amplada mentre un segon material va tancant cada forat des de la vora, i l'obertura que s'estreny dona al metall forma de con."
 
 #: hall-2/field-emission
 #. People section: what Charles Spindt, Kenneth Shoulders, Louis Heynick did. The names stand above this line.
 msgctxt "piece.field-emission.people.1"
 msgid "Patented the microscopic tip arrays at Stanford Research Institute, and in a second patent, granted in 1974, the way of making them. Both rest on an application of February 1970."
-msgstr "Van patentar les matrius de puntes microscòpiques a l'Stanford Research Institute i, en una segona patent, concedida el 1974, la manera de fabricar-les. Totes dues parteixen d'una sol·licitud del febrer del 1970."
+msgstr "Van patentar les matrius de puntes microscòpiques al Stanford Research Institute i, en una segona patent, concedida el 1974, la manera de fabricar-les. Totes dues parteixen d'una sol·licitud del febrer del 1970."
 
 #: hall-2/field-emission
 #. People section: what Akintunde Akinwande did. The names stand above this line.
@@ -6657,13 +6657,13 @@ msgstr "Mira els punts des de dalt"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.field-emission.view.phosphor.hint"
 msgid "Each dot of phosphor glows where electrons pulled from the cold tips below it strike."
-msgstr "Cada punt de fòsfor brilla on hi piquen els electrons arrencats de les puntes fredes de sota."
+msgstr "Cada punt de luminòfor brilla on piquen els electrons arrencats de les puntes fredes de sota."
 
 #: hall-2/field-emission
 #. Caption of a picture or film from an archive.
 msgctxt "piece.field-emission.media.patent-1.caption"
 msgid "The Spindt cathode, from the Stanford Research Institute patent of 1973. A sandwich of metal, insulator and metal is pierced with holes, and a sharp cone stands in each one."
-msgstr "El càtode de Spindt, de la patent de l'Stanford Research Institute del 1973. Un sandvitx de metall, aïllant i metall és ple de forats, i a cadascun s'hi alça un con esmolat."
+msgstr "El càtode de Spindt, de la patent del Stanford Research Institute del 1973. Un sandvitx de metall, aïllant i metall és ple de forats, i a cadascun s'hi alça un con esmolat."
 
 #: hall-2/field-emission
 #. The same picture described for someone who cannot see it.
@@ -6729,7 +6729,7 @@ msgstr "Cada lletra de la banda era una quadrícula de bombetes de 12 d'alt i 7 
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.news-zipper.how.3"
 msgid "The band round the Times Tower held 14,800 bulbs and ran about 380 feet, 5 feet high. Its first headline gave Herbert Hoover's election, on 6 November 1928. The newspaper credited Frank C. Reilly of the Motogram company. Dale Cressman, writing in Journalism History in 2018, credits Reilly's partner Francis E. J. Wilde with the letter system, and Everett Bickley with an earlier motograph of 1911 that read rolls of punched paper."
-msgstr "La banda que envoltava la Times Tower tenia 14.800 bombetes i feia uns 380 peus de llarg i 5 d'alt. El seu primer titular va donar l'elecció d'Herbert Hoover, el 6 de novembre de 1928. El diari en va atribuir el mèrit a Frank C. Reilly, de l'empresa Motogram. Dale Cressman, a Journalism History el 2018, atribueix el sistema de lletres al soci de Reilly, Francis E. J. Wilde, i un motògraf anterior, de 1911, que llegia rotlles de paper perforat, a Everett Bickley."
+msgstr "La banda que envoltava la Times Tower tenia 14.800 bombetes i feia uns 380 peus de llarg i 5 d'alt. El seu primer titular va donar l'elecció de Herbert Hoover, el 6 de novembre de 1928. El diari en va atribuir el mèrit a Frank C. Reilly, de l'empresa Motogram. Dale Cressman, a Journalism History el 2018, atribueix el sistema de lletres al soci de Reilly, Francis E. J. Wilde, i un motògraf anterior, de 1911, que llegia rotlles de paper perforat, a Everett Bickley."
 
 #: hall-2/news-zipper
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -6777,7 +6777,7 @@ msgstr "Mira com el titular corre per la banda i gira la cantonada. Després ves
 #. People section: what Francis E. J. Wilde did. The names stand above this line.
 msgctxt "piece.news-zipper.people.1"
 msgid "Engineer at the Motogram company who made the system of metal letters and brushes and filed patents for it in 1925, by the account of the historian Dale Cressman."
-msgstr "Enginyer de l'empresa Motogram que va fer el sistema de lletres de metall i escombretes i el va patentar el 1925, segons l'historiador Dale Cressman."
+msgstr "Enginyer de l'empresa Motogram que va fer el sistema de lletres de metall i escombretes i en va sol·licitar patents el 1925, segons l'historiador Dale Cressman."
 
 #: hall-2/news-zipper
 #. People section: what Frank C. Reilly did. The names stand above this line.
@@ -6999,7 +6999,7 @@ msgstr "De prop s'hi veuen els llums d'un en un"
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.led-display.bad.2"
 msgid "Costs much more as the lamps move closer together"
-msgstr "Com més junts van els llums, molt més cara surt"
+msgstr "Surt molt més cara com més junts van els llums"
 
 #: hall-3/led-display
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -7035,7 +7035,7 @@ msgstr "Van aconseguir leds blaus eficients al Japó. Després van arribar les p
 #. People section: what Henry Round, Oleg Losev did. The names stand above this line.
 msgctxt "piece.led-display.people.3"
 msgid "Saw silicon carbide glow when a current ran through it, Round in 1907 and Losev in Russia in the 1920s. Nikolay Zheludev credits Round with the effect and Losev with the LED."
-msgstr "Van veure brillar el carbur de silici en passar-hi corrent, Round el 1907 i Losev a Rússia als anys vint. Nikolay Zheludev atribueix l'efecte a Round i el LED a Losev."
+msgstr "Van veure brillar el carbur de silici en passar-hi corrent, Round el 1907 i Losev a Rússia als anys vint. Nikolay Zheludev atribueix l'efecte a Round i el led a Losev."
 
 #: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7203,7 +7203,7 @@ msgstr "Les capes d'un dispositiu orgànic emissor de llum, de la patent de Koda
 #. The same picture described for someone who cannot see it.
 msgctxt "piece.oled.media.patent-1.alt"
 msgid "Two diagrams: a slab wired to a voltage source, with a row of minus signs above a row of plus signs inside it, and a stack of five hatched layers."
-msgstr "Dos esquemes: una llosa connectada a una font de tensió, amb una filera de signes menys sobre una filera de signes més a l'interior, i una pila de cinc capes ratllades."
+msgstr "Dos esquemes: un bloc connectat a una font de tensió, amb una filera de signes menys sobre una filera de signes més a l'interior, i una pila de cinc capes ratllades."
 
 #: hall-3/microled
 #. Name of a piece.
@@ -7227,7 +7227,7 @@ msgstr "Hongxing Jiang i Jingyu Lin, Universitat Estatal de Kansas, EUA"
 #. Where this kind of display stands today.
 msgctxt "piece.microled.statusNote"
 msgid "Sold as large tiled video walls. Small consumer screens remain out of reach: Apple reportedly cancelled a microLED watch in 2024."
-msgstr "Es ven en forma de grans murs de vídeo fets de mòduls. Les pantalles petites de consum encara són fora del seu abast: segons s'ha publicat, Apple va cancel·lar un rellotge de microleds el 2024."
+msgstr "Es ven en forma de grans murs de vídeo fets de mòduls. Les pantalles petites de consum encara són fora d'abast: segons s'ha publicat, Apple va cancel·lar un rellotge de microleds el 2024."
 
 #: hall-3/microled
 #. First sentence of the label.
@@ -7311,7 +7311,7 @@ msgstr "Allunya't de la paret"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.microled.view.wall.hint"
 msgid "Close up, the wall is tiles. From here the seams vanish, and the LEDs are too small to see."
-msgstr "De prop la paret són rajoles. D'aquí les juntes desapareixen, i els leds són massa petits per veure'ls."
+msgstr "De prop la paret són mòduls. D'aquí les juntes desapareixen, i els leds són massa petits per veure'ls."
 
 #: hall-3/microled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7335,7 +7335,7 @@ msgstr "Leds de mida micromètrica, de la patent de la Universitat Estatal de Ka
 #. The same picture described for someone who cannot see it.
 msgctxt "piece.microled.media.patent-1.alt"
 msgid "Perspective drawing of four small ringed discs and a contact pad on a layered slab, with one disc enlarged and marked 5 to 20 micrometres across."
-msgstr "Dibuix en perspectiva de quatre petits discos amb anells i una zona de contacte sobre una llosa de capes, amb un disc ampliat i marcat de 5 a 20 micròmetres d'amplada."
+msgstr "Dibuix en perspectiva de quatre petits discos amb anells i una zona de contacte sobre un bloc de capes, amb un disc ampliat i marcat de 5 a 20 micròmetres d'amplada."
 
 #: hall-3/quantum-dot
 #. Name of a piece.
@@ -7395,7 +7395,7 @@ msgstr "Un sol material dona diversos colors, i només canvia la mida del crista
 #. What it is good at, point 3 of 3. No full stop at the end.
 msgctxt "piece.quantum-dot.good.3"
 msgid "Turns blue light into another colour, where a colour filter would throw most of the light away"
-msgstr "Converteix la llum blava en un altre color, on un filtre de color llençaria la major part de la llum"
+msgstr "Converteix la llum blava en un altre color, mentre que un filtre de color llençaria la major part de la llum"
 
 #: hall-3/quantum-dot
 #. Where it fails, point 1 of 3. No full stop at the end.
@@ -7581,7 +7581,7 @@ msgstr "La deposició de capes atòmiques, que forma una pel·lícula afegint un
 #. People section: what Tuomo Suntola did. The names stand above this line.
 msgctxt "piece.thin-film-el.people.1"
 msgid "Finnish physicist. He filed a patent on atomic layer deposition, which grows a film one layer of atoms at a time, in 1974. His one goal then, he said, was flat electroluminescent panels."
-msgstr "Físic finlandès. El 1974 va sol·licitar una patent de la deposició de capes atòmiques, que fa créixer una pel·lícula d'una capa d'àtoms cada vegada. Segons va dir, el seu únic objectiu aleshores eren els panells electroluminescents plans."
+msgstr "Físic finlandès. El 1974 va sol·licitar una patent de la deposició de capes atòmiques, que fa créixer una pel·lícula capa d'àtoms a capa d'àtoms. Segons va dir, el seu únic objectiu aleshores eren els panells electroluminescents plans."
 
 #: hall-3/thin-film-el
 #. People section: what Dawon Kahng did. The names stand above this line.
@@ -7863,13 +7863,13 @@ msgstr "Laterna magica, projector de diapositives de llanterna"
 #. The date of the piece, as its label gives it.
 msgctxt "piece.magic-lantern.yearText"
 msgid "by 1659"
-msgstr "cap al 1659"
+msgstr "no més tard del 1659"
 
 #: hall-4/magic-lantern
 #. Who made it first, and where. No full stop at the end.
 msgctxt "piece.magic-lantern.origin"
 msgid "Christiaan Huygens, The Hague, by 1659. Shown and sold at courts across Europe by Thomas Rasmussen Walgensten in the 1660s"
-msgstr "Christiaan Huygens, la Haia, cap al 1659. Mostrada i venuda a corts d'arreu d'Europa per Thomas Rasmussen Walgensten als anys 1660"
+msgstr "Christiaan Huygens, la Haia, no més tard del 1659. Mostrada i venuda a corts d'arreu d'Europa per Thomas Rasmussen Walgensten a la dècada del 1660"
 
 #: hall-4/magic-lantern
 #. Where this kind of display stands today.
@@ -7893,13 +7893,13 @@ msgstr "Un llum crema en una caixa amb xemeneia, davant d'un mirall corbat. La s
 #. How it works, paragraph 2 of 3.
 msgctxt "piece.magic-lantern.how.2"
 msgid "Slides with moving parts, worked by a lever or a crank, made figures move. Two lanterns aimed at one screen could fade one picture into the next, a show called dissolving views. Brighter lamps, from oil to limelight and the electric arc, let the picture grow to fill a hall."
-msgstr "Les diapositives amb peces mòbils, mogudes amb una palanca o una maneta, feien moure les figures. Dues llanternes apuntades a la mateixa pantalla podien fondre una imatge en la següent, un espectacle anomenat vistes dissolvents. Llums més brillants, de l'oli a la llum de calci i l'arc elèctric, van deixar que la imatge creixés fins a omplir una sala."
+msgstr "Les diapositives amb peces mòbils, mogudes amb una palanca o una maneta, feien moure les figures. Dues llanternes apuntades a la mateixa pantalla podien fondre una imatge en la següent, un espectacle anomenat vistes dissolvents. Llums més brillants, de l'oli a la llum de calç i l'arc elèctric, van deixar que la imatge creixés fins a omplir una sala."
 
 #: hall-4/magic-lantern
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.magic-lantern.how.3"
 msgid "The oldest known record is a page of ten sketches by Christiaan Huygens of a skeleton taking off its skull, found among his papers of 1659 and marked for showing by convex glasses with the lamp. In the 1660s the Dane Thomas Rasmussen Walgensten showed lanterns at courts across Europe under the name laterna magica. Samuel Pepys bought one in London in 1666, and Athanasius Kircher printed a picture of one in 1671."
-msgstr "El document més antic conegut és una pàgina de deu esbossos de Christiaan Huygens d'un esquelet que es treu el crani, trobada entre papers seus de 1659 i marcada per mostrar-la amb vidres convexos i el llum. Als anys 1660 el danès Thomas Rasmussen Walgensten va mostrar llanternes a corts d'arreu d'Europa amb el nom de laterna magica. Samuel Pepys en va comprar una a Londres el 1666, i Athanasius Kircher en va imprimir un dibuix el 1671."
+msgstr "El document més antic conegut és una pàgina de deu esbossos de Christiaan Huygens d'un esquelet que es treu el crani, trobada entre papers seus de 1659 i marcada per mostrar-la amb vidres convexos i el llum. A la dècada del 1660 el danès Thomas Rasmussen Walgensten va mostrar llanternes a corts d'arreu d'Europa amb el nom de laterna magica. Samuel Pepys en va comprar una a Londres el 1666, i Athanasius Kircher en va imprimir un dibuix el 1671."
 
 #: hall-4/magic-lantern
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -7941,7 +7941,7 @@ msgstr "Era fosca i petita fins que van arribar llums més brillants"
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.magic-lantern.look"
 msgid "Switch the daylight off. The picture on the wall is the slide in the holder, painted upside down and made large and upright by the lens. Each minute a new slide is pushed in."
-msgstr "Apaga la llum del dia. La imatge de la paret és la diapositiva del suport, pintada cap per avall i feta gran i dreta per la lent. Cada minut s'hi empeny una diapositiva nova."
+msgstr "Apaga la llum del dia. La imatge de la paret és la diapositiva del suport, pintada cap per avall, que la lent amplia i posa del dret. Cada minut s'hi empeny una diapositiva nova."
 
 #: hall-4/magic-lantern
 #. People section: what Christiaan Huygens did. The names stand above this line.
@@ -7953,7 +7953,7 @@ msgstr "Va dibuixar deu esbossos d'un esquelet per a una sessió de llanterna en
 #. People section: what Thomas Rasmussen Walgensten did. The names stand above this line.
 msgctxt "piece.magic-lantern.people.2"
 msgid "Danish mathematician who showed lanterns at courts across Europe in the 1660s, and the first known to call the device laterna magica, the Magic Lantern Society says."
-msgstr "Matemàtic danès que va mostrar llanternes a corts d'arreu d'Europa als anys 1660, i el primer conegut que va anomenar l'aparell laterna magica, segons la Magic Lantern Society."
+msgstr "Matemàtic danès que va mostrar llanternes a corts d'arreu d'Europa a la dècada del 1660, i el primer conegut que va anomenar l'aparell laterna magica, segons la Magic Lantern Society."
 
 #: hall-4/magic-lantern
 #. People section: what Athanasius Kircher did. The names stand above this line.
@@ -8139,7 +8139,7 @@ msgstr "Un armari alt de color gris blavós amb el rètol Eidophor, un tauler de
 #. Caption of a picture or film from an archive.
 msgctxt "piece.eidophor.media.patent-1.caption"
 msgid "The Eidophor, from Fritz Fischer's United States patent of 1945. An electron beam writes on a film of liquid carried round on a turning plate, and light from a lamp passes through that film on the way to the screen."
-msgstr "L'Eidophor, de la patent nord-americana de Fritz Fischer del 1945. Un feix d'electrons escriu sobre una pel·lícula de líquid que un plat giratori s'emporta, i la llum d'un llum travessa aquesta pel·lícula camí de la pantalla."
+msgstr "L'Eidophor, de la patent nord-americana de Fritz Fischer del 1945. Un feix d'electrons escriu sobre una pel·lícula de líquid que un plat giratori fa voltar, i la llum d'un llum travessa aquesta pel·lícula camí de la pantalla."
 
 #: hall-4/eidophor
 #. The same picture described for someone who cannot see it.
@@ -8283,7 +8283,7 @@ msgstr "Mira-ho de cara"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.liquid-crystal.view.front.hint"
 msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
-msgstr "De cara, les capes s'alineen en una sola pantalla. Vistes de costat, com al rail, se separen."
+msgstr "De cara, les capes s'alineen en una sola pantalla. Vistes de costat, com des de la barana, se separen."
 
 #: hall-4/liquid-crystal
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8499,13 +8499,13 @@ msgstr "Monitor secret, LCD sense el polaritzador del davant"
 #. The date of the piece, as its label gives it.
 msgctxt "piece.hidden-lcd.yearText"
 msgid "reported in 1999"
-msgstr "reportada el 1999"
+msgstr "documentat el 1999"
 
 #: hall-4/hidden-lcd
 #. Who made it first, and where. No full stop at the end.
 msgctxt "piece.hidden-lcd.origin"
 msgid "A liquid-crystal monitor with its front polariser removed. One sold with glasses by Sceptre, United States, was reported in 1999"
-msgstr "Un monitor de cristall líquid sense el polaritzador del davant. Un de venut amb ulleres per Sceptre, als Estats Units, es va reportar el 1999"
+msgstr "Un monitor de cristall líquid sense el polaritzador del davant. Un de venut amb ulleres per Sceptre, als Estats Units, està documentat el 1999"
 
 #: hall-4/hidden-lcd
 #. Where this kind of display stands today.
@@ -8535,7 +8535,7 @@ msgstr "Sense el filtre del davant, cada punt deixa sortir la mateixa quantitat 
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.hidden-lcd.how.3"
 msgid "A monitor sold with glasses for this was reported in 1999. Since 2011, hobbyists have made their own from old monitors, moving the filter from the screen to a pair of glasses."
-msgstr "El 1999 es va reportar un monitor venut amb ulleres per a això. Des del 2011, hi ha aficionats que se'l fan amb monitors vells i passen el filtre de la pantalla a unes ulleres."
+msgstr "El 1999 es va parlar d'un monitor venut amb ulleres per a això. Des del 2011, hi ha aficionats que se'l fan amb monitors vells i passen el filtre de la pantalla a unes ulleres."
 
 #: hall-4/hidden-lcd
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -8547,7 +8547,7 @@ msgstr "Sembla buida a qui no té filtre"
 #. What it is good at, point 2 of 3. No full stop at the end.
 msgctxt "piece.hidden-lcd.good.2"
 msgid "Needs no new part, only one taken away"
-msgstr "No necessita cap peça nova, només en treu una"
+msgstr "No necessita cap peça nova, només que se'n tregui una"
 
 #: hall-4/hidden-lcd
 #. What it is good at, point 3 of 3. No full stop at the end.
@@ -8685,7 +8685,7 @@ msgstr "És transparent o glaçat, amb poc entremig"
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.switchable-glass.bad.2"
 msgid "Must stay powered to stay clear"
-msgstr "Ha d'estar alimentat per seguir transparent"
+msgstr "Ha d'estar alimentat per mantenir-se transparent"
 
 #: hall-4/switchable-glass
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -9321,7 +9321,7 @@ msgstr "Els làsers canvien de brillantor a mesura que el punt es mou, punt per 
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.scanning-fiber.how.3"
 msgid "Eric Seibel and Thomas Furness applied in 1999 for a patent on a fibre that resonates to scan pictures, meant first for taking pictures inside the body. The patent also describes sending the light to a display. A patent on a projection display that scans with a fibre, by Brian Schowengerdt and others at the same university, was granted in 2014."
-msgstr "Eric Seibel i Thomas Furness van sol·licitar el 1999 una patent per a una fibra que ressona per escombrar imatges, pensada primer per fer imatges dins del cos. La patent també descriu enviar la llum a una pantalla. Una patent d'una pantalla de projecció que escombra amb una fibra, de Brian Schowengerdt i altres de la mateixa universitat, es va concedir el 2014."
+msgstr "Eric Seibel i Thomas Furness van sol·licitar el 1999 una patent per a una fibra que ressona per escombrar imatges, pensada primer per fer imatges dins del cos. La patent també descriu com enviar la llum a una pantalla. Una patent d'una pantalla de projecció que escombra amb una fibra, de Brian Schowengerdt i altres de la mateixa universitat, es va concedir el 2014."
 
 #: hall-4/scanning-fiber
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -9375,7 +9375,7 @@ msgstr "Va sol·licitar el 1999 una patent per a una fibra que ressona per escom
 #. People section: what Brian T. Schowengerdt did. The names stand above this line.
 msgctxt "piece.scanning-fiber.people.2"
 msgid "Worked at the same laboratory on displays that scan light into the eye, and with Seibel and others patented a fibre-scanning projector. He later filed many such patents for Magic Leap."
-msgstr "Va treballar al mateix laboratori en pantalles que escombren llum dins de l'ull, i amb Seibel i altres va patentar un projector de fibra d'escombratge. Després en va registrar moltes més per a Magic Leap."
+msgstr "Va treballar al mateix laboratori en pantalles que escombren llum dins de l'ull, i amb Seibel i altres va patentar un projector de fibra d'escombratge. Després va sol·licitar moltes patents com aquesta per a Magic Leap."
 
 #: hall-4/scanning-fiber
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10083,7 +10083,7 @@ msgstr "Cada cel·la conté una gota d'oli tenyit sota aigua, sobre un fons blan
 #. How it works, paragraph 2 of 2.
 msgctxt "piece.electrowetting.how.2"
 msgid "Liquids move quickly over such short distances, so the cell switches fast enough for video. Electronic paper that moves particles cannot do that. The authors of the 2003 paper reported a reflective picture four times brighter than a reflective liquid crystal display."
-msgstr "Els líquids es mouen de pressa en distàncies tan curtes, i per això la cel·la commuta prou ràpid per al vídeo. El paper electrònic que mou partícules no ho pot fer. Els autors de l'article del 2003 van descriure una imatge reflectora quatre vegades més brillant que la d'una pantalla de cristall líquid reflectora."
+msgstr "Els líquids es mouen de pressa en distàncies tan curtes, i per això la cel·la commuta prou ràpid per al vídeo. El paper electrònic que mou partícules no ho pot fer. Els autors de l'article del 2003 van descriure una imatge per reflexió quatre vegades més brillant que la d'una pantalla de cristall líquid reflectora."
 
 #: hall-5/electrowetting
 #. What it is good at, point 1 of 2. No full stop at the end.
@@ -10155,7 +10155,7 @@ msgstr "Una pel·lícula d'oli tenyit cobreix cada cel·la. Una tensió fa que l
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.electrowetting.view.oil.label"
 msgid "Look across the oil"
-msgstr "Mira l'oli de través"
+msgstr "Mira arran de l'oli"
 
 #: hall-5/electrowetting
 #. Line shown while the visitor is at that place.
@@ -10281,7 +10281,7 @@ msgstr "Mira les separacions"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.interferometric-modulator.view.gaps.hint"
 msgid "A mirror on springs behind glass. The width of the gap picks the colour. Pulled against the glass, the cell is black."
-msgstr "Un mirall sobre molles darrere un vidre. L'amplada de la separació tria el color. Enganxat al vidre, la cel·la queda negra."
+msgstr "Un mirall sobre molles darrere un vidre. L'amplada de la separació tria el color. Quan s'enganxa al vidre, la cel·la queda negra."
 
 #: hall-5/interferometric-modulator
 #. Caption of a picture or film from an archive.
@@ -10425,7 +10425,7 @@ msgstr "Una cel·la electrocròmica de capes, de la patent de Satyendra Deb i Ro
 #. The same picture described for someone who cannot see it.
 msgctxt "piece.electrochromic.media.patent-1.alt"
 msgid "Two line drawings of a flat layered slab wired to a battery. In the lower one a switch is marked color and bleach."
-msgstr "Dos dibuixos de línies d'una llosa plana de capes connectada a una bateria. Al de baix, un interruptor porta els rètols color i bleach."
+msgstr "Dos dibuixos de línies d'un bloc pla de capes connectat a una bateria. Al de baix, un interruptor porta els rètols color i bleach."
 
 #: hall-5/photochromic-paint
 #. Name of a piece.
@@ -10485,7 +10485,7 @@ msgstr "El color i el contrast depenen del pigment i la il·luminació"
 #. Where it fails, point 2 of 2. No full stop at the end.
 msgctxt "piece.photochromic-paint.bad.2"
 msgid "Writing and clearing take time"
-msgstr "Escriure i esborrar porta temps"
+msgstr "Escriure i esborrar demana temps"
 
 #: hall-5/photochromic-paint
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
@@ -10581,7 +10581,7 @@ msgstr "C. T. Brock & Co. va fer espectacles al Crystal Palace de Londres des de
 #. What it is good at, point 1 of 3. No full stop at the end.
 msgctxt "piece.lancework.good.1"
 msgid "Can be seen by a whole crowd at night"
-msgstr "Es veu des de tota una multitud de nit"
+msgstr "De nit el pot veure tota una multitud"
 
 #: hall-6/lancework
 #. What it is good at, point 2 of 3. No full stop at the end.
@@ -10641,7 +10641,7 @@ msgstr "Posa't amb la gent"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.lancework.view.crowd.hint"
 msgid "From the lawn the flames join into figures. Up close they are separate lances, each one dot of the picture."
-msgstr "Des de la gespa les flames s'uneixen en xifres. De prop són llances separades, cadascuna un punt de la imatge."
+msgstr "Des de la gespa les flames s'uneixen en una imatge. De prop són llances separades, cadascuna un punt de la imatge."
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10653,7 +10653,7 @@ msgstr "Mira-ho de nit"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.lancework.view.night.hint"
 msgid "The same picture over the town, 200 feet long, with shells above it. The largest at the Crystal Palace were this size."
-msgstr "La mateixa imatge sobre el límit de la ciutat, de 61 metres de llarg i amb carcasses que hi esclaten al damunt. Les més grans del Crystal Palace feien aquesta mida."
+msgstr "La mateixa imatge sobre la ciutat, de 61 metres de llarg i amb carcasses que hi esclaten al damunt. Les més grans del Crystal Palace feien aquesta mida."
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10911,7 +10911,7 @@ msgstr "Acosta't a la boira"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.fog-screen.view.fog.hint"
 msgid "The picture hangs in falling fog, ragged by the time it reaches the floor. It is brightest facing the projector."
-msgstr "La imatge penja d'una boira que cau, ja esfilagarsada quan arriba a terra. Es veu més brillant de cara al projector."
+msgstr "La imatge flota en una boira que cau, ja esfilagarsada quan arriba a terra. Es veu més brillant de cara al projector."
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -11013,7 +11013,7 @@ msgstr "No és un holograma, encara que els concerts que el fan servir s'anunci�
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.peppers-ghost.look"
 msgid "Press the Sit down button for a seat in the audience. A pale figure walks on the stage, and the chair shows through it. Move your head: the figure keeps its place, as a true mirror image does, and ends at the edge of the glass. Then press the Look into the pit button. The real figure lies there in limelight, a bright stage lamp, under the leaning glass."
-msgstr "Prem el botó «Asseu-te» per ocupar un seient entre el públic. Una figura pàl·lida camina per l'escenari, i la cadira es veu a través seu. Mou el cap: la figura no es mou de lloc, com fa una imatge de mirall autèntica, i s'acaba a la vora del vidre. Després prem el botó «Mira dins del fossat». La figura real és allà estirada, sota el vidre inclinat, banyada per la llum de calç, un llum d'escenari molt potent."
+msgstr "Prem el botó «Asseu-te» per ocupar un seient entre el públic. Una figura pàl·lida camina per l'escenari, i la cadira es veu a través d'ella. Mou el cap: la figura no es mou de lloc, com fa una imatge de mirall autèntica, i s'acaba a la vora del vidre. Després prem el botó «Mira dins del fossat». La figura real és allà estirada, sota el vidre inclinat, banyada per la llum de calç, un llum d'escenari molt potent."
 
 #: hall-6/peppers-ghost
 #. A short story about the piece, under the heading Worth knowing.
@@ -11247,7 +11247,7 @@ msgstr "Una pantalla gira dins d'un volum d'espai mentre un projector ràpid il�
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.swept-volume.how.1"
 msgid "A flat screen that turns about its own axis passes every point inside a cylinder or a sphere once or twice in each turn. At each angle, a projector shows the matching slice of a three-dimensional scene on the screen. When this happens fast enough, the slices merge into an object that looks solid."
-msgstr "Una pantalla plana que gira sobre el seu propi eix passa per tots els punts de l'interior d'un cilindre o d'una esfera una o dues vegades a cada volta. A cada angle, un projector mostra a la pantalla la llesca corresponent d'una escena tridimensional. Quan això passa prou de pressa, les llesques es fonen en un objecte que sembla sòlid."
+msgstr "Una pantalla plana que gira sobre el seu propi eix passa per tots els punts de l'interior d'un cilindre o d'una esfera una o dues vegades a cada volta. A cada angle, un projector mostra a la pantalla el tall corresponent d'una escena tridimensional. Quan això passa prou de pressa, les llesques es fonen en un objecte que sembla sòlid."
 
 #: hall-6/swept-volume
 #. How it works, paragraph 2 of 2.
@@ -11367,7 +11367,7 @@ msgstr "Dibuix de línies: secció d'un moble amb cúpula sobre una columna alta
 #. Caption of a picture or film from an archive.
 msgctxt "piece.swept-volume.media.patent-2.caption"
 msgid "Inside the Perspecta display, from the Actuality Systems patent of 2003. The picture comes up through the hollow shaft of the motor, and three mirrors fold it onto the round screen that spins above."
-msgstr "L'interior de la pantalla Perspecta, de la patent d'Actuality Systems del 2003. La imatge puja per l'eix buit del motor, i tres miralls la pleguen fins a la pantalla rodona que gira al damunt."
+msgstr "L'interior de la pantalla Perspecta, de la patent d'Actuality Systems del 2003. La imatge puja per l'eix buit del motor, i tres miralls la desvien cap a la pantalla rodona que gira al damunt."
 
 #: hall-6/swept-volume
 #. The same picture described for someone who cannot see it.
@@ -11403,7 +11403,7 @@ msgstr "Es pot fer que qualsevol punt de dins d'un bloc d'espai emeti llum o la 
 #. How it works, paragraph 1 of 2.
 msgctxt "piece.static-volume.how.1"
 msgid "One approach is a stack of liquid crystal sheets, each of which can switch from clear to milky. A fast projector behind the stack shows one slice of the scene at a time. Only the matching sheet turns milky and catches that slice. DepthCube used 20 sheets."
-msgstr "Una via és una pila de làmines de cristall líquid, cadascuna de les quals pot passar de transparent a lletosa. Un projector ràpid situat darrere la pila mostra una llesca de l'escena cada vegada. Només la làmina corresponent es torna lletosa i atrapa aquella llesca. DepthCube feia servir 20 làmines."
+msgstr "Una via és una pila de làmines de cristall líquid, cadascuna de les quals pot passar de transparent a lletosa. Un projector ràpid situat darrere la pila mostra un tall de l'escena cada vegada. Només la làmina corresponent es torna lletosa i atrapa aquell tall. DepthCube feia servir 20 làmines."
 
 #: hall-6/static-volume
 #. How it works, paragraph 2 of 2.
@@ -11469,7 +11469,7 @@ msgstr "Mira al llarg de la pila"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.static-volume.view.sheets.hint"
 msgid "Twelve liquid crystal sheets. One at a time turns milky and catches its slice of the picture. The rest stay clear."
-msgstr "Dotze làmines de cristall líquid. Una cada vegada es torna lletosa i recull la seva llesca de la imatge. Les altres continuen transparents."
+msgstr "Dotze làmines de cristall líquid. Una cada vegada es torna lletosa i recull el seu tall de la imatge. Les altres continuen transparents."
 
 #: hall-6/static-volume
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -11511,7 +11511,7 @@ msgstr "Dibuix de línies d'un cub retolat 3D display image volume. Dues línies
 #. Caption of a picture or film from an archive.
 msgctxt "piece.static-volume.media.patent-2.caption"
 msgid "How a stack of switchable screens builds a picture in depth, from Alan Sullivan's patent of 2000. The projector shows one slice at a time, and only the screen that should catch that slice is turned cloudy."
-msgstr "Com una pila de pantalles commutables construeix una imatge en profunditat, de la patent d'Alan Sullivan del 2000. El projector mostra una llesca cada vegada, i només es torna tèrbola la pantalla que l'ha de recollir."
+msgstr "Com una pila de pantalles commutables construeix una imatge en profunditat, de la patent d'Alan Sullivan del 2000. El projector mostra un tall cada vegada, i només es torna tèrbola la pantalla que l'ha de recollir."
 
 #: hall-6/static-volume
 #. The same picture described for someone who cannot see it.
@@ -11793,7 +11793,7 @@ msgstr "Fa imatges de només uns pocs mil·límetres cúbics"
 #. Where it fails, point 2 of 3. No full stop at the end.
 msgctxt "piece.laser-plasma.bad.2"
 msgid "Needs a powerful laser, and stray reflections of it can harm the eyes"
-msgstr "Necessita un làser potent, i els seus reflexos perduts poden fer mal als ulls"
+msgstr "Necessita un làser potent, i els seus reflexos paràsits poden fer mal als ulls"
 
 #: hall-6/laser-plasma
 #. Where it fails, point 3 of 3. No full stop at the end.
@@ -12111,7 +12111,7 @@ msgstr "La llum polaritzada fa la mateixa separació sense color. Les dues imatg
 #. How it works, paragraph 3 of 3.
 msgctxt "piece.stereo-glasses.how.3"
 msgid "Wilhelm Rollmann described pictures in two colours for two eyes in 1853. Louis Ducos du Hauron printed photographs that way in 1891 and called them anaglyphs. Laurens Hammond's Teleview showed films with shutters at the Selwyn Theatre in New York from 27 December 1922. Edwin Land showed films in polarised light in New York in 1936."
-msgstr "Wilhelm Rollmann va descriure el 1853 imatges en dos colors per als dos ulls. Louis Ducos du Hauron en va imprimir fotografies així el 1891 i les va anomenar anàglifs. El Teleview de Laurens Hammond va projectar pel·lícules amb obturadors al Selwyn Theatre de Nova York des del 27 de desembre de 1922. Edwin Land va projectar pel·lícules amb llum polaritzada a Nova York el 1936."
+msgstr "Wilhelm Rollmann va descriure el 1853 imatges en dos colors per als dos ulls. Louis Ducos du Hauron va imprimir fotografies així el 1891 i les va anomenar anàglifs. El Teleview de Laurens Hammond va projectar pel·lícules amb obturadors al Selwyn Theatre de Nova York des del 27 de desembre de 1922. Edwin Land va projectar pel·lícules amb llum polaritzada a Nova York el 1936."
 
 #: hall-7/stereo-glasses
 #. What it is good at, point 1 of 3. No full stop at the end.
@@ -12213,7 +12213,7 @@ msgstr "Barrera de paral·laxi"
 #. The date of the piece, as its label gives it.
 msgctxt "piece.parallax-barrier.yearText"
 msgid "shown 1901, patent filed 1902"
-msgstr "mostrat el 1901, patent sol·licitada el 1902"
+msgstr "mostrada el 1901, patent sol·licitada el 1902"
 
 #: hall-7/parallax-barrier
 #. Who made it first, and where. No full stop at the end.
@@ -12483,13 +12483,13 @@ msgstr "Arrossega per passar-hi pel davant. Cada lent mostra la franja que et mi
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lenticular.view.ribs.label"
 msgid "Go close to the ribs"
-msgstr "Acosta't a les costelles"
+msgstr "Acosta't als nervis"
 
 #: hall-7/lenticular
 #. Line shown while the visitor is at that place.
 msgctxt "piece.lenticular.view.ribs.hint"
 msgid "Each rib of plastic is a long, thin lens over thin stripes of the print, one stripe for each picture."
-msgstr "Cada costella de plàstic és una lent llarga i prima sobre franges primes de la impressió, una franja per a cada imatge."
+msgstr "Cada nervi de plàstic és una lent llarga i prima sobre franges primes de la impressió, una franja per a cada imatge."
 
 #: hall-7/lenticular
 #. Caption of a picture or film from an archive.
@@ -12777,7 +12777,7 @@ msgstr "Mira al llarg del banc"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.holography.view.bench.hint"
 msgid "Laser, lens and plate stand in one line on a rail. The lens spreads the beam so that it lights the whole plate."
-msgstr "Làser, lent i placa estan en línia sobre un rail. La lent eixampla el feix perquè il·lumini tota la placa."
+msgstr "Làser, lent i placa estan en línia sobre un raïl. La lent eixampla el feix perquè il·lumini tota la placa."
 
 #: hall-7/holography
 #. Caption of a picture or film from an archive.
@@ -13221,7 +13221,7 @@ msgstr "S'ha de mantenir molt per sota de la potència que podria fer mal a l'ul
 #. Where it fails, point 3 of 3. No full stop at the end.
 msgctxt "piece.retinal-display.bad.3"
 msgid "Is hard to get right, and few products exist"
-msgstr "És difícil d'encertar, i n'hi ha pocs productes"
+msgstr "És difícil d'encertar, i hi ha pocs productes"
 
 #: hall-7/retinal-display
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
@@ -13305,7 +13305,7 @@ msgstr "Carolina Cruz-Neira, Daniel Sandin i Thomas DeFanti, Electronic Visualiz
 #. Where this kind of display stands today.
 msgctxt "piece.cave.statusNote"
 msgid "Mechdyne, which licensed the design in 1994, lists uses today from training and design to museums and entertainment. Newer rooms use flat panels or LED tiles in place of projectors."
-msgstr "Mechdyne, que va obtenir la llicència del disseny el 1994, n'enumera avui usos que van de la formació i el disseny als museus i l'entreteniment. Les sales més recents fan servir panells plans o rajoles de leds en lloc de projectors."
+msgstr "Mechdyne, que va obtenir la llicència del disseny el 1994, n'enumera avui usos que van de la formació i el disseny als museus i l'entreteniment. Les sales més recents fan servir panells plans o mòduls de leds en lloc de projectors."
 
 #: hall-7/cave
 #. First sentence of the label.
@@ -13317,7 +13317,7 @@ msgstr "Una sala petita amb les parets i el terra fets de pantalles: la imatge e
 #. How it works, paragraph 1 of 4.
 msgctxt "piece.cave.how.1"
 msgid "Three walls and the floor are screens. In the room shown at SIGGRAPH in Chicago in July 1992, each was about 3 metres square. Projectors behind the walls light the back of each screen, so people inside cast no shadow on them. Mirrors fold the beams to save space."
-msgstr "Tres parets i el terra són pantalles. A la sala que es va mostrar a SIGGRAPH, a Chicago, el juliol del 1992, cadascuna era un quadrat d'uns 3 metres de costat. Uns projectors situats darrere les parets il·luminen la part posterior de cada pantalla, i així les persones de dins no hi projecten ombra. Uns miralls dobleguen els feixos per estalviar espai."
+msgstr "Tres parets i el terra són pantalles. A la sala que es va mostrar a SIGGRAPH, a Chicago, el juliol del 1992, cadascuna era un quadrat d'uns 3 metres de costat. Uns projectors situats darrere les parets il·luminen la part posterior de cada pantalla, i així les persones de dins no hi projecten ombra. Uns miralls desvien els feixos per estalviar espai."
 
 #: hall-7/cave
 #. How it works, paragraph 2 of 4.
@@ -13359,7 +13359,7 @@ msgstr "Manté les pantalles quietes quan el cap gira, i per això un sistema de
 #. What it is good at, point 4 of 4. No full stop at the end.
 msgctxt "piece.cave.good.4"
 msgid "Puts the edges of the screens mostly out of sight"
-msgstr "Deixa les vores de les pantalles gairebé sempre fora de la vista"
+msgstr "Deixa les vores de les pantalles en bona part fora de la vista"
 
 #: hall-7/cave
 #. Where it fails, point 1 of 4. No full stop at the end.
@@ -13389,13 +13389,13 @@ msgstr "En la seva primera forma té un costat obert i no té sostre, i l'escena
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cave.look"
 msgid "The room is open on your side, as the first one was. The picture is drawn for one pair of eyes, in the middle of the room. From here the lines of the scene break at the corners. Press Stand in the middle: the picture is then drawn for your eye, the corners vanish and the scene stands in the room. Go behind the wall to see the projector and the mirror that folds its beam onto the back of the screen. Each wall has a projector and a mirror of its own, and a fourth pair lights the floor."
-msgstr "La sala és oberta pel teu costat, com ho era la primera. La imatge es dibuixa per a un sol parell d'ulls, al mig de la sala. Des d'aquí, les línies de l'escena es trenquen a les cantonades. Prem «Posa't al mig»: llavors la imatge es dibuixa per al teu ull, les cantonades desapareixen i l'escena es dreça dins la sala. Prem «Passa darrere la paret» per veure el projector i el mirall que en doblega el feix cap a la part posterior de la pantalla. Cada paret té el seu projector i el seu mirall, i una quarta parella il·lumina el terra."
+msgstr "La sala és oberta pel teu costat, com ho era la primera. La imatge es dibuixa per a un sol parell d'ulls, al mig de la sala. Des d'aquí, les línies de l'escena es trenquen a les cantonades. Prem «Posa't al mig»: llavors la imatge es dibuixa per al teu ull, les cantonades desapareixen i l'escena es dreça dins la sala. Prem «Passa darrere la paret» per veure el projector i el mirall que en desvia el feix cap a la part posterior de la pantalla. Cada paret té el seu projector i el seu mirall, i una quarta parella il·lumina el terra."
 
 #: hall-7/cave
 #. A short story about the piece, under the heading Worth knowing.
 msgctxt "piece.cave.fact"
 msgid "Green phosphor in the projection tubes of the time glowed too long for shutter glasses, so each eye saw both pictures. Until special tubes came, the 1991 experiments were done in blue, red and shades of magenta."
-msgstr "El fòsfor verd dels tubs de projecció de l'època brillava massa estona per a les ulleres d'obturació, i per això cada ull veia totes dues imatges. Fins que van arribar uns tubs especials, els experiments del 1991 es van fer en blau, vermell i tons de magenta."
+msgstr "El luminòfor verd dels tubs de projecció de l'època brillava massa estona per a les ulleres d'obturació, i per això cada ull veia totes dues imatges. Fins que van arribar uns tubs especials, els experiments del 1991 es van fer en blau, vermell i tons de magenta."
 
 #: hall-7/cave
 #. People section: what Carolina Cruz-Neira, Daniel Sandin, Thomas DeFanti did. The names stand above this line.
@@ -13461,7 +13461,7 @@ msgstr "Passa darrere la paret"
 #. Line shown while the visitor is at that place.
 msgctxt "piece.cave.view.behind.hint"
 msgid "The projector throws its picture at a mirror, which folds it onto the back of the screen. Nobody inside casts a shadow."
-msgstr "El projector llança la imatge cap a un mirall, que la doblega cap a la part posterior de la pantalla. Ningú de dins no hi projecta ombra."
+msgstr "El projector llança la imatge cap a un mirall, que la desvia cap a la part posterior de la pantalla. Ningú de dins no hi projecta ombra."
 
 #: hall-7/head-up
 #. Name of a piece.
@@ -14379,7 +14379,7 @@ msgstr "La línia verda del terra és una altra visita, sobre les dones del muse
 #. About Kenyon Taylor, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.kenyon-taylor.about.1"
 msgid "John Vardalas, in a history of Ferranti Canada published by IEEE Canada, calls him the man who first directed its electronics group. In 1954 he was the group's manager."
-msgstr "John Vardalas, en una història de Ferranti Canada publicada per l'IEEE Canada, el qualifica de l'home que va dirigir per primera vegada el grup d'electrònica de l'empresa. El 1954 n'era el cap."
+msgstr "John Vardalas, en una història de Ferranti Canada publicada per l'IEEE Canada, el descriu com l'home que va dirigir per primera vegada el grup d'electrònica de l'empresa. El 1954 n'era el cap."
 
 #: people
 #. About Kenyon Taylor, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14505,7 +14505,7 @@ msgstr "Nicholas Sheridon, físic, va entrar al Centre de Recerca de Xerox a Pal
 #. About Nicholas Sheridon, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.nicholas-sheridon.about.2"
 msgid "He called it Gyricon, from the Greek for rotating image. Thousands of tiny plastic spheres, each with a black half carrying a small charge, sat in a clear sheet of silicone rubber and turned when an electric field came near."
-msgstr "En va dir Gyricon, del grec per a imatge que gira. Milers d'esferes de plàstic diminutes, cadascuna amb una meitat negra que portava una petita càrrega, eren dins una làmina transparent de cautxú de silicona i giraven quan s'hi acostava un camp elèctric."
+msgstr "En va dir Gyricon, del grec, amb el sentit d'imatge que gira. Milers d'esferes de plàstic diminutes, cadascuna amb una meitat negra que portava una petita càrrega, eren dins una làmina transparent de cautxú de silicona i giraven quan s'hi acostava un camp elèctric."
 
 #: people
 #. About Nicholas Sheridon, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14565,7 +14565,7 @@ msgstr "El novembre del 1939 va sol·licitar una patent de l'Eidophor, un projec
 #. About Fritz Fischer, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.fritz-fischer.about.3"
 msgid "The Neue Deutsche Biographie says others completed the work after his death and developed it further for colour television."
-msgstr "La Neue Deutsche Biographie diu que, després de la seva mort, altres van completar el treball i el van desenvolupar per a la televisió en color."
+msgstr "La Neue Deutsche Biographie diu que, després de la seva mort, d'altres van completar el treball i el van desenvolupar per a la televisió en color."
 
 #: people
 #. About Joseph Ostoja-Kotkowski, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14601,7 +14601,7 @@ msgstr "Era belga, nascut a Brussel·les."
 #. About Joseph Plateau, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.joseph-plateau.about.2"
 msgid "The Science Museum Group credits him with the first demonstration of the illusion of a moving picture, with the phenakistoscope of 1832."
-msgstr "El Science Museum Group li atribueix la primera demostració de la il·lusió d'una imatge en moviment, amb el fenaquistiscopi del 1832."
+msgstr "El Science Museum Group li atribueix la primera demostració de la il·lusió d'una imatge en moviment, amb el fenaquistoscopi del 1832."
 
 #: people
 #. About Gabriel Lippmann, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14745,7 +14745,7 @@ msgstr "El Tangible Media Group atribueix inFORM, una pantalla de relleu que rep
 #. About Sean Follmer, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.sean-follmer.about.3"
 msgid "He returned to Stanford, where he is an associate professor of mechanical engineering and directs the Shape Lab. His research includes haptics, shape-changing interfaces and interfaces for people who are blind or visually impaired."
-msgstr "Va tornar a Stanford, on és professor associat d'enginyeria mecànica i dirigeix el Shape Lab. La seva recerca inclou la hàptica, les interfícies que canvien de forma i les interfícies per a persones cegues o amb discapacitat visual."
+msgstr "Va tornar a Stanford, on és professor associat d'enginyeria mecànica i dirigeix el Shape Lab. La seva recerca inclou l'hàptica, les interfícies que canvien de forma i les interfícies per a persones cegues o amb discapacitat visual."
 
 #: people
 #. About Hiroshi Ishii, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14763,7 +14763,7 @@ msgstr "Va entrar al MIT Media Lab l'octubre del 1995 i hi va crear el Tangible 
 #. About Hiroshi Ishii, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.hiroshi-ishii.about.3"
 msgid "In 2006 the Association for Computing Machinery's group on computer and human interaction elected him to its CHI Academy, for creating tangible user interfaces as a field. He became an associate director of the Media Lab in May 2008."
-msgstr "El 2006 el grup d'interacció persona ordinador de l'Association for Computing Machinery el va elegir membre de la seva CHI Academy, per haver creat les interfícies tangibles com a camp d'estudi. El maig del 2008 va ser nomenat director associat del Media Lab."
+msgstr "El 2006 el grup d'interacció persona-ordinador de l'Association for Computing Machinery el va elegir membre de la seva CHI Academy, per haver creat les interfícies tangibles com a camp d'estudi. El maig del 2008 va ser nomenat director associat del Media Lab."
 
 #: people
 #. About Oleg Tretiakoff, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14865,13 +14865,13 @@ msgstr "Amb Gerfried Stocker va fundar el Futurelab, que va dirigir com a direct
 #. About Horst Hörtner, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.horst-hortner.about.3"
 msgid "He was granted patents on drone swarm flight. Ars Electronica names him as inventor of the spaxel, or space pixel, a lit drone of its swarm, which made its debut at the Cloud of Sound event, Klangwolke, in Linz in 2012."
-msgstr "Va obtenir patents sobre el vol d'eixams de drons. Ars Electronica l'anomena inventor de l'spaxel, o píxel espacial, un dron il·luminat del seu eixam, que es va estrenar a l'acte Cloud of Sound, la Klangwolke, a Linz el 2012."
+msgstr "Va obtenir patents sobre el vol d'eixams de drons. Ars Electronica el cita com a inventor del spaxel, o píxel espacial, un dron il·luminat del seu eixam, que es va estrenar a l'acte Cloud of Sound, la Klangwolke, a Linz el 2012."
 
 #: people
 #. About Kenjiro Takayanagi, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.kenjiro-takayanagi.about.1"
 msgid "Born in what is now Hamamatsu, he trained at the teacher training school of the Tokyo Higher Technical School. In 1924 he became an assistant professor at the new Hamamatsu Higher Technical College and began his television research there."
-msgstr "Nascut a l'actual Hamamatsu, es va formar a l'escola de formació de professors de la Tokyo Higher Technical School. El 1924 va ser nomenat professor ajudant de la nova Hamamatsu Higher Technical College i hi va començar la seva recerca sobre televisió."
+msgstr "Nascut a l'actual Hamamatsu, es va formar a l'escola de formació de professors de la Tokyo Higher Technical School. El 1924 va ser nomenat professor ajudant del nou Hamamatsu Higher Technical College i hi va començar la seva recerca sobre televisió."
 
 #: people
 #. About Kenjiro Takayanagi, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14967,7 +14967,7 @@ msgstr "The New York Times en va informar, i ella va rebre un premi del National
 #. About Albert Brown, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.albert-brown.about.1"
 msgid "He and Marie Van Brittan Brown filed United States patent 3,482,037 as joint inventors on 1 August 1966. It was granted on 2 December 1969. Both were listed as living in Jamaica, in Queens, New York City."
-msgstr "Ell i Marie Van Brittan Brown van presentar la patent dels Estats Units 3,482,037 com a coinventors l'1 d'agost del 1966. Es va concedir el 2 de desembre del 1969. Tots dos hi constaven com a residents a Jamaica, al barri de Queens, a la ciutat de Nova York."
+msgstr "Ell i Marie Van Brittan Brown van presentar la patent dels Estats Units 3.482.037 com a coinventors l'1 d'agost del 1966. Es va concedir el 2 de desembre del 1969. Tots dos hi constaven com a residents a Jamaica, al barri de Queens, a la ciutat de Nova York."
 
 #: people
 #. About Albert Brown, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -14985,7 +14985,7 @@ msgstr "Va estudiar a la Universitat de Tennessee amb el seu Minority Engineerin
 #. About Mark Dean, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.mark-dean.about.2"
 msgid "He developed the IBM PC AT, according to the University of Tennessee Libraries. In 1997 the National Inventors Hall of Fame elected him and Dennis Moeller for the ISA bus, which IBM describes as a way of connecting printers, video cards and disk drives."
-msgstr "Va desenvolupar l'IBM PC AT, segons les biblioteques de la Universitat de Tennessee. El 1997 el National Inventors Hall of Fame el va incloure, amb Dennis Moeller, pel bus ISA, que IBM descriu com una manera de connectar impressores, targetes de vídeo i unitats de disc."
+msgstr "Va desenvolupar l'IBM PC AT, segons les biblioteques de la Universitat de Tennessee. El 1997 el National Inventors Hall of Fame el va admetre, amb Dennis Moeller, pel bus ISA, que IBM descriu com una manera de connectar impressores, targetes de vídeo i unitats de disc."
 
 #: people
 #. About Mark Dean, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15009,7 +15009,7 @@ msgstr "Nascut a Guadalajara, va construir un transmissor de ràdio als vuit any
 #. About Guillermo González Camarena, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.guillermo-gonzalez-camarena.about.2"
 msgid "He called his colour method the Sistema Tricromático Secuencial de Campos, Spanish for trichromatic field sequential system. The Gaceta UNAM says he launched colour television in Mexico years before the NTSC standard was adopted there."
-msgstr "Va anomenar el seu mètode de color Sistema Tricromático Secuencial de Campos, en castellà sistema tricromàtic seqüencial de camps. La Gaceta UNAM diu que va posar en marxa la televisió en color a Mèxic anys abans que s'hi adoptés l'estàndard NTSC."
+msgstr "Va anomenar el seu mètode de color Sistema Tricromático Secuencial de Campos, que vol dir sistema tricromàtic seqüencial de camps. La Gaceta UNAM diu que va posar en marxa la televisió en color a Mèxic anys abans que s'hi adoptés l'estàndard NTSC."
 
 #: people
 #. About Guillermo González Camarena, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15135,7 +15135,7 @@ msgstr "La Society for Information Display li va concedir un Special Recognition
 #. About Tadashi Nakamura, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.tadashi-nakamura.about.4"
 msgid "On 4 November 2025 the Institute of Electrical and Electronics Engineers named the display one of its Milestones in engineering history, with a plaque at the company's main building in Taiki, Mie Prefecture. Its citation says he invented the display in 1967."
-msgstr "El 4 de novembre del 2025 l'Institute of Electrical and Electronics Engineers va declarar la pantalla una de les seves Milestones de la història de l'enginyeria, amb una placa a l'edifici principal de l'empresa a Taiki, a la prefectura de Mie. La citació diu que ell va inventar la pantalla el 1967."
+msgstr "El 4 de novembre del 2025 l'Institute of Electrical and Electronics Engineers va declarar la pantalla una de les seves Milestones de la història de l'enginyeria, amb una placa a l'edifici principal de l'empresa a Taiki, a la prefectura de Mie. El text diu que ell va inventar la pantalla el 1967."
 
 #: people
 #. About Tadashi Sasaki, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15195,13 +15195,13 @@ msgstr "El 1968 va entrar a la facultat d'enginyeria de la Universitat d'Hiroshi
 #. About Tsutae Shinoda, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.tsutae-shinoda.about.2"
 msgid "After colour trials begun in 1979, he separated the electrodes that chose a cell from those that lit it, in 1982. In 1988 he put the phosphor layer behind the discharge. In 1990 he devised ribs in stripes on one of the two plates."
-msgstr "Després de les proves de color començades el 1979, el 1982 va separar els elèctrodes que seleccionaven una cel·la dels que l'encenien. El 1988 va col·locar la capa de fòsfor darrere de la descàrrega. El 1990 va idear unes costelles en franges en una de les dues plaques."
+msgstr "Després de les proves de color començades el 1979, el 1982 va separar els elèctrodes que seleccionaven una cel·la dels que l'encenien. El 1988 va col·locar la capa de luminòfor darrere de la descàrrega. El 1990 va idear uns envans en franges en una de les dues plaques."
 
 #: people
 #. About Tsutae Shinoda, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.tsutae-shinoda.about.3"
 msgid "The 21-inch model used his stripe rib structure, which eased the way to larger, sharper panels. The Society for Information Display gave him its Karl Ferdinand Braun Award in 2003 for the 21-inch and 42-inch colour panels."
-msgstr "El model de 21 polzades feia servir la seva estructura de costelles en franges, que va facilitar el camí cap a panells més grans i més nítids. La Society for Information Display li va concedir el Karl Ferdinand Braun Award el 2003 pels panells en color de 21 i 42 polzades."
+msgstr "El model de 21 polzades feia servir la seva estructura d'envans en franges, que va facilitar el camí cap a panells més grans i més nítids. La Society for Information Display li va concedir el Karl Ferdinand Braun Award el 2003 pels panells en color de 21 i 42 polzades."
 
 #: people
 #. About Tsutae Shinoda, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15219,7 +15219,7 @@ msgstr "Nascut a San José, Califòrnia, va deixar els estudis d'arquitectura a 
 #. About Charles Spindt, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.charles-spindt.about.2"
 msgid "He joined Stanford Research Institute, now SRI International, in 1959, hired by Kenneth Shoulders. The International Vacuum Nanoelectronics Conference says he worked out in 1966 how to make the cathode named after him, an array of microscopic tips emitting electrons at under 100 volts."
-msgstr "El 1959 va entrar a l'Stanford Research Institute, avui SRI International, contractat per Kenneth Shoulders. La International Vacuum Nanoelectronics Conference diu que el 1966 va trobar la manera de fabricar el càtode que porta el seu nom, una matriu de puntes microscòpiques que emeten electrons a menys de 100 volts."
+msgstr "El 1959 va entrar al Stanford Research Institute, avui SRI International, contractat per Kenneth Shoulders. La International Vacuum Nanoelectronics Conference diu que el 1966 va trobar la manera de fabricar el càtode que porta el seu nom, una matriu de puntes microscòpiques que emeten electrons a menys de 100 volts."
 
 #: people
 #. About Charles Spindt, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15243,7 +15243,7 @@ msgstr "Nascut a Texas, va formar part del personal de recerca de l'Institut de 
 #. About Kenneth Shoulders, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.kenneth-shoulders.about.2"
 msgid "Stanford Research Institute hired him in 1958 as a senior research engineer. He worked on very small devices, field emission elements among them, and built the vacuum systems for evaporation and multi beam exposure used to develop the Spindt cathode array."
-msgstr "L'Stanford Research Institute el va contractar el 1958 com a enginyer d'investigació sènior. Va treballar en dispositius molt petits, entre els quals elements d'emissió de camp, i va construir els sistemes de buit per a evaporació i exposició multifeix que es van fer servir per desenvolupar la matriu de càtodes Spindt."
+msgstr "El Stanford Research Institute el va contractar el 1958 com a enginyer d'investigació sènior. Va treballar en dispositius molt petits, entre els quals elements d'emissió de camp, i va construir els sistemes de buit per a evaporació i exposició multifeix que es van fer servir per desenvolupar la matriu de càtodes Spindt."
 
 #: people
 #. About Kenneth Shoulders, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15255,13 +15255,13 @@ msgstr "Amb Charles Spindt i Louis Heynick figurava en patents dels Estats Units
 #. About Kenneth Shoulders, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.kenneth-shoulders.about.4"
 msgid "He hired Charles Spindt at the institute in 1959. After leaving it he studied charge clusters at a private laboratory in Bodega, California. His papers are held by the Science History Institute in Philadelphia."
-msgstr "Va contractar Charles Spindt a l'institut el 1959. Després de deixar-lo va estudiar cúmuls de càrrega en un laboratori privat a Bodega, Califòrnia. Els seus papers es conserven al Science History Institute de Filadèlfia."
+msgstr "Va contractar Charles Spindt a l'institut el 1959. Després de deixar-lo va estudiar cúmuls de càrrega en un laboratori privat a Bodega, Califòrnia. El seu fons documental es conserva al Science History Institute de Filadèlfia."
 
 #: people
 #. About Louis Heynick, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.louis-heynick.about.1"
 msgid "Louis N. Heynick was named with Charles Spindt and Kenneth Shoulders on the United States patent for field emission cathode structures with a cellular array of emission sites. It was filed in February 1970 and issued in August 1973, assigned to Stanford Research Institute."
-msgstr "Louis N. Heynick figurava amb Charles Spindt i Kenneth Shoulders a la patent dels Estats Units d'estructures de càtodes d'emissió de camp amb una matriu cel·lular de punts d'emissió. Es va presentar el febrer del 1970 i es va concedir l'agost del 1973, cedida a l'Stanford Research Institute."
+msgstr "Louis N. Heynick figurava amb Charles Spindt i Kenneth Shoulders a la patent dels Estats Units d'estructures de càtodes d'emissió de camp amb una matriu cel·lular de punts d'emissió. Es va presentar el febrer del 1970 i es va concedir l'agost del 1973, cedida al Stanford Research Institute."
 
 #: people
 #. About Louis Heynick, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15273,7 +15273,7 @@ msgstr "Els mateixos tres figuraven en una segona patent, concedida el 1974, de 
 #. About Louis Heynick, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.louis-heynick.about.3"
 msgid "In March 1983, with Peter Polson, he wrote a review of the biological effects of radiofrequency radiation for the United States Air Force School of Aerospace Medicine, as a project of SRI International, the later name of Stanford Research Institute."
-msgstr "El març del 1983, amb Peter Polson, va escriure una revisió dels efectes biològics de la radiació de radiofreqüència per a la School of Aerospace Medicine de la Força Aèria dels Estats Units, com a projecte d'SRI International, el nom que més tard va prendre l'Stanford Research Institute."
+msgstr "El març del 1983, amb Peter Polson, va escriure una revisió dels efectes biològics de la radiació de radiofreqüència per a la School of Aerospace Medicine de la Força Aèria dels Estats Units, com a projecte d'SRI International, el nom que més tard va prendre el Stanford Research Institute."
 
 #: people
 #. About Akintunde Akinwande, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15333,13 +15333,13 @@ msgstr "Gerald P. Pighini es va llicenciar en enginyeria metal·lúrgica al Broo
 #. About Gerald Pighini, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.gerald-pighini.about.2"
 msgid "He joined Hewlett-Packard in 1965 as chief engineer of Hewlett-Packard Associates and became its production manager for semiconductors. He then managed solid-state displays, and co-wrote a paper on growing large wafers of gallium arsenide phosphide for making LEDs."
-msgstr "El 1965 va entrar a Hewlett-Packard com a enginyer en cap de Hewlett-Packard Associates i en va ser el cap de producció de semiconductors. Després va dirigir l'àrea de visualitzadors d'estat sòlid, i va ser coautor d'un article sobre el creixement d'oblies grans de fosfur arsenur de gal·li per fabricar leds."
+msgstr "El 1965 va entrar a Hewlett-Packard com a enginyer en cap de Hewlett-Packard Associates i en va ser el cap de producció de semiconductors. Després va dirigir l'àrea de visualitzadors d'estat sòlid, i va ser coautor d'un article sobre el creixement d'oblies grans de arsenur fosfur de gal·li per fabricar leds."
 
 #: people
 #. About Gerald Pighini, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.gerald-pighini.about.3"
 msgid "With Howard Borden he wrote the article in the Hewlett-Packard Journal of February 1969 that introduced the company's Model 5082-7000 numeric indicator, built from gallium arsenide phosphide LEDs and an integrated circuit. The article credits the development work to colleagues."
-msgstr "Amb Howard Borden va escriure l'article del Hewlett-Packard Journal del febrer del 1969 que presentava l'indicador numèric Model 5082-7000 de l'empresa, fet amb leds de fosfur arsenur de gal·li i un circuit integrat. L'article atribueix la feina de desenvolupament a uns col·legues."
+msgstr "Amb Howard Borden va escriure l'article del Hewlett-Packard Journal del febrer del 1969 que presentava l'indicador numèric Model 5082-7000 de l'empresa, fet amb leds de arsenur fosfur de gal·li i un circuit integrat. L'article atribueix la feina de desenvolupament a uns col·legues."
 
 #: people
 #. About Isamu Akasaki, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15393,7 +15393,7 @@ msgstr "El 1989 va començar a treballar en leds blaus de nitrur de gal·li i ni
 #. About Shuji Nakamura, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.shuji-nakamura.about.3"
 msgid "Nichia began selling white LEDs based on his blue LEDs in 1996, and violet laser diodes for Blu-ray discs in 1999. From 2000 he was a professor of materials and of electrical and computer engineering at the University of California, Santa Barbara."
-msgstr "Nichia va començar a vendre leds blancs basats en els seus leds blaus el 1996, i díodes làser violeta per a discos Blu-ray el 1999. Des del 2000 va ser professor de materials i d'enginyeria elèctrica i informàtica a la Universitat de Califòrnia a Santa Barbara."
+msgstr "Nichia va començar a vendre leds blancs basats en els seus leds blaus el 1996, i díodes làser violetes per a discos Blu-ray el 1999. Des del 2000 va ser professor de materials i d'enginyeria elèctrica i informàtica a la Universitat de Califòrnia a Santa Barbara."
 
 #: people
 #. About Ching Wan Tang, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15405,7 +15405,7 @@ msgstr "Es va llicenciar en ciències a la Universitat de la Colúmbia Britànic
 #. About Ching Wan Tang, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.ching-wan-tang.about.2"
 msgid "He joined Eastman Kodak as a research scientist in 1975. With Steven Van Slyke he found a metal chelate that gave a lasting glow. The National Inventors Hall of Fame lists US patent 4,356,429 for the OLED and inducted him in 2018."
-msgstr "El 1975 va entrar a Eastman Kodak com a investigador. Amb Steven Van Slyke va trobar un quelat metàl·lic que feia una lluminescència duradora. El National Inventors Hall of Fame indica la patent dels Estats Units 4,356,429 per a l'OLED i el va incloure el 2018."
+msgstr "El 1975 va entrar a Eastman Kodak com a investigador. Amb Steven Van Slyke va trobar un quelat metàl·lic que feia una luminescència duradora. El National Inventors Hall of Fame indica la patent dels Estats Units 4.356.429 per a l'OLED i el va admetre el 2018."
 
 #: people
 #. About Ching Wan Tang, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15423,13 +15423,13 @@ msgstr "Va estudiar química a l'Ithaca College, on es va graduar el 1978, i va 
 #. About Steven Van Slyke, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.steven-van-slyke.about.2"
 msgid "With Ching Wan Tang he searched Kodak's chemical library and found a metal chelate that gave a lasting glow. He then spent about fifteen years on the basic science of electroluminescence."
-msgstr "Amb Ching Wan Tang va explorar la biblioteca química de Kodak i va trobar un quelat metàl·lic que feia una lluminescència duradora. Després va dedicar uns quinze anys a la ciència bàsica de l'electroluminescència."
+msgstr "Amb Ching Wan Tang va explorar la biblioteca química de Kodak i va trobar un quelat metàl·lic que feia una luminescència duradora. Després va dedicar uns quinze anys a la ciència bàsica de l'electroluminescència."
 
 #: people
 #. About Steven Van Slyke, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.steven-van-slyke.about.3"
 msgid "In the mid 1990s he moved to process engineering and helped license the technology for a car audio display of 1996. The Hall of Fame records 40 patents of his on OLED materials and device design, and inducted him with Tang in 2018."
-msgstr "A mitjan dècada del 1990 va passar a l'enginyeria de processos i va ajudar a cedir amb llicència la tecnologia per a una pantalla d'equip d'àudio de cotxe del 1996. El Hall of Fame li registra 40 patents sobre materials OLED i disseny de dispositius, i el va incloure amb Tang el 2018."
+msgstr "A mitjan dècada del 1990 va passar a l'enginyeria de processos i va ajudar a cedir amb llicència la tecnologia per a una pantalla d'equip d'àudio de cotxe del 1996. El Hall of Fame li registra 40 patents sobre materials OLED i disseny de dispositius, i el va admetre amb Tang el 2018."
 
 #: people
 #. About Steven Van Slyke, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15447,7 +15447,7 @@ msgstr "Es va llicenciar a la Universitat Fudan de Xangai i es va doctorar en f�
 #. About Hongxing Jiang, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.hongxing-jiang.about.2"
 msgid "At Kansas State, by their own account, he and Jingyu Lin saw blue light from a gallium nitride microLED 12 micrometres across in August 1999. In November 2000 they built a microdisplay of 10 by 10 microLEDs."
-msgstr "A la Universitat Estatal de Kansas, segons el seu propi relat, ell i Jingyu Lin van veure l'agost del 1999 la llum blava d'un microLED de nitrur de gal·li de 12 micròmetres de diàmetre. El novembre del 2000 van construir una micropantalla de 10 per 10 microLED."
+msgstr "A la Universitat Estatal de Kansas, segons el seu propi relat, ell i Jingyu Lin van veure l'agost del 1999 la llum blava d'un microLED de nitrur de gal·li de 12 micròmetres de diàmetre. El novembre del 2000 van construir una micropantalla de 10 per 10 microleds."
 
 #: people
 #. About Hongxing Jiang, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15459,7 +15459,7 @@ msgstr "Va dirigir el Kansas Advanced Semiconductor Coordinated Laboratory del 1
 #. About Hongxing Jiang, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.hongxing-jiang.about.4"
 msgid "The pair's own account dates their report of an actively driven microdisplay to July 2011. Both held Horn professorships at Texas Tech. In 2021 the International SSL Alliance gave him an award citing the invention of the microLED."
-msgstr "El relat de la mateixa parella data el juliol del 2011 la seva comunicació d'una micropantalla de control actiu. Tots dos van ocupar càtedres Horn a la Texas Tech. El 2021 l'International SSL Alliance li va concedir un premi que esmentava la invenció del microLED."
+msgstr "El relat de la mateixa parella data el juliol del 2011 la seva comunicació d'una micropantalla de control actiu. Tots dos van ocupar càtedres Horn a la Texas Tech. El 2021 la International SSL Alliance li va concedir un premi que esmentava la invenció del microLED."
 
 #: people
 #. About Jingyu Lin, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15549,7 +15549,7 @@ msgstr "El 1994 ell, Vicki Colvin i M. C. Schlamp van publicar a Nature un díod
 #. About Paul Alivisatos, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.paul-alivisatos.about.4"
 msgid "He became the fourteenth president of the University of Chicago on 1 September 2021."
-msgstr "L'1 de setembre del 2021 va ser nomenat catorzè president de la Universitat de Chicago."
+msgstr "L'1 de setembre del 2021 va ser nomenat catorzè rector de la Universitat de Chicago."
 
 #: people
 #. About Aleksey Yekimov, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15687,7 +15687,7 @@ msgstr "Ell i Mohamed Atalla van construir un transistor de metall, òxid i sili
 #. About Dawon Kahng, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.dawon-kahng.about.3"
 msgid "He retired from Bell Laboratories in 1988. The Hall of Fame says he then founded the NEC Research Institute, for basic research in computing and communications. It inducted him in 2009."
-msgstr "Es va retirar dels Laboratoris Bell el 1988. El Hall of Fame diu que després va fundar el NEC Research Institute, dedicat a la recerca bàsica en informàtica i comunicacions. El va incloure el 2009."
+msgstr "Es va retirar dels Laboratoris Bell el 1988. El Hall of Fame diu que després va fundar el NEC Research Institute, dedicat a la recerca bàsica en informàtica i comunicacions. El va admetre el 2009."
 
 #: people
 #. About Ibn al-Haytham, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15855,7 +15855,7 @@ msgstr "Les seves figures es retallaven en cartró negre i plom prim, cada membr
 #. About Lotte Reiniger, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.lotte-reiniger.about.4"
 msgid "To give her scenes depth she laid them on horizontal planes stacked under the camera. The Library of Congress says she was the first to develop multiplane technology. The Stadtmuseum Tübingen keeps her estate, with figures made for Achmed between 1923 and 1926."
-msgstr "Per donar profunditat a les escenes, les disposava en plans horitzontals apilats sota la càmera. La Biblioteca del Congrés diu que va ser la primera a desenvolupar la tècnica multiplà. L'Stadtmuseum de Tübingen conserva el seu llegat, amb figures fetes per a l'Ahmed entre el 1923 i el 1926."
+msgstr "Per donar profunditat a les escenes, les disposava en plans horitzontals apilats sota la càmera. La Biblioteca del Congrés diu que va ser la primera a desenvolupar la tècnica multiplà. El Stadtmuseum de Tübingen conserva el seu llegat, amb figures fetes per a l'Ahmed entre el 1923 i el 1926."
 
 #: people
 #. About Kara Walker, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -15945,7 +15945,7 @@ msgstr "Allà va crear i dirigir un laboratori de cristalls líquids. El 1977 el
 #. About Sivaramakrishna Chandrasekhar, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.sivaramakrishna-chandrasekhar.about.3"
 msgid "Suresh recalls that Chandrasekhar took up the disc project, set Suresh to study the samples by X-ray and asked Sadashiva to prepare pure ones."
-msgstr "Suresh recorda que Chandrasekhar va emprendre el projecte dels discos, el va encarregar a ell d'estudiar les mostres amb raigs X i va demanar a Sadashiva que en preparés de pures."
+msgstr "Suresh recorda que Chandrasekhar va emprendre el projecte dels discos, li va encarregar a ell que estudiés les mostres amb raigs X i va demanar a Sadashiva que en preparés de pures."
 
 #: people
 #. About Sivaramakrishna Chandrasekhar, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16023,7 +16023,7 @@ msgstr "El National Inventors Hall of Fame diu que ell i Kahng van construir el 
 #. About Mohamed Atalla, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.mohamed-atalla.about.4"
 msgid "In 1962 he co-founded Hewlett-Packard Associates, and in 1972 he founded the Atalla Corporation, whose Atalla Box encrypted PIN and cash machine messages. The National Inventors Hall of Fame inducted him in 2009."
-msgstr "El 1962 va cofundar Hewlett-Packard Associates, i el 1972 va fundar l'Atalla Corporation, la caixa Atalla Box de la qual xifrava els PIN i els missatges dels caixers automàtics. El National Inventors Hall of Fame el va incloure el 2009."
+msgstr "El 1962 va cofundar Hewlett-Packard Associates, i el 1972 va fundar l'Atalla Corporation, la caixa Atalla Box de la qual xifrava els PIN i els missatges dels caixers automàtics. El National Inventors Hall of Fame el va admetre el 2009."
 
 #: people
 #. About Larry Hornbeck, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16059,7 +16059,7 @@ msgstr "Nascuda a Buffalo, Nova York, es va titular en física a Harvard i al MI
 #. About Elsa Garmire, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.elsa-garmire.about.2"
 msgid "She came to Caltech in 1966 as a postdoctoral researcher with Amnon Yariv and was a senior research fellow there until 1973. SPIE records that she was the only woman working as a technical professional in Caltech's electrical engineering building."
-msgstr "El 1966 va arribar a Caltech com a investigadora postdoctoral amb Amnon Yariv i hi va ser investigadora sènior fins al 1973. L'SPIE recull que era l'única dona que hi treballava com a professional tècnica a l'edifici d'enginyeria elèctrica de Caltech."
+msgstr "El 1966 va arribar a Caltech com a investigadora postdoctoral amb Amnon Yariv i hi va ser investigadora sènior fins al 1973. L'SPIE recull que era l'única dona que treballava com a professional tècnica a l'edifici d'enginyeria elèctrica de Caltech."
 
 #: people
 #. About Elsa Garmire, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16119,7 +16119,7 @@ msgstr "Recordant Madame Leota, va dir que tenia els ulls a la distància justa 
 #. About Leota Toombs, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.leota-toombs.about.4"
 msgid "In 1971 she moved to Walt Disney World to set up the team that kept its shows running. From 1979 she trained figure finishers and artisans for Disneyland in California. She died in December 1991."
-msgstr "El 1971 es va traslladar a Walt Disney World per formar l'equip que mantenia els espectacles en funcionament. Des del 1979 va formar acabadores de figures i artesans per a Disneyland, a Califòrnia. Va morir el desembre del 1991."
+msgstr "El 1971 es va traslladar a Walt Disney World per formar l'equip que mantenia els espectacles en funcionament. Des del 1979 va formar acabadors de figures i artesans per a Disneyland, a Califòrnia. Va morir el desembre del 1991."
 
 #: people
 #. About Michael Naimark, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16167,7 +16167,7 @@ msgstr "Va treballar al Jet Propulsion Laboratory de la NASA i a la Defense Syst
 #. About Greg Welch, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.greg-welch.about.2"
 msgid "With Ramesh Raskar, Kok-Lim Low and Deepak Bandyopadhyay he wrote the shader lamps paper of 2001, which gives his affiliation as Chapel Hill. It covered a plain object with images from several projectors."
-msgstr "Amb Ramesh Raskar, Kok-Lim Low i Deepak Bandyopadhyay va escriure l'article sobre els shader lamps del 2001, que indica Chapel Hill com la seva afiliació. Cobria un objecte llis amb imatges de diversos projectors."
+msgstr "Amb Ramesh Raskar, Kok-Lim Low i Deepak Bandyopadhyay va escriure l'article sobre els shader lamps del 2001, que indica Chapel Hill com a afiliació seva. Cobria un objecte llis amb imatges de diversos projectors."
 
 #: people
 #. About Greg Welch, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16185,7 +16185,7 @@ msgstr "Un article de la universitat del 2026 diu que la seva feina patentada va
 #. About Kok-Lim Low, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.kok-lim-low.about.1"
 msgid "With Ramesh Raskar, Greg Welch and Deepak Bandyopadhyay he wrote the shader lamps paper of 2001, which gives his affiliation as the University of North Carolina at Chapel Hill. He took his doctorate in computer science there in 2006."
-msgstr "Amb Ramesh Raskar, Greg Welch i Deepak Bandyopadhyay va escriure l'article sobre els shader lamps del 2001, que indica com la seva afiliació la Universitat de Carolina del Nord a Chapel Hill. S'hi va doctorar en informàtica el 2006."
+msgstr "Amb Ramesh Raskar, Greg Welch i Deepak Bandyopadhyay va escriure l'article sobre els shader lamps del 2001, que indica com a afiliació seva la Universitat de Carolina del Nord a Chapel Hill. S'hi va doctorar en informàtica el 2006."
 
 #: people
 #. About Kok-Lim Low, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16197,7 +16197,7 @@ msgstr "Va entrar a la School of Computing de la Universitat Nacional de Singapu
 #. About Deepak Bandyopadhyay, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.deepak-bandyopadhyay.about.1"
 msgid "With Ramesh Raskar, Greg Welch and Kok-Lim Low he wrote the shader lamps paper of 2001, which gives his affiliation as the University of North Carolina at Chapel Hill."
-msgstr "Amb Ramesh Raskar, Greg Welch i Kok-Lim Low va escriure l'article sobre els shader lamps del 2001, que indica com la seva afiliació la Universitat de Carolina del Nord a Chapel Hill."
+msgstr "Amb Ramesh Raskar, Greg Welch i Kok-Lim Low va escriure l'article sobre els shader lamps del 2001, que indica com a afiliació seva la Universitat de Carolina del Nord a Chapel Hill."
 
 #: people
 #. About Deepak Bandyopadhyay, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16221,7 +16221,7 @@ msgstr "El 1998 va entrar a Disney i hi va treballar com a investigador sènior 
 #. About Lanny Smoot, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.lanny-smoot.about.3"
 msgid "Disney credits him with inventing the Magic Playfloor game on the Disney Cruise Line and designing interactive koi ponds for the Hong Kong Disneyland Hotel. He also patented ways of creating free floating images. The National Inventors Hall of Fame inducted him in 2024."
-msgstr "Disney li atribueix la invenció del joc Magic Playfloor de la Disney Cruise Line i el disseny d'estanys de carpes koi interactius per al Hong Kong Disneyland Hotel. També va patentar maneres de crear imatges que suren a l'aire. El National Inventors Hall of Fame el va incloure el 2024."
+msgstr "Disney li atribueix la invenció del joc Magic Playfloor de la Disney Cruise Line i el disseny d'estanys de carpes koi interactius per al Hong Kong Disneyland Hotel. També va patentar maneres de crear imatges que suren a l'aire. El National Inventors Hall of Fame el va admetre el 2024."
 
 #: people
 #. About Barrett Comiskey, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16239,7 +16239,7 @@ msgstr "Amb J. D. Albert va demostrar el 23 de gener del 1997 que un camp elèct
 #. About Barrett Comiskey, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.barrett-comiskey.about.3"
 msgid "He later took an MBA at Stanford and has worked in Asia since 2004. The National Inventors Hall of Fame inducted him in 2016."
-msgstr "Més tard va fer un MBA a Stanford i des del 2004 treballa a l'Àsia. El National Inventors Hall of Fame el va incloure el 2016."
+msgstr "Més tard va fer un MBA a Stanford i des del 2004 treballa a l'Àsia. El National Inventors Hall of Fame el va admetre el 2016."
 
 #: people
 #. About J. D. Albert, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16251,7 +16251,7 @@ msgstr "Jonathan Albert era estudiant d'enginyeria mecànica al MIT quan Joseph 
 #. About J. D. Albert, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.j-d-albert.about.2"
 msgid "Later in 1997 he co-founded E Ink with Comiskey, Jacobson, Russ Wilcox and Jerome Rubin, and he developed the methods used to make electronic ink displays in volume. The National Inventors Hall of Fame inducted him in 2016."
-msgstr "Més tard, el 1997, va cofundar E Ink amb Comiskey, Jacobson, Russ Wilcox i Jerome Rubin, i va desenvolupar els mètodes que es van fer servir per fabricar en sèrie pantalles de tinta electrònica. El National Inventors Hall of Fame el va incloure el 2016."
+msgstr "Més tard, el 1997, va cofundar E Ink amb Comiskey, Jacobson, Russ Wilcox i Jerome Rubin, i va desenvolupar els mètodes que es van fer servir per fabricar en sèrie pantalles de tinta electrònica. El National Inventors Hall of Fame el va admetre el 2016."
 
 #: people
 #. About J. D. Albert, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16275,7 +16275,7 @@ msgstr "A mitjan dècada del 1990 va proposar una pantalla de partícules blanqu
 #. About Joseph Jacobson, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.joseph-jacobson.about.3"
 msgid "As a professor at the MIT Media Lab he later headed its Molecular Machines group, which works on synthetic biology. The National Inventors Hall of Fame inducted him in 2016."
-msgstr "Com a professor del MIT Media Lab, més tard va dirigir el seu grup Molecular Machines, que treballa en biologia sintètica. El National Inventors Hall of Fame el va incloure el 2016."
+msgstr "Com a professor del MIT Media Lab, més tard va dirigir el seu grup Molecular Machines, que treballa en biologia sintètica. El National Inventors Hall of Fame el va admetre el 2016."
 
 #: people
 #. About John Rogers, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16365,7 +16365,7 @@ msgstr "Als Bell Telephone Laboratories, ell i Susan Hackwood van presentar el j
 #. About Gerardo Beni, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.gerardo-beni.about.3"
 msgid "In 1981 the two also published a paper on electrowetting displays in Applied Physics Letters, which the Philips paper of 2003 on video-speed electrowetting cites."
-msgstr "El 1981 tots dos van publicar també un article sobre pantalles d'electrohumectació a Applied Physics Letters, que cita l'article de Philips del 2003 sobre l'electrohumectació a velocitat de vídeo."
+msgstr "El 1981 tots dos van publicar també un article sobre pantalles d'electrohumectació a Applied Physics Letters, citat a l'article de Philips del 2003 sobre l'electrohumectació a velocitat de vídeo."
 
 #: people
 #. About Gerardo Beni, on that person's own page: paragraph 4 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16581,7 +16581,7 @@ msgstr "El Lemelson-MIT Program escriu que el seu institut, només de noies, no 
 #. About Valerie Thomas, on that person's own page: paragraph 2 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.valerie-thomas.about.2"
 msgid "In 1976 she saw an exhibit where a concave mirror made a light bulb appear to glow in an empty socket. She wondered whether such an image could be transmitted, and began experiments with concave mirrors that year."
-msgstr "El 1976 va veure una exposició en què un mirall còncau feia que una bombeta semblés brillar en un portalàmpades buit. Es va preguntar si una imatge així es podia transmetre, i aquell mateix any va començar a experimentar amb miralls còncaus."
+msgstr "El 1976 va veure una peça exposada en què un mirall còncau feia que una bombeta semblés brillar en un portalàmpades buit. Es va preguntar si una imatge així es podia transmetre, i aquell mateix any va començar a experimentar amb miralls còncaus."
 
 #: people
 #. About Valerie Thomas, on that person's own page: paragraph 3 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16635,7 +16635,7 @@ msgstr "Va continuar a la Universitat de Tampere com a investigador universitari
 #. About Max Hirsch, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.max-hirsch.about.1"
 msgid "He filed the patent in January 1958 in his own name, with no company named as assignee. A cathode-ray tube and its lenses and mirrors turned together with a rear-projection screen, spun by a motor at more than twenty turns a second."
-msgstr "Va presentar la patent el gener del 1958 al seu propi nom, sense cap empresa com a cessionària. Un tub de raigs catòdics i les seves lents i miralls giraven juntament amb una pantalla de retroprojecció, moguts per un motor a més de vint voltes per segon."
+msgstr "Va presentar la patent el gener del 1958 a nom seu, sense cap empresa com a cessionària. Un tub de raigs catòdics i les seves lents i miralls giraven juntament amb una pantalla de retroprojecció, moguts per un motor a més de vint voltes per segon."
 
 #: people
 #. About Max Hirsch, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16713,7 +16713,7 @@ msgstr "Va ser un dels quatre autors de l'article de Science del 1996 sobre la p
 #. About Roger Macfarlane, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.roger-macfarlane.about.3"
 msgid "His papers included laser spectroscopy of rare earth ions in crystals, and in 1985 a report of spectral hole burning in such a crystal. He was still publishing on rare earth doped materials in 2013."
-msgstr "Entre els seus articles hi ha treballs d'espectroscòpia làser d'ions de terres rares en cristalls i, el 1985, la comunicació d'una crema de forats espectrals en un cristall d'aquest tipus. El 2013 encara publicava sobre materials dopats amb terres rares."
+msgstr "Entre els seus articles hi ha treballs d'espectroscòpia làser d'ions de terres rares en cristalls i, el 1985, la comunicació de la crema de forats espectrals en un cristall d'aquest tipus. El 2013 encara publicava sobre materials dopats amb terres rares."
 
 #: people
 #. About Daniel Smalley, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16743,13 +16743,13 @@ msgstr "Una d'aquestes beques el va portar el 2018 al laboratori de Nobuyuki Mas
 #. About Ryuji Hirayama, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.ryuji-hirayama.about.3"
 msgid "He moved to the computer science department of University College London in 2020, became a lecturer in 2022 and an associate professor in 2026. He leads FabDisp, a project on acoustic holography for display and fabrication, and co-founded the company AcoustoFab in 2023."
-msgstr "El 2020 es va traslladar al departament d'informàtica de l'University College London, el 2022 hi va ser nomenat professor i el 2026 professor associat. Dirigeix FabDisp, un projecte d'holografia acústica per a la visualització i la fabricació, i el 2023 va cofundar l'empresa AcoustoFab."
+msgstr "El 2020 es va traslladar al departament d'informàtica del University College London, el 2022 hi va ser nomenat professor i el 2026 professor associat. Dirigeix FabDisp, un projecte d'holografia acústica per a la visualització i la fabricació, i el 2023 va cofundar l'empresa AcoustoFab."
 
 #: people
 #. About Diego Martinez Plasencia, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.diego-martinez-plasencia.about.1"
 msgid "He was an assistant lecturer at a university in Spain and a research associate at the University of Bristol before becoming a lecturer in interactive 3D graphics at the University of Sussex. He later moved to University College London as an associate professor."
-msgstr "Va ser professor ajudant en una universitat d'Espanya i investigador associat a la Universitat de Bristol abans de ser professor de gràfics 3D interactius a la Universitat de Sussex. Més tard es va traslladar a l'University College London com a professor associat."
+msgstr "Va ser professor ajudant en una universitat d'Espanya i investigador associat a la Universitat de Bristol abans de ser professor de gràfics 3D interactius a la Universitat de Sussex. Més tard es va traslladar al University College London com a professor associat."
 
 #: people
 #. About Diego Martinez Plasencia, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16761,7 +16761,7 @@ msgstr "La Universitat de Sussex el va presentar com a cocreador de la Multimoda
 #. About Diego Martinez Plasencia, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.diego-martinez-plasencia.about.3"
 msgid "At University College London he co-founded the Multi-Sensory Devices Group with Marianna Obrist and Sriram Subramanian. He worked on 3D displays, from tabletop systems with several views to displays made of moving particles."
-msgstr "A l'University College London va cofundar el Multi-Sensory Devices Group amb Marianna Obrist i Sriram Subramanian. Va treballar en pantalles 3D, des de sistemes de taula amb diverses vistes fins a pantalles fetes de partícules en moviment."
+msgstr "Al University College London va cofundar el Multi-Sensory Devices Group amb Marianna Obrist i Sriram Subramanian. Va treballar en pantalles 3D, des de sistemes de taula amb diverses vistes fins a pantalles fetes de partícules en moviment."
 
 #: people
 #. About Nobuyuki Masuda, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16785,7 +16785,7 @@ msgstr "Quan es va publicar la pantalla era Professor of Informatics a Sussex i 
 #. About Sriram Subramanian, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.sriram-subramanian.about.2"
 msgid "He moved to University College London, where he leads the Multi-Sensory Devices Group, co-founded with Diego Martinez Plasencia and Marianna Obrist. It works on touch in mid air, levitation and contactless control by ultrasound."
-msgstr "Es va traslladar a l'University College London, on dirigeix el Multi-Sensory Devices Group, que va cofundar amb Diego Martinez Plasencia i Marianna Obrist. El grup treballa en el tacte a l'aire, la levitació i el control sense contacte per ultrasons."
+msgstr "Es va traslladar al University College London, on dirigeix el Multi-Sensory Devices Group, que va cofundar amb Diego Martinez Plasencia i Marianna Obrist. El grup treballa en el tacte a l'aire, la levitació i el control sense contacte per ultrasons."
 
 #: people
 #. About Sriram Subramanian, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -16971,7 +16971,7 @@ msgstr "Aquell any Emmett Leith el va reclutar per als Willow Run Laboratories d
 #. About Juris Upatnieks, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.juris-upatnieks.about.3"
 msgid "From 1973 to 1993 he worked at the University of Michigan, at the Environmental Research Institute and then in electrical and computer engineering. He held 19 United States patents and received the Emmett N. Leith Medal in 2010."
-msgstr "Del 1973 al 1993 va treballar a la Universitat de Michigan, a l'Environmental Research Institute i després a enginyeria elèctrica i informàtica. Tenia 19 patents dels Estats Units i el 2010 va rebre la Emmett N. Leith Medal."
+msgstr "Del 1973 al 1993 va treballar a la Universitat de Michigan, a l'Environmental Research Institute i després a enginyeria elèctrica i informàtica. Tenia 19 patents dels Estats Units i el 2010 va rebre l'Emmett N. Leith Medal."
 
 #: people
 #. About Yuri Denisyuk, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17013,7 +17013,7 @@ msgstr "Sean Johnston escriu que tots dos van provar unes 200 receptes d'emulsi�
 #. About Iva Protas, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.iva-protas.about.3"
 msgid "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names."
-msgstr "Denissiuk va citar R. R. Protas com a coautora de l’article del 1963. Staselko va indicar el mateix volum i la mateixa pàgina, però hi va posar I. R. Protas i l’any 1964. Ell l’anomenava Iva Ruvímovna i Sean Johnston, Rebekka. Els textos no expliquen la diferència de noms."
+msgstr "Denissiuk va citar R. R. Protas com a coautora de l’article del 1963. Dmitry Staselko va indicar el mateix volum i la mateixa pàgina, però hi va posar I. R. Protas i l’any 1964. Ell l’anomenava Iva Ruvímovna i Sean Johnston, Rebekka. Els textos no expliquen la diferència de noms."
 
 #: people
 #. About Yulia Krakau, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17037,13 +17037,13 @@ msgstr "Barry Blundell escriu que la seva barrera de fils pesava unes sis tones 
 #. About Semyon Ivanov, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.semyon-ivanov.about.2"
 msgid "Blundell names B. T. Ivanov, E. F. Savchenko and N. A. Valyus as Semyon Ivanov's co-workers."
-msgstr "Blundell anomena B. T. Ivanov, E. F. Savchenko i N. A. Valyus com a col·laboradors de Semyon Ivanov."
+msgstr "Blundell esmenta B. T. Ivanov, E. F. Savchenko i N. A. Valyus com a col·laboradors de Semyon Ivanov."
 
 #: people
 #. About Victor Komar, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.victor-komar.about.1"
 msgid "He worked at NIKFI, the institute of cinema and photography in Moscow, and described the research with O. I. Ioshin in the SMPTE Journal in 1980. Eduardo Kac writes that by Yuri Denisyuk's account of 1990 it had been cut short for want of money."
-msgstr "Va treballar al NIKFI, l'institut de cinema i fotografia de Moscou, i va descriure la recerca amb O. I. Ioshin a l'SMPTE Journal el 1980. Eduardo Kac escriu que, segons li va dir Iuri Denissiuk el 1990, s'havia interromput per falta de diners."
+msgstr "Va treballar al NIKFI, l'institut de cinema i fotografia de Moscou, i va descriure la recerca amb O. I. Ioshin a l'SMPTE Journal el 1980. Eduardo Kac escriu que, segons el relat de Iuri Denissiuk del 1990, s'havia interromput per falta de diners."
 
 #: people
 #. About Boris Rosing, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17073,13 +17073,13 @@ msgstr "Tant ell com Philo Farnsworth reivindicaven la televisió electrònica. 
 #. About Henry Round, on that person's own page: paragraph 1 of 1. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.henry-round.about.1"
 msgid "He was an assistant to Guglielmo Marconi. His note of 24 lines, in Electrical World in February 1907, was signed from New York. It reported a bright glow from a crystal of carborundum. Nikolay Zheludev found nothing more by him on the subject."
-msgstr "Va ser ajudant de Guglielmo Marconi. La seva nota de 24 línies, a Electrical World el febrer del 1907, era signada a Nova York. Parlava d'una lluïssor brillant en un cristall de carborúndum. Nikolay Zheludev no n'ha trobat res més sobre el tema."
+msgstr "Va ser ajudant de Guglielmo Marconi. La seva nota de 24 línies, a Electrical World el febrer del 1907, era signada a Nova York. Parlava d'una lluïssor brillant en un cristall de carborúndum. Nikolay Zheludev no va trobar cap més text seu sobre el tema."
 
 #: people
 #. About Oleg Losev, on that person's own page: paragraph 1 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.oleg-losev.about.1"
 msgid "He worked at a radio laboratory in Nizhny Novgorod and later as a technician in Leningrad. He published on the glow from 1927. A patent filed that year, for a light relay, meant it for fast signals and for sending pictures."
-msgstr "Va treballar en un laboratori de ràdio de Nijni Nóvgorod i després com a tècnic a Leningrad. Va publicar sobre la lluïssor des del 1927. Una patent sol·licitada aquell any, d'un relé de llum, la destinava a senyals ràpids i a enviar imatges."
+msgstr "Va treballar en un laboratori de ràdio de Nijni Nóvgorod i després com a tècnic a Leningrad. Va publicar sobre la lluïssor des del 1927. Una patent sol·licitada aquell any, d'un relé de llum, el destinava a senyals ràpids i a enviar imatges."
 
 #: people
 #. About Oleg Losev, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17097,7 +17097,7 @@ msgstr "Va treballar amb Iuri Denissiuk a l'Institut Òptic Estatal de Leningrad
 #. About Dmitry Staselko, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.dmitry-staselko.about.2"
 msgid "A history on Habr credits him and Arkady Smirnov with the beginnings of such portraits. In 2011 he published an account of the first holograms from Denisyuk's laboratory diary."
-msgstr "Una història de l'holografia publicada a Habr atribueix a ell i a Arkady Smirnov els començaments d'aquests retrats. El 2011 Staselko va publicar un relat dels primers hologrames a partir del diari de laboratori de Denissiuk."
+msgstr "Una història de l'holografia publicada a Habr els atribueix a ell i a Arkady Smirnov els començaments d'aquests retrats. El 2011 Staselko va publicar un relat dels primers hologrames a partir del diari de laboratori de Denissiuk."
 
 #: people
 #. About Margaret Benyon, on that person's own page: paragraph 1 of 4. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17355,13 +17355,13 @@ msgstr "La retrospectiva del laboratori del 2024 atribueix a Greg Dawe les panta
 #. About Greg Dawe, on that person's own page: paragraph 2 of 2. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.greg-dawe.about.2"
 msgid "Dawe is the second of nine authors, after DeFanti, of the paper of 2009 on one of them, the StarCAVE."
-msgstr "Dawe signa en segon lloc, després de DeFanti, entre nou autors, l'article del 2009 sobre una d'aquestes pantalles, l'StarCAVE."
+msgstr "Dawe signa en segon lloc, després de DeFanti, entre nou autors, l'article del 2009 sobre una d'aquestes pantalles, la StarCAVE."
 
 #: people
 #. About Samuel Achilefu, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.samuel-achilefu.about.1"
 msgid "After college in Nigeria, a French government scholarship took him to the University of Nancy, where he took a doctorate in molecular and materials chemistry. He trained at Oxford, then joined the discovery research department of Mallinckrodt Medical in St. Louis in 1993."
-msgstr "Després dels estudis universitaris a Nigèria, una beca del govern francès el va portar a la Universitat de Nancy, on es va doctorar en química molecular i de materials. Es va formar a Oxford i el 1993 va entrar al departament de recerca de descobriment de Mallinckrodt Medical, a Saint Louis."
+msgstr "Després dels estudis universitaris a Nigèria, una beca del govern francès el va portar a la Universitat de Nancy, on es va doctorar en química molecular i de materials. Es va formar a Oxford i el 1993 va entrar al departament de recerca exploratòria de Mallinckrodt Medical, a Saint Louis."
 
 #: people
 #. About Samuel Achilefu, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17373,7 +17373,7 @@ msgstr "A la Universitat Washington va ser catedràtic de radiologia i d'enginye
 #. About Samuel Achilefu, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.samuel-achilefu.about.3"
 msgid "In 2016 he was installed as Michel M. Ter-Pogossian Professor of Radiology. In February 2022 he moved to UT Southwestern Medical Center to chair its department of biomedical engineering."
-msgstr "El 2016 va prendre possessió com a Michel M. Ter-Pogossian Professor de Radiologia. El febrer del 2022 es va traslladar al UT Southwestern Medical Center per dirigir-hi el departament d'enginyeria biomèdica."
+msgstr "El 2016 va prendre possessió com a Michel M. Ter-Pogossian Professor de Radiologia. El febrer del 2022 es va traslladar a l'UT Southwestern Medical Center per dirigir-hi el departament d'enginyeria biomèdica."
 
 #: people
 #. About J. M. Naish, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17559,7 +17559,7 @@ msgstr "Apte va estudiar enginyeria elèctrica a la Universitat de Califòrnia a
 #. About Raj B. Apte, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.raj-b-apte.about.2"
 msgid "With Francisco S. A. Sandejas, William C. Banyai and David M. Bloom, he published the 1994 display study and co patented measures to keep deflected ribbons from sticking to the substrate."
-msgstr "Amb Francisco S. A. Sandejas, William C. Banyai i David M. Bloom, va publicar l'estudi de pantalles de 1994 i va copatentar mesures per evitar que les cintes flexionades s'adhereixin al substrat."
+msgstr "Amb Francisco S. A. Sandejas, William C. Banyai i David M. Bloom, va publicar l'estudi de pantalles de 1994 i va copatentar mesures per evitar que les cintes flexionades s'adherissin al substrat."
 
 #: people
 #. About Raj B. Apte, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
@@ -17703,7 +17703,7 @@ msgstr "Herskovitz va cursar els estudis de grau i doctorat en informàtica a la
 #. About Jaylin Herskovitz, on that person's own page: paragraph 2 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
 msgctxt "person.jaylin-herskovitz.about.2"
 msgid "With Amani Alkayyali, Yasha Iravantchi and Alanson P. Sample she co authored the 2022 UbiChromics paper, demonstrating room scale interactive displays written onto photochromic paint."
-msgstr "Amb Amani Alkayyali, Yasha Iravantchi i Alanson P. Sample va ser coautora de l'article UbiChromics de 2022, que demostrava pantalles interactives a escala d'habitació escrites sobre pintura fotocròmica."
+msgstr "Amb Amani Alkayyali, Yasha Iravantchi i Alanson P. Sample va ser coautora de l'article UbiChromics de 2022, que mostrava pantalles interactives a escala d'habitació escrites sobre pintura fotocròmica."
 
 #: people
 #. About Jaylin Herskovitz, on that person's own page: paragraph 3 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
