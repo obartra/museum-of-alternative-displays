@@ -3,7 +3,7 @@ import { G, M, Swarm, creased, pace, beam, halo, screen, spline, voxels, THREE, 
 import { realSize } from '../scale';
 import { under, under as seenUnder, underItself } from '../lens';
 import { breadboard, lens, screws, toggle, vents } from '../parts';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoundedBoxGeometry } from '../swift';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { crafted, fuse, knit, plain, type Part } from '../craft';
 import { bigTime, clockStrokes, dots, hsl, now, segClock } from '../../sims/draw';

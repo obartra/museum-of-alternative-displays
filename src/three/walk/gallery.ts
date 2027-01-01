@@ -840,7 +840,7 @@ export class Gallery {
         if (elapsed >= 0) {
           if (b.previous !== undefined) b.gaps.push(now - b.previous);
           const info = this.renderer.info, has = [info.programs?.length ?? 0, info.memory.textures, info.memory.geometries, this.stands.liveCount], had = b.held ?? has;
-          if (b.previous !== undefined && now - b.previous > 100) b.waits.push({ ms: Math.round(now - b.previous), second: +(elapsed / 1000).toFixed(1), hall: this.where.hall, near: plan.places.reduce((h, m) => (Math.abs(m.x - this.x) < Math.abs(h.x - this.x) ? m : h)).id, programs: has[0] - had[0], textures: has[1] - had[1], shapes: has[2] - had[2], models: has[3] - had[3] });
+          if (b.previous !== undefined && now - b.previous > 100) b.waits.push({ ms: Math.round(now - b.previous), second: +(elapsed / 1000).toFixed(1), hall: this.where.hall, near: plan.places.reduce((h, m) => (Math.abs(m.x - this.x) < Math.abs(h.x - this.x) ? m : h)).id, programs: has[0] - had[0], textures: has[1] - had[1], shapes: has[2] - had[2], models: has[3] - had[3], made: this.stands.newest });
           b.held = has;
           b.previous = now;
           b.halls.push(this.where.hall);

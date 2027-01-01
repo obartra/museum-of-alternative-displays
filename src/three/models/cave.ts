@@ -1,6 +1,6 @@
 import { G, M, NOISE, THREE, screen, type Built, type V3 } from '../kit';
 import { walkIn } from '../scale';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { RoundedBoxGeometry } from '../swift';
 import { roomLit, type Block, type Lights, type Sheet } from '../roomlight';
 import { chamber, type Finish } from '../walk/chamber';
 import { ROOMS } from '../walk/plan';

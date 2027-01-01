@@ -3,7 +3,7 @@ import { G, M, Swarm, glows, lamps, screen, THREE, type Built, type V3 } from '.
 import { littlePanel, under, underItself } from '../lens';
 import { inHand, realSize } from '../scale';
 import { crafted, knit, plain, type Part } from '../craft';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoundedBoxGeometry } from '../swift';
 import { bigTime, dotMatrix, dots, hsl, now } from '../../sims/draw';
 
 // ---------- small parts at a small cost, shared with hall 5 ----------

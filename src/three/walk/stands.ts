@@ -3,6 +3,7 @@ import { THREE, ownLamps, type Built } from '../kit';
 import { fetchRest, makerNow, makerOf } from '../roster';
 import { seat, shed, type Made, type Pool } from '../pool';
 import { compiled, handedOver } from '../card';
+import { aside } from '../swift';
 import { shared, surface } from '../picture';
 import { rehearse } from '../rehearse';
 import { BEYOND } from '../lens';
@@ -515,7 +516,7 @@ export class Stands {
 
   /** Start making the model of a piece. It joins the hall when it is ready to be drawn without a stall. */
   private async make(s: Stand): Promise<void> {
-    this.busy = true; s.state = 'making';
+    this.busy = true; s.state = 'making'; this.newest = s.place.id;
     try {
       // one turn of the page first, so that two models are never made in the same frame
       await new Promise((r) => setTimeout(r, 0));
@@ -524,7 +525,14 @@ export class Stands {
       if (made) return this.stand(s, made, !this.pictured(s));
       const make = await makerOf(s.place.id);
       if (this.gone || s.state !== 'making') return;
-      const b = make();
+      const { made: b, left } = aside(make);
+      // the light of a room of its own takes long to work out. Where somebody looks, a little of that between one picture and the next
+      for (let t = performance.now(); left.length;) {
+        left.shift()!();
+        if (!this.unseen && performance.now() - t > 5) { await new Promise((r) => setTimeout(r, 0)); if (this.gone || s.state !== 'making') { shed(b.root); return; } t = performance.now(); }
+      }
+      // and its first picture of its own, which is often a screen full of letters, in a turn of the page for itself
+      if (!this.unseen) { await new Promise((r) => setTimeout(r, 0)); if (this.gone || s.state !== 'making') { shed(b.root); return; } }
       seat(b);
       const t = beginsAt(s.place.id);
       b.update?.({ t, lights: this.uL.value, camera: this.camera });
@@ -779,6 +787,8 @@ export class Stands {
     return Math.hypot(at.x + dx * k - p.x, at.z + dz * k - p.z) < 1.5;
   }
 
+  /** The piece whose model was begun last, for the speed test. */
+  newest = '';
   /** A model is being made. */
   get making(): boolean { return this.busy; }
   /** Whether any model is running: if so there is always something moving to draw. */

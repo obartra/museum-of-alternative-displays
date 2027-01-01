@@ -4,7 +4,7 @@ import { crafted } from '../craft';
 import { littlePanel, under, underItself } from '../lens';
 import { inHand, realSize } from '../scale';
 import { block, can, flatLead, fused, groundEdge, heads, lead, patch, put, roundedRect, sheetOfGlass } from './h3';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { RoundedBoxGeometry } from '../swift';
 import { SEG, SEG_LINES, bigTime, dots, now } from '../../sims/draw';
 import { strokesOf } from './h2';
 
