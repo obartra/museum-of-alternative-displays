@@ -311,8 +311,9 @@ export function buildHall(o: HallOptions): Hall {
     };
     const parts: THREE.BufferGeometry[] = [strip(DOOR.x, trail.lane, Math.max(...stops.map((p) => p.x + trail.spur)), trail.lane)];
     for (const p of stops) {
-      // each trail has its own place in front of a block, so that two that stop there lie side by side
-      const x = p.x + trail.spur, end = p.room ? p.room.z0 + 0.9 : p.z - p.side * (deepOf(p.plinth) / 2 + 0.34);
+      // each trail has its own place in front of a block, so that two that stop there lie side by side. A piece with a room
+      // has its dot before the doorway: inside it is dark, no floor shows, and the paint would seem to float
+      const x = p.x + trail.spur, end = p.room ? HALF - 0.5 : p.z - p.side * (deepOf(p.plinth) / 2 + 0.34);
       parts.push(strip(x, trail.lane, x, end));
       const dot = new THREE.CircleGeometry(0.21, 32); dot.rotateX(-Math.PI / 2); dot.translate(x, FLOOR + 0.015, end);
       parts.push(dot);
