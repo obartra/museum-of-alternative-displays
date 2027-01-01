@@ -71,6 +71,11 @@ const STEP_UP = 0.85, SHY = 0.3;
  * that is left can still be seen. If the next piece has no model yet, the view that is left stays until it has, but no longer than `wait` seconds.
  */
 const LEAN = { T: 0.45, by: 0.5, seen: 0.7, wait: 0.35 };
+/**
+ * A room is walked into: the next view is that of its doorway, and from there the visitor is carried in. They stand before it as many metres off as
+ * shows all of it with a little wall round it, from `near` to `far`. If the room is not there yet they wait outside, for no more than `wait` seconds.
+ */
+const ENTER = { near: 2.2, far: 4.2, round: 1.25, wait: 8 };
 /** How many times nearer the lens can bring things than they stand. */
 const ZOOM = 4;
 const wrap = (a: number) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
@@ -78,8 +83,9 @@ const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const KEYS: Record<string, [number, number]> = { ArrowUp: [1, 0], w: [1, 0], ArrowDown: [-1, 0], s: [-1, 0], ArrowLeft: [0, 1], a: [0, 1], ArrowRight: [0, -1], d: [0, -1] };
 
 interface Glide { pts: [number, number][]; at: number[]; len: number; t: number; T: number; yaw0: number; yaw1: number; pitch0: number; pitch1: number; lean?: Lean }
-/** A glide that is a lean: which way, which piece it leads to, how long it may still wait for the model of that, and how much of the view that was left there is and where. */
-interface Lean { way: 1 | -1; id: string; wait: number; k: number; by: number }
+/** A glide that is a lean: which way, which piece it leads to, how long it may still wait for the model of that, and how much of the view that was left there is and where. And for a room, where in it the visitor goes from its doorway. */
+interface Lean { way: 1 | -1; id: string; wait: number; k: number; by: number; then?: Stop }
+interface Stop { to: { x: number; z: number; yaw: number }; pitch: number }
 
 export class Gallery {
   readonly renderer: THREE.WebGLRenderer;
@@ -117,6 +123,8 @@ export class Gallery {
   /** When the page was last scrolled, and when the pointer was last looked under. */
   private scrolledAt = -Infinity; private aimedAt = 0;
   private glide?: Glide;
+  /** For how long they have waited before the doorway of a room. */
+  private outside = 0;
   /** How far back from the middle of a block to stand, for this shape of window. */
   private back = 3.3;
   private here: Where = { hall: 0 };
@@ -439,30 +447,30 @@ export class Gallery {
   goTo(to: { x: number; z: number; yaw: number }, pitch = 0, cut = false): void {
     this.owed = 4; this.aimed = -1;
     if (this.vr?.active) { this.vr.land(to.x, to.z, to.yaw); return; }
-    const pts = soften(plan.route(this.x, this.z, to.x, to.z)), at = [0];
+    const pts = soften(plan.route(this.x, this.z, to.x, to.z)), at = [0], enters = plan.roomAt(to.x, to.z) && !plan.roomAt(this.x, this.z);
     for (let i = 1; i < pts.length; i++) at.push(at[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
     const len = at[at.length - 1], turn = wrap(to.yaw - this.yaw);
     // going somewhere else, or turning to the piece across the aisle, the lens lets go of what it had brought near
     if (len > 0.6 || Math.abs(turn) > 0.6) this.zoomTo(1, cut || this.o.calm);
     if (cut || this.o.calm || (len < 0.02 && Math.abs(turn) < 0.01 && Math.abs(pitch - this.pitch) < 0.01)) { this.put(to, pitch); this.pose(); this.locate(); return; }
     this.speed = this.spin = 0;
-    this.glide = { pts, at, len, t: 0, T: Math.min(2.6, Math.max(0.55, 0.5 + len * 0.085, Math.abs(turn) * 0.45)), yaw0: this.yaw, yaw1: this.yaw + turn, pitch0: this.pitch, pitch1: pitch };
+    this.glide = { pts, at, len, t: 0, T: Math.min(2.6, Math.max(enters ? Math.min(1.9, 0.7 + len * 0.2) : 0.55, 0.5 + len * 0.085, Math.abs(turn) * 0.45)), yaw0: this.yaw, yaw1: this.yaw + turn, pitch0: this.pitch, pitch1: pitch };
   }
 
   /**
    * Take the visitor to a place in front of another piece, as LEAN says. The view they leave is kept as it is on the screen at this moment, also
-   * from close up or half way through such a change, and they stand at the new place at once.
+   * from close up or half way through such a change, and they stand at the new place at once. `then` is where they go on to from there.
    */
-  private leanTo(p: plan.Place, to: { x: number; z: number; yaw: number }, pitch: number): void {
+  private leanTo(p: plan.Place, { to, pitch }: Stop, then?: Stop): void {
     const from = this.on, midway = !!this.glide?.lean;
     this.pose(); this.camera.updateMatrixWorld();
     this.view(this.seer); this.leaving.keep(this.renderer);
     this.letClose(); this.zoomTo(1, true);
-    this.put(to, pitch); this.owed = 4; this.aimed = p.no;
+    this.put(to, pitch); this.owed = 4; this.aimed = p.no; this.outside = 0;
     this.glide = {
       pts: [[to.x, to.z]], at: [0], len: 0, t: 0, T: LEAN.T, yaw0: to.yaw, yaw1: to.yaw, pitch0: pitch, pitch1: pitch,
       // someone who presses on is not kept waiting
-      lean: { way: from >= 0 && p.no < from ? -1 : 1, id: p.id, wait: midway ? 0 : LEAN.wait, k: 1, by: 0 },
+      lean: { way: from >= 0 && p.no < from ? -1 : 1, id: p.id, wait: midway ? 0 : LEAN.wait, k: 1, by: 0, then },
     };
     this.leaned(this.glide, this.glide.lean!); this.pose(); this.locate();
   }
@@ -489,10 +497,15 @@ export class Gallery {
     const usual = plan.backFrom(p, this.back), k = p.plinth.seen / plan.BLOCK, back = how?.wide ? Math.min(usual, Math.max(plan.deep(p.plinth) / 2 + 0.65, (0.4 + how.wide / 2 / reach) * k)) : usual;
     const to = plan.standing(p, back), pitch = this.tilt(p, how?.aim === undefined ? undefined : how.aim * k, back);
     // on the way there already: only the place may be another, as when a tour asks for a nearer one
-    if (this.glide?.lean?.id === id && !cut) { Object.assign(this.glide, { pts: [[to.x, to.z]], pitch0: pitch, pitch1: pitch }); this.pitch = pitch; return; }
+    if (this.glide?.lean?.id === id && !cut) { if (this.glide.lean.then) { this.glide.lean.then = { to, pitch }; return; } Object.assign(this.glide, { pts: [[to.x, to.z]], pitch0: pitch, pitch1: pitch }); this.pitch = pitch; return; }
     // in front of the piece already there is only a step to take. And there is no fade in a headset, where nobody sees the hall, or for whoever asked for less motion
     if (cut || this.o.calm || this.vr?.active || this.closeTo || !this.running || p.no === this.on) this.goTo(to, pitch, cut);
-    else this.leanTo(p, to, pitch);
+    // a room is come into through its doorway, and not by finding oneself inside
+    else if (p.room) {
+      const off = THREE.MathUtils.clamp(Math.max((p.room.gate * ENTER.round) / 2 / reach, ((p.room.gateHigh - plan.EYE) * ENTER.round * this.camera.aspect) / reach), ENTER.near, ENTER.far);
+      this.leanTo(p, { to: { x: p.x, z: plan.HALF - off, yaw: to.yaw }, pitch: 0 }, { to, pitch });
+    }
+    else this.leanTo(p, { to, pitch });
     this.aimed = p.no;
   }
   goHall(n: number, cut = false): void { if (plan.bayOf(n)) { const at = plan.arrival(n); this.goTo(at, at.pitch ?? 0, cut); } }
@@ -749,7 +762,12 @@ export class Gallery {
       // the frame of the press took as long as keeping the view did: that is not a part of the movement
       g.t = Math.min(g.T, g.t + (g.t ? dt : Math.min(dt, 0.02)));
       this.leaned(g, l);
-      if (g.t >= g.T) this.glide = undefined;
+      if (g.t >= g.T) {
+        // before a room that is not there yet one waits at the door, and stays there if it does not come
+        const ready = !l.then || this.stands.show(l.id);
+        if (ready || (this.outside += dt) > ENTER.wait) this.glide = undefined;
+        if (ready && l.then) { const on = this.aimed; this.goTo(l.then.to, l.then.pitch); this.aimed = on; }
+      }
     } else if (g) {
       g.t = Math.min(g.T, g.t + dt);
       const k = ease(g.t / g.T), s = k * g.len;
