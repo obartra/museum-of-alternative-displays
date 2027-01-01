@@ -5,6 +5,7 @@ import { makerOf } from './roster';
 import { pieceById } from '../data/pieces';
 import { viewsOf } from '../data/views';
 import { shownAt } from './walk/moments';
+import { placeOf } from './walk/plan';
 
 let stage: Stage | null = null;
 const cache = new Map<string, string>();
@@ -22,6 +23,13 @@ export function thumb(id: string, hallColour: string, lightsOn: boolean, size = 
   const job = chain.then(() => new Promise<string>((resolve) => {
     idle(async () => {
       try {
+        if (placeOf(id)?.room) {
+          const { roomThumb } = await import('./walk/photo');
+          const url = await roomThumb(id, lightsOn, shot?.w ?? size, shot?.h ?? size, shot);
+          if (!shot) cache.set(key, url);
+          resolve(url);
+          return;
+        }
         if (!stage) stage = new Stage(document.createElement('canvas'));
         // a still should show the whole room: wait for whatever of it is still on its way
         await stage.ready; stage.settle();
