@@ -32,6 +32,8 @@ const GLASS = { r: 0.64, /** How far in front of the thing its middle is. */ z: 
 const DEEP = 0.05;
 /** Where the rods stand, to the side, and how high they are. */
 const POST = { x: 0.755, high: 1.12 };
+/** For how many seconds the glass comes towards whoever goes through it. Until then it is there to be looked at, with the small thing under it. */
+const PASS = 0.95;
 /** What only the lens sees. */
 const LAYER = 3;
 
@@ -267,14 +269,16 @@ export function under(b: Built, o: Under): Built {
   const seenAt = hung.clone().sub(STANDS).normalize().multiplyScalar(g.z).add(hung), leans = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), 0.27), alone_ = new THREE.Vector3(0, stands, 0);
   hangs.position.copy(hung); image.position.copy(seenAt); image.quaternion.copy(leans);
   /** How far through the glass the visitor is, and whether they are on the way in. */
-  let through = 0, going = false, then = 0, told = 0, wait = 0;
+  let through = 0, going = false, held = 0, then = 0, told = 0, wait = 0;
   const update = (env: Env) => {
     b.update?.(env); if (named) { named.update(); lay(); } for (const p of [tag, own]) if (p) lightPlates([p], env.lights); u.uL.value = env.lights;
     // some places are close to the thing itself: there the lens is out of the way
     const aside = !!env.view && !o.near?.includes(env.view), close = !!env.view && !aside;
     // by the time of the piece, or by the clock on the wall while that stands still
     const now = performance.now(), dt = Math.max(0, Math.min(0.1, env.t - then), Math.min(0.1, (now - told) / 1000)); then = env.t; told = now;
-    through = aside ? 1 : close ? 0 : THREE.MathUtils.clamp(through + (going ? dt : -dt) / 0.8, 0, 1);
+    if (going && held > 0) held -= dt;
+    else through = THREE.MathUtils.clamp(through + (going ? dt / PASS : -dt / 0.8), 0, 1);
+    if (aside) through = 1; else if (close) through = 0;
     const e = THREE.MathUtils.smoothstep(through, 0, 1), past = e > 0.94;
     if (gone !== e) { gone = e; lay(); }
     if (past !== image.visible) lensed(!past);
@@ -294,7 +298,7 @@ export function under(b: Built, o: Under): Built {
   const size = footprint(b.root).getSize(new THREE.Vector3()), whole = { view: [0, 7] as [number, number], zoom: 1.12, aimLift: 0.13, narrow: 1.28, nearest: undefined as number | undefined };
   const itself = { view: b.view, narrow: undefined, nearest: 0.3, ...framed(Math.max(size.x, size.z * 0.8), size.y, 0, 2.6) };
   const out: Built = { ...b, root, metres: true, update, views, ...whole };
-  out.approach = (on) => { if (on && !met) { met = { ...itself, box: alone, w: -1, x: 0, z: 0, k: 1 }; lay(); } going = on; Object.assign(out, on ? itself : whole); };
+  out.approach = (on, secs = 0.85) => { if (on && !going) { held = secs - PASS - 0.05; if (!secs) through = 1; } if (on && !met) { met = { ...itself, box: alone, w: -1, x: 0, z: 0, k: 1 }; lay(); } going = on; Object.assign(out, on ? itself : whole); };
   return out;
 }
 
