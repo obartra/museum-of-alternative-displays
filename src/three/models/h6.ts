@@ -112,21 +112,29 @@ export function fogScreen(): Built {
   root.add(proj, new THREE.Mesh(cone, throwMat), post([-0.12, py - 0.12, pz], 0, 0.03), G.cyl(0.24, 0.03, dark, [-0.12, 0.015, pz], 32));
   // A hand, from where the visitor stands: it goes through without touching anything. It is made when somebody first asks for it
   const UNIT = W / 2.2, arm = G.group(); arm.visible = false; arm.userData.noFit = arm.userData.noShadow = arm.userData.moves = true; root.add(arm);
-  const reached = played('hand', 15), hit = new THREE.Vector3(), from = new THREE.Vector3(), aims = new THREE.Vector3(), AHEAD = new THREE.Vector3(0, 0, 1), across = new THREE.Vector3(), above = new THREE.Vector3(), held = new THREE.Matrix4(), roll = new THREE.Quaternion();
+  const reached = played('hand', 18), hit = new THREE.Vector3(), from = new THREE.Vector3(), aims = new THREE.Vector3(), AHEAD = new THREE.Vector3(0, 0, 1), across = new THREE.Vector3(), above = new THREE.Vector3(), held = new THREE.Matrix4(), roll = new THREE.Quaternion();
+  let own: ReturnType<typeof rightArm> | undefined;
   const push = (p: number) => {
-    const deep = p < 0 ? 0 : THREE.MathUtils.smoothstep(p, 0.7, 2.3) * (1 - THREE.MathUtils.smoothstep(p, 12.2, 13.8));
+    const s01 = THREE.MathUtils.smoothstep, deep = p < 0 ? 0 : s01(p, 0.6, 2.4) * (1 - s01(p, 15.4, 17.2));
     arm.visible = deep > 0.001; uCut.value.z = 0;
     if (!arm.visible) return;
-    if (!arm.children.length) { arm.add(rightArm(1.1)); arm.scale.setScalar(UNIT); }
-    // where it goes through the fog, slowly from side to side, and the shoulder it comes from
-    const moves = THREE.MathUtils.smoothstep(p, 2.3, 3.6); hit.set(0.01 - 0.13 * Math.sin((p - 2.3) * 0.95) * moves, 1.29 + 0.03 * Math.sin(p * 1.3) * moves, 0); from.set(0.27 + hit.x * 0.4, 0.95, 0.95);
+    if (!own) { own = rightArm(1.1); arm.add(own.group); arm.scale.setScalar(UNIT); }
+    // It feels its way from side to side. Then it turns over, closes on the fog, and opens again with nothing in it
+    const moves = s01(p, 2.4, 3.8) * (1 - 0.75 * (s01(p, 8.2, 9.4) - s01(p, 13.6, 14.8))), swing = (p - 2.4) * 1.05, over = s01(p, 8.4, 10) * (1 - s01(p, 13.4, 14.8)), grasp = s01(p, 10.2, 11.5) * (1 - s01(p, 12, 13));
+    hit.set(0.01 - 0.13 * Math.sin(swing) * moves, 1.29 + 0.025 * Math.sin(p * 0.9) * moves - 0.03 * over, 0); from.set(0.27 + hit.x * 0.4, 0.95, 0.95);
     aims.copy(hit).sub(from).normalize();
-    // the back of the hand up, as one holds out one's own
-    across.set(0, 1, 0).cross(aims).normalize(); arm.quaternion.setFromRotationMatrix(held.makeBasis(across, above.copy(aims).cross(across), aims)).multiply(roll.setFromAxisAngle(AHEAD, -0.3 + 0.22 * Math.cos((p - 2.3) * 0.95) * moves));
+    across.set(0, 1, 0).cross(aims).normalize(); arm.quaternion.setFromRotationMatrix(held.makeBasis(across, above.copy(aims).cross(across), aims)).multiply(roll.setFromAxisAngle(AHEAD, -0.2));
     // now only the fingers are through it, and now the whole hand
-    const at = -0.035 + 0.075 * Math.sin((p - 2.3) * 1.35) * moves - 0.6 * (1 - deep);
+    const at = -0.03 + 0.055 * Math.sin((p - 2.4) * 1.45) * moves + 0.03 * over - 0.6 * (1 - deep);
     arm.position.copy(hit).addScaledVector(aims, at * UNIT);
-    uCut.value.set(hit.x, hit.y - cy - 0.01, THREE.MathUtils.smoothstep(at, -0.11, -0.05));
+    // The wrist leads and the hand follows. No finger moves quite when its neighbour does, and none is ever quite still
+    const lag = -Math.cos(swing - 0.5) * moves, open = s01(p, 1.3, 2.7) * (1 - s01(p, 15.2, 16.4));
+    own.pose({
+      back: -0.12 + 0.62 * open - 0.5 * over + 0.05 * Math.sin(p * 1.7), aside: 0.24 * lag, turn: 0.12 * Math.sin(swing) * moves + 2.15 * over,
+      spread: 0.14 * open - 0.1 * grasp,
+      close: [0, 1, 2, 3, 4].map((k) => 0.3 - 0.44 * open + 0.16 * over + 0.05 * k * (1 - open * 0.7) + (0.085 * Math.sin(p * 2.3 - k * 0.62) + 0.03 * Math.sin(p * 3.7 + k * 2.1)) * open + (k ? 0.72 - 0.02 * k : 0.5) * s01(grasp, 0.06 * k, 0.72 + 0.06 * k)),
+    });
+    uCut.value.set(hit.x, hit.y - cy - 0.01, s01(at, -0.11, -0.05));
   };
   fuse(root);
   // the curtain of fog is 2.20 m wide
