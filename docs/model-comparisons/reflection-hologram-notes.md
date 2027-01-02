@@ -110,3 +110,25 @@ Two fresh reviewers per round saw randomly ordered A/B sheets without the versio
 | Remove six pixels above keys | 7.80 → 7.80 | 8.00 → 8.00 | rejected |
 
 Two successive gains below 0.2 ended the study. The final pair scored the retained layout 8.0/8.1, 8.6/8.8, 7.2/7.6 and 7.4/7.5 by view. The black backing still loses definition at night. The red and blue lanes are close together. Moving instructions outside the image costs vertical space. Compact landscape, embedded, classroom, picture-only and expanded modes keep their existing layouts.
+
+## Independent review and model refinements on 9d94146
+
+By the time this review ran, `main` had moved ahead of `0dbbe52` to `9d94146e` (51 pull requests, including #53, #54, #56, #57, #58, #92, #94, #96, #97, #98, #101, #103 and #104). On `9d94146e`, the isolated home render measured **25 draw calls and 38,387 triangles** (down from 33 calls and 38,205 triangles at `0dbbe52`), well within the 36-call / 42,000-triangle budget, with `maxOilError: 0`. No real-phone frame timing was available.
+
+Three rounds of changes were applied to `src/three/models/h7.ts`, keeping draw calls at **25** and triangles at **38,387**:
+
+1. **Round 1 (`9d94146e` → R1):** Added air-glass Fresnel transmission (`n = 1.52`) and clamped near-lamp `r2` in `lampOn()`; enriched the cyan-green hue curve across 478–526 nm (and synced `steps` in `reflectionLayers()` in Round 2); aligned diagram `slope` to `0.2438`; replaced the wavy sculpted emulsion cutaway slab with a clean planar block and softer front opacity; replaced the solid orange square callout with optical reticle corner brackets.
+2. **Round 2 (R1 → R2):** Fixed the diagram's spectral order inside the emulsion from `B-R-G` to `B-G-R` (blue bent most on top, green middle depleted in four steps, red bottom) and launched the returning green rays from the middle green lane; terminated transmitted red/blue rays into the black backing card instead of piercing past its rear edge; raised the chevron pulse opacity floor and nudged `x0` clear of the front face; replaced vertical double zig-zags in the clear glass with subtle diagonal glint hatching; thickened the reticle corner brackets.
+3. **Round 3 (R2 → R3):** Tuned the black-card absorption fade (`ABSORB = 0.036`, `smoothstep(1.0, 0.94, frac)`) so both red and blue rays cross clearly out of the glass base and dissolve inside the black card rather than dimming prematurely at the glass/card border; eased the daytime scrim in *Look at the layers* (`uDusk = (0.80 + 0.10 * night) * size`) so sunlit gallery context (wall shadow, lamp arm, window edge) remains faintly legible behind the bright diagram while keeping night mode unchanged.
+
+Two fresh blind reviewers per round judged randomized, anonymized Option X / Option Y packs using the six weights above (scores comparable within a row, not across rows):
+
+| Round | Reviewer 1 (Designer) | Reviewer 2 (Optics) | Result |
+| --- | --- | --- | --- |
+| 1 (`9d94146e` → R1) | 7.58 → 7.65 | 7.39 → 7.65 | kept |
+| 2 (R1 → R2) | 7.73 → 7.99 | 7.58 → 8.07 | kept |
+| 3 (R2 → R3) | 8.36 → 8.70 | 7.72 → 8.20 | kept |
+
+In Round 3, *Look at the layers* specifically rose from **8.0 → 8.8** (Designer; day 7.8 → 8.9, night 8.3 → 8.7) and **7.15 → 8.3** (Optics; day 6.9 → 8.2, night 7.4 → 8.4). Reviewers still noted two minor physical simplifications kept for clarity: the red/blue rays stay roughly parallel instead of fanning out visibly from chromatic dispersion, and matte black card actually absorbs at its front surface rather than across part of its thickness. Note also that contact sheet packaging in Round 3 differed slightly in export resolution between R2 and R3, so both reviewers scored primarily from the matched 576 × 432 layer crops and rendered exhibit design.
+
+Matched before/after images: [Before views](reflection-hologram/review-before-views.jpg) · [After views](reflection-hologram/review-after-views.jpg) · [Before layers (day)](reflection-hologram/review-before-layers-day.jpg) · [After layers (day)](reflection-hologram/review-after-layers-day.jpg) · [Before layers (night)](reflection-hologram/review-before-layers-night.jpg) · [After layers (night)](reflection-hologram/review-after-layers-night.jpg) · [Before cycle](reflection-hologram/review-before-cycle.jpg) · [After cycle](reflection-hologram/review-after-cycle.jpg).
