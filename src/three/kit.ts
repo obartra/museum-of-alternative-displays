@@ -32,6 +32,19 @@ export const pace = () => {
   };
 };
 
+/**
+ * For what happens at one of a piece's places: for how many seconds the visitor has been there, and -1 while they are not. After `again`
+ * seconds it begins once more. At 0 the piece has to be as it always is, since for whoever asked for no movement it stays at 0.
+ */
+export const played = (view: string, again: number) => {
+  let from = -1;
+  return (env: Env): number => {
+    if (env.view !== view) { from = -1; return -1; }
+    if (from < 0 || env.t < from || env.t - from > again) from = env.t;
+    return env.t - from;
+  };
+};
+
 /** How the piece behaves when the hall lights go off. `town`: it makes no light, and shows the lamps of the town outside. */
 export type InDark = 'glows' | 'vanishes' | 'better' | 'town';
 

@@ -1720,7 +1720,6 @@ export function stereoGlasses(): Built {
   // its size: a pair of glasses
   return realSize(crafted({
     root, views: {
-      
       table: { at: [0, 1.05, 2.3], to: [0, 0.42, 0.9], fov: 52, play: 0.15 },
     },
     inDark: 'glows', glow: 0xbfe8ff, view: [12, 6], surface: s.canvas,

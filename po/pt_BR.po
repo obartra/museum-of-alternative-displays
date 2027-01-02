@@ -4118,6 +4118,18 @@ msgstr "Não há inventor registrado para o mecanismo em si. O painel mais antig
 
 #: hall-1/split-flap
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.split-flap.view.change.label"
+msgid "Change the whole board"
+msgstr "Mude o painel inteiro"
+
+#: hall-1/split-flap
+#. Line shown while the visitor is at that place.
+msgctxt "piece.split-flap.view.change.hint"
+msgid "Every drum turns one way only. So each flap runs on through the alphabet until its letter comes round."
+msgstr "Cada tambor gira em um só sentido. Por isso cada aleta percorre o alfabeto até chegar a sua letra."
+
+#: hall-1/split-flap
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.split-flap.view.flaps.label"
 msgid "Go close to the leaves"
 msgstr "Chegue perto das palhetas"
@@ -4265,6 +4277,18 @@ msgstr "Alguns painéis de rodovia tinham discos revestidos com a mesma películ
 msgctxt "piece.flip-disc.people.1"
 msgid "Devised the flip-disc at Ferranti-Packard in Canada, as John Vardalas tells it in a history for IEEE Canada. His first patent on it claims a Canadian application of 1960."
 msgstr "Criou o disco basculante na Ferranti-Packard, no Canadá, como conta John Vardalas em uma história escrita para o IEEE Canada. A sua primeira patente sobre ele reivindica a prioridade de um pedido canadense de 1960."
+
+#: hall-1/flip-disc
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.flip-disc.view.wave.label"
+msgid "Send a wave across"
+msgstr "Mande uma onda"
+
+#: hall-1/flip-disc
+#. Line shown while the visitor is at that place.
+msgctxt "piece.flip-disc.view.wave.hint"
+msgid "Each disc gets one short pulse, a moment after its neighbour. Then it stays as it is, with no current."
+msgstr "Cada disco recebe um único pulso curto, um instante depois do vizinho. Depois fica como está, sem corrente."
 
 #: hall-1/flip-disc
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5277,8 +5301,8 @@ msgstr "Redesenha a imagem o tempo todo e não a retém, por isso a imagem cinti
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "Aperte o botão Sente-se em frente. A faixa clara que desce pela tela é onde o feixe acabou de traçar as linhas. O modelo torna isso cerca de 75 vezes mais lento. Depois gire o modelo e veja de lado as bobinas de cobre no pescoço, que guiam o feixe."
+msgid "The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "A faixa clara que desce pela tela é onde o feixe acabou de traçar as linhas. O modelo torna isso cerca de 75 vezes mais lento. Depois gire o modelo e veja de lado as bobinas de cobre no pescoço, que guiam o feixe."
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -5336,15 +5360,15 @@ msgstr "Engenheiro da IBM. Duas das suas três patentes do computador pessoal da
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cathode-ray-tube.view.seat.label"
-msgid "Sit in front"
-msgstr "Sente-se em frente"
+msgctxt "piece.cathode-ray-tube.view.off.label"
+msgid "Switch it off"
+msgstr "Desligue"
 
 #: hall-2/cathode-ray-tube
 #. Line shown while the visitor is at that place.
-msgctxt "piece.cathode-ray-tube.view.seat.hint"
-msgid "The band moving down the face is the raster, slowed about 75 times. One beam paints it line by line."
-msgstr "A faixa que desce pela tela é a varredura, cerca de 75 vezes mais lenta. Um único feixe a pinta linha por linha."
+msgctxt "piece.cathode-ray-tube.view.off.hint"
+msgid "The coils stop steering before the beam is gone. So the picture shrinks to a line, and then to a dot."
+msgstr "As bobinas param de guiar o feixe antes que ele se apague. Por isso a imagem encolhe até uma linha, e depois até um ponto."
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5573,6 +5597,18 @@ msgstr "Iluminou salas no fim da década de 1890 com tubos longos de nitrogênio
 msgctxt "piece.neon-sign.people.4"
 msgid "Los Angeles Packard dealer who bought two signs from Claude Neon, usually dated 1923. Signs of the Times found no permit for them before December 1924."
 msgstr "Revendedor da Packard em Los Angeles que comprou dois letreiros da Claude Neon, em geral datados de 1923. A Signs of the Times não encontrou licença para eles antes de dezembro de 1924."
+
+#: hall-2/neon-sign
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.neon-sign.view.strike.label"
+msgid "Switch it off and on"
+msgstr "Apague e acenda"
+
+#: hall-2/neon-sign
+#. Line shown while the visitor is at that place.
+msgctxt "piece.neon-sign.view.strike.hint"
+msgid "The high voltage makes the gas conduct, and then it glows. An old tube can flicker before it settles."
+msgstr "A alta tensão faz o gás conduzir, e então ele brilha. Um tubo velho pode piscar antes de se estabilizar."
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8606,6 +8642,18 @@ msgstr "O National Inventors Hall of Fame diz que ele inventou o chip de espelho
 
 #: hall-4/micromirror
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.micromirror.view.follow.label"
+msgid "Follow the light"
+msgstr "Siga a luz"
+
+#: hall-4/micromirror
+#. Line shown while the visitor is at that place.
+msgctxt "piece.micromirror.view.follow.hint"
+msgid "Tipped one way, the mirror lights its dot on the screen. Tipped the other way, it sends the light to a black plate."
+msgstr "Inclinado para um lado, o espelho manda a luz para a tela. Inclinado para o outro, a luz vai para uma placa preta, e seu ponto fica escuro."
+
+#: hall-4/micromirror
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.micromirror.view.mirrors.label"
 msgid "Go close to the mirrors"
 msgstr "Chegue perto dos espelhos"
@@ -9644,6 +9692,18 @@ msgstr "Nos Bell Laboratories, em 2001, eles carimbaram 256 transistores de plá
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.electrophoretic-ink.view.turn.label"
+msgid "Turn the page"
+msgstr "Vire a página"
+
+#: hall-5/electrophoretic-ink
+#. Line shown while the visitor is at that place.
+msgctxt "piece.electrophoretic-ink.view.turn.hint"
+msgid "Slowed down here: the page goes black, then white, and then shows the new text. The flash clears the old one."
+msgstr "Aqui em câmera lenta: a página fica preta, depois branca, e então surge a nova. O clarão apaga o que restava da antiga."
+
+#: hall-5/electrophoretic-ink
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.electrophoretic-ink.view.page.label"
 msgid "Go close to the page"
 msgstr "Chegue perto da página"
@@ -10394,6 +10454,18 @@ msgstr "A mesma imagem sobre a cidade, com 200 pés de comprimento e bombas que 
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.light.label"
+msgid "Light the fuse"
+msgstr "Acenda o pavio"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.light.hint"
+msgid "The fire runs up the match and on from lance to lance. Two or three seconds later the whole picture burns."
+msgstr "O fogo sobe pelo pavio e passa de lança em lança. Dois ou três segundos depois, a imagem inteira está queimando."
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "Chegue perto das lanças"
@@ -10613,6 +10685,18 @@ msgstr "Desenvolveram a tela de névoa que as pessoas podem atravessar, na Unive
 msgctxt "piece.fog-screen.note"
 msgid "Projection onto fountains and curtains of water is older. A patent for an ornamental fountain screen dates from 1899."
 msgstr "A projeção sobre fontes e cortinas de água é mais antiga. Uma patente de uma tela de fonte ornamental data de 1899."
+
+#: hall-6/fog-screen
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.fog-screen.view.hand.label"
+msgid "Put a hand through"
+msgstr "Atravesse com a mão"
+
+#: hall-6/fog-screen
+#. Line shown while the visitor is at that place.
+msgctxt "piece.fog-screen.view.hand.hint"
+msgid "There is nothing to touch. The fog parts round the arm, and below it the picture is torn until the fog closes again."
+msgstr "Não há nada para tocar. A névoa se abre em volta do braço, e abaixo dele a imagem fica rasgada até a névoa se fechar de novo."
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.

@@ -1,4 +1,4 @@
-import { G, M, Swarm, creased, pace, screen, THREE, type Built, type V3 } from '../kit';
+import { played, G, M, Swarm, creased, pace, screen, THREE, type Built, type V3 } from '../kit';
 import { dots, now } from '../../sims/draw';
 import { underItself } from '../lens';
 import { jewel, screws, toggle, vents } from '../parts';
@@ -443,15 +443,22 @@ export function flipDisc(): Built {
   }
   fuse(root);
   let last = 0, first = true, stamp = '', d = figures('');
+  // A wave goes across, and then rings run outwards from the middle. Each disc still gets no more than a pulse now and then
+  const wave = played('wave', 12), ring = (v: number, every: number) => ((v % every) + every) % every;
+  const waved = (p: number, c: number, r: number): boolean | undefined => {
+    if (p < 0.6 || p > 9.6 + c * 0.03) return undefined;
+    if (p < 5) return p - 0.6 < c * 0.05 + r * 0.03 ? undefined : ring(c + r * 0.8 - (p - 0.6) * 10, 12) < 5;
+    return ring(Math.hypot(c - (COLS - 1) / 2, (r - (ROWS - 1) / 2) * 1.25) - (p - 5) * 7, 8) < 3.4;
+  };
   // a disc of 13.5 mm, as AlfaZeta makes them
   return realSize({
     root, inDark: 'vanishes', view: [20, 8], zoom: 1.06,
-    views: { 
-      
+    views: {
+      wave: { at: [-0.9, 0.4, 4.5], to: [0, -0.05, 0], fov: 38, play: 0.3 },
       discs: { at: [-1.5, -0.62, 0.62], to: [-1, -0.28, 0] },
     },
-    update: ({ t }) => {
-      const dt = Math.min(0.1, t - last); last = t;
+    update: (env) => {
+      const { t } = env, p = wave(env), dt = Math.min(0.1, t - last); last = t;
       const n = now();
       if (n.hhmm !== stamp) { stamp = n.hhmm; d = figures(stamp); }
       // one disc a second from the left. The row is full at half a minute, goes black and fills again
@@ -459,7 +466,7 @@ export function flipDisc(): Built {
       let moved = false;
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
         const i = r * COLS + c;
-        const lit = r === ROWS - 1 ? c < bar : r >= 1 && d.on(c - 2, r - 1);
+        const lit = waved(p, c, r) ?? (r === ROWS - 1 ? c < bar : r >= 1 && d.on(c - 2, r - 1));
         tgt[i] = lit ? 0 : Math.PI;
         if (first) ang[i] = tgt[i] + 0.002; // the board is already showing the time when the visitor arrives
         const dlt = tgt[i] - ang[i];
@@ -964,7 +971,6 @@ export function shapeDisplay(): Built {
   return realSize({
     root, inDark: 'vanishes', view: [30, 26], zoom: 1.05,
     views: {
-      
       // high enough that turning the view never takes it down among the pins
       pins: { at: [0.9, 0.62, 0.7], to: [0.15, 0.1, 0.05] },
     },
@@ -1280,7 +1286,6 @@ export function waterCurtain(): Built {
   // under three metres of fall no letters can form. Ours is a little more than that, and stands in the hall as large as it is
   return realSize({
     root, views: {
-      
       under: { at: [0.3, 1.6, 0.9], to: [0, 2.0, 0], fov: 42, play: 0.15 },
     },
     inDark: 'glows', glow: 0xbfe6ff, view: [-14, 4],

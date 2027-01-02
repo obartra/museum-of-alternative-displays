@@ -1,4 +1,4 @@
-import { G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
+import { played, G, M, Swarm, pace, glows, halo, lamps, screen, spline, THREE, type Built, type P2, type V3 } from '../kit';
 import { littlePanel, under, underItself } from '../lens';
 import { plinthOf, LARGE, MIDDLE, TABLE } from '../plinths';
 import { realSize, inHand } from '../scale';
@@ -284,20 +284,38 @@ export function crt(): Built {
   wc.fillStyle = fade; wc.fillRect(0, 0, 1, 70);
   // what this pass of the beam is drawing, and what the last pass left below it
   let pass = -1, text = '', left = '';
+  // Switched off, as sets of the time went dark: the coils lose their current before the beam does. Then it warms up again
+  const off = played('off', 11), still = document.createElement('canvas'); still.width = still.height = 512;
+  const sc = still.getContext('2d')!;
+  const dying = (c: CanvasRenderingContext2D, p: number) => {
+    if (p < 1) return;
+    const ease = (a: number, b: number) => THREE.MathUtils.smoothstep(p, a, b), X = 34, Y = 90, W = 444, H = 332;
+    if (p < 2.1) { sc.globalCompositeOperation = 'copy'; sc.drawImage(face.canvas, 0, 0, 512, 512); }
+    c.fillStyle = '#020303'; c.fillRect(0, 0, 512, 512); c.fillStyle = '#05080b'; c.beginPath(); c.roundRect(X, Y, W, H, 30); c.fill();
+    if (p < 2.1) {
+      const tall = Math.max(0.008, 1 - ease(1, 1.35)), wide = Math.max(0.012, 1 - ease(1.3, 1.75));
+      c.save(); c.beginPath(); c.roundRect(X, Y, W, H, 30); c.clip();
+      c.drawImage(still, X, Y, W, H, 256 - (W * wide) / 2, 256 - (H * tall) / 2, W * wide, H * tall);
+      // the same light on less and less of the screen
+      c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(205,228,255,${(0.85 * ease(1.02, 1.35)).toFixed(3)})`; c.fillRect(256 - (W * wide) / 2, 256 - Math.max(2, (H * tall) / 2), W * wide, Math.max(4, H * tall));
+      c.restore();
+    }
+    const dot = ease(1.5, 1.8) * (1 - ease(2, 4.6));
+    if (dot > 0.004) { const r = 9 + 24 * dot, g = c.createRadialGradient(256, 256, 0, 256, 256, r); g.addColorStop(0, `rgba(255,255,255,${dot.toFixed(3)})`); g.addColorStop(0.28, `rgba(214,232,255,${(dot * 0.9).toFixed(3)})`); g.addColorStop(1, 'rgba(150,190,255,0)'); c.fillStyle = g; c.fillRect(256 - r, 256 - r, 2 * r, 2 * r); }
+  };
   // its size: a tube of twelve inches
   return realSize({
     root, inDark: 'glows', glow: 0xbfd8ff, view: [30, 12], surface: face.canvas,
     views: {
-      // far enough back that the whole face fits a narrow frame
-      seat: { at: [0, 1.2, ZT + 5.2], to: [0, AX, ZT] },
+      off: { at: [0.7, 1.45, ZT + 3.9], to: [0, AX, ZT], play: 0.3 },
       raster: { at: [0.45, 1.25, ZT + 0.9], to: [0.1, AX, ZT - 0.02], play: 0.4 },
       // from behind and to one side, on the side the yoke's leads come down
       gun: { at: [-1.45, 1.62, ZT - 3.2], to: [0, AX, ZT - 2.42] },
-      // the seat again, with the beam at its real rate
+      // from a seat in front, far enough back that the whole face fits a narrow frame, with the beam at its real rate
       speed: { at: [0, 1.2, ZT + 5.2], to: [0, AX, ZT] },
     },
-    update: ({ t, view }) => {
-      const c = face.ctx, n = now();
+    update: (env) => {
+      const { t, view } = env, c = face.ctx, n = now(), p = off(env);
       c.setTransform(2, 0, 0, 2, 0, 0);
       c.fillStyle = '#020303'; c.fillRect(0, 0, 512, 512);
       const X = 34, Y = 90, W = 444, H = 332;
@@ -341,7 +359,10 @@ export function crt(): Built {
         c.drawImage(wake, X, by - 70, W, 70);
         c.fillStyle = 'rgba(255,255,255,.9)'; c.fillRect(X + (scan % 1) * W - 14, by, 14, 2);
       }
+      // the tube is still cold when it comes back, and the picture is dim at first
+      if (p > 6.4 && p < 8.8) { c.fillStyle = `rgba(4,6,8,${(1 - THREE.MathUtils.smoothstep(p, 6.6, 8.7)).toFixed(3)})`; c.fillRect(X, Y, W, H); }
       c.restore();
+      if (p < 6.4) dying(c, p);
       face.tex.needsUpdate = true;
     },
   }, 0.316 / 2, TABLE);
@@ -1246,7 +1267,6 @@ export function plasma(): Built {
   return realSize({
     root, inDark: 'glows', glow: 0xff7a22, view: [24, 10], surface: s.canvas,
     views: {
-      
       dots: { at: [-0.85, 1.5, 1], to: [-0.45, 1.38, 0.26], play: 0.4 },
     },
     update: ({ t }) => {
@@ -1514,7 +1534,6 @@ export function eggcrate(): Built {
   return realSize({
     root, inDark: 'glows', glow: 0xffc070, view: [18, 6], zoom: 1.08,
     views: {
-      
       lamps: { at: [1, 0.25, 0.75], to: [0.62, 0.1, 0] },
     },
     update: (env) => { pc.at(env.t);
@@ -1871,27 +1890,38 @@ export function neonSign(): Built {
   const level = new Float32Array(segs.length + 2);
   const neonC = new THREE.Color(NEON), blueC = new THREE.Color(BLUE);
   let shown = '', since = 0, order: number[] = [];
+  // Switched off and on again. A tube does not simply light: the gas strikes, loses it, and strikes again before it settles
+  const on = played('strike', 12); let edge = 1;
+  const struck = (p: number, at: number, i: number): number => {
+    if (p < 0.7) return 1;
+    const age = p - at; if (age < 0) return 0;
+    if (age > 1.1) return 1;
+    const beat = Math.sin(i * 91.7 + Math.floor(age * 17) * 47.3) * 43758.5453, hit = beat - Math.floor(beat);
+    return hit < 0.25 + age * 0.55 ? 0.35 + 0.5 * hit + 0.2 * age : 0.03;
+  };
   // its size is a likely one: the width of the board
   return realSize({
     root, inDark: 'glows', glow: NEON, view: [10, 4],
     views: {
-      
+      strike: { at: [0.75, 1.2, 4.3], to: [0, 1.0, 0], fov: 33, play: 0.25 },
       tube: { at: [0.62, 1.32, 0.55], to: [0.45, 1.13, 0.06], fov: 34, play: 0.12 },
     },
     update: (env) => {
-      const n = now();
+      const n = now(), p = on(env), blue = p < 0 ? 1 : struck(p, 1.8, 40), colon = p < 0 ? 1 : struck(p, 2.9, 41);
       // when the minute changes the tubes go out and come back one at a time, as a sign's switching drum turned them
       if (n.hhmm !== shown) { since = shown ? env.t : -10; shown = n.hhmm; order = segs.map((_, i) => i).sort((a, b) => segs[a].mid[0] - segs[b].mid[0]); }
       const digits = [...n.hhmm.replace(':', '')].map(Number);
       segs.forEach((s, i) => {
         const want = SEG[digits[s.digit]].includes(s.k) && env.t - since > 0.6 + order.indexOf(i) * 0.03;
         level[i] = want ? 1 : Math.max(0, level[i] - 0.25);
-        const v = level[i] * (0.96 + 0.04 * Math.sin(env.t * 90 + i));
+        // one of them is an old tube and takes the longest
+        const v = level[i] * (0.96 + 0.04 * Math.sin(env.t * 90 + i)) * (p < 0 ? 1 : struck(p, i === 9 ? 5.4 : 2.9 + s.digit * 0.42 + (i % 7) * 0.07, i));
         segLevels[i] = v;
         for (let k = 0; k < PER; k++) halo.col.set([neonC.r * v * 0.34, neonC.g * v * 0.34, neonC.b * v * 0.34], (i * PER + k) * 3);
       });
-      for (let i = 0; i < 2; i++) halo.col.set([neonC.r * 0.45, neonC.g * 0.45, neonC.b * 0.45], (segs.length * PER + i) * 3);
-      for (let i = 0; i < BN; i++) halo.col.set([blueC.r * 0.2, blueC.g * 0.2, blueC.b * 0.2], (segs.length * PER + 2 + i) * 3);
+      segLevels[SEGS - 1] = colon; if (blue !== edge) { edge = blue; lightUp(border, blue, 1.9); }
+      for (let i = 0; i < 2; i++) halo.col.set([neonC.r * 0.45 * colon, neonC.g * 0.45 * colon, neonC.b * 0.45 * colon], (segs.length * PER + i) * 3);
+      for (let i = 0; i < BN; i++) halo.col.set([blueC.r * 0.2 * blue, blueC.g * 0.2 * blue, blueC.b * 0.2 * blue], (segs.length * PER + 2 + i) * 3);
       halo.flush();
     },
   }, 0.813 / 2.36, MIDDLE, true);
@@ -2022,7 +2052,6 @@ export function newsZipper(): Built {
   return realSize({
     root, inDark: 'glows', glow: 0xffc26a, view: [-24, 6],
     views: {
-      
       brushes: { at: [BX0 + 0.5, 1.0, -1.75], to: [BX0, TY + 0.1, TZ], fov: 34, play: 0.15 },
     },
     update: (env) => {
