@@ -685,10 +685,14 @@ export function portal(windows: THREE.Mesh[], contents: THREE.Object3D, opts: Po
     for (const m of mats) through(m, ref);
     if (late && opts.solid && (o as THREE.Mesh).isMesh) {
       // lay down the figure's own depth first, so only its near surface adds light
-      const twin = new THREE.Mesh((o as THREE.Mesh).geometry, through(new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true }), ref));
+      // with the same sum for where each point lands, the two agree to the last bit and need no room between them
+      const own = mats[0] as THREE.ShaderMaterial, same = own.isShaderMaterial;
+      const twin = new THREE.Mesh((o as THREE.Mesh).geometry, through(same
+        ? new THREE.ShaderMaterial({ uniforms: own.uniforms, defines: own.defines, vertexShader: own.vertexShader, fragmentShader: 'void main() { gl_FragColor = vec4(0.0); }', colorWrite: false, transparent: true })
+        : new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true }), ref));
       twin.renderOrder = 902; twin.userData.noShadow = true;
       o.add(twin);
-      for (const m of mats) { m.depthTest = true; m.depthFunc = THREE.LessEqualDepth; m.side = THREE.FrontSide; m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; }
+      for (const m of mats) { m.depthTest = true; m.depthFunc = THREE.LessEqualDepth; m.side = THREE.FrontSide; if (!same) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; } }
     }
   }
   // forget the depth of what lies behind the window, so it cannot hide the contents

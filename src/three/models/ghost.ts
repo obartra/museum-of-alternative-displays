@@ -4,6 +4,7 @@ import { walkIn } from '../scale';
 import { chamber } from '../walk/chamber';
 import { ROOMS } from '../walk/plan';
 import { fuse } from '../craft';
+import { get } from '../line';
 
 /** The theatre is drawn to a measure of its own: this many metres to each of its units, and its front stands this far in from the middle of its room. */
 const K = 1.72, OZ = -2.5;
@@ -11,53 +12,21 @@ const K = 1.72, OZ = -2.5;
 /** A plain cylinder for a small part. */
 const stub = (r: number, h: number, mat: THREE.Material, p?: V3, seg = 12, rTop = r): THREE.Mesh => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rTop, r, h, seg), mat); if (p) m.position.set(...p); return m; };
 
-/** A draped figure one unit tall with its feet at the origin, facing +z. A single mesh, so that it can be mirrored whole. */
-function shroud(): THREE.BufferGeometry {
-  const NU = 60, NV = 64;
-  const key = (v: number, pts: [number, number][]): number => {
-    for (let i = 1; i < pts.length; i++) if (v <= pts[i][0]) { const [v0, a] = pts[i - 1], [v1, b] = pts[i], t = (v - v0) / (v1 - v0); return a + (b - a) * t * t * (3 - 2 * t); }
-    return pts[pts.length - 1][1];
-  };
-  const R: [number, number][] = [[0, 0.3], [0.12, 0.27], [0.34, 0.2], [0.55, 0.17], [0.68, 0.19], [0.75, 0.2], [0.81, 0.15], [0.86, 0.135], [0.92, 0.125], [0.97, 0.08], [1, 0]];
-  const SX: [number, number][] = [[0, 1], [0.5, 1.05], [0.72, 1.32], [0.8, 1.05], [1, 1]];
-  const SZ: [number, number][] = [[0, 1.08], [0.5, 0.9], [0.72, 0.72], [0.82, 0.95], [1, 1]];
-  const pos: number[] = [], shade: number[] = [], idx: number[] = [];
-  for (let j = 0; j <= NV; j++) {
-    const v = j / NV;
-    for (let i = 0; i <= NU; i++) {
-      const u = (i / NU) * Math.PI * 2 - Math.PI / 2; // the seam runs down the back
-      const fold = v < 0.62 ? 0.17 * Math.pow(1 - v / 0.62, 1.4) * Math.cos(9 * u + 2.2 * Math.sin(3 * u + 1)) : 0;
-      const r = key(v, R) * (1 + fold);
-      const x = Math.cos(u) * r * key(v, SX);
-      let z = Math.sin(u) * r * key(v, SZ) + 0.03 * Math.sin(v * Math.PI);
-      // the open front of the hood, with nothing in it
-      const du = Math.atan2(Math.sin(u - Math.PI / 2), Math.cos(u - Math.PI / 2)) / 0.8, dv = (v - 0.885) / 0.06, f = du * du + dv * dv;
-      let sh = 1;
-      if (f < 1) { z -= 0.07 * (1 - f); sh = 1 - 0.97 * Math.min(1, (1 - f) * 2.4); }
-      pos.push(x, v + (j === 0 ? 0.012 * Math.sin(7 * u) : 0), z); shade.push(sh);
-    }
-  }
-  for (let j = 0; j < NV; j++) for (let i = 0; i < NU; i++) { const a = j * (NU + 1) + i, b = a + 1, c = a + NU + 1; idx.push(a, c, b, b, c, c + 1); }
-  const body = new THREE.BufferGeometry();
-  body.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  body.setAttribute('shade', new THREE.Float32BufferAttribute(shade, 1));
-  body.setIndex(idx); body.computeVertexNormals();
-  const plain = (g: THREE.BufferGeometry) => { g.deleteAttribute('uv'); g.setAttribute('shade', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count).fill(1), 1)); return g; };
-  // a sleeve that widens to the cuff, and a hand
-  const sleeve = (a: V3, b: V3, c: V3) => {
-    const curve = new THREE.QuadraticBezierCurve3(new THREE.Vector3(...a), new THREE.Vector3(...b), new THREE.Vector3(...c)), T = 22, RS = 16;
-    const g = new THREE.TubeGeometry(curve, T, 1, RS, false), p = g.attributes.position, at = new THREE.Vector3();
-    for (let i = 0; i <= T; i++) {
-      curve.getPointAt(i / T, at);
-      const rr = 0.07 + 0.045 * Math.pow(i / T, 1.6);
-      for (let k = 0; k <= RS; k++) { const n = i * (RS + 1) + k; p.setXYZ(n, at.x + (p.getX(n) - at.x) * rr, at.y + (p.getY(n) - at.y) * rr - 0.03 * Math.pow(i / T, 2), at.z + (p.getZ(n) - at.z) * rr); }
-    }
-    g.computeVertexNormals();
-    curve.getPointAt(0.93, at);
-    const hand = new THREE.SphereGeometry(0.052, 16, 12).scale(0.8, 1.15, 0.7).translate(at.x, at.y - 0.03, at.z);
-    return [plain(g), plain(hand)];
-  };
-  return G.merge([body, ...sleeve([0.21, 0.73, 0.02], [0.36, 0.6, 0.18], [0.3, 0.74, 0.5]), ...sleeve([-0.21, 0.73, 0.02], [-0.35, 0.52, 0.06], [-0.3, 0.36, 0.2])]);
+/**
+ * The figure, one unit tall with its feet at the origin, facing +z: a robe with a hood and wide sleeves, and two hands. It is one mesh, so that it
+ * can be mirrored whole. The robe was cut round the body that MakeHuman starts from (CC0), and hung on it in a cloth simulation.
+ * `shade` is how much of the room each point sees, on its outer and on its inner side.
+ */
+async function robed(): Promise<THREE.BufferGeometry> {
+  const got = await get('./hand/shroud.bin');
+  if (!got.ok) throw new Error(`the figure did not come: ${got.status}`);
+  const buf = await got.arrayBuffer(), [n, m] = new Uint32Array(buf, 0, 2), geo = new THREE.BufferGeometry(), at = (x: number) => Math.ceil(x / 4) * 4;
+  const normals = at(8 + n * 6), shade = normals + n * 4, order = at(shade + n * 2);
+  geo.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(new Int16Array(buf, 8, n * 3), (v) => (v / 32767) * 1.1), 3));
+  geo.setAttribute('normal', new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(new Int8Array(buf, normals, n * 4), 4), 3, 0, true));
+  geo.setAttribute('shade', new THREE.BufferAttribute(new Uint8Array(buf, shade, n * 2), 2, true));
+  geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, order, m), 1));
+  return geo;
 }
 
 /**
@@ -68,20 +37,22 @@ function shroud(): THREE.BufferGeometry {
 function limelit(image: boolean): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: { uLamp: { value: new THREE.Vector3(0, 1, 1) }, uPower: { value: 1 }, uShare: { value: 1 }, uWash: { value: 1 }, uEye: { value: new THREE.Vector3(0, 1, 4) }, uFace: { value: new THREE.Vector3(0, 0, 1) } },
-    vertexShader: /* glsl */ `attribute float shade; varying vec3 vN, vP; varying float vS;
+    vertexShader: /* glsl */ `attribute vec2 shade; varying vec3 vN, vP; varying vec2 vS;
       void main() { vN = normal; vS = shade; vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
-    fragmentShader: /* glsl */ `uniform vec3 uLamp, uEye, uFace; uniform float uPower, uShare, uWash; varying vec3 vN, vP; varying float vS; ${NOISE}
+    fragmentShader: /* glsl */ `uniform vec3 uLamp, uEye, uFace; uniform float uPower, uShare, uWash; varying vec3 vN, vP; varying vec2 vS; ${NOISE}
       void main() {
-        vec3 n = normalize(vN), l = uLamp - vP; float d2 = dot(l, l); l /= sqrt(d2);
+        // up a sleeve and in the hood it is the lining that is seen, and there is little light
+        float side = gl_FrontFacing ? 1.0 : -1.0, open = gl_FrontFacing ? vS.x : vS.y * vS.y;
+        vec3 n = normalize(vN) * side, l = uLamp - vP; float d2 = dot(l, l); l /= sqrt(d2);
         // thin white stuff: light comes round its edges and a little through it, and the weave takes it unevenly
         float d = max(0.0, dot(n, l) * 0.82 + 0.18), fold = 0.8 + 0.25 * vnoise(vP * 180.0);
-        vec3 c = vec3(0.92, 0.97, 1.0) * (d * d * 0.6 + d * 0.4) * 1.05 / (0.3 + d2) * fold * vS * uPower + vec3(0.012, 0.009, 0.006) * vS;
+        vec3 c = vec3(0.92, 0.97, 1.0) * (d * d * 0.6 + d * 0.4) * 1.05 / (0.3 + d2) * fold * open * uPower + vec3(0.012, 0.009, 0.006) * open;
         ${image ? `float a = abs(dot(normalize(vP - uEye), uFace)), f = 0.043 + 0.957 * pow(1.0 - a, 5.0); c *= 2.0 * f / (1.0 + f) * uShare * uWash * 3.0;` : ''}
         gl_FragColor = vec4(${image ? '1.0 - exp(-c * 0.85)' : 'c'}, 1.0);
         ${image ? '' : '#include <tonemapping_fragment>'}
         #include <colorspace_fragment>
       }`,
-    ...(image ? { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false } : {}),
+    side: THREE.DoubleSide, ...(image ? { transparent: true, blending: THREE.AdditiveBlending, depthWrite: false } : {}),
   });
 }
 
@@ -158,7 +129,8 @@ export function peppersGhost(): Built {
   set.add(G.rod([0.82, 0.358, APRON - 0.12], from(0, -0.136, 0), 0.018, steel, 10));
   set.add(lime, G.rod(from(0, 0, 0), from(0, 0, 0.01), 0.004, steel, 6), G.rod([0.82, 0.04, APRON - 0.12], [0.82, 0.364, APRON - 0.12], 0.014, steel, 8), stub(0.09, 0.02, tin, [0.82, 0.04, APRON - 0.12], 16));
   for (const [sx, hue] of [[-1, 0x7a2a22], [1, 0x16181a]]) set.add(G.wire([from(sx * 0.04, -0.06, -0.115), from(sx * 0.04, -0.09, -0.16), [1.0 + sx * 0.02, 0.2, APRON - 0.06], [1.08 + sx * 0.02, 0.045, APRON - 0.16], [1.14, 0.045, 0.9 + sx * 0.03]], 0.011, M.plastic(hue, 0.8), false, 5));
-  const geo = shroud();
+  // nothing stands there until the figure has come
+  const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3));
   const actor = new THREE.Mesh(geo, limelit(false)); actor.userData.moves = true;
   actor.userData.noFit = true; // laid in the pit only once the piece runs
   const LIE = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), Math.PI).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2));
@@ -173,9 +145,12 @@ export function peppersGhost(): Built {
   const ghostMat = limelit(true), secondMat = limelit(true); ghostMat.uniforms.uShare.value = 0.5; secondMat.uniforms.uShare.value = 0.36;
   const ghosts = ([[ghostMat, 0], [secondMat, 1]] as const).map(([mat]) => { const m = new THREE.Mesh(geo, mat); m.matrixAutoUpdate = false; m.frustumCulled = false; return m; });
   const image = G.group(ghosts[0]), second = G.group(ghosts[1]);
-  portal([win], image, { additive: true, solid: true }); portal([win], second, { additive: true });
-  // it is light on light: the second is not hidden by the first
-  secondMat.depthTest = false;
+  portal([win], image, { additive: true, solid: true }); portal([], second, { additive: true, solid: true });
+  // It is light on light: the second is not hidden by the first, so it begins again when that is done. In each of them only the nearest cloth shows
+  second.traverse((o) => { if (o.renderOrder) o.renderOrder += 3; });
+  const figures = [actor, ...ghosts, ...ghosts.map((g) => g.children[0] as THREE.Mesh<THREE.BufferGeometry, THREE.Material>)];
+  for (const g of figures) { g.visible = false; g.material.side = THREE.DoubleSide; }
+  void robed().then((came) => { for (const g of figures) { g.geometry = came; g.visible = true; } geo.dispose(); }, (err) => console.warn('the figure did not come', err));
   set.add(glass, win, image, second);
   // the plate stands in a sill on the edge of the stage, and a beam between the flats carries its top edge
   const head = G.box(2.36, 0.07, 0.045, timber, [0, FLOOR + (APRON - FRONT) + 0.008, APRON + 0.008], 0.006); head.rotation.x = Math.PI / 4;
