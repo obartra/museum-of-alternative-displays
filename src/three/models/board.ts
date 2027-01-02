@@ -1,4 +1,4 @@
-import { G, THREE, screen, type Built } from '../kit';
+import { G, THREE, played, screen, type Built } from '../kit';
 import { coloured, painted, realSize, type Paint } from '../scale';
 import { now } from '../../sims/draw';
 import { plinthOf } from '../plinths';
@@ -114,17 +114,27 @@ export function splitFlap(): Built {
   c.position.set(W / 2 - 0.3, up + 1.02 * CLOCK, 0.012);
   const root = G.group(flaps, body, c), v = (x: number, y: number, z: number): [number, number, number] => [c.position.x + x * CLOCK, c.position.y + y * CLOCK, c.position.z + z * CLOCK];
 
+  // The whole board changes: every module runs on to its blank flap, the rows one after the other, and then to the trains of another hour
+  const change = played('change', 13);
+  let other: string[] = [], turn = 0, was = -1;
+  const sweep = (p: number) => {
+    if (p < 0) { if (was >= 0) { was = -1; stamp = ''; ask(); } return; }
+    if (was < 0 || p < was) { const n = now(); turn += 1; other = timetable((n.h + 5 * turn) % 24, (n.m + 17 * turn) % 60, 0); }
+    was = p;
+    for (let i = 0; i < N; i++) { const r = Math.floor(i / COLS), c = i % COLS, late = r * 0.13 + c * 0.014; if (p > 3.4 + late) wanted[i] = Math.max(0, DRUM.indexOf(other[r][c] ?? ' ')); else if (p > 0.7 + late) wanted[i] = 0; }
+  };
   let last = Number.NaN;
   return realSize({
     root, inDark: 'vanishes', view: [18, 8], narrow: 1.05,
     views: {
-      
+      change: { at: [-1.55, 1.62, 2.35], to: [-0.12, 1.36, 0], fov: 44, play: 0.3 },
       flaps: { at: v(2.3, 1.25, 1.05), to: v(1.4, 0.15, -0.05) },
     },
-    update: ({ t }) => {
+    update: (env) => {
+      const { t } = env;
       clock.update(t);
       const dt = Number.isNaN(last) ? 0 : THREE.MathUtils.clamp(t - last, 0, 0.1); last = t;
-      ask();
+      const p = change(env); if (p < 0) ask(); sweep(p);
       let moved = false;
       for (let i = 0; i < N; i++) {
         if (fall[i] >= 1 && shown[i] === wanted[i]) continue;

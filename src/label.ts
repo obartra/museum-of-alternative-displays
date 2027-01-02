@@ -43,10 +43,11 @@ function withPlaces(id: string, text: string): string {
   return html;
 }
 
-/** The places to stand that the label does not name, as buttons after it. */
+/** What can be made to happen with the object, and the places to stand that the label does not name, as buttons after it. */
 function otherPlaces(id: string, text: string): string {
-  const rest = viewsOf(id).filter((v) => (v.kind === 'person' || v.acts) && !text.includes(said.view(id, v).label));
-  return rest.length ? `<p class="places"><span>${tx('piece.places')}</span>${rest.map((v) => `<button type="button" class="inline" data-view="${v.id}">${esc(said.view(id, v).label)}</button>`).join(' ')}</p>` : '';
+  const rest = viewsOf(id).filter((v) => !text.includes(said.view(id, v).label)), keys = (some: typeof rest) => some.map((v) => `<button type="button" class="inline" data-view="${v.id}">${esc(said.view(id, v).label)}</button>`).join(' ');
+  const acts = rest.filter((v) => v.acts), stand = rest.filter((v) => v.kind === 'person' && !v.acts);
+  return `${acts.length ? `<p class="places">${keys(acts)}</p>` : ''}${stand.length ? `<p class="places"><span>${tx('piece.places')}</span>${keys(stand)}</p>` : ''}`;
 }
 
 const notesOf = (id: string): Note[] => (trial && classroom ? classroom.notesFor(school(), id) : []);

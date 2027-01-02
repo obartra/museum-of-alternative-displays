@@ -1,4 +1,5 @@
-import { G, M, NOISE, Swarm, beam, glows, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
+import { played, G, M, NOISE, Swarm, beam, glows, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
+import { rightArm } from '../hand';
 import { underItself } from '../lens';
 import { crafted, fuse } from '../craft';
 import { outdoors } from '../outdoors';
@@ -70,16 +71,19 @@ export function fogScreen(): Built {
   root.add(hush(G.wire([[1.07, 0.37, -0.48], [1.07, 0.5, -0.42], [1.12, 0.8, -0.1], [1.15, 1.2, -0.05], [1.15, 1.8, -0.05], [1.15, TOP + 0.02, -0.07], [1.16, TOP + 0.1, -0.2], [1.17, TOP + 0.14, -0.262]], 0.014, M.plastic(0x6f93b5, 0.5), false, 5)));
   root.add(hush(G.wire([[-1.17, TOP + 0.14, -0.262], [-1.16, TOP + 0.08, -0.2], [-1.15, TOP - 0.03, -0.055], [-1.15, 1.5, -0.05], [-1.15, 0.4, -0.05], [-1.15, 0.06, -0.12], [-1.0, 0.014, -0.5], [-0.75, 0.014, -1.1], [-0.62, 0.03, -1.38]], 0.012, rubber, false, 5)));
   for (const y of [0.5, 1.3]) for (const sx of [-1, 1]) root.add(hush(stub(0.018, 0.03, black, [sx * 1.15, y, -0.048], 8)));
-  const uT = { value: 0 };
+  const uT = { value: 0 }, uCut = { value: new THREE.Vector3(0, 0, 0) };
   const fogMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.62, roughness: 1, depthWrite: false, side: THREE.DoubleSide });
   fogMat.onBeforeCompile = (sh) => {
-    sh.uniforms.uT = uT;
+    sh.uniforms.uT = uT; sh.uniforms.uCut = uCut;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uT;\nvarying vec3 vObj;\n${NOISE}`).replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uT; uniform vec3 uCut;\nvarying vec3 vObj;\n${NOISE}`).replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
       float fn = vnoise(vec3(vObj.x * 2.6, vObj.y * 1.5 + uT * 0.9, uT * 0.2)) * 0.6 + vnoise(vec3(vObj.x * 9.0, vObj.y * 3.6 + uT * 1.8, 3.0)) * 0.4;
       float fall = (vObj.y + ${(H / 2).toFixed(3)}) / ${H.toFixed(3)};
       // even at the slot, ragged by the time it reaches the floor
-      diffuseColor.a *= mix(0.25 + 0.95 * fn, 0.75, fall * fall) * smoothstep(0.0, 0.14, ${(W / 2).toFixed(3)} - abs(vObj.x)) * (0.5 + 0.5 * fall);`);
+      diffuseColor.a *= mix(0.25 + 0.95 * fn, 0.75, fall * fall) * smoothstep(0.0, 0.14, ${(W / 2).toFixed(3)} - abs(vObj.x)) * (0.5 + 0.5 * fall);
+      // what is pushed through it parts it, and below that it takes a while to close
+      float below = uCut.y - vObj.y, sway = 0.05 * sin(vObj.y * 9.0 + uT * 5.0) * smoothstep(0.0, 0.6, below);
+      diffuseColor.a *= 1.0 - uCut.z * smoothstep(-0.05, 0.02, below) * (1.0 - smoothstep(0.35, 1.25, below)) * (1.0 - smoothstep(0.035, 0.075 + 0.06 * below, abs(vObj.x - uCut.x + sway)));`);
   };
   fogMat.customProgramCacheKey = () => 'fog';
   const img = screen(512, 448, 0.96);
@@ -106,18 +110,50 @@ export function fogScreen(): Built {
   cone.setAttribute('position', new THREE.Float32BufferAttribute([0, 1, 2, 3].flatMap((i) => [...a, ...c[i], ...c[(i + 1) % 4]]), 3));
   const throwMat = M.add(null, 0xffffff, 0.04);
   root.add(proj, new THREE.Mesh(cone, throwMat), post([-0.12, py - 0.12, pz], 0, 0.03), G.cyl(0.24, 0.03, dark, [-0.12, 0.015, pz], 32));
+  // A hand, from where the visitor stands: it goes through without touching anything. It is made when somebody first asks for it
+  const UNIT = W / 2.2, arm = G.group(); arm.visible = false; arm.userData.noFit = arm.userData.noShadow = arm.userData.moves = true; root.add(arm);
+  const reached = played('hand', 18), hit = new THREE.Vector3(), from = new THREE.Vector3(), aims = new THREE.Vector3(), AHEAD = new THREE.Vector3(0, 0, 1), across = new THREE.Vector3(), above = new THREE.Vector3(), held = new THREE.Matrix4(), roll = new THREE.Quaternion();
+  let own: ReturnType<typeof rightArm> | undefined;
+  const push = (p: number) => {
+    const s01 = THREE.MathUtils.smoothstep, deep = p < 0 ? 0 : s01(p, 0.6, 2.4) * (1 - s01(p, 15.4, 17.2));
+    arm.visible = deep > 0.001; uCut.value.z = 0;
+    if (!arm.visible) return;
+    if (!own) { own = rightArm(1.1); arm.add(own.group); arm.scale.setScalar(UNIT); }
+    // It feels its way from side to side. Then it turns over, closes on the fog, and opens again with nothing in it
+    const moves = s01(p, 2.4, 3.8) * (1 - 0.75 * (s01(p, 8.2, 9.4) - s01(p, 13.6, 14.8))), swing = (p - 2.4) * 1.05, over = s01(p, 8.4, 10) * (1 - s01(p, 13.4, 14.8)), grasp = s01(p, 10.2, 11.5) * (1 - s01(p, 12, 13));
+    hit.set(0.01 - 0.13 * Math.sin(swing) * moves, 1.29 + 0.025 * Math.sin(p * 0.9) * moves - 0.03 * over, 0); from.set(0.27 + hit.x * 0.4, 0.95, 0.95);
+    aims.copy(hit).sub(from).normalize();
+    across.set(0, 1, 0).cross(aims).normalize(); arm.quaternion.setFromRotationMatrix(held.makeBasis(across, above.copy(aims).cross(across), aims)).multiply(roll.setFromAxisAngle(AHEAD, -0.2));
+    // now only the fingers are through it, and now the whole hand
+    const at = -0.03 + 0.055 * Math.sin((p - 2.4) * 1.45) * moves + 0.03 * over - 0.6 * (1 - deep);
+    arm.position.copy(hit).addScaledVector(aims, at * UNIT);
+    // The wrist leads and the hand follows. No finger moves quite when its neighbour does, and none is ever quite still
+    const lag = -Math.cos(swing - 0.5) * moves, open = s01(p, 1.3, 2.7) * (1 - s01(p, 15.2, 16.4));
+    own.pose({
+      back: -0.12 + 0.62 * open - 0.5 * over + 0.05 * Math.sin(p * 1.7), aside: 0.24 * lag, turn: 0.12 * Math.sin(swing) * moves + 2.15 * over,
+      spread: 0.14 * open - 0.1 * grasp,
+      close: [0, 1, 2, 3, 4].map((k) => 0.3 - 0.44 * open + 0.16 * over + 0.05 * k * (1 - open * 0.7) + (0.085 * Math.sin(p * 2.3 - k * 0.62) + 0.03 * Math.sin(p * 3.7 + k * 2.1)) * open + (k ? 0.72 - 0.02 * k : 0.5) * s01(grasp, 0.06 * k, 0.72 + 0.06 * k)),
+    });
+    uCut.value.set(hit.x, hit.y - cy - 0.01, s01(at, -0.11, -0.05));
+  };
   fuse(root);
   // the curtain of fog is 2.20 m wide
   return realSize(crafted({
-    root, views: { slot: { at: [0.5, 1.45, 1.6], to: [0, 2, 0], fov: 50, play: 0.1 }, }, inDark: 'better', glow: 0xcfe8ff, view: [22, 10], surface: img.canvas,
-    update: ({ t, lights, camera }) => {
-      uT.value = t;
+    root, views: { hand: { at: [0.03, 1.5, 0.66], to: [-0.01, 1.2, -0.05], fov: 46, play: 0.12 }, slot: { at: [0.5, 1.45, 1.6], to: [0, 2, 0], fov: 50, play: 0.1 }, }, inDark: 'better', glow: 0xcfe8ff, view: [22, 10], surface: img.canvas,
+    update: (env) => {
+      const { t, lights, camera } = env;
+      uT.value = t; push(reached(env));
       const c2 = img.ctx;
       c2.fillStyle = '#000'; c2.fillRect(0, 0, 512, 448);
       bigTime(c2, 512, 448, now().hhmmss, '#dff1ff', 800, 0.36, 472);
       // turbulence smears the picture more the further the fog has fallen
       c2.fillStyle = 'rgba(0,0,0,.5)';
       for (let x = 0; x < 512; x += 9) { const h = 40 + 30 * Math.sin(x * 0.2 + t * 3); c2.fillRect(x + 4 * Math.sin(t * 2 + x), 448 - h * 3, 3, h * 3); }
+      // and there is nothing for the picture to lie on where the fog is gone
+      if (uCut.value.z > 0.01) {
+        const u = (uCut.value.x / W + 0.5) * 512, v = (0.5 - uCut.value.y / H) * 448, long = (1.1 / H) * 448;
+        for (let k = 0; k < 44; k++) { const y = Math.round(v - 5 + (k / 44) * long), end = Math.round(v - 5 + ((k + 1) / 44) * long), off = -12 * Math.sin((0.5 - y / 448) * H * 9 + t * 5) * Math.min(1, k / 20), half = 13 + k * 0.33; c2.fillStyle = `rgba(0,0,0,${(uCut.value.z * Math.min(1, (44 - k) / 24)).toFixed(3)})`; c2.fillRect(u + off - half, y, half * 2, end - y); }
+      }
       img.tex.needsUpdate = true;
       // fog throws light forward, so the picture is brightest when you face the projector through it
       const p = root.worldToLocal(camera.position.clone()), facing = Math.max(0, p.z / Math.hypot(p.x, p.z, 0.001));
@@ -1028,9 +1064,9 @@ export function lancework(): Built {
     const paths = picture(hhmm);
     const canes: THREE.BufferGeometry[] = [], leads: THREE.BufferGeometry[] = [], when = (x: number) => WAIT + ((x + W / 2) / W) * SWEEP;
     pinned = [];
-    const lead = (pts: V3[]) => {
+    const lead = (pts: V3[], lit?: (x: number, y: number) => number) => {
       const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), (pts.length - 1) * 2, 0.0042, 4), p = g.attributes.position, at = new Float32Array(p.count);
-      for (let i = 0; i < p.count; i++) at[i] = when(p.getX(i));
+      for (let i = 0; i < p.count; i++) at[i] = lit ? lit(p.getX(i), p.getY(i)) : when(p.getX(i));
       g.setAttribute('aAt', new THREE.BufferAttribute(at, 1)); leads.push(g);
     };
     for (const p of paths) {
@@ -1050,7 +1086,7 @@ export function lancework(): Built {
     // from figure to figure, and down the left pole to the hand that lights it
     lead([[LEFTS[0] + DW, Y, PEG + LONG], [LEFTS[1], Y - 0.02, PEG + LONG]]); lead([[LEFTS[1] + DW, Y + 0.12, PEG + LONG], [0, Y + 0.13, PEG + LONG + 0.003], [LEFTS[2], Y + 0.12, PEG + LONG]]); lead([[LEFTS[2] + DW, Y, PEG + LONG], [LEFTS[3], Y - 0.02, PEG + LONG]]);
     lead([[0, Y + 0.13, PEG + LONG], [0.006, Y, PEG + LONG - 0.02], [0, Y - 0.13, PEG + LONG]]); lead([[-BX, Y - 0.1, PEG + LONG], [-0.95, Y - 0.12, PEG + LONG - 0.02], [LEFTS[0] + 0.05, Y - 0.1, PEG + LONG]]);
-    lead([[-BX, Y - 0.2, PEG + LONG], [-BX - 0.06, Y - 0.42, 0.07], [-PX - 0.05, 0.42, 0.0], [-PX - 0.06, 0.12, 0.02], [-PX - 0.02, 0.05, 0.1]]);
+    lead([[-BX, Y - 0.2, PEG + LONG], [-BX - 0.06, Y - 0.42, 0.07], [-PX - 0.05, 0.42, 0.0], [-PX - 0.06, 0.12, 0.02], [-PX - 0.02, 0.05, 0.1]], (_, y) => 0.7 + Math.max(0, y - 0.05) / (Y - 0.25) * (when(-BX) - 0.7));
     const swap = (m: THREE.Mesh, lot: THREE.BufferGeometry[]) => {
       const flat = lot.map((g) => (g.index ? g.toNonIndexed() : g)); m.geometry.dispose(); m.geometry = G.merge(flat);
       for (const g of [...lot, ...flat]) g.dispose();
@@ -1065,16 +1101,28 @@ export function lancework(): Built {
     a.needsUpdate = s.needsUpdate = true;
   };
   draw(now().hhmm);
+  // the spark that runs up the match from the ground, where it was lit
+  const spark = halo(0xffb050, 0.34, [0, 0, 0], 1); spark.userData.noFit = spark.userData.noShadow = true; spark.visible = false; root.add(spark);
+  const WAYUP: V3[] = [[-PX - 0.02, 0.05, 0.1], [-PX - 0.06, 0.12, 0.02], [-PX - 0.05, 0.42, 0.0], [-BX - 0.06, Y - 0.42, 0.07], [-BX, Y - 0.2, PEG + LONG]], run_ = new THREE.CatmullRomCurve3(WAYUP.map((p) => new THREE.Vector3(...p)));
+  const runs = (ph: number) => {
+    const end = WAIT + ((W / 2 - BX) / W) * SWEEP; spark.visible = ph > 0.35 && ph < end;
+    if (!spark.visible) return;
+    run_.getPoint(Math.min(1, Math.max(0, (ph - 0.7) / (end - 0.7))), spark.position); spark.scale.setScalar(0.3 * Math.min(1, (ph - 0.35) * 4) * (0.8 + 0.2 * Math.sin(ph * 61)));
+  };
+  // Whoever lights it sees it from the beginning
+  const light = played('light', 1e9); let ahead = 7, before = -1;
   // a frame of ten feet by five
   const made = realSize(crafted({
     root, inDark: 'glows', glow: 0xffa040, view: [14, 5],
     views: {
       crowd: { at: [0.35, 1.15, 4.6], to: [0, 1.0, 0], fov: 32, play: 0.15 },
+      light: { at: [-0.9, 1.0, 4.1], to: [-0.1, 0.92, 0], fov: 36, play: 0.15 },
       lances: { at: [1.12, 1.33, 0.62], to: [0.76, 1.17, 0.03], fov: 38, play: 0.16 },
     },
     update: (env) => {
       // a still at 2.8 seconds should find the piece burning: the cycle starts a little before the clock does
-      const t = env.t + 7, c = Math.floor(t / CYCLE), ph = t - c * CYCLE;
+      const p = light(env); if (p >= 0 && before < 0) ahead = CYCLE * (Math.floor(env.t / CYCLE) + 2) - env.t; before = p;
+      const t = env.t + ahead, c = Math.floor(t / CYCLE), ph = t - c * CYCLE; runs(ph);
       if (c !== cycle) { cycle = c; draw(now().hhmm); }
       uTime.value = env.t; uDark.value = 1 - env.lights; uPh.value = ph;
       const tip = fire.attributes.aTip as THREE.InstancedBufferAttribute, burn = fire.attributes.aBurn as THREE.InstancedBufferAttribute;
@@ -1102,7 +1150,7 @@ export function lancework(): Built {
     if (sit.update(env.t, env.view === 'night' && env.lights < 0.9)) { large.update(env.t, 1); return; }
     // it comes up a moment after the piece does: until then there is only the picture of it that was taken for every hour
     const dark = (1 - env.lights) * Math.min(1, Math.max(0, (env.t - 4) / 2));
-    if (out.show(env.camera, 60) && (show.group.visible = dark > 0.02)) show.update(env.t, dark);
+    if (out.show(env.camera, 60) && (show.group.visible = dark > 0.02)) show.update(env.t + ahead - 7, dark);
   } };
 }
 

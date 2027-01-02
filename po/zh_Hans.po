@@ -4112,6 +4112,18 @@ msgstr "没有资料记载谁发明了翻页机构。有记录的第一块翻页
 
 #: hall-1/split-flap
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.split-flap.view.change.label"
+msgid "Change the whole board"
+msgstr "更换整块显示牌"
+
+#: hall-1/split-flap
+#. Line shown while the visitor is at that place.
+msgctxt "piece.split-flap.view.change.hint"
+msgid "Every drum turns one way only. So each flap runs on through the alphabet until its letter comes round."
+msgstr "每个转鼓只朝一个方向转。所以每个翻片都要沿字母表依次翻过，直到轮到自己的字母。"
+
+#: hall-1/split-flap
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.split-flap.view.flaps.label"
 msgid "Go close to the leaves"
 msgstr "凑近看页片"
@@ -4259,6 +4271,18 @@ msgstr "有些公路情报板上的圆片，贴的是和普通交通标志一样
 msgctxt "piece.flip-disc.people.1"
 msgid "Devised the flip-disc at Ferranti-Packard in Canada, as John Vardalas tells it in a history for IEEE Canada. His first patent on it claims a Canadian application of 1960."
 msgstr "据John Vardalas为IEEE加拿大分会撰写的史料记载，他在加拿大Ferranti-Packard公司设计了翻转点阵显示屏。他的首项相关专利以1960年在加拿大提交的申请为基础主张优先权。"
+
+#: hall-1/flip-disc
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.flip-disc.view.wave.label"
+msgid "Send a wave across"
+msgstr "送出一道波"
+
+#: hall-1/flip-disc
+#. Line shown while the visitor is at that place.
+msgctxt "piece.flip-disc.view.wave.hint"
+msgid "Each disc gets one short pulse, a moment after its neighbour. Then it stays as it is, with no current."
+msgstr "每个圆片只收到一个短脉冲，比旁边的稍晚一点。之后它无需电流就保持原样。"
 
 #: hall-1/flip-disc
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5271,8 +5295,8 @@ msgstr "画面不能保持，只能不停重画，所以会闪烁"
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "按“坐到正前方”按钮。屏幕上那条向下移动的亮带，就是电子束刚刚画过的几行。模型把这个过程放慢了大约75倍。然后转动模型，从侧面看管颈上的铜线圈，正是这些线圈使电子束偏转。"
+msgid "The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "屏幕上那条向下移动的亮带，就是电子束刚刚画过的几行。模型把这个过程放慢了大约75倍。然后转动模型，从侧面看管颈上的铜线圈，正是这些线圈使电子束偏转。"
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -5330,15 +5354,15 @@ msgstr "IBM的工程师。他有三项与IBM个人计算机有关的专利，其
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cathode-ray-tube.view.seat.label"
-msgid "Sit in front"
-msgstr "坐到正前方"
+msgctxt "piece.cathode-ray-tube.view.off.label"
+msgid "Switch it off"
+msgstr "关机"
 
 #: hall-2/cathode-ray-tube
 #. Line shown while the visitor is at that place.
-msgctxt "piece.cathode-ray-tube.view.seat.hint"
-msgid "The band moving down the face is the raster, slowed about 75 times. One beam paints it line by line."
-msgstr "屏面上向下移动的那条亮带就是光栅，放慢了大约75倍。电子束一行一行地扫出光栅。"
+msgctxt "piece.cathode-ray-tube.view.off.hint"
+msgid "The coils stop steering before the beam is gone. So the picture shrinks to a line, and then to a dot."
+msgstr "电子束还没有消失，线圈就先停止了偏转。所以画面先缩成一条线，再缩成一个点。"
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5567,6 +5591,18 @@ msgstr "1890年代末让长灯管里的氮气或二氧化碳发光，为室内�
 msgctxt "piece.neon-sign.people.4"
 msgid "Los Angeles Packard dealer who bought two signs from Claude Neon, usually dated 1923. Signs of the Times found no permit for them before December 1924."
 msgstr "洛杉矶的帕卡德汽车经销商，向 Claude Neon 买了两块招牌。一般认为他是在1923年买下这两块招牌的，但《Signs of the Times》没有查到1924年12月以前的许可记录。"
+
+#: hall-2/neon-sign
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.neon-sign.view.strike.label"
+msgid "Switch it off and on"
+msgstr "关掉再打开"
+
+#: hall-2/neon-sign
+#. Line shown while the visitor is at that place.
+msgctxt "piece.neon-sign.view.strike.hint"
+msgid "The high voltage makes the gas conduct, and then it glows. An old tube can flicker before it settles."
+msgstr "高电压使气体导电，于是它发出光。旧灯管在稳定之前可能会闪烁。"
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8600,6 +8636,18 @@ msgstr "据美国国家发明家名人堂所述，他在研究模拟式反射镜
 
 #: hall-4/micromirror
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.micromirror.view.follow.label"
+msgid "Follow the light"
+msgstr "跟随光线"
+
+#: hall-4/micromirror
+#. Line shown while the visitor is at that place.
+msgctxt "piece.micromirror.view.follow.hint"
+msgid "Tipped one way, the mirror lights its dot on the screen. Tipped the other way, it sends the light to a black plate."
+msgstr "镜片向一侧倾斜时，把光送到屏幕。向另一侧倾斜时，光射到黑板上，对应的点就是暗的。"
+
+#: hall-4/micromirror
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.micromirror.view.mirrors.label"
 msgid "Go close to the mirrors"
 msgstr "凑近看镜子"
@@ -9638,6 +9686,18 @@ msgstr "2001年在贝尔实验室，两人在一张塑料薄片上压印出256�
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.electrophoretic-ink.view.turn.label"
+msgid "Turn the page"
+msgstr "翻页"
+
+#: hall-5/electrophoretic-ink
+#. Line shown while the visitor is at that place.
+msgctxt "piece.electrophoretic-ink.view.turn.hint"
+msgid "Slowed down here: the page goes black, then white, and then shows the new text. The flash clears the old one."
+msgstr "这里放慢了速度：页面先变黑，再变白，然后新的一页出现。这次闪动清除了上一页的残影。"
+
+#: hall-5/electrophoretic-ink
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.electrophoretic-ink.view.page.label"
 msgid "Go close to the page"
 msgstr "走近页面"
@@ -10388,6 +10448,18 @@ msgstr "同样的图案在小镇上空燃烧，长200英尺，上方有礼花弹
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.light.label"
+msgid "Light the fuse"
+msgstr "点燃引线"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.light.hint"
+msgid "The fire runs up the match and on from lance to lance. Two or three seconds later the whole picture burns."
+msgstr "火沿着引线向上跑，再从一支火药管传到下一支。两三秒后，整幅画面都燃烧起来。"
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "走近烟花筒"
@@ -10607,6 +10679,18 @@ msgstr "在坦佩雷理工大学研制出人可以穿行而过的雾幕。1990�
 msgctxt "piece.fog-screen.note"
 msgid "Projection onto fountains and curtains of water is older. A patent for an ornamental fountain screen dates from 1899."
 msgstr "向喷泉和水幕上投影的做法出现得更早。一项关于装饰性喷泉幕的专利可以追溯到1899年。"
+
+#: hall-6/fog-screen
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.fog-screen.view.hand.label"
+msgid "Put a hand through"
+msgstr "把手伸过去"
+
+#: hall-6/fog-screen
+#. Line shown while the visitor is at that place.
+msgctxt "piece.fog-screen.view.hand.hint"
+msgid "There is nothing to touch. The fog parts round the arm, and below it the picture is torn until the fog closes again."
+msgstr "没有任何东西可以触摸。雾在手臂周围分开，下方的画面被撕开，直到雾重新合拢。"
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.

@@ -23,6 +23,8 @@ your version under the same licence.
   its credit on the About page
 - the view from the windows in `src/three/window`, which carries the terms of the maps and surveys it was
   made from, named in its [README](src/three/window/README.md)
+- the shape of the arm in `public/hand`, which comes from the base mesh of [MakeHuman](https://github.com/makehumancommunity/makehuman)
+  and is in the public domain (CC0). Its skin was painted with an image model
 - the typefaces, which are under the SIL Open Font License
 
 ## Code

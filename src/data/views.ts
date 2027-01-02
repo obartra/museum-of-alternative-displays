@@ -27,6 +27,7 @@ export const views: Record<string, ViewInfo[]> = {
   'lancework': [
     { id: 'crowd', kind: 'person', label: 'Stand with the crowd', hint: 'From the lawn the flames join into figures. Up close they are separate lances, each one dot of the picture.' },
     { id: 'night', kind: 'person', label: 'Watch after dark', hint: 'The same picture over the town, 200 feet long, with shells above it. The largest at the Crystal Palace were this size.', dark: true },
+    { id: 'light', kind: 'detail', label: 'Light the fuse', hint: 'The fire runs up the match and on from lance to lance. Two or three seconds later the whole picture burns.', acts: true },
     { id: 'lances', kind: 'detail', label: 'Go close to the lances', hint: 'Each lance is a paper tube of coloured fire pinned to the cane. It shortens as it burns, for about a minute.' },
   ],
   'scanning-fiber': [
@@ -39,6 +40,7 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'slide', kind: 'detail', label: 'Go close to the slide', hint: 'The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet.' },
   ],
   'neon-sign': [
+    { id: 'strike', kind: 'detail', label: 'Switch it off and on', hint: 'The high voltage makes the gas conduct, and then it glows. An old tube can flicker before it settles.', acts: true },
     { id: 'tube', kind: 'detail', label: 'Go close to a tube', hint: 'Each tube bends back through the board to an electrode. The gas glows along the whole length between its two ends.' },
   ],
   'news-zipper': [
@@ -46,12 +48,14 @@ export const views: Record<string, ViewInfo[]> = {
   ],
   // hall 1, mechanics
   'split-flap': [
+    { id: 'change', kind: 'detail', label: 'Change the whole board', hint: 'Every drum turns one way only. So each flap runs on through the alphabet until its letter comes round.', acts: true },
     { id: 'flaps', kind: 'detail', label: 'Go close to the leaves', hint: 'Behind each numeral stands a sheaf of waiting leaves, hinged on pins round a drum. Two pips hold the top one up.' },
   ],
   'water-curtain': [
     { id: 'under', kind: 'detail', label: 'Look up at the valves', hint: 'The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen.' },
   ],
   'flip-disc': [
+    { id: 'wave', kind: 'detail', label: 'Send a wave across', hint: 'Each disc gets one short pulse, a moment after its neighbour. Then it stays as it is, with no current.', acts: true },
     { id: 'discs', kind: 'detail', label: 'Go close to the discs', hint: 'Each disc sits on an axle. A pulse through the copper coils under it kicks it over, and it stays with no current.' },
   ],
   'mechanical-television': [
@@ -77,7 +81,7 @@ export const views: Record<string, ViewInfo[]> = {
   ],
   // hall 2, glass and glow
   'cathode-ray-tube': [
-    { id: 'seat', kind: 'person', label: 'Sit in front', hint: 'The band moving down the face is the raster, slowed about 75 times. One beam paints it line by line.' },
+    { id: 'off', kind: 'detail', label: 'Switch it off', hint: 'The coils stop steering before the beam is gone. So the picture shrinks to a line, and then to a dot.', acts: true },
     { id: 'raster', kind: 'detail', label: 'Go close to the face', hint: 'Close to, the picture comes apart into horizontal lines with dark gaps between them.' },
     { id: 'gun', kind: 'detail', label: 'Look into the neck', hint: 'The gun. A heated cathode gives off electrons, and the copper coils round the neck steer the beam.' },
     { id: 'speed', kind: 'person', label: 'See it at real speed', hint: 'At sixty fields a second the band is too fast to see. The screen\'s glow and the eye make the passes one steady picture.' },
@@ -149,6 +153,7 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'layers', kind: 'detail', label: 'Go between the layers', hint: 'The crystal layer alone shows only grey. It sets how far each cell twists the light. The colour comes from the filter.' },
   ],
   'micromirror': [
+    { id: 'follow', kind: 'detail', label: 'Follow the light', hint: 'Tipped one way, the mirror lights its dot on the screen. Tipped the other way, it sends the light to a black plate.', acts: true },
     { id: 'mirrors', kind: 'detail', label: 'Go close to the mirrors', hint: 'A few mirrors, enlarged several thousand times. Each rocks on its diagonal: one way sends light to the lens.' },
     { id: 'chip', kind: 'detail', label: 'Look at the chip', hint: 'The field of mirrors above is a corner of this chip, enlarged. On the chip itself each mirror is far too small to see.' },
   ],
@@ -170,6 +175,7 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'beads', kind: 'detail', label: 'Go close to the beads', hint: 'Each bead is black on one half and white on the other, in its own pocket of oil. The field turns it, and it stays.' },
   ],
   'electrophoretic-ink': [
+    { id: 'turn', kind: 'detail', label: 'Turn the page', hint: 'Slowed down here: the page goes black, then white, and then shows the new text. The flash clears the old one.', acts: true },
     { id: 'page', kind: 'detail', label: 'Go close to the page', hint: 'When the page changes it flashes black and white. Then it holds the new page with no power at all.' },
   ],
   'cholesteric-lcd': [
@@ -191,6 +197,7 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'pit', kind: 'detail', label: 'Look into the pit', hint: 'Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage.' },
   ],
   'fog-screen': [
+    { id: 'hand', kind: 'detail', label: 'Put a hand through', hint: 'There is nothing to touch. The fog parts round the arm, and below it the picture is torn until the fog closes again.', acts: true },
     { id: 'slot', kind: 'detail', label: 'Look up at the fog bar', hint: 'The fog falls from a thin slot between two curtains of air, which keep it flat enough to take a picture.' },
   ],
   'persistence-of-vision': [

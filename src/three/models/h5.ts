@@ -1,5 +1,5 @@
 import { MIDDLE } from '../plinths';
-import { G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
+import { played, G, M, Swarm, pace, screen, THREE, type Built, type V3 } from '../kit';
 import { crafted } from '../craft';
 import { littlePanel, under, underItself } from '../lens';
 import { inHand, realSize } from '../scale';
@@ -153,15 +153,39 @@ export function eink(): Built {
     }
     c.font = '16px "PT Mono", monospace'; c.textAlign = 'left'; c.fillText(`page set at ${stamp}`, 40, 484);
   };
+  // the other page is the beginning of a book
+  const BOOK = 'Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do: once or twice she had peeped into the book her sister was reading, but it had no pictures or conversations in it, “and what is the use of a book,” thought Alice, “without pictures or conversations?”';
+  const book = (c: CanvasRenderingContext2D, ink: string, paper: string) => {
+    c.fillStyle = paper; c.fillRect(0, 0, 384, 512); c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.font = '700 15px Georgia, serif'; c.fillText('CHAPTER I', 192, 62); c.font = 'italic 700 23px Georgia, serif'; c.fillText('Down the Rabbit-Hole', 192, 92); c.fillRect(162, 108, 60, 2);
+    c.font = '700 20px Georgia, serif'; c.textAlign = 'left';
+    let line = '', y = 142; for (const w of BOOK.split(' ')) { if (c.measureText(`${line} ${w}`).width > 304) { c.fillText(line, 40, y); y += 27; line = w; } else line = line ? `${line} ${w}` : w; } c.fillText(line, 40, y);
+    c.font = '700 13px Georgia, serif'; c.textAlign = 'center'; c.fillText('1', 192, 486);
+  };
+  const turnPage = played('turn', 6.5);
+  /** The change of a page slowed down: every capsule black, then white, and then the page to come. What was there before is still faintly there until the white has gone over it. */
+  let pages = 0, turned = -1;
+  const slowly = (p: number) => {
+    if (p < turned) pages += 1;
+    turned = p;
+    const c = s.ctx, mix = (a: number, b: number) => THREE.MathUtils.smoothstep(p, a, b), one = (k: number, ink = '#1b1b1a', paper = '#d8d7cc') => { if (k % 2) book(c, ink, paper); else page(c, stamp, ink, paper); };
+    c.globalAlpha = 1;
+    if (p < 2.1) { one(pages); c.globalAlpha = mix(1.1, 1.5); if (c.globalAlpha) one(pages + 1, '#d8d7cc', '#1b1b1a'); }
+    else if (p < 3) { one(pages + 1, '#d8d7cc', '#1b1b1a'); c.globalAlpha = mix(2.1, 2.5); c.fillStyle = '#dedbd0'; c.fillRect(0, 0, 384, 512); }
+    else { c.fillStyle = '#dedbd0'; c.fillRect(0, 0, 384, 512); c.globalAlpha = mix(3, 3.5); one(pages + 1); }
+    c.globalAlpha = 1;
+  };
   let slot = -1, stamp = '', flashAt = -9, shown = -1;
   // a reader with a page of 7 inches is 127.6 mm wide
   return inHand(crafted({
-    root, views: { page: { at: [0.15, 1.3, 1.7], to: [0, 1.15, 0], fov: 32, play: 0.1 }, }, inDark: 'vanishes', view: [22, 8], surface: s.canvas,
-    update: ({ t }) => {
-      const n = now(), q = Math.floor((n.h * 3600 + n.m * 60 + n.s) / 15);
+    root, views: { turn: { at: [0.5, 1.45, 3.3], to: [0, 1.12, 0], fov: 34, play: 0.2 }, page: { at: [0.15, 1.3, 1.7], to: [0, 1.15, 0], fov: 32, play: 0.1 }, }, inDark: 'vanishes', view: [22, 8], surface: s.canvas,
+    update: (env) => {
+      const { t } = env, p = turnPage(env), n = now(), q = Math.floor((n.h * 3600 + n.m * 60 + n.s) / 15);
       if (q !== slot) { if (slot >= 0) flashAt = t; slot = q; stamp = `${n.hhmm}:${String(Math.floor(n.s / 15) * 15).padStart(2, '0')}`; shown = -1; }
       // the full refresh: drive every capsule black, then white, then to the new page. The page is drawn once and then
       // left alone, as the real one is: it costs nothing to keep
+      if (p >= 0) { if (p < 3.7 || turned < 3.7) { slowly(p); s.tex.needsUpdate = true; } turned = p; shown = -1; return; }
+      turned = -1; pages = 0;
       const dt = t - flashAt, phase = dt < 0.2 ? 0 : dt < 0.4 ? 1 : 2;
       if (phase === shown) return;
       shown = phase;

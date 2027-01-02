@@ -71,12 +71,14 @@ export function comeUp(look: Look, back: number, fov: number): void {
   if (now > most) look.nudge(0, 0, most / now);
 }
 /**
- * The object's own close-ups, the widest of them first: what Look closer goes through, one after the other, and where it ends. Each
+ * The object's own close-ups, first the one where something happens and then the widest: what Look closer goes through, one after the other, and where it ends. Each
  * was composed for the object, and says what there is to be seen. Nearer than that there is only a larger picture of the same.
  */
 export function nextCloseUp(id: string, view?: string, look?: Look): string | undefined {
   const spots = objectOf(look), wide = (v: string) => { const s = spots?.views?.[v]; return s ? spread(Math.hypot(...s.at.map((n, i) => n - s.to[i])), s.fov ?? 32) : 0; };
   const all = viewsOf(id).filter((v) => v.kind === 'detail').map((v) => v.id).sort((a, b) => wide(b) - wide(a));
+  // one where something happens comes before those that only come nearer
+  const acts = (v: string) => (viewsOf(id).find((x) => x.id === v)?.acts ? 0 : 1); all.sort((a, b) => acts(a) - acts(b));
   return all[view ? all.indexOf(view) + 1 : 0];
 }
 /** Go to one of the object's own places. The close-ups were composed for a wide picture: in a tall one stand a little further back. */

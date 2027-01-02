@@ -226,7 +226,6 @@ export function led(): Built {
   return inHand(crafted({
     root, inDark: 'glows', glow: 0xff9a4a, view: [20, 8], zoom: 1.05,
     views: {
-      
       lamps: { at: [-0.75, 0.35, 0.5], to: [-0.6, 0.22, 0.02], play: 0.4 },
       // from across the street to arm's length and back
       walk: { at: [0.2, 0.3, 6], to: [0, 0.2, 0], fov: 40, walk: { period: 18, near: 0.1 } },

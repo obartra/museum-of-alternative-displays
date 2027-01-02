@@ -4117,6 +4117,18 @@ msgstr "기구 자체의 발명자는 기록에 없습니다. 기록에 남은 �
 
 #: hall-1/split-flap
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.split-flap.view.change.label"
+msgid "Change the whole board"
+msgstr "안내판 전체 바꾸기"
+
+#: hall-1/split-flap
+#. Line shown while the visitor is at that place.
+msgctxt "piece.split-flap.view.change.hint"
+msgid "Every drum turns one way only. So each flap runs on through the alphabet until its letter comes round."
+msgstr "드럼은 한 방향으로만 돕니다. 그래서 판마다 제 글자가 나올 때까지 알파벳을 차례로 넘깁니다."
+
+#: hall-1/split-flap
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.split-flap.view.flaps.label"
 msgid "Go close to the leaves"
 msgstr "플랩 가까이 가기"
@@ -4264,6 +4276,18 @@ msgstr "어떤 고속도로 안내판은 일반 도로 표지와 같은 재귀�
 msgctxt "piece.flip-disc.people.1"
 msgid "Devised the flip-disc at Ferranti-Packard in Canada, as John Vardalas tells it in a history for IEEE Canada. His first patent on it claims a Canadian application of 1960."
 msgstr "John Vardalas가 IEEE 캐나다를 위해 집필한 기술사에 따르면, 캐나다의 페란티 패커드에서 플립 디스크를 고안했습니다. 그는 이 장치의 첫 특허에서 1960년 캐나다 출원을 근거로 우선권을 주장했습니다."
+
+#: hall-1/flip-disc
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.flip-disc.view.wave.label"
+msgid "Send a wave across"
+msgstr "물결 보내기"
+
+#: hall-1/flip-disc
+#. Line shown while the visitor is at that place.
+msgctxt "piece.flip-disc.view.wave.hint"
+msgid "Each disc gets one short pulse, a moment after its neighbour. Then it stays as it is, with no current."
+msgstr "원판마다 옆 원판보다 조금 늦게 짧은 펄스를 한 번 받습니다. 그 뒤로는 전류 없이 그대로 있습니다."
 
 #: hall-1/flip-disc
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5276,8 +5300,8 @@ msgstr "영상을 유지하지 못해 계속 다시 그리므로 화면이 깜�
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "정면에 앉기 버튼을 누르세요. 화면을 따라 내려가는 밝은 띠는 빔이 방금 선을 그린 자리입니다. 모델은 이것을 약 75분의 1 속도로 늦추었습니다. 그런 다음 모델을 돌려, 목에 감긴 구리 코일을 옆에서 보세요. 이 코일이 빔의 방향을 바꿉니다."
+msgid "The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "화면을 따라 내려가는 밝은 띠는 빔이 방금 선을 그린 자리입니다. 모델은 이것을 약 75분의 1 속도로 늦추었습니다. 그런 다음 모델을 돌려, 목에 감긴 구리 코일을 옆에서 보세요. 이 코일이 빔의 방향을 바꿉니다."
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -5335,15 +5359,15 @@ msgstr "IBM의 기술자입니다. IBM 개인용 컴퓨터에 관한 그의 특�
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cathode-ray-tube.view.seat.label"
-msgid "Sit in front"
-msgstr "정면에 앉기"
+msgctxt "piece.cathode-ray-tube.view.off.label"
+msgid "Switch it off"
+msgstr "끄기"
 
 #: hall-2/cathode-ray-tube
 #. Line shown while the visitor is at that place.
-msgctxt "piece.cathode-ray-tube.view.seat.hint"
-msgid "The band moving down the face is the raster, slowed about 75 times. One beam paints it line by line."
-msgstr "화면을 따라 내려가는 띠는 주사선이 모여 이룬 래스터입니다. 여기서는 속도를 약 75분의 1로 늦췄습니다. 전자 빔 한 줄기가 한 줄씩 그립니다."
+msgctxt "piece.cathode-ray-tube.view.off.hint"
+msgid "The coils stop steering before the beam is gone. So the picture shrinks to a line, and then to a dot."
+msgstr "빔이 사라지기 전에 코일이 먼저 빔을 움직이지 않게 됩니다. 그래서 화면이 한 줄로, 다시 한 점으로 줄어듭니다."
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5572,6 +5596,18 @@ msgstr "1890년대 말에 긴 관 안에 넣은 질소나 이산화탄소를 발
 msgctxt "piece.neon-sign.people.4"
 msgid "Los Angeles Packard dealer who bought two signs from Claude Neon, usually dated 1923. Signs of the Times found no permit for them before December 1924."
 msgstr "로스앤젤레스의 패커드 판매상으로, 클로드 네온에서 간판 두 개를 샀습니다. 구입 시기는 보통 1923년으로 봅니다. 다만 Signs of the Times는 1924년 12월 이전에 이 두 간판의 설치 허가가 났다는 기록을 찾지 못했습니다."
+
+#: hall-2/neon-sign
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.neon-sign.view.strike.label"
+msgid "Switch it off and on"
+msgstr "껐다 켜기"
+
+#: hall-2/neon-sign
+#. Line shown while the visitor is at that place.
+msgctxt "piece.neon-sign.view.strike.hint"
+msgid "The high voltage makes the gas conduct, and then it glows. An old tube can flicker before it settles."
+msgstr "고전압이 걸리면 기체에 전기가 통하고 빛이 납니다. 오래된 관은 안정되기 전에 깜박일 수 있습니다."
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8605,6 +8641,18 @@ msgstr "미국 발명가 명예의 전당에 따르면, 그는 아날로그 거�
 
 #: hall-4/micromirror
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.micromirror.view.follow.label"
+msgid "Follow the light"
+msgstr "빛 따라가기"
+
+#: hall-4/micromirror
+#. Line shown while the visitor is at that place.
+msgctxt "piece.micromirror.view.follow.hint"
+msgid "Tipped one way, the mirror lights its dot on the screen. Tipped the other way, it sends the light to a black plate."
+msgstr "거울이 한쪽으로 기울면 빛이 스크린으로 갑니다. 반대쪽으로 기울면 빛이 검은 판으로 가고, 그 점은 어두워집니다."
+
+#: hall-4/micromirror
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.micromirror.view.mirrors.label"
 msgid "Go close to the mirrors"
 msgstr "거울 가까이 가기"
@@ -9643,6 +9691,18 @@ msgstr "2001년 벨 연구소에서 두 사람은 플라스틱 시트 위에 플
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.electrophoretic-ink.view.turn.label"
+msgid "Turn the page"
+msgstr "페이지 넘기기"
+
+#: hall-5/electrophoretic-ink
+#. Line shown while the visitor is at that place.
+msgctxt "piece.electrophoretic-ink.view.turn.hint"
+msgid "Slowed down here: the page goes black, then white, and then shows the new text. The flash clears the old one."
+msgstr "여기서는 느리게 보여 줍니다. 페이지가 검게, 다시 하얗게 변한 뒤 새 페이지가 나타납니다. 이 깜박임이 앞 페이지의 흔적을 지웁니다."
+
+#: hall-5/electrophoretic-ink
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.electrophoretic-ink.view.page.label"
 msgid "Go close to the page"
 msgstr "페이지 가까이 가기"
@@ -10393,6 +10453,18 @@ msgstr "같은 그림이 마을 위에서 길이 200피트로 타오르고, 그 
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.light.label"
+msgid "Light the fuse"
+msgstr "도화선에 불 붙이기"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.light.hint"
+msgid "The fire runs up the match and on from lance to lance. Two or three seconds later the whole picture burns."
+msgstr "불이 도화선을 타고 올라가 랜스에서 랜스로 번집니다. 2, 3초 뒤에는 그림 전체가 타오릅니다."
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "랜스 가까이 가기"
@@ -10612,6 +10684,18 @@ msgstr "탐페레 공과대학교에서, 사람이 걸어서 통과할 수 있�
 msgctxt "piece.fog-screen.note"
 msgid "Projection onto fountains and curtains of water is older. A patent for an ornamental fountain screen dates from 1899."
 msgstr "분수와 물의 장막에 영상을 비추는 일은 더 오래되었습니다. 장식용 분수 스크린의 특허는 1899년의 것입니다."
+
+#: hall-6/fog-screen
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.fog-screen.view.hand.label"
+msgid "Put a hand through"
+msgstr "손 넣어 보기"
+
+#: hall-6/fog-screen
+#. Line shown while the visitor is at that place.
+msgctxt "piece.fog-screen.view.hand.hint"
+msgid "There is nothing to touch. The fog parts round the arm, and below it the picture is torn until the fog closes again."
+msgstr "만져지는 것은 없습니다. 안개가 팔 주위로 갈라지고, 그 아래 화면은 안개가 다시 닫힐 때까지 찢어져 있습니다."
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
