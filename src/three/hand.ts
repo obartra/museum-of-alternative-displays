@@ -62,12 +62,20 @@ async function shape(): Promise<THREE.BufferGeometry> {
   geo.setIndex(new THREE.BufferAttribute(new Uint16Array(buf, next, m), 1));
   return geo;
 }
-function skin(map: THREE.Texture): THREE.MeshStandardMaterial {
+/**
+ * A forearm turns along its whole length, because one of its two bones rolls over the other. Blended between two joints the skin would pinch there
+ * like the paper of a sweet, so the turn is not in the skeleton: each ring of the arm is turned whole, the further the nearer it is to the hand.
+ */
+const ROLL = /* glsl */ `
+  uniform float uTurn; uniform vec3 uAxis, uPivot;
+  vec3 rolled(vec3 v) { float a = uTurn * smoothstep(-0.34, -0.07, position.z), c = cos(a); return v * c + cross(uAxis, v) * sin(a) + uAxis * dot(uAxis, v) * (1.0 - c); }`;
+function skin(map: THREE.Texture, turn: { [name: string]: THREE.IUniform }): THREE.MeshStandardMaterial {
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.62 });
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uSkin = { value: map };
+    Object.assign(sh.uniforms, turn, { uSkin: { value: map } });
     // where each point was while the hand lay flat to be painted
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vFlat; varying float vUp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFlat = position; vUp = normal.y;');
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>\nvarying vec3 vFlat; varying float vUp;${ROLL}`)
+      .replace('#include <skinnormal_vertex>', '#include <skinnormal_vertex>\nobjectNormal = rolled(objectNormal);').replace('#include <skinning_vertex>', '#include <skinning_vertex>\ntransformed = uPivot + rolled(transformed - uPivot);').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFlat = position; vUp = normal.y;');
     // 4300 points of the painting to the metre: on its left the back of the hand, on its right the palm
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D uSkin; varying vec3 vFlat; varying float vUp;').replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
       float low = 1.0 - (510.0 - vFlat.z * 4300.0) / 1400.0;
@@ -87,18 +95,17 @@ export function rightArm(long = 1): Arm {
   const bone = (name: string) => bones[BONES.findIndex((b) => b[0] === name)], way = (name: string) => ways[BONES.findIndex((b) => b[0] === name)];
   // a finger closes about the line that its own joints lie across
   const fingers = [1, 2, 3, 4, 5].map((k) => ({ joints: [1, 2, 3].map((j) => bone(`finger${k}-${j}`)), axis: way(`finger${k}-1`).clone().cross(way(`finger${k}-2`)).add(way(`finger${k}-2`).clone().cross(way(`finger${k}-3`))).normalize() }));
-  const wrist = bone('wrist'), fore = bone('lowerarm02'), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion();
+  const wrist = bone('wrist'), rolls = { uTurn: { value: 0 }, uAxis: { value: way('lowerarm02') }, uPivot: { value: heads[BONES.findIndex((b) => b[0] === 'wrist')] } }, X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion();
   // the joints of a finger do not close alike, and the thumb least at its root
   const SHARE = [[0.35, 0.75, 0.9], [1, 1.15, 0.7], [1.05, 1.15, 0.7], [1.08, 1.15, 0.7], [1.1, 1.1, 0.7]], FAN = [0.35, 0.5, 0.05, -0.4, -0.9];
   const pose = ({ back = 0, aside = 0, turn = 0, close = [], spread = 0 }: Hold) => {
-    // most of a turn is in the forearm, where one bone rolls over the other, and the rest in the wrist
-    fore.quaternion.setFromAxisAngle(way('lowerarm02'), turn * 0.8);
-    wrist.quaternion.setFromAxisAngle(X, -back).multiply(q.setFromAxisAngle(Y, aside)).multiply(q.setFromAxisAngle(way('lowerarm02'), turn * 0.2));
+    rolls.uTurn.value = turn;
+    wrist.quaternion.setFromAxisAngle(X, -back).multiply(q.setFromAxisAngle(Y, aside));
     fingers.forEach((f, k) => f.joints.forEach((b, j) => { b.quaternion.setFromAxisAngle(f.axis, (close[k] ?? 0) * SHARE[k][j]); if (!j) b.quaternion.premultiply(q.setFromAxisAngle(Y, spread * FAN[k])); }));
   };
   void Promise.all([shape(), new THREE.TextureLoader().loadAsync('./hand/skin.webp')]).then(([geo, map]) => {
     map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
-    const flesh = new THREE.SkinnedMesh(geo, skin(map)), still = bones.map((b) => b.quaternion.clone());
+    const flesh = new THREE.SkinnedMesh(geo, skin(map, rolls)), still = bones.map((b) => b.quaternion.clone());
     flesh.frustumCulled = false; flesh.add(bones[0]);
     // bound as it was made, and then back to how it is held by now
     pose({}); flesh.updateMatrixWorld(true); flesh.bind(new THREE.Skeleton(bones, heads.map((h) => new THREE.Matrix4().makeTranslation(-h.x, -h.y, -h.z))), new THREE.Matrix4());

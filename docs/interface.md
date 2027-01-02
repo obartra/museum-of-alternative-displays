@@ -8,13 +8,15 @@ The museum has one place, the hall, and one row of keys. This page says how the 
 
 | Screen | Address | Keys, from the left |
 | --- | --- | --- |
-| The door | `./` | Find an object, Choose a hall, Language, About this museum. "Come in" is on the picture. When it is dark, "Make it light" is the fifth |
-| In front of an object | `#walk-<object>`, `hall/2/` | Way out, Look closer, Make it dark. "Step up to it" is on the picture, and an arrow at each side of it |
-| Stepped up to it | `piece/<object>/` | Step back, Look closer, Make it dark. "Touch it to turn it" is on the picture, and an arrow at each side of it |
+| The door | `./` | Find an object, Choose a hall, Language, About this museum. "Come in" is on the picture |
+| In front of an object | `#walk-<object>`, `hall/2/` | Way out, Look closer. "Step up to it" is on the picture, and an arrow at each side of it |
+| Stepped up to it | `piece/<object>/` | Step back, Look closer. "Touch it to turn it" is on the picture, and an arrow at each side of it |
 | Looking closer | `piece/<object>/?view=<place>` | The same |
 | Lists | `index/`, `#halls`, `#language`, `people/` | Go back. Choose a hall also has Find an object |
 | Pages to read | `#more-<object>`, `person/<name>/`, `tour/<tour>/`, `about/`, `#settings`, `#credits` | Go back |
 | A guided tour, the short visit | `#tour-women-<stop>`, `#visit-<object>` | As in the hall, with "Leave the tour", which leads back to About this museum, and "First stop" or "Next stop" |
+
+The switch of the lights is a small round sign in the corner of the picture, on every screen that has one. It has words only in front of an object where it matters: "Better in the dark" by day, when the object is `better` in it, and "Make it light" by night, when it `vanishes`. A tour says such things itself.
 
 The words of an object stand below its picture. "Who made it, and sources" is below the words. It holds the people, the facts in short, sounds, archive pictures, sources, sharing, printing, embedding and "In your room". The key for a headset stands below it where there is one. About this museum leads to the guided tours, the short visit, the exhibit of the week, the people, the teachers' page and the settings. The settings hold day and night, low power, installing, offline use and the list of keyboard keys.
 
@@ -52,7 +54,7 @@ A phone held upright has a layout of its own (`src/film.ts`, and "a phone held u
 - **The whole hall** (`hall/2/`) is seen from a corner beside its doorway, from a little higher than a visitor's eye (`overlook` in `gallery.ts`), with names over the nearest objects. A touch on a name or an object leads all the way up to it in one movement. There is no stop in front of an object, except on a tour.
 - **All halls** is one page: a box to search in and a strip for each hall. It serves for Find an object and for Choose a hall. The key with the hall on it, in the upper corner, leads there. About this museum, with the tours, and Language are at its foot.
 - **Read** brings the words up over the picture, and so does a swipe. The strip slides away meanwhile. The 3D glasses are among the words.
-- **On the picture** there are at most four keys: the hall, Dark or Light, the next close-up by its own name, and Step back in a close-up.
+- **On the picture** there are at most four keys: the hall, the switch of the lights, the next close-up by its own name, and Step back in a close-up.
 
 ## Limits
 

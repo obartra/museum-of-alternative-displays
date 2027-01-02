@@ -45,6 +45,9 @@ const look = (across) => {
   if (chip && view && (chip.top < view.top - 1 || chip.bottom > view.bottom + 1)) out.over.push('the key on the picture leaves the picture');
   const specs = document.querySelector('.corner')?.getBoundingClientRect(), apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
   if (specs?.width && chip && !apart(specs, chip)) out.over.push('the corner lies on the key on the picture');
+  const lamp = [...document.querySelectorAll('.lamp')].map((k) => k.getBoundingClientRect()).find((r) => r.width);
+  if (lamp && chip && !apart(lamp, chip)) out.over.push('the light switch lies on the key on the picture');
+  if (lamp && specs?.width && !apart(lamp, specs)) out.over.push('the light switch lies on the corner');
   if (specs?.width && view && (specs.bottom > view.bottom || specs.right > view.right)) out.over.push('the corner leaves the picture');
   if (dock && (dock.bottom > innerHeight + 1 || dock.top < 0)) out.over.push('the row leaves the window');
   if (dock && view && dock.height > innerHeight * 0.42) out.over.push(`the row takes ${Math.round(dock.height / innerHeight * 100)}%`);

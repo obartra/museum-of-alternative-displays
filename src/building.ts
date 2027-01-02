@@ -73,29 +73,29 @@ function hangMark(top: HTMLElement): void {
   onLeave(() => { cancelAnimationFrame(soon); window.removeEventListener('resize', again); });
 }
 
+/** The switch of the lights: a small round key in the corner of the picture. It has words only where it matters how light it is. */
+function lampSays(lamp: HTMLElement, words = ''): void {
+  const does = t(isDay() ? 'key.dark' : 'key.light');
+  lamp.innerHTML = `${icon(isDay() ? 'dark' : 'light')}${words ? `<span>${esc(words)}</span>` : ''}`;
+  lamp.toggleAttribute('data-word', !!words); lamp.title = does; lamp.setAttribute('aria-label', words && words !== does ? `${does}. ${words}` : does);
+}
+
 export function door(): void {
   screen({
     kind: 'door', title: t('site.title'),
     top: `<div class="scr__top hello">${markSvg('hello__mark')}<h1>${tx('site.name')}</h1><p>${tx('door.hello')}</p></div>
-<div class="view view--door" data-act="in"><div class="door__pic"><img data-door src="${doorPic(1600)}" srcset="${doorSet()}" sizes="(min-width: 900px) 70vw, 180vh" width="1600" height="900" alt="${tx('door.picture')}" fetchpriority="high" decoding="async">${doorSigns()}</div><button type="button" class="chip chip--go">${icon('next')}<span>${tx('door.in')}</span></button></div>`,
+<div class="view view--door" data-act="in"><div class="door__pic"><img data-door src="${doorPic(1600)}" srcset="${doorSet()}" sizes="(min-width: 900px) 70vw, 180vh" width="1600" height="900" alt="${tx('door.picture')}" fetchpriority="high" decoding="async">${doorSigns()}</div><button type="button" class="chip chip--go">${icon('next')}<span>${tx('door.in')}</span></button><button type="button" class="round lamp" data-act="light"></button></div>`,
     keys: [
       // on a phone the halls and the box to search in are one page
       ...(onPhone() ? [] : [{ act: 'find', icon: 'find', word: t('key.find') } as Key]), { act: 'halls', icon: 'halls', word: t('key.halls') },
       { act: 'language', icon: 'language', word: t('lang.label') }, { act: 'about', icon: 'about', word: t('key.about') },
-      { act: 'light', icon: 'light', word: t('key.light') },
     ],
   });
   hangMark(app.querySelector<HTMLElement>('.hello')!);
-  // by day there is nothing to put right, and four keys are enough
-  const key = app.querySelector<HTMLElement>('.dock [data-act="light"]')!;
-  const need = () => {
-    if (key.hidden === isDay()) return;
-    if (document.activeElement === key) app.querySelector<HTMLElement>('.dock [data-act="halls"]')!.focus({ preventScroll: true });
-    key.hidden = isDay(); lay();
-  };
-  key.hidden = false; need(); onLeave(onLights(need));
+  const lit = () => lampSays(app.querySelector<HTMLElement>('.lamp')!);
+  lit(); onLeave(onLights(lit));
   getReady(app.querySelector<HTMLImageElement>('[data-door]')!);
-  acts({ light: () => setDay(true), in: () => stepTo(onPhone() ? 'hall-1' : `walk-${pieces[0].id}`), find: () => stepTo('index'), halls: () => stepTo('halls'), language: () => stepTo('language'), about: () => stepTo('about') });
+  acts({ light: () => setDay(!isDay()), in: () => stepTo(onPhone() ? 'hall-1' : `walk-${pieces[0].id}`), find: () => stepTo('index'), halls: () => stepTo('halls'), language: () => stepTo('language'), about: () => stepTo('about') });
 }
 
 // ---------- where the visitor is ----------
@@ -197,13 +197,12 @@ function enter(first: At): void {
   const keys: Key[] = [
     { act: 'back', icon: 'out', word: t('key.out') },
     { act: 'closer', icon: 'closer', word: t('walk.near') },
-    { act: 'light', icon: isDay() ? 'dark' : 'light', word: t(isDay() ? 'key.dark' : 'key.light') },
     ...(alone ? [] : [{ act: 'next', icon: 'next', word: t('key.next'), go: true } as Key]),
   ];
   screen({
     kind: 'hall', title: '', keys, hall: pieceById(now.id)!.hall,
     top: `${alone ? '' : '<nav class="film"></nav>'}<div class="scr__top"></div>
-<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button>${alone ? '' : `<button type="button" class="round step" data-act="prev" aria-label="${esc(t('archive.previous'))}" title="${esc(t('archive.previous'))}">${icon('left')}</button><button type="button" class="round step step--next" data-act="next">${icon('right')}</button>`}<button type="button" class="chip chip--guide" data-act="listen" hidden></button><div class="corner"><button type="button" class="round" data-act="glasses" aria-pressed="false" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}" hidden>${icon('glasses')}<span aria-hidden="true">3D</span></button><button type="button" class="round" data-act="full" aria-pressed="false" aria-label="${esc(t('key.full'))}" title="${esc(t('key.full'))}">${icon('full')}</button></div>${alone ? '' : `<div class="over over--top"><button type="button" class="pill pill--hall" data-act="place"></button><button type="button" class="pill" data-act="light"></button></div><div class="over over--foot"><button type="button" class="pill" data-act="back">${icon('back')}<span>${tx('key.back')}</span></button><p class="hint" aria-hidden="true">${tx('key.turn')}</p><button type="button" class="pill" data-act="closer">${icon('closer')}<span>${tx('walk.near')}</span></button></div>`}</div>
+<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button>${alone ? '' : `<button type="button" class="round step" data-act="prev" aria-label="${esc(t('archive.previous'))}" title="${esc(t('archive.previous'))}">${icon('left')}</button><button type="button" class="round step step--next" data-act="next">${icon('right')}</button>`}<button type="button" class="chip chip--guide" data-act="listen" hidden></button><button type="button" class="round lamp" data-act="light"></button><div class="corner"><button type="button" class="round" data-act="glasses" aria-pressed="false" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}" hidden>${icon('glasses')}<span aria-hidden="true">3D</span></button><button type="button" class="round" data-act="full" aria-pressed="false" aria-label="${esc(t('key.full'))}" title="${esc(t('key.full'))}">${icon('full')}</button></div>${alone ? '' : `<div class="over over--top"><button type="button" class="pill pill--hall" data-act="place"></button><button type="button" class="pill lamp" data-act="light"></button></div><div class="over over--foot"><button type="button" class="pill" data-act="back">${icon('back')}<span>${tx('key.back')}</span></button><p class="hint" aria-hidden="true">${tx('key.turn')}</p><button type="button" class="pill" data-act="closer">${icon('closer')}<span>${tx('walk.near')}</span></button></div>`}</div>
 <p class="gist"></p><p class="view__say" aria-live="polite"></p>`,
     rest: '<div class="words"></div>',
   });
@@ -285,10 +284,12 @@ function enter(first: At): void {
     // the whole screen is for the hall itself, and not for a still picture
     const none = state !== 'live' && state !== 'opening';
     if (none) fill(false);
-    if (none && document.activeElement === large) app.querySelector<HTMLElement>('.dock [data-act="light"]')!.focus({ preventScroll: true });
+    if (none && document.activeElement === large) box.querySelector<HTMLElement>('.lamp')!.focus({ preventScroll: true });
     large.hidden = none;
     setKey('back', t(near ? 'key.back' : tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out'), near ? 'back' : 'out', [t('key.back'), t(tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out')]);
-    setKey('light', t(isDay() ? 'key.dark' : 'key.light'), undefined, [t('key.dark'), t('key.light')]);
+    // some objects are better in the dark, and some cannot be seen in it. In front of one of those the switch says so. On a tour the guide does
+    const want = state === 'live' && near && !tour && !visiting && !now.whole ? inDark(hall?.look) : undefined;
+    for (const lamp of box.querySelectorAll<HTMLElement>('.lamp')) lampSays(lamp, want === 'better' && isDay() ? t('light.better') : want === 'vanishes' && !isDay() ? t('key.light') : '');
     // Look closer leads from one close-up to the next. After the last it stays where it is, so that no other key comes under the finger
     const closerKey = app.querySelector<HTMLElement>('.dock [data-act="closer"]')!, none_ = !viewsOf(now.id).some((v) => v.kind === 'detail') && state !== 'asks' && state !== 'flat';
     if (closerKey.hidden !== none_) { closerKey.hidden = none_; lay(); }
@@ -298,7 +299,6 @@ function enter(first: At): void {
       const to = state === 'live' || state === 'opening' ? nextOne() : undefined; over('closer')!.querySelector('span')!.textContent = to ? said.view(now.id, to).label : t('walk.near');
       over('closer')!.hidden = !ahead() || !(near || now.by) || state === 'asks'; over('back')!.hidden = now.up < 2;
       box.querySelector<HTMLElement>('.hint')!.hidden = !(state === 'live' && now.up === 1 && !turned);
-      const dark = over('light')!; dark.innerHTML = `${icon(isDay() ? 'dark' : 'light')}<span>${tx(isDay() ? 'light.dark' : 'light.light')}</span>`; dark.setAttribute('aria-label', t(isDay() ? 'key.dark' : 'key.light'));
       const whole = state === 'live' ? now.whole ?? 0 : 0;
       if (whole !== tagged) { untag?.(); untag = undefined; tagged = whole; if (whole && hall) untag = nameTags(box, hall, whole); }
       main.dataset.state = state; main.dataset.up = String(now.up);
@@ -690,7 +690,7 @@ function enter(first: At): void {
   const online = () => { if (state === 'flat' && offline) void open(); };
   window.addEventListener('online', online);
   const unturned = onTurned(() => { words_.shut(); lay(); sign(); });
-  const unlit = onLights((on) => { sign(); setKey('light', t(on ? 'key.dark' : 'key.light'), on ? 'dark' : 'light'); sayPlace(); });
+  const unlit = onLights(() => { sign(); sayPlace(); });
 
   // ---------- a guided tour, told in the hall ----------
   const a = voice();

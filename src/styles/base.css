@@ -51,6 +51,8 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 @media (hover: hover) { .key:hover { box-shadow: inset 0 0 0 4px var(--ink), 0 3px 0 var(--ink); } .key--go:hover, .key[aria-pressed="true"]:hover { box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 5px var(--plate), 0 3px 0 var(--ink); } .row:hover { box-shadow: inset 0 0 0 4px var(--ink); } :is(.chip:not(.chip--go), .round):hover { box-shadow: 0 0 0 4px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); } }
 .key span { max-width: 100%; hyphens: none; }
 .dock .key span { overflow-wrap: normal; }
+/* an object in someone else's page that has no close-up needs no row */
+.dock:not(:has(.key:not([hidden]))) { display: none; }
 :lang(ko) .key span { word-break: keep-all; }
 .ic { width: 1.7rem; height: 1.7rem; flex: none; }
 [dir="rtl"] .ic--way { scale: -1 1; }
@@ -129,6 +131,11 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .corner { position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top)); inset-inline-end: max(12px, env(safe-area-inset-right)); display: flex; gap: 10px; }
 .round { appearance: none; border: 0; padding: 0; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; display: grid; place-content: center; justify-items: center; background: var(--plate); color: var(--ink); box-shadow: 0 0 0 2px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); font-size: 16px; font-weight: 700; line-height: 1; }
 .round .ic { width: 26px; height: 26px; }
+/* the switch of the lights, in the corner across from it. It is a plain round sign, and only has words where it matters how light it is */
+.lamp:not(.pill) { position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top)); inset-inline-start: max(12px, env(safe-area-inset-left)); }
+.lamp[data-word]:not(.pill) { width: auto; max-width: calc(100% - 156px); grid-auto-flow: column; align-items: center; gap: 9px; padding-inline: 14px 19px; border-radius: 26px; font-size: 1.0625rem; text-align: start; }
+.pill.lamp:not([data-word]) { width: 48px; padding: 0; justify-content: center; }
+.is-phone .scr--film .lamp:not(.pill) { display: none; } .is-phone.is-full .scr--film .lamp:not(.pill) { display: grid; }
 /* the object before and the next one: an arrow at each side of the picture, halfway down */
 .step { position: absolute; z-index: 2; top: calc(50% - 24px); inset-inline-start: 8px; width: 48px; height: 48px; }
 .step--next { inset-inline: auto 8px; }

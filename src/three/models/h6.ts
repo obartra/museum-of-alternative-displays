@@ -71,23 +71,49 @@ export function fogScreen(): Built {
   root.add(hush(G.wire([[1.07, 0.37, -0.48], [1.07, 0.5, -0.42], [1.12, 0.8, -0.1], [1.15, 1.2, -0.05], [1.15, 1.8, -0.05], [1.15, TOP + 0.02, -0.07], [1.16, TOP + 0.1, -0.2], [1.17, TOP + 0.14, -0.262]], 0.014, M.plastic(0x6f93b5, 0.5), false, 5)));
   root.add(hush(G.wire([[-1.17, TOP + 0.14, -0.262], [-1.16, TOP + 0.08, -0.2], [-1.15, TOP - 0.03, -0.055], [-1.15, 1.5, -0.05], [-1.15, 0.4, -0.05], [-1.15, 0.06, -0.12], [-1.0, 0.014, -0.5], [-0.75, 0.014, -1.1], [-0.62, 0.03, -1.38]], 0.012, rubber, false, 5)));
   for (const y of [0.5, 1.3]) for (const sx of [-1, 1]) root.add(hush(stub(0.018, 0.03, black, [sx * 1.15, y, -0.048], 8)));
-  const uT = { value: 0 }, uCut = { value: new THREE.Vector3(0, 0, 0) };
-  const fogMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.62, roughness: 1, depthWrite: false, side: THREE.DoubleSide });
-  fogMat.onBeforeCompile = (sh) => {
-    sh.uniforms.uT = uT; sh.uniforms.uCut = uCut;
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\nuniform float uT; uniform vec3 uCut;\nvarying vec3 vObj;\n${NOISE}`).replace('#include <color_fragment>', /* glsl */ `#include <color_fragment>
-      float fn = vnoise(vec3(vObj.x * 2.6, vObj.y * 1.5 + uT * 0.9, uT * 0.2)) * 0.6 + vnoise(vec3(vObj.x * 9.0, vObj.y * 3.6 + uT * 1.8, 3.0)) * 0.4;
-      float fall = (vObj.y + ${(H / 2).toFixed(3)}) / ${H.toFixed(3)};
-      // even at the slot, ragged by the time it reaches the floor
-      diffuseColor.a *= mix(0.25 + 0.95 * fn, 0.75, fall * fall) * smoothstep(0.0, 0.14, ${(W / 2).toFixed(3)} - abs(vObj.x)) * (0.5 + 0.5 * fall);
-      // what is pushed through it parts it, and below that it takes a while to close
-      float below = uCut.y - vObj.y, sway = 0.05 * sin(vObj.y * 9.0 + uT * 5.0) * smoothstep(0.0, 0.6, below);
-      diffuseColor.a *= 1.0 - uCut.z * smoothstep(-0.05, 0.02, below) * (1.0 - smoothstep(0.35, 1.25, below)) * (1.0 - smoothstep(0.035, 0.075 + 0.06 * below, abs(vObj.x - uCut.x + sway)));`);
+  // Where the hand was, a tenth of a second at a time: x, y and how much of it was through the fog. The fog falls, so what it did then is lower down now
+  const uT = { value: 0 }, uHand = { value: Array.from({ length: 11 }, () => new THREE.Vector3()) };
+  const FOG = /* glsl */ `
+    uniform float uT; uniform vec3 uHand[11]; varying vec3 vObj;
+    ${NOISE}
+    // how thick the fog is here, and how far it has carried the picture aside
+    vec3 fogAt(vec2 p) {
+      const float DOWN = 0.7;
+      float fallen = 0.5 - p.y / ${H.toFixed(3)}, y = p.y + uT * DOWN;
+      float slow = vnoise(vec3(p.x * 2.6, y * 1.6, uT * 0.2)), fine = vnoise(vec3(p.x * 9.0, y * 3.8, 3.0 + uT * 0.3)), thread = vnoise(vec3(p.x * 34.0 + 2.0 * slow, y * 2.2, 11.0 + uT * 0.25));
+      float curl = vnoise(vec3(p.x * 8.0 + 4.0, y * 5.0, uT * 0.5)) - 0.5, small = vnoise(vec3(p.x * 21.0, y * 15.0, 7.0 + uT * 0.8)) - 0.5;
+      // it comes down in threads, close together at the slot and ragged by the time they reach the floor
+      float thick = mix(0.66 + 0.3 * thread, 0.12 + 1.15 * (0.45 * slow + 0.3 * fine + 0.25 * thread), smoothstep(0.0, 0.7, fallen));
+      // A hand leaves a gap under it. The fog beside the gap rolls into it, and has closed it an arm's length further down
+      float below = uHand[0].y - p.y, ago = clamp(below / (DOWN * 0.1), 0.0, 9.99), loose = smoothstep(0.0, 0.4, below);
+      int k = int(ago); vec3 h = mix(uHand[k], uHand[k + 1], ago - float(k));
+      float off = abs(p.x - h.x + (0.17 * curl + 0.06 * small) * loose), wide = mix(0.045, 0.02, loose), soft = mix(0.014, 0.1, loose);
+      float lasts = h.z * smoothstep(-0.035, 0.005, below) * (1.0 - smoothstep(0.2, 0.9, below + 0.5 * curl));
+      float gap = lasts * (1.0 - smoothstep(wide, wide + soft, off)), bank = lasts * exp(-pow((off - wide - soft) / (0.02 + 0.03 * loose), 2.0));
+      thick = thick * (1.0 - gap) + 0.3 * bank;
+      vec2 aside = vec2(curl + 0.4 * small, 0.6 * small) * (0.012 * fallen * fallen + 0.05 * lasts * loose * exp(-off * off * 40.0));
+      return vec3(thick * smoothstep(0.0, 0.12 + 0.05 * slow, ${(W / 2).toFixed(3)} - abs(p.x)), aside);
+    }`;
+  const foggy = (mat: THREE.Material, where: string, what: string, key: string) => {
+    mat.onBeforeCompile = (sh) => {
+      sh.uniforms.uT = uT; sh.uniforms.uHand = uHand;
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>\n${FOG}`).replace(where, what);
+    };
+    mat.customProgramCacheKey = () => key;
   };
-  fogMat.customProgramCacheKey = () => 'fog';
-  const img = screen(512, 448, 0.96);
-  const imgMat = M.add(img, 0xffffff, 0.9);
+  const fogMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.62, roughness: 1, depthWrite: false, side: THREE.DoubleSide });
+  foggy(fogMat, '#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.a *= fogAt(vObj.xy).x * mix(1.0, 0.5, smoothstep(0.3, 1.0, 0.5 - vObj.y / ' + H.toFixed(3) + '));', 'fog');
+  const img = screen(512, 448, 2.5);
+  const imgMat = M.add(img, 0xbfd2e8, 0.9);
+  // the picture is only as sharp and as bright as the fog it lies on, and it gets softer the further that has fallen
+  foggy(imgMat, '#include <map_fragment>', /* glsl */ `
+    vec3 fog = fogAt(vObj.xy); vec2 at = vMapUv + fog.yz, blur = vec2(0.0016, 0.0018) * (1.0 + 2.5 * smoothstep(0.3, 1.0, 1.0 - vMapUv.y));
+    vec3 lit = 0.28 * texture2D(map, at).rgb, beside = vec3(0.0);
+    for (int i = 0; i < 6; i++) { float a = float(i) * 1.0472; vec2 d = vec2(cos(a), sin(a)); lit += 0.12 * texture2D(map, at + blur * d).rgb; beside += textureLod(map, vMapUv + 0.026 * d, 4.0).rgb; }
+    // and some of the light is scattered in the fog beside it
+    lit = lit * (0.15 + 0.85 * fog.x) + vec3(0.026, 0.03, 0.036) * beside;
+    diffuseColor.rgb *= lit * fog.x;`, 'fog-picture');
   // from afar the fog counts as a wall, with the picture on it (walk/photo.ts)
   fogMat.userData.wall = true;
   root.add(G.plane(W, H, fogMat, [0, cy, 0]), G.plane(W, H, imgMat, [0, cy, 0.004]));
@@ -114,18 +140,23 @@ export function fogScreen(): Built {
   const UNIT = W / 2.2, arm = G.group(); arm.visible = false; arm.userData.noFit = arm.userData.noShadow = arm.userData.moves = true; root.add(arm);
   const reached = played('hand', 18), hit = new THREE.Vector3(), from = new THREE.Vector3(), aims = new THREE.Vector3(), AHEAD = new THREE.Vector3(0, 0, 1), across = new THREE.Vector3(), above = new THREE.Vector3(), held = new THREE.Matrix4(), roll = new THREE.Quaternion();
   let own: ReturnType<typeof rightArm> | undefined;
+  const s01 = THREE.MathUtils.smoothstep;
+  /** Where the hand is after `p` seconds. It feels its way from side to side. Then it turns over, closes on the fog, and opens again with nothing in it. */
+  const wayOf = (p: number) => {
+    const deep = p < 0 ? 0 : s01(p, 0.6, 2.4) * (1 - s01(p, 15.4, 17.2)), moves = s01(p, 2.4, 3.8) * (1 - 0.75 * (s01(p, 8.2, 9.4) - s01(p, 13.6, 14.8)));
+    const swing = (p - 2.4) * 1.05, over = s01(p, 8.4, 10) * (1 - s01(p, 13.4, 14.8));
+    // now only the fingers are through it, and now the whole hand
+    return { deep, moves, swing, over, x: 0.01 - 0.13 * Math.sin(swing) * moves, y: 1.29 + 0.025 * Math.sin(p * 0.9) * moves - 0.03 * over, at: -0.03 + 0.055 * Math.sin((p - 2.4) * 1.45) * moves + 0.03 * over - 0.6 * (1 - deep) };
+  };
   const push = (p: number) => {
-    const s01 = THREE.MathUtils.smoothstep, deep = p < 0 ? 0 : s01(p, 0.6, 2.4) * (1 - s01(p, 15.4, 17.2));
-    arm.visible = deep > 0.001; uCut.value.z = 0;
+    uHand.value.forEach((h, k) => { const w = wayOf(p - 0.1 * k); h.set(w.x, w.y - cy - 0.01, s01(w.at, -0.11, -0.05)); });
+    const { deep, moves, swing, over, x, y, at } = wayOf(p), grasp = s01(p, 10.2, 11.5) * (1 - s01(p, 12, 13));
+    arm.visible = deep > 0.001;
     if (!arm.visible) return;
     if (!own) { own = rightArm(1.1); arm.add(own.group); arm.scale.setScalar(UNIT); }
-    // It feels its way from side to side. Then it turns over, closes on the fog, and opens again with nothing in it
-    const moves = s01(p, 2.4, 3.8) * (1 - 0.75 * (s01(p, 8.2, 9.4) - s01(p, 13.6, 14.8))), swing = (p - 2.4) * 1.05, over = s01(p, 8.4, 10) * (1 - s01(p, 13.4, 14.8)), grasp = s01(p, 10.2, 11.5) * (1 - s01(p, 12, 13));
-    hit.set(0.01 - 0.13 * Math.sin(swing) * moves, 1.29 + 0.025 * Math.sin(p * 0.9) * moves - 0.03 * over, 0); from.set(0.27 + hit.x * 0.4, 0.95, 0.95);
+    hit.set(x, y, 0); from.set(0.27 + hit.x * 0.4, 0.95, 0.95);
     aims.copy(hit).sub(from).normalize();
     across.set(0, 1, 0).cross(aims).normalize(); arm.quaternion.setFromRotationMatrix(held.makeBasis(across, above.copy(aims).cross(across), aims)).multiply(roll.setFromAxisAngle(AHEAD, -0.2));
-    // now only the fingers are through it, and now the whole hand
-    const at = -0.03 + 0.055 * Math.sin((p - 2.4) * 1.45) * moves + 0.03 * over - 0.6 * (1 - deep);
     arm.position.copy(hit).addScaledVector(aims, at * UNIT);
     // The wrist leads and the hand follows. No finger moves quite when its neighbour does, and none is ever quite still
     const lag = -Math.cos(swing - 0.5) * moves, open = s01(p, 1.3, 2.7) * (1 - s01(p, 15.2, 16.4));
@@ -134,8 +165,8 @@ export function fogScreen(): Built {
       spread: 0.14 * open - 0.1 * grasp,
       close: [0, 1, 2, 3, 4].map((k) => 0.3 - 0.44 * open + 0.16 * over + 0.05 * k * (1 - open * 0.7) + (0.085 * Math.sin(p * 2.3 - k * 0.62) + 0.03 * Math.sin(p * 3.7 + k * 2.1)) * open + (k ? 0.72 - 0.02 * k : 0.5) * s01(grasp, 0.06 * k, 0.72 + 0.06 * k)),
     });
-    uCut.value.set(hit.x, hit.y - cy - 0.01, s01(at, -0.11, -0.05));
   };
+  let told = '';
   fuse(root);
   // the curtain of fog is 2.20 m wide
   return realSize(crafted({
@@ -143,18 +174,13 @@ export function fogScreen(): Built {
     update: (env) => {
       const { t, lights, camera } = env;
       uT.value = t; push(reached(env));
-      const c2 = img.ctx;
-      c2.fillStyle = '#000'; c2.fillRect(0, 0, 512, 448);
-      bigTime(c2, 512, 448, now().hhmmss, '#dff1ff', 800, 0.36, 472);
-      // turbulence smears the picture more the further the fog has fallen
-      c2.fillStyle = 'rgba(0,0,0,.5)';
-      for (let x = 0; x < 512; x += 9) { const h = 40 + 30 * Math.sin(x * 0.2 + t * 3); c2.fillRect(x + 4 * Math.sin(t * 2 + x), 448 - h * 3, 3, h * 3); }
-      // and there is nothing for the picture to lie on where the fog is gone
-      if (uCut.value.z > 0.01) {
-        const u = (uCut.value.x / W + 0.5) * 512, v = (0.5 - uCut.value.y / H) * 448, long = (1.1 / H) * 448;
-        for (let k = 0; k < 44; k++) { const y = Math.round(v - 5 + (k / 44) * long), end = Math.round(v - 5 + ((k + 1) / 44) * long), off = -12 * Math.sin((0.5 - y / 448) * H * 9 + t * 5) * Math.min(1, k / 20), half = 13 + k * 0.33; c2.fillStyle = `rgba(0,0,0,${(uCut.value.z * Math.min(1, (44 - k) / 24)).toFixed(3)})`; c2.fillRect(u + off - half, y, half * 2, end - y); }
+      // the picture is drawn once a second. What the fog does to it is done where it is shown
+      if (now().hhmmss !== told) {
+        const c2 = img.ctx; told = now().hhmmss;
+        c2.fillStyle = '#000'; c2.fillRect(0, 0, 512, 448);
+        bigTime(c2, 512, 448, told, '#dff1ff', 800, 0.36, 472);
+        img.tex.needsUpdate = true;
       }
-      img.tex.needsUpdate = true;
       // fog throws light forward, so the picture is brightest when you face the projector through it
       const p = root.worldToLocal(camera.position.clone()), facing = Math.max(0, p.z / Math.hypot(p.x, p.z, 0.001));
       imgMat.opacity = (1 - 0.78 * lights) * (0.4 + 0.6 * facing);
