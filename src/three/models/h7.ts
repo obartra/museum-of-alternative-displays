@@ -733,13 +733,10 @@ const PLATE_Y = 1.05;
 /** A turned nesting doll, one unit tall, standing on the origin and facing +z. The paint is mapped by height. */
 function nestingDoll(): THREE.BufferGeometry {
   const pts = [[0, 0], [0.205, 0, 1], [0.22, 0.02], [0.262, 0.16], [0.28, 0.32], [0.268, 0.442, 1], [0.262, 0.446, 1], [0.262, 0.452, 1], [0.267, 0.456, 1], [0.215, 0.6], [0.19, 0.67], [0.2, 0.77], [0.19, 0.88], [0.13, 0.965], [0.05, 0.998], [0, 1]] as P2[];
-  // The back 90 degrees of each doll can never be seen through the front-only plate aperture
-  const phiStart = Math.PI * 0.25, phiLength = Math.PI * 1.5;
-  const geo = new THREE.LatheGeometry(spline(pts, 5).map(([r, y]) => new THREE.Vector2(r, y)), 42, phiStart, phiLength).rotateY(Math.PI);
+  // whole all round: from a little above, the back of the head shows over the top
+  const geo = new THREE.LatheGeometry(spline(pts, 5).map(([r, y]) => new THREE.Vector2(r, y)), 56).rotateY(Math.PI);
   const pos = geo.attributes.position, uv = geo.attributes.uv;
-  for (let i = 0; i < pos.count; i++) {
-    uv.setXY(i, (phiStart + uv.getX(i) * phiLength) / (Math.PI * 2), pos.getY(i));
-  }
+  for (let i = 0; i < pos.count; i++) uv.setY(i, pos.getY(i));
   // At each pole one half of every lathe quad has two coincident corners.
   const indices = geo.index!.array, onAxis = (i: number) => pos.getX(i) === 0 && pos.getZ(i) === 0;
   let end = 0;
@@ -969,20 +966,9 @@ export function reflectionHologram(): Built {
   };
   const stand = [{ s: 0.86, at: [-0.17, y - 0.46, -0.44] as V3, turn: 0.12 }, { s: 0.5, at: [0.2, y - 0.46, -0.15] as V3, turn: -0.12 }];
   const doll = nestingDoll(), dollMat = replay(u, 'doll', dollAtlas());
-  const dollAtlasAttr = new THREE.InstancedBufferAttribute(new Float32Array([0.5, 0.0]), 1);
-  doll.setAttribute('aAtlas', dollAtlasAttr);
+  doll.setAttribute('aAtlas', new THREE.InstancedBufferAttribute(new Float32Array([0, 0.5]), 1));
   const dolls = new THREE.InstancedMesh(doll, dollMat, 2);
-  const dollMats = stand.map((d) => new THREE.Matrix4().compose(new THREE.Vector3(...d.at), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), d.turn), new THREE.Vector3(d.s, d.s, d.s)));
-  let nearFirst = true;
-  const orderDolls = (nf: boolean) => {
-    dolls.setMatrixAt(0, dollMats[nf ? 1 : 0]);
-    dolls.setMatrixAt(1, dollMats[nf ? 0 : 1]);
-    dollAtlasAttr.setX(0, nf ? 0.5 : 0.0);
-    dollAtlasAttr.setX(1, nf ? 0.0 : 0.5);
-    dolls.instanceMatrix.needsUpdate = true;
-    dollAtlasAttr.needsUpdate = true;
-  };
-  orderDolls(true);
+  stand.forEach((d, i) => dolls.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3(...d.at), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), d.turn), new THREE.Vector3(d.s, d.s, d.s))));
   dollMat.addEventListener('dispose', () => { dolls.dispose(); });
   // for their shadows each is a body, longer than it is wide, and a round head
   const shadows = stand.flatMap((d) => [new THREE.Vector4(d.at[0], d.at[1] + 0.31 * d.s, d.at[2], 0.275 * d.s), new THREE.Vector4(d.at[0], d.at[1] + 0.79 * d.s, d.at[2], -0.2 * d.s)]);
@@ -999,39 +985,34 @@ export function reflectionHologram(): Built {
   const veil = new THREE.Mesh(new THREE.PlaneGeometry(1.26, 1.06), replay(u, 'veil')); veil.position.set(0, y, -0.001);
   const image = G.group(dolls, cloth, veil);
   portal([hole], image, { additive: true });
+  // the last thing that a portal adds forgets the depth of what lies behind it
+  image.children[image.children.length - 1].renderOrder = 900;
   // Move portal's stencil marker directly onto root and drop the no-op opening mesh
   const stencilMark = hole.children[0] as THREE.Mesh;
   stencilMark.position.copy(hole.position);
   root.add(stencilMark);
   root.remove(hole);
   (hole.material as THREE.Material).dispose();
-  // Front-to-back depth writes let the dolls and backdrop hide what lies behind them in a single pass,
-  // eliminating duplicate depth-prepass meshes that would re-run REPLAY_VERTEX.
-  const previous = new THREE.Matrix4(), camLocal = new THREE.Vector3();
-  const syncFrame = (_r: THREE.WebGLRenderer, _s: THREE.Scene, cam: THREE.Camera) => {
-    if (!previous.equals(root.matrixWorld)) {
-      previous.copy(root.matrixWorld);
-      u.uFrame.value.copy(previous).invert();
-    }
-    camLocal.copy(cam.position).applyMatrix4(u.uFrame.value);
-    const d0 = (camLocal.x - stand[0].at[0]) ** 2 + (camLocal.z - stand[0].at[2]) ** 2;
-    const d1 = (camLocal.x - stand[1].at[0]) ** 2 + (camLocal.z - stand[1].at[2]) ** 2;
-    const nf = d1 <= d0;
-    if (nf !== nearFirst) { nearFirst = nf; orderDolls(nf); }
+  // Light is added, so a fold of a doll must not shine through the one before it: their depth is drawn first, without paint or lighting.
+  // The backdrop comes after them and is hidden by the same depth.
+  const depthFirst = new THREE.InstancedMesh(doll, new THREE.ShaderMaterial({
+    uniforms: u, vertexShader: REPLAY_VERTEX, fragmentShader: 'void main() { gl_FragColor = vec4(0.0); }',
+    transparent: true, colorWrite: false, blending: THREE.NoBlending,
+    stencilWrite: true, stencilRef: dollMat.stencilRef, stencilFunc: THREE.EqualStencilFunc,
+  }), 2);
+  depthFirst.instanceMatrix = dolls.instanceMatrix; depthFirst.renderOrder = 900.5; image.add(hush(depthFirst));
+  const previous = new THREE.Matrix4();
+  const syncFrame = () => {
+    if (previous.equals(root.matrixWorld)) return;
+    previous.copy(root.matrixWorld);
+    u.uFrame.value.copy(previous).invert();
   };
-  for (const m of [dolls, cloth, veil]) {
-    const own = m.material as THREE.ShaderMaterial;
-    if (m !== veil) {
-      own.depthTest = true;
-      own.depthWrite = true;
-      own.depthFunc = THREE.LessDepth;
-      own.side = THREE.FrontSide;
-    }
+  for (const m of [depthFirst, dolls, cloth, veil]) {
     m.frustumCulled = false;
     m.onBeforeRender = syncFrame;
   }
+  for (const m of [dolls, cloth]) Object.assign(m.material, { depthTest: true, depthWrite: m === cloth, depthFunc: m === cloth ? THREE.LessDepth : THREE.LessEqualDepth, side: THREE.FrontSide });
   stencilMark.renderOrder = 899;
-  image.children[image.children.length - 1].renderOrder = 900;
   dolls.renderOrder = 901;
   cloth.renderOrder = 903;
   veil.renderOrder = 904;
