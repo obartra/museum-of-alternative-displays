@@ -27,9 +27,10 @@ function figures(text: string): ReturnType<typeof dots> {
   return { ...d, on: (x, y) => d.on(x, y) && !stroke.has(x * 10 + y) };
 }
 
-/** One aircraft, in metres: a shell of foam with its four propellers inside rings, and the lamp under it. 384 by 384 by 93 mm. */
-function aircraft(): THREE.Group {
-  const FOAM = 0xe9ebec, BLACK = 0x1a1c1f, GREY = 0x6a6f75, A = 0.106, R = 0.086, four: [number, number][] = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
+const A = 0.106, R = 0.086;
+/** One aircraft, in metres: a shell of foam with its four propellers inside rings, and the lamp under it. 384 by 384 by 93 mm. One that is to fly has its propellers by themselves. */
+function aircraft(still = true): THREE.Group {
+  const FOAM = 0xe9ebec, BLACK = 0x1a1c1f, GREY = 0x6a6f75, four: [number, number][] = [[1, 1], [1, -1], [-1, 1], [-1, -1]];
   const parts: [THREE.BufferGeometry, Paint][] = [];
   const lathe = (pts: [number, number][], seg = 40) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
   for (const [a, b] of four) {
@@ -39,7 +40,7 @@ function aircraft(): THREE.Group {
     parts.push([new THREE.CylinderGeometry(0.012, 0.014, 0.022, 18).translate(x, 0.045, z), GREY], [new THREE.CylinderGeometry(0.006, 0.006, 0.01, 10).translate(x, 0.06, z), BLACK]);
     for (let k = 0; k < 3; k++) { const t = (k / 3) * Math.PI * 2 + Math.atan2(b, a); parts.push([new THREE.BoxGeometry(R - 0.012, 0.004, 0.005).translate((R + 0.008) / 2, 0.034, 0).rotateY(t).translate(x, 0, z), BLACK]); }
     // two blades, each with its pitch
-    for (const s of [0, 1]) parts.push([new THREE.BoxGeometry(0.066, 0.0012, 0.013).rotateX(0.24).translate(0.039, 0, 0).rotateY(s * Math.PI + a * 0.7 + b * 0.4).translate(x, 0.0625, z), BLACK]);
+    if (still) for (const s of [0, 1]) parts.push([new THREE.BoxGeometry(0.066, 0.0012, 0.013).rotateX(0.24).translate(0.039, 0, 0).rotateY(s * Math.PI + a * 0.7 + b * 0.4).translate(x, 0.0625, z), BLACK]);
     // the foot under the outer edge of the ring
     parts.push([new THREE.CylinderGeometry(0.004, 0.003, 0.032, 8).translate(x * 1.5, 0.016, z * 1.5), BLACK]);
   }
@@ -48,6 +49,55 @@ function aircraft(): THREE.Group {
   const body = new THREE.Mesh(coloured(...parts), painted(0.6, 0));
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.026, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).translate(0, 0.041, 0), M.glow(0x9ec4ff, 1.6)); lamp.userData.noShadow = true;
   return G.group(body, lamp);
+}
+
+/**
+ * The one that is sent up: its lamp comes on, the propellers turn faster and faster, and it rises, flies a small round over its own mark
+ * and comes down on it again. `go` is asked each frame whether the visitor is looking, and it always lands before it rests.
+ */
+const ROUND_T = 17.5, TALL = 0.72;
+function flyer(): { group: THREE.Group; go: (t: number, on: boolean, dark: number) => boolean } {
+  const craft = aircraft(false), body = G.group(craft), blades: THREE.Object3D[] = [], haze = new THREE.MeshBasicMaterial({ color: 0x23262a, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+  const black = M.black();
+  for (const a of [1, -1]) for (const b of [1, -1]) {
+    const hub = G.group(); hub.position.set(a * A, 0.0625, b * A); hub.userData.way = a * b;
+    for (const s of [0, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.066, 0.0012, 0.013).rotateX(0.24).translate(0.039, 0, 0).rotateY(s * Math.PI + a * 0.7 + b * 0.4), black); hub.add(m); }
+    const disc = new THREE.Mesh(new THREE.RingGeometry(0.012, R - 0.012, 40).rotateX(-Math.PI / 2), haze); disc.position.copy(hub.position); disc.userData.noShadow = true;
+    blades.push(hub); body.add(hub, disc);
+  }
+  const lamp = (craft.children[1] as THREE.Mesh).material as THREE.MeshStandardMaterial | THREE.MeshBasicMaterial, own = new THREE.MeshBasicMaterial({ color: 0x3a4250 });
+  void lamp; (craft.children[1] as THREE.Mesh).material = own;
+  // the glow under it, and the light it throws on its mark: wider and weaker the higher it is
+  const halo = glows(1, 0.3), pool = new THREE.Mesh(new THREE.CircleGeometry(1, 48).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { c: { value: new THREE.Color() } },
+    vertexShader: 'varying vec2 q; void main(){ q = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: 'uniform vec3 c; varying vec2 q; void main(){ float d = max(0.0, 1.0 - dot(q, q)); gl_FragColor = vec4(c * d * d, 1.0); }',
+  }));
+  pool.position.y = 0.0085; pool.userData.noShadow = halo.points.userData.noShadow = true; pool.renderOrder = 2;
+  const group = G.group(body, pool, halo.points); group.userData.noFit = true;
+  const col = new THREE.Color(), s01 = THREE.MathUtils.smoothstep;
+  let began = -1, angle = 0, last = 0, asked = false;
+  return {
+    group,
+    go: (t, on, dark) => {
+      const dt = Math.min(0.1, Math.max(0, t - last)); last = t;
+      if (on && !asked) { if (began < 0) began = t; } asked = on;
+      if (began >= 0 && t - began > ROUND_T) began = on ? t : -1;
+      const p = began < 0 ? -1 : t - began, lit = p < 0 ? 0 : s01(p, 0.3, 0.9) * (1 - s01(p, 14.6, 15.4)), spin = p < 0 ? 0 : s01(p, 1, 2.6) * (1 - s01(p, 13.4, 15));
+      const high = p < 0 ? 0 : s01(p, 2.5, 5) * (1 - s01(p, 10.2, 13.2)), away = p < 0 ? 0 : s01(p, 5, 6.6) * (1 - s01(p, 8.8, 10.4)), a = (p - 5) * 1.25;
+      // it leans the way it goes, and never hangs perfectly still
+      const x = Math.sin(a) * 0.3 * away + Math.sin(t * 2.3) * 0.008 * high, z = (1 - Math.cos(a)) * 0.16 * away + Math.sin(t * 1.7) * 0.008 * high, y = high * TALL + Math.sin(t * 2.9) * 0.01 * high;
+      body.position.set(x, 0.006 + y, z); body.rotation.set(Math.sin(a) * 0.12 * away + Math.sin(t * 3.1) * 0.012 * high, 0, -Math.cos(a) * 0.2 * away + Math.sin(t * 2.6) * 0.012 * high);
+      angle += dt * (spin * 46); for (const h of blades) { h.rotation.y = angle * (h.userData.way as number); h.visible = spin < 0.72; }
+      haze.opacity = 0.34 * s01(spin, 0.35, 0.9);
+      // blue as it waits, and through the colours of a show while it flies
+      col.setHSL((0.6 + 0.9 * s01(p, 5, 10)) % 1, 0.9, 0.62); own.color.setHex(0x3a4250).lerp(col, lit);
+      halo.pos.set([x, 0.02 + y, z], 0); { const k = lit * (0.55 + 0.45 * dark); halo.col.set([col.r * k, col.g * k, col.b * k], 0); } halo.flush(true);
+      const wide = 0.24 + y * 0.75; pool.position.x = x; pool.position.z = z; pool.scale.set(wide, 1, wide);
+      ((pool.material as THREE.ShaderMaterial).uniforms.c.value as THREE.Color).copy(col).multiplyScalar(lit * (0.35 + 0.5 * dark) / (1 + y * 2.2));
+      return p >= 0;
+    },
+  };
 }
 
 /** A corner of the take-off grid: three marks across and two deep, on a rubber mat. */
@@ -137,6 +187,15 @@ export function droneShow(): Built {
   const lit = glows(many, 0.34);
   for (let i = 0; i < many; i++) lit.pos.set([((i % ACROSS) - (ACROSS - 1) / 2) * APART, 0.022, (Math.floor(i / ACROSS) - (DEEP - 1) / 2) * APART], i * 3);
   field.add(lit.points);
+  // the one in the middle of the front row can be sent up. Its own shape stands in for that of the fleet meanwhile
+  const UP = ACROSS + (ACROSS - 1) / 2, sent = flyer(); sent.group.position.set(0, 0, APART / 2); sent.group.visible = false; field.add(sent.group);
+  let flying = false;
+  const launch = (t: number, on: boolean) => {
+    const was = flying; flying = sent.go(t, on, dark);
+    if (was === flying) return;
+    sent.group.visible = flying;
+    for (const m of fleet) { m.getMatrixAt(UP, m4); if (flying) { m.userData.kept = m4.clone(); m.setMatrixAt(UP, m4.clone().scale(at.set(0, 0, 0))); } else m.setMatrixAt(UP, m.userData.kept as THREE.Matrix4); m.instanceMatrix.needsUpdate = true; }
+  };
   root.add(field, tag, over);
 
   const { spell, place } = figure();
@@ -187,7 +246,7 @@ export function droneShow(): Built {
   const seen = (p: THREE.Vector3, r: number): boolean => { const d = p.distanceTo(eye); return d < r || where.copy(p).sub(eye).angleTo(ahead) < 0.8 + Math.asin(r / d); };
   // at the glass: half a metre from it, where one looks out between two bars and the show is all there is to see
   const STAND: V3 = [-4.95, 0.65, 1.8], GAZE: V3 = [-7.25, 0.68, -0.13];
-  let stand = STAND, gaze = GAZE, low: V3 = [-1.05, 0.66, 1.75], up: V3 = [-2, 0.9, -2];
+  let stand = STAND, gaze = GAZE;
   // asked for before the first moment has been drawn, as a link to it does, it still has to be the right window
   const night: Spot = { room: true, get at() { settle(); return stand; }, get to() { settle(); return gaze; }, fov: 36, sway: { rate: 0.25, reach: 0.01 } };
   /**
@@ -203,8 +262,6 @@ export function droneShow(): Built {
     show.copy(at).setY(MID - SUNK);
     // the same model goes from the hall to the room of one piece and back
     stand = STAND; gaze = GAZE;
-    // somebody who crouches behind the aircraft and looks up past them to where they will fly
-    up = root.worldToLocal(eye.copy(show).sub(root.localToWorld(ahead.set(...low))).normalize().multiplyScalar(3).add(ahead)).toArray() as V3;
     if (!alone) {
       // the same two points in the measures of the block: at the window beside it
       root.worldToLocal(eye.set(base.x - 2.08, 0.65, -5.75)); stand = eye.toArray() as V3;
@@ -221,7 +278,8 @@ export function droneShow(): Built {
     root, inDark: 'better', glow: 0x8fb4ff, view: [28, 16], metres: true, zoom: 0.72, aimLift: -0.05, nearest: 0.2, narrow: 1.1,
     views: {
       night: sit.spot(() => night.at, () => night.to),
-      field: { get at() { settle(); return low; }, get to() { settle(); return up; }, fov: 60, play: 0.1 },
+      // the one that is sent up, with room over it
+      launch: { at: [-1.05, 1.28, 2.75 + BACK], to: [0.04, 0.36, 0.7 + BACK], fov: 36 },
       // one of them, as large as it is
       close: { at: [0.3, 0.27, 1.32 + BACK], to: [0, 0.05, 0.75 + BACK] },
     },
@@ -229,7 +287,8 @@ export function droneShow(): Built {
       settle();
       const cam = env.camera as THREE.PerspectiveCamera;
       dark = 1 - env.lights; lightPlates([tag], env.lights);
-      for (let i = 0; i < many; i++) lit.col.set([0.34 * dark, 0.55 * dark, dark], i * 3);
+      launch(env.t, env.view === 'launch');
+      for (let i = 0; i < many; i++) lit.col.set(flying && i === UP ? [0, 0, 0] : [0.34 * dark, 0.55 * dark, dark], i * 3);
       lit.flush();
       // the show is up at night, for whoever is near this block and looks its way
       eye.setFromMatrixPosition(cam.matrixWorld); at.setFromMatrixPosition(root.matrixWorld);

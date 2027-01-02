@@ -466,7 +466,7 @@ export function vector(): Built {
   return realSize({
     root, inDark: 'glows', glow: 0x58ff8a, view: [24, 10], zoom: 0.9, surface: scope.canvas,
     views: { pen: { at: [0.75, 0.68, 1.55], to: [0.3, 0.26, 0.95], fov: 34, play: 0.1 },
-      seat: { at: [-0.25, 1.3, 3], to: [cx, cy, 0.52], fov: 46 },
+      
       trace: { at: [-0.05, 1.22, 1.5], to: [-0.3, 1.02, 0.55], play: 0.4 },
     },
     update: ({ t }) => {
@@ -634,7 +634,7 @@ export function storageTube(): Built {
   // the terminal of 1972 is 1.05 m high
   return realSize({
     root, inDark: 'glows', glow: 0x4dff86, view: [26, 9], surface: s.canvas,
-    views: { wheels: { at: [0.72, 2.12, 1.18], to: [0.38, 1.74, 0.62], fov: 32, play: 0.1 }, seat: { at: [0, 2.5, 2.7], to: [0, 2.02, 0.3], fov: 36 } },
+    views: { wheels: { at: [0.72, 2.12, 1.18], to: [0.38, 1.74, 0.62], fov: 32, play: 0.1 }, },
     update: ({ t }) => {
       const c = s.ctx, T = 14, k = Math.floor(t / T), u = (t % T);
       if (k !== cycle) { cycle = k; done = 0; saved = false; }
@@ -1246,7 +1246,7 @@ export function plasma(): Built {
   return realSize({
     root, inDark: 'glows', glow: 0xff7a22, view: [24, 10], surface: s.canvas,
     views: {
-      seat: { at: [0, 1.75, 3.6], to: [0, 1.15, 0.26], fov: 44 },
+      
       dots: { at: [-0.85, 1.5, 1], to: [-0.45, 1.38, 0.26], play: 0.4 },
     },
     update: ({ t }) => {
@@ -1514,7 +1514,7 @@ export function eggcrate(): Built {
   return realSize({
     root, inDark: 'glows', glow: 0xffc070, view: [18, 6], zoom: 1.08,
     views: {
-      below: { room: true, at: [2.5, 0.25, 2.2], to: [0.5, 0, 0], fov: 50 },
+      
       lamps: { at: [1, 0.25, 0.75], to: [0.62, 0.1, 0] },
     },
     update: (env) => { pc.at(env.t);
@@ -1875,7 +1875,7 @@ export function neonSign(): Built {
   return realSize({
     root, inDark: 'glows', glow: NEON, view: [10, 4],
     views: {
-      street: { at: [0.5, 1.15, 5.2], to: [0, 1.0, 0], fov: 32, play: 0.15 },
+      
       tube: { at: [0.62, 1.32, 0.55], to: [0.45, 1.13, 0.06], fov: 34, play: 0.12 },
     },
     update: (env) => {
@@ -2022,7 +2022,7 @@ export function newsZipper(): Built {
   return realSize({
     root, inDark: 'glows', glow: 0xffc26a, view: [-24, 6],
     views: {
-      square: { at: [3.4, 1.35, 4.2], to: [0.25, 1.2, -0.3], fov: 40, play: 0.15 },
+      
       brushes: { at: [BX0 + 0.5, 1.0, -1.75], to: [BX0, TY + 0.1, TZ], fov: 34, play: 0.15 },
     },
     update: (env) => {

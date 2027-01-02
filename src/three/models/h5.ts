@@ -156,7 +156,7 @@ export function eink(): Built {
   let slot = -1, stamp = '', flashAt = -9, shown = -1;
   // a reader with a page of 7 inches is 127.6 mm wide
   return inHand(crafted({
-    root, views: { night: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 }, page: { at: [0.15, 1.3, 1.7], to: [0, 1.15, 0], fov: 32, play: 0.1 }, read: { at: [0, 1.45, 3.0], to: [0, 1.1, 0], fov: 38, play: 0.1 } }, inDark: 'vanishes', view: [22, 8], surface: s.canvas,
+    root, views: { page: { at: [0.15, 1.3, 1.7], to: [0, 1.15, 0], fov: 32, play: 0.1 }, }, inDark: 'vanishes', view: [22, 8], surface: s.canvas,
     update: ({ t }) => {
       const n = now(), q = Math.floor((n.h * 3600 + n.m * 60 + n.s) / 15);
       if (q !== slot) { if (slot >= 0) flashAt = t; slot = q; stamp = `${n.hhmm}:${String(Math.floor(n.s / 15) * 15).padStart(2, '0')}`; shown = -1; }
@@ -250,7 +250,7 @@ export function chlcd(): Built {
   };
   // a writing slate of 8.5 inches is 227 mm wide
   return inHand(crafted({
-    root, views: { stroke: { at: [0.3, 1.4, 0.75], to: [-0.02, 1.0, -0.1], fov: 34, play: 0.1 }, slate: { at: [0, 2.15, 1.9], to: [0, 0.88, -0.02], fov: 42, play: 0.1 } }, inDark: 'vanishes', view: [18, 18], surface: s.canvas,
+    root, views: { stroke: { at: [0.3, 1.4, 0.75], to: [-0.02, 1.0, -0.1], fov: 34, play: 0.1 }, }, inDark: 'vanishes', view: [18, 18], surface: s.canvas,
     update: ({ t }) => {
       const T = 13, u = t % T, k = Math.floor(t / T);
       if (k !== cycle || !path.length) { cycle = k; plan(now().hhmm); shown = 0; }

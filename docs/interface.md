@@ -37,6 +37,7 @@ Where a visitor is follows from the address and from the entry of the browser's 
 - From a close-up the same press, or a swipe, shows the whole object again and turns it. So a touch on the picture means one thing wherever the visitor stands. The places to stand that an object has are buttons in its words.
 - A swipe turns the object. A swipe across the object from in front of it steps up to it first. A quick swipe goes on by itself until the back, or the front, faces the visitor. A finger that is held still before it is let go leaves the object as it is.
 - With a keyboard, the left and right arrows go to the object before and the next one, as the arrows on the picture do, and so do P and N. Up close A and D do what a quick swipe does: one press shows the back, the next the front. In someone else's page, where there is only one object, the arrows turn it.
+- A place to look from is only offered where there is something that the visitor does not have already: a seat behind the curtain, an eyepiece, a cell taken apart, or something that happens (`acts` in `src/data/views.ts`), as the drone that takes off. Standing in front of an object, or switching the light off, needs no button of its own (Os, 2 January 2027).
 - Look closer goes through the object's own close-ups, the widest first, and ends there (Os, 2 January 2027: it only makes sense for dedicated views). After the last one the key is dim, and where an object has none it is not there. Two fingers or the wheel still bring the picture nearer anywhere.
 - Where a magnifying lens stands over an object, stepping up takes half a second longer than elsewhere: the glass is seen first, and then comes towards the visitor (`GLASS_MORE` in `gallery.ts`, `PASS` in `lens.ts`).
 - In a picture less than 600 px wide, as on a phone, an object that would be small there is brought nearer until it takes about three quarters of the width, and it turns about its own middle (`fill` in `src/three/look.ts`). Nothing is brought nearer than it can be turned in, and what is seen through a lens stays as it is.
@@ -51,7 +52,7 @@ A phone held upright has a layout of its own (`src/film.ts`, and "a phone held u
 - **The whole hall** (`hall/2/`) is seen from a corner beside its doorway, from a little higher than a visitor's eye (`overlook` in `gallery.ts`), with names over the nearest objects. A touch on a name or an object leads all the way up to it in one movement. There is no stop in front of an object, except on a tour.
 - **All halls** is one page: a box to search in and a strip for each hall. It serves for Find an object and for Choose a hall. The key with the hall on it, in the upper corner, leads there. About this museum, with the tours, and Language are at its foot.
 - **Read** brings the words up over the picture, and so does a swipe. The strip slides away meanwhile. The 3D glasses are among the words.
-- **On the picture** there are at most four keys: the hall, Dark or Light, Look closer, and Step back in a close-up.
+- **On the picture** there are at most four keys: the hall, Dark or Light, the next close-up by its own name, and Step back in a close-up.
 
 ## Limits
 

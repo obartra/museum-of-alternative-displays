@@ -267,7 +267,7 @@ export function lcd(): Built {
   let stamp = -1;
   // its size: the picture of a panel of 24 inches
   return realSize(crafted({
-    root, views: { front: { at: [0, 1.1, 4.8], to: [0, 0.86, 0], fov: 34, play: 0.2 }, layers: { at: [1.5, 1.2, 0.3], to: [0.25, 0.86, -0.1], fov: 32 } }, inDark: 'glows', glow: 0xdde8ff, view: [38, 12], surface: final.canvas,
+    root, views: { layers: { at: [1.5, 1.2, 0.3], to: [0.25, 0.86, -0.1], fov: 32 } }, inDark: 'glows', glow: 0xdde8ff, view: [38, 12], surface: final.canvas,
     update: ({ t }) => {
       const n = now();
       if (n.s === stamp) return; stamp = n.s;
@@ -582,7 +582,7 @@ export function eidophor(): Built {
   root.add(rays([[[-0.78, 1.2, 0], [0, 1.2, 0], 0xffffff], [[0, 1.2, 0], [0, level(0, 0) + 0.003, 0], 0xffffff], [[0.04, level(0.04, 0) + 0.003, 0], [0.04, 2.16, 0], 0xcfe0ff], [[0.04, 2.16, 0], [1.08, 2.16, 0.12], 0xcfe0ff]], 0.006, 0.6));
   // its size is a likely one: the height of the cabinet
   return realSize(crafted({
-    root, views: { screen: { at: [0.25, 2.2, 1.25], to: [1.12, 2.16, 0.12], fov: 38, play: 0.1 }, oil: { at: [0.5, 0.85, 1.2], to: [0, 0.3, 0], fov: 30 } }, inDark: 'glows', glow: 0xdde8ff, view: [30, 8], surface: s.canvas,
+    root, views: { oil: { at: [0.5, 0.85, 1.2], to: [0, 0.3, 0], fov: 30 } }, inDark: 'glows', glow: 0xdde8ff, view: [30, 8], surface: s.canvas,
     update: ({ t, lights }) => {
       table.rotation.y = t * 0.25;
       s.ctx.fillStyle = '#000'; s.ctx.fillRect(0, 0, 320, 240);
@@ -914,7 +914,7 @@ export function projectionMapping(): Built {
   root.add(weld(...fixed, ...solids), weld(...lit), halo(0xfff6e6, 0.4, [gx, gy, gz], 0.5));
   // its size is a likely one: a head as large as a head
   return realSize(crafted({
-    root, views: { shapes: { at: [-0.45, 1, 1.45], to: [-0.3, 0.6, -0.4], fov: 34, play: 0.1 }, lens: { at: [0.1, 1.42, 2.2], to: [0.1, 0.75, -0.45], fov: 40, play: 0.12 } }, inDark: 'better', glow: 0x6a5f55, view: [-24, 14], surface: frame.canvas,
+    root, views: { shapes: { at: [-0.45, 1, 1.45], to: [-0.3, 0.6, -0.4], fov: 34, play: 0.1 }, }, inDark: 'better', glow: 0x6a5f55, view: [-24, 14], surface: frame.canvas,
     update: ({ t, lights }) => {
       const c = frame.ctx;
       // black wherever there is nothing to hit: the picture is cut to the outline of each solid
@@ -1032,7 +1032,7 @@ export function hiddenLcd(): Built {
   // its size is a likely one: the same
   return realSize(crafted({
     root, views: {
-      front: { at: [0, 1.05, 3.0], to: [0, 1.0, 0], fov: 34, play: 0.2 },
+      
       close: { at: [0.1, 1.04, 1.1], to: [0, 1.02, 0], fov: 40, play: 0.1 },
     },
     inDark: 'glows', glow: 0xf4f6f6, view: [16, 4],

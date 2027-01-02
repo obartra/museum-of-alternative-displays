@@ -15,6 +15,8 @@ export interface ViewInfo {
   hint?: string;
   /** The view is meant to be seen with the daylight off: going to it switches the daylight off, and leaving it puts it back. */
   dark?: boolean;
+  /** Something happens there that does not happen otherwise. Such a close-up is offered among the words as well. */
+  acts?: boolean;
 }
 
 export const views: Record<string, ViewInfo[]> = {
@@ -37,25 +39,19 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'slide', kind: 'detail', label: 'Go close to the slide', hint: 'The slide is painted small and upside down. The lens turns it the right way up and makes it large on the sheet.' },
   ],
   'neon-sign': [
-    { id: 'street', kind: 'person', label: 'Stand across the street', hint: 'From here each tube reads as one even line of light. When the minute changes, the tubes switch one by one.' },
     { id: 'tube', kind: 'detail', label: 'Go close to a tube', hint: 'Each tube bends back through the board to an electrode. The gas glows along the whole length between its two ends.' },
   ],
   'news-zipper': [
-    { id: 'square', kind: 'person', label: 'Stand in the square', hint: 'The headline runs round the corner of the building. No lamp moves: only which lamps are lit.' },
     { id: 'brushes', kind: 'detail', label: 'Go behind the band', hint: 'Metal letters ride under a row of brushes. Where metal touches a brush, one lamp outside lights.' },
   ],
   // hall 1, mechanics
   'split-flap': [
-    { id: 'hall', kind: 'person', label: 'Wait on the concourse', hint: 'People waiting learned to look up at the clatter. Here one leaf falls every second.' },
     { id: 'flaps', kind: 'detail', label: 'Go close to the leaves', hint: 'Behind each numeral stands a sheaf of waiting leaves, hinged on pins round a drum. Two pips hold the top one up.' },
   ],
   'water-curtain': [
-    { id: 'across', kind: 'person', label: 'Stand across the room', hint: 'Read the time in the falling drops. Watch the figures grow taller as they approach the basin.' },
     { id: 'under', kind: 'detail', label: 'Look up at the valves', hint: 'The bottom row leaves first. Each row above it leaves a moment later. Watch the gaps between rows widen.' },
   ],
   'flip-disc': [
-    { id: 'night', kind: 'person', label: 'Wait after dark', hint: 'The discs still hold the time, but the board makes no light of its own, so after dark it cannot be read.', dark: true },
-    { id: 'kerb', kind: 'person', label: 'Wait at the stop', hint: 'As on the front of a bus. The board reflects daylight and makes none, and the bottom row fills a disc a second.' },
     { id: 'discs', kind: 'detail', label: 'Go close to the discs', hint: 'Each disc sits on an axle. A pulse through the copper coils under it kicks it over, and it stays with no current.' },
   ],
   'mechanical-television': [
@@ -68,17 +64,15 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'tiles', kind: 'detail', label: 'Go close to the tiles', hint: 'Each tile tips on its own servo. Tipped one way it catches the light, the other way it falls into shadow.' },
   ],
   'shape-display': [
-    { id: 'table', kind: 'person', label: 'Stand at the table', hint: 'The surface is the picture. A bump travels across the pins and carries the red ball with it.' },
     { id: 'pins', kind: 'detail', label: 'Get down among the pins', hint: 'Every pin is driven to its own height by a motor underneath. Height is all there is: no overhangs.' },
   ],
   'braille-display': [
-    { id: 'dark', kind: 'person', label: 'Read in the dark', hint: 'Every light is off. A finger finds the same pins as before.', dark: true },
-    { id: 'touch', kind: 'person', label: 'Run a finger along it', hint: 'What a fingertip meets: round pins, up or down, eight to a cell. The right-hand cells change every second.' },
+    { id: 'read', kind: 'detail', label: 'Read along', hint: 'Over each cell stands what its dots say. The sign # announces that numbers follow.', acts: true },
     { id: 'cell', kind: 'detail', label: 'See inside one cell', hint: 'The last cell, taken out and enlarged. A strip of piezo crystal bends under each dot and lifts its pin.' },
   ],
   'drone-show': [
     { id: 'night', kind: 'person', label: 'Watch after dark', hint: 'After dark the aircraft vanish, and only their lamps are left to draw the figure.', dark: true },
-    { id: 'field', kind: 'person', label: 'Stand on the field', hint: 'Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route.' },
+    { id: 'launch', kind: 'detail', label: 'Send one up', hint: 'Its lamp comes on, the propellers turn, and it rises. In a show hundreds do this together, each on a route of its own.', acts: true },
     { id: 'close', kind: 'detail', label: 'Fly up to one', hint: 'Every light hangs under a small quadcopter, kept within centimetres of its place by satellite positioning.' },
   ],
   // hall 2, glass and glow
@@ -89,12 +83,10 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'speed', kind: 'person', label: 'See it at real speed', hint: 'At sixty fields a second the band is too fast to see. The screen\'s glow and the eye make the passes one steady picture.' },
   ],
   'vector-display': [
-    { id: 'seat', kind: 'person', label: 'Sit at the console', hint: 'The beam draws each stroke directly, like a pen. The trail behind the ball is phosphor still glowing.' },
     { id: 'trace', kind: 'detail', label: 'Go close to the trace', hint: 'No dots and no scan lines. Each stroke is one smooth pass of the beam, at any angle.' },
     { id: 'pen', kind: 'detail', label: 'Look at the light pen', hint: 'The pen sees the flash as the beam passes under its tip, which tells the computer what it points at.' },
   ],
   'storage-tube': [
-    { id: 'seat', kind: 'person', label: 'Sit at the terminal', hint: 'The plot is drawn once and stays lit, stored in the tube itself. The flash is the only way to erase it.' },
     { id: 'wheels', kind: 'detail', label: 'Look at the thumbwheels', hint: 'Two wheels at right angles steer the crosshair: one up and down, the other from side to side.' },
   ],
   'nixie-tube': [
@@ -107,7 +99,6 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'filaments', kind: 'detail', label: 'Go close to one bulb', hint: 'Seven lamp filaments strung between posts. The lit ones are glowing wire, and that is all the light there is.' },
   ],
   'plasma-panel': [
-    { id: 'seat', kind: 'person', label: 'Sit in front', hint: 'A classroom terminal. Every orange dot is a small neon discharge. Infrared beams across the frame find a finger.' },
     { id: 'dots', kind: 'detail', label: 'Go close to the dots', hint: 'Each dot is one gas cell between two sheets of glass. A lit cell is a small neon sign.' },
   ],
   'field-emission': [
@@ -115,25 +106,20 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'phosphor', kind: 'detail', label: 'Look down at the dots', hint: 'Each dot of phosphor glows where electrons pulled from the cold tips below it strike.' },
   ],
   'eggcrate': [
-    { id: 'below', kind: 'person', label: 'Look up at the board', hint: 'A scoreboard as the crowd met it. The lamps do not snap on and off: they swell and die away.' },
     { id: 'lamps', kind: 'detail', label: 'Go close to the lamps', hint: 'Ordinary bulbs, each in its own cell of the baffle so that its light does not spill on to its neighbours.' },
   ],
   // hall 3, solid light
   'led-display': [
-    { id: 'below', kind: 'person', label: 'Stand under it', hint: 'Outdoor signs hang high. The shade over each row keeps the sun off the lamps and never hides them from below.' },
     { id: 'walk', kind: 'person', label: 'Walk up to the sign', hint: 'From across the street each pixel is one colour. Close to, it comes apart into its red, green and blue lamps.' },
     { id: 'lamps', kind: 'detail', label: 'Go close to the lamps', hint: 'Three lamps to a pixel: red, green and blue. Amber is red and green lit together, with the blue left dark.' },
   ],
   'oled': [
-    { id: 'seat', kind: 'person', label: 'Sit in a dark room', hint: 'In the dark the black of the panel goes with the room, and only the colours are left.', dark: true },
     { id: 'edge', kind: 'detail', label: 'Look along the edge', hint: 'The panel is a few millimetres thick. Every pixel makes its own light, so there is no lamp behind it.' },
   ],
   'microled': [
-    { id: 'wall', kind: 'person', label: 'Stand back from the wall', hint: 'Close up, the wall is tiles. From here the seams vanish, and the LEDs are too small to see.' },
     { id: 'socket', kind: 'detail', label: 'Look into the socket', hint: 'A tile has been lifted out. Behind it: the backplane, power and data sockets, and the four magnets that hold a tile.' },
   ],
   'thin-film-el': [
-    { id: 'side', kind: 'person', label: 'Read it from the side', hint: 'The film gives off its light right at the surface, so the figures stay clear far to one side.' },
     { id: 'dots', kind: 'detail', label: 'Go close to the dots', hint: 'Each dot is one crossing of two electrode strips. The yellow is what the film itself emits, not a filter.' },
   ],
   'transparent-display': [
@@ -157,11 +143,9 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'close', kind: 'detail', label: 'Go close to the pane', hint: 'Frosted, the film scatters light every way. The lamp on the switch box shows when the voltage is on.' },
   ],
   'hidden-lcd': [
-    { id: 'front', kind: 'person', label: 'Sit in front', hint: 'The screen looks white. Through the turning filter the clock comes back, and at a quarter turn its colours reverse.' },
     { id: 'close', kind: 'detail', label: 'Look through the filter', hint: 'Every dot is as bright as the next. What changes from dot to dot is the angle of its light, which only a filter sees.' },
   ],
   'liquid-crystal': [
-    { id: 'front', kind: 'person', label: 'Look straight on', hint: 'From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart.' },
     { id: 'layers', kind: 'detail', label: 'Go between the layers', hint: 'The crystal layer alone shows only grey. It sets how far each cell twists the light. The colour comes from the filter.' },
   ],
   'micromirror': [
@@ -173,14 +157,12 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'chip', kind: 'detail', label: 'Go close to the chip', hint: 'The liquid crystal lies on a mirror-backed silicon chip, so the light passes through it twice, down and back up.' },
   ],
   'eidophor': [
-    { id: 'screen', kind: 'person', label: 'Watch the screen', hint: 'The audience saw only this: a television picture bright enough for a large hall.' },
     { id: 'oil', kind: 'detail', label: 'Go close to the oil', hint: 'A film of oil on a turning mirror. The electron beam dimples it, and only light bent by a dimple passes the bars.' },
   ],
   'scanned-laser': [
     { id: 'galvos', kind: 'detail', label: 'Go close to the mirrors', hint: 'Two small mirrors on fast motors. One swings the beam left and right, the other up and down. The eye sees the path.' },
   ],
   'projection-mapping': [
-    { id: 'lens', kind: 'person', label: 'Stand at the projector', hint: 'From the lens it is one flat picture, cut to fit. Each solid gets its own part, and the gaps between them get black.' },
     { id: 'shapes', kind: 'detail', label: 'Go close to the shapes', hint: 'The shapes are plain white plaster. All the colour and pattern on them is light, cut to fit each face.' },
   ],
   // hall 5, paper
@@ -188,12 +170,9 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'beads', kind: 'detail', label: 'Go close to the beads', hint: 'Each bead is black on one half and white on the other, in its own pocket of oil. The field turns it, and it stays.' },
   ],
   'electrophoretic-ink': [
-    { id: 'night', kind: 'person', label: 'Try to read at night', hint: 'The page is still there, but with no light of its own it cannot be read.', dark: true },
-    { id: 'read', kind: 'person', label: 'Pick it up to read', hint: 'It reads by room light, like print. Watch a page change: every capsule goes black, then white, then to the new page.' },
     { id: 'page', kind: 'detail', label: 'Go close to the page', hint: 'When the page changes it flashes black and white. Then it holds the new page with no power at all.' },
   ],
   'cholesteric-lcd': [
-    { id: 'slate', kind: 'person', label: 'Lean over the tablet', hint: 'Pressure flips the crystal to its reflecting state, and the stroke stays with no power. One pulse wipes the sheet.' },
     { id: 'stroke', kind: 'detail', label: 'Go close to the stroke', hint: 'Where the stylus pressed, the crystal reflects light, and the stroke stays with no power.' },
   ],
   'electrowetting': [
@@ -212,8 +191,6 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'pit', kind: 'detail', label: 'Look into the pit', hint: 'Below the front of the stage lies the lit figure. The sloping glass mirrors it, so it seems to stand on the stage.' },
   ],
   'fog-screen': [
-    { id: 'projector', kind: 'person', label: 'Stand by the projector', hint: "From the projector's side the fog sends little light back, so the picture is faint." },
-    { id: 'fog', kind: 'person', label: 'Step up to the fog', hint: 'The picture hangs in falling fog, ragged by the time it reaches the floor. It is brightest facing the projector.' },
     { id: 'slot', kind: 'detail', label: 'Look up at the fog bar', hint: 'The fog falls from a thin slot between two curtains of air, which keep it flat enough to take a picture.' },
   ],
   'persistence-of-vision': [
@@ -245,7 +222,6 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'card', kind: 'detail', label: 'Look at the card', hint: 'Two photographs taken a few centimetres apart. Compare the edges: near things have shifted more than far ones.' },
   ],
   'stereo-glasses': [
-    { id: 'front', kind: 'person', label: 'Sit in front', hint: 'Every eight seconds the screen and the glasses change together: colour, then time, then polarised light.' },
     { id: 'table', kind: 'detail', label: 'Look at the glasses', hint: 'In the middle pair, the lenses clear and darken in turn with the picture, slowed down here so that you can see it.' },
   ],
   'parallax-barrier': [
@@ -290,11 +266,9 @@ export const views: Record<string, ViewInfo[]> = {
     { id: 'wheel', kind: 'detail', label: 'Turn the wheel slowly', hint: 'Held slow: one filter at a time, while the tube shows the red, the green and the blue picture in turn.' },
   ],
   'quantum-dot': [
-    { id: 'screen', kind: 'person', label: 'Look at the screen', hint: 'Behind the enlarged pixel stands the screen it belongs to. Its red and green are blue light changed by dots.' },
     { id: 'pixel', kind: 'detail', label: 'Go close to the pixel', hint: 'Blue lamps below. Large dots turn the blue red, small dots turn it green, and the third well lets the blue through.' },
   ],
   'illusion-transmitter': [
-    { id: 'front', kind: 'person', label: 'Stand in front', hint: 'On the left a bulb seems to glow in an empty socket. On the right the same picture hangs in the air.' },
     { id: 'mirror', kind: 'detail', label: 'Look into the box', hint: 'The real bulb is hidden from you. The concave mirror at the back makes a picture of it that stands in the empty socket.' },
   ],
 };
