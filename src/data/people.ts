@@ -452,6 +452,7 @@ export const people: Record<string, Credit> = {
       src('archive', 'Staselko, Юрий Николаевич Денисюк. Как это было (Yuri Nikolaevich Denisyuk, how it was), 2011, ITMO University museum', 'https://museum.itmo.ru/images/person/227/kak_eto_bylo._yund_i_50_let__red_6_03_2011.pdf'),
       src('paper', 'Johnston, Yuri Denisyuk: An appreciation, International Symposium on Display Holography (2006)', 'https://www.academia.edu/30422135/Yuri_Denisyuk_An_appreciation'),
       src('paper', 'Denisyuk, Holographic art with recording in three-dimensional media, Optica Applicata (1978)', 'https://www.dbc.wroc.pl/Content/41344/PDF/optappl_0802p49.pdf'),
+      src('paper', 'Protas, Krakau and Mikhailova, Photographic plates LOI-1 and LOI-2 for recording holograms (1975), cited in Holography and its prospects (review)', 'https://link.springer.com/article/10.1007/BF00619481'),
       src('archive', 'Gabriel Lippmann, Facts, The Nobel Prize', 'https://www.nobelprize.org/prizes/physics/1908/lippmann/facts/'),
     ],
   },
