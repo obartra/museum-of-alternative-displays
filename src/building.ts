@@ -6,6 +6,7 @@ import { viewsOf } from './data/views';
 import { visit } from './data/visit';
 import { onTap } from './tap';
 import { brief } from './brief';
+import { centre, filmHtml, hallKey, nameTags, onPhone, onTurned, sheet } from './film';
 import { acts, app, lay, leaveScreen, onLeave, screen, setKey, titled, toTop, type Key } from './frame';
 import { putOn, wear, wearing } from './glasses';
 import { keyTaken } from './hands';
@@ -15,14 +16,14 @@ import { said, standIn, t, tx } from './i18n';
 import { plateHtml, wordsHtml } from './label';
 import { doorSigns } from './door-signs';
 import { doorPic, doorSet, isDay, onLights, ownLight, poster, posterSet, setDay } from './lights';
-import { beenInHall, carry, carryClose, clearLeft, hallAhead, hallStands, openHall, stepUpTo } from './open-hall';
+import { beenInHall, carry, carryClose, carryOver, clearLeft, hallAhead, hallStands, openHall, stepUpTo, upIn } from './open-hall';
 import { drawStand, evenPlates } from './still';
 import { markSvg } from './mark';
 import { placeOf } from './three/walk/plan';
-import { giveBack, link, stepNow, stepTo } from './place';
+import { giveBack, goTo, link, stepNow, stepTo } from './place';
 import { asked3d, still, wants3d } from './power';
 import { captionAt, clipOf, hush, justAsked, keepStop, keepVoice, preview, ready, resumed, speak, tourAt, tourName, voice, wantsVoice } from './tour';
-import { comeUp, fromBehind, goPlace, inDark, nextNearer, pastPlace, sideOf, stopTurning, throughGlass, turnOn, turnRound, zoomIn } from './turning';
+import { comeUp, fromBehind, goPlace, inDark, nextCloseUp, sideOf, stopTurning, throughGlass, turnOn, turnRound } from './turning';
 import type { Gallery } from './three/walk/gallery';
 
 /**
@@ -78,7 +79,8 @@ export function door(): void {
     top: `<div class="scr__top hello">${markSvg('hello__mark')}<h1>${tx('site.name')}</h1><p>${tx('door.hello')}</p></div>
 <div class="view view--door" data-act="in"><div class="door__pic"><img data-door src="${doorPic(1600)}" srcset="${doorSet()}" sizes="(min-width: 900px) 70vw, 180vh" width="1600" height="900" alt="${tx('door.picture')}" fetchpriority="high" decoding="async">${doorSigns()}</div><button type="button" class="chip chip--go">${icon('next')}<span>${tx('door.in')}</span></button></div>`,
     keys: [
-      { act: 'find', icon: 'find', word: t('key.find') }, { act: 'halls', icon: 'halls', word: t('key.halls') },
+      // on a phone the halls and the box to search in are one page
+      ...(onPhone() ? [] : [{ act: 'find', icon: 'find', word: t('key.find') } as Key]), { act: 'halls', icon: 'halls', word: t('key.halls') },
       { act: 'language', icon: 'language', word: t('lang.label') }, { act: 'about', icon: 'about', word: t('key.about') },
       { act: 'light', icon: 'light', word: t('key.light') },
     ],
@@ -88,12 +90,12 @@ export function door(): void {
   const key = app.querySelector<HTMLElement>('.dock [data-act="light"]')!;
   const need = () => {
     if (key.hidden === isDay()) return;
-    if (document.activeElement === key) app.querySelector<HTMLElement>('.dock [data-act="find"]')!.focus({ preventScroll: true });
+    if (document.activeElement === key) app.querySelector<HTMLElement>('.dock [data-act="halls"]')!.focus({ preventScroll: true });
     key.hidden = isDay(); lay();
   };
   key.hidden = false; need(); onLeave(onLights(need));
   getReady(app.querySelector<HTMLImageElement>('[data-door]')!);
-  acts({ light: () => setDay(true), in: () => stepTo(`walk-${pieces[0].id}`), find: () => stepTo('index'), halls: () => stepTo('halls'), language: () => stepTo('language'), about: () => stepTo('about') });
+  acts({ light: () => setDay(true), in: () => stepTo(onPhone() ? 'hall-1' : `walk-${pieces[0].id}`), find: () => stepTo('index'), halls: () => stepTo('halls'), language: () => stepTo('language'), about: () => stepTo('about') });
 }
 
 // ---------- where the visitor is ----------
@@ -102,6 +104,8 @@ interface At {
   /** 0 in front of the object, 1 stepped up to it, 2 and more looking closer. */
   up: number;
   view?: string;
+  /** The whole of this hall is shown, and no object in it is singled out: how a phone opens a hall. */
+  whole?: number;
   /** Another way through the hall than from each object to the next. */
   by?: { tour: Tour; part: TourPart } | { visit: number };
   /** A piece in someone else's page: the picture and its keys, and no way into the rest of the building. */
@@ -116,11 +120,12 @@ function placeAt(name: string): At | undefined {
     const view = viewsOf(id).find((v) => v.id === (step.view ?? params.get('view')))?.id;
     return { id, up: step.up ?? (view ? 2 : 1), view };
   };
-  if (name === 'walk') return { id: pieces[0].id, up: 0 };
+  if (name === 'walk') return { id: pieces[0].id, up: 0, whole: onPhone() ? 1 : undefined };
   const walk = known(/^walk-(.+)$/.exec(name)?.[1]);
-  if (walk) return { id: walk, up: 0 };
+  // on a phone one sees a hall whole, or an object from near
+  if (walk) return onPhone() ? near(walk) : { id: walk, up: 0 };
   const hall = /^hall-(\d+)$/.exec(name), first = hall && hallById(Number(hall[1])) ? inHall(Number(hall[1]))[0] : undefined;
-  if (first) return { id: first.id, up: 0 };
+  if (first) return { id: first.id, up: 0, whole: onPhone() ? first.hall : undefined };
   const piece = known(/^piece-(.+)$/.exec(name)?.[1]);
   if (piece) return near(piece);
   const alone = known(/^embed-(.+)$/.exec(name)?.[1]);
@@ -197,31 +202,44 @@ function enter(first: At): void {
   ];
   screen({
     kind: 'hall', title: '', keys, hall: pieceById(now.id)!.hall,
-    top: `<div class="scr__top"></div>
-<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button>${alone ? '' : `<button type="button" class="round step" data-act="prev" aria-label="${esc(t('archive.previous'))}" title="${esc(t('archive.previous'))}">${icon('left')}</button><button type="button" class="round step step--next" data-act="next">${icon('right')}</button>`}<button type="button" class="chip chip--guide" data-act="listen" hidden></button><div class="corner"><button type="button" class="round" data-act="glasses" aria-pressed="false" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}" hidden>${icon('glasses')}<span aria-hidden="true">3D</span></button><button type="button" class="round" data-act="full" aria-pressed="false" aria-label="${esc(t('key.full'))}" title="${esc(t('key.full'))}">${icon('full')}</button></div></div>
-<p class="view__say" aria-live="polite"></p>`,
+    top: `${alone ? '' : '<nav class="film"></nav>'}<div class="scr__top"></div>
+<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button>${alone ? '' : `<button type="button" class="round step" data-act="prev" aria-label="${esc(t('archive.previous'))}" title="${esc(t('archive.previous'))}">${icon('left')}</button><button type="button" class="round step step--next" data-act="next">${icon('right')}</button>`}<button type="button" class="chip chip--guide" data-act="listen" hidden></button><div class="corner"><button type="button" class="round" data-act="glasses" aria-pressed="false" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}" hidden>${icon('glasses')}<span aria-hidden="true">3D</span></button><button type="button" class="round" data-act="full" aria-pressed="false" aria-label="${esc(t('key.full'))}" title="${esc(t('key.full'))}">${icon('full')}</button></div>${alone ? '' : `<div class="over over--top"><button type="button" class="pill pill--hall" data-act="place"></button><button type="button" class="pill" data-act="light"></button></div><div class="over over--foot"><button type="button" class="pill" data-act="back">${icon('back')}<span>${tx('key.back')}</span></button><p class="hint" aria-hidden="true">${tx('key.turn')}</p><button type="button" class="pill" data-act="closer">${icon('closer')}<span>${tx('walk.near')}</span></button></div>`}</div>
+<p class="gist"></p><p class="view__say" aria-live="polite"></p>`,
     rest: '<div class="words"></div>',
   });
   // in someone else's page: the name of the object, and the way into the museum. Not on a pupil's page
   if (alone && !new URLSearchParams(location.search).has('pupil')) document.getElementById('view')!.insertAdjacentHTML('beforeend', `<a class="embed__name" href="${new URL(link(`piece-${now.id}`), document.baseURI).href}" target="_blank" rel="noopener">${esc(nameOf(now.id))}<span>${tx('site.name')}</span></a>`);
   const box = document.getElementById('view')!, pic = box.querySelector<HTMLElement>('.view__still')!, chip = box.querySelector<HTMLButtonElement>('.chip')!, specs = box.querySelector<HTMLButtonElement>('[data-act="glasses"]')!, guide = box.querySelector<HTMLButtonElement>('.chip--guide')!, large = box.querySelector<HTMLButtonElement>('[data-act="full"]')!;
   const wait = box.querySelector<HTMLElement>('.view__wait')!, say = app.querySelector<HTMLElement>('.view__say')!, top = app.querySelector<HTMLElement>('.scr__top')!, words = app.querySelector<HTMLElement>('.words')!;
-  const main = app.querySelector<HTMLElement>('main')!;
+  const main = app.querySelector<HTMLElement>('main')!, film = app.querySelector<HTMLElement>('.film'), gist = app.querySelector<HTMLElement>('.gist')!;
+  const over = (act: string) => box.querySelector<HTMLElement>(`.over [data-act="${act}"]`);
+  if (!alone) { main.classList.add('scr--film'); film!.setAttribute('aria-label', t('key.next')); }
+  /** The words of the object, which on a phone come up over the picture. */
+  const words_ = sheet(main);
 
   // ---------- what the screen says ----------
   let lettered = '';
   /** The name plate and the words, for the object the visitor is at. */
   const letter = () => {
-    const p = pieceById(now.id)!, tour = now.by && 'tour' in now.by ? now.by : undefined, mark = `${now.id} ${nameBy(now) ?? ''}`;
-    document.title = tour ? titled(said.tour(tour.tour)!.title) : titled(t('title.piece', { name: nameOf(now.id) }));
+    const p = pieceById(now.id)!, tour = now.by && 'tour' in now.by ? now.by : undefined, mark = `${now.id} ${nameBy(now) ?? ''} ${now.whole ?? ''}`, hallOf = said.hall(hallById(p.hall));
+    document.title = now.whole ? titled(t('nav.hall', { n: now.whole, name: hallOf.name })) : tour ? titled(said.tour(tour.tour)!.title) : titled(t('title.piece', { name: nameOf(now.id) }));
     if (lettered === mark) return;
     lettered = mark;
     main.dataset.hall = String(p.hall);
-    top.innerHTML = plateHtml(now.id); evenPlates(plateHtml, now.id);
-    words.innerHTML = (alone ? '' : byHtml(now)) + wordsHtml(now.id);
-    document.querySelector('meta[name="description"]')?.setAttribute('content', brief(said.piece(p).lead));
-    if (hall && xr) words.querySelector<HTMLElement>('[data-act="vr"]')!.hidden = false;
-    hall?.canvas.setAttribute('aria-label', nameOf(now.id));
+    main.toggleAttribute('data-whole', !!now.whole); words_.shut();
+    // on a tour the key beside the name leads on, as the guide does. The words come up with a swipe
+    const key = alone ? '' : tour || now.by ? '<button type="button" class="read" data-act="next"></button>' : '<button type="button" class="read" data-act="read" aria-expanded="false"></button>';
+    top.innerHTML = (now.whole ? `<h1 class="plate"><span class="plate__title">${esc(hallOf.name)}</span></h1>` : plateHtml(now.id)) + key; if (!now.whole || onPhone()) evenPlates(plateHtml, now.id);
+    words.innerHTML = now.whole ? `<section class="about-hall"><p>${esc(hallOf.intro)}</p></section>` : (alone ? '' : byHtml(now)) + wordsHtml(now.id);
+    const stop = now.by && words.querySelector('.by__kind')?.textContent;
+    gist.textContent = now.whole ? hallOf.intro : stop ? `${stop}. ${words.querySelector('.by p:not(.by__kind)')?.textContent ?? ''}` : `${p.yearText && p.yearText.length > 14 ? p.year : said.piece(p).yearText ?? p.year}. ${said.piece(p).lead}`;
+    words_.sign();
+    if (film) { film.innerHTML = filmHtml({ id: now.id, whole: now.whole, tour: tour?.tour, part: tour?.part.id, visiting: !!now.by && !tour }); centre(film, false); }
+    const place = over('place');
+    if (place) { place.dataset.hall = String(p.hall); place.classList.toggle('pill--leave', !!now.by); place.innerHTML = now.by ? `${icon('out')}<span>${tx(tour ? 'tour.leave' : 'visit.leave')}</span>` : hallKey(p.hall); }
+    document.querySelector('meta[name="description"]')?.setAttribute('content', brief(now.whole ? hallOf.intro : said.piece(p).lead));
+    const vr = words.querySelector<HTMLElement>('[data-act="vr"]'); if (vr && hall && xr) vr.hidden = false;
+    hall?.canvas.setAttribute('aria-label', now.whole ? hallOf.name : nameOf(now.id));
     lay();
   };
   /** The still picture, for as long as the hall is not there. Without the hall, whoever steps up to the object sees the picture of it by itself. */
@@ -242,7 +260,7 @@ function enter(first: At): void {
   let full = false;
   /** The 3D glasses have just gone on, or the hall has come up again for somebody who wears them: until the next step the line says which ones to wear. */
   let paired = false;
-  const speakLine = (text: string, english = false) => { line = text; if (english) say.lang = 'en'; else say.removeAttribute('lang'); say.textContent = text; };
+  const speakLine = (text: string, english = false) => { line = text; if (english) say.lang = 'en'; else say.removeAttribute('lang'); say.textContent = text; main.toggleAttribute('data-says', !!text); };
   const sayPlace = () => {
     if (state === 'flat') return speakLine(t(offline ? 'stage.fail.load' : 'stage.fail.graphics'));
     // by night some objects cannot be seen at all, and that is how they are
@@ -256,6 +274,9 @@ function enter(first: At): void {
     speakLine([...(paired ? [t('stage.stereo.on')] : []), ...(gone ? [t('stage.note.vanishes')] : [])].join(' '));
   };
   /** The words on the keys and on the picture. */
+  /** Whether there is a close-up of the object still to come, or the object itself, from in front of it. */
+  const ahead = (): boolean => !now.whole && (state === 'live' || state === 'opening' ? !!nextCloseUp(now.id, now.view, hall?.look) : now.up < 2);
+  let untag: (() => void) | undefined, tagged = 0;
   const sign = () => {
     const near = now.up > 0;
     const tour = now.by && 'tour' in now.by, visiting = now.by && 'visit' in now.by;
@@ -267,10 +288,23 @@ function enter(first: At): void {
     large.hidden = none;
     setKey('back', t(near ? 'key.back' : tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out'), near ? 'back' : 'out', [t('key.back'), t(tour ? 'tour.leave' : visiting ? 'visit.leave' : 'key.out')]);
     setKey('light', t(isDay() ? 'key.dark' : 'key.light'), undefined, [t('key.dark'), t('key.light')]);
+    // Look closer leads from one close-up to the next. After the last it stays where it is, so that no other key comes under the finger
+    const closerKey = app.querySelector<HTMLElement>('.dock [data-act="closer"]')!, none_ = !viewsOf(now.id).some((v) => v.kind === 'detail') && state !== 'asks' && state !== 'flat';
+    if (closerKey.hidden !== none_) { closerKey.hidden = none_; lay(); }
+    closerKey.setAttribute('aria-disabled', String(!ahead()));
+    if (film) {
+      over('closer')!.hidden = !ahead() || !(near || now.by) || state === 'asks'; over('back')!.hidden = now.up < 2;
+      box.querySelector<HTMLElement>('.hint')!.hidden = !(state === 'live' && now.up === 1 && !turned);
+      const dark = over('light')!; dark.innerHTML = `${icon(isDay() ? 'dark' : 'light')}<span>${tx(isDay() ? 'light.dark' : 'light.light')}</span>`; dark.setAttribute('aria-label', t(isDay() ? 'key.dark' : 'key.light'));
+      const whole = state === 'live' ? now.whole ?? 0 : 0;
+      if (whole !== tagged) { untag?.(); untag = undefined; tagged = whole; if (whole && hall) untag = nameTags(box, hall, whole); }
+      main.dataset.state = state; main.dataset.up = String(now.up);
+    }
     const part = tour ? (now.by as { part: TourPart }).part.id : '';
     const on = t(part === 'start' ? 'tour.first' : part && part !== 'end' ? 'tour.next' : 'key.next');
     // a tour says in words where it goes on. Everywhere else, and on the whole screen, there are two arrows beside the picture
     const guided = !!(tour || visiting), key = app.querySelector<HTMLElement>('.dock [data-act="next"]');
+    for (const k of app.querySelectorAll<HTMLElement>('.scr__top [data-act="next"]')) k.textContent = on;
     if (key) { if (key.hidden === guided) { key.hidden = !guided; lay(); } setKey('next', on, 'next', tour ? [t('tour.first'), t('tour.next'), t('key.next')] : []); }
     for (const step of box.querySelectorAll<HTMLElement>('.step')) step.hidden = guided && !full;
     const way = box.querySelector<HTMLElement>('.step--next'); if (way) { way.setAttribute('aria-label', on); way.title = on; }
@@ -279,7 +313,7 @@ function enter(first: At): void {
     box.dataset.up = String(Math.min(3, now.up));
     box.dataset.state = state;
     // a place to stand is there to look from. Its picture still turns the object, but nothing on it says so
-    chip.hidden = state === 'live' && now.up > 1 && viewsOf(now.id).find((v) => v.id === now.view)?.kind === 'person';
+    chip.hidden = state === 'live' && now.up > 1 && viewsOf(now.id).find((v) => v.id === now.view)?.kind === 'person' || (onPhone() && state !== 'asks' && (!!now.whole || state === 'live'));
     chip.classList.toggle('chip--wait', state === 'opening' && eager);
     // whoever has turned an object knows how: in a small picture the key gives the object its room back. On a tour the guide has that place
     chip.classList.toggle('chip--known', near && (!!tour || (turned && state === 'live'))); chip.setAttribute('aria-label', word); chip.title = word;
@@ -310,14 +344,19 @@ function enter(first: At): void {
     const mine = ++turn, g = hall;
     if (!g) return sayPlace();
     stopTurning();
-    const away = !was || was.id !== now.id;
+    if (now.whole) { clearLeft(g); up = false; carryOver(g, now.whole, !was); return sayPlace(); }
+    const away = !was || was.id !== now.id, over = !!was?.whole;
+    // from the view of the whole hall it is one way to the object, without a stop in front of it. A room is not in that view
+    if (over && now.up > 0 && !placeOf(now.id)?.room) { clearLeft(g); up = false; }
+    else if (over) { up = false; speakLine(''); if (now.up > 0) { if (await leap(g, was, mine)) sayPlace(); return; } goPiece(false); return sayPlace(); }
+    else
     if (away && was && now.up > 0 && was.up > 0 && !astray) {
       up = false; speakLine('');
       try { if (await leap(g, was, mine)) { if (now.up > 1 && now.view) goPlace(now.id, now.view, g.look); sayPlace(); } } catch (err) { if (mine === turn && alive) { clearLeft(g); throw err; } }
       return;
     }
     clearLeft(g);
-    if (away || (now.up === 0 && (was.up === 0 || astray))) {
+    if (!over && (away || (now.up === 0 && (was.up === 0 || astray)))) {
       if (g.closeTo) g.stepBack();
       up = false;
       if (was) goPiece(now.up > 0);
@@ -328,24 +367,22 @@ function enter(first: At): void {
       return sayPlace();
     }
     if (!up) {
-      if (astray) goPiece(true);
+      if (astray && !over) goPiece(true);
       await stepUpTo(g, now.id, () => mine === turn && alive);
       if (mine !== turn || !alive || g.closeTo !== now.id) return;
       up = true; front = sideOf(g.look); approach();
       if (held) { g.look.grab(held); held = undefined; }
-      if (flung) { const way = flung; flung = 0; window.setTimeout(() => { if (alive && mine === turn && up && now.up === 1) goOn(way, 0); }, 900); }
+      if (flung) { const way = flung; flung = 0; window.setTimeout(() => { if (alive && mine === turn && up && now.up === 1) goOn(way, 0); }, upIn(g)); }
       // once the visitor has arrived in front of it
-      if (further && now.up === 1) window.setTimeout(() => { if (alive && mine === turn && further && up && now.up === 1) { const view = further; further = false; if (view === true) { if (!throughGlass(g.look)) closer(true); } else nearer(view as string, true); } }, still() ? 0 : 900);
+      if (further && now.up === 1) window.setTimeout(() => { if (alive && mine === turn && further && up && now.up === 1) { const view = further; further = false; if (view === true) { if (!throughGlass(g.look)) closer(true); } else nearer(view as string, true); } }, still() ? 0 : upIn(g));
     }
     if (now.up === 1) { if (was && was.up > 1 && !away) { g.look.goHome(); approach(); } } else if (now.view && (!was || away || was.view !== now.view || was.up > now.up || g.look.inView !== now.view)) goPlace(now.id, now.view, g.look);
     if (now.up === 1 && turning) { const how = turning; turning = undefined; window.setTimeout(() => { if (alive && mine === turn && up && now.up === 1) { if (how === 'round') touch(); else arrow(how); } }, still() ? 0 : 900); }
-    // an entry of the history that came nearer without going to another place
-    if (now.up > 1 && was && was.up < now.up && was.view === now.view && was.id === now.id) zoomIn(g.look);
-    sayPlace();
+    sign(); sayPlace();
   };
 
   /** Nearer than from the aisle, whatever the size of the object. */
-  const approach = () => { const p = placeOf(now.id); if (hall && p) { comeUp(hall.look, Math.abs(hall.z - p.z), hall.camera.fov); if (box.clientWidth < 600) hall.look.fill(); } };
+  const approach = () => { const p = placeOf(now.id); if (hall && p) { comeUp(hall.look, Math.min(Math.abs(hall.z - p.z), p.room ? Infinity : 4), hall.camera.fov); if (box.clientWidth < 600) hall.look.fill(); } };
 
   /**
    * Some places are for the dark, such as the window that a show over the town is seen from: going to one turns the daylight off, and going
@@ -362,10 +399,10 @@ function enter(first: At): void {
   move = (to) => {
     if (to.up !== 1 || to.id !== now.id) { further = false; turning = undefined; }
     if (to.up === 0 || to.id !== now.id) wishes.length = 0;
-    const was = now, other = to.id !== was.id;
+    const was = now, other = to.id !== was.id || to.whole !== was.whole;
     paired = false;
     now = to;
-    if (other || to.up !== was.up || nameBy(to) !== nameBy(was)) { if (other || nameBy(to) !== nameBy(was)) toTop(); else if (box.getBoundingClientRect().top < -40 || say.getBoundingClientRect().top < 0) toTop(true); }
+    if (other || to.up !== was.up || nameBy(to) !== nameBy(was)) { if (other || nameBy(to) !== nameBy(was)) toTop(); else if (onPhone()) { if (window.scrollY > 4) toTop(true); } else if (box.getBoundingClientRect().top < -40 || say.getBoundingClientRect().top < 0) toTop(true); }
     light(); letter(); sign();
     void follow(was);
     astray = false; sign();
@@ -384,6 +421,7 @@ function enter(first: At): void {
     const { soft = 0, over } = now.up ? stepNow() : {};
     stepTo(here(), { step: { up: view ? Math.max(2, now.up + 1) : now.up + 1, view, soft: on ? soft : soft + 1, over: over || (on && soft > 0) || undefined }, replace: alone || on });
   };
+  const leaving = () => { hush(); stepTo('about'); };
   const back = () => {
     // whoever leaves a tour or the short visit is back where these are chosen
     if (now.up === 0) { hush(); return now.by ? stepTo('about') : goDoor(); }
@@ -395,17 +433,12 @@ function enter(first: At): void {
   /** Once the hall is there, it does what was asked of it meanwhile. */
   const later = (what: () => void) => { eager = true; if (wishes.length < 3) wishes.push(what); sign(); };
   const closer = (on = false) => {
+    if (!ahead()) return;
     if (now.up === 0) { further = state === 'live' || state === 'opening'; eager = state === 'opening'; return nearer(); }
     if (state === 'opening') return later(() => closer());
-    if (state !== 'live') { if (now.up < 2) return nearer(); speakLine(t('say.nearest')); return flash(); }
-    if (!up || !hall) return;
-    const view = nextNearer(now.id, hall.look);
-    if (view) return nearer(view, on);
-    if (now.up < 9 && !pastPlace(hall.look, now.view) && canZoom()) return nearer(undefined, on);
-    speakLine(t('say.nearest')); flash();
+    if (state !== 'live') { return nearer(); }
+    if (up && hall) nearer(nextCloseUp(now.id, now.view, hall.look), on);
   };
-  /** Whether the look can still come nearer where it is: tried, and taken back. */
-  const canZoom = (): boolean => { const l = hall!.look, d = l.camera.position.distanceTo(l.target), did = zoomIn(l); if (did) l.nudge(0, 0, d / l.camera.position.distanceTo(l.target)); return did; };
   /** Where Next, or the key P, leads from a place: to the next stop on a tour or a visit, and otherwise to the next object. */
   type Goal = { name: string; at?: At };
   const beyond = (from: At, by: 1 | -1): Goal => {
@@ -475,6 +508,7 @@ function enter(first: At): void {
   document.addEventListener('fullscreenchange', filled);
   acts({
     back, closer: () => closer(), next, prev: () => goBeyond(-1), touch, full: () => fill(!full),
+    place: () => (now.by ? leaving() : stepTo('halls')), read: () => words_.toggle(), specs: () => { toTop(); fill(true); if (!wearing()) glasses(); },
     light: () => setDay(!isDay()), glasses: () => glasses(),
     listen: () => { if (telling()) { keepVoice(false); hush(); } else { keepVoice(true); tell(); } },
     vr: () => { if (!hall) return; if (now.up) stepTo(stand(), { step: { up: 0 }, replace: true }); void hall.enterVR(() => undefined).catch(() => speakLine(t('walk.vr.fail'))); },
@@ -504,7 +538,7 @@ function enter(first: At): void {
     if (!e.isTrusted) return;
     press = held = swipe = undefined; flung = 0;
     if (e.isPrimary && state === 'live' && !(e.target as Element).closest('button')) swipe = { id: e.pointerId, from: e.clientX, x: e.clientX, at: e.timeStamp, began: e.timeStamp, moves: 0, side: now.up && hall ? sideOf(hall.look) : 0 };
-    if (!e.isPrimary || state !== 'live' || astray || now.up || (e.target as Element).closest('button')) return;
+    if (!e.isPrimary || state !== 'live' || astray || now.up || now.whole || (e.target as Element).closest('button')) return;
     const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
     if (x > 0.12 && x < 0.88 && y > 0.18 && y < 0.8) press = { id: e.pointerId, x: e.clientX, y: e.clientY };
   };
@@ -540,13 +574,14 @@ function enter(first: At): void {
   box.addEventListener('pointermove', drag, true);
   box.addEventListener('pointerup', let_go, true);
   box.addEventListener('pointercancel', let_go, true);
-  const untap = onTap(box, (e) => { if (!(e.target as Element).closest('button') && (now.up > 0 || state === 'asks' || state === 'opening')) touch(); });
+  const untap = onTap(box, (e) => { if (!(e.target as Element).closest('button') && (now.up > 0 || state === 'asks' || (state === 'opening' && !now.whole))) touch(); });
   const grabbed = () => stopTurning();
   box.addEventListener('pointerdown', grabbed);
 
   // ---------- keys ----------
   /** An arrow does with the object what a quick swipe does: from in front of it the visitor steps up first, and each press shows its other side. */
   const arrow = (way: 1 | -1) => {
+    if (now.whole) return;
     if (state === 'opening') { if (now.up) return later(() => arrow(way)); turning = way; eager = true; return nearer(); }
     // without the hall there is nothing to turn: the line under the picture says so
     if (state !== 'live' || !hall) return cannot();
@@ -559,7 +594,7 @@ function enter(first: At): void {
   const cannot = () => { if (state === 'asks') speakLine(t('say.still')); else sayPlace(); flash(); };
   /** Draw the eye to the line under the picture. */
   const flash = () => { toTop(true); if (!still()) say.animate([{ background: 'var(--signal)' }, {}], { duration: 900 }); };
-  const sided = () => { turned = true; box.dataset.side = fromBehind(hall!.look) ? 'back' : 'front'; sayPlace(); };
+  const sided = () => { if (!turned) { turned = true; sign(); } box.dataset.side = fromBehind(hall!.look) ? 'back' : 'front'; sayPlace(); };
   const onKey = (e: KeyboardEvent) => {
     if (keyTaken(e)) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -586,7 +621,7 @@ function enter(first: At): void {
   const onWhere = (piece: string | undefined) => {
     if (aiming) { if (piece !== aiming) return; aiming = ''; window.clearTimeout(aimed); arrived(); }
     window.clearTimeout(strolled);
-    if (now.up) return;
+    if (now.up || now.whole) return;
     strolled = window.setTimeout(() => {
       if (!alive || !hall || now.up || aiming) return;
       if (hall.gliding) return onWhere(hall.where.piece);
@@ -613,7 +648,9 @@ function enter(first: At): void {
     state = 'opening'; speakLine(''); sign();
     try {
       const g = await openHall(box, {
-        start: now.id, at: () => now.id, day: isDay(), picture: pic.querySelector('img'), onWhere, onTouched: () => { if (!now.up) touch(); },
+        start: now.id, at: () => now.id, day: isDay(), picture: pic.querySelector('img'), onWhere, onTouched: () => { if (!now.up && !now.whole) touch(); },
+        // on a phone one touch leads all the way up to an object
+        onPick: (id) => { if (!onPhone() || alone || now.by || now.up) return false; goTo(link(`piece-${id}`)); return true; },
         // the pictures stay, and say why nothing moves
         onAway: () => { if (alive && state === 'opening') { state = 'flat'; eager = offline = false; wishes.length = 0; sign(); sayPlace(); } },
       }, () => alive);
@@ -622,7 +659,7 @@ function enter(first: At): void {
       g.canvas.addEventListener('webglcontextlost', cardGone, { once: true });
       g.canvas.tabIndex = -1; g.canvas.setAttribute('role', 'img'); g.canvas.setAttribute('aria-label', nameOf(now.id));
       // the visitor may have gone on while the hall was opening
-      if (g.where.piece !== now.id) carry(g, now.id, { cut: true });
+      if (now.whole) g.overlook(now.whole, true); else if (g.where.piece !== now.id) carry(g, now.id, { cut: true });
       // the hall comes up in the place of the picture, seen from the same spot. Whoever is to stand closer then steps up to the object
       g.step(0, true);
       state = 'live'; up = eager = false;
@@ -649,7 +686,8 @@ function enter(first: At): void {
   /** The line is back, and the visitor is still in front of a picture. */
   const online = () => { if (state === 'flat' && offline) void open(); };
   window.addEventListener('online', online);
-  const unlit = onLights((on) => { setKey('light', t(on ? 'key.dark' : 'key.light'), on ? 'dark' : 'light'); sayPlace(); });
+  const unturned = onTurned(() => { words_.shut(); lay(); sign(); });
+  const unlit = onLights((on) => { sign(); setKey('light', t(on ? 'key.dark' : 'key.light'), on ? 'dark' : 'light'); sayPlace(); });
 
   // ---------- a guided tour, told in the hall ----------
   const a = voice();
@@ -697,13 +735,13 @@ function enter(first: At): void {
     window.print();
   });
 
-  fitted.observe(box);
+  fitted.observe(box); if (film) requestAnimationFrame(() => centre(film, false));
   onLeave(() => {
     document.removeEventListener('fullscreenchange', filled); fill(false);
     fitted.disconnect();
     alive = false; move = undefined; turn++;
     window.clearTimeout(aimed); window.clearTimeout(strolled);
-    stopTurning(); untap(); unlit();
+    stopTurning(); untap(); unlit(); unturned(); untag?.(); words_.end();
     document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', onKeyUp); window.removeEventListener('blur', onBlur);
     document.removeEventListener('visibilitychange', seen); window.removeEventListener('online', online);
     for (const name of ['play', 'pause', 'timeupdate', 'ended', 'error'] as const) a.removeEventListener(name, listening);

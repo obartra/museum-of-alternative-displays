@@ -2664,6 +2664,36 @@ msgid "Full screen"
 msgstr ""
 
 #: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.read"
+msgid "Read"
+msgstr ""
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.all"
+msgid "All halls"
+msgstr ""
+
+#: interface
+#. Title of a hall.
+msgctxt "ui.hall.whole"
+msgid "Whole hall"
+msgstr ""
+
+#: interface
+#. Interface.
+msgctxt "ui.light.dark"
+msgid "Dark"
+msgstr ""
+
+#: interface
+#. Interface.
+msgctxt "ui.light.light"
+msgid "Light"
+msgstr ""
+
+#: interface
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
@@ -2673,12 +2703,6 @@ msgstr ""
 #. One line under the picture of an object.
 msgctxt "ui.say.behind"
 msgid "You are looking at the back."
-msgstr ""
-
-#: interface
-#. One line under the picture of an object.
-msgctxt "ui.say.nearest"
-msgid "This is as close as you can get."
 msgstr ""
 
 #: interface

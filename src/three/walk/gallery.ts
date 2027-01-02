@@ -56,6 +56,8 @@ export interface GalleryOptions {
   onStep?: (by: 1 | -1) => boolean;
   /** The piece the visitor stands in front of was clicked or tapped: they want a closer look at it. */
   onLook?: (id: string) => void;
+  /** Another piece was tapped. True where the page takes the visitor to it itself. */
+  onPick?: (id: string) => boolean;
   /** The lens was asked to bring things nearer or let them go: how near it will be, and how near it can be. */
   onZoom?: (zoom: number, most: number) => void;
 }
@@ -65,6 +67,10 @@ const WALK = 1.6, RUN = 4.3, TURN = 1.25;
 const CLOSE = { targetY: 0.42, reach: 1.05, reachTall: 1.36, fov: 44 };
 /** How long the visitor takes to step up to a piece, or back, in seconds, and how near the camera may come to a wall. */
 const STEP_UP = 0.85, SHY = 0.3;
+/** How much longer it takes where a magnifying lens stands over the piece: there is the glass to be seen first, and then to go through (Os, 2 January 2027). And how much longer for each metre from further off than the aisle, up to how much. */
+const GLASS_MORE = 0.5, FAR_MORE = { from: 5, by: 0.06, most: 0.8 };
+/** Where the whole of a hall is seen from: from the corner beside its doorway, over all of its objects, and higher than a visitor's own eye, as from a few steps of a stair. */
+const OVER = { x: 0.5, z: 5.2, up: 1.9, turn: 0.58, pitch: -0.24 };
 /**
  * From one piece to another nobody is carried through the hall: the next view fades in over this one and slides its last half metre into place,
  * from the right on the way on and from the left on the way back. For how many seconds, over how many metres, and how much of that time the view
@@ -82,7 +88,7 @@ const wrap = (a: number) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
 const ease = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const KEYS: Record<string, [number, number]> = { ArrowUp: [1, 0], w: [1, 0], ArrowDown: [-1, 0], s: [-1, 0], ArrowLeft: [0, 1], a: [0, 1], ArrowRight: [0, -1], d: [0, -1] };
 
-interface Glide { pts: [number, number][]; at: number[]; len: number; t: number; T: number; yaw0: number; yaw1: number; pitch0: number; pitch1: number; lean?: Lean }
+interface Glide { pts: [number, number][]; at: number[]; len: number; t: number; T: number; yaw0: number; yaw1: number; pitch0: number; pitch1: number; up0?: number; up1?: number; lean?: Lean }
 /** A glide that is a lean: which way, which piece it leads to, how long it may still wait for the model of that, and how much of the view that was left there is and where. And for a room, where in it the visitor goes from its doorway. */
 interface Lean { way: 1 | -1; id: string; wait: number; k: number; by: number; then?: Stop }
 interface Stop { to: { x: number; z: number; yaw: number }; pitch: number }
@@ -103,7 +109,7 @@ export class Gallery {
   private here_ = false;
 
   /** The piece the visitor has stepped up to or is stepping back from, how far along they are, 0 to 1, and which way. */
-  private close?: { place: plan.Place; t: number; way: 1 | -1 };
+  private close?: { place: plan.Place; t: number; way: 1 | -1; /** For how many seconds they are on the way. */ T: number; /** They come from further off than the aisle, and are put there once nobody sees it. */ far?: boolean };
   /** How that piece is turned and looked at. */
   readonly look: Look;
   /** The eye that sees it: the visitor's own on the way there, and then the look's, carried over to where the block stands. */
@@ -111,6 +117,8 @@ export class Gallery {
 
   // the visitor
   x = plan.DOOR.x; z = plan.DOOR.z; yaw = plan.DOOR.yaw; pitch = 0;
+  /** How much higher than usual their eye is. */
+  private up = 0;
   private speed = 0;
   private spin = 0;
   private keys = new Set<string>();
@@ -338,8 +346,11 @@ export class Gallery {
     this.zoomTo(1, true); this.keys.clear(); this.speed = this.spin = 0; this.drag = undefined; this.twin = undefined; this.at.clear();
     this.canvas.classList.remove('is-aimed');
     const same = this.close?.place === place;
+    const off = Math.hypot(place.x - this.x, place.z - this.z), far = off > FAR_MORE.from && !place.room;
+    const T = STEP_UP + (b.approach ? GLASS_MORE : 0) + (far ? Math.min(FAR_MORE.most, (off - FAR_MORE.from) * FAR_MORE.by) : 0);
+    this.look.secs = this.o.calm ? 0 : T;
     if (!same) { this.look.take(b); this.hall.focus(place.x); this.stands.stale = true; }
-    this.close = { place, t: this.o.calm ? 1 : same ? this.close!.t : 0, way: 1 };
+    this.close = { place, t: this.o.calm ? 1 : same ? this.close!.t : 0, way: 1, T, far };
     this.look.listen(true); this.setFree(this.free);
     this.owed = 4; this.resize();
   }
@@ -362,7 +373,8 @@ export class Gallery {
   private see(dt: number): boolean {
     const c = this.close!, look = this.look, half = (cam: THREE.PerspectiveCamera) => Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) / cam.zoom;
     const born = this.stands.clockOf(c.place.id) ?? this.clock, moved = look.step(born, this.paused), going = c.t < 1 || c.way < 0;
-    c.t = THREE.MathUtils.clamp(c.t + (c.way * dt) / STEP_UP, 0, 1);
+    c.t = THREE.MathUtils.clamp(c.t + (c.way * dt) / (c.way > 0 ? c.T : Math.min(c.T, STEP_UP + (c.far ? 0.4 : 0))), 0, 1);
+    if (c.far && c.way > 0 && c.t === 1) { c.far = false; this.goPiece(c.place.id, true); }
     if (c.way < 0 && c.t === 0) { this.letClose(); return true; }
     // from the measures of the stand to those of the building
     const turn = c.place.side < 0 ? 0 : Math.PI, out = (v: THREE.Vector3) => { if (turn) { v.x = -v.x; v.z = -v.z; } v.x += c.place.x; v.y += c.place.rise; v.z += c.place.z; return v; };
@@ -392,8 +404,8 @@ export class Gallery {
   /** How far to look up or down to take in a piece from where one stands to see it. */
   private tilt(p: plan.Place, aim = p.plinth.aim, back = plan.backFrom(p, this.back)): number { return Math.atan2(TOP + p.rise + aim - (plan.FLOOR + plan.EYE), back); }
 
-  private put(to: { x: number; z: number; yaw: number }, pitch = 0): void {
-    this.x = to.x; this.z = to.z; this.yaw = to.yaw; this.pitch = pitch;
+  private put(to: { x: number; z: number; yaw: number }, pitch = 0, up = 0): void {
+    this.x = to.x; this.z = to.z; this.yaw = to.yaw; this.pitch = pitch; this.up = up;
     this.glide = undefined; this.speed = this.spin = 0;
   }
 
@@ -402,7 +414,7 @@ export class Gallery {
     if (this.vr?.active) return;
     this.rig.position.set(this.x, plan.FLOOR, this.z);
     this.rig.rotation.set(0, this.yaw, 0);
-    this.camera.position.set(0, plan.EYE, 0);
+    this.camera.position.set(0, plan.EYE + this.up, 0);
     this.camera.rotation.set(this.pitch, 0, 0);
     // whatever turns to the eye does so by where the eye is now, and not where it was in the last picture: a lean begins somewhere else.
     // And whoever asks where the visitor is may do so before the next picture is drawn
@@ -446,7 +458,7 @@ export class Gallery {
   // ---------- going somewhere ----------
 
   /** Carry the visitor to a place in the hall: a quick eased glide round whatever is in the way, or a cut. */
-  goTo(to: { x: number; z: number; yaw: number }, pitch = 0, cut = false): void {
+  goTo(to: { x: number; z: number; yaw: number }, pitch = 0, cut = false, up = 0): void {
     this.owed = 4; this.aimed = -1;
     if (this.vr?.active) { this.vr.land(to.x, to.z, to.yaw); return; }
     const pts = soften(plan.route(this.x, this.z, to.x, to.z)), at = [0], enters = plan.roomAt(to.x, to.z) && !plan.roomAt(this.x, this.z);
@@ -454,9 +466,9 @@ export class Gallery {
     const len = at[at.length - 1], turn = wrap(to.yaw - this.yaw);
     // going somewhere else, or turning to the piece across the aisle, the lens lets go of what it had brought near
     if (len > 0.6 || Math.abs(turn) > 0.6) this.zoomTo(1, cut || this.o.calm);
-    if (cut || this.o.calm || (len < 0.02 && Math.abs(turn) < 0.01 && Math.abs(pitch - this.pitch) < 0.01)) { this.put(to, pitch); this.pose(); this.locate(); return; }
+    if (cut || this.o.calm || (len < 0.02 && Math.abs(turn) < 0.01 && Math.abs(pitch - this.pitch) < 0.01 && up === this.up)) { this.put(to, pitch, up); this.pose(); this.locate(); return; }
     this.speed = this.spin = 0;
-    this.glide = { pts, at, len, t: 0, T: Math.min(2.6, Math.max(enters ? Math.min(1.9, 0.7 + len * 0.2) : 0.55, 0.5 + len * 0.085, Math.abs(turn) * 0.45)), yaw0: this.yaw, yaw1: this.yaw + turn, pitch0: this.pitch, pitch1: pitch };
+    this.glide = { pts, at, len, t: 0, T: Math.min(2.6, Math.max(enters ? Math.min(1.9, 0.7 + len * 0.2) : 0.55, 0.5 + len * 0.085, Math.abs(turn) * 0.45)), yaw0: this.yaw, yaw1: this.yaw + turn, pitch0: this.pitch, pitch1: pitch, up0: this.up, up1: up };
   }
 
   /**
@@ -511,6 +523,24 @@ export class Gallery {
     this.aimed = p.no;
   }
   goHall(n: number, cut = false): void { if (plan.bayOf(n)) { const at = plan.arrival(n); this.goTo(at, at.pitch ?? 0, cut); } }
+  /**
+   * Show the whole of a hall. Whoever is up close to a piece in it is taken back to there in one movement, and whoever walks in the same hall glides.
+   */
+  overlook(n: number, cut = false): void {
+    const bay = plan.bayOf(n);
+    if (!bay) return;
+    const here = this.close, to = { x: bay.from + OVER.x, z: OVER.z, yaw: -Math.PI / 2 + OVER.turn };
+    this.goTo(to, OVER.pitch, cut || !!here, OVER.up);
+    if (here) { here.far = true; if (here.way > 0) this.stepBack(); }
+  }
+  /** Where on the picture the name of a piece belongs, from 0 to 1 across and down, and how many metres away the piece is. Nothing where it is not in view. */
+  seenAt(id: string): { x: number; y: number; far: number } | undefined {
+    const p = plan.placeOf(id);
+    if (!p) return;
+    const v = this.spotAt.set(p.x, p.room ? 2.2 : TOP + p.rise + p.plinth.aim * 2 + 0.2, p.room ? plan.HALF : p.z), far = v.distanceTo(this.spotTo.setFromMatrixPosition(this.camera.matrixWorld));
+    v.project(this.camera);
+    return v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 ? { x: (v.x + 1) / 2, y: (1 - v.y) / 2, far } : undefined;
+  }
   /** The pieces that Next and Previous stop at: a trail's, or with nothing given every piece. */
   follow(ids?: string[]): void {
     this.stops = ids?.map((id) => plan.placeOf(id)?.no).filter((n): n is number => n !== undefined).sort((x, y) => x - y);
@@ -534,7 +564,7 @@ export class Gallery {
     return Math.min(plan.places.length - 1, Math.max(0, on + by));
   }
   /** What has to be ready first: see Viewer. */
-  private get first(): string[] { const on = this.on; return [...new Set(on < 0 ? [this.nearest] : [on, this.after(on, 1)])].map((n) => plan.places[n].id); }
+  private get first(): string[] { const on = this.on, near = (on < 0 ? [this.nearest] : [on, this.after(on, 1)]).map((n) => plan.places[n].id); return [...new Set(this.asked ? [this.asked, ...near] : near)]; }
 
   /** Buttons held down on the page: forward or back, left or right, each from -1 to 1. */
   hold(go: number, turn: number): void { this.held.go = go; this.held.turn = turn; this.owed = 4; if (go || turn) this.stir(); }
@@ -677,6 +707,8 @@ export class Gallery {
     // a click or a tap: go to the piece under it, or walk to that place on the floor
     const { hit, portrait } = this.under(e);
     this.stir();
+    const to = portrait?.piece ?? hit.piece?.id;
+    if (to && this.o.onPick?.(to)) return;
     if (portrait) this.goPiece(portrait.piece);
     // the piece one already stands in front of: a closer look. Any other: go and stand in front of it
     else if (hit.piece) { if (hit.piece.id === this.here.piece && !this.glide && this.o.onLook && (!hit.piece.room || plan.roomAt(this.x, this.z))) this.o.onLook(hit.piece.id); else this.goPiece(hit.piece.id); }
@@ -778,6 +810,7 @@ export class Gallery {
       const span = g.at[i] - g.at[i - 1], f = span > 0 ? (s - g.at[i - 1]) / span : 1;
       this.x = g.pts[i - 1][0] + (g.pts[i][0] - g.pts[i - 1][0]) * f; this.z = g.pts[i - 1][1] + (g.pts[i][1] - g.pts[i - 1][1]) * f;
       this.yaw = g.yaw0 + (g.yaw1 - g.yaw0) * k; this.pitch = g.pitch0 + (g.pitch1 - g.pitch0) * k;
+      if (g.up0 !== undefined) this.up = g.up0 + (g.up1! - g.up0) * k;
       if (g.t >= g.T) { this.glide = undefined; this.yaw = wrap(this.yaw); }
     } else {
       // walking is unhurried, and neither starts nor stops with a jolt
@@ -790,6 +823,7 @@ export class Gallery {
       if (by) [this.x, this.z] = plan.step(this.x, this.z, -Math.sin(this.yaw) * by, -Math.cos(this.yaw) * by);
       // walking levels the gaze again, slowly, and lets go of what the lens had brought near
       if (by && !this.drag) this.pitch += (0 - this.pitch) * (1 - Math.exp(-dt * 1.2));
+      if (by && this.up) this.up = this.up < 0.004 ? 0 : this.up * Math.exp(-dt * 2);
       if (go) this.zoomTo(1);
     }
     const moved = this.x !== x0 || this.z !== z0 || this.yaw !== yaw0 || this.pitch !== pitch0 || this.zoom !== zoom0;

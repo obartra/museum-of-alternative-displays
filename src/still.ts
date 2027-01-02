@@ -86,6 +86,13 @@ const long = new Set<string>();
 export function evenPlates(html: (id: string) => string, now: string): void {
   const root = document.documentElement, key = `${root.lang} ${innerWidth}x${innerHeight} ${getComputedStyle(root).fontSize}`, top = document.querySelector('.scr--hall .scr__top');
   if (!top) return;
+  // on a phone held upright the sheet is as high as what stands on it, and only a name too long for one line is set smaller
+  if (root.classList.contains('is-phone') && top.parentElement!.classList.contains('scr--film')) {
+    const plate = top.querySelector<HTMLElement>('.plate')!, title = plate.querySelector<HTMLElement>('.plate__title')!;
+    evened = ''; plate.classList.remove('plate--long');
+    plate.classList.toggle('plate--long', title.offsetHeight > parseFloat(getComputedStyle(title).lineHeight) * 1.5);
+    return;
+  }
   if (evened !== key) {
     evened = key; long.clear();
     root.style.removeProperty('--plate-high');

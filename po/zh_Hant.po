@@ -2665,6 +2665,36 @@ msgid "Full screen"
 msgstr "全螢幕"
 
 #: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.read"
+msgid "Read"
+msgstr "閱讀"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.all"
+msgid "All halls"
+msgstr "所有展廳"
+
+#: interface
+#. Title of a hall.
+msgctxt "ui.hall.whole"
+msgid "Whole hall"
+msgstr "整個展廳"
+
+#: interface
+#. Interface.
+msgctxt "ui.light.dark"
+msgid "Dark"
+msgstr "變暗"
+
+#: interface
+#. Interface.
+msgctxt "ui.light.light"
+msgid "Light"
+msgstr "變亮"
+
+#: interface
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
@@ -2675,12 +2705,6 @@ msgstr "這是靜止的圖片。按「啟動3D」就能看到它動起來。"
 msgctxt "ui.say.behind"
 msgid "You are looking at the back."
 msgstr "你看到的是背面。"
-
-#: interface
-#. One line under the picture of an object.
-msgctxt "ui.say.nearest"
-msgid "This is as close as you can get."
-msgstr "不能再近了。"
 
 #: interface
 #. One line under the picture of an object.

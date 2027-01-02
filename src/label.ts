@@ -11,6 +11,7 @@ import { trails } from './data/trails';
 import { viewsOf } from './data/views';
 import { rowKey } from './frame';
 import { esc } from './html';
+import { icon } from './icons';
 import { comma, said, standIn, t, tx } from './i18n';
 import { link, shareAddress } from './place';
 import { portraitCredit, sourceItems } from './profile';
@@ -70,6 +71,7 @@ ${fact ? `<section class="fact"><h2>${tx('piece.fact')}</h2><p${standIn.fact(id)
 ${trial && classroom ? classroom.inClass(school(), p, notes) : ''}
 ${notes.length ? `<button class="key key--row" type="button" data-print-notes><span>${tx('teach.printAll')}</span></button>` : ''}
 ${rowKey(link(`more-${id}`), t('key.more'), ' data-more')}
+<button type="button" class="key key--row key--specs" data-act="specs"><span>${tx('stage.stereo')}</span>${icon('glasses')}</button>
 <button type="button" class="key key--row" data-act="vr" hidden><span>${tx('walk.vr')}</span></button>
 <section class="about-hall"><h2>${tx('nav.hall', { n: hall.id, name: said.hall(hall).name })}</h2><p>${esc(said.hall(hall).intro)}</p></section>
 <section class="on-paper"><h2>${tx('piece.sources')}</h2><ol class="sources">${sourceItems(sourcesOf(id))}</ol></section>`;
