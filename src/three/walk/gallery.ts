@@ -200,7 +200,9 @@ export class Gallery {
 
     this.look = new Look(CLOSE, this.canvas);
     this.look.onMove = () => { this.owed = 4; };
-    this.ro = new ResizeObserver(() => this.resize());
+    // a canvas of a new size is an empty one, and the page would show it empty until the next turn of the loop: a white flash, on a
+    // phone each time the bars of the browser slide away. It is drawn here, before the page is painted
+    this.ro = new ResizeObserver(() => { const was = `${this.canvas.width} ${this.canvas.height}`; this.resize(); if (this.running && was !== `${this.canvas.width} ${this.canvas.height}`) this.step(0, true); });
     this.arrive();
     // the land outside arrives a moment after the walls: draw it coming in
     void this.hall.ready.then(() => { this.owed = 70; });
