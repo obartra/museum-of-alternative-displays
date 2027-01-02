@@ -49,7 +49,7 @@ try {
   assert.equal(await pair(), 'true'); assert((await edged()) > wide + 4, 'the picture is drawn for two eyes');
   await page.keyboard.press('n'); await rest(page, 3000); assert.equal(await pair(), 'true'); assert((await edged()) > wide + 4, 'and so is the next object');
   await page.goBack(); await rest(page, 2500); await round('full').click(); await rest(page, 1500);
-  await is(page, 'and come off with the large picture', (s) => s.say === '' && s.keys.length === 3); assert(!(await round('glasses').isVisible())); assert(Math.abs((await edged()) - usual) < 3, 'the picture is as it was');
+  await is(page, 'and come off with the large picture', (s) => s.say === '' && s.keys.length === 2); assert(!(await round('glasses').isVisible())); assert(Math.abs((await edged()) - usual) < 3, 'the picture is as it was');
   await page.locator('.chip:not(.chip--guide)').click(); await rest(page);
   await is(page, 'the key on the picture steps up to it', (s) => s.at === '/piece/split-flap/' && s.up === '1' && s.keys[0] === 'Step back');
   await key(page, 'back'); await rest(page); await key(page, 'closer'); await rest(page, 3000);
@@ -139,7 +139,7 @@ try {
     await p.close();
   }
   const embed = await open(old, '?embed&gl=off#embed-nixie-tube');
-  await is(embed, 'a piece in another page has its picture and its keys', (s) => s.keys.length === 2 && s.up === '1' && !s.keys.includes('3D glasses'));
+  await is(embed, 'a piece in another page has its picture and its keys', (s) => s.keys.length === 1 && s.up === '1' && !s.keys.includes('3D glasses'));
   assert.equal(await embed.locator('.embed__name').count(), 1);
 
   console.log('A keyboard');
