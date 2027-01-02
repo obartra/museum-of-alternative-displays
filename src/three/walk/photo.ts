@@ -2,6 +2,7 @@ import { words } from '../../words';
 import { restSky } from '../../daylight';
 import { halls } from '../../data/halls';
 import { pieces } from '../../data/pieces';
+import { viewsOf } from '../../data/views';
 import { Engine } from '../engine';
 import { THREE } from '../kit';
 import { makerOf } from '../roster';
@@ -14,7 +15,7 @@ import { COLS, DRUM, ROWS } from '../../clock/board';
 import { SMALL, strips } from './clocks';
 import { figures } from './figures';
 import { beginsAt, momentOf } from './moments';
-import { thumb } from '../thumbs';
+import { thumb, type Shot } from '../thumbs';
 import { cardOf, SHEET, VIEWS } from './stands';
 
 /**
@@ -181,6 +182,33 @@ async function inHall(piece: string, shape: 'tall' | 'wide' | undefined, day: bo
   // only now, or their shaders would go with them and have to be built again
   for (const o of old) shed(o);
   return out;
+}
+
+/** A dedicated room is photographed from inside it, using the same view as its stand picture. */
+export async function roomThumb(id: string, day: boolean, w: number, h: number, shot?: Shot): Promise<string> {
+  const key = `wide ${day}`, previous = open.get(key);
+  // Reset a named view, and redraw the whole room when a clock sample changes.
+  if (previous) { previous.g.stepBack(); previous.of = undefined; previous.whole = undefined; }
+  let source = await inHall(id, 'wide', day, []);
+  const { g, canvas } = open.get(key)!;
+  let eye = g.camera.clone();
+  if (shot?.view || shot?.az !== undefined) {
+    await g.stepUp(id);
+    if (shot.view) g.look.goView(shot.view, viewsOf(id).find((v) => v.id === shot.view)?.kind === 'detail');
+    else g.look.goTo(shot.az!, shot.el ?? 10, shot.zoom ?? 1);
+    const before = g.scene.onBeforeRender;
+    g.scene.onBeforeRender = (renderer, scene, camera, ...rest) => {
+      before.call(g.scene, renderer, scene, camera, ...rest);
+      if (camera instanceof THREE.PerspectiveCamera) eye = camera.clone();
+    };
+    try { g.step(0, true); source = canvas; } finally { g.scene.onBeforeRender = before; }
+  }
+  const [W, H] = SIZE.wide, ratio = w / h, sw = Math.min(W, H * ratio), sh = sw / ratio;
+  const x = (W - sw) / 2, y = (H - sh) / 2, [out, ox] = pad(w, h);
+  ox.drawImage(source, x, y, sw, sh, 0, 0, w, h);
+  eye.setViewOffset(W, H, x, y, sw, sh);
+  if (shot?.seen) shot.seen((await g.stands.ready(id)).root, eye);
+  return out.toDataURL(shot?.raw ? 'image/png' : 'image/webp', 0.84);
 }
 
 async function take(id: string, day: boolean, exact: boolean): Promise<[string, number | null]> {

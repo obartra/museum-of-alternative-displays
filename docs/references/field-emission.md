@@ -10,6 +10,8 @@ Links only. No picture is copied here.
 
 ## Dimensions
 
+Round 3 also checked two photographs in [SRI's printing and imaging history](https://www.sri.com/wp-content/uploads/2022/08/A-heritage-of-innovation-Printing-and-Imaging-systems.pdf): an electron micrograph of a cone exposed through a cut gate aperture, and an array beside a probe. These are separate photographs in the same publication. The photographer and reuse licence are unknown, so only the source is linked here. Monochrome micrographs support the construction, not the colour of the materials. Visible electron threads are an explanatory drawing convention, not a luminous part of the vacuum display.
+
 | What | Size | Source |
 | --- | --- | --- |
 | Tips, holes and gap | unknown | an enlarged corner; heights and widths are not to one scale |

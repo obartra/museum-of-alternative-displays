@@ -8,6 +8,8 @@ Links only. No picture is copied here.
 - [RCA DR2000, lampes-et-tubes.info](https://lampes-et-tubes.info/cd/cd182.php?l=f): two photographs: the backs of two tubes, and their faces with the filaments on their posts.
 - [Numitron readout, Popular Electronics, March 1970](https://www.worldradiohistory.com/Archive-Poptronics/70s/1970/Poptronics-1970-03.pdf): drawings of the tube and its wiring.
 
+- [Lit Apollo DA2010/DA2000 Numitron clocks, Luminous Rex](https://luminousrex.com/pages/apollo-numitron-clock.html): photographs 01 and 18 show lit fine filaments and their warm spill on the backing plate. The page identifies the corresponding RCA DR2000/DR2010 family. Copyright reserved; photographs used for private review only, not copied here.
+
 ## Dimensions
 
 | What | Size | Source |

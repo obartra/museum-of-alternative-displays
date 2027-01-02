@@ -26,6 +26,8 @@ Links only. No picture is copied here.
 
 ## Materials and light
 
+Round 3 used the separate off and on microscope photographs in figure 1(c) and 1(d), as well as the three plate photographs in figure 6. The section drawings above the micrographs were kept separate from the photographic review. The corner outline and pale walls come from those micrographs. The three-dimensional height profile remains unknown; the model conserves its oil volume and keeps the surface below the cover rather than assigning a measured drop height to the photograph.
+
 - Off: the oil covers the whole square as a flat, even, dark film. A lighter thin line along the wall shows where it thins out.
 - On: the oil is a dark, almost black blue QUARTER ROUND that fills the corner. It touches both walls and has a curved outer edge. It is not a round ball standing free. In picture 1 (d) it reaches about 2/5 of the width and 1/2 of the height of the pixel.
 - The oil has a soft edge, and one or two tiny droplets are left behind on the floor.

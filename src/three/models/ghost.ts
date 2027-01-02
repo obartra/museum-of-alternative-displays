@@ -74,9 +74,9 @@ function limelit(image: boolean): THREE.ShaderMaterial {
       void main() {
         vec3 n = normalize(vN), l = uLamp - vP; float d2 = dot(l, l); l /= sqrt(d2);
         // thin white stuff: light comes round its edges and a little through it, and the weave takes it unevenly
-        float d = max(0.0, dot(n, l) * 0.82 + 0.18), fold = 0.9 + 0.2 * vnoise(vec3(vP.x * 26.0, vP.y * 3.0, vP.z * 26.0));
+        float d = max(0.0, dot(n, l) * 0.82 + 0.18), fold = 0.8 + 0.25 * vnoise(vP * 180.0);
         vec3 c = vec3(0.92, 0.97, 1.0) * (d * d * 0.6 + d * 0.4) * 1.05 / (0.3 + d2) * fold * vS * uPower + vec3(0.012, 0.009, 0.006) * vS;
-        ${image ? `float a = abs(dot(normalize(vP - uEye), uFace)), f = 0.043 + 0.957 * pow(1.0 - a, 5.0); c *= 2.0 * f / (1.0 + f) * uShare * uWash * 5.0;` : ''}
+        ${image ? `float a = abs(dot(normalize(vP - uEye), uFace)), f = 0.043 + 0.957 * pow(1.0 - a, 5.0); c *= 2.0 * f / (1.0 + f) * uShare * uWash * 3.0;` : ''}
         gl_FragColor = vec4(${image ? '1.0 - exp(-c * 0.85)' : 'c'}, 1.0);
         ${image ? '' : '#include <tonemapping_fragment>'}
         #include <colorspace_fragment>
