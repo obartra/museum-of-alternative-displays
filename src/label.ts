@@ -11,6 +11,7 @@ import { trails } from './data/trails';
 import { viewsOf } from './data/views';
 import { rowKey } from './frame';
 import { esc } from './html';
+import { icon } from './icons';
 import { comma, said, standIn, t, tx } from './i18n';
 import { link, shareAddress } from './place';
 import { portraitCredit, sourceItems } from './profile';
@@ -42,10 +43,11 @@ function withPlaces(id: string, text: string): string {
   return html;
 }
 
-/** The places to stand that the label does not name, as buttons after it. */
+/** What can be made to happen with the object, and the places to stand that the label does not name, as buttons after it. */
 function otherPlaces(id: string, text: string): string {
-  const rest = viewsOf(id).filter((v) => v.kind === 'person' && !text.includes(said.view(id, v).label));
-  return rest.length ? `<p class="places"><span>${tx('piece.places')}</span>${rest.map((v) => `<button type="button" class="inline" data-view="${v.id}">${esc(said.view(id, v).label)}</button>`).join(' ')}</p>` : '';
+  const rest = viewsOf(id).filter((v) => !text.includes(said.view(id, v).label)), keys = (some: typeof rest) => some.map((v) => `<button type="button" class="inline" data-view="${v.id}">${esc(said.view(id, v).label)}</button>`).join(' ');
+  const acts = rest.filter((v) => v.acts), stand = rest.filter((v) => v.kind === 'person' && !v.acts);
+  return `${acts.length ? `<p class="places">${keys(acts)}</p>` : ''}${stand.length ? `<p class="places"><span>${tx('piece.places')}</span>${keys(stand)}</p>` : ''}`;
 }
 
 const notesOf = (id: string): Note[] => (trial && classroom ? classroom.notesFor(school(), id) : []);
@@ -70,6 +72,7 @@ ${fact ? `<section class="fact"><h2>${tx('piece.fact')}</h2><p${standIn.fact(id)
 ${trial && classroom ? classroom.inClass(school(), p, notes) : ''}
 ${notes.length ? `<button class="key key--row" type="button" data-print-notes><span>${tx('teach.printAll')}</span></button>` : ''}
 ${rowKey(link(`more-${id}`), t('key.more'), ' data-more')}
+<button type="button" class="key key--row key--specs" data-act="specs"><span>${tx('stage.stereo')}</span>${icon('glasses')}</button>
 <button type="button" class="key key--row" data-act="vr" hidden><span>${tx('walk.vr')}</span></button>
 <section class="about-hall"><h2>${tx('nav.hall', { n: hall.id, name: said.hall(hall).name })}</h2><p>${esc(said.hall(hall).intro)}</p></section>
 <section class="on-paper"><h2>${tx('piece.sources')}</h2><ol class="sources">${sourceItems(sourcesOf(id))}</ol></section>`;

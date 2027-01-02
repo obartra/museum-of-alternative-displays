@@ -7,6 +7,7 @@ import { still } from './power';
 import { inkOf, makersOf } from './still';
 import { shared } from './three/shared';
 import { sendEarly } from './three/walk/early';
+import { throughGlass } from './turning';
 import type { Gallery, GalleryOptions } from './three/walk/gallery';
 
 /**
@@ -25,6 +26,8 @@ export interface Visitor {
   onWhere?: (piece: string | undefined) => void;
   /** The object the visitor stands in front of was touched. */
   onTouched?: (piece: string) => void;
+  /** An object further off was touched. True where the page takes the visitor to it. */
+  onPick?: (piece: string) => boolean;
   /** The graphics card has been away for a while. The hall comes back by itself when the card does. */
   onAway?: () => void;
 }
@@ -42,7 +45,7 @@ const hallFor = (v: Visitor): GalleryOptions => ({
   display: css('--display'), text: css('--text') || undefined,
   signs: halls.map((h) => ({ no: h.id, name: said.hall(h).name, ground: css(`--h${h.id}`), ink: inkOf(h.id) })),
   names: Object.fromEntries(pieces.map((p) => [p.id, said.piece(p).name])), makers: Object.fromEntries(pieces.map((p) => [p.id, makersOf(p.id)])),
-  onWhere: (w) => v.onWhere?.(w.piece), onOpen: (id) => v.onTouched?.(id), onLook: (id) => v.onTouched?.(id),
+  onWhere: (w) => v.onWhere?.(w.piece), onOpen: (id) => v.onTouched?.(id), onLook: (id) => v.onTouched?.(id), onPick: (id) => !!v.onPick?.(id),
   onRelease: () => undefined, onTouch: () => undefined,
 });
 
@@ -152,6 +155,8 @@ export const carry = (hall: Gallery, to: string, o: { cut?: boolean; stand?: { w
 
 /** What the hall keeps to itself and the page needs to go from close up to close up. Asked for in docs/interface.md. */
 type Inside = { letClose(): void; close?: { t: number } };
+/** How long the visitor is on the way up to what they look at, in milliseconds, with a moment to take it in. */
+export const upIn = (hall: Gallery): number => hall.look.secs * 1000 + 50;
 /** Step up to an object. Its model may come late down a slow line, or not at first: it is asked for twice more. */
 export async function stepUpTo(hall: Gallery, id: string, wanted: () => boolean = () => true): Promise<void> {
   for (let tries = 0; ; tries++) try { return await hall.stepUp(id); } catch (err) { if (!wanted()) return; if (tries > 1) throw err; }
@@ -167,13 +172,9 @@ function letGo(left: HTMLCanvasElement, way: number): void {
 }
 /** The visitor has turned to something else while the next close view was on its way: nothing of the one before stays over it. */
 export function clearLeft(hall: Gallery): void { const left = leftIn(hall); if (left && !left.dataset.going) letGo(left, 0); }
-/**
- * From close up to one object to close up to another, in one movement: the close view of the next fades in over the view that is
- * left, which stays as it is until the model of the next is there. `wanted` says whether the visitor still wants to go there by then,
- * and `there` sets the eye before the first picture of it. Answers whether the visitor has arrived.
- */
-export async function carryClose(hall: Gallery, to: string, o: { back: boolean; stand?: { wide?: number; aim?: number }; wanted: () => boolean; there: () => void }): Promise<boolean> {
-  const inside = hall as unknown as Inside, live = hall.canvas;
+/** Keep the view there is at this moment over the picture, to be let go of once the next is there. */
+function leave(hall: Gallery): HTMLCanvasElement {
+  const live = hall.canvas;
   let left = leftIn(hall);
   // whoever presses again before the next one is there still sees the first one, and that stays
   if (!left || left.dataset.going) {
@@ -185,13 +186,31 @@ export async function carryClose(hall: Gallery, to: string, o: { back: boolean; 
     if (was) { c.globalAlpha = Number(getComputedStyle(was).opacity); c.drawImage(was, 0, 0, left.width, left.height); was.remove(); }
     live.after(left);
   }
+  return left;
+}
+/**
+ * From close up to one object to close up to another, in one movement: the close view of the next fades in over the view that is
+ * left, which stays as it is until the model of the next is there. `wanted` says whether the visitor still wants to go there by then,
+ * and `there` sets the eye before the first picture of it. Answers whether the visitor has arrived.
+ */
+export async function carryClose(hall: Gallery, to: string, o: { back: boolean; stand?: { wide?: number; aim?: number }; wanted: () => boolean; there: () => void }): Promise<boolean> {
+  const inside = hall as unknown as Inside;
+  const left = leave(hall);
   // behind it the visitor stands in front of the next one at once, so that its model is the first to be made
   inside.letClose(); hall.goPiece(to, true, o.stand);
   await stepUpTo(hall, to, o.wanted);
   if (!o.wanted()) return false;
-  if (inside.close) inside.close.t = 1;
+  // through a magnifying lens the visitor goes as anywhere else: they see the glass first
+  if (inside.close && !throughGlass(hall.look)) inside.close.t = 1;
   o.there();
   hall.step(0, true);
   letGo(left, o.back ? 1 : -1);
   return true;
+}
+/** Show the whole of a hall. In the hall the visitor is in already it is one movement. Any other fades in over the view that is left. */
+export function carryOver(hall: Gallery, no: number, cut = false): void {
+  if (cut || hall.where.hall === no) return hall.overlook(no, cut);
+  leave(hall);
+  (hall as unknown as Inside).letClose(); hall.overlook(no, true); hall.step(0, true);
+  letGo(leftIn(hall)!, -1);
 }

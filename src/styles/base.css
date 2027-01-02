@@ -289,6 +289,85 @@ kbd { display: inline-block; min-width: 2em; padding: 2px 8px; border-radius: 5p
 .is-low .hello h1 { font-size: min(1.9rem, 11vh); } .is-low .hello p { font-size: min(1.0625rem, 6vh); }
 @media (min-width: 900px) and (min-height: 521px) { .dock .key { min-height: 4.2rem; } .chip { font-size: 1.25rem; } .chip--go { font-size: 1.5rem; } }
 
+/* ---------- a phone held upright: the picture first ---------- */
+/* src/film.ts says when it is one. The picture keeps one size whatever the sheet under it holds, and the sheet may lie over its foot */
+.film, .over, .gist, .tags, .read, .key--specs { display: none; }
+.is-phone .scr--film { --low: 6.6rem; --foot: calc(var(--rest, 8.6rem) + var(--film, 5rem)); max-width: none; padding: calc(100svh - var(--foot)) 0 0; overflow-anchor: none; }
+.is-phone .scr--film > .dock { display: none; }
+.is-phone .scr--film .view { position: fixed; inset: 0 0 auto; z-index: 0; height: calc(100svh - var(--film, 5rem) - var(--low)); min-height: 0; }
+.is-phone .scr--film :is(.step, .corner) { display: none; }
+/* whoever reads still sees the object: the picture goes up a little, and its keys with it */
+.is-phone .scr--film .view { transition: translate .35s ease; } .is-phone:not(.is-full) .scr--film[data-reading] .view { translate: 0 -21%; }
+@media (prefers-reduced-motion: reduce) { .is-phone .scr--film :is(.view, .film) { transition: none; } }
+/* the sheet */
+.is-phone .scr--film > :is(.scr__top, .gist, .view__say, .words) { position: relative; z-index: 1; background: var(--plate); border: 0; margin: 0; max-width: none; }
+.is-phone .scr--film > .scr__top { display: flex; align-items: center; gap: 12px; padding: 12px 16px 2px 18px; border-radius: 18px 18px 0 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, .18); }
+.is-phone .scr--film .plate { flex: 1; min-width: 0; display: block; min-height: 0; margin: 0; padding: 0; background: none; color: var(--ink); box-shadow: none; filter: none !important; }
+.is-phone .scr--film .plate :is(.plate__no, .plate__sub) { display: none; }
+.is-phone .scr--film .plate__title { display: block; font-size: clamp(1.7rem, 8.2vw, 2.1rem); line-height: 1; text-wrap: balance; }
+.is-phone .scr--film .plate--long .plate__title { font-size: clamp(1.35rem, 6.2vw, 1.6rem); }
+.read { appearance: none; border: 0; cursor: pointer; flex: none; align-items: center; min-height: 48px; max-width: 48%; padding: 6px 18px; border-radius: 24px; background: var(--ink); color: var(--wash); font-weight: 700; font-size: 1.0625rem; line-height: 1.1; touch-action: manipulation; }
+.is-phone .scr--film .read { display: flex; }
+.is-phone .scr--film .gist { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; min-height: 2.8em; padding: 0 18px; margin: 0; line-height: 1.4; }
+.is-phone .scr--film > .gist::after { content: ""; }
+.is-phone .scr--film:is([data-reading], [data-open]) .gist { display: block; }
+.is-phone .scr--film[data-reading] .gist { font-size: 1.25rem; line-height: 1.35; font-weight: 600; }
+.is-phone .scr--film[data-says]:not([data-reading]) .gist { display: none; }
+.is-phone .scr--film[data-reading]:has(.by) .gist { display: none; }
+.is-phone .scr--film .view__say { min-height: 2.8em; padding: 0 18px; font-size: 1.125rem; line-height: 1.4; } .is-phone .scr--film[data-reading] .view__say { display: none; }
+.is-phone .scr--film > .words { padding: 12px 18px calc(var(--film, 5rem) + 28px); min-height: 84svh; } .is-phone .scr--film > .words > .lead { display: none; }
+.is-phone .scr--film[data-whole] > .words { display: none; }
+/* once the sheet has covered the picture, the name stays at the top. Not before: Chrome leaves a part of a canvas undrawn that lies beside something sticky */
+.is-phone .scr--film[data-far] > .scr__top { position: sticky; top: 0; z-index: 2; padding-bottom: 8px; }
+.is-phone .scr--film[data-state="live"] .key--specs { display: flex; }
+/* the strip */
+.is-phone .film { position: fixed; inset: auto 0 0; z-index: 10; display: flex; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); background: var(--plate); transition: translate .25s ease; }
+.film::-webkit-scrollbar, .shelf__row::-webkit-scrollbar { display: none; }
+.is-phone .scr--film[data-reading] .film { translate: 0 105%; visibility: hidden; transition: translate .25s ease, visibility 0s .25s; }
+.film__pic { flex: none; display: block; width: 60px; height: 60px; border-radius: 7px; overflow: hidden; background: var(--wash-2); }
+.film__pic img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.18; }
+.film__pic[aria-current] { box-shadow: 0 0 0 4px var(--hall); }
+:is([data-hall="5"]) .film__pic[aria-current] { box-shadow: 0 0 0 4px var(--ink); }
+.film__hall, .film__next { flex: none; display: flex; align-items: center; justify-content: center; gap: 2px 8px; height: 60px; padding: 0 12px; border-radius: 7px; font-weight: 700; font-size: 1rem; line-height: 1.1; text-decoration: none; text-align: center; }
+.film__hall { flex-direction: column; background: var(--wash-2); box-shadow: inset 0 0 0 2px var(--ink); } .film__hall .ic { width: 22px; height: 22px; } .film__hall[aria-current] { background: var(--ink); color: var(--wash); }
+.film__next { background: var(--hall); color: var(--hall-ink); } .film__next b { font: 900 2.4rem/1 var(--display); }
+/* on the picture: the hall and the light above, and below what there is to do with the object, if there is anything */
+.is-phone .scr--film .over { position: absolute; z-index: 3; inset-inline: 12px; display: flex; gap: 10px; pointer-events: none; } .over > * { pointer-events: auto; }
+.over--top { top: max(12px, env(safe-area-inset-top)); justify-content: space-between; align-items: flex-start; }
+.over--foot { bottom: max(12px, calc(var(--rest, 8.6rem) - var(--low) + 12px)); align-items: center; }
+.over--foot [data-act="closer"] { margin-inline-start: auto; min-width: 0; } .over--foot [data-act="back"] { flex: none; }
+.pill { appearance: none; border: 0; cursor: pointer; display: flex; align-items: center; gap: 8px; min-height: 48px; max-width: 100%; padding: 4px 15px 4px 12px; border-radius: 24px; background: var(--plate); color: var(--ink); box-shadow: 0 2px 10px rgba(0, 0, 0, .28); font-weight: 700; font-size: 1.0625rem; line-height: 1.1; text-align: start; touch-action: manipulation; }
+.pill .ic { width: 1.35rem; height: 1.35rem; }
+.pill--hall:not(.pill--leave) { border-radius: 9px; background: var(--hall); color: var(--hall-ink); padding-inline: 11px 12px; } .pill--hall b { font: 900 2.1rem/1 var(--display); } .pill--hall:not(.pill--leave) .ic { width: 1.1rem; height: 1.1rem; }
+.hint { padding: 8px 14px; border-radius: 20px; background: rgba(20, 23, 26, .78); color: #fff; font-weight: 600; font-size: 1rem; line-height: 1.1; pointer-events: none !important; }
+.is-phone .scr--film .view .chip:not([hidden]) { top: auto; bottom: max(12px, calc(var(--rest, 8.6rem) - var(--low) + 12px)); min-height: 48px; z-index: 4; } .is-phone .scr--film .view .chip--guide { inset-inline: 12px auto; }
+.scr--film:has(.chip--guide:not([hidden])) .over--foot [data-act="back"] { display: none; }
+.is-phone .tags { display: block; position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.tag { position: absolute; top: 0; left: 0; display: flex; align-items: center; height: 48px; white-space: nowrap; pointer-events: auto; text-decoration: none; }
+.tag span { padding: 7px 12px; border-radius: 18px; background: var(--plate); box-shadow: 0 2px 8px rgba(0, 0, 0, .28); font-weight: 700; font-size: 1rem; line-height: 1.1; }
+/* the whole window for the 3D glasses */
+.is-phone.is-full .scr--film :is(.film, .gist, .over, .tags) { display: none; } .is-phone.is-full .scr--film .corner { display: flex; }
+.is-phone.is-full .scr.scr--film { padding: 0; }
+/* with very large text the name alone stands under the picture */
+.is-phone.is-big .scr--film { --low: 4rem; } .is-phone.is-big .scr--film:not([data-reading], [data-open]) :is(.gist, .view__say:empty) { display: none; } .is-phone.is-big .scr--film .view__say { min-height: 0; }
+.is-phone.is-big .scr--film :is(.plate__title, .plate--long .plate__title) { font-size: 6.4vw; } .is-phone.is-big .scr--film :is(.read, .pill, .chip) { font-size: 5.4vw; padding-inline: 12px; } .is-big .film__hall { font-size: 16px; } .is-big .seek__shut { font-size: 5.4vw; padding-inline: 10px; } .is-big .seek .ic { display: none; } .is-big .seek input { font-size: 6vw; }
+.is-big .film__next span, .is-big .hint, .is-big .pill--hall:not(.pill--leave) > span, .is-big .over--top [data-act="light"] span, .is-big .over--foot .pill .ic { display: none; }
+/* all halls on one page */
+.seek { position: sticky; top: 0; z-index: 2; display: flex; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 12px 8px; background: var(--wash); }
+.seek .seek__box { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; margin: 0; padding: 0 12px; min-height: 50px; border: 2px solid var(--ink); border-radius: 10px; background: var(--plate); }
+.seek input { min-height: 48px; min-width: 0; padding: 0; border: 0; background: none; font-size: 1.125rem; outline-offset: 6px; }
+.seek__shut { appearance: none; cursor: pointer; flex: none; min-height: 50px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 10px; background: var(--plate); font-weight: 700; font-size: 1.0625rem; }
+.scr--list:has(.seek) { padding-bottom: 0; } .scr--list:has(.seek) > .dock { display: none; }
+.shelf { padding: 3px 0 5px; border-top: 1px solid var(--line); }
+.shelf__name { display: flex; align-items: center; gap: 9px; min-height: 48px; margin-block: -11px -9px; padding: 0 12px; font-weight: 800; text-decoration: none; }
+.shelf__name b { min-width: 1.6rem; padding: 0 4px; border-radius: 5px; background: var(--hall); color: var(--hall-ink); font: 900 1.5rem/1.6rem var(--display); text-align: center; }
+.shelf__row { display: flex; gap: 7px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding: 0 12px; }
+.shelf .film__pic { width: 54px; height: 54px; }
+.shelves__foot { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 10px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); } .shelves__foot .inline { display: inline-flex; align-items: center; text-decoration: none; }
+/* the other pages of a phone: one low row of keys */
+.is-phone .dock { padding-block: 7px calc(8px + env(safe-area-inset-bottom)); } .is-phone .dock .key { min-height: 3.5rem; } .is-phone .dock[data-rows="1"]:not([data-keys="1"]) .key { min-height: 4rem; gap: 2px; } .is-phone .dock[data-keys="1"] .key { min-height: 3.1rem; }
+.key[aria-disabled="true"] { opacity: .42; cursor: default; }
+
 /* ---------- an object in someone else's page ---------- */
 .embedded .scr--hall { margin: 0; max-width: none; padding: 0; height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
 .embedded .scr--hall :is(.scr__top, .words) { display: none; }

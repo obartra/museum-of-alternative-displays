@@ -2670,6 +2670,36 @@ msgid "Full screen"
 msgstr "全画面表示"
 
 #: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.read"
+msgid "Read"
+msgstr "読む"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.all"
+msgid "All halls"
+msgstr "すべての展示室"
+
+#: interface
+#. Title of a hall.
+msgctxt "ui.hall.whole"
+msgid "Whole hall"
+msgstr "展示室全体"
+
+#: interface
+#. Interface.
+msgctxt "ui.light.dark"
+msgid "Dark"
+msgstr "暗く"
+
+#: interface
+#. Interface.
+msgctxt "ui.light.light"
+msgid "Light"
+msgstr "明るく"
+
+#: interface
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
@@ -2680,12 +2710,6 @@ msgstr "これは静止画です。「3Dを開始」を押すと動きます。"
 msgctxt "ui.say.behind"
 msgid "You are looking at the back."
 msgstr "いま裏側を見ています。"
-
-#: interface
-#. One line under the picture of an object.
-msgctxt "ui.say.nearest"
-msgid "This is as close as you can get."
-msgstr "これ以上は近づけません。"
 
 #: interface
 #. One line under the picture of an object.
@@ -4093,15 +4117,15 @@ msgstr "機構そのものの発明者は記録に残っていません。記録
 
 #: hall-1/split-flap
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.split-flap.view.hall.label"
-msgid "Wait on the concourse"
-msgstr "コンコースで待つ"
+msgctxt "piece.split-flap.view.change.label"
+msgid "Change the whole board"
+msgstr "表示板をすべて変える"
 
 #: hall-1/split-flap
 #. Line shown while the visitor is at that place.
-msgctxt "piece.split-flap.view.hall.hint"
-msgid "People waiting learned to look up at the clatter. Here one leaf falls every second."
-msgstr "待っている人たちは、パタパタという音で顔を上げるようになりました。ここでは一秒に一枚、フラップが倒れます。"
+msgctxt "piece.split-flap.view.change.hint"
+msgid "Every drum turns one way only. So each flap runs on through the alphabet until its letter comes round."
+msgstr "どのドラムも一方向にしか回りません。そのため、どの札も自分の文字が来るまでアルファベットを順にめくります。"
 
 #: hall-1/split-flap
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4255,27 +4279,15 @@ msgstr "John VardalasがIEEEカナダのために執筆した技術史によれ�
 
 #: hall-1/flip-disc
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.flip-disc.view.night.label"
-msgid "Wait after dark"
-msgstr "暗くなってから待つ"
+msgctxt "piece.flip-disc.view.wave.label"
+msgid "Send a wave across"
+msgstr "波を送る"
 
 #: hall-1/flip-disc
 #. Line shown while the visitor is at that place.
-msgctxt "piece.flip-disc.view.night.hint"
-msgid "The discs still hold the time, but the board makes no light of its own, so after dark it cannot be read."
-msgstr "円板はまだ時刻を示していますが、表示機は自分では光らないので、暗くなると読めません。"
-
-#: hall-1/flip-disc
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.flip-disc.view.kerb.label"
-msgid "Wait at the stop"
-msgstr "停留所で待つ"
-
-#: hall-1/flip-disc
-#. Line shown while the visitor is at that place.
-msgctxt "piece.flip-disc.view.kerb.hint"
-msgid "As on the front of a bus. The board reflects daylight and makes none, and the bottom row fills a disc a second."
-msgstr "バスの正面にあるのと同じです。表示機は昼の光を反射するだけで、自分では光りません。いちばん下の段は、1秒ごとに円板が1枚ずつ裏返って埋まります。"
+msgctxt "piece.flip-disc.view.wave.hint"
+msgid "Each disc gets one short pulse, a moment after its neighbour. Then it stays as it is, with no current."
+msgstr "どの円盤も、となりより少し遅れて短いパルスを1回だけ受けます。そのあとは電流なしでそのままです。"
 
 #: hall-1/flip-disc
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4438,18 +4450,6 @@ msgstr "「部屋の反対側に立つ」を選び、横棒の下に時刻を示
 msgctxt "piece.water-curtain.people.1"
 msgid "Artist in Leipzig. He began bit.fall in 2001 with eight nozzles. The version shown in Paris in 2005 had 128 valves and spelled words taken from news websites."
 msgstr "ライプツィヒのアーティスト。2001年に8個のノズルで bit.fall を始めました。2005年にパリで展示した作品では、128個のバルブでニュースサイトから拾った言葉を表示しました。"
-
-#: hall-1/water-curtain
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.water-curtain.view.across.label"
-msgid "Stand across the room"
-msgstr "部屋の反対側に立つ"
-
-#: hall-1/water-curtain
-#. Line shown while the visitor is at that place.
-msgctxt "piece.water-curtain.view.across.hint"
-msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
-msgstr "落ちていく水滴から時刻を読み取ってください。水槽に近づくにつれて数字が縦に伸びる様子を見てください。"
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4849,18 +4849,6 @@ msgstr "タンジブル・メディア・グループを率いています。ピ
 
 #: hall-1/shape-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shape-display.view.table.label"
-msgid "Stand at the table"
-msgstr "テーブルの前に立つ"
-
-#: hall-1/shape-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shape-display.view.table.hint"
-msgid "The surface is the picture. A bump travels across the pins and carries the red ball with it."
-msgstr "表面そのものが映像です。盛り上がりがピンの上を横切り、赤い球を運びます。"
-
-#: hall-1/shape-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.shape-display.view.pins.label"
 msgid "Get down among the pins"
 msgstr "ピンの間まで下りる"
@@ -4975,15 +4963,15 @@ msgstr "暗くなると機体は見えなくなり、そのランプだけが残
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "野原に立つ"
+msgctxt "piece.drone-show.view.launch.label"
+msgid "Send one up"
+msgstr "1機を飛ばす"
 
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route."
-msgstr "待っている機体の後ろにしゃがんでください。暗くなると、町の上空に光の点が見えます。一つひとつが決められた経路を飛ぶドローンです。"
+msgctxt "piece.drone-show.view.launch.hint"
+msgid "Its lamp comes on, the propellers turn, and it rises. In a show hundreds do this together, each on a route of its own."
+msgstr "ランプがつき、プロペラが回り、機体が上がります。ショーでは数百機が同時に、それぞれ自分の経路を飛びます。"
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5107,27 +5095,15 @@ msgstr "IBMで実際に動く点字ディスプレイの開発に着手しまし
 
 #: hall-1/braille-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.braille-display.view.dark.label"
-msgid "Read in the dark"
-msgstr "暗闇で読む"
+msgctxt "piece.braille-display.view.read.label"
+msgid "Read along"
+msgstr "いっしょに読む"
 
 #: hall-1/braille-display
 #. Line shown while the visitor is at that place.
-msgctxt "piece.braille-display.view.dark.hint"
-msgid "Every light is off. A finger finds the same pins as before."
-msgstr "明かりはすべて消えています。指で触れると、明るいときと同じピンが分かります。"
-
-#: hall-1/braille-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.braille-display.view.touch.label"
-msgid "Run a finger along it"
-msgstr "指でなぞる"
-
-#: hall-1/braille-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.braille-display.view.touch.hint"
-msgid "What a fingertip meets: round pins, up or down, eight to a cell. The right-hand cells change every second."
-msgstr "指先に触れるのは、上下する丸いピンです。1セルに8本あります。右側のセルの表示は1秒ごとに変わります。"
+msgctxt "piece.braille-display.view.read.hint"
+msgid "Over each cell stands what its dots say. The sign # announces that numbers follow."
+msgstr "それぞれのマスの上に、その点が表す文字が出ます。記号「#」は、数字が続くことを知らせます。"
 
 #: hall-1/braille-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5324,8 +5300,8 @@ msgstr "映像を保持せず、絶えず描き直すので、ちらつく"
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "「正面に座る」ボタンを押してください。画面を下へ動いていく明るい帯は、ビームがたったいま線を描いたところです。モデルはこれを約75分の1の速さに落としています。それからモデルを回し、ネックの銅のコイルを横から見てください。このコイルがビームの向きを変えます。"
+msgid "The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "画面を下へ動いていく明るい帯は、ビームがたったいま線を描いたところです。モデルはこれを約75分の1の速さに落としています。それからモデルを回し、ネックの銅のコイルを横から見てください。このコイルがビームの向きを変えます。"
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -5383,15 +5359,15 @@ msgstr "IBMの技術者です。IBMパーソナルコンピュータについて
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cathode-ray-tube.view.seat.label"
-msgid "Sit in front"
-msgstr "正面に座る"
+msgctxt "piece.cathode-ray-tube.view.off.label"
+msgid "Switch it off"
+msgstr "スイッチを切る"
 
 #: hall-2/cathode-ray-tube
 #. Line shown while the visitor is at that place.
-msgctxt "piece.cathode-ray-tube.view.seat.hint"
-msgid "The band moving down the face is the raster, slowed about 75 times. One beam paints it line by line."
-msgstr "画面を下りていく帯は走査線の集まり（ラスター）です。ここでは約75分の1の速さに落としています。1本のビームが走査線を1本ずつ描きます。"
+msgctxt "piece.cathode-ray-tube.view.off.hint"
+msgid "The coils stop steering before the beam is gone. So the picture shrinks to a line, and then to a dot."
+msgstr "ビームが消えきる前に、コイルがビームを動かさなくなります。そのため画像は1本の線に、そして点に縮みます。"
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5623,15 +5599,15 @@ msgstr "ロサンゼルスのパッカード販売店主で、クロード・ネ
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.neon-sign.view.street.label"
-msgid "Stand across the street"
-msgstr "通りの向こう側に立つ"
+msgctxt "piece.neon-sign.view.strike.label"
+msgid "Switch it off and on"
+msgstr "消して、またつける"
 
 #: hall-2/neon-sign
 #. Line shown while the visitor is at that place.
-msgctxt "piece.neon-sign.view.street.hint"
-msgid "From here each tube reads as one even line of light. When the minute changes, the tubes switch one by one."
-msgstr "ここからだと管の一本一本が均一な光の線に見えます。分が変わると、管が1本ずつ点いたり消えたりします。"
+msgctxt "piece.neon-sign.view.strike.hint"
+msgid "The high voltage makes the gas conduct, and then it glows. An old tube can flicker before it settles."
+msgstr "高電圧で気体が電気を通すようになり、光りだします。古い管は、落ち着くまでちらつくことがあります。"
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5869,18 +5845,6 @@ msgstr "1982年の家庭用ゲーム機Vectrexには、ベクタースキャン�
 
 #: hall-2/vector-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.vector-display.view.seat.label"
-msgid "Sit at the console"
-msgstr "コンソールの前に座る"
-
-#: hall-2/vector-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.vector-display.view.seat.hint"
-msgid "The beam draws each stroke directly, like a pen. The trail behind the ball is phosphor still glowing."
-msgstr "ビームはペンのように、一画ずつ直接描きます。ボールの後ろの尾は、蛍光体の残光です。"
-
-#: hall-2/vector-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.vector-display.view.trace.label"
 msgid "Go close to the trace"
 msgstr "輝線に近づく"
@@ -6004,18 +5968,6 @@ msgstr "テクトロニクスで蓄積管を開発しました。"
 msgctxt "piece.storage-tube.people.2"
 msgid "Built the Memory Tube in the 1940s, the ancestor that Tektronix turned into a screen."
 msgstr "1940年代にメモリーチューブを作りました。テクトロニクスはこの管をもとに表示用の蓄積管を作りました。"
-
-#: hall-2/storage-tube
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.storage-tube.view.seat.label"
-msgid "Sit at the terminal"
-msgstr "端末の前に座る"
-
-#: hall-2/storage-tube
-#. Line shown while the visitor is at that place.
-msgctxt "piece.storage-tube.view.seat.hint"
-msgid "The plot is drawn once and stays lit, stored in the tube itself. The flash is the only way to erase it."
-msgstr "グラフは一度だけ描かれ、管そのものに蓄えられて光りつづけます。消す方法は、あの閃光だけです。"
 
 #: hall-2/storage-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -6505,18 +6457,6 @@ msgstr "日本の富士通で、カラーのプラズマパネルを実用化し
 
 #: hall-2/plasma-panel
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.plasma-panel.view.seat.label"
-msgid "Sit in front"
-msgstr "正面に座る"
-
-#: hall-2/plasma-panel
-#. Line shown while the visitor is at that place.
-msgctxt "piece.plasma-panel.view.seat.hint"
-msgid "A classroom terminal. Every orange dot is a small neon discharge. Infrared beams across the frame find a finger."
-msgstr "教室用の端末です。オレンジ色の点はどれも、小さなネオンの放電です。枠を横切る赤外線のビームが、指の位置をとらえます。"
-
-#: hall-2/plasma-panel
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.plasma-panel.view.dots.label"
 msgid "Go close to the dots"
 msgstr "ドットに近づく"
@@ -6793,18 +6733,6 @@ msgstr "クレスマンによれば、1911年に、巻き取った穿孔紙テ�
 
 #: hall-2/news-zipper
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.news-zipper.view.square.label"
-msgid "Stand in the square"
-msgstr "広場に立つ"
-
-#: hall-2/news-zipper
-#. Line shown while the visitor is at that place.
-msgctxt "piece.news-zipper.view.square.hint"
-msgid "The headline runs round the corner of the building. No lamp moves: only which lamps are lit."
-msgstr "見出しが建物の角を回ります。電球は動きません。変わるのは、どれが点いているかだけです。"
-
-#: hall-2/news-zipper
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.news-zipper.view.brushes.label"
 msgid "Go behind the band"
 msgstr "帯の裏に回る"
@@ -6904,18 +6832,6 @@ msgstr "分が変わるところか、コロンが点滅するところを見て
 msgctxt "piece.eggcrate.fact"
 msgid "An older lamp sign, the news strip that wrapped round the Times Tower in New York from 1928, had 14,800 bulbs. An operator set each headline by hand in thin letter slabs, and a chain pulled them across contacts that switched the lamps."
 msgstr "もっと古い電球式の表示に、1928年からニューヨークのタイムズタワーを取り巻いていたニュースの帯があります。電球は14,800個ありました。操作員が見出しを一つずつ、薄い文字の板を手で並べて組み、チェーンでその板を引いて接点の上を通すと、電球が点いたり消えたりしました。"
-
-#: hall-2/eggcrate
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eggcrate.view.below.label"
-msgid "Look up at the board"
-msgstr "表示板を見上げる"
-
-#: hall-2/eggcrate
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eggcrate.view.below.hint"
-msgid "A scoreboard as the crowd met it. The lamps do not snap on and off: they swell and die away."
-msgstr "観客が見ていたとおりの得点板です。電球はぱっとついたり消えたりせず、ふくらむように光り、しぼむように消えます。"
 
 #: hall-2/eggcrate
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7039,18 +6955,6 @@ msgstr "ラウンドは1907年に、ローセフは1920年代にロシアで、�
 
 #: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.led-display.view.below.label"
-msgid "Stand under it"
-msgstr "真下に立つ"
-
-#: hall-3/led-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.led-display.view.below.hint"
-msgid "Outdoor signs hang high. The shade over each row keeps the sun off the lamps and never hides them from below."
-msgstr "屋外の看板は高いところに掛かっています。段ごとのひさしは、ランプに日が当たるのを防ぎますが、下からの視線は遮りません。"
-
-#: hall-3/led-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.led-display.view.walk.label"
 msgid "Walk up to the sign"
 msgstr "看板に近づく"
@@ -7171,18 +7075,6 @@ msgstr "イーストマン・コダックで、二層の薄い有機層からな
 
 #: hall-3/oled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.oled.view.seat.label"
-msgid "Sit in a dark room"
-msgstr "暗い部屋に座る"
-
-#: hall-3/oled
-#. Line shown while the visitor is at that place.
-msgctxt "piece.oled.view.seat.hint"
-msgid "In the dark the black of the panel goes with the room, and only the colours are left."
-msgstr "暗いと、パネルの黒は部屋の暗さに溶けて、色だけが残ります。"
-
-#: hall-3/oled
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.oled.view.edge.label"
 msgid "Look along the edge"
 msgstr "縁に沿って見る"
@@ -7300,18 +7192,6 @@ msgstr "発明者は夫婦で、この考えは食卓での問いから始まり
 msgctxt "piece.microled.people.1"
 msgid "Physicists at Kansas State University. With their team they saw blue light from a gallium nitride microLED in August 1999, by their own account, and published it in 2000."
 msgstr "カンザス州立大学の物理学者。本人たちによれば、チームとともに1999年8月に窒化ガリウムのマイクロLEDから青い光を確認し、2000年に発表しました。"
-
-#: hall-3/microled
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.microled.view.wall.label"
-msgid "Stand back from the wall"
-msgstr "ビデオウォールから離れる"
-
-#: hall-3/microled
-#. Line shown while the visitor is at that place.
-msgctxt "piece.microled.view.wall.hint"
-msgid "Close up, the wall is tiles. From here the seams vanish, and the LEDs are too small to see."
-msgstr "近くで見るとビデオウォールがモジュールに分かれているのがわかります。ここからだと継ぎ目は消え、LEDは小さすぎて見えません。"
 
 #: hall-3/microled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7459,18 +7339,6 @@ msgstr "2014年に浙江大学で、液体を一層ずつ塗り重ねて量子�
 
 #: hall-3/quantum-dot
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.quantum-dot.view.screen.label"
-msgid "Look at the screen"
-msgstr "画面を見る"
-
-#: hall-3/quantum-dot
-#. Line shown while the visitor is at that place.
-msgctxt "piece.quantum-dot.view.screen.hint"
-msgid "Behind the enlarged pixel stands the screen it belongs to. Its red and green are blue light changed by dots."
-msgstr "拡大した画素の後ろに、元の画面があります。画面の赤と緑は、量子ドットが青い光を変換したものです。"
-
-#: hall-3/quantum-dot
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.quantum-dot.view.pixel.label"
 msgid "Go close to the pixel"
 msgstr "画素に近づく"
@@ -7588,18 +7456,6 @@ msgstr "フィンランドの物理学者。1974年に、原子を一層ずつ�
 msgctxt "piece.thin-film-el.people.2"
 msgid "Born in Seoul. At Bell Laboratories in 1968 he reported light from molecules of rare earth and transition metals set in compounds such as zinc sulphide, excited by the impact of electrons."
 msgstr "ソウル生まれ。1968年にベル研究所で、硫化亜鉛のような化合物の中に入れた希土類と遷移金属の分子が、電子の衝突で励起されて光を出すことを報告しました。"
-
-#: hall-3/thin-film-el
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.thin-film-el.view.side.label"
-msgid "Read it from the side"
-msgstr "横から読む"
-
-#: hall-3/thin-film-el
-#. Line shown while the visitor is at that place.
-msgctxt "piece.thin-film-el.view.side.hint"
-msgid "The film gives off its light right at the surface, so the figures stay clear far to one side."
-msgstr "膜は表面そのものから光を出すので、ずっと横からでも数字ははっきり見えます。"
 
 #: hall-3/thin-film-el
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8077,18 +7933,6 @@ msgstr "1939年11月に、スイス連邦工科大学チューリッヒ校でこ
 
 #: hall-4/eidophor
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "スクリーンを見る"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "観客が見たのはこれだけです。大ホールでもよく見えるほど明るいテレビの映像です。"
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.eidophor.view.oil.label"
 msgid "Go close to the oil"
 msgstr "油に近づく"
@@ -8272,18 +8116,6 @@ msgstr "1977年にバンガロールのラマン研究所で、分子が棒で�
 msgctxt "piece.liquid-crystal.people.5"
 msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
 msgstr "コンピューター歴史博物館によれば、1959年にベル研究所でMOSトランジスターを作り、1960年に発表しました。各セルの薄膜トランジスターも同じように働きます。アタラはポートサイド生まれ、カーンはソウル生まれです。"
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.front.label"
-msgid "Look straight on"
-msgstr "まっすぐ前から見る"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.front.hint"
-msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
-msgstr "正面から見ると、層が重なって一枚の画面になります。手すりのそばに立ったときのように横から見ると、層が別々に見えます。"
 
 #: hall-4/liquid-crystal
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8581,18 +8413,6 @@ msgstr "「前に座る」を選ぶと、画面は白く見えます。「フィ
 
 #: hall-4/hidden-lcd
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.hidden-lcd.view.front.label"
-msgid "Sit in front"
-msgstr "前に座る"
-
-#: hall-4/hidden-lcd
-#. Line shown while the visitor is at that place.
-msgctxt "piece.hidden-lcd.view.front.hint"
-msgid "The screen looks white. Through the turning filter the clock comes back, and at a quarter turn its colours reverse."
-msgstr "画面は白く見えます。回るフィルター越しに時計が戻り、四分の一回転で色が反転します。"
-
-#: hall-4/hidden-lcd
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.hidden-lcd.view.close.label"
 msgid "Look through the filter"
 msgstr "フィルター越しに見る"
@@ -8818,6 +8638,18 @@ msgstr "このチップを使った最初の製品は、プロジェクターで
 msgctxt "piece.micromirror.people.1"
 msgid "The National Inventors Hall of Fame says he invented the mirror chip at Texas Instruments in 1987, after a decade on analogue mirrors. A team he led from 1977 built it."
 msgstr "全米発明家殿堂は、アナログの鏡に十年取り組んだのち、彼が1987年にテキサス・インスツルメンツで鏡のチップを発明したとしています。1977年から彼が率いたチームが、それを作りました。"
+
+#: hall-4/micromirror
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.micromirror.view.follow.label"
+msgid "Follow the light"
+msgstr "光を追う"
+
+#: hall-4/micromirror
+#. Line shown while the visitor is at that place.
+msgctxt "piece.micromirror.view.follow.hint"
+msgid "Tipped one way, the mirror lights its dot on the screen. Tipped the other way, it sends the light to a black plate."
+msgstr "鏡が片側に傾くと、光はスクリーンへ向かいます。反対側に傾くと、光は黒い板へ向かい、その点は暗くなります。"
 
 #: hall-4/micromirror
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -9523,18 +9355,6 @@ msgstr "100件を超える特許を持つ、ディズニーのリサーチフェ
 
 #: hall-4/projection-mapping
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.projection-mapping.view.lens.label"
-msgid "Stand at the projector"
-msgstr "プロジェクターの横に立つ"
-
-#: hall-4/projection-mapping
-#. Line shown while the visitor is at that place.
-msgctxt "piece.projection-mapping.view.lens.hint"
-msgid "From the lens it is one flat picture, cut to fit. Each solid gets its own part, and the gaps between them get black."
-msgstr "レンズから見れば、形に合わせて切り抜いた一枚の平らな映像です。それぞれの立体に対応する部分だけが映り、立体のあいだのすきまは黒いままです。"
-
-#: hall-4/projection-mapping
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.projection-mapping.view.shapes.label"
 msgid "Go close to the shapes"
 msgstr "立体に近づく"
@@ -9871,27 +9691,15 @@ msgstr "2001年にベル研究所で、二人はプラスチックのシート�
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.electrophoretic-ink.view.night.label"
-msgid "Try to read at night"
-msgstr "夜に読んでみる"
+msgctxt "piece.electrophoretic-ink.view.turn.label"
+msgid "Turn the page"
+msgstr "ページをめくる"
 
 #: hall-5/electrophoretic-ink
 #. Line shown while the visitor is at that place.
-msgctxt "piece.electrophoretic-ink.view.night.hint"
-msgid "The page is still there, but with no light of its own it cannot be read."
-msgstr "ページはまだそこにありますが、ページ自体は光らないので読めません。"
-
-#: hall-5/electrophoretic-ink
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.electrophoretic-ink.view.read.label"
-msgid "Pick it up to read"
-msgstr "手に取って読む"
-
-#: hall-5/electrophoretic-ink
-#. Line shown while the visitor is at that place.
-msgctxt "piece.electrophoretic-ink.view.read.hint"
-msgid "It reads by room light, like print. Watch a page change: every capsule goes black, then white, then to the new page."
-msgstr "印刷物と同じく、部屋の光で読みます。ページが変わるところを見てください。すべてのカプセルが黒に、次に白に変わり、それから新しいページが現れます。"
+msgctxt "piece.electrophoretic-ink.view.turn.hint"
+msgid "Slowed down here: the page goes black, then white, and then shows the new text. The flash clears the old one."
+msgstr "ここではゆっくり見せます。ページは黒くなり、白くなり、それから新しいページが現れます。この点滅が前のページの残りを消します。"
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10012,18 +9820,6 @@ msgstr "同じしくみで色を出す甲虫がいます。2009年の研究は�
 msgctxt "piece.cholesteric-lcd.people.1"
 msgid "Made the reflective display that keeps its picture, at the Liquid Crystal Institute of Kent State University."
 msgstr "ケント州立大学液晶研究所で、表示を保ちつづける反射型のディスプレイを作りました。"
-
-#: hall-5/cholesteric-lcd
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cholesteric-lcd.view.slate.label"
-msgid "Lean over the tablet"
-msgstr "パッドをのぞき込む"
-
-#: hall-5/cholesteric-lcd
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cholesteric-lcd.view.slate.hint"
-msgid "Pressure flips the crystal to its reflecting state, and the stroke stays with no power. One pulse wipes the sheet."
-msgstr "押すと液晶が光を反射する状態に変わり、電力なしで線が残ります。電圧パルスを一回加えると、シート上の線がすべて消えます。"
 
 #: hall-5/cholesteric-lcd
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10657,6 +10453,18 @@ msgstr "同じ絵が町の上空に長さ200フィートで浮かび上がりま
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.light.label"
+msgid "Light the fuse"
+msgstr "導火線に火をつける"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.light.hint"
+msgid "The fire runs up the match and on from lance to lance. Two or three seconds later the whole picture burns."
+msgstr "火は導火線をのぼり、ランスからランスへ移ります。2、3秒後には絵の全体が燃えています。"
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "ランスに近づく"
@@ -10762,18 +10570,6 @@ msgstr "これを発明したとき、トーマスは、地球の資源を写し
 msgctxt "piece.illusion-transmitter.people.1"
 msgid "Majored in physics at Morgan State University, by Lemelson-MIT's account one of only two women in her class to do so. She joined NASA as a data analyst and patented the illusion transmitter."
 msgstr "モーガン州立大学で物理学を専攻しました。レメルソンMITによれば、同学年で物理学を専攻した女性は彼女を含めて二人だけでした。データ分析者としてNASAに入り、イリュージョン・トランスミッターの特許を取りました。"
-
-#: hall-6/illusion-transmitter
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.illusion-transmitter.view.front.label"
-msgid "Stand in front"
-msgstr "前に立つ"
-
-#: hall-6/illusion-transmitter
-#. Line shown while the visitor is at that place.
-msgctxt "piece.illusion-transmitter.view.front.hint"
-msgid "On the left a bulb seems to glow in an empty socket. On the right the same picture hangs in the air."
-msgstr "左では空のソケットで電球が光っているように見えます。右では同じ像が宙に浮かんでいます。"
 
 #: hall-6/illusion-transmitter
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10891,27 +10687,15 @@ msgstr "噴水や水の幕への投影は、もっと古くからあります。
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.fog-screen.view.projector.label"
-msgid "Stand by the projector"
-msgstr "プロジェクターの側に立つ"
+msgctxt "piece.fog-screen.view.hand.label"
+msgid "Put a hand through"
+msgstr "手を通す"
 
 #: hall-6/fog-screen
 #. Line shown while the visitor is at that place.
-msgctxt "piece.fog-screen.view.projector.hint"
-msgid "From the projector's side the fog sends little light back, so the picture is faint."
-msgstr "プロジェクターの側からだと霧はほとんど光を返さないので、像はかすかです。"
-
-#: hall-6/fog-screen
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.fog-screen.view.fog.label"
-msgid "Step up to the fog"
-msgstr "霧の前に立つ"
-
-#: hall-6/fog-screen
-#. Line shown while the visitor is at that place.
-msgctxt "piece.fog-screen.view.fog.hint"
-msgid "The picture hangs in falling fog, ragged by the time it reaches the floor. It is brightest facing the projector."
-msgstr "映像は落ちていく霧の中に浮かび、床に届くころには輪郭が乱れています。プロジェクターに向かって見ると、いちばん明るくなります。"
+msgctxt "piece.fog-screen.view.hand.hint"
+msgid "There is nothing to touch. The fog parts round the arm, and below it the picture is torn until the fog closes again."
+msgstr "触れるものは何もありません。霧は腕のまわりで分かれ、その下の画像は、霧がまた閉じるまで裂けたままです。"
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12178,18 +11962,6 @@ msgstr "1922年12月から、ニューヨークのセルウィン劇場で、目
 msgctxt "piece.stereo-glasses.people.4"
 msgid "Made sheet polarisers and showed films in polarised light in New York in 1936, by the account of a newspaper of that year."
 msgstr "その年の新聞によると、シート状の偏光板を作り、1936年にニューヨークで偏光による映画を上映しました。"
-
-#: hall-7/stereo-glasses
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.stereo-glasses.view.front.label"
-msgid "Sit in front"
-msgstr "前に座る"
-
-#: hall-7/stereo-glasses
-#. Line shown while the visitor is at that place.
-msgctxt "piece.stereo-glasses.view.front.hint"
-msgid "Every eight seconds the screen and the glasses change together: colour, then time, then polarised light."
-msgstr "8秒ごとに、画面とメガネがいっしょに切り替わります。色、時間、偏光の順です。"
 
 #: hall-7/stereo-glasses
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.

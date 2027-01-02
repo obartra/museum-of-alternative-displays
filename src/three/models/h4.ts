@@ -1,5 +1,5 @@
 import { BENCH, MIDDLE, plinthOf } from '../plinths';
-import { G, M, Swarm, creased, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
+import { played, G, M, Swarm, creased, pace, beam, halo, screen, spline, voxels, THREE, type Built, type P2, type V3 } from '../kit';
 import { realSize } from '../scale';
 import { under, under as seenUnder, underItself } from '../lens';
 import { breadboard, lens, screws, toggle, vents } from '../parts';
@@ -267,7 +267,7 @@ export function lcd(): Built {
   let stamp = -1;
   // its size: the picture of a panel of 24 inches
   return realSize(crafted({
-    root, views: { front: { at: [0, 1.1, 4.8], to: [0, 0.86, 0], fov: 34, play: 0.2 }, layers: { at: [1.5, 1.2, 0.3], to: [0.25, 0.86, -0.1], fov: 32 } }, inDark: 'glows', glow: 0xdde8ff, view: [38, 12], surface: final.canvas,
+    root, views: { layers: { at: [1.5, 1.2, 0.3], to: [0.25, 0.86, -0.1], fov: 32 } }, inDark: 'glows', glow: 0xdde8ff, view: [38, 12], surface: final.canvas,
     update: ({ t }) => {
       const n = now();
       if (n.s === stamp) return; stamp = n.s;
@@ -340,6 +340,36 @@ export function dmd(): Built {
   }
   const lifted = G.group(mirrors.mesh, works.mesh, weld(slice));
   lifted.position.set(0, 1.08, 0.05); lifted.rotation.x = 0.62;
+  let seconds = '', d = dots('00');
+  // One mirror by itself, in the gap between the two numerals: a lamp to one side, a screen over the mirrors, and a black plate that takes the
+  // light nobody is to see. The three stand where the mirror sends its light: twice the angle that it is tipped by
+  const ONE = Math.floor(ROWS / 2) * COLS + (COLS - 1) / 2, SIDE = new THREE.Vector3(-1, 0, 1).normalize(), ray = (a: number, r: number): V3 => [SIDE.x * Math.sin(a) * r, LIFT + Math.cos(a) * r, SIDE.z * Math.sin(a) * r];
+  const along = (a: number) => new THREE.Vector3(...ray(a, 1)).setY(Math.cos(a)).normalize(), straight = new THREE.Vector3(0, 1, 0), FAR = 0.74;
+  const shown = screen(13 * 24, 7 * 24), bench = G.group(), facing = (o: THREE.Object3D, a: number) => { o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), along(a).negate()); return o; };
+  const cloth = new THREE.Mesh(new THREE.PlaneGeometry(0.78, 0.42).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: shown.tex, side: THREE.DoubleSide, transparent: true, opacity: 0.93, toneMapped: false })); cloth.position.set(...ray(0, FAR));
+  const rim = frame(0.82, 0.46, 0.78, 0.42, 0.012, M.dark(), [0, 0, 0], 0.01, 0.002); rim.rotation.x = -Math.PI / 2; rim.position.set(...ray(0, FAR - 0.006));
+  const torch = facing(G.group(new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 28).rotateX(Math.PI / 2).translate(0, 0, -0.08), M.dark()), new THREE.Mesh(new THREE.CircleGeometry(0.036, 24).translate(0, 0, 0.001), M.glow(0xfff2d6, 2.4))), 0.42); torch.position.set(...ray(0.42, 0.72));
+  const sink = facing(G.group(G.box(0.17, 0.17, 0.02, M.black(), undefined, 0.004)), -0.84); for (let i = 0; i < 7; i++) sink.add(G.box(0.008, 0.16, 0.05, M.black(), [(i - 3) * 0.024, 0, 0.03], 0)); sink.position.set(...ray(-0.84, 0.6));
+  const shaft = (a: number, r: number) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, r, 4, 1, true).rotateY(Math.PI / 4).translate(0, r / 2, 0), new THREE.MeshBasicMaterial({ color: 0xffe2a6, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.quaternion.setFromUnitVectors(straight, along(a)); m.position.set(0, LIFT, 0); return m; };
+  const comes = shaft(0.42, 0.72), goes = shaft(0, FAR);
+  bench.add(cloth, rim, torch, sink, comes, goes); bench.traverse((q) => { q.userData.noShadow = true; }); bench.userData.noFit = bench.userData.moves = true; bench.visible = false; lifted.add(bench);
+  const follow = played('follow', 1e9); let drawn = '', lean = -0.21;
+  const light = (p: number, k: number): boolean => {
+    bench.visible = p >= 0;
+    if (p < 0) return false;
+    const on = p % 5 > 1.2 && p % 5 < 3.6, mark = `${seconds} ${on}`;
+    lean += ((on ? 0.21 : -0.21) - lean) * k;
+    // the light goes where the mirror sends it at this moment, also on its way from the one place to the other
+    goes.quaternion.setFromUnitVectors(straight, along(2 * lean - 0.42));
+    goes.scale.y = (0.56 + 0.18 * THREE.MathUtils.smoothstep(lean, -0.1, 0.18)) / FAR;
+    const fade = THREE.MathUtils.smoothstep(p, 0.2, 1); (comes.material as THREE.MeshBasicMaterial).opacity = 0.34 * fade; (goes.material as THREE.MeshBasicMaterial).opacity = 0.42 * fade;
+    if (mark !== drawn) {
+      drawn = mark; const g = shown.ctx; g.fillStyle = '#08090b'; g.fillRect(0, 0, 312, 168);
+      for (let i = 0; i < N; i++) { const c = i % COLS, r = Math.floor(i / COLS), own = i === ONE; if (own ? on : d.on(c - 1, r)) { g.fillStyle = own ? '#ffb02e' : '#f4f1e6'; g.fillRect(c * 24 + 1, r * 24 + 1, 22, 22); } else if (own) { g.strokeStyle = '#ffb02e'; g.lineWidth = 2; g.strokeRect(c * 24 + 3, r * 24 + 3, 18, 18); } }
+      shown.tex.needsUpdate = true;
+    }
+    return on;
+  };
   // the spot on the chip that the patch is taken from, marked by a small ring on the window
   fixed.push(new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.0045, 5, 24).rotateX(Math.PI / 2).translate(0, 0.207, 0), gold));
   root.add(lifted);
@@ -347,12 +377,11 @@ export function dmd(): Built {
   const chip = G.group(weld(...fixed), win), REAL = 0.0322 / 1.7;
   chip.scale.setScalar(REAL); 
   const eye = new THREE.Vector3();
-  let seconds = '', d = dots('00');
   let first = true;
   const pc = pace();
   // the mirrors of that chip stand 13.68 thousandths of a millimetre apart, and ours 0.13
   return seenUnder(crafted({
-    root, views: { chip: { at: [0.65 * REAL, 0.75 * REAL, 1.3 * REAL], to: [0, 0.15 * REAL, 0], fov: 32, play: 0.1 }, mirrors: { at: [0.6, 1.6, 1.1], to: [0, 1.1, 0.05], fov: 30 } }, inDark: 'vanishes', view: [16, 12],
+    root, views: { follow: { at: [1.5, 1.95, 1.72], to: [0.0, 1.4, 0.3], fov: 38, play: 0.25 }, chip: { at: [0.65 * REAL, 0.75 * REAL, 1.3 * REAL], to: [0, 0.15 * REAL, 0], fov: 32, play: 0.1 }, mirrors: { at: [0.6, 1.6, 1.1], to: [0, 1.1, 0.05], fov: 30 } }, inDark: 'vanishes', view: [16, 12],
     update: (env) => { const { camera } = env; pc.at(env.t);
       const digits = now().hhmmss.slice(6);
       if (digits !== seconds) { seconds = digits; d = dots(digits); }
@@ -360,11 +389,13 @@ export function dmd(): Built {
       // side it is the other mirrors that tip that way, and the numeral turns into its negative
       lifted.worldToLocal(eye.setFromMatrixPosition(camera.matrixWorld)).normalize();
       const side = THREE.MathUtils.smoothstep((eye.z - eye.x) * Math.SQRT1_2, -0.62, -0.22);
+      const p = follow(env), lit = light(p, first ? 1 : pc.k(0.09));
       for (let i = 0; i < N; i++) {
-        const on = d.on((i % COLS) - 1, Math.floor(i / COLS));
+        const own = p >= 0 && i === ONE, on = own ? lit : d.on((i % COLS) - 1, Math.floor(i / COLS));
         tilt[i] += ((on ? 0.21 : -0.21) - tilt[i]) * (first ? 1 : pc.k(0.3));
         const [x, z] = at(i);
-        mirrors.spin(i, x, 0, z, DIAG, tilt[i]);
+        mirrors.spin(i, x, 0, z, DIAG, own ? lean : tilt[i]);
+        if (own) { tilt[i] = lean; mirrors.tint(i, 1, 0.66, 0.16); continue; }
         // aluminium: it sends the light of the windows to the eye or it sends it elsewhere, with next to nothing in between
         const v = 0.22 + 0.78 * (on ? side : 1 - side);
         mirrors.tint(i, v, v, v * 1.08);
@@ -582,7 +613,7 @@ export function eidophor(): Built {
   root.add(rays([[[-0.78, 1.2, 0], [0, 1.2, 0], 0xffffff], [[0, 1.2, 0], [0, level(0, 0) + 0.003, 0], 0xffffff], [[0.04, level(0.04, 0) + 0.003, 0], [0.04, 2.16, 0], 0xcfe0ff], [[0.04, 2.16, 0], [1.08, 2.16, 0.12], 0xcfe0ff]], 0.006, 0.6));
   // its size is a likely one: the height of the cabinet
   return realSize(crafted({
-    root, views: { screen: { at: [0.25, 2.2, 1.25], to: [1.12, 2.16, 0.12], fov: 38, play: 0.1 }, oil: { at: [0.5, 0.85, 1.2], to: [0, 0.3, 0], fov: 30 } }, inDark: 'glows', glow: 0xdde8ff, view: [30, 8], surface: s.canvas,
+    root, views: { oil: { at: [0.5, 0.85, 1.2], to: [0, 0.3, 0], fov: 30 } }, inDark: 'glows', glow: 0xdde8ff, view: [30, 8], surface: s.canvas,
     update: ({ t, lights }) => {
       table.rotation.y = t * 0.25;
       s.ctx.fillStyle = '#000'; s.ctx.fillRect(0, 0, 320, 240);
@@ -914,7 +945,7 @@ export function projectionMapping(): Built {
   root.add(weld(...fixed, ...solids), weld(...lit), halo(0xfff6e6, 0.4, [gx, gy, gz], 0.5));
   // its size is a likely one: a head as large as a head
   return realSize(crafted({
-    root, views: { shapes: { at: [-0.45, 1, 1.45], to: [-0.3, 0.6, -0.4], fov: 34, play: 0.1 }, lens: { at: [0.1, 1.42, 2.2], to: [0.1, 0.75, -0.45], fov: 40, play: 0.12 } }, inDark: 'better', glow: 0x6a5f55, view: [-24, 14], surface: frame.canvas,
+    root, views: { shapes: { at: [-0.45, 1, 1.45], to: [-0.3, 0.6, -0.4], fov: 34, play: 0.1 }, }, inDark: 'better', glow: 0x6a5f55, view: [-24, 14], surface: frame.canvas,
     update: ({ t, lights }) => {
       const c = frame.ctx;
       // black wherever there is nothing to hit: the picture is cut to the outline of each solid
@@ -1032,7 +1063,6 @@ export function hiddenLcd(): Built {
   // its size is a likely one: the same
   return realSize(crafted({
     root, views: {
-      front: { at: [0, 1.05, 3.0], to: [0, 1.0, 0], fov: 34, play: 0.2 },
       close: { at: [0.1, 1.04, 1.1], to: [0, 1.02, 0], fov: 40, play: 0.1 },
     },
     inDark: 'glows', glow: 0xf4f6f6, view: [16, 4],

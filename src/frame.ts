@@ -44,7 +44,7 @@ export function screen(s: Screen): void {
 ${s.short ? s.rest ?? '' : ''}<nav class="dock" aria-label="${esc(t('key.row'))}">${s.keys.map(keyHtml).join('')}</nav>
 ${s.short ? '' : s.rest ?? ''}</main>`;
   sizes.disconnect(); laid = '';
-  for (const el of app.querySelectorAll('.dock, .scr__top')) sizes.observe(el);
+  for (const el of app.querySelectorAll('.dock, .scr__top, .film, .gist, .view__say')) sizes.observe(el);
   lay();
 }
 /** The name of a page for the browser tab. */
@@ -81,6 +81,8 @@ export function lay(): void {
   const dock = app.querySelector<HTMLElement>('.dock');
   // with the picture on the whole screen there is no row to be measured
   if (!dock || root.classList.contains('is-full')) return;
+  // nor where the strip of pictures has its place
+  if (!dock.getClientRects().length) { root.classList.toggle('is-big', innerWidth / parseFloat(getComputedStyle(root).fontSize) < 15); return measure(); }
   const text = parseFloat(getComputedStyle(root).fontSize);
   // text as large as this leaves a phone fifteen letters wide. Counted from the letters, so that it holds for a browser set to large text as well
   root.classList.toggle('is-low', innerWidth > innerHeight && innerHeight / text < 18);
@@ -108,6 +110,11 @@ let laid = '';
 /** The picture takes what the top and the row of keys leave of the window: how high the two are is measured whenever either changes. */
 const measure = (): void => {
   for (const [name, of] of [['--dock', '.dock'], ['--top', '.scr__top']] as const) { const el = app.querySelector<HTMLElement>(of); if (el) root.style.setProperty(name, `${el.offsetHeight}px`); }
+  // on a phone: how high the strip is, and what stands on the sheet over it until the visitor begins to read
+  const film = app.querySelector<HTMLElement>('.film'), main = film?.parentElement;
+  if (!film || !main || main.hasAttribute('data-reading') || root.classList.contains('is-full')) return;
+  const rest = ['.scr__top', '.gist', '.view__say'].reduce((sum, of) => sum + (main.querySelector<HTMLElement>(of)?.offsetHeight ?? 0), 0);
+  if (rest && film.offsetHeight) { root.style.setProperty('--film', `${film.offsetHeight}px`); root.style.setProperty('--rest', `${rest}px`); }
 };
 const sizes = new ResizeObserver(measure);
 let laying = 0;

@@ -71,29 +71,15 @@ export function comeUp(look: Look, back: number, fov: number): void {
   if (now > most) look.nudge(0, 0, most / now);
 }
 /**
- * The next of the object's own close-ups that is nearer than where the visitor is, the widest of them first. None
- * where the visitor is nearer than all of them already.
+ * The object's own close-ups, first the one where something happens and then the widest: what Look closer goes through, one after the other, and where it ends. Each
+ * was composed for the object, and says what there is to be seen. Nearer than that there is only a larger picture of the same.
  */
-export function nextNearer(id: string, look: Look): string | undefined {
-  const spots = objectOf(look);
-  const size = spots?.root.scale.x ?? 1, first = !look.inView && look.nearer, off = look.camera.position.distanceTo(look.target);
-  // in a small picture the whole object is already shown nearer than usual. None of its close-ups is passed over for that
-  const now = seen(look) * (first && off > first.dist * 0.97 ? Math.max(1, first.usual / off) : 1);
-  return viewsOf(id).filter((v) => v.kind === 'detail' && spots?.views?.[v.id]).map((v) => {
-    const s = spots!.views![v.id];
-    return { id: v.id, wide: spread(size * Math.hypot(...s.at.map((n, i) => n - s.to[i])), s.fov ?? 32) };
-  }).filter((v) => v.wide < now * 0.86).sort((a, b) => b.wide - a.wide)[0]?.id;
-}
-/** Whether the visitor has come clearly nearer already than the close-up they are at. Nearer still there is often nothing but an empty patch. */
-export function pastPlace(look: Look, view?: string): boolean {
-  const spots = objectOf(look), s = view ? spots?.views?.[view] : undefined;
-  return !!s && seen(look) < 0.8 * spread(spots!.root.scale.x * Math.hypot(...s.at.map((n, i) => n - s.to[i])), s.fov ?? 32);
-}
-/** Come nearer without going anywhere else. Says whether there was any nearer to come. */
-export function zoomIn(look: Look): boolean {
-  const was = seen(look);
-  look.nudge(0, 0, 0.68);
-  return seen(look) < was * 0.94;
+export function nextCloseUp(id: string, view?: string, look?: Look): string | undefined {
+  const spots = objectOf(look), wide = (v: string) => { const s = spots?.views?.[v]; return s ? spread(Math.hypot(...s.at.map((n, i) => n - s.to[i])), s.fov ?? 32) : 0; };
+  const all = viewsOf(id).filter((v) => v.kind === 'detail').map((v) => v.id).sort((a, b) => wide(b) - wide(a));
+  // one where something happens comes before those that only come nearer
+  const acts = (v: string) => (viewsOf(id).find((x) => x.id === v)?.acts ? 0 : 1); all.sort((a, b) => acts(a) - acts(b));
+  return all[view ? all.indexOf(view) + 1 : 0];
 }
 /** Go to one of the object's own places. The close-ups were composed for a wide picture: in a tall one stand a little further back. */
 export function goPlace(id: string, view: string, look: Look): void {

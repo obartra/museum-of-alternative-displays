@@ -32,6 +32,19 @@ export const pace = () => {
   };
 };
 
+/**
+ * For what happens at one of a piece's places: for how many seconds the visitor has been there, and -1 while they are not. After `again`
+ * seconds it begins once more. At 0 the piece has to be as it always is, since for whoever asked for no movement it stays at 0.
+ */
+export const played = (view: string, again: number) => {
+  let from = -1;
+  return (env: Env): number => {
+    if (env.view !== view) { from = -1; return -1; }
+    if (from < 0 || env.t < from || env.t - from > again) from = env.t;
+    return env.t - from;
+  };
+};
+
 /** How the piece behaves when the hall lights go off. `town`: it makes no light, and shows the lamps of the town outside. */
 export type InDark = 'glows' | 'vanishes' | 'better' | 'town';
 
@@ -99,8 +112,9 @@ export interface Built {
   /**
    * For what is shown otherwise to one who has stepped up to it, as the thing under a lens is: told when the visitor begins to step
    * up, and when they begin to step back. Where it is looked at from follows from it (`view`, `zoom`, `aimLift`).
+   * `secs` is how long the way there takes: what moves on the way takes its time from it.
    */
-  approach?: (near: boolean) => void;
+  approach?: (near: boolean, secs?: number) => void;
   /** For what has pictures of its own to draw before the picture it is seen in. In a room it is told so just before each; elsewhere it has to see to it when it is drawn itself. */
   before?: (renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) => void;
   /** How near the visitor may come, as a share of where they first stand. 0.4 unless a small thing asks for less. */

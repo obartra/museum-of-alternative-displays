@@ -71,7 +71,7 @@ export class Look {
 
   /** Hear the hand on the canvas, or leave the canvas to someone else. One canvas shows the hall and the room of a single piece in turn. */
   listen(on: boolean): void {
-    if (!this.asItStands) this.piece?.approach?.(on);
+    if (!this.asItStands) this.piece?.approach?.(on, this.secs);
     const c = this.controls;
     if (!c || !this.canvas || on === c.enabled) return;
     c.enabled = on;
@@ -89,13 +89,15 @@ export class Look {
   private still = new THREE.Vector3();
   /** The piece is shown as it stands there, and nobody steps up to it: for still pictures. */
   asItStands = false;
+  /** How many seconds the visitor takes to come to the piece that is taken next. */
+  secs = 0.85;
 
   /** Turn to another piece, or to none, and stand where the whole of it is seen. */
   take(b: Built | undefined): void {
     if (this.piece !== b) this.piece?.approach?.(false);
     this.piece = b;
     if (!b) return;
-    b.approach?.(!this.asItStands);
+    b.approach?.(!this.asItStands, this.secs);
     this.home = { az: b.view?.[0] ?? 28, el: b.view?.[1] ?? 13, dist: 5.1 / (b.zoom ?? 1) };
     this.dragged = false;
     this.goHome();
@@ -175,15 +177,12 @@ export class Look {
     }
   }
 
-  goHome(): void { this.nearer = undefined; this.place(this.home.az, this.home.el, this.home.dist); }
-  /** How far off the visitor would stand in a large picture, and where `fill` has put them instead. */
-  nearer?: { usual: number; dist: number };
+  goHome(): void { this.place(this.home.az, this.home.el, this.home.dist); }
   /**
    * In a small picture, as on a phone, the usual place leaves an object no larger than a thumb. There the look comes in until
    * the object takes most of the picture, as it stands and from every side it can be turned to. It never goes further off.
    */
   fill(): void {
-    this.nearer = undefined;
     // through a lens one comes to the enlarged model by itself, which is shown as large as it should be
     if (!this.piece || this.piece.approach || !this.controls || this.eyeAt) return;
     this.release();
@@ -212,7 +211,6 @@ export class Look {
     c.y -= d * up * low;
     this.target.copy(c); this.camera.position.setFromSpherical(off.set(d, off.phi, off.theta)).add(c);
     this.controls.update(); this.onMove?.();
-    this.nearer = { usual: far, dist: d };
   }
   /** Straight on and closer, to read the lit surface. */
   goFront(): void { this.place(0, 4, this.home.dist * 0.78); }

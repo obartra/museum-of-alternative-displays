@@ -2667,6 +2667,36 @@ msgid "Full screen"
 msgstr "Pełny ekran"
 
 #: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.read"
+msgid "Read"
+msgstr "Czytaj"
+
+#: interface
+#. Word on a key. Short, and it says what happens when it is pressed.
+msgctxt "ui.key.all"
+msgid "All halls"
+msgstr "Wszystkie sale"
+
+#: interface
+#. Title of a hall.
+msgctxt "ui.hall.whole"
+msgid "Whole hall"
+msgstr "Cała sala"
+
+#: interface
+#. Interface.
+msgctxt "ui.light.dark"
+msgid "Dark"
+msgstr "Ciemno"
+
+#: interface
+#. Interface.
+msgctxt "ui.light.light"
+msgid "Light"
+msgstr "Jasno"
+
+#: interface
 #. One line under the picture of an object.
 msgctxt "ui.say.still"
 msgid "This is a still picture. Press Start 3D to see it move."
@@ -2677,12 +2707,6 @@ msgstr "To nieruchomy obraz. Naciśnij „Uruchom 3D”, aby zobaczyć, jak się
 msgctxt "ui.say.behind"
 msgid "You are looking at the back."
 msgstr "Widzisz tył."
-
-#: interface
-#. One line under the picture of an object.
-msgctxt "ui.say.nearest"
-msgid "This is as close as you can get."
-msgstr "Bliżej już się nie da."
 
 #: interface
 #. One line under the picture of an object.
@@ -4090,15 +4114,15 @@ msgstr "Źródła nie podają, kto wynalazł sam mechanizm. Najwcześniejsza udo
 
 #: hall-1/split-flap
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.split-flap.view.hall.label"
-msgid "Wait on the concourse"
-msgstr "Zaczekaj w hali dworca"
+msgctxt "piece.split-flap.view.change.label"
+msgid "Change the whole board"
+msgstr "Zmień całą tablicę"
 
 #: hall-1/split-flap
 #. Line shown while the visitor is at that place.
-msgctxt "piece.split-flap.view.hall.hint"
-msgid "People waiting learned to look up at the clatter. Here one leaf falls every second."
-msgstr "Czekający ludzie nauczyli się podnosić wzrok na terkot. Tu co sekundę opada jedna klapka."
+msgctxt "piece.split-flap.view.change.hint"
+msgid "Every drum turns one way only. So each flap runs on through the alphabet until its letter comes round."
+msgstr "Każdy bęben obraca się tylko w jedną stronę. Dlatego każda klapka przechodzi przez alfabet, aż pojawi się jej litera."
 
 #: hall-1/split-flap
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4252,27 +4276,15 @@ msgstr "Opracował wyświetlacz z obrotowymi krążkami w Ferranti-Packard w Kan
 
 #: hall-1/flip-disc
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.flip-disc.view.night.label"
-msgid "Wait after dark"
-msgstr "Zaczekaj po zmroku"
+msgctxt "piece.flip-disc.view.wave.label"
+msgid "Send a wave across"
+msgstr "Wyślij falę"
 
 #: hall-1/flip-disc
 #. Line shown while the visitor is at that place.
-msgctxt "piece.flip-disc.view.night.hint"
-msgid "The discs still hold the time, but the board makes no light of its own, so after dark it cannot be read."
-msgstr "Krążki nadal pokazują godzinę, ale tablica nie daje własnego światła, więc po zmroku nie da się jej odczytać."
-
-#: hall-1/flip-disc
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.flip-disc.view.kerb.label"
-msgid "Wait at the stop"
-msgstr "Zaczekaj na przystanku"
-
-#: hall-1/flip-disc
-#. Line shown while the visitor is at that place.
-msgctxt "piece.flip-disc.view.kerb.hint"
-msgid "As on the front of a bus. The board reflects daylight and makes none, and the bottom row fills a disc a second."
-msgstr "Jak z przodu autobusu. Tablica odbija światło dzienne i sama go nie wytwarza, a w dolnym rzędzie co sekundę odwraca się kolejny krążek."
+msgctxt "piece.flip-disc.view.wave.hint"
+msgid "Each disc gets one short pulse, a moment after its neighbour. Then it stays as it is, with no current."
+msgstr "Każdy krążek dostaje jeden krótki impuls, chwilę po sąsiedzie. Potem zostaje tak, jak jest, bez prądu."
 
 #: hall-1/flip-disc
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4435,18 +4447,6 @@ msgstr "Stań na drugim końcu sali i patrz, jak pod belką krople układają si
 msgctxt "piece.water-curtain.people.1"
 msgid "Artist in Leipzig. He began bit.fall in 2001 with eight nozzles. The version shown in Paris in 2005 had 128 valves and spelled words taken from news websites."
 msgstr "Artysta z Lipska. W 2001 roku rozpoczął pracę nad bit.fall od ośmiu dysz. Wersja pokazana w Paryżu w 2005 miała 128 zaworów i wyświetlała słowa wzięte z serwisów informacyjnych."
-
-#: hall-1/water-curtain
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.water-curtain.view.across.label"
-msgid "Stand across the room"
-msgstr "Stań na drugim końcu sali"
-
-#: hall-1/water-curtain
-#. Line shown while the visitor is at that place.
-msgctxt "piece.water-curtain.view.across.hint"
-msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
-msgstr "Odczytaj godzinę ze spadających kropli. Zobacz, jak cyfry się wydłużają, gdy zbliżają się do basenu."
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4846,18 +4846,6 @@ msgstr "Kieruje Tangible Media Group, w której powstały stoły z trzpieniami R
 
 #: hall-1/shape-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shape-display.view.table.label"
-msgid "Stand at the table"
-msgstr "Stań przy stole"
-
-#: hall-1/shape-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shape-display.view.table.hint"
-msgid "The surface is the picture. A bump travels across the pins and carries the red ball with it."
-msgstr "Powierzchnia jest obrazem. Wybrzuszenie wędruje po trzpieniach i niesie ze sobą czerwoną kulę."
-
-#: hall-1/shape-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.shape-display.view.pins.label"
 msgid "Get down among the pins"
 msgstr "Zejdź między trzpienie"
@@ -4972,15 +4960,15 @@ msgstr "Po zmroku maszyny znikają i zostają tylko ich światła, które rysuj�
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "Stań na polu"
+msgctxt "piece.drone-show.view.launch.label"
+msgid "Send one up"
+msgstr "Wyślij jednego w górę"
 
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route."
-msgstr "Kucnij za czekającymi maszynami. Po zmroku każdy punkt światła nad miastem to maszyna latająca na własnej zaplanowanej trasie."
+msgctxt "piece.drone-show.view.launch.hint"
+msgid "Its lamp comes on, the propellers turn, and it rises. In a show hundreds do this together, each on a route of its own."
+msgstr "Zapala się lampa, śmigła ruszają i dron się wznosi. W pokazie robią to setki naraz, każdy własną trasą."
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5104,27 +5092,15 @@ msgstr "Rozpoczął w IBM prace nad działającym monitorem brajlowskim. To najw
 
 #: hall-1/braille-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.braille-display.view.dark.label"
-msgid "Read in the dark"
-msgstr "Czytaj w ciemności"
+msgctxt "piece.braille-display.view.read.label"
+msgid "Read along"
+msgstr "Czytaj krok po kroku"
 
 #: hall-1/braille-display
 #. Line shown while the visitor is at that place.
-msgctxt "piece.braille-display.view.dark.hint"
-msgid "Every light is off. A finger finds the same pins as before."
-msgstr "Wszystkie światła są zgaszone. Pod palcem czujesz te same trzpienie co przedtem."
-
-#: hall-1/braille-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.braille-display.view.touch.label"
-msgid "Run a finger along it"
-msgstr "Przesuń po nim palcem"
-
-#: hall-1/braille-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.braille-display.view.touch.hint"
-msgid "What a fingertip meets: round pins, up or down, eight to a cell. The right-hand cells change every second."
-msgstr "Pod opuszkiem palca czujesz podniesione lub opuszczone okrągłe trzpienie, po osiem w każdej komórce. Komórki po prawej zmieniają się co sekundę."
+msgctxt "piece.braille-display.view.read.hint"
+msgid "Over each cell stands what its dots say. The sign # announces that numbers follow."
+msgstr "Nad każdą komórką widać, co mówią jej punkty. Znak # zapowiada, że dalej są cyfry."
 
 #: hall-1/braille-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5321,8 +5297,8 @@ msgstr "Nie utrzymuje obrazu i musi go stale odświeżać, przez co obraz migocz
 #: hall-2/cathode-ray-tube
 #. What to look for in the 3D model. Where it names a button, use the words you gave that button.
 msgctxt "piece.cathode-ray-tube.look"
-msgid "Press the Sit in front button. The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
-msgstr "Naciśnij przycisk „Usiądź przed ekranem”. Jasny pas, który przesuwa się w dół ekranu, to miejsce, gdzie wiązka właśnie narysowała swoje linie. W modelu ruch wiązki spowolniono około 75 razy. Potem obróć model i spójrz z boku na miedziane cewki na szyjce, które sterują wiązką."
+msgid "The bright band that moves down the screen is where the beam has just drawn its lines. The model slows this about 75 times. Then turn the model and look from the side at the copper coils on the neck, which steer the beam."
+msgstr "Jasny pas, który przesuwa się w dół ekranu, to miejsce, gdzie wiązka właśnie narysowała swoje linie. W modelu ruch wiązki spowolniono około 75 razy. Potem obróć model i spójrz z boku na miedziane cewki na szyjce, które sterują wiązką."
 
 #: hall-2/cathode-ray-tube
 #. A short story about the piece, under the heading Worth knowing.
@@ -5380,15 +5356,15 @@ msgstr "Inżynier w IBM. Dwa z jego trzech patentów dotyczących komputera osob
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cathode-ray-tube.view.seat.label"
-msgid "Sit in front"
-msgstr "Usiądź przed ekranem"
+msgctxt "piece.cathode-ray-tube.view.off.label"
+msgid "Switch it off"
+msgstr "Wyłącz go"
 
 #: hall-2/cathode-ray-tube
 #. Line shown while the visitor is at that place.
-msgctxt "piece.cathode-ray-tube.view.seat.hint"
-msgid "The band moving down the face is the raster, slowed about 75 times. One beam paints it line by line."
-msgstr "Pas przesuwający się w dół ekranu to raster, zwolniony około 75 razy. Jedna wiązka maluje go linia po linii."
+msgctxt "piece.cathode-ray-tube.view.off.hint"
+msgid "The coils stop steering before the beam is gone. So the picture shrinks to a line, and then to a dot."
+msgstr "Cewki przestają sterować wiązką, zanim ona zgaśnie. Dlatego obraz kurczy się do linii, a potem do punktu."
 
 #: hall-2/cathode-ray-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5620,15 +5596,15 @@ msgstr "Sprzedawca Packardów w Los Angeles, który kupił dwa neony od Claude N
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.neon-sign.view.street.label"
-msgid "Stand across the street"
-msgstr "Przejdź na drugą stronę"
+msgctxt "piece.neon-sign.view.strike.label"
+msgid "Switch it off and on"
+msgstr "Wyłącz i włącz"
 
 #: hall-2/neon-sign
 #. Line shown while the visitor is at that place.
-msgctxt "piece.neon-sign.view.street.hint"
-msgid "From here each tube reads as one even line of light. When the minute changes, the tubes switch one by one."
-msgstr "Stąd każda rura wygląda jak jedna równomiernie świecąca linia. Gdy zmienia się minuta, rury kolejno zapalają się i gasną."
+msgctxt "piece.neon-sign.view.strike.hint"
+msgid "The high voltage makes the gas conduct, and then it glows. An old tube can flicker before it settles."
+msgstr "Wysokie napięcie sprawia, że gaz przewodzi prąd i zaczyna świecić. Stara rura może migotać, zanim się uspokoi."
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5866,18 +5842,6 @@ msgstr "Domowa konsola Vectrex z 1982 roku miała wbudowaną lampę wektorową. 
 
 #: hall-2/vector-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.vector-display.view.seat.label"
-msgid "Sit at the console"
-msgstr "Usiądź przy konsoli"
-
-#: hall-2/vector-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.vector-display.view.seat.hint"
-msgid "The beam draws each stroke directly, like a pen. The trail behind the ball is phosphor still glowing."
-msgstr "Wiązka rysuje każdą kreskę bezpośrednio, jak pióro. Ślad za piłką to wciąż świecący luminofor."
-
-#: hall-2/vector-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.vector-display.view.trace.label"
 msgid "Go close to the trace"
 msgstr "Podejdź do śladu"
@@ -6001,18 +5965,6 @@ msgstr "Opracował lampę pamięciową w firmie Tektronix."
 msgctxt "piece.storage-tube.people.2"
 msgid "Built the Memory Tube in the 1940s, the ancestor that Tektronix turned into a screen."
 msgstr "W latach 40. XX wieku zbudował lampę Memory Tube, pierwowzór ekranu opracowanego później na jej podstawie przez firmę Tektronix."
-
-#: hall-2/storage-tube
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.storage-tube.view.seat.label"
-msgid "Sit at the terminal"
-msgstr "Usiądź przy terminalu"
-
-#: hall-2/storage-tube
-#. Line shown while the visitor is at that place.
-msgctxt "piece.storage-tube.view.seat.hint"
-msgid "The plot is drawn once and stays lit, stored in the tube itself. The flash is the only way to erase it."
-msgstr "Wykres rysuje się raz i świeci dalej, przechowywany w samej lampie. Błysk to jedyny sposób, by go skasować."
 
 #: hall-2/storage-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -6502,18 +6454,6 @@ msgstr "Kierował zespołem japońskiej firmy Fujitsu, który przystosował kolo
 
 #: hall-2/plasma-panel
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.plasma-panel.view.seat.label"
-msgid "Sit in front"
-msgstr "Usiądź przed ekranem"
-
-#: hall-2/plasma-panel
-#. Line shown while the visitor is at that place.
-msgctxt "piece.plasma-panel.view.seat.hint"
-msgid "A classroom terminal. Every orange dot is a small neon discharge. Infrared beams across the frame find a finger."
-msgstr "Terminal dydaktyczny. Każdy pomarańczowy punkt to małe wyładowanie w neonie. Wiązki podczerwieni biegnące między krawędziami ramki pozwalają wykryć położenie palca."
-
-#: hall-2/plasma-panel
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.plasma-panel.view.dots.label"
 msgid "Go close to the dots"
 msgstr "Podejdź do punktów"
@@ -6790,18 +6730,6 @@ msgstr "Jak pisze Cressman, w 1911 roku zbudował pierwszy motograf, czyli rucho
 
 #: hall-2/news-zipper
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.news-zipper.view.square.label"
-msgid "Stand in the square"
-msgstr "Stań na placu"
-
-#: hall-2/news-zipper
-#. Line shown while the visitor is at that place.
-msgctxt "piece.news-zipper.view.square.hint"
-msgid "The headline runs round the corner of the building. No lamp moves: only which lamps are lit."
-msgstr "Nagłówek skręca za róg budynku. Żadna żarówka się nie rusza: zmienia się tylko to, które się palą."
-
-#: hall-2/news-zipper
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.news-zipper.view.brushes.label"
 msgid "Go behind the band"
 msgstr "Przejdź za pas"
@@ -6901,18 +6829,6 @@ msgstr "Popatrz, jak zmienia się minuta albo jak mruga dwukropek. Żarówki nie
 msgctxt "piece.eggcrate.fact"
 msgid "An older lamp sign, the news strip that wrapped round the Times Tower in New York from 1928, had 14,800 bulbs. An operator set each headline by hand in thin letter slabs, and a chain pulled them across contacts that switched the lamps."
 msgstr "Starszy znak z żarówek, pasek wiadomości, który od 1928 roku opasywał Times Tower w Nowym Jorku, miał 14 800 żarówek. Operator składał każdy nagłówek ręcznie z cienkich płytek z literami, a łańcuch przeciągał je po stykach, które włączały lampy."
-
-#: hall-2/eggcrate
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eggcrate.view.below.label"
-msgid "Look up at the board"
-msgstr "Spójrz w górę na tablicę"
-
-#: hall-2/eggcrate
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eggcrate.view.below.hint"
-msgid "A scoreboard as the crowd met it. The lamps do not snap on and off: they swell and die away."
-msgstr "Tak wyglądała tablica wyników z perspektywy widzów. Żarówki nie zapalają się i nie gasną natychmiast. Stopniowo się rozjaśniają i przygasają."
 
 #: hall-2/eggcrate
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7036,18 +6952,6 @@ msgstr "Widzieli, jak węglik krzemu świeci pod wpływem prądu, Round w 1907 r
 
 #: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.led-display.view.below.label"
-msgid "Stand under it"
-msgstr "Stań pod spodem"
-
-#: hall-3/led-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.led-display.view.below.hint"
-msgid "Outdoor signs hang high. The shade over each row keeps the sun off the lamps and never hides them from below."
-msgstr "Tablice zewnętrzne wiszą wysoko. Daszek nad każdym rzędem osłania diody przed słońcem, a od dołu nigdy ich nie zasłania."
-
-#: hall-3/led-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.led-display.view.walk.label"
 msgid "Walk up to the sign"
 msgstr "Podejdź do tablicy"
@@ -7168,18 +7072,6 @@ msgstr "W Eastman Kodak zbudowali diodę z dwóch cienkich warstw organicznych. 
 
 #: hall-3/oled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.oled.view.seat.label"
-msgid "Sit in a dark room"
-msgstr "Usiądź w ciemnej sali"
-
-#: hall-3/oled
-#. Line shown while the visitor is at that place.
-msgctxt "piece.oled.view.seat.hint"
-msgid "In the dark the black of the panel goes with the room, and only the colours are left."
-msgstr "Czerń panelu zlewa się z mrokiem sali i zostają tylko kolory."
-
-#: hall-3/oled
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.oled.view.edge.label"
 msgid "Look along the edge"
 msgstr "Spójrz wzdłuż krawędzi"
@@ -7297,18 +7189,6 @@ msgstr "Wynalazcy są małżeństwem, a pomysł zaczął się od pytania przy ic
 msgctxt "piece.microled.people.1"
 msgid "Physicists at Kansas State University. With their team they saw blue light from a gallium nitride microLED in August 1999, by their own account, and published it in 2000."
 msgstr "Fizycy z Uniwersytetu Stanowego Kansas. Według ich własnej relacji w sierpniu 1999 roku wraz ze swoim zespołem zobaczyli niebieskie światło z diody microLED z azotku galu, a w 2000 roku opublikowali ten wynik."
-
-#: hall-3/microled
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.microled.view.wall.label"
-msgid "Stand back from the wall"
-msgstr "Odsuń się od ściany"
-
-#: hall-3/microled
-#. Line shown while the visitor is at that place.
-msgctxt "piece.microled.view.wall.hint"
-msgid "Close up, the wall is tiles. From here the seams vanish, and the LEDs are too small to see."
-msgstr "Z bliska widać, że ściana składa się z modułów. Stąd nie widać już łączeń, a diody LED są za małe, by je zobaczyć."
 
 #: hall-3/microled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7456,18 +7336,6 @@ msgstr "Na Uniwersytecie Zhejiang w 2014 roku zbudowali z cieczy, warstwa po war
 
 #: hall-3/quantum-dot
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.quantum-dot.view.screen.label"
-msgid "Look at the screen"
-msgstr "Spójrz na ekran"
-
-#: hall-3/quantum-dot
-#. Line shown while the visitor is at that place.
-msgctxt "piece.quantum-dot.view.screen.hint"
-msgid "Behind the enlarged pixel stands the screen it belongs to. Its red and green are blue light changed by dots."
-msgstr "Za powiększonym pikselem stoi ekran, do którego należy. Jego czerwień i zieleń to niebieskie światło zmienione przez kropki."
-
-#: hall-3/quantum-dot
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.quantum-dot.view.pixel.label"
 msgid "Go close to the pixel"
 msgstr "Podejdź do piksela"
@@ -7585,18 +7453,6 @@ msgstr "Fiński fizyk. W 1974 roku złożył wniosek o patent na metodę osadzan
 msgctxt "piece.thin-film-el.people.2"
 msgid "Born in Seoul. At Bell Laboratories in 1968 he reported light from molecules of rare earth and transition metals set in compounds such as zinc sulphide, excited by the impact of electrons."
 msgstr "Urodzony w Seulu. W 1968 roku w Bell Laboratories opisał emisję światła przez cząsteczki metali ziem rzadkich i metali przejściowych umieszczone w związkach takich jak siarczek cynku i wzbudzone uderzeniami elektronów."
-
-#: hall-3/thin-film-el
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.thin-film-el.view.side.label"
-msgid "Read it from the side"
-msgstr "Czytaj z boku"
-
-#: hall-3/thin-film-el
-#. Line shown while the visitor is at that place.
-msgctxt "piece.thin-film-el.view.side.hint"
-msgid "The film gives off its light right at the surface, so the figures stay clear far to one side."
-msgstr "Warstwa świeci tuż przy powierzchni, więc cyfry są wyraźne nawet daleko z boku."
 
 #: hall-3/thin-film-el
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8074,18 +7930,6 @@ msgstr "W listopadzie 1939 roku w ETH w Zurychu złożył wniosek patentowy na p
 
 #: hall-4/eidophor
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "Patrz na ekran"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "Widzowie widzieli tylko to: obraz telewizyjny dość jasny na dużą salę."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.eidophor.view.oil.label"
 msgid "Go close to the oil"
 msgstr "Podejdź blisko do oleju"
@@ -8269,18 +8113,6 @@ msgstr "W 1977 roku w Raman Research Institute w Bangalurze odkryli ciekłe krys
 msgctxt "piece.liquid-crystal.people.5"
 msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
 msgstr "Według Computer History Museum zbudowali w 1959 roku w Bell Laboratories tranzystor MOS, a o wynalazku poinformowali w 1960 roku. Cienkowarstwowy tranzystor każdej komórki działa na tej samej zasadzie. Atalla urodził się w Port Saidzie, Kahng w Seulu."
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.front.label"
-msgid "Look straight on"
-msgstr "Spójrz wprost"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.front.hint"
-msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
-msgstr "Z przodu warstwy układają się w jeden ekran. Gdy patrzysz z boku, na przykład przy barierce, widzisz każdą warstwę osobno."
 
 #: hall-4/liquid-crystal
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8578,18 +8410,6 @@ msgstr "Usiądź z przodu: ekran jest biały. Spójrz przez filtr na stojaku, a 
 
 #: hall-4/hidden-lcd
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.hidden-lcd.view.front.label"
-msgid "Sit in front"
-msgstr "Usiądź z przodu"
-
-#: hall-4/hidden-lcd
-#. Line shown while the visitor is at that place.
-msgctxt "piece.hidden-lcd.view.front.hint"
-msgid "The screen looks white. Through the turning filter the clock comes back, and at a quarter turn its colours reverse."
-msgstr "Ekran wygląda na biały. Przez obracający się filtr znów widać zegar, a po ćwierćobrocie jego kolory się odwracają."
-
-#: hall-4/hidden-lcd
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.hidden-lcd.view.close.label"
 msgid "Look through the filter"
 msgstr "Spójrz przez filtr"
@@ -8815,6 +8635,18 @@ msgstr "Pierwszym produktem wykorzystującym ten układ scalony nie był projekt
 msgctxt "piece.micromirror.people.1"
 msgid "The National Inventors Hall of Fame says he invented the mirror chip at Texas Instruments in 1987, after a decade on analogue mirrors. A team he led from 1977 built it."
 msgstr "National Inventors Hall of Fame podaje, że wynalazł układ scalony z mikrolustrami w Texas Instruments w 1987 roku, po dziesięciu latach pracy nad lustrami analogowymi. Zbudował go zespół, którym kierował od 1977 roku."
+
+#: hall-4/micromirror
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.micromirror.view.follow.label"
+msgid "Follow the light"
+msgstr "Podążaj za światłem"
+
+#: hall-4/micromirror
+#. Line shown while the visitor is at that place.
+msgctxt "piece.micromirror.view.follow.hint"
+msgid "Tipped one way, the mirror lights its dot on the screen. Tipped the other way, it sends the light to a black plate."
+msgstr "Przechylone w jedną stronę lusterko kieruje światło na ekran. Przechylone w drugą kieruje je na czarną płytkę, a jego punkt pozostaje ciemny."
 
 #: hall-4/micromirror
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -9520,18 +9352,6 @@ msgstr "Badacz w firmie Disney, autor ponad 100 patentów. Przypisuje mu się op
 
 #: hall-4/projection-mapping
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.projection-mapping.view.lens.label"
-msgid "Stand at the projector"
-msgstr "Stań przy projektorze"
-
-#: hall-4/projection-mapping
-#. Line shown while the visitor is at that place.
-msgctxt "piece.projection-mapping.view.lens.hint"
-msgid "From the lens it is one flat picture, cut to fit. Each solid gets its own part, and the gaps between them get black."
-msgstr "Od strony obiektywu to jeden płaski obraz, przycięty na wymiar. Na każdą bryłę pada odpowiedni fragment obrazu, a przestrzenie między bryłami pozostają czarne."
-
-#: hall-4/projection-mapping
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.projection-mapping.view.shapes.label"
 msgid "Go close to the shapes"
 msgstr "Podejdź do brył"
@@ -9868,27 +9688,15 @@ msgstr "W Bell Laboratories w 2001 roku odcisnęli 256 plastikowych tranzystoró
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.electrophoretic-ink.view.night.label"
-msgid "Try to read at night"
-msgstr "Spróbuj czytać w nocy"
+msgctxt "piece.electrophoretic-ink.view.turn.label"
+msgid "Turn the page"
+msgstr "Przewróć stronę"
 
 #: hall-5/electrophoretic-ink
 #. Line shown while the visitor is at that place.
-msgctxt "piece.electrophoretic-ink.view.night.hint"
-msgid "The page is still there, but with no light of its own it cannot be read."
-msgstr "Strona wciąż tam jest, ale bez własnego światła nie da się jej czytać."
-
-#: hall-5/electrophoretic-ink
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.electrophoretic-ink.view.read.label"
-msgid "Pick it up to read"
-msgstr "Weź do ręki i czytaj"
-
-#: hall-5/electrophoretic-ink
-#. Line shown while the visitor is at that place.
-msgctxt "piece.electrophoretic-ink.view.read.hint"
-msgid "It reads by room light, like print. Watch a page change: every capsule goes black, then white, then to the new page."
-msgstr "Czyta się go w świetle otoczenia, jak druk. Patrz, jak zmienia się strona: każda kapsułka robi się czarna, potem biała, a potem na ekranie pojawia się nowa strona."
+msgctxt "piece.electrophoretic-ink.view.turn.hint"
+msgid "Slowed down here: the page goes black, then white, and then shows the new text. The flash clears the old one."
+msgstr "Tu w zwolnionym tempie: strona robi się czarna, potem biała, a potem pojawia się nowa. Błysk usuwa to, co zostało po starej."
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10009,18 +9817,6 @@ msgstr "Niektóre chrząszcze zawdzięczają kolor temu samemu zjawisku. Badanie
 msgctxt "piece.cholesteric-lcd.people.1"
 msgid "Made the reflective display that keeps its picture, at the Liquid Crystal Institute of Kent State University."
 msgstr "W Liquid Crystal Institute na Kent State University opracowali wyświetlacz odbiciowy zachowujący obraz."
-
-#: hall-5/cholesteric-lcd
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cholesteric-lcd.view.slate.label"
-msgid "Lean over the tablet"
-msgstr "Pochyl się nad tabliczką"
-
-#: hall-5/cholesteric-lcd
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cholesteric-lcd.view.slate.hint"
-msgid "Pressure flips the crystal to its reflecting state, and the stroke stays with no power. One pulse wipes the sheet."
-msgstr "Nacisk przełącza kryształ w stan odbijający, a kreska pozostaje widoczna bez zasilania. Jeden impuls czyści arkusz."
 
 #: hall-5/cholesteric-lcd
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10654,6 +10450,18 @@ msgstr "Ten sam obraz nad miastem, długości 200 stóp, a nad nim wybuchają bo
 
 #: hall-6/lancework
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
+msgctxt "piece.lancework.view.light.label"
+msgid "Light the fuse"
+msgstr "Podpal lont"
+
+#: hall-6/lancework
+#. Line shown while the visitor is at that place.
+msgctxt "piece.lancework.view.light.hint"
+msgid "The fire runs up the match and on from lance to lance. Two or three seconds later the whole picture burns."
+msgstr "Ogień biegnie po loncie w górę, a potem od lancy do lancy. Dwie, trzy sekundy później płonie cały obraz."
+
+#: hall-6/lancework
+#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.lancework.view.lances.label"
 msgid "Go close to the lances"
 msgstr "Podejdź do lanc"
@@ -10759,18 +10567,6 @@ msgstr "Gdy go wynalazła, Thomas kierowała systemami przetwarzania obrazu dla 
 msgctxt "piece.illusion-transmitter.people.1"
 msgid "Majored in physics at Morgan State University, by Lemelson-MIT's account one of only two women in her class to do so. She joined NASA as a data analyst and patented the illusion transmitter."
 msgstr "Studiowała na Morgan State University. Według Lemelson-MIT była jedną z zaledwie dwóch kobiet na swoim roku, które wybrały fizykę jako główny kierunek studiów. Do NASA przyszła jako analityczka danych i opatentowała przekaźnik iluzji."
-
-#: hall-6/illusion-transmitter
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.illusion-transmitter.view.front.label"
-msgid "Stand in front"
-msgstr "Stań z przodu"
-
-#: hall-6/illusion-transmitter
-#. Line shown while the visitor is at that place.
-msgctxt "piece.illusion-transmitter.view.front.hint"
-msgid "On the left a bulb seems to glow in an empty socket. On the right the same picture hangs in the air."
-msgstr "Po lewej żarówka zdaje się świecić w pustej oprawce. Po prawej ten sam obraz wisi w powietrzu."
 
 #: hall-6/illusion-transmitter
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10888,27 +10684,15 @@ msgstr "Projekcja na fontanny i kurtyny wodne jest starsza. Patent na ozdobny ek
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.fog-screen.view.projector.label"
-msgid "Stand by the projector"
-msgstr "Stań przy projektorze"
+msgctxt "piece.fog-screen.view.hand.label"
+msgid "Put a hand through"
+msgstr "Przełóż rękę"
 
 #: hall-6/fog-screen
 #. Line shown while the visitor is at that place.
-msgctxt "piece.fog-screen.view.projector.hint"
-msgid "From the projector's side the fog sends little light back, so the picture is faint."
-msgstr "Od strony projektora mgła odbija mało światła, więc obraz jest słaby."
-
-#: hall-6/fog-screen
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.fog-screen.view.fog.label"
-msgid "Step up to the fog"
-msgstr "Podejdź do mgły"
-
-#: hall-6/fog-screen
-#. Line shown while the visitor is at that place.
-msgctxt "piece.fog-screen.view.fog.hint"
-msgid "The picture hangs in falling fog, ragged by the time it reaches the floor. It is brightest facing the projector."
-msgstr "Obraz wisi w opadającej mgle. Tuż nad podłogą jego kontury są już postrzępione. Jest najjaśniejszy, gdy patrzysz w stronę projektora."
+msgctxt "piece.fog-screen.view.hand.hint"
+msgid "There is nothing to touch. The fog parts round the arm, and below it the picture is torn until the fog closes again."
+msgstr "Nie ma tu czego dotknąć. Mgła rozstępuje się wokół ręki, a poniżej obraz jest rozdarty, dopóki się nie zamknie."
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12175,18 +11959,6 @@ msgstr "Wyświetlał filmy przez migawki otwierające się na zmianę dla każde
 msgctxt "piece.stereo-glasses.people.4"
 msgid "Made sheet polarisers and showed films in polarised light in New York in 1936, by the account of a newspaper of that year."
 msgstr "Wytwarzał polaryzatory w arkuszach i wyświetlał filmy w świetle spolaryzowanym w Nowym Jorku w 1936, według gazety z tamtego roku."
-
-#: hall-7/stereo-glasses
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.stereo-glasses.view.front.label"
-msgid "Sit in front"
-msgstr "Usiądź z przodu"
-
-#: hall-7/stereo-glasses
-#. Line shown while the visitor is at that place.
-msgctxt "piece.stereo-glasses.view.front.hint"
-msgid "Every eight seconds the screen and the glasses change together: colour, then time, then polarised light."
-msgstr "Co osiem sekund ekran i okulary zmieniają się razem: kolor, potem czas, potem światło spolaryzowane."
 
 #: hall-7/stereo-glasses
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.

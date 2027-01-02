@@ -1,4 +1,4 @@
-import { G, M, Swarm, creased, pace, screen, THREE, type Built, type V3 } from '../kit';
+import { played, G, M, Swarm, creased, pace, screen, THREE, type Built, type V3 } from '../kit';
 import { dots, now } from '../../sims/draw';
 import { underItself } from '../lens';
 import { jewel, screws, toggle, vents } from '../parts';
@@ -443,15 +443,22 @@ export function flipDisc(): Built {
   }
   fuse(root);
   let last = 0, first = true, stamp = '', d = figures('');
+  // A wave goes across, and then rings run outwards from the middle. Each disc still gets no more than a pulse now and then
+  const wave = played('wave', 12), ring = (v: number, every: number) => ((v % every) + every) % every;
+  const waved = (p: number, c: number, r: number): boolean | undefined => {
+    if (p < 0.6 || p > 9.6 + c * 0.03) return undefined;
+    if (p < 5) return p - 0.6 < c * 0.05 + r * 0.03 ? undefined : ring(c + r * 0.8 - (p - 0.6) * 10, 12) < 5;
+    return ring(Math.hypot(c - (COLS - 1) / 2, (r - (ROWS - 1) / 2) * 1.25) - (p - 5) * 7, 8) < 3.4;
+  };
   // a disc of 13.5 mm, as AlfaZeta makes them
   return realSize({
     root, inDark: 'vanishes', view: [20, 8], zoom: 1.06,
-    views: { night: { at: [-3.2, 1.1, 4.4], to: [-0.1, 0, 0], fov: 40 },
-      kerb: { at: [-3.2, 1.1, 4.4], to: [-0.1, 0, 0], fov: 40 },
+    views: {
+      wave: { at: [-0.9, 0.4, 4.5], to: [0, -0.05, 0], fov: 38, play: 0.3 },
       discs: { at: [-1.5, -0.62, 0.62], to: [-1, -0.28, 0] },
     },
-    update: ({ t }) => {
-      const dt = Math.min(0.1, t - last); last = t;
+    update: (env) => {
+      const { t } = env, p = wave(env), dt = Math.min(0.1, t - last); last = t;
       const n = now();
       if (n.hhmm !== stamp) { stamp = n.hhmm; d = figures(stamp); }
       // one disc a second from the left. The row is full at half a minute, goes black and fills again
@@ -459,7 +466,7 @@ export function flipDisc(): Built {
       let moved = false;
       for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
         const i = r * COLS + c;
-        const lit = r === ROWS - 1 ? c < bar : r >= 1 && d.on(c - 2, r - 1);
+        const lit = waved(p, c, r) ?? (r === ROWS - 1 ? c < bar : r >= 1 && d.on(c - 2, r - 1));
         tgt[i] = lit ? 0 : Math.PI;
         if (first) ang[i] = tgt[i] + 0.002; // the board is already showing the time when the visitor arrives
         const dlt = tgt[i] - ang[i];
@@ -964,7 +971,6 @@ export function shapeDisplay(): Built {
   return realSize({
     root, inDark: 'vanishes', view: [30, 26], zoom: 1.05,
     views: {
-      table: { at: [0, 1, 2], to: [0, 0.1, 0], fov: 42 },
       // high enough that turning the view never takes it down among the pins
       pins: { at: [0.9, 0.62, 0.7], to: [0.15, 0.1, 0.05] },
     },
@@ -1107,12 +1113,35 @@ export function braille(): Built {
   fuse(root);
   let settled = false;
   const pc = pace();
+  // For whoever reads with their eyes: over every cell what it says, one after the other as a finger comes to them
+  const said = screen(CELLS * 96, 128), slip = new THREE.Mesh(new THREE.PlaneGeometry(CELLS * CP, CP * 128 / 96), new THREE.MeshBasicMaterial({ map: said.tex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+  slip.position.set(0, 0.42, -0.46); slip.rotation.x = -0.5; slip.visible = false; slip.userData.noFit = slip.userData.noShadow = true; root.add(slip);
+  const finger = new THREE.Mesh(new THREE.RingGeometry(0.8, 1, 4, 1, Math.PI / 4).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffb02e, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
+  finger.scale.set(CP * 0.72, 1, 0.41); finger.position.set(0, TOP + 0.006, ROW); finger.visible = false; finger.userData.noFit = finger.userData.noShadow = true; root.add(finger);
+  let shown = 0, drawn = '';
+  const reading = (t: number, text: string, on: boolean) => {
+    shown += ((on ? 1 : 0) - shown) * pc.k(0.12);
+    slip.visible = finger.visible = shown > 0.02;
+    if (!slip.visible) return;
+    // four cells are gone over again and again: those the visitor stands over
+    const at = 5 + (t * 1.4) % 6, cell = Math.floor(at), mark = `${text} ${cell}`;
+    (slip.material as THREE.MeshBasicMaterial).opacity = shown; (finger.material as THREE.MeshBasicMaterial).opacity = shown * 0.95;
+    finger.position.x += (cx(cell) - finger.position.x) * pc.k(0.3);
+    if (mark === drawn) return;
+    drawn = mark;
+    const g = said.ctx; g.clearRect(0, 0, CELLS * 96, 128); g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let c = 0; c < CELLS; c++) {
+      const now_ = c === cell; g.fillStyle = now_ ? '#ffb02e' : 'rgba(20,23,26,.86)'; g.beginPath(); g.roundRect(c * 96 + 7, 10, 82, 108, 12); g.fill();
+      g.fillStyle = now_ ? '#14171a' : '#f7f6f0'; g.font = '800 84px "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif'; g.fillText(text[c], c * 96 + 48, 69);
+    }
+    said.tex.needsUpdate = true;
+  };
   // two dots of a cell are 2.5 mm apart
   return underItself({
     root, inDark: 'vanishes', view: [14, 15],
-    views: { dark: { at: [0.84, 0.4, 0.46], to: [1.17, 0.14, -0.1], play: 0.4 },
-      // low over the cells that count seconds, where a reading finger would be
-      touch: { at: [0.84, 0.4, 0.46], to: [1.17, 0.14, -0.1], play: 0.4 },
+    views: {
+      // over the cells that change, near enough to see which dots are up
+      read: { at: [0.67, 2.0, 2.35], to: [0.67, 0.26, -0.12], play: 0.4 },
       cell: { at: [1.95, 1.1, 0.3], to: [0.5, 0.4, -1.4] },
     },
     update: (env) => { pc.at(env.t);
@@ -1122,6 +1151,7 @@ export function braille(): Built {
         const up = BRAILLE[text[c]] ?? [];
         for (let d = 0; d < 8; d++) { const i = c * 8 + d; hgt[i] += ((up.includes(d + 1) ? UP : DOWN) - hgt[i]) * (settled ? pc.k(0.3) : 1); }
       }
+      reading(env.t, text, env.view === 'read');
       place(); pins.mesh.instanceMatrix.needsUpdate = true;
       work(); heads.mesh.instanceMatrix.needsUpdate = true; stems.mesh.instanceMatrix.needsUpdate = true; reeds.mesh.instanceMatrix.needsUpdate = true;
       settled = true;
@@ -1256,7 +1286,6 @@ export function waterCurtain(): Built {
   // under three metres of fall no letters can form. Ours is a little more than that, and stands in the hall as large as it is
   return realSize({
     root, views: {
-      across: { at: [0, 1.35, 4.2], to: [0, 1.15, 0], fov: 36, play: 0.25 },
       under: { at: [0.3, 1.6, 0.9], to: [0, 2.0, 0], fov: 42, play: 0.15 },
     },
     inDark: 'glows', glow: 0xbfe6ff, view: [-14, 4],

@@ -226,7 +226,6 @@ export function led(): Built {
   return inHand(crafted({
     root, inDark: 'glows', glow: 0xff9a4a, view: [20, 8], zoom: 1.05,
     views: {
-      below: { room: true, at: [-2.3, 0.1, 2.2], to: [-0.3, 0.05, 0], fov: 50 },
       lamps: { at: [-0.75, 0.35, 0.5], to: [-0.6, 0.22, 0.02], play: 0.4 },
       // from across the street to arm's length and back
       walk: { at: [0.2, 0.3, 6], to: [0, 0.2, 0], fov: 40, walk: { period: 18, near: 0.1 } },
@@ -336,7 +335,7 @@ export function oled(): Built {
   // its size: the width of a screen of 27 inches
   return realSize(crafted({
     root, inDark: 'glows', glow: 0xb8a0ff, view: [28, 8], surface: s.canvas,
-    views: { edge: { at: [2, 1.25, 1.1], to: [0.7, 0.95, 0], fov: 40, play: 0.1 }, seat: { at: [0, 1, 3.6], to: [0, 0.95, 0] } },
+    views: { edge: { at: [2, 1.25, 1.1], to: [0.7, 0.95, 0], fov: 40, play: 0.1 }, },
     update: ({ t }) => {
       const c = s.ctx, n = now();
       c.fillStyle = '#000'; c.fillRect(0, 0, 640, 360);
@@ -538,7 +537,7 @@ export function microled(): Built {
   // its size is a likely one: one tile
   return realSize(crafted({
     root, inDark: 'glows', glow: 0xffb0d0, view: [26, 8], surface: s.canvas,
-    views: { wall: { at: [0, 1.2, 5], to: [0, 1, 0], fov: 34, play: 0.2 }, socket: { at: [1.35, top + 0.25, 1.05], to: [0.74, top, -0.06], play: 0.4 } },
+    views: { socket: { at: [1.35, top + 0.25, 1.05], to: [0.74, top, -0.06], play: 0.4 } },
     update: ({ t }) => {
       const c = s.ctx;
       const g = c.createLinearGradient(0, 0, 768, 512);
@@ -620,7 +619,7 @@ export function tfel(): Built {
   // the lit part of the smallest of these is 80 mm wide
   return underItself(crafted({
     root, inDark: 'glows', glow: 0xffb21a, view: [22, 10], surface: s.canvas,
-    views: { side: { at: [2.6, 0.7, 1.6], to: [0, 0.95, 0], fov: 34, play: 0.12 }, dots: { at: [-1.15, 1.5, 0.8], to: [-0.6, 1.05, 0.06], play: 0.35 } },
+    views: { dots: { at: [-1.15, 1.5, 0.8], to: [-0.6, 1.05, 0.06], play: 0.35 } },
     update: () => {
       const c = s.ctx, n = now();
       // the unlit field is one even dark: nothing of the electrodes can be seen in it
@@ -1005,7 +1004,7 @@ export function quantumDots(): Built {
   let drawn = '', due = 0;
   // the pixel is far too small to see. The thing is the screen that it is taken from
   return under(crafted({
-    views: { screen: { at: [0, 1.45, 3.4], to: [0, 1.35, -0.4], fov: 36, play: 0.2 }, pixel: { at: [0.45, 1, 1.45], to: [0, 0.45, 0.15], fov: 34, play: 0.1 } },
+    views: { pixel: { at: [0.45, 1, 1.45], to: [0, 0.45, 0.15], fov: 34, play: 0.1 } },
     root, inDark: 'glows', glow: 0x9db4ff, view: [22, 14], surface: s.canvas,
     update: ({ t }) => {
       hue.setHSL((t * 0.045) % 1, 1, 0.5);
