@@ -116,6 +116,14 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 .chip { appearance: none; border: 0; cursor: pointer; position: absolute; z-index: 2; inset-inline: 0; margin-inline: auto; bottom: 12px; width: fit-content; max-width: calc(100% - 24px); min-height: 3.2rem; padding: 8px 20px; border-radius: 99px; display: flex; align-items: center; gap: 10px; background: var(--plate); color: var(--ink); box-shadow: 0 0 0 2px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); font-weight: 750; font-size: 1.125rem; line-height: 1.15; text-align: start; touch-action: manipulation; }
 .chip--go { font-size: 1.375rem; min-height: 4rem; padding-inline: 28px; background: var(--ink); color: var(--wash); box-shadow: 0 0 0 2px var(--plate), 0 4px 14px rgba(0, 0, 0, .3); bottom: 18px; }
 .chip .ic { width: 1.5rem; height: 1.5rem; }
+/* in a small picture: the key to turn an object, for whoever knows it already, and the key of the guide on a tour. Elsewhere the guide's key stands among the words */
+.chip--guide { display: none; }
+@media (max-width: 899.9px) and (orientation: portrait), (max-width: 899.9px) and (min-height: 520.1px) {
+  .chip--known { inset-inline: auto 12px; width: 52px; min-height: 52px; padding: 0; justify-content: center; } .chip--known span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .scr:not(.is-full) .chip--guide { display: flex; inset-inline: 12px auto; } .view:has(.corner) .chip--guide { max-width: calc(100% - 88px); }
+  .is-full .chip--guide, .view[data-state="asks"] .chip--guide { display: none; }
+  .scr--hall:not(:has(.view[data-state="asks"])) .by [data-act="listen"] { display: none; }
+}
 /* the corner of the picture: the whole screen, and there the 3D glasses. Small, and out of the way of the keys. The key on the picture leaves it room */
 .corner { position: absolute; z-index: 2; top: max(12px, env(safe-area-inset-top)); inset-inline-end: max(12px, env(safe-area-inset-right)); display: flex; gap: 10px; }
 .round { appearance: none; border: 0; padding: 0; cursor: pointer; width: 52px; height: 52px; border-radius: 50%; display: grid; place-content: center; justify-items: center; background: var(--plate); color: var(--ink); box-shadow: 0 0 0 2px var(--ink), 0 4px 14px rgba(0, 0, 0, .3); font-size: 16px; font-weight: 700; line-height: 1; }
@@ -134,7 +142,7 @@ main[data-plain] h1 { hyphens: auto; overflow-wrap: anywhere; }
 @media (min-width: 700px) { .is-full .scr.scr--hall .view .chip { max-width: calc(100% - 276px); } }
 .is-full .embed__name { max-width: calc(100% - 146px); }
 /* in front of an object its name plate on the block is at the foot of the picture: the key stands above */
-.view:is([data-up="0"]):not([data-state="asks"], .view--door) .chip { bottom: auto; top: 12px; }
+.view:is([data-up="0"]):not([data-state="asks"], .view--door) .chip:not(.chip--guide) { bottom: auto; top: 12px; }
 .door__pic { position: absolute; top: 50%; left: 50%; translate: -50% -50%; height: 100%; min-width: 100%; aspect-ratio: 16 / 9; }
 @supports (width: 1cqw) { .view--door { container-type: size; } .door__pic { width: max(100cqw, 177.78cqh); height: auto; min-width: 0; } }
 .door__pic img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }

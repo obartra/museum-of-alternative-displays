@@ -96,7 +96,7 @@ export function plate(text: string, h = 0.09, wedge = false): THREE.Mesh {
   const t = type(), signs = [...text], wide = signs.reduce((w, s) => w + t.at[s].w * h, 0), H = h * 1.18, p = brass(wide + h * 0.5, H, wedge, t.blank);
   let x = -wide / 2;
   for (const s of signs) { const c = t.at[s], w = c.w * h; p.quad(p.on(x, H * 0.075, 0.0006), p.on(x + w, H * 0.075, 0.0006), p.on(x + w, H * 0.925, 0.0006), p.on(x, H * 0.925, 0.0006), c.u0, c.u1, 0, 1); x += w; }
-  return new THREE.Mesh(p.done(), painted());
+  return Object.assign(new THREE.Mesh(p.done(), painted()), { userData: { says: text } });
 }
 
 /**
@@ -112,6 +112,7 @@ export function partPlate(part: PartName, times: number, h = 0.09, wedge = false
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.minFilter = THREE.LinearMipmapLinearFilter;
   const geo = brass(1, H, wedge, 0.005).done(), uv = geo.attributes.uv;
   const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.42, metalness: 0.25, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0 }));
+  mesh.userData.says = part;
   const font = (size: number) => { g.font = `800 ${TALL * size}px ${FACE}, "Arial Narrow", sans-serif`; }, gap = TALL * 0.2, edge = TALL * 0.25;
   let cut: typeof words.parts | null, done = false, wide = 1;
   const draw = () => {

@@ -76,7 +76,9 @@ export function comeUp(look: Look, back: number, fov: number): void {
  */
 export function nextNearer(id: string, look: Look): string | undefined {
   const spots = objectOf(look);
-  const now = seen(look), size = spots?.root.scale.x ?? 1;
+  const size = spots?.root.scale.x ?? 1, first = !look.inView && look.nearer, off = look.camera.position.distanceTo(look.target);
+  // in a small picture the whole object is already shown nearer than usual. None of its close-ups is passed over for that
+  const now = seen(look) * (first && off > first.dist * 0.97 ? Math.max(1, first.usual / off) : 1);
   return viewsOf(id).filter((v) => v.kind === 'detail' && spots?.views?.[v.id]).map((v) => {
     const s = spots!.views![v.id];
     return { id: v.id, wide: spread(size * Math.hypot(...s.at.map((n, i) => n - s.to[i])), s.fov ?? 32) };

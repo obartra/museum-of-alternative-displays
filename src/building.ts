@@ -159,6 +159,8 @@ export function building(name: string): boolean {
 export const inHallNow = (): boolean => !!move;
 
 // ---------- the hall ----------
+/** The visitor has turned an object, in this visit. */
+let turned = false;
 function enter(first: At): void {
   let now = first, hall: Gallery | undefined, alive = true, turn = 0;
   /** Whether the hall is opening, waits to be asked for, is there, or cannot be. */
@@ -196,13 +198,13 @@ function enter(first: At): void {
   screen({
     kind: 'hall', title: '', keys, hall: pieceById(now.id)!.hall,
     top: `<div class="scr__top"></div>
-<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button>${alone ? '' : `<button type="button" class="round step" data-act="prev" aria-label="${esc(t('archive.previous'))}" title="${esc(t('archive.previous'))}">${icon('left')}</button><button type="button" class="round step step--next" data-act="next">${icon('right')}</button>`}<div class="corner"><button type="button" class="round" data-act="glasses" aria-pressed="false" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}" hidden>${icon('glasses')}<span aria-hidden="true">3D</span></button><button type="button" class="round" data-act="full" aria-pressed="false" aria-label="${esc(t('key.full'))}" title="${esc(t('key.full'))}">${icon('full')}</button></div></div>
+<div class="view" id="view"><div class="view__still"><img alt="" fetchpriority="high" decoding="async"></div><p class="view__wait" role="status"></p><button type="button" class="chip" data-act="touch">${icon('up')}<span></span></button>${alone ? '' : `<button type="button" class="round step" data-act="prev" aria-label="${esc(t('archive.previous'))}" title="${esc(t('archive.previous'))}">${icon('left')}</button><button type="button" class="round step step--next" data-act="next">${icon('right')}</button>`}<button type="button" class="chip chip--guide" data-act="listen" hidden></button><div class="corner"><button type="button" class="round" data-act="glasses" aria-pressed="false" aria-label="${esc(t('stage.stereo'))}" title="${esc(t('stage.stereo'))}" hidden>${icon('glasses')}<span aria-hidden="true">3D</span></button><button type="button" class="round" data-act="full" aria-pressed="false" aria-label="${esc(t('key.full'))}" title="${esc(t('key.full'))}">${icon('full')}</button></div></div>
 <p class="view__say" aria-live="polite"></p>`,
     rest: '<div class="words"></div>',
   });
   // in someone else's page: the name of the object, and the way into the museum. Not on a pupil's page
   if (alone && !new URLSearchParams(location.search).has('pupil')) document.getElementById('view')!.insertAdjacentHTML('beforeend', `<a class="embed__name" href="${new URL(link(`piece-${now.id}`), document.baseURI).href}" target="_blank" rel="noopener">${esc(nameOf(now.id))}<span>${tx('site.name')}</span></a>`);
-  const box = document.getElementById('view')!, pic = box.querySelector<HTMLElement>('.view__still')!, chip = box.querySelector<HTMLButtonElement>('.chip')!, specs = box.querySelector<HTMLButtonElement>('[data-act="glasses"]')!, large = box.querySelector<HTMLButtonElement>('[data-act="full"]')!;
+  const box = document.getElementById('view')!, pic = box.querySelector<HTMLElement>('.view__still')!, chip = box.querySelector<HTMLButtonElement>('.chip')!, specs = box.querySelector<HTMLButtonElement>('[data-act="glasses"]')!, guide = box.querySelector<HTMLButtonElement>('.chip--guide')!, large = box.querySelector<HTMLButtonElement>('[data-act="full"]')!;
   const wait = box.querySelector<HTMLElement>('.view__wait')!, say = app.querySelector<HTMLElement>('.view__say')!, top = app.querySelector<HTMLElement>('.scr__top')!, words = app.querySelector<HTMLElement>('.words')!;
   const main = app.querySelector<HTMLElement>('main')!;
 
@@ -279,6 +281,8 @@ function enter(first: At): void {
     // a place to stand is there to look from. Its picture still turns the object, but nothing on it says so
     chip.hidden = state === 'live' && now.up > 1 && viewsOf(now.id).find((v) => v.id === now.view)?.kind === 'person';
     chip.classList.toggle('chip--wait', state === 'opening' && eager);
+    // whoever has turned an object knows how: in a small picture the key gives the object its room back. On a tour the guide has that place
+    chip.classList.toggle('chip--known', near && (!!tour || (turned && state === 'live'))); chip.setAttribute('aria-label', word); chip.title = word;
     wait.textContent = state === 'opening' && eager ? t('key.ready') : '';
     draw();
     document.documentElement.toggleAttribute('data-busy', state === 'opening');
@@ -341,7 +345,7 @@ function enter(first: At): void {
   };
 
   /** Nearer than from the aisle, whatever the size of the object. */
-  const approach = () => { const p = placeOf(now.id); if (hall && p) comeUp(hall.look, Math.abs(hall.z - p.z), hall.camera.fov); };
+  const approach = () => { const p = placeOf(now.id); if (hall && p) { comeUp(hall.look, Math.abs(hall.z - p.z), hall.camera.fov); if (box.clientWidth < 600) hall.look.fill(); } };
 
   /**
    * Some places are for the dark, such as the window that a show over the town is seen from: going to one turns the daylight off, and going
@@ -555,7 +559,7 @@ function enter(first: At): void {
   const cannot = () => { if (state === 'asks') speakLine(t('say.still')); else sayPlace(); flash(); };
   /** Draw the eye to the line under the picture. */
   const flash = () => { toTop(true); if (!still()) say.animate([{ background: 'var(--signal)' }, {}], { duration: 900 }); };
-  const sided = () => { box.dataset.side = fromBehind(hall!.look) ? 'back' : 'front'; sayPlace(); };
+  const sided = () => { turned = true; box.dataset.side = fromBehind(hall!.look) ? 'back' : 'front'; sayPlace(); };
   const onKey = (e: KeyboardEvent) => {
     if (keyTaken(e)) return;
     const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
@@ -662,9 +666,9 @@ function enter(first: At): void {
   const arrived = () => { if (waiting && waiting === part()?.part.id) window.setTimeout(() => { if (alive && waiting && waiting === part()?.part.id) tell(); }, 400); };
   /** The key that hears or pauses the guide, and what she is saying at this moment, under the picture. */
   const listening = (): void => {
-    const on = part(), key = words.querySelector<HTMLElement>('[data-act="listen"]');
-    if (!on || !alive) return;
-    if (key) { key.hidden = !clipOf(on.tour, on.part.id); const go = telling(), word = t(go ? 'tour.pause' : 'tour.play'); if (key.textContent !== word) key.innerHTML = `${icon(go ? 'pause' : 'play')}<span>${esc(word)}</span>`; }
+    const on = part();
+    if (!on || !alive) { guide.hidden = true; return; }
+    for (const key of [guide, words.querySelector<HTMLElement>('[data-act="listen"]')]) if (key) { key.hidden = !clipOf(on.tour, on.part.id); const go = telling(), word = t(go ? 'tour.pause' : 'tour.play'); if (key.textContent !== word) key.innerHTML = `${icon(go ? 'pause' : 'play')}<span>${esc(word)}</span>`; }
     if (!a.paused && !a.ended) { const text = captionAt(on.tour, on.part.id, a.currentTime); if (text && say.textContent !== text) { say.setAttribute('aria-live', 'off'); say.textContent = text; } } else if (say.textContent !== line) { say.setAttribute('aria-live', 'polite'); say.textContent = line; }
   };
   /** The tour has moved on to another part, or there is none any more. */

@@ -1,5 +1,5 @@
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { THREE, type Built } from './kit';
+import { footprint, THREE, type Built } from './kit';
 
 const UP = new THREE.Vector3(0, 1, 0);
 /** The lens the still pictures of the pieces were taken with, in degrees. Another lens stands as much nearer or further as shows the piece the same size. */
@@ -175,7 +175,45 @@ export class Look {
     }
   }
 
-  goHome(): void { this.place(this.home.az, this.home.el, this.home.dist); }
+  goHome(): void { this.nearer = undefined; this.place(this.home.az, this.home.el, this.home.dist); }
+  /** How far off the visitor would stand in a large picture, and where `fill` has put them instead. */
+  nearer?: { usual: number; dist: number };
+  /**
+   * In a small picture, as on a phone, the usual place leaves an object no larger than a thumb. There the look comes in until
+   * the object takes most of the picture, as it stands and from every side it can be turned to. It never goes further off.
+   */
+  fill(): void {
+    this.nearer = undefined;
+    // through a lens one comes to the enlarged model by itself, which is shown as large as it should be
+    if (!this.piece || this.piece.approach || !this.controls || this.eyeAt) return;
+    this.release();
+    const root = this.piece.root, box = footprint(root, true), stand = root.parent, off = new THREE.Spherical().setFromVector3(this.camera.position.clone().sub(this.target)), far = off.radius;
+    if (box.isEmpty()) return;
+    // the hall has the stand somewhere else: back to the measures of the stand
+    if (stand) box.applyMatrix4(new THREE.Matrix4().copy(stand.matrixWorld).invert());
+    const up = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) / this.camera.zoom, wide = up * this.camera.aspect;
+    // it turns about its own middle, which stands a little above the middle of the picture: the key to turn it is at the foot
+    const c = box.getCenter(new THREE.Vector3()), low = 0.07;
+    const out = new THREE.Vector3(), right = new THREE.Vector3(), top = new THREE.Vector3(), v = new THREE.Vector3();
+    const holds = (turn: number, d: number, across: number, tall: number): boolean => {
+      out.setFromSphericalCoords(1, off.phi, off.theta + turn); right.set(out.z, 0, -out.x).normalize(); top.crossVectors(out, right);
+      for (let i = 0; i < 8; i++) {
+        v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(c);
+        const z = d - v.dot(out);
+        if (z < 0.05 || Math.abs(v.dot(right)) > z * wide * across || Math.abs(v.dot(top) + d * up * low) > z * up * tall) return false;
+      }
+      return true;
+    };
+    const fits = (d: number) => holds(0, d, 0.77, 0.8) && [...Array(11).keys()].every((k) => holds((k + 1) * Math.PI / 6, d, 1.04, 0.92));
+    let d = far;
+    const least = Math.max(far * 0.42, this.controls.minDistance * 1.15);
+    while (d * 0.96 > least && fits(d * 0.96)) d *= 0.96;
+    if (d > far * 0.95) return;
+    c.y -= d * up * low;
+    this.target.copy(c); this.camera.position.setFromSpherical(off.set(d, off.phi, off.theta)).add(c);
+    this.controls.update(); this.onMove?.();
+    this.nearer = { usual: far, dist: d };
+  }
   /** Straight on and closer, to read the lit surface. */
   goFront(): void { this.place(0, 4, this.home.dist * 0.78); }
   /** Any angle, for checking a model from behind or above. */
