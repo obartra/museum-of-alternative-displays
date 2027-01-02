@@ -622,20 +622,23 @@ function replay(u: Replay, part: 'doll' | 'stage' | 'veil', map?: THREE.Texture,
       varying vec3 vX, vE, vN, vS; varying vec2 vUv; varying float vWave;
       // the colour of one wavelength as a screen can show it, already weaker where the eye is weaker
       vec3 colour(float w) {
-        vec3 c = mix(vec3(0.0, 0.05, 0.16), vec3(0.008, 0.31, 0.19), smoothstep(478.0, 502.0, w));
-        c = mix(c, vec3(0.03, 0.6, 0.09), smoothstep(502.0, 526.0, w));
+        vec3 c = mix(vec3(0.0, 0.08, 0.22), vec3(0.01, 0.42, 0.27), smoothstep(478.0, 502.0, w));
+        c = mix(c, vec3(0.03, 0.62, 0.11), smoothstep(502.0, 526.0, w));
         c = mix(c, vec3(0.1, 0.76, 0.022), smoothstep(526.0, 546.0, w));
         c = mix(c, vec3(0.34, 0.72, 0.01), smoothstep(546.0, 572.0, w));
         // a filament gives less light toward the blue
-        return c * mix(0.6, 1.0, smoothstep(485.0, 546.0, w));
+        return c * mix(0.64, 1.0, smoothstep(485.0, 546.0, w));
       }
       // the light of a small shaded lamp aimed at the middle of the plate, on the plate at p. It is 1 there when the lamp is at home
       float lampOn(vec3 lamp, vec3 p) {
         vec3 d = p - lamp; float r2 = dot(d, d); d /= sqrt(r2);
         float off = 1.0 - dot(d, normalize(vec3(0.0, CENTRE, 0.0) - lamp));
+        float rHome2 = dot(uHome - vec3(0.0, CENTRE, 0.0), uHome - vec3(0.0, CENTRE, 0.0));
         // the top rail of the holder throws its shadow down the plate when the lamp is steep
         float rail = smoothstep(0.035, 0.065, lamp.z * (CENTRE + 0.55 - p.y) / max(lamp.y - p.y, 1e-3));
-        return rail * max(-d.z, 0.0) / 0.7071 * (dot(uHome - vec3(0.0, CENTRE, 0.0), uHome - vec3(0.0, CENTRE, 0.0)) / r2) * exp(-off * 7.0);
+        // air-glass Fresnel transmission (n = 1.52) falls off at grazing angles
+        float ci = max(-d.z, 0.0), fresnel = 1.0 - (0.043 + 0.957 * pow(1.0 - ci, 5.0));
+        return rail * fresnel * ci / 0.7071 * (rHome2 / max(r2, rHome2 * 0.78)) * exp(-off * 7.0);
       }
       void main() {
         // the plate has a clear margin where the holder kept the light away, with an edge that is not quite straight
@@ -1025,13 +1028,9 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
   // A slice of the plate comes out of a marked place on it, enlarged and cut as in figure 2b of Hartman's patent:
   // the emulsion on the lamp's side of a clear base that is really far thicker, with the black card behind. The layers run up
   // through it. They lie halfway between the way the lamp shines and the way the picture leaves, as mirrors would
-  const slice = G.group(), W = 0.42, H = 0.6, D = 0.4, B = 0.16, N = 9, slope = 0.25, gap = D / N, entry = 0.234, face = -W / 2;
-  // cut clean on the side that is looked at, and broken off on the other
-  const slab = (d: number, z: number) => {
-    const geo = new THREE.BoxGeometry(W, H, d, 1, 14, 6), p = geo.attributes.position;
-    for (let k = 0; k < p.count; k++) { const h = p.getY(k), zz = p.getZ(k) + z; p.setZ(k, zz); if (p.getX(k) > 0) p.setX(k, W / 2 - 0.02 + 0.02 * Math.sin(h * 9 + zz * 5) + 0.006 * Math.sin(h * 26 - zz * 17)); }
-    geo.computeVertexNormals(); return geo;
-  };
+  const slice = G.group(), W = 0.34, H = 0.6, D = 0.4, B = 0.16, N = 9, slope = 0.2438, gap = D / N, entry = 0.234, face = -W / 2;
+  // clean optical cutaway slab with planar faces so the emulsion reads flat, not sculpted
+  const slab = (d: number, z: number) => new THREE.BoxGeometry(W, H, d).translate(0, 0, z);
   // the layers are worked out inside the solid block, so that they show on every side of it and never break into dots
   const cut = { uWhere: { value: new THREE.Vector4(entry, 0.53, 0, 0) }, uBack: { value: new THREE.Color() } };
   const gelatin = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.16, emissive: 0xffffff, emissiveIntensity: 1, transparent: true });
@@ -1050,7 +1049,8 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
         float front = smoothstep(HALF - 0.004, HALF - 0.001, vAt.z); leaf *= 1.0 - front;
         // light runs about inside the gelatine and comes out along its edges
         vec2 rim = vec2(WIDE, TALL) - abs(vAt.xy); float glowing = exp(-max(min(rim.x, rim.y), 0.0) * 26.0);
-        diffuseColor.rgb = mix(mix(vec3(0.7, 0.66, 0.46), mix(vec3(0.4, 0.375, 0.235), vec3(0.68, 0.64, 0.44), glowing), front), vec3(0.045, 0.085, 0.085), leaf);
+        diffuseColor.rgb = mix(mix(vec3(0.7, 0.66, 0.46), mix(vec3(0.32, 0.33, 0.26), vec3(0.60, 0.58, 0.42), glowing), front), vec3(0.045, 0.085, 0.085), leaf);
+        diffuseColor.a = mix(0.98, 0.84, front);
         vec3 own = diffuseColor.rgb; diffuseColor.rgb *= 0.25;`)
       .replace('#include <emissivemap_fragment>', /* glsl */ `
         // the drawing has its own light, the same by day and by night. A layer shines where the beam meets it
@@ -1070,17 +1070,20 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
   cardBehind.renderOrder = 905; emulsion.renderOrder = 906;
   slice.add(emulsion, base, cardBehind);
   // the cut edges catch the light
-  const edges = [[face, H / 2, D / 2, face, H / 2, -D / 2 - B], [face, H / 2, -D / 2, face, -H / 2, -D / 2], [face, H / 2, D / 2, face, -H / 2, D / 2], [face, H / 2, -D / 2 - B + 0.003, face, -H / 2, -D / 2 - B + 0.003], [face, H / 2, D / 2, W / 2 - 0.03, H / 2, D / 2], [face, H / 2, -D / 2, W / 2 - 0.03, H / 2, -D / 2]];
+  const edges = [[face, H / 2, D / 2, face, H / 2, -D / 2 - B], [face, H / 2, -D / 2, face, -H / 2, -D / 2], [face, H / 2, D / 2, face, -H / 2, D / 2], [face, H / 2, -D / 2 - B + 0.003, face, -H / 2, -D / 2 - B + 0.003], [face, H / 2, D / 2, W / 2, H / 2, D / 2], [face, H / 2, -D / 2, W / 2, H / 2, -D / 2], [face, -H / 2, D / 2, face, -H / 2, -D / 2 - B]];
   // the outline of the card
   const cz = [-D / 2 - B - 0.002, -D / 2 - B - 0.076], ch = (H + 0.05) / 2, cx = face - 0.001;
   edges.push([cx, ch, cz[0], cx, ch, cz[1]], [cx, ch, cz[1], cx, -ch, cz[1]], [cx, -ch, cz[1], cx, -ch, cz[0]], [cx, -ch, cz[0], cx, ch, cz[0]]);
-  // the glass is really hundreds of times thicker. The zigzag is the draughtsman's sign that a piece of it is left out
-  for (const z of [-0.012, 0.012]) for (let i = 0; i < 9; i++) { const m = -D / 2 - B / 2 + z, h = (k: number) => H / 2 - k * H / 9; edges.push([face - 0.002, h(i), m + (i % 2 ? 0.016 : -0.016), face - 0.002, h(i + 1), m + (i % 2 ? -0.016 : 0.016)]); }
+  // restrained diagonal architectural glass-glint hatching inside the clear glass substrate
+  const gm = -D / 2 - B / 2;
+  for (const [yy, span] of [[0.18, 0.048], [0.13, 0.028], [-0.15, 0.048], [-0.2, 0.028]]) {
+    edges.push([face - 0.002, yy - span, gm - span * 0.7, face - 0.002, yy + span, gm + span * 0.7]);
+  }
   const bright = G.group(...edges.map(([ax, ay, az, bx, by, bz]) => G.rod([ax, ay, az], [bx, by, bz], 0.0022, black, 6)));
   const rims = new THREE.Mesh(weld(bright), new THREE.MeshBasicMaterial({ color: 0xaebfac, transparent: true })); rims.renderOrder = 908; slice.add(rims);
   // the light is drawn flat, as bands that move the way it travels. White comes in, and among the layers it is drawn as
   // the colours in it. The green goes back from layer after layer, to an eye. The red and the blue go on to the black card
-  const clock = { value: 0 }, lampWhite = new THREE.Color(1, 0.97, 0.9), tint = new THREE.Color(), x0 = face - 0.004;
+  const clock = { value: 0 }, lampWhite = new THREE.Color(1, 0.97, 0.9), tint = new THREE.Color(), x0 = face - 0.007;
   const band = (wide: number, from: THREE.Color, to: THREE.Color, o: { head?: number; pitch?: number; many?: number; split?: number } = {}) => {
     const mat = new THREE.ShaderMaterial({
       uniforms: { uTime: clock, uLong: { value: 1 }, uWide: { value: wide }, uHead: { value: o.head ?? 0 }, uSplit: { value: o.split ?? 0 }, uPitch: { value: o.pitch ?? 0.085 }, uFrom: { value: from }, uTo: { value: to }, uAlpha: { value: 1 } },
@@ -1107,14 +1110,15 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
             c = uTo * (0.91 + 0.65 * lit);
           #endif
           if (uSplit > 0.0) {
-            // side by side a red lane, a blue one and a green one. The green is taken in steps, one for each ray that goes back, whatever the lamp does
-            float share = vS / vLong / uSplit, kept = 1.0 - (smoothstep(0.16, 0.2, share) + smoothstep(0.35, 0.39, share) + smoothstep(0.55, 0.59, share) + smoothstep(0.75, 0.79, share)) / 4.0;
-            float lane = (vX + 1.0) * 1.5, inLane = abs(fract(lane) - 0.5) * 2.0; bool green = lane > 2.0;
-            c = (lane < 1.0 ? vec3(1.0, 0.07, 0.05) : green ? uTo : vec3(0.07, 0.2, 1.0)) * mix(0.4, 1.0, lit);
-            a = (1.0 - smoothstep(0.9, 1.02, inLane)) * mix(0.72, 1.0, lit) * (green ? kept : 1.0);
-            // it ends in the card, which takes it in
-            float tip = (vLong - vS) / 0.041;
-            a *= smoothstep(inLane - 0.15, inLane + 0.15, tip) * uAlpha;
+            // Normal dispersion order top-to-bottom: blue, green (depleted in 4 Bragg steps), red.
+            float frac = vS / vLong, share = frac / uSplit, kept = 1.0 - (smoothstep(0.16, 0.2, share) + smoothstep(0.35, 0.39, share) + smoothstep(0.55, 0.59, share) + smoothstep(0.75, 0.79, share)) / 4.0;
+            float lane = (vX + 1.0) * 1.5, inLane = abs(fract(lane) - 0.5) * 2.0; bool green = lane >= 1.0 && lane < 2.0;
+            float splitIn = smoothstep(0.0, 0.04, frac);
+            vec3 laneCol = lane < 1.0 ? vec3(0.16, 0.44, 1.0) : green ? uTo : vec3(1.0, 0.14, 0.08);
+            c = mix(vec3(1.0, 0.97, 0.9), laneCol, splitIn) * mix(0.52, 1.0, lit);
+            a = mix(1.0, 1.0 - smoothstep(0.9, 1.02, inLane), splitIn) * mix(0.84, 1.0, lit) * (green ? kept : 1.0);
+            // Absorbed decisively inside the front half of the black card, staying crisp across the clear glass.
+            a *= smoothstep(1.0, 0.94, frac) * uAlpha;
           }
           gl_FragColor = vec4(c, a);
           #include <colorspace_fragment>
@@ -1127,8 +1131,8 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
     slice.add(m);
     return { m, mat, lay };
   };
-  const HITS = 4;
-  const pass = band(0.061, tint, tint, { pitch: 0.06, split: D / (D + B + 0.075) }), returns = band(0.016, tint, tint, { many: HITS, pitch: 0.07 }), arrive = band(0.105, lampWhite, lampWhite, { head: 0.1 }), arrow = band(0.1, tint, tint, { head: 0.095 });
+  const HITS = 4, ABSORB = 0.036;
+  const pass = band(0.061, tint, tint, { pitch: 0.06, split: D / (D + B + ABSORB) }), returns = band(0.016, tint, tint, { many: HITS, pitch: 0.07 }), arrive = band(0.105, lampWhite, lampWhite, { head: 0.1 }), arrow = band(0.1, tint, tint, { head: 0.095 });
   // The walk and stage release geometry and material, but the instance buffer belongs to the mesh.
   const rays = returns.m as THREE.InstancedMesh;
   returns.mat.addEventListener('dispose', () => rays.dispose());
@@ -1137,8 +1141,12 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
   const spot: V3 = [-0.265, y - 0.11, 0.02], stands: V3 = [0.245, y - 0.135, 0.68], TURN = 0.72;
   slice.position.set(...stands); slice.rotation.y = TURN;
   const pale = new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0.9, depthWrite: false, depthTest: false }), grown = G.group(slice), mark = G.group();
-  const E = 0.052, square: V3[] = [[-E, -E, 0], [E, -E, 0], [E, E, 0], [-E, E, 0]].map(([a, b]) => [spot[0] + a, spot[1] + b, spot[2]] as V3);
-  square.forEach((p, i) => mark.add(G.rod(p, square[(i + 1) % 4], 0.009, pale, 6)));
+  const E = 0.052, arm = 0.025;
+  // Optical reticle corner brackets so the enlarged-patch mark never reads as a physical handle on the card.
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const cx = spot[0] + sx * E, cy = spot[1] + sy * E, cz = spot[2];
+    mark.add(G.rod([cx, cy, cz], [cx - sx * arm, cy, cz], 0.0074, pale, 6), G.rod([cx, cy, cz], [cx, cy - sy * arm, cz], 0.0074, pale, 6));
+  }
   const lines = G.group(), corners: number[] = [];
   for (const k of [-1, 1]) {
     const p = new THREE.Vector3(face, k * ch, cz[1]).applyAxisAngle(new THREE.Vector3(0, 1, 0), TURN);
@@ -1192,7 +1200,7 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
   const UP = new THREE.Vector3(0, 1, 0), way = new THREE.Vector3(), spin = new THREE.Quaternion(), put = new THREE.Matrix4(), one = new THREE.Vector3(1, 1, 1), from = new THREE.Vector3();
   const inside = (sine: number) => { const q = sine / 1.52; return q / Math.sqrt(1 - q * q); };
   // the hue of one wavelength at full strength, by the same steps as in the shader
-  const steps: [number, number[]][] = [[478, [0, 0.05, 0.16]], [502, [0.008, 0.31, 0.19]], [526, [0.03, 0.6, 0.09]], [546, [0.1, 0.76, 0.022]], [572, [0.34, 0.72, 0.01]]];
+  const steps: [number, number[]][] = [[478, [0, 0.08, 0.22]], [502, [0.01, 0.42, 0.27]], [526, [0.03, 0.62, 0.11]], [546, [0.1, 0.76, 0.022]], [572, [0.34, 0.72, 0.01]]];
   const shown = (w: number, c: THREE.Color) => {
     let i = 0; while (i < steps.length - 2 && w > steps[i + 1][0]) i++;
     const q = THREE.MathUtils.smoothstep(w, steps[i][0], steps[i + 1][0]);
@@ -1216,12 +1224,12 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
     cut.uWhere.value.set(entry, down, 0, 0); cut.uBack.value.copy(tint).multiplyScalar(1.6 * strength);
     arrive.lay(entry + 0.37 * sun, D / 2 + 0.37 * Math.cos(a), entry, D / 2);
     source.position.set(x0, entry + 0.4 * sun, D / 2 + 0.4 * Math.cos(a)); source.rotation.x = T - a;
-    pass.lay(entry, D / 2, entry - down * (D + B + 0.075), -D / 2 - B - 0.075);
+    pass.lay(entry, D / 2, entry - down * (D + B + ABSORB), -D / 2 - B - ABSORB);
     way.set(0, rise, 1).normalize(); spin.setFromUnitVectors(UP, way);
     let mean = 0, count = 0;
     for (let i = 0; i < HITS; i++) {
-      // the beam meets the middle of a layer here
-      const run = ((i * 2 + 0.5) * gap + slope * entry) / (1 + slope * down), z = D / 2 - run, h = entry - down * run - 0.019 * Math.hypot(1, down), hit = run > 0.004 && run < D ? 1 : 0;
+      // the beam meets the middle of a layer here, launching each return from the middle green lane
+      const run = ((i * 2 + 0.5) * gap + slope * entry) / (1 + slope * down), z = D / 2 - run, h = entry - down * run, hit = run > 0.004 && run < D ? 1 : 0;
       count += hit; mean += hit * (h + rise * run);
       rays.setMatrixAt(i, put.compose(from.set(x0 - 0.001, h, z), spin, one.set(1, Math.max(1e-4, hit * run * Math.hypot(1, rise)), hit)));
     }
@@ -1239,7 +1247,7 @@ function reflectionLayers(root: THREE.Group, black: THREE.Material, HOME: number
     size = dt > 0 && dt < 0.5 ? size + (1 - size) * (1 - Math.exp(-dt * 3.2)) : 1;
     grow(size);
     clock.value = t;
-    dusk.material.uniforms.uDusk.value = (0.93 - 0.035 * night) * size;
+    dusk.material.uniforms.uDusk.value = (0.80 + 0.10 * night) * size;
     settle(a);
   };
 }

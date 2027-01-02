@@ -1576,7 +1576,7 @@ export const bios: Record<string, Bio> = {
       "Born in Sochi, he graduated in 1954 from the Leningrad Institute of Fine Mechanics and Optics, now ITMO University, and joined the State Optical Institute. He was a professor at his old institute from 1980 to 1988, and lectured there on holography from 1996.",
       "He recalled a story by Ivan Efremov in which archaeologists find a plate with a face that seems alive in its depth, and asked himself whether optics could make one. Dennis Gabor's work was unknown to him when he began. His paper cites it.",
       "He wrote that senior scientists opposed him, and that the academician Vladimir Linnik recommended the paper for publication. His standing improved, by his account, when Emmett Leith and Juris Upatnieks made holography widely known in 1964.",
-      "He received the Lenin Prize in 1970. In 1983 he and Leith both received the Dennis Gabor Award of SPIE. From 1988 he led a laboratory at the Ioffe Institute and kept posts at the State Optical Institute. He became a full academician in 1992.",
+      "He received the Lenin Prize in 1970, and in 1983 he and Leith received the Dennis Gabor Award of the optics society SPIE. From 1988 he led an Ioffe Institute laboratory and kept State Optical Institute posts. Full academician, 1992.",
     ],
     sources: [
       s("archive", "Yuri N. Denisyuk, Biographies, Optica", "https://www.optica.org/History/Biographies/bios/Yuri_N_Denisyuk"),
@@ -1589,7 +1589,7 @@ export const bios: Record<string, Bio> = {
     ],
   },
   "Iva Protas": {
-    about: [
+    born: 1904, died: 1976, about: [
       "She worked in the laboratory for scientific photography of the State Optical Institute in Leningrad. Yuri Denisyuk's diary for his holograms opens on 17 July 1959 with a note of a talk with her about the undercoat of the plates.",
       "Sean Johnston writes that the two tried some 200 emulsion recipes together. She went on with the work, and Denisyuk credits her with LOI-2, a plate for holograms. Alexander Akilov writes that she led the chemists who made it.",
       "Denisyuk cited R. R. Protas as his co-author in 1963. Dmitry Staselko gave the same volume and page but wrote I. R. Protas and 1964. He called her Iva Ruvimovna. Sean Johnston wrote Rebekka. The accounts did not explain the difference in names.",
@@ -1621,7 +1621,7 @@ export const bios: Record<string, Bio> = {
   },
   "Semyon Ivanov": {
     about: [
-      "Barry Blundell writes that his barrier of wires weighed about six tons and hung before a screen of 5 by 3 metres. He described the cinema in the journal American Cinematographer in May 1941. War closed it in June.",
+      "Barry Blundell writes that his barrier of wires weighed about six tons and hung before a screen of 5 by 3 metres. Ivanov described the cinema in the journal American Cinematographer in May 1941. The Second World War closed it in June.",
       "Blundell names B. T. Ivanov, E. F. Savchenko and N. A. Valyus as Semyon Ivanov's co-workers.",
     ],
     sources: [
@@ -1631,7 +1631,7 @@ export const bios: Record<string, Bio> = {
   },
   "Victor Komar": {
     about: [
-      "He worked at NIKFI, the institute of cinema and photography in Moscow, and described the research with O. I. Ioshin in the SMPTE Journal in 1980. Eduardo Kac writes that by Yuri Denisyuk's account of 1990 it had been cut short for want of money.",
+      "He worked at NIKFI, the institute of cinema and photography in Moscow, and described the research with O. I. Ioshin in the SMPTE Journal in 1980. Eduardo Kac writes that Yuri Denisyuk told him in 1990 it was interrupted for want of money.",
     ],
     sources: [
       s("paper", "Kac, Beyond the Spatial Paradigm: Time and Cinematic Form in Holographic Art", "https://ekac.org/holotime.blimp.html"),
@@ -1651,7 +1651,7 @@ export const bios: Record<string, Bio> = {
   },
   "Vladimir Zworykin": {
     about: [
-      "Born in Murom in 1888 or 1889, as the sources differ, he graduated in Saint Petersburg in 1912. He settled in the United States in 1919, joined Westinghouse in 1920 and moved to RCA in 1929. He died in 1982.",
+      "Born in Murom in 1888 or 1889, as the sources differ, he graduated in Saint Petersburg in 1912. He settled in the United States in 1919, joined Westinghouse in 1920 and moved to the Radio Corporation of America (RCA) in 1929. He died in 1982.",
       "He and Philo Farnsworth both claimed electronic television. The Indiana Historical Bureau writes that the Patent Office ruled for Farnsworth against RCA. The memoir of the National Academy of Sciences credits Zworykin with the iconoscope, a camera tube, and does not name Farnsworth.",
     ],
     sources: [
@@ -1662,17 +1662,18 @@ export const bios: Record<string, Bio> = {
   },
   "Henry Round": {
     about: [
-      "He was an assistant to Guglielmo Marconi. His note of 24 lines, in Electrical World in February 1907, was signed from New York. It reported a bright glow from a crystal of carborundum. Nikolay Zheludev found nothing more by him on the subject.",
+      "He was an assistant to Guglielmo Marconi. His note, 24 lines by Nikolay Zheludev and 21 by Claude Weisbuch, appeared in Electrical World in February 1907, signed from New York. It reported carborundum glowing brightly. There was no follow-up publication, Zheludev writes.",
     ],
     sources: [
       s("paper", "Zheludev, The life and times of the LED, a 100-year history, Nature Photonics (2007)", "https://museufaraday.ist.utl.pt/HistTecnology/LED_100_years_of_optoelectronics__2_.pdf"),
       s("reference", "H. J. Round (Wikipedia), with the text of the note", "https://en.wikipedia.org/wiki/H._J._Round"),
+      s("paper", "Weisbuch, On The Search for Efficient Solid State Light Emitters, ECS Journal of Solid State Science and Technology (2020)", "https://par.nsf.gov/servlets/purl/10191837"),
     ],
   },
   "Oleg Losev": {
     born: 1903, died: 1942, about: [
-      "He worked at a radio laboratory in Nizhny Novgorod and later as a technician in Leningrad. He published on the glow from 1927. A patent filed that year, for a light relay, meant it for fast signals and for sending pictures.",
-      "The Ioffe Institute gave him a candidate's degree, comparable to a PhD, without a thesis in 1938. He died during the siege of Leningrad.",
+      "He worked at a radio laboratory in Nizhny Novgorod and later as a technician in Leningrad. He published on the glow from 1927. In a patent filed that year, he proposed a light relay for fast signals and for sending pictures.",
+      "The Ioffe Institute gave him a PhD without a formal thesis in 1938. He died during the siege of Leningrad.",
     ],
     sources: [
       s("paper", "Zheludev, The life and times of the LED, a 100-year history, Nature Photonics (2007)", "https://museufaraday.ist.utl.pt/HistTecnology/LED_100_years_of_optoelectronics__2_.pdf"),
@@ -1682,7 +1683,7 @@ export const bios: Record<string, Bio> = {
   "Dmitry Staselko": {
     about: [
       "He worked with Yuri Denisyuk at the State Optical Institute in Leningrad. Sean Johnston credits him with the pulsed lasers that made portraits of people possible in the late 1960s.",
-      "A history on Habr credits him and Arkady Smirnov with the beginnings of such portraits. In 2011 he published an account of the first holograms from Denisyuk's laboratory diary.",
+      "A history on Habr credits him and Arkady Smirnov with the beginnings of such portraits. In 2011 he published an account of Denisyuk's first holograms from Denisyuk's laboratory diary.",
     ],
     sources: [
       s("paper", "Johnston, Yuri Denisyuk: An appreciation, International Symposium on Display Holography (2006)", "https://www.academia.edu/30422135/Yuri_Denisyuk_An_appreciation"),
