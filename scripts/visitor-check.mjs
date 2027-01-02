@@ -82,7 +82,7 @@ try {
   await is(page, 'one press took the visitor to the close-up, and one press takes them back', (s) => s.at === '/#walk-split-flap' && s.up === '0');
   await page.goBack(); await rest(page);
   await is(page, 'and then to the door', (s) => s.at === '/' && s.keys.length === 4);
-  await page.locator('.chip:not(.chip--guide)').click(); await rest(page); await key(page, 'light'); await rest(page, 2000); await key(page, 'back'); await rest(page);
+  await page.locator('.chip:not(.chip--guide)').click(); await rest(page); await page.locator('.lamp:visible').click(); await rest(page, 2000); await key(page, 'back'); await rest(page);
   await is(page, 'it is still night at the door', (s) => s.night && s.at === '/');
   await key(page, 'halls'); await page.locator('.row').nth(2).click(); await rest(page, 2500);
   await is(page, 'a hall opens at its first object and says which hall it is', (s) => s.at === '/hall/3/' && s.h1.includes('Hall 3') && s.up === '0');

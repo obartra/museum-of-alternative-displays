@@ -2689,15 +2689,9 @@ msgstr "展示室全体"
 
 #: interface
 #. Interface.
-msgctxt "ui.light.dark"
-msgid "Dark"
-msgstr "暗く"
-
-#: interface
-#. Interface.
-msgctxt "ui.light.light"
-msgid "Light"
-msgstr "明るく"
+msgctxt "ui.light.better"
+msgid "Better in the dark"
+msgstr "暗いほうがよく見えます"
 
 #: interface
 #. One line under the picture of an object.
