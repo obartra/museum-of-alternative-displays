@@ -38,6 +38,8 @@ Where a visitor is follows from the address and from the entry of the browser's 
 - A swipe turns the object. A swipe across the object from in front of it steps up to it first. A quick swipe goes on by itself until the back, or the front, faces the visitor. A finger that is held still before it is let go leaves the object as it is.
 - With a keyboard, the left and right arrows go to the object before and the next one, as the arrows on the picture do, and so do P and N. Up close A and D do what a quick swipe does: one press shows the back, the next the front. In someone else's page, where there is only one object, the arrows turn it.
 - Look closer goes to the widest of the object's own close-ups that is nearer than where the visitor is, then the next, and then brings the picture nearer. It never goes further away.
+- In a picture less than 600 px wide, as on a phone, an object that would be small there is brought nearer until it takes about three quarters of the width, and it turns about its own middle (`fill` in `src/three/look.ts`). Nothing is brought nearer than it can be turned in, and what is seen through a lens stays as it is. The close-ups are counted from the usual place, so none is passed over.
+- On a phone held upright, "Touch it to turn it" becomes a small round key in the corner for whoever has turned an object once in this visit (`.chip--known`). On a tour it is always small, because "Hear the guide" stands at the foot of the picture there. Among the words it would lie under the row of keys.
 
 ## Limits
 

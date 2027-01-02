@@ -705,14 +705,15 @@ export function boxOf(geo: THREE.BufferGeometry, at: THREE.Matrix4, out = new TH
   for (let i = 0; i < p.count; i++) out.expandByPoint(v.fromBufferAttribute(p, i).applyMatrix4(at));
   return out;
 }
-export function footprint(root: THREE.Object3D): THREE.Box3 {
+/** `bare` leaves out the plates that say how large it is. */
+export function footprint(root: THREE.Object3D, bare = false): THREE.Box3 {
   const box = new THREE.Box3(), part = new THREE.Box3(), still = new THREE.Matrix4();
   const waiting = (m: THREE.InstancedMesh) => {
     if (!m.isInstancedMesh || m.count < 2) return false;
     return [0, m.count - 1].every((i) => { m.getMatrixAt(i, _m4); return _m4.equals(still); });
   };
   const add = (o: THREE.Object3D) => {
-    if (o.userData.noFit || (o as THREE.Sprite).isSprite) return;
+    if (o.userData.noFit || (o as THREE.Sprite).isSprite || (bare && o.userData.says)) return;
     const m = o as THREE.InstancedMesh;
     if (m.geometry && !waiting(m)) {
       if (m.isInstancedMesh) { if (!m.boundingBox) m.computeBoundingBox(); part.copy(m.boundingBox!); }
