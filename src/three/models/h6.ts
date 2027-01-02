@@ -109,7 +109,7 @@ export function fogScreen(): Built {
   fuse(root);
   // the curtain of fog is 2.20 m wide
   return realSize(crafted({
-    root, views: { projector: { at: [0.3, 1.3, -2.2], to: [0, 1.05, 0], fov: 40, play: 0.12 }, slot: { at: [0.5, 1.45, 1.6], to: [0, 2, 0], fov: 50, play: 0.1 }, fog: { at: [0.1, 1.3, 1.9], to: [0, 1.05, 0], fov: 46, play: 0.12 } }, inDark: 'better', glow: 0xcfe8ff, view: [22, 10], surface: img.canvas,
+    root, views: { slot: { at: [0.5, 1.45, 1.6], to: [0, 2, 0], fov: 50, play: 0.1 }, }, inDark: 'better', glow: 0xcfe8ff, view: [22, 10], surface: img.canvas,
     update: ({ t, lights, camera }) => {
       uT.value = t;
       const c2 = img.ctx;
@@ -847,7 +847,7 @@ export function illusionTransmitter(): Built {
   const burn = (t: number) => { const u = ((t % 9) + 9) % 9; return u < 6 ? 1 : u < 6.6 ? 1 - (u - 6) / 0.6 : u < 8.4 ? 0 : (u - 8.4) / 0.6; };
   // its size is a likely one: a light bulb
   return realSize(crafted({
-    views: { front: { at: [0, 1, 3.4], to: [0, 0.8, 0.5], fov: 34, play: 0.2 }, mirror: { at: [-0.25, 0.95, 2], to: [-0.55, 0.7, 0.6], fov: 34, play: 0.1 } },
+    views: { mirror: { at: [-0.25, 0.95, 2], to: [-0.55, 0.7, 0.6], fov: 34, play: 0.1 } },
     root, inDark: 'better', glow: 0xffd9a0, view: [22, 13],
     update: ({ t, lights }) => {
       const here = burn(t), there = burn(t - 0.4), flick = 1 - 0.04 * Math.sin(t * 37);

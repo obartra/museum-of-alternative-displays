@@ -4117,18 +4117,6 @@ msgstr "기구 자체의 발명자는 기록에 없습니다. 기록에 남은 �
 
 #: hall-1/split-flap
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.split-flap.view.hall.label"
-msgid "Wait on the concourse"
-msgstr "대합실에서 기다리기"
-
-#: hall-1/split-flap
-#. Line shown while the visitor is at that place.
-msgctxt "piece.split-flap.view.hall.hint"
-msgid "People waiting learned to look up at the clatter. Here one leaf falls every second."
-msgstr "기다리던 승객들은 달그락 소리가 나면 으레 고개를 들게 되었습니다. 여기서는 1초마다 플랩이 한 장씩 넘어갑니다."
-
-#: hall-1/split-flap
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.split-flap.view.flaps.label"
 msgid "Go close to the leaves"
 msgstr "플랩 가까이 가기"
@@ -4276,30 +4264,6 @@ msgstr "어떤 고속도로 안내판은 일반 도로 표지와 같은 재귀�
 msgctxt "piece.flip-disc.people.1"
 msgid "Devised the flip-disc at Ferranti-Packard in Canada, as John Vardalas tells it in a history for IEEE Canada. His first patent on it claims a Canadian application of 1960."
 msgstr "John Vardalas가 IEEE 캐나다를 위해 집필한 기술사에 따르면, 캐나다의 페란티 패커드에서 플립 디스크를 고안했습니다. 그는 이 장치의 첫 특허에서 1960년 캐나다 출원을 근거로 우선권을 주장했습니다."
-
-#: hall-1/flip-disc
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.flip-disc.view.night.label"
-msgid "Wait after dark"
-msgstr "어두워진 뒤 기다리기"
-
-#: hall-1/flip-disc
-#. Line shown while the visitor is at that place.
-msgctxt "piece.flip-disc.view.night.hint"
-msgid "The discs still hold the time, but the board makes no light of its own, so after dark it cannot be read."
-msgstr "원판은 여전히 시각을 나타내지만, 표시판은 스스로 빛을 내지 않아서 어두워지면 읽을 수 없습니다."
-
-#: hall-1/flip-disc
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.flip-disc.view.kerb.label"
-msgid "Wait at the stop"
-msgstr "정류장에서 기다리기"
-
-#: hall-1/flip-disc
-#. Line shown while the visitor is at that place.
-msgctxt "piece.flip-disc.view.kerb.hint"
-msgid "As on the front of a bus. The board reflects daylight and makes none, and the bottom row fills a disc a second."
-msgstr "버스 앞면에 달린 것과 같습니다. 표시판은 햇빛을 반사할 뿐 스스로 빛을 내지 않고, 맨 아래 줄에서는 1초마다 원판이 하나씩 뒤집히며 줄이 채워집니다."
 
 #: hall-1/flip-disc
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4462,18 +4426,6 @@ msgstr "‘방 건너편에 서기’를 선택하세요. 막대 아래에서 �
 msgctxt "piece.water-curtain.people.1"
 msgid "Artist in Leipzig. He began bit.fall in 2001 with eight nozzles. The version shown in Paris in 2005 had 128 valves and spelled words taken from news websites."
 msgstr "라이프치히의 예술가. 2001년에 노즐 여덟 개로 bit.fall을 시작했습니다. 2005년 파리에서 선보인 작품에서는 밸브 128개로 뉴스 사이트에서 가져온 단어를 표시했습니다."
-
-#: hall-1/water-curtain
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.water-curtain.view.across.label"
-msgid "Stand across the room"
-msgstr "방 건너편에 서기"
-
-#: hall-1/water-curtain
-#. Line shown while the visitor is at that place.
-msgctxt "piece.water-curtain.view.across.hint"
-msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
-msgstr "떨어지는 물방울이 가리키는 시각을 읽어 보세요. 수조에 가까워질수록 숫자가 세로로 길어지는 모습을 보세요."
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4873,18 +4825,6 @@ msgstr "탠저블 미디어 그룹을 이끌고 있습니다. 핀 테이블 Reli
 
 #: hall-1/shape-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shape-display.view.table.label"
-msgid "Stand at the table"
-msgstr "테이블 앞에 서기"
-
-#: hall-1/shape-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shape-display.view.table.hint"
-msgid "The surface is the picture. A bump travels across the pins and carries the red ball with it."
-msgstr "표면이 곧 그림입니다. 불룩한 물결이 핀들 위를 지나가며 빨간 공을 실어 나릅니다."
-
-#: hall-1/shape-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.shape-display.view.pins.label"
 msgid "Get down among the pins"
 msgstr "핀 사이로 내려가기"
@@ -4999,15 +4939,15 @@ msgstr "어두워지면 기체는 보이지 않고, 그 불빛만 남아 형상�
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "들판에 서기"
+msgctxt "piece.drone-show.view.launch.label"
+msgid "Send one up"
+msgstr "한 대 띄우기"
 
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route."
-msgstr "기다리는 비행체 뒤에 쪼그리고 앉아 보세요. 어두워지면 도시 상공에 빛나는 점들이 보입니다. 점 하나하나가 미리 정해진 경로를 따라 나는 드론입니다."
+msgctxt "piece.drone-show.view.launch.hint"
+msgid "Its lamp comes on, the propellers turn, and it rises. In a show hundreds do this together, each on a route of its own."
+msgstr "램프가 켜지고 프로펠러가 돌면서 떠오릅니다. 쇼에서는 수백 대가 동시에 저마다의 경로로 날아오릅니다."
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5131,27 +5071,15 @@ msgstr "IBM에서 실제로 작동하는 점자 디스플레이 개발에 착수
 
 #: hall-1/braille-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.braille-display.view.dark.label"
-msgid "Read in the dark"
-msgstr "어둠 속에서 읽기"
+msgctxt "piece.braille-display.view.read.label"
+msgid "Read along"
+msgstr "함께 읽기"
 
 #: hall-1/braille-display
 #. Line shown while the visitor is at that place.
-msgctxt "piece.braille-display.view.dark.hint"
-msgid "Every light is off. A finger finds the same pins as before."
-msgstr "불이 모두 꺼져 있습니다. 손끝에는 전과 똑같이 핀이 느껴집니다."
-
-#: hall-1/braille-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.braille-display.view.touch.label"
-msgid "Run a finger along it"
-msgstr "손가락으로 훑기"
-
-#: hall-1/braille-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.braille-display.view.touch.hint"
-msgid "What a fingertip meets: round pins, up or down, eight to a cell. The right-hand cells change every second."
-msgstr "손끝에 닿는 것은 올라오거나 내려간 둥근 핀으로, 셀 하나에 여덟 개입니다. 오른쪽 셀들은 1초마다 바뀝니다."
+msgctxt "piece.braille-display.view.read.hint"
+msgid "Over each cell stands what its dots say. The sign # announces that numbers follow."
+msgstr "각 칸 위에 그 점들이 뜻하는 글자가 보입니다. # 기호는 숫자가 이어진다는 표시입니다."
 
 #: hall-1/braille-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5647,18 +5575,6 @@ msgstr "로스앤젤레스의 패커드 판매상으로, 클로드 네온에서 
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.neon-sign.view.street.label"
-msgid "Stand across the street"
-msgstr "길 건너편에 서기"
-
-#: hall-2/neon-sign
-#. Line shown while the visitor is at that place.
-msgctxt "piece.neon-sign.view.street.hint"
-msgid "From here each tube reads as one even line of light. When the minute changes, the tubes switch one by one."
-msgstr "여기서는 관 하나하나가 밝기가 고른 한 줄의 빛으로 보입니다. 분이 바뀌면 관이 하나씩 켜지거나 꺼집니다."
-
-#: hall-2/neon-sign
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.neon-sign.view.tube.label"
 msgid "Go close to a tube"
 msgstr "관 가까이 가기"
@@ -5893,18 +5809,6 @@ msgstr "1982년의 가정용 게임기 벡트렉스(Vectrex)에는 벡터 방식
 
 #: hall-2/vector-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.vector-display.view.seat.label"
-msgid "Sit at the console"
-msgstr "콘솔 앞에 앉기"
-
-#: hall-2/vector-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.vector-display.view.seat.hint"
-msgid "The beam draws each stroke directly, like a pen. The trail behind the ball is phosphor still glowing."
-msgstr "빔은 펜처럼 한 획씩 직접 그립니다. 공 뒤에 남는 빛의 꼬리는 형광체의 잔광입니다."
-
-#: hall-2/vector-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.vector-display.view.trace.label"
 msgid "Go close to the trace"
 msgstr "궤적 가까이 가기"
@@ -6028,18 +5932,6 @@ msgstr "텍트로닉스에서 축적관을 개발했습니다."
 msgctxt "piece.storage-tube.people.2"
 msgid "Built the Memory Tube in the 1940s, the ancestor that Tektronix turned into a screen."
 msgstr "1940년대에 메모리 튜브를 만들었습니다. 텍트로닉스는 이 관을 바탕으로 디스플레이를 개발했습니다."
-
-#: hall-2/storage-tube
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.storage-tube.view.seat.label"
-msgid "Sit at the terminal"
-msgstr "단말기 앞에 앉기"
-
-#: hall-2/storage-tube
-#. Line shown while the visitor is at that place.
-msgctxt "piece.storage-tube.view.seat.hint"
-msgid "The plot is drawn once and stays lit, stored in the tube itself. The flash is the only way to erase it."
-msgstr "그래프는 한 번 그려지고, 관 자체에 저장되어 계속 빛납니다. 그래프를 지우려면 화면 전체를 번쩍이게 해야 합니다."
 
 #: hall-2/storage-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -6529,18 +6421,6 @@ msgstr "일본 후지쯔에서 컬러 플라스마 패널을 실용화한 팀을
 
 #: hall-2/plasma-panel
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.plasma-panel.view.seat.label"
-msgid "Sit in front"
-msgstr "정면에 앉기"
-
-#: hall-2/plasma-panel
-#. Line shown while the visitor is at that place.
-msgctxt "piece.plasma-panel.view.seat.hint"
-msgid "A classroom terminal. Every orange dot is a small neon discharge. Infrared beams across the frame find a finger."
-msgstr "교실용 단말기입니다. 주황색 점 하나하나가 작은 네온 방전입니다. 화면을 가로지르는 적외선 빔으로 손가락 위치를 감지합니다."
-
-#: hall-2/plasma-panel
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.plasma-panel.view.dots.label"
 msgid "Go close to the dots"
 msgstr "점 가까이 가기"
@@ -6817,18 +6697,6 @@ msgstr "크레스먼에 따르면 그는 1911년에 최초의 모토그래프를
 
 #: hall-2/news-zipper
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.news-zipper.view.square.label"
-msgid "Stand in the square"
-msgstr "광장에 서기"
-
-#: hall-2/news-zipper
-#. Line shown while the visitor is at that place.
-msgctxt "piece.news-zipper.view.square.hint"
-msgid "The headline runs round the corner of the building. No lamp moves: only which lamps are lit."
-msgstr "헤드라인이 건물 모퉁이를 돕니다. 움직이는 전구는 없고, 어느 전구가 켜졌는지만 바뀝니다."
-
-#: hall-2/news-zipper
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.news-zipper.view.brushes.label"
 msgid "Go behind the band"
 msgstr "띠 뒤로 가기"
@@ -6928,18 +6796,6 @@ msgstr "분이 바뀌는 모습이나 쌍점이 깜박이는 모습을 보세요
 msgctxt "piece.eggcrate.fact"
 msgid "An older lamp sign, the news strip that wrapped round the Times Tower in New York from 1928, had 14,800 bulbs. An operator set each headline by hand in thin letter slabs, and a chain pulled them across contacts that switched the lamps."
 msgstr "더 오래된 전구 표시판으로, 1928년부터 뉴욕의 타임스 타워를 둘러싸고 있던 뉴스 띠가 있습니다. 전구가 14,800개였습니다. 작업자가 얇은 글자판을 손으로 배열해 헤드라인을 만들었습니다. 사슬이 글자판을 끌고 접점을 지나갈 때 전구가 켜지고 꺼졌습니다."
-
-#: hall-2/eggcrate
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eggcrate.view.below.label"
-msgid "Look up at the board"
-msgstr "표시판 올려다보기"
-
-#: hall-2/eggcrate
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eggcrate.view.below.hint"
-msgid "A scoreboard as the crowd met it. The lamps do not snap on and off: they swell and die away."
-msgstr "관중이 보던 그대로의 점수판입니다. 전구는 순간적으로 켜지거나 꺼지지 않고 서서히 밝아졌다가 어두워집니다."
 
 #: hall-2/eggcrate
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7063,18 +6919,6 @@ msgstr "라운드는 1907년에, 로세프는 1920년대 러시아에서 탄화�
 
 #: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.led-display.view.below.label"
-msgid "Stand under it"
-msgstr "아래에 서기"
-
-#: hall-3/led-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.led-display.view.below.hint"
-msgid "Outdoor signs hang high. The shade over each row keeps the sun off the lamps and never hides them from below."
-msgstr "옥외 간판은 높이 걸립니다. 줄마다 위쪽에 달린 차양이 햇빛을 막아 주지만 아래에서 볼 때는 램프를 가리지 않습니다."
-
-#: hall-3/led-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.led-display.view.walk.label"
 msgid "Walk up to the sign"
 msgstr "간판으로 다가가기"
@@ -7195,18 +7039,6 @@ msgstr "이스트먼 코닥에서 얇은 유기층 두 겹으로 된 다이오�
 
 #: hall-3/oled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.oled.view.seat.label"
-msgid "Sit in a dark room"
-msgstr "어두운 방에 앉기"
-
-#: hall-3/oled
-#. Line shown while the visitor is at that place.
-msgctxt "piece.oled.view.seat.hint"
-msgid "In the dark the black of the panel goes with the room, and only the colours are left."
-msgstr "어둠 속에서는 패널의 검은 부분이 주변과 구별되지 않고 색만 남습니다."
-
-#: hall-3/oled
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.oled.view.edge.label"
 msgid "Look along the edge"
 msgstr "가장자리 따라 보기"
@@ -7324,18 +7156,6 @@ msgstr "발명자는 부부이고, 이 생각은 저녁 식탁에서 나온 질�
 msgctxt "piece.microled.people.1"
 msgid "Physicists at Kansas State University. With their team they saw blue light from a gallium nitride microLED in August 1999, by their own account, and published it in 2000."
 msgstr "캔자스 주립 대학교의 물리학자. 두 사람의 말에 따르면, 1999년 8월 연구진과 함께 질화 갈륨 마이크로 LED에서 나오는 파란빛을 보았고, 2000년에 이를 발표했습니다."
-
-#: hall-3/microled
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.microled.view.wall.label"
-msgid "Stand back from the wall"
-msgstr "벽에서 물러서기"
-
-#: hall-3/microled
-#. Line shown while the visitor is at that place.
-msgctxt "piece.microled.view.wall.hint"
-msgid "Close up, the wall is tiles. From here the seams vanish, and the LEDs are too small to see."
-msgstr "가까이서 보면 비디오 월을 이루는 모듈들이 보입니다. 여기서는 이음매가 사라지고, LED는 너무 작아 보이지 않습니다."
 
 #: hall-3/microled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7483,18 +7303,6 @@ msgstr "2014년 저장 대학교에서, 액체를 한 층씩 쌓아 양자점 �
 
 #: hall-3/quantum-dot
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.quantum-dot.view.screen.label"
-msgid "Look at the screen"
-msgstr "화면 보기"
-
-#: hall-3/quantum-dot
-#. Line shown while the visitor is at that place.
-msgctxt "piece.quantum-dot.view.screen.hint"
-msgid "Behind the enlarged pixel stands the screen it belongs to. Its red and green are blue light changed by dots."
-msgstr "확대한 화소 뒤에 그 화소가 속한 화면이 서 있습니다. 화면의 빨간빛과 초록빛은 양자점이 파란빛을 바꿔 만든 것입니다."
-
-#: hall-3/quantum-dot
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.quantum-dot.view.pixel.label"
 msgid "Go close to the pixel"
 msgstr "화소 가까이 가기"
@@ -7612,18 +7420,6 @@ msgstr "핀란드의 물리학자. 1974년에 원자를 한 층씩 쌓아 막을
 msgctxt "piece.thin-film-el.people.2"
 msgid "Born in Seoul. At Bell Laboratories in 1968 he reported light from molecules of rare earth and transition metals set in compounds such as zinc sulphide, excited by the impact of electrons."
 msgstr "서울에서 태어났습니다. 1968년 벨 연구소에서, 황화 아연 같은 화합물 속에 넣은 희토류와 전이 금속의 분자가 전자의 충돌로 들뜨면서 내는 빛을 보고했습니다."
-
-#: hall-3/thin-film-el
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.thin-film-el.view.side.label"
-msgid "Read it from the side"
-msgstr "옆에서 읽기"
-
-#: hall-3/thin-film-el
-#. Line shown while the visitor is at that place.
-msgctxt "piece.thin-film-el.view.side.hint"
-msgid "The film gives off its light right at the surface, so the figures stay clear far to one side."
-msgstr "막이 바로 표면에서 빛을 내므로, 옆으로 멀리 비켜서서 보아도 숫자가 또렷합니다."
 
 #: hall-3/thin-film-el
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8101,18 +7897,6 @@ msgstr "1939년 11월 취리히 연방 공과대학교에서 이 프로젝터의
 
 #: hall-4/eidophor
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "스크린 보기"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "관객이 본 것은 이것뿐이었습니다. 큰 강당에 충분할 만큼 밝은 텔레비전 영상입니다."
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.eidophor.view.oil.label"
 msgid "Go close to the oil"
 msgstr "기름 가까이 가기"
@@ -8296,18 +8080,6 @@ msgstr "1977년 방갈로르의 라만 연구소에서, 분자가 막대가 아�
 msgctxt "piece.liquid-crystal.people.5"
 msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
 msgstr "컴퓨터 역사 박물관에 따르면 1959년 벨 연구소에서 MOS 트랜지스터를 만들었고, 1960년에 이를 발표했습니다. 셀마다 있는 박막 트랜지스터도 같은 원리로 작동합니다. 아탈라는 포트사이드에서, 강대원은 서울에서 태어났습니다."
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.front.label"
-msgid "Look straight on"
-msgstr "정면에서 똑바로 보기"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.front.hint"
-msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
-msgstr "정면에서는 층들이 겹쳐 화면 하나가 됩니다. 난간에서 보듯이 옆에서 보면 각 층이 따로 보입니다."
 
 #: hall-4/liquid-crystal
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8602,18 +8374,6 @@ msgstr "필터를 기울이면 어두워지고 색이 바뀐다"
 msgctxt "piece.hidden-lcd.look"
 msgid "Sit in front: the screen is white. Look through the filter on its stand and the clock appears. Watch the filter turn: at a quarter turn, the colours of the picture reverse."
 msgstr "‘앞에 앉기’를 누르세요. 화면은 하얗습니다. ‘필터를 통해 보기’를 누르면 받침대 위의 필터 너머로 시계가 나타납니다. 필터가 도는 것을 보세요. 4분의 1바퀴 돌면 그림의 색이 뒤바뀝니다."
-
-#: hall-4/hidden-lcd
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.hidden-lcd.view.front.label"
-msgid "Sit in front"
-msgstr "앞에 앉기"
-
-#: hall-4/hidden-lcd
-#. Line shown while the visitor is at that place.
-msgctxt "piece.hidden-lcd.view.front.hint"
-msgid "The screen looks white. Through the turning filter the clock comes back, and at a quarter turn its colours reverse."
-msgstr "화면은 하얗게 보입니다. 회전하는 필터 너머로 시계가 다시 보이고 필터가 4분의 1바퀴 돌면 색이 뒤바뀝니다."
 
 #: hall-4/hidden-lcd
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -9547,18 +9307,6 @@ msgstr "100건이 넘는 특허를 가진 디즈니의 리서치 펠로. 헌티�
 
 #: hall-4/projection-mapping
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.projection-mapping.view.lens.label"
-msgid "Stand at the projector"
-msgstr "프로젝터 옆에 서기"
-
-#: hall-4/projection-mapping
-#. Line shown while the visitor is at that place.
-msgctxt "piece.projection-mapping.view.lens.hint"
-msgid "From the lens it is one flat picture, cut to fit. Each solid gets its own part, and the gaps between them get black."
-msgstr "렌즈에서 보면, 꼭 맞게 오려 낸 평평한 그림 한 장입니다. 모형마다 해당 부분의 영상이 비치고 모형 사이의 빈틈은 검게 남습니다."
-
-#: hall-4/projection-mapping
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.projection-mapping.view.shapes.label"
 msgid "Go close to the shapes"
 msgstr "석고 모형 가까이 가기"
@@ -9895,30 +9643,6 @@ msgstr "2001년 벨 연구소에서 두 사람은 플라스틱 시트 위에 플
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.electrophoretic-ink.view.night.label"
-msgid "Try to read at night"
-msgstr "밤에 읽어 보기"
-
-#: hall-5/electrophoretic-ink
-#. Line shown while the visitor is at that place.
-msgctxt "piece.electrophoretic-ink.view.night.hint"
-msgid "The page is still there, but with no light of its own it cannot be read."
-msgstr "페이지는 그대로 있지만, 스스로 빛을 내지 못해서 읽을 수 없습니다."
-
-#: hall-5/electrophoretic-ink
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.electrophoretic-ink.view.read.label"
-msgid "Pick it up to read"
-msgstr "집어 들고 읽기"
-
-#: hall-5/electrophoretic-ink
-#. Line shown while the visitor is at that place.
-msgctxt "piece.electrophoretic-ink.view.read.hint"
-msgid "It reads by room light, like print. Watch a page change: every capsule goes black, then white, then to the new page."
-msgstr "인쇄물처럼 주변 빛으로 읽습니다. 페이지가 바뀌는 모습을 보세요. 모든 캡슐이 검게 변했다가 하얗게 변한 뒤 새 페이지가 나타납니다."
-
-#: hall-5/electrophoretic-ink
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.electrophoretic-ink.view.page.label"
 msgid "Go close to the page"
 msgstr "페이지 가까이 가기"
@@ -10036,18 +9760,6 @@ msgstr "어떤 딱정벌레는 같은 방식으로 색을 냅니다. 2009년의 
 msgctxt "piece.cholesteric-lcd.people.1"
 msgid "Made the reflective display that keeps its picture, at the Liquid Crystal Institute of Kent State University."
 msgstr "켄트 주립대학교 액정연구소에서 그림을 유지하는 반사형 디스플레이를 만들었습니다."
-
-#: hall-5/cholesteric-lcd
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cholesteric-lcd.view.slate.label"
-msgid "Lean over the tablet"
-msgstr "패드 위로 몸 숙이기"
-
-#: hall-5/cholesteric-lcd
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cholesteric-lcd.view.slate.hint"
-msgid "Pressure flips the crystal to its reflecting state, and the stroke stays with no power. One pulse wipes the sheet."
-msgstr "누르면 액정이 빛을 반사하는 상태로 바뀌고 전력이 없어도 획이 남습니다. 펄스 한 번이면 판이 지워집니다."
 
 #: hall-5/cholesteric-lcd
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10789,18 +10501,6 @@ msgstr "모건 주립 대학교에서 물리학을 전공했습니다. Lemelson-
 
 #: hall-6/illusion-transmitter
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.illusion-transmitter.view.front.label"
-msgid "Stand in front"
-msgstr "앞에 서기"
-
-#: hall-6/illusion-transmitter
-#. Line shown while the visitor is at that place.
-msgctxt "piece.illusion-transmitter.view.front.hint"
-msgid "On the left a bulb seems to glow in an empty socket. On the right the same picture hangs in the air."
-msgstr "왼쪽에서는 빈 소켓에서 전구가 빛나는 것처럼 보입니다. 오른쪽에서는 같은 상이 공중에 떠 있습니다."
-
-#: hall-6/illusion-transmitter
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.illusion-transmitter.view.mirror.label"
 msgid "Look into the box"
 msgstr "상자 들여다보기"
@@ -10912,30 +10612,6 @@ msgstr "탐페레 공과대학교에서, 사람이 걸어서 통과할 수 있�
 msgctxt "piece.fog-screen.note"
 msgid "Projection onto fountains and curtains of water is older. A patent for an ornamental fountain screen dates from 1899."
 msgstr "분수와 물의 장막에 영상을 비추는 일은 더 오래되었습니다. 장식용 분수 스크린의 특허는 1899년의 것입니다."
-
-#: hall-6/fog-screen
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.fog-screen.view.projector.label"
-msgid "Stand by the projector"
-msgstr "프로젝터 쪽에 서기"
-
-#: hall-6/fog-screen
-#. Line shown while the visitor is at that place.
-msgctxt "piece.fog-screen.view.projector.hint"
-msgid "From the projector's side the fog sends little light back, so the picture is faint."
-msgstr "프로젝터 쪽에서는 안개가 빛을 거의 되돌려 보내지 않아 상이 희미합니다."
-
-#: hall-6/fog-screen
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.fog-screen.view.fog.label"
-msgid "Step up to the fog"
-msgstr "안개 앞으로 다가서기"
-
-#: hall-6/fog-screen
-#. Line shown while the visitor is at that place.
-msgctxt "piece.fog-screen.view.fog.hint"
-msgid "The picture hangs in falling fog, ragged by the time it reaches the floor. It is brightest facing the projector."
-msgstr "아래로 흐르는 안개에 비친 영상은 바닥에 가까워질수록 윤곽이 흐트러집니다. 프로젝터를 마주 볼 때 가장 밝습니다."
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12202,18 +11878,6 @@ msgstr "1922년 12월부터 뉴욕의 셀윈 극장에서, 눈마다 번갈아 �
 msgctxt "piece.stereo-glasses.people.4"
 msgid "Made sheet polarisers and showed films in polarised light in New York in 1936, by the account of a newspaper of that year."
 msgstr "그해의 신문에 따르면, 판 모양의 편광판을 만들고 1936년 뉴욕에서 편광으로 영화를 상영했습니다."
-
-#: hall-7/stereo-glasses
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.stereo-glasses.view.front.label"
-msgid "Sit in front"
-msgstr "앞에 앉기"
-
-#: hall-7/stereo-glasses
-#. Line shown while the visitor is at that place.
-msgctxt "piece.stereo-glasses.view.front.hint"
-msgid "Every eight seconds the screen and the glasses change together: colour, then time, then polarised light."
-msgstr "8초마다 화면과 안경이 함께 바뀝니다. 색, 시간, 편광 순서입니다."
 
 #: hall-7/stereo-glasses
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.

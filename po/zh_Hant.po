@@ -4112,18 +4112,6 @@ msgstr "沒有資料記載是誰發明了翻頁機構。目前有記載的第一
 
 #: hall-1/split-flap
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.split-flap.view.hall.label"
-msgid "Wait on the concourse"
-msgstr "在候車大廳裡等"
-
-#: hall-1/split-flap
-#. Line shown while the visitor is at that place.
-msgctxt "piece.split-flap.view.hall.hint"
-msgid "People waiting learned to look up at the clatter. Here one leaf falls every second."
-msgstr "等車的人學會了一聽到嗒嗒聲就抬頭。在這裡，每秒有一片頁片翻落。"
-
-#: hall-1/split-flap
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.split-flap.view.flaps.label"
 msgid "Go close to the leaves"
 msgstr "湊近看頁片"
@@ -4271,30 +4259,6 @@ msgstr "有些公路資訊看板上的圓片，貼的是和普通交通標誌一
 msgctxt "piece.flip-disc.people.1"
 msgid "Devised the flip-disc at Ferranti-Packard in Canada, as John Vardalas tells it in a history for IEEE Canada. His first patent on it claims a Canadian application of 1960."
 msgstr "據John Vardalas為IEEE加拿大分會撰寫的史料記載，他在加拿大Ferranti-Packard公司設計了翻轉點陣顯示器。他的首項相關專利以1960年在加拿大提出的申請為基礎主張優先權。"
-
-#: hall-1/flip-disc
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.flip-disc.view.night.label"
-msgid "Wait after dark"
-msgstr "等到天黑"
-
-#: hall-1/flip-disc
-#. Line shown while the visitor is at that place.
-msgctxt "piece.flip-disc.view.night.hint"
-msgid "The discs still hold the time, but the board makes no light of its own, so after dark it cannot be read."
-msgstr "圓片仍在顯示時間，但它們自己不發光，天黑後就看不清了。"
-
-#: hall-1/flip-disc
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.flip-disc.view.kerb.label"
-msgid "Wait at the stop"
-msgstr "在站牌等車"
-
-#: hall-1/flip-disc
-#. Line shown while the visitor is at that place.
-msgctxt "piece.flip-disc.view.kerb.hint"
-msgid "As on the front of a bus. The board reflects daylight and makes none, and the bottom row fills a disc a second."
-msgstr "就像公車車頭上的那種。顯示器只反射日光，自己不發光。最下面一行每秒翻一個圓片。"
 
 #: hall-1/flip-disc
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4457,18 +4421,6 @@ msgstr "站到房間另一頭，看水滴在橫桿下排成顯示時間的數字
 msgctxt "piece.water-curtain.people.1"
 msgid "Artist in Leipzig. He began bit.fall in 2001 with eight nozzles. The version shown in Paris in 2005 had 128 valves and spelled words taken from news websites."
 msgstr "萊比錫的藝術家。2001年用八個噴嘴開始做bit.fall。2005年在巴黎展出的版本有128個閥門，用水滴拼出取自新聞網站的詞語。"
-
-#: hall-1/water-curtain
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.water-curtain.view.across.label"
-msgid "Stand across the room"
-msgstr "站到房間另一頭"
-
-#: hall-1/water-curtain
-#. Line shown while the visitor is at that place.
-msgctxt "piece.water-curtain.view.across.hint"
-msgid "Read the time in the falling drops. Watch the figures grow taller as they approach the basin."
-msgstr "讀出落下的水滴顯示的時間。看看數字在接近水池時如何逐漸變長。"
 
 #: hall-1/water-curtain
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -4868,18 +4820,6 @@ msgstr "有形媒體研究組的負責人，針陣桌Relief和inFORM都出自這
 
 #: hall-1/shape-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.shape-display.view.table.label"
-msgid "Stand at the table"
-msgstr "站到桌邊"
-
-#: hall-1/shape-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.shape-display.view.table.hint"
-msgid "The surface is the picture. A bump travels across the pins and carries the red ball with it."
-msgstr "桌面本身就是畫面。桌面隆起的部分不斷移動，帶著紅球往前滾。"
-
-#: hall-1/shape-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.shape-display.view.pins.label"
 msgid "Get down among the pins"
 msgstr "到升降桿之間看看"
@@ -4994,15 +4934,15 @@ msgstr "天黑後看不見無人機，只剩燈光畫出圖形。"
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.drone-show.view.field.label"
-msgid "Stand on the field"
-msgstr "站到場地上"
+msgctxt "piece.drone-show.view.launch.label"
+msgid "Send one up"
+msgstr "放飛一架"
 
 #: hall-1/drone-show
 #. Line shown while the visitor is at that place.
-msgctxt "piece.drone-show.view.field.hint"
-msgid "Crouch behind the waiting aircraft. After dark, each point of light over the town is one on its own planned route."
-msgstr "蹲在等待起飛的飛行器後面。天黑以後，城市上空的每個光點都是一架飛行器，各有規劃好的航線。"
+msgctxt "piece.drone-show.view.launch.hint"
+msgid "Its lamp comes on, the propellers turn, and it rises. In a show hundreds do this together, each on a route of its own."
+msgstr "燈亮起，螺旋槳轉動，它升上空中。表演時數百架同時起飛，各走各的航線。"
 
 #: hall-1/drone-show
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5126,27 +5066,15 @@ msgstr "在IBM著手研製一臺可用的點字顯示器。它是美國盲人印
 
 #: hall-1/braille-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.braille-display.view.dark.label"
-msgid "Read in the dark"
-msgstr "在黑暗中讀"
+msgctxt "piece.braille-display.view.read.label"
+msgid "Read along"
+msgstr "跟著讀"
 
 #: hall-1/braille-display
 #. Line shown while the visitor is at that place.
-msgctxt "piece.braille-display.view.dark.hint"
-msgid "Every light is off. A finger finds the same pins as before."
-msgstr "燈全滅了。手指仍然摸得到原來那些小針。"
-
-#: hall-1/braille-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.braille-display.view.touch.label"
-msgid "Run a finger along it"
-msgstr "用手指摸一遍"
-
-#: hall-1/braille-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.braille-display.view.touch.hint"
-msgid "What a fingertip meets: round pins, up or down, eight to a cell. The right-hand cells change every second."
-msgstr "指尖摸到的是一根根可以升降的圓頭小針，每個點字方有八根。右邊幾個點字方每秒變一次。"
+msgctxt "piece.braille-display.view.read.hint"
+msgid "Over each cell stands what its dots say. The sign # announces that numbers follow."
+msgstr "每個點字方上方顯示它的點所代表的字元。符號 # 表示後面是數字。"
 
 #: hall-1/braille-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -5642,18 +5570,6 @@ msgstr "洛杉磯的帕卡德汽車經銷商，向 Claude Neon 買了兩塊招�
 
 #: hall-2/neon-sign
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.neon-sign.view.street.label"
-msgid "Stand across the street"
-msgstr "站在街對面"
-
-#: hall-2/neon-sign
-#. Line shown while the visitor is at that place.
-msgctxt "piece.neon-sign.view.street.hint"
-msgid "From here each tube reads as one even line of light. When the minute changes, the tubes switch one by one."
-msgstr "從這裡看，每根燈管都是一條均勻的光線。分鐘一變，燈管就一根根亮起或熄滅。"
-
-#: hall-2/neon-sign
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.neon-sign.view.tube.label"
 msgid "Go close to a tube"
 msgstr "走近燈管"
@@ -5888,18 +5804,6 @@ msgstr "1982年的家用遊戲機Vectrex內建一隻向量映像管。螢幕是�
 
 #: hall-2/vector-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.vector-display.view.seat.label"
-msgid "Sit at the console"
-msgstr "坐到控制臺前"
-
-#: hall-2/vector-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.vector-display.view.seat.hint"
-msgid "The beam draws each stroke directly, like a pen. The trail behind the ball is phosphor still glowing."
-msgstr "電子束像一支筆，直接畫出每一筆。小球後面的尾跡，是還在發光的螢光粉。"
-
-#: hall-2/vector-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.vector-display.view.trace.label"
 msgid "Go close to the trace"
 msgstr "湊近看筆跡"
@@ -6023,18 +5927,6 @@ msgstr "在Tektronix研製出儲存管。"
 msgctxt "piece.storage-tube.people.2"
 msgid "Built the Memory Tube in the 1940s, the ancestor that Tektronix turned into a screen."
 msgstr "1940年代造出Memory Tube，Tektronix後來以它為基礎研製出顯示器。"
-
-#: hall-2/storage-tube
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.storage-tube.view.seat.label"
-msgid "Sit at the terminal"
-msgstr "坐到終端機前"
-
-#: hall-2/storage-tube
-#. Line shown while the visitor is at that place.
-msgctxt "piece.storage-tube.view.seat.hint"
-msgid "The plot is drawn once and stays lit, stored in the tube itself. The flash is the only way to erase it."
-msgstr "曲線圖只畫一次，就一直亮著，存在管子本身裡面。要擦掉它，只有靠那一閃。"
 
 #: hall-2/storage-tube
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -6524,18 +6416,6 @@ msgstr "在日本富士通帶領團隊，讓彩色電漿面板走向實用。199
 
 #: hall-2/plasma-panel
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.plasma-panel.view.seat.label"
-msgid "Sit in front"
-msgstr "坐到正前方"
-
-#: hall-2/plasma-panel
-#. Line shown while the visitor is at that place.
-msgctxt "piece.plasma-panel.view.seat.hint"
-msgid "A classroom terminal. Every orange dot is a small neon discharge. Infrared beams across the frame find a finger."
-msgstr "這是一臺教室終端機。每個橙色的點都是一次小小的氖氣放電。從邊框一側射向另一側的紅外光束能偵測手指的位置。"
-
-#: hall-2/plasma-panel
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.plasma-panel.view.dots.label"
 msgid "Go close to the dots"
 msgstr "湊近看小點"
@@ -6812,18 +6692,6 @@ msgstr "據 Cressman 記載，他在1911年製造了第一台 Motograph，這是
 
 #: hall-2/news-zipper
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.news-zipper.view.square.label"
-msgid "Stand in the square"
-msgstr "站在廣場上"
-
-#: hall-2/news-zipper
-#. Line shown while the visitor is at that place.
-msgctxt "piece.news-zipper.view.square.hint"
-msgid "The headline runs round the corner of the building. No lamp moves: only which lamps are lit."
-msgstr "標題繞過樓角。沒有燈泡在動，變的只是哪些燈泡亮著。"
-
-#: hall-2/news-zipper
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.news-zipper.view.brushes.label"
 msgid "Go behind the band"
 msgstr "走到燈帶後面"
@@ -6923,18 +6791,6 @@ msgstr "看分鐘數怎樣變化，或者看冒號怎樣閃爍。燈泡不會瞬
 msgctxt "piece.eggcrate.fact"
 msgid "An older lamp sign, the news strip that wrapped round the Times Tower in New York from 1928, had 14,800 bulbs. An operator set each headline by hand in thin letter slabs, and a chain pulled them across contacts that switched the lamps."
 msgstr "更早的一塊燈泡招牌，是1928年起環繞紐約時報大樓（Times Tower）的新聞跑馬燈，共有14800隻燈泡。操作員用薄片狀的金屬活字手工排出每條標題，鏈條拉著活字滑過接點，控制燈泡的明滅。"
-
-#: hall-2/eggcrate
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eggcrate.view.below.label"
-msgid "Look up at the board"
-msgstr "仰頭看記分板"
-
-#: hall-2/eggcrate
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eggcrate.view.below.hint"
-msgid "A scoreboard as the crowd met it. The lamps do not snap on and off: they swell and die away."
-msgstr "觀眾當年看到的記分板就是這樣。燈泡不是一下子亮、一下子滅：它們漸漸亮起，又漸漸暗下去。"
 
 #: hall-2/eggcrate
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7058,18 +6914,6 @@ msgstr "1907年，Round觀察到碳化矽通電時會發光。1920年代，Losev
 
 #: hall-3/led-display
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.led-display.view.below.label"
-msgid "Stand under it"
-msgstr "站到它下面"
-
-#: hall-3/led-display
-#. Line shown while the visitor is at that place.
-msgctxt "piece.led-display.view.below.hint"
-msgid "Outdoor signs hang high. The shade over each row keeps the sun off the lamps and never hides them from below."
-msgstr "戶外看板掛得很高。每一行上方的遮陽簷替燈珠擋住陽光，從下面看卻從不遮住燈珠。"
-
-#: hall-3/led-display
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.led-display.view.walk.label"
 msgid "Walk up to the sign"
 msgstr "走近招牌"
@@ -7190,18 +7034,6 @@ msgstr "在伊士曼柯達研製出一種由兩層有機薄膜構成的二極體
 
 #: hall-3/oled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.oled.view.seat.label"
-msgid "Sit in a dark room"
-msgstr "坐在暗室裡"
-
-#: hall-3/oled
-#. Line shown while the visitor is at that place.
-msgctxt "piece.oled.view.seat.hint"
-msgid "In the dark the black of the panel goes with the room, and only the colours are left."
-msgstr "在黑暗中，面板的黑與房間融為一體，只剩下顏色。"
-
-#: hall-3/oled
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.oled.view.edge.label"
 msgid "Look along the edge"
 msgstr "沿著邊緣看"
@@ -7319,18 +7151,6 @@ msgstr "發明人是一對夫婦，這個想法始於他們餐桌上的一個問
 msgctxt "piece.microled.people.1"
 msgid "Physicists at Kansas State University. With their team they saw blue light from a gallium nitride microLED in August 1999, by their own account, and published it in 2000."
 msgstr "堪薩斯州立大學的物理學家。據他們自己所述，1999年8月，兩人和團隊觀察到氮化鎵MicroLED發出藍光，並於2000年發表這項成果。"
-
-#: hall-3/microled
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.microled.view.wall.label"
-msgid "Stand back from the wall"
-msgstr "離牆遠一點"
-
-#: hall-3/microled
-#. Line shown while the visitor is at that place.
-msgctxt "piece.microled.view.wall.hint"
-msgid "Close up, the wall is tiles. From here the seams vanish, and the LEDs are too small to see."
-msgstr "走近看，電視牆是用一塊塊模組拼起來的。從這裡看，接縫消失了，LED 小得看不見。"
 
 #: hall-3/microled
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -7478,18 +7298,6 @@ msgstr "2014年，他們在浙江大學用溶液一層一層地做出了量子�
 
 #: hall-3/quantum-dot
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.quantum-dot.view.screen.label"
-msgid "Look at the screen"
-msgstr "看螢幕"
-
-#: hall-3/quantum-dot
-#. Line shown while the visitor is at that place.
-msgctxt "piece.quantum-dot.view.screen.hint"
-msgid "Behind the enlarged pixel stands the screen it belongs to. Its red and green are blue light changed by dots."
-msgstr "放大的像素後面立著它所在的螢幕。螢幕上的紅光和綠光都是由量子點將藍光轉換而來的。"
-
-#: hall-3/quantum-dot
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.quantum-dot.view.pixel.label"
 msgid "Go close to the pixel"
 msgstr "走近像素"
@@ -7607,18 +7415,6 @@ msgstr "芬蘭物理學家。1974年，他為原子層沉積法申請了專利�
 msgctxt "piece.thin-film-el.people.2"
 msgid "Born in Seoul. At Bell Laboratories in 1968 he reported light from molecules of rare earth and transition metals set in compounds such as zinc sulphide, excited by the impact of electrons."
 msgstr "生於首爾。1968年，他在貝爾實驗室發表研究指出，摻入硫化鋅等化合物中的稀土金屬和過渡金屬分子，受到電子撞擊時會被激發而發光。"
-
-#: hall-3/thin-film-el
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.thin-film-el.view.side.label"
-msgid "Read it from the side"
-msgstr "從側面讀"
-
-#: hall-3/thin-film-el
-#. Line shown while the visitor is at that place.
-msgctxt "piece.thin-film-el.view.side.hint"
-msgid "The film gives off its light right at the surface, so the figures stay clear far to one side."
-msgstr "薄膜就在表面發光，所以從很斜的角度看，數字依然清楚。"
 
 #: hall-3/thin-film-el
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8096,18 +7892,6 @@ msgstr "1939年11月在蘇黎世聯邦理工學院為這種投影機申請專利
 
 #: hall-4/eidophor
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.eidophor.view.screen.label"
-msgid "Watch the screen"
-msgstr "看銀幕"
-
-#: hall-4/eidophor
-#. Line shown while the visitor is at that place.
-msgctxt "piece.eidophor.view.screen.hint"
-msgid "The audience saw only this: a television picture bright enough for a large hall."
-msgstr "觀眾看到的只有這個：一幅在大禮堂裡也夠亮的電視畫面。"
-
-#: hall-4/eidophor
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.eidophor.view.oil.label"
 msgid "Go close to the oil"
 msgstr "湊近看油膜"
@@ -8291,18 +8075,6 @@ msgstr "1977年，他們在班加羅爾的拉曼研究所發現了分子呈圓�
 msgctxt "piece.liquid-crystal.people.5"
 msgid "Made the MOS transistor at Bell Laboratories in 1959, the Computer History Museum says, and announced it in 1960. Every cell's thin-film transistor works alike. Atalla was born in Port Said, Kahng in Seoul."
 msgstr "據電腦歷史博物館所述，兩人於1959年在貝爾實驗室做出MOS電晶體，1960年對外公布。每個單元的薄膜電晶體都以相同的原理工作。Atalla生於塞得港，Kahng生於首爾。"
-
-#: hall-4/liquid-crystal
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.liquid-crystal.view.front.label"
-msgid "Look straight on"
-msgstr "正面直視"
-
-#: hall-4/liquid-crystal
-#. Line shown while the visitor is at that place.
-msgctxt "piece.liquid-crystal.view.front.hint"
-msgid "From the front the layers line up into one screen. Seen from the side, as at the rail, they come apart."
-msgstr "從正面看，各層疊成一塊螢幕。站在欄杆旁從側面看，就能看到各層之間的間隔。"
 
 #: hall-4/liquid-crystal
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -8597,18 +8369,6 @@ msgstr "偏振片一傾斜就變暗、變色"
 msgctxt "piece.hidden-lcd.look"
 msgid "Sit in front: the screen is white. Look through the filter on its stand and the clock appears. Watch the filter turn: at a quarter turn, the colours of the picture reverse."
 msgstr "坐到正前方：螢幕是白的。透過支架上的偏振片看，時鐘就出現了。看偏振片轉動：轉到四分之一圈時，圖像的顏色會反過來。"
-
-#: hall-4/hidden-lcd
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.hidden-lcd.view.front.label"
-msgid "Sit in front"
-msgstr "坐到正前方"
-
-#: hall-4/hidden-lcd
-#. Line shown while the visitor is at that place.
-msgctxt "piece.hidden-lcd.view.front.hint"
-msgid "The screen looks white. Through the turning filter the clock comes back, and at a quarter turn its colours reverse."
-msgstr "螢幕看上去是白的。透過轉動的偏振片，時鐘又回來了，轉到四分之一圈時顏色反過來。"
 
 #: hall-4/hidden-lcd
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -9542,18 +9302,6 @@ msgstr "迪士尼的資深研究員，擁有100多項專利。一般認為，是
 
 #: hall-4/projection-mapping
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.projection-mapping.view.lens.label"
-msgid "Stand at the projector"
-msgstr "站到投影機旁"
-
-#: hall-4/projection-mapping
-#. Line shown while the visitor is at that place.
-msgctxt "piece.projection-mapping.view.lens.hint"
-msgid "From the lens it is one flat picture, cut to fit. Each solid gets its own part, and the gaps between them get black."
-msgstr "從鏡頭這裡看，它只是一幅裁好的平面畫面。畫面的各個部分分別投到對應的形體上，形體之間的空隙是黑的。"
-
-#: hall-4/projection-mapping
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.projection-mapping.view.shapes.label"
 msgid "Go close to the shapes"
 msgstr "走近形體"
@@ -9890,30 +9638,6 @@ msgstr "2001年在貝爾實驗室，兩人在一張塑膠薄片上壓印出256�
 
 #: hall-5/electrophoretic-ink
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.electrophoretic-ink.view.night.label"
-msgid "Try to read at night"
-msgstr "晚上讀讀看"
-
-#: hall-5/electrophoretic-ink
-#. Line shown while the visitor is at that place.
-msgctxt "piece.electrophoretic-ink.view.night.hint"
-msgid "The page is still there, but with no light of its own it cannot be read."
-msgstr "頁面還在，但它自己不發光，所以讀不了。"
-
-#: hall-5/electrophoretic-ink
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.electrophoretic-ink.view.read.label"
-msgid "Pick it up to read"
-msgstr "拿起來讀"
-
-#: hall-5/electrophoretic-ink
-#. Line shown while the visitor is at that place.
-msgctxt "piece.electrophoretic-ink.view.read.hint"
-msgid "It reads by room light, like print. Watch a page change: every capsule goes black, then white, then to the new page."
-msgstr "就像讀印刷品一樣，靠室內的光就能閱讀。留意翻頁時的變化：每個微膠囊先變黑，再變白，然後才顯示新的一頁。"
-
-#: hall-5/electrophoretic-ink
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.electrophoretic-ink.view.page.label"
 msgid "Go close to the page"
 msgstr "走近頁面"
@@ -10031,18 +9755,6 @@ msgstr "有些甲蟲的顏色也是這麼來的。2009年的一項研究發現�
 msgctxt "piece.cholesteric-lcd.people.1"
 msgid "Made the reflective display that keeps its picture, at the Liquid Crystal Institute of Kent State University."
 msgstr "在肯特州立大學液晶研究所做出能保持畫面的反射式顯示器。"
-
-#: hall-5/cholesteric-lcd
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.cholesteric-lcd.view.slate.label"
-msgid "Lean over the tablet"
-msgstr "俯身看手寫板"
-
-#: hall-5/cholesteric-lcd
-#. Line shown while the visitor is at that place.
-msgctxt "piece.cholesteric-lcd.view.slate.hint"
-msgid "Pressure flips the crystal to its reflecting state, and the stroke stays with no power. One pulse wipes the sheet."
-msgstr "壓力使液晶切換到反射狀態，筆畫不用電也能留住。一個脈衝就把整張薄膜清空。"
 
 #: hall-5/cholesteric-lcd
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -10784,18 +10496,6 @@ msgstr "在摩根州立大學主修物理，據Lemelson-MIT所述，她是班上
 
 #: hall-6/illusion-transmitter
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.illusion-transmitter.view.front.label"
-msgid "Stand in front"
-msgstr "站在前面"
-
-#: hall-6/illusion-transmitter
-#. Line shown while the visitor is at that place.
-msgctxt "piece.illusion-transmitter.view.front.hint"
-msgid "On the left a bulb seems to glow in an empty socket. On the right the same picture hangs in the air."
-msgstr "左邊像是燈泡在空燈座裡發光。右邊同一個像懸在半空。"
-
-#: hall-6/illusion-transmitter
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
 msgctxt "piece.illusion-transmitter.view.mirror.label"
 msgid "Look into the box"
 msgstr "往箱子裡看"
@@ -10907,30 +10607,6 @@ msgstr "在坦佩雷理工大學研製出人可以穿行而過的霧幕。1990�
 msgctxt "piece.fog-screen.note"
 msgid "Projection onto fountains and curtains of water is older. A patent for an ornamental fountain screen dates from 1899."
 msgstr "向噴泉和水幕上投影的做法出現得更早。一項關於裝飾性噴泉幕的專利可以追溯到1899年。"
-
-#: hall-6/fog-screen
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.fog-screen.view.projector.label"
-msgid "Stand by the projector"
-msgstr "站在投影機那邊"
-
-#: hall-6/fog-screen
-#. Line shown while the visitor is at that place.
-msgctxt "piece.fog-screen.view.projector.hint"
-msgid "From the projector's side the fog sends little light back, so the picture is faint."
-msgstr "從投影機這一側看，霧幕往回散射的光很少，所以畫面很淡。"
-
-#: hall-6/fog-screen
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.fog-screen.view.fog.label"
-msgid "Step up to the fog"
-msgstr "走到霧幕跟前"
-
-#: hall-6/fog-screen
-#. Line shown while the visitor is at that place.
-msgctxt "piece.fog-screen.view.fog.hint"
-msgid "The picture hangs in falling fog, ragged by the time it reaches the floor. It is brightest facing the projector."
-msgstr "畫面掛在往下落的霧裡，落到地面時已經散亂。迎著投影機看時最亮。"
 
 #: hall-6/fog-screen
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.
@@ -12197,18 +11873,6 @@ msgstr "從1922年12月起，在紐約Selwyn Theatre放映電影，讓觀眾透�
 msgctxt "piece.stereo-glasses.people.4"
 msgid "Made sheet polarisers and showed films in polarised light in New York in 1936, by the account of a newspaper of that year."
 msgstr "據當年一份報紙報導，他製作了偏振片，並於1936年在紐約用偏振光放映電影。"
-
-#: hall-7/stereo-glasses
-#. Button that moves the visitor to a place in the 3D model. At most 28 characters.
-msgctxt "piece.stereo-glasses.view.front.label"
-msgid "Sit in front"
-msgstr "坐到正前方"
-
-#: hall-7/stereo-glasses
-#. Line shown while the visitor is at that place.
-msgctxt "piece.stereo-glasses.view.front.hint"
-msgid "Every eight seconds the screen and the glasses change together: colour, then time, then polarised light."
-msgstr "每隔八秒，螢幕和眼鏡一起切換：先用分色法，再用分時法，最後用偏振光。"
 
 #: hall-7/stereo-glasses
 #. Button that moves the visitor to a place in the 3D model. At most 28 characters.

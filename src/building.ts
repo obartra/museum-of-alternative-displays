@@ -275,7 +275,8 @@ function enter(first: At): void {
   };
   /** The words on the keys and on the picture. */
   /** Whether there is a close-up of the object still to come, or the object itself, from in front of it. */
-  const ahead = (): boolean => !now.whole && (state === 'live' || state === 'opening' ? !!nextCloseUp(now.id, now.view, hall?.look) : now.up < 2);
+  const nextOne = () => viewsOf(now.id).find((v) => v.id === nextCloseUp(now.id, now.view, hall?.look));
+  const ahead = (): boolean => !now.whole && (state === 'live' || state === 'opening' ? !!nextOne() : now.up < 2);
   let untag: (() => void) | undefined, tagged = 0;
   const sign = () => {
     const near = now.up > 0;
@@ -293,6 +294,8 @@ function enter(first: At): void {
     if (closerKey.hidden !== none_) { closerKey.hidden = none_; lay(); }
     closerKey.setAttribute('aria-disabled', String(!ahead()));
     if (film) {
+      // on a phone the key says what there is to be seen next, or what will happen
+      const to = state === 'live' || state === 'opening' ? nextOne() : undefined; over('closer')!.querySelector('span')!.textContent = to ? said.view(now.id, to).label : t('walk.near');
       over('closer')!.hidden = !ahead() || !(near || now.by) || state === 'asks'; over('back')!.hidden = now.up < 2;
       box.querySelector<HTMLElement>('.hint')!.hidden = !(state === 'live' && now.up === 1 && !turned);
       const dark = over('light')!; dark.innerHTML = `${icon(isDay() ? 'dark' : 'light')}<span>${tx(isDay() ? 'light.dark' : 'light.light')}</span>`; dark.setAttribute('aria-label', t(isDay() ? 'key.dark' : 'key.light'));

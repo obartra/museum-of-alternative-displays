@@ -118,8 +118,7 @@ export function splitFlap(): Built {
   return realSize({
     root, inDark: 'vanishes', view: [18, 8], narrow: 1.05,
     views: {
-      // among the people who wait, a few steps back, with the board over their heads
-      hall: { room: true, at: [0.7, 1.42, 3.3], to: [0, 1.5, 0], fov: 46 },
+      
       flaps: { at: v(2.3, 1.25, 1.05), to: v(1.4, 0.15, -0.05) },
     },
     update: ({ t }) => {

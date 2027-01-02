@@ -45,7 +45,7 @@ function withPlaces(id: string, text: string): string {
 
 /** The places to stand that the label does not name, as buttons after it. */
 function otherPlaces(id: string, text: string): string {
-  const rest = viewsOf(id).filter((v) => v.kind === 'person' && !text.includes(said.view(id, v).label));
+  const rest = viewsOf(id).filter((v) => (v.kind === 'person' || v.acts) && !text.includes(said.view(id, v).label));
   return rest.length ? `<p class="places"><span>${tx('piece.places')}</span>${rest.map((v) => `<button type="button" class="inline" data-view="${v.id}">${esc(said.view(id, v).label)}</button>`).join(' ')}</p>` : '';
 }
 
