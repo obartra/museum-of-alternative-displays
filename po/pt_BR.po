@@ -13648,7 +13648,7 @@ msgstr "Mulheres no museu"
 #. One sentence under the title of the tour, saying what it is.
 msgctxt "tour.women.lead"
 msgid "A guided walk through all seven halls. Seventeen displays, from braille pins to a room of screens, each with at least one woman on its label."
-msgstr "Uma visita guiada pelas sete salas. Dezessete displays, dos pinos do braille a um cômodo de telas, cada um com pelo menos uma mulher na sua etiqueta."
+msgstr "Uma visita guiada pelas sete salas. Dezessete displays, dos pinos do braille a uma sala de telas, cada um com pelo menos uma mulher na sua etiqueta."
 
 #: tour-women
 #. Guided tour, before the first stop: the title of this part.
@@ -13666,7 +13666,7 @@ msgstr "Boas-vindas ao museu. Siga a linha verde no chão pelas sete salas. Em d
 #. Guided tour, before the first stop: what the guide says, paragraph 2 of 2. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.start.text.2"
 msgid "The tour waits at each stop. Press the key for the next stop when you are ready. The first is the braille display in hall 1, where the picture is made of pins."
-msgstr "A visita espera você em cada parada. Quando quiser seguir, aperte o botão da próxima parada. A primeira é a linha braille da sala 1, onde a imagem é feita de pinos."
+msgstr "A visita espera você em cada parada. Quando quiser seguir, aperte o botão “Próxima parada”. A primeira é a linha braille da sala 1, onde a imagem é feita de pinos."
 
 #: tour-women
 #. Guided tour, at the piece Refreshable braille display: the title of this part.
@@ -13690,7 +13690,7 @@ msgstr "Embaixo de cada ponto há uma lâmina piezoelétrica fina que se curva q
 #. Guided tour, at the piece Refreshable braille display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.braille-display.text.3"
 msgid "It is the only piece in the museum that needs no light at all. Stay in hall 1 for the ferrofluid display, where drops of liquid make the picture."
-msgstr "É a única peça do museu que não precisa de luz nenhuma. Fique na sala 1 para ver a tela de ferrofluido, onde gotas de líquido formam a imagem."
+msgstr "É a única peça do museu que não precisa de luz nenhuma. Fique na sala 1 para ver o display de ferrofluido, onde gotas de líquido formam a imagem."
 
 #: tour-women
 #. Guided tour, at the piece Ferrofluid display: the title of this part.
@@ -13708,7 +13708,7 @@ msgstr "Observe o relógio. Seus pontos escuros são gotas de líquido com minú
 #. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.ferrofluid-display.text.2"
 msgid "A rotating magnetic field moves the drops along metal tracks. The plate names the inventors of an IBM patent of 1976. But a magnetic liquid can be more than a way to make a picture. In 2000 Sachiko Kodama and Minako Takeno began work together on an interactive installation called Protrude, Flow. Instead of forming a clock, the liquid rises into shapes that respond to sound."
-msgstr "Um campo magnético giratório move as gotas por trilhas metálicas. A placa traz os nomes dos inventores de uma patente da IBM de 1976. Mas um líquido magnético pode servir para muito mais do que criar imagens. Em 2000, Sachiko Kodama e Minako Takeno começaram a trabalhar juntas numa instalação interativa chamada Protrude, Flow. Em vez de formar um relógio, o líquido se ergue em formas que reagem ao som."
+msgstr "Um campo magnético giratório move as gotas por trilhas metálicas. A placa traz os nomes dos inventores citados em uma patente da IBM de 1976. Mas um líquido magnético pode servir para muito mais do que criar imagens. Em 2000, Sachiko Kodama e Minako Takeno começaram a trabalhar juntas numa instalação interativa chamada Protrude, Flow. Em vez de formar um relógio, o líquido se ergue em formas que reagem ao som."
 
 #: tour-women
 #. Guided tour, at the piece Ferrofluid display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13738,7 +13738,7 @@ msgstr "A placa do bloco traz o nome de Ferdinand Braun, que construiu o seu tub
 #. Guided tour, at the piece Cathode ray tube: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.cathode-ray-tube.text.3"
 msgid "In hall 1, pins and drops moved to make pictures. Here one beam draws the whole picture. Next is the MicroLED wall in hall 3, where the picture is made of tiny lamps."
-msgstr "Na sala 1, pinos e gotas se moviam para criar imagens. Aqui um único feixe desenha a imagem inteira. A próxima parada é a parede de micro-LED da sala 3, onde a imagem é feita de lâmpadas minúsculas."
+msgstr "Na sala 1, pinos e gotas se moviam para criar imagens. Aqui um único feixe desenha a imagem inteira. A próxima parada é a parede de MicroLED da sala 3, onde a imagem é feita de lâmpadas minúsculas."
 
 #: tour-women
 #. Guided tour, at the piece MicroLED: the title of this part.
@@ -13780,7 +13780,7 @@ msgstr "Este é um único pixel, aberto em corte e muito ampliado. A luz azul so
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.quantum-dot.text.2"
 msgid "The crystals are called quantum dots. Most screens use them as this model does, to turn blue light into red and green. In 1994, at Berkeley, Vicki Colvin and two colleagues took another route. They made a layer of dots glow by passing a current through it. Colvin's name stands first on the 1994 paper."
-msgstr "Os cristais se chamam pontos quânticos. A maioria das telas os usa como este modelo, para transformar luz azul em vermelho e verde. Em 1994, em Berkeley, Vicki Colvin e dois colegas seguiram outro caminho. Fizeram uma camada de pontos brilhar passando uma corrente por ela. O nome de Colvin vem primeiro no artigo de 1994."
+msgstr "Os cristais se chamam pontos quânticos. A maioria das telas os usa como este modelo, para transformar luz azul em luz vermelha e verde. Em 1994, em Berkeley, Vicki Colvin e dois colegas seguiram outro caminho. Fizeram uma camada de pontos brilhar passando uma corrente por ela. O nome de Colvin vem primeiro no artigo de 1994."
 
 #: tour-women
 #. Guided tour, at the piece Quantum-dot display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13798,13 +13798,13 @@ msgstr "Uma chama e um pano"
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.shadow-play.text.1"
 msgid "Look at the cloth. A flame burns behind it, and three flat figures stand between the flame and the cloth: a tree, a deer and a bird. What you see are their shadows. Watch the bird. When it flies towards the lamp, its shadow grows and its edge goes soft."
-msgstr "Olhe para o pano. Atrás dele arde uma chama, e entre a chama e o pano ficam três figuras planas: uma árvore, um cervo e um pássaro. O que você vê são as sombras delas. Observe o pássaro. Quando ele voa em direção à lamparina, a sombra cresce e a borda fica suave."
+msgstr "Olhe para o pano. Atrás dele arde uma chama, e entre a chama e o pano ficam três figuras planas: uma árvore, um cervo e um pássaro. O que você vê são as sombras delas. Observe o pássaro. Quando ele voa em direção à lamparina, a sombra cresce e o contorno perde nitidez."
 
 #: tour-women
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.shadow-play.text.2"
 msgid "Nobody knows who first did this. It is recorded in Java and in China about a thousand years ago, and it is performed today. Holes cut through a figure let the light pass and draw an eye or a feather inside the shadow. In Germany, Lotte Reiniger cut figures from black card and filmed them a frame at a time. Her 1926 film, The Adventures of Prince Achmed, is the oldest surviving animated feature. She directed it and made its silhouettes. Stay a minute: the cloth plays a second act in her manner."
-msgstr "Ninguém sabe quem fez isso primeiro. Está registrado em Java e na China há cerca de mil anos, e ainda é apresentado hoje. Furos recortados numa figura deixam a luz passar e desenham um olho ou uma pena dentro da sombra. Na Alemanha, Lotte Reiniger recortava figuras de cartolina preta e as filmava quadro a quadro. Seu filme de 1926, As aventuras do príncipe Achmed, é o longa de animação mais antigo que se conserva. Ela dirigiu o filme e criou suas silhuetas. Fique um minuto: o pano apresenta um segundo ato à maneira dela."
+msgstr "Ninguém sabe quem fez isso primeiro. Há registros de teatro de sombras em Java e na China de cerca de mil anos atrás. Ainda hoje há apresentações. Furos recortados numa figura deixam a luz passar e desenham um olho ou uma pena dentro da sombra. Na Alemanha, Lotte Reiniger recortava figuras de cartolina preta e as filmava quadro a quadro. Seu filme de 1926, The Adventures of Prince Achmed, é o longa de animação mais antigo que se conserva. Ela dirigiu o filme e criou suas silhuetas. Fique um minuto: o pano apresenta um segundo ato à maneira dela."
 
 #: tour-women
 #. Guided tour, at the piece Shadow play: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13852,13 +13852,13 @@ msgstr "Procure o controle da luz do dia, com o ícone do sol ou da lua, e desli
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.projection-mapping.text.2"
 msgid "In 1969 the Haunted Mansion at Disneyland used this for its singing busts. The faces of singers were filmed, and the film was projected onto plaster busts of the same faces. In the same house a crystal ball holds a blank head. Leota Toombs, an artist at the Disney design workshop, gave it her face. No paper or patent carries her name here. The face projected onto that head is hers."
-msgstr "Em 1969, a Haunted Mansion da Disneyland usou isso nos seus bustos cantores. Os rostos de cantores foram filmados, e o filme foi projetado em bustos de gesso dos mesmos rostos. Na mesma casa, uma bola de cristal guarda uma cabeça sem traços faciais. Leota Toombs, artista do ateliê de design da Disney, emprestou a ela o próprio rosto. Nenhum artigo e nenhuma patente trazem o nome dela aqui. O rosto projetado naquela cabeça é o dela."
+msgstr "Em 1969, a Haunted Mansion da Disneylândia usou isso nos seus bustos cantores. Os rostos de cantores foram filmados, e o filme foi projetado em bustos de gesso dos mesmos rostos. Na mesma casa, uma bola de cristal guarda uma cabeça sem traços faciais. Leota Toombs, artista do ateliê de design da Disney, emprestou a ela o próprio rosto. Nenhum artigo e nenhuma patente trazem o nome dela aqui. O rosto projetado naquela cabeça é o dela."
 
 #: tour-women
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.projection-mapping.text.3"
 msgid "Before you go on, turn the daylight back on. The next stop is in hall 5, where the displays behave like print: they need the light of the room. Go to the electrophoretic ink, the page of an e-reader."
-msgstr "Antes de seguir, acenda de novo a luz do dia. A próxima parada fica na sala 5, onde os displays se comportam como papel impresso: precisam da luz do ambiente. Vá até a tinta eletroforética, a página de um e-reader."
+msgstr "Antes de seguir, acenda de novo a luz do dia. A próxima parada fica na sala 5, onde os displays se comportam como papel impresso: precisam da luz do ambiente. Vá até a tinta eletroforética, a página de um leitor de livros digitais."
 
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: the title of this part.
@@ -13870,7 +13870,7 @@ msgstr "Uma página que se dobra"
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrophoretic-ink.text.1"
 msgid "This is the page of an e-reader. It makes no light. Millions of capsules hold oppositely charged black and white pigments, and a voltage pulls one colour to the top. Watch the page for a moment. Every 15 seconds it resets, with a flash of black and then of white. In between, it holds the page with no power."
-msgstr "Esta é a página de um e-reader. Ela não produz luz. Milhões de cápsulas contêm pigmentos pretos e brancos com cargas elétricas opostas, e uma tensão puxa uma das cores para cima. Observe a página por um momento. A cada 15 segundos ela é refeita, com um clarão preto e depois um branco. Entre as mudanças, mantém a imagem sem gastar energia."
+msgstr "Esta é a página de um leitor de livros digitais. Ela não produz luz. Milhões de cápsulas contêm pigmentos pretos e brancos com cargas elétricas opostas, e uma tensão puxa uma das cores para cima. Observe a página por um momento. A cada 15 segundos, a página se atualiza. A tela pisca, primeiro em preto e depois em branco. Entre as mudanças, mantém a imagem sem gastar energia."
 
 #: tour-women
 #. Guided tour, at the piece Electrophoretic ink: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13894,13 +13894,13 @@ msgstr "Óleo e água"
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.1"
 msgid "These are 12 cells, greatly enlarged. Each holds a drop of dyed oil under water, on a white floor. With no voltage, the oil spreads out and the cell shows its colour. With a voltage, the water spreads across the floor, pushing the oil into a corner and revealing the white underneath. Watch one cell switch. The oil does not disappear. It gathers in the corner and stands higher."
-msgstr "Estas são 12 células, muito ampliadas. Cada uma contém uma gota de óleo tingido sob a água, sobre um fundo branco. Sem tensão, o óleo se espalha e a célula mostra a sua cor. Com tensão, a água se espalha pelo fundo, empurra o óleo para um canto e revela o branco embaixo. Observe uma célula mudar. O óleo não desaparece. Ele se junta no canto e fica mais alto."
+msgstr "Estas são 12 células, muito ampliadas. Cada uma contém uma gota de óleo tingido sob a água, sobre uma base branca. Sem tensão, o óleo se espalha e a célula mostra a sua cor. Com tensão, a água se espalha pela base, empurra o óleo para um canto e revela o branco embaixo. Observe uma célula mudar. O óleo não desaparece. Ele se junta no canto e fica mais alto."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrowetting.text.2"
 msgid "At the first stop a voltage bent a reed and lifted a pin. Here a voltage makes water push oil aside. Susan Hackwood and Gerardo Beni proposed displays based on this effect at Bell Laboratories in 1981. They published a paper and filed their patent application that year. The patent was granted in 1983. Cambridge's Centre for Science and Policy credits Hackwood with naming the effect itself, electrowetting. The year on the plate, 2003, is when a laboratory in the Netherlands made an oil-and-water display fast enough for video."
-msgstr "Na primeira parada, uma tensão curvava uma lâmina e levantava um pino. Aqui uma tensão faz a água empurrar o óleo para o lado. Susan Hackwood e Gerardo Beni propuseram displays baseados nesse efeito nos Laboratórios Bell em 1981. Naquele ano publicaram um artigo e solicitaram a patente. Ela foi concedida em 1983. O Centro de Ciência e Políticas Públicas de Cambridge atribui a Hackwood o próprio nome do efeito, eletromolhamento. O ano da placa, 2003, é quando um laboratório dos Países Baixos fez um display de óleo e água rápido o bastante para vídeo."
+msgstr "Na primeira parada, uma tensão curvava uma lâmina e levantava um pino. Aqui uma tensão faz a água empurrar o óleo para o lado. Susan Hackwood e Gerardo Beni propuseram displays baseados nesse efeito nos Laboratórios Bell em 1981. Naquele ano publicaram um artigo e solicitaram a patente. Ela foi concedida em 1983. Segundo o Centro de Ciência e Políticas Públicas de Cambridge, foi Hackwood quem deu nome ao efeito, o eletromolhamento. A placa indica 2003. Foi nesse ano que um laboratório dos Países Baixos fez um display de óleo e água rápido o bastante para vídeo."
 
 #: tour-women
 #. Guided tour, at the piece Electrowetting display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13918,7 +13918,7 @@ msgstr "Camada por camada"
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.electrochromic.text.1"
 msgid "This printed label shows the minutes past the hour. In this hall a voltage has moved pigment, and then oil. Here it moves ions, electrically charged atoms or molecules. Their movement changes the chemistry of the printed film, and it darkens. Wait for the minute to change. The old numeral fades, and the new one darkens over several seconds. The pane of glass behind the label uses the same principle to control how much light passes through. Think of a dimming car mirror or an aircraft window that darkens at the touch of a button."
-msgstr "Esta etiqueta impressa mostra os minutos depois da hora cheia. Nesta sala uma tensão moveu pigmento, e depois óleo. Aqui ela move íons, átomos ou moléculas com carga elétrica. Seu movimento altera a química do filme impresso, que escurece. Espere o minuto mudar. O dígito antigo some, e o novo escurece ao longo de vários segundos. O vidro atrás da etiqueta usa o mesmo princípio para controlar quanta luz passa por ele. Pense em um retrovisor que escurece ou uma janela de avião que escurece quando se aperta um botão."
+msgstr "Esta etiqueta impressa mostra quantos minutos se passaram desde a última hora cheia. Nesta sala uma tensão moveu pigmento, e depois óleo. Aqui ela move íons, átomos ou moléculas com carga elétrica. Seu movimento altera a química do filme impresso, que escurece. Espere o minuto mudar. O dígito antigo some, e o novo escurece ao longo de vários segundos. O vidro atrás da etiqueta usa o mesmo princípio para controlar quanta luz passa por ele. Pense em um retrovisor que escurece ou uma janela de avião que escurece quando se aperta um botão."
 
 #: tour-women
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -13978,7 +13978,7 @@ msgstr "Na sala 3, uma pergunta foi feita à mesa do jantar. Esta foi feita em u
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.illusion-transmitter.text.3"
 msgid "Stay in hall 6 for the static-volume display, where the picture fills a block of space."
-msgstr "Fique na sala 6 para ver o display de volume estático, onde a imagem preenche um bloco de espaço."
+msgstr "Fique na sala 6 para ver o display de volume estático, onde a imagem preenche um volume no espaço."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: the title of this part.
@@ -13990,7 +13990,7 @@ msgstr "Desenhar dentro do vidro"
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.static-volume.text.1"
 msgid "Start with the stack of clear sheets. The figure in it is a knot. One sheet at a time turns milky to catch its slice of the figure. Now look beside it, at the block of glass. It glows only where two invisible infrared laser beams cross, shown here in red. Both displays fill a block of space with a picture without a moving screen."
-msgstr "Comece pela pilha de lâminas transparentes. A figura lá dentro é um nó. Uma lâmina de cada vez fica leitosa e captura sua fatia da figura. Agora olhe para o bloco de vidro ao lado. Ele só brilha onde dois feixes invisíveis de laser infravermelho se cruzam, representados aqui em vermelho. Os dois displays preenchem um volume de espaço com uma imagem, sem uma tela em movimento."
+msgstr "Comece pela pilha de lâminas transparentes. A figura lá dentro é um nó. Uma lâmina de cada vez fica leitosa para receber a sua fatia da figura. Agora olhe para o bloco de vidro ao lado. Ele só brilha onde dois feixes invisíveis de laser infravermelho se cruzam. Aqui, os feixes aparecem em vermelho. Os dois displays preenchem um volume de espaço com uma imagem, sem uma tela em movimento."
 
 #: tour-women
 #. Guided tour, at the piece Static-volume display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14020,7 +14020,7 @@ msgstr "Olhe através da placa de vidro. Uma locomotiva de brinquedo parece esta
 #. Guided tour, at the piece Holography: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.holography.text.2"
 msgid "Dennis Gabor conceived holography in 1947 and published it in 1948. Twenty years after that, Margaret Benyon, a painter, began to make holograms as art, and showed them a year later. Her exhibitions document her work. A hologram like this one is static. In 1989, at the MIT Media Lab, Mary Lou Jepsen wrote a master's thesis that sets out the design and the building of a holographic video display."
-msgstr "Dennis Gabor concebeu a holografia em 1947 e a publicou em 1948. Vinte anos depois, Margaret Benyon, pintora, começou a fazer hologramas como arte, e os expôs um ano mais tarde. Suas exposições documentam o seu trabalho. Um holograma como este é estático. Em 1989, no MIT Media Lab, Mary Lou Jepsen escreveu uma dissertação de mestrado que expõe o projeto e a construção de um display holográfico de vídeo."
+msgstr "Dennis Gabor concebeu a holografia em 1947 e publicou o método em 1948. Vinte anos depois, Margaret Benyon, pintora, começou a fazer hologramas como arte, e os expôs um ano mais tarde. Suas exposições documentam o seu trabalho. Um holograma como este é estático. Em 1989, no MIT Media Lab, Mary Lou Jepsen escreveu uma dissertação de mestrado que expõe o projeto e a construção de um display de vídeo holográfico."
 
 #: tour-women
 #. Guided tour, at the piece Holography: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14086,7 +14086,7 @@ msgstr "O fim da linha verde"
 #. Guided tour, after the last stop: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.1"
 msgid "That is the end of the green line. It began with pins that are read by touch. It ends with a room with screens for walls."
-msgstr "Este é o fim da linha verde. Ela começou com pinos que se leem pelo tato. Termina com um cômodo cujas paredes são telas."
+msgstr "Este é o fim da linha verde. Ela começou com pinos que se leem pelo tato. Termina com uma sala cujas paredes são telas."
 
 #: tour-women
 #. Guided tour, after the last stop: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14098,7 +14098,7 @@ msgstr "As etiquetas destas dezessete paradas citam vinte e três mulheres. Algu
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.women.end.text.3"
 msgid "The line passed more than forty other displays on the way. Leave the tour, and the halls are yours to walk. Every piece has a label that names the people associated with it, where their names are known. Thank you for taking the tour."
-msgstr "No caminho, a linha passou por mais de quarenta outros displays. Saia da visita, e as salas são suas para percorrer. Cada peça tem uma etiqueta com os nomes das pessoas ligadas a ela, quando são conhecidos. Agradecemos a sua visita."
+msgstr "No caminho, a linha passou por mais de quarenta outros displays. Selecione “Sair da visita” para explorar as salas à vontade. Cada peça tem uma etiqueta com os nomes das pessoas ligadas a ela, quando são conhecidos. Agradecemos a sua visita."
 
 #: tour-black
 #. Title of a guided tour.
@@ -14188,7 +14188,7 @@ msgstr "Aqui o filamento é a luz. Na próxima parada, também nesta sala, a luz
 #. Guided tour, at the piece Field emission display: the title of this part.
 msgctxt "tour.black.field-emission.title"
 msgid "A tube made flat"
-msgstr "Um tubo tornado plano"
+msgstr "Um tubo achatado"
 
 #: tour-black
 #. Guided tour, at the piece Field emission display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14206,7 +14206,7 @@ msgstr "Este display é um tubo de raios catódicos achatado até poucos milíme
 #. Guided tour, at the piece Field emission display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.field-emission.text.3"
 msgid "These three displays made their own light. In the next one a projector makes it, and the picture is cut to fit. Walk on to hall 4 and go to the projection mapping."
-msgstr "Estes três displays faziam a própria luz. No próximo, quem faz a luz é um projetor, e a imagem é recortada sob medida. Siga até a sala 4 e vá ao mapeamento de projeção."
+msgstr "Estes três displays faziam a própria luz. No próximo, quem faz a luz é um projetor, e a imagem é recortada sob medida. Siga até a sala 4 e vá até a projeção mapeada."
 
 #: tour-black
 #. Guided tour, at the piece Projection mapping: the title of this part.
@@ -14224,7 +14224,7 @@ msgstr "Olhe para as formas brancas de gesso e para o projetor no tripé. Cada f
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.projection-mapping.text.2"
 msgid "The year on the plate, 1969, belongs to the Haunted Mansion at Disneyland. There a filmed face is projected onto a blank head inside a crystal ball. The head is called Madame Leota. Lanny Smoot is a Disney research fellow, and his name is on more than 100 patents. He is credited with making Madame Leota float in her séance room."
-msgstr "O ano da placa, 1969, é o da Haunted Mansion, na Disneylândia. Lá um rosto filmado é projetado sobre uma cabeça em branco dentro de uma bola de cristal. A cabeça se chama Madame Leota. Lanny Smoot é pesquisador da Disney, e o nome dele está em mais de cem patentes. A ele se atribui ter feito Madame Leota flutuar na sua sala de sessões espíritas."
+msgstr "O ano da placa, 1969, é o da Haunted Mansion, na Disneylândia. Lá um rosto filmado é projetado sobre uma cabeça sem traços faciais dentro de uma bola de cristal. A cabeça se chama Madame Leota. Lanny Smoot é pesquisador sênior da Disney, e o nome dele está em mais de 100 patentes. A ele se atribui ter feito Madame Leota flutuar na sua sala de sessões espíritas."
 
 #: tour-black
 #. Guided tour, at the piece Projection mapping: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14242,7 +14242,7 @@ msgstr "Uma camada de cada vez"
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.electrochromic.text.1"
 msgid "Look at the printed label that shows the minutes in bars. Wait for the minute to change. The old digit fades and the new digit darkens slowly, over several seconds. The window pane behind the label is the same film on glass."
-msgstr "Olhe para a etiqueta impressa que mostra os minutos em barras. Espere o minuto mudar. O dígito antigo some, e o novo escurece devagar, ao longo de vários segundos. A vidraça atrás da etiqueta é o mesmo filme sobre vidro."
+msgstr "Olhe para a etiqueta impressa que mostra os minutos em barras. Espere o minuto mudar. O dígito antigo some, e o novo escurece devagar, ao longo de vários segundos. O mesmo filme reveste o vidro da janela atrás da etiqueta."
 
 #: tour-black
 #. Guided tour, at the piece Electrochromic display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14266,13 +14266,13 @@ msgstr "Uma imagem parada no ar"
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.illusion-transmitter.text.1"
 msgid "On the left a real bulb hangs hidden under the socket, and its picture stands in the empty socket above. On the right there is no bulb at all. Watch the left bulb go dark: the picture on the right follows a moment later."
-msgstr "À esquerda, uma lâmpada real está pendurada, escondida, embaixo do soquete, e a imagem dela fica no soquete vazio acima. À direita não há lâmpada nenhuma. Veja a lâmpada da esquerda se apagar: a imagem da direita acompanha um instante depois."
+msgstr "À esquerda, uma lâmpada real está pendurada, escondida, embaixo do soquete, e a imagem dela fica no soquete vazio acima. À direita não há lâmpada nenhuma. Veja a lâmpada da esquerda se apagar: a imagem da direita se apaga um instante depois."
 
 #: tour-black
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.illusion-transmitter.text.2"
 msgid "Here the plate names the person this tour came for. Valerie Thomas was born in Maryland in 1943. By one account she was one of only two women in her class to major in physics at Morgan State University. She joined NASA as a data analyst and invented the illusion transmitter there. The patent is in her name, and the plate gives its year, 1980."
-msgstr "Aqui a placa traz o nome da pessoa por quem esta visita veio. Valerie Thomas nasceu em Maryland em 1943. Segundo um relato, foi uma das duas únicas mulheres da sua turma a se formar em física na Universidade Estadual Morgan. Entrou na NASA como analista de dados e lá inventou o transmissor de ilusões. A patente está em nome dela, e a placa traz o ano, 1980."
+msgstr "Aqui a placa traz o nome de quem viemos conhecer nesta parada. Valerie Thomas nasceu em Maryland em 1943. Segundo um relato, foi uma das duas únicas mulheres da sua turma a se formar em física na Universidade Estadual Morgan. Entrou na NASA como analista de dados e lá inventou o transmissor de ilusões. A patente está em nome dela, e a placa traz o ano, 1980."
 
 #: tour-black
 #. Guided tour, at the piece Illusion transmitter: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14338,13 +14338,13 @@ msgstr "Óculos para um cirurgião"
 #. Guided tour, at the piece Head-mounted display: what the guide says, paragraph 1 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.head-mounted.text.1"
 msgid "The model shows a headset on a dummy head. Beside it are the parts for one eye: a lens and the small screen behind it. Press the Put it on button to see what the wearer sees."
-msgstr "O modelo mostra um headset em uma cabeça de manequim. Ao lado estão as peças de um olho: uma lente e a pequena tela atrás dela. Aperte o botão Coloque-o para ver o que vê quem o usa."
+msgstr "O modelo mostra um headset em uma cabeça de manequim. Ao lado estão as peças para um olho: uma lente e a pequena tela atrás dela. Aperte o botão Coloque-o para ver o que vê quem o usa."
 
 #: tour-black
 #. Guided tour, at the piece Head-mounted display: what the guide says, paragraph 2 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.head-mounted.text.2"
 msgid "The plate names Ivan Sutherland and Bob Sproull, who built a headset that showed graphics drawn by a computer, at Harvard University in 1968. Some sources call it the first virtual reality headset, and others an early one. Samuel Achilefu was born in Nigeria. His team at Washington University in St. Louis built goggles with a screen for surgeons. A dye makes cancer cells glow on that screen. The university dates their first use in an operation to 2014."
-msgstr "A placa traz os nomes de Ivan Sutherland e Bob Sproull, que construíram um headset que mostrava gráficos desenhados por um computador, na Universidade Harvard, em 1968. Algumas fontes o chamam de primeiro headset de realidade virtual, e outras, de um dos primeiros. Samuel Achilefu nasceu na Nigéria. A sua equipe na Universidade Washington em St. Louis construiu óculos com tela para cirurgiões. Um corante faz as células de câncer brilharem nessa tela. A universidade data o primeiro uso numa cirurgia de 2014."
+msgstr "A placa traz os nomes de Ivan Sutherland e Bob Sproull, que construíram um headset que mostrava gráficos desenhados por um computador, na Universidade Harvard, em 1968. Algumas fontes o chamam de primeiro headset de realidade virtual, e outras, de um dos primeiros. Samuel Achilefu nasceu na Nigéria. A sua equipe na Universidade Washington em St. Louis construiu óculos com tela para cirurgiões. Um corante faz as células de câncer brilharem nessa tela. Segundo a universidade, os óculos foram usados pela primeira vez em uma cirurgia em 2014."
 
 #: tour-black
 #. Guided tour, at the piece Head-mounted display: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
@@ -14374,7 +14374,7 @@ msgstr "Onze pessoas são citadas nestas nove paradas. Cada uma dessas pessoas e
 #. Guided tour, after the last stop: what the guide says, paragraph 3 of 3. It is read aloud, so keep the sentences short and write years as figures. The parts call back to each other, so use the same words for the same thing throughout.
 msgctxt "tour.black.end.text.3"
 msgid "The green line on the floor is another tour, about the women in the museum. Leave this tour, and the halls are yours to walk. Thank you for taking it."
-msgstr "A linha verde no chão é outra visita, sobre as mulheres do museu. Saia desta visita, e as salas são suas para percorrer. Obrigada por fazê-la."
+msgstr "A linha verde no chão é outra visita, sobre as mulheres do museu. Selecione “Sair da visita” para explorar as salas à vontade. Agradecemos a sua visita."
 
 #: people
 #. About Kenyon Taylor, on that person's own page: paragraph 1 of 3. Plain statements in the past tense, without praise. Keep the names of people, firms and institutions as they are, and the years as numerals.
